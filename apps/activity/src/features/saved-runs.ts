@@ -44,22 +44,34 @@
 // item in a second frame, with no viewer, and compares digests: the headless
 // check V7 asks for. It drives only that second frame, never the live one.
 //
+// Plan 018, unit RR1: everything simulation-specific here (the run record's
+// packing and K12, the digest, the replay frame's query, the card's setup,
+// outcome and graph, the run ordinals) comes from the simulation's
+// `runRecord` member and run lifecycle (features/run-record.ts); this file
+// imports nothing of any one simulation. Mounted for any simulation whose
+// adapter declares the member and a run phase (main.ts says where). The card
+// words (`burnedWords`, `windWords`, `zoneWords`, `outcomeOf`, the graph
+// readers) are wildfire's; they live in evidence/run-card.ts, which imports
+// nothing that reaches the registry, and are re-exported here for plan 005's
+// tests. Wildfire's member (sims/wildfire-model/run-record.ts) imports them
+// from there, not from this file: if it imported this file, the registry
+// (sims/index.ts, which features/run-record.ts reads) would sit in an import
+// cycle with wildfire's adapter, and an entry at the adapter would build the
+// registry before the adapter exists.
+//
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
-import type { ContentPiece, EvidenceEntry, ReplayRead, SavedEntry, SimRunPhase } from "@hazbot/contracts";
+import type { ContentPiece, EvidenceEntry, ReplayRead, SavedEntry, SimRunLifecycle, SimRunPhase, SimRunRead, SimRunTracker } from "@hazbot/contracts";
 import type { Bridge, CaptureResult } from "@hazbot/sim-host";
-import { packRun, replayQuery, unpackRun } from "@hazbot/sim-host/sims/wildfire-model";
 import type { EvidenceRecord } from "../evidence/record";
 import { openContentStore, saveItem, type ContentStore } from "../evidence/content";
-import { browserEngine, digestOf } from "../evidence/digest";
-import { createRunTracker } from "../evidence/runs";
+import { browserEngine } from "../evidence/digest";
+import { createRunTracker, deriveRunCores } from "../evidence/runs";
 import {
   REPLAY_PIECE_FORMAT,
-  isReplayPiece,
   itemIdOf,
   itemOf,
   pairState,
-  reproducibility,
   sessionAt,
   shelf,
   type ReplayPiece,
@@ -68,8 +80,13 @@ import {
 } from "../evidence/saved";
 import { simUrl } from "../sim-frame";
 import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayViewer } from "./replay";
-import { deriveRuns, wildfireRunData } from "../sims/wildfire-model/run-data";
+import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunPiece, type RunsSim, type SimRunRecord } from "./run-record";
 import type { FeatureContext } from "../main";
+
+export type { CardStatus, Graph };
+// Wildfire's card words and graph readers, in evidence/run-card.ts since RR1
+// (wildfire's member calls them there; plan 005's tests import them from here).
+export { burnedWords, graphFromOutcome, graphFromState, outcomeOf, windWords, zoneWords, type Outcome } from "../evidence/run-card";
 
 // ---- Pure: the words ---------------------------------------------------------------------
 
@@ -98,14 +115,6 @@ export const SAVED_RUNS_WORDS = {
 export const runTitle = (n: number): string => `Run ${n}`;
 export const runStartedTitle = (time: string): string => `Run started ${time}`;
 export const momentTitle = (runTitleText: string): string => `Moment in ${runTitleText.charAt(0).toLowerCase()}${runTitleText.slice(1)}`;
-export const burnedWords = (acres: number, status: CardStatus): string => {
-  const a = `${Math.round(acres).toLocaleString("en-US")} acres`;
-  if (status === "stopped-early") return `Burned ${a} before it stopped`;
-  if (status === "moment") return `Burned ${a} by the pause`;
-  return `Burned ${a}`;
-};
-export const windWords = (speed: number): string => `Wind ${speed} mph`;
-export const zoneWords = (i: number, parts: readonly string[]): string => `Zone ${i + 1}: ${parts.join(", ")}`;
 
 // ---- Pure: what the control offers ------------------------------------------------------
 
@@ -137,85 +146,29 @@ export function unsavedEndedRun(entries: readonly EvidenceEntry[], p: SimRunPhas
 
 // ---- Pure: a card --------------------------------------------------------------------------
 
-export type CardStatus = "finished" | "stopped-early" | "running" | "moment";
-
 // How a run ended, by the record's own run tracker: completed, abandoned
 // (Restart, Clear All, an end of another reason), or still open in the record.
 export type RunEnd =
   | { readonly kind: "completed" | "abandoned"; readonly endSeq: number; readonly endData: unknown }
   | { readonly kind: "open" };
 
-export function runEndOf(entries: readonly EvidenceEntry[], startedSeq: number): RunEnd | null {
-  const tracker = createRunTracker();
+// Plan 018, RR1: by the simulation's own lifecycle when given (flood's
+// abandons an open run at a page load); else plan 005's tracker.
+export function runEndOf(entries: readonly EvidenceEntry[], startedSeq: number, lifecycle?: SimRunLifecycle | null): RunEnd | null {
+  const tracker: SimRunTracker = lifecycle ? lifecycle.create() : createRunTracker();
   let seen = false;
   for (const e of entries) {
+    if (e.kind === "session" && tracker.observeSession) {
+      const t = tracker.observeSession(e.seq);
+      if (t.kind === "abandoned" && t.startedSeq === startedSeq) return { kind: "abandoned", endSeq: e.seq, endData: null };
+      continue;
+    }
     if (e.kind !== "student-event") continue;
     const t = tracker.observe(e.name, e.data, e.seq);
     if (t.kind === "started" && t.startedSeq === startedSeq) seen = true;
     if ((t.kind === "completed" || t.kind === "abandoned") && t.startedSeq === startedSeq) return { kind: t.kind, endSeq: e.seq, endData: e.data };
   }
   return seen ? { kind: "open" } : null;
-}
-
-export interface Outcome {
-  readonly burnedAcres: number;
-  readonly hours: number | null;
-  // Per zone: the burn rates (thousands of acres per hour) as logged.
-  readonly rates: readonly (readonly number[])[];
-}
-
-const obj = (v: unknown): Record<string, unknown> => (typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {});
-const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
-const finite = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
-
-// The outcome a `SimulationEnded` or `SimulationStopped` entry carries
-// (upstream `getOutcomeData`), or null when it carries none.
-export function outcomeOf(data: unknown): Outcome | null {
-  const o = obj(data).outcome;
-  if (typeof o !== "object" || o === null) return null;
-  const zones = arr(obj(o).zones).map(obj);
-  return {
-    burnedAcres: zones.reduce((sum, z) => sum + (finite(z.burnedAcres) ?? 0), 0),
-    hours: finite(obj(o).durationHours),
-    rates: zones.map((z) => arr(z.burnRates).map((r) => finite(r) ?? 0)),
-  };
-}
-
-export interface Graph {
-  // Per zone, points [hour, thousands of acres burned so far].
-  readonly zones: readonly (readonly (readonly [number, number])[])[];
-  // The last hour drawn.
-  readonly endHour: number;
-}
-
-// From the end state (`burnSamples`: per zone, [hour, thousands of acres]).
-export function graphFromState(state: unknown): Graph | null {
-  const samples = arr(obj(state).burnSamples);
-  if (samples.length === 0) return null;
-  const zones = samples.map((z) =>
-    arr(z)
-      .map((p) => arr(p))
-      .filter((p) => finite(p[0]) !== null && finite(p[1]) !== null)
-      .map((p) => [p[0] as number, p[1] as number] as const),
-  );
-  const endHour = Math.max(0, ...zones.flatMap((z) => z.map((p) => p[0])));
-  return zones.some((z) => z.length > 0) ? { zones, endHour } : null;
-}
-
-// From a logged outcome: the rates added up hour by hour (the simulation
-// samples the burn once an hour; `getOutcomeData`), from zero.
-export function graphFromOutcome(o: Outcome | null): Graph | null {
-  if (!o || o.rates.every((r) => r.length === 0)) return null;
-  const zones = o.rates.map((rates) => {
-    let total = 0;
-    const pts: (readonly [number, number])[] = [[0, 0]];
-    rates.forEach((r, i) => {
-      total += r;
-      pts.push([i + 1, Math.round(total * 10000) / 10000]);
-    });
-    return pts;
-  });
-  return { zones, endHour: Math.max(...o.rates.map((r) => r.length)) };
 }
 
 export interface CardModel {
@@ -240,45 +193,48 @@ export interface CardContext {
   readonly pageLabel: (page: string | null) => string;
   // A clock time for a run with no completed ordinal ("10:42").
   readonly timeOf: (at: number) => string;
+  // Plan 018, RR1: the simulation (its `runRecord` member and run lifecycle);
+  // absent, the default simulation's (features/run-record.ts).
+  readonly sim?: RunsSim;
 }
 
 export function cardModel(entries: readonly EvidenceEntry[], saved: SavedEntry, state: unknown, c: CardContext): CardModel {
+  const member = runRecordOf(c.sim);
+  const lifecycle = runLifecycleOf(c.sim);
   const start = entries.find((e) => e.seq === saved.startedSeq);
-  const completed = deriveRuns(entries).find((r) => r.startedSeq === saved.startedSeq);
-  const runText = completed ? runTitle(completed.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
-  const setupData = wildfireRunData.readSetup(start?.kind === "student-event" ? start.data : null);
-  const setup = [
-    ...setupData.zones.map((z, i) => zoneWords(i, [z.terrainType, z.vegetation, z.droughtLevel].map((v) => (v === null || v === undefined ? "not set" : String(v))))),
-    windWords(setupData.wind.speed),
-  ];
+  const completed = deriveRunCores(entries, lifecycle).find((r) => r.core.startedSeq === saved.startedSeq);
+  const runText = completed ? runTitle(completed.core.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
+  const setup = member ? [...member.card.setup(start?.kind === "student-event" ? start.data : null)] : [];
   const hasState = state !== null && state !== undefined;
   const base = { item: saved.item, itemKind: saved.itemKind, page: saved.page, pageLabel: c.pageLabel(saved.page), setup, hasState };
+  // A simulation whose card has no outcome: no outcome line, no graph.
+  const out = member?.card.outcome ?? null;
 
   if (saved.itemKind === "moment") {
     const stop = entries.find((e) => e.seq === saved.pausedSeq);
-    const o = outcomeOf(stop?.kind === "student-event" ? stop.data : null);
+    const o = out ? out.read(stop?.kind === "student-event" ? stop.data : null) : null;
     return {
       ...base,
       status: "moment",
       title: momentTitle(runText),
       kindLabel: SAVED_RUNS_WORDS.moment,
-      burned: o ? burnedWords(o.burnedAcres, "moment") : SAVED_RUNS_WORDS.noEndState,
-      graph: graphFromOutcome(o),
+      burned: !out ? "" : o ? out.words(o, "moment") : SAVED_RUNS_WORDS.noEndState,
+      graph: out ? out.graph(o) : null,
     };
   }
-  const end = runEndOf(entries, saved.startedSeq);
+  const end = runEndOf(entries, saved.startedSeq, lifecycle);
   const live = c.liveStartedSeq === saved.startedSeq && saved.startedSeq > c.loadSeq;
   const status: CardStatus = end?.kind === "completed" ? "finished" : end?.kind === "open" && live ? "running" : "stopped-early";
-  const endOutcome = end && end.kind !== "open" ? outcomeOf(end.endData) : null;
-  const outcome = endOutcome ?? (hasState ? outcomeOf(state) : null);
+  const endOutcome = out && end && end.kind !== "open" ? out.read(end.endData) : null;
+  const outcome = endOutcome ?? (out && hasState ? out.read(state) : null);
   const kindLabel = status === "finished" ? SAVED_RUNS_WORDS.finished : status === "running" ? SAVED_RUNS_WORDS.running : SAVED_RUNS_WORDS.stoppedEarly;
   return {
     ...base,
     status,
     title: runText,
     kindLabel,
-    burned: status === "running" ? "" : outcome ? burnedWords(outcome.burnedAcres, status) : SAVED_RUNS_WORDS.noEndState,
-    graph: status === "running" ? null : (hasState ? graphFromState(state) : null) ?? graphFromOutcome(outcome),
+    burned: status === "running" || !out ? "" : outcome ? out.words(outcome, status) : SAVED_RUNS_WORDS.noEndState,
+    graph: status === "running" || !out ? null : (hasState ? out.graphFromState(state) : null) ?? out.graph(outcome),
   };
 }
 
@@ -344,33 +300,56 @@ export function frameParams(src: string | null): string | null {
 }
 
 // The `replay` piece for a run as read now, with whether the item is
-// reproducible (K12). The piece is null when it is not.
-export async function replayPieceOf(
-  read: ReturnType<RunPort["read"]> | null,
+// reproducible (K12). The piece is null when it is not. Plan 018, RR1: by the
+// simulation's member. The second signature is plan 005's, kept for its tests
+// (types only): without a member, the default simulation's (wildfire's).
+export type RunReadResult<R extends SimRunRead = SimRunRead> =
+  | { readonly ok: true; readonly run: R | null }
+  | { readonly ok: false; readonly reason: Exclude<ReturnType<RunPort["read"]>, { ok: true }>["reason"] };
+export function replayPieceOf<R extends SimRunRead, P extends RunPiece>(
+  read: RunReadResult<R> | null,
   started: unknown,
   params: string | null,
   build: string | null,
   userAgent: string,
-): Promise<{ readonly piece: ReplayPiece | null; readonly status: Reproducibility }> {
-  const run: ReplayRead | null | "no-hook" = read === null || (!read.ok && read.reason === "no-run-hook") ? "no-hook" : read.ok ? read.run : null;
-  const digest = run !== null && run !== "no-hook" ? await digestOf(run.state).catch(() => null) : null;
-  const status = reproducibility({ run, started, params, build, digest });
+  member: SimRunRecord<R, P>,
+): Promise<{ readonly piece: P | null; readonly status: Reproducibility }>;
+export function replayPieceOf(
+  read: RunReadResult<ReplayRead> | null,
+  started: unknown,
+  params: string | null,
+  build: string | null,
+  userAgent: string,
+): Promise<{ readonly piece: ReplayPiece | null; readonly status: Reproducibility }>;
+export async function replayPieceOf(
+  read: RunReadResult | null,
+  started: unknown,
+  params: string | null,
+  build: string | null,
+  userAgent: string,
+  member: SimRunRecord | null = runRecordOf(),
+): Promise<{ readonly piece: RunPiece | null; readonly status: Reproducibility }> {
+  if (!member) throw new Error("no saved-runs member for this simulation");
+  const run = read === null || (!read.ok && read.reason === "no-run-hook") ? "no-hook" : read.ok ? read.run : null;
+  const digest = run !== null && run !== "no-hook" ? await member.digest(run.state).catch(() => null) : null;
+  const status = member.reproducibility({ run, started, params, build, digest });
   if (!status.reproducible || run === null || run === "no-hook") return { piece: null, status };
-  const { state: _state, ...record } = run;
-  const piece: ReplayPiece = {
+  const piece = member.piece(run, {
     pieceFormat: REPLAY_PIECE_FORMAT,
-    ...packRun(record),
     params: params!,
     build: build!,
     digest: digest!,
     engine: browserEngine(userAgent),
-  };
+  });
   return { piece, status };
 }
 
 export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capture: CapturePort, o: MountSavedRunsOptions = {}): SavedRuns | null {
   const phases = ctx.sim.runPhase;
   if (!phases) return null;
+  // Plan 018, RR1: the simulation's member; without one, nothing of this exists.
+  const member = runRecordOf(ctx.sim);
+  if (!member) return null;
   const lifecycle = ctx.sim.runLifecycle ?? null;
   const content = o.content ?? openContentStore(ctx.sim.key);
   const host = o.host ?? ctx.surface.root;
@@ -419,7 +398,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   };
   const timeOf = (at: number): string => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const liveStartedSeq = (): number | null => (phase.current.phase === "running" || phase.current.phase === "paused" ? phase.current.startedSeq : null);
-  const cardContext = (): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(), pageLabel, timeOf });
+  const cardContext = (): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(), pageLabel, timeOf, sim: ctx.sim });
 
   // ---- cards, keyed by item; an open card stays open across renders
   const shown = new Map<string, { li: HTMLLIElement; key: string }>();
@@ -440,7 +419,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
 
   // ---- V8: the replay viewer (features/replay.ts), and what a card offers
   const viewer: ReplayViewer | null = o.run
-    ? createReplayViewer({ record, content, run: o.run, simKey: ctx.sim.key, frameTitle: ctx.frame.title, liveFrame: ctx.frame, onChange: () => later(), blocked: () => phase.current.phase === "running" })
+    ? createReplayViewer({ record, content, run: o.run, simKey: ctx.sim.key, member, frameTitle: ctx.frame.title, liveFrame: ctx.frame, onChange: () => later(), blocked: () => phase.current.phase === "running" })
     : null;
   interface CardReplay {
     readonly offer: ReplayOffer;
@@ -448,7 +427,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   }
   const cardReplay = (entries: readonly EvidenceEntry[], saved: SavedEntry, piece: unknown): CardReplay => ({
     offer: viewer
-      ? replayOffer({ saved, piece, build: o.run?.build() ?? null, running: phase.current.phase === "running" })
+      ? replayOffer({ saved, piece, build: o.run?.build() ?? null, running: phase.current.phase === "running", member })
       : { shown: false, why: null },
     label: replayLabel(entries, saved.item),
   });
@@ -618,9 +597,9 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       .get(item, "replay")
       .then(async (line) => {
         const was = line?.value;
-        if (!isReplayPiece(was)) return;
-        const next = await replayPieceOf(read, started, was.params, build, navigator.userAgent);
-        if (!next.piece || next.piece.runSeed !== was.runSeed || next.piece.ticks < was.ticks) return;
+        if (!member.isPiece(was)) return;
+        const next = await replayPieceOf(read, started, was.params, build, navigator.userAgent, member);
+        if (!next.piece || !member.continues(was, next.piece) || next.piece.ticks < was.ticks) return;
         await content.put(item, "replay", next.piece);
         replayCompletions.push({ item, from: was.ticks, to: next.piece.ticks });
       })
@@ -700,7 +679,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     renderControl();
     const [picture, replay] = await Promise.all([
       picturePromise,
-      replayPieceOf(runRead, started, frameParams(ctx.frame.getAttribute("src")), build, navigator.userAgent),
+      replayPieceOf(runRead, started, frameParams(ctx.frame.getAttribute("src")), build, navigator.userAgent, member),
     ]);
     const pieces: Partial<Record<ContentPiece, unknown>> = {};
     if (picture !== null) pieces.picture = picture;
@@ -769,11 +748,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     // V7: the digest of the live simulation's model state now (read only).
     liveDigest: async () => {
       const s = o.run?.modelState();
-      return s ? digestOf(s) : null;
+      return s ? member.digest(s) : null;
     },
     // V7, the headless check: replays an item in a second frame and compares
     // its digest at the item's last tick with the item's.
-    checkReplay: (item: string, options: ReplayCheckOptions = {}) => checkReplay(content, o.run ?? null, ctx.sim.key, item, options),
+    checkReplay: (item: string, options: ReplayCheckOptions = {}) => checkReplay(content, o.run ?? null, ctx.sim.key, item, options, member),
   };
   return feature;
 }
@@ -785,6 +764,7 @@ export interface ReplayPass {
   // Advance in 8 ms slices with a yield between (K13); otherwise in one go.
   readonly slices?: boolean;
   // A changed piece to replay instead of the stored one (a test's altered step).
+  // The simulation's own piece (wildfire's `ReplayPiece`, flood's `FloodReplayPiece`).
   readonly alter?: (piece: ReplayPiece) => ReplayPiece;
 }
 
@@ -798,18 +778,18 @@ export interface ReplayCheckOptions {
 export const REPLAY_CHECK_FRAME = "replay-check-frame";
 const SLICE_MS = 8;
 
-async function checkReplay(content: ContentStore, run: RunPort | null, simKey: string, item: string, o: ReplayCheckOptions): Promise<unknown> {
+async function checkReplay(content: ContentStore, run: RunPort | null, simKey: string, item: string, o: ReplayCheckOptions, member: SimRunRecord): Promise<unknown> {
   const fail = (reason: string, extra: object = {}) => ({ ok: false, reason, ...extra });
   if (!run) return fail("no run hook");
   const stored = (await content.get(item, "replay"))?.value;
-  if (!isReplayPiece(stored)) return fail("the item has no replay piece");
+  if (!member.isPiece(stored)) return fail("the item has no replay piece");
   const frame = document.createElement("iframe");
   frame.dataset.testid = REPLAY_CHECK_FRAME;
   frame.title = "Replay check";
   frame.allow = "fullscreen 'none'";
   // Off screen, at a real size, so the simulation lays out as it does live.
   frame.style.cssText = "position:fixed;left:-20000px;top:0;width:1092px;height:702px;border:0;";
-  frame.src = simUrl(replayQuery(stored.params, stored), simKey);
+  frame.src = simUrl(member.replayQuery(stored.params, stored), simKey);
   document.body.append(frame);
   try {
     const replayer = run.replayer(frame);
@@ -822,8 +802,8 @@ async function checkReplay(content: ContentStore, run: RunPort | null, simKey: s
     const loadMs = performance.now() - loadStarted;
     const results: unknown[] = [];
     for (const pass of o.passes ?? [{}]) {
-      const piece = pass.alter ? pass.alter(stored) : stored;
-      const record = unpackRun(piece);
+      const piece = pass.alter ? (pass.alter(stored) as unknown as typeof stored) : stored;
+      const record = member.unpack(piece);
       if (!record) {
         results.push(fail("the replay piece does not unpack"));
         continue;
@@ -839,7 +819,7 @@ async function checkReplay(content: ContentStore, run: RunPort | null, simKey: s
       }
       const drive = await replayer.advanceTo(record.ticks, pass.slices ? { sliceMs: SLICE_MS } : {});
       const state = replayer.modelState();
-      const digest = state ? await digestOf(state) : null;
+      const digest = state ? await member.digest(state) : null;
       const own = replayer.read();
       results.push({
         ok: drive.ok && digest !== null,
@@ -854,13 +834,9 @@ async function checkReplay(content: ContentStore, run: RunPort | null, simKey: s
         computeMs: drive.computeMs,
         longestSliceMs: drive.longestSliceMs,
         // The replaying instance's own record: what it did, step for step.
-        sameRecord:
-          !!own &&
-          JSON.stringify(own.steps) === JSON.stringify(record.steps) &&
-          JSON.stringify(own.inputs) === JSON.stringify(record.inputs) &&
-          JSON.stringify(own.burned) === JSON.stringify(record.burned),
-        burned: state ? state.fireState.filter((f) => f !== 0).length : null,
-        time: state?.time ?? null,
+        sameRecord: member.sameRecord(own, record),
+        // Wildfire: burned cells and model time; flood: model time.
+        ...member.checkFacts(state ?? null),
       });
     }
     return { ok: true, loadMs, engine: browserEngine(navigator.userAgent), savedEngine: stored.engine, results };

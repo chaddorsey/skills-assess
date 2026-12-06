@@ -253,8 +253,22 @@ export interface PackedReplayRecord extends ReplayRecordStart {
   readonly endedByRestart: boolean;
 }
 
+// ---- Any simulation's run record (plan 018, unit RR1) -------------------------
+// Since RR1 the bridge's run hook, `bridge.run` and a replayer carry any
+// simulation's record (wildfire's above; flood's patch 0002 record is read in
+// `packages/sim-host/src/sims/flooding-model/run-hook.ts`). All the bridge
+// knows of a run read is its tick count and that it carries a model state;
+// everything else is the simulation's, read by its adapter's `runRecord`
+// member (apps/activity/src/evidence/run-record.ts). Wildfire's `ReplayRead`
+// is one.
+export interface SimRunRead {
+  readonly ticks: number;
+  readonly state: unknown;
+}
+
 // How far a replay has advanced, and the first tick whose burned-cell count
-// differs from the record's (null while none has).
+// differs from the record's (null while none has). Flood's (RR1): the first
+// tick whose water sum differs.
 export interface ReplayProgress {
   readonly ticks: number;
   readonly firstDifference: { readonly tick: number; readonly recorded: number; readonly replayed: number } | null;

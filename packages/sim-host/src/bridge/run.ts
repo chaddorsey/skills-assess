@@ -7,15 +7,21 @@
 // bridge is made for, and drives a SEPARATE frame that holds a replay
 // instance. It never drives the live simulation: the bridge refuses to make a
 // replayer for its own frame (index.ts, `run.replayer`).
-import type { ReplayProgress, RunModelState, ReplayRead, ReplayRecord } from "@hazbot/contracts";
+//
+// Plan 018, unit RR1: any simulation's hook. The bridge knows only that a run
+// read has a tick count and a model state (contracts `SimRunRead`); a record
+// and a model state are otherwise the simulation's own (wildfire's
+// `ReplayRead`, `ReplayRecord`, `RunModelState`; flood's in
+// `../sims/flooding-model/run-hook.ts`).
+import type { ReplayProgress, SimRunRead } from "@hazbot/contracts";
 import type { Reach, ReachIn } from "./reach-in";
 
 export interface SimRunHook {
   // The current (or last) run's record with the model state it reached, as
   // plain data; null before the simulation's first run.
-  read(reach: ReachIn): Reach<ReplayRead | null>;
+  read(reach: ReachIn): Reach<SimRunRead | null>;
   // The model state now (K11).
-  modelState(reach: ReachIn): Reach<RunModelState>;
+  modelState(reach: ReachIn): Reach<unknown>;
   // The identity of the simulation's build: the name of the script the
   // simulation's document loaded (a content hash), or null.
   build(reach: ReachIn): Reach<string | null>;
@@ -23,7 +29,7 @@ export interface SimRunHook {
     // True once the replay instance can take a record.
     ready(reach: ReachIn): Reach<boolean>;
     // Loads a record; resolves with null, or with why it cannot.
-    load(reach: ReachIn, record: ReplayRecord): Promise<string | null>;
+    load(reach: ReachIn, record: unknown): Promise<string | null>;
     // Advances towards `to` ticks for at most about `budgetMs` (at least one tick).
     advance(reach: ReachIn, to: number, budgetMs: number): Reach<ReplayProgress>;
   };

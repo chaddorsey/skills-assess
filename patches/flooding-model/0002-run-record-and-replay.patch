@@ -1,0 +1,811 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Record each run's start, ticks and inputs, and replay a
+ record
+
+The model draws nothing at random and each tick advances the model time by a
+fixed step, so what decides how a run floods is the resolved configuration
+(the page's parameters and the time period), the settings at Start, the
+levees, the cells it started from, the number of ticks and every input with
+the ticks completed when it took effect (a levee added or removed, a pause, a
+resume, a Time slider restore, a setting changed while the run was open). The
+model now keeps those for the current run, from a start at model time 0 until
+the next one, with the model state Restart, Reload or a time period change
+ended it with. Nothing about how a live run advances changes, and nothing is
+logged.
+
+window.hazbotRun reads the record and the model state (time, every cell's
+water, flux and levee values, the engine's rate of rise, the three settings).
+window.hazbotReplay, in an instance loaded with the same page parameters, sets
+the record's time period, checks the configuration, sets up the run's start
+(levees, settings, a check of the cells' starting state) without the live
+loop, and advances through the recorded inputs to a tick count within a time
+budget, reporting the first tick whose water sum differs from the record's.
+---
+ src/models/run-hook.ts          | 134 ++++++++++++++++++++
+ src/models/run-record.test.ts   | 210 ++++++++++++++++++++++++++++++++
+ src/models/run-record.ts        | 147 ++++++++++++++++++++++
+ src/models/simulation.ts        | 144 +++++++++++++++++++++-
+ src/models/snapshots-manager.ts |   2 +
+ src/models/stores.ts            |   2 +
+ 6 files changed, 633 insertions(+), 6 deletions(-)
+ create mode 100644 src/models/run-hook.ts
+ create mode 100644 src/models/run-record.test.ts
+ create mode 100644 src/models/run-record.ts
+
+diff --git a/src/models/run-hook.ts b/src/models/run-hook.ts
+new file mode 100644
+index 0000000..0261d15
+--- /dev/null
++++ b/src/models/run-hook.ts
+@@ -0,0 +1,134 @@
++import { runInAction } from "mobx";
++import { SimulationModel } from "./simulation";
++import { SnapshotsManager } from "./snapshots-manager";
++import { IRunRecord, RUN_RECORD_FORMAT, RunInput } from "./run-record";
++import { getSilverCityPreset } from "../presets";
++import { TimePeriod } from "../config";
++
++// Two globals for a host page in the same origin (hazbot's plan 018, unit RR1; modelled on the
++// wildfire model's patch 0005):
++//
++// window.hazbotRun: reads only.
++//   format             the record's format number
++//   current()          the current (or last) run's record with the model state it reached, as
++//                      plain data (the state's cells as a Float64Array); null before the first run
++//   modelState()       the model state now
++//
++// window.hazbotReplay: for a separate instance of the simulation, loaded with the same page
++// parameters, that the host uses only to replay.
++//   load(record)       sets the record's time period, checks the configuration, and sets up the
++//                      run's start (run-record.ts) without the live loop; resolves with null, or
++//                      with why it cannot
++//   advance(to, budgetMs?)
++//                      ticks, applying each input where it took effect, until `to` ticks are
++//                      completed or `budgetMs` has passed (at least one tick). Returns
++//                      { ticks, firstDifference }: the first tick whose water sum differs from
++//                      the record's, or null
++//   ticks()            ticks completed since the last load
++//
++// Neither logs anything or changes how a live run advances. The pacing and any digest of the
++// model state are the host's.
++
++export interface IReplayProgress {
++  ticks: number;
++  firstDifference: { tick: number; recorded: number; replayed: number } | null;
++}
++
++const configProblem = (simulation: SimulationModel, record: IRunRecord) => {
++  const mine = JSON.parse(JSON.stringify(simulation.config));
++  const keys = Array.from(new Set([...Object.keys(mine), ...Object.keys(record.config)]));
++  const differ = keys.filter(k => JSON.stringify(mine[k]) !== JSON.stringify(record.config[k]));
++  return differ.length > 0 ? `the configuration differs from the record's in ${differ.join(", ")}` : null;
++};
++
++// Applies, in order, the inputs that took effect with `ticks` ticks completed.
++const applyInputs = (simulation: SimulationModel, snapshots: SnapshotsManager, inputs: RunInput[], ticks: number) => {
++  inputs.forEach(input => {
++    if (input.tick !== ticks) return;
++    if (input.kind === "levee") {
++      simulation.applyLeveeToggle(input.segment);
++    } else if (input.kind === "restore") {
++      snapshots.restoreSnapshot(input.day);
++    } else if (input.kind === "rainIntensity") {
++      simulation.setRainIntensity(input.value);
++    } else if (input.kind === "rainDuration") {
++      simulation.setRainDurationInDays(input.value);
++    } else if (input.kind === "startingWaterLevel") {
++      simulation.setInitialWaterSaturation(input.value);
++    } else if (input.kind === "pause") {
++      simulation.runRecord?.add({ kind: "pause" });
++    } else {
++      // A resume: the run goes on from here, as the live Start's "start" event says.
++      simulation.runRecord?.add({ kind: "resume" });
++      simulation.emit("start");
++    }
++  });
++};
++
++export const installRunHooks = (simulation: SimulationModel, snapshots: SnapshotsManager) => {
++  let replaying: IRunRecord | null = null;
++  let done = 0;
++  let firstDifference: IReplayProgress["firstDifference"] = null;
++  const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
++
++  (window as any).hazbotRun = {
++    format: RUN_RECORD_FORMAT,
++    current: () => simulation.currentRun(),
++    modelState: () => simulation.modelState()
++  };
++
++  (window as any).hazbotReplay = {
++    load: async (given: IRunRecord): Promise<string | null> => {
++      replaying = null;
++      done = 0;
++      firstDifference = null;
++      if (!given || given.format !== RUN_RECORD_FORMAT) return "not a run record of this format";
++      // A copy made in this window: the host's arrays belong to its own window.
++      const record: IRunRecord = JSON.parse(JSON.stringify(given));
++      await simulation.dataReadyPromise;
++      if (simulation.simulationRunning) simulation.stop();
++      if ((record.timePeriod ?? null) !== (simulation.config.timePeriod ?? null)) {
++        if (!record.timePeriod) return "the record has no time period and this instance has one";
++        await simulation.load(getSilverCityPreset(record.timePeriod as TimePeriod));
++        await simulation.dataReadyPromise;
++      }
++      const problem = configProblem(simulation, record);
++      if (problem) return problem;
++      const begun = runInAction(() => {
++        const why = simulation.beginReplay(record);
++        if (!why) applyInputs(simulation, snapshots, record.inputs, 0);
++        return why;
++      });
++      if (begun) return begun;
++      replaying = record;
++      return null;
++    },
++    advance: (to: number, budgetMs = Infinity): IReplayProgress => {
++      const record = replaying;
++      if (!record) return { ticks: done, firstDifference };
++      const deadline = now() + budgetMs;
++      const target = Math.min(to, record.ticks);
++      let check = done;
++      runInAction(() => {
++        while (done < target) {
++          simulation.tick();
++          done += 1;
++          applyInputs(simulation, snapshots, record.inputs, done);
++          if (now() >= deadline) break;
++        }
++      });
++      if (!firstDifference) {
++        // This instance keeps its own record of the replayed run, tick by tick.
++        const replayed = simulation.runRecord?.water ?? [];
++        for (; check < done; check++) {
++          if (replayed[check] !== record.water[check]) {
++            firstDifference = { tick: check + 1, recorded: record.water[check], replayed: replayed[check] };
++            break;
++          }
++        }
++      }
++      return { ticks: done, firstDifference };
++    },
++    ticks: () => done
++  };
++};
+diff --git a/src/models/run-record.test.ts b/src/models/run-record.test.ts
+new file mode 100644
+index 0000000..c9b27e4
+--- /dev/null
++++ b/src/models/run-record.test.ts
+@@ -0,0 +1,210 @@
++import { SimulationModel } from "./simulation";
++import { SnapshotsManager } from "./snapshots-manager";
++import { installRunHooks } from "./run-hook";
++import { IRunRecord, stateHash } from "./run-record";
++import { RainIntensity, RiverStage } from "../types";
++
++jest.mock("../log", () => ({
++  log: jest.fn()
++}));
++
++// A small valley with a river down its middle, so the river has banks (levee segments) and
++// floods its neighbours within a few model days of heavy rain.
++const SIZE = 20;
++const elevation = Array.from({ length: SIZE }, () =>
++  Array.from({ length: SIZE }, (_, c) => Math.abs(c - SIZE / 2) * 2 + 10));
++const riverData = Array.from({ length: SIZE }, () =>
++  Array.from({ length: SIZE }, (_, c) => (c === SIZE / 2 ? 1 : 0)));
++const GRID = {
++  elevation,
++  riverData,
++  gridWidth: SIZE,
++  modelWidth: SIZE * 40,
++  modelHeight: SIZE * 40,
++  minElevation: 0,
++  maxElevation: 60,
++  riverBankSegmentLength: 120,
++  crossSections: [],
++  rainStartDay: 0.25,
++  useGPU: false
++};
++
++const make = async () => {
++  const sim = new SimulationModel(GRID as any);
++  await sim.dataReadyPromise;
++  const snapshots = new SnapshotsManager(sim);
++  return { sim, snapshots };
++};
++
++// What the live loop does: Start, then rafCallback's tick until the run ends or `n` ticks.
++const runTicks = (sim: SimulationModel, n: number) => {
++  for (let i = 0; i < n && sim.timeInDays < sim.config.simulationLength; i++) sim.tick();
++};
++
++const cellsOf = (sim: SimulationModel) => Array.from(sim.cellValues());
++
++describe("the run record (flood patch 0002)", () => {
++  beforeEach(() => {
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++  });
++  afterEach(() => {
++    jest.restoreAllMocks();
++    delete (window as any).hazbotRun;
++    delete (window as any).hazbotReplay;
++  });
++
++  it("keeps the start, one time and water sum per tick, and every input in order with its tick", async () => {
++    const { sim, snapshots } = await make();
++    expect(sim.currentRun()).toBeNull();
++    sim.setRainIntensity(RainIntensity.heavy);
++    sim.applyLeveeToggle(0);
++    sim.start();
++    runTicks(sim, 30);
++    sim.applyLeveeToggle(1);
++    runTicks(sim, 30);
++    sim.stop();
++    snapshots.restoreSnapshot(0.25);
++    sim.start();
++    runTicks(sim, 5);
++    const run = sim.currentRun()!;
++    expect(run.ticks).toBe(65);
++    expect(run.times.length).toBe(65);
++    expect(run.water.length).toBe(65);
++    expect(run.levees).toEqual([0]);
++    expect(run.rainIntensity).toBe(RainIntensity.heavy);
++    expect(run.startTime).toBe(0);
++    expect(run.inputs).toEqual([
++      { kind: "levee", tick: 30, segment: 1 },
++      { kind: "pause", tick: 60 },
++      { kind: "restore", tick: 60, day: 0.25 },
++      { kind: "resume", tick: 60 }
++    ]);
++    expect(run.state.time).toBe(sim.time);
++    expect(run.started).toEqual(JSON.parse(JSON.stringify(sim.getStartedData())));
++    expect(JSON.parse(JSON.stringify({ ...run, state: null }))).toEqual({ ...run, state: null });
++  });
++
++  it("is kept through Restart with the state the run ended with, and begun again by the next run", async () => {
++    const { sim } = await make();
++    sim.start();
++    runTicks(sim, 40);
++    const before = sim.modelState();
++    sim.restart();
++    const kept = sim.currentRun()!;
++    expect(kept.endedByRestart).toBe(true);
++    expect(kept.ticks).toBe(40);
++    expect(Array.from(kept.state.cells)).toEqual(Array.from(before.cells));
++    expect(kept.state.time).toBe(before.time);
++    // Nothing after the end goes into it.
++    sim.applyLeveeToggle(2);
++    expect(sim.currentRun()!.inputs).toEqual([]);
++    sim.start();
++    expect(sim.currentRun()!.ticks).toBe(0);
++    expect(sim.currentRun()!.endedByRestart).toBe(false);
++    expect(sim.currentRun()!.levees).toEqual([2]);
++  });
++
++  it("a resume after a pause is not a new record; a start at model time 0 is", async () => {
++    const { sim } = await make();
++    sim.start();
++    runTicks(sim, 3);
++    sim.stop();
++    sim.start();
++    expect(sim.currentRun()!.inputs.map(i => i.kind)).toEqual(["pause", "resume"]);
++    expect(sim.currentRun()!.ticks).toBe(3);
++  });
++});
++
++describe("replay (flood patch 0002): a record replayed in another instance reaches the same state", () => {
++  beforeEach(() => {
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++  });
++  afterEach(() => {
++    jest.restoreAllMocks();
++    delete (window as any).hazbotRun;
++    delete (window as any).hazbotReplay;
++  });
++
++  // A live run with settings, a levee before the start, one mid-run, a pause, a Time slider
++  // restore and a resume, to the end of the run.
++  const liveRun = async () => {
++    const { sim, snapshots } = await make();
++    sim.setRainIntensity(RainIntensity.extreme);
++    sim.setRainDurationInDays(3);
++    sim.setInitialWaterSaturation(RiverStage.high);
++    sim.applyLeveeToggle(0);
++    sim.start();
++    runTicks(sim, 50);
++    sim.applyLeveeToggle(3);
++    runTicks(sim, 40);
++    sim.stop();
++    snapshots.restoreSnapshot(0.5);
++    sim.applyLeveeToggle(0);
++    sim.start();
++    runTicks(sim, 100000);
++    sim.stop();
++    return sim;
++  };
++
++  const replayInstance = async () => {
++    const { sim, snapshots } = await make();
++    installRunHooks(sim, snapshots);
++    return { sim, replay: (window as any).hazbotReplay };
++  };
++
++  it("in one go and a tick per call, with every cell equal", async () => {
++    const live = await liveRun();
++    const run = live.currentRun()!;
++    expect(run.ticks).toBeGreaterThan(200);
++    expect(Math.max(...run.water)).toBeGreaterThan(0);
++    const { state, ...record } = run;
++
++    const { sim, replay } = await replayInstance();
++    expect(await replay.load(record)).toBeNull();
++    const progress = replay.advance(record.ticks);
++    expect(progress).toEqual({ ticks: record.ticks, firstDifference: null });
++    expect(Array.from(sim.modelState().cells)).toEqual(Array.from(state.cells));
++    expect(sim.modelState().time).toBe(state.time);
++    expect(cellsOf(sim)).toEqual(cellsOf(live));
++    // The replaying instance kept the same record.
++    const again = sim.currentRun()!;
++    expect(again.inputs).toEqual(record.inputs);
++    expect(again.times).toEqual(record.times);
++    expect(again.water).toEqual(record.water);
++
++    // Loaded again, a tick per call (a zero budget still makes one tick).
++    expect(await replay.load(record)).toBeNull();
++    let calls = 0;
++    while (replay.ticks() < record.ticks) {
++      replay.advance(record.ticks, 0);
++      calls++;
++    }
++    expect(calls).toBe(record.ticks);
++    expect(Array.from(sim.modelState().cells)).toEqual(Array.from(state.cells));
++  });
++
++  it("finds the first tick that differs when an input is changed, and refuses another start or configuration", async () => {
++    const live = await liveRun();
++    const { state, ...record } = live.currentRun()!;
++    const { replay } = await replayInstance();
++    const altered: IRunRecord = { ...record, inputs: record.inputs.filter(i => i.kind !== "levee") };
++    expect(await replay.load(altered)).toBeNull();
++    const progress = replay.advance(record.ticks);
++    expect(progress.firstDifference).not.toBeNull();
++    expect(progress.firstDifference.tick).toBeGreaterThan(50);
++
++    expect(await replay.load({ ...record, levees: [] })).toMatch(/starting state/);
++    expect(await replay.load({ ...record, config: { ...record.config, timeStep: 3 } })).toMatch(/timeStep/);
++    expect(await replay.load({ ...record, format: 99 })).toMatch(/format/);
++    expect(state).toBeTruthy();
++  });
++
++  it("the start hash is the cells' state", async () => {
++    const { sim } = await make();
++    const a = stateHash(sim.cellValues());
++    sim.applyLeveeToggle(1);
++    expect(stateHash(sim.cellValues())).not.toBe(a);
++    sim.applyLeveeToggle(1);
++    expect(stateHash(sim.cellValues())).toBe(a);
++  });
++});
+diff --git a/src/models/run-record.ts b/src/models/run-record.ts
+new file mode 100644
+index 0000000..1b6158a
+--- /dev/null
++++ b/src/models/run-record.ts
+@@ -0,0 +1,147 @@
++// What a run did, kept so the run can be done again the same way.
++//
++// The model has no random draws, and each tick advances the model time by the fixed
++// `config.timeStep`, `config.speedMult` times, whatever real time it took. So what decides how
++// a run floods is: the resolved configuration (the page's parameters and the time period's
++// preset), the settings at Start (rain, storm length, starting water level), the levees, the
++// state of the cells it started from, the number of ticks, and every input with the number of
++// ticks completed when it took effect (a levee added or removed, a pause, a resume, a Time
++// slider restore, a setting changed while the run was open). This file keeps those, and
++// nothing the view owns (graph samples, camera, map layer).
++//
++// A record is begun when a run starts at model time 0 (the model's own new run: Start after
++// Restart, after a reload or a time period change, or at the first Start) and kept until the
++// next one begins, so a run ended by Restart is still complete. Restart, Reload and a time
++// period change reset or replace the cells, so the model state the run ended with is kept with
++// the record when one of them ends it.
++
++export const RUN_RECORD_FORMAT = 1;
++
++export type RunInput =
++  // A levee added or removed on a river bank segment.
++  | { kind: "levee"; tick: number; segment: number }
++  // The Time slider restored the snapshot of a day (the model's own snapshots, every 6 hours).
++  | { kind: "restore"; tick: number; day: number }
++  // A setting changed while the run was open (the bottom bar disables them; kept for exactness).
++  | { kind: "rainIntensity"; tick: number; value: number }
++  | { kind: "rainDuration"; tick: number; value: number }
++  | { kind: "startingWaterLevel"; tick: number; value: number }
++  // The live loop stopped or went on. A pause changes nothing in the model; a resume tells the
++  // model's snapshot keeper that the run goes on from here (it drops later snapshots).
++  | { kind: "pause"; tick: number }
++  | { kind: "resume"; tick: number };
++
++// Values per cell in `IModelState.cells`, in this order.
++export const CELL_VALUES = ["waterDepth", "waterSaturation", "fluxL", "fluxR", "fluxT", "fluxB", "leveeHeight"] as const;
++
++// The model state that says how a run came out: the model time, every cell's water and levee
++// state, the engine's current rate of rise, and the three settings. Nothing the view owns.
++export interface IModelState {
++  format: number;
++  time: number;
++  gridWidth: number;
++  gridHeight: number;
++  // CELL_VALUES.length values per cell, cell by cell (the simulation's cell order).
++  cells: Float64Array;
++  waterSaturationIncrement: number;
++  rainIntensity: number;
++  rainDurationInDays: number;
++  initialRiverStage: number;
++}
++
++export interface IRunStart {
++  // The resolved configuration, as plain data.
++  config: Record<string, unknown>;
++  timePeriod: string | null;
++  rainIntensity: number;
++  rainDurationInDays: number;
++  initialRiverStage: number;
++  // River bank segments with a levee when the run began, ascending.
++  levees: number[];
++  // What the run's SimulationStarted logs (simulation.getStartedData()).
++  started: Record<string, unknown>;
++  // The model time it began at, and a hash of every cell's state then (stateHash).
++  startTime: number;
++  startHash: string;
++}
++
++export interface IRunRecord extends IRunStart {
++  format: number;
++  // Ticks completed.
++  ticks: number;
++  // The model time after each tick.
++  times: number[];
++  // The engine's water sum after each tick: a cheap check of where a replay first differs.
++  water: number[];
++  inputs: RunInput[];
++  // Set when Restart, Reload or a time period change ended the run.
++  endedByRestart: boolean;
++}
++
++type DistributiveOmit<T, K extends keyof any> = T extends any ? Omit<T, K> : never;
++const copy = <T>(x: T): T => JSON.parse(JSON.stringify(x));
++
++export class RunRecorder {
++  public readonly start: IRunStart;
++  public times: number[] = [];
++  public water: number[] = [];
++  public inputs: RunInput[] = [];
++  // The model state when Restart (or Reload, or a time period change) ended the run.
++  public final: IModelState | null = null;
++
++  constructor(start: IRunStart) {
++    this.start = start;
++  }
++
++  public get ticks() {
++    return this.times.length;
++  }
++
++  public get open() {
++    return this.final === null;
++  }
++
++  public step(time: number, water: number) {
++    if (this.final) return;
++    this.times.push(time);
++    this.water.push(water);
++  }
++
++  // `input` without its tick: it takes effect with the ticks completed so far.
++  public add(input: DistributiveOmit<RunInput, "tick">) {
++    if (this.final) return;
++    this.inputs.push({ ...input, tick: this.ticks } as RunInput);
++  }
++
++  public end(state: IModelState) {
++    if (!this.final) this.final = state;
++  }
++
++  // Plain data, safe to copy out of this window.
++  public toJSON(): IRunRecord {
++    return {
++      format: RUN_RECORD_FORMAT,
++      ...copy(this.start),
++      ticks: this.ticks,
++      times: this.times.slice(),
++      water: this.water.slice(),
++      inputs: this.inputs.map(i => ({ ...i })),
++      endedByRestart: this.final !== null
++    };
++  }
++}
++
++// A 64-bit FNV-1a hash (two 32-bit halves) over the bytes of a list of 64-bit floats, as 16 hex
++// digits. Used only to say whether two instances' cells were in the same state.
++/* eslint-disable no-bitwise */
++export const stateHash = (values: Float64Array) => {
++  const bytes = new Uint8Array(values.buffer, values.byteOffset, values.byteLength);
++  let h1 = 0x811c9dc5;
++  let h2 = 0x01000193 ^ 0x5bd1e995;
++  for (let i = 0; i < bytes.length; i++) {
++    h1 = Math.imul(h1 ^ bytes[i], 0x01000193) >>> 0;
++    h2 = Math.imul(h2 ^ bytes[i] ^ (i & 0xff), 0x5bd1e995) >>> 0;
++  }
++  return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
++};
++/* eslint-enable no-bitwise */
+diff --git a/src/models/simulation.ts b/src/models/simulation.ts
+index 4ad32f4..49d4f53 100644
+--- a/src/models/simulation.ts
++++ b/src/models/simulation.ts
+@@ -9,6 +9,7 @@ import { log } from "../log";
+ import { EventEmitter } from "eventemitter3";
+ import { RainIntensity, RiverStage } from "../types";
+ import { getSilverCityPreset } from "../presets";
++import { CELL_VALUES, IModelState, IRunRecord, RUN_RECORD_FORMAT, RunRecorder, stateHash } from "./run-record";
+ 
+ const MIN_RAIN_DURATION_IN_DAYS = 1;
+ const MAX_RAIN_DURATION_IN_DAYS = 4;
+@@ -96,6 +97,10 @@ export class SimulationModel {
+   private simulationEndedFired = false;
+   private baselineSnapshot: IBaselineSnapshot | null = null;
+ 
++  // The current (or last) run's record: begun when a run starts at model time 0, kept until the
++  // next one begins (run-record.ts). Not observable; nothing renders from it.
++  public runRecord: RunRecorder | null = null;
++
+   constructor(presetConfig: Partial<ISimulationConfig>) {
+     makeObservable(this);
+     if (presetConfig.timePeriod) {
+@@ -255,14 +260,17 @@ export class SimulationModel {
+   }
+ 
+   @action.bound public setRainIntensity(value: number) {
++    this.runRecord?.add({ kind: "rainIntensity", value });
+     this.rainIntensity = value;
+   }
+ 
+   @action.bound public setRainDurationInDays(value: number) {
+     this.rainDurationInDays = Math.max(MIN_RAIN_DURATION_IN_DAYS, Math.min(MAX_RAIN_DURATION_IN_DAYS, value));
++    this.runRecord?.add({ kind: "rainDuration", value: this.rainDurationInDays });
+   }
+ 
+   @action.bound public setInitialWaterSaturation(value: number) {
++    this.runRecord?.add({ kind: "startingWaterLevel", value });
+     this._initialRiverStage = value;
+     this.updateCellsWaterSaturation();
+     // Update observable crossSectionState array, so cross-section view can re-render itself.
+@@ -278,6 +286,17 @@ export class SimulationModel {
+ 
+   // Adds or removes levee in the provided river bank.
+   @action.bound public toggleLevee(riverBankIdx: number) {
++    const { segmentCell, isLevee } = this.applyLeveeToggle(riverBankIdx);
++    if (isLevee) {
++      log("LeveeAdded", { x: segmentCell.x / this.config.gridWidth, y: segmentCell.y / this.config.gridHeight });
++    } else {
++      log("LeveeRemoved", { x: segmentCell.x / this.config.gridWidth, y: segmentCell.y / this.config.gridHeight });
++    }
++  }
++
++  // What toggleLevee does to the model, without logging (a replay applies it this way).
++  @action.bound public applyLeveeToggle(riverBankIdx: number) {
++    this.runRecord?.add({ kind: "levee", segment: riverBankIdx });
+     const leveeHeight = this.config.leveeHeight;
+     this.riverBankSegments[riverBankIdx].forEach(cell => {
+       cell.leveeHeight = cell.isLevee ? 0 : leveeHeight;
+@@ -288,15 +307,11 @@ export class SimulationModel {
+     this.leveesCount += isLevee ? 1 : -1;
+     this.updateCellsBaseStateFlag();
+     this.updateCrossSectionStates();
+-
+-    if (isLevee) {
+-      log("LeveeAdded", { x: segmentCell.x / this.config.gridWidth, y: segmentCell.y / this.config.gridHeight });
+-    } else {
+-      log("LeveeRemoved", { x: segmentCell.x / this.config.gridWidth, y: segmentCell.y / this.config.gridHeight });
+-    }
++    return { segmentCell, isLevee };
+   }
+ 
+   @action.bound public async load(presetConfig: Partial<ISimulationConfig>) {
++    this.endRun();
+     this.dataReadyPromise = (async () => {
+       // Configuration are joined together. Default values can be replaced by preset, and preset values can be replaced
+       // by URL parameters.
+@@ -344,6 +359,9 @@ export class SimulationModel {
+     if (this.time === 0) {
+       this.baselineSnapshot = this.captureBaseline();
+       this.simulationEndedFired = false;
++      this.beginRun();
++    } else {
++      this.runRecord?.add({ kind: "resume" });
+     }
+ 
+     this.simulationRunning = true;
+@@ -354,6 +372,9 @@ export class SimulationModel {
+   }
+ 
+   @action.bound public stop() {
++    if (this.simulationRunning) {
++      this.runRecord?.add({ kind: "pause" });
++    }
+     this.simulationRunning = false;
+   }
+ 
+@@ -369,6 +390,7 @@ export class SimulationModel {
+   }
+ 
+   @action.bound public restart() {
++    this.endRun();
+     this.simulationRunning = false;
+     this.simulationStarted = false;
+     this.cells.forEach(cell => cell.reset());
+@@ -384,6 +406,7 @@ export class SimulationModel {
+   }
+ 
+   @action.bound public reload() {
++    this.endRun();
+     if (this.defaultTimePeriod && this.defaultTimePeriod !== this.config.timePeriod) {
+       this.load(getSilverCityPreset(this.defaultTimePeriod));
+     }
+@@ -433,6 +456,9 @@ export class SimulationModel {
+         }
+         this.emit("hourChange"); // used by graphs
+       }
++      if (this.engineCPU) {
++        this.runRecord?.step(this.time, this.engineCPU.waterSum);
++      }
+     }
+ 
+     this.updateCellsSimulationStateFlag();
+@@ -555,4 +581,110 @@ export class SimulationModel {
+     this.updateCellsSimulationStateFlag();
+     this.updateCrossSectionStates();
+   }
++
++  // ---- The run record (hazbot's plan 018, unit RR1; run-record.ts, run-hook.ts) -----------
++
++  // Every cell's CELL_VALUES, cell by cell.
++  public cellValues(): Float64Array {
++    const n = CELL_VALUES.length;
++    const out = new Float64Array(this.cells.length * n);
++    this.cells.forEach((c, i) => {
++      const at = i * n;
++      out[at] = c.waterDepth;
++      out[at + 1] = c.waterSaturation;
++      out[at + 2] = c.fluxL;
++      out[at + 3] = c.fluxR;
++      out[at + 4] = c.fluxT;
++      out[at + 5] = c.fluxB;
++      out[at + 6] = c.leveeHeight;
++    });
++    return out;
++  }
++
++  // The model state that says how a run came out (run-record.ts, IModelState).
++  public modelState(): IModelState {
++    return {
++      format: RUN_RECORD_FORMAT,
++      time: this.time,
++      gridWidth: this.config.gridWidth,
++      gridHeight: this.config.gridHeight,
++      cells: this.cellValues(),
++      waterSaturationIncrement: this.engine?.waterSaturationIncrement ?? 0,
++      rainIntensity: this.rainIntensity,
++      rainDurationInDays: this.rainDurationInDays,
++      initialRiverStage: this._initialRiverStage
++    };
++  }
++
++  // River bank segments with a levee now, ascending.
++  public leveeSegments(): number[] {
++    const out: number[] = [];
++    this.riverBankSegments.forEach((segment, idx) => {
++      if (segment[1]?.isLevee) out.push(idx);
++    });
++    return out;
++  }
++
++  // What a run started from (run-record.ts, IRunStart).
++  public runStartFacts() {
++    return {
++      config: JSON.parse(JSON.stringify(this.config)),
++      timePeriod: this.config.timePeriod ?? null,
++      rainIntensity: this.rainIntensity,
++      rainDurationInDays: this.rainDurationInDays,
++      initialRiverStage: this._initialRiverStage,
++      levees: this.leveeSegments(),
++      started: JSON.parse(JSON.stringify(this.getStartedData())),
++      startTime: this.time,
++      startHash: stateHash(this.cellValues())
++    };
++  }
++
++  // Begins a new run's record. Only the CPU engine's runs are recorded: the GPU engine keeps its
++  // water in textures, which the cells hold only once an hour.
++  private beginRun() {
++    this.runRecord = this.config.useGPU ? null : new RunRecorder(this.runStartFacts());
++  }
++
++  // Restart, Reload or a time period change ends the run: its model state is kept with its record.
++  private endRun() {
++    if (this.runRecord?.open) {
++      this.runRecord.end(this.modelState());
++    }
++  }
++
++  // The run's record with the model state it reached: the live state, or, once the run was ended
++  // by Restart, Reload or a time period change, the state it ended with. Null before the first run.
++  public currentRun(): (IRunRecord & { state: IModelState }) | null {
++    if (!this.runRecord) return null;
++    return { ...this.runRecord.toJSON(), state: this.runRecord.final ?? this.modelState() };
++  }
++
++  // ---- Replay (run-hook.ts drives these) ----------------------------------------------------
++
++  // Sets up the start of the run a record describes on this instance's cells: Restart, the
++  // record's levees and settings, then checks that the cells are in the record's starting state
++  // and begins this instance's own record of the replayed run. Returns why it cannot, or null.
++  @action.bound public beginReplay(record: IRunRecord): string | null {
++    this.runRecord = null;
++    this.restart();
++    const wanted = new Set(record.levees);
++    this.riverBankSegments.forEach((segment, idx) => {
++      if (!!segment[1]?.isLevee !== wanted.has(idx)) this.applyLeveeToggle(idx);
++    });
++    this.setRainIntensity(record.rainIntensity);
++    this.setRainDurationInDays(record.rainDurationInDays);
++    this.setInitialWaterSaturation(record.initialRiverStage);
++    if (this.time !== record.startTime) {
++      return `this instance starts at model time ${this.time}, the record at ${record.startTime}`;
++    }
++    const hash = stateHash(this.cellValues());
++    if (hash !== record.startHash) {
++      return `the cells' starting state differs from the record's (${hash}, the record ${record.startHash})`;
++    }
++    this.simulationStarted = true;
++    this.beginRun();
++    this.emit("start");
++    return null;
++  }
+ }
+diff --git a/src/models/snapshots-manager.ts b/src/models/snapshots-manager.ts
+index 4cd0010..9c45e0d 100644
+--- a/src/models/snapshots-manager.ts
++++ b/src/models/snapshots-manager.ts
+@@ -39,6 +39,8 @@ export class SnapshotsManager {
+       return;
+     }
+     this.simulation.stop();
++    // The run record (run-record.ts): a restore is an input to the run.
++    this.simulation.runRecord?.add({ kind: "restore", day });
+     this.simulation.restoreSnapshot(snapshot.simulationSnapshot);
+   }
+ 
+diff --git a/src/models/stores.ts b/src/models/stores.ts
+index b92af8b..198b7a1 100644
+--- a/src/models/stores.ts
++++ b/src/models/stores.ts
+@@ -5,6 +5,7 @@ import presets from "../presets";
+ import { getDefaultConfig, getUrlConfig } from "../config";
+ import { GaugeReadingDataset } from "./gauge-reading-dataset";
+ import { SnapshotsManager } from "./snapshots-manager";
++import { installRunHooks } from "./run-hook";
+ 
+ export interface IStores {
+   simulation: SimulationModel;
+@@ -31,5 +32,6 @@ export const createStores = (): IStores => {
+     snapshotsManager: new SnapshotsManager(simulation)
+   };
+   (window as any).stores = stores;
++  installRunHooks(simulation, stores.snapshotsManager);
+   return stores;
+ };

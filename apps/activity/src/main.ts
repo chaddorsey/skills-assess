@@ -257,6 +257,16 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // the wording table (none without drafts=1 while every row is a draft). It
   // writes nothing and dispatches nothing. Debug: __hazbot.glosses.
   mountGlosses(ctx, bridge, actions.record, page.id, search);
+  // Plan 018, unit RR1: saved runs, the shelf and the replay viewer on a simulation with no engine whose adapter
+  // declares them (`runPhase` and the `runRecord` member; flood since RR1), in our column below the thinking box as
+  // on wildfire: so only once our column is there (flood: statements=1 or the free-text box, facts=1; both are in
+  // the defaults profile). A simulation with an engine keeps plan 005's rule (B7): only with its engine, above.
+  // Only the student saves, removes or replays; nothing reacts to a save. Debug: __hazbot.savedRuns.
+  const ourColumn = surface.root.dataset.statements === "flood" || surface.root.dataset.words === "flood";
+  if (!adapter.engine && adapter.runRecord && adapter.runPhase && ourColumn) {
+    surface.root.dataset.saved = "flood";
+    mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run });
+  }
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }
