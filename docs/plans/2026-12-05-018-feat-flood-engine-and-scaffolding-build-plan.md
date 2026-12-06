@@ -1508,6 +1508,48 @@ once, the statement card goes first. RC1 measures what this costs (below), and t
   this amendment; it runs beside FS1 and FT1 (`fam-signs`), whose files it shares only in `main.ts` and the situations
   module; the orchestrator merges.
 
+## Owner's answers at G1, 2026-12-06 (recorded verbatim by the orchestrator, Claude Opus 5.5)
+
+Read from the G1 review page's database (artifact slug `7a9c4b1a-4372-4a5f-9aa2-91de56e03635`, collection `answers`)
+on 2026-12-06 after the owner said the page was answered; 17 of 17. `yes` means "Take the recommendation" as written in
+`docs/completion/018-G1.md`, "Owner decisions open at G1".
+
+| Item | Choice | Note (verbatim) |
+|---|---|---|
+| G1-1 | `other` | "Turn them all on -- we'll check the wording by testing this -- nothing goes to students anyway; we're only testing internally now" |
+| G1-2 | `yes` | (none) |
+| G1-3 | `yes` | (none) |
+| G1-4 | `yes` | (none) |
+| G1-5 | `other` | "Implement siblings on flood across the board -- in discussion separately" |
+| G1-6 | `yes` | (none) |
+| G1-7 | `yes` | (none) |
+| G1-8 | `yes` | (none) |
+| G1-9 | `yes` | (none) |
+| G1-10 | `yes` | "This is in separate discussion too" |
+| G1-11 | `yes` | (none) |
+| G1-12 | `yes` | (none) |
+| G1-13 | `yes` | (none) |
+| G1-14 | `yes` | (none) |
+| G1-15 | `yes` | (none) |
+| G1-16 | `yes` | (none) |
+| G1-17 | `yes` | (none) |
+
+**Readings (the orchestrator's; each to be confirmed where it acts):**
+- **G1-1:** every scaffold switch becomes default-on for internal testing, with draft wording visible (the note: "we'll
+  check the wording by testing this"; "nothing goes to students"). So `drafts=1`'s effect is on by default too, still
+  marked "[draft]". The wording page (https://claude.ai/artifact/THpmfwPgJqz6RWcEZQKRPs) is no longer a precondition
+  for defaults. Done as its own unit (DF1) after FS1, FT1 and RC1 merge, so the new switches are included.
+- **G1-5:** settled by the amendment "(family signs and triads on flood: units FS1, FT1, FT2)".
+- **G1-9:** one target per card. RC1 adds the tray card's target; the statement card's target is added in DF1 or
+  its own small unit, whichever comes first after RC1 merges.
+- **G1-10:** superseded in its detail by the later conversation answer recorded in "(resource cards: placement and
+  budget; unit RC1)": resource offers count as moves under their own limit, not `maxCards`.
+- **G1-6, G1-13:** scheduler changes; built after RC1 merges (RC1 changes the scheduler).
+- **G1-14, G1-15:** re-pin the H2 reference to `5952831609515132622ed80854351798e275e767`, then the fix unit for a run
+  left open at a reload (GF1), reported against the new reference. Started now; touches the run lifecycle only.
+- **G1-16:** after the units above: merge `lab-model`, run the full browser gate once, merge to `main` (owner's yes;
+  no push).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
