@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import {
+  FLOOD_OPEN_PAGE_ROW,
   FLOOD_PAGE_SETTING_IDS,
   FLOOD_PAGE_TABLE,
   FLOOD_PAGE_TABLE_UNKNOWNS,
@@ -9,6 +10,7 @@ import {
 } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import pages from "./pages.json";
+import openPage from "./open-page.json";
 import { FLOOD_SETTINGS } from "./reporting/dimensions";
 
 // Plan 011, unit F1: the flood page table in contracts, checked against the
@@ -284,5 +286,47 @@ describe("pages.json does not override the rain timing the storm-length table as
       expect(l.rainStartHour).toBe(24);
       expect(l.rainStopHour).toBe(24 + 24 * l.days);
     }
+  });
+});
+
+// Plan 018, unit P2: the open flood page (decision D15), listed here beside the
+// nine. It is not a curriculum page, so it is in neither pages.json nor
+// FLOOD_PAGE_TABLE (the nine-page tests above are unchanged); its parameters are
+// open-page.json and its row is FLOOD_OPEN_PAGE_ROW.
+describe("the open page (plan 018 P2): its row agrees with open-page.json", () => {
+  const params = openPage.params as Record<string, string>;
+  it("is one page, apart from the nine, with the row's id and title", () => {
+    expect(openPage.id).toBe(FLOOD_OPEN_PAGE_ROW.id);
+    expect(openPage.title).toBe(FLOOD_OPEN_PAGE_ROW.title);
+    expect(pages.map((p) => p.id)).not.toContain(openPage.id);
+    expect(rows.map((r) => r.id as string)).not.toContain(openPage.id);
+  });
+
+  it("offered values, levees and displays are derived from open-page.json and the upstream defaults", () => {
+    const d = derive(params);
+    const row = FLOOD_OPEN_PAGE_ROW;
+    expect([...row.offered["rain-amount"]]).toEqual(d.rain);
+    expect([...row.offered["storm-length"]]).toEqual(d.storm);
+    expect([...row.offered["starting-water-level"]]).toEqual(d.level);
+    // The simulation's own Time Period buttons are on, so every map is offered.
+    expect(params.timePeriodButtons).toBe("true");
+    expect([...row.offered["time-period"]]).toEqual([...FLOOD_SETTING_ORDER["time-period"]]);
+    expect(row.startPeriod).toBe(params.preset);
+    expect(row.leveesAvailable).toBe(d.leveesAvailable);
+    expect(row.leveesMax).toBe(d.leveesMax);
+    expect([...row.displays]).toEqual(d.displays);
+  });
+
+  it("sets no maxLevees, so each map keeps the simulation's own levee limit (past 0, present and future 10)", () => {
+    expect(Object.keys(params)).not.toContain("maxLevees");
+    expect(FLOOD_OPEN_PAGE_ROW.leveesMaxByPeriod).toEqual({ past: 0, present: 10, future: 10 });
+    expect(FLOOD_OPEN_PAGE_ROW.leveesMaxByPeriod[FLOOD_OPEN_PAGE_ROW.startPeriod]).toBe(FLOOD_OPEN_PAGE_ROW.leveesMax);
+  });
+
+  it("carries no timing key and states no verdict", () => {
+    for (const k of Object.keys(params)) expect(k).not.toMatch(/(rain|storm).*(start|stop|dur|day|hour|time)|time.*(step|hours)|speed|simulation.*length/i);
+    const text = JSON.stringify(FLOOD_OPEN_PAGE_ROW);
+    for (const w of ["correct", "incorrect", "wrong", "failed", "mistake", "properly"]) expect(text, w).not.toMatch(new RegExp(`\\b${w}\\b`, "i"));
+    for (const f of FLOOD_OPEN_PAGE_ROW.flags) expect(f.text.length).toBeGreaterThan(20);
   });
 });

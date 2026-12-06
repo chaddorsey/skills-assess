@@ -65,6 +65,19 @@ export interface SimPages<P extends SimPage = SimPage> {
   readonly list: readonly P[];
   // The simulation's query string for a page, without the leading "?".
   query(page: P): string;
+  // Plan 018, unit P2: pages that exist only behind a page switch (off by
+  // default). A page here is found by `page=<id>` only when the URL also carries
+  // `<param>=1`; it is never the default page and never in `list`, so every
+  // reader of the curriculum's pages sees exactly `list`. `query` is called on
+  // it too, and reads only its `params`.
+  readonly behindSwitch?: readonly SimSwitchedPage[];
+}
+
+// Plan 018, unit P2: one page behind a switch (see `SimPages.behindSwitch`).
+export interface SimSwitchedPage {
+  // The URL parameter that must equal "1" for the page to exist.
+  readonly param: string;
+  readonly page: SimPage;
 }
 
 // ---- Layout -----------------------------------------------------------------

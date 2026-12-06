@@ -17,16 +17,19 @@
 
 import {
   FLOOD_ANCHORS,
+  FLOOD_OPEN_PAGE_SWITCH,
   FLOOD_GRAPH_SERIES,
   FLOOD_KEY,
   FLOOD_REGION_NAMES,
   type FloodPage,
   type SimAdapter,
+  type SimPage,
   type SimLayout,
   type SimParts,
   type SimVocabulary,
 } from "@hazbot/contracts";
 import data from "./pages.json";
+import openPage from "./open-page.json";
 import { floodLayout, floodSurface } from "./layout";
 import { floodRunData } from "./run-data";
 import { floodRunLifecycle } from "./run-lifecycle";
@@ -37,6 +40,12 @@ export { FLOOD_KEY };
 // and `id` as string. adapter.test.ts checks the data against CURRICULUM.md.
 export const FLOOD_PAGES: readonly FloodPage[] = data as unknown as readonly FloodPage[];
 
+// Plan 018, unit P2: the open flood page (decision D15), behind `open=1`. Not a
+// curriculum page: it is not in FLOOD_PAGES or pages.json, so nothing that reads
+// the nine pages sees it; its row is contracts' FLOOD_OPEN_PAGE_ROW
+// (page-table.test.ts checks the two agree).
+export const FLOOD_OPEN_PAGE: SimPage & { readonly params: { readonly [key: string]: string } } = openPage;
+
 // A value goes into the query as it is when it holds only characters a URL
 // query carries unchanged; otherwise it is percent-encoded (A2P6's
 // `rainStrength` begins with a space). The simulation decodes every value
@@ -46,7 +55,7 @@ const encodeValue = (value: string): string => (PLAIN.test(value) ? value : enco
 
 // The simulation's query string for a page: `key=value` in the page's order,
 // no leading "?".
-export function floodQuery(page: FloodPage): string {
+export function floodQuery(page: Pick<FloodPage, "params">): string {
   return Object.entries(page.params)
     .map(([key, value]) => `${key}=${encodeValue(value)}`)
     .join("&");
@@ -72,7 +81,7 @@ export const floodAdapter: SimAdapter<FloodParts> = {
   // not read that message.
   interactiveName: "Flood Explorer",
   vocabulary,
-  pages: { list: FLOOD_PAGES, query: floodQuery },
+  pages: { list: FLOOD_PAGES, query: floodQuery, behindSwitch: [{ param: FLOOD_OPEN_PAGE_SWITCH, page: FLOOD_OPEN_PAGE }] },
   layout: floodLayout,
   ...(floodRunLifecycle ? { runLifecycle: floodRunLifecycle } : {}),
   ...(floodRunData ? { runData: floodRunData } : {}),
