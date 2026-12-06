@@ -74,21 +74,62 @@
 //    support (as a model proposal's actions form). An action whose tier is
 //    not `indicate` is refused here before the gate (`pick-mismatch`), so
 //    nothing of tier gate, operate or edit is ever dispatched by the rules.
+//
+// Plan 018, unit L2: the wordless flood ladder, ONLY when the option `ladder`
+// is given (features/engine.ts gives it only with `flood-ladder=1`). Then:
+//  - one ladder is created, createLadder({ targets: FLOOD_LADDER_TARGET_TABLE,
+//    runLifecycle: floodRunLifecycle }) (engine/ladder/flood-targets.ts: rungs
+//    1 look, 2 point with a ring, 3 walk to the standing spot and point with a
+//    ring, or point with a ring after an encouraging gesture; D14), on the
+//    record and the single gate, with the history so far; its `assist` is
+//    handed to `ladder.bindAssist` (the record's assist hook), so a student's
+//    use of the affordance during or just after an episode is stamped `cued`
+//    with that episode's support;
+//  - a pick of a `ladder:flood-<affordance>` move (contracts
+//    FLOOD_LADDER_MOVES, carried in the moves table of the pick's check only
+//    here) is held to the menu as any pick (checkPick, or checkMomentPick on
+//    the rules' path), then must be an intent { name, target, rung } on that
+//    move's own target, rung 1 to 3, no words (else `invalid-intent`), and is
+//    started as ladder.start(intent, { fade: true, ceiling: 3, source,
+//    decisionKey? }). A ladder refusal (budget, quiet-interval,
+//    run-in-progress, episode-open, invalid-request) is ONE `action-rejected`,
+//    the existing code `refused`, the reason `ladder <refusal>: <detail>` (no
+//    new code; `intent-refused` keeps its engine target type). Each rung
+//    writes its `support` and its `uptake` (the ladder's own);
+//  - after an episode that reached rung 1 or above has ended, and no other is
+//    open, Hazbot is sent home (goHome, the episode's source), as wildfire's
+//    engine does (plan 004 amendment 40);
+//  - every pointing move rings (the owner's answer e6): a pointing proposal
+//    carried as actions (attend:hazbot, offer-first-run) whose pointAt names
+//    an anchor and that carries no pulse on it gets one, appended after the
+//    proposal's own actions and after its checks; such a ring is cleared
+//    (clearPulse) at the student's next act, at a page change, or
+//    LADDER_WAIT_MS[2] later, whichever comes first. A region cannot be
+//    pulsed (pulse takes anchors), so a point at a region rings nothing.
+// Without `ladder` nothing of this exists: no ladder, no assist hook, the
+// moves table and every proposal exactly as before.
 import {
   FLOOD_CLAIM_MAP,
   ACTION_SPECS,
   FLOOD_CLAIM_PATHS,
+  FLOOD_LADDER_MOVES,
   FLOOD_RULE_MOVES,
+  INTENT_NAMES,
+  LADDER_WAIT_MS,
   FLOOD_STATEMENTS,
   MOVES,
   PROPOSAL_REJECTIONS,
   type Action,
   type ActionRequest,
+  type AssistanceStamp,
   type ClaimsSnapshot,
   type EvidenceDraft,
   type EvidenceEntry,
   type FloodIdeaTargetId,
+  type FloodLadderTargetId,
   type FloodSnapshot,
+  type IntentName,
+  type LadderRung,
   type MenuPick,
   type PageSwitch,
   type ProposalRejection,
@@ -97,7 +138,10 @@ import {
 } from "@hazbot/contracts";
 import { createValidator } from "../../actions/validate";
 import { buildFloodSnapshot, buildMomentMenus, checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck } from "../../sims/flooding-model/facts/snapshot";
-import type { LadderDispatchHandle } from "../ladder/ports";
+import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
+import { createLadder, type Ladder } from "../ladder/index";
+import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE, isFloodLadderTarget } from "../ladder/flood-targets";
+import type { LadderDispatchHandle, LadderSubject } from "../ladder/ports";
 import { checkProposalPick, dispatchActions, recordable, settleRejected, validateActions, type ProposalResult } from "./propose";
 
 // The card, as the flood external needs it (features/flood-statement.ts).
@@ -132,6 +176,8 @@ export interface FloodRuleMeta {
 
 export type FloodRuleResult =
   | { readonly ok: true; readonly form: "intent"; readonly statementId: string; readonly supportSeq: number; readonly posedSeq: number; readonly pick: MenuPick }
+  // Plan 018, L2: a ladder episode started (its first support's seq).
+  | { readonly ok: true; readonly form: "ladder"; readonly target: FloodLadderTargetId; readonly episode: number; readonly rung: LadderRung; readonly supportSeq: number | null; readonly pick: MenuPick }
   | { readonly ok: true; readonly form: "actions"; readonly dispatched: number; readonly pick: MenuPick }
   | { readonly ok: false; readonly code: string; readonly reason: string };
 
@@ -156,7 +202,20 @@ export interface FloodExternalOptions {
   readonly poser?: FloodPoser;
   // Plan 018, S2: D8 for the situations' cards (default: not set, any open run holds a card).
   readonly rules?: FloodRulePoseRules;
+  // Plan 018, L2: the wordless flood ladder (features/engine.ts: only with flood-ladder=1). Absent: no ladder.
+  readonly ladder?: FloodLadderPorts;
 }
+
+// Plan 018, L2: what the flood ladder needs from the page (the record's clock, a timer, the record's assist hook).
+export interface FloodLadderPorts {
+  now(): number;
+  schedule(fn: () => void, ms: number): () => void;
+  // The record's assist hook (features/actions.ts bindAssist). Given the ladder's `assist` once, at creation.
+  bindAssist?(hook: (subject: LadderSubject) => AssistanceStamp): void;
+}
+
+// Plan 018, L2: the ladder moves (contracts FLOOD_LADDER_MOVES), by id.
+export const FLOOD_LADDER_MOVE_IDS: readonly string[] = FLOOD_LADDER_MOVES.map((m) => m.id);
 
 export const FLOOD_POSING_MOVE = FLOOD_POSING_MOVE_ID;
 export const FLOOD_POSING_RUNG = 6;
@@ -172,7 +231,9 @@ export type FloodProposalResult =
       readonly posedSeq: number;
       readonly rung: typeof FLOOD_POSING_RUNG;
       readonly pick: MenuPick;
-    };
+    }
+  // Plan 018, L2: a ladder episode started on a flood ladder target.
+  | { readonly ok: true; readonly form: "ladder"; readonly target: FloodLadderTargetId; readonly episode: number; readonly rung: LadderRung; readonly supportSeq: number | null; readonly pick: MenuPick };
 
 export interface FloodExternal {
   // The flood snapshot with the claims part (menus for the named claims), plain JSON.
@@ -181,7 +242,9 @@ export interface FloodExternal {
   propose(input: unknown): Promise<FloodProposalResult>;
   // Plan 018, S2: a rule's proposal from the situations table. Never throws; synchronous.
   carryRule(input: { readonly pick: MenuPick; readonly intent?: unknown; readonly actions?: readonly unknown[] }, meta: FloodRuleMeta): FloodRuleResult;
-  // Stops watching the record for answers.
+  // Plan 018, L2: the flood ladder's state (plain JSON), or null without the option `ladder`.
+  ladder(): ReturnType<Ladder<FloodLadderTargetId>["state"]> | null;
+  // Stops watching the record for answers (and disposes of the ladder).
   dispose(): void;
 }
 
@@ -245,6 +308,119 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     }
   });
 
+  // ---- Plan 018, L2: the wordless flood ladder (only with `ladder`; see the header).
+  const lp = opts.ladder;
+  const ladder: Ladder<FloodLadderTargetId> | null = lp
+    ? createLadder<FloodLadderTargetId>({
+        dispatch: (request) => opts.dispatch(request),
+        append: (d) => record.append(d),
+        subscribe: (l) => record.subscribe(l),
+        now: () => lp.now(),
+        schedule: (fn, ms) => lp.schedule(fn, ms),
+        history: record.entries(),
+        targets: FLOOD_LADDER_TARGET_TABLE,
+        runLifecycle: floodRunLifecycle,
+      })
+    : null;
+  if (ladder !== null && lp?.bindAssist) lp.bindAssist((subject) => ladder.assist(subject));
+  // The moves a pick is checked against when the ladder is on (the ladder's rows appended; without it, unchanged).
+  const LADDER_PROPOSAL_MOVES = [...MOVES, ...FLOOD_LADDER_MOVES];
+  const isLadderPick = (pick: unknown): boolean => ladder !== null && isPlain(pick) && typeof pick.move === "string" && FLOOD_LADDER_MOVE_IDS.includes(pick.move);
+
+  // After an episode that showed something has ended, and none is open, Hazbot goes home (plan 004 amendment 40).
+  // Read at the episode's own last entry (its phase is "ended" while its uptake is appended) or at any later one.
+  let homedFor: number | null = null;
+  const goHomeIfDue = () => {
+    if (ladder === null) return;
+    const st = ladder.state();
+    const ended = st.open !== null ? (st.open.phase === "ended" ? st.open : null) : st.last;
+    if (ended === null || ended.id === homedFor) return;
+    homedFor = ended.id;
+    if (ended.highestRealised !== null && ended.highestRealised >= 1) opts.dispatch({ source: ended.source, action: { type: "goHome" } });
+  };
+  // A ring a pointing proposal was given (e6), cleared at the student's next act, a page change, or LADDER_WAIT_MS[2].
+  let ring: { readonly source: "model" | "rules"; readonly cancel: () => void } | null = null;
+  const clearRing = () => {
+    if (ring === null) return;
+    const r = ring;
+    ring = null;
+    r.cancel();
+    opts.dispatch({ source: r.source, action: { type: "clearPulse" } });
+  };
+  const studentActed = (e: EvidenceEntry): boolean =>
+    e.kind === "rung" || e.kind === "thinking" || (e.kind === "student-event" && e.actor === "student") || (e.kind === "statement" && e.response !== null);
+  const unsubscribeLadder =
+    ladder === null
+      ? () => {}
+      : record.subscribe((e) => {
+          if (ring !== null && studentActed(e)) clearRing();
+          goHomeIfDue();
+        });
+  // The proposal's actions with a pulse after every pointAt at an anchor that carries none (only with the ladder on).
+  const ringed = (actions: readonly Action[]): readonly Action[] => {
+    if (ladder === null) return actions;
+    const out = [...actions];
+    for (const a of actions) {
+      if (a.type !== "pointAt" || a.target.kind !== "anchor") continue;
+      const id = a.target.id;
+      if (!out.some((x) => x.type === "pulse" && x.anchor === id)) out.push({ type: "pulse", anchor: id });
+    }
+    return out;
+  };
+  const armRing = (before: readonly Action[], after: readonly Action[], source: "model" | "rules") => {
+    if (ladder === null || lp === undefined || after.length === before.length) return;
+    ring?.cancel();
+    ring = { source, cancel: lp.schedule(() => clearRing(), LADDER_WAIT_MS[2]) };
+  };
+
+  // A pick of a ladder move, already held to the menu: the intent, then the ladder's start.
+  function startLadder(
+    input: { readonly intent?: unknown; readonly actions?: unknown; readonly words?: unknown },
+    pick: MenuPick,
+    source: "model" | "rules",
+    decisionKey: string | null,
+  ): { ok: true; target: FloodLadderTargetId; episode: number; rung: LadderRung; supportSeq: number | null } | { ok: false; code: string; reason: string; stage: "proposal" | "ladder" } {
+    const reject = (code: string, reason: string, stage: "proposal" | "ladder") => {
+      record.append({
+        kind: "action-rejected",
+        source,
+        action: { proposal: recordable(input), ...(decisionKey !== null ? { decisionKey } : {}) },
+        code: stage === "ladder" ? "refused" : PROPOSAL_REJECTIONS["invalid-intent"],
+        reason,
+      });
+      return { ok: false as const, code, reason, stage };
+    };
+    const target = pick.move.slice("ladder:".length);
+    const i = input.intent;
+    if (input.actions !== undefined || !isPlain(i)) return reject("invalid-intent", `invalid-intent: ${pick.move} is an intent {name, target, rung} on ${target}`, "proposal");
+    const bad = Object.keys(i).filter((k) => !INTENT_KEYS.has(k));
+    if (bad.length > 0) return reject("invalid-intent", `invalid-intent: intent has unknown key(s): ${bad.map(shown).join(", ")}`, "proposal");
+    if (input.words !== undefined) return reject("invalid-intent", "invalid-intent: the flood ladder is wordless; a proposal may not carry words for it", "proposal");
+    if (!isFloodLadderTarget(target) || i.target !== target) return reject("invalid-intent", `invalid-intent: ${pick.move} is an intent on ${target}, not on ${shown(i.target)}`, "proposal");
+    if (typeof i.name !== "string" || !(INTENT_NAMES as readonly string[]).includes(i.name)) return reject("invalid-intent", `invalid-intent: no such intent ${shown(i.name)}`, "proposal");
+    if (i.rung !== 1 && i.rung !== 2 && i.rung !== 3) return reject("invalid-intent", `invalid-intent: the flood ladder starts at rung 1, 2 or 3 (wordless), not ${shown(i.rung)}`, "proposal");
+    const started = ladder!.start(
+      { name: i.name as IntentName, target, rung: i.rung },
+      { fade: true, ceiling: FLOOD_LADDER_CEILING, source, ...(decisionKey !== null ? { decisionKey } : {}) },
+    );
+    if (!started.ok) return reject(started.reason, `ladder ${started.reason}: ${started.detail}`, "ladder");
+    const st = ladder!.state();
+    const ep = st.open !== null && st.open.id === started.episode ? st.open : st.last !== null && st.last.id === started.episode ? st.last : null;
+    return { ok: true, target, episode: started.episode, rung: started.rung, supportSeq: ep?.supportSeqs[0] ?? null };
+  }
+
+  function ladderProposal(input: Record<string, unknown>): FloodProposalResult {
+    const entries = record.entries();
+    const raw = input.pick as Record<string, unknown>;
+    const claim = typeof raw.claim === "string" && FLOOD_CLAIM_MAP.claims.some((c) => c.id === raw.claim) ? [raw.claim] : [];
+    const part = buildFloodSnapshot(entries, page, { ...claimsInput(claim), moves: LADDER_PROPOSAL_MOVES }).claims!;
+    const checked = checkPick(part, input.pick, carriedOf(input as { intent?: unknown; actions?: readonly unknown[] }), LADDER_PROPOSAL_MOVES, "proposal");
+    if (!checked.ok) return refuse(input, checked.code, checked.reason, input.intent !== undefined ? "intent" : input.actions !== undefined ? "actions" : null);
+    const r = startLadder(input, checked.pick, "model", null);
+    if (!r.ok) return { ok: false, form: "intent", stage: r.stage, code: r.code, reason: r.reason };
+    return { ok: true, form: "ladder", target: r.target, episode: r.episode, rung: r.rung, supportSeq: r.supportSeq, pick: checked.pick };
+  }
+
   function posing(input: Record<string, unknown>, pick: MenuPick): FloodProposalResult {
     if (pick.move !== FLOOD_POSING_MOVE) return refuse(input, "invalid-intent", `on flood only ${FLOOD_POSING_MOVE} is carried as an intent, not ${shown(pick.move)}`, "intent");
     const i = input.intent;
@@ -277,6 +453,8 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     if (input.pick === undefined) return refuse(input, "invalid-pick", "a flood proposal must carry pick {claim, move}", null);
     const extra = Object.keys(input).filter((k) => !KEYS.has(k));
     if (extra.length > 0) return refuse(input, "unknown-key", `unknown key(s): ${extra.map(shown).join(", ")}`, null);
+    // Plan 018, L2: a ladder move, only with the ladder on (without it, the move is in no moves table: refused below).
+    if (isLadderPick(input.pick)) return ladderProposal(input);
     const checked = checkProposalPick(partForPick(input.pick), input);
     if (!checked.ok) return refuse(input, checked.code, checked.reason, checked.form === null ? null : checked.form);
     const pick = input.pick as Record<string, unknown>;
@@ -288,12 +466,16 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     const v = validateActions(input, validator.validateAction);
     if (!v.ok) return (await settleRejected(v, input, opts)) as FloodProposalResult;
     if (v.form !== "actions") return refuse(input, "invalid-pick", `${picked.move} is not carried as ${v.form}`, "intent");
-    return (await dispatchActions(v.actions, opts, { pick: picked })) as FloodProposalResult;
+    // Plan 018, L2: with the ladder on, every pointing move rings (e6).
+    const acts = ringed(v.actions);
+    armRing(v.actions, acts, "model");
+    return (await dispatchActions(acts, opts, { pick: picked })) as FloodProposalResult;
   }
 
   // ---- Plan 018, S2: the situations table's path.
-  const RULE_MOVES = [...MOVES, ...FLOOD_RULE_MOVES];
-  const ruleInput = (menusFor: readonly string[]) => ({ ...claimsInput(menusFor), floodRules: true });
+  // Plan 018, L2: with the ladder on, the ladder's rows too (and the parts are built with that moves table).
+  const RULE_MOVES = ladder !== null ? [...MOVES, ...FLOOD_RULE_MOVES, ...FLOOD_LADDER_MOVES] : [...MOVES, ...FLOOD_RULE_MOVES];
+  const ruleInput = (menusFor: readonly string[]) => ({ ...claimsInput(menusFor), floodRules: true, ...(ladder !== null ? { moves: RULE_MOVES } : {}) });
   const refuseRule = (input: unknown, meta: FloodRuleMeta, code: ProposalRejection, reason: string): FloodRuleResult => {
     const full = reason.startsWith(`${code}: `) ? reason : `${code}: ${reason}`;
     record.append({ kind: "action-rejected", source: "rules", action: { proposal: recordable(input), decisionKey: meta.decisionKey }, code: PROPOSAL_REJECTIONS[code], reason: full });
@@ -317,6 +499,12 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
         ? checkMomentPick(part, pick, carried, meta.moment, buildMomentMenus(entries, page, claim, ruleInput(claim)), RULE_MOVES, "rule")
         : checkPick(part, pick, carried, RULE_MOVES, "rule");
     if (!checked.ok) return refuseRule(input, meta, checked.code, checked.reason);
+    // Plan 018, L2: a ladder move (only reachable with the ladder on: the move is in RULE_MOVES only then).
+    if (isLadderPick(pick)) {
+      const r = startLadder(input, pick, "rules", meta.decisionKey);
+      if (!r.ok) return { ok: false, code: r.code, reason: r.reason };
+      return { ok: true, form: "ladder", target: r.target, episode: r.episode, rung: r.rung, supportSeq: r.supportSeq, pick };
+    }
     if (FLOOD_RULE_CARD_MOVES.includes(pick.move)) {
       const id = pick.claim as FloodIdeaTargetId;
       const name = floodPosingIntent(id);
@@ -355,8 +543,11 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     if (v.form !== "actions") return refuseRule(input, meta, "invalid-pick", `${pick.move} is not carried as ${v.form}`);
     const above = v.actions.find((a: Action) => ACTION_SPECS[a.type].tier !== "indicate");
     if (above !== undefined) return refuseRule(input, meta, "pick-mismatch", `${above.type} is of tier ${ACTION_SPECS[above.type].tier}; the situations table only indicates`);
-    for (const action of v.actions) opts.dispatch({ source: "rules", action });
-    return { ok: true, form: "actions", dispatched: v.actions.length, pick };
+    // Plan 018, L2: with the ladder on, every pointing move rings (e6).
+    const acts = ringed(v.actions);
+    armRing(v.actions, acts, "rules");
+    for (const action of acts) opts.dispatch({ source: "rules", action });
+    return { ok: true, form: "actions", dispatched: acts.length, pick };
   }
 
   return {
@@ -381,6 +572,13 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
         };
       }
     },
-    dispose: unsubscribe,
+    ladder: () => (ladder === null ? null : (JSON.parse(JSON.stringify(ladder.state())) as ReturnType<Ladder<FloodLadderTargetId>["state"]>)),
+    dispose() {
+      unsubscribe();
+      unsubscribeLadder();
+      ring?.cancel();
+      ring = null;
+      ladder?.dispose();
+    },
   };
 }

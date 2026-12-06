@@ -34,7 +34,7 @@ import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal } from "../engine/external/propose";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
-import { createFloodExternal, type FloodPoser } from "../engine/external/flood";
+import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource } from "../engine/external/flood-situations-source";
 import { FLOOD_SCAFFOLD_DEFAULTS } from "../engine/external/flood-situations";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
@@ -410,9 +410,36 @@ export function floodKnownSwitches(search: string): Partial<Record<PageSwitch, b
   return { "statements=1": floodStatementsOn(search), family: q.get("family") !== null, "model=recorded": true };
 }
 
+// ---- Plan 018, unit L2: the wordless flood ladder, behind `flood-ladder=1` (off by default) ----
+//
+// With `flood-ladder=1` on a page where the flood chooser mounts (either source:
+// a recorded file, or situations=1), the flood external is given the ladder
+// ports (engine/external/flood.ts, option `ladder`): it creates the flood
+// ladder (engine/ladder/flood-targets.ts), binds the ladder's assist to the
+// record (so a student's use of an affordance after help is stamped `cued`),
+// routes `ladder:flood-<affordance>` picks to it, and rings every pointing
+// move. With situations=1, R-display and R-slider start the ladder on their
+// display. Without the switch nothing of it exists: no ladder, no assist hook.
+// It needs no other switch than the chooser's own; alone, it mounts nothing.
+export const FLOOD_LADDER_PARAM = "flood-ladder";
+export const floodLadderOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_LADDER_PARAM) === "1";
+
+// The ladder's ports on the page: the record's clock, window timers, and the record's assist hook when the caller has it.
+function floodLadderPorts(search: string, actions: Partial<Pick<Actions, "bindAssist">>): FloodLadderPorts | undefined {
+  if (!floodLadderOn(search)) return undefined;
+  return {
+    now: Date.now,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    ...(actions.bindAssist ? { bindAssist: (hook) => actions.bindAssist!(hook) } : {}),
+  };
+}
+
 export function mountFloodChooser(
   ctx: Pick<FeatureContext, "sim" | "debug">,
-  actions: Pick<Actions, "record" | "dispatcher">,
+  actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
   search: string,
   floodStatement: Pick<FloodStatement, "pose" | "whyNot"> | null,
@@ -439,6 +466,8 @@ export function mountFloodChooser(
     vocabulary: ctx.sim.vocabulary,
     switches: floodKnownSwitches(search),
     ...(floodStatement ? { poser: { whyNot: (id: string) => floodStatement.whyNot(id), pose: (id: string, supportSeq: number) => floodStatement.pose(id, supportSeq) } } : {}),
+    // Plan 018, L2: only with flood-ladder=1.
+    ...(floodLadderOn(search) ? { ladder: floodLadderPorts(search, actions)! } : {}),
   });
   const proposer = createRecordedProposer({
     record: actions.record,
@@ -460,6 +489,8 @@ export function mountFloodChooser(
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
     propose: async (input: unknown) => plain(await external.propose(input)),
     proposer: () => plain({ name, note: `replaying recorded proposals ${name}`, ...proposer.status() }),
+    // Plan 018, L2: only with flood-ladder=1.
+    ...(floodLadderOn(search) ? { ladder: () => external.ladder() } : {}),
   };
   return {
     name,
@@ -474,7 +505,7 @@ export function mountFloodChooser(
 // Plan 018, unit S2 (see above): the chooser with the situations table as its source.
 function mountFloodSituations(
   ctx: Pick<FeatureContext, "sim" | "debug">,
-  actions: Pick<Actions, "record" | "dispatcher">,
+  actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
   search: string,
   floodStatement: Pick<FloodStatement, "pose" | "whyNot" | "revisit" | "revisitWhyNot"> | null,
@@ -514,6 +545,8 @@ function mountFloodSituations(
     switches: floodSituationsKnownSwitches(search),
     poser,
     rules: { pausedPastPeak: FLOOD_SCAFFOLD_DEFAULTS.d8.pausedPastPeak },
+    // Plan 018, L2: only with flood-ladder=1.
+    ...(floodLadderOn(search) ? { ladder: floodLadderPorts(search, actions)! } : {}),
   });
   const source = createFloodSituationsSource({
     record: actions.record,
@@ -523,11 +556,15 @@ function mountFloodSituations(
       return () => window.clearTimeout(t);
     },
     now: Date.now,
+    // Plan 018, L2: R-display and R-slider start the flood ladder (only with flood-ladder=1).
+    ...(floodLadderOn(search) ? { ladder: true } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
     decisions: () => source.decisions(),
     status: () => plain({ source: "situations", ...source.status() }),
+    // Plan 018, L2: only with flood-ladder=1.
+    ...(floodLadderOn(search) ? { ladder: () => external.ladder() } : {}),
   };
   return {
     name: "situations",

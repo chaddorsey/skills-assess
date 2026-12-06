@@ -22,6 +22,8 @@
 // vocabulary's order. The order is the help a move gives, never a merit.
 
 import type { ConcordMoveMapping, MoveChannel, MoveEntry, MoveNotBuilt, MovePages } from "./claim-reach";
+import { FLOOD_BAR_ANCHORS } from "../sims/flooding-model";
+import { FLOOD_AFFORDANCES } from "./claim-affordances";
 
 const ALL_WILDFIRE: MovePages = { sim: "wildfire-model", pages: "every" };
 const ALL_FLOOD: MovePages = { sim: "flooding-model", pages: "every" };
@@ -1198,6 +1200,70 @@ export const FLOOD_RULE_CHANNEL_MOVES: readonly string[] = ["pose:flood-card", "
 
 // The only target offer-first-run may point at (FLOOD_BAR_ANCHORS "start-stop-button").
 export const FLOOD_FIRST_RUN_TARGET = { kind: "anchor", id: "start-stop-button" } as const;
+
+// ---- Plan 018, unit L2 (owner decisions D10 and D14, approved as recommended 2026-12-05) -----
+//
+// The flood ladder's targets as moves: `ladder:flood-<affordance>`, one per target of
+// apps/activity/src/engine/ladder/flood-targets.ts (contracts FLOOD_LADDER_TARGET_IDS: the ten
+// affordances of the approved flood table with an anchor and an observable use). Kept OUT of MOVES
+// and FLOOD_RULE_MOVES on purpose: every menu, menu fixture and snapshot schema keeps its bytes. A
+// menu carries them only when its caller passes them in the moves table (claims/snapshot-part.ts
+// ClaimsInput.moves), which engine/external/flood.ts does only behind `flood-ladder=1`. Channels:
+// `rule` (the situations table's R-display and R-slider, D10) and `proposal` (a recorded proposer's
+// pick, plan 014's L2); the menu keeps `rule` on flood only with `floodRules` and `proposal` only
+// with `floodProposals`, as for every flood move. Wordless; tier indicate; nothing is pressed.
+const L2_FILES = {
+  floodTargets: "apps/activity/src/engine/ladder/flood-targets.ts",
+  floodExternal: "apps/activity/src/engine/external/flood.ts",
+} as const;
+
+// The affordances of the approved table with an anchor and an observable use, in its order, with their pages
+// (claim-affordances.ts FLOOD_AFFORDANCES), and whether their anchor has a standing spot (a bottom-bar control,
+// FLOOD_BAR_ANCHORS; D14).
+const FLOOD_LADDER_AFFORDANCES: readonly { readonly id: string; readonly anchor: string; readonly display: boolean; readonly pages: readonly string[] }[] = FLOOD_AFFORDANCES.flatMap((a) => {
+  const anchor = a.targets.find((t) => t.kind === "anchor");
+  if (anchor === undefined || anchor.kind !== "anchor" || a.use.kind === "not-observable") return [];
+  return [{ id: a.id, anchor: anchor.id, display: a.kind === "display", pages: a.pages }];
+});
+const hasBarSpot = (anchor: string): boolean => Object.hasOwn(FLOOD_BAR_ANCHORS, anchor);
+
+export const FLOOD_LADDER_MOVES: readonly MoveEntry[] = FLOOD_LADDER_AFFORDANCES.map((a): MoveEntry => {
+  const walk = hasBarSpot(a.anchor);
+  return {
+    id: `ladder:flood-${a.id}`,
+    kind: "ladder-target",
+    who: "hazbot",
+    what: walk
+      ? `A wordless flood ladder episode on ${a.id} (anchor ${a.anchor}): Hazbot looks at it (1), points at it from where it stands with a ring (2), walks to its standing spot above the bar and points with a ring (3). The ring is cleared when the episode ends.`
+      : `A wordless flood ladder episode on ${a.id} (anchor ${a.anchor}): Hazbot looks at it (1), points at it from where it stands with a ring (2), points with a ring again after an encouraging gesture (3; the tab has no standing spot). The ring is cleared when the episode ends.`,
+    tier: "indicate",
+    actions: walk ? ["lookAt", "pointAt", "pulse", "moveTo"] : ["lookAt", "pointAt", "pulse", "emote"],
+    rung: 1,
+    channels: ["rule", "proposal"],
+    trigger:
+      "Behind flood-ladder=1 only. The situations table's R-display and R-slider (situations=1) start it at rung 1 on the display they point at; a recorded proposer's pick (model=recorded:<name>) may name it. Refused by the ladder's budget (6 per page visit), the 20 s quiet interval, an open episode, and rung 3 while a run is open (ENGINE_BUDGET).",
+    switches: [],
+    writes: ["support", "action-dispatched", "uptake"],
+    assistance: "cued",
+    assistanceNote: "The student's use of the affordance during the episode, or within the grace period after it, is stamped cued with the support of the highest rung reached (LADDER_RUNGS records; the record's assist hook is the flood ladder's only with flood-ladder=1).",
+    words: "none",
+    where: [{ sim: "flooding-model", pages: a.pages }],
+    aimsAt: a.display ? ["consulted"] : ["produced"],
+    aimsAtNone: null,
+    scope: "items",
+    reaches: [a.id],
+    reachesBasis: `The target's anchor ${a.anchor} is the affordance's anchor in claim-affordances.ts FLOOD_AFFORDANCES.`,
+    menu: { offered: true },
+    limits: [
+      "On a menu only when the caller passes FLOOD_LADDER_MOVES in its moves table (flood-ladder=1).",
+      "Rungs 1 to 3 only (D14): no rung opens a tab, lights a line or speaks.",
+    ],
+    code: [
+      { file: L2_FILES.floodTargets, symbol: "FLOOD_LADDER_TARGETS" },
+      { file: L2_FILES.floodExternal, symbol: "createFloodExternal" },
+    ],
+  };
+});
 
 export const CONCORD_MOVES: readonly ConcordMoveMapping[] = [
   { concord: "frame", moves: ["opening"], avatarCannot: null, note: "The opening frames the scenario before the simulation; no move frames a page's task mid-activity." },
