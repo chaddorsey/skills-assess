@@ -104,7 +104,8 @@ const POINTABLE_BASIS =
 //
 // `pose:triad`: the family dispute. FT1 built the poser (debug handle only) and kept the row out of MOVES beside
 // MOVES_NOT_BUILT's "dispute-triad"; FT2 removes "dispute-triad" and puts this row in MOVES with the `rule` channel
-// (the owner's answer 3 of 2026-12-06 authorised re-pinning the schemas' enums, the menu fixtures and menu.test.ts).
+// (plan 018 FT2's final scope, "Cleanup", after the FT1 review deferred it there: the schemas' enums, the reach
+// fixtures and menu.test.ts re-pinned, each listed in docs/completion/018-FT2.md).
 // On a menu only for a claim that is the TARGET of an unretired triad serving it (claims/menu.ts: the flood rule
 // raises a triad in place of that claim's card; the wildfire rule in place of the statement row's posing of it).
 // The switch `triads=1` is carried by the rule's presence (flood: the situations get `triadPoseable` only with

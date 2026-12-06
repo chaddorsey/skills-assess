@@ -31,7 +31,7 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
       ["ladder:burned-region", 1],
       ["pose:card", 6],
       ["pose:sibling-sign", 6],
-      // Plan 018 FT2 (re-pin, the owner's answer 3 of 2026-12-06): pose:triad is a row of MOVES; ST-W-050 is TR-W-21's target.
+      // Plan 018 FT2 (re-pin; FT2 scope "Cleanup"): pose:triad is a row of MOVES; ST-W-050 is TR-W-21's target.
       ["pose:triad", 6],
       ["attend:hazbot", null],
       ["attend:sibling", null],
