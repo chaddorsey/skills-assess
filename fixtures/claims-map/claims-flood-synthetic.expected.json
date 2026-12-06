@@ -572,85 +572,22 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a3p4",
-                "run": 1,
-                "startedSeq": 5,
-                "endedSeq": 6,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 1,
-                "startedSeq": 32,
-                "endedSeq": 33,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 2,
-                "startedSeq": 35,
-                "endedSeq": 38,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 3,
-                "startedSeq": 42,
-                "endedSeq": 43,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present only; it compares past, present, and past has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                5,
+                32,
+                35,
+                42
+              ]
             }
           ]
         },
@@ -722,157 +659,26 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a3p4",
-                "run": 1,
-                "startedSeq": 5,
-                "endedSeq": 6,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a3p4",
-                "run": 2,
-                "startedSeq": 10,
-                "endedSeq": 11,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p4",
-                "run": 1,
-                "startedSeq": 16,
-                "endedSeq": 17,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "future"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p4",
-                "run": 2,
-                "startedSeq": 21,
-                "endedSeq": 22,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "future"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a5p4",
-                "run": 3,
-                "startedSeq": 24,
-                "endedSeq": 25,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "future"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 1,
-                "startedSeq": 32,
-                "endedSeq": 33,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 2,
-                "startedSeq": 35,
-                "endedSeq": 38,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 3,
-                "startedSeq": 42,
-                "endedSeq": 43,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present, future only; it compares past, present, future, and past has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                5,
+                10,
+                16,
+                21,
+                24,
+                32,
+                35,
+                42
+              ]
             }
           ]
         },
@@ -1016,12 +822,46 @@
           ]
         },
         "produced": {
-          "derivable": false,
-          "reasons": [
+          "derivable": true,
+          "pieces": [
             {
-              "what": "levees placed on one bank",
-              "reason": "A run records each levee's x, y and river-bank segment index (plan 011 D3), not which bank of the river it is on; no table in the code maps a position or segment to a bank (G3's question 11 left reading positions as these descriptions to G6).",
-              "seqs": []
+              "kind": "runs",
+              "via": null,
+              "runs": [
+                {
+                  "page": "a4p5",
+                  "run": 1,
+                  "startedSeq": 32,
+                  "endedSeq": 33,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                {
+                  "page": "a4p5",
+                  "run": 2,
+                  "startedSeq": 35,
+                  "endedSeq": 38,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                }
+              ],
+              "zones": [],
+              "differsOn": [
+                {
+                  "id": "levees",
+                  "from": "none",
+                  "to": "placed on one bank"
+                }
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "what": "levee bank not known",
+              "reason": "These runs placed a levee at a position that is no river-bank segment of their map in packages/contracts/src/sims/flood-levee-banks.ts (or on a map with no levees), so whether their levees are on one bank cannot be read; they are not in the \"placed on one bank\" arm.",
+              "seqs": [
+                42
+              ]
             }
           ]
         },
@@ -1151,12 +991,46 @@
           ]
         },
         "produced": {
-          "derivable": false,
-          "reasons": [
+          "derivable": true,
+          "pieces": [
             {
-              "what": "levees placed on one bank",
-              "reason": "A run records each levee's x, y and river-bank segment index (plan 011 D3), not which bank of the river it is on; no table in the code maps a position or segment to a bank (G3's question 11 left reading positions as these descriptions to G6).",
-              "seqs": []
+              "kind": "runs",
+              "via": null,
+              "runs": [
+                {
+                  "page": "a4p5",
+                  "run": 1,
+                  "startedSeq": 32,
+                  "endedSeq": 33,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                {
+                  "page": "a4p5",
+                  "run": 2,
+                  "startedSeq": 35,
+                  "endedSeq": 38,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                }
+              ],
+              "zones": [],
+              "differsOn": [
+                {
+                  "id": "levees",
+                  "from": "none",
+                  "to": "placed on one bank"
+                }
+              ]
+            }
+          ],
+          "limits": [
+            {
+              "what": "levee bank not known",
+              "reason": "These runs placed a levee at a position that is no river-bank segment of their map in packages/contracts/src/sims/flood-levee-banks.ts (or on a map with no levees), so whether their levees are on one bank cannot be read; they are not in the \"placed on one bank\" arm.",
+              "seqs": [
+                42
+              ]
             }
           ]
         },
@@ -1289,6 +1163,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "time-period",
@@ -1307,6 +1182,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "future",
               "values": [
                 {
                   "id": "time-period",
@@ -1325,6 +1201,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "time-period",
@@ -1343,6 +1220,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "time-period",
@@ -1361,6 +1239,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "time-period",
@@ -1445,6 +1324,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1471,6 +1351,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "future",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1497,6 +1378,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "future",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1553,6 +1435,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "future",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1579,6 +1462,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1605,6 +1489,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1631,6 +1516,7 @@
                 "assistance": "unaided",
                 "supportSeq": null
               },
+              "arm": "present",
               "values": [
                 {
                   "id": "rain-amount",
@@ -1862,57 +1748,20 @@
         },
         "produced": {
           "derivable": true,
-          "pieces": [
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 2,
-                "startedSeq": 35,
-                "endedSeq": 38,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "rain-amount",
-                  "value": "heavy"
-                },
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
-                "page": "a4p5",
-                "run": 3,
-                "startedSeq": 42,
-                "endedSeq": 43,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "values": [
-                {
-                  "id": "rain-amount",
-                  "value": "heavy"
-                },
-                {
-                  "id": "time-period",
-                  "value": "present"
-                }
-              ]
-            }
-          ],
+          "pieces": [],
           "limits": [
             {
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "time-period arms not all seen",
+              "reason": "Runs in an arm of this claim's design were made in present only; it compares present, future, and future has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: \"Evidence for time-period claims says which arm it is; a claim needs both arms.\"), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.",
+              "seqs": [
+                35,
+                42
+              ]
             }
           ]
         },
@@ -2000,6 +1849,316 @@
               "which": null,
               "seq": 27,
               "followsRun": 3,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph on screen at load",
+              "reason": "The Total Flood Area graph is the active tab when every flood page loads (pages.json activeTab=graph), so it can be read with no event; only the student's return to the tab is recorded. A display counts only when the student's own event opened or moved it. What was on screen without such an event (the tab or map layer showing at load, the graph left open) is not in the record.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-F-034",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "free text",
+              "reason": "Thinking-box versions written without the fill-in frame are stored, never interpreted, so no claim is read from them.",
+              "seqs": [
+                30
+              ]
+            }
+          ]
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "part cannot show: rain failing to soak in",
+              "reason": "No display shows rain soaking in or failing to: the cross-section shows the water table only as a line, which the owner accepted on 2026-12-05 as the proxy for the ground being full (plan 015, option 3).",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a3p4",
+              "display": "gauge1",
+              "which": "gauge1",
+              "seq": 8,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "page": "a5p4",
+              "display": "gauge2",
+              "which": "gauge2",
+              "seq": 19,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "page": "a5p4",
+              "display": "graph",
+              "which": null,
+              "seq": 20,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "gauge opened from the map",
+              "reason": "Clicking a gauge marker on the map changes the side tab without logging SidePanelTabChanged (INVENTORY.md, real gap 1), so a gauge opened that way is not in the record.",
+              "seqs": []
+            },
+            {
+              "what": "graph on screen at load",
+              "reason": "The Total Flood Area graph is the active tab when every flood page loads (pages.json activeTab=graph), so it can be read with no event; only the student's return to the tab is recorded. A display counts only when the student's own event opened or moved it. What was on screen without such an event (the tab or map layer showing at load, the graph left open) is not in the record.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-F-035",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "free text",
+              "reason": "Thinking-box versions written without the fill-in frame are stored, never interpreted, so no claim is read from them.",
+              "seqs": [
+                30
+              ]
+            }
+          ]
+        },
+        "produced": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The model cannot show it (G3 cannotShow): Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps runoff stateable and askable only. No display shows rain soaking into farmland or running off pavement; a run shows only the effect (ST-F-014: more flooded acres on the more paved map).",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The claim has no reveal conditions: Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps runoff stateable and askable only. No display shows rain soaking into farmland or running off pavement; a run shows only the effect (ST-F-014: more flooded acres on the more paved map).",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-F-036",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "free text",
+              "reason": "Thinking-box versions written without the fill-in frame are stored, never interpreted, so no claim is read from them.",
+              "seqs": [
+                30
+              ]
+            }
+          ]
+        },
+        "produced": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The model cannot show it (G3 cannotShow): Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps the levee claim stateable and askable only. A run shows the effect (ST-F-019: water kept from the protected place); no display compares the bank's height with and without a levee.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The claim has no reveal conditions: Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps the levee claim stateable and askable only. A run shows the effect (ST-F-019: water kept from the protected place); no display compares the bank's height with and without a levee.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-F-042",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "free text",
+              "reason": "Thinking-box versions written without the fill-in frame are stored, never interpreted, so no claim is read from them.",
+              "seqs": [
+                30
+              ]
+            }
+          ]
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a3p4",
+                "run": 1,
+                "startedSeq": 5,
+                "endedSeq": 6,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a3p4",
+                "run": 2,
+                "startedSeq": 10,
+                "endedSeq": 11,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a5p4",
+                "run": 1,
+                "startedSeq": 16,
+                "endedSeq": 17,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a5p4",
+                "run": 2,
+                "startedSeq": 21,
+                "endedSeq": 22,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a5p4",
+                "run": 3,
+                "startedSeq": 24,
+                "endedSeq": 25,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a4p5",
+                "run": 1,
+                "startedSeq": 32,
+                "endedSeq": 33,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a4p5",
+                "run": 2,
+                "startedSeq": 35,
+                "endedSeq": 38,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            },
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a4p5",
+                "run": 3,
+                "startedSeq": 42,
+                "endedSeq": 43,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          ],
+          "limits": []
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a5p4",
+              "display": "graph",
+              "which": null,
+              "seq": 20,
+              "followsRun": 1,
               "assistance": "unaided",
               "supportSeq": null
             }

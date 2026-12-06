@@ -529,7 +529,16 @@
                             "ST-F-029",
                             "ST-F-030",
                             "ST-F-031",
-                            "ST-F-032"
+                            "ST-F-032",
+                            "ST-F-033",
+                            "ST-F-034",
+                            "ST-F-035",
+                            "ST-F-036",
+                            "ST-F-037",
+                            "ST-F-038",
+                            "ST-F-039",
+                            "ST-F-041",
+                            "ST-F-042"
                           ]
                         }
                       }
@@ -634,7 +643,16 @@
               "ST-F-029",
               "ST-F-030",
               "ST-F-031",
-              "ST-F-032"
+              "ST-F-032",
+              "ST-F-033",
+              "ST-F-034",
+              "ST-F-035",
+              "ST-F-036",
+              "ST-F-037",
+              "ST-F-038",
+              "ST-F-039",
+              "ST-F-041",
+              "ST-F-042"
             ]
           },
           "nodeId": {
@@ -803,7 +821,16 @@
                     "ST-F-029",
                     "ST-F-030",
                     "ST-F-031",
-                    "ST-F-032"
+                    "ST-F-032",
+                    "ST-F-033",
+                    "ST-F-034",
+                    "ST-F-035",
+                    "ST-F-036",
+                    "ST-F-037",
+                    "ST-F-038",
+                    "ST-F-039",
+                    "ST-F-041",
+                    "ST-F-042"
                   ]
                 },
                 "posedSeq": {
@@ -1908,7 +1935,11 @@
         "ST-F-029",
         "ST-F-030",
         "ST-F-031",
-        "ST-F-032"
+        "ST-F-032",
+        "ST-F-034",
+        "ST-F-035",
+        "ST-F-036",
+        "ST-F-042"
       ]
     },
     "claims-statement-id": {
@@ -1944,7 +1975,16 @@
         "ST-F-029",
         "ST-F-030",
         "ST-F-031",
-        "ST-F-032"
+        "ST-F-032",
+        "ST-F-033",
+        "ST-F-034",
+        "ST-F-035",
+        "ST-F-036",
+        "ST-F-037",
+        "ST-F-038",
+        "ST-F-039",
+        "ST-F-041",
+        "ST-F-042"
       ]
     },
     "claims-value": {
@@ -1999,7 +2039,10 @@
         "DE-F-20",
         "DE-F-21",
         "DE-F-22",
-        "DE-F-23"
+        "DE-F-23",
+        "DE-F-24",
+        "DE-F-25",
+        "DE-F-26"
       ]
     },
     "claims-move-id": {
@@ -2016,6 +2059,7 @@
         "pose:card",
         "pose:sibling-sign",
         "pose:flood-card",
+        "pose:triad",
         "rung:0",
         "rung:1",
         "rung:2",
@@ -2105,6 +2149,10 @@
         "ST-F-030",
         "ST-F-031",
         "ST-F-032",
+        "ST-F-034",
+        "ST-F-035",
+        "ST-F-036",
+        "ST-F-042",
         "drought",
         "fireline-button",
         "gauge1",
@@ -2151,7 +2199,6 @@
     },
     "claims-unit": {
       "enum": [
-        "G13-posing",
         "G15",
         "G16",
         "owner-decision-4",
@@ -2257,6 +2304,7 @@
         "in-full",
         "separate-page-piece",
         "in-part-only",
+        "instruction-cannot-reveal",
         "not-offered",
         "cannot-show",
         "no-page"
@@ -2467,6 +2515,7 @@
             "kind",
             "via",
             "run",
+            "arm",
             "values"
           ],
           "additionalProperties": false,
@@ -2486,6 +2535,9 @@
             },
             "run": {
               "$ref": "#/$defs/claims-run-ref"
+            },
+            "arm": {
+              "$ref": "#/$defs/claims-value"
             },
             "values": {
               "type": "array",
@@ -3268,7 +3320,11 @@
                       "ST-F-029",
                       "ST-F-030",
                       "ST-F-031",
-                      "ST-F-032"
+                      "ST-F-032",
+                      "ST-F-034",
+                      "ST-F-035",
+                      "ST-F-036",
+                      "ST-F-042"
                     ]
                   },
                   "status": {
@@ -3762,7 +3818,16 @@
               "ST-F-029",
               "ST-F-030",
               "ST-F-031",
-              "ST-F-032"
+              "ST-F-032",
+              "ST-F-033",
+              "ST-F-034",
+              "ST-F-035",
+              "ST-F-036",
+              "ST-F-037",
+              "ST-F-038",
+              "ST-F-039",
+              "ST-F-041",
+              "ST-F-042"
             ]
           }
         },
@@ -3836,7 +3901,6 @@
                 "enum": [
                   "cannot-test-answer",
                   "system-view-question",
-                  "dispute-triad",
                   "rung-8-show",
                   "flood-posing-rule"
                 ]

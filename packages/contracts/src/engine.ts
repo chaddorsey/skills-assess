@@ -152,6 +152,29 @@ export const IDEA_TARGET_KIND = "idea" as const satisfies EngineTargetKind;
 export const FLOOD_IDEA_TARGET_IDS = FLOOD_STATEMENT_IDS;
 export type FloodIdeaTargetId = (typeof FLOOD_IDEA_TARGET_IDS)[number];
 
+// Plan 018, unit L2 (plan 014 "Step 3 without step 4", L2; the owner's answers
+// e6, e7 and D14): the flood ladder's targets, one per affordance of the
+// approved flood table (claim-affordances.ts FLOOD_AFFORDANCES) that has an
+// anchor and an observable use, the id being `flood-<affordance id>`. A
+// SEPARATE list from ENGINE_TARGET_IDS on purpose: wildfire's snapshot schema
+// enumerates that list, and nothing that reads it changes. Realised only by
+// apps/activity/src/engine/ladder/flood-targets.ts (wordless rungs 1 to 3),
+// and only behind `flood-ladder=1`. `time-period` and `map` are left out (no
+// anchor; not observable).
+export const FLOOD_LADDER_TARGET_IDS = [
+  "flood-rain-amount",
+  "flood-storm-length",
+  "flood-starting-water-level",
+  "flood-levees",
+  "flood-graph",
+  "flood-gauge1",
+  "flood-gauge2",
+  "flood-gauge3",
+  "flood-maps",
+  "flood-time-slider",
+] as const;
+export type FloodLadderTargetId = (typeof FLOOD_LADDER_TARGET_IDS)[number];
+
 // What the policy chooses and the ladder realises (REQ §4.4: "every intent
 // takes a target and a starting rung"). `rung` here is a LADDER rung.
 // `series` (added by Unit E6, as plan amendment 6 allows) names the zone's
@@ -1478,3 +1501,38 @@ export const PROPOSAL_TRIGGERS = [
   "page-entered",
 ] as const;
 export type ProposalTrigger = (typeof PROPOSAL_TRIGGERS)[number];
+
+// Plan 014, unit T1: the events a recorded proposal may wait for on a FLOOD
+// page (`claims=1` with `model=recorded:<name>`). A SEPARATE list from
+// PROPOSAL_TRIGGERS on purpose: a wildfire file may not name a trigger that
+// never fires there, and the wildfire parser's message stays what it is.
+// Names are wildfire's where the meaning matches. Read by a stateful reader
+// (flood's run lifecycle), apps/activity/src/engine/external/flood-triggers.ts,
+// which says exactly what each fires on. `page-entered` and `levee-removed`
+// are left out (plan 014, D-B; the owner's answer O3).
+export const FLOOD_PROPOSAL_TRIGGERS = [
+  "run-started",
+  "run-ended",
+  "setting-changed",
+  "graph-shown",
+  "tab-shown",
+  "map-layer-shown",
+  "levee-added",
+  "thinking-saved",
+] as const;
+export type FloodProposalTrigger = (typeof FLOOD_PROPOSAL_TRIGGERS)[number];
+
+// Plan 018, unit T1 (design section 7, "New triggers"; the owner's answer D11
+// of 2026-12-05, approved as named): the flood scaffolding's triggers, a
+// SECOND list beside FLOOD_PROPOSAL_TRIGGERS, which is unchanged, so a
+// recorded file (parseRecordedFile with FLOOD_PROPOSAL_TRIGGERS) still may not
+// name any of these. Fired only by the flood trigger reader made with the
+// option `scaffold: true` (apps/activity/src/engine/external/flood-triggers.ts,
+// whose header says exactly what each fires on); without it the reader is plan
+// 014's. `run-ended` stays in the first list: a natural end that meets a
+// seen-enough condition fires `run-ended` and then, on the run's time-course
+// entry, `seen-enough` with how "natural end". `page-entered` here is flood's
+// (a `rung` entry, for facts and for `returned`; plan 014 D-B rejected it as a
+// pointing moment) and is not wildfire's PROPOSAL_TRIGGERS member of that name.
+export const FLOOD_SCAFFOLD_TRIGGERS = ["seen-enough", "run-cut", "paused-past-peak", "stance-given", "page-entered", "page-left", "returned"] as const;
+export type FloodScaffoldTrigger = (typeof FLOOD_SCAFFOLD_TRIGGERS)[number];

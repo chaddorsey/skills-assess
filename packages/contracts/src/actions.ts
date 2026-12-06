@@ -59,7 +59,11 @@ export type AnyAnchorId = (typeof ANY_ANCHOR_IDS)[number] | LiteralKeys<typeof F
 
 // Places on our own surface a target may name.
 // `thinking` is the thinking box's own region (Unit E4); empty unless the page URL carries engine=causal.
-export const SURFACE_IDS = ["home", "prompt", "sim", "thinking"] as const;
+// `tray-card` (plan 018, unit RC1): the card Hazbot ushers in the resource tray, the tray on the side of the
+// simulation opposite our column (flood, resources=1 only). It names one card: the tray's item marked as ushered (the
+// card that last arrived, or the "about this model" note when it is relevant); it does not currently exist when the
+// page has no tray or the tray marks no item.
+export const SURFACE_IDS = ["home", "prompt", "sim", "thinking", "tray-card"] as const;
 export type SurfaceId = (typeof SURFACE_IDS)[number];
 
 // A named region of the simulation (wildfire: derived from cell state; see

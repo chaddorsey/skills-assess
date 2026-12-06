@@ -288,7 +288,9 @@ describe("mountStatement", () => {
       const p = Promise.resolve({ ok: true, seq: e.seq });
       return { accepted: p, completed: p };
     };
-    const poser = mountStatement(ctx(debug), record, { siblings: ["chick", "rabbit"], dispatch });
+    // Plan 018 FT2 (changed in the open; the owner, 2026-12-06, "yes retire it"): the single sign is behind the test
+    // switch `signs=1`; this case passes it (the next case is the family without it).
+    const poser = mountStatement(ctx(debug), record, { siblings: ["chick", "rabbit"], dispatch }, "?engine=causal&family=1&signs=1");
     expect(poser.presenter).toBe("sibling");
     const handle = debug.statement as { poseByFamily(id: unknown): Promise<{ statementId: string; posedSeq: number; sibling: SiblingId; shownSeq: number } | null> };
     const out = (await handle.poseByFamily(A))!;

@@ -1,0 +1,664 @@
+{
+ "startedAt": "2026-12-06T00:45:22.647Z",
+ "loadAtStart": 3.46,
+ "url": "/?sim=flooding-model&page=open&open=1",
+ "frameSrc": "/sim/flooding-model/index.html?preset=present&timePeriodButtons=true&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=street&activeTab=graph&view3d=true",
+ "atLoad": {
+  "timePeriod": "present",
+  "preset": "present",
+  "timePeriodButtons": true,
+  "maxLevees": 10,
+  "dataReady": true,
+  "started": false,
+  "running": false,
+  "timeInHours": 0,
+  "rainIntensity": "medium",
+  "stormDuration": 2,
+  "startingWaterLevel": "medium",
+  "initialRiverStage": 0.3333333333333333,
+  "startingWaterLevelSlider": "0.3333333333333333",
+  "leveesCount": 0,
+  "remainingLevees": 10,
+  "leveeSegments": 0,
+  "leveeCells": 0,
+  "leveesInStartedData": 0,
+  "interaction": null,
+  "mainLayer": "street",
+  "tab": "graph",
+  "areaPoints": 0
+ },
+ "afterSettings": {
+  "timePeriod": "present",
+  "preset": "present",
+  "timePeriodButtons": true,
+  "maxLevees": 10,
+  "dataReady": true,
+  "started": false,
+  "running": false,
+  "timeInHours": 0,
+  "rainIntensity": "heavy",
+  "stormDuration": 1,
+  "startingWaterLevel": "high",
+  "initialRiverStage": 0.6666666666666666,
+  "startingWaterLevelSlider": "0.6666666666666666",
+  "leveesCount": 0,
+  "remainingLevees": 10,
+  "leveeSegments": 0,
+  "leveeCells": 0,
+  "leveesInStartedData": 0,
+  "interaction": null,
+  "mainLayer": "street",
+  "tab": "graph",
+  "areaPoints": 0
+ },
+ "leveesPlaced": [
+  {
+   "x": 559,
+   "y": 253,
+   "segment": 30
+  },
+  {
+   "x": 559,
+   "y": 261,
+   "segment": 45
+  }
+ ],
+ "withLevees": {
+  "timePeriod": "present",
+  "preset": "present",
+  "timePeriodButtons": true,
+  "maxLevees": 10,
+  "dataReady": true,
+  "started": false,
+  "running": false,
+  "timeInHours": 0,
+  "rainIntensity": "heavy",
+  "stormDuration": 1,
+  "startingWaterLevel": "high",
+  "initialRiverStage": 0.6666666666666666,
+  "startingWaterLevelSlider": "0.6666666666666666",
+  "leveesCount": 2,
+  "remainingLevees": 8,
+  "leveeSegments": 2,
+  "leveeCells": 52,
+  "leveesInStartedData": 2,
+  "interaction": "AddRemoveLevee",
+  "mainLayer": "street",
+  "tab": "gauge1",
+  "areaPoints": 0
+ },
+ "runs": [
+  {
+   "run": 1,
+   "startedSeq": 13,
+   "endedSeq": 14,
+   "setup": {
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "simulationLength": 14,
+    "presetName": "present",
+    "activeTimePeriod": "past",
+    "levees": []
+   }
+  },
+  {
+   "run": 2,
+   "startedSeq": 17,
+   "endedSeq": 18,
+   "setup": {
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "simulationLength": 14,
+    "presetName": "present",
+    "activeTimePeriod": "future",
+    "levees": []
+   }
+  },
+  {
+   "run": 3,
+   "startedSeq": 21,
+   "endedSeq": 22,
+   "setup": {
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "simulationLength": 14,
+    "presetName": "present",
+    "activeTimePeriod": "past",
+    "levees": []
+   }
+  }
+ ],
+ "started": [
+  {
+   "rainIntensity": "heavy",
+   "stormDuration": 1,
+   "startingWaterLevel": "high",
+   "simulationLength": 14,
+   "presetName": "present",
+   "activeTimePeriod": "past",
+   "levees": []
+  },
+  {
+   "rainIntensity": "heavy",
+   "stormDuration": 1,
+   "startingWaterLevel": "high",
+   "simulationLength": 14,
+   "presetName": "present",
+   "activeTimePeriod": "future",
+   "levees": []
+  },
+  {
+   "rainIntensity": "heavy",
+   "stormDuration": 1,
+   "startingWaterLevel": "high",
+   "simulationLength": 14,
+   "presetName": "present",
+   "activeTimePeriod": "past",
+   "levees": []
+  }
+ ],
+ "switches": [
+  {
+   "label": "present to past, with 2 levees and High water",
+   "readyMs": 1570,
+   "before": {
+    "timePeriod": "present",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 10,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 2,
+    "remainingLevees": 8,
+    "leveeSegments": 2,
+    "leveeCells": 52,
+    "leveesInStartedData": 2,
+    "interaction": "AddRemoveLevee",
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 0
+   },
+   "after": {
+    "timePeriod": "past",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 0,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 0,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 0
+   },
+   "newEntries": [
+    {
+     "seq": 12,
+     "kind": "student-event",
+     "name": "TimePeriodChanged",
+     "data": {
+      "value": "past"
+     },
+     "actor": "student"
+    }
+   ],
+   "newMessages": [
+    {
+     "direction": "in",
+     "type": "log",
+     "content": {
+      "action": "TimePeriodChanged",
+      "data": {
+       "value": "past"
+      }
+     }
+    }
+   ],
+   "frameReloaded": false,
+   "navigationsSinceLoad": 0,
+   "hellosSinceLoad": 1
+  },
+  {
+   "label": "past to future",
+   "readyMs": 1320,
+   "before": {
+    "timePeriod": "past",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 0,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 0,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 0
+   },
+   "after": {
+    "timePeriod": "future",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 10,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 10,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 0
+   },
+   "newEntries": [
+    {
+     "seq": 15,
+     "kind": "student-event",
+     "name": "SimulationRestarted",
+     "actor": "student"
+    },
+    {
+     "seq": 16,
+     "kind": "student-event",
+     "name": "TimePeriodChanged",
+     "data": {
+      "value": "future"
+     },
+     "actor": "student"
+    }
+   ],
+   "newMessages": [
+    {
+     "direction": "in",
+     "type": "log",
+     "content": {
+      "action": "SimulationRestarted"
+     }
+    },
+    {
+     "direction": "in",
+     "type": "log",
+     "content": {
+      "action": "TimePeriodChanged",
+      "data": {
+       "value": "future"
+      }
+     }
+    }
+   ],
+   "frameReloaded": false,
+   "navigationsSinceLoad": 0,
+   "hellosSinceLoad": 1
+  },
+  {
+   "label": "future to past",
+   "readyMs": 1279,
+   "before": {
+    "timePeriod": "future",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 10,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 10,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 0
+   },
+   "after": {
+    "timePeriod": "past",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 0,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 0,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 0
+   },
+   "newEntries": [
+    {
+     "seq": 19,
+     "kind": "student-event",
+     "name": "SimulationRestarted",
+     "actor": "student"
+    },
+    {
+     "seq": 20,
+     "kind": "student-event",
+     "name": "TimePeriodChanged",
+     "data": {
+      "value": "past"
+     },
+     "actor": "student"
+    }
+   ],
+   "newMessages": [
+    {
+     "direction": "in",
+     "type": "log",
+     "content": {
+      "action": "TimePeriodChanged",
+      "data": {
+       "value": "past"
+      }
+     }
+    }
+   ],
+   "frameReloaded": false,
+   "navigationsSinceLoad": 0,
+   "hellosSinceLoad": 1
+  }
+ ],
+ "refusals": [
+  {
+   "label": "run 1 (past): during the run",
+   "before": {
+    "timePeriod": "past",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 0,
+    "dataReady": true,
+    "started": true,
+    "running": true,
+    "timeInHours": 5,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 0,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 6
+   },
+   "after": {
+    "timePeriod": "past",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 0,
+    "dataReady": true,
+    "started": true,
+    "running": true,
+    "timeInHours": 24,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 0,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 25
+   },
+   "timePeriodChanged": 0
+  },
+  {
+   "label": "after run 1's natural end, before Restart",
+   "before": {
+    "timePeriod": "past",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 0,
+    "dataReady": true,
+    "started": true,
+    "running": false,
+    "timeInHours": 336,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 0,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 337
+   },
+   "after": {
+    "timePeriod": "past",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 0,
+    "dataReady": true,
+    "started": true,
+    "running": false,
+    "timeInHours": 336,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 0,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 337
+   },
+   "timePeriodChanged": 0
+  },
+  {
+   "label": "run 2 (future): during the run",
+   "before": {
+    "timePeriod": "future",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 10,
+    "dataReady": true,
+    "started": true,
+    "running": true,
+    "timeInHours": 5,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 10,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 6
+   },
+   "after": {
+    "timePeriod": "future",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 10,
+    "dataReady": true,
+    "started": true,
+    "running": true,
+    "timeInHours": 33,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 10,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 34
+   },
+   "timePeriodChanged": 0
+  },
+  {
+   "label": "run 3 (past): during the run",
+   "before": {
+    "timePeriod": "past",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 0,
+    "dataReady": true,
+    "started": true,
+    "running": true,
+    "timeInHours": 5,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 0,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 6
+   },
+   "after": {
+    "timePeriod": "past",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "maxLevees": 0,
+    "dataReady": true,
+    "started": true,
+    "running": true,
+    "timeInHours": 32,
+    "rainIntensity": "heavy",
+    "stormDuration": 1,
+    "startingWaterLevel": "high",
+    "initialRiverStage": 0.6666666666666666,
+    "startingWaterLevelSlider": "0.6666666666666666",
+    "leveesCount": 0,
+    "remainingLevees": 0,
+    "leveeSegments": 0,
+    "leveeCells": 0,
+    "leveesInStartedData": 0,
+    "interaction": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "areaPoints": 33
+   },
+   "timePeriodChanged": 0
+  }
+ ],
+ "toPast": {
+  "timePeriod": "past",
+  "preset": "present",
+  "timePeriodButtons": true,
+  "maxLevees": 0,
+  "dataReady": true,
+  "started": false,
+  "running": false,
+  "timeInHours": 0,
+  "rainIntensity": "heavy",
+  "stormDuration": 1,
+  "startingWaterLevel": "high",
+  "initialRiverStage": 0.6666666666666666,
+  "startingWaterLevelSlider": "0.6666666666666666",
+  "leveesCount": 0,
+  "remainingLevees": 0,
+  "leveeSegments": 0,
+  "leveeCells": 0,
+  "leveesInStartedData": 0,
+  "interaction": null,
+  "mainLayer": "street",
+  "tab": "maps",
+  "areaPoints": 0
+ },
+ "counts": {
+  "TimePeriodChanged": 3,
+  "LeveeAdded": 2,
+  "LeveeRemoved": 0,
+  "actionsDispatched": 0,
+  "nonStudentEvents": 0
+ },
+ "frameReloaded": false,
+ "navigationsSinceLoad": 0,
+ "pageErrors": [],
+ "loadAtEnd": 7.85,
+ "endedAt": "2026-12-06T00:46:50.366Z"
+}

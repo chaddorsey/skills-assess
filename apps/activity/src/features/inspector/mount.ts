@@ -31,6 +31,7 @@ import {
   evaluationPoints,
   explainAt,
   explainBefore,
+  floodChooserNote,
   genericRuns,
   hasEngine,
   ideasView,
@@ -39,6 +40,7 @@ import {
   parseFile,
   tabAvailable as tabOffered,
   type Derived,
+  type FloodChooserStatus,
   type InspectedEngine,
   type InspectedSim,
   type InspectorTab,
@@ -46,6 +48,7 @@ import {
 } from "./model";
 import { INSPECTOR_CSS } from "./style";
 import { renderGenericRuns, renderIdeas, renderLadder, renderLearner, renderPolicy, renderRecord, renderRuns, type ViewCtx } from "./views";
+import { pageSearch } from "../../defaults";
 
 export interface InspectorDeps {
   readonly record: {
@@ -63,6 +66,10 @@ export interface InspectorDeps {
   // Plan 005, V1: the saved items' content. Absent: this simulation's
   // IndexedDB store, opened on the first export or "Start over".
   readonly content?: ContentStore;
+  // Plan 014, unit P1: the flood chooser's status, given only when it is
+  // mounted; the header then names its file and how many items fired.
+  // Plan 018, unit S2: or, with situations=1, names the situations table and its counts.
+  readonly floodChooser?: () => FloodChooserStatus;
 }
 
 type Tab = InspectorTab;
@@ -100,7 +107,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
   // Owner, 2026-11-23: mouse enter/leave events are hidden until asked for.
   let hideMouse = true;
   // With `model=` in the URL the built-in policy does not act (Unit E8).
-  const externalModel = new URLSearchParams(window.location.search).get("model");
+  const externalModel = new URLSearchParams(pageSearch()).get("model");
   const expanded = new Set<number>();
   let evalChoice: "auto" | "now" | number = "auto";
   const waits = new Map<string, number>();
@@ -354,7 +361,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
     const es = entries();
     // header
     src.textContent = isLive()
-      ? `Live session · page ${pageOf(es) ?? "none"} · ${es.length} entries${deps.engine ? "" : simHasEngine ? " · engine off (no engine=causal)" : " · no engine for this simulation"}`
+      ? `Live session · page ${pageOf(es) ?? "none"} · ${es.length} entries${deps.engine ? "" : simHasEngine ? " · engine off (no engine=causal)" : " · no engine for this simulation"}${floodChooserNote(deps.floodChooser?.())}`
       : `Loaded file · ${es.length} entries`;
     banner.hidden = isLive();
     if (loaded) {

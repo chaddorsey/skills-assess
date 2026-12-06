@@ -1,0 +1,307 @@
+diff --git a/docs/pedagogy/review/affordance-tours.md b/docs/pedagogy/review/affordance-tours.md
+index 38e9dd1..7cb0252 100644
+--- a/docs/pedagogy/review/affordance-tours.md
++++ b/docs/pedagogy/review/affordance-tours.md
+@@ -75,7 +75,7 @@ Notes:
+ | 8 | **gauge2**: river gauge 2 | the tab of gauge 2 | the tab of gauge 2 | the tab of gauge 2 | a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5 | 010, 029, 034 | consulted: gauge-tab gauge2 | approve |
+ | 9 | **gauge3**: river gauge 3 | the tab of gauge 3 | the tab of gauge 3 | the tab of gauge 3 | a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5 | 010, 029, 034 | consulted: gauge-tab gauge3 | approve |
+ | 10 | **maps**: the Maps tab (map layers, among them permeability) | the Maps tab | the Maps tab | the Maps tab | every page (9) | 014 | consulted: map-layer | approve |
+-| 11 | **map**: the map itself (where the water is: along the river, higher ground, the far bank, downstream, a protected place) | **No tour.** No anchor: nothing in flood's vocabulary names the map or a place on it, so Hazbot has nothing to point at that would mean "the map" rather than a camera button or a gauge. A region for the map or its places would be a new region derived by the bridge (a change to the simulation adapter, out of scope for G14). |  |  | every page (9) | 001, 002, 004, 019, 020, 021, 023, 028, 029, 030, 031 | cannot tell: The map is on screen whenever the page is; looking at it logs no event (the consulted fold's `display-on-screen-without-an-event`). | approve: "We should make a plan for how to enable navigation/pointing on the flood map" |
++| 11 | **map**: the map itself (where the water is: along the river, higher ground, the far bank, downstream, a protected place) | the river at gauge 1, then the river at gauge 2 on the map | the river at gauge 1, then the river at gauge 2 on the map | nothing (a region cannot be pulsed; a pulse is a ring on a control) | every page (9) | 001, 002, 004, 019, 020, 021, 023, 028, 029, 030, 031 | cannot tell: The map is on screen whenever the page is; looking at it logs no event (the consulted fold's `display-on-screen-without-an-event`). | approve: "Approve the tour. No need for my added review — go with your recommendation on the row." |
+ | 12 | **time-slider**: the time slider (bottom bar) | the time slider | the time slider | the time slider | every page (9) | 001, 002, 009, 021, 032 | consulted: time-slider | approve |
+ 
+ Notes:
+@@ -95,6 +95,7 @@ Notes:
+ - **gauge2**: `lookAt anchor:gauge-2-tab; pointAt anchor:gauge-2-tab; pulse gauge-2-tab; wait 3s; clearPulse; goHome`
+ - **gauge3**: `lookAt anchor:gauge-3-tab; pointAt anchor:gauge-3-tab; pulse gauge-3-tab; wait 3s; clearPulse; goHome`
+ - **maps**: `lookAt anchor:maps-tab; pointAt anchor:maps-tab; pulse maps-tab; wait 3s; clearPulse; goHome`
++- **map**: `lookAt region:river-at-gauge-1:0; pointAt region:river-at-gauge-1:0; wait 1500ms; lookAt region:river-at-gauge-2:0; pointAt region:river-at-gauge-2:0; wait 1500ms; clearPulse; goHome`
+ - **time-slider**: `lookAt anchor:time-slider; pointAt anchor:time-slider; pulse time-slider; wait 3s; clearPulse; goHome`
+ 
+ ## Questions for the owner
+diff --git a/docs/pedagogy/store/authored/affordances-flood.json b/docs/pedagogy/store/authored/affordances-flood.json
+index 956eb73..bfbccc4 100644
+--- a/docs/pedagogy/store/authored/affordances-flood.json
++++ b/docs/pedagogy/store/authored/affordances-flood.json
+@@ -182,17 +182,17 @@
+       "id": "map",
+       "kind": "display",
+       "name": "the map itself (where the water is: along the river, higher ground, the far bank, downstream, a protected place)",
+-      "targets": [],
+-      "targetsBasis": "None. No anchor or region names the flood map or a place on it: FLOOD_ANCHORS holds the side panel, its tabs, the camera buttons and the bottom bar, and FLOOD_REGION_NAMES only the three gauge markers. The places G3 reads (along the river, higher ground, the protected place, the far bank, downstream) have no region.",
++      "targets": ["region:river-at-gauge-1", "region:river-at-gauge-2", "region:river-at-gauge-3", "region:poi-general-store", "region:poi-brookside-university", "region:poi-retirement-village", "region:poi-bend-elementary", "region:poi-grocery-store", "region:poi-hospital", "region:poi-airport", "region:poi-3d-movie-theater", "region:poi-silver-high-school", "region:poi-riverdale-mall", "region:poi-amusement-park"],
++      "targetsBasis": "FLOOD_REGION_NAMES (plan 013, N1): the river at each gauge's site (river-at-gauge-1..3, on every page) and the points of interest drawn on the page's period map (poi-*; the owner's answers m1 and m2 of 2026-12-05). The bridge projects each with the student's live camera; a place off the view or under the simulation's own controls is refused (D3, m3).",
+       "pages": ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"],
+       "pagesBasis": "The map is the simulation's view on every page.",
+-      "tour": null,
+-      "plain": null,
+-      "noTour": "No anchor: nothing in flood's vocabulary names the map or a place on it, so Hazbot has nothing to point at that would mean \"the map\" rather than a camera button or a gauge. A region for the map or its places would be a new region derived by the bridge (a change to the simulation adapter, out of scope for G14).",
++      "tour": ["lookAt region:river-at-gauge-1:0", "pointAt region:river-at-gauge-1:0", "wait 1500ms", "lookAt region:river-at-gauge-2:0", "pointAt region:river-at-gauge-2:0", "wait 1500ms", "clearPulse", "goHome"],
++      "plain": { "looks": "the river at gauge 1, then the river at gauge 2 on the map", "points": "the river at gauge 1, then the river at gauge 2 on the map", "pulses": "nothing (a region cannot be pulsed; a pulse is a ring on a control)" },
++      "noTour": null,
+       "use": { "kind": "not-observable", "reason": "The map is on screen whenever the page is; looking at it logs no event (the consulted fold's `display-on-screen-without-an-event`)." },
+       "useBasis": "No event.",
+       "notes": [],
+-      "owner": { "answer": "approve", "note": "We should make a plan for how to enable navigation/pointing on the flood map" }
++      "owner": { "answer": "approve", "note": "Approve the tour. No need for my added review — go with your recommendation on the row." }
+     },
+     {
+       "id": "time-slider",
+diff --git a/fixtures/claims-map/reach/claims-flood-synthetic.expected.json b/fixtures/claims-map/reach/claims-flood-synthetic.expected.json
+index 31a3592..29d40a3 100644
+--- a/fixtures/claims-map/reach/claims-flood-synthetic.expected.json
++++ b/fixtures/claims-map/reach/claims-flood-synthetic.expected.json
+@@ -1158,10 +1158,15 @@
+             {
+               "heading": "produced",
+               "now": "empty"
++            },
++            {
++              "heading": "consulted",
++              "now": "not-derivable"
+             }
+           ],
+           "about": [
+-            "rain-amount"
++            "rain-amount",
++            "map"
+           ],
+           "addresses": [],
+           "triads": [],
+@@ -1957,6 +1962,26 @@
+           ],
+           "notNow": []
+         },
++        {
++          "move": "tour:affordance",
++          "rung": null,
++          "feeds": [
++            {
++              "heading": "consulted",
++              "now": "pieces"
++            }
++          ],
++          "about": [
++            "map"
++          ],
++          "addresses": [],
++          "triads": [],
++          "channels": [
++            "script"
++          ],
++          "needsSwitches": [],
++          "notNow": []
++        },
+         {
+           "move": "pose:flood-card",
+           "rung": null,
+@@ -2190,6 +2215,31 @@
+             }
+           ]
+         },
++        {
++          "move": "tour:affordance",
++          "rung": null,
++          "feeds": [
++            {
++              "heading": "consulted",
++              "now": "not-derivable"
++            }
++          ],
++          "about": [
++            "map"
++          ],
++          "addresses": [],
++          "triads": [],
++          "channels": [
++            "script"
++          ],
++          "needsSwitches": [],
++          "notNow": [
++            {
++              "kind": "heading-not-derivable",
++              "heading": "consulted"
++            }
++          ]
++        },
+         {
+           "move": "pose:flood-card",
+           "rung": null,
+diff --git a/fixtures/claims-map/reach/flood-facts-synthetic-a2p1-exact-repeat.expected.json b/fixtures/claims-map/reach/flood-facts-synthetic-a2p1-exact-repeat.expected.json
+index 4d1aa1a..5579bc1 100644
+--- a/fixtures/claims-map/reach/flood-facts-synthetic-a2p1-exact-repeat.expected.json
++++ b/fixtures/claims-map/reach/flood-facts-synthetic-a2p1-exact-repeat.expected.json
+@@ -1184,10 +1184,15 @@
+             {
+               "heading": "produced",
+               "now": "empty"
++            },
++            {
++              "heading": "consulted",
++              "now": "not-derivable"
+             }
+           ],
+           "about": [
+-            "rain-amount"
++            "rain-amount",
++            "map"
+           ],
+           "addresses": [],
+           "triads": [],
+diff --git a/fixtures/claims-map/reach/flood-facts-synthetic-a2p1-more-rain-then-two-changes.expected.json b/fixtures/claims-map/reach/flood-facts-synthetic-a2p1-more-rain-then-two-changes.expected.json
+index 3412b58..789a918 100644
+--- a/fixtures/claims-map/reach/flood-facts-synthetic-a2p1-more-rain-then-two-changes.expected.json
++++ b/fixtures/claims-map/reach/flood-facts-synthetic-a2p1-more-rain-then-two-changes.expected.json
+@@ -1170,12 +1170,17 @@
+             {
+               "heading": "produced",
+               "now": "empty"
++            },
++            {
++              "heading": "consulted",
++              "now": "pieces"
+             }
+           ],
+           "about": [
+             "rain-amount",
+             "storm-length",
+-            "starting-water-level"
++            "starting-water-level",
++            "map"
+           ],
+           "addresses": [],
+           "triads": [],
+@@ -1331,12 +1336,17 @@
+             {
+               "heading": "produced",
+               "now": "empty"
++            },
++            {
++              "heading": "consulted",
++              "now": "pieces"
+             }
+           ],
+           "about": [
+             "rain-amount",
+             "storm-length",
+-            "starting-water-level"
++            "starting-water-level",
++            "map"
+           ],
+           "addresses": [],
+           "triads": [],
+diff --git a/fixtures/claims-map/reach/flood-facts-synthetic-a2p6-prescribed-water-levels.expected.json b/fixtures/claims-map/reach/flood-facts-synthetic-a2p6-prescribed-water-levels.expected.json
+index 5b90d11..5232fd4 100644
+--- a/fixtures/claims-map/reach/flood-facts-synthetic-a2p6-prescribed-water-levels.expected.json
++++ b/fixtures/claims-map/reach/flood-facts-synthetic-a2p6-prescribed-water-levels.expected.json
+@@ -1174,6 +1174,7 @@
+             "rain-amount",
+             "storm-length",
+             "starting-water-level",
++            "map",
+             "time-slider"
+           ],
+           "addresses": [],
+@@ -1340,6 +1341,7 @@
+             "rain-amount",
+             "storm-length",
+             "starting-water-level",
++            "map",
+             "time-slider"
+           ],
+           "addresses": [],
+diff --git a/fixtures/claims-map/reach/flood-facts-synthetic-a4p5-levee-mid-run.expected.json b/fixtures/claims-map/reach/flood-facts-synthetic-a4p5-levee-mid-run.expected.json
+index 1dd13cc..b92e8c3 100644
+--- a/fixtures/claims-map/reach/flood-facts-synthetic-a4p5-levee-mid-run.expected.json
++++ b/fixtures/claims-map/reach/flood-facts-synthetic-a4p5-levee-mid-run.expected.json
+@@ -1134,6 +1134,7 @@
+             "rain-amount",
+             "storm-length",
+             "starting-water-level",
++            "map",
+             "time-slider"
+           ],
+           "addresses": [],
+@@ -1300,6 +1301,7 @@
+             "rain-amount",
+             "storm-length",
+             "starting-water-level",
++            "map",
+             "time-slider"
+           ],
+           "addresses": [],
+@@ -2506,7 +2508,8 @@
+             }
+           ],
+           "about": [
+-            "gauge1"
++            "gauge1",
++            "map"
+           ],
+           "addresses": [],
+           "triads": [],
+@@ -2749,6 +2752,31 @@
+             }
+           ]
+         },
++        {
++          "move": "tour:affordance",
++          "rung": null,
++          "feeds": [
++            {
++              "heading": "consulted",
++              "now": "not-derivable"
++            }
++          ],
++          "about": [
++            "map"
++          ],
++          "addresses": [],
++          "triads": [],
++          "channels": [
++            "script"
++          ],
++          "needsSwitches": [],
++          "notNow": [
++            {
++              "kind": "heading-not-derivable",
++              "heading": "consulted"
++            }
++          ]
++        },
+         {
+           "move": "pose:flood-card",
+           "rung": null,
+diff --git a/fixtures/claims-map/reach/flood-facts-synthetic-a5p2-unknown-days-open-run.expected.json b/fixtures/claims-map/reach/flood-facts-synthetic-a5p2-unknown-days-open-run.expected.json
+index fd904ad..0760b03 100644
+--- a/fixtures/claims-map/reach/flood-facts-synthetic-a5p2-unknown-days-open-run.expected.json
++++ b/fixtures/claims-map/reach/flood-facts-synthetic-a5p2-unknown-days-open-run.expected.json
+@@ -1168,6 +1168,7 @@
+             "rain-amount",
+             "storm-length",
+             "starting-water-level",
++            "map",
+             "time-slider"
+           ],
+           "addresses": [],
+@@ -1334,6 +1335,7 @@
+             "rain-amount",
+             "storm-length",
+             "starting-water-level",
++            "map",
+             "time-slider"
+           ],
+           "addresses": [],
+diff --git a/packages/contracts/src/claims/claim-affordances.ts b/packages/contracts/src/claims/claim-affordances.ts
+index 9ef181f..22ba4a3 100644
+--- a/packages/contracts/src/claims/claim-affordances.ts
++++ b/packages/contracts/src/claims/claim-affordances.ts
+@@ -66,7 +66,7 @@ export const FLOOD_AFFORDANCES: readonly AffordanceEntry[] = [
+   {"id":"gauge2","kind":"display","targets":[{"kind":"anchor","id":"gauge-2-tab"},{"kind":"region","name":"gauge-2"}],"pages":["a2p6","a3p4","a4p5","a4p7","a5p2","a5p4","a5p5"],"tour":"lookAt anchor:gauge-2-tab\npointAt anchor:gauge-2-tab\npulse gauge-2-tab\nwait 3s\nclearPulse\ngoHome\n","use":{"kind":"flood-consulted","consulted":"gauge-tab","which":"gauge2"}},
+   {"id":"gauge3","kind":"display","targets":[{"kind":"anchor","id":"gauge-3-tab"},{"kind":"region","name":"gauge-3"}],"pages":["a2p6","a3p4","a4p5","a4p7","a5p2","a5p4","a5p5"],"tour":"lookAt anchor:gauge-3-tab\npointAt anchor:gauge-3-tab\npulse gauge-3-tab\nwait 3s\nclearPulse\ngoHome\n","use":{"kind":"flood-consulted","consulted":"gauge-tab","which":"gauge3"}},
+   {"id":"maps","kind":"display","targets":[{"kind":"anchor","id":"maps-tab"}],"pages":["a1p7","a2p1","a2p6","a3p4","a4p5","a4p7","a5p2","a5p4","a5p5"],"tour":"lookAt anchor:maps-tab\npointAt anchor:maps-tab\npulse maps-tab\nwait 3s\nclearPulse\ngoHome\n","use":{"kind":"flood-consulted","consulted":"map-layer","which":null}},
+-  {"id":"map","kind":"display","targets":[],"pages":["a1p7","a2p1","a2p6","a3p4","a4p5","a4p7","a5p2","a5p4","a5p5"],"tour":null,"use":{"kind":"not-observable"}},
++  {"id":"map","kind":"display","targets":[{"kind":"region","name":"river-at-gauge-1"},{"kind":"region","name":"river-at-gauge-2"},{"kind":"region","name":"river-at-gauge-3"},{"kind":"region","name":"poi-general-store"},{"kind":"region","name":"poi-brookside-university"},{"kind":"region","name":"poi-retirement-village"},{"kind":"region","name":"poi-bend-elementary"},{"kind":"region","name":"poi-grocery-store"},{"kind":"region","name":"poi-hospital"},{"kind":"region","name":"poi-airport"},{"kind":"region","name":"poi-3d-movie-theater"},{"kind":"region","name":"poi-silver-high-school"},{"kind":"region","name":"poi-riverdale-mall"},{"kind":"region","name":"poi-amusement-park"}],"pages":["a1p7","a2p1","a2p6","a3p4","a4p5","a4p7","a5p2","a5p4","a5p5"],"tour":"lookAt region:river-at-gauge-1:0\npointAt region:river-at-gauge-1:0\nwait 1500ms\nlookAt region:river-at-gauge-2:0\npointAt region:river-at-gauge-2:0\nwait 1500ms\nclearPulse\ngoHome\n","use":{"kind":"not-observable"}},
+   {"id":"time-slider","kind":"display","targets":[{"kind":"anchor","id":"time-slider"}],"pages":["a1p7","a2p1","a2p6","a3p4","a4p5","a4p7","a5p2","a5p4","a5p5"],"tour":"lookAt anchor:time-slider\npointAt anchor:time-slider\npulse time-slider\nwait 3s\nclearPulse\ngoHome\n","use":{"kind":"flood-consulted","consulted":"time-slider","which":null}},
+ ];
+ 

@@ -30,7 +30,19 @@
 //   reopened      (optional; plan 012 G13b, 2026-12-03) { date, closedBefore: { by, date, how }, why }: a gap
 //                 that was closed and is open again (the closing statement was withdrawn, or no longer closes
 //                 it). closedBefore keeps the closing record as it was; the gap is open, so its lists are
-//                 compared with the data again. Never together with closed.
+//                 compared with the data again. Together with closed only when closed is dated after the
+//                 reopening (plan 015 A2c, 2026-12-05: closed again, both records kept).
+//
+// Kind owner-directed (plan 015, unit A2b, 2026-12-05). A claim the flood module targets that the store lacks,
+// found by plan 015's unit A1 (docs/analysis/flood-data/A1-questions-to-claims.md section 6, proposals C1 to
+// C9) and directed by the owner to be integrated. It is not derived from the stores (no rule in the stores finds
+// it), so the check instead requires: recommendation.mark `author`; wouldNeed at least 1; evidence.a1, the A1
+// proposal id (C1 to C9), once per file; evidence.questions, one or more { id, page } whose id is a question of
+// tools/flood-data/question-map.json (A1's machine-readable map) on that page; and evidence.pages, the
+// simulation pages where it would be posed (each a page of this simulation in lesson.json; may be empty, and
+// the note then says why). The wording is drafted on a review sheet for the owner, never in this file. It
+// Closing it (plan 015 A2c, 2026-12-05, the unit that entered the approved statements): closed.by lists at least
+// wouldNeed approved statements, and each is in the claims file, as a claim record or in its about list.
 // Output bytes depend on the inputs only.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -61,7 +73,10 @@ export const KINDS = [
   ['not-in-sources', 'c', 'Aspects the sources never name'],
   ['about-group', 'd', 'The "about" statements (no claim kind)'],
   ['scope', 'e', 'Out of scope here, recorded'],
+  ['owner-directed', 'f', 'A claim the module targets that the store lacks, which the owner directed be integrated (plan 015)'],
 ];
+// A1's machine-readable map of the flood module's questions (plan 015, A1); read for owner-directed gaps only.
+export const QUESTION_MAP = 'tools/flood-data/question-map.json';
 const KIND_NAMES = Object.fromEntries(KINDS.map(([k, , n]) => [k, n]));
 // G1's review, item 4 (docs/completion/012-G1.md): statements whose node is in question.
 export const NODE_QUESTIONS = { 'wildfire-model': ['ST-W-027'], 'flooding-model': [] };
@@ -72,15 +87,29 @@ export const SCOPES = { 'wildfire-model': ['non-simulation-pages', 'connected-bi
 //              statements include one of the closing statements;
 //  claim-kind: the kind is no longer one with at most one claim on a knowledge node, and a closing
 //              statement is a knowledge claim of that kind;
-//  over-time:  a closing statement is a knowledge claim carrying S4.
-export const CLOSABLE = ['false-only', 'claim-kind', 'over-time'];
+//  over-time:  a closing statement is a knowledge claim carrying S4;
+//  owner-directed (plan 015 A2c, 2026-12-05): at least wouldNeed closing statements, each a claim record or an
+//              about entry of the claims file (so its approved wording has entered the store).
+export const CLOSABLE = ['false-only', 'claim-kind', 'over-time', 'owner-directed'];
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
 export function loadContext(sim, readFile = readRoot) {
   const ctx = loadClaimsContext(sim, readFile);
-  return { ...ctx, claims: JSON.parse(readFile(SIMS[sim].claims)), statements: JSON.parse(readFile('docs/pedagogy/store/statements.json')) };
+  return {
+    ...ctx, claims: JSON.parse(readFile(SIMS[sim].claims)), statements: JSON.parse(readFile('docs/pedagogy/store/statements.json')),
+    // read only when a file has owner-directed gaps (plan 015, A2b)
+    readQuestionMap: () => JSON.parse(readFile(QUESTION_MAP)),
+  };
 }
+
+// A1's questions by answer id (managed_interactive_NNNNN), read once per context.
+const questionCache = new WeakMap();
+function questionsOf(ctx) {
+  if (!questionCache.has(ctx)) questionCache.set(ctx, new Map(Object.values(ctx.readQuestionMap().questions).map((q) => [q.answer_question_id, q])));
+  return questionCache.get(ctx);
+}
+const simPagesOf = (ctx) => new Set(ctx.lesson.pages.filter((p) => p.module === ctx.sim).map((p) => p.page));
 
 // Everything the check compares an authored gap file with, derived from the stores.
 export function derive(ctx) {
@@ -184,7 +213,7 @@ export function checkGaps(doc, ctx) {
     if (!g.closed) for (const x of ev.g1Gaps || []) if (!(x in d.g1Gaps)) e(`${id}: ${x} has no G1 gap record (counterpart.gap) in ${S.claims}`);
     if (g.reopened) {
       const r = g.reopened, cb = r.closedBefore || {};
-      if (g.closed) e(`${id}: both closed and reopened`);
+      if (g.closed && !(String(g.closed.date || '') > String(r.date || ''))) e(`${id}: both closed and reopened`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date || '')) e(`${id}: reopened with no date`);
       if (!r.why || !String(r.why).trim()) e(`${id}: reopened with no "why"`);
       if (!(cb.by || []).length || !/^\d{4}-\d{2}-\d{2}$/.test(cb.date || '') || !cb.how) e(`${id}: reopened without the closing record it replaces (closedBefore: { by, date, how })`);
@@ -209,6 +238,11 @@ export function checkGaps(doc, ctx) {
         if (!knowledgeOf(k).length) e(`${id}: closed, but none of ${by.join(', ')} is a ${k} claim on a knowledge node`);
       }
       if (g.kind === 'over-time' && !knowledgeOf().some((x) => d.overTime.includes(x))) e(`${id}: closed, but none of ${by.join(', ')} is a knowledge claim carrying S4`);
+      if (g.kind === 'owner-directed') {
+        const entered = new Set([...ctx.claims.claims, ...(ctx.claims.about || [])].map((r) => r.id));
+        if (by.length < g.wouldNeed) e(`${id}: closed by ${by.length} statement(s), but it needs ${g.wouldNeed}`);
+        for (const x of by) if (!entered.has(x)) e(`${id}: closed by ${x}, which is neither a claim record nor an about entry of ${S.claims}`);
+      }
     }
     for (const q of ev.quotes || []) {
       if (g.closed && /^gap:/.test(q.ref)) continue;
@@ -270,6 +304,30 @@ export function checkGaps(doc, ctx) {
     if (JSON.stringify(g.evidence.counts) !== JSON.stringify(want)) e(`${g.id}: counts ${JSON.stringify(g.evidence.counts)} differ from the data ${JSON.stringify(want)}`);
   }
 
+  // f. owner-directed (plan 015, A2b): not derived; checked against A1's question map and the lesson's pages
+  const directed = one('owner-directed');
+  if (directed.length) {
+    const qs = questionsOf(ctx);
+    const a1Seen = new Map();
+    for (const g of directed) {
+      const ev = g.evidence || {};
+      if (g.recommendation?.mark !== 'author') e(`${g.id}: an owner-directed gap is marked author (the owner directed it), not "${g.recommendation?.mark}"`);
+      if (!(g.wouldNeed >= 1)) e(`${g.id}: an owner-directed gap needs at least one new statement`);
+      if (!/^C[1-9]$/.test(ev.a1 || '')) e(`${g.id}: evidence.a1 is not an A1 proposal id (C1 to C9)`);
+      else a1Seen.set(ev.a1, (a1Seen.get(ev.a1) || 0) + 1);
+      if (!(ev.questions || []).length) e(`${g.id}: an owner-directed gap names no question of the module`);
+      for (const q of ev.questions || []) {
+        const x = qs.get(q.id);
+        if (!x) e(`${g.id}: question ${q.id} is not in ${QUESTION_MAP}`);
+        else if (x.page_id !== q.page) e(`${g.id}: question ${q.id} is on ${x.page_id}, not ${q.page}`);
+      }
+      if (!Array.isArray(ev.pages)) e(`${g.id}: evidence.pages is not a list`);
+      for (const p of ev.pages || []) if (!simPagesOf(ctx).has(p)) e(`${g.id}: page ${p} is not a simulation page of ${sim} in lesson.json`);
+      if (Array.isArray(ev.pages) && !ev.pages.length && !g.note) e(`${g.id}: no simulation page and no note saying why`);
+    }
+    for (const [a, n] of a1Seen) if (n > 1) e(`A1 proposal ${a} appears in ${n} owner-directed gaps`);
+  }
+
   for (const s of strings(doc)) for (const w of FORBIDDEN) if (s.toLowerCase().includes(w)) e(`forbidden word "${w}" in "${s.slice(0, 80)}"`);
   return errs;
 }
@@ -303,6 +361,16 @@ function renderEvidence(g, ctx, d) {
   if (ev.counts) L.push(`  - Counts: ${Object.entries(ev.counts).map(([k, v]) => `${k} ${v}`).join('; ')}`);
   if (ev.search) L.push(`  - Approved statements and learning points of this simulation naming each term: ${Object.entries(ev.search).map(([k, v]) => `${k} ${v}`).join('; ')}`);
   for (const q of ev.quotes || []) L.push(`  - Quote, ${q.ref}: "${q.text}"`);
+  if (ev.a1) L.push(`  - Plan 015 A1 proposal ${ev.a1} (docs/analysis/flood-data/A1-questions-to-claims.md section 6)`);
+  if (ev.questions) {
+    const qs = questionsOf(ctx);
+    for (const q of ev.questions) {
+      const x = qs.get(q.id);
+      const where = x.placement?.relation === 'same-page' ? 'a Flood Explorer page' : 'no Flood Explorer on this page';
+      L.push(`  - Question ${q.id.replace('managed_interactive_', '')} (activity ${x.activity}, ${q.page}, ${where}): "${x.prompt}"`);
+    }
+  }
+  if (ev.pages) L.push(`  - Simulation pages where it would be posed: ${ev.pages.join(', ') || 'none'}`);
   return L;
 }
 
@@ -364,6 +432,11 @@ export function renderSheet(doc, ctx) {
   L.push(`- d. The \`about\` list of \`${S.claims}\` (approved statements with no claim kind).`);
   L.push('- e. Teacher-guidance entries of this simulation whose page is not one of its simulation pages in `lesson.json`; Connected');
   L.push('  Bio\'s counts from the same stores and `claim-kinds.json`.');
+  if (gaps.some((g) => g.kind === 'owner-directed')) {
+    L.push('- f. Not derived from the stores: claims the module targets that the store lacks, found by plan 015\'s unit A1');
+    L.push(`  and directed by the owner to be integrated. The check confirms each question against \`${QUESTION_MAP}\` and each`);
+    L.push('  page against `lesson.json`. The drafted wording is on a separate review sheet, never here.');
+  }
   L.push('');
   for (const [kind, part, name] of KINDS) {
     const gs = gaps.filter((g) => g.kind === kind);
@@ -380,8 +453,11 @@ export function renderSheet(doc, ctx) {
       L.push(`- **Authoring it would involve:** ${g.authoring}`);
       L.push(`- **New statements if authored:** ${g.wouldNeed}`);
       L.push(`- **Recommendation: ${g.recommendation.mark}.** ${g.recommendation.why}`);
-      if (g.closed) L.push(`- **Closed on ${g.closed.date} by ${g.closed.by.join(', ')}.** ${g.closed.how}`);
+      // A gap closed again after it was reopened (plan 015 A2c) prints the reopening first, in date order.
+      const closedLine = g.closed ? `- **Closed${g.reopened ? ' again' : ''} on ${g.closed.date} by ${g.closed.by.join(', ')}.** ${g.closed.how}` : null;
+      if (closedLine && !g.reopened) L.push(closedLine);
       if (g.reopened) L.push(`- **Reopened on ${g.reopened.date}.** ${g.reopened.why} (It had been closed on ${g.reopened.closedBefore.date} by ${g.reopened.closedBefore.by.join(', ')}: ${g.reopened.closedBefore.how})`);
+      if (closedLine && g.reopened) L.push(closedLine);
       L.push(`- Owner: ${g.owner ?? 'author | leave out | later'}`);
       L.push('');
     }

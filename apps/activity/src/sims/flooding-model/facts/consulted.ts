@@ -21,7 +21,7 @@
 // Each kind is one fact: the seq it was first seen, every seq, the completed
 // run it followed and the run open at the time.
 
-import type { FloodConsultedFact, FloodConsultedKind, StudentEventEntry } from "@hazbot/contracts";
+import type { EvidenceEntry, FloodConsultedFact, FloodConsultedKind } from "@hazbot/contracts";
 import { createFloodRunTracker } from "../run-lifecycle";
 
 const GAUGE = /^gauge\d+$/;
@@ -34,12 +34,15 @@ export interface FloodConsultedEvent {
   readonly openRunSeq: number | null;
 }
 
-// Every consulting event among `events` (the page's student-event entries, in order).
-export function floodConsultedEvents(events: readonly StudentEventEntry[]): FloodConsultedEvent[] {
+// Every consulting event among `events` (the page's student-event entries, in order). Plan 018, X1 Defect 1: the
+// record's `session` entries may be among them (a load of the page; run-lifecycle.ts); every other kind is skipped.
+export function floodConsultedEvents(events: readonly EvidenceEntry[]): FloodConsultedEvent[] {
   const tracker = createFloodRunTracker();
   const out: FloodConsultedEvent[] = [];
   let tab: string | null = null;
   for (const e of events) {
+    if (e.kind === "session") tracker.observeSession?.(e.seq);
+    if (e.kind !== "student-event") continue;
     const openRunSeq = tracker.openSeq;
     tracker.observe(e.name, e.data, e.seq);
     const student = e.actor === "student";
@@ -81,7 +84,7 @@ export function floodConsultedEvents(events: readonly StudentEventEntry[]): Floo
 // One fact per kind (and tab or layer), in order of first sight. `completedEnds`
 // are the page's completed runs as [run number, endedSeq], in order.
 export function floodConsulted(
-  events: readonly StudentEventEntry[],
+  events: readonly EvidenceEntry[],
   completedEnds: readonly (readonly [number, number])[],
 ): FloodConsultedFact[] {
   const byKey = new Map<string, { first: FloodConsultedEvent; seqs: number[] }>();

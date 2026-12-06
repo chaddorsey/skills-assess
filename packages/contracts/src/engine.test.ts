@@ -202,9 +202,11 @@ describe("the other closed lists", () => {
     expect(EVIDENCE_KINDS.indexOf("statement")).toBe(15);
     expect(EVIDENCE_KINDS.indexOf("time-course")).toBe(16);
     expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
-    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "replay"]);
-    expect(EVIDENCE_KINDS.at(-1)).toBe("replay");
-    expect(EVIDENCE_KINDS).toHaveLength(22);
+    // Plan 018 unit I1 (2026-12-05): + `rationale` (a reply to "Why?", TD3), appended after `replay`: 22 -> 23 kinds,
+    // `replay` no longer last. Every index above is unchanged.
+    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "replay", "rationale"]);
+    expect(EVIDENCE_KINDS.at(-1)).toBe("rationale");
+    expect(EVIDENCE_KINDS).toHaveLength(23);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

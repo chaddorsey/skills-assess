@@ -86,9 +86,20 @@ export type ClaimReveal =
       readonly minimumRuns: number;
       readonly availableOn: readonly ClaimRevealOffer[];
       readonly partCannotShow: ClaimPartCannotShow | null;
+      // Pages of availableOn whose own instruction cannot meet the conditions
+      // (plan 015 unit 015-F1, the owner's answer f4-reveal-026 of 2026-12-05:
+      // "Record the page as unable to reveal the claim; do not loosen the
+      // condition."). Empty for every claim but ST-F-026 (a5p2).
+      readonly instructionCannotReveal: readonly string[];
     }
   | { readonly kind: "see-counterpart"; readonly counterpart: string; readonly partCannotShow: ClaimPartCannotShow | null }
   | { readonly kind: "cannot-show"; readonly reason: string };
+
+// Plan 018 unit F1 (the owner's answer D13, 2026-12-05): the moment a run has shown enough of a flood claim
+// (design section 4.1): A past the peak; B past the peak and still flooded; C flooded after the rain stopped; D the
+// flood came and went; E past the peak with a gauge above its baseline; and the water-table line at the top of the
+// ground for ST-F-034. Data for unit F2; nothing reads it yet.
+export type SeenEnoughCondition = "A" | "B" | "C" | "D" | "E" | "water-table-at-surface";
 
 // One claim record (G1) with its reveal entry (G3).
 export interface ClaimMapRecord {
@@ -105,6 +116,8 @@ export interface ClaimMapRecord {
   // A misconception statement's counterpart statements (G1); empty otherwise.
   readonly counterparts: readonly string[];
   readonly reveal: ClaimReveal;
+  // Plan 018 F1: present only on flood records that have one (absent on the rest and on every wildfire record).
+  readonly seenEnough?: SeenEnoughCondition;
 }
 
 // One experience (or skill) of G4's vocabulary.
@@ -190,7 +203,10 @@ export type ClaimRunPiece =
   // One run on one page, kept as its own piece because the comparison needs a
   // setting no single page varies (flood's time period; the owner's ruling 3
   // on G3: runs on two pages are never joined into one revealing comparison).
-  | { readonly kind: "separate-page-run"; readonly via: string | null; readonly run: ClaimRunRef; readonly values: readonly ClaimSettingValue[] };
+  // `arm`: the time period the run is in, the arm of the comparison it is
+  // (plan 015 unit 015-F1, the owner's answer f5-period-claims of 2026-12-05).
+  // Such pieces are listed only once runs in every arm are (see reveal.ts).
+  | { readonly kind: "separate-page-run"; readonly via: string | null; readonly run: ClaimRunRef; readonly arm: ClaimValue; readonly values: readonly ClaimSettingValue[] };
 
 export type ClaimPredictionPiece =
   // A thinking-box version built with the fill-in frame (wildfire), whose

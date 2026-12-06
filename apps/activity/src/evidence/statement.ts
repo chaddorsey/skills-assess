@@ -5,6 +5,7 @@ import {
   FRAME_DIRECTIONS,
   FRAME_OUTCOMES,
   FRAME_VARIABLES,
+  NO_EVIDENCE_REASONS,
   PRESENTERS,
   SIBLINGS,
   STATEMENT_RESPONSES,
@@ -45,6 +46,9 @@ type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 //    skipped). It is the one optional key; a posing never carries it. Agree
 //    and disagree may cite any number of runs here (the card offers one or
 //    two); the record's reader does not cap the list.
+//  - plan 018, unit I1 (TD2; the owner's answer D1): an agree or disagree MAY instead cite nothing, with an empty
+//    `evidence` list and `noEvidence` one of NO_EVIDENCE_REASONS (written after `evidence`). `noEvidence` is allowed
+//    on agree and disagree only, and only with an empty list; an agree or disagree without it still needs a run.
 // Only `statement` entries are looked at; every other kind passes untouched,
 // so nothing about how an existing kind is written or read changes.
 
@@ -56,6 +60,8 @@ const SIGN_WORD_ACTIONS = ["showSigns", "changeSign", "familyDeliberate"];
 const ANSWER_KEYS = ["kind", "statementId", "posedSeq", "response", "evidence", "prediction", "assistance", "supportSeq"] as const;
 // Plan 012, unit G15: an opinion answer has neither `evidence` nor `prediction`.
 const OPINION_KEYS = ["kind", "statementId", "posedSeq", "response", "assistance", "supportSeq"] as const;
+// Plan 018, unit I1: an uncited agree or disagree.
+const UNCITED_KEYS = ["kind", "statementId", "posedSeq", "response", "evidence", "noEvidence", "prediction", "assistance", "supportSeq"] as const;
 // Plan 010, unit C10: the one optional key of an answer.
 const OPTIONAL_ANSWER_KEYS = ["certainty"] as const;
 const STAMPS = ["seq", "at", "rung"];
@@ -92,7 +98,8 @@ export function statementProblem(x: unknown): string | null {
   if (!isText(x.statementId)) return "statementId is missing or empty";
   const posed = x.response === null;
   const bySibling = posed && x.presenter === "sibling";
-  const allowed: readonly string[] = bySibling ? SIBLING_POSED_KEYS : posed ? POSED_KEYS : x.response === "opinion" ? OPINION_KEYS : ANSWER_KEYS;
+  const uncited = !posed && "noEvidence" in x;
+  const allowed: readonly string[] = bySibling ? SIBLING_POSED_KEYS : posed ? POSED_KEYS : x.response === "opinion" ? OPINION_KEYS : uncited ? UNCITED_KEYS : ANSWER_KEYS;
   const optional: readonly string[] = posed ? [] : OPTIONAL_ANSWER_KEYS;
   const extra = Object.keys(x).find((k) => !allowed.includes(k) && !optional.includes(k) && !STAMPS.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a statement ${posed ? "posing" : "answer"}`;
@@ -118,6 +125,13 @@ export function statementProblem(x: unknown): string | null {
   for (let i = 0; i < x.evidence.length; i++) {
     const p = refProblem(x.evidence[i], i);
     if (p !== null) return p;
+  }
+  if (uncited) {
+    if (x.response !== "agree" && x.response !== "disagree") return "only an agree or disagree may cite no evidence";
+    if (!oneOf(NO_EVIDENCE_REASONS, x.noEvidence)) return "noEvidence is not one of the reasons";
+    if (x.evidence.length !== 0) return `an ${x.response} with noEvidence cites nothing`;
+    if (x.prediction !== null) return `${x.response} carries no prediction`;
+    return null;
   }
   if (x.response === "wonder") {
     const p = x.prediction;
@@ -194,6 +208,8 @@ export function orderedStatement(x: StatementDraft): object {
     posedSeq: x.posedSeq,
     response: x.response,
     evidence: x.evidence.map((r) => (r.kind === "run" ? { kind: r.kind, run: r.run } : { kind: r.kind })),
+    // Plan 018, unit I1: only on an uncited answer, so every other answer keeps its bytes.
+    ...("noEvidence" in x ? { noEvidence: x.noEvidence } : {}),
     prediction:
       x.prediction === null
         ? null

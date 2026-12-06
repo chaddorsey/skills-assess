@@ -47,7 +47,51 @@ import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
 import { floodRunLifecycle } from "../run-lifecycle";
 import { deriveFloodFacts } from "./fold";
-import { buildClaimsPart, type ClaimsInput } from "../../../claims/snapshot-part";
+import {
+  buildClaimTiersPart,
+  buildClaimsPart,
+  buildMomentMenus,
+  checkMomentPick,
+  checkPick,
+  pointingTarget,
+  type Carried,
+  type PickCheck,
+  deriveRevisits,
+  deriveSeenEnough,
+  revisitBasis,
+  type ClaimsInput,
+  type RevisitBasis,
+  type RevisitLink,
+} from "../../../claims/snapshot-part";
+
+// Plan 018, unit I4: bringing a claim back (claims/stances.ts), passed through
+// for the flood card (features/flood-statement.ts), which may not import
+// src/claims itself (claims/unchanged.test.ts). Not part of any snapshot: no
+// snapshot's bytes or schema change.
+export { deriveRevisits, revisitBasis, type RevisitBasis, type RevisitLink };
+// Plan 018, unit S2: the moment menus and the pick checks, passed through for
+// the flood external's rule path (engine/external/flood.ts), which may not
+// import src/claims itself. Not part of any snapshot.
+export { buildMomentMenus, checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck };
+
+// Plan 018, unit F2: options that add parts. `tiers: true` adds `seenEnough`
+// (claims/seen-enough-moments.ts via claims/snapshot-part.ts, on
+// ./seen-enough.ts: the reads, seen-enough moments, visits and runs left
+// open), written last, checked by snapshot.tiers.schema.json; without it
+// nothing is computed, the bytes are what they were, and snapshot.schema.json
+// keeps its bytes.
+// Plan 018, unit F4: `claimTiers: true` adds `claimTiers`, written last
+// (claims/snapshot-part.ts `buildClaimTiersPart`: per claim its kind, stance
+// history, evidence tiers and path position on this page), checked by
+// snapshot.claim-tiers.schema.json. Its own option, not `tiers`, because unit
+// F2's seen-enough.test.ts pins that `tiers: true` adds only `seenEnough` and
+// that snapshot.tiers.schema.json describes only that key (docs/completion/018-F4.md).
+// Without it nothing is computed, and the bytes and both earlier schemas are
+// what they were.
+export interface FloodSnapshotParts {
+  readonly tiers?: boolean;
+  readonly claimTiers?: boolean;
+}
 
 const TABLE: readonly FloodPageRow[] = FLOOD_PAGE_TABLE;
 const STATEMENTS: readonly StatementRow[] = FLOOD_STATEMENTS;
@@ -102,7 +146,10 @@ function statementsOf(pageEntries: readonly EvidenceEntry[], page: string): Floo
 // completed-run check are over the whole record).
 function conditionsOf(entries: readonly EvidenceEntry[], pageEntries: readonly EvidenceEntry[]): FloodSnapshotConditions {
   const tracker = floodRunLifecycle.create();
-  for (const e of entries) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+  for (const e of entries) {
+    if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+    else if (e.kind === "session") tracker.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
+  }
   let latest: StatementPosedEntry | null = null;
   for (const e of pageEntries) if (isPosing(e)) latest = e;
   const answered = latest !== null && pageEntries.some((e) => isAnswer(e) && e.posedSeq === latest!.seq);
@@ -113,7 +160,7 @@ function conditionsOf(entries: readonly EvidenceEntry[], pageEntries: readonly E
   };
 }
 
-export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: string, claims?: ClaimsInput): FloodSnapshot {
+export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: string, claims?: ClaimsInput, parts?: FloodSnapshotParts): FloodSnapshot {
   const pageEntries = entries.map(upgradeEntry).filter((e) => e.rung === page);
   const raw: FloodSnapshot = {
     schema: FLOOD_SNAPSHOT_SCHEMA_ID,
@@ -130,6 +177,8 @@ export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: stri
     conditions: conditionsOf(entries, pageEntries),
     truncatedPaths: [],
     ...(claims ? { claims: buildClaimsPart(entries, page, claims) } : {}),
+    ...(parts?.tiers === true ? { seenEnough: deriveSeenEnough(entries, page) } : {}),
+    ...(parts?.claimTiers === true ? { claimTiers: buildClaimTiersPart(entries, page) } : {}),
   };
   const paths: string[] = [];
   const cutSnapshot = truncateStrings(raw, SNAPSHOT_TEXT_MAX, paths) as FloodSnapshot;

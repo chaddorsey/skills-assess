@@ -417,80 +417,7 @@
       "produced": {
         "derivable": true,
         "limited": true,
-        "pieces": [
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a3p4",
-              "run": 1,
-              "startedSeq": 5,
-              "endedSeq": 6,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 1,
-              "startedSeq": 32,
-              "endedSeq": 33,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 2,
-              "startedSeq": 35,
-              "endedSeq": 38,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 3,
-              "startedSeq": 42,
-              "endedSeq": 43,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          }
-        ]
+        "pieces": []
       },
       "consulted": {
         "derivable": true,
@@ -542,152 +469,7 @@
       "produced": {
         "derivable": true,
         "limited": true,
-        "pieces": [
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a3p4",
-              "run": 1,
-              "startedSeq": 5,
-              "endedSeq": 6,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a3p4",
-              "run": 2,
-              "startedSeq": 10,
-              "endedSeq": 11,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 1,
-              "startedSeq": 16,
-              "endedSeq": 17,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "future"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 2,
-              "startedSeq": 21,
-              "endedSeq": 22,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "future"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a5p4",
-              "run": 3,
-              "startedSeq": 24,
-              "endedSeq": 25,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "future"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 1,
-              "startedSeq": 32,
-              "endedSeq": 33,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 2,
-              "startedSeq": 35,
-              "endedSeq": 38,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 3,
-              "startedSeq": 42,
-              "endedSeq": 43,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          }
-        ]
+        "pieces": []
       },
       "consulted": {
         "derivable": true,
@@ -800,7 +582,40 @@
         "pieces": []
       },
       "produced": {
-        "derivable": false
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "kind": "runs",
+            "via": null,
+            "runs": [
+              {
+                "page": "a4p5",
+                "run": 1,
+                "startedSeq": 32,
+                "endedSeq": 33,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              {
+                "page": "a4p5",
+                "run": 2,
+                "startedSeq": 35,
+                "endedSeq": 38,
+                "assistance": "unaided",
+                "supportSeq": null
+              }
+            ],
+            "zones": [],
+            "differsOn": [
+              {
+                "id": "levees",
+                "from": "none",
+                "to": "placed on one bank"
+              }
+            ]
+          }
+        ]
       },
       "consulted": {
         "derivable": true,
@@ -895,7 +710,40 @@
         "pieces": []
       },
       "produced": {
-        "derivable": false
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "kind": "runs",
+            "via": null,
+            "runs": [
+              {
+                "page": "a4p5",
+                "run": 1,
+                "startedSeq": 32,
+                "endedSeq": 33,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              {
+                "page": "a4p5",
+                "run": 2,
+                "startedSeq": 35,
+                "endedSeq": 38,
+                "assistance": "unaided",
+                "supportSeq": null
+              }
+            ],
+            "zones": [],
+            "differsOn": [
+              {
+                "id": "levees",
+                "from": "none",
+                "to": "placed on one bank"
+              }
+            ]
+          }
+        ]
       },
       "consulted": {
         "derivable": false
@@ -992,6 +840,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "time-period",
@@ -1010,6 +859,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "future",
             "values": [
               {
                 "id": "time-period",
@@ -1028,6 +878,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "time-period",
@@ -1046,6 +897,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "time-period",
@@ -1064,6 +916,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "time-period",
@@ -1128,6 +981,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "rain-amount",
@@ -1154,6 +1008,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "future",
             "values": [
               {
                 "id": "rain-amount",
@@ -1180,6 +1035,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "future",
             "values": [
               {
                 "id": "rain-amount",
@@ -1236,6 +1092,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "future",
             "values": [
               {
                 "id": "rain-amount",
@@ -1262,6 +1119,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "rain-amount",
@@ -1288,6 +1146,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "rain-amount",
@@ -1314,6 +1173,7 @@
               "assistance": "unaided",
               "supportSeq": null
             },
+            "arm": "present",
             "values": [
               {
                 "id": "rain-amount",
@@ -1486,52 +1346,7 @@
       "produced": {
         "derivable": true,
         "limited": true,
-        "pieces": [
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 2,
-              "startedSeq": 35,
-              "endedSeq": 38,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "rain-amount",
-                "value": "heavy"
-              },
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
-              "page": "a4p5",
-              "run": 3,
-              "startedSeq": 42,
-              "endedSeq": 43,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "values": [
-              {
-                "id": "rain-amount",
-                "value": "heavy"
-              },
-              {
-                "id": "time-period",
-                "value": "present"
-              }
-            ]
-          }
-        ]
+        "pieces": []
       },
       "consulted": {
         "derivable": true,
@@ -1599,6 +1414,233 @@
             "which": null,
             "seq": 27,
             "followsRun": 3,
+            "assistance": "unaided",
+            "supportSeq": null
+          }
+        ]
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-034",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "consulted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "page": "a3p4",
+            "display": "gauge1",
+            "which": "gauge1",
+            "seq": 8,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          {
+            "page": "a5p4",
+            "display": "gauge2",
+            "which": "gauge2",
+            "seq": 19,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          {
+            "page": "a5p4",
+            "display": "graph",
+            "which": null,
+            "seq": 20,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          }
+        ]
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-035",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": false
+      },
+      "consulted": {
+        "derivable": false
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-036",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": false
+      },
+      "consulted": {
+        "derivable": false
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-042",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": true,
+        "limited": false,
+        "pieces": [
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a3p4",
+              "run": 1,
+              "startedSeq": 5,
+              "endedSeq": 6,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          },
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a3p4",
+              "run": 2,
+              "startedSeq": 10,
+              "endedSeq": 11,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          },
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a5p4",
+              "run": 1,
+              "startedSeq": 16,
+              "endedSeq": 17,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          },
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a5p4",
+              "run": 2,
+              "startedSeq": 21,
+              "endedSeq": 22,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          },
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a5p4",
+              "run": 3,
+              "startedSeq": 24,
+              "endedSeq": 25,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          },
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a4p5",
+              "run": 1,
+              "startedSeq": 32,
+              "endedSeq": 33,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          },
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a4p5",
+              "run": 2,
+              "startedSeq": 35,
+              "endedSeq": 38,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          },
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a4p5",
+              "run": 3,
+              "startedSeq": 42,
+              "endedSeq": 43,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        ]
+      },
+      "consulted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "page": "a5p4",
+            "display": "graph",
+            "which": null,
+            "seq": 20,
+            "followsRun": 1,
             "assistance": "unaided",
             "supportSeq": null
           }
@@ -2069,8 +2111,9 @@
       "ST-F-005",
       "ST-F-006",
       "ST-F-008",
-      "ST-F-020",
-      "ST-F-023"
+      "ST-F-011",
+      "ST-F-015",
+      "ST-F-034"
     ],
     "claims": [
       {
@@ -2199,7 +2242,7 @@
       },
       {
         "id": "ST-F-011",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
           "produced": "empty",
@@ -2207,21 +2250,14 @@
           "stated": "empty"
         },
         "reveals": "in-full",
-        "outOfReachBecause": [
-          {
-            "kind": "requires",
-            "edge": "DE-F-08",
-            "to": "ST-F-008",
-            "status": "not-observed"
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-014",
         "inReach": false,
         "evidence": {
           "predicted": "pieces",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "pieces",
           "stated": "pieces"
         },
@@ -2230,7 +2266,6 @@
           {
             "kind": "evidenced",
             "headings": [
-              "produced",
               "stated"
             ]
           }
@@ -2238,22 +2273,15 @@
       },
       {
         "id": "ST-F-015",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "pieces",
           "stated": "empty"
         },
         "reveals": "separate-page-piece",
-        "outOfReachBecause": [
-          {
-            "kind": "evidenced",
-            "headings": [
-              "produced"
-            ]
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-019",
@@ -2276,15 +2304,22 @@
       },
       {
         "id": "ST-F-020",
-        "inReach": true,
+        "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "not-derivable",
+          "produced": "pieces",
           "consulted": "pieces",
           "stated": "empty"
         },
         "reveals": "in-full",
-        "outOfReachBecause": []
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
       },
       {
         "id": "ST-F-021",
@@ -2307,15 +2342,22 @@
       },
       {
         "id": "ST-F-023",
-        "inReach": true,
+        "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "not-derivable",
+          "produced": "pieces",
           "consulted": "not-derivable",
           "stated": "empty"
         },
         "reveals": "in-full",
-        "outOfReachBecause": []
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
       },
       {
         "id": "ST-F-026",
@@ -2378,10 +2420,6 @@
             ]
           },
           {
-            "kind": "any-of",
-            "group": "ANY-F-028-routes"
-          },
-          {
             "kind": "page",
             "reveals": "not-offered"
           }
@@ -2428,18 +2466,12 @@
         "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "pieces",
           "stated": "empty"
         },
         "reveals": "not-offered",
         "outOfReachBecause": [
-          {
-            "kind": "evidenced",
-            "headings": [
-              "produced"
-            ]
-          },
           {
             "kind": "page",
             "reveals": "not-offered"
@@ -2448,6 +2480,71 @@
       },
       {
         "id": "ST-F-032",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "pieces",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "reveals": "in-full",
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-F-034",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "reveals": "in-full",
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-F-035",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "reveals": "cannot-show",
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-036",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "reveals": "cannot-show",
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-042",
         "inReach": false,
         "evidence": {
           "predicted": "empty",

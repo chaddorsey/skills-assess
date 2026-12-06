@@ -1,0 +1,17 @@
+[
+  { "when": "setting-changed", "index": 1, "proposal": { "actions": [ { "type": "goHome" } ] } },
+  { "when": "setting-changed", "index": 1, "proposal": { "pick": { "claim": "ST-F-005", "move": "pose:flood-card" },
+    "intent": { "name": "rival", "target": "ST-F-005", "rung": 6 }, "words": "" } },
+  { "when": "setting-changed", "index": 1, "proposal": { "pick": { "claim": "ST-F-020", "move": "attend:hazbot" },
+    "actions": [ { "type": "goHome" } ] } },
+  { "when": "setting-changed", "index": 1, "proposal": { "pick": { "claim": "ST-F-008", "move": "attend:hazbot" },
+    "actions": [ { "type": "pointAt", "target": { "kind": "anchor", "id": "levees-button" } } ] } },
+  { "when": "setting-changed", "index": 1, "proposal": { "pick": { "claim": "ST-F-008", "move": "attend:hazbot" },
+    "actions": [ { "type": "say" } ] } },
+  { "when": "setting-changed", "index": 1, "proposal": { "pick": { "claim": "ST-F-005", "move": "pose:flood-card" },
+    "intent": { "name": "compare", "target": "ST-F-005", "rung": 6 } } },
+  { "when": "setting-changed", "index": 1, "proposal": { "pick": { "claim": "ST-F-005", "move": "pose:flood-card" },
+    "intent": { "name": "rival", "target": "ST-F-005", "rung": 5 } } },
+  { "when": "setting-changed", "index": 1, "proposal": { "pick": { "claim": "ST-F-005", "move": "pose:flood-card" },
+    "intent": { "name": "rival", "target": "ST-F-005", "rung": 6 } } }
+]

@@ -102,6 +102,8 @@ export function deriveRunCores(
   const starts = new Map<number, StudentEntry>();
   const runs: CompletedRun[] = [];
   for (const e of entries) {
+    // Plan 018, X1 Defect 1: a load of the page (run-lifecycle.ts, flood's `observeSession`).
+    if (e.kind === "session") tracker.observeSession?.(e.seq);
     if (e.kind !== "student-event") continue;
     const t = tracker.observe(e.name, e.data, e.seq);
     if (t.kind === "started") starts.set(t.startedSeq, e);

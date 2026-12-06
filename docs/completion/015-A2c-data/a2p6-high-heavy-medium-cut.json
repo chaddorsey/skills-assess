@@ -1,0 +1,4233 @@
+{
+ "page": "a2p6",
+ "level": "High",
+ "rain": "Heavy",
+ "storm": "Medium",
+ "runIndexOnPage": 3,
+ "cut": true,
+ "started": {
+  "rainIntensity": "heavy",
+  "stormDuration": 2,
+  "startingWaterLevel": "high",
+  "simulationLength": 14,
+  "presetName": "past",
+  "activeTimePeriod": "past",
+  "levees": []
+ },
+ "endedReason": "SimulationRestarted",
+ "loggedOutcome": {
+  "timeInDays": 1.75,
+  "floodAreaAcres": 477.6045,
+  "baselineCrossSections": [
+   {
+    "center": {
+     "waterDepth": 0,
+     "waterSaturation": 0.6667
+    },
+    "left": {
+     "waterDepth": 0,
+     "waterSaturation": 0.6667
+    },
+    "right": {
+     "waterDepth": 0,
+     "waterSaturation": 0.6667
+    },
+    "leftLevee": {
+     "waterDepth": 0,
+     "leveeHeight": 0
+    },
+    "rightLevee": {
+     "waterDepth": 0,
+     "leveeHeight": 0
+    }
+   },
+   {
+    "center": {
+     "waterDepth": 0,
+     "waterSaturation": 0.6667
+    },
+    "left": {
+     "waterDepth": 0,
+     "waterSaturation": 0.6667
+    },
+    "right": {
+     "waterDepth": 0,
+     "waterSaturation": 0.6667
+    },
+    "leftLevee": {
+     "waterDepth": 0,
+     "leveeHeight": 0
+    },
+    "rightLevee": {
+     "waterDepth": 0,
+     "leveeHeight": 0
+    }
+   },
+   {
+    "center": {
+     "waterDepth": 0,
+     "waterSaturation": 0.6667
+    },
+    "left": {
+     "waterDepth": 0,
+     "waterSaturation": 0.6667
+    },
+    "right": {
+     "waterDepth": 0,
+     "waterSaturation": 0.6667
+    },
+    "leftLevee": {
+     "waterDepth": 0,
+     "leveeHeight": 0
+    },
+    "rightLevee": {
+     "waterDepth": 0,
+     "leveeHeight": 0
+    }
+   }
+  ],
+  "finalCrossSections": [
+   {
+    "center": {
+     "waterDepth": 0.3853,
+     "waterSaturation": 1
+    },
+    "left": {
+     "waterDepth": 0,
+     "waterSaturation": 1
+    },
+    "right": {
+     "waterDepth": 0.2629,
+     "waterSaturation": 1
+    },
+    "leftLevee": {
+     "waterDepth": 0.4458,
+     "leveeHeight": 0
+    },
+    "rightLevee": {
+     "waterDepth": 0.1067,
+     "leveeHeight": 0
+    }
+   },
+   {
+    "center": {
+     "waterDepth": 0.047,
+     "waterSaturation": 1
+    },
+    "left": {
+     "waterDepth": 0,
+     "waterSaturation": 1
+    },
+    "right": {
+     "waterDepth": 0,
+     "waterSaturation": 1
+    },
+    "leftLevee": {
+     "waterDepth": 0,
+     "leveeHeight": 0
+    },
+    "rightLevee": {
+     "waterDepth": 0,
+     "leveeHeight": 0
+    }
+   },
+   {
+    "center": {
+     "waterDepth": 0.2012,
+     "waterSaturation": 1
+    },
+    "left": {
+     "waterDepth": 0,
+     "waterSaturation": 1
+    },
+    "right": {
+     "waterDepth": 0,
+     "waterSaturation": 1
+    },
+    "leftLevee": {
+     "waterDepth": 0.1992,
+     "leveeHeight": 0
+    },
+    "rightLevee": {
+     "waterDepth": 0.2237,
+     "leveeHeight": 0
+    }
+   }
+  ]
+ },
+ "derived": {
+  "gauge1.left.firstHourSaturationAtLeast1": 39,
+  "gauge1.left.firstHourWaterOnLand": null,
+  "gauge1.left.startSaturation": 0.6666666666666666,
+  "gauge1.left.maxSaturation": 1,
+  "gauge2.left.firstHourSaturationAtLeast1": 39,
+  "gauge2.left.firstHourWaterOnLand": null,
+  "gauge2.left.startSaturation": 0.6666666666666666,
+  "gauge2.left.maxSaturation": 1,
+  "gauge3.left.firstHourSaturationAtLeast1": 39,
+  "gauge3.left.firstHourWaterOnLand": null,
+  "gauge3.left.startSaturation": 0.6666666666666666,
+  "gauge3.left.maxSaturation": 1,
+  "gauge1.right.firstHourSaturationAtLeast1": 39,
+  "gauge1.right.firstHourWaterOnLand": 40,
+  "gauge1.right.startSaturation": 0.6666666666666666,
+  "gauge1.right.maxSaturation": 1.000001,
+  "gauge2.right.firstHourSaturationAtLeast1": 39,
+  "gauge2.right.firstHourWaterOnLand": null,
+  "gauge2.right.startSaturation": 0.6666666666666666,
+  "gauge2.right.maxSaturation": 1,
+  "gauge3.right.firstHourSaturationAtLeast1": 39,
+  "gauge3.right.firstHourWaterOnLand": null,
+  "gauge3.right.startSaturation": 0.6666666666666666,
+  "gauge3.right.maxSaturation": 1,
+  "firstHourFloodedAbove1Acre": 39,
+  "peakFloodAcres": 463.0198577777522,
+  "gauge1FloodLevelDrawnFirstHour": 40,
+  "hoursSampled": 43
+ },
+ "samplerError": null,
+ "rows": [
+  {
+   "hour": 0,
+   "day": 0,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 1,
+   "day": 0.041666666666666664,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 2,
+   "day": 0.08333333333333333,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 3,
+   "day": 0.125,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 4,
+   "day": 0.16666666666666666,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 5,
+   "day": 0.20833333333333334,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 6,
+   "day": 0.25,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 7,
+   "day": 0.2916666666666667,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 8,
+   "day": 0.3333333333333333,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 9,
+   "day": 0.375,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 10,
+   "day": 0.4166666666666667,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 11,
+   "day": 0.4583333333333333,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 12,
+   "day": 0.5,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 13,
+   "day": 0.5416666666666666,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 14,
+   "day": 0.5833333333333334,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 15,
+   "day": 0.625,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 16,
+   "day": 0.6666666666666666,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 17,
+   "day": 0.7083333333333334,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 18,
+   "day": 0.75,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 19,
+   "day": 0.7916666666666666,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 20,
+   "day": 0.8333333333333334,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 21,
+   "day": 0.875,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 22,
+   "day": 0.9166666666666666,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 23,
+   "day": 0.9583333333333334,
+   "weather": "partlyCloudy",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6666666666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.3,
+      "h": 9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.4,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 24,
+   "day": 1,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6722916666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6722916666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6722916666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6722916666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6722916666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6722916666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6722916666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6722916666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6722916666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.1,
+      "h": 9.1
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.3,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79.1,
+      "h": 1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 25,
+   "day": 1.0416666666666667,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.6947916666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6947916666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6947916666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6947916666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6947916666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6947916666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.6947916666666666,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.6947916666666666,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.6947916666666666,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 69.4,
+      "h": 9.5
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 79,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 78.7,
+      "h": 1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 26,
+   "day": 1.0833333333333333,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.7172916666666665,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7172916666666665,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7172916666666665,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.7172916666666665,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7172916666666665,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7172916666666665,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.7172916666666665,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7172916666666665,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7172916666666665,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 68.7,
+      "h": 9.9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 78.7,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 78.4,
+      "h": 0.9
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 27,
+   "day": 1.125,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.7397916666666665,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7397916666666665,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7397916666666665,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.7397916666666665,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7397916666666665,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7397916666666665,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.7397916666666665,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7397916666666665,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7397916666666665,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 68,
+      "h": 10.3
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 78.3,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 78,
+      "h": 0.8
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 28,
+   "day": 1.1666666666666667,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.7622916666666665,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7622916666666665,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7622916666666665,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.7622916666666665,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7622916666666665,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7622916666666665,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.7622916666666665,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7622916666666665,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7622916666666665,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 67.2,
+      "h": 10.7
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 78,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 77.7,
+      "h": 0.7
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 29,
+   "day": 1.2083333333333333,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.7847916666666664,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7847916666666664,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7847916666666664,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.7847916666666664,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7847916666666664,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7847916666666664,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.7847916666666664,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.7847916666666664,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.7847916666666664,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 66.5,
+      "h": 11.1
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 77.7,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 77.3,
+      "h": 0.7
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 30,
+   "day": 1.25,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.8072916666666664,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8072916666666664,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8072916666666664,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8072916666666664,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8072916666666664,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8072916666666664,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8072916666666664,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8072916666666664,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8072916666666664,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 65.8,
+      "h": 11.4
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 77.3,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 76.8,
+      "h": 0.6
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 31,
+   "day": 1.2916666666666667,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.8297916666666664,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8297916666666664,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8297916666666664,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8297916666666664,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8297916666666664,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8297916666666664,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8297916666666664,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8297916666666664,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8297916666666664,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 65.1,
+      "h": 11.3
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 76.5,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 76.1,
+      "h": 0.5
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 32,
+   "day": 1.3333333333333333,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.8522916666666663,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8522916666666663,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8522916666666663,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8522916666666663,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8522916666666663,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8522916666666663,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8522916666666663,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8522916666666663,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8522916666666663,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 64.5,
+      "h": 11.2
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 75.8,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 75.3,
+      "h": 0.5
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 33,
+   "day": 1.375,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.8747916666666663,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8747916666666663,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8747916666666663,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8747916666666663,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8747916666666663,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8747916666666663,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8747916666666663,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8747916666666663,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8747916666666663,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 63.8,
+      "h": 11.1
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 75,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 74.5,
+      "h": 0.6
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 34,
+   "day": 1.4166666666666667,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.8972916666666663,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8972916666666663,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8972916666666663,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8972916666666663,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8972916666666663,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8972916666666663,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.8972916666666663,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.8972916666666663,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.8972916666666663,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 63.5,
+      "h": 11.1
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 74.7,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 74,
+      "h": 0.6
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 35,
+   "day": 1.4583333333333333,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.9197916666666662,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9197916666666662,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9197916666666662,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.9197916666666662,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9197916666666662,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9197916666666662,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.9197916666666662,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9197916666666662,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9197916666666662,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 62.5,
+      "h": 11
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 73.5,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 72.7,
+      "h": 0.8
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 36,
+   "day": 1.5,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.9422916666666662,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9422916666666662,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9422916666666662,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.9422916666666662,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9422916666666662,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9422916666666662,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.9422916666666662,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9422916666666662,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9422916666666662,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 61.8,
+      "h": 10.9
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 72.8,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 71.9,
+      "h": 0.9
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 37,
+   "day": 1.5416666666666667,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.9647916666666662,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9647916666666662,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9647916666666662,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.9647916666666662,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9647916666666662,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9647916666666662,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.9647916666666662,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9647916666666662,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9647916666666662,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 61.1,
+      "h": 10.8
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 72.1,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 71,
+      "h": 1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 38,
+   "day": 1.5833333333333333,
+   "weather": "heavyRain",
+   "floodAreaAcres": 0,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 0.9872916666666661,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9872916666666661,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9872916666666661,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.9872916666666661,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9872916666666661,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9872916666666661,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 0.9872916666666661,
+      "depth": 0
+     },
+     "left": {
+      "sat": 0.9872916666666661,
+      "depth": 0
+     },
+     "right": {
+      "sat": 0.9872916666666661,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 60.5,
+      "h": 10.7
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 71.3,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.2,
+      "h": 1.1
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 39,
+   "day": 1.625,
+   "weather": "heavyRain",
+   "floodAreaAcres": 314.88864711110705,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.045
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.045
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.045
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 60.1,
+      "h": 10.7
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.7,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 69.7,
+      "h": 1.2
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    }
+   }
+  },
+  {
+   "hour": 40,
+   "day": 1.6666666666666667,
+   "weather": "heavyRain",
+   "floodAreaAcres": 390.09642666665167,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.1242281694480433
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1.000001,
+      "depth": 0.005081758956120825
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.04200011790771946
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.11111181131918851
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 60.1,
+      "h": 10.7
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70.5,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 69.7,
+      "h": 1.2
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": true,
+     "box": {
+      "y": 70.9,
+      "h": 24.4
+     }
+    }
+   }
+  },
+  {
+   "hour": 41,
+   "day": 1.7083333333333333,
+   "weather": "heavyRain",
+   "floodAreaAcres": 430.86326044442353,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.27945207899091223
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1.000001,
+      "depth": 0.05345747375900689
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.04318306128251714
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.09964707238269177
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 60.1,
+      "h": 10.7
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 70,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 69.7,
+      "h": 1.2
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": true,
+     "box": {
+      "y": 70.7,
+      "h": 24.6
+     }
+    }
+   }
+  },
+  {
+   "hour": 42,
+   "day": 1.75,
+   "weather": "heavyRain",
+   "floodAreaAcres": 463.0198577777522,
+   "openTab": "gauge1",
+   "gauges": [
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.3734359711438606
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1.000001,
+      "depth": 0.15581795766610196
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.04462782261056318
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    },
+    {
+     "centre": {
+      "sat": 1.000001,
+      "depth": 0.24560495884209863
+     },
+     "left": {
+      "sat": 1,
+      "depth": 0
+     },
+     "right": {
+      "sat": 1,
+      "depth": 0
+     },
+     "leftLevee": false,
+     "rightLevee": false
+    }
+   ],
+   "svg": {
+    "left_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 60.1,
+      "h": 10.7
+     }
+    },
+    "center_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 69.6,
+      "h": 0
+     }
+    },
+    "right_water_line": {
+     "drawn": true,
+     "box": {
+      "y": 69.7,
+      "h": 1.2
+     }
+    },
+    "flood_left_water_level": {
+     "drawn": false,
+     "box": {
+      "y": 0,
+      "h": 0
+     }
+    },
+    "flood_right_water_level": {
+     "drawn": true,
+     "box": {
+      "y": 70.4,
+      "h": 24.9
+     }
+    }
+   }
+  }
+ ]
+}

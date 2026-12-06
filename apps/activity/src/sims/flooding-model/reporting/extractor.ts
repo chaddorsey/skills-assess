@@ -11,16 +11,34 @@
 // event shows the student opened or moved it (actor "student"), never because
 // it was on screen. A run's outcome is not read as a result: the record holds
 // only the end state (C1, needs:flood-time-course); only the levees present at
-// the end are read, as part of the run's set-up (plan 011 F3, decision D3). Flood has no statement entries yet; the
-// shared statement helper is applied and finds none.
+// the end are read, as part of the run's set-up (plan 011 F3, decision D3). Statement answers (plan 010 C13) go
+// through the shared statement helper.
+//
+// Plan 018, unit R1 (design section 10; docs/completion/018-R1.md): four items
+// from the flood stance surface, made by `stanceSurfaceDrafts` below from the
+// record alone. This file imports nothing that reaches a JSON module (the
+// replay, and so apps/activity/e2e/ct-report.spec.ts under Playwright, loads
+// it): the claim maps come from the contracts' generated tables. The linked
+// stance pairs (unit I4's `deriveRevisits`, claims/stances.ts) are not imported
+// here: src/claims/unchanged.test.ts pins which modules outside src/claims may
+// import from it, so they come in through `createFloodExtractor({ revisits })`
+// (see `RevisitSource`). A "Why?" reply's text is never read.
 
-import { FLOOD_IDEA_NODES, FLOOD_STATEMENTS, type EvidenceEntry, type StudentEventEntry } from "@hazbot/contracts";
+import {
+  FLOOD_IDEA_NODES,
+  FLOOD_STATEMENTS,
+  type AssistanceState,
+  type EvidenceEntry,
+  type StatementAnsweredEntry,
+  type StudentEventEntry,
+} from "@hazbot/contracts";
 import {
   bearsOnClaimKind,
   itemsFromDrafts,
   openingDrafts,
   opinionDrafts,
   runSetDrafts,
+  runsCanShowClaim,
   statementDrafts,
   summarise,
   thinkingDrafts,
@@ -32,6 +50,8 @@ import {
   type RecordRead,
   type RunView,
 } from "@hazbot/reporting";
+import { FLOOD_CLAIM_MAP } from "@hazbot/contracts";
+import { deriveRevisits } from "../../../claims/stances";
 import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
 import { createFloodRunTracker, floodRunLifecycle } from "../run-lifecycle";
@@ -71,7 +91,7 @@ interface FloodRun extends RunView<FloodCase>, CompletedRunRef {}
 const GAUGE = /^gauge\d+$/;
 const TIME_COURSE_TABS = new Set(["graph"]);
 
-function extract(record: RecordRead): EvidenceItem[] {
+function extract(record: RecordRead, revisits: RevisitSource): EvidenceItem[] {
   const page = record.activity.page;
   const entries: EvidenceEntry[] = record.entries.map(upgradeEntry);
   const runs: FloodRun[] = deriveRunCores(entries, floodRunLifecycle).map(({ core, start, end }) => ({
@@ -113,6 +133,7 @@ function extract(record: RecordRead): EvidenceItem[] {
   // Seqs of the student's events that consulted a time course (graph, gauge, slider).
   const timeCourse: number[] = [];
   for (const e of entries) {
+    if (e.kind === "session") tracker.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
     if (e.kind !== "student-event") continue;
     const openSeq = tracker.openSeq;
     tracker.observe(e.name, e.data, e.seq);
@@ -199,7 +220,119 @@ function extract(record: RecordRead): EvidenceItem[] {
   // bearing on no indicator.
   drafts.push(...opinionDrafts(entries, { page }));
 
-  return itemsFromDrafts(record, drafts);
+  // Plan 018, R1: the stance surface's four items.
+  drafts.push(...stanceSurfaceDrafts(entries, page, pageRuns, revisits));
+
+  return itemsFromDrafts(record, drafts).map(stampCued);
 }
 
-export const floodExtractor: Extractor = { sim: FLOOD_SIM, extract };
+// ---- Plan 018, unit R1: the stance surface (design section 10) -------------------
+//
+//  - gave-a-reason-for-a-stance (E5, recorded only): one item per `rationale`
+//    entry (unit I1) whose stance is a statement answer on this page; it rests
+//    on the stance and the reply, and its stamp is the reply's (`prompted-neutral`).
+//    A reply is attributed to its stance's page. Its text is never read; a
+//    skipped "Why?" writes no entry and so makes no item (ruling S4).
+//  - ran-after-saying-not-seen-yet (E4): an uncited answer "I haven't seen it
+//    yet" (`noEvidence: "not-seen-yet"`) on a statement a run can show, then the
+//    first run on this page started after it and completed (a run cut short is
+//    not a completed run, as for every run descriptor here). The item's stamp
+//    is `cued`, derived here from the record (the orchestrator's ruling in plan
+//    018, "Amendment 2026-12-05 (R1 bail-out)", item 4): nothing writes it live.
+//  - revised-a-stance-after-a-run (E6): one item per linked stance pair that
+//    the `revisits` source returns (unit I4's `deriveRevisits`: a claim brought
+//    back beside a later run), whatever the two answers are (I4: "agree after
+//    agree is linked exactly as disagree after agree is"; the facets `from` and
+//    `to` name both, and nothing judges them). It rests on the earlier answer,
+//    the posing, the reply, and the run's start and the moment's read; its stamp
+//    is the reply's. Only when the reply is on this page.
+//  - said-not-seen-yet-on-a-claim-no-run-can-show (E3, S6): "I haven't seen it
+//    yet" on a statement whose claim no run can show (`runsCanShowClaim` false).
+//    The card as built (unit I2, D6) offers no picker there, so it does not arise
+//    live today; built and tested on synthetic records. The card's own
+//    `cannot-show` reason (written by the card, not chosen) makes no item.
+// Every item names its statement in the facet `statement`.
+
+const NOT_SEEN_YET_RUN = "ran-after-saying-not-seen-yet";
+const isAnswer = (e: EvidenceEntry): e is StatementAnsweredEntry => e.kind === "statement" && e.response !== null;
+const noEvidenceOf = (a: StatementAnsweredEntry): string | null => ("noEvidence" in a && typeof a.noEvidence === "string" ? a.noEvidence : null);
+
+function stanceSurfaceDrafts(entries: readonly EvidenceEntry[], page: string, pageRuns: readonly FloodRun[], revisits: RevisitSource): ItemDraft[] {
+  const out: ItemDraft[] = [];
+  const bySeq = new Map<number, EvidenceEntry>(entries.map((e) => [e.seq, e]));
+  const posed = (a: StatementAnsweredEntry): number[] => (a.posedSeq !== null && bySeq.has(a.posedSeq) ? [a.posedSeq] : []);
+  const answersHere = entries.filter(isAnswer).filter((a) => a.rung === page);
+
+  for (const e of entries) {
+    if (e.kind !== "rationale") continue;
+    const stance = bySeq.get(e.stanceSeq);
+    if (stance === undefined || !isAnswer(stance) || stance.rung !== page) continue;
+    out.push({ descriptor: "gave-a-reason-for-a-stance", seqs: [stance.seq, e.seq], act: e.seq, facets: { statement: [stance.statementId] } });
+  }
+
+  for (const a of answersHere) {
+    if (noEvidenceOf(a) !== "not-seen-yet") continue;
+    const shows = runsCanShowClaim(a.statementId);
+    if (shows === false) {
+      out.push({ descriptor: "said-not-seen-yet-on-a-claim-no-run-can-show", seqs: [...posed(a), a.seq], act: a.seq, facets: { statement: [a.statementId] } });
+    } else if (shows === true) {
+      const r = pageRuns.find((x) => x.startedSeq > a.seq);
+      if (r !== undefined) {
+        out.push({ descriptor: NOT_SEEN_YET_RUN, seqs: [...posed(a), a.seq, r.startedSeq, r.endedSeq], act: r.startedSeq, facets: { statement: [a.statementId] } });
+      }
+    }
+  }
+
+  for (const l of revisits(entries)) {
+    const earlier = bySeq.get(l.earlierSeq);
+    const reply = bySeq.get(l.seq);
+    if (earlier === undefined || reply === undefined || !isAnswer(earlier) || !isAnswer(reply) || reply.rung !== page) continue;
+    out.push({
+      descriptor: "revised-a-stance-after-a-run",
+      seqs: [l.earlierSeq, l.posedSeq, l.seq, l.startedSeq, l.momentSeq],
+      act: l.seq,
+      facets: { statement: [l.claim], from: [earlier.response], to: [reply.response] },
+    });
+  }
+  return out;
+}
+
+// Where the linked stance pairs come from: unit I4's `deriveRevisits(entries,
+// FLOOD_CLAIM_MAP)` (apps/activity/src/claims/stances.ts on branch flood-engine)
+// returns rows of this shape (the fields E6 reads; its own rows carry
+// `condition` and `how` too). It cannot be imported here: a link needs the
+// claim's seen-enough moments, made through claims/seen-enough-moments.ts and
+// claims/reveal.ts, and src/claims/unchanged.test.ts pins the modules outside
+// src/claims that import from it (this one is not listed; editing that pin is
+// the orchestrator's call, docs/completion/018-R1.md). The default source gives
+// no pair, so `floodExtractor` (and the replay) make no E6 item until a caller
+// passes the source: `createFloodExtractor({ revisits: (e) => deriveRevisits(e, FLOOD_CLAIM_MAP) })`.
+export interface RevisitLinkRow {
+  readonly claim: string;
+  readonly earlierSeq: number;
+  readonly seq: number;
+  readonly posedSeq: number;
+  readonly startedSeq: number;
+  readonly momentSeq: number;
+}
+export type RevisitSource = (entries: readonly EvidenceEntry[]) => readonly RevisitLinkRow[];
+const NO_REVISITS: RevisitSource = () => [];
+
+// The request's `cued` on the testing run's item. A stronger stamp the run's
+// Start already carries (the ladder's `revealed`, `prompted-*` or `told`) is
+// kept; `unaided` and `unaided-after-support` become `cued`.
+const STRONGER_THAN_CUED: ReadonlySet<AssistanceState> = new Set(["revealed", "prompted-neutral", "prompted-content", "told"]);
+function stampCued(item: EvidenceItem): EvidenceItem {
+  if (item.descriptor !== NOT_SEEN_YET_RUN || item.assistance === "cued" || STRONGER_THAN_CUED.has(item.assistance)) return item;
+  return { ...item, assistance: "cued" } as EvidenceItem;
+}
+
+export function createFloodExtractor(o: { readonly revisits?: RevisitSource } = {}): Extractor {
+  const revisits = o.revisits ?? NO_REVISITS;
+  return { sim: FLOOD_SIM, extract: (record) => extract(record, revisits) };
+}
+
+// Plan 018, R1 merge (the owner allowed this module to import claims/stances,
+// 2026-12-05): the extractor reports use takes unit I4's linked stance pairs, so
+// E6 reaches reports. Tests may still pass their own source.
+export const floodExtractor: Extractor = createFloodExtractor({ revisits: (e) => deriveRevisits(e, FLOOD_CLAIM_MAP) });

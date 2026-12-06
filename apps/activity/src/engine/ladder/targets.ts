@@ -14,6 +14,7 @@ import {
   TEXT_MAX_LENGTH,
   type Action,
   type EngineTargetId,
+  type FloodLadderTargetId,
   type IdeaTargetId,
   type EvidenceEntry,
   type GraphSeries,
@@ -44,8 +45,9 @@ export interface RealiseOptions {
 type WordlessRung = 1 | 2 | 3 | 4 | 5;
 
 export interface LadderTarget {
-  // An idea target (plan 007, T5) has its statement's id.
-  readonly id: LadderTargetId | IdeaTargetId;
+  // An idea target (plan 007, T5) has its statement's id. Plan 018, unit L2: a
+  // flood ladder target (flood-targets.ts) has a FLOOD_LADDER_TARGET_IDS id. Type only.
+  readonly id: LadderTargetId | IdeaTargetId | FloodLadderTargetId;
   // Set on an idea target only: it is realised at the ask rung alone, by the
   // page posing the statement (the engine does that; the ladder dispatches
   // nothing for it).
@@ -246,6 +248,16 @@ export const LADDER_TARGETS: { readonly [T in LadderTargetId]: LadderTarget } = 
     },
   },
 };
+
+// Plan 018 unit L1 (plan 014 "Step 3 without step 4", L1; the owner's answer e7): the table a ladder works
+// over, its target ids in order and each id's target. createLadder takes one (LadderOptions.targets); without
+// it, wildfire's, exactly as before. The ids key the ladder's memory, its assistance stamps and state().targets.
+export interface LadderTargetTable<Id extends string = string> {
+  readonly ids: readonly Id[];
+  readonly targets: { readonly [T in Id]: LadderTarget };
+}
+
+export const WILDFIRE_LADDER_TARGET_TABLE: LadderTargetTable<LadderTargetId> = { ids: LADDER_TARGET_IDS, targets: LADDER_TARGETS };
 
 // The ask rung, the only rung of an idea target (plan 007, owner decision E6:
 // statements stop at `ask`).

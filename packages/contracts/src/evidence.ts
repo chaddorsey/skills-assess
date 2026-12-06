@@ -11,6 +11,8 @@ import type {
   ElicitationResponse,
   EngineTargetId,
   EvidenceRef,
+  FloodIdeaTargetId,
+  FloodLadderTargetId,
   IdeaSource,
   IdeaTargetId,
   IntentName,
@@ -63,6 +65,8 @@ export const EVIDENCE_KINDS = [
   "attachment",
   // Added by plan 005, unit V8 (K3, K13; owner's answer B1).
   "replay",
+  // Added by plan 018, unit I1 (technical decision TD3): a reply to "Why?".
+  "rationale",
 ] as const;
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 
@@ -213,7 +217,12 @@ export interface SupportEntry extends EntryBase {
   // Plan 007 amendment 15: a support may be about an idea (unit T5 poses a
   // statement as the ask rung's support; the target is the statement's id).
   // Only the type widens; no existing entry's bytes change.
-  readonly target: EngineTargetId | IdeaTargetId;
+  // Plan 014, D-F: a flood statement posed by the flood chooser (a recorded
+  // proposal's pick of pose:flood-card) is the ask rung's support too, its
+  // target the flood statement's id. Again only the type widens.
+  // Plan 018, unit L2: a rung of the flood ladder (behind flood-ladder=1) is a
+  // support on a flood ladder target (FLOOD_LADDER_TARGET_IDS). Type only.
+  readonly target: EngineTargetId | IdeaTargetId | FloodIdeaTargetId | FloodLadderTargetId;
   readonly ladderRung: LadderRung;
   // Who chose it: `rules` is the engine's policy, `model` an external proposer.
   readonly source: Source;
@@ -350,9 +359,23 @@ export interface StatementWonderEntry extends StatementAnswerBase, AssistanceSta
 export interface StatementOpinionEntry extends StatementAnswerBase, AssistanceStamp {
   readonly response: Extract<StatementResponse, "opinion">;
 }
+// Plan 018, unit I1 (technical decision TD2; the owner's answer D1 of 2026-12-05, g2-no-run-stance: Approve): an
+// Agree or Disagree saved with no run behind it, the student having answered the approved evidence request ("Which
+// run is your evidence?") with "None of these" or "I haven't seen it yet" (or, for a claim no run can show,
+// `cannot-show`, which plan 018 D6 keeps off the card today). The same shape as a cited answer, with an empty
+// `evidence` list and the reason in `noEvidence`, written after `evidence`. A cited answer never has `noEvidence`, so
+// every answer written before I1 reads and writes byte for byte as before. No verdict: the reason is the student's.
+export const NO_EVIDENCE_REASONS = ["not-seen-yet", "none-of-these", "cannot-show"] as const;
+export type NoEvidenceReason = (typeof NO_EVIDENCE_REASONS)[number];
+export interface StatementUncitedEntry extends StatementAnswerBase, AssistanceStamp {
+  readonly response: Extract<StatementResponse, "agree" | "disagree">;
+  readonly evidence: readonly [];
+  readonly noEvidence: NoEvidenceReason;
+  readonly prediction: null;
+}
 // An answer's `assistance` is supplied by whoever appends it, as for
 // ElicitationEntry; the record does not stamp it.
-export type StatementAnsweredEntry = StatementCitedEntry | StatementWonderEntry | StatementOpinionEntry;
+export type StatementAnsweredEntry = StatementCitedEntry | StatementUncitedEntry | StatementWonderEntry | StatementOpinionEntry;
 export type StatementEntry = StatementPosedEntry | StatementAnsweredEntry;
 
 // The pre-simulation opening (plan 010, unit C11; opening.ts), its own kind
@@ -400,6 +423,24 @@ export interface OpeningDismissedEntry extends OpeningBase {
 }
 export type OpeningEntry = OpeningShownEntry | OpeningAnswerEntry | OpeningDismissedEntry;
 
+// Plan 018, unit I1 (technical decision TD3; the owner's answers e2 and D12): the student's reply to the interface's
+// "Why?", its own kind, modelled on OpeningAnswerEntry. Written only when the student writes something: a skipped
+// "Why?" writes nothing. `stanceSeq` is the entry it follows: a statement answer (any response, a brought-back claim's
+// new answer included), or an opening answer (the shape allows it; by the owner's answer D16 the opening asks no
+// "Why?", so nothing writes one today). `question` is the words shown, frozen as asked. Versions count from 1 per
+// stance; `previousSeq` is the version before, null for version 1. The stamp is always `prompted-neutral` with
+// `supportSeq: null`: a question the activity asked that names no content, with no support entry (as the opening's).
+// The text is the student's own, kept only in the local record and never judged, scored or read (plan 018, "Doors
+// kept open for plan 017"). No field here is a score, a verdict or a rating.
+export interface RationaleEntry extends EntryBase, AssistanceStamp {
+  readonly kind: "rationale";
+  readonly stanceSeq: number;
+  readonly question: string;
+  readonly text: string;
+  readonly version: number;
+  readonly previousSeq: number | null;
+}
+
 // A finished run's time course (plan 011, unit F7; decisions D6, D8, D10),
 // read from the simulation's OWN datasets by our page at the moment it handles
 // the simulation's `SimulationEnded` message with reason `ByItself` (measured
@@ -422,11 +463,32 @@ export type OpeningEntry = OpeningShownEntry | OpeningAnswerEntry | OpeningDismi
 // (0.00024709661477637757, the dataset's own; the end outcome's floodAreaAcres
 // uses 0.000247105), and feet = river depth in metres times `gaugeFactor`
 // (3.281). Every key is always present, in this order.
+//
+// Plan 018, unit F2 (the plan's "Amendment 2026-12-05 (M0 and F2)"): with the
+// page switch `tiers=1` (beside `facts=1`) the page also writes a series that is
+// NOT a finished run's, marked by the optional last key `readAt`:
+//  - `readAt: "pause"`: read at a pause (in the handler of `SimulationStopped`
+//    while a run is open) by the same reader, whole (M0 measured it exact);
+//    `endedSeq` names that `SimulationStopped` entry;
+//  - `readAt: "cut"`: the series the page KEPT while the run was running (a
+//    read-only incremental read once a second; M0 measured the simulation
+//    empties its series before the cut's message arrives), written at the
+//    entry that abandoned the run (`SimulationEnded` with another reason, or
+//    Restart / Reload); `endedSeq` names that entry. It may lag the cut by up
+//    to one interval of simulated time; it is never mixed with the cut's
+//    recorded outcome.
+// Absent means a natural end, so every entry written before F2 keeps its bytes.
+// (The plan called the field `at`; every entry already has an `at`, the time it
+// was appended, so the field is `readAt`.)
+export const TIME_COURSE_READ_POINTS = ["pause", "cut"] as const;
+export type TimeCourseReadPoint = (typeof TIME_COURSE_READ_POINTS)[number];
+
 export interface TimeCourseEntry extends EntryBase {
   readonly kind: "time-course";
   readonly sim: "flooding-model";
   readonly actor: "activity";
-  // The `student-event` entry of the run's SimulationEnded (reason ByItself).
+  // The `student-event` entry of the run's SimulationEnded (reason ByItself);
+  // with `readAt`, the pause or cut entry (above).
   readonly endedSeq: number;
   // Points per series (hours 0..points-1; 337 for a 14-day run).
   readonly points: number;
@@ -439,6 +501,8 @@ export interface TimeCourseEntry extends EntryBase {
   readonly decimals: number;
   readonly area: readonly (number | null)[];
   readonly gauges: readonly (readonly (number | null)[])[];
+  // Plan 018, F2: absent for a natural end (above).
+  readonly readAt?: TimeCourseReadPoint;
 }
 
 // ---- Saved runs (plan 005, unit V1; K1–K4) ----------------------------------
@@ -608,7 +672,8 @@ export type EvidenceEntry =
   | SavedEntry
   | UnsavedEntry
   | AttachmentEntry
-  | ReplayEntry;
+  | ReplayEntry
+  | RationaleEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
 // stream event (default student / null), and the assistance stamp of a

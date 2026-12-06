@@ -26,19 +26,19 @@ Statements by claim kind, per simulation. A statement is counted under every sim
 | Simulation | effect | condition | interaction | mechanism | whole | unclassified | statements |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Wildfire | 12 | 6 | 2 | 11 | 0 | 23 | 54 |
-| Flood | 10 | 6 | 3 | 2 | 1 | 15 | 37 |
+| Flood | 10 | 6 | 3 | 6 | 1 | 16 | 42 |
 | Connected Bio | 9 | 5 | 0 | 22 | 2 | 17 | 55 |
-| All statements (each once) | 31 | 17 | 5 | 35 | 3 | 48 | 139 |
+| All statements (each once) | 31 | 17 | 5 | 39 | 3 | 53 | 148 |
 
-**Unclassified: 48 statement(s) fit none of the five kinds.** They are not forced into one. This is a bail-out of goal one, for the owner to rule on.
+**Unclassified: 53 statement(s) fit none of the five kinds.** They are not forced into one. This is a bail-out of goal one, for the owner to rule on.
 
 | About | Count | Statements | What that means |
 |---|---:|---|---|
 | procedure | 15 | ST-C-015, ST-C-041, ST-C-043, ST-F-007, ST-W-002, ST-W-004, ST-W-005, ST-W-009, ST-W-017, ST-W-030, ST-W-032, ST-W-043, ST-X-001, ST-X-002, ST-X-005 | How to compare, what can be inferred from a set of runs, or how many runs are enough. |
-| variation | 8 | ST-C-007, ST-C-037, ST-C-038, ST-C-039, ST-W-031, ST-W-034, ST-W-035, ST-X-006 | Chance and variation between repeat trials of one set-up, or how large a sample must be. |
+| variation | 12 | ST-C-007, ST-C-037, ST-C-038, ST-C-039, ST-F-037, ST-F-038, ST-F-039, ST-F-041, ST-W-031, ST-W-034, ST-W-035, ST-X-006 | Chance and variation between repeat trials of one set-up, or how large a sample must be. |
 | representation | 5 | ST-C-040, ST-F-003, ST-W-019, ST-W-040, ST-X-003 | How to read a graph or what a representation (a graph, a Punnett square) shows. |
 | model-limits | 4 | ST-F-025, ST-W-042, ST-W-047, ST-X-004 | Whether what the model shows holds for the real world; what the model leaves out. |
-| risk-and-consequence | 6 | ST-F-012, ST-F-013, ST-F-016, ST-F-017, ST-F-022, ST-W-033 | What risk is made of (likelihood and what there is to lose) and who a hazard harms; the models compute water or fire, not harm. Could be read as interaction claims (two factors decide risk together) if the owner prefers. |
+| risk-and-consequence | 7 | ST-F-012, ST-F-013, ST-F-016, ST-F-017, ST-F-022, ST-F-033, ST-W-033 | What risk is made of (likelihood and what there is to lose) and who a hazard harms; the models compute water or fire, not harm. Could be read as interaction claims (two factors decide risk together) if the owner prefers. |
 | certainty-and-decision | 2 | ST-F-018, ST-F-024 | Stating how sure one is, or deciding what to do under uncertainty. |
 | definition-or-structure | 7 | ST-C-013, ST-C-025, ST-C-030, ST-C-032, ST-C-044, ST-W-025, ST-W-026 | What a word or a measure means, or a fact about parts (what DNA a cell holds, how many copies), with no cause or effect named. |
 | outside-the-model | 1 | ST-W-046 | How things start or what they are worth in the world, which the model does not represent. |

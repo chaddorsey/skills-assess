@@ -9,6 +9,9 @@
 
 export { floodGraphRead, readFloodGraph, openTab } from "./graph";
 export { floodGaugeLocator, readGaugeMarkers, FLOOD_GAUGE_NAMES, type GaugeMarker } from "./gauges";
+// Plan 013, unit N1: the named places (river at each gauge, points of interest)
+// and the adapter's region locator (gauge markers, then places).
+export { floodMapLocator, floodPlaceLocator, isFloodPlace, FLOOD_PLACE_TABLE, FLOOD_RIVER_NAMES, type FloodPeriod, type PlaceImage, type PlacePin } from "./places";
 export { floodCamera, floodControls, FLOOD_CAMERA_LIMITS, FLOOD_CAMERA_READ_ONLY_REASON, type FloodCamera } from "./camera";
 // Plan 011, unit F7: the run's time course from the simulation's own datasets (read only).
-export { readFloodTimeCourse, type FloodTimeCourseRead, type FloodTimeCourseRefusal } from "./time-course";
+export { readFloodTimeCourse, readFloodTimeCourseSince, type FloodTimeCourseRead, type FloodTimeCourseRefusal, type FloodTimeCourseSinceRead } from "./time-course";

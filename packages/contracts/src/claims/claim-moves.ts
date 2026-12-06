@@ -22,6 +22,8 @@
 // vocabulary's order. The order is the help a move gives, never a merit.
 
 import type { ConcordMoveMapping, MoveChannel, MoveEntry, MoveNotBuilt, MovePages } from "./claim-reach";
+import { FLOOD_BAR_ANCHORS } from "../sims/flooding-model";
+import { FLOOD_AFFORDANCES } from "./claim-affordances";
 
 const ALL_WILDFIRE: MovePages = { sim: "wildfire-model", pages: "every" };
 const ALL_FLOOD: MovePages = { sim: "flooding-model", pages: "every" };
@@ -95,6 +97,60 @@ const POINTABLE = [
 ] as const;
 const POINTABLE_BASIS =
   "Wildfire: terrain-button (Setup: drought, vegetation, terrain), terrain-wind (wind speed and direction), spark-button, fireline-button, helitack-button (ANCHOR_IDS), right-panel-tab (graph), region targets zone and burned (the map). Flood: rain-intensity (rain-amount), rain-duration (storm-length), starting-water-level, levees-button, time-slider (FLOOD_BAR_ANCHORS), graph-tab, gauge-1/2/3-tab, maps-tab (FLOOD_ANCHORS), regions (the map). The pairing of an anchor with a G3 id was G9's reading; since unit G14 the exact table is claim-affordances.ts (each affordance's `targets`), and a pick's pointing is checked against it (apps/activity/src/claims/pick.ts). This list still decides which claims the move is offered for.";
+
+// ---- Plan 018, units FT1 and FT2 (plan 018 amendments of 2026-12-06: "(family signs and triads on flood ...)",
+// "(owner's triad answers T1-T10; FT2 restated)", "(owner's answers on triad pages, budget, re-pin, recurrence, tray
+// polish; units FT2, RC2)") ------------------------------------------------------------------------------------------
+//
+// `pose:triad`: the family dispute. FT1 built the poser (debug handle only) and kept the row out of MOVES beside
+// MOVES_NOT_BUILT's "dispute-triad"; FT2 removes "dispute-triad" and puts this row in MOVES with the `rule` channel
+// (plan 018 FT2's final scope, "Cleanup", after the FT1 review deferred it there: the schemas' enums, the reach
+// fixtures and menu.test.ts re-pinned, each listed in docs/completion/018-FT2.md).
+// On a menu only for a claim that is the TARGET of an unretired triad serving it (claims/menu.ts: the flood rule
+// raises a triad in place of that claim's card; the wildfire rule in place of the statement row's posing of it).
+// The switch `triads=1` is carried by the rule's presence (flood: the situations get `triadPoseable` only with
+// triads=1; wildfire: the engine gets the triad table only with triads=1), not in `switches`: adding it to PageSwitch
+// would add a value to the `claims-switch` enum of both snapshot schemas.
+const FT_FILES = {
+  triads: "packages/contracts/src/statements/triads.ts",
+  situations: "apps/activity/src/engine/external/flood-situations.ts",
+} as const;
+
+const POSE_TRIAD_ROW: MoveEntry = {
+  id: "pose:triad",
+  kind: "statement-posing",
+  who: "sibling",
+  what: "A family dispute: one sibling per sign enters and holds up a triad's signs in one showSigns (stagger); the student picks one, the card opens for that statement and the other signs come down; with no pick, the signs come down at the next Start.",
+  tier: "edit",
+  actions: ["familyEnter", "showSigns", "lowerSigns"],
+  rung: 6,
+  channels: ["rule", "debug-handle"],
+  trigger:
+    "Behind triads=1 with family=. Flood (statements=1, with situations=1 for the rule): the situations table's R-triad, in place of an R-card whose claim is a triad's target when the student was at P2 or P3 for it, and at the route steps (an effect attested, then a triad holding one of its conditions; two factor claims attested, then TR-F-03, then TR-F-16); a card under the budget (one card, the quiet interval, never during a run). Wildfire (engine=causal): in place of the statement row's posing when the statement it chose is a triad's target (engine/policy/causal.ts decideTriad). Each triad once per student. The debug handle window.__hazbot.triads.pose(id) too. Refused (a closed reason) for an unknown or retired triad, a family with fewer siblings than the triad has signs (the owner: triads do not degrade to fewer signs; the card is used instead), a target the page may not pose (a rival opens on this page through the triad only), or an open run.",
+  switches: ["family"],
+  writes: ["action-dispatched", "sign-pick", "support", "statement"],
+  assistance: "prompted-content",
+  assistanceNote: "A rule's showing writes the ask rung's support first (presenter sibling, target the triad's target; flood decisionKey \"R-triad:<triggerSeq>:<triad>\", wildfire the statement row's key) and the pick appends the posing of the picked statement naming it; a debug-handle pick writes the support then (decisionKey \"<triad id>:<showSigns seq>\"). Answers on the card are prompted-content.",
+  words: "approved-table",
+  where: [ALL_WILDFIRE, ALL_FLOOD],
+  aimsAt: ["stated", "predicted"],
+  aimsAtNone: null,
+  scope: "statement",
+  reaches: [],
+  reachesBasis: "Matched by the triad's target statement id. Each sign shows the statement table's words or its approved sign wording.",
+  menu: { offered: true },
+  limits: [
+    "Never fewer signs than the triad has: with a smaller family the claim is posed on the interface's card.",
+    "On a menu only for a claim that is an unretired triad's target; the rule channel only with situations=1 on flood (D10).",
+    "Siblings never ask and never speak: the card asks (answer e1).",
+  ],
+  code: [
+    { file: F.statementFamily, symbol: "createTriadPoser" },
+    { file: FT_FILES.triads, symbol: "FLOOD_TRIADS" },
+    { file: FT_FILES.situations, symbol: "FLOOD_TRIAD_ROW" },
+    { file: F.causal, symbol: "decideTriad" },
+  ],
+};
 
 export const MOVES: readonly MoveEntry[] = [
   // ---- Offered by G10 ----------------------------------------------------------------
@@ -253,7 +309,7 @@ export const MOVES: readonly MoveEntry[] = [
     reachesBasis: POINTABLE_BASIS,
     menu: { offered: true },
     limits: [
-      "A script is chosen by the page URL at load (`?script=`); a proposal needs wildfire with engine=causal and model=recorded:<name>. Flood has no proposal path.",
+      "A script is chosen by the page URL at load (`?script=`); a proposal needs wildfire with engine=causal and model=recorded:<name>, or (plan 014) a flood page with claims=1 and model=recorded:<name> (the flood chooser: a recorded file's picks only, at its triggers; no rule).",
       "Flood has no predicates: a flood script may not wait on the simulation.",
     ],
     code: [
@@ -348,7 +404,7 @@ export const MOVES: readonly MoveEntry[] = [
       "Offered only when the menu is given the affordance use facts (claims/menu.ts MenuOptions.affordanceUse); the snapshot's builder gives them.",
       "An affordance whose use the record cannot show (wildfire map, town markers) is offered whenever a claim needs it: the record never shows it used.",
       "Three affordances have no tour (no anchor): wildfire burn-index, flood time-period and map.",
-      "Flood has no proposal path: a flood tour is set going only at page load.",
+      "On flood a tour is set going at page load, or (plan 014) carried as a recorded proposal's actions with a pick on a flood page with claims=1 and model=recorded:<name> (the flood chooser; no rule).",
     ],
     code: [
       { file: F.affordanceTour, symbol: "mountAffordanceTour" },
@@ -394,7 +450,7 @@ export const MOVES: readonly MoveEntry[] = [
     actions: ["familyEnter", "showSigns"],
     rung: 6,
     channels: ["rule", "proposal", "debug-handle"],
-    trigger: "As pose:card, when the page has a family: the statement row and idea-target proposals pose through the sibling poser (source rules); nothing is posed during a run.",
+    trigger: "As pose:card, when the page has a family AND the test switch signs=1 (plan 018 FT2): the statement row and idea-target proposals pose through the sibling poser (source rules); nothing is posed during a run.",
     switches: ["engine=causal", "family"],
     writes: ["support", "action-dispatched", "statement", "sign-pick"],
     assistance: "prompted-content",
@@ -407,7 +463,7 @@ export const MOVES: readonly MoveEntry[] = [
     reaches: [],
     reachesBasis: "Matched by the claim's own statement id. The sign shows the table's words or the approved sign wording (WILDFIRE_SIGN_WORDINGS).",
     menu: { offered: true },
-    limits: ["One sign only: a posed three-sign dispute is not built (MOVES_NOT_BUILT dispute-triad).", "A model never dispatches a sign-word action itself (edit tier is off for source model)."],
+    limits: ["One sign only. Retired as a product path by the owner (plan 018 \"Amendment 2026-12-06 (wildfire single signs retired ...)\"): with family= alone the card poses; one sign only behind the test switch signs=1 (plan 018 FT2). The family dispute is pose:triad.", "A model never dispatches a sign-word action itself (edit tier is off for source model)."],
     code: [
       { file: F.statementFamily, symbol: "createFamilyPoser" },
       { file: F.statementFamily, symbol: "signRequest" },
@@ -422,8 +478,8 @@ export const MOVES: readonly MoveEntry[] = [
     tier: null,
     actions: [],
     rung: null,
-    channels: ["debug-handle"],
-    trigger: "Only the debug handle (window.__hazbot.statement.pose); flood has no engine and no policy row. Refused (floodPoseProblem) unless the statement is of this page, no run is open, and a run is completed (or the opening switch is on). When a flood statement is posed is the owner's to decide.",
+    channels: ["proposal", "debug-handle"],
+    trigger: "The debug handle (window.__hazbot.statement.pose), or (plan 014) a recorded proposal's pick naming the statement as an intent at rung 6, on a flood page with claims=1 and model=recorded:<name> (the flood chooser, at the file's triggers); flood has no engine and no policy row. Refused (floodPoseProblem) unless the statement is of this page, no run is open, and a run is completed (or the opening switch is on). No rule of ours decides when: the owner's to decide.",
     switches: ["statements=1"],
     writes: ["statement"],
     assistance: "prompted-content",
@@ -436,12 +492,16 @@ export const MOVES: readonly MoveEntry[] = [
     reaches: [],
     reachesBasis: "Matched by the claim's own statement id.",
     menu: { offered: true },
-    limits: ["No script, rule or proposal reaches it today."],
+    limits: [
+      "No script or rule reaches it. A proposal reaches it only through the flood chooser (plan 014: claims=1 and model=recorded:<name>), whose posing writes one support (rung 6, source model) and one uptake, so the answer carries that supportSeq; the debug handle's posing writes no support.",
+    ],
     code: [
       { file: F.floodStatement, symbol: "mountFloodStatement" },
       { file: F.floodStatement, symbol: "floodPoseProblem" },
     ],
   },
+  // Plan 018, unit FT2 (was MOVES_NOT_BUILT "dispute-triad"; FT1's POSE_TRIAD_MOVE): the family dispute.
+  POSE_TRIAD_ROW,
 
   // ---- Never offered by G10 (with the reason) --------------------------------------------
   ...(
@@ -1071,13 +1131,6 @@ export const MOVES_NOT_BUILT: readonly MoveNotBuilt[] = [
     why: "Unit G16 built the question as data (a draft awaiting the owner), its `connect` opening answer, and the reading of an answer into stated pieces with recorded replies only (packages/reporting/src/claim-reading.ts); no page, rule, script or proposal asks it (the open-exploration page is a later plan) and no model reads it (plan 010 K4).",
   },
   {
-    id: "dispute-triad",
-    unit: "G13-posing",
-    what: "A family dispute: three siblings hold up a triad's three signs; the student picks one to bolster or refute, and the card opens for it.",
-    aimsAt: ["stated", "predicted"],
-    why: "The bank exists (G13) but nothing invokes a triad: the sibling poser shows one sign (statement-family.ts); a three-sign posing of approved statements with the card is not built.",
-  },
-  {
     id: "rung-8-show",
     unit: "owner-decision-4",
     what: "Ladder rung 8, \"show\": Hazbot does it (operate tier).",
@@ -1092,6 +1145,227 @@ export const MOVES_NOT_BUILT: readonly MoveNotBuilt[] = [
     why: "Flood has no engine and no policy row; the card is posed only through the debug handle. When is the owner's to decide.",
   },
 ];
+
+// ---- Plan 018, unit S1 (owner decision D10, approved as recommended 2026-12-05) ------------
+//
+// The flood situations table's new moves (plan 018, "The situations table, and the fix for each
+// E2 misfire"; apps/activity/src/engine/external/flood-situations.ts). Kept OUT of MOVES on
+// purpose: every menu derived without the menu option `floodRules` (claims/menu.ts) keeps its
+// bytes, and so does every snapshot schema (they enumerate MOVES' ids). A menu derived WITH
+// `floodRules` on a flood page appends these rows to the moves table and keeps the `rule` channel
+// (D10: "the `rule` channel on flood behind situations=1"). Nothing here is shown to a student;
+// every move is an approved statement on the card or a wordless point.
+const S1_FILES = {
+  situations: "apps/activity/src/engine/external/flood-situations.ts",
+  scheduler: "apps/activity/src/engine/external/flood-scheduler.ts",
+} as const;
+
+export const FLOOD_RULE_MOVES: readonly MoveEntry[] = [
+  {
+    id: "revisit-stance",
+    kind: "statement-posing",
+    who: "activity",
+    what: "Bring a claim back: the flood card shows the student's earlier stance on an approved statement beside the run that has just shown enough (plan 018 I4's revisit view), then the evidence request and \"Why?\".",
+    tier: null,
+    actions: [],
+    rung: null,
+    channels: ["rule"],
+    trigger: "The situations table's row R-revisit (S9b, S9 folded in): a seen-enough moment for a claim with an earlier stance, once per claim per page visit, priority 1. Under the scheduler's budget (flood-scheduler.ts). Checked by the moment check (claims/pick.ts checkMomentPick).",
+    switches: ["statements=1"],
+    writes: ["support", "statement"],
+    assistance: "prompted-content",
+    assistanceNote: "The new answer is stamped prompted-content with the posing's support, as any card answer.",
+    words: "approved-table",
+    where: [ALL_FLOOD],
+    aimsAt: ["stated"],
+    aimsAtNone: null,
+    scope: "statement",
+    reaches: [],
+    reachesBasis: "Matched by the claim's own statement id.",
+    menu: { offered: true },
+    limits: ["On a menu only with the menu option floodRules (situations=1, D10).", "The card's revisit view is unit I4's; the wording W3 is a draft until the owner approves it (TD5)."],
+    code: [
+      { file: S1_FILES.situations, symbol: "FLOOD_SITUATION_ROWS" },
+      { file: S1_FILES.scheduler, symbol: "createFloodScheduler" },
+    ],
+  },
+  {
+    id: "suggest-comparison",
+    kind: "statement-posing",
+    who: "activity",
+    what: "After a run ended or was cut without showing enough for the claim of the student's last card answer, the flood card poses an approved statement about that claim (no new words).",
+    tier: null,
+    actions: [],
+    rung: null,
+    channels: ["rule"],
+    trigger: "The situations table's row R-suggest (S2): run-ended or run-cut with no seen-enough moment in that run for the claim of the last card answer, a claim the page reveals in full or as a separate page piece (M9), once per claim per page visit, priority 3. Under the scheduler's budget.",
+    switches: ["statements=1"],
+    writes: ["support", "statement"],
+    assistance: "prompted-content",
+    assistanceNote: "Answers are stamped prompted-content with the posing's support.",
+    words: "approved-table",
+    where: [ALL_FLOOD],
+    aimsAt: ["stated", "produced"],
+    aimsAtNone: null,
+    scope: "statement",
+    reaches: [],
+    reachesBasis: "Matched by the claim's own statement id.",
+    menu: { offered: true },
+    limits: ["On a menu only with the menu option floodRules (situations=1, D10).", "Which approved statement of the claim the card poses (its own, or a rival naming the second run) is unit S2's to wire; no new wording."],
+    code: [{ file: S1_FILES.situations, symbol: "FLOOD_SITUATION_ROWS" }],
+  },
+  {
+    id: "offer-first-run",
+    kind: "action",
+    who: "hazbot",
+    what: "Wordless: Hazbot looks at the Start button, points at it with a ring, then clears the ring and goes home.",
+    tier: "indicate",
+    actions: ["lookAt", "pointAt", "pulse", "clearPulse", "goHome"],
+    rung: null,
+    channels: ["rule"],
+    trigger: "The situations table's row R-first-run (P0): no run yet on the page at the student's first act (D9), priority 6; dropped if the student starts a run first.",
+    switches: [],
+    writes: ["action-dispatched", "action-rejected"],
+    assistance: null,
+    assistanceNote: NO_STAMP_OUTSIDE_EPISODE,
+    words: "none",
+    where: [ALL_FLOOD],
+    aimsAt: ["produced"],
+    aimsAtNone: null,
+    scope: "any-claim",
+    reaches: [],
+    reachesBasis: "Points only at the Start button (anchor start-stop-button, FLOOD_BAR_ANCHORS), checked by claims/pick.ts (FLOOD_FIRST_RUN_TARGET).",
+    menu: { offered: true },
+    limits: ["On a menu only with the menu option floodRules (situations=1, D10).", "Never presses Start: tier indicate only."],
+    code: [{ file: S1_FILES.situations, symbol: "FLOOD_SITUATION_ROWS" }],
+  },
+];
+
+// D10, the `rule` channel on flood: the existing flood moves the situations table sets going by
+// rule (R-card poses pose:flood-card; R-display and R-slider point with attend:hazbot). With the
+// menu option `floodRules` a flood menu adds `rule` to these moves' channels; without it, nothing
+// changes (claims/menu.ts).
+export const FLOOD_RULE_CHANNEL_MOVES: readonly string[] = ["pose:flood-card", "attend:hazbot"];
+
+// ---- Plan 018, unit FS1 (plan 018 "Amendment 2026-12-06", FS1; the owner's G1-5 note "Implement siblings on flood
+// across the board") ----------------------------------------------------------------------------------------------
+//
+// `pose:sibling-sign` widened to flood: the same move (a sibling enters and holds up one approved statement on a sign;
+// picking the sign opens the card), on every flood page. Kept OUT of MOVES on purpose, as FLOOD_RULE_MOVES and
+// FLOOD_LADDER_MOVES are: MOVES' own `pose:sibling-sign` row keeps its bytes (wildfire's causal pages), so every menu,
+// menu fixture and snapshot schema keeps its bytes. A flood menu carries this row only when its caller passes a moves
+// table with it in place of MOVES' row (engine/external/flood.ts `withFloodSignMove`), which it does only when the page's card poses through a
+// sibling (`signs=1` with `family=`, features/flood-statement.ts). The switch `signs=1` is therefore carried by the
+// row's presence, not in `switches` (as `situations=1` for FLOOD_RULE_MOVES): adding it to `PageSwitch` would change
+// the `claims-switch` enum of both snapshot schemas.
+const FS1_FILES = {
+  floodExternal: "apps/activity/src/engine/external/flood.ts",
+} as const;
+
+export const FLOOD_SIGN_MOVE: MoveEntry = {
+  id: "pose:sibling-sign",
+  kind: "statement-posing",
+  who: "sibling",
+  what: "A sibling enters and holds up one approved flood statement on a sign (stagger layout); picking the sign opens the flood statement card.",
+  tier: "edit",
+  actions: ["familyEnter", "showSigns"],
+  rung: 6,
+  channels: ["rule", "proposal", "debug-handle"],
+  trigger:
+    "Behind signs=1 with family= on a flood page (statements=1). The situations table's R-card where D7 prefers sibling signs (an approved sign pair, flood-situations.ts signPoseable); every other flood posing (the debug handle, a recorded proposal's pose:flood-card, the situations' other card moves) is also held by a sibling then. Refused while a run is open (no D8 pause allowance) and by the card's own rules (floodPoseProblem).",
+  switches: ["statements=1", "family"],
+  writes: ["support", "action-dispatched", "statement", "sign-pick"],
+  assistance: "prompted-content",
+  assistanceNote: "The posing carries the ask rung's support (presenter sibling) when a rule or proposal posed it; answers on the card are prompted-content. A sign pick is stamped by the assist hook.",
+  words: "approved-table",
+  where: [ALL_FLOOD],
+  aimsAt: ["stated", "predicted"],
+  aimsAtNone: null,
+  scope: "statement",
+  reaches: [],
+  reachesBasis: "Matched by the claim's own statement id. The sign shows the flood table's words or the approved sign wording (FLOOD_SIGN_WORDINGS).",
+  menu: { offered: true },
+  limits: [
+    "On a flood menu only when the caller passes it in the moves table (signs=1 with family=).",
+    "One sign only: the triad poser is unit FT1's.",
+    "A model never dispatches a sign-word action itself (edit tier is off for source model).",
+  ],
+  code: [
+    { file: F.statementFamily, symbol: "createFamilyPoser" },
+    { file: F.floodStatement, symbol: "mountFloodStatement" },
+    { file: FS1_FILES.floodExternal, symbol: "createFloodExternal" },
+  ],
+};
+
+// ---- Plan 018, unit FT1 / FT2: `pose:triad` (defined above MOVES as POSE_TRIAD_ROW, a row of MOVES since FT2). -----
+export const POSE_TRIAD_MOVE: MoveEntry = POSE_TRIAD_ROW;
+
+// The only target offer-first-run may point at (FLOOD_BAR_ANCHORS "start-stop-button").
+export const FLOOD_FIRST_RUN_TARGET = { kind: "anchor", id: "start-stop-button" } as const;
+
+// ---- Plan 018, unit L2 (owner decisions D10 and D14, approved as recommended 2026-12-05) -----
+//
+// The flood ladder's targets as moves: `ladder:flood-<affordance>`, one per target of
+// apps/activity/src/engine/ladder/flood-targets.ts (contracts FLOOD_LADDER_TARGET_IDS: the ten
+// affordances of the approved flood table with an anchor and an observable use). Kept OUT of MOVES
+// and FLOOD_RULE_MOVES on purpose: every menu, menu fixture and snapshot schema keeps its bytes. A
+// menu carries them only when its caller passes them in the moves table (claims/snapshot-part.ts
+// ClaimsInput.moves), which engine/external/flood.ts does only behind `flood-ladder=1`. Channels:
+// `rule` (the situations table's R-display and R-slider, D10) and `proposal` (a recorded proposer's
+// pick, plan 014's L2); the menu keeps `rule` on flood only with `floodRules` and `proposal` only
+// with `floodProposals`, as for every flood move. Wordless; tier indicate; nothing is pressed.
+const L2_FILES = {
+  floodTargets: "apps/activity/src/engine/ladder/flood-targets.ts",
+  floodExternal: "apps/activity/src/engine/external/flood.ts",
+} as const;
+
+// The affordances of the approved table with an anchor and an observable use, in its order, with their pages
+// (claim-affordances.ts FLOOD_AFFORDANCES), and whether their anchor has a standing spot (a bottom-bar control,
+// FLOOD_BAR_ANCHORS; D14).
+const FLOOD_LADDER_AFFORDANCES: readonly { readonly id: string; readonly anchor: string; readonly display: boolean; readonly pages: readonly string[] }[] = FLOOD_AFFORDANCES.flatMap((a) => {
+  const anchor = a.targets.find((t) => t.kind === "anchor");
+  if (anchor === undefined || anchor.kind !== "anchor" || a.use.kind === "not-observable") return [];
+  return [{ id: a.id, anchor: anchor.id, display: a.kind === "display", pages: a.pages }];
+});
+const hasBarSpot = (anchor: string): boolean => Object.hasOwn(FLOOD_BAR_ANCHORS, anchor);
+
+export const FLOOD_LADDER_MOVES: readonly MoveEntry[] = FLOOD_LADDER_AFFORDANCES.map((a): MoveEntry => {
+  const walk = hasBarSpot(a.anchor);
+  return {
+    id: `ladder:flood-${a.id}`,
+    kind: "ladder-target",
+    who: "hazbot",
+    what: walk
+      ? `A wordless flood ladder episode on ${a.id} (anchor ${a.anchor}): Hazbot looks at it (1), points at it from where it stands with a ring (2), walks to its standing spot above the bar and points with a ring (3). The ring is cleared when the episode ends.`
+      : `A wordless flood ladder episode on ${a.id} (anchor ${a.anchor}): Hazbot looks at it (1), points at it from where it stands with a ring (2), points with a ring again after an encouraging gesture (3; the tab has no standing spot). The ring is cleared when the episode ends.`,
+    tier: "indicate",
+    actions: walk ? ["lookAt", "pointAt", "pulse", "moveTo"] : ["lookAt", "pointAt", "pulse", "emote"],
+    rung: 1,
+    channels: ["rule", "proposal"],
+    trigger:
+      "Behind flood-ladder=1 only. The situations table's R-display and R-slider (situations=1) start it at rung 1 on the display they point at; a recorded proposer's pick (model=recorded:<name>) may name it. Refused by the ladder's budget (6 per page visit), the 20 s quiet interval, an open episode, and rung 3 while a run is open (ENGINE_BUDGET).",
+    switches: [],
+    writes: ["support", "action-dispatched", "uptake"],
+    assistance: "cued",
+    assistanceNote: "The student's use of the affordance during the episode, or within the grace period after it, is stamped cued with the support of the highest rung reached (LADDER_RUNGS records; the record's assist hook is the flood ladder's only with flood-ladder=1).",
+    words: "none",
+    where: [{ sim: "flooding-model", pages: a.pages }],
+    aimsAt: a.display ? ["consulted"] : ["produced"],
+    aimsAtNone: null,
+    scope: "items",
+    reaches: [a.id],
+    reachesBasis: `The target's anchor ${a.anchor} is the affordance's anchor in claim-affordances.ts FLOOD_AFFORDANCES.`,
+    menu: { offered: true },
+    limits: [
+      "On a menu only when the caller passes FLOOD_LADDER_MOVES in its moves table (flood-ladder=1).",
+      "Rungs 1 to 3 only (D14): no rung opens a tab, lights a line or speaks.",
+    ],
+    code: [
+      { file: L2_FILES.floodTargets, symbol: "FLOOD_LADDER_TARGETS" },
+      { file: L2_FILES.floodExternal, symbol: "createFloodExternal" },
+    ],
+  };
+});
 
 export const CONCORD_MOVES: readonly ConcordMoveMapping[] = [
   { concord: "frame", moves: ["opening"], avatarCannot: null, note: "The opening frames the scenario before the simulation; no move frames a page's task mid-activity." },

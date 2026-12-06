@@ -169,12 +169,15 @@ export interface ReachGroupFact {
 //    that varies it, so G6 lists each run here as its own piece (the owner's
 //    ruling 3 on G3);
 //  - in-part-only: the page offers part, missing what `missing` names;
+//  - instruction-cannot-reveal: the page offers everything, but G3 records
+//    that its own instruction cannot meet the conditions (plan 015 015-F1,
+//    the owner's answer f4-reveal-026: ST-F-026 on a5p2);
 //  - not-offered: the page is not in availableOn;
 //  - cannot-show: G3 says the model cannot show the claim;
 //  - no-page: no current page was given.
 export interface ReachPageFact {
   readonly page: string | null;
-  readonly reveals: "in-full" | "separate-page-piece" | "in-part-only" | "not-offered" | "cannot-show" | "no-page";
+  readonly reveals: "in-full" | "separate-page-piece" | "in-part-only" | "instruction-cannot-reveal" | "not-offered" | "cannot-show" | "no-page";
   readonly via: string | null;
   readonly missing: readonly string[];
   // The pages of availableOn that offer it in full (the map's order), so a

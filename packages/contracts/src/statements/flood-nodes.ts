@@ -152,6 +152,23 @@ export const FLOOD_IDEA_NODES = [
     shownBy: [],
   },
   {
+    nodeId: "MC-F-100yr-schedule",
+    nodeKind: "misconception",
+    test: "none_possible",
+    testedBy: [
+      {
+        experiment: null,
+        needs: null,
+        nonePossible: "the 14-day storm simulation covers one storm in one place, so a return period (a 1% yearly chance, independent each year) cannot be sampled or compared; no run of the flood simulation can show how often an event of this size recurs",
+        actions: [],
+        targets: [],
+      },
+    ],
+    competesWith: ["K-LP-F-C5"],
+    procedure: false,
+    shownBy: [],
+  },
+  {
     nodeId: "MC-F-flood-size-fixed-by-storm",
     nodeKind: "misconception",
     test: "usable",
@@ -366,6 +383,23 @@ export const FLOOD_IDEA_NODES = [
         skipped: "no flood predicate is written yet: the observable is carried as text and is not evaluable from the record",
       },
     ],
+  },
+  {
+    nodeId: "MC-R-event-due",
+    nodeKind: "misconception",
+    test: "none_possible",
+    testedBy: [
+      {
+        experiment: null,
+        needs: null,
+        nonePossible: "the 14-day storm simulation covers one storm in one place, so a return period (a 1% yearly chance, independent each year) cannot be sampled or compared; no run of the flood simulation can show how often an event of this size recurs",
+        actions: [],
+        targets: [],
+      },
+    ],
+    competesWith: ["K-LP-F-C5"],
+    procedure: false,
+    shownBy: [],
   },
   {
     nodeId: "MC-R-risk-is-flood-size-only",

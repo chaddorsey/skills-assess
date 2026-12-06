@@ -12,9 +12,11 @@
       "ST-F-008",
       "ST-F-009",
       "ST-F-010",
-      "ST-F-020",
-      "ST-F-023",
-      "ST-F-032"
+      "ST-F-011",
+      "ST-F-014",
+      "ST-F-015",
+      "ST-F-032",
+      "ST-F-034"
     ],
     "claims": [
       {
@@ -292,26 +294,26 @@
       },
       {
         "id": "ST-F-011",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
           "produced": "empty",
           "consulted": "empty",
           "stated": "empty"
         },
-        "requires": [
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
           {
             "edge": "DE-F-08",
             "to": "ST-F-008",
             "toKind": "claim",
-            "strength": "requires",
-            "gates": true,
+            "strength": "order-only",
+            "gates": false,
             "status": "not-observed",
             "reason": null
           }
         ],
-        "anyOf": [],
-        "notGating": [],
         "page": {
           "page": "a4p5",
           "reveals": "in-full",
@@ -327,21 +329,14 @@
             "a5p5"
           ]
         },
-        "outOfReachBecause": [
-          {
-            "kind": "requires",
-            "edge": "DE-F-08",
-            "to": "ST-F-008",
-            "status": "not-observed"
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-014",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "empty",
           "stated": "empty"
         },
@@ -367,21 +362,14 @@
           ],
           "inFullOn": []
         },
-        "outOfReachBecause": [
-          {
-            "kind": "evidenced",
-            "headings": [
-              "produced"
-            ]
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-015",
-        "inReach": false,
+        "inReach": true,
         "evidence": {
           "predicted": "empty",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "empty",
           "stated": "empty"
         },
@@ -397,14 +385,7 @@
           ],
           "inFullOn": []
         },
-        "outOfReachBecause": [
-          {
-            "kind": "evidenced",
-            "headings": [
-              "produced"
-            ]
-          }
-        ]
+        "outOfReachBecause": []
       },
       {
         "id": "ST-F-019",
@@ -424,7 +405,7 @@
             "toKind": "claim",
             "strength": "order-only",
             "gates": false,
-            "status": "observed",
+            "status": "not-observed",
             "reason": null
           }
         ],
@@ -450,10 +431,10 @@
       },
       {
         "id": "ST-F-020",
-        "inReach": true,
+        "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "not-derivable",
+          "produced": "pieces",
           "consulted": "empty",
           "stated": "empty"
         },
@@ -481,7 +462,14 @@
             "a5p5"
           ]
         },
-        "outOfReachBecause": []
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
       },
       {
         "id": "ST-F-021",
@@ -527,10 +515,10 @@
       },
       {
         "id": "ST-F-023",
-        "inReach": true,
+        "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "not-derivable",
+          "produced": "pieces",
           "consulted": "not-derivable",
           "stated": "empty"
         },
@@ -558,7 +546,14 @@
             "a5p5"
           ]
         },
-        "outOfReachBecause": []
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
       },
       {
         "id": "ST-F-026",
@@ -578,7 +573,7 @@
             "toKind": "claim",
             "strength": "order-only",
             "gates": false,
-            "status": "not-observed",
+            "status": "observed",
             "reason": null
           }
         ],
@@ -607,7 +602,7 @@
         "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "empty",
           "stated": "empty"
         },
@@ -618,21 +613,21 @@
             "toKind": "claim",
             "strength": "requires",
             "gates": true,
-            "status": "observed",
-            "reason": null
-          },
-          {
-            "edge": "DE-F-15",
-            "to": "EXP-F-changed-one-setting",
-            "toKind": "experience",
-            "strength": "requires",
-            "gates": true,
-            "status": "observed",
+            "status": "not-observed",
             "reason": null
           }
         ],
         "anyOf": [],
         "notGating": [
+          {
+            "edge": "DE-F-15",
+            "to": "EXP-F-changed-one-setting",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "observed",
+            "reason": null
+          },
           {
             "edge": "DE-F-22",
             "to": "ST-F-026",
@@ -654,10 +649,10 @@
         },
         "outOfReachBecause": [
           {
-            "kind": "evidenced",
-            "headings": [
-              "produced"
-            ]
+            "kind": "requires",
+            "edge": "DE-F-14",
+            "to": "ST-F-014",
+            "status": "not-observed"
           }
         ]
       },
@@ -666,7 +661,7 @@
         "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "empty",
           "stated": "empty"
         },
@@ -711,7 +706,7 @@
                     "toKind": "claim",
                     "strength": "requires",
                     "gates": true,
-                    "status": "observed",
+                    "status": "not-observed",
                     "reason": null
                   }
                 ],
@@ -719,21 +714,13 @@
               },
               {
                 "route": "connections-first",
-                "edges": [
-                  {
-                    "edge": "DE-F-06",
-                    "to": "EXP-F-met-flood-diamond",
-                    "toKind": "experience",
-                    "strength": "requires",
-                    "gates": true,
-                    "status": "cannot-observe",
-                    "reason": "A1P4 is a page with no simulation; nothing on it is in the record (plan 012 decision D8)."
-                  }
-                ],
-                "complete": false
+                "edges": [],
+                "complete": true
               }
             ],
-            "completeRoutes": []
+            "completeRoutes": [
+              "connections-first"
+            ]
           }
         ],
         "notGating": [
@@ -743,8 +730,17 @@
             "toKind": "claim",
             "strength": "order-only",
             "gates": false,
-            "status": "observed",
+            "status": "not-observed",
             "reason": null
+          },
+          {
+            "edge": "DE-F-06",
+            "to": "EXP-F-met-flood-diamond",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "cannot-observe",
+            "reason": "A1P4 is a page with no simulation; nothing on it is in the record (plan 012 decision D8)."
           }
         ],
         "page": {
@@ -755,16 +751,6 @@
           "inFullOn": []
         },
         "outOfReachBecause": [
-          {
-            "kind": "evidenced",
-            "headings": [
-              "produced"
-            ]
-          },
-          {
-            "kind": "any-of",
-            "group": "ANY-F-028-routes"
-          },
           {
             "kind": "page",
             "reveals": "not-offered"
@@ -839,7 +825,7 @@
             "toKind": "claim",
             "strength": "order-only",
             "gates": false,
-            "status": "not-observed",
+            "status": "observed",
             "reason": null
           }
         ],
@@ -868,7 +854,7 @@
         "inReach": false,
         "evidence": {
           "predicted": "empty",
-          "produced": "pieces",
+          "produced": "empty",
           "consulted": "empty",
           "stated": "empty"
         },
@@ -888,7 +874,7 @@
             "toKind": "claim",
             "strength": "requires",
             "gates": true,
-            "status": "observed",
+            "status": "not-observed",
             "reason": null
           }
         ],
@@ -903,15 +889,15 @@
         },
         "outOfReachBecause": [
           {
-            "kind": "evidenced",
-            "headings": [
-              "produced"
-            ]
-          },
-          {
             "kind": "requires",
             "edge": "DE-F-16",
             "to": "ST-F-026",
+            "status": "not-observed"
+          },
+          {
+            "kind": "requires",
+            "edge": "DE-F-17",
+            "to": "ST-F-027",
             "status": "not-observed"
           },
           {
@@ -950,6 +936,155 @@
           ]
         },
         "outOfReachBecause": []
+      },
+      {
+        "id": "ST-F-034",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-F-24",
+            "to": "ST-F-011",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": false,
+            "status": "not-observed",
+            "reason": "dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""
+          }
+        ],
+        "page": {
+          "page": "a4p5",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a2p6",
+            "a3p4",
+            "a4p5",
+            "a4p7",
+            "a5p2",
+            "a5p4",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-F-035",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-F-25",
+            "to": "ST-F-014",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": false,
+            "status": "not-observed",
+            "reason": "dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""
+          }
+        ],
+        "page": {
+          "page": "a4p5",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-036",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [
+          {
+            "edge": "DE-F-26",
+            "to": "ST-F-019",
+            "toKind": "claim",
+            "strength": "requires",
+            "gates": false,
+            "status": "observed",
+            "reason": "dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""
+          }
+        ],
+        "page": {
+          "page": "a4p5",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-042",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "pieces",
+          "consulted": "empty",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a4p5",
+          "reveals": "in-full",
+          "via": null,
+          "missing": [],
+          "inFullOn": [
+            "a1p7",
+            "a2p1",
+            "a2p6",
+            "a3p4",
+            "a4p5",
+            "a4p7",
+            "a5p2",
+            "a5p4",
+            "a5p5"
+          ]
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -961,6 +1096,46 @@
       "interestSupplied": false,
       "order": "least-help-then-moves-table",
       "items": [
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-001"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-01"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-001",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
         {
           "move": "attend:hazbot",
           "rung": null,
@@ -1022,6 +1197,7 @@
             "rain-amount",
             "storm-length",
             "starting-water-level",
+            "map",
             "time-slider"
           ],
           "addresses": [],
@@ -1111,10 +1287,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -1188,6 +1360,7 @@
             "rain-amount",
             "storm-length",
             "starting-water-level",
+            "map",
             "time-slider"
           ],
           "addresses": [],
@@ -1296,10 +1469,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         },
         {
           "id": "flood-posing-rule",
@@ -1540,10 +1709,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -1749,10 +1914,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -1765,6 +1926,47 @@
       "interestSupplied": false,
       "order": "least-help-then-moves-table",
       "items": [
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-008"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-03",
+            "TR-F-04"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-008",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
         {
           "move": "attend:hazbot",
           "rung": null,
@@ -1960,10 +2162,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -2124,10 +2322,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         },
         {
           "id": "flood-posing-rule",
@@ -2314,29 +2508,65 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
       ]
     },
-    "ST-F-020": {
+    "ST-F-011": {
       "sim": "flooding-model",
       "page": "a4p5",
-      "claim": "ST-F-020",
+      "claim": "ST-F-011",
       "interestSupplied": false,
       "order": "least-help-then-moves-table",
       "items": [
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-011"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-06"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-011",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
         {
           "move": "attend:hazbot",
           "rung": null,
           "feeds": [
             {
               "heading": "produced",
-              "now": "not-derivable"
+              "now": "empty"
             },
             {
               "heading": "consulted",
@@ -2344,9 +2574,10 @@
             }
           ],
           "about": [
-            "levees",
-            "gauge1",
-            "map"
+            "starting-water-level",
+            "rain-amount",
+            "graph",
+            "gauge1"
           ],
           "addresses": [],
           "triads": [],
@@ -2362,7 +2593,7 @@
           "feeds": [
             {
               "heading": "produced",
-              "now": "not-derivable"
+              "now": "empty"
             },
             {
               "heading": "consulted",
@@ -2370,9 +2601,10 @@
             }
           ],
           "about": [
-            "levees",
-            "gauge1",
-            "map"
+            "starting-water-level",
+            "rain-amount",
+            "graph",
+            "gauge1"
           ],
           "addresses": [],
           "triads": [],
@@ -2389,11 +2621,18 @@
           "rung": null,
           "feeds": [
             {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
               "heading": "consulted",
               "now": "empty"
             }
           ],
           "about": [
+            "rain-amount",
+            "starting-water-level",
+            "graph",
             "gauge1"
           ],
           "addresses": [],
@@ -2418,13 +2657,11 @@
             }
           ],
           "about": [
-            "ST-F-020"
+            "ST-F-011"
           ],
           "addresses": [],
           "triads": [
-            "TR-F-09",
-            "TR-F-10",
-            "TR-F-11"
+            "TR-F-06"
           ],
           "channels": [
             "debug-handle"
@@ -2433,6 +2670,11 @@
             "statements=1"
           ],
           "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-011",
+              "page": "a4p5"
+            },
             {
               "kind": "no-chooser-channel",
               "channels": [
@@ -2444,115 +2686,46 @@
       ],
       "triads": [
         {
-          "triad": "TR-F-09",
+          "triad": "TR-F-06",
           "kind": "rival-pair-plus-third",
           "interestSettings": [],
           "interestStatements": [],
           "holds": [],
           "notYet": [
             {
-              "statement": "ST-F-023",
+              "statement": "ST-F-011",
               "status": "not-observed"
             }
           ],
           "holdsExperiences": [
             {
-              "name": "placed-levees",
+              "name": "compared-two-runs",
               "targets": [
-                "EXP-F-ran-with-levee"
+                "EXP-F-changed-one-setting"
               ],
               "status": "observed"
             }
           ],
-          "notYetExperiences": [],
-          "experiencesNotEvaluated": [
-            "saw-levee-worsen-other-bank"
+          "notYetExperiences": [
+            {
+              "name": "read-a-gauge",
+              "targets": [
+                "EXP-F-opened-gauge"
+              ],
+              "status": "observed"
+            }
           ],
+          "experiencesNotEvaluated": [],
           "onPage": true,
           "signsNotInTable": [],
           "needs": [],
-          "openExplorationOnly": false
-        },
-        {
-          "triad": "TR-F-10",
-          "kind": "opinion",
-          "interestSettings": [],
-          "interestStatements": [],
-          "holds": [],
-          "notYet": [
-            {
-              "statement": "ST-F-023",
-              "status": "not-observed"
-            }
-          ],
-          "holdsExperiences": [
-            {
-              "name": "placed-levees",
-              "targets": [
-                "EXP-F-ran-with-levee"
-              ],
-              "status": "observed"
-            }
-          ],
-          "notYetExperiences": [],
-          "experiencesNotEvaluated": [],
-          "onPage": true,
-          "signsNotInTable": [
-            "PROP-F-O2"
-          ],
-          "needs": [
-            "G15"
-          ],
-          "openExplorationOnly": false
-        },
-        {
-          "triad": "TR-F-11",
-          "kind": "opinion",
-          "interestSettings": [],
-          "interestStatements": [],
-          "holds": [
-            {
-              "statement": "ST-F-019",
-              "status": "observed"
-            }
-          ],
-          "notYet": [
-            {
-              "statement": "ST-F-030",
-              "status": "observed"
-            }
-          ],
-          "holdsExperiences": [
-            {
-              "name": "placed-levees",
-              "targets": [
-                "EXP-F-ran-with-levee"
-              ],
-              "status": "observed"
-            }
-          ],
-          "notYetExperiences": [],
-          "experiencesNotEvaluated": [],
-          "onPage": true,
-          "signsNotInTable": [],
-          "needs": [
-            "G15"
-          ],
           "openExplorationOnly": false
         }
       ],
       "notBuilt": [
         {
-          "id": "cannot-test-answer",
-          "unit": "G15"
-        },
-        {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         },
         {
           "id": "flood-posing-rule",
@@ -2560,29 +2733,65 @@
         }
       ]
     },
-    "ST-F-023": {
+    "ST-F-014": {
       "sim": "flooding-model",
       "page": "a4p5",
-      "claim": "ST-F-023",
+      "claim": "ST-F-014",
       "interestSupplied": false,
       "order": "least-help-then-moves-table",
       "items": [
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-014"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-07"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-014",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
         {
           "move": "attend:hazbot",
           "rung": null,
           "feeds": [
             {
-              "heading": "produced",
-              "now": "not-derivable"
-            },
-            {
               "heading": "consulted",
-              "now": "not-derivable"
+              "now": "empty"
             }
           ],
           "about": [
-            "levees",
-            "map"
+            "graph",
+            "maps"
           ],
           "addresses": [],
           "triads": [],
@@ -2590,33 +2799,20 @@
             "script"
           ],
           "needsSwitches": [],
-          "notNow": [
-            {
-              "kind": "heading-not-derivable",
-              "heading": "produced"
-            },
-            {
-              "kind": "heading-not-derivable",
-              "heading": "consulted"
-            }
-          ]
+          "notNow": []
         },
         {
           "move": "attend:sibling",
           "rung": null,
           "feeds": [
             {
-              "heading": "produced",
-              "now": "not-derivable"
-            },
-            {
               "heading": "consulted",
-              "now": "not-derivable"
+              "now": "empty"
             }
           ],
           "about": [
-            "levees",
-            "map"
+            "graph",
+            "maps"
           ],
           "addresses": [],
           "triads": [],
@@ -2626,16 +2822,35 @@
           "needsSwitches": [
             "family"
           ],
-          "notNow": [
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
             {
-              "kind": "heading-not-derivable",
-              "heading": "produced"
+              "heading": "produced",
+              "now": "empty"
             },
             {
-              "kind": "heading-not-derivable",
-              "heading": "consulted"
+              "heading": "consulted",
+              "now": "empty"
             }
-          ]
+          ],
+          "about": [
+            "rain-amount",
+            "storm-length",
+            "starting-water-level",
+            "graph",
+            "maps"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
         },
         {
           "move": "pose:flood-card",
@@ -2651,12 +2866,11 @@
             }
           ],
           "about": [
-            "ST-F-023"
+            "ST-F-014"
           ],
           "addresses": [],
           "triads": [
-            "TR-F-09",
-            "TR-F-10"
+            "TR-F-07"
           ],
           "channels": [
             "debug-handle"
@@ -2667,7 +2881,7 @@
           "notNow": [
             {
               "kind": "statement-not-on-page",
-              "statement": "ST-F-023",
+              "statement": "ST-F-014",
               "page": "a4p5"
             },
             {
@@ -2681,66 +2895,203 @@
       ],
       "triads": [
         {
-          "triad": "TR-F-09",
+          "triad": "TR-F-07",
           "kind": "rival-pair-plus-third",
           "interestSettings": [],
           "interestStatements": [],
           "holds": [],
           "notYet": [
             {
-              "statement": "ST-F-023",
+              "statement": "ST-F-014",
               "status": "not-observed"
             }
           ],
-          "holdsExperiences": [
-            {
-              "name": "placed-levees",
-              "targets": [
-                "EXP-F-ran-with-levee"
-              ],
-              "status": "observed"
-            }
-          ],
+          "holdsExperiences": [],
           "notYetExperiences": [],
           "experiencesNotEvaluated": [
-            "saw-levee-worsen-other-bank"
+            "compared-with-given-picture"
           ],
-          "onPage": true,
+          "onPage": false,
           "signsNotInTable": [],
           "needs": [],
-          "openExplorationOnly": false
+          "openExplorationOnly": true
+        }
+      ],
+      "notBuilt": [
+        {
+          "id": "system-view-question",
+          "unit": "G16"
         },
         {
-          "triad": "TR-F-10",
-          "kind": "opinion",
+          "id": "flood-posing-rule",
+          "unit": "owner-plan-010-C13"
+        }
+      ]
+    },
+    "ST-F-015": {
+      "sim": "flooding-model",
+      "page": "a4p5",
+      "claim": "ST-F-015",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "consulted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "pose:flood-card",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-015"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-07",
+            "TR-F-08"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "statements=1"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-015",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        }
+      ],
+      "triads": [
+        {
+          "triad": "TR-F-07",
+          "kind": "rival-pair-plus-third",
           "interestSettings": [],
           "interestStatements": [],
           "holds": [],
           "notYet": [
             {
-              "statement": "ST-F-023",
+              "statement": "ST-F-014",
               "status": "not-observed"
             }
           ],
-          "holdsExperiences": [
+          "holdsExperiences": [],
+          "notYetExperiences": [],
+          "experiencesNotEvaluated": [
+            "compared-with-given-picture"
+          ],
+          "onPage": false,
+          "signsNotInTable": [],
+          "needs": [],
+          "openExplorationOnly": true
+        },
+        {
+          "triad": "TR-F-08",
+          "kind": "opinion",
+          "interestSettings": [],
+          "interestStatements": [],
+          "holds": [
             {
-              "name": "placed-levees",
-              "targets": [
-                "EXP-F-ran-with-levee"
-              ],
-              "status": "observed"
+              "statement": "ST-F-014",
+              "status": "not-observed"
             }
           ],
+          "notYet": [
+            {
+              "statement": "ST-F-027",
+              "status": "not-observed"
+            }
+          ],
+          "holdsExperiences": [],
           "notYetExperiences": [],
-          "experiencesNotEvaluated": [],
-          "onPage": true,
+          "experiencesNotEvaluated": [
+            "compared-with-given-picture"
+          ],
+          "onPage": false,
           "signsNotInTable": [
-            "PROP-F-O2"
+            "PROP-F-O1"
           ],
           "needs": [
             "G15"
           ],
-          "openExplorationOnly": false
+          "openExplorationOnly": true
         }
       ],
       "notBuilt": [
@@ -2751,10 +3102,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         },
         {
           "id": "flood-posing-rule",
@@ -2769,6 +3116,46 @@
       "interestSupplied": false,
       "order": "least-help-then-moves-table",
       "items": [
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-032"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-05"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-032",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
         {
           "move": "attend:hazbot",
           "rung": null,
@@ -2919,8 +3306,147 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
+          "id": "flood-posing-rule",
+          "unit": "owner-plan-010-C13"
+        }
+      ]
+    },
+    "ST-F-034": {
+      "sim": "flooding-model",
+      "page": "a4p5",
+      "claim": "ST-F-034",
+      "interestSupplied": false,
+      "order": "least-help-then-moves-table",
+      "items": [
+        {
+          "move": "attend:hazbot",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "gauge1",
+            "gauge2",
+            "gauge3",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "attend:sibling",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "gauge1",
+            "gauge2",
+            "gauge3",
+            "graph"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "tour:affordance",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "produced",
+              "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
+            }
+          ],
+          "about": [
+            "starting-water-level",
+            "graph",
+            "gauge1",
+            "gauge2"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "script"
+          ],
+          "needsSwitches": [],
+          "notNow": []
+        },
+        {
+          "move": "pose:flood-card",
+          "rung": null,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-034"
+          ],
+          "addresses": [],
+          "triads": [],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "statements=1"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-034",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        }
+      ],
+      "triads": [],
+      "notBuilt": [
+        {
+          "id": "system-view-question",
+          "unit": "G16"
         },
         {
           "id": "flood-posing-rule",

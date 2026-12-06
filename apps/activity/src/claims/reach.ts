@@ -25,6 +25,10 @@
 //    misconception that points at one (as G6 evaluates it). "part" counts only
 //    where G6 makes a per-page piece of it: flood, a claim varying the time
 //    period, the page missing only time periods (the owner's ruling 3 on G3).
+//  - Plan 015 015-F1 (the owner's answer f4-reveal-026 of 2026-12-05): a page
+//    G3 records in instructionCannotReveal (ST-F-026 on a5p2) cannot reveal
+//    the claim (reveals "instruction-cannot-reveal"), so the claim is not
+//    within reach there; the conditions are unchanged.
 //  - Output order is the claims file's (the map's), stated in `order`; it
 //    ranks nothing.
 import type {
@@ -83,6 +87,8 @@ function pageFact(record: ClaimMapRecord, byId: ReadonlyMap<string, ClaimMapReco
   if (page === null) return { page, reveals: "no-page", via, missing: [], inFullOn };
   const offer = reveal.availableOn.find((a) => a.page === page);
   if (!offer) return { page, reveals: "not-offered", via, missing: [], inFullOn };
+  // Plan 015 015-F1 (f4): G3 records that the page's own instruction cannot meet the conditions.
+  if (reveal.instructionCannotReveal.includes(page)) return { page, reveals: "instruction-cannot-reveal", via, missing: [], inFullOn };
   if (offer.offers === "all") return { page, reveals: "in-full", via, missing: [], inFullOn };
   const variesTime = reveal.vary.some((v) => v.id === "time-period");
   const onlyTime = offer.missing.length > 0 && offer.missing.every((m) => m.startsWith("time-period"));

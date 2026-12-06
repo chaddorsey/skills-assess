@@ -24,6 +24,11 @@ export interface SimRegionLocator {
   // The cell state the regions are derived from, where the simulation has one
   // (wildfire); the bridge's `readCellState`.
   cellState?(reach: ReachIn): CellStateSnapshot | null;
+  // Plan 013 (flood; the owner's answer m3 of 2026-12-05): true for a region
+  // that is refused, like one off the view, when the point it projects to lies
+  // under one of the simulation's own controls drawn over its canvas. Absent:
+  // no region is (wildfire, and flood's gauge markers, unchanged).
+  coverable?(name: string): boolean;
 }
 
 // True when `x` has the locator's shape (an adapter member is typed `unknown`
@@ -32,7 +37,8 @@ export const isRegionLocator = (x: unknown): x is SimRegionLocator =>
   typeof x === "object" && x !== null &&
   typeof (x as SimRegionLocator).key === "function" &&
   typeof (x as SimRegionLocator).locate === "function" &&
-  ((x as SimRegionLocator).cellState === undefined || typeof (x as SimRegionLocator).cellState === "function");
+  ((x as SimRegionLocator).cellState === undefined || typeof (x as SimRegionLocator).cellState === "function") &&
+  ((x as SimRegionLocator).coverable === undefined || typeof (x as SimRegionLocator).coverable === "function");
 
 // A region from its member cells (row-major indices into a w*h grid, every one
 // labelled `lab` in `label`): bounds, centroid (snapped onto the region when

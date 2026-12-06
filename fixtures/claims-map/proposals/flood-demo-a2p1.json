@@ -1,0 +1,11 @@
+[
+  { "when": "setting-changed", "index": 1, "proposal": { "pick": { "claim": "ST-F-008", "move": "attend:hazbot" },
+    "actions": [ { "type": "lookAt", "target": { "kind": "anchor", "id": "rain-duration" } },
+                 { "type": "pointAt", "target": { "kind": "anchor", "id": "rain-duration" } } ] } },
+  { "when": "run-started", "index": 1, "proposal": { "pick": { "claim": "ST-F-008", "move": "attend:hazbot" },
+    "actions": [ { "type": "goHome" } ] } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-F-005", "move": "pose:flood-card" },
+    "intent": { "name": "rival", "target": "ST-F-005", "rung": 6 } } },
+  { "when": "run-ended", "index": 1, "proposal": { "pick": { "claim": "ST-F-019", "move": "pose:flood-card" },
+    "intent": { "name": "compare", "target": "ST-F-019", "rung": 6 } } }
+]

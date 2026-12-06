@@ -184,7 +184,8 @@ test('entry and top claims, and the systems edges', () => {
   assert.ok(!sw.entry.includes('ST-W-024') && !sw.top.includes('ST-W-001'));
   for (const id of ['ST-F-001', 'ST-F-008', 'ST-F-014', 'ST-F-019', 'ST-F-026']) assert.ok(sf.entry.includes(id), id);
   for (const id of ['ST-F-028', 'ST-F-031', 'ST-F-023', 'ST-F-030']) assert.ok(sf.top.includes(id), id);
-  assert.equal(sf.depth.get('ST-F-028'), 2);
+  // Plan 018 unit P1 (the owner's answer c8, 2026-12-05): 2 -> 1. ST-F-028 requires ST-F-011 (DE-F-03), which no longer requires ST-F-008 (DE-F-08 order-only).
+  assert.equal(sf.depth.get('ST-F-028'), 1);
   const d = docOf(W);
   d.systems.against = [];
   has(checkDependencies(d, noSheet(ctxW)), /systems must record evidence for and against/);

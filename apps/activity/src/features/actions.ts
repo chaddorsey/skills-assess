@@ -461,6 +461,24 @@ export function mountActions(
         y: clamp(box.y + box.height + THINKING_STAND_BELOW, 120, window.innerHeight - 8),
       };
     }
+    // Plan 018, unit RC2 (the owner's answer 5 of 2026-12-06: "Hazbot walks to the tray when it ushers a card"): the
+    // ushered tray card (RC1's `tray-card`). Beside the tray, never on it: to the card's left, pointing right, the
+    // hand HAND_GAP short of its left edge at its mid-height (the `reachControls` rule below); to its right when the
+    // page has no room on the left. The tray is the simulation's right-hand neighbour, so Hazbot's body stands over
+    // the simulation's right edge. The rectangle is empty without a tray or an ushered item (no change then).
+    // The owner, 2026-12-06, verbatim: "lower the standing spot." Hazbot's spot no longer puts its hand level with the
+    // card (that left its body over the simulation's tabs and its Share/About links, docs/completion/018-RC2.md): the
+    // top of its posed body (hazbotExtent's `up`, the hat included) stands level with the card's vertical middle, so
+    // it points up at the card from beside and below it, clear of the strip above.
+    const tray = surface.rectOf("tray-card");
+    if (tray.width > 0 && tray.height > 0 && inside(point, tray)) {
+      const r = reach();
+      const mid = tray.y + tray.height / 2;
+      const leftX = tray.x - HAND_GAP - r.right;
+      const x = leftX - r.half >= 4 ? leftX : tray.x + tray.width + HAND_GAP + r.left;
+      const up = hazbot ? hazbotExtent().up : r.up;
+      return { x: clamp(x, 40, window.innerWidth - 40), y: clamp(Math.max(mid + r.up, mid + up), 120, window.innerHeight - 8) };
+    }
     if (!inside(point, sim)) return point;
     // Owner, 2026-11-23 (plan amendment 60): pointing reaches the thing. The
     // point pose is a fixed clip, so the hand lands at a fixed offset from
@@ -688,8 +706,13 @@ export function mountActions(
         const found = bridge.anchorRect(target.id);
         return found.found ? centre(found.rect) : null;
       }
-      case "surface":
-        return target.id === "home" && hazbot ? hazbot.homePoint() : centre(surface.rectOf(target.id));
+      case "surface": {
+        if (target.id === "home" && hazbot) return hazbot.homePoint();
+        const r = surface.rectOf(target.id);
+        // Plan 018, unit RC1: the ushered tray card exists only while the tray marks one (an empty rectangle).
+        if (target.id === "tray-card" && (r.width <= 0 || r.height <= 0)) return null;
+        return centre(r);
+      }
       case "region": {
         // Without the capability this is not "does not currently exist" but
         // "cannot exist": the realiser records the reason (it throws through).
@@ -699,7 +722,12 @@ export function mountActions(
         const region = bridge.region(target.region);
         if (!region) return null;
         const p = bridge.projectCell(region.centroid);
-        return p && p.visible ? { x: p.x, y: p.y } : null;
+        if (!p || !p.visible) return null;
+        // Plan 013 (the owner's answer m3): a place under the simulation's own
+        // controls (flood's time display, its bottom bar) is refused like one
+        // off the view; only for the regions the locator calls coverable.
+        if (bridge.regionCovered(target.region, { x: p.x, y: p.y })) return null;
+        return { x: p.x, y: p.y };
       }
       case "graph":
         // Plan 004 amendment 88(b): a graph target is read from the simulation's

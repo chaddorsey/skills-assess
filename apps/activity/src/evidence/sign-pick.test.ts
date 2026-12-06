@@ -113,7 +113,8 @@ describe("nothing that reads the simulation's stream sees a sign-pick", () => {
   for (const [key, adapter] of Object.entries(SIMS)) {
     it(`${key}: the run tracker (in the record and in deriveRunCores) is never shown one`, () => {
       if (!adapter.runLifecycle) {
-        expect(key).toBe("connected-bio-spaces");
+        // Plan 016 L0: the Lab water model has no run lifecycle until unit L1.
+        expect(["connected-bio-spaces", "lab"]).toContain(key);
         return;
       }
       const seen: string[] = [];

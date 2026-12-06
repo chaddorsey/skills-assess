@@ -28,17 +28,25 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import { ENGINE_TIMING, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_CLAIM_MAP, WILDFIRE_TRIADS, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal } from "../engine/external/propose";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
+import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
+import { createFloodSituationsSource, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
+import { FLOOD_SCAFFOLD_DEFAULTS } from "../engine/external/flood-situations";
+import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
+import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
+import { createFloodTriggerReader } from "../engine/external/flood-triggers";
 import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/policy/words";
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
 import type { StatementPoser } from "./statement";
+import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type FloodStatement } from "./flood-statement";
 import { pauseForViewer } from "./replay";
+import { pageSearch } from "../defaults";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -216,6 +224,26 @@ export function startEngine<E>(
   return mounts.engine();
 }
 
+// Plan 018, unit FT2: the wildfire triad rule's port (engine/index.ts `EngineUi.triads`), only when the statement
+// poser has a triad poser (triads=1 with a family; features/statement.ts). The triad is shown with the rule's support;
+// a pick opens that statement's card. Otherwise nothing (the engine is as before).
+export function triadsEngineUi(statements: StatementPoser | null): Pick<EngineUi, "triads"> {
+  const tp = statements?.triads;
+  const shown = statements?.triadsShown;
+  if (!tp || !shown) return {};
+  return {
+    triads: {
+      table: WILDFIRE_TRIADS,
+      fits: (t) => tp.fits(t) === null,
+      shown: () => shown(),
+      pose: (t, supportSeq) => {
+        void tp.pose(t, { supportSeq }).catch((e: unknown) => console.warn("the family could not show a triad:", e));
+        return true;
+      },
+    },
+  };
+}
+
 // `statements` (plan 007, unit T5): who poses a statement, mounted with the
 // thinking box (features/statement.ts): the page's statement card, or (unit
 // T6) a sibling when the page has a family. The engine is given the statement
@@ -224,13 +252,13 @@ export function startEngine<E>(
 // `busy` (plan 009, unit M2): true while the page's wordless tour waits or
 // plays (features/tour.ts); the engine does nothing while it is.
 export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementPoser | null = null, busy?: () => boolean): Engine {
-  const model = modelParam(window.location.search);
+  const model = modelParam(pageSearch());
   let engine: Engine | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
     engine?.answer(questionId, { choice, text });
   });
   const ui: EngineUi = statements
-    ? { ...card, poseStatement: (statementId, supportSeq) => statements.pose(statementId, supportSeq), statementPresenter: () => statements.presenter }
+    ? { ...card, poseStatement: (statementId, supportSeq) => statements.pose(statementId, supportSeq), statementPresenter: () => statements.presenter, ...triadsEngineUi(statements) }
     : card;
 
   // Plan 005, unit V8 (amendment 75): while the replay viewer is open
@@ -276,7 +304,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // carries `ideas` and a proposal may name an approved statement by id.
     statements: WILDFIRE_STATEMENT_POLICY,
     // Plan 012, unit G12: wildfire's claim table, only with `claims=1`.
-    ...(claimsOn(window.location.search) ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, switches: knownSwitches(window.location.search) } } : {}),
+    ...(claimsOn(pageSearch()) ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, switches: knownSwitches(pageSearch()) } } : {}),
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;
@@ -294,6 +322,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
         // Plan 005, V8: its debounce waits out the replay viewer too.
         schedule: paused.schedule,
         debounceMs: ENGINE_TIMING.debounceMs,
+        // Plan 018, SC1 (G1-13, the owner's "yes"): a proposal stopped only by the quiet interval is held until it ends.
+        hold: { now: Date.now },
       });
     }
   } else if (model.kind === "invalid") {
@@ -317,4 +347,286 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     proposer: () => plain({ policy: model.kind === "none" ? "on" : "off", note: proposerNote, ...(proposer?.status() ?? {}) }),
   };
   return engine;
+}
+
+// ---- Plan 014, unit P1: the flood chooser, behind `claims=1` and `model=recorded:<name>` ----
+//
+// Steps 1 and 2 of the owner's direction of 2026-12-04 (plan 014, D-C): on a
+// FLOOD page whose URL carries BOTH `claims=1` and `model=recorded:<name>`
+// naming a file of the flood library (engine/external/flood-library.ts), a
+// recorded proposer replays that file's proposals at flood's triggers
+// (engine/external/flood-triggers.ts), and the flood external
+// (engine/external/flood.ts) carries out each pick, checked against the flood
+// claims menu at that moment: a pointing pick through the single gate as
+// source `model`, a `pose:flood-card` pick through the flood card (only with
+// `statements=1`; without it the menu marks the move `switch-off`). There is
+// no model, no policy, no ladder and no rule of ours: the file's triggers
+// decide when, and each item fires once per page visit.
+//
+// It lives here, not in a module of its own, because this file is the one
+// module that mounts the external interface (actions/import-graph.test.ts:
+// "only features/engine.ts mounts the external interface").
+//
+// Without both switches, on any simulation but flood, nothing of it exists: no
+// module state, no subscription, no debug key. With `claims=1` and a `model=`
+// that names no flood file or is malformed, nothing is mounted and the reason
+// is on `window.__hazbot.floodChooserRefused` (as `statementsRefused`). On
+// wildfire the two parameters keep their meaning (read only by mountEngine).
+// Debug: `window.__hazbot.floodChooser` = { snapshot(menusFor?), propose(input),
+// proposer() }, all plain JSON.
+export interface FloodChooser {
+  readonly name: string;
+  // Items of the file fired on this page visit, and the file's length.
+  // Plan 018, S2: with situations=1, the situations table's counts instead.
+  status(): FloodChooserState;
+  dispose(): void;
+}
+
+export type FloodChooserState =
+  | { readonly name: string; readonly fired: number; readonly total: number }
+  | { readonly source: "situations"; readonly delivered: number; readonly refused: number; readonly suppressed: number; readonly pending: number };
+
+// ---- Plan 018, unit S2: the situations table drives the flood chooser, behind `situations=1` ----
+//
+// With `situations=1` on a flood page the chooser's source is the situations
+// table (engine/external/flood-situations-source.ts, on unit S1's scaffold)
+// instead of a recorded file. HOW THE SWITCHES COMBINE (docs/completion/018-S2.md):
+// `situations=1` needs `claims=1` (the claims menu every pick is held to),
+// `statements=1` (the card a card move poses), `facts=1` and `tiers=1` (the
+// page's live reads at pauses and cuts, which make the seen-enough moments:
+// unit F2's periodic read exists only with tiers=1, and tiers=1 only with
+// facts=1). With any of them missing, or with `model=` as well (two sources),
+// nothing is mounted and the reason is on window.__hazbot.floodChooserRefused.
+// `revisit=1` (the card's revisit) and `ask=1` (the evidence request, "Why?")
+// are optional: without revisit=1 a revisit pick is refused by the page's
+// rules (one action-rejected). The owner's D3 to D10 are S1's defaults
+// (FLOOD_SCAFFOLD_DEFAULTS); D8 (a card at a pause past the peak) reaches the
+// card's posing rules here. Without `situations=1` nothing of this exists and
+// the recorded path below is exactly as before.
+// Plan 018, SC1: defined in features/flood-statement.ts (the card's rules read it for G1-6), re-exported here.
+export { FLOOD_SITUATIONS_PARAM, floodSituationsOn };
+
+// facts=1 and tiers=1, read as features/flood-facts.ts reads them (floodFactsOn, floodTiersOn); not imported, because
+// that module reaches the simulation host, which a page without a simulation frame (and engine.test.ts) cannot load.
+const floodFactsOn = (search: string): boolean => new URLSearchParams(search).get("facts") === "1";
+const floodTiersOn = (search: string): boolean => new URLSearchParams(search).get("tiers") === "1";
+
+// The switches situations=1 needs, and those missing from `search`.
+export function floodSituationsMissing(search: string): string[] {
+  const missing: string[] = [];
+  if (!claimsOn(search)) missing.push("claims=1");
+  if (!floodStatementsOn(search)) missing.push("statements=1");
+  if (!floodFactsOn(search)) missing.push("facts=1");
+  if (!floodTiersOn(search)) missing.push("tiers=1");
+  return missing;
+}
+
+// The page switches the situations' page knows, as G10's menu names them (no recorded file).
+export function floodSituationsKnownSwitches(search: string): Partial<Record<PageSwitch, boolean>> {
+  const q = new URLSearchParams(search);
+  return { "statements=1": floodStatementsOn(search), family: q.get("family") !== null, "model=recorded": false };
+}
+
+// The page switches the flood chooser's page knows, as G10's menu names them.
+export function floodKnownSwitches(search: string): Partial<Record<PageSwitch, boolean>> {
+  const q = new URLSearchParams(search);
+  return { "statements=1": floodStatementsOn(search), family: q.get("family") !== null, "model=recorded": true };
+}
+
+// ---- Plan 018, unit L2: the wordless flood ladder, behind `flood-ladder=1` (off by default) ----
+//
+// With `flood-ladder=1` on a page where the flood chooser mounts (either source:
+// a recorded file, or situations=1), the flood external is given the ladder
+// ports (engine/external/flood.ts, option `ladder`): it creates the flood
+// ladder (engine/ladder/flood-targets.ts), binds the ladder's assist to the
+// record (so a student's use of an affordance after help is stamped `cued`),
+// routes `ladder:flood-<affordance>` picks to it, and rings every pointing
+// move. With situations=1, R-display and R-slider start the ladder on their
+// display. Without the switch nothing of it exists: no ladder, no assist hook.
+// It needs no other switch than the chooser's own; alone, it mounts nothing.
+export const FLOOD_LADDER_PARAM = "flood-ladder";
+export const floodLadderOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_LADDER_PARAM) === "1";
+
+// The ladder's ports on the page: the record's clock, window timers, and the record's assist hook when the caller has it.
+function floodLadderPorts(search: string, actions: Partial<Pick<Actions, "bindAssist">>): FloodLadderPorts | undefined {
+  if (!floodLadderOn(search)) return undefined;
+  return {
+    now: Date.now,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    ...(actions.bindAssist ? { bindAssist: (hook) => actions.bindAssist!(hook) } : {}),
+  };
+}
+
+export function mountFloodChooser(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
+  page: string,
+  search: string,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads">> | null,
+  // Plan 018, unit RC1: the page's resource offers (features/resources.ts, resources=1 only), scheduled by the
+  // situations table's scaffold when situations=1 mounts; ignored by the recorded path.
+  resources: FloodResourcePresenter | null = null,
+): FloodChooser | null {
+  if (ctx.sim.key === "flooding-model" && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources);
+  if (ctx.sim.key !== "flooding-model" || !claimsOn(search)) return null;
+  const model = modelParam(search);
+  if (model.kind === "none") return null;
+  const refuse = (reason: string): null => {
+    ctx.debug.floodChooserRefused = reason;
+    console.warn(reason);
+    return null;
+  };
+  if (model.kind === "invalid") return refuse(`model=${model.value} is refused: the flood chooser takes model=recorded:<name>`);
+  if (!(model.name in FLOOD_RECORDED_PROPOSALS)) {
+    return refuse(`model=recorded:${model.name} is refused: no flood recorded proposals of that name (known: ${Object.keys(FLOOD_RECORDED_PROPOSALS).sort().join(", ")})`);
+  }
+  const file = parseRecordedFile(FLOOD_RECORDED_PROPOSALS[model.name], FLOOD_PROPOSAL_TRIGGERS);
+  if (!file.ok) return refuse(`model=recorded:${model.name} is refused: the file is not valid: ${file.error}`);
+  const external = createFloodExternal({
+    record: actions.record,
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    page,
+    vocabulary: ctx.sim.vocabulary,
+    switches: floodKnownSwitches(search),
+    ...(floodStatement
+      ? {
+          poser: {
+            whyNot: (id: string) => floodStatement.whyNot(id),
+            pose: (id: string, supportSeq: number) => floodStatement.pose(id, supportSeq),
+            // Plan 018, FS1: only with signs=1 and a family.
+            ...(floodStatement.bySibling ? { poseBySibling: (id: string, supportSeq: number) => floodStatement.bySibling!(id, supportSeq) } : {}),
+          },
+        }
+      : {}),
+    // Plan 018, L2: only with flood-ladder=1.
+    ...(floodLadderOn(search) ? { ladder: floodLadderPorts(search, actions)! } : {}),
+  });
+  const proposer = createRecordedProposer({
+    record: actions.record,
+    external,
+    items: file.items,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    debounceMs: ENGINE_TIMING.debounceMs,
+    triggers: createFloodTriggerReader,
+    // Plan 018, SC1 (G1-13, the owner's "yes"): a proposal stopped only by the quiet interval is held until it ends.
+    hold: { now: Date.now },
+  });
+  const name = model.name;
+  const status = () => {
+    const s = proposer.status();
+    return { name, fired: s.fired, total: s.total };
+  };
+  ctx.debug.floodChooser = {
+    snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
+    propose: async (input: unknown) => plain(await external.propose(input)),
+    proposer: () => plain({ name, note: `replaying recorded proposals ${name}`, ...proposer.status() }),
+    // Plan 018, L2: only with flood-ladder=1.
+    ...(floodLadderOn(search) ? { ladder: () => external.ladder() } : {}),
+  };
+  return {
+    name,
+    status,
+    dispose() {
+      proposer.dispose();
+      external.dispose();
+    },
+  };
+}
+
+// Plan 018, unit S2 (see above): the chooser with the situations table as its source.
+function mountFloodSituations(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
+  page: string,
+  search: string,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads">> | null,
+  resources: FloodResourcePresenter | null = null,
+): FloodChooser | null {
+  const refuse = (reason: string): null => {
+    ctx.debug.floodChooserRefused = reason;
+    console.warn(reason);
+    return null;
+  };
+  const missing = floodSituationsMissing(search);
+  if (missing.length > 0) return refuse(`situations=1 is refused: it needs ${missing.join(", ")} as well`);
+  if (modelParam(search).kind !== "none") return refuse("situations=1 is refused with model=: the flood chooser takes one source, the situations table or a recorded file");
+  if (floodStatement === null) return refuse("situations=1 is refused: the page has no flood card");
+  const fs = floodStatement;
+  const poser: FloodPoser = {
+    whyNot: (id, rules) => fs.whyNot(id, rules),
+    pose: (id, supportSeq, rules) => fs.pose(id, supportSeq, rules),
+    // Unit I4's revisit (revisit=1): beside the run that last met the claim's seen-enough moment on this page.
+    ...(fs.revisit && fs.revisitWhyNot
+      ? {
+          revisitWhyNot: (id: string) => {
+            const basis = revisitBasis(actions.record.entries(), id, page, FLOOD_CLAIM_MAP);
+            return fs.revisitWhyNot!(id, basis === null ? null : basis.moment.startedSeq);
+          },
+          revisit: (id: string, supportSeq: number) => {
+            const basis = revisitBasis(actions.record.entries(), id, page, FLOOD_CLAIM_MAP);
+            return fs.revisit!(id, basis === null ? null : basis.moment.startedSeq, supportSeq);
+          },
+        }
+      : {}),
+    // Plan 018, FS1: only with signs=1 and a family.
+    ...(fs.bySibling ? { poseBySibling: (id: string, supportSeq: number) => fs.bySibling!(id, supportSeq) } : {}),
+    // Plan 018, FT2: only with triads=1 and a family (the flood card's triad poser).
+    ...(fs.triads
+      ? {
+          // Plan 018, SC1: with the situations' D8 (`rules.pausedPastPeak`), a triad may come up at a pause past the peak.
+          triadWhyNot: (triad: string, rules?: { readonly pausedPastPeak: boolean }) => fs.triads!.whyNot(triad, rules?.pausedPastPeak === true ? { pausedPastPeak: true } : undefined)?.reason ?? null,
+          poseTriad: async (triad: string, supportSeq: number, rules?: { readonly pausedPastPeak: boolean }) => (await fs.triads!.pose(triad, { supportSeq, ...(rules?.pausedPastPeak === true ? { pausedPastPeak: true } : {}) })).ok,
+        }
+      : {}),
+  };
+  const external = createFloodExternal({
+    record: actions.record,
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    page,
+    vocabulary: ctx.sim.vocabulary,
+    switches: floodSituationsKnownSwitches(search),
+    poser,
+    rules: { pausedPastPeak: FLOOD_SCAFFOLD_DEFAULTS.d8.pausedPastPeak },
+    // Plan 018, L2: only with flood-ladder=1.
+    ...(floodLadderOn(search) ? { ladder: floodLadderPorts(search, actions)! } : {}),
+  });
+  const source = createFloodSituationsSource({
+    record: actions.record,
+    external,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    now: Date.now,
+    // Plan 018, L2: R-display and R-slider start the flood ladder (only with flood-ladder=1).
+    ...(floodLadderOn(search) ? { ladder: true } : {}),
+    // Plan 018, RC1: resource offers as candidates (only with resources=1).
+    ...(resources !== null ? { resources } : {}),
+    // Plan 018, FS1: D7's sibling signs, only when the card poses through a sibling (signs=1 with a family).
+    ...(fs.bySibling ? { signPoseable: () => true } : {}),
+    // Plan 018, FT2: the triad rule, only with triads=1 and a family; a triad fits when the poser's lasting checks
+    // pass on this page (the family's size, every sign in the table, the target a statement of the page).
+    ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === page && fs.triads!.fits(triad) === null } : {}),
+  });
+  ctx.debug.floodChooser = {
+    snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
+    decisions: () => source.decisions(),
+    status: () => plain({ source: "situations", ...source.status() }),
+    // Plan 018, L2: only with flood-ladder=1.
+    ...(floodLadderOn(search) ? { ladder: () => external.ladder() } : {}),
+  };
+  return {
+    name: "situations",
+    status: () => ({ source: "situations", ...source.status() }),
+    dispose() {
+      source.dispose();
+      external.dispose();
+    },
+  };
 }

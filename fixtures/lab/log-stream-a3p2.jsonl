@@ -1,0 +1,3 @@
+{"name":"StartedModel","data":{"rainProbability":0.5},"at":1796467739563}
+{"name":"ButtonClicked","data":{"id":"followRainButton","label":"Follow water droplet"},"at":1796467742911}
+{"name":"StoppedModel","data":{"rainProbability":0.5},"at":1796467744724}

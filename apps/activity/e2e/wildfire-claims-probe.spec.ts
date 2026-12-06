@@ -51,6 +51,7 @@ import { loadavg } from "node:os";
 import { join } from "node:path";
 import type { Frame, FrameLocator, Locator, Page, TestInfo } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 const SIM = '[data-testid="sim-frame"]';
 const FRAME_PATH = "/sim/wildfire-model/index.html";
@@ -262,7 +263,10 @@ async function placeSpark(page: Page, sim: FrameLocator, cell: Cell): Promise<Pt
   await sim.locator('[data-testid="spark-button"]').click();
   await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
   const at = await project(page, cell);
-  await page.mouse.click(at.x, at.y);
+  // The pointer rests on the cell first, as a student's does (tools/e2e/pointer.ts):
+  // natively a click straight after spark mode placed no spark (3d5c92d; this probe
+  // failed so on 2026-12-05, run gfc1b; docs/completion/E2E-GATE-2026-12-05.md).
+  await clickAsStudent(page, at.x, at.y);
   await expect.poll(async () => (await sparksNow(page)).length, { timeout: 10_000 }).toBe(before + 1);
   await page.mouse.move(5, 5);
   return sparksNow(page);
@@ -361,10 +365,13 @@ async function drawFireLine(page: Page, sim: FrameLocator, a: Cell, b: Cell) {
   await expect.poll(async () => (await flags(page)).running, { timeout: 10_000 }).toBe(false);
   const pa = await project(page, a);
   const pb = await project(page, b);
-  await page.mouse.click(pa.x, pa.y);
+  // Each press rests the pointer first, as a student's does (tools/e2e/pointer.ts);
+  // natively a press straight after the Fireline button drew no line (2026-12-05,
+  // run gfc1b; docs/completion/E2E-GATE-2026-12-05.md), as for spark clicks (3d5c92d).
+  await clickAsStudent(page, pa.x, pa.y);
   await page.mouse.move((pa.x + pb.x) / 2, (pa.y + pb.y) / 2, { steps: 5 });
   await page.mouse.move(pb.x, pb.y, { steps: 5 });
-  await page.mouse.click(pb.x, pb.y);
+  await clickAsStudent(page, pb.x, pb.y);
   await expect
     .poll(async () => (await events(page)).slice(n0).some((e) => e.name === "FireLineAdded"), { timeout: 10_000 })
     .toBe(true);

@@ -22,7 +22,7 @@ import { parseFamily } from "./features/family-port";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
 import { mountStatement, type StatementPoser } from "./features/statement";
-import { chooseEngine, mountEngine, startEngine } from "./features/engine";
+import { chooseEngine, mountEngine, mountFloodChooser, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
 import { mountTour } from "./features/tour-mount";
 import { mountAffordanceTour } from "./features/affordance-tour";
@@ -30,7 +30,10 @@ import { busyOf, mountOpening } from "./features/opening";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountFloodWords } from "./features/flood-words";
+import { mountGlosses } from "./features/glosses";
+import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
+import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -60,7 +63,20 @@ declare global {
 }
 
 const app = document.getElementById("app")!;
-bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) => {
+// Plan 018, unit DF1: the defaults profile (defaults.ts), merged into the URL's parameters here, before anything
+// reads them; a parameter the URL names wins. `defaults=off` in the URL, or the build-time value
+// VITE_HAZBOT_DEFAULTS=off (the Playwright configuration), leaves the URL's parameters exactly as they are. From
+// here on every feature reads `search` (or `pageSearch()`), never `window.location.search`. Debug: __hazbot.defaults.
+const addressSearch = window.location.search;
+const addressSim = simByKey(new URLSearchParams(addressSearch).get("sim"));
+const defaults = mergeDefaults(
+  addressSearch,
+  addressSim.ok ? addressSim.key : null,
+  defaultsChoice(addressSearch, import.meta.env.VITE_HAZBOT_DEFAULTS),
+);
+setPageSearch(defaults.search);
+const search = defaults.search;
+bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   const checked = surfaceTables(adapter);
   if (!checked.ok) {
     showStartError(app, checked.problems.join(" "));
@@ -81,6 +97,7 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
     rectOf: (id: SurfaceId) => surface.rectOf(id),
   };
   window.__hazbot = debug;
+  debug.defaults = { on: defaults.on, source: defaults.source, added: [...defaults.added], search: defaults.search };
   const ctx: FeatureContext = { sim: adapter, surface, frame, host, debug };
 
   function registerFeature(feature: Feature): void {
@@ -104,7 +121,7 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // ("this page has no family"). Unit A3: every pick of a sign is recorded.
   // The family is loaded where it always was (below, after the engine); the
   // dispatcher is handed a promise of it now.
-  const familyParam = new URLSearchParams(window.location.search).get("family");
+  const familyParam = new URLSearchParams(search).get("family");
   let familyLoaded: (loading: PageFamily["loading"]) => void = () => {};
   const family: PageFamily | undefined = familyParam
     ? {
@@ -118,7 +135,7 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross),
   // from the simulation's own scripts. Plan 008, unit A5: and the page's family,
   // whose picks are the page predicate `family.signPicked`.
-  const script = mountScript(actions.dispatcher, host, adapter, window.location.search, family);
+  const script = mountScript(actions.dispatcher, host, adapter, search, family);
   debug.script = () => ({ name: script.name, running: script.run !== null, errors: script.errors });
   // Unit E4: the thinking box, only when the URL carries engine=causal (plan KE1).
   // Unit E7: the pedagogical engine, under the same switch. Without it nothing
@@ -146,23 +163,24 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // again. It is put on the page once every feature below is mounted. Without
   // the switch nothing of it exists and the tour and engine are as before.
   // Debug: __hazbot.opening.
-  const opening = mountOpening(ctx, actions.record, page.id, () => engineForTour?.evaluate());
-  const tour = mountTour(ctx, actions, bridge, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), window.location.search, opening?.whenDismissed);
+  const opening = mountOpening(ctx, actions.record, page.id, () => engineForTour?.evaluate(), search);
+  const tour = mountTour(ctx, actions, bridge, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed);
   // Plan 012, unit G14: an affordance tour chosen at page load, only when the
   // URL carries affordance=<id> (features/affordance-tour.ts). It plays as a
   // page tour does, once, when the page is ready; while it waits or plays the
   // engine does nothing (its `busy`), and when it ends the engine reads the
   // record again. Without the switch nothing of it exists. Debug:
   // __hazbot.affordanceTour.
-  const affordanceTour = mountAffordanceTour(ctx, actions, bridge, page.id, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), window.location.search, opening?.whenDismissed);
+  const affordanceTour = mountAffordanceTour(ctx, actions, bridge, page.id, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed);
   const busy = busyOf(tour, opening, affordanceTour);
-  const engine = startEngine(chooseEngine(window.location.search, adapter), ctx, {
+  const engine = startEngine(chooseEngine(search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);
       statementPoser = mountStatement(
         ctx,
         actions.record,
         family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
+        search,
       );
     },
     engine: () => mountEngine(ctx, actions, statementPoser, busy),
@@ -186,7 +204,7 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
       ctx,
       actions.record,
       (statementPoser as StatementPoser | null)?.card ?? null,
-      undefined,
+      search,
       savedRuns ? () => savedRuns.unsavedEndedRun() : undefined,
     );
     if (pageChange) actions.bindPageChange(pageChangePort(pageChange));
@@ -197,24 +215,57 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // the URL carries statements=1 (features/flood-statement.ts). Flood has no
   // engine: a statement is posed only through window.__hazbot.statement.pose,
   // within the page's rules. Without the switch nothing of it is created.
-  mountFloodStatement(ctx, actions.record, page.id, window.location.search);
+  // Plan 018, unit FS1: with signs=1 and family= as well, a sibling poses every flood statement on a sign.
+  const floodStatement = mountFloodStatement(
+    ctx,
+    actions.record,
+    page.id,
+    search,
+    family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
+  );
+  // Plan 014, unit P1: the flood chooser, only on a flood page whose URL
+  // carries both claims=1 and model=recorded:<name> naming a flood file
+  // (features/engine.ts mountFloodChooser): a recorded file's picks, checked
+  // against the flood claims menu, carried out at its triggers; a posing goes
+  // through the card above (statements=1). Without both switches nothing of
+  // it is created. Debug: __hazbot.floodChooser.
+  // Plan 018, units P4, RC1 and RC2: resource cards, the "about this model" note, and the family's risk claims,
+  // only when the URL carries resources=1 on a flood page (features/resources.ts): cards and the note in a tray
+  // opposite our column, opened in a larger view only by the student's click; Hazbot ushers each card in with a
+  // wordless point; the family (with family=) holds approved statements on signs; words only through the wording
+  // table (none without drafts=1 while every row is a draft); never a correction. RC2 removed recurrence (the
+  // `recurrence-claims` dispute and the `recurrence` card; the owner, 2026-12-06). Mounted before the chooser, which
+  // schedules its offers when situations=1 mounts. Debug: __hazbot.resources.
+  const resources = mountResources(ctx, actions.record, page.id, search, { ...(family ? { siblings: family.ids } : {}), dispatch: (request) => actions.dispatcher.dispatch(request) });
+  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
   // it to act. Unit F7: under the same switch, each run's time course is read
   // from the simulation's own datasets at its natural end and recorded (one
   // `time-course` entry per run). Without the switch nothing of it is created.
-  mountFloodFacts(ctx, actions.record, page.id, window.location.search);
+  // Plan 018, unit F2: with tiers=1 as well, the page also keeps unfinished
+  // runs' series (a read-only incremental read once a second while a run is
+  // running; a whole read at a pause) and records them at pauses and cuts.
+  mountFloodFacts(ctx, actions.record, page.id, search);
   // Plan 011, unit F8: under the same switch, a free-text box with no sentence
   // frame on flood pages (features/flood-words.ts); each saved version is a
   // `thinking` entry with a null frame. Debug: __hazbot.floodWords.
-  mountFloodWords(ctx, actions.record, page.id, window.location.search);
+  mountFloodWords(ctx, actions.record, page.id, search);
+  // Plan 018, unit P3: glosses and keys at first use, only when the URL carries
+  // glosses=1 on a flood page (features/glosses.ts): a caption beside the
+  // anchor first used, once a visit, never over an anchor; words only through
+  // the wording table (none without drafts=1 while every row is a draft). It
+  // writes nothing and dispatches nothing. Debug: __hazbot.glosses.
+  mountGlosses(ctx, bridge, actions.record, page.id, search);
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.
-  if (new URLSearchParams(window.location.search).get("inspect") === "1") {
-    void import("./features/inspector/mount").then((m) => m.mountInspector({ record: actions.record, engine, debug, sim: key }));
+  if (new URLSearchParams(search).get("inspect") === "1") {
+    void import("./features/inspector/mount").then((m) =>
+      m.mountInspector({ record: actions.record, engine, debug, sim: key, ...(floodChooser ? { floodChooser: () => floodChooser.status() } : {}) }),
+    );
   }
   opening?.attach();
 });

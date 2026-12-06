@@ -35,6 +35,12 @@ export const REVEAL_SIMS = {
 };
 export const COMPARISONS = ['zones', 'runs', 'zones-or-runs', 'within-run'];
 export const NAMED_KINDS = ['place', 'time', 'display'];
+// Plan 018 unit F1 (the owner's answer D13 of 2026-12-05, h8-moves: Approve): a flood entry's seen-enough condition,
+// the moment a run has shown enough of the claim (design section 4.1): A past the flood's peak; B past the peak and still
+// flooded; C flooded after the rain stopped; D the flood came and went; E past the peak with a gauge above its baseline;
+// water-table-at-surface, the gauge's water-table line at the top of the ground (ST-F-034).
+export const SEEN_ENOUGH = ['A', 'B', 'C', 'D', 'E', 'water-table-at-surface'];
+export const SEEN_ENOUGH_WORDS = { A: 'past the flood\'s peak', B: 'past the peak and still flooded', C: 'flooded after the rain stopped', D: 'the flood came and went', E: 'past the peak with a gauge above its baseline', 'water-table-at-surface': 'the water-table line at the top of the ground at a gauge' };
 export const TOOL_VALUES = ['not used', 'used', 'used at another place'];
 export const LEVEE_VALUES = ['none', 'placed', 'placed on one bank', 'placed at another place'];
 // Wildfire settings a run records as one value for the whole map (docs/research/pedagogy/12-presets.md 5.1).
@@ -365,6 +371,11 @@ export function checkReveal(doc, ctx) {
     const id = x.id, r = records.get(id);
     if (!r) continue;
     const basis = x.basis || {};
+    if (x.seenEnough !== undefined) {
+      if (sim !== 'flooding-model') e(`${id}: seenEnough is a flood field`);
+      if (!SEEN_ENOUGH.includes(x.seenEnough)) e(`${id}: seenEnough "${x.seenEnough}" is not one of ${SEEN_ENOUGH.join(', ')}`);
+      if (x.cannotShow) e(`${id}: seenEnough on a claim the simulation cannot show`);
+    }
     const hasConditions = (x.vary || []).length || (x.read || []).length;
     if (x.seeCounterpart) {
       const c = byId.get(x.seeCounterpart);
@@ -440,6 +451,22 @@ export function checkReveal(doc, ctx) {
       const present = f === 'minimumRuns' ? x.minimumRuns != null : f === 'availableOn' ? (x.availableOn || []).length > 0 : f === 'vary' || f === 'hold' || f === 'read' ? (x[f] || []).length > 0 : !!x[f];
       if (present && !(basis[f] || []).length) e(`${id} has ${f} with no basis`);
       for (const b of basis[f] || []) checkBasis(`${id} basis.${f}`, b);
+    }
+    // instructionCannotReveal (plan 015 unit 015-F1, the owner's answer f4-reveal-026 of 2026-12-05: "Record the page
+    // as unable to reveal the claim; do not loosen the condition."): pages that offer what the conditions need but
+    // whose own instruction cannot meet them. Each names a page the tables list for the claim, says why, and quotes the
+    // instruction (a data basis).
+    if (x.instructionCannotReveal !== undefined) {
+      if (!Array.isArray(x.instructionCannotReveal) || !x.instructionCannotReveal.length) e(`${id} instructionCannotReveal is not a non-empty list`);
+      const listed = new Set((x.availableOn || []).map((a) => a.page));
+      for (const [i, c] of (Array.isArray(x.instructionCannotReveal) ? x.instructionCannotReveal : []).entries()) {
+        const where = `${id} instructionCannotReveal[${i}]`;
+        if (x.seeCounterpart || x.cannotShow) e(`${where}: the entry has no conditions of its own`);
+        if (!listed.has(c.page)) e(`${where}: page ${c.page} is not in the entry's availableOn`);
+        if (!c.why || !String(c.why).trim()) e(`${where}: no why`);
+        if (!(c.basis || []).some((b) => b?.kind === 'data')) e(`${where}: the instruction is not quoted (no data basis)`);
+        for (const b of c.basis || []) checkBasis(where, b);
+      }
     }
     if (x.partCannotShow) { if (!x.partCannotShow.what || !x.partCannotShow.reason) e(`${id} partCannotShow needs what and reason`); for (const b of x.partCannotShow.basis || []) checkBasis(`${id} partCannotShow`, b); if (!(x.partCannotShow.basis || []).some((b) => b.kind === 'data')) e(`${id} partCannotShow is not quoted from a source`); }
   }
@@ -556,7 +583,9 @@ export function renderSheet(doc, ctx) {
       const part = (x.availableOn || []).filter((a) => a.offers === 'part');
       L.push(`- **Offered in full on:** ${all.map((a) => a.page + (a.timePeriod ? ` (${a.timePeriod})` : '')).join(', ') || 'no page'}`);
       for (const a of part) L.push(`  - in part on ${a.page}${a.timePeriod ? ` (${a.timePeriod})` : ''}: ${a.authored ? a.why : 'missing ' + a.missing.join('; ')}`);
+      for (const c of x.instructionCannotReveal || []) L.push(`- **The page's own instruction cannot reveal it (the owner's ruling of 2026-12-05):** ${c.page}: ${c.why} (${fmtBasis(c.basis)})`);
     }
+    if (x.seenEnough) L.push(`- **Seen enough (plan 018 F1; the owner's answer D13):** ${x.seenEnough}, ${SEEN_ENOUGH_WORDS[x.seenEnough]}`);
     if (x.partCannotShow) L.push(`- **Part the simulation cannot show:** ${x.partCannotShow.what}: ${x.partCannotShow.reason} (${fmtBasis(x.partCannotShow.basis)})`);
     if (x.settles) L.push(`- **Would settle it (a measurement, not a prediction):** ${x.settles.measure}${x.basis.settles ? ` (${fmtBasis(x.basis.settles)})` : ''}`);
     for (const n of x.notes || []) L.push(`- Note: ${n}`);

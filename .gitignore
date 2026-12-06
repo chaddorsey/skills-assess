@@ -8,3 +8,6 @@ playwright-report
 .vite
 *.tsbuildinfo
 .claude/
+
+# tools/e2e/warm-server.sh
+apps/activity/.e2e-warm-*

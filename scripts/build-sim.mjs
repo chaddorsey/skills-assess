@@ -15,7 +15,32 @@ import { DEFAULT_SIM, defaultPaths } from './upstream-sync.mjs';
 const KEY_SHAPE = /^[a-z0-9-]+$/;
 
 // Lock entries that are pinned upstream code but not simulations: nothing to build.
-export const NOT_A_SIMULATION = ['coachmarks'];
+// `lab-interactives-site` and `lab-framework` are pinned references for the Lab water model
+// (plan 016, unit L0): the two interactive definitions the shell carries verbatim, and the
+// Lab code whose messages and log payloads the shell reproduces (docs/sims/lab/INVENTORY.md).
+export const NOT_A_SIMULATION = ['coachmarks', 'lab-interactives-site', 'lab-framework'];
+
+// Plan 016, unit L0 (option A): the Lab water model has no install and no build. Its
+// CoffeeScript compiles in the browser and AgentScript is committed built, so the bundle is
+// a copy of the pinned, patched files the model page loads, plus our shell
+// (apps/activity/src/sims/lab/shell/), which serves as the bundle's index.html.
+export const LAB_STATIC = {
+  fromClone: [
+    'water/lab-embeddable.html', 'water/css', 'water/img', 'water/js', 'water/state/low-res',
+    'lib/agentscript/agentscript.js', 'lib/agentscript/coffee-script.js', 'lib/agentscript/LICENSE',
+    'lib/iframe-phone/dist', 'lib/iframe-phone/LICENSE', 'lib/shutterbug.js/dist',
+    'lib/import-export.coffee', 'lib/well.coffee',
+    // Named by patches/lab/0001-local-jquery.patch in place of the CDN copies.
+    'air-pollution/bower_components/jquery/dist/jquery.min.js',
+    'air-pollution/bower_components/jqueryui/ui/minified/jquery-ui.min.js',
+    'air-pollution/bower_components/jqueryui/themes/smoothness'
+  ],
+  fromRepo: 'apps/activity/src/sims/lab/shell',
+  // The two interactive definitions, verbatim copies of the pinned lab-interactives-site files.
+  definitions: { from: 'docs/sims/lab/inputs/interactives', to: 'interactives' },
+  // A model page that still names a CDN was not patched: refuse it.
+  cdnPattern: /\/\/(code\.jquery\.com|ajax\.googleapis\.com)\//
+};
 
 // Install and build commands (arguments to npm, run in the clone) when a key needs more than
 // the default. The default is wildfire's, unchanged. Connected Bio installs with scripts
@@ -25,7 +50,8 @@ export const NOT_A_SIMULATION = ['coachmarks'];
 // hashed bundles from an earlier build would be copied too; it asks for dist/ to be removed first.
 const DEFAULT_BUILD = { installArgs: ['ci'], buildArgs: ['run', 'build:webpack'], cleanDist: false };
 const BUILD_OPTIONS = {
-  'connected-bio-spaces': { installArgs: ['ci', '--ignore-scripts'], cleanDist: true }
+  'connected-bio-spaces': { installArgs: ['ci', '--ignore-scripts'], cleanDist: true },
+  lab: { staticCopy: LAB_STATIC }
 };
 
 // The clone to build and the folder to write, for `key` (null or undefined: the default).
@@ -45,6 +71,32 @@ export const resolveBuild = (repoRoot, key) => {
 };
 
 // Replaces `outDir` with a copy of `dist`, touching nothing beside it.
+// Copies a static bundle (LAB_STATIC's shape) into `outDir`, replacing it; returns the
+// copied paths. Writes nothing when a source is missing or the model page names a CDN.
+export const installStatic = (repoRoot, cloneDir, spec, outDir) => {
+  const missing = spec.fromClone.filter((p) => !existsSync(path.join(cloneDir, p)));
+  const shell = path.join(repoRoot, spec.fromRepo);
+  if (!existsSync(path.join(shell, 'index.html'))) missing.push(spec.fromRepo + '/index.html');
+  if (spec.definitions && !existsSync(path.join(repoRoot, spec.definitions.from))) missing.push(spec.definitions.from);
+  if (missing.length) throw new Error(`missing in the clone or the repo: ${missing.join(', ')}`);
+  for (const p of spec.fromClone.filter((f) => f.endsWith('.html'))) {
+    if (spec.cdnPattern.test(readFileSync(path.join(cloneDir, p), 'utf8'))) {
+      throw new Error(`${p} still loads from a CDN: run npm run upstream:sync -- lab (patches/lab/)`);
+    }
+  }
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+  const noGit = (src) => path.basename(src) !== '.git';
+  for (const p of spec.fromClone) {
+    mkdirSync(path.dirname(path.join(outDir, p)), { recursive: true });
+    cpSync(path.join(cloneDir, p), path.join(outDir, p), { recursive: true, filter: noGit });
+  }
+  // Our shell: everything but type declarations.
+  cpSync(shell, outDir, { recursive: true, filter: (src) => !src.endsWith('.d.ts') });
+  if (spec.definitions) cpSync(path.join(repoRoot, spec.definitions.from), path.join(outDir, spec.definitions.to), { recursive: true });
+  return spec.fromClone.slice();
+};
+
 export const installBundle = (dist, outDir) => {
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(path.dirname(outDir), { recursive: true });
@@ -58,7 +110,18 @@ const main = () => {
     console.error(`[build-sim] FAILED: ${target.message}`);
     process.exit(1);
   }
-  const { cloneDir, outDir, installArgs, buildArgs, cleanDist } = target;
+  const { cloneDir, outDir, installArgs, buildArgs, cleanDist, staticCopy } = target;
+
+  if (staticCopy) {
+    try {
+      installStatic(repoRoot, cloneDir, staticCopy, outDir);
+    } catch (e) {
+      console.error(`[build-sim] FAILED: ${e.message}`);
+      process.exit(1);
+    }
+    console.log(`[build-sim] copied the pinned files and the shell -> ${outDir} (no install, no build)`);
+    return;
+  }
 
   const run = (cmd, args, env = {}) => {
     console.log(`[build-sim] ${cmd} ${args.join(' ')}`);

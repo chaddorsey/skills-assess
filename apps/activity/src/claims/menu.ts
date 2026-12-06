@@ -57,6 +57,8 @@
 // it is a menu entry, carried out only by a chooser.
 import {
   FLOOD_CLAIM_AFFORDANCES,
+  FLOOD_RULE_CHANNEL_MOVES,
+  FLOOD_RULE_MOVES,
   FLOOD_STATEMENTS,
   MOVES,
   MOVES_NOT_BUILT,
@@ -97,6 +99,28 @@ export interface MenuOptions {
   // Plan 012 R1: G7's experience facts (claims/experiences.ts deriveExperiences).
   // Absent: the triads' experience names are listed, not evaluated.
   readonly experiences?: ExperienceFacts;
+  // Plan 014, D-D: the flood chooser is on (a flood page with `claims=1` and
+  // `model=recorded:<name>`, features/engine.ts mountFloodChooser), so a
+  // recorded proposal can set a flood move going: on flood only `rule` is
+  // stripped from a move's channels (there is still no flood policy). Absent
+  // or false: exactly the filtering before plan 014 (`rule` and `proposal`).
+  // Read on flood only.
+  readonly floodProposals?: boolean;
+  // Plan 018, unit S1 (owner decision D10): the flood situations table is on
+  // (`situations=1`, wired by unit S2). On a flood page: the moves table gains
+  // the situations' new rows (contracts FLOOD_RULE_MOVES: revisit-stance,
+  // suggest-comparison, offer-first-run) after its own, unless `moves` is
+  // given; `rule` is kept in a move's channels; and the moves the table sets
+  // going by rule (FLOOD_RULE_CHANNEL_MOVES) gain the `rule` channel. Absent
+  // or false: exactly the menu before S1 (every menu fixture keeps its bytes).
+  // Read on flood only.
+  readonly floodRules?: boolean;
+  // Plan 018, unit S1 (TD6, the owner's D3 (a)): the menu of a claim at its
+  // seen-enough moment. Only the within-reach assertion is skipped, and only
+  // for this claim; every other reason a move cannot be used now stands. The
+  // caller (claims/pick.ts checkMomentPick) holds the claim to the moment and
+  // to a page that can reveal it. Absent or false: as before.
+  readonly atMoment?: boolean;
 }
 
 // Plan 012 R1: a triad experience name against G7's facts through the approved
@@ -154,17 +178,21 @@ function onPage(move: MoveEntry, sim: ClaimMap["sim"], page: string | null): boo
 const statementPages = (sim: ClaimMap["sim"], id: string): readonly string[] =>
   ((sim === "wildfire-model" ? WILDFIRE_STATEMENTS : FLOOD_STATEMENTS) as readonly { readonly id: string; readonly pages: readonly string[] }[]).find((s) => s.id === id)?.pages ?? [];
 
-const STATEMENT_ROW_MOVES = new Set(["pose:card", "pose:sibling-sign"]);
+const STATEMENT_ROW_MOVES = new Set(["pose:card", "pose:sibling-sign", "pose:triad"]);
+// Plan 018, unit FT2: the family dispute is offered only for a claim that is the target of an unretired triad serving it
+// (contracts claim-moves.ts POSE_TRIAD_MOVE).
+const TRIAD_MOVE = "pose:triad";
 
 export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: ClaimsWithinReach, claim: string, options: MenuOptions = {}): TransitionMenu {
   if (paths.sim !== map.sim || reach.sim !== map.sim) throw new Error(`deriveTransitionMenu: the map is of ${map.sim}, the paths of ${paths.sim}, the reach of ${reach.sim}`);
   const facts = reach.claims.find((c) => c.id === claim);
   const record = map.claims.find((c) => c.id === claim);
   if (!facts || !record) throw new Error(`deriveTransitionMenu: ${claim} is not a claim of the ${map.sim} map`);
-  if (!facts.inReach) throw new Error(`deriveTransitionMenu: ${claim} is not within reach (${facts.outOfReachBecause.map((r) => r.kind).join(", ")})`);
+  if (!facts.inReach && options.atMoment !== true) throw new Error(`deriveTransitionMenu: ${claim} is not within reach (${facts.outOfReachBecause.map((r) => r.kind).join(", ")})`);
   const sim = map.sim;
   const page = reach.page;
-  const moves = options.moves ?? MOVES;
+  const floodRules = map.sim === "flooding-model" && options.floodRules === true;
+  const moves = options.moves ?? (floodRules ? [...MOVES, ...FLOOD_RULE_MOVES] : MOVES);
   const interest = options.interest;
   if (options.experiences !== undefined && options.experiences.sim !== sim) throw new Error(`deriveTransitionMenu: the experience facts are of ${options.experiences.sim}, the map of ${sim}`);
   const fitsOf = (names: readonly string[]): { evaluated: MenuExperienceFit[]; not: string[] } => {
@@ -222,6 +250,7 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     let about: string[] = [];
     let addresses: string[] = [];
     let feeds: EvidenceHeading[] = [...move.aimsAt];
+    if (move.id === TRIAD_MOVE && !serving.some((t) => t.target === claim)) return;
     if (move.scope === "statement") about = [claim];
     else if (move.kind === "tour" && move.scope === "items") {
       const t = toursFor(sim, claim, page, options.affordanceUse);
@@ -244,9 +273,19 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     }
     const fed = feeds.map((heading) => ({ heading, now: presenceOf(heading) }));
     if (fed.length > 0 && fed.every((f) => f.now === "not-derivable")) for (const f of fed) notNow.push({ kind: "heading-not-derivable", heading: f.heading });
-    // Flood has no engine (its adapter names none): neither the engine's rules
-    // nor an external proposal reach a flood page.
-    const channels = sim === "flooding-model" ? move.channels.filter((c) => c !== "rule" && c !== "proposal") : move.channels;
+    // Flood has no engine (its adapter names none): the engine's rules never
+    // reach a flood page, and an external proposal reaches one only through
+    // the flood chooser (plan 014, `floodProposals`).
+    // Plan 018 S1 (D10): with `floodRules`, the situations table's rule channel.
+    const channels =
+      sim !== "flooding-model"
+        ? move.channels
+        : floodRules
+          ? [
+              ...move.channels.filter((c) => c !== "proposal" || options.floodProposals === true),
+              ...(FLOOD_RULE_CHANNEL_MOVES.includes(move.id) && !move.channels.includes("rule") ? (["rule"] as const) : []),
+            ]
+          : move.channels.filter((c) => c !== "rule" && (c !== "proposal" || options.floodProposals === true));
     if (!channels.some((c) => CHOOSER_CHANNELS.includes(c))) notNow.push({ kind: "no-chooser-channel", channels });
     items.push({
       index,
@@ -274,8 +313,6 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     switch (n.id) {
       case "cannot-test-answer":
         return serving.some((t) => t.needs.includes("G15"));
-      case "dispute-triad":
-        return serving.length > 0;
       case "system-view-question":
         return true;
       case "flood-posing-rule":

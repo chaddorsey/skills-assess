@@ -287,7 +287,10 @@
               "ST-F-004",
               "ST-F-008",
               "ST-F-011",
-              "ST-F-032"
+              "ST-F-032",
+              "ST-F-034",
+              "ST-F-035",
+              "ST-F-042"
             ]
           }
         ],
@@ -399,7 +402,10 @@
               "ST-F-004",
               "ST-F-008",
               "ST-F-011",
-              "ST-F-032"
+              "ST-F-032",
+              "ST-F-034",
+              "ST-F-035",
+              "ST-F-042"
             ]
           }
         ],
@@ -593,7 +599,10 @@
               "ST-F-004",
               "ST-F-008",
               "ST-F-011",
-              "ST-F-032"
+              "ST-F-032",
+              "ST-F-034",
+              "ST-F-035",
+              "ST-F-042"
             ]
           }
         ],
@@ -697,7 +706,10 @@
               "ST-F-004",
               "ST-F-008",
               "ST-F-011",
-              "ST-F-032"
+              "ST-F-032",
+              "ST-F-034",
+              "ST-F-035",
+              "ST-F-042"
             ]
           }
         ],
@@ -960,7 +972,10 @@
               "ST-F-004",
               "ST-F-008",
               "ST-F-011",
-              "ST-F-032"
+              "ST-F-032",
+              "ST-F-034",
+              "ST-F-035",
+              "ST-F-042"
             ]
           },
           {
@@ -973,7 +988,8 @@
             "node": "K-LP-F-C7",
             "statementsOnNode": [
               "ST-F-014",
-              "ST-F-019"
+              "ST-F-019",
+              "ST-F-036"
             ]
           }
         ],
@@ -1154,7 +1170,8 @@
             "node": "K-LP-F-C7",
             "statementsOnNode": [
               "ST-F-014",
-              "ST-F-019"
+              "ST-F-019",
+              "ST-F-036"
             ]
           }
         ],
@@ -1664,7 +1681,8 @@
             "node": "K-LP-F-C7",
             "statementsOnNode": [
               "ST-F-014",
-              "ST-F-019"
+              "ST-F-019",
+              "ST-F-036"
             ]
           },
           {
@@ -1968,6 +1986,334 @@
         "relation": "reading: drafted from the approved wording, the node text and ST-F-009's relation; the variable ids are the simulation's own; the mechanism removed with the edit of 2026-12-03",
         "trueInModel": "data: the evidence listed (truth.evidence): the tested_by of MC-F-floods-stop-with-rain settles the time course in the model, which since the edit of 2026-12-03 is the whole claim. Unknown from 2026-12-03 (plan 012 G2b) until the edit, while the claim also gave a reason no source settles in the model"
       }
+    },
+    {
+      "id": "ST-F-034",
+      "node": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "starting-water-level",
+          "rain-amount"
+        ],
+        "outcome": "flood-area",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": "new rain cannot soak into ground that is already full of water, so it stays on the land",
+        "plain": "When the ground already holds all the water it can (a high water table), new rain cannot soak in and floods the land.",
+        "notes": [
+          "'Already full of water' is read as a high starting water level (starting-water-level), the setting a2p6 varies for it; 'new rain' as rain-amount.",
+          "The model has no setting or outcome named for soaking in. The gauge cross-section's water-table line is the proxy the owner accepted on 2026-12-05 (plan 015: \"it's intended as a proxy for that\"); see its reveal entry."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition",
+          "tested_by"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17902:1",
+            "quote": "the ground is already saturated with all the water it can hold, and the water table rises above the ground level",
+            "settles": "science",
+            "note": "On A2P5, a Lab water model page, not the Flood Explorer: states the mechanism and reports no Flood Explorer run."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17903:1",
+            "quote": "the ground will be able to absorb less of the water before it becomes saturated",
+            "settles": "science",
+            "note": "On A2P5, as above."
+          },
+          {
+            "source": "tested_by",
+            "node": "MC-F-groundwater-lake",
+            "quote": "flood simulation shows the water table only as a line in a gauge cross-section",
+            "settles": "model-cannot-show",
+            "note": "The simulation shows the water table as a line, not the ground filling: what the owner accepted as the proxy."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "starting-water-level",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "materials",
+          "via": "rain-amount",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [
+        "Read from the model's code, not counted as G1 evidence (upstream flooding-model src/models/engine/flooding-engine.ts addWater and removeWater, calc-water-depth-shader.glsl, src/models/cell.ts; read in plan 015 A2c, not run): every cell's water saturation starts at the starting level (low 0, medium 1/3, high 2/3) and rises with the rain; river water rises above the bank only once saturation passes 1, and only river cells overflow. So in the model the water table reaches the top of the ground before any land floods. G1's rule counts tested_by and teacher-edition evidence only, so this reading does not set trueInModel.",
+        "The record cannot show the moment: the logged outcome keeps each gauge cross-section's saturation and water depth at the run's start and at its end or cut only (baselineCrossSections, finalCrossSections), and run-data.ts copies neither into the run record (the evidence entry keeps the payload).",
+        "Plan 015 A2c, 2026-12-05: entered from the owner-approved wording; GAP-F-16 (A1 proposal C2). The mechanism under ST-F-011 (the edge DE-F-24 awaits the owner's review)."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-034].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-034].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and the teacher edition; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-F-035",
+      "node": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "time-period"
+        ],
+        "outcome": "flood-area",
+        "direction": "increases",
+        "condition": null,
+        "mechanism": "rain soaks into farmland but cannot soak into pavement, so it runs off",
+        "plain": "Rain soaks into farmland; on pavement it cannot soak in and runs off.",
+        "notes": [
+          "Pavement is not a setting of its own: it comes with the map (time period), as in ST-F-014; the permeability layer shows it.",
+          "No setting, outcome or display shows rain soaking in or running off; option 3 of 2026-12-05 keeps it stateable and askable, not testable (plan 015)."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17921:1",
+            "quote": "Water cannot move through the surface and pools on top.",
+            "settles": "science",
+            "note": "On A3P2, a Lab water model page, not the Flood Explorer."
+          },
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17930:1",
+            "quote": "This type of land cover cannot soak up any water and instead leaves it on the surface",
+            "settles": "science",
+            "note": "On A3P3, a page with no Flood Explorer."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "materials",
+          "via": "time-period",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [
+        "Read from the model's code, not counted as G1 evidence (upstream flooding-model src/models/engine/flooding-engine.ts addWater and removeWater, calc-water-depth-shader.glsl, src/models/cell.ts; read in plan 015 A2c, not run): rain adds no water to the surface of a land cell (it raises every cell's saturation, and only river cells overflow); a cell's permeability drains water standing on it, so floodwater stays longer on low-permeability (paved) cells. The model's permeability acts on floodwater from the river, not on rain falling on the land.",
+        "Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\"; plan 015) keeps runoff stateable and askable only. Its reveal entry is cannotShow.",
+        "Plan 015 A2c, 2026-12-05: entered from the owner-approved wording; GAP-F-17 (A1 proposal C3). The mechanism under ST-F-014 (the edge DE-F-25 awaits the owner's review)."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-035].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-035].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and the teacher edition; the variable ids are the simulation's own; time-period as in ST-F-014",
+        "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-F-036",
+      "node": "K-LP-F-C7",
+      "nodeKind": "knowledge",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "levees"
+        ],
+        "outcome": null,
+        "direction": "decreases",
+        "condition": null,
+        "mechanism": "a levee raises the river bank, so the river must rise higher before it spills onto the land behind it",
+        "plain": "A levee makes the bank higher, so the river has to rise more before the land behind it floods.",
+        "notes": [
+          "Water on the land behind the levee: no outcome id names it (leveeWaterLevels is the depth at the levee segments), as in ST-F-019: left null."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement",
+          "teacher-edition"
+        ],
+        "evidence": [
+          {
+            "source": "teacher-edition",
+            "entry": "tg:F:17964:1",
+            "quote": "Levees change the topography around a river by raising the banks to a higher elevations than they were naturally.",
+            "settles": "science",
+            "note": "On A4P4, a page with no simulation."
+          }
+        ]
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C7",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "levees",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "space",
+          "via": "the land behind the levee",
+          "basis": "reading",
+          "reason": "Where."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        }
+      ],
+      "flags": [
+        "Read from the model's code, not counted as G1 evidence (upstream flooding-model src/models/engine/flooding-engine.ts addWater and removeWater, calc-water-depth-shader.glsl, src/models/cell.ts; read in plan 015 A2c, not run): a levee is a raised cell (its terrain elevation is the ground plus the levee height), so water must stand higher to flow over it; a gauge's cross-section draws a levee when one is placed on that gauge's levee cells (cross-section-svg-view.tsx getLeveesClassName). Neither display compares bank heights, and the drawing was not run.",
+        "Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\"; plan 015) keeps the levee claim stateable and askable only. Its reveal entry is cannotShow.",
+        "Plan 015 A2c, 2026-12-05: entered from the owner-approved wording; GAP-F-18 (A1 proposal C4). The mechanism under ST-F-019 (the edge DE-F-26 awaits the owner's review)."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-036].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-036].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C7].learning_points",
+        "relation": "reading: drafted from the approved wording, the node text and the teacher edition; the variable ids are the simulation's own",
+        "trueInModel": "data: the evidence listed does not settle what the model does"
+      }
+    },
+    {
+      "id": "ST-F-042",
+      "node": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claimKind": "mechanism",
+      "relation": {
+        "causes": [
+          "storm-length"
+        ],
+        "outcome": "flood-area",
+        "direction": null,
+        "condition": null,
+        "mechanism": "the water already on the land takes time to drain away after the rain stops",
+        "plain": "After the rain stops, the water standing on the land drains away over time, so the flooded area goes on for a while.",
+        "notes": [
+          "The reason for ST-F-032's effect (a flood can keep going after the rain stops), raised as its own claim at the owner's answer c9-032 of 2026-12-05; read, as ST-F-032 is, as the flooded area over time after the storm ends (storm-length sets when the rain stops).",
+          "Direction is null: the claim says the flood lasts a while after the rain because the water takes time to drain, not that a longer or shorter storm raises or lowers it.",
+          "Drain time only (the review sheet's Draft A). Draft B (the ground under the floodwater still full of water) and a bare mechanism wait for the Lab water model (plan 016), as the owner noted on approving A."
+        ]
+      },
+      "trueInModel": "unknown",
+      "truth": {
+        "from": [
+          "knowledge-statement"
+        ],
+        "evidence": []
+      },
+      "counterpart": null,
+      "learningPoint": "LP-F-C4",
+      "dimensions": [
+        {
+          "dimension": "space",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION."
+        },
+        {
+          "dimension": "time",
+          "via": "storm-length",
+          "basis": "data",
+          "ref": "apps/activity/src/sims/flooding-model/reporting/dimensions.ts FLOOD_SETTING_DIMENSION"
+        },
+        {
+          "dimension": "time",
+          "via": "flood-area",
+          "basis": "reading",
+          "reason": "The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, \"opened-the-graph\")."
+        }
+      ],
+      "systems": [
+        {
+          "entry": "S1",
+          "basis": "reading",
+          "reason": "It touches a dimension (above)."
+        },
+        {
+          "entry": "S4",
+          "basis": "reading",
+          "reason": "It is about how a flood goes on after the rain, over time, as ST-F-032 is."
+        }
+      ],
+      "flags": [
+        "Read from the model's code, not counted as G1 evidence (upstream flooding-model, read in plan 015 unit 015-F1 for the review sheet docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md section 4, not run): no water enters across the map's edge (no upstream inflow); after the rain the river's overflow falls by a fixed amount each step (simulation.ts currentRiverWaterIncrement, -0.0025 when sunny); standing water drains by the place's permeability (flooding-engine.ts removeWater), ten times more slowly while rain falls (floodPermeabilityMult 0.1) and at the full rate after. G1's rule counts tested_by and teacher-edition evidence only, so this reading does not set trueInModel.",
+        "No source of the store states this reason: the Teacher Edition's reason for a flood going on after the rain (tg:F:17959:1, water from upstream) is one the Flood Explorer does not have, so it is not listed as evidence here.",
+        "The owner, approving Draft A on 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, second round, j1-032-reason), verbatim: \"This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think\". Entered as a mechanism, as the review sheet proposed; whether the kind should follow the owner's \"the observation\" is open for the owner.",
+        "Plan 018 unit 015-F2, 2026-12-05 (docs/completion/018-015-F2.md): entered from the owner-approved wording. Id ST-F-042: ST-F-040 stays reserved for the held draft. No dependency edge and no triad were drafted for it."
+      ],
+      "basis": {
+        "node": "data: docs/pedagogy/store/statements.json statements[ST-F-042].knowledge",
+        "claimKind": "data: docs/pedagogy/store/authored/claim-kinds.json classified[ST-F-042].kind",
+        "learningPoint": "data: docs/pedagogy/store/knowledge.json nodes[K-LP-F-C4].learning_points",
+        "relation": "reading: drafted from the approved wording, the review sheet's code reading and ST-F-032's relation; the variable ids are the simulation's own",
+        "trueInModel": "data: no evidence listed settles what the model does"
+      }
     }
   ],
   "about": [
@@ -2040,6 +2386,41 @@
       "nodeKind": "knowledge",
       "about": "model-limits",
       "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-025].about"
+    },
+    {
+      "id": "ST-F-033",
+      "node": "K-LP-F-C3",
+      "nodeKind": "knowledge",
+      "about": "risk-and-consequence",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-033].about"
+    },
+    {
+      "id": "ST-F-037",
+      "node": "K-LP-F-C5",
+      "nodeKind": "knowledge",
+      "about": "variation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-037].about"
+    },
+    {
+      "id": "ST-F-038",
+      "node": "MC-F-100yr-schedule",
+      "nodeKind": "misconception",
+      "about": "variation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-038].about"
+    },
+    {
+      "id": "ST-F-039",
+      "node": "MC-R-event-due",
+      "nodeKind": "misconception",
+      "about": "variation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-039].about"
+    },
+    {
+      "id": "ST-F-041",
+      "node": "K-LP-F-C5",
+      "nodeKind": "knowledge",
+      "about": "variation",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-041].about"
     }
   ]
 }

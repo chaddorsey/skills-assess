@@ -1,7 +1,7 @@
 ---
 title: "feat: a chooser on flood: flood triggers, and a recorded proposer that picks from the flood claims menu and poses the flood card (steps 1 and 2), then a review gate"
 type: feat
-status: approved for steps 1 and 2 (owner, 2026-12-04; see "Owner's answers"); step 3 not approved
+status: completed 2026-12-05 (steps 1 and 2 built and verified; review gate closed by the owner); step 3 not approved
 date: 2026-12-04
 ---
 
@@ -306,7 +306,7 @@ fixtures/claims-map/reach fixtures/claims-map/snapshots fixtures/claims-map/*.ex
 `REPLAY_OUT=<scratch> npm run -s replay` sha1 equals the recorded baseline; both snapshot schemas regenerated twice
 with `HAZBOT_WRITE_SCHEMA=1` give identical bytes equal to the recorded baseline sha1s.
 
-### - [ ] T1: flood triggers (step 1)
+### - [x] T1: flood triggers (step 1)
 
 **Goal.** `FLOOD_PROPOSAL_TRIGGERS` and `createFloodTriggerReader()` as defined in D-B; the recorded proposer and
 parser take a trigger reader and list, defaulting to wildfire's.
@@ -347,7 +347,7 @@ message.
 `engine/external/recorded.test.ts`, `propose.test.ts`, `claims-demo.test.ts` pass UNEDITED; the gates pass. A count
 that differs from the table: bail out and report both values (see "Bail-outs") — do not edit the expected number.
 
-### - [ ] M1: the flood menu offers the proposal channel behind an option
+### - [x] M1: the flood menu offers the proposal channel behind an option
 
 **Goal.** D-D and D-F's type change; a synthetic record for the A2P1 moment.
 **Dependencies.** None (parallel with T1).
@@ -373,7 +373,7 @@ file), `attend:hazbot` for ST-F-008 has `notNow: []` and channel `proposal`.
 edits are to an enumeration of `pose:flood-card`'s channels, each listed in the note with old and new value; the
 gates pass (fixtures diff empty; both schema sha1s unchanged).
 
-### - [ ] X1: the flood external (step 2, pure)
+### - [x] X1: the flood external (step 2, pure)
 
 **Goal.** `createFloodExternal` per D-E and D-F, and `fixtures/claims-map/proposals/flood-demo-a2p1.json` and
 `flood-rejections.json`.
@@ -416,7 +416,7 @@ for the `say` action, the dispatcher path's records, as wildfire), nothing dispa
 UNEDITED; `actions/import-graph.test.ts` passes unedited and lists `engine/external/flood.ts` among the reached files;
 the gates pass.
 
-### - [ ] P1: on the page (flags, library, mount, inspector)
+### - [x] P1: on the page (flags, library, mount, inspector)
 
 **Goal.** D-C and D-G: the flood chooser mounts behind its flags, replays a bundled flood file, poses through the card.
 **Dependencies.** T1, X1.
@@ -437,7 +437,7 @@ with `claims=1`: null and `floodChooserRefused` states the reason; both on a wil
 `flood-facts-claims.test.ts`, `engine.test.ts`, `engine-claims.test.ts` and the inspector tests pass UNEDITED; the
 gates pass.
 
-### - [ ] E1: the end-to-end flood moment
+### - [x] E1: the end-to-end flood moment
 
 **Goal.** `apps/activity/e2e/flood-chooser.spec.ts`, modelled on `claims-demo.spec.ts` and `flood-statement.spec.ts`
 (same `boot`, `LOAD_MS`, `RUN_MS`, frame helpers; `slideTo` from `flood-runs.spec.ts`), viewport 1440 x 900.
@@ -467,7 +467,16 @@ one run on the machine at a time, `--workers=1`, one spec per invocation, a dist
 `pgrep -f "node .*bin/playwrigh[t] test"` prints nothing and the 1-minute load is at most 20 (owner ruling 7,
 2026-12-04), both checked twice 5 s apart; each run's start time, load and result in the note.
 
-### - [ ] R1: REVIEW GATE (stop here)
+### - [x] R1: REVIEW GATE (stop here)
+
+*Closed 2026-12-05 on the owner's word. The orchestrator reported E1's three passing runs and the two pictures, noted
+that Hazbot's pointing from home with no ring does not make clear which control it means and that a card waiting for
+a natural end would rarely fire on real sessions (23% of runs end by themselves, plan 015 unit B0), and proposed
+skipping the fixed demos on a4p5 and a3p4 and treating the gate as passed on the mechanism, with when and about what
+the chooser acts to be settled in plan 015's design. The owner, verbatim: "skip the extra demos, yes; let's revisit
+the ring and walk over as we refine the scaffolding and the relatie run-completion integration into our frameworks."
+So: the demos on a4p5 and a3p4 and the R1 sheet were not made; a ring or a walk over for the chooser's pointing, and
+how run completion enters the frameworks, are carried into plan 015 (stage E). Step 3 (L1, L2) stays not approved.*
 
 **Goal.** Show the owner what the chooser did on three flood pages, then stop.
 **Dependencies.** E1.

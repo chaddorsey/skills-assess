@@ -38,6 +38,8 @@ import {
   type EvidenceEntry,
   type Target,
 } from "@hazbot/contracts";
+import type { ReachIn } from "@hazbot/sim-host";
+import { floodMapLocator } from "@hazbot/sim-host/sims/flooding-model";
 import { describe, expect, it } from "vitest";
 import { wordlessOnly } from "../features/tour";
 import { floodAdapter } from "../sims/flooding-model/adapter";
@@ -96,7 +98,11 @@ describe("the affordance table covers exactly what G3's reveal conditions name",
     expect(WILDFIRE_AFFORDANCES.map((a) => a.id)).toEqual(["drought", "vegetation", "terrain", "wind-speed", "wind-direction", "spark-position", "fireline-button", "helitack-button", "graph", "map", "burn-index", "town-markers"]);
     expect(FLOOD_AFFORDANCES.map((a) => a.id)).toEqual(["rain-amount", "storm-length", "starting-water-level", "levees", "time-period", "graph", "gauge1", "gauge2", "gauge3", "maps", "map", "time-slider"]);
     const none = SIMS.flatMap((s) => s.table.filter((a) => a.tour === null).map((a) => `${s.sim} ${a.id}`));
-    expect(none).toEqual(["wildfire-model burn-index", "flooding-model time-period", "flooding-model map"]);
+    // Plan 013 (amendment to D5 of 2026-12-05): the flood map has a tour now (the owner approved it on 2026-12-05).
+    expect(none).toEqual(["wildfire-model burn-index", "flooding-model time-period"]);
+    expect(FLOOD_AFFORDANCES.find((a) => a.id === "map")!.tour).toBe(
+      "lookAt region:river-at-gauge-1:0\npointAt region:river-at-gauge-1:0\nwait 1500ms\nlookAt region:river-at-gauge-2:0\npointAt region:river-at-gauge-2:0\nwait 1500ms\nclearPulse\ngoHome\n",
+    );
     for (const s of SIMS) for (const a of s.table) expect(a.tour === null, `${s.sim} ${a.id}`).toBe(a.targets.length === 0);
   });
 });
@@ -152,7 +158,41 @@ function onEntry(sim: string, page: string): Set<string> {
       !(id === "maps-tab" && !shown.has("maps")) &&
       !(/^gauge-(\d)-tab$/.test(id) && !shown.has(`gauge${/\d/.exec(id)![0]}`)),
   );
-  return new Set([...anchors.map((id) => `anchor:${id}`), ...[1, 2, 3].filter((n) => shown.has(`gauge${n}`)).map((n) => `region:gauge-${n}:0`)]);
+  return new Set([
+    ...anchors.map((id) => `anchor:${id}`),
+    ...[1, 2, 3].filter((n) => shown.has(`gauge${n}`)).map((n) => `region:gauge-${n}:0`),
+    ...floodPlacesOnEntry(row),
+  ]);
+}
+
+// Plan 013 (amendment to D5 of 2026-12-05): the map's named places on a flood
+// page, as the REAL region locator (`floodMapLocator`) gives them for the
+// page's time period, over a model shaped like flood's Silver City preset
+// (upstream src/presets.ts, getSilverCityPreset: 8000 m square, the three
+// cross-sections' riverGauge points, the period's POI image). The page's own
+// gauge tabs are left out here (the gauges are counted above, by `displays`).
+// A place is "on screen at entry" when its centroid lies on the map's plane
+// (cells 0..gridWidth-1, 0..gridHeight-1): at the default camera the whole
+// plane is inside the canvas (docs/completion/013-N0.md item 4, measured for
+// the points of interest). Whether a place is under flood's own controls at
+// entry is a browser measurement, not modelled here.
+const SILVER_CITY_RIVER_GAUGES = [
+  { x: 187 / 300, y: 223 / 300 },
+  { x: 44 / 300, y: 132 / 300 },
+  { x: 184 / 300, y: 63 / 300 },
+];
+function floodPlacesOnEntry(row: (typeof FLOOD_PAGE_TABLE)[number]): string[] {
+  const periods = row.offered["time-period"];
+  expect(periods, `${row.id}: one time period`).toHaveLength(1);
+  const period = periods[0]!;
+  const crossSections = SILVER_CITY_RIVER_GAUGES.map((riverGauge) => ({ riverGauge }));
+  const config = { tabs: [], modelWidth: 8000, modelHeight: 8000, crossSections, pointsOfInterestImg: `data/${period}-maps/${period}_map_03_point_of_interest_labels.png` };
+  const grid = { gridWidth: 300, gridHeight: 300, planeWidth: 1, planeHeight: 1, ftToViewUnit: 1 / 8000 };
+  const reach = { model: () => ({ ok: true, value: { sim: { config, crossSections }, grid, cellSize: 8000 / 300 } }) } as unknown as ReachIn;
+  const regions = floodMapLocator.locate(reach)!.filter((r) => !r.name.startsWith("gauge-"));
+  const onPlane = (r: (typeof regions)[number]) =>
+    r.centroid.x >= 0 && r.centroid.x <= grid.gridWidth - 1 && r.centroid.y >= 0 && r.centroid.y <= grid.gridHeight - 1;
+  return regions.filter(onPlane).map((r) => `region:${r.name}:${r.index}`);
 }
 const allPages = (sim: string): readonly string[] => (sim === "wildfire-model" ? WILDFIRE_PAGE_TABLE.map((r) => r.id) : FLOOD_PAGE_TABLE.map((r) => r.id));
 

@@ -1444,6 +1444,41 @@
           ]
         },
         {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-016"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-08"
+          ],
+          "channels": [
+            "rule",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-016",
+              "page": "a4p4"
+            }
+          ]
+        },
+        {
           "move": "attend:hazbot",
           "rung": null,
           "feeds": [
@@ -1574,10 +1609,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -1915,10 +1946,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -2281,10 +2308,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -2434,6 +2457,35 @@
           ]
         },
         {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-036"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-15"
+          ],
+          "channels": [
+            "rule",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
           "move": "attend:hazbot",
           "rung": null,
           "feeds": [
@@ -2551,10 +2603,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -2760,6 +2808,41 @@
           ]
         },
         {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-049"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-09"
+          ],
+          "channels": [
+            "rule",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-049",
+              "page": "a4p4"
+            }
+          ]
+        },
+        {
           "move": "attend:hazbot",
           "rung": null,
           "feeds": [
@@ -2892,10 +2975,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -3050,6 +3129,35 @@
           ]
         },
         {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-050"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-21"
+          ],
+          "channels": [
+            "rule",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": []
+        },
+        {
           "move": "attend:hazbot",
           "rung": null,
           "feeds": [
@@ -3162,10 +3270,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     }

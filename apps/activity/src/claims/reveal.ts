@@ -49,9 +49,31 @@
 //    "separate-page-run" piece per run that falls in an arm of every factor and
 //    meets the `values` holds (the owner's ruling 3 on G3: runs on two pages are
 //    multiple pieces of evidence, never one revealing comparison).
+//  - Plan 015 unit 015-F1 (the owner's answer f5-period-claims of 2026-12-05,
+//    docs/completion/OWNER-ANSWERS-2026-12-05.md: "Evidence for time-period
+//    claims says which arm it is; a claim needs both arms."): a separate-page
+//    piece names its arm (the run's time period). A flood claim that varies the
+//    time period lists its pieces only when, among them, runs fall in every
+//    group of its time-period factor (both arms; ST-F-015's three); otherwise
+//    the heading has no pieces and a limit names those runs by their start seqs
+//    and which arms were seen. Before 015-F1 one completed run was a piece of
+//    every such claim it fell in (B3's proposal 2,
+//    docs/analysis/flood-data/B3-claims-map.md).
 //  - A value the record cannot give for a condition makes the heading not
 //    derivable for that claim (`unevaluable`), with the reason.
+//  - "placed on one bank" (flood levees; plan 015 unit 015-F1, the owner's
+//    answer f6-levee-banks of 2026-12-05, docs/completion/OWNER-ANSWERS-2026-12-05.md:
+//    "Build a table of which bank each levee position is on."): a run's levees
+//    are on one bank when every one of them is a segment of FLOOD_LEVEE_BANKS
+//    (packages/contracts/src/sims/flood-levee-banks.ts, derived from the
+//    simulation's own code by scripts/flood-levee-banks.mjs) for the run's map,
+//    and all those segments share one bank. Such a run is both "placed" and
+//    "placed on one bank". A run with a levee the table does not hold (a
+//    position that is no segment's, or a map with no levees) is not in that
+//    arm and is named in a limit with its seq. Until 015-F1 the value was
+//    unevaluable (plan 012 G6 decision 4; G10b reading 4).
 
+import { FLOOD_LEVEE_BANKS } from "@hazbot/contracts";
 import type {
   ClaimDifference,
   ClaimLimit,
@@ -75,9 +97,30 @@ const UNEVALUABLE: Readonly<Record<string, string>> = {
     "FireLineAdded and Helitack carry the move's position, not the model time it was made at (docs/research/pedagogy/1-upstream-hazbot-code.md lines 95-98); the entry's `at` is wall-clock time, which the speed slider changes, so 'as soon as the tools can be used' cannot be told from 'later in the fire'.",
   "later-in-fire":
     "FireLineAdded and Helitack carry the move's position, not the model time it was made at; 'later in the fire' cannot be told from the record.",
-  "placed on one bank":
-    "A run records each levee's x, y and river-bank segment index (plan 011 D3), not which bank of the river it is on; no table in the code maps a position or segment to a bank (G3's question 11 left reading positions as these descriptions to G6).",
 };
+
+const ONE_BANK = "placed on one bank";
+
+// Where a run's levees are, by FLOOD_LEVEE_BANKS (see the header): none placed,
+// all on one bank, on more than one, or not known (a levee the table does not hold).
+function leveeBanks(run: RunView): "none" | "one" | "several" | "unknown" {
+  const keys = run.places.get("levees") ?? [];
+  if (keys.length === 0) return "none";
+  const map = FLOOD_LEVEE_BANKS.find((m) => m.period === run.global.get("time-period"));
+  if (!map) return "unknown";
+  const banks = new Set<number>();
+  for (const k of keys) {
+    const [x, y] = JSON.parse(k) as [number | null, number | null];
+    if (x === null || y === null) return "unknown";
+    // A run records x = cellX / gridWidth and y = cellY / gridHeight of the segment's second cell.
+    const cx = Math.round(x * map.gridWidth);
+    const cy = Math.round(y * map.gridHeight);
+    const seg = map.segments.find((s) => s.cellX === cx && s.cellY === cy);
+    if (!seg) return "unknown";
+    banks.add(seg.bank);
+  }
+  return banks.size === 1 ? "one" : "several";
+}
 
 export interface RevealResult {
   // Null when every condition can be read from the record.
@@ -111,11 +154,27 @@ function valueOf(run: RunView, zone: number | null, id: string): RunValue {
   return run.global.get(id) ?? null;
 }
 
+// Every value a run (or zone) has for an item: its one value, except levees
+// all on one bank, which are "placed" and "placed on one bank" (015-F1, f6).
+function valuesOf(run: RunView, zone: number | null, id: string): RunValue[] {
+  const v = valueOf(run, zone, id);
+  return id === "levees" && v === "placed" && leveeBanks(run) === "one" ? [v, ONE_BANK] : [v];
+}
+
 const groupOf = (compare: readonly (readonly ClaimValue[])[], v: RunValue): number | null => {
   if (v === null) return null;
   const g = compare.findIndex((grp) => grp.includes(v));
   return g < 0 ? null : g;
 };
+
+// The first of a side's values that is in a group, with the group.
+function matchOf(compare: readonly (readonly ClaimValue[])[], vs: readonly RunValue[]): { readonly g: number; readonly v: ClaimValue } | null {
+  for (const v of vs) {
+    const g = groupOf(compare, v);
+    if (g !== null && v !== null) return { g, v };
+  }
+  return null;
+}
 
 const samePlaces = (a: RunView, b: RunView, id: string) => JSON.stringify(a.places.get(id) ?? []) === JSON.stringify(b.places.get(id) ?? []);
 
@@ -179,15 +238,13 @@ function armsOf(f: Factor, a: Side, b: Side): readonly [number, number, ClaimDif
   let gb: number | null = null;
   const diffs: ClaimDifference[] = [];
   for (const v of f) {
-    const va = valueOf(a.run, a.zone, v.id);
-    const vb = valueOf(b.run, b.zone, v.id);
-    const xa = groupOf(v.compare, va);
-    const xb = groupOf(v.compare, vb);
-    if (xa === null || xb === null) return null;
-    if (ga !== null && (xa !== ga || xb !== gb)) return null;
-    ga = xa;
-    gb = xb;
-    if (xa !== xb) diffs.push({ id: v.id, from: va!, to: vb! });
+    const ma = matchOf(v.compare, valuesOf(a.run, a.zone, v.id));
+    const mb = matchOf(v.compare, valuesOf(b.run, b.zone, v.id));
+    if (ma === null || mb === null) return null;
+    if (ga !== null && (ma.g !== ga || mb.g !== gb)) return null;
+    ga = ma.g;
+    gb = mb.g;
+    if (ma.g !== mb.g) diffs.push({ id: v.id, from: ma.v, to: mb.v });
   }
   return [ga!, gb!, diffs];
 }
@@ -212,7 +269,9 @@ function holdOk(h: ClaimRevealHold, a: Side, b: Side): boolean {
     if (h.id !== "levees") return va === vb;
     return va === vb && samePlaces(a.run, b.run, h.id);
   }
-  return va === vb && h.values.includes(va);
+  const sa = valuesOf(a.run, a.zone, h.id);
+  const sb = valuesOf(b.run, b.zone, h.id);
+  return va === vb && h.values.some((x) => sa.includes(x) && sb.includes(x));
 }
 
 // A pair of sides against the conditions: the differences when it qualifies.
@@ -237,10 +296,7 @@ function singleHoldsOk(hold: readonly ClaimRevealHold[], run: RunView): boolean 
   return hold.every((h) => {
     if ("same" in h) return true;
     const zones = run.zones.length > 0 && ZONE_SETTINGS.includes(h.id) ? run.zones.map((z) => z.zoneIndex) : [null];
-    return zones.every((z) => {
-      const v = valueOf(run, z, h.id);
-      return v !== null && h.values.includes(v);
-    });
+    return zones.every((z) => valuesOf(run, z, h.id).some((v) => v !== null && h.values.includes(v)));
   });
 }
 
@@ -295,9 +351,12 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
   const missing = new Set<number>();
   const ids = [...new Set([...reveal.vary.map((v) => v.id), ...reveal.hold.map((h) => h.id)])];
 
+  // Each run's time period, by its start seq (015-F1, f5).
+  const periodOf = new Map<number, RunValue>();
   for (const page of record.pages) {
     const runs = page.runs;
     for (const run of runs) {
+      periodOf.set(run.ref.startedSeq, valueOf(run, null, "time-period"));
       for (const id of ids) {
         const zones = run.zones.length > 0 && isZoneSetting(sim, id) ? run.zones.map((z) => z.zoneIndex) : [null];
         if (zones.some((z) => valueOf(run, z, id) === null)) missing.add(run.ref.startedSeq);
@@ -358,15 +417,27 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
         const values: ClaimSettingValue[] = [];
         let inDesign = true;
         for (const f of factors) {
-          const g = f.map((v) => groupOf(v.compare, valueOf(run, null, v.id)));
+          const g = f.map((v) => matchOf(v.compare, valuesOf(run, null, v.id))?.g ?? null);
           if (g.some((x) => x === null) || g.some((x) => x !== g[0])) inDesign = false;
           for (const v of f) values.push({ id: v.id, value: valueOf(run, null, v.id) ?? "" });
         }
-        if (inDesign) pieces.push({ kind: "separate-page-run", via, run: run.ref, values });
+        if (inDesign) pieces.push({ kind: "separate-page-run", via, run: run.ref, arm: valueOf(run, null, "time-period")!, values });
       }
     }
   }
 
+  // 015-F1 (f6): runs with a levee whose bank the table does not give.
+  if (itemsOf(reveal).some((it) => it.values.includes(ONE_BANK))) {
+    const unknown = record.pages.flatMap((p) => p.runs.filter((r) => leveeBanks(r) === "unknown").map((r) => r.ref.startedSeq));
+    if (unknown.length > 0) {
+      limits.push({
+        what: "levee bank not known",
+        reason:
+          "These runs placed a levee at a position that is no river-bank segment of their map in packages/contracts/src/sims/flood-levee-banks.ts (or on a map with no levees), so whether their levees are on one bank cannot be read; they are not in the \"placed on one bank\" arm.",
+        seqs: [...unknown].sort((x, y) => x - y),
+      });
+    }
+  }
   if (missing.size > 0) {
     limits.push({
       what: "values not in the record",
@@ -381,6 +452,22 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
         "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
       seqs: [],
     });
+    // 015-F1 (f5): a claim that compares time periods needs runs in every arm.
+    const tp = reveal.vary.find((v) => v.id === "time-period")!;
+    const armOf = (seq: number): number | null => groupOf(tp.compare, periodOf.get(seq) ?? null);
+    const seqsOf = (p: ClaimRunPiece): number[] => (p.kind === "runs" ? p.runs.map((r) => r.startedSeq) : [p.run.startedSeq]);
+    const seen = new Set(pieces.flatMap(seqsOf).map(armOf).filter((g): g is number => g !== null));
+    if (pieces.length > 0 && seen.size < tp.compare.length) {
+      const seqs = [...new Set(pieces.flatMap(seqsOf))].sort((x, y) => x - y);
+      const arms = (gs: number[]) => gs.map((g) => tp.compare[g]!.join(" or ")).join(", ");
+      const all = tp.compare.map((_, g) => g);
+      limits.push({
+        what: "time-period arms not all seen",
+        reason: `Runs in an arm of this claim's design were made in ${arms([...seen].sort((x, y) => x - y))} only; it compares ${arms(all)}, and ${arms(all.filter((g) => !seen.has(g)))} has none. By the owner's answer f5-period-claims of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md: "Evidence for time-period claims says which arm it is; a claim needs both arms."), they are not listed as produced pieces until runs in every arm are; they are the runs started at these seqs.`,
+        seqs,
+      });
+      return { unevaluable: null, pieces: [], limits };
+    }
   }
   return { unevaluable: null, pieces: pieces.sort((x, y) => compareKeys(byKey(x), byKey(y))), limits };
 }

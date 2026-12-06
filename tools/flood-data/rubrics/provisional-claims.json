@@ -1,0 +1,75 @@
+{
+  "_about": "Plan 015 unit C0, 2026-12-05: the claims unit A1 proposed (docs/analysis/flood-data/A1-questions-to-claims.md section 6, C1 to C9), under provisional ids so rubrics can code them before they exist in docs/pedagogy/store/. Wording is A1's description in our words, NOT approved student-facing statement text. Status: C1 to C5 were approved by the owner on 2026-12-05 as important and to be integrated into the claims framework (plan 015, 'Owner's answers after unit A1'); a later unit, A2b, gives them store ids, and the rubrics must then be re-pointed from PROV-Cn to those ids (a rename only; no recoding). C6 to C9 were not put to the owner and remain proposals. Nothing here changes the store. Plan 015 unit A2c, 2026-12-05: the owner approved the wording and C1 to C5 were entered in the store, so their status is entered-in-store and store_id names the statement; the rubrics now use the store ids, and prov-aliases.json maps the old ids so codes written under them can be read (a rename only; no answer recoded). related_store_ids lists the other new statements on the same idea (the rivals ST-F-038 and ST-F-039; the owner-added ST-F-041). ST-F-040 (floods come two ways) was put on hold by the owner (2026-12-05) and taken out of statements-flood.json; it is a held draft, not a statement, and is no longer listed. C6 to C9 stay provisional.",
+  "claims": [
+    {
+      "id": "PROV-C1",
+      "status": "entered-in-store",
+      "store_id": "ST-F-033",
+      "text": "A flood affects people beyond the flooded places: roads are cut, and services and other people are out of reach.",
+      "relation_to_store": "The true side of ST-F-017 / MC-F-only-flooded-places-affected, which has no true counterpart in the store.",
+      "a1_evidence": ["managed_interactive_22326", "managed_interactive_22376", "managed_interactive_22379", "managed_interactive_22339"]
+    },
+    {
+      "id": "PROV-C2",
+      "status": "entered-in-store",
+      "store_id": "ST-F-034",
+      "text": "Saturation: when the ground is already full of water, rain cannot soak in, so it runs off and floods.",
+      "relation_to_store": "The mechanism under ST-F-011; the true side of MC-F-start-water-irrelevant's mechanism. Bears on GAP-F-07.",
+      "a1_evidence": ["managed_interactive_22292", "managed_interactive_22293"]
+    },
+    {
+      "id": "PROV-C3",
+      "status": "entered-in-store",
+      "store_id": "ST-F-035",
+      "related_store_ids": [],
+      "text": "Runoff: rain soaks into farmland and fields but runs off pavement and buildings; floods come both from the river overflowing and from rain staying on the surface.",
+      "relation_to_store": "The mechanism under ST-F-014.",
+      "a1_evidence": ["managed_interactive_22312", "managed_interactive_22332"]
+    },
+    {
+      "id": "PROV-C4",
+      "status": "entered-in-store",
+      "store_id": "ST-F-036",
+      "text": "A levee raises the river bank (it changes the topography), so more water is needed before the land behind it floods.",
+      "relation_to_store": "The mechanism under ST-F-019.",
+      "a1_evidence": ["managed_interactive_22354", "managed_interactive_22355"]
+    },
+    {
+      "id": "PROV-C5",
+      "status": "entered-in-store",
+      "store_id": "ST-F-037",
+      "related_store_ids": ["ST-F-038", "ST-F-039", "ST-F-041"],
+      "text": "Recurrence: a '500-year' (or '100-year') flood names a likelihood, not a schedule; bigger floods are rarer; several large floods close together mean the conditions have changed, so another can come soon.",
+      "relation_to_store": "The true side of MC-F-100yr-schedule and MC-R-event-due, which have no statement and no true claim in the store.",
+      "a1_evidence": ["managed_interactive_22304", "managed_interactive_22273", "managed_interactive_22272"]
+    },
+    {
+      "id": "PROV-C6",
+      "status": "proposal-not-approved",
+      "text": "A permeable buffer (green space, a park) between the river and the city lowers flood damage.",
+      "relation_to_store": "Mitigation by land use (LP-F-C7).",
+      "a1_evidence": ["managed_interactive_22335"]
+    },
+    {
+      "id": "PROV-C7",
+      "status": "proposal-not-approved",
+      "text": "Floods also bring benefits; a flood is a natural event that becomes a hazard where people are.",
+      "relation_to_store": "GAP-F-04 (LP-F-C1, recommended 'leave out'). No question on the C0 coding list carries it; defined here so the list is complete.",
+      "a1_evidence": ["managed_interactive_22342"]
+    },
+    {
+      "id": "PROV-C8",
+      "status": "proposal-not-approved",
+      "text": "Reading a gauge: a river level (stage) or discharge above normal, or water over the bank in a gauge's cross-section, means flooding there.",
+      "relation_to_store": "Would be a representation 'about' statement for the gauges, as ST-F-003 is for the graph.",
+      "a1_evidence": ["managed_interactive_22287", "managed_interactive_22298", "managed_interactive_22299"]
+    },
+    {
+      "id": "PROV-C9",
+      "status": "proposal-not-approved",
+      "text": "Duration as an outcome: the same storm floods for longer on the developed (present) or future map.",
+      "relation_to_store": "ST-F-014 says 'bigger' and ST-F-027 says 'worse'. Rubrics code a duration statement under PROV-C9 and NOT under ST-F-014 or ST-F-027, so the owner can later fold it into either claim without recoding.",
+      "a1_evidence": ["managed_interactive_22323", "managed_interactive_22383"]
+    }
+  ]
+}

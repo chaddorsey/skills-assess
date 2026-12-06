@@ -28,6 +28,7 @@ import { writeFileSync } from "node:fs";
 import type { FrameLocator, Page } from "@playwright/test";
 import { PNG } from "pngjs";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 interface Point { x: number; y: number }
 interface Rect { x: number; y: number; width: number; height: number }
@@ -69,7 +70,7 @@ async function placeSparks(page: Page, sim: FrameLocator): Promise<void> {
     await sim.locator('[data-testid="spark-button"]').click();
     await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
     const at = await h<Point>(page, "bridge.projectCell", spark);
-    await page.mouse.click(at.x, at.y);
+    await clickAsStudent(page, at.x, at.y);
     await expect.poll(has, { timeout: 60_000 }).toBe(true);
   }
 }
@@ -109,6 +110,20 @@ async function setUpFairTest(page: Page, sim: FrameLocator): Promise<void> {
   }));
   expect(set.droughts[1], "zone 2's drought is higher than zone 1's").toBeGreaterThan(set.droughts[0]);
   expect(set.wind, "wind is on").toBeGreaterThan(0);
+  // The cells are rebuilt after the terrain changes, and until then the bridge
+  // reads no sparks although the simulation still holds them (measured
+  // 2026-12-05 with Chrome running natively: none read right after OK, both
+  // again 3 s later; docs/completion/E2E-SPEED-2026-12-05.md). placeSparks
+  // looks for the sparks through the bridge, so wait for the rebuild first.
+  await page.waitForFunction(
+    () => {
+      const frame = document.querySelector('[data-testid="sim-frame"]') as HTMLIFrameElement;
+      const held = ((frame.contentWindow as any).sim.sparks ?? []).length;
+      return ((window as any).__hazbot.bridge.readCellState()?.sparks ?? []).length === held;
+    },
+    undefined,
+    { timeout: 60_000, polling: 250 },
+  );
 }
 
 // A fair test of drought whose fire is large enough for the graph to show a slope
@@ -188,6 +203,20 @@ const hazbotBox = async (page: Page): Promise<Rect | null> => {
 const inside = (p: { x: number; y: number }, r: Rect): boolean => p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;
 const intersects = (a: Rect, b: Rect): boolean =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+// The point pose is a clip, held once reached: wait until neither hand has
+// moved more than 0.5 px across three looks 250 ms apart (at most 15 s), as
+// flood-actions.spec.ts's poseSettled.
+async function poseSettled(page: Page): Promise<void> {
+  let last: { handL: { x: number; y: number }; handR: { x: number; y: number } } | null = null;
+  let still = 0;
+  for (let waited = 0; waited < 15_000 && still < 3; waited += 250) {
+    await page.waitForTimeout(250);
+    const hz = await h<any>(page, "hazbot");
+    still = last && Math.hypot(hz.handL.x - last.handL.x, hz.handL.y - last.handL.y) < 0.5 && Math.hypot(hz.handR.x - last.handR.x, hz.handR.y - last.handR.y) < 0.5 ? still + 1 : 0;
+    last = hz;
+  }
+}
 
 const hazbotNeverSpoke = async (page: Page): Promise<void> => {
   const said = (await ofKind(page, "action-dispatched")).filter((e) => e.action.type === "say" || e.action.type === "setPrompt");
@@ -300,6 +329,15 @@ test("M2 pass A: asked before told; led up the ladder to the graph; Hazbot opens
   expect(rise, "the lit line rises at least 15 px from its first drawn point to its last").toBeGreaterThanOrEqual(15);
   const rangeSet = (await record(page)).filter((e) => e.kind === "student-event" && e.name === "GraphDataRangeToggled" && e.seq > opened.seq);
   notes["A.rangeToggled"] = rangeSet.map((e) => ({ actor: e.actor, causeSeq: e.causeSeq, assistance: e.assistance, data: e.data }));
+  // Rung 5 dispatches pointAt after highlightGraph, and the point pose is a
+  // clip. With Chrome running natively Hazbot was read mid-movement
+  // (2026-12-05: hand 70.7 px from the point, against 12.0 and 13.6 px in the
+  // two runs before; docs/completion/E2E-SPEED-2026-12-05.md), so wait for the
+  // pointAt and for the hands to stop, as flood-actions.spec.ts does.
+  await expect
+    .poll(async () => (await ofKind(page, "action-dispatched")).filter((e) => e.action.type === "pointAt" && e.seq > shown.seq).length, { timeout: 60_000, intervals: [250] })
+    .toBeGreaterThan(0);
+  await poseSettled(page);
   // Hazbot stands clear of the graph's Show All Data control.
   const control = await h<any>(page, "bridge.graph.range");
   expect(control, "the range control is on the page").not.toBeNull();

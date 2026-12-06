@@ -27,9 +27,35 @@
 // sims/flooding-model/facts/snapshot.ts (flood). With no table neither calls
 // this module, and neither snapshot's bytes change (snapshot-unchanged.test.ts).
 //
+// Plan 018, unit F2: this module also re-exports `deriveSeenEnough`
+// (./seen-enough-moments.ts), the flood snapshot's `seenEnough` part, which
+// sims/flooding-model/facts/snapshot.ts adds only with `tiers` set.
+//
+// Plan 018, unit F4: this module also builds the flood snapshot's `claimTiers`
+// part, `buildClaimTiersPart(entries, page)` (per claim: its kind from the
+// contracts claim-kinds table, its stance history ./stances.ts, its tiers
+// ./tiers.ts and its path position on the page ./path-position.ts), and its
+// schema fragment `claimTiersPartSchema()`; sims/flooding-model/facts/snapshot.ts
+// adds the part only with the option `claimTiers` set, and only
+// snapshot.claim-tiers.schema.json describes it (unit F2's seen-enough.test.ts
+// pins that `tiers` adds `seenEnough` alone, docs/completion/018-F4.md).
+// `buildClaimsPart` and `claimsPartSchema` are unchanged, so wildfire's schema,
+// the flood facts schema and the flood tiers schema keep their bytes.
+//
 // Stated interest is an input (`interest`), echoed as supplied; nothing here
 // derives it. Pure: no clock, no page, no network.
 import {
+  ABOUT_LABEL_IDS,
+  CLAIM_KIND_IDS,
+  FLOOD_ATTENTION_SIGNALS,
+  FLOOD_CLAIM_MAP,
+  FLOOD_PATH_POSITIONS,
+  FLOOD_SEEN_ENOUGH_CONDITIONS,
+  FLOOD_SEEN_ENOUGH_HOW,
+  FLOOD_STANCE_FORMS,
+  FLOOD_STATED_NOTHING_BEHIND,
+  NO_EVIDENCE_REASONS,
+  STATEMENT_CLAIM_KINDS,
   FLOOD_STATEMENT_IDS,
   FRAME_DIRECTIONS,
   FRAME_OUTCOMES,
@@ -49,17 +75,36 @@ import {
   type ClaimsSnapshot,
   type EvidenceEntry,
   type ExperienceFact,
+  type FloodClaimTiers,
   type ExperienceSnapshot,
   type MenuInterest,
   type MoveChannel,
   type MoveEntry,
   type PageSwitch,
+  type TransitionMenu,
 } from "@hazbot/contracts";
 import { affordancesOf, deriveAffordanceUse } from "./affordances";
 import { deriveExperiences } from "./experiences";
 import { deriveTransitionMenu } from "./menu";
+import { MOMENT_PAGE_REVEALS } from "./pick";
 import { deriveClaimsWithinReach } from "./reach";
 import { deriveClaimStates } from "./state";
+import { deriveLiveReads } from "../sims/flooding-model/facts/seen-enough";
+import { deriveClaimPositions } from "./path-position";
+import { deriveStances } from "./stances";
+import { deriveClaimTiers } from "./tiers";
+// Plan 018, unit F2: the flood snapshot's `seenEnough` part (./seen-enough-moments.ts),
+// re-exported here because the flood snapshot builder reaches src/claims only
+// through this module (./unchanged.test.ts).
+export { deriveSeenEnough } from "./seen-enough-moments";
+// Plan 018, unit I4: bringing a claim back (./stances.ts), re-exported for the
+// flood card (features/flood-statement.ts), which reaches src/claims only
+// through the flood snapshot builder (./unchanged.test.ts).
+export { deriveRevisits, revisitBasis, type RevisitBasis, type RevisitLink } from "./stances";
+// Plan 018, unit S2: the pick checks (./pick.ts), re-exported for the flood
+// external's rule path (engine/external/flood.ts), which reaches src/claims
+// only through the flood snapshot builder (./unchanged.test.ts).
+export { checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck } from "./pick";
 
 // The claim table a caller supplies, and the optional inputs of the menu.
 export interface ClaimsInput {
@@ -74,6 +119,15 @@ export interface ClaimsInput {
   // Plan 012, G12: the claims whose menus are carried (claim ids of the map).
   // Absent or empty: no menu is carried.
   readonly menusFor?: readonly string[];
+  // Plan 014, D-D: the flood chooser is on; the menus offer flood moves'
+  // `proposal` channel (G10 MenuOptions.floodProposals). Absent: as before.
+  readonly floodProposals?: boolean;
+  // Plan 018, S1 (D10): the flood situations table is on; the menus carry its
+  // moves and its `rule` channel (G10 MenuOptions.floodRules). Absent: as
+  // before. A part built with it may name moves the schemas do not list
+  // (FLOOD_RULE_MOVES are not in MOVES): the unit that first carries such a
+  // part on a page (S2) names the schema it changes.
+  readonly floodRules?: boolean;
 }
 
 const heading = <P>(h: ClaimHeading<P>): ClaimSnapshotHeading<P> =>
@@ -119,6 +173,8 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
     ...(input.interest ? { interest: input.interest } : {}),
     ...(input.switches ? { switches: input.switches } : {}),
     ...(input.moves ? { moves: input.moves } : {}),
+    ...(input.floodProposals === true ? { floodProposals: true } : {}),
+    ...(input.floodRules === true ? { floodRules: true } : {}),
   };
   const part: ClaimsSnapshot = {
     sim: map.sim,
@@ -143,6 +199,38 @@ export function buildClaimsPart(entries: readonly EvidenceEntry[], page: string 
   };
   // Plain JSON (drops undefined, copies everything).
   return JSON.parse(JSON.stringify(part)) as ClaimsSnapshot;
+}
+
+// Plan 018, unit S1 (TD6): the menus of claims at a seen-enough moment, for
+// claims/pick.ts checkMomentPick. For each named claim (deduplicated, in the
+// order given) whose page fact is one a moment may use (MOMENT_PAGE_REVEALS:
+// in-full, in-part-only, separate-page-piece), its menu derived as the part's
+// menus are, with the menu option `atMoment` (only the within-reach assertion
+// skipped). A claim the page cannot reveal gets no menu. Not carried in any
+// snapshot; nothing here changes `buildClaimsPart`.
+export function buildMomentMenus(entries: readonly EvidenceEntry[], page: string | null, claims: readonly string[], input: ClaimsInput): TransitionMenu[] {
+  const { map, paths } = input;
+  const states = deriveClaimStates(entries, map)!;
+  const experiences = deriveExperiences(entries, map)!;
+  const reach = deriveClaimsWithinReach(map, paths, states, experiences, page);
+  const affordanceUse = deriveAffordanceUse(entries, map.sim);
+  const options = {
+    affordanceUse,
+    experiences,
+    atMoment: true,
+    ...(input.interest ? { interest: input.interest } : {}),
+    ...(input.switches ? { switches: input.switches } : {}),
+    ...(input.moves ? { moves: input.moves } : {}),
+    ...(input.floodProposals === true ? { floodProposals: true } : {}),
+    ...(input.floodRules === true ? { floodRules: true } : {}),
+  };
+  const out: TransitionMenu[] = [];
+  for (const id of [...new Set(claims)]) {
+    const facts = reach.claims.find((c) => c.id === id);
+    if (!facts || !MOMENT_PAGE_REVEALS.includes(facts.page.reveals)) continue;
+    out.push(deriveTransitionMenu(map, paths, reach, id, options));
+  }
+  return JSON.parse(JSON.stringify(out)) as TransitionMenu[];
 }
 
 // ---- The schema ------------------------------------------------------------------------
@@ -171,7 +259,7 @@ export const MOVE_CHANNELS: readonly MoveChannel[] = ["rule", "proposal", "scrip
 export const PAGE_SWITCHES: readonly PageSwitch[] = ["engine=causal", "family", "tour=1", "statements=1", "opening", "script", "model=recorded", "nextbutton"];
 const HEADINGS = ["predicted", "produced", "consulted", "stated"] as const;
 const PRESENCE = ["pieces", "empty", "not-derivable"] as const;
-const REVEALS = ["in-full", "separate-page-piece", "in-part-only", "not-offered", "cannot-show", "no-page"] as const;
+const REVEALS = ["in-full", "separate-page-piece", "in-part-only", "instruction-cannot-reveal", "not-offered", "cannot-show", "no-page"] as const;
 const DETECTABLE = ["today", "after", "never"] as const;
 
 // The ids of one simulation's claim table, each list sorted, so the schema is
@@ -272,7 +360,7 @@ export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "mov
         obj({ kind: { const: "zones" }, via: claimOrNull, run: ref("claims-run-ref"), zones: { ...arr(zone), maxItems: 2 }, differsOn: arr(difference) }),
         obj({ kind: { const: "runs" }, via: claimOrNull, runs: { ...arr(ref("claims-run-ref")), maxItems: 2 }, zones: arr(zone), differsOn: arr(difference) }),
         obj({ kind: { const: "within-run" }, via: claimOrNull, run: ref("claims-run-ref"), tools: arr(ref("claims-setting-or-tool")) }),
-        obj({ kind: { const: "separate-page-run" }, via: claimOrNull, run: ref("claims-run-ref"), values: arr(obj({ id: ref("claims-setting-or-tool"), value })) }),
+        obj({ kind: { const: "separate-page-run" }, via: claimOrNull, run: ref("claims-run-ref"), arm: value, values: arr(obj({ id: ref("claims-setting-or-tool"), value })) }),
       ],
     },
     "claims-prediction-piece": {
@@ -382,4 +470,97 @@ export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "mov
     }),
   };
   return { schema: ref("claims-snapshot"), defs };
+}
+
+// ---- Plan 018, unit F4: the `claimTiers` part (flood, only with `claimTiers: true`) --------
+
+// Per claim of flood's map: its kind, its stances, its tiers (unit F3) and its
+// path position on `page`. The live reads are derived once and shared by the
+// tiers and the positions. Plain JSON; seqs, hours, run numbers, ids and
+// closed words only (no student text: a rationale is linked by seq and version).
+export function buildClaimTiersPart(entries: readonly EvidenceEntry[], page: string, map: ClaimMap = FLOOD_CLAIM_MAP): FloodClaimTiers {
+  const reads = deriveLiveReads(entries, "").reads;
+  const tiers = deriveClaimTiers(entries, map, { reads })!;
+  const states = deriveClaimStates(entries, map)!;
+  const stances = deriveStances(entries, map);
+  const positions = deriveClaimPositions(entries, page, { map, tiers: tiers.claims, stances, states, reads });
+  const part: FloodClaimTiers = {
+    page,
+    claims: map.claims.map((claim) => {
+      const { id: _id, ...t } = tiers.claims.find((c) => c.id === claim.id)!;
+      const { id: _p, ...position } = positions.find((p) => p.id === claim.id)!;
+      return {
+        id: claim.id,
+        kind: STATEMENT_CLAIM_KINDS[claim.id] ?? null,
+        stances: stances.find((s) => s.id === claim.id)!.stances,
+        ...t,
+        position,
+      };
+    }),
+  };
+  return JSON.parse(JSON.stringify(part)) as FloodClaimTiers;
+}
+
+// The part's schema: `$defs` named `claimTiers-*`, referring to the claims
+// part's `claims-id`, `claims-assistance` and `claims-run-piece` (both are in
+// the flood tiers schema's `$defs`). Exact all the way down.
+export function claimTiersPartSchema(): { readonly schema: Json; readonly defs: Record<string, Json> } {
+  const assistance = ref("claims-assistance");
+  const int0: Json = { type: "integer", minimum: 0 };
+  const int0OrNull: Json = { type: ["integer", "null"], minimum: 0 };
+  const numOrNull: Json = { type: ["number", "null"] };
+  const answer = { page: str, seq, posedSeq: seq, response: oneOf(["agree", "disagree"]), assistance, supportSeq: seqOrNull };
+  const defs: Record<string, Json> = {
+    "claimTiers-exposed": {
+      anyOf: [
+        obj({ source: { const: "produced" }, piece: ref("claims-run-piece") }),
+        obj({
+          source: { const: "seen-enough" },
+          page: str,
+          condition: oneOf(FLOOD_SEEN_ENOUGH_CONDITIONS),
+          how: oneOf(FLOOD_SEEN_ENOUGH_HOW),
+          startedSeq: seq,
+          run: runOrNull,
+          seq,
+          courseSeq: seq,
+          hour: int0,
+          staleHours: int0OrNull,
+          with: arr(seq),
+          assistance,
+          supportSeq: seqOrNull,
+        }),
+      ],
+    },
+    "claimTiers-signal": obj({ signal: oneOf(FLOOD_ATTENTION_SIGNALS), seq, startedSeq: seq, which: strOrNull, hour: numOrNull, assistance, supportSeq: seqOrNull }),
+    "claimTiers-stance": obj({
+      seq,
+      page: str,
+      posedSeq: seq,
+      response: oneOf(STATEMENT_RESPONSES),
+      form: oneOf(FLOOD_STANCE_FORMS),
+      citedRuns: arr(run),
+      noEvidence: oneOf([...NO_EVIDENCE_REASONS, null]),
+      assistance,
+      supportSeq: seqOrNull,
+      revises: seqOrNull,
+      rationales: arr(obj({ seq, version: { type: "integer", minimum: 1 } })),
+    }),
+    "claimTiers-row": obj({
+      id: ref("claims-id"),
+      kind: { anyOf: [{ type: "null" }, obj({ claim: oneOf(CLAIM_KIND_IDS) }), obj({ about: oneOf(ABOUT_LABEL_IDS) })] },
+      stances: arr(ref("claimTiers-stance")),
+      exposedDerivable: bool,
+      exposed: arr(ref("claimTiers-exposed")),
+      attended: arr(obj({ exposed: ref("claimTiers-exposed"), signals: arr(ref("claimTiers-signal")) })),
+      attested: arr(obj({ ...answer, citedRun: run, citedStartedSeq: seq, exposed: arr(ref("claimTiers-exposed")) })),
+      mismatches: arr(obj({ ...answer, mismatch: { const: "cited does not match exposed" }, citedRun: run, citedStartedSeq: seqOrNull })),
+      statedNothingBehind: arr(obj({ ...answer, noEvidence: oneOf(NO_EVIDENCE_REASONS) })),
+      position: obj({
+        pageCanReveal: bool,
+        path: oneOf([...FLOOD_PATH_POSITIONS, null]),
+        position: oneOf([...FLOOD_PATH_POSITIONS, FLOOD_STATED_NOTHING_BEHIND, null]),
+      }),
+    }),
+  };
+  return { schema: obj({ page: str, claims: arr(ref("claimTiers-row")) }), defs };
 }

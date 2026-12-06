@@ -54,7 +54,11 @@ export function createSurface(root: HTMLElement): Surface {
 
   root.replaceChildren(home, simSlot, promptArea, thinking);
 
-  const byId: Record<SurfaceId, HTMLElement> = { home, prompt: promptArea, sim: simSlot, thinking };
+  const byId: Record<Exclude<SurfaceId, "tray-card">, HTMLElement> = { home, prompt: promptArea, sim: simSlot, thinking };
+  // Plan 018, unit RC1: `tray-card` is the item the resource tray marks as ushered (features/resources.ts creates the
+  // tray only with resources=1 on a flood page, so without it nothing here changes the page). With no tray, or no
+  // item marked, its rectangle is empty and the target does not currently exist (features/actions.ts).
+  const trayCard = (): Element | null => root.querySelector(".surface-tray [data-ushered]");
 
   return {
     root,
@@ -63,6 +67,12 @@ export function createSurface(root: HTMLElement): Surface {
     home,
     thinking,
     rectOf(id) {
+      if (id === "tray-card") {
+        const el = trayCard();
+        if (el === null) return { x: 0, y: 0, width: 0, height: 0 };
+        const t = el.getBoundingClientRect();
+        return { x: t.left, y: t.top, width: t.width, height: t.height };
+      }
       const r = byId[id].getBoundingClientRect();
       return { x: r.left, y: r.top, width: r.width, height: r.height };
     },

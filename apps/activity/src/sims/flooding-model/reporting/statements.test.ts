@@ -178,14 +178,18 @@ describe("flood's offer and the statements switch", () => {
       { id: "ST-F-009", misconception: true },
       // Plan 012 G2b (2026-12-03): ST-F-032, approved by the owner, on a1p7, a2p1 and a5p2.
       { id: "ST-F-032", misconception: false },
+      // Plan 018 unit 015-F2 (2026-12-05): + ST-F-042 (ST-F-032's reason, the owner's Draft A), on ST-F-032's pages.
+      { id: "ST-F-042", misconception: false },
     ]);
-    expect(floodOffer("a4p5", { statements: true }).statements.map((s) => s.id)).toEqual(["ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022"]);
+    // Plan 015 A2c (2026-12-05): + ST-F-036 (a levee raises the bank), approved by the owner, posed on a4p5.
+    expect(floodOffer("a4p5", { statements: true }).statements.map((s) => s.id)).toEqual(["ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022", "ST-F-036"]);
     const { statements: _a, competing: competingOn, ...restOn } = floodOffer("a4p5", { statements: true });
     const { statements: _b, competing: competingOff, ...restOff } = floodOffer("a4p5");
     expect(restOn).toEqual(restOff);
     // Plan 012 G5: with the switch the offer also lists the competing pairs among them (ST-F-019 and
     // ST-F-020 sit on the nodes K-LP-F-C7 and MC-F-levee-no-side-effect, joined by competes-with).
-    expect(competingOn).toEqual([["ST-F-019", "ST-F-020"]]);
+    // Plan 015 A2c (2026-12-05): + ST-F-020 and ST-F-036 (ST-F-036 also sits on K-LP-F-C7).
+    expect(competingOn).toEqual([["ST-F-019", "ST-F-020"], ["ST-F-020", "ST-F-036"]]);
     expect(competingOff).toEqual([]);
     // Every page of the table has its statements.
     for (const s of FLOOD_STATEMENTS) for (const p of s.pages) expect(floodStatementsOffered(p).map((x) => x.id)).toContain(s.id);

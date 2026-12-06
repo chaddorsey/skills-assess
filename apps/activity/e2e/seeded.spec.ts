@@ -26,6 +26,7 @@
 // `keyed-random.test.ts`, `fire-engine.test.ts`).
 import type { Frame, FrameLocator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 interface Point { x: number; y: number }
 const SIM = '[data-testid="sim-frame"]';
@@ -98,7 +99,7 @@ async function placeSparks(page: Page, sim: FrameLocator): Promise<void> {
     await sim.locator('[data-testid="spark-button"]').click();
     await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
     const at = await h<Point>(page, "bridge.projectCell", spark);
-    await page.mouse.click(at.x, at.y);
+    await clickAsStudent(page, at.x, at.y);
     await expect.poll(has, { timeout: 60_000 }).toBe(true);
   }
 }

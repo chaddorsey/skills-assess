@@ -439,6 +439,87 @@
      "date": "2026-12-03"
     }
    ]
+  },
+  {
+   "id": "ST-F-033",
+   "decision": "approve",
+   "original": "A flood can affect people whose buildings stay dry, by cutting off the roads they need.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-05",
+   "about": "risk-and-consequence"
+  },
+  {
+   "id": "ST-F-034",
+   "decision": "approve",
+   "original": "When the ground is already full of water, new rain cannot soak in, so it floods the land.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-05",
+   "claim": "mechanism"
+  },
+  {
+   "id": "ST-F-035",
+   "decision": "approve",
+   "original": "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-05",
+   "claim": "mechanism"
+  },
+  {
+   "id": "ST-F-036",
+   "decision": "approve",
+   "original": "A levee makes the river bank higher, so the river has to rise more before the land behind it floods.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-05",
+   "claim": "mechanism"
+  },
+  {
+   "id": "ST-F-037",
+   "decision": "approve",
+   "original": "A 500-year flood has a small chance of happening every year, so two can come close together.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-05",
+   "about": "variation"
+  },
+  {
+   "id": "ST-F-038",
+   "decision": "approve",
+   "original": "A 500-year flood comes once every 500 years, so another one cannot come soon.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-05",
+   "about": "variation"
+  },
+  {
+   "id": "ST-F-039",
+   "decision": "approve",
+   "original": "If there has not been a big flood for a long time, one is due soon.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey",
+   "date": "2026-12-05",
+   "about": "variation"
+  },
+  {
+   "id": "ST-F-041",
+   "decision": "approve",
+   "original": "The bigger a flood is, the less often a flood that big happens.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey (the owner's \"Add the first two of the three\", read by the orchestrator as approving the wording shown; confirmed by the owner 2026-12-05, f1-st041: Approve)",
+   "date": "2026-12-05",
+   "about": "variation"
+  },
+  {
+   "id": "ST-F-042",
+   "decision": "approve",
+   "original": "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+   "new_wording": null,
+   "reviewer": "Chad Dorsey (Draft A of flood-st-f-032-rewording-2026-12-05.md; OWNER-ANSWERS-2026-12-05.md, j1-032-reason: Approve (Draft A))",
+   "date": "2026-12-05",
+   "claim": "mechanism"
   }
  ]
 }

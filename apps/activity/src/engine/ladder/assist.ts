@@ -33,7 +33,7 @@ import { LADDER_RUNGS, type AssistanceStamp, type LadderRung } from "@hazbot/con
 import type { Episode } from "./episode";
 import type { TargetMemory } from "./fade";
 import type { LadderSubject } from "./ports";
-import { isLadderTarget, LADDER_TARGETS, LADDER_TARGET_IDS, studentAuthored, type LadderTargetId } from "./targets";
+import { studentAuthored, WILDFIRE_LADDER_TARGET_TABLE, type LadderTargetTable } from "./targets";
 
 // Who the student sees giving support at a rung (LADDER_RUNGS' presenter column).
 export const presenterOf = (rung: LadderRung): "hazbot" | "activity" =>
@@ -45,10 +45,12 @@ export const REVEALED_UNSUPPORTED: AssistanceStamp = { assistance: "revealed", s
 export interface AssistView {
   readonly open: Episode | null;
   // The most recently ended episode per target.
-  readonly lastEnded: ReadonlyMap<LadderTargetId, Episode>;
-  readonly memory: ReadonlyMap<LadderTargetId, TargetMemory>;
+  readonly lastEnded: ReadonlyMap<string, Episode>;
+  readonly memory: ReadonlyMap<string, TargetMemory>;
   readonly now: number;
   readonly graceMs: number;
+  // Plan 018 unit L1: the ladder's target table; wildfire's by default.
+  readonly table?: LadderTargetTable;
 }
 
 function stampOf(
@@ -71,7 +73,8 @@ const hazbotShowedAllData = (subject: LadderSubject): boolean =>
 
 export function assistFor(subject: LadderSubject, view: AssistView): AssistanceStamp {
   const student = studentAuthored(subject);
-  const shown = LADDER_TARGET_IDS.filter((t) => LADDER_TARGETS[t].shows(subject));
+  const table: LadderTargetTable = view.table ?? WILDFIRE_LADDER_TARGET_TABLE;
+  const shown = table.ids.filter((t) => table.targets[t]!.shows(subject));
   if (shown.length === 0) {
     if (hazbotShowedAllData(subject)) {
       const h = view.open && !view.open.ended ? view.open.highest() : null;
@@ -82,7 +85,7 @@ export function assistFor(subject: LadderSubject, view: AssistView): AssistanceS
   // The open episode's target first, then the table's order.
   // An open episode on an idea (plan 007, T5) is about no target an entry here can show.
   const openId = view.open && !view.open.ended ? view.open.target.id : null;
-  const openTarget = openId !== null && isLadderTarget(openId) ? openId : null;
+  const openTarget = openId !== null && table.ids.includes(openId) ? openId : null;
   const order = openTarget && shown.includes(openTarget) ? [openTarget, ...shown.filter((t) => t !== openTarget)] : shown;
 
   for (const t of order) {

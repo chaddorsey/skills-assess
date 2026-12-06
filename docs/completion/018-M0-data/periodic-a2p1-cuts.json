@@ -1,0 +1,916 @@
+{
+ "meta": {
+  "test": "periodic",
+  "startedAt": "2026-12-05T22:37:22.005Z",
+  "loadAtStart": 9.63,
+  "pollers": [
+   {
+    "id": "full-1s",
+    "kind": "full",
+    "interval": 1000
+   },
+   {
+    "id": "full-2s",
+    "kind": "full",
+    "interval": 2000
+   },
+   {
+    "id": "full-5s",
+    "kind": "full",
+    "interval": 5000
+   },
+   {
+    "id": "latest-1s",
+    "kind": "latest",
+    "interval": 1000
+   },
+   {
+    "id": "incremental-1s",
+    "kind": "incremental",
+    "interval": 1000
+   }
+  ],
+  "speedConfig": {
+   "speedMult": 2,
+   "timeStep": 5,
+   "modelTimeToHours": 0.05
+  },
+  "speedControlInPage": false,
+  "loadAtEnd": 9.56,
+  "pageErrors": [],
+  "nonStudentEvents": 0,
+  "actionsDispatched": 0
+ },
+ "natural": [],
+ "cuts": [
+  {
+   "target": 80,
+   "button": "restart-button",
+   "paused": false,
+   "reason": "SimulationRestarted",
+   "cutHour": 92,
+   "truthPastThePeak": false,
+   "readers": {
+    "full-1s": {
+     "keptHour": 87,
+     "hoursStale": 5,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 8,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 87,
+     "hoursStale": 5,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 4,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 52,
+     "hoursStale": 40,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 1,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 87,
+     "hoursStale": 5,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": true,
+     "keptMaxHour": 87,
+     "keptMaxAcres": 1179.9137907364927,
+     "pastThePeak": false,
+     "reads": 8,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 87,
+     "hoursStale": 5,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 8,
+     "refused": 0
+    }
+   },
+   "load": 17.49
+  },
+  {
+   "target": 80,
+   "button": "restart-button",
+   "paused": true,
+   "reason": "SimulationRestarted",
+   "cutHour": 90,
+   "truthPastThePeak": false,
+   "readers": {
+    "full-1s": {
+     "keptHour": 87,
+     "hoursStale": 3,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 8,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 86,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 4,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 53,
+     "hoursStale": 37,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 1,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 87,
+     "hoursStale": 3,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": true,
+     "keptMaxHour": 87,
+     "keptMaxAcres": 1179.9137907364927,
+     "pastThePeak": false,
+     "reads": 8,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 87,
+     "hoursStale": 3,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 8,
+     "refused": 0
+    }
+   },
+   "load": 15.88
+  },
+  {
+   "target": 80,
+   "button": "reload-button",
+   "paused": false,
+   "reason": "SimulationReloaded",
+   "cutHour": 89,
+   "truthPastThePeak": false,
+   "readers": {
+    "full-1s": {
+     "keptHour": 85,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 9,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 73,
+     "hoursStale": 16,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 4,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 44,
+     "hoursStale": 45,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 1,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 85,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": true,
+     "keptMaxHour": 85,
+     "keptMaxAcres": 1131.2412486614373,
+     "pastThePeak": false,
+     "reads": 9,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 85,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 9,
+     "refused": 0
+    }
+   },
+   "load": 14.6
+  },
+  {
+   "target": 80,
+   "button": "reload-button",
+   "paused": true,
+   "reason": "SimulationReloaded",
+   "cutHour": 89,
+   "truthPastThePeak": false,
+   "readers": {
+    "full-1s": {
+     "keptHour": 82,
+     "hoursStale": 7,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 9,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 68,
+     "hoursStale": 21,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 4,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 37,
+     "hoursStale": 52,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 1,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 82,
+     "hoursStale": 7,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": true,
+     "keptMaxHour": 82,
+     "keptMaxAcres": 1067.2816626855522,
+     "pastThePeak": false,
+     "reads": 9,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 82,
+     "hoursStale": 7,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 9,
+     "refused": 0
+    }
+   },
+   "load": 13.2
+  },
+  {
+   "target": 98,
+   "button": "restart-button",
+   "paused": false,
+   "reason": "SimulationRestarted",
+   "cutHour": 109,
+   "truthPastThePeak": true,
+   "readers": {
+    "full-1s": {
+     "keptHour": 100,
+     "hoursStale": 9,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 9,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 89,
+     "hoursStale": 20,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 4,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 53,
+     "hoursStale": 56,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 1,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 100,
+     "hoursStale": 9,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": false,
+     "keptMaxHour": 89,
+     "keptMaxAcres": 1239.6562611535282,
+     "pastThePeak": false,
+     "reads": 9,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 100,
+     "hoursStale": 9,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 9,
+     "refused": 0
+    }
+   },
+   "load": 22.27
+  },
+  {
+   "target": 98,
+   "button": "restart-button",
+   "paused": true,
+   "reason": "SimulationRestarted",
+   "cutHour": 109,
+   "truthPastThePeak": true,
+   "readers": {
+    "full-1s": {
+     "keptHour": 105,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 11,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 92,
+     "hoursStale": 17,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 5,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 91,
+     "hoursStale": 18,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 2,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 105,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": false,
+     "keptMaxHour": 95,
+     "keptMaxAcres": 1399.20379979667,
+     "pastThePeak": true,
+     "reads": 11,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 105,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 11,
+     "refused": 0
+    }
+   },
+   "load": 19.38
+  },
+  {
+   "target": 98,
+   "button": "reload-button",
+   "paused": false,
+   "reason": "SimulationReloaded",
+   "cutHour": 107,
+   "truthPastThePeak": true,
+   "readers": {
+    "full-1s": {
+     "keptHour": 102,
+     "hoursStale": 5,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 9,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 89,
+     "hoursStale": 18,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 4,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 54,
+     "hoursStale": 53,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": false,
+     "reads": 1,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 102,
+     "hoursStale": 5,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": false,
+     "keptMaxHour": 90,
+     "keptMaxAcres": 1266.7160859894796,
+     "pastThePeak": true,
+     "reads": 9,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 102,
+     "hoursStale": 5,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 9,
+     "refused": 0
+    }
+   },
+   "load": 16.78
+  },
+  {
+   "target": 98,
+   "button": "reload-button",
+   "paused": true,
+   "reason": "SimulationReloaded",
+   "cutHour": 110,
+   "truthPastThePeak": true,
+   "readers": {
+    "full-1s": {
+     "keptHour": 110,
+     "hoursStale": 0,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 10,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 110,
+     "hoursStale": 0,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 5,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 109,
+     "hoursStale": 1,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 2,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 110,
+     "hoursStale": 0,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": false,
+     "keptMaxHour": 99,
+     "keptMaxAcres": 1294.8301897151432,
+     "pastThePeak": true,
+     "reads": 10,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 110,
+     "hoursStale": 0,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 10,
+     "refused": 0
+    }
+   },
+   "load": 15.6
+  },
+  {
+   "target": 150,
+   "button": "restart-button",
+   "paused": false,
+   "reason": "SimulationRestarted",
+   "cutHour": 161,
+   "truthPastThePeak": true,
+   "readers": {
+    "full-1s": {
+     "keptHour": 160,
+     "hoursStale": 1,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 160,
+     "hoursStale": 1,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 7,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 112,
+     "hoursStale": 49,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 2,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 160,
+     "hoursStale": 1,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": false,
+     "keptMaxHour": 90,
+     "keptMaxAcres": 1266.7160859894796,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 160,
+     "hoursStale": 1,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    }
+   },
+   "load": 13.45
+  },
+  {
+   "target": 150,
+   "button": "restart-button",
+   "paused": true,
+   "reason": "SimulationRestarted",
+   "cutHour": 162,
+   "truthPastThePeak": true,
+   "readers": {
+    "full-1s": {
+     "keptHour": 158,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 156,
+     "hoursStale": 6,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 7,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 110,
+     "hoursStale": 52,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 2,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 158,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": false,
+     "keptMaxHour": 89,
+     "keptMaxAcres": 1239.6562611535282,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 158,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    }
+   },
+   "load": 11.3
+  },
+  {
+   "target": 150,
+   "button": "reload-button",
+   "paused": false,
+   "reason": "SimulationReloaded",
+   "cutHour": 160,
+   "truthPastThePeak": true,
+   "readers": {
+    "full-1s": {
+     "keptHour": 156,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 156,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 7,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 110,
+     "hoursStale": 50,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 2,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 156,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": false,
+     "keptMaxHour": 99,
+     "keptMaxAcres": 1294.8301897151432,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 156,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    }
+   },
+   "load": 9.92
+  },
+  {
+   "target": 150,
+   "button": "reload-button",
+   "paused": true,
+   "reason": "SimulationReloaded",
+   "cutHour": 160,
+   "truthPastThePeak": true,
+   "readers": {
+    "full-1s": {
+     "keptHour": 157,
+     "hoursStale": 3,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    },
+    "full-2s": {
+     "keptHour": 156,
+     "hoursStale": 4,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 7,
+     "refused": 0
+    },
+    "full-5s": {
+     "keptHour": 110,
+     "hoursStale": 50,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 2,
+     "refused": 0
+    },
+    "latest-1s": {
+     "keptHour": 157,
+     "hoursStale": 3,
+     "keptIsPrefixOfTruth": null,
+     "keptMaxIsTruthMaxSoFar": false,
+     "keptMaxHour": 89,
+     "keptMaxAcres": 1239.6562611535282,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    },
+    "incremental-1s": {
+     "keptHour": 157,
+     "hoursStale": 3,
+     "keptIsPrefixOfTruth": true,
+     "keptMaxIsTruthMaxSoFar": null,
+     "keptMaxHour": null,
+     "keptMaxAcres": null,
+     "pastThePeak": true,
+     "reads": 14,
+     "refused": 0
+    }
+   },
+   "load": 9.56
+  }
+ ],
+ "confusion": {
+  "full-1s": {
+   "truePast": 8,
+   "missedPast": 0,
+   "falsePast": 0,
+   "trueNotPast": 4,
+   "noRead": 0,
+   "hoursStale": {
+    "n": 12,
+    "min": 0,
+    "median": 4,
+    "p95": 7,
+    "max": 9,
+    "mean": 4.083333333333333
+   }
+  },
+  "full-2s": {
+   "truePast": 5,
+   "missedPast": 3,
+   "falsePast": 0,
+   "trueNotPast": 4,
+   "noRead": 0,
+   "hoursStale": {
+    "n": 12,
+    "min": 0,
+    "median": 5,
+    "p95": 20,
+    "max": 21,
+    "mean": 9.666666666666666
+   }
+  },
+  "full-5s": {
+   "truePast": 5,
+   "missedPast": 3,
+   "falsePast": 0,
+   "trueNotPast": 4,
+   "noRead": 0,
+   "hoursStale": {
+    "n": 12,
+    "min": 1,
+    "median": 49,
+    "p95": 53,
+    "max": 56,
+    "mean": 41.916666666666664
+   }
+  },
+  "latest-1s": {
+   "truePast": 7,
+   "missedPast": 1,
+   "falsePast": 0,
+   "trueNotPast": 4,
+   "noRead": 0,
+   "hoursStale": {
+    "n": 12,
+    "min": 0,
+    "median": 4,
+    "p95": 7,
+    "max": 9,
+    "mean": 4.083333333333333
+   }
+  },
+  "incremental-1s": {
+   "truePast": 8,
+   "missedPast": 0,
+   "falsePast": 0,
+   "trueNotPast": 4,
+   "noRead": 0,
+   "hoursStale": {
+    "n": 12,
+    "min": 0,
+    "median": 4,
+    "p95": 7,
+    "max": 9,
+    "mean": 4.083333333333333
+   }
+  }
+ }
+}

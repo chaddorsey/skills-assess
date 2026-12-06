@@ -595,12 +595,12 @@ describe("the family in the notation (plan 008, amendment 4)", () => {
         additionalProperties: false,
         properties: {
           sibling: { enum: ["chick", "crocodile", "rabbit"] },
-          idea: { type: "string", pattern: "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$" },
+          idea: { type: "string", pattern: "^(ST-[A-Z]+-\\d{3}|PROP-[A-Z]+-[A-Z]\\d+|idea-\\d+)$" },
           text: { type: "string", minLength: 1, maxLength: 400, pattern: "\\S" },
         },
       },
     });
-    expect(paramsOf("changeSign").idea).toEqual({ type: "string", pattern: "^(ST-[A-Z]+-\\d{3}|idea-\\d+)$" });
+    expect(paramsOf("changeSign").idea).toEqual({ type: "string", pattern: "^(ST-[A-Z]+-\\d{3}|PROP-[A-Z]+-[A-Z]\\d+|idea-\\d+)$" });
     expect(paramsOf("showSigns").presenter).toEqual({ enum: ["sibling"] });
     expect(paramsOf("say").presenter).toEqual({ enum: ["hazbot", "activity"] });
     expect(paramsOf("setPrompt").presenter).toEqual({ enum: ["hazbot", "activity"] });

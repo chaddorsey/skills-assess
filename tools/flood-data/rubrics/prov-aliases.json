@@ -1,0 +1,30 @@
+{
+  "_about": "Plan 015 unit A2c, 2026-12-05: old provisional rubric claim ids -> store ids, so codes written under PROV-C1 .. PROV-C5 (units C0, C0b, C1 before 2026-12-05) can be read. A rename only: each PROV id meant exactly the claim its store id now states (the owner approved the store wording on 2026-12-05; plan 015, Owner's approval of the new statements, and the Lab water model). related lists the other statements entered on the same idea, which a code under the old id does not distinguish. PROV-C6 .. PROV-C9 are not aliased: they stay provisional (provisional-claims.json). Checked by check.mjs.",
+  "date": "2026-12-05",
+  "aliases": {
+    "PROV-C1": {
+      "id": "ST-F-033",
+      "related": []
+    },
+    "PROV-C2": {
+      "id": "ST-F-034",
+      "related": []
+    },
+    "PROV-C3": {
+      "id": "ST-F-035",
+      "related": []
+    },
+    "PROV-C4": {
+      "id": "ST-F-036",
+      "related": []
+    },
+    "PROV-C5": {
+      "id": "ST-F-037",
+      "related": [
+        "ST-F-038",
+        "ST-F-039",
+        "ST-F-041"
+      ]
+    }
+  }
+}

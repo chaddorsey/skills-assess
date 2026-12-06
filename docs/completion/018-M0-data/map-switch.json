@@ -1,0 +1,1496 @@
+{
+ "meta": {
+  "test": "map",
+  "startedAt": "2026-12-05T22:01:12.883Z",
+  "loadAtStart": 4.76,
+  "pages": {
+   "a1p7": {
+    "src": "/sim/flooding-model/index.html?permeabilityValues=[0.002,0.002,0.0008]&maxLevees=0&tabs=[maps,graph]&mapType=topo&activeTab=graph&extremeRain=false&preset=past&view3d=true&veryLongStorm=false",
+    "preset": "past",
+    "timePeriod": "past",
+    "timePeriodButtons": false,
+    "maxLevees": 0
+   },
+   "a2p1": {
+    "src": "/sim/flooding-model/index.html?permeabilityValues=[0.001,0.002,0.0008]&maxLevees=0&tabs=[maps,graph]&mapType=topo&activeTab=graph&extremeRain=false&view3d=true&preset=past&veryLongStorm=false",
+    "preset": "past",
+    "timePeriod": "past",
+    "timePeriodButtons": false,
+    "maxLevees": 0
+   },
+   "a2p6": {
+    "src": "/sim/flooding-model/index.html?permeabilityValues=[0.001,0.001,0.0008]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=topo&activeTab=graph&extremeRain=false&veryLongStorm=false&view3d=true&preset=past&rainStrength=%20%5B0.0025%2C%200.005%2C%200.009%2C%200.02%5D",
+    "preset": "past",
+    "timePeriod": "past",
+    "timePeriodButtons": false,
+    "maxLevees": 0
+   },
+   "a3p4": {
+    "src": "/sim/flooding-model/index.html?preset=present&permeabilityValues=[0.004,0.002,0.0008]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=permeability&activeTab=graph&extremeRain=false&view3d=true&veryLongStorm=false",
+    "preset": "present",
+    "timePeriod": "present",
+    "timePeriodButtons": false,
+    "maxLevees": 0
+   },
+   "a4p5": {
+    "src": "/sim/flooding-model/index.html?preset=present&permeabilityValues=[0.004,0.002,0.0008]&maxLevees=10&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=street&activeTab=graph&view3d=true&extremeRain=false&veryLongStorm=false",
+    "preset": "present",
+    "timePeriod": "present",
+    "timePeriodButtons": false,
+    "maxLevees": 10
+   },
+   "a4p7": {
+    "src": "/sim/flooding-model/index.html?preset=present&permeabilityValues=[0.004,0.002,0.0008]&maxLevees=10&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=street&activeTab=graph&view3d=true&extremeRain=false&veryLongStorm=false",
+    "preset": "present",
+    "timePeriod": "present",
+    "timePeriodButtons": false,
+    "maxLevees": 10
+   },
+   "a5p2": {
+    "src": "/sim/flooding-model/index.html?preset=present&permeabilityValues=[0.004,0.002,0.0008]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=street&activeTab=graph",
+    "preset": "present",
+    "timePeriod": "present",
+    "timePeriodButtons": false,
+    "maxLevees": 0
+   },
+   "a5p4": {
+    "src": "/sim/flooding-model/index.html?permeabilityValues=[0.009,0.0009,0.0001]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=perm&activeTab=graph&extremeRain=true&preset=future&view3d=true&rainStrength=[0.0025,0.005,0.0125,0.01]",
+    "preset": "future",
+    "timePeriod": "future",
+    "timePeriodButtons": false,
+    "maxLevees": 0
+   },
+   "a5p5": {
+    "src": "/sim/flooding-model/index.html?permeabilityValues=[0.009,0.0009,0.0001]&maxLevees=10&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=street&activeTab=graph&extremeRain=true&preset=future&view3d=true&rainStrength=[0.0025,0.005,0.0125,0.01]",
+    "preset": "future",
+    "timePeriod": "future",
+    "timePeriodButtons": false,
+    "maxLevees": 10
+   }
+  },
+  "loadAtEnd": 3.38,
+  "pageErrors": []
+ },
+ "results": [
+  {
+   "variant": "preset=default",
+   "src": "/sim/flooding-model/index.html?preset=default&permeabilityValues=[0.004,0.002,0.0008]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=street&activeTab=graph&logMonitor=true",
+   "atLoad": {
+    "timePeriod": "present",
+    "preset": "default",
+    "timePeriodButtons": true,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": 1,
+    "rainDurationInDays": 2,
+    "startingWaterLevel": null,
+    "mainLayer": "street",
+    "tab": "graph",
+    "leveesCount": 0,
+    "areaLength": 0
+   },
+   "buttonCount": 3,
+   "buttonTexts": [
+    "Past",
+    "Present",
+    "Future"
+   ],
+   "buttonClassesAtLoad": [
+    {
+     "title": "Past",
+     "cls": "maps-tab--mapButton--__flooding-v1__"
+    },
+    {
+     "title": "Present",
+     "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__"
+    },
+    {
+     "title": "Future",
+     "cls": "maps-tab--mapButton--__flooding-v1__"
+    }
+   ],
+   "inputsSet": {
+    "timePeriod": "present",
+    "preset": "default",
+    "timePeriodButtons": true,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": 2,
+    "rainDurationInDays": 3,
+    "startingWaterLevel": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "leveesCount": 0,
+    "areaLength": 0
+   },
+   "cycles": [
+    {
+     "rep": 1,
+     "load": 5.03,
+     "toPast": {
+      "period": "past",
+      "msToDataReady": 1618,
+      "before": {
+       "timePeriod": "present",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "past",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnPast": {
+      "startedData": {
+       "presetName": "default",
+       "activeTimePeriod": "past",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "future",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 4,
+       "timePeriodAfter": "past",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "past",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "toFuture": {
+      "period": "future",
+      "msToDataReady": 1322,
+      "before": {
+       "timePeriod": "past",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "future",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnFuture": {
+      "startedData": {
+       "presetName": "default",
+       "activeTimePeriod": "future",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "past",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "future",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "future",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "reloadAfterFuture": {
+      "after": {
+       "timePeriod": "present",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 1,
+       "rainDurationInDays": 2,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "graph",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "frameReloaded": false
+     }
+    },
+    {
+     "rep": 2,
+     "load": 5.09,
+     "toPast": {
+      "period": "past",
+      "msToDataReady": 1639,
+      "before": {
+       "timePeriod": "present",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "past",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnPast": {
+      "startedData": {
+       "presetName": "default",
+       "activeTimePeriod": "past",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "future",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "past",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "past",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "toFuture": {
+      "period": "future",
+      "msToDataReady": 1297,
+      "before": {
+       "timePeriod": "past",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "future",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnFuture": {
+      "startedData": {
+       "presetName": "default",
+       "activeTimePeriod": "future",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "past",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "future",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "future",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "reloadAfterFuture": {
+      "after": {
+       "timePeriod": "present",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 1,
+       "rainDurationInDays": 2,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "graph",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "frameReloaded": false
+     }
+    },
+    {
+     "rep": 3,
+     "load": 4.58,
+     "toPast": {
+      "period": "past",
+      "msToDataReady": 1701,
+      "before": {
+       "timePeriod": "present",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "past",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnPast": {
+      "startedData": {
+       "presetName": "default",
+       "activeTimePeriod": "past",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "future",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "past",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "past",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "toFuture": {
+      "period": "future",
+      "msToDataReady": 1297,
+      "before": {
+       "timePeriod": "past",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "future",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnFuture": {
+      "startedData": {
+       "presetName": "default",
+       "activeTimePeriod": "future",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "past",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "future",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "future",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "reloadAfterFuture": {
+      "after": {
+       "timePeriod": "present",
+       "preset": "default",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 1,
+       "rainDurationInDays": 2,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "graph",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "frameReloaded": false
+     }
+    }
+   ],
+   "logLinesAtEnd": [
+    "SimulationReloaded",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationReloaded",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationReloaded",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged"
+   ],
+   "navigationsSinceLoad": 0,
+   "frameReloaded": false
+  },
+  {
+   "variant": "preset=present&timePeriodButtons=true",
+   "src": "/sim/flooding-model/index.html?preset=present&permeabilityValues=[0.004,0.002,0.0008]&maxLevees=0&tabs=[maps,graph,gauge1,gauge2,gauge3]&mapType=street&activeTab=graph&timePeriodButtons=true&logMonitor=true",
+   "atLoad": {
+    "timePeriod": "present",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": 1,
+    "rainDurationInDays": 2,
+    "startingWaterLevel": null,
+    "mainLayer": "street",
+    "tab": "graph",
+    "leveesCount": 0,
+    "areaLength": 0
+   },
+   "buttonCount": 3,
+   "buttonTexts": [
+    "Past",
+    "Present",
+    "Future"
+   ],
+   "buttonClassesAtLoad": [
+    {
+     "title": "Past",
+     "cls": "maps-tab--mapButton--__flooding-v1__"
+    },
+    {
+     "title": "Present",
+     "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__"
+    },
+    {
+     "title": "Future",
+     "cls": "maps-tab--mapButton--__flooding-v1__"
+    }
+   ],
+   "inputsSet": {
+    "timePeriod": "present",
+    "preset": "present",
+    "timePeriodButtons": true,
+    "dataReady": true,
+    "started": false,
+    "running": false,
+    "timeInHours": 0,
+    "rainIntensity": 2,
+    "rainDurationInDays": 3,
+    "startingWaterLevel": null,
+    "mainLayer": "street",
+    "tab": "maps",
+    "leveesCount": 0,
+    "areaLength": 0
+   },
+   "cycles": [
+    {
+     "rep": 1,
+     "load": 4.49,
+     "toPast": {
+      "period": "past",
+      "msToDataReady": 1632,
+      "before": {
+       "timePeriod": "present",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "past",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnPast": {
+      "startedData": {
+       "presetName": "present",
+       "activeTimePeriod": "past",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "future",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 4,
+       "timePeriodAfter": "past",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "past",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "toFuture": {
+      "period": "future",
+      "msToDataReady": 1308,
+      "before": {
+       "timePeriod": "past",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "future",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnFuture": {
+      "startedData": {
+       "presetName": "present",
+       "activeTimePeriod": "future",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "past",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "future",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "future",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "reloadAfterFuture": {
+      "after": {
+       "timePeriod": "present",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 1,
+       "rainDurationInDays": 2,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "graph",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "frameReloaded": false
+     }
+    },
+    {
+     "rep": 2,
+     "load": 4.2,
+     "toPast": {
+      "period": "past",
+      "msToDataReady": 1667,
+      "before": {
+       "timePeriod": "present",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "past",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnPast": {
+      "startedData": {
+       "presetName": "present",
+       "activeTimePeriod": "past",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "future",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "past",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "past",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "toFuture": {
+      "period": "future",
+      "msToDataReady": 1316,
+      "before": {
+       "timePeriod": "past",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "future",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnFuture": {
+      "startedData": {
+       "presetName": "present",
+       "activeTimePeriod": "future",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "past",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "future",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "future",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "reloadAfterFuture": {
+      "after": {
+       "timePeriod": "present",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 1,
+       "rainDurationInDays": 2,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "graph",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "frameReloaded": false
+     }
+    },
+    {
+     "rep": 3,
+     "load": 3.94,
+     "toPast": {
+      "period": "past",
+      "msToDataReady": 1634,
+      "before": {
+       "timePeriod": "present",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "past",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnPast": {
+      "startedData": {
+       "presetName": "present",
+       "activeTimePeriod": "past",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "future",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "past",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "past",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "toFuture": {
+      "period": "future",
+      "msToDataReady": 1325,
+      "before": {
+       "timePeriod": "past",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "after": {
+       "timePeriod": "future",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "newLogLines": [
+       "TimePeriodChanged"
+      ],
+      "frameReloaded": false,
+      "navigationsSinceLoad": 0
+     },
+     "runOnFuture": {
+      "startedData": {
+       "presetName": "present",
+       "activeTimePeriod": "future",
+       "rainIntensity": "heavy",
+       "stormDuration": 3
+      },
+      "pressDuringRun": {
+       "pressed": "past",
+       "clickRefused": "TimeoutError: locator.click: Timeout 5000ms exceeded. | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m | \u001b[2m      - <div class=\"maps-tab--mapButtons--__flooding-v1__\">…</div> intercepts pointer events\u001b[22m",
+       "pointerEventsSelfParentGrandparent": [
+        "none",
+        "none",
+        "auto"
+       ],
+       "hourAtPress": 3,
+       "timePeriodAfter": "future",
+       "stillStarted": true,
+       "classesDuringRun": [
+        {
+         "title": "Past",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Present",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        },
+        {
+         "title": "Future",
+         "cls": "maps-tab--mapButton--__flooding-v1__ maps-tab--active--__flooding-v1__ maps-tab--disabled--__flooding-v1__"
+        }
+       ],
+       "newLogLines": []
+      },
+      "afterRestart": {
+       "timePeriod": "future",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 2,
+       "rainDurationInDays": 3,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "maps",
+       "leveesCount": 0,
+       "areaLength": 0
+      }
+     },
+     "reloadAfterFuture": {
+      "after": {
+       "timePeriod": "present",
+       "preset": "present",
+       "timePeriodButtons": true,
+       "dataReady": true,
+       "started": false,
+       "running": false,
+       "timeInHours": 0,
+       "rainIntensity": 1,
+       "rainDurationInDays": 2,
+       "startingWaterLevel": null,
+       "mainLayer": "street",
+       "tab": "graph",
+       "leveesCount": 0,
+       "areaLength": 0
+      },
+      "frameReloaded": false
+     }
+    }
+   ],
+   "logLinesAtEnd": [
+    "SimulationReloaded",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationReloaded",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationReloaded",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged",
+    "SimulationRestarted",
+    "SimulationEnded",
+    "SimulationStarted",
+    "TimePeriodChanged"
+   ],
+   "navigationsSinceLoad": 0,
+   "frameReloaded": false
+  }
+ ]
+}

@@ -1,0 +1,401 @@
+{
+ "meta": {
+  "test": "pause",
+  "startedAt": "2026-12-05T20:57:46.970Z",
+  "loadAtStart": 6.88,
+  "bootSeconds": 2.276,
+  "reference": {
+   "runSeconds": 27.268,
+   "simulatedHoursPerSecond": 12.322135836878392,
+   "points": 337,
+   "peakHour": 96,
+   "peakAcres": 1405.353759986659,
+   "readMs": 0.39999985694885254
+  },
+  "restartAfterNaturalEndFiredAnEnd": false,
+  "loadAtEnd": 11.56,
+  "pageErrors": [],
+  "nonStudentEvents": 0,
+  "actionsDispatched": 0
+ },
+ "reps": [
+  {
+   "rep": 1,
+   "resume": false,
+   "startedAt": "2026-12-05T20:58:17.480Z",
+   "load": 17.28,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "pause": {
+    "hourAtHandler": 113,
+    "outcomeTimeInHours": 113,
+    "runningAtHandler": false,
+    "hostAlreadyEmitted": true,
+    "areaLengthAtHandler": 114,
+    "gaugeLengthsAtHandler": [
+     114,
+     114,
+     114
+    ],
+    "productRead": {
+     "ok": true,
+     "points": 114,
+     "holes": 0,
+     "reason": null,
+     "detail": null
+    },
+    "readMs": 0,
+    "prefix": {
+     "points": 114,
+     "areaIsPrefixOfNaturalEnd": true,
+     "gaugesArePrefixOfNaturalEnd": true,
+     "firstDifferingHour": -1
+    },
+    "peakHour": 96,
+    "peakAcres": 1405.353759986659,
+    "lastHour": 113,
+    "lastAcres": 355.6434121296883,
+    "pastThePeak": true,
+    "laterAfterTwoFrames": {
+     "timeInHours": 113,
+     "started": true,
+     "running": false,
+     "areaLength": 114,
+     "currentLength": 114,
+     "gaugeLengths": [
+      114,
+      114,
+      114
+     ],
+     "rainDurationInDays": 3
+    },
+    "laterSameLength": true
+   },
+   "scrub": {
+    "sliderEvent": {
+     "day": 2
+    },
+    "timeInHours": 48,
+    "started": true,
+    "running": false,
+    "pointsLength": 114,
+    "currentLength": 49,
+    "pointsUnchangedByScrub": true
+   },
+   "cutAfterPause": {
+    "reason": "SimulationRestarted",
+    "hostAlreadyEmitted": true,
+    "outcomeTimeInHours": 48,
+    "outcomeFloodAreaAcres": 355.6555,
+    "refAcresAtThatHour": 0,
+    "atHandler": {
+     "timeInHours": 0,
+     "started": false,
+     "areaLength": 0,
+     "gaugeLengths": [
+      0,
+      0,
+      0
+     ]
+    },
+    "productRead": {
+     "ok": false,
+     "points": null,
+     "reason": "wrong-length",
+     "detail": "area has 0 points, expected 49"
+    },
+    "clickCapture": {
+     "areaLength": 114,
+     "timeInHours": 48
+    },
+    "clickBubbleWindow": {
+     "areaLength": 0,
+     "timeInHours": 0
+    },
+    "msFromClickCaptureToHandler": 12.199951171875,
+    "msFromSimClickHandlerDoneToHandler": 6.199951171875
+   }
+  },
+  {
+   "rep": 2,
+   "resume": false,
+   "startedAt": "2026-12-05T20:58:26.660Z",
+   "load": 15.94,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "pause": {
+    "hourAtHandler": 113,
+    "outcomeTimeInHours": 113,
+    "runningAtHandler": false,
+    "hostAlreadyEmitted": true,
+    "areaLengthAtHandler": 114,
+    "gaugeLengthsAtHandler": [
+     114,
+     114,
+     114
+    ],
+    "productRead": {
+     "ok": true,
+     "points": 114,
+     "holes": 0,
+     "reason": null,
+     "detail": null
+    },
+    "readMs": 0.09999990463256836,
+    "prefix": {
+     "points": 114,
+     "areaIsPrefixOfNaturalEnd": true,
+     "gaugesArePrefixOfNaturalEnd": true,
+     "firstDifferingHour": -1
+    },
+    "peakHour": 96,
+    "peakAcres": 1405.353759986659,
+    "lastHour": 113,
+    "lastAcres": 355.6434121296883,
+    "pastThePeak": true,
+    "laterAfterTwoFrames": {
+     "timeInHours": 113,
+     "started": true,
+     "running": false,
+     "areaLength": 114,
+     "currentLength": 114,
+     "gaugeLengths": [
+      114,
+      114,
+      114
+     ],
+     "rainDurationInDays": 3
+    },
+    "laterSameLength": true
+   },
+   "scrub": {
+    "sliderEvent": {
+     "day": 2
+    },
+    "timeInHours": 48,
+    "started": true,
+    "running": false,
+    "pointsLength": 114,
+    "currentLength": 49,
+    "pointsUnchangedByScrub": true
+   },
+   "cutAfterPause": {
+    "reason": "SimulationRestarted",
+    "hostAlreadyEmitted": true,
+    "outcomeTimeInHours": 48,
+    "outcomeFloodAreaAcres": 355.6555,
+    "refAcresAtThatHour": 0,
+    "atHandler": {
+     "timeInHours": 0,
+     "started": false,
+     "areaLength": 0,
+     "gaugeLengths": [
+      0,
+      0,
+      0
+     ]
+    },
+    "productRead": {
+     "ok": false,
+     "points": null,
+     "reason": "wrong-length",
+     "detail": "area has 0 points, expected 49"
+    },
+    "clickCapture": {
+     "areaLength": 114,
+     "timeInHours": 48
+    },
+    "clickBubbleWindow": {
+     "areaLength": 0,
+     "timeInHours": 0
+    },
+    "msFromClickCaptureToHandler": 12.499755859375,
+    "msFromSimClickHandlerDoneToHandler": 7.599853515625
+   }
+  },
+  {
+   "rep": 3,
+   "resume": false,
+   "startedAt": "2026-12-05T20:58:36.994Z",
+   "load": 15.04,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "pause": {
+    "hourAtHandler": 112,
+    "outcomeTimeInHours": 112,
+    "runningAtHandler": false,
+    "hostAlreadyEmitted": true,
+    "areaLengthAtHandler": 113,
+    "gaugeLengthsAtHandler": [
+     113,
+     113,
+     113
+    ],
+    "productRead": {
+     "ok": true,
+     "points": 113,
+     "holes": 0,
+     "reason": null,
+     "detail": null
+    },
+    "readMs": 0.20000004768371582,
+    "prefix": {
+     "points": 113,
+     "areaIsPrefixOfNaturalEnd": true,
+     "gaugesArePrefixOfNaturalEnd": true,
+     "firstDifferingHour": -1
+    },
+    "peakHour": 96,
+    "peakAcres": 1405.353759986659,
+    "lastHour": 112,
+    "lastAcres": 418.72443236414637,
+    "pastThePeak": true,
+    "laterAfterTwoFrames": {
+     "timeInHours": 112,
+     "started": true,
+     "running": false,
+     "areaLength": 113,
+     "currentLength": 113,
+     "gaugeLengths": [
+      113,
+      113,
+      113
+     ],
+     "rainDurationInDays": 3
+    },
+    "laterSameLength": true
+   },
+   "scrub": {
+    "sliderEvent": {
+     "day": 2
+    },
+    "timeInHours": 48,
+    "started": true,
+    "running": false,
+    "pointsLength": 113,
+    "currentLength": 49,
+    "pointsUnchangedByScrub": true
+   },
+   "cutAfterPause": {
+    "reason": "SimulationRestarted",
+    "hostAlreadyEmitted": true,
+    "outcomeTimeInHours": 48,
+    "outcomeFloodAreaAcres": 418.7386,
+    "refAcresAtThatHour": 0,
+    "atHandler": {
+     "timeInHours": 0,
+     "started": false,
+     "areaLength": 0,
+     "gaugeLengths": [
+      0,
+      0,
+      0
+     ]
+    },
+    "productRead": {
+     "ok": false,
+     "points": null,
+     "reason": "wrong-length",
+     "detail": "area has 0 points, expected 49"
+    },
+    "clickCapture": {
+     "areaLength": 113,
+     "timeInHours": 48
+    },
+    "clickBubbleWindow": {
+     "areaLength": 0,
+     "timeInHours": 0
+    },
+    "msFromClickCaptureToHandler": 13.2998046875,
+    "msFromSimClickHandlerDoneToHandler": 9.2998046875
+   }
+  },
+  {
+   "rep": 4,
+   "resume": true,
+   "startedAt": "2026-12-05T20:58:45.548Z",
+   "load": 13.65,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "pause": {
+    "hourAtHandler": 112,
+    "outcomeTimeInHours": 112,
+    "runningAtHandler": false,
+    "hostAlreadyEmitted": true,
+    "areaLengthAtHandler": 113,
+    "gaugeLengthsAtHandler": [
+     113,
+     113,
+     113
+    ],
+    "productRead": {
+     "ok": true,
+     "points": 113,
+     "holes": 0,
+     "reason": null,
+     "detail": null
+    },
+    "readMs": 0,
+    "prefix": {
+     "points": 113,
+     "areaIsPrefixOfNaturalEnd": true,
+     "gaugesArePrefixOfNaturalEnd": true,
+     "firstDifferingHour": -1
+    },
+    "peakHour": 96,
+    "peakAcres": 1405.353759986659,
+    "lastHour": 112,
+    "lastAcres": 418.72443236414637,
+    "pastThePeak": true,
+    "laterAfterTwoFrames": {
+     "timeInHours": 112,
+     "started": true,
+     "running": false,
+     "areaLength": 113,
+     "currentLength": 113,
+     "gaugeLengths": [
+      113,
+      113,
+      113
+     ],
+     "rainDurationInDays": 3
+    },
+    "laterSameLength": true
+   },
+   "resumedToNaturalEnd": {
+    "outcomeTimeInHours": 336,
+    "productReadOk": true,
+    "areaIdenticalToUninterrupted": true,
+    "gaugesIdenticalToUninterrupted": true
+   }
+  }
+ ]
+}

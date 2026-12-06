@@ -591,6 +591,12 @@
     },
     "MC-F-levees-stop-all": {
       "status": "not-observed"
+    },
+    "MC-F-100yr-schedule": {
+      "status": "not-observed"
+    },
+    "MC-R-event-due": {
+      "status": "not-observed"
     }
   },
   "statements": [
@@ -662,6 +668,38 @@
       "nodeId": "K-LP-F-C4",
       "nodeKind": "knowledge",
       "claim": "effect",
+      "about": null,
+      "responses": [
+        "agree",
+        "disagree",
+        "wonder"
+      ],
+      "posed": false,
+      "answered": false,
+      "posedSeqs": [],
+      "answers": []
+    },
+    {
+      "id": "ST-F-033",
+      "nodeId": "K-LP-F-C3",
+      "nodeKind": "knowledge",
+      "claim": null,
+      "about": "risk-and-consequence",
+      "responses": [
+        "agree",
+        "disagree",
+        "wonder"
+      ],
+      "posed": false,
+      "answered": false,
+      "posedSeqs": [],
+      "answers": []
+    },
+    {
+      "id": "ST-F-042",
+      "nodeId": "K-LP-F-C4",
+      "nodeKind": "knowledge",
+      "claim": "mechanism",
       "about": null,
       "responses": [
         "agree",

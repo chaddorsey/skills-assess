@@ -192,6 +192,8 @@ describe("hand-written: flood, the synthetic record (a3p4, a5p4, a4p5)", () => {
       ["a4p5", 2, [{ id: "time-period", value: "present" }]],
       ["a4p5", 3, [{ id: "time-period", value: "present" }]],
     ]);
+    // Plan 015 015-F1 (f5): each piece names its arm; both arms (present, future) are seen, so the pieces are listed.
+    expect(c.produced.pieces.map((p) => (p.kind === "separate-page-run" ? p.arm : null))).toEqual(["present", "future", "present", "present", "present"]);
     expect(c.produced.limits.map((l) => l.what)).toEqual(["time period"]);
     expect(c.stated).toMatchObject({ derivable: true, pieces: [{ page: "a5p4", response: "agree", citedRuns: [1], assistance: "unaided" }] });
   });
@@ -208,9 +210,16 @@ describe("hand-written: flood, the synthetic record (a3p4, a5p4, a4p5)", () => {
       pieces: [{ kind: "runs", runs: [{ run: 2 }, { run: 3 }], differsOn: [{ id: "levees", from: "placed", to: "placed at another place" }] }],
     });
   });
-  it("ST-F-020 and ST-F-023 (levees on one bank): produced is not derivable, with the reason", () => {
+  // Plan 015 015-F1 (f6, 2026-12-05): until then produced was not derivable ("levees placed on one bank"). The levee
+  // run 2 places mid-run (0.39, 0.45) is segment 24 of the present map, on one bank (flood-levee-banks.ts); run 3's
+  // (0.61, 0.52) is no segment's cell, so its bank is not known and it is named in a limit.
+  it("ST-F-020 and ST-F-023 (levees on one bank): no levee against run 2's levee on one bank is a piece; run 3's levee is of no known bank", () => {
     for (const id of ["ST-F-020", "ST-F-023"]) {
-      expect(claim(s, id).produced).toMatchObject({ derivable: false, reasons: [{ what: "levees placed on one bank" }] });
+      expect(claim(s, id).produced).toMatchObject({
+        derivable: true,
+        pieces: [{ kind: "runs", runs: [{ page: "a4p5", run: 1 }, { page: "a4p5", run: 2 }], differsOn: [{ id: "levees", from: "none", to: "placed on one bank" }] }],
+        limits: [{ what: "levee bank not known", seqs: [42] }],
+      });
     }
   });
   it("ST-F-014: the wonder is both predicted and stated; consulted lists the permeability layer with its limit", () => {

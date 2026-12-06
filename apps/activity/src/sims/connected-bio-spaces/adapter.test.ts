@@ -167,7 +167,8 @@ describe("the Connected Bio adapter", () => {
   it("is registered under its key, after wildfire and flood", () => {
     expect(CBIO_KEY).toBe("connected-bio-spaces");
     expect(cbioAdapter.key).toBe(CBIO_KEY);
-    expect(SIM_KEYS.indexOf(CBIO_KEY)).toBe(SIM_KEYS.length - 1);
+    // Third; plan 016 L0 registered the Lab water model after it.
+    expect(SIM_KEYS.indexOf(CBIO_KEY)).toBe(2);
     expect(SIM_KEYS[0]).toBe("wildfire-model");
     expect(simByKey("connected-bio-spaces")).toEqual({ ok: true, key: "connected-bio-spaces", adapter: cbioAdapter });
   });

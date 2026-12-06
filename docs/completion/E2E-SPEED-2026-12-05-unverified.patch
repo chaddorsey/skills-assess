@@ -1,0 +1,79 @@
+diff --git a/apps/activity/e2e/flood-actions.spec.ts b/apps/activity/e2e/flood-actions.spec.ts
+index 5da3fe6..f703696 100644
+--- a/apps/activity/e2e/flood-actions.spec.ts
++++ b/apps/activity/e2e/flood-actions.spec.ts
+@@ -10,7 +10,7 @@
+ // Measurements are printed as `S9-NOTES {...}` and, with HAZBOT_S9_OUT set,
+ // written to `$HAZBOT_S9_OUT/s9-notes.json`; docs/completion/S9.md records them.
+ import { writeFileSync } from "node:fs";
+-import type { BrowserContext, Frame, Page } from "@playwright/test";
++import type { BrowserContext, Frame, Locator, Page } from "@playwright/test";
+ import { PNG } from "pngjs";
+ import { FLOOD_BAR_ANCHORS } from "@hazbot/contracts";
+ import { expect, test } from "../../../tools/e2e/fixtures";
+@@ -180,6 +180,21 @@ async function poseSettled(page: Page): Promise<void> {
+   }
+ }
+ 
++// The student presses one of flood's side-panel tabs, and the press's own
++// SidePanelTabChanged is waited for: it reaches the record a little after the
++// tab changes, and must not land inside a later act()'s window (whose events
++// are Hazbot's to account for). With Chrome running natively it once arrived
++// in the next test's window (2026-12-05; docs/completion/E2E-SPEED-2026-12-05.md).
++async function studentTab(page: Page, tab: Locator): Promise<void> {
++  const mark = (await record(page)).at(-1)?.seq ?? 0;
++  await tab.click();
++  await page.waitForFunction(
++    (m) => (window as any).__hazbot.record().some((e: any) => e.seq > m && e.kind === "student-event" && e.name === "SidePanelTabChanged"),
++    mark,
++    { timeout: 60_000, polling: 250 },
++  );
++}
++
+ // ---- A3P4: gauge tabs, view3d=true ---------------------------------------------
+ // One page for these tests (a load takes minutes). Each test leaves the page
+ // as it found it, or says what it changed.
+@@ -415,14 +430,14 @@ test.describe("flood A3P4 (gauge tabs, view3d=true)", () => {
+   test("pointAt the flood-area line while a gauge tab is open rejects with a reason", async () => {
+     test.setTimeout(180_000);
+     const sim = page.frameLocator('[data-testid="sim-frame"]');
+-    await sim.locator('[role="tab"][class*="side-container--gauge1Border--"]').click();
++    await studentTab(page, sim.locator('[role="tab"][class*="side-container--gauge1Border--"]'));
+     await expect.poll(() => floodFrame(page).evaluate(() => (window as any).stores.simulation.config.tabs[(window as any).stores.ui.tabIndex]), { timeout: 60_000 }).toBe("gauge1");
+     const out = await act(page, { type: "pointAt", target: { kind: "graph", series: "flood-area", stretch: "whole" } });
+     notes.graphWhileGauge = out.accepted;
+     expect(out.accepted.ok).toBe(false);
+     expect(out.accepted.reason).toContain("graph flood-area (whole) does not currently exist");
+     expect(out.events, "Hazbot pressed nothing").toEqual([]);
+-    await sim.locator('[role="tab"]:has-text("Graph")').click();
++    await studentTab(page, sim.locator('[role="tab"]:has-text("Graph")'));
+   });
+ 
+   test("openGraph, setGraphRange, highlightGraph and highlightRegion reject with reasons; the record has action-rejected entries and no press", async () => {
+
+# m2.spec.ts, NOT a git patch: insert before "// Hazbot stands clear of the graph's Show All Data control." in pass A:
+  // Rung 5 dispatches pointAt after highlightGraph, and the point pose is a
+  // clip. With Chrome running natively Hazbot was read mid-movement
+  // (2026-12-05: hand 70.7 px from the point, against 12.0 and 13.6 px in the
+  // two runs before; docs/completion/E2E-SPEED-2026-12-05.md), so wait for the
+  // pointAt and for the hands to stop, as flood-actions.spec.ts does.
+  await expect
+    .poll(async () => (await ofKind(page, "action-dispatched")).filter((e) => e.action.type === "pointAt" && e.seq > shown.seq).length, { timeout: 60_000, intervals: [250] })
+    .toBeGreaterThan(0);
+  await poseSettled(page);
+
+# and before "const hazbotNeverSpoke = async":
+// The point pose is a clip, held once reached: wait until neither hand has
+// moved more than 0.5 px across three looks 250 ms apart (at most 15 s), as
+// flood-actions.spec.ts's poseSettled.
+async function poseSettled(page: Page): Promise<void> {
+  let last: { handL: { x: number; y: number }; handR: { x: number; y: number } } | null = null;
+  let still = 0;
+  for (let waited = 0; waited < 15_000 && still < 3; waited += 250) {
+    await page.waitForTimeout(250);
+    const hz = await h<any>(page, "hazbot");
+    still = last && Math.hypot(hz.handL.x - last.handL.x, hz.handL.y - last.handL.y) < 0.5 && Math.hypot(hz.handR.x - last.handR.x, hz.handR.y - last.handR.y) < 0.5 ? still + 1 : 0;
+    last = hz;
+  }
+}
+

@@ -270,6 +270,9 @@ export function summaryOf(e: EvidenceEntry): string {
     case "replay":
       if (e.op === "checked") return `replay of ${e.item} checked at tick ${e.tick}: ${e.result} (${e.engine.family} ${e.engine.major})`;
       return `replay of ${e.item} ${e.op}${e.tick !== null ? ` at tick ${e.tick}` : ""}`;
+    // Plan 018, I1: a reply to "Why?", as written (as the opening's answers are shown).
+    case "rationale":
+      return `why (#${e.stanceSeq}) v${e.version}: "${clip(e.text, 50)}"`;
   }
 }
 
@@ -404,7 +407,10 @@ export function genericRuns(entries: readonly EvidenceEntry[], sim: InspectedSim
     lines: runData ? runData.format(runData.record(core, runData.readSetup(start.data), runData.readOutcome(end.data))) : [],
   }));
   const tracker = trackerOf(lifecycle);
-  for (const e of entries) if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+  for (const e of entries) {
+    if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+    else if (e.kind === "session") tracker.observeSession?.(e.seq); // plan 018, X1 Defect 1
+  }
   const abandoned: { seq: number; startedSeq: number }[] = [];
   for (const e of entries) if (e.kind === "abandoned") abandoned.push({ seq: e.seq, startedSeq: e.startedSeq });
   return { lifecycle: lifecycle !== null, runs, inProgress: tracker.openSeq, abandoned };
@@ -845,3 +851,24 @@ export function ideasView(entries: readonly EvidenceEntry[], table: readonly Sta
       : `Only nodes this page's statement table knows are listed; ${unknown.length === 1 ? "this statement is" : "these statements are"} not in it, so no answer to ${unknown.length === 1 ? "it is" : "them is"} filed under a node: ${unknown.join(", ")}.`;
   return { nodes, nodesNote, posings };
 }
+
+// Plan 014, unit P1 (design D-G): what the header adds when the flood chooser
+// is mounted (features/engine.ts mountFloodChooser): its file and how many of
+// its items have fired on this page visit. Empty without it, so the header
+// reads exactly as before.
+// Plan 018, unit S2: with situations=1 the chooser's source is the situations
+// table; the header then names it, with how many of its moves were delivered,
+// refused by their check or the page's rules, suppressed, and pending.
+export type FloodChooserStatus =
+  | {
+      readonly name: string;
+      readonly fired: number;
+      readonly total: number;
+    }
+  | { readonly source: "situations"; readonly delivered: number; readonly refused: number; readonly suppressed: number; readonly pending: number };
+export const floodChooserNote = (status: FloodChooserStatus | null | undefined): string =>
+  !status
+    ? ""
+    : "source" in status
+      ? ` · flood chooser: situations table (delivered ${status.delivered}, refused ${status.refused}, suppressed ${status.suppressed}, pending ${status.pending})`
+      : ` · flood chooser: replaying recorded proposals ${status.name} (fired ${status.fired} of ${status.total})`;

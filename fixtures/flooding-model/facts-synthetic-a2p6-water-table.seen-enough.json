@@ -1,0 +1,347 @@
+{
+  "facts": {
+    "sim": "flooding-model",
+    "page": "a2p6",
+    "pageId": "a2p6",
+    "runs": [
+      {
+        "run": 1,
+        "startedSeq": 8,
+        "endedSeq": 12,
+        "settings": {
+          "rain-amount": "heavy",
+          "storm-length": 2,
+          "starting-water-level": "high",
+          "time-period": "past",
+          "levees": []
+        },
+        "leveesAddedDuringRun": [],
+        "leveeEventSeqsDuringRun": [],
+        "differsFromPrevious": null,
+        "repeatOfPrevious": false,
+        "identicalInARow": 1,
+        "outcome": {
+          "endedAtDay": 14,
+          "floodAreaAcresAtEnd": 0,
+          "gauges": [
+            {
+              "gaugeIndex": 0,
+              "riverDepthAtStart": 1.6667,
+              "riverDepthAtEnd": 1.6667
+            },
+            {
+              "gaugeIndex": 1,
+              "riverDepthAtStart": 1.6667,
+              "riverDepthAtEnd": 1.6667
+            },
+            {
+              "gaugeIndex": 2,
+              "riverDepthAtStart": 3,
+              "riverDepthAtEnd": 3
+            }
+          ],
+          "timeCourse": {
+            "inRecord": true,
+            "entrySeq": 13,
+            "points": 337,
+            "holes": 0,
+            "nonFinite": 0,
+            "peakAcres": 1100,
+            "peakHour": 74,
+            "peakDay": 3.0833,
+            "hoursFlooded": 131,
+            "daysFlooded": 5.4583,
+            "firstFloodedHour": 39,
+            "firstFloodedDay": 1.625,
+            "lastFloodedHour": 169,
+            "lastFloodedDay": 7.0417,
+            "gauges": [
+              {
+                "gaugeIndex": 0,
+                "peakFeet": 7.668,
+                "peakHour": 74,
+                "peakDay": 3.0833
+              },
+              {
+                "gaugeIndex": 1,
+                "peakFeet": 7.668,
+                "peakHour": 74,
+                "peakDay": 3.0833
+              },
+              {
+                "gaugeIndex": 2,
+                "peakFeet": 12.043,
+                "peakHour": 74,
+                "peakDay": 3.0833
+              }
+            ],
+            "comparedWithPrevious": null
+          }
+        }
+      }
+    ],
+    "abandoned": [
+      {
+        "startedSeq": 3,
+        "endedSeq": 4,
+        "endedBy": "SimulationRestarted",
+        "settings": {
+          "rain-amount": "heavy",
+          "storm-length": 2,
+          "starting-water-level": "low",
+          "time-period": "past",
+          "levees": []
+        }
+      }
+    ],
+    "inProgress": null,
+    "coverage": {
+      "pageInTable": true,
+      "targets": [
+        "starting-water-level"
+      ],
+      "settings": [
+        {
+          "setting": "rain-amount",
+          "isTarget": false,
+          "used": [
+            "heavy"
+          ],
+          "offered": [
+            "light",
+            "medium",
+            "heavy"
+          ]
+        },
+        {
+          "setting": "storm-length",
+          "isTarget": false,
+          "usedDays": [
+            2
+          ],
+          "offered": [
+            {
+              "word": "short",
+              "days": 1
+            },
+            {
+              "word": "medium",
+              "days": 2
+            },
+            {
+              "word": "long",
+              "days": 3
+            }
+          ]
+        },
+        {
+          "setting": "starting-water-level",
+          "isTarget": true,
+          "used": [
+            "high"
+          ],
+          "offered": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "setting": "time-period",
+          "isTarget": false,
+          "used": [
+            "past"
+          ],
+          "offered": [
+            "past"
+          ]
+        },
+        {
+          "setting": "levees",
+          "isTarget": false,
+          "countsUsed": [
+            0
+          ],
+          "available": false,
+          "max": 0
+        }
+      ],
+      "oneSettingChanged": [],
+      "severalSettingsChanged": [],
+      "prescribed": {
+        "settings": [
+          "rain-amount",
+          "storm-length",
+          "starting-water-level"
+        ],
+        "runs": [
+          {
+            "run": 1,
+            "at": true,
+            "bySetting": [
+              {
+                "setting": "rain-amount",
+                "prescribedValues": [
+                  "heavy"
+                ],
+                "ran": "heavy",
+                "at": true
+              },
+              {
+                "setting": "storm-length",
+                "prescribedValues": [
+                  "medium"
+                ],
+                "prescribedDays": [
+                  2
+                ],
+                "ran": 2,
+                "at": true
+              },
+              {
+                "setting": "starting-water-level",
+                "prescribedValues": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "ran": "high",
+                "at": true
+              }
+            ]
+          }
+        ],
+        "runsAt": [
+          1
+        ],
+        "runsUnknown": []
+      },
+      "comparison": {
+        "with": "runs"
+      }
+    },
+    "consulted": [
+      {
+        "kind": "pause-mid-run",
+        "which": null,
+        "firstSeq": 9,
+        "seqs": [
+          9
+        ],
+        "followsRun": null,
+        "whileRunOpenFromSeq": 8
+      }
+    ],
+    "thinking": {
+      "versionSeqs": [],
+      "latestSeq": null,
+      "latestVersion": null
+    },
+    "notObservable": [
+      {
+        "what": "time-course",
+        "reason": "The record holds a run's set-up at Start and its state at the end (day 14) only; flood logs no flooded area or gauge depth between them, so no peak, day of peak or time course is known (plan 011, finding 4; tier 2, units F6 and F7)."
+      },
+      {
+        "what": "gauge-opened-from-the-map",
+        "reason": "Clicking a gauge marker on the map changes the side tab without logging SidePanelTabChanged (INVENTORY.md, real gap 1), so a gauge opened that way is not in the record."
+      },
+      {
+        "what": "display-on-screen-without-an-event",
+        "reason": "A display counts only when the student's own event opened or moved it. What was on screen without such an event (the tab or map layer showing at load, the graph left open) is not in the record."
+      },
+      {
+        "what": "pause-by-scrubbing",
+        "reason": "A scrub with the time slider pauses the simulation without SimulationStopped (INVENTORY.md, real gap 5); it is recorded as a time-slider move, not as a pause."
+      },
+      {
+        "what": "when-a-levee-changed",
+        "reason": "LeveeAdded and LeveeRemoved carry no simulation time (INVENTORY.md, real gap 4); a levee placed mid-run is known only from the end payload, and a levee removed mid-run is not known from the end payload at all."
+      },
+      {
+        "what": "statements-and-thinking",
+        "reason": "Statement answers are not in these facts (the flood snapshot reads them from their own entries, F4). Nor are the student's words: `thinking` holds only the seqs and version numbers of the versions written (F8)."
+      }
+    ]
+  },
+  "seenEnough": {
+    "reads": [
+      {
+        "seq": 4,
+        "courseSeq": 6,
+        "startedSeq": 3,
+        "how": "cut",
+        "hour": 62,
+        "staleHours": 8,
+        "conditions": [
+          "water-table-at-surface"
+        ]
+      },
+      {
+        "seq": 9,
+        "courseSeq": 10,
+        "startedSeq": 8,
+        "how": "pause",
+        "hour": 50,
+        "staleHours": null,
+        "conditions": [
+          "water-table-at-surface"
+        ]
+      },
+      {
+        "seq": 12,
+        "courseSeq": 13,
+        "startedSeq": 8,
+        "how": "natural end",
+        "hour": 336,
+        "staleHours": null,
+        "conditions": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "water-table-at-surface"
+        ]
+      }
+    ],
+    "moments": [
+      {
+        "claim": "ST-F-034",
+        "condition": "water-table-at-surface",
+        "startedSeq": 8,
+        "run": 1,
+        "seq": 9,
+        "courseSeq": 10,
+        "hour": 39,
+        "how": "pause",
+        "staleHours": null,
+        "with": [
+          3
+        ]
+      },
+      {
+        "claim": "ST-F-042",
+        "condition": "C",
+        "startedSeq": 8,
+        "run": 1,
+        "seq": 12,
+        "courseSeq": 13,
+        "hour": 72,
+        "how": "natural end",
+        "staleHours": null,
+        "with": []
+      }
+    ],
+    "visits": [
+      {
+        "enteredSeq": 2,
+        "leftSeq": null,
+        "runsStarted": 2,
+        "displayOpened": false,
+        "settingTouched": false
+      }
+    ],
+    "leftOpen": []
+  }
+}

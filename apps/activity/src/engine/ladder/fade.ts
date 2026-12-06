@@ -25,13 +25,17 @@ export function fadeStart(memory: TargetMemory): LadderRung | null {
   return Math.max(0, memory.lastRung - 1) as LadderRung;
 }
 
-// Folds the record's `support` entries into per-target memory.
-export function memoryFromHistory(entries: readonly EvidenceEntry[]): Map<LadderTargetId, TargetMemory> {
-  const out = new Map<LadderTargetId, TargetMemory>();
+// Folds the record's `support` entries into per-target memory. Plan 018 unit L1: `isTarget` says which
+// targets the ladder's table holds; wildfire's by default.
+export function memoryFromHistory<Id extends string = LadderTargetId>(
+  entries: readonly EvidenceEntry[],
+  isTarget: (t: string) => t is Id = isLadderTarget as unknown as (t: string) => t is Id,
+): Map<Id, TargetMemory> {
+  const out = new Map<Id, TargetMemory>();
   for (const e of entries) {
     // A `holdBack` support is the engine recording that it chose to do nothing
     // (Unit E7); it is not a rung reached and must not lower the next start.
-    if (e.kind !== "support" || !isLadderTarget(e.target) || e.intent === "holdBack") continue;
+    if (e.kind !== "support" || !isTarget(e.target) || e.intent === "holdBack") continue;
     const prev = out.get(e.target) ?? NO_MEMORY;
     out.set(e.target, {
       lastRung: e.ladderRung,

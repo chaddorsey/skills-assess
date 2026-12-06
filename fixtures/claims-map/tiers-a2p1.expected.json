@@ -1,0 +1,1011 @@
+{
+  "sim": "flooding-model",
+  "claims": [
+    {
+      "id": "ST-F-001",
+      "exposedDerivable": true,
+      "exposed": [
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "B",
+          "how": "pause",
+          "startedSeq": 12,
+          "run": 2,
+          "seq": 13,
+          "courseSeq": 14,
+          "hour": 97,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a2p1",
+              "run": 2,
+              "startedSeq": 12,
+              "endedSeq": 18,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "B",
+          "how": "cut",
+          "startedSeq": 30,
+          "run": null,
+          "seq": 31,
+          "courseSeq": 33,
+          "hour": 97,
+          "staleHours": 10,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        }
+      ],
+      "attended": [
+        {
+          "exposed": {
+            "source": "seen-enough",
+            "page": "a2p1",
+            "condition": "B",
+            "how": "pause",
+            "startedSeq": 12,
+            "run": 2,
+            "seq": 13,
+            "courseSeq": 14,
+            "hour": 97,
+            "staleHours": null,
+            "with": [],
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        },
+        {
+          "exposed": {
+            "source": "produced",
+            "piece": {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a2p1",
+                "run": 2,
+                "startedSeq": 12,
+                "endedSeq": 18,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        }
+      ],
+      "attested": [
+        {
+          "page": "a2p1",
+          "seq": 22,
+          "posedSeq": 21,
+          "response": "agree",
+          "assistance": "prompted-content",
+          "supportSeq": null,
+          "citedRun": 2,
+          "citedStartedSeq": 12,
+          "exposed": [
+            {
+              "source": "seen-enough",
+              "page": "a2p1",
+              "condition": "B",
+              "how": "pause",
+              "startedSeq": 12,
+              "run": 2,
+              "seq": 13,
+              "courseSeq": 14,
+              "hour": 97,
+              "staleHours": null,
+              "with": [],
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "source": "produced",
+              "piece": {
+                "kind": "within-run",
+                "via": null,
+                "run": {
+                  "page": "a2p1",
+                  "run": 2,
+                  "startedSeq": 12,
+                  "endedSeq": 18,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                "tools": []
+              }
+            }
+          ]
+        }
+      ],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-002",
+      "exposedDerivable": true,
+      "exposed": [
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "B",
+          "how": "pause",
+          "startedSeq": 12,
+          "run": 2,
+          "seq": 13,
+          "courseSeq": 14,
+          "hour": 97,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": "ST-F-001",
+            "run": {
+              "page": "a2p1",
+              "run": 2,
+              "startedSeq": 12,
+              "endedSeq": 18,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "B",
+          "how": "cut",
+          "startedSeq": 30,
+          "run": null,
+          "seq": 31,
+          "courseSeq": 33,
+          "hour": 97,
+          "staleHours": 10,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        }
+      ],
+      "attended": [
+        {
+          "exposed": {
+            "source": "seen-enough",
+            "page": "a2p1",
+            "condition": "B",
+            "how": "pause",
+            "startedSeq": 12,
+            "run": 2,
+            "seq": 13,
+            "courseSeq": 14,
+            "hour": 97,
+            "staleHours": null,
+            "with": [],
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        },
+        {
+          "exposed": {
+            "source": "produced",
+            "piece": {
+              "kind": "within-run",
+              "via": "ST-F-001",
+              "run": {
+                "page": "a2p1",
+                "run": 2,
+                "startedSeq": 12,
+                "endedSeq": 18,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        }
+      ],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-004",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-005",
+      "exposedDerivable": true,
+      "exposed": [
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "A",
+          "how": "pause",
+          "startedSeq": 12,
+          "run": 2,
+          "seq": 13,
+          "courseSeq": 14,
+          "hour": 97,
+          "staleHours": null,
+          "with": [
+            3
+          ],
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "runs",
+            "via": null,
+            "runs": [
+              {
+                "page": "a2p1",
+                "run": 1,
+                "startedSeq": 3,
+                "endedSeq": 5,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              {
+                "page": "a2p1",
+                "run": 2,
+                "startedSeq": 12,
+                "endedSeq": 18,
+                "assistance": "unaided",
+                "supportSeq": null
+              }
+            ],
+            "zones": [],
+            "differsOn": [
+              {
+                "id": "storm-length",
+                "from": "medium",
+                "to": "long"
+              }
+            ]
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "A",
+          "how": "cut",
+          "startedSeq": 30,
+          "run": null,
+          "seq": 31,
+          "courseSeq": 33,
+          "hour": 97,
+          "staleHours": 10,
+          "with": [
+            3
+          ],
+          "assistance": "unaided",
+          "supportSeq": null
+        }
+      ],
+      "attended": [
+        {
+          "exposed": {
+            "source": "seen-enough",
+            "page": "a2p1",
+            "condition": "A",
+            "how": "pause",
+            "startedSeq": 12,
+            "run": 2,
+            "seq": 13,
+            "courseSeq": 14,
+            "hour": 97,
+            "staleHours": null,
+            "with": [
+              3
+            ],
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "display-opened",
+              "seq": 16,
+              "startedSeq": 12,
+              "which": "graph",
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        },
+        {
+          "exposed": {
+            "source": "produced",
+            "piece": {
+              "kind": "runs",
+              "via": null,
+              "runs": [
+                {
+                  "page": "a2p1",
+                  "run": 1,
+                  "startedSeq": 3,
+                  "endedSeq": 5,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                {
+                  "page": "a2p1",
+                  "run": 2,
+                  "startedSeq": 12,
+                  "endedSeq": 18,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                }
+              ],
+              "zones": [],
+              "differsOn": [
+                {
+                  "id": "storm-length",
+                  "from": "medium",
+                  "to": "long"
+                }
+              ]
+            }
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "display-opened",
+              "seq": 16,
+              "startedSeq": 12,
+              "which": "graph",
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        }
+      ],
+      "attested": [
+        {
+          "page": "a2p1",
+          "seq": 24,
+          "posedSeq": 23,
+          "response": "disagree",
+          "assistance": "prompted-content",
+          "supportSeq": null,
+          "citedRun": 1,
+          "citedStartedSeq": 3,
+          "exposed": [
+            {
+              "source": "seen-enough",
+              "page": "a2p1",
+              "condition": "A",
+              "how": "pause",
+              "startedSeq": 12,
+              "run": 2,
+              "seq": 13,
+              "courseSeq": 14,
+              "hour": 97,
+              "staleHours": null,
+              "with": [
+                3
+              ],
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "source": "produced",
+              "piece": {
+                "kind": "runs",
+                "via": null,
+                "runs": [
+                  {
+                    "page": "a2p1",
+                    "run": 1,
+                    "startedSeq": 3,
+                    "endedSeq": 5,
+                    "assistance": "unaided",
+                    "supportSeq": null
+                  },
+                  {
+                    "page": "a2p1",
+                    "run": 2,
+                    "startedSeq": 12,
+                    "endedSeq": 18,
+                    "assistance": "unaided",
+                    "supportSeq": null
+                  }
+                ],
+                "zones": [],
+                "differsOn": [
+                  {
+                    "id": "storm-length",
+                    "from": "medium",
+                    "to": "long"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-006",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-008",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-009",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": [
+        {
+          "page": "a2p1",
+          "seq": 28,
+          "posedSeq": 27,
+          "response": "disagree",
+          "noEvidence": "not-seen-yet",
+          "assistance": "prompted-content",
+          "supportSeq": null
+        }
+      ]
+    },
+    {
+      "id": "ST-F-010",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-011",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-014",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-015",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-019",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-020",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-021",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-023",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-026",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-027",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-028",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-029",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-030",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-031",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-032",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [
+        {
+          "page": "a2p1",
+          "seq": 26,
+          "posedSeq": 25,
+          "response": "agree",
+          "assistance": "prompted-content",
+          "supportSeq": null,
+          "mismatch": "cited does not match exposed",
+          "citedRun": 1,
+          "citedStartedSeq": 3
+        }
+      ],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-034",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-035",
+      "exposedDerivable": false,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-036",
+      "exposedDerivable": false,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-042",
+      "exposedDerivable": true,
+      "exposed": [
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a2p1",
+              "run": 1,
+              "startedSeq": 3,
+              "endedSeq": 5,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "C",
+          "how": "natural end",
+          "startedSeq": 3,
+          "run": 1,
+          "seq": 5,
+          "courseSeq": 6,
+          "hour": 72,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "C",
+          "how": "pause",
+          "startedSeq": 12,
+          "run": 2,
+          "seq": 13,
+          "courseSeq": 14,
+          "hour": 96,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        },
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a2p1",
+              "run": 2,
+              "startedSeq": 12,
+              "endedSeq": 18,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "C",
+          "how": "cut",
+          "startedSeq": 30,
+          "run": null,
+          "seq": 31,
+          "courseSeq": 33,
+          "hour": 96,
+          "staleHours": 10,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        }
+      ],
+      "attended": [
+        {
+          "exposed": {
+            "source": "seen-enough",
+            "page": "a2p1",
+            "condition": "C",
+            "how": "pause",
+            "startedSeq": 12,
+            "run": 2,
+            "seq": 13,
+            "courseSeq": 14,
+            "hour": 96,
+            "staleHours": null,
+            "with": [],
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "display-opened",
+              "seq": 16,
+              "startedSeq": 12,
+              "which": "graph",
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        },
+        {
+          "exposed": {
+            "source": "produced",
+            "piece": {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a2p1",
+                "run": 2,
+                "startedSeq": 12,
+                "endedSeq": 18,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          },
+          "signals": [
+            {
+              "signal": "pause-at-state",
+              "seq": 13,
+              "startedSeq": 12,
+              "which": null,
+              "hour": 101,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "display-opened",
+              "seq": 16,
+              "startedSeq": 12,
+              "which": "graph",
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            {
+              "signal": "time-slider",
+              "seq": 20,
+              "startedSeq": 12,
+              "which": null,
+              "hour": null,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        }
+      ],
+      "attested": [
+        {
+          "page": "a2p1",
+          "seq": 8,
+          "posedSeq": 7,
+          "response": "agree",
+          "assistance": "prompted-content",
+          "supportSeq": null,
+          "citedRun": 1,
+          "citedStartedSeq": 3,
+          "exposed": [
+            {
+              "source": "produced",
+              "piece": {
+                "kind": "within-run",
+                "via": null,
+                "run": {
+                  "page": "a2p1",
+                  "run": 1,
+                  "startedSeq": 3,
+                  "endedSeq": 5,
+                  "assistance": "unaided",
+                  "supportSeq": null
+                },
+                "tools": []
+              }
+            },
+            {
+              "source": "seen-enough",
+              "page": "a2p1",
+              "condition": "C",
+              "how": "natural end",
+              "startedSeq": 3,
+              "run": 1,
+              "seq": 5,
+              "courseSeq": 6,
+              "hour": 72,
+              "staleHours": null,
+              "with": [],
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ]
+        }
+      ],
+      "mismatches": [],
+      "statedNothingBehind": []
+    }
+  ]
+}

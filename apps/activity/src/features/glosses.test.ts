@@ -1,0 +1,373 @@
+// @vitest-environment jsdom
+// Plan 018, unit P3 (docs/completion/018-P3.md): glosses and keys at first use (answers c1, d2, d3, d4), behind
+// glosses=1, words only through the wording table (TD5).
+import { FLOOD_ANCHORS, FLOOD_SCAFFOLD_WORDS, type AnchorLookup, type EvidenceEntry, type FloodSeenEnoughMoment, type Rect } from "@hazbot/contracts";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
+import { curveSeries, HEAVY_LONG, LiveRecord, prefixOf, type Curve } from "../sims/flooding-model/seen-enough.testkit";
+import {
+  FLOOD_GLOSSES,
+  GLOSS_CLEARANCE_PX,
+  GLOSS_GAP_PX,
+  glossesDue,
+  glossLines,
+  mountGlosses,
+  placeGloss,
+  rectGap,
+  simBands,
+  type GlossDue,
+  type MomentsOf,
+} from "./glosses";
+
+const short = (d: GlossDue[]) => d.map((x) => [x.gloss, x.seq, x.anchor, x.value]);
+const seqOf = (r: LiveRecord) => r.entries().at(-1)!.seq;
+
+// Every act of the table, then each again: due once each, at the first matching event.
+function allActs(r: LiveRecord): Record<string, number> {
+  const at: Record<string, number> = {};
+  const ev = (name: string, data?: unknown, key?: string) => {
+    r.ev(name, data);
+    if (key) at[key] = seqOf(r);
+  };
+  ev("RainIntensityUpdated", { value: "Heavy" }, "rain");
+  ev("RainIntensityUpdated", { value: "Light" });
+  ev("RainIntensityUpdated", { value: "Ext" }, "ext");
+  ev("RainIntensityUpdated", { value: "Ext" });
+  ev("StormDurationUpdated", { value: "Long" }, "storm");
+  ev("StormDurationUpdated", { value: "Short" });
+  ev("StartingWaterLevelUpdated", { value: "High" }, "water");
+  ev("StartingWaterLevelUpdated", { value: "Low" });
+  ev("AddRemoveLeveeModeEnabled", undefined, "levee");
+  ev("AddRemoveLeveeModeDisabled");
+  ev("AddRemoveLeveeModeEnabled");
+  ev("SidePanelTabChanged", { value: "maps" });
+  ev("SidePanelTabChanged", { value: "gauge2" }, "gauge");
+  ev("SidePanelTabChanged", { value: "gauge1" });
+  ev("MapLayerChanged", { value: "street" });
+  ev("MapLayerChanged", { value: "topo" }, "topo");
+  ev("MapLayerChanged", { value: "permeability" }, "perm");
+  ev("MapLayerChanged", { value: "topo" });
+  ev("MapLayerChanged", { value: "permeability" });
+  ev("TimePeriodChanged", { value: "past" }, "period");
+  ev("TimePeriodChanged", { value: "future" });
+  return at;
+}
+
+const none: MomentsOf = () => [];
+
+describe("when: each gloss at the first matching student event, never again in the visit", () => {
+  it("the literal due list over every act of the table, each act twice", () => {
+    const r = new LiveRecord("open", "p3-acts");
+    const at = allActs(r);
+    r.start();
+    at.start = seqOf(r);
+    r.ev("SimulationEnded", { reason: "SimulationRestarted", outcome: {} });
+    r.ev("SimulationRestarted");
+    r.start();
+    r.ev("SimulationEnded", { reason: "ByItself", outcome: {} });
+    at.end = seqOf(r);
+    r.restart().start().ev("SimulationEnded", { reason: "ByItself", outcome: {} });
+    expect(short(glossesDue(r.entries(), "open", FLOOD_GLOSSES, none))).toEqual([
+      ["amount-of-rain", at.rain, "rain-intensity", "Heavy"],
+      ["extreme", at.ext, "rain-intensity", "Ext"],
+      ["storm-duration", at.storm, "rain-duration", "Long"],
+      ["starting-water-level", at.water, "starting-water-level", "High"],
+      ["levee", at.levee, "levees-button", null],
+      ["gauge", at.gauge, "gauge-2-tab", "gauge2"],
+      ["topographic", at.topo, "maps-tab", "topo"],
+      ["permeability", at.perm, "maps-tab", "permeability"],
+      ["map-title", at.period, "maps-tab", "past"],
+      ["graph", at.start, "graph-tab", null],
+      ["graph-end", at.end, "graph-tab", null],
+    ]);
+  });
+
+  it("the first Ext as the first rain change brings both rain glosses at that one event", () => {
+    const r = new LiveRecord("a5p2", "p3-ext-first");
+    r.ev("RainIntensityUpdated", { value: "Ext" });
+    expect(short(glossesDue(r.entries(), "a5p2", FLOOD_GLOSSES, none))).toEqual([
+      ["amount-of-rain", seqOf(r), "rain-intensity", "Ext"],
+      ["extreme", seqOf(r), "rain-intensity", "Ext"],
+    ]);
+  });
+
+  it("a new visit to the page brings them again; a visit to another page brings none for this page", () => {
+    const r = new LiveRecord("a2p1", "p3-visits");
+    r.ev("RainIntensityUpdated", { value: "Heavy" });
+    const first = seqOf(r);
+    r.rung("a2p6");
+    r.ev("RainIntensityUpdated", { value: "Light" });
+    r.rung("a2p1");
+    r.ev("RainIntensityUpdated", { value: "Med" });
+    const again = seqOf(r);
+    r.ev("RainIntensityUpdated", { value: "Heavy" });
+    expect(short(glossesDue(r.entries(), "a2p1", FLOOD_GLOSSES, none))).toEqual([
+      ["amount-of-rain", first, "rain-intensity", "Heavy"],
+      ["amount-of-rain", again, "rain-intensity", "Med"],
+    ]);
+  });
+
+  it("an event that is not the student's brings none", () => {
+    const entries = [
+      { seq: 1, at: 1, rung: null, kind: "rung", enteredRung: "a2p1" },
+      { seq: 2, at: 2, rung: "a2p1", kind: "student-event", name: "RainIntensityUpdated", data: { value: "Heavy" }, actor: "hazbot", causeSeq: null },
+    ] as unknown as EvidenceEntry[];
+    expect(glossesDue(entries, "a2p1", FLOOD_GLOSSES, none)).toEqual([]);
+  });
+});
+
+describe('"floodplain" (answer d2): only at the first seen-enough moment with flooded area', () => {
+  it("a2p1, Heavy and Long: no moment at a pause before any flooding; the gloss at the pause read past the peak, once", () => {
+    const long = curveSeries(HEAVY_LONG, 337);
+    const r = new LiveRecord("a2p1", "p3-floodplain");
+    r.start({ storm: 3 }).pause(50, long);
+    const early = r.entries().filter((e) => e.kind === "time-course").at(-1)!.seq;
+    r.resume().pause(101, long);
+    const course = r.entries().filter((e) => e.kind === "time-course").at(-1)!.seq;
+    r.resume().pause(120, long).resume().cut("restart", 130, prefixOf(long, 126));
+    const entries = r.entries();
+    const moments = buildFloodSnapshot(entries, "a2p1", undefined, { tiers: true }).seenEnough!.moments;
+    // Before: the series up to hour 50 holds no water (the curve starts at hour 60): no moment at the early read.
+    expect(moments.filter((m) => m.courseSeq === early)).toEqual([]);
+    expect(moments.some((m) => m.courseSeq === course)).toBe(true);
+    const due = glossesDue(entries, "a2p1").filter((d) => d.gloss === "floodplain");
+    expect(short(due)).toEqual([["floodplain", course, "side-panel", null]]);
+    // Never before a seen-enough moment with flooded area: no moment exists at any entry before `course`.
+    expect(moments.filter((m) => m.courseSeq < course)).toEqual([]);
+  });
+
+  it("a moment whose read has no flooded area up to its hour does not bring it; a later flooded one does", () => {
+    const r = new LiveRecord("a2p1", "p3-floodplain-stub");
+    const dry: Curve = { from: 60, peakHour: 96, until: 188, peak: 0.8 };
+    r.start({ storm: 3 }).pause(101, curveSeries(dry, 337));
+    const dryCourse = r.entries().at(-1)!.seq;
+    r.resume().pause(120, curveSeries(HEAVY_LONG, 337));
+    const wetCourse = r.entries().at(-1)!.seq;
+    const moment = (courseSeq: number, hour: number): FloodSeenEnoughMoment => ({ claim: "ST-F-001", condition: "A", startedSeq: 2, run: null, seq: courseSeq - 1, courseSeq, hour, how: "pause", staleHours: null, with: [] });
+    // The stub stands in for the snapshot: one moment at each read; the dry one first.
+    const stub: MomentsOf = (entries) => [dryCourse, wetCourse].filter((s) => entries.some((e) => e.seq === s)).map((s) => moment(s, 100));
+    expect(short(glossesDue(r.entries(), "a2p1", FLOOD_GLOSSES, stub).filter((d) => d.gloss === "floodplain"))).toEqual([["floodplain", wetCourse, "side-panel", null]]);
+    // A flooded read but the moment's hour before the water came (hour 55; the curve floods from hour 61): not flooded up to its hour.
+    const early: MomentsOf = (entries) => (entries.some((e) => e.seq === wetCourse) ? [moment(wetCourse, 55)] : []);
+    expect(glossesDue(r.entries(), "a2p1", FLOOD_GLOSSES, early).filter((d) => d.gloss === "floodplain")).toEqual([]);
+  });
+
+  it("with no time-course entry in the record (facts=1 off) there is never a floodplain gloss", () => {
+    const r = new LiveRecord("a2p1", "p3-no-facts");
+    r.start({ storm: 3 }).pause(101).resume().cut("restart", 130);
+    expect(glossesDue(r.entries(), "a2p1").filter((d) => d.gloss === "floodplain")).toEqual([]);
+  });
+});
+
+describe("what: words only through the wording table (TD5)", () => {
+  it("with every row a draft and no drafts=1, no gloss has a line", () => {
+    for (const g of FLOOD_GLOSSES) for (const search of ["", "?glosses=1", "?glosses=1&drafts=0", "?drafts=true"]) expect(glossLines(g, "past", search)).toEqual([]);
+  });
+
+  it("every row used is a draft today; with drafts=1 each line is the row's own words, marked a draft", () => {
+    const byId = new Map(FLOOD_SCAFFOLD_WORDS.map((r) => [r.id, r]));
+    const rows = [...new Set(FLOOD_GLOSSES.flatMap((g) => g.lines.map((l) => l.row)))];
+    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-read-graph", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain"]);
+    for (const id of rows) expect(byId.get(id)!.status).toBe("draft");
+    for (const g of FLOOD_GLOSSES) {
+      const lines = glossLines(g, g.id === "map-title" ? "future" : null, "?glosses=1&drafts=1");
+      expect(lines.length).toBeGreaterThan(0);
+      for (const l of lines) {
+        expect(l.draft).toBe(true);
+        const row = byId.get(l.row)!;
+        expect(row.text === l.text || row.parts.includes(l.text)).toBe(true);
+      }
+    }
+    const gauge = glossLines(FLOOD_GLOSSES.find((g) => g.id === "gauge")!, "gauge1", "?drafts=1").map((l) => l.text);
+    expect(gauge).toEqual([byId.get("W4-river-stage")!.text, ...byId.get("W4-cross-section")!.parts]);
+    const title = (v: string) => glossLines(FLOOD_GLOSSES.find((g) => g.id === "map-title")!, v, "?drafts=1").map((l) => l.text);
+    const parts = byId.get("W4-map-title")!.parts;
+    expect(title("past")).toEqual([parts[0], parts[3]]);
+    expect(title("present")).toEqual([parts[1], parts[3]]);
+    expect(title("future")).toEqual([parts[2], parts[3]]);
+  });
+
+  it('answers d3 and d4: no line names how factors act together; the W11 card rows are not used; "permeability" is W12, at the map layer', () => {
+    const texts = FLOOD_GLOSSES.flatMap((g) => glossLines(g, "past", "?drafts=1").map((l) => l.text.toLowerCase()));
+    for (const t of texts) for (const w of ["together", "decide", "because", "cause", "depends"]) expect(t).not.toContain(w);
+    expect(FLOOD_GLOSSES.some((g) => g.lines.some((l) => l.row.startsWith("W11")))).toBe(false);
+    const perm = FLOOD_GLOSSES.find((g) => g.id === "permeability")!;
+    expect(perm.lines).toEqual([{ row: "W12-permeability" }]);
+    expect(perm.when).toEqual({ event: "MapLayerChanged", values: ["permeability"] });
+    const floodplain = FLOOD_GLOSSES.filter((g) => g.lines.some((l) => l.row === "W10-floodplain"));
+    expect(floodplain.map((g) => g.when)).toEqual([{ seenFlooded: true }]);
+  });
+
+  it("every anchor the table names is in the flood vocabulary", () => {
+    for (const g of FLOOD_GLOSSES) for (const a of typeof g.anchor === "string" ? [g.anchor] : Object.values(g.anchor)) expect(Object.keys(FLOOD_ANCHORS)).toContain(a);
+  });
+});
+
+describe("where: simBands", () => {
+  it("the bar band from the highest bar control to the frame's bottom; the top band down to the side panel", () => {
+    const frame: Rect = { x: 160, y: 15, width: 1260, height: 805 };
+    expect(simBands(frame, [{ x: 440, y: 773, width: 80, height: 28 }, { x: 724, y: 743, width: 64, height: 76 }], { x: 795, y: 38, width: 625, height: 715 })).toEqual([
+      { x: 160, y: 743, width: 1260, height: 77 },
+      { x: 160, y: 15, width: 1260, height: 23 },
+    ]);
+    expect(simBands(frame, [], null)).toEqual([]);
+  });
+});
+
+describe("where: placeGloss never over an anchor", () => {
+  const bounds: Rect = { x: 0, y: 0, width: 1440, height: 900 };
+  const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+  it("beside a bar control with neighbours: free of every obstacle, at least the gap from the anchor, within bounds", () => {
+    const bar: Rect[] = [
+      { x: 20, y: 773, width: 160, height: 28 },
+      { x: 200, y: 782, width: 120, height: 30 },
+      { x: 340, y: 743, width: 60, height: 60 },
+      { x: 720, y: 0, width: 720, height: 740 },
+    ];
+    const at = placeGloss(bar[0]!, { width: 240, height: 40 }, bar, bounds)!;
+    expect(at).not.toBeNull();
+    for (const o of bar) expect(overlaps(at, { x: o.x - GLOSS_CLEARANCE_PX, y: o.y - GLOSS_CLEARANCE_PX, width: o.width + 2 * GLOSS_CLEARANCE_PX, height: o.height + 2 * GLOSS_CLEARANCE_PX })).toBe(false);
+    expect(rectGap(at, bar[0]!)).toBeGreaterThanOrEqual(GLOSS_GAP_PX);
+    expect(at.x).toBeGreaterThanOrEqual(0);
+    expect(at.y + at.height).toBeLessThanOrEqual(900);
+  });
+
+  it("a tab inside a side panel that reaches the frame's top: the box goes left of the panel, over the map", () => {
+    const panel: Rect = { x: 720, y: 0, width: 720, height: 740 };
+    const tab: Rect = { x: 730, y: 10, width: 80, height: 30 };
+    const at = placeGloss(tab, { width: 240, height: 50 }, [panel, tab], bounds)!;
+    expect(at.x + at.width).toBeLessThanOrEqual(panel.x - GLOSS_CLEARANCE_PX);
+  });
+
+  it("no free place: null (the gloss is then not shown)", () => {
+    const anchor: Rect = { x: 100, y: 100, width: 50, height: 20 };
+    expect(placeGloss(anchor, { width: 200, height: 40 }, [bounds], bounds)).toBeNull();
+    expect(placeGloss(anchor, { width: 0, height: 0 }, [], bounds)).toBeNull();
+  });
+});
+
+describe("the page: mountGlosses", () => {
+  const frame = { getBoundingClientRect: () => ({ left: 0, top: 0, width: 1440, height: 900, x: 0, y: 0, right: 1440, bottom: 900, toJSON: () => ({}) }) } as unknown as HTMLIFrameElement;
+  const rects: Record<string, Rect> = {
+    "side-panel": { x: 720, y: 50, width: 720, height: 690 },
+    "maps-tab": { x: 730, y: 50, width: 80, height: 30 },
+    "graph-tab": { x: 815, y: 50, width: 80, height: 30 },
+    "rain-intensity": { x: 20, y: 773, width: 160, height: 28 },
+    "rain-duration": { x: 200, y: 782, width: 120, height: 30 },
+    "starting-water-level": { x: 340, y: 773, width: 160, height: 28 },
+    "start-stop-button": { x: 560, y: 743, width: 60, height: 60 },
+  };
+  const lookup = (id: string): AnchorLookup => (rects[id] ? { found: true, testId: id, rect: rects[id]! } : { found: false, testId: id });
+  const flood = { key: "flooding-model", vocabulary: { anchors: FLOOD_ANCHORS }, layout: { barControls: ["rain-intensity", "rain-duration", "starting-water-level", "levees-button", "start-stop-button"], panel: { slides: false, panelAnchor: "side-panel", tabAnchor: null } } } as never;
+  let restore: () => void;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    // jsdom lays nothing out: a gloss box is 240 x 40.
+    const orig = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
+      return this.classList.contains("gloss") ? ({ x: 0, y: 0, left: 0, top: 0, width: 240, height: 40, right: 240, bottom: 40, toJSON: () => ({}) } as DOMRect) : orig.call(this);
+    };
+    restore = () => {
+      HTMLElement.prototype.getBoundingClientRect = orig;
+    };
+  });
+  afterEach(() => {
+    restore();
+    vi.useRealTimers();
+    document.body.innerHTML = "";
+  });
+
+  const mount = (search: string, page = "a2p1") => {
+    const r = new LiveRecord(page, "p3-mount");
+    const debug: Record<string, unknown> = {};
+    const h = mountGlosses({ sim: flood, debug: debug as never, frame }, { anchorRect: lookup }, r.record, page, search);
+    return { r, h, debug };
+  };
+  const boxes = () => [...document.querySelectorAll('[data-testid="gloss"]')] as HTMLElement[];
+
+  it("without glosses=1: nothing is mounted", () => {
+    expect(mount("?drafts=1").h).toBeNull();
+    expect(mount("").h).toBeNull();
+  });
+
+  it("refused on another simulation, with a stated reason", () => {
+    const debug: Record<string, unknown> = {};
+    const r = new LiveRecord("a2p1", "p3-wildfire");
+    expect(mountGlosses({ sim: { key: "wildfire-model", vocabulary: { anchors: {} } } as never, debug: debug as never, frame }, { anchorRect: lookup }, r.record, "a2p1", "?glosses=1")).toBeNull();
+    expect(debug.glossesRefused).toMatch(/glosses=1 is refused/);
+  });
+
+  it("glosses=1 with every row a draft and no drafts=1: no gloss element ever, and the reason logged", () => {
+    const { r, h } = mount("?glosses=1");
+    allActs(r);
+    r.start();
+    expect(boxes()).toHaveLength(0);
+    expect(document.querySelectorAll("[data-wording]")).toHaveLength(0);
+    const log = h!.log();
+    expect(log.length).toBe(10);
+    for (const l of log) expect(l).toMatchObject({ shown: false, why: "no words of its rows may be shown (TD5)" });
+  });
+
+  it("with drafts=1: shown at the first use beside its anchor, marked, never over an anchor; not again; ended by an act of another kind; writes nothing", () => {
+    const { r, h, debug } = mount("?glosses=1&drafts=1");
+    expect(debug.glosses).toBe(h);
+    r.ev("RainIntensityUpdated", { value: "Heavy" });
+    expect(boxes()).toHaveLength(1);
+    const box = boxes()[0]!;
+    expect(box.dataset.gloss).toBe("amount-of-rain");
+    expect(box.style.pointerEvents).toBe("none");
+    expect(box.querySelector("p")!.dataset.wording).toBe("draft");
+    expect(box.textContent).toBe("Amount of Rain: how heavy the rain is while it falls. [draft]");
+    const shown = h!.showing()!;
+    for (const a of Object.values(rects)) expect(rectGap(shown.rect, a)).toBeGreaterThanOrEqual(GLOSS_CLEARANCE_PX);
+    // Above the bar entirely (its highest control's top is 743) and below the strip over the side panel (50).
+    expect(shown.rect.y + shown.rect.height).toBeLessThanOrEqual(743 - GLOSS_CLEARANCE_PX);
+    expect(shown.rect.y).toBeGreaterThanOrEqual(50 + GLOSS_CLEARANCE_PX);
+    // The same control again: still the one box, nothing new.
+    r.ev("RainIntensityUpdated", { value: "Light" });
+    vi.advanceTimersByTime(500);
+    expect(boxes()).toHaveLength(1);
+    // An act of another kind ends it; that act's own gloss comes instead.
+    r.ev("StormDurationUpdated", { value: "Long" });
+    expect(boxes().map((b) => b.dataset.gloss)).toEqual(["storm-duration"]);
+    r.ev("SimulationStarted", { rainIntensity: "heavy", stormDuration: 3, startingWaterLevel: "medium", simulationLength: 14, presetName: "past", activeTimePeriod: "past", levees: [] });
+    expect(boxes().map((b) => b.dataset.gloss)).toEqual(["graph"]);
+    expect(boxes()[0]!.querySelectorAll('p[data-wording="draft"]')).toHaveLength(2);
+    r.ev("SimulationStopped", { outcome: {} });
+    expect(boxes()).toHaveLength(0);
+    // Never again in the visit.
+    r.ev("RainIntensityUpdated", { value: "Med" });
+    r.ev("StormDurationUpdated", { value: "Short" });
+    expect(boxes()).toHaveLength(0);
+    const shownLines = h!.log().filter((l) => "shown" in l && l.shown);
+    expect(shownLines.map((l) => (l as { readonly glosses: readonly string[] }).glosses)).toEqual([["amount-of-rain"], ["storm-duration"], ["graph"]]);
+    // Nothing of ours in the record: only the setRung entry and the student's events.
+    expect(r.entries().every((e) => e.kind === "rung" || e.kind === "session" || e.kind === "student-event")).toBe(true);
+  });
+
+  it("the box follows its anchor and ends when the anchor is gone", () => {
+    const { r, h } = mount("?glosses=1&drafts=1");
+    r.ev("StartingWaterLevelUpdated", { value: "High" });
+    const before = h!.showing()!.rect;
+    const saved = rects["starting-water-level"]!;
+    rects["starting-water-level"] = { ...saved, x: saved.x + 40 };
+    vi.advanceTimersByTime(150);
+    const after = h!.showing()!.rect;
+    expect(after).not.toEqual(before);
+    for (const a of Object.values(rects)) expect(rectGap(after, a)).toBeGreaterThanOrEqual(GLOSS_CLEARANCE_PX);
+    delete rects["starting-water-level"];
+    vi.advanceTimersByTime(150);
+    expect(boxes()).toHaveLength(0);
+    expect(h!.log().at(-1)).toEqual({ glosses: ["starting-water-level"], ended: "anchor starting-water-level is gone" });
+    rects["starting-water-level"] = saved;
+  });
+
+  it("an anchor not on screen: not shown, logged", () => {
+    const { r, h } = mount("?glosses=1&drafts=1");
+    r.ev("AddRemoveLeveeModeEnabled");
+    expect(boxes()).toHaveLength(0);
+    expect(h!.log()).toEqual([{ glosses: ["levee"], seq: seqOf(r), anchor: "levees-button", shown: false, why: "anchor levees-button is not on screen" }]);
+  });
+});

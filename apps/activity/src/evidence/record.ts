@@ -9,10 +9,12 @@ import type {
   StudentEventEntry,
   ThinkingEntry,
   SimRunLifecycle,
+  SimRunTracker,
   UnsavedEntry,
 } from "@hazbot/contracts";
 import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
+import { orderedRationale, rationaleLinkProblem, rationaleProblem } from "./rationale";
 import { orderedSavedRun, savedRunLinkProblem, savedRunProblem } from "./saved";
 import { orderedStatement, statementLinkProblem, statementProblem } from "./statement";
 import { orderedTimeCourse, timeCourseLinkProblem, timeCourseProblem } from "./time-course";
@@ -130,7 +132,7 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
   // they are read as student / unaided (upgrade.ts). Storage is not rewritten.
   const log: EvidenceEntry[] = store.load().map(upgradeEntry);
   const listeners = new Set<(e: EvidenceEntry) => void>();
-  const tracker = opts.runLifecycle === undefined ? createRunTracker() : trackerOf(opts.runLifecycle);
+  const tracker: SimRunTracker = opts.runLifecycle === undefined ? createRunTracker() : trackerOf(opts.runLifecycle);
 
   let seq = 0;
   let rung: string | null = null;
@@ -140,6 +142,8 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     if (e.seq > seq) seq = e.seq;
     if (e.kind === "rung") rung = e.enteredRung;
     else if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+    // Plan 018, X1 Defect 1: each earlier load of the page, as the derivation reads it (runs.ts).
+    else if (e.kind === "session") tracker.observeSession?.(e.seq);
   }
 
   const assistFor = (subject: AssistSubject): AssistanceStamp => {
@@ -192,6 +196,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = openingProblem(draft) ?? openingLinkProblem(draft, log);
       if (problem !== null) throw new Error(`opening entry refused: ${problem}`);
       return orderedOpening(draft);
+    }
+    if (draft.kind === "rationale") {
+      // Plan 018, I1: a malformed reply to "Why?", or one following no stance or opening answer (or the wrong
+      // earlier version), is refused before it takes a seq (rationale.ts). The appender supplies the stamp.
+      const problem = rationaleProblem(draft) ?? rationaleLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`rationale entry refused: ${problem}`);
+      return orderedRationale(draft);
     }
     if (draft.kind === "time-course") {
       // Plan 011, F7: a malformed time-course entry, or one naming no earlier
@@ -392,6 +403,10 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
 
   // `sim` only for a simulation other than the default (plan 004, K8), last,
   // so wildfire's session entry keeps its keys and bytes.
-  append({ kind: "session", sessionId, persisted: store.persisted, ...(store.sim !== undefined ? { sim: store.sim } : {}) });
+  const loaded = append({ kind: "session", sessionId, persisted: store.persisted, ...(store.sim !== undefined ? { sim: store.sim } : {}) });
+  // Plan 018, X1 Defect 1: this load starts the simulation's frame afresh (run-lifecycle.ts). Plan 018, GF1: a run
+  // left open at the reload is abandoned by it, and the record says so as it does for a Restart.
+  const atLoad = tracker.observeSession?.(loaded.seq);
+  if (atLoad?.kind === "abandoned") append({ kind: "abandoned", startedSeq: atLoad.startedSeq });
   return self;
 }

@@ -268,9 +268,81 @@ export const FLOOD_STATEMENTS = [
     pages: ["a1p7", "a2p1", "a5p2"],
     responses: ["agree", "disagree", "wonder"],
   },
+  {
+    id: "ST-F-033",
+    words: "A flood can affect people whose buildings stay dry, by cutting off the roads they need.",
+    nodeId: "K-LP-F-C3",
+    nodeKind: "knowledge",
+    pages: ["a3p4", "a5p2"],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-F-034",
+    words: "When the ground is already full of water, new rain cannot soak in, so it floods the land.",
+    nodeId: "K-LP-F-C4",
+    nodeKind: "knowledge",
+    pages: ["a2p6"],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-F-035",
+    words: "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off.",
+    nodeId: "K-LP-F-C4",
+    nodeKind: "knowledge",
+    pages: ["a3p4"],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-F-036",
+    words: "A levee makes the river bank higher, so the river has to rise more before the land behind it floods.",
+    nodeId: "K-LP-F-C7",
+    nodeKind: "knowledge",
+    pages: ["a4p5"],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-F-037",
+    words: "A 500-year flood has a small chance of happening every year, so two can come close together.",
+    nodeId: "K-LP-F-C5",
+    nodeKind: "knowledge",
+    pages: [],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-F-038",
+    words: "A 500-year flood comes once every 500 years, so another one cannot come soon.",
+    nodeId: "MC-F-100yr-schedule",
+    nodeKind: "misconception",
+    pages: [],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-F-039",
+    words: "If there has not been a big flood for a long time, one is due soon.",
+    nodeId: "MC-R-event-due",
+    nodeKind: "misconception",
+    pages: [],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-F-041",
+    words: "The bigger a flood is, the less often a flood that big happens.",
+    nodeId: "K-LP-F-C5",
+    nodeKind: "knowledge",
+    pages: [],
+    responses: ["agree", "disagree", "wonder"],
+  },
+  {
+    id: "ST-F-042",
+    words: "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+    nodeId: "K-LP-F-C4",
+    nodeKind: "knowledge",
+    pages: ["a1p7", "a2p1", "a5p2"],
+    responses: ["agree", "disagree", "wonder"],
+  },
 ] as const satisfies readonly StatementRow[];
 
-export const FLOOD_STATEMENT_IDS = ["ST-F-001", "ST-F-002", "ST-F-003", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-007", "ST-F-008", "ST-F-009", "ST-F-010", "ST-F-011", "ST-F-012", "ST-F-013", "ST-F-014", "ST-F-015", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022", "ST-F-023", "ST-F-024", "ST-F-025", "ST-F-026", "ST-F-027", "ST-F-028", "ST-F-029", "ST-F-030", "ST-F-031", "ST-F-032"] as const;
+export const FLOOD_STATEMENT_IDS = ["ST-F-001", "ST-F-002", "ST-F-003", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-007", "ST-F-008", "ST-F-009", "ST-F-010", "ST-F-011", "ST-F-012", "ST-F-013", "ST-F-014", "ST-F-015", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022", "ST-F-023", "ST-F-024", "ST-F-025", "ST-F-026", "ST-F-027", "ST-F-028", "ST-F-029", "ST-F-030", "ST-F-031", "ST-F-032", "ST-F-033", "ST-F-034", "ST-F-035", "ST-F-036", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041", "ST-F-042"] as const;
 
 export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>> = {
   "ST-F-001": { claim: "effect" },
@@ -305,4 +377,69 @@ export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>> 
   "ST-F-030": { claim: "effect" },
   "ST-F-031": { claim: "interaction" },
   "ST-F-032": { claim: "effect" },
+  "ST-F-033": { about: "risk-and-consequence" },
+  "ST-F-034": { claim: "mechanism" },
+  "ST-F-035": { claim: "mechanism" },
+  "ST-F-036": { claim: "mechanism" },
+  "ST-F-037": { about: "variation" },
+  "ST-F-038": { about: "variation" },
+  "ST-F-039": { about: "variation" },
+  "ST-F-041": { about: "variation" },
+  "ST-F-042": { claim: "mechanism" },
 };
+
+// Plan 018, unit FT2: the triad bank's approved flood proposals (docs/pedagogy/store/authored/triads-flood.json
+// `proposals`, `approved: true`), words exactly the bank's. Posed only through a triad (`pages` empty: a triad comes
+// up where its target may be posed, the owner's answer 1 of 2026-12-06). No idea node and no claim record; kept
+// apart from FLOOD_STATEMENTS, whose readers (reach, menus, ideas, schemas, the reporting lenses) are unchanged.
+export interface FloodProposalStatementRow {
+  readonly id: string;
+  readonly words: string;
+  readonly nodeId: null;
+  readonly nodeKind: "proposal";
+  readonly proposalKind: "claim" | "opinion";
+  readonly pages: readonly string[];
+  readonly responses: readonly StatementRow["responses"][number][];
+}
+
+export const FLOOD_PROPOSAL_STATEMENTS = [
+  {
+    id: "PROP-F-O1",
+    words: "A home right by the river is worth it, even if it floods sometimes.",
+    nodeId: null,
+    nodeKind: "proposal",
+    proposalKind: "opinion",
+    pages: [],
+    responses: ["agree", "disagree", "wonder", "opinion"],
+  },
+  {
+    id: "PROP-F-O2",
+    words: "If the city can only protect one place, it should be the school.",
+    nodeId: null,
+    nodeKind: "proposal",
+    proposalKind: "opinion",
+    pages: [],
+    responses: ["agree", "disagree", "wonder", "opinion"],
+  },
+  {
+    id: "PROP-F-O3",
+    words: "It's better to sit through one short, heavy storm than a long, light one.",
+    nodeId: null,
+    nodeKind: "proposal",
+    proposalKind: "opinion",
+    pages: [],
+    responses: ["agree", "disagree", "wonder", "opinion"],
+  },
+  {
+    id: "PROP-F-R1",
+    words: "Where levees are placed along the river does not matter.",
+    nodeId: null,
+    nodeKind: "proposal",
+    proposalKind: "claim",
+    pages: [],
+    responses: ["agree", "disagree", "wonder"],
+  },
+] as const satisfies readonly FloodProposalStatementRow[];
+
+// The table a flood triad and its card pose from: the approved statements, then the approved proposals.
+export const FLOOD_TRIAD_STATEMENTS: readonly ((typeof FLOOD_STATEMENTS)[number] | FloodProposalStatementRow)[] = [...FLOOD_STATEMENTS, ...FLOOD_PROPOSAL_STATEMENTS];

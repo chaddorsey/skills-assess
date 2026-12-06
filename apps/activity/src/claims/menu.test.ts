@@ -2,13 +2,15 @@
 // within reach on every fixture are pinned in reach.test.ts (the expected
 // files); here, hand-written menus for one claim per simulation, the guard
 // rules (no hold, cover or operation; no words), interest, and refusals.
-import { MOVES, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, WILDFIRE_STATEMENTS, FLOOD_STATEMENTS, type TransitionMenu } from "@hazbot/contracts";
+import { MOVES, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, FLOOD_LEVEE_BANKS, WILDFIRE_STATEMENTS, FLOOD_STATEMENTS, type EvidenceEntry, type StreamEvent, type TransitionMenu } from "@hazbot/contracts";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ROOT, loadedFixtures } from "./load.testkit";
 import { deriveExperiences } from "./experiences";
 import { deriveTransitionMenu } from "./menu";
 import { mapOf, menusOf, pathsOf, reachOf } from "./reach-fixtures.testkit";
+import { floodRecord } from "./fixtures.testkit";
+import { SyntheticStream } from "../sims/flooding-model/facts-fixtures.testkit";
 
 const fixture = (name: string) => loadedFixtures().find((f) => f.name === name)!;
 const wf = reachOf("wildfire-model", fixture("claims-wildfire-synthetic").entries());
@@ -29,6 +31,8 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
       ["ladder:burned-region", 1],
       ["pose:card", 6],
       ["pose:sibling-sign", 6],
+      // Plan 018 FT2 (re-pin; FT2 scope "Cleanup"): pose:triad is a row of MOVES; ST-W-050 is TR-W-21's target.
+      ["pose:triad", 6],
       ["attend:hazbot", null],
       ["attend:sibling", null],
     ]);
@@ -59,10 +63,8 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
       },
     ]);
     // Plan 012, G14: "affordance-tour" is built (tour:affordance), so no longer listed as not built.
-    expect(m.notBuilt).toEqual([
-      { id: "system-view-question", unit: "G16" },
-      { id: "dispute-triad", unit: "G13-posing" },
-    ]);
+    // Plan 018 FT2 (re-pin): "dispute-triad" is built (pose:triad), so no longer listed as not built.
+    expect(m.notBuilt).toEqual([{ id: "system-view-question", unit: "G16" }]);
   });
   it("interest: a setting the triad names, and a wonder on its rival, are reported; the menu is otherwise the same", () => {
     const withInterest = deriveTransitionMenu(WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, wf, "ST-W-050", { interest: { settings: ["wind-speed", "drought"], statements: ["ST-W-037"] } });
@@ -81,12 +83,15 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
 describe("hand-written: flood ST-F-008 (rain amount and storm length together) on a4p5", () => {
   const m = deriveTransitionMenu(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, fl, "ST-F-008");
   it("no ladder, no engine: pointing by script, and the flood card reachable only from the debug handle", () => {
+    // Plan 018 FT2 (re-pin): pose:triad, a row of MOVES (ST-F-008 is TR-F-03's and TR-F-04's target), rung 6 first;
+    // without floodRules its rule channel is not kept on flood.
     expect(m.items.map((i) => [i.move, i.channels, i.about])).toEqual([
+      ["pose:triad", ["debug-handle"], ["ST-F-008"]],
       ["attend:hazbot", ["script"], ["rain-amount", "storm-length", "graph"]],
       ["attend:sibling", ["script"], ["rain-amount", "storm-length", "graph"]],
       ["pose:flood-card", ["debug-handle"], ["ST-F-008"]],
     ]);
-    expect(m.items[2]!.notNow).toEqual([
+    expect(m.items[3]!.notNow).toEqual([
       { kind: "statement-not-on-page", statement: "ST-F-008", page: "a4p5" },
       { kind: "no-chooser-channel", channels: ["debug-handle"] },
     ]);
@@ -97,7 +102,8 @@ describe("hand-written: flood ST-F-008 (rain amount and storm length together) o
       ["TR-F-04", true, ["G15"], ["PROP-F-O3"], [{ statement: "ST-F-008", status: "not-observed" }]],
     ]);
     // Plan 012, G14: "affordance-tour" is built (tour:affordance), so no longer listed as not built.
-    expect(m.notBuilt.map((n) => n.id)).toEqual(["cannot-test-answer", "system-view-question", "dispute-triad", "flood-posing-rule"]);
+    // Plan 018 FT2 (re-pin): "dispute-triad" is built (pose:triad).
+    expect(m.notBuilt.map((n) => n.id)).toEqual(["cannot-test-answer", "system-view-question", "flood-posing-rule"]);
   });
   it("interest in storm length (the owner's example) is matched by TR-F-03's own settingsVaried", () => {
     const i = deriveTransitionMenu(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, fl, "ST-F-008", { interest: { settings: ["storm-length"] } });
@@ -171,10 +177,9 @@ describe("refusals", () => {
 describe("the approved experience mapping, read by the menu", () => {
   const mappingOf = (short: string) =>
     (JSON.parse(readFileSync(new URL(`docs/pedagogy/store/authored/triads-${short}.json`, ROOT), "utf8")) as { experienceMapping: { status: string; approval?: { date: string }; entries: { name: string; targets: string[] }[] } }).experienceMapping;
-  const withFacts = (name: string, sim: "wildfire-model" | "flooding-model", claim: string) => {
-    const entries = fixture(name).entries();
-    return deriveTransitionMenu(mapOf(sim), pathsOf(sim), reachOf(sim, entries), claim, { experiences: deriveExperiences(entries, mapOf(sim))! });
-  };
+  const withEntries = (entries: readonly EvidenceEntry[], sim: "wildfire-model" | "flooding-model", claim: string) =>
+    deriveTransitionMenu(mapOf(sim), pathsOf(sim), reachOf(sim, entries), claim, { experiences: deriveExperiences(entries, mapOf(sim))! });
+  const withFacts = (name: string, sim: "wildfire-model" | "flooding-model", claim: string) => withEntries(fixture(name).entries(), sim, claim);
   it("both mappings are approved (2026-12-04), and the generated paths carry exactly their rows", () => {
     for (const [short, paths] of [["wildfire", WILDFIRE_CLAIM_PATHS], ["flood", FLOOD_CLAIM_PATHS]] as const) {
       const m = mappingOf(short);
@@ -192,8 +197,26 @@ describe("the approved experience mapping, read by the menu", () => {
       ["saw-fire-cross-fireline"],
     ]);
   });
-  it("flood a4p5 (a levee placed mid-run, kept to the natural end): placed-levees is observed for TR-F-09; saw-levee-worsen-other-bank stays not evaluated", () => {
-    const t = withFacts("flood-facts-synthetic-a4p5-levee-mid-run", "flooding-model", "ST-F-020").triads.find((x) => x.triad === "TR-F-09")!;
+  // Plan 015 015-F1 (f6, 2026-12-05): this used the fixture flood-facts-synthetic-a4p5-levee-mid-run, whose levee at
+  // segment 24 is on one bank of the present map (packages/contracts/src/sims/flood-levee-banks.ts), so ST-F-020 is now
+  // evidenced there and out of reach, and the menu is asked only for a claim within reach. The same record here places
+  // its two levees mid-run on two banks, so ST-F-020 stays within reach; the assertion is unchanged.
+  it("flood a4p5 (levees placed mid-run on two banks, kept to the natural end): placed-levees is observed for TR-F-09; saw-levee-worsen-other-bank stays not evaluated", () => {
+    const present = FLOOD_LEVEE_BANKS.find((m) => m.period === "present")!;
+    const at = (i: number) => [present.segments[i]!.cellX / 300, present.segments[i]!.cellY / 300, i] as const;
+    const r = floodRecord("menu-levees-two-banks");
+    r.setRung("a4p5");
+    const storm = { rain: "heavy", storm: 3, water: "high", period: "present" } as const;
+    const s = new SyntheticStream()
+      .run(storm)
+      .start(storm)
+      .ev("AddRemoveLeveeModeEnabled")
+      .ev("LeveeAdded", { x: at(24)[0], y: at(24)[1] })
+      .ev("LeveeAdded", { x: at(40)[0], y: at(40)[1] })
+      .end({ period: "present", levees: [at(24), at(40)] })
+      .restart();
+    for (const e of s.events as StreamEvent[]) r.appendStreamEvent(e);
+    const t = withEntries(r.entries(), "flooding-model", "ST-F-020").triads.find((x) => x.triad === "TR-F-09")!;
     expect([t.holdsExperiences, t.notYetExperiences, t.experiencesNotEvaluated]).toEqual([
       [{ name: "placed-levees", targets: ["EXP-F-ran-with-levee"], status: "observed" }],
       [],

@@ -1,0 +1,5919 @@
+{
+  "page": "a3p4",
+  "period": "present",
+  "loadMs": 99925,
+  "tealAtStart": 1336,
+  "layers": {
+    "storesReachable": true,
+    "poiLayerEnabled": true,
+    "placesLayerEnabled": true,
+    "types": {
+      "poi": "boolean",
+      "places": "boolean"
+    },
+    "config": {
+      "pointsOfInterestImg": "data/present-maps/present_map_03_point_of_interest_labels.png",
+      "placeLabelsImg": "data/present-maps/present_map_02_place_labels_COMBINED_WITH_HIGHWAYS.png",
+      "timePeriod": "present"
+    }
+  },
+  "riverGauges": [
+    {
+      "gauge": 1,
+      "riverGauge": {
+        "x": 0.6233333333333333,
+        "y": 0.7433333333333333
+      },
+      "gridCell": {
+        "x": 187,
+        "y": 223
+      },
+      "cell": {
+        "x": 187,
+        "y": 223,
+        "isRiver": true,
+        "isRiverBank": false,
+        "riverBankSegmentIdx": null,
+        "baseElevation": 199.87631975867265
+      },
+      "riverCellsIn3x3": 7
+    },
+    {
+      "gauge": 2,
+      "riverGauge": {
+        "x": 0.14666666666666667,
+        "y": 0.44
+      },
+      "gridCell": {
+        "x": 44,
+        "y": 132
+      },
+      "cell": {
+        "x": 44,
+        "y": 132,
+        "isRiver": true,
+        "isRiverBank": false,
+        "riverBankSegmentIdx": null,
+        "baseElevation": 200.0935143288085
+      },
+      "riverCellsIn3x3": 4
+    },
+    {
+      "gauge": 3,
+      "riverGauge": {
+        "x": 0.6133333333333333,
+        "y": 0.21
+      },
+      "gridCell": {
+        "x": 184,
+        "y": 63
+      },
+      "cell": {
+        "x": 184,
+        "y": 63,
+        "isRiver": true,
+        "isRiverBank": false,
+        "riverBankSegmentIdx": null,
+        "baseElevation": 197.92156862745102
+      },
+      "riverCellsIn3x3": 8
+    }
+  ],
+  "listening": true,
+  "eventsAfterDrag": {
+    "rest": 1,
+    "update": 25,
+    "controlstart": 1,
+    "controlend": 1,
+    "sleep": 1,
+    "wake": 1
+  },
+  "eventsAfterZoom": {
+    "rest": 4,
+    "update": 36,
+    "controlstart": 1,
+    "controlend": 1,
+    "sleep": 4,
+    "wake": 4
+  },
+  "eventsAtEnd": {
+    "rest": 7,
+    "update": 71,
+    "controlstart": 2,
+    "controlend": 2,
+    "sleep": 7,
+    "wake": 7
+  },
+  "studentEvents": [
+    "SimulationMouseEnter:student",
+    "CameraResetClicked:student",
+    "ZoomInClicked:student",
+    "ZoomInClicked:student",
+    "CameraResetClicked:student",
+    "SimulationClicked:student",
+    "CameraResetClicked:student"
+  ],
+  "hazbotActions": 0,
+  "views": [
+    {
+      "label": "default",
+      "frame": {
+        "x": 168,
+        "y": 16,
+        "width": 1252,
+        "height": 802
+      },
+      "canvas": {
+        "x": 168,
+        "y": 38,
+        "width": 626,
+        "height": 737
+      },
+      "camera": {
+        "position": [
+          0.5,
+          0.49999799999999983,
+          1.999999999998999
+        ],
+        "target": [
+          0.5,
+          0.5,
+          0
+        ],
+        "distance": 1.999999999999999,
+        "polarDeg": 0.00005729196509083288,
+        "azimuthDeg": 0
+      },
+      "grid": {
+        "gw": 300,
+        "gh": 300,
+        "planeHeight": 1,
+        "view3d": true,
+        "minElevation": 170,
+        "mult": 3
+      },
+      "tealPixelsInCanvas": 1336,
+      "places": {
+        "poi-brookside-university": {
+          "flipY": {
+            "drawn": {
+              "x": 298.6,
+              "y": 172.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.871107421875,
+              0.026939950195312486
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 260.461119140625
+            },
+            "bridge": {
+              "x": 298.3,
+              "y": 172.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.4,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 301,
+                "y": 175
+              },
+              "blobCentroid": {
+                "x": 298.9,
+                "y": 175.2
+              },
+              "blobPx": 2.7,
+              "colourAtPoint": [
+                197,
+                196,
+                180
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 4,
+              "nearest": {
+                "x": 298,
+                "y": 168
+              },
+              "blobCentroid": {
+                "x": 298.9,
+                "y": 175.2
+              },
+              "blobPx": 3.1,
+              "colourAtPoint": [
+                166,
+                169,
+                138
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 299.2,
+              "y": 639.6,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.128892578125,
+              0.019589226044313554
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 38.538880859375
+            },
+            "bridge": {
+              "x": 298.6,
+              "y": 640.5,
+              "visible": true
+            },
+            "projectionErrorPx": 1.1,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                228,
+                228,
+                228
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                220,
+                221,
+                222
+              ]
+            }
+          }
+        },
+        "poi-retirement-village": {
+          "flipY": {
+            "drawn": {
+              "x": 564.3,
+              "y": 196.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.8347470703125,
+              0.013829873534892654
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 249.58937402343747
+            },
+            "bridge": {
+              "x": 564.8,
+              "y": 195.6,
+              "visible": true
+            },
+            "projectionErrorPx": 1.3,
+            "tealNearDrawn": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 565,
+                "y": 200
+              },
+              "blobCentroid": {
+                "x": 563.2,
+                "y": 200.1
+              },
+              "blobPx": 3.5,
+              "colourAtPoint": [
+                181,
+                178,
+                153
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 567,
+                "y": 194
+              },
+              "blobCentroid": {
+                "x": 564.3,
+                "y": 199.3
+              },
+              "blobPx": 3.7,
+              "colourAtPoint": [
+                197,
+                195,
+                179
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 564.2,
+              "y": 616,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.1652529296875,
+              0.012159825164482128
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 49.4106259765625
+            },
+            "bridge": {
+              "x": 564.7,
+              "y": 617.3,
+              "visible": true
+            },
+            "projectionErrorPx": 1.4,
+            "tealNearDrawn": {
+              "nearestPx": 82.4,
+              "nearest": {
+                "x": 497,
+                "y": 664
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 90.8,
+              "colourAtPoint": [
+                83,
+                173,
+                255
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 82.7,
+              "nearest": {
+                "x": 497,
+                "y": 664
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 90.5,
+              "colourAtPoint": [
+                155,
+                187,
+                236
+              ]
+            }
+          }
+        },
+        "poi-bend-elementary": {
+          "flipY": {
+            "drawn": {
+              "x": 567,
+              "y": 379.7,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.54278955078125,
+              0.013097481415962287
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 162.29407568359375
+            },
+            "bridge": {
+              "x": 567.5,
+              "y": 379.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 569,
+                "y": 382
+              },
+              "blobCentroid": {
+                "x": 566.6,
+                "y": 385.2
+              },
+              "blobPx": 5.5,
+              "colourAtPoint": [
+                145,
+                176,
+                143
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.2,
+              "nearest": {
+                "x": 570,
+                "y": 381
+              },
+              "blobCentroid": {
+                "x": 566.7,
+                "y": 384.8
+              },
+              "blobPx": 5.3,
+              "colourAtPoint": [
+                203,
+                216,
+                202
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 567,
+              "y": 433.3,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.45721044921875,
+              0.012467324039640395
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 136.70592431640625
+            },
+            "bridge": {
+              "x": 567.5,
+              "y": 433.4,
+              "visible": true
+            },
+            "projectionErrorPx": 0.6,
+            "tealNearDrawn": {
+              "nearestPx": 21,
+              "nearest": {
+                "x": 576,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 570.9,
+                "y": 402.4
+              },
+              "blobPx": 31.1,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 21,
+              "nearest": {
+                "x": 576,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 570.9,
+                "y": 402.4
+              },
+              "blobPx": 31.2,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            }
+          }
+        },
+        "poi-grocery-store": {
+          "flipY": {
+            "drawn": {
+              "x": 384.8,
+              "y": 416.2,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.4845537109375,
+              0.015503997790750556
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 144.8815595703125
+            },
+            "bridge": {
+              "x": 384.3,
+              "y": 416.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 388,
+                "y": 417
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                184,
+                166,
+                154
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 381,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                180,
+                160,
+                148
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 384.8,
+              "y": 396.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.5154462890625,
+              0.015917268986833835
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 154.1184404296875
+            },
+            "bridge": {
+              "x": 384.3,
+              "y": 396.8,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 12,
+              "nearest": {
+                "x": 385,
+                "y": 409
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 21.7,
+              "colourAtPoint": [
+                241,
+                236,
+                199
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 12,
+              "nearest": {
+                "x": 384,
+                "y": 409
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 21.8,
+              "colourAtPoint": [
+                236,
+                230,
+                190
+              ]
+            }
+          }
+        },
+        "poi-hospital": {
+          "flipY": {
+            "drawn": {
+              "x": 575.3,
+              "y": 515.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.32599267578125,
+              0.01364705882352941
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 97.47181005859376
+            },
+            "bridge": {
+              "x": 575.8,
+              "y": 516.1,
+              "visible": true
+            },
+            "projectionErrorPx": 0.8,
+            "tealNearDrawn": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 578,
+                "y": 513
+              },
+              "blobCentroid": {
+                "x": 575.1,
+                "y": 517.8
+              },
+              "blobPx": 2.3,
+              "colourAtPoint": [
+                174,
+                155,
+                141
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.2,
+              "nearest": {
+                "x": 578,
+                "y": 517
+              },
+              "blobCentroid": {
+                "x": 575.1,
+                "y": 517.8
+              },
+              "blobPx": 1.8,
+              "colourAtPoint": [
+                220,
+                213,
+                209
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 575.6,
+              "y": 297.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.67400732421875,
+              0.02070257474932701
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 201.52818994140625
+            },
+            "bridge": {
+              "x": 575.9,
+              "y": 296.8,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 29.8,
+              "nearest": {
+                "x": 557,
+                "y": 274
+              },
+              "blobCentroid": {
+                "x": 544.6,
+                "y": 274.3
+              },
+              "blobPx": 38.5,
+              "colourAtPoint": [
+                208,
+                201,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 29.8,
+              "nearest": {
+                "x": 557,
+                "y": 274
+              },
+              "blobCentroid": {
+                "x": 544.6,
+                "y": 274.3
+              },
+              "blobPx": 38.6,
+              "colourAtPoint": [
+                208,
+                201,
+                155
+              ]
+            }
+          }
+        },
+        "poi-airport": {
+          "flipY": {
+            "drawn": {
+              "x": 491.7,
+              "y": 668.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.08164355468749995,
+              0.013907744133125026
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 24.411422851562484
+            },
+            "bridge": {
+              "x": 491.7,
+              "y": 670.1,
+              "visible": true
+            },
+            "projectionErrorPx": 1.5,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 494,
+                "y": 671
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                196,
+                184,
+                175
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 492,
+                "y": 672
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 0.9,
+              "colourAtPoint": [
+                239,
+                238,
+                236
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 491.7,
+              "y": 143.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.9183564453125,
+              0.024264437331747157
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 274.58857714843754
+            },
+            "bridge": {
+              "x": 491.7,
+              "y": 142.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.6,
+            "tealNearDrawn": {
+              "nearestPx": 38.8,
+              "nearest": {
+                "x": 524,
+                "y": 165
+              },
+              "blobCentroid": {
+                "x": 529.9,
+                "y": 174.7
+              },
+              "blobPx": 49.6,
+              "colourAtPoint": [
+                215,
+                221,
+                224
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 38.8,
+              "nearest": {
+                "x": 524,
+                "y": 165
+              },
+              "blobCentroid": {
+                "x": 529.9,
+                "y": 174.7
+              },
+              "blobPx": 49.9,
+              "colourAtPoint": [
+                215,
+                221,
+                224
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "drag350",
+      "frame": {
+        "x": 168,
+        "y": 16,
+        "width": 1252,
+        "height": 802
+      },
+      "canvas": {
+        "x": 168,
+        "y": 38,
+        "width": 626,
+        "height": 737
+      },
+      "camera": {
+        "position": [
+          0.5,
+          -1.4753766811902747,
+          0.3128689300804618
+        ],
+        "target": [
+          0.5,
+          0.5,
+          0
+        ],
+        "distance": 1.9999999999999991,
+        "polarDeg": 81,
+        "azimuthDeg": 0
+      },
+      "grid": {
+        "gw": 300,
+        "gh": 300,
+        "planeHeight": 1,
+        "view3d": true,
+        "minElevation": 170,
+        "mult": 3
+      },
+      "tealPixelsInCanvas": 199,
+      "places": {
+        "poi-brookside-university": {
+          "flipY": {
+            "drawn": {
+              "x": 328.6,
+              "y": 361.9,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.871107421875,
+              0.026939950195312486
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 260.461119140625
+            },
+            "bridge": {
+              "x": 328.6,
+              "y": 360.5,
+              "visible": true
+            },
+            "projectionErrorPx": 1.4,
+            "tealNearDrawn": {
+              "nearestPx": 1,
+              "nearest": {
+                "x": 329,
+                "y": 363
+              },
+              "blobCentroid": {
+                "x": 329.6,
+                "y": 363.4
+              },
+              "blobPx": 1.8,
+              "colourAtPoint": [
+                128,
+                170,
+                167
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 329,
+                "y": 363
+              },
+              "blobCentroid": {
+                "x": 329.6,
+                "y": 363.4
+              },
+              "blobPx": 3,
+              "colourAtPoint": [
+                208,
+                209,
+                175
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 260.2,
+              "y": 436,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.128892578125,
+              0.019589226044313554
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 38.538880859375
+            },
+            "bridge": {
+              "x": 260.1,
+              "y": 430.4,
+              "visible": true
+            },
+            "projectionErrorPx": 5.7,
+            "tealNearDrawn": {
+              "nearestPx": 34.5,
+              "nearest": {
+                "x": 277,
+                "y": 406
+              },
+              "blobCentroid": {
+                "x": 288.5,
+                "y": 407.9
+              },
+              "blobPx": 39.9,
+              "colourAtPoint": [
+                189,
+                189,
+                181
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 29.4,
+              "nearest": {
+                "x": 277,
+                "y": 406
+              },
+              "blobCentroid": {
+                "x": 288.5,
+                "y": 407.9
+              },
+              "blobPx": 36.2,
+              "colourAtPoint": [
+                213,
+                207,
+                165
+              ]
+            }
+          }
+        },
+        "poi-retirement-village": {
+          "flipY": {
+            "drawn": {
+              "x": 552,
+              "y": 371.2,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.8347470703125,
+              0.013829873534892654
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 249.58937402343747
+            },
+            "bridge": {
+              "x": 552.1,
+              "y": 365.2,
+              "visible": true
+            },
+            "projectionErrorPx": 6,
+            "tealNearDrawn": {
+              "nearestPx": 15.5,
+              "nearest": {
+                "x": 537,
+                "y": 375
+              },
+              "blobCentroid": {
+                "x": 540,
+                "y": 395.6
+              },
+              "blobPx": 27.2,
+              "colourAtPoint": [
+                147,
+                180,
+                177
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 18,
+              "nearest": {
+                "x": 537,
+                "y": 375
+              },
+              "blobCentroid": {
+                "x": 540,
+                "y": 395.6
+              },
+              "blobPx": 32.7,
+              "colourAtPoint": [
+                173,
+                219,
+                172
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 580.2,
+              "y": 436.6,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.1652529296875,
+              0.012159825164482128
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 49.4106259765625
+            },
+            "bridge": {
+              "x": 580.3,
+              "y": 427.4,
+              "visible": true
+            },
+            "projectionErrorPx": 9.2,
+            "tealNearDrawn": {
+              "nearestPx": 20.6,
+              "nearest": {
+                "x": 585,
+                "y": 417
+              },
+              "blobCentroid": {
+                "x": 577.2,
+                "y": 401.5
+              },
+              "blobPx": 35.3,
+              "colourAtPoint": [
+                191,
+                195,
+                223
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 11.2,
+              "nearest": {
+                "x": 585,
+                "y": 417
+              },
+              "blobCentroid": {
+                "x": 577.2,
+                "y": 401.5
+              },
+              "blobPx": 26.2,
+              "colourAtPoint": [
+                246,
+                217,
+                201
+              ]
+            }
+          }
+        },
+        "poi-bend-elementary": {
+          "flipY": {
+            "drawn": {
+              "x": 564.7,
+              "y": 394.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.54278955078125,
+              0.013097481415962287
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 162.29407568359375
+            },
+            "bridge": {
+              "x": 564.8,
+              "y": 387.4,
+              "visible": true
+            },
+            "projectionErrorPx": 7.1,
+            "tealNearDrawn": {
+              "nearestPx": 0,
+              "nearest": {
+                "x": 565,
+                "y": 395
+              },
+              "blobCentroid": {
+                "x": 567.8,
+                "y": 399.8
+              },
+              "blobPx": 6.1,
+              "colourAtPoint": [
+                122,
+                169,
+                168
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 5,
+              "nearest": {
+                "x": 565,
+                "y": 392
+              },
+              "blobCentroid": {
+                "x": 567.5,
+                "y": 399.5
+              },
+              "blobPx": 12.4,
+              "colourAtPoint": [
+                228,
+                229,
+                185
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 568.4,
+              "y": 402.9,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.45721044921875,
+              0.012467324039640395
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 136.70592431640625
+            },
+            "bridge": {
+              "x": 568.4,
+              "y": 395.2,
+              "visible": true
+            },
+            "projectionErrorPx": 7.7,
+            "tealNearDrawn": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 570,
+                "y": 400
+              },
+              "blobCentroid": {
+                "x": 568.6,
+                "y": 400
+              },
+              "blobPx": 3,
+              "colourAtPoint": [
+                151,
+                193,
+                149
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 568,
+                "y": 393
+              },
+              "blobCentroid": {
+                "x": 568.2,
+                "y": 399.9
+              },
+              "blobPx": 4.7,
+              "colourAtPoint": [
+                137,
+                175,
+                172
+              ]
+            }
+          }
+        },
+        "poi-grocery-store": {
+          "flipY": {
+            "drawn": {
+              "x": 384.7,
+              "y": 398.4,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.4845537109375,
+              0.015503997790750556
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 144.8815595703125
+            },
+            "bridge": {
+              "x": 384.6,
+              "y": 392.1,
+              "visible": true
+            },
+            "projectionErrorPx": 6.3,
+            "tealNearDrawn": {
+              "nearestPx": 1,
+              "nearest": {
+                "x": 385,
+                "y": 399
+              },
+              "blobCentroid": {
+                "x": 384.3,
+                "y": 400.1
+              },
+              "blobPx": 1.7,
+              "colourAtPoint": [
+                181,
+                195,
+                193
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 7,
+              "nearest": {
+                "x": 385,
+                "y": 399
+              },
+              "blobCentroid": {
+                "x": 384.3,
+                "y": 400.1
+              },
+              "blobPx": 8,
+              "colourAtPoint": [
+                213,
+                223,
+                165
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 386.2,
+              "y": 395.3,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.5154462890625,
+              0.015917268986833835
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 154.1184404296875
+            },
+            "bridge": {
+              "x": 386.1,
+              "y": 389.2,
+              "visible": true
+            },
+            "projectionErrorPx": 6.1,
+            "tealNearDrawn": {
+              "nearestPx": 4.1,
+              "nearest": {
+                "x": 385,
+                "y": 399
+              },
+              "blobCentroid": {
+                "x": 384.3,
+                "y": 400.1
+              },
+              "blobPx": 5.1,
+              "colourAtPoint": [
+                228,
+                226,
+                180
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 10,
+              "nearest": {
+                "x": 385,
+                "y": 399
+              },
+              "blobCentroid": {
+                "x": 384.3,
+                "y": 400.1
+              },
+              "blobPx": 11,
+              "colourAtPoint": [
+                196,
+                196,
+                184
+              ]
+            }
+          }
+        },
+        "poi-hospital": {
+          "flipY": {
+            "drawn": {
+              "x": 583.5,
+              "y": 415.9,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.32599267578125,
+              0.01364705882352941
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 97.47181005859376
+            },
+            "bridge": {
+              "x": 583.6,
+              "y": 408.1,
+              "visible": true
+            },
+            "projectionErrorPx": 7.7,
+            "tealNearDrawn": {
+              "nearestPx": 1.4,
+              "nearest": {
+                "x": 585,
+                "y": 417
+              },
+              "blobCentroid": {
+                "x": 577.2,
+                "y": 401.5
+              },
+              "blobPx": 15.8,
+              "colourAtPoint": [
+                155,
+                180,
+                178
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 6,
+              "nearest": {
+                "x": 584,
+                "y": 402
+              },
+              "blobCentroid": {
+                "x": 572.2,
+                "y": 400
+              },
+              "blobPx": 14.1,
+              "colourAtPoint": [
+                193,
+                184,
+                182
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 567.3,
+              "y": 379.2,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.67400732421875,
+              0.02070257474932701
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 201.52818994140625
+            },
+            "bridge": {
+              "x": 567.4,
+              "y": 375.3,
+              "visible": true
+            },
+            "projectionErrorPx": 3.9,
+            "tealNearDrawn": {
+              "nearestPx": 13,
+              "nearest": {
+                "x": 566,
+                "y": 392
+              },
+              "blobCentroid": {
+                "x": 567.5,
+                "y": 399.5
+              },
+              "blobPx": 20.4,
+              "colourAtPoint": [
+                230,
+                224,
+                180
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 17,
+              "nearest": {
+                "x": 566,
+                "y": 392
+              },
+              "blobCentroid": {
+                "x": 567.5,
+                "y": 399.5
+              },
+              "blobPx": 24.2,
+              "colourAtPoint": [
+                233,
+                228,
+                189
+              ]
+            }
+          }
+        },
+        "poi-airport": {
+          "flipY": {
+            "drawn": {
+              "x": 494.4,
+              "y": 447.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.08164355468749995,
+              0.013907744133125026
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 24.411422851562484
+            },
+            "bridge": {
+              "x": 494.4,
+              "y": 438.3,
+              "visible": true
+            },
+            "projectionErrorPx": 8.8,
+            "tealNearDrawn": {
+              "nearestPx": 1,
+              "nearest": {
+                "x": 494,
+                "y": 448
+              },
+              "blobCentroid": {
+                "x": 493.7,
+                "y": 448.6
+              },
+              "blobPx": 1.7,
+              "colourAtPoint": [
+                176,
+                191,
+                189
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 10,
+              "nearest": {
+                "x": 488,
+                "y": 446
+              },
+              "blobCentroid": {
+                "x": 493.7,
+                "y": 448.6
+              },
+              "blobPx": 10.3,
+              "colourAtPoint": [
+                228,
+                222,
+                178
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 489.8,
+              "y": 360.3,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.9183564453125,
+              0.024264437331747157
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 274.58857714843754
+            },
+            "bridge": {
+              "x": 489.8,
+              "y": 358.2,
+              "visible": true
+            },
+            "projectionErrorPx": 2.1,
+            "tealNearDrawn": {
+              "nearestPx": 21.9,
+              "nearest": {
+                "x": 481,
+                "y": 380
+              },
+              "blobCentroid": {
+                "x": 488,
+                "y": 397.4
+              },
+              "blobPx": 37.1,
+              "colourAtPoint": [
+                192,
+                209,
+                197
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 23.8,
+              "nearest": {
+                "x": 481,
+                "y": 380
+              },
+              "blobCentroid": {
+                "x": 488,
+                "y": 397.4
+              },
+              "blobPx": 39.2,
+              "colourAtPoint": [
+                159,
+                205,
+                160
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "after-reset-1",
+      "frame": {
+        "x": 168,
+        "y": 16,
+        "width": 1252,
+        "height": 802
+      },
+      "canvas": {
+        "x": 168,
+        "y": 38,
+        "width": 626,
+        "height": 737
+      },
+      "camera": {
+        "position": [
+          0.5,
+          0.49999799999999983,
+          1.999999999998999
+        ],
+        "target": [
+          0.5,
+          0.5,
+          0
+        ],
+        "distance": 1.999999999999999,
+        "polarDeg": 0.00005729196509083288,
+        "azimuthDeg": 0
+      },
+      "grid": {
+        "gw": 300,
+        "gh": 300,
+        "planeHeight": 1,
+        "view3d": true,
+        "minElevation": 170,
+        "mult": 3
+      },
+      "tealPixelsInCanvas": 1336,
+      "places": {
+        "poi-brookside-university": {
+          "flipY": {
+            "drawn": {
+              "x": 298.6,
+              "y": 172.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.871107421875,
+              0.026939950195312486
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 260.461119140625
+            },
+            "bridge": {
+              "x": 298.3,
+              "y": 172.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.4,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 301,
+                "y": 175
+              },
+              "blobCentroid": {
+                "x": 298.9,
+                "y": 175.2
+              },
+              "blobPx": 2.7,
+              "colourAtPoint": [
+                197,
+                196,
+                180
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 4,
+              "nearest": {
+                "x": 298,
+                "y": 168
+              },
+              "blobCentroid": {
+                "x": 298.9,
+                "y": 175.2
+              },
+              "blobPx": 3.1,
+              "colourAtPoint": [
+                166,
+                169,
+                138
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 299.2,
+              "y": 639.6,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.128892578125,
+              0.019589226044313554
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 38.538880859375
+            },
+            "bridge": {
+              "x": 298.6,
+              "y": 640.5,
+              "visible": true
+            },
+            "projectionErrorPx": 1.1,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                228,
+                228,
+                228
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                220,
+                221,
+                222
+              ]
+            }
+          }
+        },
+        "poi-retirement-village": {
+          "flipY": {
+            "drawn": {
+              "x": 564.3,
+              "y": 196.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.8347470703125,
+              0.013829873534892654
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 249.58937402343747
+            },
+            "bridge": {
+              "x": 564.8,
+              "y": 195.6,
+              "visible": true
+            },
+            "projectionErrorPx": 1.3,
+            "tealNearDrawn": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 565,
+                "y": 200
+              },
+              "blobCentroid": {
+                "x": 563.2,
+                "y": 200.1
+              },
+              "blobPx": 3.5,
+              "colourAtPoint": [
+                181,
+                178,
+                153
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 567,
+                "y": 194
+              },
+              "blobCentroid": {
+                "x": 564.3,
+                "y": 199.3
+              },
+              "blobPx": 3.7,
+              "colourAtPoint": [
+                197,
+                195,
+                179
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 564.2,
+              "y": 616,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.1652529296875,
+              0.012159825164482128
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 49.4106259765625
+            },
+            "bridge": {
+              "x": 564.7,
+              "y": 617.3,
+              "visible": true
+            },
+            "projectionErrorPx": 1.4,
+            "tealNearDrawn": {
+              "nearestPx": 82.4,
+              "nearest": {
+                "x": 497,
+                "y": 664
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 90.8,
+              "colourAtPoint": [
+                83,
+                173,
+                255
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 82.7,
+              "nearest": {
+                "x": 497,
+                "y": 664
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 90.5,
+              "colourAtPoint": [
+                155,
+                187,
+                236
+              ]
+            }
+          }
+        },
+        "poi-bend-elementary": {
+          "flipY": {
+            "drawn": {
+              "x": 567,
+              "y": 379.7,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.54278955078125,
+              0.013097481415962287
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 162.29407568359375
+            },
+            "bridge": {
+              "x": 567.5,
+              "y": 379.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 569,
+                "y": 382
+              },
+              "blobCentroid": {
+                "x": 566.6,
+                "y": 385.2
+              },
+              "blobPx": 5.5,
+              "colourAtPoint": [
+                145,
+                176,
+                143
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.2,
+              "nearest": {
+                "x": 570,
+                "y": 381
+              },
+              "blobCentroid": {
+                "x": 566.7,
+                "y": 384.8
+              },
+              "blobPx": 5.3,
+              "colourAtPoint": [
+                203,
+                216,
+                202
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 567,
+              "y": 433.3,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.45721044921875,
+              0.012467324039640395
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 136.70592431640625
+            },
+            "bridge": {
+              "x": 567.5,
+              "y": 433.4,
+              "visible": true
+            },
+            "projectionErrorPx": 0.6,
+            "tealNearDrawn": {
+              "nearestPx": 21,
+              "nearest": {
+                "x": 576,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 570.9,
+                "y": 402.4
+              },
+              "blobPx": 31.1,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 21,
+              "nearest": {
+                "x": 576,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 570.9,
+                "y": 402.4
+              },
+              "blobPx": 31.2,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            }
+          }
+        },
+        "poi-grocery-store": {
+          "flipY": {
+            "drawn": {
+              "x": 384.8,
+              "y": 416.2,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.4845537109375,
+              0.015503997790750556
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 144.8815595703125
+            },
+            "bridge": {
+              "x": 384.3,
+              "y": 416.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 388,
+                "y": 417
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                184,
+                166,
+                154
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 381,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                180,
+                160,
+                148
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 384.8,
+              "y": 396.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.5154462890625,
+              0.015917268986833835
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 154.1184404296875
+            },
+            "bridge": {
+              "x": 384.3,
+              "y": 396.8,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 12,
+              "nearest": {
+                "x": 385,
+                "y": 409
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 21.7,
+              "colourAtPoint": [
+                241,
+                236,
+                199
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 12,
+              "nearest": {
+                "x": 384,
+                "y": 409
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 21.8,
+              "colourAtPoint": [
+                236,
+                230,
+                190
+              ]
+            }
+          }
+        },
+        "poi-hospital": {
+          "flipY": {
+            "drawn": {
+              "x": 575.3,
+              "y": 515.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.32599267578125,
+              0.01364705882352941
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 97.47181005859376
+            },
+            "bridge": {
+              "x": 575.8,
+              "y": 516.1,
+              "visible": true
+            },
+            "projectionErrorPx": 0.8,
+            "tealNearDrawn": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 578,
+                "y": 513
+              },
+              "blobCentroid": {
+                "x": 575.1,
+                "y": 517.8
+              },
+              "blobPx": 2.3,
+              "colourAtPoint": [
+                174,
+                155,
+                141
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.2,
+              "nearest": {
+                "x": 578,
+                "y": 517
+              },
+              "blobCentroid": {
+                "x": 575.1,
+                "y": 517.8
+              },
+              "blobPx": 1.8,
+              "colourAtPoint": [
+                220,
+                213,
+                209
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 575.6,
+              "y": 297.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.67400732421875,
+              0.02070257474932701
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 201.52818994140625
+            },
+            "bridge": {
+              "x": 575.9,
+              "y": 296.8,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 29.8,
+              "nearest": {
+                "x": 557,
+                "y": 274
+              },
+              "blobCentroid": {
+                "x": 544.6,
+                "y": 274.3
+              },
+              "blobPx": 38.5,
+              "colourAtPoint": [
+                208,
+                201,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 29.8,
+              "nearest": {
+                "x": 557,
+                "y": 274
+              },
+              "blobCentroid": {
+                "x": 544.6,
+                "y": 274.3
+              },
+              "blobPx": 38.6,
+              "colourAtPoint": [
+                208,
+                201,
+                155
+              ]
+            }
+          }
+        },
+        "poi-airport": {
+          "flipY": {
+            "drawn": {
+              "x": 491.7,
+              "y": 668.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.08164355468749995,
+              0.013907744133125026
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 24.411422851562484
+            },
+            "bridge": {
+              "x": 491.7,
+              "y": 670.1,
+              "visible": true
+            },
+            "projectionErrorPx": 1.5,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 494,
+                "y": 671
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                196,
+                184,
+                175
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 492,
+                "y": 672
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 0.9,
+              "colourAtPoint": [
+                239,
+                238,
+                236
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 491.7,
+              "y": 143.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.9183564453125,
+              0.024264437331747157
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 274.58857714843754
+            },
+            "bridge": {
+              "x": 491.7,
+              "y": 142.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.6,
+            "tealNearDrawn": {
+              "nearestPx": 38.8,
+              "nearest": {
+                "x": 524,
+                "y": 165
+              },
+              "blobCentroid": {
+                "x": 529.9,
+                "y": 174.7
+              },
+              "blobPx": 49.6,
+              "colourAtPoint": [
+                215,
+                221,
+                224
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 38.8,
+              "nearest": {
+                "x": 524,
+                "y": 165
+              },
+              "blobCentroid": {
+                "x": 529.9,
+                "y": 174.7
+              },
+              "blobPx": 49.9,
+              "colourAtPoint": [
+                215,
+                221,
+                224
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "zoom-in-1",
+      "frame": {
+        "x": 168,
+        "y": 16,
+        "width": 1252,
+        "height": 802
+      },
+      "canvas": {
+        "x": 168,
+        "y": 38,
+        "width": 626,
+        "height": 737
+      },
+      "camera": {
+        "position": [
+          0.5,
+          0.4999985000000001,
+          1.4999999999992495
+        ],
+        "target": [
+          0.5,
+          0.5,
+          0
+        ],
+        "distance": 1.4999999999999996,
+        "polarDeg": 0.00005729832627056611,
+        "azimuthDeg": 0
+      },
+      "grid": {
+        "gw": 300,
+        "gh": 300,
+        "planeHeight": 1,
+        "view3d": true,
+        "minElevation": 170,
+        "mult": 3
+      },
+      "tealPixelsInCanvas": 1723,
+      "places": {
+        "poi-brookside-university": {
+          "flipY": {
+            "drawn": {
+              "x": 236.7,
+              "y": 93.1,
+              "inCanvas": true,
+              "shown": false,
+              "coveredBy": "div.time-display--text--__flooding-v1__"
+            },
+            "world": [
+              0.21066748046875,
+              0.871107421875,
+              0.026939950195312486
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 260.461119140625
+            },
+            "bridge": {
+              "x": 236.2,
+              "y": 92.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.7,
+            "tealNearDrawn": {
+              "nearestPx": 7,
+              "nearest": {
+                "x": 244,
+                "y": 93
+              },
+              "blobCentroid": {
+                "x": 245.2,
+                "y": 94
+              },
+              "blobPx": 8.6,
+              "colourAtPoint": [
+                255,
+                255,
+                255
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 8,
+              "nearest": {
+                "x": 244,
+                "y": 93
+              },
+              "blobCentroid": {
+                "x": 245.2,
+                "y": 94
+              },
+              "blobPx": 9.1,
+              "colourAtPoint": [
+                255,
+                255,
+                255
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 237.9,
+              "y": 718.4,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.128892578125,
+              0.019589226044313554
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 38.538880859375
+            },
+            "bridge": {
+              "x": 236.6,
+              "y": 720,
+              "visible": true
+            },
+            "projectionErrorPx": 2,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                201,
+                203,
+                205
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                250,
+                250,
+                249
+              ]
+            }
+          }
+        },
+        "poi-retirement-village": {
+          "flipY": {
+            "drawn": {
+              "x": 592.3,
+              "y": 126.3,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.8347470703125,
+              0.013829873534892654
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 249.58937402343747
+            },
+            "bridge": {
+              "x": 593.2,
+              "y": 124.1,
+              "visible": true
+            },
+            "projectionErrorPx": 2.3,
+            "tealNearDrawn": {
+              "nearestPx": 5,
+              "nearest": {
+                "x": 595,
+                "y": 122
+              },
+              "blobCentroid": {
+                "x": 592.3,
+                "y": 129.3
+              },
+              "blobPx": 3,
+              "colourAtPoint": [
+                169,
+                166,
+                138
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 595,
+                "y": 122
+              },
+              "blobCentroid": {
+                "x": 592.3,
+                "y": 129.3
+              },
+              "blobPx": 5.3,
+              "colourAtPoint": [
+                212,
+                211,
+                200
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 592.2,
+              "y": 686.4,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.1652529296875,
+              0.012159825164482128
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 49.4106259765625
+            },
+            "bridge": {
+              "x": 593.1,
+              "y": 688.8,
+              "visible": true
+            },
+            "projectionErrorPx": 2.5,
+            "tealNearDrawn": {
+              "nearestPx": 116.8,
+              "nearest": {
+                "x": 606,
+                "y": 570
+              },
+              "blobCentroid": {
+                "x": 606.8,
+                "y": 555.2
+              },
+              "blobPx": 132,
+              "colourAtPoint": [
+                83,
+                173,
+                255
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 119.7,
+              "nearest": {
+                "x": 606,
+                "y": 570
+              },
+              "blobCentroid": {
+                "x": 606.8,
+                "y": 555.2
+              },
+              "blobPx": 134.3,
+              "colourAtPoint": [
+                132,
+                188,
+                251
+              ]
+            }
+          }
+        },
+        "poi-bend-elementary": {
+          "flipY": {
+            "drawn": {
+              "x": 595.9,
+              "y": 370.7,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.54278955078125,
+              0.013097481415962287
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 162.29407568359375
+            },
+            "bridge": {
+              "x": 596.8,
+              "y": 370.4,
+              "visible": true
+            },
+            "projectionErrorPx": 1,
+            "tealNearDrawn": {
+              "nearestPx": 4.2,
+              "nearest": {
+                "x": 599,
+                "y": 374
+              },
+              "blobCentroid": {
+                "x": 595.9,
+                "y": 374.2
+              },
+              "blobPx": 3.5,
+              "colourAtPoint": [
+                127,
+                165,
+                124
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 600,
+                "y": 368
+              },
+              "blobCentroid": {
+                "x": 595.9,
+                "y": 373.8
+              },
+              "blobPx": 3.5,
+              "colourAtPoint": [
+                143,
+                173,
+                141
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 595.9,
+              "y": 442.3,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.45721044921875,
+              0.012467324039640395
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 136.70592431640625
+            },
+            "bridge": {
+              "x": 596.8,
+              "y": 442.6,
+              "visible": true
+            },
+            "projectionErrorPx": 1,
+            "tealNearDrawn": {
+              "nearestPx": 28,
+              "nearest": {
+                "x": 612,
+                "y": 419
+              },
+              "blobCentroid": {
+                "x": 610.9,
+                "y": 418.8
+              },
+              "blobPx": 27.9,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 27.9,
+              "nearest": {
+                "x": 624,
+                "y": 436
+              },
+              "blobCentroid": {
+                "x": 622,
+                "y": 435
+              },
+              "blobPx": 26.3,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            }
+          }
+        },
+        "poi-grocery-store": {
+          "flipY": {
+            "drawn": {
+              "x": 352.4,
+              "y": 419.4,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.4845537109375,
+              0.015503997790750556
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 144.8815595703125
+            },
+            "bridge": {
+              "x": 351.5,
+              "y": 419.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.9,
+            "tealNearDrawn": {
+              "nearestPx": 5,
+              "nearest": {
+                "x": 349,
+                "y": 415
+              },
+              "blobCentroid": {
+                "x": 352.5,
+                "y": 422.8
+              },
+              "blobPx": 3.3,
+              "colourAtPoint": [
+                168,
+                147,
+                133
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 4.1,
+              "nearest": {
+                "x": 351,
+                "y": 424
+              },
+              "blobCentroid": {
+                "x": 352.5,
+                "y": 422.8
+              },
+              "blobPx": 3.4,
+              "colourAtPoint": [
+                172,
+                152,
+                138
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 352.4,
+              "y": 393.6,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.5154462890625,
+              0.015917268986833835
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 154.1184404296875
+            },
+            "bridge": {
+              "x": 351.5,
+              "y": 393.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.9,
+            "tealNearDrawn": {
+              "nearestPx": 16,
+              "nearest": {
+                "x": 352,
+                "y": 410
+              },
+              "blobCentroid": {
+                "x": 352.5,
+                "y": 422.8
+              },
+              "blobPx": 29.2,
+              "colourAtPoint": [
+                235,
+                230,
+                188
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 17,
+              "nearest": {
+                "x": 352,
+                "y": 410
+              },
+              "blobCentroid": {
+                "x": 352.5,
+                "y": 422.8
+              },
+              "blobPx": 29.3,
+              "colourAtPoint": [
+                235,
+                230,
+                188
+              ]
+            }
+          }
+        },
+        "poi-hospital": {
+          "flipY": {
+            "drawn": {
+              "x": 607,
+              "y": 552.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.32599267578125,
+              0.01364705882352941
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 97.47181005859376
+            },
+            "bridge": {
+              "x": 608,
+              "y": 553.3,
+              "visible": true
+            },
+            "projectionErrorPx": 1.5,
+            "tealNearDrawn": {
+              "nearestPx": 4.5,
+              "nearest": {
+                "x": 611,
+                "y": 554
+              },
+              "blobCentroid": {
+                "x": 606.8,
+                "y": 555.2
+              },
+              "blobPx": 3.1,
+              "colourAtPoint": [
+                172,
+                152,
+                138
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 611,
+                "y": 554
+              },
+              "blobCentroid": {
+                "x": 606.8,
+                "y": 555.2
+              },
+              "blobPx": 2.3,
+              "colourAtPoint": [
+                213,
+                205,
+                200
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 607.6,
+              "y": 260.2,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.67400732421875,
+              0.02070257474932701
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 201.52818994140625
+            },
+            "bridge": {
+              "x": 608.2,
+              "y": 259.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.9,
+            "tealNearDrawn": {
+              "nearestPx": 39.7,
+              "nearest": {
+                "x": 582,
+                "y": 230
+              },
+              "blobCentroid": {
+                "x": 571.8,
+                "y": 229.6
+              },
+              "blobPx": 47.1,
+              "colourAtPoint": [
+                204,
+                197,
+                150
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 38.9,
+              "nearest": {
+                "x": 582,
+                "y": 230
+              },
+              "blobCentroid": {
+                "x": 571.8,
+                "y": 229.6
+              },
+              "blobPx": 47.1,
+              "colourAtPoint": [
+                211,
+                204,
+                159
+              ]
+            }
+          }
+        },
+        "poi-airport": {
+          "flipY": {
+            "drawn": {
+              "x": 495.2,
+              "y": 756.7,
+              "inCanvas": true,
+              "shown": false,
+              "coveredBy": "div."
+            },
+            "world": [
+              0.5170078125,
+              0.08164355468749995,
+              0.013907744133125026
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 24.411422851562484
+            },
+            "bridge": {
+              "x": 495.3,
+              "y": 759.4,
+              "visible": true
+            },
+            "projectionErrorPx": 2.7,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                255,
+                255,
+                255
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                176,
+                176,
+                176
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 495.3,
+              "y": 53.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.9183564453125,
+              0.024264437331747157
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 274.58857714843754
+            },
+            "bridge": {
+              "x": 495.4,
+              "y": 52.8,
+              "visible": true
+            },
+            "projectionErrorPx": 1,
+            "tealNearDrawn": {
+              "nearestPx": 52.7,
+              "nearest": {
+                "x": 539,
+                "y": 83
+              },
+              "blobCentroid": {
+                "x": 546.4,
+                "y": 87.9
+              },
+              "blobPx": 61.4,
+              "colourAtPoint": [
+                144,
+                165,
+                173
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 53.3,
+              "nearest": {
+                "x": 539,
+                "y": 83
+              },
+              "blobCentroid": {
+                "x": 546.4,
+                "y": 87.9
+              },
+              "blobPx": 61.9,
+              "colourAtPoint": [
+                249,
+                250,
+                250
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "zoom-in-2",
+      "frame": {
+        "x": 168,
+        "y": 16,
+        "width": 1252,
+        "height": 802
+      },
+      "canvas": {
+        "x": 168,
+        "y": 38,
+        "width": 626,
+        "height": 737
+      },
+      "camera": {
+        "position": [
+          0.5,
+          0.4999989999999999,
+          0.9999999999994995
+        ],
+        "target": [
+          0.5,
+          0.5,
+          0
+        ],
+        "distance": 0.9999999999999994,
+        "polarDeg": 0.00005729196509083288,
+        "azimuthDeg": 0
+      },
+      "grid": {
+        "gw": 300,
+        "gh": 300,
+        "planeHeight": 1,
+        "view3d": true,
+        "minElevation": 170,
+        "mult": 3
+      },
+      "tealPixelsInCanvas": 2753,
+      "places": {
+        "poi-brookside-university": {
+          "flipY": {
+            "drawn": {
+              "x": 111.1,
+              "y": -68,
+              "inCanvas": false,
+              "shown": false,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.871107421875,
+              0.026939950195312486
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 260.461119140625
+            },
+            "bridge": {
+              "x": 110.1,
+              "y": -69.2,
+              "visible": false
+            },
+            "projectionErrorPx": 1.6,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 113.9,
+              "y": 877.4,
+              "inCanvas": false,
+              "shown": false,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.128892578125,
+              0.019589226044313554
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 38.538880859375
+            },
+            "bridge": {
+              "x": 111,
+              "y": 881,
+              "visible": false
+            },
+            "projectionErrorPx": 4.6,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            }
+          }
+        },
+        "poi-retirement-village": {
+          "flipY": {
+            "drawn": {
+              "x": 648.7,
+              "y": -15.8,
+              "inCanvas": false,
+              "shown": false,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.8347470703125,
+              0.013829873534892654
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 249.58937402343747
+            },
+            "bridge": {
+              "x": 650.7,
+              "y": -20.7,
+              "visible": false
+            },
+            "projectionErrorPx": 5.3,
+            "tealNearDrawn": {
+              "nearestPx": 62.6,
+              "nearest": {
+                "x": 621,
+                "y": 40
+              },
+              "blobCentroid": {
+                "x": 613.3,
+                "y": 44.6
+              },
+              "blobPx": 70,
+              "colourAtPoint": null
+            },
+            "tealNearBridge": {
+              "nearestPx": 68,
+              "nearest": {
+                "x": 621,
+                "y": 40
+              },
+              "blobCentroid": {
+                "x": 613.3,
+                "y": 44.6
+              },
+              "blobPx": 75.3,
+              "colourAtPoint": null
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 648.4,
+              "y": 828.1,
+              "inCanvas": false,
+              "shown": false,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.1652529296875,
+              0.012159825164482128
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 49.4106259765625
+            },
+            "bridge": {
+              "x": 650.6,
+              "y": 833.4,
+              "visible": false
+            },
+            "projectionErrorPx": 5.8,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            }
+          }
+        },
+        "poi-bend-elementary": {
+          "flipY": {
+            "drawn": {
+              "x": 654.1,
+              "y": 352.6,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.54278955078125,
+              0.013097481415962287
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 162.29407568359375
+            },
+            "bridge": {
+              "x": 656.2,
+              "y": 351.9,
+              "visible": true
+            },
+            "projectionErrorPx": 2.2,
+            "tealNearDrawn": {
+              "nearestPx": 6.3,
+              "nearest": {
+                "x": 656,
+                "y": 359
+              },
+              "blobCentroid": {
+                "x": 654.2,
+                "y": 357.2
+              },
+              "blobPx": 4.7,
+              "colourAtPoint": [
+                116,
+                155,
+                113
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 5,
+              "nearest": {
+                "x": 661,
+                "y": 352
+              },
+              "blobCentroid": {
+                "x": 654.2,
+                "y": 357.2
+              },
+              "blobPx": 5.7,
+              "colourAtPoint": [
+                126,
+                162,
+                123
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 654,
+              "y": 460.4,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.45721044921875,
+              0.012467324039640395
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 136.70592431640625
+            },
+            "bridge": {
+              "x": 656.2,
+              "y": 461.1,
+              "visible": true
+            },
+            "projectionErrorPx": 2.3,
+            "tealNearDrawn": {
+              "nearestPx": 42.4,
+              "nearest": {
+                "x": 678,
+                "y": 425
+              },
+              "blobCentroid": {
+                "x": 679.1,
+                "y": 422.4
+              },
+              "blobPx": 45.5,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 41.8,
+              "nearest": {
+                "x": 696,
+                "y": 449
+              },
+              "blobCentroid": {
+                "x": 695.6,
+                "y": 442
+              },
+              "blobPx": 43.8,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            }
+          }
+        },
+        "poi-grocery-store": {
+          "flipY": {
+            "drawn": {
+              "x": 287.1,
+              "y": 426,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.4845537109375,
+              0.015503997790750556
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 144.8815595703125
+            },
+            "bridge": {
+              "x": 285.1,
+              "y": 426.2,
+              "visible": true
+            },
+            "projectionErrorPx": 2,
+            "tealNearDrawn": {
+              "nearestPx": 7,
+              "nearest": {
+                "x": 287,
+                "y": 433
+              },
+              "blobCentroid": {
+                "x": 287.3,
+                "y": 430.9
+              },
+              "blobPx": 4.9,
+              "colourAtPoint": [
+                168,
+                146,
+                132
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 5.8,
+              "nearest": {
+                "x": 280,
+                "y": 423
+              },
+              "blobCentroid": {
+                "x": 287.3,
+                "y": 430.7
+              },
+              "blobPx": 5,
+              "colourAtPoint": [
+                168,
+                147,
+                133
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 287.1,
+              "y": 387,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.5154462890625,
+              0.015917268986833835
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 154.1184404296875
+            },
+            "bridge": {
+              "x": 285.1,
+              "y": 386.8,
+              "visible": true
+            },
+            "projectionErrorPx": 2,
+            "tealNearDrawn": {
+              "nearestPx": 24,
+              "nearest": {
+                "x": 287,
+                "y": 411
+              },
+              "blobCentroid": {
+                "x": 287.3,
+                "y": 426.9
+              },
+              "blobPx": 39.9,
+              "colourAtPoint": [
+                234,
+                229,
+                187
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 24,
+              "nearest": {
+                "x": 285,
+                "y": 411
+              },
+              "blobCentroid": {
+                "x": 287.2,
+                "y": 426.9
+              },
+              "blobPx": 40.1,
+              "colourAtPoint": [
+                231,
+                226,
+                181
+              ]
+            }
+          }
+        },
+        "poi-hospital": {
+          "flipY": {
+            "drawn": {
+              "x": 670.8,
+              "y": 626,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.32599267578125,
+              0.01364705882352941
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 97.47181005859376
+            },
+            "bridge": {
+              "x": 673.1,
+              "y": 628.6,
+              "visible": true
+            },
+            "projectionErrorPx": 3.4,
+            "tealNearDrawn": {
+              "nearestPx": 6.7,
+              "nearest": {
+                "x": 677,
+                "y": 629
+              },
+              "blobCentroid": {
+                "x": 670.7,
+                "y": 630.5
+              },
+              "blobPx": 4.6,
+              "colourAtPoint": [
+                171,
+                151,
+                136
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 674,
+                "y": 632
+              },
+              "blobCentroid": {
+                "x": 670.7,
+                "y": 630.5
+              },
+              "blobPx": 3.1,
+              "colourAtPoint": [
+                253,
+                253,
+                253
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 672.2,
+              "y": 185.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.67400732421875,
+              0.02070257474932701
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 201.52818994140625
+            },
+            "bridge": {
+              "x": 673.5,
+              "y": 183.9,
+              "visible": true
+            },
+            "projectionErrorPx": 2,
+            "tealNearDrawn": {
+              "nearestPx": 58.4,
+              "nearest": {
+                "x": 636,
+                "y": 139
+              },
+              "blobCentroid": {
+                "x": 630,
+                "y": 135.9
+              },
+              "blobPx": 65.1,
+              "colourAtPoint": [
+                197,
+                190,
+                140
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 58.9,
+              "nearest": {
+                "x": 636,
+                "y": 139
+              },
+              "blobCentroid": {
+                "x": 630,
+                "y": 135.9
+              },
+              "blobPx": 64.8,
+              "colourAtPoint": [
+                222,
+                216,
+                174
+              ]
+            }
+          }
+        },
+        "poi-airport": {
+          "flipY": {
+            "drawn": {
+              "x": 502.5,
+              "y": 934.3,
+              "inCanvas": false,
+              "shown": false,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.08164355468749995,
+              0.013907744133125026
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 24.411422851562484
+            },
+            "bridge": {
+              "x": 502.7,
+              "y": 940.4,
+              "visible": false
+            },
+            "projectionErrorPx": 6.1,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 502.7,
+              "y": -126.9,
+              "inCanvas": false,
+              "shown": false,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.9183564453125,
+              0.024264437331747157
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 274.58857714843754
+            },
+            "bridge": {
+              "x": 502.8,
+              "y": -129.2,
+              "visible": false
+            },
+            "projectionErrorPx": 2.3,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "after-reset-2",
+      "frame": {
+        "x": 168,
+        "y": 16,
+        "width": 1252,
+        "height": 802
+      },
+      "canvas": {
+        "x": 168,
+        "y": 38,
+        "width": 626,
+        "height": 737
+      },
+      "camera": {
+        "position": [
+          0.5,
+          0.49999800000001815,
+          1.999999982090012
+        ],
+        "target": [
+          0.5,
+          0.5,
+          0
+        ],
+        "distance": 1.9999999820910122,
+        "polarDeg": 0.00005729832627056611,
+        "azimuthDeg": 0
+      },
+      "grid": {
+        "gw": 300,
+        "gh": 300,
+        "planeHeight": 1,
+        "view3d": true,
+        "minElevation": 170,
+        "mult": 3
+      },
+      "tealPixelsInCanvas": 1336,
+      "places": {
+        "poi-brookside-university": {
+          "flipY": {
+            "drawn": {
+              "x": 298.6,
+              "y": 172.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.871107421875,
+              0.026939950195312486
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 260.461119140625
+            },
+            "bridge": {
+              "x": 298.3,
+              "y": 172.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.4,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 301,
+                "y": 175
+              },
+              "blobCentroid": {
+                "x": 298.9,
+                "y": 175.2
+              },
+              "blobPx": 2.7,
+              "colourAtPoint": [
+                197,
+                196,
+                180
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 4,
+              "nearest": {
+                "x": 298,
+                "y": 168
+              },
+              "blobCentroid": {
+                "x": 298.9,
+                "y": 175.2
+              },
+              "blobPx": 3.1,
+              "colourAtPoint": [
+                166,
+                169,
+                138
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 299.2,
+              "y": 639.6,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.128892578125,
+              0.019589226044313554
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 38.538880859375
+            },
+            "bridge": {
+              "x": 298.6,
+              "y": 640.5,
+              "visible": true
+            },
+            "projectionErrorPx": 1.1,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                228,
+                228,
+                228
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                220,
+                221,
+                222
+              ]
+            }
+          }
+        },
+        "poi-retirement-village": {
+          "flipY": {
+            "drawn": {
+              "x": 564.3,
+              "y": 196.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.8347470703125,
+              0.013829873534892654
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 249.58937402343747
+            },
+            "bridge": {
+              "x": 564.8,
+              "y": 195.6,
+              "visible": true
+            },
+            "projectionErrorPx": 1.3,
+            "tealNearDrawn": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 565,
+                "y": 200
+              },
+              "blobCentroid": {
+                "x": 563.2,
+                "y": 200.1
+              },
+              "blobPx": 3.5,
+              "colourAtPoint": [
+                181,
+                178,
+                153
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 567,
+                "y": 194
+              },
+              "blobCentroid": {
+                "x": 564.3,
+                "y": 199.3
+              },
+              "blobPx": 3.7,
+              "colourAtPoint": [
+                197,
+                195,
+                179
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 564.2,
+              "y": 616,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.1652529296875,
+              0.012159825164482128
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 49.4106259765625
+            },
+            "bridge": {
+              "x": 564.7,
+              "y": 617.3,
+              "visible": true
+            },
+            "projectionErrorPx": 1.4,
+            "tealNearDrawn": {
+              "nearestPx": 82.4,
+              "nearest": {
+                "x": 497,
+                "y": 664
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 90.8,
+              "colourAtPoint": [
+                83,
+                173,
+                255
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 82.7,
+              "nearest": {
+                "x": 497,
+                "y": 664
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 90.5,
+              "colourAtPoint": [
+                155,
+                187,
+                236
+              ]
+            }
+          }
+        },
+        "poi-bend-elementary": {
+          "flipY": {
+            "drawn": {
+              "x": 567,
+              "y": 379.7,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.54278955078125,
+              0.013097481415962287
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 162.29407568359375
+            },
+            "bridge": {
+              "x": 567.5,
+              "y": 379.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 569,
+                "y": 382
+              },
+              "blobCentroid": {
+                "x": 566.6,
+                "y": 385.2
+              },
+              "blobPx": 5.5,
+              "colourAtPoint": [
+                145,
+                176,
+                143
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.2,
+              "nearest": {
+                "x": 570,
+                "y": 381
+              },
+              "blobCentroid": {
+                "x": 566.7,
+                "y": 384.8
+              },
+              "blobPx": 5.3,
+              "colourAtPoint": [
+                203,
+                216,
+                202
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 567,
+              "y": 433.3,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.45721044921875,
+              0.012467324039640395
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 136.70592431640625
+            },
+            "bridge": {
+              "x": 567.5,
+              "y": 433.4,
+              "visible": true
+            },
+            "projectionErrorPx": 0.6,
+            "tealNearDrawn": {
+              "nearestPx": 21,
+              "nearest": {
+                "x": 576,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 570.9,
+                "y": 402.4
+              },
+              "blobPx": 31.1,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 21,
+              "nearest": {
+                "x": 576,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 570.9,
+                "y": 402.4
+              },
+              "blobPx": 31.2,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            }
+          }
+        },
+        "poi-grocery-store": {
+          "flipY": {
+            "drawn": {
+              "x": 384.8,
+              "y": 416.2,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.4845537109375,
+              0.015503997790750556
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 144.8815595703125
+            },
+            "bridge": {
+              "x": 384.3,
+              "y": 416.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 388,
+                "y": 417
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                184,
+                166,
+                154
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 381,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                180,
+                160,
+                148
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 384.8,
+              "y": 396.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.5154462890625,
+              0.015917268986833835
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 154.1184404296875
+            },
+            "bridge": {
+              "x": 384.3,
+              "y": 396.8,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 12,
+              "nearest": {
+                "x": 385,
+                "y": 409
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 21.7,
+              "colourAtPoint": [
+                241,
+                236,
+                199
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 12,
+              "nearest": {
+                "x": 384,
+                "y": 409
+              },
+              "blobCentroid": {
+                "x": 384.9,
+                "y": 418.6
+              },
+              "blobPx": 21.8,
+              "colourAtPoint": [
+                236,
+                230,
+                190
+              ]
+            }
+          }
+        },
+        "poi-hospital": {
+          "flipY": {
+            "drawn": {
+              "x": 575.3,
+              "y": 515.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.32599267578125,
+              0.01364705882352941
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 97.47181005859376
+            },
+            "bridge": {
+              "x": 575.8,
+              "y": 516.1,
+              "visible": true
+            },
+            "projectionErrorPx": 0.8,
+            "tealNearDrawn": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 578,
+                "y": 513
+              },
+              "blobCentroid": {
+                "x": 575.1,
+                "y": 517.8
+              },
+              "blobPx": 2.3,
+              "colourAtPoint": [
+                174,
+                155,
+                141
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.2,
+              "nearest": {
+                "x": 578,
+                "y": 517
+              },
+              "blobCentroid": {
+                "x": 575.1,
+                "y": 517.8
+              },
+              "blobPx": 1.8,
+              "colourAtPoint": [
+                220,
+                213,
+                209
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 575.6,
+              "y": 297.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.67400732421875,
+              0.02070257474932701
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 201.52818994140625
+            },
+            "bridge": {
+              "x": 575.9,
+              "y": 296.8,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 29.8,
+              "nearest": {
+                "x": 557,
+                "y": 274
+              },
+              "blobCentroid": {
+                "x": 544.6,
+                "y": 274.3
+              },
+              "blobPx": 38.5,
+              "colourAtPoint": [
+                208,
+                201,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 29.8,
+              "nearest": {
+                "x": 557,
+                "y": 274
+              },
+              "blobCentroid": {
+                "x": 544.6,
+                "y": 274.3
+              },
+              "blobPx": 38.6,
+              "colourAtPoint": [
+                208,
+                201,
+                155
+              ]
+            }
+          }
+        },
+        "poi-airport": {
+          "flipY": {
+            "drawn": {
+              "x": 491.7,
+              "y": 668.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.08164355468749995,
+              0.013907744133125026
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 24.411422851562484
+            },
+            "bridge": {
+              "x": 491.7,
+              "y": 670.1,
+              "visible": true
+            },
+            "projectionErrorPx": 1.5,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 494,
+                "y": 671
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                196,
+                184,
+                175
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 492,
+                "y": 672
+              },
+              "blobCentroid": {
+                "x": 491.9,
+                "y": 670.9
+              },
+              "blobPx": 0.9,
+              "colourAtPoint": [
+                239,
+                238,
+                236
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 491.7,
+              "y": 143.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.9183564453125,
+              0.024264437331747157
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 274.58857714843754
+            },
+            "bridge": {
+              "x": 491.7,
+              "y": 142.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.6,
+            "tealNearDrawn": {
+              "nearestPx": 38.8,
+              "nearest": {
+                "x": 524,
+                "y": 165
+              },
+              "blobCentroid": {
+                "x": 529.9,
+                "y": 174.7
+              },
+              "blobPx": 49.6,
+              "colourAtPoint": [
+                215,
+                221,
+                224
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 38.8,
+              "nearest": {
+                "x": 524,
+                "y": 165
+              },
+              "blobCentroid": {
+                "x": 529.9,
+                "y": 174.7
+              },
+              "blobPx": 49.9,
+              "colourAtPoint": [
+                215,
+                221,
+                224
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "truck200",
+      "frame": {
+        "x": 168,
+        "y": 16,
+        "width": 1252,
+        "height": 802
+      },
+      "canvas": {
+        "x": 168,
+        "y": 38,
+        "width": 626,
+        "height": 737
+      },
+      "camera": {
+        "position": [
+          0.17846567711036043,
+          0.49999799999999983,
+          1.999999999998999
+        ],
+        "target": [
+          0.17846567711036043,
+          0.5,
+          0
+        ],
+        "distance": 1.999999999999999,
+        "polarDeg": 0.00005729196509083288,
+        "azimuthDeg": 0
+      },
+      "grid": {
+        "gw": 300,
+        "gh": 300,
+        "planeHeight": 1,
+        "view3d": true,
+        "minElevation": 170,
+        "mult": 3
+      },
+      "tealPixelsInCanvas": 1352,
+      "places": {
+        "poi-brookside-university": {
+          "flipY": {
+            "drawn": {
+              "x": 501.3,
+              "y": 172.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.871107421875,
+              0.026939950195312486
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 260.461119140625
+            },
+            "bridge": {
+              "x": 501.3,
+              "y": 172.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.3,
+            "tealNearDrawn": {
+              "nearestPx": 3,
+              "nearest": {
+                "x": 501,
+                "y": 176
+              },
+              "blobCentroid": {
+                "x": 501.2,
+                "y": 175
+              },
+              "blobPx": 2.5,
+              "colourAtPoint": [
+                186,
+                187,
+                165
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 504,
+                "y": 170
+              },
+              "blobCentroid": {
+                "x": 501.2,
+                "y": 175
+              },
+              "blobPx": 2.8,
+              "colourAtPoint": [
+                170,
+                172,
+                144
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 501.2,
+              "y": 639.6,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.128892578125,
+              0.019589226044313554
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 38.538880859375
+            },
+            "bridge": {
+              "x": 501.3,
+              "y": 640.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.9,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                228,
+                229,
+                229
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                220,
+                221,
+                222
+              ]
+            }
+          }
+        },
+        "poi-retirement-village": {
+          "flipY": {
+            "drawn": {
+              "x": 765.7,
+              "y": 196.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.8347470703125,
+              0.013829873534892654
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 249.58937402343747
+            },
+            "bridge": {
+              "x": 767.3,
+              "y": 195.6,
+              "visible": true
+            },
+            "projectionErrorPx": 2,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 768,
+                "y": 199
+              },
+              "blobCentroid": {
+                "x": 765.5,
+                "y": 199.5
+              },
+              "blobPx": 2.7,
+              "colourAtPoint": [
+                186,
+                183,
+                162
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 769,
+                "y": 196
+              },
+              "blobCentroid": {
+                "x": 765.8,
+                "y": 199.3
+              },
+              "blobPx": 4,
+              "colourAtPoint": [
+                228,
+                228,
+                222
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 765.4,
+              "y": 616,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.1652529296875,
+              0.012159825164482128
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 49.4106259765625
+            },
+            "bridge": {
+              "x": 767.2,
+              "y": 617.3,
+              "visible": true
+            },
+            "projectionErrorPx": 2.2,
+            "tealNearDrawn": {
+              "nearestPx": 82.4,
+              "nearest": {
+                "x": 698,
+                "y": 664
+              },
+              "blobCentroid": {
+                "x": 692.9,
+                "y": 670.8
+              },
+              "blobPx": 90.9,
+              "colourAtPoint": [
+                83,
+                173,
+                255
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 83.5,
+              "nearest": {
+                "x": 698,
+                "y": 664
+              },
+              "blobCentroid": {
+                "x": 692.9,
+                "y": 670.8
+              },
+              "blobPx": 91.6,
+              "colourAtPoint": [
+                227,
+                208,
+                202
+              ]
+            }
+          }
+        },
+        "poi-bend-elementary": {
+          "flipY": {
+            "drawn": {
+              "x": 768.3,
+              "y": 379.7,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.54278955078125,
+              0.013097481415962287
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 162.29407568359375
+            },
+            "bridge": {
+              "x": 770,
+              "y": 379.5,
+              "visible": true
+            },
+            "projectionErrorPx": 1.7,
+            "tealNearDrawn": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 769,
+                "y": 383
+              },
+              "blobCentroid": {
+                "x": 767.5,
+                "y": 385.9
+              },
+              "blobPx": 6.2,
+              "colourAtPoint": [
+                136,
+                171,
+                134
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 772,
+                "y": 380
+              },
+              "blobCentroid": {
+                "x": 768,
+                "y": 383.8
+              },
+              "blobPx": 4.7,
+              "colourAtPoint": [
+                237,
+                241,
+                237
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 768.2,
+              "y": 433.3,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.45721044921875,
+              0.012467324039640395
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 136.70592431640625
+            },
+            "bridge": {
+              "x": 770,
+              "y": 433.4,
+              "visible": true
+            },
+            "projectionErrorPx": 1.8,
+            "tealNearDrawn": {
+              "nearestPx": 21,
+              "nearest": {
+                "x": 777,
+                "y": 414
+              },
+              "blobCentroid": {
+                "x": 772.2,
+                "y": 402.4
+              },
+              "blobPx": 31.1,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 19.4,
+              "nearest": {
+                "x": 789,
+                "y": 429
+              },
+              "blobCentroid": {
+                "x": 782.8,
+                "y": 422
+              },
+              "blobPx": 17.2,
+              "colourAtPoint": [
+                159,
+                217,
+                155
+              ]
+            }
+          }
+        },
+        "poi-grocery-store": {
+          "flipY": {
+            "drawn": {
+              "x": 586.4,
+              "y": 416.2,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.4845537109375,
+              0.015503997790750556
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 144.8815595703125
+            },
+            "bridge": {
+              "x": 586.9,
+              "y": 416.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 588,
+                "y": 419
+              },
+              "blobCentroid": {
+                "x": 586.6,
+                "y": 418.5
+              },
+              "blobPx": 2.3,
+              "colourAtPoint": [
+                171,
+                151,
+                136
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3,
+              "nearest": {
+                "x": 590,
+                "y": 416
+              },
+              "blobCentroid": {
+                "x": 586.6,
+                "y": 418.5
+              },
+              "blobPx": 2.3,
+              "colourAtPoint": [
+                191,
+                177,
+                167
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 586.4,
+              "y": 396.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.5154462890625,
+              0.015917268986833835
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 154.1184404296875
+            },
+            "bridge": {
+              "x": 586.9,
+              "y": 396.8,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 12,
+              "nearest": {
+                "x": 586,
+                "y": 409
+              },
+              "blobCentroid": {
+                "x": 586.4,
+                "y": 418.5
+              },
+              "blobPx": 21.7,
+              "colourAtPoint": [
+                238,
+                233,
+                194
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 12,
+              "nearest": {
+                "x": 587,
+                "y": 409
+              },
+              "blobCentroid": {
+                "x": 586.6,
+                "y": 418.5
+              },
+              "blobPx": 21.7,
+              "colourAtPoint": [
+                243,
+                238,
+                202
+              ]
+            }
+          }
+        },
+        "poi-hospital": {
+          "flipY": {
+            "drawn": {
+              "x": 776.6,
+              "y": 515.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.32599267578125,
+              0.01364705882352941
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 97.47181005859376
+            },
+            "bridge": {
+              "x": 778.4,
+              "y": 516.1,
+              "visible": true
+            },
+            "projectionErrorPx": 1.8,
+            "tealNearDrawn": {
+              "nearestPx": 3,
+              "nearest": {
+                "x": 780,
+                "y": 515
+              },
+              "blobCentroid": {
+                "x": 776.7,
+                "y": 517.7
+              },
+              "blobPx": 2.2,
+              "colourAtPoint": [
+                186,
+                170,
+                158
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 780,
+                "y": 516
+              },
+              "blobCentroid": {
+                "x": 776.7,
+                "y": 517.7
+              },
+              "blobPx": 2.3,
+              "colourAtPoint": [
+                242,
+                241,
+                240
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 777.7,
+              "y": 297.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.67400732421875,
+              0.02070257474932701
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 201.52818994140625
+            },
+            "bridge": {
+              "x": 778.7,
+              "y": 296.8,
+              "visible": true
+            },
+            "projectionErrorPx": 1.1,
+            "tealNearDrawn": {
+              "nearestPx": 30.5,
+              "nearest": {
+                "x": 758,
+                "y": 274
+              },
+              "blobCentroid": {
+                "x": 748.3,
+                "y": 272.8
+              },
+              "blobPx": 38.2,
+              "colourAtPoint": [
+                212,
+                206,
+                161
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 31.1,
+              "nearest": {
+                "x": 758,
+                "y": 274
+              },
+              "blobCentroid": {
+                "x": 748.3,
+                "y": 272.8
+              },
+              "blobPx": 38.8,
+              "colourAtPoint": [
+                227,
+                221,
+                180
+              ]
+            }
+          }
+        },
+        "poi-airport": {
+          "flipY": {
+            "drawn": {
+              "x": 693.1,
+              "y": 668.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.08164355468749995,
+              0.013907744133125026
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 24.411422851562484
+            },
+            "bridge": {
+              "x": 694.3,
+              "y": 670.1,
+              "visible": true
+            },
+            "projectionErrorPx": 1.9,
+            "tealNearDrawn": {
+              "nearestPx": 3,
+              "nearest": {
+                "x": 693,
+                "y": 672
+              },
+              "blobCentroid": {
+                "x": 692.9,
+                "y": 670.8
+              },
+              "blobPx": 2.3,
+              "colourAtPoint": [
+                192,
+                177,
+                167
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 696,
+                "y": 670
+              },
+              "blobCentroid": {
+                "x": 692.9,
+                "y": 670.8
+              },
+              "blobPx": 1.5,
+              "colourAtPoint": [
+                239,
+                241,
+                240
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 694.2,
+              "y": 143.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.9183564453125,
+              0.024264437331747157
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 274.58857714843754
+            },
+            "bridge": {
+              "x": 694.6,
+              "y": 142.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.7,
+            "tealNearDrawn": {
+              "nearestPx": 37.7,
+              "nearest": {
+                "x": 726,
+                "y": 163
+              },
+              "blobCentroid": {
+                "x": 733.1,
+                "y": 172.6
+              },
+              "blobPx": 48.8,
+              "colourAtPoint": [
+                194,
+                203,
+                207
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 36.9,
+              "nearest": {
+                "x": 726,
+                "y": 163
+              },
+              "blobCentroid": {
+                "x": 733.1,
+                "y": 172.6
+              },
+              "blobPx": 48.8,
+              "colourAtPoint": [
+                222,
+                230,
+                224
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "after-truck-reset",
+      "frame": {
+        "x": 168,
+        "y": 16,
+        "width": 1252,
+        "height": 802
+      },
+      "canvas": {
+        "x": 168,
+        "y": 38,
+        "width": 626,
+        "height": 737
+      },
+      "camera": {
+        "position": [
+          0.5000000000000018,
+          0.5,
+          1.9999999999999993
+        ],
+        "target": [
+          0.17846567711036043,
+          0.5,
+          0
+        ],
+        "distance": 2.025681199200925,
+        "polarDeg": 9.133129733608312,
+        "azimuthDeg": 90
+      },
+      "grid": {
+        "gw": 300,
+        "gh": 300,
+        "planeHeight": 1,
+        "view3d": true,
+        "minElevation": 170,
+        "mult": 3
+      },
+      "tealPixelsInCanvas": 1415,
+      "places": {
+        "poi-brookside-university": {
+          "flipY": {
+            "drawn": {
+              "x": 712.5,
+              "y": 423.7,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.871107421875,
+              0.026939950195312486
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 260.461119140625
+            },
+            "bridge": {
+              "x": 712.8,
+              "y": 423.4,
+              "visible": true
+            },
+            "projectionErrorPx": 0.4,
+            "tealNearDrawn": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 715,
+                "y": 426
+              },
+              "blobCentroid": {
+                "x": 709.9,
+                "y": 423.9
+              },
+              "blobPx": 2.7,
+              "colourAtPoint": [
+                182,
+                185,
+                162
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 715,
+                "y": 421
+              },
+              "blobCentroid": {
+                "x": 709.9,
+                "y": 423.9
+              },
+              "blobPx": 3,
+              "colourAtPoint": [
+                171,
+                177,
+                145
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 250.3,
+              "y": 424.3,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.21066748046875,
+              0.128892578125,
+              0.019589226044313554
+            ],
+            "cell": {
+              "x": 62.98957666015625,
+              "y": 38.538880859375
+            },
+            "bridge": {
+              "x": 249.4,
+              "y": 423.7,
+              "visible": true
+            },
+            "projectionErrorPx": 1.1,
+            "tealNearDrawn": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                193,
+                195,
+                197
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": null,
+              "nearest": null,
+              "blobCentroid": null,
+              "blobPx": null,
+              "colourAtPoint": [
+                230,
+                230,
+                230
+              ]
+            }
+          }
+        },
+        "poi-retirement-village": {
+          "flipY": {
+            "drawn": {
+              "x": 695.7,
+              "y": 692.9,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.8347470703125,
+              0.013829873534892654
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 249.58937402343747
+            },
+            "bridge": {
+              "x": 696.9,
+              "y": 693.4,
+              "visible": true
+            },
+            "projectionErrorPx": 1.3,
+            "tealNearDrawn": {
+              "nearestPx": 3,
+              "nearest": {
+                "x": 699,
+                "y": 693
+              },
+              "blobCentroid": {
+                "x": 693.3,
+                "y": 692.7
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                182,
+                179,
+                157
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2,
+              "nearest": {
+                "x": 699,
+                "y": 693
+              },
+              "blobCentroid": {
+                "x": 693.3,
+                "y": 692.7
+              },
+              "blobPx": 3.7,
+              "colourAtPoint": [
+                224,
+                223,
+                216
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 266.5,
+              "y": 692.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.63295703125,
+              0.1652529296875,
+              0.012159825164482128
+            ],
+            "cell": {
+              "x": 189.25415234375,
+              "y": 49.4106259765625
+            },
+            "bridge": {
+              "x": 265.1,
+              "y": 693.3,
+              "visible": true
+            },
+            "projectionErrorPx": 1.5,
+            "tealNearDrawn": {
+              "nearestPx": 85.4,
+              "nearest": {
+                "x": 218,
+                "y": 623
+              },
+              "blobCentroid": {
+                "x": 212.8,
+                "y": 617.4
+              },
+              "blobPx": 92.5,
+              "colourAtPoint": [
+                159,
+                188,
+                233
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 84.3,
+              "nearest": {
+                "x": 218,
+                "y": 623
+              },
+              "blobCentroid": {
+                "x": 212.8,
+                "y": 617.4
+              },
+              "blobPx": 92.2,
+              "colourAtPoint": [
+                111,
+                177,
+                250
+              ]
+            }
+          }
+        },
+        "poi-bend-elementary": {
+          "flipY": {
+            "drawn": {
+              "x": 508.4,
+              "y": 695.7,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.54278955078125,
+              0.013097481415962287
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 162.29407568359375
+            },
+            "bridge": {
+              "x": 508.6,
+              "y": 696.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.6,
+            "tealNearDrawn": {
+              "nearestPx": 3.2,
+              "nearest": {
+                "x": 507,
+                "y": 699
+              },
+              "blobCentroid": {
+                "x": 504.9,
+                "y": 695.5
+              },
+              "blobPx": 3.5,
+              "colourAtPoint": [
+                141,
+                173,
+                139
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 511,
+                "y": 698
+              },
+              "blobCentroid": {
+                "x": 505.6,
+                "y": 695.4
+              },
+              "blobPx": 3.2,
+              "colourAtPoint": [
+                164,
+                186,
+                162
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 453.6,
+              "y": 695.7,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.637333984375,
+              0.45721044921875,
+              0.012467324039640395
+            ],
+            "cell": {
+              "x": 190.562861328125,
+              "y": 136.70592431640625
+            },
+            "bridge": {
+              "x": 453.4,
+              "y": 696.2,
+              "visible": true
+            },
+            "projectionErrorPx": 0.6,
+            "tealNearDrawn": {
+              "nearestPx": 20.6,
+              "nearest": {
+                "x": 472,
+                "y": 706
+              },
+              "blobCentroid": {
+                "x": 484.1,
+                "y": 701.1
+              },
+              "blobPx": 31,
+              "colourAtPoint": [
+                160,
+                217,
+                156
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 21.5,
+              "nearest": {
+                "x": 472,
+                "y": 706
+              },
+              "blobCentroid": {
+                "x": 484.1,
+                "y": 701.1
+              },
+              "blobPx": 31.1,
+              "colourAtPoint": [
+                159,
+                216,
+                155
+              ]
+            }
+          }
+        },
+        "poi-grocery-store": {
+          "flipY": {
+            "drawn": {
+              "x": 471.3,
+              "y": 509.1,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.4845537109375,
+              0.015503997790750556
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 144.8815595703125
+            },
+            "bridge": {
+              "x": 471.3,
+              "y": 508.6,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 474,
+                "y": 511
+              },
+              "blobCentroid": {
+                "x": 468.8,
+                "y": 509.1
+              },
+              "blobPx": 2.5,
+              "colourAtPoint": [
+                180,
+                161,
+                148
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 474,
+                "y": 511
+              },
+              "blobCentroid": {
+                "x": 468.8,
+                "y": 509.1
+              },
+              "blobPx": 2.5,
+              "colourAtPoint": [
+                180,
+                161,
+                148
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 490.7,
+              "y": 509,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.34658837890625,
+              0.5154462890625,
+              0.015917268986833835
+            ],
+            "cell": {
+              "x": 103.62992529296875,
+              "y": 154.1184404296875
+            },
+            "bridge": {
+              "x": 490.7,
+              "y": 508.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 14,
+              "nearest": {
+                "x": 477,
+                "y": 509
+              },
+              "blobCentroid": {
+                "x": 468.8,
+                "y": 509.1
+              },
+              "blobPx": 21.9,
+              "colourAtPoint": [
+                240,
+                234,
+                196
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 14,
+              "nearest": {
+                "x": 477,
+                "y": 509
+              },
+              "blobCentroid": {
+                "x": 468.8,
+                "y": 509.1
+              },
+              "blobPx": 21.9,
+              "colourAtPoint": [
+                240,
+                234,
+                196
+              ]
+            }
+          }
+        },
+        "poi-hospital": {
+          "flipY": {
+            "drawn": {
+              "x": 369.3,
+              "y": 704.4,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.32599267578125,
+              0.01364705882352941
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 97.47181005859376
+            },
+            "bridge": {
+              "x": 368.6,
+              "y": 705,
+              "visible": true
+            },
+            "projectionErrorPx": 0.9,
+            "tealNearDrawn": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 372,
+                "y": 706
+              },
+              "blobCentroid": {
+                "x": 366.8,
+                "y": 704.4
+              },
+              "blobPx": 2.5,
+              "colourAtPoint": [
+                175,
+                156,
+                142
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 3,
+              "nearest": {
+                "x": 369,
+                "y": 708
+              },
+              "blobCentroid": {
+                "x": 366.8,
+                "y": 704.4
+              },
+              "blobPx": 1.9,
+              "colourAtPoint": [
+                192,
+                178,
+                168
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 593.1,
+              "y": 704.8,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.650517578125,
+              0.67400732421875,
+              0.02070257474932701
+            ],
+            "cell": {
+              "x": 194.504755859375,
+              "y": 201.52818994140625
+            },
+            "bridge": {
+              "x": 593.5,
+              "y": 705.1,
+              "visible": true
+            },
+            "projectionErrorPx": 0.5,
+            "tealNearDrawn": {
+              "nearestPx": 30.4,
+              "nearest": {
+                "x": 615,
+                "y": 684
+              },
+              "blobCentroid": {
+                "x": 616.9,
+                "y": 674.1
+              },
+              "blobPx": 38.8,
+              "colourAtPoint": [
+                209,
+                203,
+                157
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 29.7,
+              "nearest": {
+                "x": 615,
+                "y": 684
+              },
+              "blobCentroid": {
+                "x": 616.9,
+                "y": 674.1
+              },
+              "blobPx": 38.8,
+              "colourAtPoint": [
+                221,
+                215,
+                172
+              ]
+            }
+          }
+        },
+        "poi-airport": {
+          "flipY": {
+            "drawn": {
+              "x": 215.2,
+              "y": 617.4,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.08164355468749995,
+              0.013907744133125026
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 24.411422851562484
+            },
+            "bridge": {
+              "x": 213.7,
+              "y": 617.5,
+              "visible": true
+            },
+            "projectionErrorPx": 1.5,
+            "tealNearDrawn": {
+              "nearestPx": 3.6,
+              "nearest": {
+                "x": 218,
+                "y": 619
+              },
+              "blobCentroid": {
+                "x": 212.8,
+                "y": 617.4
+              },
+              "blobPx": 2.4,
+              "colourAtPoint": [
+                182,
+                164,
+                155
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 2.8,
+              "nearest": {
+                "x": 212,
+                "y": 620
+              },
+              "blobCentroid": {
+                "x": 212.8,
+                "y": 617.4
+              },
+              "blobPx": 0.9,
+              "colourAtPoint": [
+                191,
+                176,
+                167
+              ]
+            }
+          },
+          "noFlipY": {
+            "drawn": {
+              "x": 748.2,
+              "y": 617.5,
+              "inCanvas": true,
+              "shown": true,
+              "coveredBy": null
+            },
+            "world": [
+              0.5170078125,
+              0.9183564453125,
+              0.024264437331747157
+            ],
+            "cell": {
+              "x": 154.58533593750002,
+              "y": 274.58857714843754
+            },
+            "bridge": {
+              "x": 748.7,
+              "y": 617.5,
+              "visible": true
+            },
+            "projectionErrorPx": 0.6,
+            "tealNearDrawn": {
+              "nearestPx": 39.7,
+              "nearest": {
+                "x": 726,
+                "y": 651
+              },
+              "blobCentroid": {
+                "x": 718.2,
+                "y": 656.7
+              },
+              "blobPx": 49.4,
+              "colourAtPoint": [
+                250,
+                250,
+                250
+              ]
+            },
+            "tealNearBridge": {
+              "nearestPx": 40.2,
+              "nearest": {
+                "x": 726,
+                "y": 651
+              },
+              "blobCentroid": {
+                "x": 718.2,
+                "y": 656.7
+              },
+              "blobPx": 49.7,
+              "colourAtPoint": [
+                154,
+                192,
+                152
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -168,6 +168,16 @@ export const FLOOD_OPENING = {
   ],
 } as const satisfies OpeningContent;
 
+// Plan 018, unit I3 (the owner's answer c5: the opening names the river town and the coming storm): an opening's
+// scenario caption, as the id of a row of the flood scaffolding wording table (FLOOD_SCAFFOLD_WORDS, W7). Its words
+// come only through features/scaffold-words.ts (TD5): shown when the row is approved, or marked as a draft with
+// `drafts=1`, else not drawn at all. Kept apart from FLOOD_OPENING so its approved captions and questions are not
+// touched. The "Why?" plan 018 I3 also named is withdrawn by the owner (D16: "If we already have three questions in
+// the opening, we don't need a "Why?" there."): nothing here asks it.
+export const OPENING_SCENARIO_CAPTIONS: { readonly [id in OpeningId]?: string } = {
+  "flood-opening": "W7-caption",
+};
+
 // One table per simulation, by simulation key. A simulation not listed has no opening.
 export const OPENINGS: { readonly [sim: string]: OpeningContent } = {
   "wildfire-model": WILDFIRE_OPENING,

@@ -182,17 +182,17 @@
       "id": "map",
       "kind": "display",
       "name": "the map itself (where the water is: along the river, higher ground, the far bank, downstream, a protected place)",
-      "targets": [],
-      "targetsBasis": "None. No anchor or region names the flood map or a place on it: FLOOD_ANCHORS holds the side panel, its tabs, the camera buttons and the bottom bar, and FLOOD_REGION_NAMES only the three gauge markers. The places G3 reads (along the river, higher ground, the protected place, the far bank, downstream) have no region.",
+      "targets": ["region:river-at-gauge-1", "region:river-at-gauge-2", "region:river-at-gauge-3", "region:poi-general-store", "region:poi-brookside-university", "region:poi-retirement-village", "region:poi-bend-elementary", "region:poi-grocery-store", "region:poi-hospital", "region:poi-airport", "region:poi-3d-movie-theater", "region:poi-silver-high-school", "region:poi-riverdale-mall", "region:poi-amusement-park"],
+      "targetsBasis": "FLOOD_REGION_NAMES (plan 013, N1): the river at each gauge's site (river-at-gauge-1..3, on every page) and the points of interest drawn on the page's period map (poi-*; the owner's answers m1 and m2 of 2026-12-05). The bridge projects each with the student's live camera; a place off the view or under the simulation's own controls is refused (D3, m3).",
       "pages": ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"],
       "pagesBasis": "The map is the simulation's view on every page.",
-      "tour": null,
-      "plain": null,
-      "noTour": "No anchor: nothing in flood's vocabulary names the map or a place on it, so Hazbot has nothing to point at that would mean \"the map\" rather than a camera button or a gauge. A region for the map or its places would be a new region derived by the bridge (a change to the simulation adapter, out of scope for G14).",
+      "tour": ["lookAt region:river-at-gauge-1:0", "pointAt region:river-at-gauge-1:0", "wait 1500ms", "lookAt region:river-at-gauge-2:0", "pointAt region:river-at-gauge-2:0", "wait 1500ms", "clearPulse", "goHome"],
+      "plain": { "looks": "the river at gauge 1, then the river at gauge 2 on the map", "points": "the river at gauge 1, then the river at gauge 2 on the map", "pulses": "nothing (a region cannot be pulsed; a pulse is a ring on a control)" },
+      "noTour": null,
       "use": { "kind": "not-observable", "reason": "The map is on screen whenever the page is; looking at it logs no event (the consulted fold's `display-on-screen-without-an-event`)." },
       "useBasis": "No event.",
       "notes": [],
-      "owner": { "answer": "approve", "note": "We should make a plan for how to enable navigation/pointing on the flood map" }
+      "owner": { "answer": "approve", "note": "Approve the tour. No need for my added review — go with your recommendation on the row." }
     },
     {
       "id": "time-slider",

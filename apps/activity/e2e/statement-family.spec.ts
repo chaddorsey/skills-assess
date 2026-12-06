@@ -1,7 +1,8 @@
 // Plan 007, unit T6: the T3 spec (statement.spec.ts, which this file does not
 // change) with a FAMILY MEMBER as the poser. A2P5 ("The lay of the land"),
 // `engine=causal`, the family on the page (`family=1`: chick, crocodile and
-// rabbit). Amendment 11's sequence with amendment 12's statement (ST-W-012):
+// rabbit), and (plan 018 FT2) the test switch `signs=1`: the single sign is
+// retired from the product (the owner, 2026-12-06) and kept behind it. Amendment 11's sequence with amendment 12's statement (ST-W-012):
 //  1. one run completed as a student would (a spark in each zone through the
 //     simulation's own Spark button and a click on the terrain, then Start);
 //  2. ST-W-012 posed THROUGH THE FAMILY with the debug handle's
@@ -94,7 +95,9 @@ function candidates(s: CellState, zone: number, want: "top" | "bottom"): (Point 
 }
 
 async function boot(page: Page): Promise<FrameLocator> {
-  await page.goto("/?page=a2p5&engine=causal&family=1", { waitUntil: "commit" });
+  // Plan 018 FT2 (changed in the open; the owner, 2026-12-06, "yes retire it"): wildfire's single sign is retired
+  // from the product and kept behind the test switch `signs=1`; this spec exercises that path, so it passes it.
+  await page.goto("/?page=a2p5&engine=causal&family=1&signs=1", { waitUntil: "commit" });
   await page.waitForFunction(() => !!(window as any).__hazbot?.statement && !!(window as any).__hazbot?.engine, undefined, { timeout: 600_000 });
   const sim = page.frameLocator(SIM);
   await expect(sim.locator('[data-testid="start-button"]')).toBeVisible({ timeout: 600_000 });

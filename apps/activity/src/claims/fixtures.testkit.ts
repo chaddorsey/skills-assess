@@ -109,7 +109,7 @@ export function wildfireSynthetic(): readonly EvidenceEntry[] {
 
 // ---- Flood: one record over three pages.
 
-function floodRecord(name: string) {
+export function floodRecord(name: string) {
   let t = 1796084130000;
   return createRecord({ store: createMemoryStore([], "flooding-model"), now: () => ++t, sessionId: name, runLifecycle: floodRunLifecycle });
 }
