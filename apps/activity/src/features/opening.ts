@@ -47,6 +47,7 @@ import {
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import { scaffoldWording } from "./scaffold-words";
+import { pageSearch } from "../defaults";
 
 // ---- Pure: the switch, the page, versions ---------------------------------------------
 
@@ -297,7 +298,7 @@ export function mountOpening(
   record: Pick<EvidenceRecord, "append" | "entries" | "subscribe">,
   page: string,
   onDismissed: () => void,
-  search: string = window.location.search,
+  search: string = pageSearch(),
 ): Opening | null {
   const form = openingForm(search);
   if (form === null) return null;

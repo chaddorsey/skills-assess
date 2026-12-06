@@ -21,5 +21,9 @@ export default defineConfig({
     // (for example the owner's own `npm run dev`).
     reuseExistingServer: process.env.HAZBOT_REUSE_SERVER === "1",
     timeout: 60_000,
+    // Plan 018, unit DF1: the defaults profile is OFF for every spec (src/defaults.ts), so the specs run against the
+    // page as it was before DF1; a spec that wants it passes `defaults=on` in its URL. A reused server
+    // (HAZBOT_REUSE_SERVER=1) must have been started with the same value (tools/e2e/warm-server.sh does).
+    env: { VITE_HAZBOT_DEFAULTS: "off" },
   },
 });

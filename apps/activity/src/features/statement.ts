@@ -114,6 +114,7 @@ import { createFamilyPoser, createTriadPoser, runOpen, signsOn, signWordsFor, tr
 import { scaffoldWording } from "./scaffold-words";
 import { runChoices as wildfireRunChoices } from "./thinking";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_G15 as WG15, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
+import { pageSearch } from "../defaults";
 
 export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 // Plan 012, G15: `responses`, when a row has it, decides whether the card
@@ -974,7 +975,7 @@ export function mountStatement(
   ctx: Pick<FeatureContext, "surface" | "debug">,
   record: EvidenceRecord,
   family?: StatementFamily,
-  search: string = typeof window === "undefined" ? "" : window.location.search,
+  search: string = pageSearch(),
 ): StatementPoser {
   const card = createStatementCard(ctx.surface.thinking, record, WILDFIRE_STATEMENTS, { certainty: certaintyOn(search) });
   // Plan 018, unit FT2 (the owner, 2026-12-06, "yes retire it"): wildfire's single sibling sign is retired. With the

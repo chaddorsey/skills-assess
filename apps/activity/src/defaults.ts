@@ -1,0 +1,94 @@
+// Plan 018, unit DF1 (plan 018 "Amendment 2026-12-06 (unit DF1: defaults on)"; the owner's G1-1, "Turn them all on
+// -- we'll check the wording by testing this -- nothing goes to students anyway; we're only testing internally now",
+// with "all on means family by default, yes" for both simulations and triads on both).
+//
+// One defaults profile, merged into the page's URL parameters at boot (main.ts) BEFORE any feature reads them:
+// a parameter the URL names wins (even with an empty value, so `family=` or `claims=0` turns one off); a parameter
+// the URL omits takes the profile's value. Every feature reads the merged parameters through `pageSearch()` (or the
+// `search` main.ts hands it); none reads `window.location.search` itself. The parse functions are unchanged.
+//
+// Whether the profile applies: `defaults=on` or `defaults=off` in the URL decides; otherwise the build-time value
+// `VITE_HAZBOT_DEFAULTS` (main.ts reads it): "off" in the Playwright configuration (playwright.config.ts, and the
+// warm e2e server), so the existing specs run against the page without the profile; anything else (the dev server,
+// a build) means on. With the profile off the merged parameters are the URL's own, byte for byte.
+//
+// Not in the profile (unchanged behaviour): `signs=1` (a test switch since FS1 and FT2), `model=`, `script=`,
+// `opening=`, `tour=`, `affordance=`, `inspect=`, `certainty=`, `nextbutton=`, `sim=`, `page=`.
+
+export const DEFAULTS_PARAM = "defaults";
+// The build-time value's name (Vite exposes `VITE_*` to the page as `import.meta.env.VITE_*`).
+export const DEFAULTS_BUILD_ENV = "VITE_HAZBOT_DEFAULTS";
+
+// The profile, by simulation key (sims/index.ts). A simulation not named here gets nothing.
+// Order is the order in which omitted parameters are appended.
+export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [string, string])[]>> = {
+  "flooding-model": [
+    ["claims", "1"],
+    ["statements", "1"],
+    ["facts", "1"],
+    ["tiers", "1"],
+    ["situations", "1"],
+    ["ask", "1"],
+    ["revisit", "1"],
+    ["glosses", "1"],
+    ["resources", "1"],
+    ["flood-ladder", "1"],
+    ["triads", "1"],
+    ["drafts", "1"],
+    ["open", "1"],
+    ["family", "1"],
+  ],
+  "wildfire-model": [
+    ["engine", "causal"],
+    ["triads", "1"],
+    ["family", "1"],
+  ],
+};
+
+export type DefaultsSource = "url" | "build";
+export interface DefaultsChoice {
+  readonly on: boolean;
+  // Where the choice came from: the URL's `defaults=on|off`, or the build-time value.
+  readonly source: DefaultsSource;
+}
+
+// The URL's `defaults=on|off` wins; any other value (or none) leaves the choice to the build-time value, which is
+// on unless it is exactly "off".
+export function defaultsChoice(search: string, build: string | undefined): DefaultsChoice {
+  const v = new URLSearchParams(search).get(DEFAULTS_PARAM);
+  if (v === "on") return { on: true, source: "url" };
+  if (v === "off") return { on: false, source: "url" };
+  return { on: build !== "off", source: "build" };
+}
+
+export interface MergedSearch {
+  // The merged query string, with its leading "?" when it has any parameter ("" when none), as location.search.
+  readonly search: string;
+  readonly on: boolean;
+  readonly source: DefaultsSource;
+  // The profile's parameters the URL omitted, in the order appended (empty with the profile off).
+  readonly added: readonly string[];
+}
+
+// Pure. With the profile off, `search` is returned unchanged (byte-identical). With it on, the URL's own text is
+// kept as it is and each profile parameter it does not name is appended as `&key=value`.
+export function mergeDefaults(search: string, simKey: string | null, choice: DefaultsChoice): MergedSearch {
+  if (!choice.on || simKey === null) return { search, on: choice.on, source: choice.source, added: [] };
+  const given = new URLSearchParams(search);
+  const missing = (DEFAULTS_PROFILE[simKey] ?? []).filter(([k]) => !given.has(k));
+  if (missing.length === 0) return { search, on: true, source: choice.source, added: [] };
+  const tail = new URLSearchParams(missing.map(([k, v]) => [k, v])).toString();
+  const base = search === "" || search === "?" ? "?" : `${search}&`;
+  return { search: `${base}${tail}`, on: true, source: choice.source, added: missing.map(([k, v]) => `${k}=${v}`) };
+}
+
+// The page's merged parameters, set once by main.ts at boot. Until set (unit tests, which pass their own search
+// strings), it is the address bar's own, as before DF1. `null` unsets it (tests only).
+let merged: string | null = null;
+export function setPageSearch(search: string | null): void {
+  merged = search;
+}
+export function pageSearch(): string {
+  if (merged !== null) return merged;
+  return typeof window === "undefined" ? "" : window.location.search;
+}

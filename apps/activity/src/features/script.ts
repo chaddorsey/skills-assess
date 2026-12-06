@@ -23,6 +23,7 @@ import type { Dispatcher } from "../actions/dispatcher";
 import type { PageFamily } from "./actions";
 import { isPagePredicate, parseScript, type ScriptPredicateName, type SimpleStep, type Step } from "../sources/script/language";
 import { runScript, type PagePredicatePort, type ScriptRun } from "../sources/script/runner";
+import { pageSearch } from "../defaults";
 
 export interface ScriptFeature {
   // The running script, or null when none was asked for or it failed to parse.
@@ -74,7 +75,7 @@ export function mountScript(
   dispatcher: Dispatcher,
   stream: { subscribe(listener: (event: StreamEvent) => void): () => void },
   sim: Pick<SimAdapter, "key" | "scripts" | "predicates">,
-  search: string = window.location.search,
+  search: string = pageSearch(),
   family?: Pick<PageFamily, "loading">,
 ): ScriptFeature {
   const name = new URLSearchParams(search).get("script");

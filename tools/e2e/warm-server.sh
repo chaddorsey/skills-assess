@@ -21,7 +21,8 @@ case $CMD in
   start)
     if running; then echo "warm server already running on $PORT (pid $(cat "$PIDFILE"))"; exit 0; fi
     if curl -s -o /dev/null "http://localhost:$PORT/"; then echo "port $PORT is in use by another process; choose another" >&2; exit 1; fi
-    cd "$APP" && nohup npx vite --port "$PORT" --strictPort > "$LOG" 2>&1 &
+    # Plan 018, unit DF1: the defaults profile OFF, as in playwright.config.ts.
+    cd "$APP" && VITE_HAZBOT_DEFAULTS=off nohup npx vite --port "$PORT" --strictPort > "$LOG" 2>&1 &
     echo $! > "$PIDFILE"
     for _ in $(seq 1 60); do curl -s -o /dev/null "http://localhost:$PORT/" && { echo "warm server on $PORT (pid $(cat "$PIDFILE"))"; exit 0; }; sleep 1; done
     echo "warm server did not answer on $PORT within 60 s; see $LOG" >&2; exit 1 ;;
