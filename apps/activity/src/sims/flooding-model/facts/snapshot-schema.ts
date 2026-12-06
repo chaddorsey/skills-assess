@@ -371,12 +371,16 @@ export const FLOOD_SNAPSHOT_TIERS_FIELDS: readonly FloodSnapshotField[] = [
   },
 ];
 
+export const FLOOD_SNAPSHOT_TIERS_SCHEMA_ID = "hazbot-flood-snapshot.tiers.schema.json";
+
 export function buildFloodSnapshotSchema(options?: { readonly tiers?: boolean }): Json {
   const tiers = options?.tiers === true;
   const optional = tiers ? [...FLOOD_SNAPSHOT_OPTIONAL_FIELDS, ...FLOOD_SNAPSHOT_TIERS_FIELDS] : FLOOD_SNAPSHOT_OPTIONAL_FIELDS;
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema",
-    $id: FLOOD_SNAPSHOT_SCHEMA_ID,
+    // Plan 018, F2 review: the tiers schema has its own $id, so the two schemas
+    // never claim one identifier.
+    $id: tiers ? FLOOD_SNAPSHOT_TIERS_SCHEMA_ID : FLOOD_SNAPSHOT_SCHEMA_ID,
     title: tiers ? "Hazbot flood snapshot, with tiers" : "Hazbot flood snapshot",
     ...obj(
       Object.fromEntries(FLOOD_SNAPSHOT_FIELDS.map((f) => [f.key, f.schema])),

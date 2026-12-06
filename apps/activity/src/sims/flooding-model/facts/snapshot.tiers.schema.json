@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "hazbot-flood-snapshot.schema.json",
+  "$id": "hazbot-flood-snapshot.tiers.schema.json",
   "title": "Hazbot flood snapshot, with tiers",
   "type": "object",
   "required": [
