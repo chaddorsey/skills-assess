@@ -19,9 +19,12 @@ and paste. The `--check` run fails if a row id or a citation printed in the scri
 **The rules every row inherits** (flood's, from plan 018 P4 and the owner's answers c3 and c4, applied here as a
 proposal, not as the owner's ruling for wildfire):
 
-- A card is a title and at most two short sentences, openable in our page's column. It is brought up by the family
-  (a sibling looks at the column), never by Hazbot, and never as a reply to a stance it contradicts (the row's "Never
-  offered in reply to").
+- A card is a title and at most two short sentences. **Corrected by the orchestrator (2026-12-06):** R0 first wrote
+  plan 018 P4's rule ("brought up by the family ... never by Hazbot"), which the owner replaced for flood: the
+  interface presents resource cards in the tray opposite our column, and Hazbot ushers each in with a wordless point;
+  the family presents only claim statements (plan 018 amendments "(resource cards: who presents them)", RC1, RC2: once
+  per student, then it stays in the tray). R2 follows that for wildfire. A card is still never offered as a reply to a
+  stance it contradicts (the row's "Never offered in reply to").
 - The note is openable from the page from the start; the family may point to it. It is never used to correct a stance.
 - A picture is used only if its licence is established. One picture's credit states a licence (CC BY 3.0 US, the
   fire-scar crosscut on a1p3; not checked online). Every other picture is **licence not established**, so every other
