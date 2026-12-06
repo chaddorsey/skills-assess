@@ -14,7 +14,7 @@
 // the end are read, as part of the run's set-up (plan 011 F3, decision D3). Flood has no statement entries yet; the
 // shared statement helper is applied and finds none.
 
-import { FLOOD_IDEA_NODES, FLOOD_STATEMENTS, type EvidenceEntry, type StatementCitedEntry, type StatementUncitedEntry, type StudentEventEntry } from "@hazbot/contracts";
+import { FLOOD_IDEA_NODES, FLOOD_STATEMENTS, type EvidenceEntry, type StudentEventEntry } from "@hazbot/contracts";
 import {
   bearsOnClaimKind,
   itemsFromDrafts,
@@ -36,7 +36,6 @@ import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
 import { createFloodRunTracker, floodRunLifecycle } from "../run-lifecycle";
 import { FLOOD_SETTINGS, floodCase, floodDimensionOf, floodRunCase, type FloodCase } from "../facts/settings";
-import { buildFloodSnapshot } from "../facts/snapshot";
 
 export { floodCase };
 
@@ -68,51 +67,6 @@ export function floodStatementsCompete(a: string, b: string): boolean {
 }
 
 interface FloodRun extends RunView<FloodCase>, CompletedRunRef {}
-
-// Plan 018, unit R1 (partial; docs/completion/018-R1.md): new facets on the
-// statement items, read from the flood snapshot's `claimTiers` part (unit F4,
-// option `claimTiers: true`; unit F3's tiers). Labels only, read by no rule:
-//  - `tier` on every item whose act is a cited agree or disagree, and which
-//    rests on no other answer: "attested"
-//    when F3 lists the answer as attested (a cited run holds an exposed piece
-//    of the claim), "cited-does-not-match-exposed" when F3 lists it as a
-//    mismatch (design section 10: "recorded as a mismatch; no inference"). An
-//    answer citing two runs can carry both. No value when the statement has no
-//    claim record (F3 reads only claims of FLOOD_CLAIM_MAP).
-//  - `noEvidence` on every such item whose act is an uncited agree or disagree
-//    (unit I1): the answer's own reason, "not-seen-yet", "none-of-these" or
-//    "cannot-show".
-// The snapshot is built only when the page holds a cited answer. Facets never
-// change an item's descriptor, seqs, assistance or what it bears on.
-export const FLOOD_TIER_FACET = { attested: "attested", mismatch: "cited-does-not-match-exposed" } as const;
-
-function withStanceFacets(entries: readonly EvidenceEntry[], page: string, drafts: readonly ItemDraft[]): ItemDraft[] {
-  const answers = new Map<number, StatementCitedEntry | StatementUncitedEntry>();
-  for (const e of entries) {
-    if (e.kind === "statement" && e.rung === page && (e.response === "agree" || e.response === "disagree")) answers.set(e.seq, e as StatementCitedEntry | StatementUncitedEntry);
-  }
-  if (answers.size === 0) return [...drafts];
-  const cited = [...answers.values()].some((a) => a.evidence.length > 0);
-  const attested = new Set<number>();
-  const mismatched = new Set<number>();
-  if (cited) {
-    const part = buildFloodSnapshot(entries, page, undefined, { claimTiers: true }).claimTiers;
-    for (const row of part?.claims ?? []) {
-      for (const a of row.attested) attested.add(a.seq);
-      for (const m of row.mismatches) mismatched.add(m.seq);
-    }
-  }
-  return drafts.map((d) => {
-    const a = answers.get(d.act);
-    // Only an item about this one stance: `answered-competing-statements`
-    // rests on two answers and is left as it was.
-    if (a === undefined || d.seqs.filter((q) => answers.has(q)).length !== 1) return d;
-    const noEvidence = (a as { noEvidence?: string }).noEvidence;
-    if (noEvidence !== undefined) return { ...d, facets: { ...d.facets, noEvidence: [noEvidence] } };
-    const tier = [...(attested.has(a.seq) ? [FLOOD_TIER_FACET.attested] : []), ...(mismatched.has(a.seq) ? [FLOOD_TIER_FACET.mismatch] : [])];
-    return tier.length === 0 ? d : { ...d, facets: { ...d.facets, tier } };
-  });
-}
 
 const GAUGE = /^gauge\d+$/;
 const TIME_COURSE_TABS = new Set(["graph"]);
@@ -234,7 +188,7 @@ function extract(record: RecordRead): EvidenceItem[] {
       return bearsOnClaimKind(kind, [summarise(rs.map((r) => setupOf.get(r.run)!), FLOOD_RUN_COMPARATOR)], seenOverTime);
     },
   };
-  drafts.push(...withStanceFacets(entries, page, statementDrafts(entries, ctx)), ...thinkingDrafts(entries, ctx));
+  drafts.push(...statementDrafts(entries, ctx), ...thinkingDrafts(entries, ctx));
 
   // Plan 010, C11: the opening's answers (shared helper), each marked whether
   // it was given before any run; bearing on no indicator.
