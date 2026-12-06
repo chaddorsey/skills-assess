@@ -225,7 +225,8 @@ test("wildfire A2P3 with claims=1: two picks from the menu, at the first and the
   // A model proposal inside the interval is refused by design ("statement-
   // refused: quiet-interval", recorded as action-rejected) and the recorded
   // proposer does not try again. With Chrome running natively the second run
-  // ended 14.2 s after episode 1's uptake, inside the interval (2026-12-05,
+  // lasted 14.2 s and ended 17.0 s after episode 1's uptake, inside the
+  // interval (2026-12-05,
   // run gfcdiag1; docs/completion/E2E-GATE-2026-12-05.md); translated, a run
   // took longer than the interval.
   await page.waitForFunction(
