@@ -106,3 +106,6 @@ whose choice is an instruction carried out in code and stated; approved rows the
 - **Conflict, put to the owner:** `W5-warming` B is "Do not build this card", but earlier the same day, asked whether
   to build flood's warming card, the owner said "build it" (plan 018 amendment "(owner: flood's module pictures ...)").
   Nothing acts on W5-warming until the owner says which stands.
+
+**Conflict resolved (2026-12-06):** asked which stands, the owner: "don't build the warming card". W5-warming B stands;
+flood gets no warming card. This supersedes "build it" in plan 018's amendment "(owner: flood's module pictures ...)".

@@ -1996,8 +1996,8 @@ card or leave it out, the owner: "build it".
   (licences not established, except `CI-a2p5-22294`, established); internal testing only, marked so in code.
 - **To build** (with plan 019's R2, on one common resource-picture mechanism for both simulations, after plan 019's
   A7 puts resources on the curriculum member): pictures on the existing flood cards; W5-impacts as a small gallery
-  (E1b); W9-hazard, W9-impact, W9-risk with a picture each (d1); W5-warming (its row's draft A, with
-  `CI-a5p1-22374`). Every flood wording row is still draft, so these show only with `drafts=1`, marked "[draft]".
+  (E1b); W9-hazard, W9-impact, W9-risk with a picture each (d1). **W5-warming: not built** (the owner, on the
+  wording page and confirmed: "don't build the warming card"; `docs/completion/018-W1-marks.md`). Every flood wording row is still draft, so these show only with `drafts=1`, marked "[draft]".
 
 ## Amendment 2026-12-06 (G1-16 done: merged to main; DF2, RR1, RR1b, plan 019 and R0/R1 merged into flood-engine)
 
