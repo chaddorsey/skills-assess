@@ -266,6 +266,14 @@ const exposedFromSnapshot: ExposedOf = (entries, page) => {
 export interface ResourceReaderOptions {
   readonly exposedOf?: ExposedOf;
   readonly bearsOnRuns?: (statementId: string) => boolean;
+  // Plan 018, unit RC2 (the owner, 2026-12-06, verbatim: "yes to once per student and then remain in the tray"): the
+  // cards and the note that have already ARRIVED for this student (on any page, in any session of the record). With
+  // `once` "student" (the default) such an offer is never due again; a dispute is not affected. Absent: none arrived
+  // (so `resourcesDue` over a record, with no arrivals given, reads each visit as P4 and RC1 did).
+  readonly arrived?: () => ReadonlySet<string>;
+  // "student" (RC2, default): a card or the note arrives once per student. "visit": P4 and RC1's rule (at most once per
+  // page visit, again in every visit), kept for the measure's comparison.
+  readonly once?: "student" | "visit";
 }
 
 export interface ResourceReader {
@@ -284,6 +292,9 @@ const isAnswer = (e: EvidenceEntry): e is Extract<EvidenceEntry, { kind: "statem
 export function createResourceReader(page: string, table: readonly ResourceOffer[] = FLOOD_RESOURCES, opts: ResourceReaderOptions = {}): ResourceReader {
   const exposedOf = opts.exposedOf ?? exposedFromSnapshot;
   const bearsOnRuns = opts.bearsOnRuns ?? floodBearsOnRuns;
+  // RC2: an offer that has arrived for the student is never due again (cards and the note only).
+  const none: ReadonlySet<string> = new Set();
+  const hasArrived = (o: ResourceOffer): boolean => o.kind !== "dispute" && opts.once !== "visit" && (opts.arrived?.() ?? none).has(o.id);
   const byId = new Map(table.map((o) => [o.id, o]));
   if (byId.size !== table.length) throw new Error("resources: offer ids must be unique");
   let active = true;
@@ -341,13 +352,14 @@ export function createResourceReader(page: string, table: readonly ResourceOffer
         return exposedMemo;
       };
       for (const o of table) {
-        if (offered.has(o.id) || pending.has(o.id)) continue;
+        if (offered.has(o.id) || pending.has(o.id) || hasArrived(o)) continue;
         if (o.triggers.some((t) => fires(t, entry, exposed))) pending.set(o.id, entry.seq);
       }
       const due: ResourceDue[] = [];
       const withheld: ResourceWithheld[] = [];
       if (run.openSeq !== null || pending.size === 0) return { due, withheld };
       const offer = (o: ResourceOffer, triggerSeq: number): void => {
+        if (hasArrived(o)) return;
         const why = contradiction(o);
         if (why !== null) return void withheld.push({ offer: o.id, seq: entry.seq, why });
         offered.add(o.id);
@@ -383,6 +395,41 @@ export function resourcesDue(
     withheld.push(...r.withheld);
   });
   return { due, withheld };
+}
+
+// Plan 018, unit RC2: the cards and the note that have ARRIVED for the student, in arrival order, read from the record
+// (which persists across pages and reloads). Nothing new is written to the record: an arrival is read as an usher,
+// Hazbot's `lookAt` at `surface: tray-card` from source rules (features/resources.ts is the only thing that dispatches
+// at that target). In each visit the k-th usher is matched to the k-th card or note that fell due in that visit
+// (each page's reader, given the arrivals so far). That matching is exact on P4's timing (every due offer arrives,
+// in order) and under the scheduler with maxResources 1 (one arrival a visit, the first due: R-resource candidates
+// share one priority and no drop rule, so the first raised is the first delivered). Assumptions, listed in
+// docs/completion/018-RC2.md: maxResources above 1 with suppressions between arrivals could mismatch; an usher
+// whose lookAt was rejected leaves no trace, so that arrival is not read back; without a gate (no dispatch) no
+// arrival is recorded.
+export function resourcesArrived(entries: readonly EvidenceEntry[], table: readonly ResourceOffer[] = FLOOD_RESOURCES, opts: ResourceReaderOptions = {}): string[] {
+  const arrived = new Set<string>();
+  const readers = new Map<string, ResourceReader>();
+  const ropts: ResourceReaderOptions = { ...opts, once: "student", arrived: () => arrived };
+  let due: string[] = [];
+  let ushers = 0;
+  const close = (): void => {
+    for (const id of due.slice(0, ushers)) arrived.add(id);
+    due = [];
+    ushers = 0;
+  };
+  const seen: EvidenceEntry[] = [];
+  for (const e of entries) {
+    seen.push(e);
+    if (e.kind === "rung") {
+      close();
+      if (!readers.has(e.enteredRung)) readers.set(e.enteredRung, createResourceReader(e.enteredRung, table, ropts));
+    }
+    if (e.kind === "action-dispatched" && e.source === "rules" && e.action.type === "lookAt" && e.action.target.kind === "surface" && e.action.target.id === USHER_TARGET.id) ushers++;
+    for (const r of readers.values()) for (const d of r.observe(e, seen).due) if (d.kind !== "dispute" && !due.includes(d.offer)) due.push(d.offer);
+  }
+  close();
+  return [...arrived];
 }
 
 // ---- What: the words ---------------------------------------------------------------------------------------------
@@ -546,7 +593,9 @@ export function mountResources(
   const siblings = opts.siblings ?? [];
   const dispatch = opts.dispatch ?? null;
   const log: ResourceLogLine[] = [];
-  const reader = createResourceReader(page, FLOOD_RESOURCES, readerOpts);
+  // RC2: the cards and the note already arrived for this student, read from the record; added to as they arrive.
+  const arrived = new Set<string>(resourcesArrived(record.entries(), FLOOD_RESOURCES, readerOpts));
+  const reader = createResourceReader(page, FLOOD_RESOURCES, { ...readerOpts, once: "student", arrived: () => arrived });
   // The record as it stands at mount belongs to earlier visits (or this one's start): read, never shown.
   let handledSeq = 0;
   {
@@ -664,6 +713,24 @@ export function mountResources(
   const cards = new Map<string, HTMLElement>();
   let disputes: string[] = [];
   let markers: HTMLElement[] = [];
+  // RC2 ("…and then remain in the tray"): a card that has arrived for the student is in the tray on every page where
+  // the tray shows, openable, newest first, and is not ushered again.
+  const placeCard = (el: HTMLElement): void => {
+    const t = ensureTray();
+    const first = t.querySelector('[data-testid="resource-card"]');
+    if (first !== null) t.insertBefore(el, first);
+    else if (markers.length > 0) t.insertBefore(el, markers[0]!);
+    else t.appendChild(el);
+  };
+  for (const id of arrived) {
+    const o = FLOOD_RESOURCES.find((x) => x.id === id);
+    if (o === undefined || o.kind !== "card") continue;
+    const words = cardLines(o, search);
+    if (words === null) continue;
+    const el = trayItem("resource-card", o, words.title);
+    placeCard(el);
+    cards.set(id, el);
+  }
 
   // ---- Acts through the gate, one after another.
   let queue: Promise<void> = Promise.resolve();
@@ -716,11 +783,7 @@ export function mountResources(
       if (words === null || cards.has(id)) return false;
       el = trayItem("resource-card", o, words.title);
       // Newest first, under the note.
-      const t = ensureTray();
-      const first = t.querySelector('[data-testid="resource-card"]');
-      if (first !== null) t.insertBefore(el, first);
-      else if (markers.length > 0) t.insertBefore(el, markers[0]!);
-      else t.appendChild(el);
+      placeCard(el);
       cards.set(id, el);
       rows = [words.title.row, ...words.lines.map((l) => l.row)];
     } else {
@@ -728,6 +791,8 @@ export function mountResources(
       el = note;
       rows = [o.titleRow, ...o.lineRows];
     }
+    // RC2: arrived for the student, once.
+    arrived.add(id);
     const who = usher(el);
     log.push({ offer: id, seq, shown: true, rows, who, ...(decisionKey !== null ? { decisionKey } : {}) });
     return true;
@@ -776,9 +841,9 @@ export function mountResources(
     if (away && (entry.kind === "rung" || entry.kind === "thinking" || (entry.kind === "student-event" && entry.actor === "student") || (entry.kind === "statement" && entry.response !== null))) sendHome();
     if (entry.kind === "rung") {
       closeView();
-      for (const el of cards.values()) el.remove();
+      // RC2: the arrived cards remain in the tray (RC1 emptied it of cards at each new visit); the usher's mark goes.
+      for (const el of cards.values()) el.removeAttribute("data-ushered");
       for (const m of markers) m.remove();
-      cards.clear();
       markers = [];
       disputes = [];
       waiting.clear();

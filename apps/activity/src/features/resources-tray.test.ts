@@ -17,7 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFloodSituationsSource } from "../engine/external/flood-situations-source";
 import { LiveRecord, idle } from "../engine/external/flood-situations.testkit";
 import { createSurface } from "../surface";
-import { FLOOD_RESOURCES, NOT_BUILT, USHER_HOLD_MS, USHER_TARGET, mountResources, type ExposedOf } from "./resources";
+import { FLOOD_RESOURCES, NOT_BUILT, USHER_HOLD_MS, USHER_TARGET, createResourceReader, mountResources, resourcesArrived, type ExposedOf, type ResourceCard, type ResourceOffer } from "./resources";
 
 const DRAFTS = "?resources=1&drafts=1";
 const nothingExposed: ExposedOf = () => new Set();
@@ -229,14 +229,17 @@ describe("the larger view: opened only by the student's click, closed by the stu
     expect(requests).toEqual([]);
   });
 
-  it("a new visit closes an open view and empties the tray of cards", async () => {
+  it("a new visit closes an open view; (RC2) the arrived card remains in the tray, no longer marked as ushered", async () => {
     const { r, h } = mount();
     r.ev("SidePanelTabChanged", { value: "gauge1" });
     await h.idle();
     app.querySelector<HTMLButtonElement>('[data-card="water-table"]')!.click();
     r.rung("a2p6");
     expect(document.querySelector("dialog")).toBeNull();
-    expect(h.tray().items.map((i) => i.id)).toEqual(["about-model"]);
+    expect(h.tray().items).toEqual([
+      { id: "about-model", kind: "note", ushered: false },
+      { id: "water-table", kind: "card", ushered: false },
+    ]);
   });
 
   it("in the source, the view is opened in one function, called from one place: the tray item's click listener", () => {
@@ -500,5 +503,129 @@ describe("RC2: recurrence removed (the owner's answer 4)", () => {
     expect(requests.filter((q) => q.action.type === "familyEnter" || q.action.type === "showSigns")).toEqual([]);
     expect(h.showing().disputes).toEqual(["risk-claims"]);
     expect(h.showing().cards).toEqual([]);
+  });
+});
+
+// ---- Plan 018, unit RC2: the owner, 2026-12-06, verbatim: "yes to once per student and then remain in the tray". --
+
+// What the real dispatcher writes for an usher's look (the unit tests' gate writes nothing to the record).
+const ushered = (r: LiveRecord) => r.record.append({ kind: "action-dispatched", source: "rules", action: { type: "lookAt", target: { kind: "surface", id: "tray-card" } }, actor: "hazbot" } as never);
+
+describe("RC2: each card (and the note) arrives once per student, then remains in the tray", () => {
+  it("on the same page, a second visit's trigger brings nothing new and Hazbot does not usher again; the card is still in the tray", async () => {
+    const { r, h, requests } = mount();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    expect(requests).toEqual(usher);
+    r.rung("a2p6");
+    await h.idle();
+    requests.length = 0;
+    r.ev("SidePanelTabChanged", { value: "gauge2" });
+    r.ev("StartingWaterLevelUpdated", { value: "High" });
+    await h.idle();
+    expect(requests).toEqual([]);
+    expect(h.showing().cards).toEqual(["water-table"]);
+    expect(h.log().filter((l) => l.offer === "water-table" && l.shown)).toHaveLength(1);
+  });
+
+  it("on another page (a reload reads the record): the arrived card is in the tray from the start, its trigger there delivers nothing new", async () => {
+    const r = new LiveRecord("a2p6", "rc2-once-other-page");
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    ushered(r);
+    r.rung("a2p1");
+    const surface = createSurface(app);
+    const gate = fakeDispatch();
+    const h = mountResources({ sim: flood, debug: {} as never, surface }, r.record, "a2p1", DRAFTS, { dispatch: gate.dispatch, exposedOf: nothingExposed })!;
+    expect(h.tray().items).toEqual([
+      { id: "about-model", kind: "note", ushered: false },
+      { id: "water-table", kind: "card", ushered: false },
+    ]);
+    r.ev("StartingWaterLevelUpdated", { value: "Low" });
+    r.ev("AddRemoveLeveeModeEnabled");
+    await h.idle();
+    // The levees card is new for this student: it arrives (and is ushered); the water-table card does not come again.
+    expect(gate.requests.map((q) => q.action.type)).toEqual(["lookAt", "moveTo", "pointAt"]);
+    expect(h.showing().cards).toEqual(["water-table", "levees"]);
+    expect(h.log().filter((l) => l.shown).map((l) => l.offer)).toEqual(["levees"]);
+    // It opens there as anywhere.
+    app.querySelector<HTMLButtonElement>('[data-card="water-table"]')!.click();
+    expect(h.tray().view).toBe("water-table");
+  });
+
+  it("the note is pointed out once per student too", async () => {
+    const { r, h, requests } = mount();
+    agree(r, "ST-F-035");
+    await h.idle();
+    expect(requests.filter((q) => q.action.type === "pointAt")).toHaveLength(1);
+    r.rung("a2p6");
+    await h.idle();
+    requests.length = 0;
+    agree(r, "ST-F-035");
+    await h.idle();
+    expect(requests).toEqual([]);
+  });
+
+  it("resourcesArrived: the k-th usher of a visit is the k-th card or note due in it; a visit with no usher adds nothing", () => {
+    const r = new LiveRecord("a2p6", "rc2-arrived");
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    r.ev("AddRemoveLeveeModeEnabled");
+    // One usher (the scheduler with maxResources 1): the first due, the water-table card.
+    ushered(r);
+    expect(resourcesArrived(r.entries(), FLOOD_RESOURCES, { exposedOf: nothingExposed })).toEqual(["water-table"]);
+    // Next visit: the levees card falls due again (it never arrived) and is ushered.
+    r.rung("a2p6");
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    r.ev("AddRemoveLeveeModeEnabled");
+    expect(resourcesArrived(r.entries(), FLOOD_RESOURCES, { exposedOf: nothingExposed })).toEqual(["water-table"]);
+    ushered(r);
+    expect(resourcesArrived(r.entries(), FLOOD_RESOURCES, { exposedOf: nothingExposed })).toEqual(["water-table", "levees"]);
+  });
+
+  it("never a correction (P4): a card withheld for a stance it contradicts can still arrive later, once", () => {
+    const card: ResourceCard = {
+      kind: "card", id: "synthetic", titleRow: "W5-levees", textRows: ["W5-levees"], pictures: [], textOnlyBecause: "synthetic (test only)",
+      triggers: [{ answer: { statements: ["ST-F-038"], responses: ["agree", "disagree"] } }],
+      contradicts: [{ statement: "ST-F-038", response: "agree" }],
+    };
+    const table: readonly ResourceOffer[] = [card];
+    const arrived = new Set<string>();
+    const reader = createResourceReader("a2p6", table, { exposedOf: nothingExposed, arrived: () => arrived });
+    const r = new LiveRecord("a2p6", "rc2-withheld");
+    const seen: EvidenceEntry[] = [];
+    const feed = () => {
+      const out = { due: [] as string[], withheld: [] as string[] };
+      for (const e of r.entries().slice(seen.length)) {
+        seen.push(e);
+        const got = reader.observe(e, seen);
+        out.due.push(...got.due.map((d) => d.offer));
+        out.withheld.push(...got.withheld.map((w) => w.offer));
+      }
+      return out;
+    };
+    feed();
+    agree(r, "ST-F-038");
+    expect(feed()).toEqual({ due: [], withheld: ["synthetic"] });
+    const p = words(r, "ST-F-038");
+    r.record.append({ kind: "statement", statementId: "ST-F-038", posedSeq: p, response: "disagree", evidence: [], noEvidence: "not-seen-yet", prediction: null, assistance: "prompted-content", supportSeq: null } as never);
+    expect(feed()).toEqual({ due: ["synthetic"], withheld: [] });
+    arrived.add("synthetic");
+    r.rung("a2p6");
+    agree(r, "ST-F-038");
+    const q = words(r, "ST-F-038");
+    r.record.append({ kind: "statement", statementId: "ST-F-038", posedSeq: q, response: "disagree", evidence: [], noEvidence: "not-seen-yet", prediction: null, assistance: "prompted-content", supportSeq: null } as never);
+    expect(feed()).toEqual({ due: [], withheld: [] });
+  });
+
+  it("once \"visit\" (P4 and RC1's rule, kept for the measure) offers it again in every visit", () => {
+    const reader = createResourceReader("a2p6", FLOOD_RESOURCES, { exposedOf: nothingExposed, once: "visit", arrived: () => new Set(["water-table"]) });
+    const r = new LiveRecord("a2p6", "rc2-per-visit");
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    const seen: EvidenceEntry[] = [];
+    const due: string[] = [];
+    for (const e of r.entries()) {
+      seen.push(e);
+      due.push(...reader.observe(e, seen).due.map((d) => d.offer));
+    }
+    expect(due).toEqual(["water-table"]);
   });
 });

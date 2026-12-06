@@ -464,9 +464,11 @@ describe("the page", () => {
     expect(all.filter((l) => l.shown).map((l) => l.offer)).toEqual(["water-table", "risk-claims", "about-model"]);
     expect(document.querySelectorAll("img").length).toBe(0);
 
-    // A new visit clears the cards and markers, keeps the note.
+    // A new visit clears the markers and keeps the note; (RC2, the owner: "…then remain in the tray") the arrived card
+    // stays (RC1: the cards were cleared).
     r.rung("a2p6");
-    expect(tray.querySelectorAll('[data-testid="resource-card"], [data-testid="resource-dispute"]').length).toBe(0);
+    expect(tray.querySelectorAll('[data-testid="resource-dispute"]').length).toBe(0);
+    expect([...tray.querySelectorAll<HTMLElement>('[data-testid="resource-card"]')].map((el) => el.dataset.card)).toEqual(["water-table"]);
     expect(tray.querySelector('[data-testid="resource-note"]')).not.toBeNull();
   });
 

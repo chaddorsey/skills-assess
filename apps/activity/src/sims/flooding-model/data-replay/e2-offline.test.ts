@@ -104,6 +104,11 @@ if (PRODUCT && ROOT && FIXES_LABEL === null) throw new Error("HAZBOT_E2_PRODUCT=
 // the resource offers cost the statement moves. Output to analysis/e3-out/<fixes>+product+resources/ (a new directory:
 // H2's pinned outputs are not touched). Without the switch nothing here changes.
 const RESOURCES = process.env.HAZBOT_E2_RESOURCES === "1";
+// Plan 018, unit RC2 (the owner: "yes to once per student and then remain in the tray"): with resource offers, each
+// card and the note arrive once per student (the readers are given the student's arrivals, the R-resource deliveries);
+// HAZBOT_E2_RESOURCES_PER_VISIT=1 reads P4 and RC1's rule instead (once per visit), for the measure's comparison, to
+// its own output directory. rc1-resources.json gains "deliveriesPerStudent": students by their number of deliveries.
+const RESOURCES_PER_VISIT = process.env.HAZBOT_E2_RESOURCES_PER_VISIT === "1";
 if (RESOURCES && ROOT && !PRODUCT) throw new Error("HAZBOT_E2_RESOURCES=1 needs HAZBOT_E2_PRODUCT=1 (plan 018 RC1: the measure runs on the product path)");
 // Reach's page fact depends only on the map and the page (reach.ts pageFact), so it is cached across students.
 const PAGE_REVEAL = new Map<string, string>();
@@ -310,7 +315,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
   it("runs the situations, triggers, budget, interface prompts and the chooser check; writes on the data side only", () => {
     const AN = path.join(ROOT!, "analysis");
     const recDir = path.join(AN, "records");
-    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", PRODUCT ? `${FIXES_LABEL}+product${RESOURCES ? "+resources" : ""}` : FIXES_LABEL);
+    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", PRODUCT ? `${FIXES_LABEL}+product${RESOURCES ? (RESOURCES_PER_VISIT ? "+resources+per-visit" : "+resources") : ""}` : FIXES_LABEL);
     // RC1 only: the resource offers' tallies (counts, no id).
     const RC: Record<string, Record<string, number>> = {};
     // H2 only: what the adapter did (counts, no id), written beside the aggregates, never into them.
@@ -928,7 +933,10 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         };
         // RC1: one resource reader per module page, as the page mounts one (its `entries` argument feeds only the
         // exposed trigger, which is not fed here).
-        const readers = RESOURCES ? PAGES.map((pg) => createResourceReader(pg, FLOOD_RESOURCES, { exposedOf: () => new Set() })) : [];
+        // RC2: the student's arrivals (delivered R-resource offers), so each card and the note arrive once per student.
+        const arrivedS = new Set<string>();
+        let deliveriesS = 0;
+        const readers = RESOURCES ? PAGES.map((pg) => createResourceReader(pg, FLOOD_RESOURCES, { exposedOf: () => new Set(), arrived: () => arrivedS, once: RESOURCES_PER_VISIT ? "visit" : "student" })) : [];
         const resourceOffers: FloodResourceOffers = {
           observe(e) {
             const ids: string[] = [];
@@ -962,6 +970,10 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
               const inVisit = cur !== null && PAGES.includes(c.page) && visits[cur]!.page === c.page;
               const k = !inVisit ? "outside a harness visit (not counted)" : d.outcome === "delivered" ? "delivered" : `${d.outcome}: ${d.why ?? ""}`;
               bump((RC.resourceDecisions ??= {}), k);
+              if (d.outcome === "delivered" && c.resource !== undefined) {
+                arrivedS.add(c.resource);
+                deliveriesS++;
+              }
               if (inVisit) bump((RC[`offer:${c.resource}`] ??= {}), d.outcome === "delivered" ? "delivered" : `${d.outcome}: ${d.why ?? ""}`);
               continue;
             }
@@ -998,6 +1010,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         const lastAt = aug[aug.length - 1]?.at ?? 0;
         take(scaffold.observe({ seq: aug.length + 1, at: lastAt, rung: null, kind: "rung", enteredRung: "h2-end-of-record", actor: "system", assistance: "unaided", supportSeq: null, causeSeq: null } as unknown as EvidenceEntry).decisions);
         bump(H2D, "records driven");
+        if (RESOURCES) bump((RC.deliveriesPerStudent ??= {}), String(deliveriesS));
       }
 
       // ---- Per visit: triggers, situations, candidate moves, the budget, the chooser.

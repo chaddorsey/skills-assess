@@ -124,9 +124,26 @@ test("RC1, RC2: a card arrives in the tray, Hazbot walks beside the tray and poi
   const cardBox = await box(page, '[data-card="water-table"]');
   const hand = at.handR.x > at.handL.x ? at.handR : at.handL;
   console.log(`RC2 beside the tray: foot ${JSON.stringify(at.foot)}, stand ${JSON.stringify(stand)}, hand ${JSON.stringify(hand)}, card ${JSON.stringify(cardBox)}, tray ${JSON.stringify(tray)}, home ${JSON.stringify(await h<any>(page, "homeSpot"))}`);
+  // The owner, 2026-12-06: "lower the standing spot." Hazbot's posed box (the page's own extent, hat included, padded)
+  // must not meet the simulation's tab strip or its Share and About links.
+  const ext = (await page.evaluate(() => (window as any).__hazbot.resolveTarget({ kind: "surface", id: "tray-card" }).extent)) as { left: number; right: number; up: number; down: number };
+  const hb = { x: at.foot.x - ext.left, y: at.foot.y - ext.up, width: ext.left + ext.right, height: ext.up + ext.down };
+  const frame = page.frameLocator(SIM);
+  const avoid: { name: string; b: { x: number; y: number; width: number; height: number } }[] = [];
+  const tabs = frame.getByRole("tab");
+  for (let i = 0; i < (await tabs.count()); i++) avoid.push({ name: `tab ${i}`, b: (await tabs.nth(i).boundingBox())! });
+  for (const name of ["Share", "About"]) {
+    const l = frame.getByText(name, { exact: true }).first();
+    expect(await l.count(), name).toBe(1);
+    avoid.push({ name, b: (await l.boundingBox())! });
+  }
+  const meets = (a: typeof hb, b: typeof hb) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+  console.log(`RC2 Hazbot's box beside the tray: ${JSON.stringify(hb)}; card middle ${cardBox.y + cardBox.height / 2}; avoided ${JSON.stringify(avoid)}`);
+  expect(avoid.filter((a) => meets(hb, a.b)).map((a) => a.name)).toEqual([]);
   expect(at.foot.x).toBeLessThan(tray.x);
   expect(at.foot.x).toBeGreaterThan(sim.x + sim.width / 2);
   expect(hand.x).toBeLessThanOrEqual(cardBox.x + 4);
+  expect(hb.y).toBeGreaterThanOrEqual(cardBox.y + cardBox.height / 2 - 1);
   const where = await page.evaluate(() => {
     const p = (window as any).__hazbot.resolveTarget({ kind: "surface", id: "tray-card" }).point as { x: number; y: number } | null;
     const b = (document.querySelector('[data-card="water-table"]') as HTMLElement).getBoundingClientRect();
