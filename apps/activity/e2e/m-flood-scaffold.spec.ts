@@ -24,7 +24,9 @@
 //      student chooses Agree and "I haven't seen it yet".
 //  V3 (reload; visit 3)
 //   8. A third run (Heavy, 3-day) ends by itself; it is the run the brought-back card names.
-//   9. R-revisit brings ST-F-042 back beside it: the student disagrees citing it and replies to "Why?".
+//   9. R-revisit brings ST-F-042 back beside it: the student disagrees citing it and replies to "Why?". With it,
+//      R-display for ST-F-001 climbs the ladder at the time slider to a ring (the visit's second move).
+//  The student never presses Restart before a reload: the reload alone starts the next run afresh (defect 1, fixed).
 //  10. The record's moments, tiers and items as the expectation below says.
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
 import { ACTION_SPECS } from "@hazbot/contracts";
@@ -261,10 +263,9 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   expect(stance2).toMatchObject({ statementId: "ST-F-042", response: "agree", evidence: [], noEvidence: "not-seen-yet", supportSeq: card2.seq });
   console.log(`X1 v2 supports: ${JSON.stringify(supportsOf(rec, visit2))}`);
   await ladderSettled(page);
-  // The student presses Restart before leaving: without it the next visit's run would be heard "after a reload" and
-  // close no completed run (src/evidence/time-course.ts timeCourseWanted; the note's defect 1).
-  await pressRestart(page, sim);
-  await expect.poll(async () => named(await record(page), "SimulationRestarted", visit2).length, { timeout: 30_000, intervals: [100] }).toBe(1);
+  // The student leaves with the run ended by itself and no Restart: the reload alone starts the next run afresh
+  // (the note's defect 1, fixed: run-lifecycle.ts `observeSession`).
+  expect(named(await record(page), "SimulationRestarted", visit2)).toHaveLength(0);
   console.log(`X1 v2 decisions: ${JSON.stringify(await h<any[]>(page, "floodChooser.decisions"))}`);
 
   // ---------------------------------------------------------------- V3: reload again (a third visit)
@@ -285,11 +286,24 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   const end3 = naturalEnds(rec, visit3)[0];
   expect(start3.data).toMatchObject({ rainIntensity: "heavy", stormDuration: 3, startingWaterLevel: "medium" });
   const read3 = rec.find((e) => e.kind === "time-course" && e.seq > end3.seq);
+  expect(read3).toBeTruthy();
+  expect(await h<any[]>(page, "flood.timeCourseLog")).toContainEqual({ endedSeq: end3.seq, written: read3.seq });
   await expect.poll(async () => supportsOf(await record(page), visit3).length, { timeout: 60_000, intervals: [250] }).toBeGreaterThanOrEqual(1);
   rec = await record(page);
   const card3 = supportsOf(rec, visit3)[0];
   expect(card3).toMatchObject({ source: "rules", target: "ST-F-042", ladderRung: 6, presenter: "activity", decisionKey: `R-revisit:${read3.seq}` });
   const posing3 = rec.find((e) => e.kind === "statement" && e.response === null && e.seq > card3.seq);
+  // 9b. With the card, the visit's second move: R-display for ST-F-001 (S4: its moment at run 3's natural end has no
+  // attention signal; it reads the map, not showing, and the time slider). The map has no ladder target (L2), so the
+  // point climbs the flood ladder at the time slider: Hazbot's slider point with a ring. At visit 2 (a 2-day storm)
+  // ST-F-001's condition B is not met, so no R-display there (the note, "Defects fixed", task 2).
+  await expect.poll(async () => supportsOf(await record(page), visit3).filter((s) => s.decisionKey?.startsWith("R-display:")).length, { timeout: 30_000, intervals: [250] }).toBeGreaterThanOrEqual(1);
+  await expect(page.locator(".pulse-ring").first()).toBeVisible({ timeout: 10_000 });
+  rec = await record(page);
+  const display3 = supportsOf(rec, visit3).filter((s) => s.decisionKey?.startsWith("R-display:"));
+  expect(display3[0]).toMatchObject({ source: "rules", target: "flood-time-slider", presenter: "hazbot", decisionKey: `R-display:${read3.seq}` });
+  expect(dispatchedOf(rec).some((d) => d.seq > display3[0].seq && d.action.type === "pulse")).toBe(true);
+  expect((await h<any[]>(page, "floodChooser.decisions")).filter((d) => d.row === "R-display" && d.outcome === "delivered").map((d) => [d.decisionKey, d.claim])).toEqual([[`R-display:${read3.seq}`, "ST-F-001"]]);
   await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("Earlier you chose: Agree [draft]");
   await expect(page.getByTestId("statement-revisit-earlier-run")).toHaveCount(0);
   await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 3: rain heavy, storm 3 days, .* \[draft\]$/);
@@ -305,6 +319,8 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   const stance3 = rec.find((e) => e.kind === "statement" && e.posedSeq === posing3.seq && e.response !== null);
   expect(stance3).toMatchObject({ statementId: "ST-F-042", response: "disagree", evidence: [{ kind: "run", run: 3 }], supportSeq: card3.seq });
   await ladderSettled(page);
+  console.log(`X1 v3 supports: ${JSON.stringify(supportsOf(await record(page), visit3))}`);
+  console.log(`X1 v3 decisions: ${JSON.stringify((await h<any[]>(page, "floodChooser.decisions")).filter((d) => d.outcome !== "replayed"))}`);
 
   // Linked pairs (read through the handle): the second and the third stance each follow an earlier one beside a later run.
   const links = await h<any[]>(page, "statement.revisits");
@@ -343,7 +359,8 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
     expect(anchors, `pointAt at seq ${e.seq}`).toContain(e.action.target?.id);
   }
   console.log(`X1 points: ${points}`);
-  expect(points).toBeGreaterThanOrEqual(2);
+  // Two from R-slider (rungs 2 and 3, visit 1) and two from R-display (its rungs, visit 3).
+  expect(points).toBe(4);
   expect(rec.filter((e) => e.kind === "action-rejected").map((e) => e.action?.proposal?.pick?.claim)).toEqual(["ST-F-001"]);
 
   // The snapshot's seenEnough part (through the debug handle): the moments of the three runs, in order.
