@@ -152,6 +152,29 @@ export const IDEA_TARGET_KIND = "idea" as const satisfies EngineTargetKind;
 export const FLOOD_IDEA_TARGET_IDS = FLOOD_STATEMENT_IDS;
 export type FloodIdeaTargetId = (typeof FLOOD_IDEA_TARGET_IDS)[number];
 
+// Plan 018, unit L2 (plan 014 "Step 3 without step 4", L2; the owner's answers
+// e6, e7 and D14): the flood ladder's targets, one per affordance of the
+// approved flood table (claim-affordances.ts FLOOD_AFFORDANCES) that has an
+// anchor and an observable use, the id being `flood-<affordance id>`. A
+// SEPARATE list from ENGINE_TARGET_IDS on purpose: wildfire's snapshot schema
+// enumerates that list, and nothing that reads it changes. Realised only by
+// apps/activity/src/engine/ladder/flood-targets.ts (wordless rungs 1 to 3),
+// and only behind `flood-ladder=1`. `time-period` and `map` are left out (no
+// anchor; not observable).
+export const FLOOD_LADDER_TARGET_IDS = [
+  "flood-rain-amount",
+  "flood-storm-length",
+  "flood-starting-water-level",
+  "flood-levees",
+  "flood-graph",
+  "flood-gauge1",
+  "flood-gauge2",
+  "flood-gauge3",
+  "flood-maps",
+  "flood-time-slider",
+] as const;
+export type FloodLadderTargetId = (typeof FLOOD_LADDER_TARGET_IDS)[number];
+
 // What the policy chooses and the ladder realises (REQ §4.4: "every intent
 // takes a target and a starting rung"). `rung` here is a LADDER rung.
 // `series` (added by Unit E6, as plan amendment 6 allows) names the zone's

@@ -1311,6 +1311,29 @@ G1.
 `"priority"` as built in `FLOOD_SCAFFOLD_DEFAULTS`; the 286 revisits delivered (against the harness's 342) are
 accepted. D5 is settled and comes off the G1 list.
 
+## Amendment 2026-12-05 (L2 review), by the orchestrator (Claude Opus 5.5)
+
+L2 (branch `flood-l2`: `df2878b`, `099453e`, `6e5c4cf`; note `docs/completion/018-L2.md`; pictures
+`docs/completion/018-L2-shots/`) is accepted from its report, the orchestrator's reading of the rung-3 picture, and the
+agent's gate numbers (activity 3147 passed, 6 skipped; every other gate at baseline; replay `2ffbf03f…`). The
+orchestrator reruns the gates when `flood-l2` is merged into `flood-engine`. X1 is built on branch `flood-x1`, cut from
+`flood-l2` at `6e5c4cf` in worktree `/Users/chaddorsey/.hazbot-worktrees/open`, because H2 is working on `flood-engine`
+and adds only analysis files.
+
+1. Behind `flood-ladder=1`. Ten targets, not nine (plan 014's list names ten): rain-amount, storm-length,
+   starting-water-level, levees, graph, gauges 1 to 3, maps, time-slider. Time-period and map have no anchor and are
+   left out. The five bar controls walk at rung 3; tabs get `emote react-positive` instead.
+2. `flood-ladder.spec.ts` passed three counted times (`018-L2b`, `L2c`, `L2d`, 1 passed each). Hazbot's foot was
+   {1003.3, 737} in each, the bar-spot rule's position. At rung 3 the record order is `moveTo, pulse, pointAt`: the
+   pulse runs on its own channel while Hazbot walks, and its anchor matches the point's.
+3. Readings accepted: ladder refusals reuse the existing code `refused`; `goHome` after an episode, as wildfire; the
+   offer-first-run point at Start now rings.
+4. **For the owner at G1 (pictures):** at rung 3 Hazbot stands over the lower left of the graph, and his arm points
+   level to the right, not down at the slider.
+5. Not verified: plan 014's recorded-file browser path (a third recorded file would edit the pinned
+   `FLOOD_RECORDED_PROPOSALS` keys), so the model path is unit-tested only; in the browser only the time slider was
+   driven (the other nine targets, refusals, fade, `taken`, R-display and the tabs' emote are unit-only).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).

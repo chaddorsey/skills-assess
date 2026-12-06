@@ -19,6 +19,7 @@ import {
   LADDER_WAIT_MS,
   type AssistanceStamp,
   type EvidenceEntry,
+  type FloodLadderTargetId,
   type IdeaTargetId,
   type Intent,
   type LadderRung,
@@ -45,7 +46,10 @@ export { LADDER_TARGETS, LADDER_TARGET_IDS, WILDFIRE_LADDER_TARGET_TABLE, isUpta
 // amendment 15) the same on an idea target, the statement's id. An idea
 // intent is started only at the ask rung, with ceiling 6, no fade and no
 // words: the engine poses the statement itself once the support exists.
-export type LadderIntent = Intent | (Omit<Intent, "target"> & { readonly target: IdeaTargetId });
+// Plan 018, unit L2: or on a flood ladder target, for a ladder created with
+// flood's table (flood-targets.ts). Type only; `start` refuses a target its
+// table does not hold, as before.
+export type LadderIntent = Intent | (Omit<Intent, "target"> & { readonly target: IdeaTargetId | FloodLadderTargetId });
 export { fadeStart } from "./fade";
 
 export interface StartOptions {

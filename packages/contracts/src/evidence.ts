@@ -12,6 +12,7 @@ import type {
   EngineTargetId,
   EvidenceRef,
   FloodIdeaTargetId,
+  FloodLadderTargetId,
   IdeaSource,
   IdeaTargetId,
   IntentName,
@@ -219,7 +220,9 @@ export interface SupportEntry extends EntryBase {
   // Plan 014, D-F: a flood statement posed by the flood chooser (a recorded
   // proposal's pick of pose:flood-card) is the ask rung's support too, its
   // target the flood statement's id. Again only the type widens.
-  readonly target: EngineTargetId | IdeaTargetId | FloodIdeaTargetId;
+  // Plan 018, unit L2: a rung of the flood ladder (behind flood-ladder=1) is a
+  // support on a flood ladder target (FLOOD_LADDER_TARGET_IDS). Type only.
+  readonly target: EngineTargetId | IdeaTargetId | FloodIdeaTargetId | FloodLadderTargetId;
   readonly ladderRung: LadderRung;
   // Who chose it: `rules` is the engine's policy, `model` an external proposer.
   readonly source: Source;

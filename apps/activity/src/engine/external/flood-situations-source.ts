@@ -34,9 +34,19 @@
 //    until plan 018 L2), so its situation is the scaffold's, re-derived from
 //    the record (the scaffold is deterministic on the record) and on the debug
 //    handle (`decisions()`).
+//  - Plan 018, unit L2: with the option `ladder` (features/engine.ts: only with
+//    flood-ladder=1), a pointing row whose display is a flood ladder target
+//    (R-display, R-slider; engine/ladder/flood-targets.ts) is carried as a pick
+//    of that target's move `ladder:flood-<affordance>` with the intent
+//    { name: "notice", target: "flood-<affordance>", rung: 1 } (D10: the ladder
+//    rows' rule channel), so the flood ladder climbs from rung 1 (look) to 3
+//    and writes a support per rung; its first support carries the decisionKey.
+//    A point at anything else (R-first-run's Start, a display with no ladder
+//    target) stays lookAt + pointAt, and the flood external adds the ring.
 // Pure (the engine/external rule): no DOM, no clock, no timer of its own; the
 // caller gives `schedule` and `now`.
 import { FLOOD_AFFORDANCES, FLOOD_CLAIM_AFFORDANCES, type EvidenceEntry, type MenuPick } from "@hazbot/contracts";
+import { floodLadderTargetId } from "../ladder/flood-targets";
 import { FLOOD_POSING_RUNG, FLOOD_RULE_CARD_MOVES, floodPosingIntent, type FloodExternal, type FloodRuleResult } from "./flood";
 import { createFloodScaffold, type FloodCarry, type FloodDecision, type FloodScaffoldDriverOptions } from "./flood-scheduler";
 import { isFloodStudentAct, type FloodCandidate, type FloodScaffoldDecisionsInput } from "./flood-situations";
@@ -54,6 +64,8 @@ export interface FloodSituationsSourceOptions {
   readonly decisions?: FloodScaffoldDecisionsInput;
   // flood-scheduler.ts FloodSchedulerOptions (default false: a refused pick uses no budget).
   readonly refusedUsesBudget?: boolean;
+  // Plan 018, L2: pointing rows on a flood ladder target start the flood ladder (flood-ladder=1). Default false.
+  readonly ladder?: boolean;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
 }
@@ -127,6 +139,11 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     const claim = claimFor(c);
     const pick = { claim, move: c.move };
     if (FLOOD_RULE_CARD_MOVES.includes(c.move)) return { pick, intent: { name: floodPosingIntent(claim), target: claim, rung: FLOOD_POSING_RUNG } };
+    // Plan 018, L2: the display's ladder target, when the ladder is on and the row points with attend:hazbot.
+    if (opts.ladder === true && c.move === "attend:hazbot") {
+      const lt = c.points.map(floodLadderTargetId).find((t) => t !== null) ?? null;
+      if (lt !== null) return { pick: { claim, move: `ladder:${lt}` }, intent: { name: "notice", target: lt, rung: 1 } };
+    }
     const target = c.points.map(targetOf).find((t) => t !== null) ?? null;
     return { pick, actions: target === null ? [] : [{ type: "lookAt", target }, { type: "pointAt", target }] };
   };
@@ -154,7 +171,9 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
           : r.ok
             ? r.form === "intent"
               ? { ok: true, supportSeq: r.supportSeq }
-              : { ok: true, dispatched: r.dispatched }
+              : r.form === "ladder"
+                ? { ok: true, ...(r.supportSeq !== null ? { supportSeq: r.supportSeq } : {}) }
+                : { ok: true, dispatched: r.dispatched }
             : { ok: false, reason: r.reason },
     };
   };
