@@ -1334,6 +1334,113 @@ and adds only analysis files.
    `FLOOD_RECORDED_PROPOSALS` keys), so the model path is unit-tested only; in the browser only the time slider was
    driven (the other nine targets, refusals, fade, `taken`, R-display and the tabs' emote are unit-only).
 
+## Amendment 2026-12-06 (family signs and triads on flood: units FS1, FT1, FT2), by the orchestrator (Claude Opus 5.5)
+
+**The owner's words, verbatim (conversation of 2026-12-06):** "We need to activate sibling signs/triads on flood in
+general; what's needed to make that happen?" and then "Let's do both now, yes -- we want these triads enabled as part of
+the scaffolding; do we also have disputes tied into the engine yet? What discussion is needed there?" On the G1 review
+page (`answers/G1-5`, read 2026-12-06 11:32Z): choice `other`, note "Implement siblings on flood across the board -- in
+discussion separately". The G1 page was still being answered when this was written (5 of 17); the other answers are
+recorded verbatim, in their own amendment, once the owner says the page is done, and nothing here acts on them. G1-5
+is settled by this amendment: FS1 replaces "a small unit to offer signs".
+
+**State found (read in code at `fa34ba6`):**
+- The family loads on any page whose URL has `family=` (`apps/activity/src/main.ts:109`), flood included (P4 uses it).
+- The one-sign poser `createFamilyPoser` (`features/statement-family.ts`) is used only by wildfire's `mountStatement`
+  (`features/statement.ts:974`, `engine=causal`). Flood's card (`features/flood-statement.ts:244`) is built on the same
+  `createStatementCard` but is given no family; `signRequest` defaults to `WILDFIRE_SIGN_WORDINGS`.
+  `FLOOD_SIGN_WORDINGS` (7 approved sign wordings, SW-F-002, 007, 018, 021, 024, 025, 029) is generated and unused.
+- `pose:sibling-sign` (`packages/contracts/src/claims/claim-moves.ts:391`) has `where: [CAUSAL]` (wildfire a2p3, a2p5)
+  and switches `engine=causal`, `family`. S1's D7 (`engine/external/flood-situations.ts:463`) turns an R-card into
+  `pose:sibling-sign` only where `signPoseable(page)`, which defaults to never.
+- **Disputes are not tied into the engine.** `MOVES_NOT_BUILT` "dispute-triad" (`claim-moves.ts:1078`): nothing invokes
+  a triad. The 17 flood triads (`docs/pedagogy/store/authored/triads-flood.json`, owner-reviewed 2026-12-03) and 21
+  wildfire triads are read by no code but `scripts/pedagogy-triads.mjs` (the review printout). The only multi-sign
+  family display is P4's two fixed resource disputes (`features/resources.ts`: risk ST-F-013 against ST-F-012 and
+  ST-F-016; recurrence ST-F-037 against ST-F-038), raised at P4's own triggers, outside the situations table and the
+  budget, opening no card (by design: not testable by a run).
+- Triad contents: 10 triads whose three signs are all approved statements (TR-F-02, 03, 05, 06, 07, 09, 12, 14, 15,
+  16); 6 opinion triads needing the "Can't test: this statement is an opinion" answer (G15; offered today on ST-F-024
+  only) and an opinion proposal sign PROP-F-O1, O2 or O3 (TR-F-01, 04, 17, 08, 10; TR-F-11 uses ST-F-024); TR-F-13
+  needs PROP-F-R1. All four proposals' words are owner-approved (2026-12-03) and in no statement table. Every flood
+  sign's fit on the stage is "unmeasured". Four mechanism claims have no triad (`noTriad`: ST-F-034, 035, 036, 042).
+
+### FS1: sibling signs on flood (build now)
+
+Goal: with `signs=1` and `family=` on a flood page, every flood statement the page poses (situations table, recorded
+proposal, debug handle) is posed by a sibling holding a sign, exactly as wildfire's family path poses: the sign comes up
+through the dispatcher (source `rules`), picking it opens the flood card for that statement, and the answer is recorded
+as today with `presenter: "sibling"`. Without `signs=1` (or without `family=`) the flood page is byte-for-byte as before.
+- The poser takes the sim's statement table and sign wordings (flood: `FLOOD_STATEMENTS`, `FLOOD_SIGN_WORDINGS`);
+  wildfire's calls keep their defaults and bytes.
+- `pose:sibling-sign`'s row is widened to flood (`where` gains `ALL_FLOOD` or the pages `pose:flood-card` covers;
+  switches gain `signs=1`), through whatever generator owns the moves table; a pinned test that must be EDITED (not
+  regenerated) to pass is a bail-out. The owner's G1-5 note authorises the widening.
+- `signPoseable(page)` is true on a flood page with `signs=1` and at least one sibling; the move recorded for a card
+  posed through a sibling is `pose:sibling-sign`; S1's `signPair` is recorded as before.
+- Nothing is posed during a run (as wildfire). A sign whose statement has no approved sign wording shows the table's
+  words (`signWordsFor`, unchanged rule).
+- Done when: unit tests (the poser with the flood table; the switch off gives the old bytes; the move label); one new
+  browser spec `apps/activity/e2e/flood-signs.spec.ts` (a flood statement posed by a sibling, its sign picked, the card
+  answered, the record's posing has `presenter: "sibling"`; pictures to `docs/completion/018-FS1-shots/`); the
+  standard gates (section "Gates (every unit)") with replay sha1 `2ffbf03f03320221154b8e06492be1657bc37c1d` unchanged
+  and gate C's fixture diff empty; `flood-statement`, `flood-situations`, `family` and `statement` specs pass UNEDITED.
+
+### FT1: the triad poser (build now; no rule chooses a triad yet)
+
+Goal: a sim-neutral way to put a triad on the stage, invoked only by the debug handle until FT2.
+- A generated contracts table of triads (from `triads-flood.json` and `triads-wildfire.json`, by a second output of
+  `scripts/pedagogy-triads.mjs` or a sibling generator; no JSON import under `claims/`, `engine/` or `reporting/`),
+  carrying per triad its id, kind, target statement and its signs in order. A sign whose statement is not in the sim's
+  statement table (a proposal) is carried as such and is not posable until FT2 answer T4.
+- With `triads=1` and `family=`: `__hazbot.triads.pose(id)` enters one sibling per sign (up to the family's size;
+  with fewer siblings than signs, the target and the first rivals, in order), shows all signs in one `showSigns`
+  (stagger layout, each sign's approved sign wording or table words), and on a pick opens the card for the picked
+  statement; the other signs come down when the card opens. Picks are recorded by the existing sign-pick path; which
+  triad was shown is recorded beside the posing (prefer an existing entry's optional field; any contracts addition is
+  option-gated with its schema id recorded old and new, R1's rule).
+- Moves table: a `pose:triad` row replaces `MOVES_NOT_BUILT` "dispute-triad", channels `debug-handle` only.
+- P4's two resource disputes are not changed (FT2 answer T6).
+- Done when: unit tests (table equals the authored stores; pose with 3, 2 and 1 siblings; a proposal sign is refused;
+  switch off gives the old bytes); browser spec `apps/activity/e2e/flood-triads.spec.ts` (TR-F-03 posed by the handle on
+  a flood page that poses ST-F-008, three signs up, a rival picked, its card answered, the record names the triad;
+  pictures to `docs/completion/018-FT1-shots/`, which also serve as the first sign-fit check); gates as FS1; FS1's spec
+  and the unedited specs above pass.
+
+### FT2: the rule that chooses a triad (waits for the owner's answers T1 to T10)
+
+Built after the owner answers the questions below; each answer recorded verbatim here first. Recommendations are the
+orchestrator's.
+- **T1 When a triad comes up.** (a) In place of a card when the card's claim is a triad's target and the student is at
+  P2 or P3 for it (design section 11: "the natural form of `suggest-comparison` and the rival moves"); (b) on a stall
+  (no act and nothing in reach; "stall" is not yet defined); (c) at the design's route steps (effect attested, then its
+  condition; two factors attested, then the interaction TR-F-03 and the whole TR-F-16). Recommended: (a) and (c) now,
+  (b) once a stall is defined.
+- **T2 Precedence.** When a triad, a sign pair and a plain card all fit one moment: recommended triad, then the sign
+  pair (D7), then the card; each triad at most once per student, except when brought back beside a later run (I4).
+- **T3 The pick.** Recommended: one pick per showing opens that statement's card (choices, evidence request and "Why?"
+  as today); the other signs come down; if nothing is picked, the signs come down at the next Start.
+- **T4 Opinion triads and proposals.** Recommended: add PROP-F-O1, O2, O3 and PROP-F-R1 to the flood statement table
+  through `authored/` with their approved words unchanged, the opinion answer offered on the three opinion statements,
+  so all 17 triads are posable. Alternative: hold the 6 opinion triads and TR-F-13.
+- **T5 Page fit (B3).** Recommended: a triad may come up wherever all its statements can be posed; where a triad assumes
+  an experience the student lacks, the triad is the prompt for it (the design's second option).
+- **T6 P4's two disputes.** Recommended: keep them as P4 built them (claims about risk and recurrence, no card, no run),
+  sharing only FT1's poser; do not put them in the situations table.
+- **T7 A small family.** Recommended: three siblings for a three-sign triad; with two, target and first rival; with one,
+  the single sign (FS1).
+- **T8 Budget.** Recommended: a triad counts as one card against the budget, waits out the 20 s quiet interval, and is
+  never raised during a run.
+- **T9 Wildfire.** Recommended: the mechanism is sim-neutral; switch it on for flood now and wildfire later.
+- **T10 What the pick means.** Recommended: the pick is recorded but is not a stance; the card's answer is the stance
+  (siblings never ask "Why?": answer e1).
+
+**Order:** FS1 then FT1, one Opus build agent, sequentially in the new worktree
+`/Users/chaddorsey/.hazbot-worktrees/fam-signs` (branch `fam-signs` from `flood-engine` at this amendment), because
+both units change `features/statement-family.ts`. Each unit has its own completion note and commits; the orchestrator
+reviews and merges each into `flood-engine`. FT2 waits for T1 to T10. Nothing becomes default-on here; G1-1's answer
+decides defaults.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
