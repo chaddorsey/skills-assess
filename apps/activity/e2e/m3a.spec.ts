@@ -16,6 +16,7 @@
 import { readFileSync } from "node:fs";
 import type { Frame, FrameLocator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 interface Point { x: number; y: number }
 interface Entry {
@@ -101,7 +102,10 @@ test("M3a: one session loads wildfire then flood; each records a student event a
     await sim.locator('[data-testid="spark-button"]').click();
     await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled();
     const at = await page.evaluate((s) => (window as any).__hazbot.bridge.projectCell(s), spark);
-    await page.mouse.click(at.x, at.y);
+    // The pointer rests on the cell first, as a student's does (tools/e2e/pointer.ts):
+    // natively a click straight after spark mode placed no spark (3d5c92d; this spec
+    // failed so on 2026-12-05, run gfc1b; docs/completion/E2E-GATE-2026-12-05.md).
+    await clickAsStudent(page, at.x, at.y);
     await expect.poll(has, { timeout: 60_000 }).toBe(true);
   }
   await sim.locator('[data-testid="start-button"]').click();

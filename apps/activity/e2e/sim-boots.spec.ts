@@ -4,6 +4,7 @@
 // load takes about a minute in headless Chrome (docs/spikes/2026-walking-skeleton.md).
 import type { Frame, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 const SIM = '[data-testid="sim-frame"]';
 
@@ -73,7 +74,11 @@ test("the real simulation boots on the surface and a run reaches the host's stre
   // Start a run: press Spark, click the terrain, press Start.
   await sim.locator('[data-testid="spark-button"]').click();
   const canvas = (await sim.locator("canvas").first().boundingBox())!;
-  await page.mouse.click(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+  // The pointer rests on the terrain before the click, as a student's does
+  // (tools/e2e/pointer.ts): with Chrome running natively a click straight after
+  // spark mode placed no spark (measured in 3d5c92d; this spec failed so on
+  // 2026-12-05, run gfc1; docs/completion/E2E-GATE-2026-12-05.md).
+  await clickAsStudent(page, canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
   await expect.poll(() => simFrame(page).evaluate(() => (window as any).sim.sparks.length as number), { timeout: 10_000 }).toBeGreaterThan(0);
   await sim.locator('[data-testid="start-button"]').click();
 

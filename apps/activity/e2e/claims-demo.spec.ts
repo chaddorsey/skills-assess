@@ -37,7 +37,7 @@
 import { mkdirSync, readFileSync } from "node:fs";
 import { loadavg } from "node:os";
 import type { FrameLocator, Page } from "@playwright/test";
-import { ACTION_SPECS, FLOOD_ANCHORS, FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, FLOOD_GRAPH_SERIES, FLOOD_REGION_NAMES, MOVES, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, WILDFIRE_STATEMENTS, type ActionType, type EvidenceEntry } from "@hazbot/contracts";
+import { ACTION_SPECS, ENGINE_BUDGET, FLOOD_ANCHORS, FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, FLOOD_GRAPH_SERIES, FLOOD_REGION_NAMES, MOVES, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, WILDFIRE_STATEMENTS, type ActionType, type EvidenceEntry } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
 import { clickAsStudent } from "../../../tools/e2e/pointer";
 import { checkPick } from "../src/claims/pick";
@@ -220,6 +220,23 @@ test("wildfire A2P3 with claims=1: two picks from the menu, at the first and the
   await page.waitForTimeout(2000);
   expect((await h<any>(page, "engine.proposer")).fired).toBe(1);
   expect((await record(page)).filter((e) => e.kind === "statement")).toEqual([]);
+  // The student waits out the ladder's quiet interval (ENGINE_BUDGET.
+  // minQuietIntervalMs after episode 1 ended) before starting the second run.
+  // A model proposal inside the interval is refused by design ("statement-
+  // refused: quiet-interval", recorded as action-rejected) and the recorded
+  // proposer does not try again. With Chrome running natively the second run
+  // lasted 14.2 s and ended 17.0 s after episode 1's uptake, inside the
+  // interval (2026-12-05,
+  // run gfcdiag1; docs/completion/E2E-GATE-2026-12-05.md); translated, a run
+  // took longer than the interval.
+  await page.waitForFunction(
+    (quietMs) => {
+      const last = (window as any).__hazbot.engine.ladder().budget.lastEndedAt;
+      return last !== null && Date.now() - last >= quietMs;
+    },
+    ENGINE_BUDGET.minQuietIntervalMs,
+    { timeout: 60_000, polling: 250 },
+  );
   await placeSparks(page, sim);
   await runToEnd(page, sim);
 
