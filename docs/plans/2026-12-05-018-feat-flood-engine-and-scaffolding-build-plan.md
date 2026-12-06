@@ -1981,6 +1981,24 @@ the owner as "a 124-pixel strip squeezed between Hazbot and the simulation ... M
 I think' in the left column, which has empty space", the owner: "Shelf should go where you suggest." Unit RR1b moves
 flood's shelf under the thinking region in our column (picture to `docs/completion/018-RR1-shots/`).
 
+## Amendment 2026-12-06 (owner: flood's module pictures for internal testing; the held flood cards built)
+
+After the wildfire pictures (plan 019, `docs/completion/019-R1.md` on branch `r0`), the owner: "Are we doing the same
+for floods?" Told that flood's cards are text only and that W5-impacts, W9-hazard, W9-impact, W9-risk and W5-warming
+were not built for want of pictures (`docs/completion/018-P4.md`, "Not built"), and recommended the same download,
+pictures on the existing cards, and building the held cards, the owner: "yes"; asked whether to build flood's warming
+card or leave it out, the owner: "build it".
+- **Downloaded by the orchestrator, 2026-12-06:** the 12 content items the flood wording rows cite, from the module's
+  S3 folder `https://has-production.s3.amazonaws.com/resources/geohazard-flood/<file>` (only `flood-diamond.png`'s URL
+  is written in `docs/pedagogy/flooding-model/PAGES.md`; the others follow its folder). 11 of 12 HTTP 200;
+  `CI-a5p1-22373` (`d41f25015441468794a22fc8de0e1a16-Global_Air_Temp_Anomaly.png`) answered 403 and is not held.
+  Into `/Users/chaddorsey/hazbot-data/flood-media/` with `manifest.tsv`; outside the repository, never committed
+  (licences not established, except `CI-a2p5-22294`, established); internal testing only, marked so in code.
+- **To build** (with plan 019's R2, on one common resource-picture mechanism for both simulations, after plan 019's
+  A7 puts resources on the curriculum member): pictures on the existing flood cards; W5-impacts as a small gallery
+  (E1b); W9-hazard, W9-impact, W9-risk with a picture each (d1); W5-warming (its row's draft A, with
+  `CI-a5p1-22374`). Every flood wording row is still draft, so these show only with `drafts=1`, marked "[draft]".
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
