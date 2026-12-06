@@ -1,7 +1,7 @@
 ---
 title: "feat: one common framework for every page affordance, across simulations and curricula (a generalized simulation-and-curriculum API; wildfire and flood retrofitted onto it; then sentence starters, the interface's evidence request and \"Why?\", brought-back claims, glosses, resource cards with a wildfire resource inventory, the open flood page, and the Lab model and Connected Bio declared)"
 type: feat
-status: APPROVED (2026-12-06; see section 6a), awaiting the owner. Nothing in it has been started. It governs nothing until the owner approves it.
+status: APPROVED by the owner 2026-12-06 with the answers in section 6a. Nothing in it has been started yet.
 date: 2026-12-06
 ---
 
