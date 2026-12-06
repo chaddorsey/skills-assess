@@ -30,6 +30,7 @@ import { busyOf, mountOpening } from "./features/opening";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountFloodWords } from "./features/flood-words";
+import { mountGlosses } from "./features/glosses";
 import { mountSavedRuns } from "./features/saved-runs";
 
 export interface FeatureContext {
@@ -218,6 +219,12 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // frame on flood pages (features/flood-words.ts); each saved version is a
   // `thinking` entry with a null frame. Debug: __hazbot.floodWords.
   mountFloodWords(ctx, actions.record, page.id, window.location.search);
+  // Plan 018, unit P3: glosses and keys at first use, only when the URL carries
+  // glosses=1 on a flood page (features/glosses.ts): a caption beside the
+  // anchor first used, once a visit, never over an anchor; words only through
+  // the wording table (none without drafts=1 while every row is a draft). It
+  // writes nothing and dispatches nothing. Debug: __hazbot.glosses.
+  mountGlosses(ctx, bridge, actions.record, page.id, window.location.search);
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }
