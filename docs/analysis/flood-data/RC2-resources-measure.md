@@ -47,7 +47,7 @@ These numbers are on the `49b21b12…` reference (after GF1, FS1 and FT1). RC1's
 earlier `59528316…` reference, so its cells differ from this table's; the loss under RC1's rule is about the same size
 on both (−81 then, −83 now).
 
-## Resource offers (the same 3,400 visits)
+## Resource offers (the same 3,400 visits; once per visit, before the owner's "once per student" ruling below)
 
 RC2 also removed the recurrence card (the owner's answer 4), so its candidates are gone from the RC2 column.
 
@@ -67,6 +67,65 @@ In the base run the family's recurrence dispute was raised 45 times and the recu
 card is not measured, as in RC1 (its trigger needs F3's exposed tier, which the converted records do not give the
 harness).
 
+## Once per student (the owner, 2026-12-06: "yes to once per student and then remain in the tray")
+
+Rerun after the ruling (commit `8d804d8`), each run twice with identical bytes. Each card and the note now arrive once
+per student: the harness gives every page's reader the student's arrivals so far (its delivered R-resource offers).
+`maxResources` 1 per visit, the quiet interval, "never during a run" and "statement cards first" are unchanged. The
+comparison run, `HAZBOT_E2_RESOURCES_PER_VISIT=1`, reads the earlier rule (once per visit) and reproduces the
+per-visit numbers above (806, 334, 119).
+
+| run | `e2-aggregates.json` | `rc1-resources.json` |
+|---|---|---|
+| once per student (`+resources`) | `49b21b12…` (equal to the reference) | `725c4e496fab47ead388b30ba719fd620ca33e1e` |
+| once per visit (`+resources+per-visit`) | `49b21b12…` | `f18435f3f07cc6aa0db7a5963b2da19212caea00` |
+
+The statement moves are still byte-identical to the reference under both rules: 864 statement cards.
+
+**Deliveries per card (candidates in brackets), before (once per visit) and after (once per student):**
+
+| offer | once per visit | once per student |
+|---|---|---|
+| water-table card | 806 (of 1,346) | 217 (of 406) |
+| levees card | 334 (of 608) | 200 (of 293) |
+| the note (Hazbot points at it) | 119 (of 534) | 176 (of 304) |
+| **all** | **1,259 (of 2,488)** | **593 (of 1,003)** |
+
+Once per student, the suppressions are as follows:
+- 85 by `maxResources` (was 613);
+- 292 by a run in progress until the student left;
+- 33 with no quiet moment before the student left.
+
+The note is delivered more often (176, against 119) because the cards no longer take each visit's one resource offer
+again and again.
+
+**Resource deliveries per student (cards plus the note's ushering), over 306 students:**
+
+| | once per visit (the earlier rule) | once per student (RC2) |
+|---|---|---|
+| mean | 4.11 | 1.94 |
+| median | 4 | 2 |
+| maximum | 13 | 3 |
+| students with 0 | 67 (21.9 %) | 67 (21.9 %) |
+| with 1 | 23 (7.5 %) | 31 (10.1 %) |
+| with 2 | 22 (7.2 %) | 62 (20.3 %) |
+| with 3 | 26 (8.5 %) | 146 (47.7 %) |
+| with 4 | 27 (8.8 %) | 0 |
+| with 5 or more | 141 (46.1 %) | 0 |
+
+The per-visit tail, as counts of students out of 306:
+- 5: 25;
+- 6: 27;
+- 7: 33;
+- 8: 31;
+- 9: 15;
+- 10: 8;
+- 12: fewer than 5;
+- 13: fewer than 5.
+
+The maximum under once per student is 3 because the harness never makes the fourth offer, the flood-diamond card,
+due (its trigger is not fed, as above).
+
 ## How to rerun
 
 ```bash
@@ -75,6 +134,7 @@ cd $D/rc2-root/analysis && for x in b1-out c3-out codes records; do ln -sfn $D/$
 cd <worktree>/apps/activity
 HAZBOT_E2_PRODUCT=1 HAZBOT_E2_FIXES=all,D8-strict HAZBOT_FLOOD_DATA=$D/rc2-root npx vitest run --maxWorkers=3 src/sims/flooding-model/data-replay/e2-offline.test.ts
 HAZBOT_E2_RESOURCES=1 HAZBOT_E2_PRODUCT=1 HAZBOT_E2_FIXES=all,D8-strict HAZBOT_FLOOD_DATA=$D/rc2-root npx vitest run --maxWorkers=3 src/sims/flooding-model/data-replay/e2-offline.test.ts
+HAZBOT_E2_RESOURCES=1 HAZBOT_E2_RESOURCES_PER_VISIT=1 HAZBOT_E2_PRODUCT=1 HAZBOT_E2_FIXES=all,D8-strict HAZBOT_FLOOD_DATA=$D/rc2-root npx vitest run --maxWorkers=3 src/sims/flooding-model/data-replay/e2-offline.test.ts
 shasum $D/rc2-out/all+D8-strict+product/e2-aggregates.json $D/rc2-out/all+D8-strict+product+resources/e2-aggregates.json
 ```
 
