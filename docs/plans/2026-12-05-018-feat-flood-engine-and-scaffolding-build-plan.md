@@ -1780,6 +1780,34 @@ pedagogy-check 21; pedagogy-surface 0; gate C clean (FT2's 19 reach fixtures alr
   flood family in a browser; the reporting lenses on a triad's support; whether a real student's click on a storm menu
   option after a Restart works on a1p7 (the spec had to use Playwright's click).
 
+## Amendment 2026-12-06 (triad timing; unit SC1: triad timing, G1-6, G1-13), by the orchestrator (Claude Opus 5.5)
+
+**The owner's words, verbatim (conversation of 2026-12-06):** "yes, make both changes". The changes, as asked: (1) a
+triad may come at a pause past the peak, as a card may (G1-6, D8 strict), reading T8's "never during a run" as never
+while the run is playing; (2) a triad goes ahead of a plain card when both are due for the visit's one card slot.
+
+### SC1 (build now; worktree `/Users/chaddorsey/.hazbot-worktrees/sc1`, branch `sc1`)
+
+Three scheduler changes, each its own commit and each measured on H2's product path against `49b21b12…`
+(aggregates; switches as each needs):
+1. **Triad timing (the owner's two changes above).** R-triad is due at a pause past the peak exactly as an R-card is
+   (D8 `pausedPastPeak`); the poser's refusal of an open run is relaxed for a paused-past-peak run only; when an
+   R-triad and an R-card are both pending and due for the visit's one card, the triad goes first. Measure with
+   `HAZBOT_E2_TRIADS=1`: triads raised and delivered, cards plus triads delivered, against FT2's 29 of 357 and 181.
+2. **G1-6 (owner: yes):** with `situations=1`, D8's strict reading (a run paused past the peak) lifts plan 007
+   amendment 11's refusal of any card before the first completed run; without `situations=1` amendment 11 stands.
+   The specs that pass `opening=beside` to get past amendment 11 keep it (unedited).
+3. **G1-13 (owner: yes):** a recorded or model proposer's proposal arriving inside the 20 s quiet interval is held
+   until the interval ends (as the scheduler's own situations wait), not refused and lost; still subject to the
+   budget and the run rules when it is released.
+Done when: unit tests per change (each failing before it); the standard gates; `ft2-triads`, `flood-triads`,
+`flood-situations`, `flood-chooser`, `m-flood-scaffold` pass (edited only where a change is the reason, listed); the
+three measures in `docs/completion/018-SC1.md`. With every switch off, H2's product run stays `49b21b12…` (G1-6 and
+G1-13 act only with `situations=1` or a recorded or model proposer, neither of which H2's default run uses; if it
+moves, report why and do not re-pin).
+
+**Then:** DF1 (defaults on, family included, draft words visible), then G1-16.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
