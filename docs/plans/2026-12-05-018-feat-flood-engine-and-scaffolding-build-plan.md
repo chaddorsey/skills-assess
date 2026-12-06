@@ -1755,6 +1755,31 @@ card, covering the cross-section's right edge for up to 10 s; modal 80% × 80%, 
   test-local copy of the removed recurrence rows (assertions unchanged); `main.ts`'s comment about recurrence is stale
   (fixed in DF1).
 
+## Amendment 2026-12-06 (FT2 review), by the orchestrator (Claude Opus 5.5)
+
+FT2 (`docs/completion/018-FT2.md`) accepted and merged into `flood-engine` (`cf1af5c`, after RC2; two conflicts, a
+comment in `flood-scheduler.ts` and the output-directory line of `e2-offline.test.ts`, resolved keeping both).
+The agent stalled once (no progress for 600 s) after three commits and was resumed from the worktree's state.
+Gates rerun by the orchestrator on the merged tree: tsc exit 0 in all five; vitest 53 / 167 / 341 / 148; activity 190
+files, 3273 passed, 6 skipped (RC2's 3247 + FT2's 26); test:scripts 249 pass, 0 fail; check-no-notify ok;
+pedagogy-check 21; pedagogy-surface 0; gate C clean (FT2's 19 reach fixtures already committed); replay sha1
+`2ffbf03f…`; H2 product path with every switch off reproduces the reference `49b21b12…` (orch-root). Picture
+`018-FT2-shots/01-flood-rule-three-signs.png` viewed (TR-F-01 from the rule, PROP-F-O1 on a sign).
+- **Re-pins accepted (FT2's cleanup scope):** four snapshot schemas (wildfire external `eacb8269…` → `1f5a21a5…`, flood
+  facts `e1e16651…` → `4930049f…`, tiers `4c98852a…` → `e4a3b3a1…`, claim-tiers `a66afffe…` → `40185c21…`), from
+  removing "dispute-triad" from the not-built enum; 19 reach fixtures; `menu.test.ts` 4 assertions; the `idea`
+  pattern admits `PROP-*`. Proposals live in `FLOOD_PROPOSAL_STATEMENTS`, not `FLOOD_STATEMENTS` (departure 1).
+- **The finding (asked of the owner 2026-12-06):** with triads on, over 306 students and 3,400 visits, 357 triads are
+  raised (354 in place of a card) but only 29 delivered: 129 lose the visit's one card to another claim's card
+  delivered at a pause past the peak (a triad waits for the run to close, FT2's reading of T8), 118 are held because
+  the student left with a run open, 69 hit the two-move limit, 12 had no quiet moment. Cards plus triads delivered:
+  181 against the reference's 188 cards. The orchestrator recommends that a triad may come at a pause past the peak,
+  as a card may (G1-6, D8 strict), reading T8's "during a run" as while running; and that a triad ranks ahead of a
+  card for the visit's one card slot when both are due.
+- **Not verified (FT2's note):** a route-step triad in a browser; `triads=1` with `resources=1` on one page; a small
+  flood family in a browser; the reporting lenses on a triad's support; whether a real student's click on a storm menu
+  option after a Restart works on a1p7 (the spec had to use Playwright's click).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
