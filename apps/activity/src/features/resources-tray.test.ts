@@ -484,7 +484,7 @@ describe("RC2: the larger view is a large modal, its text scaled to fill it", ()
     expect(fitText(apply, () => true)).toBe(VIEW_FONT_MAX);
     expect(fitText(apply, () => false)).toBe(VIEW_FONT_MIN);
     expect(size).toBe(VIEW_FONT_MIN);
-    expect([VIEW_FONT_MIN, VIEW_FONT_MAX]).toEqual([16, 64]);
+    expect([VIEW_FONT_MIN, VIEW_FONT_MAX]).toEqual([16, 96]);
   });
 });
 

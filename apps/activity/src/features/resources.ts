@@ -528,7 +528,7 @@ export const USHER_TARGET = { kind: "surface", id: "tray-card" } as const;
 export const USHER_HOLD_MS = 10_000;
 // RC2: the larger view's text sizes, in px: scaled between these to fill the modal (`fitText`).
 export const VIEW_FONT_MIN = 16;
-export const VIEW_FONT_MAX = 64;
+export const VIEW_FONT_MAX = 96;
 
 // RC2: the largest font size in [min, max] (whole px) at which `fits()` holds, found by halving; `min` when none does.
 // Pure: `apply` sets a size, `fits` measures (tests pass their own).
