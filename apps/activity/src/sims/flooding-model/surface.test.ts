@@ -7,7 +7,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { FLOOD_ANCHORS, FLOOD_BAR_ANCHORS, type Action } from "@hazbot/contracts";
 import { bridgeParts } from "@hazbot/sim-host";
-import { floodCamera, floodGaugeLocator, floodGraphRead } from "@hazbot/sim-host/sims/flooding-model";
+import type { ReachIn } from "@hazbot/sim-host";
+import { floodCamera, floodGaugeLocator, floodGraphRead, floodMapLocator } from "@hazbot/sim-host/sims/flooding-model";
 import { capabilityRefusals, CAPABILITY_NEEDS, hasReadOnlyCamera, surfaceTables } from "../../features/actions";
 import { mountScript } from "../../features/script";
 import { parseScript } from "../../sources/script/language";
@@ -26,15 +27,37 @@ const refusal = (table: ReturnType<typeof capabilityRefusals>, a: Action): strin
 describe("flood's adapter carries the members S9 attaches", () => {
   it("graphRead, regions and camera are flood's sim-host readers; scripts are scripts.ts's", () => {
     expect(floodAdapter.graphRead).toBe(floodGraphRead);
-    expect(floodAdapter.regions).toBe(floodGaugeLocator);
+    expect(floodAdapter.regions).toBe(floodMapLocator);
     expect(floodAdapter.camera).toBe(floodCamera);
     expect(floodAdapter.scripts).toBe(floodScripts);
   });
 
   it("the bridge accepts them", () => {
     const parts = bridgeParts(floodAdapter);
-    expect(parts).toMatchObject({ graphRead: floodGraphRead, regions: floodGaugeLocator, camera: floodCamera });
+    expect(parts).toMatchObject({ graphRead: floodGraphRead, regions: floodMapLocator, camera: floodCamera });
     expect(parts.anchors).toBe(FLOOD_ANCHORS);
+  });
+
+  // Plan 013, amendment 2026-12-05 by the orchestrator: the adapter's regions
+  // are now floodMapLocator (gauges, then places). The guarantee the old pin
+  // gave is kept: the gauge regions through the adapter are exactly
+  // floodGaugeLocator's, on a page with every gauge tab, some, and none.
+  it("the gauge regions through the adapter are identical to floodGaugeLocator's", () => {
+    const crossSections = [
+      { riverGauge: { x: 187 / 300, y: 223 / 300 }, marker: { anchorX: 0.6, anchorY: 0.35 } },
+      { riverGauge: { x: 44 / 300, y: 132 / 300 }, marker: { anchorX: 0.5, anchorY: 0.5, scale: 1.3 } },
+      { riverGauge: { x: 184 / 300, y: 63 / 300 }, marker: {} },
+    ];
+    const grid = { gridWidth: 300, gridHeight: 300, planeWidth: 1, planeHeight: 1, ftToViewUnit: 1 / 8000 };
+    const regions = bridgeParts(floodAdapter).regions!;
+    for (const tabs of [["maps", "graph", "gauge1", "gauge2", "gauge3"], ["maps", "graph", "gauge2"], ["maps", "graph"]]) {
+      const config = { tabs, modelWidth: 8000, modelHeight: 8000, crossSections, pointsOfInterestImg: "data/present-maps/present_map_03_point_of_interest_labels.png" };
+      const reach = { model: () => ({ ok: true, value: { sim: { config, crossSections }, grid, cellSize: 8000 / 300 } }) } as unknown as ReachIn;
+      const gauges = floodGaugeLocator.locate(reach)!;
+      const viaAdapter = regions.locate(reach)!.filter((r) => r.name.startsWith("gauge-"));
+      expect(JSON.stringify(viaAdapter), tabs.join(",")).toBe(JSON.stringify(gauges));
+      expect(gauges.length, tabs.join(",")).toBe(tabs.filter((t) => t.startsWith("gauge")).length);
+    }
   });
 });
 

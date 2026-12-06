@@ -1,0 +1,338 @@
+{
+ "meta": {
+  "test": "cut",
+  "startedAt": "2026-12-05T20:59:09.298Z",
+  "loadAtStart": 11.56,
+  "referenceAvailable": true,
+  "loadAtEnd": 8.16,
+  "pageErrors": [],
+  "nonStudentEvents": 0,
+  "actionsDispatched": 0
+ },
+ "rows": [
+  {
+   "button": "restart-button",
+   "rep": 1,
+   "startedAt": "2026-12-05T20:59:11.991Z",
+   "load": 11.04,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "cut": {
+    "reason": "SimulationRestarted",
+    "hostAlreadyEmitted": true,
+    "outcomeTimeInHours": 113,
+    "outcomeFloodAreaAcres": 326.8375,
+    "refAcresAtThatHour": 355.6434121296883,
+    "atHandler": {
+     "timeInHours": 0,
+     "started": false,
+     "areaLength": 0,
+     "gaugeLengths": [
+      0,
+      0,
+      0
+     ]
+    },
+    "productRead": {
+     "ok": false,
+     "points": null,
+     "reason": "wrong-length",
+     "detail": "area has 0 points, expected 114"
+    },
+    "clickCapture": {
+     "areaLength": 114,
+     "timeInHours": 113
+    },
+    "clickBubbleWindow": {
+     "areaLength": 0,
+     "timeInHours": 0
+    },
+    "msFromClickCaptureToHandler": 9.400146484375,
+    "msFromSimClickHandlerDoneToHandler": 1.7001953125
+   },
+   "followingMessage": {
+    "action": "SimulationRestarted",
+    "msAfterEnded": 26.2998046875,
+    "areaLength": 0,
+    "timeInHours": 0
+   }
+  },
+  {
+   "button": "restart-button",
+   "rep": 2,
+   "startedAt": "2026-12-05T20:59:20.572Z",
+   "load": 10.18,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "cut": {
+    "reason": "SimulationRestarted",
+    "hostAlreadyEmitted": true,
+    "outcomeTimeInHours": 113,
+    "outcomeFloodAreaAcres": 326.8375,
+    "refAcresAtThatHour": 355.6434121296883,
+    "atHandler": {
+     "timeInHours": 0,
+     "started": false,
+     "areaLength": 0,
+     "gaugeLengths": [
+      0,
+      0,
+      0
+     ]
+    },
+    "productRead": {
+     "ok": false,
+     "points": null,
+     "reason": "wrong-length",
+     "detail": "area has 0 points, expected 114"
+    },
+    "clickCapture": {
+     "areaLength": 114,
+     "timeInHours": 113
+    },
+    "clickBubbleWindow": {
+     "areaLength": 0,
+     "timeInHours": 0
+    },
+    "msFromClickCaptureToHandler": 6.5,
+    "msFromSimClickHandlerDoneToHandler": 1.800048828125
+   },
+   "followingMessage": {
+    "action": "SimulationRestarted",
+    "msAfterEnded": 25.5,
+    "areaLength": 0,
+    "timeInHours": 0
+   }
+  },
+  {
+   "button": "restart-button",
+   "rep": 3,
+   "startedAt": "2026-12-05T20:59:28.854Z",
+   "load": 9.53,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "cut": {
+    "reason": "SimulationRestarted",
+    "hostAlreadyEmitted": true,
+    "outcomeTimeInHours": 113,
+    "outcomeFloodAreaAcres": 326.8375,
+    "refAcresAtThatHour": 355.6434121296883,
+    "atHandler": {
+     "timeInHours": 0,
+     "started": false,
+     "areaLength": 0,
+     "gaugeLengths": [
+      0,
+      0,
+      0
+     ]
+    },
+    "productRead": {
+     "ok": false,
+     "points": null,
+     "reason": "wrong-length",
+     "detail": "area has 0 points, expected 114"
+    },
+    "clickCapture": {
+     "areaLength": 114,
+     "timeInHours": 113
+    },
+    "clickBubbleWindow": {
+     "areaLength": 0,
+     "timeInHours": 0
+    },
+    "msFromClickCaptureToHandler": 6,
+    "msFromSimClickHandlerDoneToHandler": 1.60009765625
+   },
+   "followingMessage": {
+    "action": "SimulationRestarted",
+    "msAfterEnded": 25.699951171875,
+    "areaLength": 0,
+    "timeInHours": 0
+   }
+  },
+  {
+   "button": "reload-button",
+   "rep": 1,
+   "startedAt": "2026-12-05T20:59:37.189Z",
+   "load": 8.45,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "cut": {
+    "reason": "SimulationReloaded",
+    "hostAlreadyEmitted": true,
+    "outcomeTimeInHours": 114,
+    "outcomeFloodAreaAcres": 299.4254,
+    "refAcresAtThatHour": 299.4152046783608,
+    "atHandler": {
+     "timeInHours": 0,
+     "started": false,
+     "areaLength": 0,
+     "gaugeLengths": [
+      0,
+      0,
+      0
+     ]
+    },
+    "productRead": {
+     "ok": false,
+     "points": null,
+     "reason": "wrong-length",
+     "detail": "area has 0 points, expected 115"
+    },
+    "clickCapture": {
+     "areaLength": 115,
+     "timeInHours": 114
+    },
+    "clickBubbleWindow": {
+     "areaLength": 0,
+     "timeInHours": 0
+    },
+    "msFromClickCaptureToHandler": 147.2001953125,
+    "msFromSimClickHandlerDoneToHandler": 137.7001953125
+   },
+   "followingMessage": {
+    "action": "SimulationReloaded",
+    "msAfterEnded": 0.099853515625,
+    "areaLength": 0,
+    "timeInHours": 0
+   }
+  },
+  {
+   "button": "reload-button",
+   "rep": 2,
+   "startedAt": "2026-12-05T20:59:45.771Z",
+   "load": 9.39,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "cut": {
+    "reason": "SimulationReloaded",
+    "hostAlreadyEmitted": true,
+    "outcomeTimeInHours": 114,
+    "outcomeFloodAreaAcres": 299.4254,
+    "refAcresAtThatHour": 299.4152046783608,
+    "atHandler": {
+     "timeInHours": 0,
+     "started": false,
+     "areaLength": 0,
+     "gaugeLengths": [
+      0,
+      0,
+      0
+     ]
+    },
+    "productRead": {
+     "ok": false,
+     "points": null,
+     "reason": "wrong-length",
+     "detail": "area has 0 points, expected 115"
+    },
+    "clickCapture": {
+     "areaLength": 115,
+     "timeInHours": 114
+    },
+    "clickBubbleWindow": {
+     "areaLength": 0,
+     "timeInHours": 0
+    },
+    "msFromClickCaptureToHandler": 146.2001953125,
+    "msFromSimClickHandlerDoneToHandler": 137.2001953125
+   },
+   "followingMessage": {
+    "action": "SimulationReloaded",
+    "msAfterEnded": 0,
+    "areaLength": 0,
+    "timeInHours": 0
+   }
+  },
+  {
+   "button": "reload-button",
+   "rep": 3,
+   "startedAt": "2026-12-05T20:59:54.505Z",
+   "load": 8.8,
+   "started": {
+    "rainIntensity": "heavy",
+    "stormDuration": 3,
+    "startingWaterLevel": "medium",
+    "simulationLength": 14,
+    "presetName": "past",
+    "activeTimePeriod": "past",
+    "levees": []
+   },
+   "cut": {
+    "reason": "SimulationReloaded",
+    "hostAlreadyEmitted": true,
+    "outcomeTimeInHours": 114,
+    "outcomeFloodAreaAcres": 299.4254,
+    "refAcresAtThatHour": 299.4152046783608,
+    "atHandler": {
+     "timeInHours": 0,
+     "started": false,
+     "areaLength": 0,
+     "gaugeLengths": [
+      0,
+      0,
+      0
+     ]
+    },
+    "productRead": {
+     "ok": false,
+     "points": null,
+     "reason": "wrong-length",
+     "detail": "area has 0 points, expected 115"
+    },
+    "clickCapture": {
+     "areaLength": 115,
+     "timeInHours": 114
+    },
+    "clickBubbleWindow": {
+     "areaLength": 0,
+     "timeInHours": 0
+    },
+    "msFromClickCaptureToHandler": 142.300048828125,
+    "msFromSimClickHandlerDoneToHandler": 134.699951171875
+   },
+   "followingMessage": {
+    "action": "SimulationReloaded",
+    "msAfterEnded": 0,
+    "areaLength": 0,
+    "timeInHours": 0
+   }
+  }
+ ]
+}

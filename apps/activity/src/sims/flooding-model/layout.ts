@@ -16,7 +16,9 @@
 // - `floodSurface`: the optional adapter members, from
 //   `@hazbot/sim-host/sims/flooding-model`:
 //   - `graphRead`: the Graph tab's chart.js chart, looked up on every read;
-//   - `regions`: the gauge markers as regions `gauge-1..3`;
+//   - `regions`: the gauge markers as regions `gauge-1..3`, then (plan 013,
+//     unit N1) the named places on the map: `river-at-gauge-1..3` and the
+//     period's points of interest `poi-*` (`floodMapLocator`);
 //   - `camera`: the live camera through patch 0001, READ-ONLY (plan 004,
 //     amendment 94(d)): it serves projection, and the page refuses `view` and
 //     `restoreView` on it;
@@ -27,7 +29,7 @@
 // docs/completion/S3.md ("For S9"); S9's in docs/completion/S9.md.
 
 import { FLOOD_BAR_ANCHORS, type SimLayout, type SimScripts } from "@hazbot/contracts";
-import { floodCamera, floodGaugeLocator, floodGraphRead } from "@hazbot/sim-host/sims/flooding-model";
+import { floodCamera, floodGraphRead, floodMapLocator } from "@hazbot/sim-host/sims/flooding-model";
 import { floodScripts } from "./scripts";
 
 // Contracts' `SimLayout` plus the page surface's optional standing rule
@@ -68,7 +70,7 @@ export interface FloodSurface {
 
 export const floodSurface: FloodSurface = {
   graphRead: floodGraphRead,
-  regions: floodGaugeLocator,
+  regions: floodMapLocator,
   camera: floodCamera,
   scripts: floodScripts,
 };

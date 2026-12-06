@@ -1,0 +1,10 @@
+{
+  "read": "2026-12-05, relayed in chat by the orchestrator (Claude Fable 5.2) to the plan 013 agent",
+  "source": "the owner's answer in chat on 2026-12-05 to the question: a map tour visiting the river at gauge 1 then the river at gauge 2, with the targets list and plain wording as drafted in docs/completion/013-N4.md; and whether the new row may be added to the tours review sheet by regeneration, leaving existing answers as they are. Only the map row; every other row's answer is in ../answers-2026-12-04-tours/responses.json",
+  "answers": {
+    "f-map": {
+      "choice": "approve",
+      "note": "Approve the tour. No need for my added review — go with your recommendation on the row."
+    }
+  }
+}

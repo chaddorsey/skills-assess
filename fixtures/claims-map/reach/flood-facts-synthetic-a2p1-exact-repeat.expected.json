@@ -1201,10 +1201,15 @@
             {
               "heading": "produced",
               "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "not-derivable"
             }
           ],
           "about": [
-            "rain-amount"
+            "rain-amount",
+            "map"
           ],
           "addresses": [],
           "triads": [],

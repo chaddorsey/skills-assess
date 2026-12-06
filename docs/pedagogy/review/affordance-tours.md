@@ -75,7 +75,7 @@ Notes:
 | 8 | **gauge2**: river gauge 2 | the tab of gauge 2 | the tab of gauge 2 | the tab of gauge 2 | a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5 | 010, 029, 034 | consulted: gauge-tab gauge2 | approve |
 | 9 | **gauge3**: river gauge 3 | the tab of gauge 3 | the tab of gauge 3 | the tab of gauge 3 | a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5 | 010, 029, 034 | consulted: gauge-tab gauge3 | approve |
 | 10 | **maps**: the Maps tab (map layers, among them permeability) | the Maps tab | the Maps tab | the Maps tab | every page (9) | 014 | consulted: map-layer | approve |
-| 11 | **map**: the map itself (where the water is: along the river, higher ground, the far bank, downstream, a protected place) | **No tour.** No anchor: nothing in flood's vocabulary names the map or a place on it, so Hazbot has nothing to point at that would mean "the map" rather than a camera button or a gauge. A region for the map or its places would be a new region derived by the bridge (a change to the simulation adapter, out of scope for G14). |  |  | every page (9) | 001, 002, 004, 019, 020, 021, 023, 028, 029, 030, 031 | cannot tell: The map is on screen whenever the page is; looking at it logs no event (the consulted fold's `display-on-screen-without-an-event`). | approve: "We should make a plan for how to enable navigation/pointing on the flood map" |
+| 11 | **map**: the map itself (where the water is: along the river, higher ground, the far bank, downstream, a protected place) | the river at gauge 1, then the river at gauge 2 on the map | the river at gauge 1, then the river at gauge 2 on the map | nothing (a region cannot be pulsed; a pulse is a ring on a control) | every page (9) | 001, 002, 004, 019, 020, 021, 023, 028, 029, 030, 031 | cannot tell: The map is on screen whenever the page is; looking at it logs no event (the consulted fold's `display-on-screen-without-an-event`). | approve: "Approve the tour. No need for my added review — go with your recommendation on the row." |
 | 12 | **time-slider**: the time slider (bottom bar) | the time slider | the time slider | the time slider | every page (9) | 001, 002, 009, 021, 032 | consulted: time-slider | approve |
 
 Notes:
@@ -95,6 +95,7 @@ Notes:
 - **gauge2**: `lookAt anchor:gauge-2-tab; pointAt anchor:gauge-2-tab; pulse gauge-2-tab; wait 3s; clearPulse; goHome`
 - **gauge3**: `lookAt anchor:gauge-3-tab; pointAt anchor:gauge-3-tab; pulse gauge-3-tab; wait 3s; clearPulse; goHome`
 - **maps**: `lookAt anchor:maps-tab; pointAt anchor:maps-tab; pulse maps-tab; wait 3s; clearPulse; goHome`
+- **map**: `lookAt region:river-at-gauge-1:0; pointAt region:river-at-gauge-1:0; wait 1500ms; lookAt region:river-at-gauge-2:0; pointAt region:river-at-gauge-2:0; wait 1500ms; clearPulse; goHome`
 - **time-slider**: `lookAt anchor:time-slider; pointAt anchor:time-slider; pulse time-slider; wait 3s; clearPulse; goHome`
 
 ## Questions for the owner

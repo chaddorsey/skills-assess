@@ -33,8 +33,13 @@ test('the authored files pass; every G3 item has exactly one affordance', () => 
     assert.equal(file.reviewed_by_owner, true);
     assert.equal(file.review.date, '2026-12-04');
     const answers = json('docs/pedagogy/review/answers-2026-12-04-tours/responses.json').answers;
+    // Plan 013, amendment to D5 of 2026-12-05: the flood map row was re-answered by the owner on 2026-12-05 (its tour);
+    // it is checked against that record, every other row against 2026-12-04's exactly as before.
+    const answers1205 = json('docs/pedagogy/review/answers-2026-12-05-tours/responses.json').answers;
+    assert.deepEqual(Object.keys(answers1205), ['f-map']);
     const pre = s.short === 'wildfire' ? 'w-' : 'f-';
-    for (const a of file.affordances) assert.deepEqual(a.owner, { answer: answers[pre + a.id].choice, note: answers[pre + a.id].note }, `${s.short} ${a.id}`);
+    const of = (id) => (pre + id === 'f-map' ? answers1205 : answers)[pre + id];
+    for (const a of file.affordances) assert.deepEqual(a.owner, { answer: of(a.id).choice, note: of(a.id).note }, `${s.short} ${a.id}`);
     for (const g of file.review.general) assert.deepEqual([g.answer, g.note], [answers[g.row].choice, answers[g.row].note], g.row);
   }
 });
@@ -101,7 +106,8 @@ test('the sheet: status APPROVED, one row per affordance with the owner\'s answe
     for (const a of file.affordances) {
       const row = sheet.split('\n').find((l) => l.includes(`| **${a.id}**: ${a.name.replace(/\|/g, '\\|')}`));
       assert.ok(row, `${s.short} ${a.id}`);
-      const want = s.short === 'flood' && a.id === 'map' ? '| approve: "We should make a plan for how to enable navigation/pointing on the flood map" |' : '| approve |';
+      // Plan 013, amendment to D5 of 2026-12-05: the map row carries the owner's 2026-12-05 answer.
+      const want = s.short === 'flood' && a.id === 'map' ? '| approve: "Approve the tour. No need for my added review — go with your recommendation on the row." |' : '| approve |';
       assert.ok(row.endsWith(want), `${s.short} ${a.id}: owner column`);
       if (a.tour === null) assert.ok(row.includes('**No tour.**'), `${s.short} ${a.id}`);
     }

@@ -327,6 +327,50 @@
     "clearPrompt": {
      "tier": "edit",
      "works": true
+    },
+    "nextPage": {
+     "tier": "edit",
+     "works": true
+    },
+    "familyEnter": {
+     "tier": "indicate",
+     "works": true
+    },
+    "familyLeave": {
+     "tier": "indicate",
+     "works": true
+    },
+    "familyDeliberate": {
+     "tier": "edit",
+     "works": true
+    },
+    "showSigns": {
+     "tier": null,
+     "works": true
+    },
+    "changeSign": {
+     "tier": null,
+     "works": true
+    },
+    "lowerSigns": {
+     "tier": "indicate",
+     "works": true
+    },
+    "raiseSign": {
+     "tier": "indicate",
+     "works": true
+    },
+    "siblingReact": {
+     "tier": "indicate",
+     "works": true
+    },
+    "siblingLookAt": {
+     "tier": "indicate",
+     "works": true
+    },
+    "siblingPointAt": {
+     "tier": "indicate",
+     "works": true
     }
    }
   },
@@ -370,7 +414,21 @@
    "regions": [
     "gauge-1",
     "gauge-2",
-    "gauge-3"
+    "gauge-3",
+    "river-at-gauge-1",
+    "river-at-gauge-2",
+    "river-at-gauge-3",
+    "poi-general-store",
+    "poi-brookside-university",
+    "poi-retirement-village",
+    "poi-bend-elementary",
+    "poi-grocery-store",
+    "poi-hospital",
+    "poi-airport",
+    "poi-3d-movie-theater",
+    "poi-silver-high-school",
+    "poi-riverdale-mall",
+    "poi-amusement-park"
    ],
    "graph_series": [
     "flood-area"
@@ -393,43 +451,59 @@
    "recorded_events": [
     {
      "name": "AddRemoveLeveeModeDisabled",
-     "source": "fixtures/flooding-model/runs-levee-mid-run.jsonl"
+     "source": "fixtures/flooding-model/facts-synthetic-a4p5-levee-mid-run.jsonl"
     },
     {
      "name": "AddRemoveLeveeModeEnabled",
-     "source": "fixtures/flooding-model/runs-levee-mid-run.jsonl"
+     "source": "fixtures/flooding-model/facts-synthetic-a4p5-levee-mid-run.jsonl"
     },
     {
      "name": "LeveeAdded",
-     "source": "fixtures/flooding-model/runs-levee-mid-run.jsonl"
+     "source": "fixtures/flooding-model/facts-synthetic-a4p5-levee-mid-run.jsonl"
+    },
+    {
+     "name": "MapLayerChanged",
+     "source": "fixtures/flooding-model/facts-synthetic-a2p6-prescribed-water-levels.jsonl"
+    },
+    {
+     "name": "PlacesLayerShow",
+     "source": "fixtures/flooding-model/facts-synthetic-a2p6-prescribed-water-levels.jsonl"
     },
     {
      "name": "RainIntensityUpdated",
-     "source": "fixtures/flooding-model/log-stream-a2p1.jsonl"
+     "source": "fixtures/flooding-model/facts-captured-a1p7-two-runs.jsonl"
+    },
+    {
+     "name": "SidePanelTabChanged",
+     "source": "fixtures/flooding-model/facts-captured-a1p7-two-runs.jsonl"
     },
     {
      "name": "SimulationEnded",
-     "source": "fixtures/flooding-model/log-stream-a2p1.jsonl"
+     "source": "fixtures/flooding-model/facts-captured-a1p7-two-runs.jsonl"
     },
     {
      "name": "SimulationMouseEnter",
-     "source": "fixtures/flooding-model/log-stream-a2p1.jsonl"
+     "source": "fixtures/flooding-model/facts-captured-a1p7-two-runs.jsonl"
     },
     {
      "name": "SimulationRestarted",
-     "source": "fixtures/flooding-model/runs-restart-fresh.jsonl"
+     "source": "fixtures/flooding-model/facts-captured-a1p7-two-runs.jsonl"
     },
     {
      "name": "SimulationStarted",
-     "source": "fixtures/flooding-model/log-stream-a2p1.jsonl"
+     "source": "fixtures/flooding-model/facts-captured-a1p7-two-runs.jsonl"
     },
     {
      "name": "SimulationStopped",
-     "source": "fixtures/flooding-model/runs-start-stop-start-end.jsonl"
+     "source": "fixtures/flooding-model/facts-synthetic-a2p1-exact-repeat.jsonl"
     },
     {
      "name": "StormDurationUpdated",
-     "source": "fixtures/flooding-model/log-stream-a2p1.jsonl"
+     "source": "fixtures/flooding-model/facts-captured-a1p7-two-runs.jsonl"
+    },
+    {
+     "name": "TimeSliderChanged",
+     "source": "fixtures/flooding-model/facts-captured-a1p7-two-runs.jsonl"
     }
    ],
    "actions": {
@@ -540,6 +614,50 @@
     },
     "clearPrompt": {
      "tier": "edit",
+     "works": true
+    },
+    "nextPage": {
+     "tier": "edit",
+     "works": true
+    },
+    "familyEnter": {
+     "tier": "indicate",
+     "works": true
+    },
+    "familyLeave": {
+     "tier": "indicate",
+     "works": true
+    },
+    "familyDeliberate": {
+     "tier": "edit",
+     "works": true
+    },
+    "showSigns": {
+     "tier": null,
+     "works": true
+    },
+    "changeSign": {
+     "tier": null,
+     "works": true
+    },
+    "lowerSigns": {
+     "tier": "indicate",
+     "works": true
+    },
+    "raiseSign": {
+     "tier": "indicate",
+     "works": true
+    },
+    "siblingReact": {
+     "tier": "indicate",
+     "works": true
+    },
+    "siblingLookAt": {
+     "tier": "indicate",
+     "works": true
+    },
+    "siblingPointAt": {
+     "tier": "indicate",
      "works": true
     }
    }
@@ -912,6 +1030,50 @@
     },
     "clearPrompt": {
      "tier": "edit",
+     "works": true
+    },
+    "nextPage": {
+     "tier": "edit",
+     "works": true
+    },
+    "familyEnter": {
+     "tier": "indicate",
+     "works": true
+    },
+    "familyLeave": {
+     "tier": "indicate",
+     "works": true
+    },
+    "familyDeliberate": {
+     "tier": "edit",
+     "works": true
+    },
+    "showSigns": {
+     "tier": null,
+     "works": true
+    },
+    "changeSign": {
+     "tier": null,
+     "works": true
+    },
+    "lowerSigns": {
+     "tier": "indicate",
+     "works": true
+    },
+    "raiseSign": {
+     "tier": "indicate",
+     "works": true
+    },
+    "siblingReact": {
+     "tier": "indicate",
+     "works": true
+    },
+    "siblingLookAt": {
+     "tier": "indicate",
+     "works": true
+    },
+    "siblingPointAt": {
+     "tier": "indicate",
      "works": true
     }
    }

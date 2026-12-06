@@ -444,6 +444,111 @@ So: D1 no, Hazbot never moves the flood view. D2 as recommended. D3 refuse with 
 therefore not needed unless the owner later asks for an off-view signal). D4 no. D7: the owner will review the names
 when shown with the image crops; they are NOT yet approved. D5 and D6 were not put to the owner and stay open.
 
+## Owner's answers, 2026-12-05 (recorded by the N1 agent, Claude Opus 5.5, from the orchestrator's brief)
+
+The owner answered four questions raised by N0 (`docs/completion/013-N0.md`, "For the owner") on a review page. The
+full record, with the page's item list, is `docs/completion/OWNER-ANSWERS-2026-12-05.md` in the worktree
+`~/.hazbot-worktrees/claims-map` (section "Places on the flood map (plan 013)"; ids m1 to m4). In substance:
+
+- **m1 (approve): all eleven places are pointing targets, each named from its pin's own label** (this answers D7; the
+  ids in N0's table are approved and never change). Past map: General Store only. Present map: Brookside University,
+  Retirement Village, Bend Elementary, Grocery Store, Hospital, Airport. Future map: those six plus 3D Movie Theater,
+  Silver High School, Riverdale Mall, Amusement Park. Ids: `poi-general-store`, `poi-brookside-university`,
+  `poi-retirement-village`, `poi-bend-elementary`, `poi-grocery-store`, `poi-hospital`, `poi-airport`,
+  `poi-3d-movie-theater`, `poi-silver-high-school`, `poi-riverdale-mall`, `poi-amusement-park`.
+- **m2 (include): the river at each of the three gauges is a pointing target** (D2 option (b) is taken:
+  `river-at-gauge-1..3`, present on all three periods' maps; N0 item 7 measured each cell as a river cell in every
+  period).
+- **m3 (approve): a place hidden under the simulation's own controls** (flood's time display, its bottom bar) **is
+  refused like a place off the view, with the reason recorded.** N0 finding 2 showed `visible: true` does not mean the
+  student can see the place; this answer closes that gap.
+- **m4 (approve): on a past page, pointing at the hospital is refused (it is not drawn); the General Store is its own
+  place**, not an alias of the hospital.
+
+Earlier answers stand: D1 no camera moves, D3 refuse off-view (so N3 is not built), D4 no following. Spelling and
+distances follow the simulation (ids keep the drawn spelling, e.g. "Theater"; coordinates come only from the
+simulation's own image and data). With these answers N1, N2 and N4 may run. D5 and D6 were still not put to the owner
+as separate questions; N1 and N4 change only what D5 lists, and N4 leaves the map row's owner column empty for D6.
+
+### The owner's ruling on N4's bail-outs, 2026-12-05 (relayed by the orchestrator)
+
+The question put to the owner: a map tour visiting the river at gauge 1 then the river at gauge 2, with the targets
+list and plain wording as drafted in `docs/completion/013-N4.md`; and whether the new row may be added to the tours
+review sheet by regeneration, leaving existing answers as they are. The owner's answer, verbatim:
+
+> "Approve the tour. No need for my added review — go with your recommendation on the row."
+
+The orchestrator's instruction with it: apply the entry exactly as proposed, through the authored file and the
+generator only, the row's owner answer recorded as approved on 2026-12-05 citing that quote, `affordances-flood.json`
+staying APPROVED; regenerate the sheet; and if the sheet's diff touches anything but the map row, stop, revert, and
+report. **It did** (see `docs/completion/013-N4.md`, "2026-12-05: applied, then reverted"): the generator also adds the
+map's line to the sheet's "tour scripts" list. So the entry is not yet committed; the applied diff is kept in
+`docs/completion/013-N4-data/map-entry-applied.diff`.
+
+## Amendment to D5, 2026-12-05, by the orchestrator
+
+The five tests that failed with the map entry applied all pin "the flood map has no tour", which is exactly what the
+owner's approval of 2026-12-05 changes, so repinning them is the intended effect. D5's list is extended by exactly:
+
+1. `scripts/pedagogy-affordances.test.mjs` lines 37 and 104: every row except the flood `map` row is still checked
+   against `docs/pedagogy/review/answers-2026-12-04-tours/responses.json` exactly as before; the `map` row is checked
+   against a new record beside it, `docs/pedagogy/review/answers-2026-12-05-tours/responses.json` (same shape, only
+   `f-map`, the owner's verbatim words, relayed in chat by the orchestrator).
+2. `apps/activity/src/claims/affordances.test.ts`: flood `map` removed from the no-tour pin, with a positive pin of its
+   tour (river at gauge 1, then gauge 2); and the test's `onEntry` model taught the new regions by running the real
+   `floodMapLocator` for each page's period, the assertion that every tour target is on screen at entry kept.
+3. `apps/activity/src/features/affordance-tour.test.ts`: the a2p1 `?affordance=map` case now expects the tour; the flood
+   "no tour" refusal stays covered by `time-period`, which still has none.
+
+Nothing else changes.
+
+## Amendment 2026-12-05 (N4), by the orchestrator
+
+The map's line in the sheet's "tour scripts" list is the map row's own tour printed by the generator and is accepted as
+part of that row (the earlier stop condition was the orchestrator's and is met in spirit: every other row and line
+byte-identical). Apply `docs/completion/013-N4-data/map-entry-applied.diff`. **The fixture rule replacing N4's:** a
+change under `fixtures/claims-map/reach/` is accepted only if (a) it is an added `tour:affordance` item for `map`, or
+(b) it is an existing item whose `about` gains `"map"` and/or whose `feeds` gains an entry, with every previously
+present value still present and in the same order; nothing dropped or reworded; checked mechanically by
+`docs/completion/013-N4-data/check-map-fixtures.mjs`. Outcome: the rule is met (checker exit 0), but five existing
+tests not on D5's list fail with the entry applied, so it was reverted and awaits a ruling
+(`docs/completion/013-N4.md`, "2026-12-05 (second)").
+
+## Amendment 2026-12-05, by the orchestrator
+
+Ruling on N1's bail-out (`docs/completion/013-N1.md`): apply the held step. Flood's adapter `regions` becomes
+`floodMapLocator` (`apps/activity/src/sims/flooding-model/layout.ts`), and
+`apps/activity/src/sims/flooding-model/surface.test.ts` lines 29 and 36 are repinned to `floodMapLocator`, because the
+pinned value is the thing N1 intends to change. D5's list is extended by exactly that test. The guarantee the old pin
+gave is kept: a new assertion in that test that the gauge regions returned through the adapter are identical to
+`floodGaugeLocator`'s. No other existing test changes. The orchestrator also asked that the bridge's rounded river cell
+(186, 222) be checked as a river cell in the simulation's own data (it is; `docs/completion/013-N1.md`, "Update").
+N4's held items (the map tour entry, its approval state, the owner's review sheet) are the owner's and stay as they
+are.
+
+**Progress, 2026-12-05 (read the notes for detail):** N1 complete as amended: the adapter switch is applied
+(`docs/completion/013-N1.md`). N2's spec `apps/activity/e2e/flood-places.spec.ts` is written, not run
+(`docs/completion/013-N2.md`). N4's non-browser work is complete under the owner's approval and the orchestrator's
+amendments: the `map` entry has its tour, the sheet and the table are regenerated, the six claims-map reach fixtures
+pass `docs/completion/013-N4-data/check-map-fixtures.mjs`, and the five pinned tests are repinned
+(`docs/completion/013-N4.md`). Still owed: every browser run (listed in 013-N2.md and 013-N4.md).
+
+**Progress, 2026-12-05, later (browser runs; detail and numbers in `docs/completion/013-N2.md` and `013-N4.md`, each
+"2026-12-05 (browser runs…)" / "(fourth)").** Branch `flood-chooser` was merged into `flood-map` (merge commit
+`57532ff`; two generated fixtures conflicted, taken from `flood-chooser` and regenerated by gate C; the fixture checker
+against `flood-chooser` exits 0; every gate green; replay sha1 unchanged). Browser runs, all through
+`tools/e2e/run-queue.sh`, on `57532ff`, no spec edited:
+- **N2: every metric met.** `flood-places.spec.ts` 3 of 3 (6 tests each); hand within 40 px (largest 13.9 px);
+  `flood-actions.spec.ts` 9 passed with the same titles and results as `flood-chooser`'s own run (the `f995327`
+  baseline was never taken; compared by pass/fail and titles); `flood-boots` and `affordance-tour` pass.
+- **N4:** the map tour 3 of 3 with exactly the six actions; `affordance-tour` passes; **`claims-demo` passed 2 of 3
+  runs**: the one failure is its wildfire test (no statement at moment 2 within 60 s), not diagnosed, not shown to be
+  caused by this plan; recorded in `013-N4.md`.
+- **Owner's m3 in a real browser:** after one zoom-in on a4p5, Brookside University and Airport are inside the canvas
+  but under flood's controls and are refused; the other four resolve; the bridge's covered test agreed with an
+  independent in-frame check every time. At entry, all three river points are inside the canvas and uncovered on all
+  nine flood pages (new probe `apps/activity/e2e/flood-river-probe.spec.ts`).
+
 ## Owner decisions needed first
 
 Each with the recommendation first.

@@ -1197,6 +1197,7 @@
             "rain-amount",
             "storm-length",
             "starting-water-level",
+            "map",
             "time-slider"
           ],
           "addresses": [],
@@ -1363,6 +1364,7 @@
             "rain-amount",
             "storm-length",
             "starting-water-level",
+            "map",
             "time-slider"
           ],
           "addresses": [],

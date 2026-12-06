@@ -1193,12 +1193,17 @@
             {
               "heading": "produced",
               "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
             }
           ],
           "about": [
             "rain-amount",
             "storm-length",
-            "starting-water-level"
+            "starting-water-level",
+            "map"
           ],
           "addresses": [],
           "triads": [],
@@ -1354,12 +1359,17 @@
             {
               "heading": "produced",
               "now": "empty"
+            },
+            {
+              "heading": "consulted",
+              "now": "pieces"
             }
           ],
           "about": [
             "rain-amount",
             "storm-length",
-            "starting-water-level"
+            "starting-water-level",
+            "map"
           ],
           "addresses": [],
           "triads": [],
