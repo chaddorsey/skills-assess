@@ -1895,6 +1895,24 @@ examination. Should I be able to? Where? Or is that not available?" Saved runs, 
 the owner: "Check that -- we definitely want it." Feasibility check first (orchestrator); a build unit follows,
 with its scope put to the owner.
 
+### Feasibility of saved runs and replay on flood (orchestrator, read from `upstream/flooding-model` at `ceaccef`)
+
+- **A flood run is reproducible from its inputs.** `src/models` has no `Math.random`; each tick advances
+  `time += config.timeStep` a fixed `speedMult` times (`simulation.ts` `tick()`), so wall-clock time sets only the
+  speed, not the result (unlike wildfire, whose patch 0005 had to record tick lengths and seeds). The CPU engine is the
+  default (`config.ts`, `useGPU: false`). Rain, storm length and starting water level are disabled while a run is
+  started (`components/bottom-bar.tsx`), so a run's inputs are its settings at Start, the time period (map), any levees
+  (`leveesCount`, `maxLevees`), and the state it started from (fresh after Restart, or a resumed run).
+- **The model already keeps snapshots of the current run.** `snapshots-manager.ts` stores `simulation.snapshot()`
+  every 6 model hours and `restoreSnapshot(day)` backs the sim's own Time (days) slider: the student can scrub the
+  latest run, but earlier runs are dropped at Restart and nothing survives a reload.
+- **What is missing:** flood has only patch 0001 (camera). Wildfire's saved-runs and replay (`saved-runs.ts`,
+  `replay.ts`) need the bridge's `run` hook and replayer (wildfire patch 0005) and read `wildfireRunData`; they mount
+  only with the engine. Flood needs a small patch exposing its run record (settings, period, levees, start state) and a
+  replay entry point that recomputes a run in the second frame, plus a flood mount of the shelf and viewer.
+- Plan 016 L6 ("held items": non-reproducible flood moments, a picture and the settings) is superseded for flood by
+  this finding, if the owner approves real replay.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
