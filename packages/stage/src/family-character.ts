@@ -379,11 +379,13 @@ export class FamilyCharacter extends Character implements SignHost {
    */
   override play(name: string, opts: Parameters<Character["play"]>[1] = {}): Promise<void> {
     if (name === "blink" && this.card?.showing) return Promise.resolve();
+    this.pathSpent?.delete(name); // played afresh: its travel applies again (see stepTravel)
     return super.play(name, this.showsProp(name) ? { ...opts, fade: 0 } : opts);
   }
 
   override setBase(name: string, fade?: number): void {
     if (this.actions[name]) this.baseName = name;
+    this.pathSpent?.delete(name); // started afresh: its travel applies again (see stepTravel)
     super.setBase(name, this.showsProp(name) ? 0 : fade);
   }
 
@@ -731,6 +733,12 @@ export class FamilyCharacter extends Character implements SignHost {
   //   count is the distance over the clip's stride, rounded, and the stride is
   //   stretched to fit. Then the clip's follow-up (sidecar `from` = the
   //   entrance, `to` = "rest") plays, e.g. `prone-to-stand`, `hatch`.
+  //   Once the path has ended on its mark, that play of the clip carries the
+  //   character no further: the clip may still be running while it fades out
+  //   under the next base clip (the rabbit's `enter-hop` has no follow-up and
+  //   fades over 0.2 s), and that fade is not FREE travel. The clip's travel
+  //   applies again when it is next started (`play`, `setBase`, a new path).
+  //   docs/completion/FAMILY-LANDING-FIX.md.
 
   /** A clip's travel (sidecar), or undefined. */
   travelOf(name: string): ClipTravel | undefined {
@@ -894,6 +902,8 @@ export class FamilyCharacter extends Character implements SignHost {
 
   private path: { clip: string; from: THREE.Vector3; to: THREE.Vector3; cycles: number; progress: number; wraps: number; resolve: (landed: boolean) => void } | null = null;
   private readonly travelLast = new Map<string, number>();
+  /** Clips whose path has ended on its mark and which have not been started again or stopped since: no FREE travel. */
+  private readonly pathSpent = new Set<string>();
   private baseName: string | null = null;
 
   private endPath(landed: boolean): void {
@@ -915,6 +925,7 @@ export class FamilyCharacter extends Character implements SignHost {
       const t = a.time / a.getClip().duration;
       const last = this.travelLast.get(name);
       this.travelLast.set(name, running ? t : NaN);
+      if (!running) this.pathSpent.delete(name);
       if (!running || last === undefined || Number.isNaN(last)) continue;
       const loop = a.loop === THREE.LoopRepeat;
       const wrapped = loop && t < last - 1e-9;
@@ -922,15 +933,18 @@ export class FamilyCharacter extends Character implements SignHost {
       const dW = wrapped ? W(1, tr.window) - W(last, tr.window) + W(t, tr.window) : W(t, tr.window) - W(restarted ? 0 : last, tr.window);
       const p = this.path;
       if (p && p.clip === name) {
+        this.pathSpent.delete(name);
         p.progress += dW;
         if (wrapped) p.wraps++;
         this.root.position.lerpVectors(p.from, p.to, Math.min(1, p.progress / p.cycles));
         if (p.wraps >= p.cycles) {
           this.root.position.copy(p.to);
+          this.pathSpent.add(name);
           this.endPath(true);
         }
         continue;
       }
+      if (this.pathSpent.has(name)) continue; // fading out after its path landed: not a free play
       if (dW === 0) continue;
       this.model.updateMatrixWorld(true);
       const unit = this.model.getWorldScale(new THREE.Vector3()).x;
