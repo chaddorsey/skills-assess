@@ -1856,6 +1856,32 @@ both so we can test and tweak").
   family is present, the tray and the column render, no page error and no `action-rejected` at boot, and takes
   pictures to `docs/completion/018-DF1-shots/`; a list of every switch with its default in `docs/completion/018-DF1.md`.
 
+## Amendment 2026-12-06 (DF1 review), by the orchestrator (Claude Opus 5.5)
+
+DF1 (`docs/completion/018-DF1.md`, branch `df1` at `cc403b1`) accepted and merged into `flood-engine` (`3147cd6`, no
+conflicts). Gates rerun by the orchestrator on the merged tree: tsc exit 0 in all five; vitest 53 / 167 / 341 / 148;
+activity 3319 passed, 6 skipped (SC1's 3303 + 16 in `defaults.test.ts`); gate C fixture diff empty; test:scripts 249
+pass, 0 fail; pedagogy-check 21; pedagogy-surface 0; check-no-notify ok; replay sha1 `2ffbf03f…`; H2 `49b21b12…`
+(orch-root). Neither the replay runner nor H2 imports `main.ts` or `defaults.ts`.
+- **Browser (G1-16's gate):** every spec, profile OFF, unedited, on `ed2cbd0`: 76 of 76 passed, in two queued runs
+  (`/tmp/hazbot-e2e/e2e-df1-full-summary.txt`, 37 specs, before the owner's pause; `e2e-df1-rest-summary.txt`, 39
+  specs, after). `defaults-on.spec.ts`: 3 of 3 (flood a2p1 and wildfire a2p5 with only `defaults=on`; a URL family
+  wins over the profile's). Not one single run of all specs: the pause split it in two, on the same commit.
+- **Read by the orchestrator:** no feature reads `window.location.search` after the merge in `main.ts` (the remaining
+  reads: `defaults.ts`'s fallback before the merge is set, `page-change.ts` writing `page=`); the profile is keyed by
+  simulation as the DF1 section lists it (wildfire gets no `claims=` or `drafts=`, as specified); Playwright and the
+  warm server set `VITE_HAZBOT_DEFAULTS=off`. Pictures `018-DF1-shots/` viewed: flood shows the free-text column and
+  the tray's "About this model [draft]"; wildfire shows the statement column and saved runs. Neither picture shows the
+  family (it appears when it speaks; the spec asserts it is mounted once).
+- **Departures accepted:** (1) queue port 5207 (5197 held by another worktree's server, left alone); (2) 76 specs,
+  not 77 (one file is `design-shots.skip.ts`); (3) the profile keyed by simulation (a flat list would give flood
+  `engine=causal`, which flood refuses); (4) `tools/e2e/warm-server.sh` changed so `WARM=1` keeps the profile off.
+- **Caution, recorded:** `HAZBOT_REUSE_SERVER=1` pointed at a dev server started without `VITE_HAZBOT_DEFAULTS=off`
+  runs every spec with the profile ON.
+- **Not verified:** a `vite build` served; every switch driven together with the profile on (boot only); console
+  errors collected by the new spec are not asserted. G1-9 (one surface id per card) is not part of DF1.
+- **Still open with the owner:** whether wildfire's `engine=causal` belongs in the defaults (DF1 includes it).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
