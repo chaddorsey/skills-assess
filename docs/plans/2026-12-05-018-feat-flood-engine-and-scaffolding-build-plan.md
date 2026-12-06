@@ -1828,6 +1828,34 @@ check-no-notify ok; replay sha1 `2ffbf03f…`; H2 product path with every switch
 - **Not verified in a browser:** a triad delivered at a pause past the peak; a card before any completed run without
   `opening=`; a held proposal released. `claims-demo` and `inspector` queued by the orchestrator after the merge.
 
+## Amendment 2026-12-06 (unit DF1: defaults on), by the orchestrator (Claude Opus 5.5)
+
+Carries out G1-1 ("Turn them all on -- we'll check the wording by testing this -- nothing goes to students anyway;
+we're only testing internally now") with the later rulings: "all on means family by default, yes" (both sims), single
+signs retired (`signs=1` stays a test switch, OFF), recurrence removed, triads on both sims ("let's switch it on for
+both so we can test and tweak").
+
+### DF1 (build now; worktree `/Users/chaddorsey/.hazbot-worktrees/df1`, branch `df1`)
+
+- **One defaults profile**, a single table in code (for example `apps/activity/src/defaults.ts`), merged into the page's
+  URL parameters at boot (`main.ts`) BEFORE any feature reads them: a parameter the URL gives wins; a parameter the URL
+  omits takes the profile's value. Every feature then reads the merged parameters (no feature reads
+  `window.location.search` directly any more; each such read is listed). The parse functions are unchanged, so unit
+  tests keep their explicit search strings.
+- **The profile (on):** flood: `claims=1 statements=1 facts=1 tiers=1 situations=1 ask=1 revisit=1 glosses=1
+  resources=1 flood-ladder=1 triads=1 drafts=1` and `open=1`; both sims: `family=` (the default family, `family=1`);
+  wildfire: `engine=causal` and `triads=1` (the orchestrator's reading: wildfire's triads and statement card need
+  `engine=causal`; the owner can say no). OFF: `signs=1`, `model=`, `script=`, `opening=` (unchanged behaviour).
+- **Turning it off:** `defaults=off` in the URL gives exactly today's page (no profile). A build-time setting (a Vite
+  env value) picks the profile when the URL says nothing: ON for the dev server and any build, OFF in the Playwright
+  configuration, so the existing 77 specs run unedited against today's behaviour. A new spec passes `defaults=on`.
+- Done when: unit tests (merge precedence; `defaults=off` byte-identical parameters; every listed switch reads the
+  merged value); the standard gates; the full browser suite passes UNEDITED with the profile OFF (one queued pass of
+  every spec; this is also G1-16's browser gate before merging); a new spec `apps/activity/e2e/defaults-on.spec.ts`
+  boots a flood page (a2p1) and a wildfire page (a2p5) with the profile ON and no other parameter, checks that the
+  family is present, the tray and the column render, no page error and no `action-rejected` at boot, and takes
+  pictures to `docs/completion/018-DF1-shots/`; a list of every switch with its default in `docs/completion/018-DF1.md`.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
