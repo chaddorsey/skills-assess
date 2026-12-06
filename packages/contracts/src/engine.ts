@@ -1498,3 +1498,18 @@ export const FLOOD_PROPOSAL_TRIGGERS = [
   "thinking-saved",
 ] as const;
 export type FloodProposalTrigger = (typeof FLOOD_PROPOSAL_TRIGGERS)[number];
+
+// Plan 018, unit T1 (design section 7, "New triggers"; the owner's answer D11
+// of 2026-12-05, approved as named): the flood scaffolding's triggers, a
+// SECOND list beside FLOOD_PROPOSAL_TRIGGERS, which is unchanged, so a
+// recorded file (parseRecordedFile with FLOOD_PROPOSAL_TRIGGERS) still may not
+// name any of these. Fired only by the flood trigger reader made with the
+// option `scaffold: true` (apps/activity/src/engine/external/flood-triggers.ts,
+// whose header says exactly what each fires on); without it the reader is plan
+// 014's. `run-ended` stays in the first list: a natural end that meets a
+// seen-enough condition fires `run-ended` and then, on the run's time-course
+// entry, `seen-enough` with how "natural end". `page-entered` here is flood's
+// (a `rung` entry, for facts and for `returned`; plan 014 D-B rejected it as a
+// pointing moment) and is not wildfire's PROPOSAL_TRIGGERS member of that name.
+export const FLOOD_SCAFFOLD_TRIGGERS = ["seen-enough", "run-cut", "paused-past-peak", "stance-given", "page-entered", "page-left", "returned"] as const;
+export type FloodScaffoldTrigger = (typeof FLOOD_SCAFFOLD_TRIGGERS)[number];
