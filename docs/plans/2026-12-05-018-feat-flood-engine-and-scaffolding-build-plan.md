@@ -1441,6 +1441,24 @@ both units change `features/statement-family.ts`. Each unit has its own completi
 reviews and merges each into `flood-engine`. FT2 waits for T1 to T10. Nothing becomes default-on here; G1-1's answer
 decides defaults.
 
+## Amendment 2026-12-06 (resource cards: who presents them), by the orchestrator (Claude Opus 5.5)
+
+**The owner's words, verbatim (conversation of 2026-12-06):** "Can we have the interface present resource cards, and
+have Hazbot usher them in / point to them as they appear to draw attention? Signs and things directly presented by
+family should be claim statements to be considered or debated. I'm envisioning the resource cards as appearing in a
+different way, either on the other side of the screen or as larger modals -- what had we been planning for them so far?"
+
+**What this changes (the orchestrator's reading, to be confirmed with the placement answer):** the family presents
+only claim statements (signs, triads, P4's risk and recurrence disputes). Resource cards and the "about this model"
+note are presented by the interface, and Hazbot, without words, ushers them in and points at them. This reverses P4's
+rule "never Hazbot" for these two offers only (P4 read the design's "never by Hazbot as a correction" as never
+Hazbot at all); "never as a correction" stands. **What was planned until now:** answer c3 "Approve the form" ("small
+resource cards ... brought up by the family"); P4 built them as small openable boxes in our page's column
+(`surface.thinking`), with a sibling looking at the column's centre (G1-9), text only (no picture's licence
+established). **Open, for the owner:** where they appear (the other side of the simulation, or a larger modal), and
+whether they count against the card budget (G1-10). Nothing is built until the placement is answered; the unit
+(RC1) will be written then.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
