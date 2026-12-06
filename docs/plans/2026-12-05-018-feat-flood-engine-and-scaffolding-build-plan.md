@@ -1616,6 +1616,25 @@ sign), asked in the previous amendment's "Open" item.
   card behind `resources=1`; ST-F-037, 038, 039, 041 stay in the store unposed either way). Recorded here when
   answered.
 
+## Amendment 2026-12-06 (GF1 review), by the orchestrator (Claude Opus 5.5)
+
+GF1 (`docs/completion/018-GF1.md`) accepted and merged into `flood-engine` (`842e18f`). Checked by the orchestrator:
+the diff (14 files); `run-lifecycle.ts`'s `observeSession` now returns `reset()` (a load abandons an open run, as
+Restart does) and `record.ts` appends an `abandoned` entry after the load's `session` entry; the affected suites rerun
+in the worktree (`run-open-at-reload.test.ts`, `flood-ladder.test.ts`, `src/claims`, `src/sims/flooding-model`): 52
+files, 843 passed, 4 skipped.
+- **Ruling on departure 1:** the two `flood-ladder.test.ts` cases changed their setup only (a fixture Start now arrives
+  after the load, `startAfterLoad`); no expected value changed. Accepted: the old setup encoded the defect (a run
+  stored before a load counted as still open).
+- **H2:** reference re-pinned to `59528316…` (G1-14). After GF1 the product run is `49b21b124590002e4793c5cac5ae95dcadf5c4a8`
+  (first differing cell E2.1 run-cut "a condition met" fires 1,413 → 1,411; seen-enough fires 2,884 → 3,069;
+  revisits delivered 286 → 314; all moves 1,739 → 1,732), because 455 runs open at a load no longer swallow a later
+  Start (runs started 3,348 → 3,735; completed 933 unchanged). Re-pinning to `49b21b12…` is the owner's call (asked
+  2026-12-06).
+- **Found, not caused by GF1:** the harness-only (hindsight) run has moved off H1's `e675bb9a…` since X1's fix
+  (`9eb4d9c6…` at `529f4ec`; `f57baece…` after GF1), because the harness takes claim states from the product's readers.
+  X1's note did not report it. Recorded; it is a comparison column, not a pinned value.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
