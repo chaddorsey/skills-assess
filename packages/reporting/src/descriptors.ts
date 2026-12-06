@@ -314,6 +314,48 @@ export const DESCRIPTORS = [
     bearsOn: [ct("3.2")],
     sims: BOTH,
   },
+  // ---- Plan 018, unit R1: the flood stance surface (design section 10) ---------
+  // Added last, so the rows above keep their order wherever DESCRIPTORS is listed
+  // (the owner's answer of 2026-12-05 in plan 018, "Amendment 2026-12-05 (R1
+  // bail-out)": new rows only). No rule set names any of them, so each is
+  // unscored; none is made from an absence (a skipped "Why?" writes nothing, so it
+  // is no item; ruling S4). All four are flood's alone; what each needs from an
+  // activity is in opportunity.ts, and docs/completion/018-R1.md lists where that
+  // gives an indicator an opportunity it did not have (flood with statements=1 only).
+  {
+    // The reply's words are never read: the item rests on the reply's entry and
+    // its stance, and names the statement, nothing typed. Rubric 3.2, as the
+    // authored evidence matrix places a flood reason (ct-evidence.json, flood 3.2).
+    id: "gave-a-reason-for-a-stance",
+    description: "Wrote a reply to \"Why?\" after answering a posed statement (recorded only: the words are not read and no rule weighs the item).",
+    kind: "E5",
+    bearsOn: [ct("3.2")],
+    sims: [F],
+  },
+  {
+    // The item is stamped `cued` by the evidence request (design section 10),
+    // derived by flood's extractor from the record: no entry is written for it.
+    // 1.1 and 1.3 as for a run after Wonder (testing a claim asks a question of it).
+    id: "ran-after-saying-not-seen-yet",
+    description: "Said \"I haven't seen it yet\" about a statement a run can show, then ran the simulation to its end (the first such run after; stamped cued by the request).",
+    kind: "E4",
+    bearsOn: [ct("1.1"), ct("1.3")],
+    sims: [F],
+  },
+  {
+    id: "revised-a-stance-after-a-run",
+    description: "Gave a different answer to a statement they had answered before, with a run completed in between (both answers named on the item).",
+    kind: "E6",
+    bearsOn: [ct("1.3")],
+    sims: [F],
+  },
+  {
+    id: "said-not-seen-yet-on-a-claim-no-run-can-show",
+    description: "Said \"I haven't seen it yet\" about a statement whose claim no run of the model can show (a named limit of the model).",
+    kind: "E3",
+    bearsOn: [sr("S6")],
+    sims: [F],
+  },
 ] as const satisfies readonly Descriptor[];
 
 export type DescriptorId = (typeof DESCRIPTORS)[number]["id"];

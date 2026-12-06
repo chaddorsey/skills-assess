@@ -14,6 +14,7 @@
 // descriptor bears on (today 2.1, which needs words or a two-run citation) has
 // no opportunity anywhere until such a descriptor exists.
 
+import { FLOOD_CLAIM_MAP, WILDFIRE_CLAIM_MAP, type ClaimMapRecord } from "@hazbot/contracts";
 import { DESCRIPTORS, type Descriptor, type DescriptorId } from "./descriptors";
 import { indicatorKey, type IndicatorRef } from "./frameworks";
 import type { ActivityRef } from "./refs";
@@ -81,6 +82,21 @@ const aboutModelLimits = (o: ActivityOffer): boolean => o.statements.some((s) =>
   return k !== undefined && "about" in k && k.about === "model-limits";
 });
 
+// Plan 018, unit R1: whether a run of the model can show a statement's claim:
+// true when its claim record's reveal (or, for a see-counterpart record, its
+// counterpart's) is anything but cannot-show, false when it is cannot-show, and
+// undefined when the statement has no claim record (an "about" statement). The
+// same reading as the flood card's `floodBearsOnRuns` (apps/activity/src/features/flood-statement.ts,
+// unit I2, decision D6), from the generated claim maps in the contracts (no JSON).
+const CLAIM_RECORDS = new Map<string, ClaimMapRecord>([...WILDFIRE_CLAIM_MAP.claims, ...FLOOD_CLAIM_MAP.claims].map((c) => [c.id, c]));
+export function runsCanShowClaim(statementId: string): boolean | undefined {
+  const rec = CLAIM_RECORDS.get(statementId);
+  if (rec === undefined) return undefined;
+  const reveal = rec.reveal.kind === "see-counterpart" ? CLAIM_RECORDS.get(rec.reveal.counterpart)?.reveal : rec.reveal;
+  return reveal !== undefined && reveal.kind !== "cannot-show";
+}
+const withClaimNoRunCanShow = (o: ActivityOffer): boolean => o.statements.some((s) => runsCanShowClaim(s.id) === false);
+
 // What each descriptor needs from an activity before it could fire there. A
 // test checks every descriptor has an entry.
 export const DESCRIPTOR_NEEDS: Readonly<Record<DescriptorId, (o: ActivityOffer) => boolean>> = {
@@ -123,6 +139,13 @@ export const DESCRIPTOR_NEEDS: Readonly<Record<DescriptorId, (o: ActivityOffer) 
   "answered-a-statement-about-model-limits": (o) => aboutModelLimits(o),
   "cited-an-earlier-run": (o) => posable(o) && o.runs,
   "cited-a-run-in-the-thinking-box": (o) => o.thinkingBox && o.runs,
+  // Plan 018, R1. The offer carries no switch for "Why?" or the evidence
+  // request (`ask=1`): statements being posable stands in for the card, as it
+  // does for every statement descriptor above.
+  "gave-a-reason-for-a-stance": (o) => posable(o),
+  "ran-after-saying-not-seen-yet": (o) => posable(o) && o.runs,
+  "revised-a-stance-after-a-run": (o) => posable(o) && o.runs,
+  "said-not-seen-yet-on-a-claim-no-run-can-show": (o) => withClaimNoRunCanShow(o),
 };
 
 // The descriptors that could fire on this activity.

@@ -715,7 +715,8 @@ not below U0's; `npm run -s test:scripts`; `node scripts/check-no-notify.mjs`; `
 C: `cd apps/activity && HAZBOT_WRITE_FIXTURES=1 npx vitest run --maxWorkers=3` then `git diff --exit-code --
 fixtures/wildfire-model` (and `fixtures/flooding-model fixtures/claims-map` unless the unit's Files list names a
 fixture there, each change then listed); `cd apps/activity && REPLAY_OUT=<scratch>/replay.json npm run -s replay` then
-`shasum` equals `12bd3575be05cb93bae6d8647ed61e31be975f00`; both snapshot schemas unchanged unless the unit names them.
+`shasum` equals `12bd3575be05cb93bae6d8647ed61e31be975f00` (from unit R1's commit on, `2ffbf03f03320221154b8e06492be1657bc37c1d`:
+"Amendment 2026-12-05 (R1 bail-out)", "Re-pinned by R1"); both snapshot schemas unchanged unless the unit names them.
 Baselines at the time of writing (re-read in U0; do not copy): activity 2653 passed, 6 skipped; test:scripts 230
 (228 pass, 2 skip); pedagogy-check 21 checks (`docs/completion/015-F1.md`, `015-E2.md`).
 
@@ -1146,6 +1147,13 @@ descriptor fires on a flood fixture, that row's counts; (2) every critical-think
 profile rating in the replay output is byte-identical; (3) no wildfire item changes; (4) the new descriptors are
 unscored and never negative (S4), a skipped "Why?" is no item, and no reply text is read. If any condition fails,
 bail out and report — do not decide. Every re-pinned value is listed old and new in R1's note and here.
+
+**Re-pinned by R1 (second attempt, branch `flood-r1`, commit `7dc22f5`; a claim until the orchestrator has checked it):**
+the replay sha1, `12bd3575be05cb93bae6d8647ed61e31be975f00` → `2ffbf03f03320221154b8e06492be1657bc37c1d`. The diff
+of the replay output is four added rows of the descriptor table, each `0 | 0` (no flood replay fixture holds a
+statement entry); nothing else moved (full diff in `docs/completion/018-R1.md`). No other pin lists descriptors: the
+replay test (`replay.test.ts`) pins only descriptors that fired, `packages/reporting`'s tests are unedited, and no
+script reads `descriptors.ts`. The flood schemas are unchanged.
 
 ## Amendment 2026-12-05 (S1 and I4 reviews), by the orchestrator (Claude Opus 5.5)
 

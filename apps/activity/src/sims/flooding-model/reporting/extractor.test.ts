@@ -3,10 +3,11 @@
 // replaying a stream of flood log events through the app's evidence record
 // (fixtures.testkit.ts), as the page does.
 import { describe, expect, it } from "vitest";
-import type { StreamEvent } from "@hazbot/contracts";
+import type { EvidenceEntry, StreamEvent } from "@hazbot/contracts";
 import { DESCRIPTORS, itemProblem, type EvidenceItem } from "@hazbot/reporting";
-import { floodExtractor } from "./extractor";
+import { createFloodExtractor, floodExtractor, type RevisitSource } from "./extractor";
 import { floodEntries, floodRecord } from "./fixtures.testkit";
+import { stanceRecord } from "./stances.testkit";
 
 interface Setup {
   rain?: string;
@@ -49,11 +50,59 @@ const CASES: Record<string, { yes: StreamEvent[]; no: StreamEvent[] }> = {
   "opened-a-map-layer": { yes: [ev("MapLayerChanged", { value: "topo" })], no: [ev("MapLayerChanged", { value: "permeability" })] },
 };
 
+// Plan 018, unit R1: descriptors made from statement and rationale entries,
+// which a stream cannot carry, so each case is a record (stances.testkit.ts).
+// The literal items are in extractor-stances.test.ts.
+// E6's linked pair comes from unit I4's `deriveRevisits`, passed in (extractor.ts,
+// `RevisitSource`); here a synthetic source links the two answers to ST-F-005
+// across run 2, as I4's rows do (earlier answer, posing, reply, run start, moment read).
+const synthetic: RevisitSource = (entries) => {
+  const answers = entries.filter((e) => e.kind === "statement" && e.statementId === "ST-F-005" && e.response !== null) as Extract<EvidenceEntry, { kind: "statement" }>[];
+  const ends = entries.filter((e) => e.kind === "student-event" && e.name === "SimulationEnded");
+  const starts = entries.filter((e) => e.kind === "student-event" && e.name === "SimulationStarted");
+  if (answers.length < 2 || ends.length < 2) return [];
+  const [a, z] = [answers[0]!, answers[1]!];
+  return [{ claim: "ST-F-005", earlierSeq: a.seq, seq: z.seq, posedSeq: (z as { posedSeq: number }).posedSeq, startedSeq: starts[1]!.seq, momentSeq: ends[1]!.seq }];
+};
+const ENTRY_CASES: Record<string, { page: string; yes: () => EvidenceEntry[]; no: () => EvidenceEntry[]; revisits?: RevisitSource }> = {
+  "gave-a-reason-for-a-stance": {
+    page: "a2p1",
+    yes: () => { const b = stanceRecord("a2p1"); b.why(b.answer(b.pose("ST-F-001"), "wonder"), "invented"); return b.entries(); },
+    no: () => { const b = stanceRecord("a2p1"); b.answer(b.pose("ST-F-001"), "wonder"); return b.entries(); },
+  },
+  "ran-after-saying-not-seen-yet": {
+    page: "a2p1",
+    yes: () => { const b = stanceRecord("a2p1"); b.answer(b.pose("ST-F-009"), "disagree", { noEvidence: "not-seen-yet" }); b.run(); return b.entries(); },
+    no: () => { const b = stanceRecord("a2p1"); b.run(); b.answer(b.pose("ST-F-009"), "disagree", { noEvidence: "not-seen-yet" }); return b.entries(); },
+  },
+  "revised-a-stance-after-a-run": {
+    page: "a2p1",
+    revisits: synthetic,
+    yes: () => { const b = stanceRecord("a2p1"); b.run(); b.answer(b.pose("ST-F-005"), "agree", { runs: [1] }); b.run({ rain: "heavy" }); b.answer(b.pose("ST-F-005"), "disagree", { runs: [2] }); return b.entries(); },
+    no: () => { const b = stanceRecord("a2p1"); b.run(); b.answer(b.pose("ST-F-005"), "agree", { runs: [1] }); b.run({ rain: "heavy" }); return b.entries(); },
+  },
+  "said-not-seen-yet-on-a-claim-no-run-can-show": {
+    page: "a4p5",
+    yes: () => { const b = stanceRecord("a4p5"); b.answer(b.pose("ST-F-036"), "agree", { noEvidence: "not-seen-yet" }); return b.entries(); },
+    no: () => { const b = stanceRecord("a4p5"); b.answer(b.pose("ST-F-036"), "agree", { noEvidence: "cannot-show" }); return b.entries(); },
+  },
+};
+const firedIn = (entries: readonly EvidenceEntry[], page: string, d: string, revisits?: RevisitSource) =>
+  createFloodExtractor({ revisits }).extract(floodRecord(entries, "synthetic-flood-r1", page)).filter((i) => i.descriptor === d);
+
 describe("flood: each descriptor only flood emits fires on one record and not on another", () => {
   it("every flood-only descriptor has a case", () => {
     const own = DESCRIPTORS.filter((d) => d.sims.length === 1 && d.sims[0] === "flooding-model").map((d) => d.id);
-    expect(Object.keys(CASES).sort()).toEqual([...own].sort());
+    expect([...Object.keys(CASES), ...Object.keys(ENTRY_CASES)].sort()).toEqual([...own].sort());
   });
+  for (const [id, c] of Object.entries(ENTRY_CASES)) {
+    it(id, () => {
+      const yes = firedIn(c.yes(), c.page, id, c.revisits);
+      expect(yes.length).toBeGreaterThan(0);
+      for (const i of yes) expect(itemProblem(i)).toBeNull();
+      expect(firedIn(c.no(), c.page, id, c.revisits)).toEqual([]);
+    });
+  }
   for (const [id, c] of Object.entries(CASES)) {
     it(id, () => {
       const yes = fired(c.yes, id);
