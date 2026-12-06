@@ -1,11 +1,12 @@
 # E3 regression: the offline check through the product's situations, scheduler and moment check (plan 018, unit H2)
 
-**Reference (re-pinned 2026-12-06, owner's yes to G1-14; unit GF1):** the product's run, `e2-aggregates.json` sha1
-`5952831609515132622ed80854351798e275e767`, is E3's regression reference: the same run
-(`HAZBOT_E2_FIXES=all,D8-strict`, `HAZBOT_E2_PRODUCT=1`) after the X1 reload fix `e5fd730`. It was
-`2f3153e4b8ae390248531c3874e4b4982b82894d` from the owner's ruling of 2026-12-05 until then. The tables below were
-measured by H2 against `2f3153e4…`; what moved to `59528316…` is in "Re-pin (G1-14)" at the end. The harness's own
-figures (`e675bb9a…`) are the hindsight comparison.
+**Reference (re-pinned again 2026-12-06, the owner's yes, after unit GF1):** the product's run, `e2-aggregates.json`
+sha1 `49b21b124590002e4793c5cac5ae95dcadf5c4a8` (`HAZBOT_E2_FIXES=all,D8-strict`, `HAZBOT_E2_PRODUCT=1`), after GF1's
+fix (a reload abandons a run left open). Before it: `5952831609515132622ed80854351798e275e767` (G1-14, after the X1
+reload fix `e5fd730`), and before that `2f3153e4b8ae390248531c3874e4b4982b82894d` (the owner's ruling of 2026-12-05).
+The tables below were measured by H2 against `2f3153e4…`; what moved to `59528316…` is in "Re-pin (G1-14)" and what
+moved to `49b21b12…` in GF1's section and `docs/completion/018-GF1.md`. The harness's own figures (H1's `e675bb9a…`)
+were the hindsight comparison; they have moved since X1 (GF1's note: `f57baece…` after GF1), and are not pinned.
 
 Written 2026-12-05 by a build agent (Claude Opus 5.5) for the orchestrator, in worktree
 `/Users/chaddorsey/.hazbot-worktrees/engine`, branch `flood-engine`. Plan:
@@ -200,3 +201,12 @@ now counted as runs.
 `49b21b124590002e4793c5cac5ae95dcadf5c4a8` (two runs identical), which differs from the reference `59528316…`. That is
 reported and not re-pinned. The first differing cell is E2.1, "run-cut, a condition met", "fires": 1,413 → 1,411. E2.3
 delivered changes: `revisit-S9b` 286 → 314; all moves 1,739 → 1,732. Full list: `docs/completion/018-GF1.md`.
+
+
+## Re-pin (owner, 2026-12-06, after GF1)
+
+The owner answered "Yes" to re-pinning the reference to the product run after GF1 (plan 018, amendment "(owner's
+answers on triad pages, budget, re-pin, recurrence, tray polish; units FT2, RC2)"). Reproduced by the orchestrator on
+`flood-engine` after the GF1, RC1, FS1 and FT1 merges (`91ddf44`, every new switch off), in a fresh shadow root
+(`orch-root`, `e3-out` linked to a copy of `h2-out`): two runs, each `1 passed | 1 skipped`, both
+`49b21b124590002e4793c5cac5ae95dcadf5c4a8`. This is the reference from now on.
