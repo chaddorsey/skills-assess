@@ -1724,6 +1724,20 @@ As "FT2 (restated)" in the amendment "(owner's triad answers T1-T10; FT2 restate
 **Then:** G1-6 and G1-13 (scheduler), after FT2 and RC2 merge; then DF1 (defaults on, family included, draft words
 visible); then G1-16.
 
+## Amendment 2026-12-06 (RC2 rulings: standing spot; once per student), by the orchestrator (Claude Opus 5.5)
+
+**The owner's words, verbatim (conversation of 2026-12-06):** "lower the standing spot." (Hazbot beside the tray
+covered the "Gauge 3" tab and the About link, `018-RC2-shots/2-hazbot-beside-tray-points.png`.) And "yes to once per
+student and then remain in the tray": each resource card arrives, ushered by Hazbot, once per student (not once per
+page visit, P4's rule); afterwards it stays in the tray, openable on every page where the tray shows, with no usher;
+Hazbot points out the "about this model" note once per student. Also from the orchestrator's review (not the owner's):
+the large modal's text set at a reading size (title about 32 px, body 22-24 px), not scaled to fill. All three sent to
+the RC2 agent before merge, with a rerun of the measure giving the per-student distribution of deliveries.
+
+**Why it was asked:** under the per-visit rule, 1,259 resource deliveries over 306 students and 3,400 visits (water
+table 806, levees 334, the note 119; `docs/analysis/flood-data/RC2-resources-measure.md`); a student opening a gauge
+tab on five pages got the water-table card five times.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
