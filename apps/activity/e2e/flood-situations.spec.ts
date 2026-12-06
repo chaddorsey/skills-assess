@@ -48,7 +48,10 @@ async function boot(page: Page) {
   return sim;
 }
 
+// Playwright's actionability checks first (visible, stable, enabled, nothing over it: a closing menu's backdrop
+// swallowed the first Start press when this was a bare mouse click), without clicking; then the student's click.
 async function clickCentre(page: Page, l: Locator): Promise<void> {
+  await l.click({ trial: true, timeout: 30_000 });
   const b = (await l.boundingBox())!;
   await clickAsStudent(page, b.x + b.width / 2, b.y + b.height / 2);
 }
@@ -63,6 +66,7 @@ async function pickStorm(page: Page, sim: FrameLocator, word: string): Promise<v
   await clickCentre(page, sim.locator('[data-testid="rain-duration-select"]'));
   await clickCentre(page, sim.getByRole("option", { name: word, exact: true }));
   await expect(sim.getByRole("option")).toHaveCount(0);
+  await expect(sim.locator(".MuiBackdrop-root, .MuiPopover-root, .MuiMenu-root")).toHaveCount(0, { timeout: 10_000 });
 }
 
 test.use({ viewport: { width: 1440, height: 900 } });
