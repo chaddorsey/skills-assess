@@ -44,7 +44,7 @@ import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/polic
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
 import type { StatementPoser } from "./statement";
-import { floodStatementsOn, type FloodStatement } from "./flood-statement";
+import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type FloodStatement } from "./flood-statement";
 import { pauseForViewer } from "./replay";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
@@ -400,8 +400,8 @@ export type FloodChooserState =
 // (FLOOD_SCAFFOLD_DEFAULTS); D8 (a card at a pause past the peak) reaches the
 // card's posing rules here. Without `situations=1` nothing of this exists and
 // the recorded path below is exactly as before.
-export const FLOOD_SITUATIONS_PARAM = "situations";
-export const floodSituationsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_SITUATIONS_PARAM) === "1";
+// Plan 018, SC1: defined in features/flood-statement.ts (the card's rules read it for G1-6), re-exported here.
+export { FLOOD_SITUATIONS_PARAM, floodSituationsOn };
 
 // facts=1 and tiers=1, read as features/flood-facts.ts reads them (floodFactsOn, floodTiersOn); not imported, because
 // that module reaches the simulation host, which a page without a simulation frame (and engine.test.ts) cannot load.
