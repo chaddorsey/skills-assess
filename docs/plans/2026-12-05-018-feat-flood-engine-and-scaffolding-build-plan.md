@@ -1961,6 +1961,11 @@ as much as possible."
   2026-12-06: what Hazbot, the family and statements do on flood's open page; recommended: the curriculum pages'
   statements for the map in view) folds into it.
 
+The owner, on the plan 019 inventory naming wildfire's sentence frames as wildfire-only: "Yes -- we'll want sentence
+starters in flood too, good point. And you'll likely need to inventory wildfire for resources the way we did flood."
+Both go into plan 019: sentence starters on flood (and every simulation), and a wildfire resource inventory made as
+flood's was.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
