@@ -31,6 +31,8 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
       ["ladder:burned-region", 1],
       ["pose:card", 6],
       ["pose:sibling-sign", 6],
+      // Plan 018 FT2 (re-pin; FT2 scope "Cleanup"): pose:triad is a row of MOVES; ST-W-050 is TR-W-21's target.
+      ["pose:triad", 6],
       ["attend:hazbot", null],
       ["attend:sibling", null],
     ]);
@@ -61,10 +63,8 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
       },
     ]);
     // Plan 012, G14: "affordance-tour" is built (tour:affordance), so no longer listed as not built.
-    expect(m.notBuilt).toEqual([
-      { id: "system-view-question", unit: "G16" },
-      { id: "dispute-triad", unit: "G13-posing" },
-    ]);
+    // Plan 018 FT2 (re-pin): "dispute-triad" is built (pose:triad), so no longer listed as not built.
+    expect(m.notBuilt).toEqual([{ id: "system-view-question", unit: "G16" }]);
   });
   it("interest: a setting the triad names, and a wonder on its rival, are reported; the menu is otherwise the same", () => {
     const withInterest = deriveTransitionMenu(WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, wf, "ST-W-050", { interest: { settings: ["wind-speed", "drought"], statements: ["ST-W-037"] } });
@@ -83,12 +83,15 @@ describe("hand-written: wildfire ST-W-050 (a strong wind carries a fire across a
 describe("hand-written: flood ST-F-008 (rain amount and storm length together) on a4p5", () => {
   const m = deriveTransitionMenu(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, fl, "ST-F-008");
   it("no ladder, no engine: pointing by script, and the flood card reachable only from the debug handle", () => {
+    // Plan 018 FT2 (re-pin): pose:triad, a row of MOVES (ST-F-008 is TR-F-03's and TR-F-04's target), rung 6 first;
+    // without floodRules its rule channel is not kept on flood.
     expect(m.items.map((i) => [i.move, i.channels, i.about])).toEqual([
+      ["pose:triad", ["debug-handle"], ["ST-F-008"]],
       ["attend:hazbot", ["script"], ["rain-amount", "storm-length", "graph"]],
       ["attend:sibling", ["script"], ["rain-amount", "storm-length", "graph"]],
       ["pose:flood-card", ["debug-handle"], ["ST-F-008"]],
     ]);
-    expect(m.items[2]!.notNow).toEqual([
+    expect(m.items[3]!.notNow).toEqual([
       { kind: "statement-not-on-page", statement: "ST-F-008", page: "a4p5" },
       { kind: "no-chooser-channel", channels: ["debug-handle"] },
     ]);
@@ -99,7 +102,8 @@ describe("hand-written: flood ST-F-008 (rain amount and storm length together) o
       ["TR-F-04", true, ["G15"], ["PROP-F-O3"], [{ statement: "ST-F-008", status: "not-observed" }]],
     ]);
     // Plan 012, G14: "affordance-tour" is built (tour:affordance), so no longer listed as not built.
-    expect(m.notBuilt.map((n) => n.id)).toEqual(["cannot-test-answer", "system-view-question", "dispute-triad", "flood-posing-rule"]);
+    // Plan 018 FT2 (re-pin): "dispute-triad" is built (pose:triad).
+    expect(m.notBuilt.map((n) => n.id)).toEqual(["cannot-test-answer", "system-view-question", "flood-posing-rule"]);
   });
   it("interest in storm length (the owner's example) is matched by TR-F-03's own settingsVaried", () => {
     const i = deriveTransitionMenu(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, fl, "ST-F-008", { interest: { settings: ["storm-length"] } });

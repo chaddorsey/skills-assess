@@ -93,11 +93,13 @@ describe("the switch and the table", () => {
     expect(WILDFIRE_TRIADS).toHaveLength(21);
   });
 
-  it("pose:triad is kept out of MOVES; MOVES_NOT_BUILT keeps dispute-triad; debug-handle only, never on a menu; its code references exist", () => {
-    expect(MOVES.some((m) => m.id === "pose:triad")).toBe(false);
-    expect(MOVES_NOT_BUILT.map((n) => n.id)).toContain("dispute-triad");
-    expect(POSE_TRIAD_MOVE.channels).toEqual(["debug-handle"]);
-    expect(POSE_TRIAD_MOVE.menu.offered).toBe(false);
+  // Plan 018 FT2 (changed in the open; the cleanup the FS1/FT1 review deferred to FT2, the owner's answer 3 of
+  // 2026-12-06): pose:triad is a row of MOVES with the rule channel, offered on a menu; "dispute-triad" is removed.
+  it("pose:triad is a row of MOVES (FT2); MOVES_NOT_BUILT no longer has dispute-triad; channels rule and debug-handle, offered on a menu; its code references exist", () => {
+    expect(MOVES.filter((m) => m.id === "pose:triad")).toEqual([POSE_TRIAD_MOVE]);
+    expect(MOVES_NOT_BUILT.map((n) => n.id)).not.toContain("dispute-triad");
+    expect(POSE_TRIAD_MOVE.channels).toEqual(["rule", "debug-handle"]);
+    expect(POSE_TRIAD_MOVE.menu.offered).toBe(true);
     for (const c of POSE_TRIAD_MOVE.code) expect(readFileSync(path.join(ROOT, c.file), "utf8"), c.symbol ?? undefined).toMatch(new RegExp(`export (async )?(function|const) ${c.symbol}\\b`));
   });
 });
@@ -179,7 +181,9 @@ describe("flood: TR-F-03 on A2P1 (ST-F-008 target, ST-F-005 and ST-F-006 rivals)
     const { g, family: fam } = family(r, ["chick", "crocodile", "rabbit"]);
     mountFloodStatement(ctx, r, PAGE, FLOOD_ON, fam);
     const h = handle(ctx);
-    expect(await h.pose("TR-F-01")).toMatchObject({ ok: false, code: "proposal-sign", reason: "TR-F-01: PROP-F-O1 is a proposal, in no statement table (not posable until plan 018 FT2, answer T4)" });
+    // Plan 018 FT2 (changed in the open, the owner's answer 4 of 2026-12-06): PROP-F-O1 is in the triad table now, so
+    // TR-F-01 is refused by the page rule (its target ST-F-001 is a1p7's), not as a proposal sign.
+    expect(await h.pose("TR-F-01")).toMatchObject({ ok: false, code: "statement-refused", reason: "TR-F-01: ST-F-001 is not a statement of this page (a2p1)" });
     expect(await h.pose("TR-F-99")).toMatchObject({ ok: false, code: "unknown-triad" });
     expect(await h.pose("TR-W-04")).toMatchObject({ ok: false, code: "unknown-triad" });
     // TR-F-02's statements are a1p7's, not a2p1's.
@@ -222,7 +226,7 @@ describe("the poser alone (sim-neutral)", () => {
       siblings: ["chick", "crocodile", "rabbit"],
       table: FLOOD_STATEMENTS,
       signWordings: FLOOD_SIGN_WORDINGS,
-      triads: [...FLOOD_TRIADS, { id: "TR-F-RET", retired: true, signs: [] }],
+      triads: [...FLOOD_TRIADS, { id: "TR-F-RET", retired: true, target: "ST-F-001", signs: [] }],
       runOpen: floodRunOpen,
       whyNot: () => null,
     });

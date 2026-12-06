@@ -1097,6 +1097,46 @@
       "order": "least-help-then-moves-table",
       "items": [
         {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-001"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-01"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-001",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
+        {
           "move": "attend:hazbot",
           "rung": null,
           "feeds": [
@@ -1245,10 +1285,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         },
         {
           "id": "flood-posing-rule",
@@ -1433,10 +1469,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         },
         {
           "id": "flood-posing-rule",
@@ -1677,10 +1709,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -1886,10 +1914,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -1902,6 +1926,47 @@
       "interestSupplied": false,
       "order": "least-help-then-moves-table",
       "items": [
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-008"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-03",
+            "TR-F-04"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-008",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
         {
           "move": "attend:hazbot",
           "rung": null,
@@ -2097,10 +2162,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -2261,10 +2322,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         },
         {
           "id": "flood-posing-rule",
@@ -2451,10 +2508,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -2467,6 +2520,46 @@
       "interestSupplied": false,
       "order": "least-help-then-moves-table",
       "items": [
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-011"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-06"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-011",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
         {
           "move": "attend:hazbot",
           "rung": null,
@@ -2635,10 +2728,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -2651,6 +2740,46 @@
       "interestSupplied": false,
       "order": "least-help-then-moves-table",
       "items": [
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-014"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-07"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-014",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
         {
           "move": "attend:hazbot",
           "rung": null,
@@ -2792,10 +2921,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         },
         {
           "id": "flood-posing-rule",
@@ -2979,10 +3104,6 @@
           "unit": "G16"
         },
         {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
-        },
-        {
           "id": "flood-posing-rule",
           "unit": "owner-plan-010-C13"
         }
@@ -2995,6 +3116,46 @@
       "interestSupplied": false,
       "order": "least-help-then-moves-table",
       "items": [
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-F-032"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-F-05"
+          ],
+          "channels": [
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-F-032",
+              "page": "a4p5"
+            },
+            {
+              "kind": "no-chooser-channel",
+              "channels": [
+                "debug-handle"
+              ]
+            }
+          ]
+        },
         {
           "move": "attend:hazbot",
           "rung": null,
@@ -3143,10 +3304,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         },
         {
           "id": "flood-posing-rule",

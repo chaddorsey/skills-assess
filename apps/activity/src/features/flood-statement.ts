@@ -79,7 +79,14 @@
 //    puts a flood triad (contracts FLOOD_TRIADS) on the stage through statement-family.ts `createTriadPoser`, with
 //    the card's own posing rule for each statement (`floodPoseProblem`, no D8 pause allowance) and flood's run
 //    lifecycle; a pick opens this card. Only the debug handle until FT2. Without `triads=1`, nothing of it exists.
-import { FLOOD_CLAIM_MAP, FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
+//  - Plan 018, unit FT2 (docs/completion/018-FT2.md): with `triads=1` and a family, the triad poser and this card take
+//    the table FLOOD_TRIAD_STATEMENTS (the approved statements, then the triad bank's approved proposals PROP-F-O1, O2,
+//    O3 and PROP-F-R1, the owner's answer 4 of 2026-12-06; the opinion answer on the three opinions); the page rule is
+//    the owner's answer 1: the TARGET by `floodPoseProblem` (this page), every other sign by
+//    `floodTriadSignProblem` (the same rules without the page: a rival's card opens here through the triad only).
+//    `triads` (the poser) is handed to the flood chooser (features/engine.ts) for the situations' R-triad. The debug
+//    handle `pose(id)` and `whyNot(id)` keep FLOOD_STATEMENTS: a proposal is posed only through a triad.
+import { FLOOD_CLAIM_MAP, FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
 import { upgradeEntry } from "../evidence/upgrade";
@@ -91,7 +98,7 @@ import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
 import { certaintyOn, createStatementCard, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
-import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing } from "./statement-family";
+import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
 import { runLabel } from "./thinking";
 
 // ---- Pure ---------------------------------------------------------------------------------
@@ -192,6 +199,19 @@ export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown,
   return null;
 }
 
+// Plan 018, unit FT2 (the owner's answer 1 of 2026-12-06): why a triad's sign other than its target may not be opened
+// on a flood page now, or null: `floodPoseProblem`'s rules without the page, over FLOOD_TRIAD_STATEMENTS (the approved
+// statements and proposals). A rival's card opens on a page outside its own `pages` only through a triad.
+export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unknown, rules: FloodPoseRules): string | null {
+  const row = typeof id === "string" ? FLOOD_TRIAD_STATEMENTS.find((s) => s.id === id) : undefined;
+  if (row === undefined) return `${String(id)} is not an approved flood statement or proposal`;
+  if (floodRunOpen(entries) && !(rules.pausedPastPeak === true && floodPausedPastPeak(entries))) return "a run is in progress";
+  if (!rules.beforeFirstRun && deriveRunCores(entries, floodRunLifecycle).length === 0) {
+    return "no run has been completed yet (plan 007 amendment 11)";
+  }
+  return null;
+}
+
 // Plan 018, unit I4: why statement `id` may not be brought back beside the run that started at `runRef` on flood page
 // `page` now, or null when it may. The posing rules with D8's strict reading, then the basis (claims/stances.ts).
 export function floodRevisitProblem(entries: readonly EvidenceEntry[], id: unknown, runRef: unknown, page: string, rules: FloodPoseRules): string | null {
@@ -247,6 +267,8 @@ export interface FloodStatement {
   // Plan 018, unit FS1, only with `signs=1` and a family: poses `id` through a sibling on a sign when the page's rules
   // allow it (with no D8 pause allowance); resolves with the posing, or null when nothing was posed.
   readonly bySibling?: (id: unknown, supportSeq?: number | null) => Promise<FamilyPosing | null>;
+  // Plan 018, unit FT2, only with `triads=1` and a family: the triad poser (the flood chooser's R-triad poses through it).
+  readonly triads?: TriadPoser;
 }
 
 // Called from main.ts on every page. Returns null, and creates nothing, unless
@@ -276,7 +298,10 @@ export function mountFloodStatement(
     ctx.debug.signsRefused = reason;
     console.warn(reason);
   }
-  const card = createStatementCard(ctx.surface.thinking, record, FLOOD_STATEMENTS, {
+  // Plan 018, FT2: with triads=1 and a family, the card's table holds the approved proposals too (a triad's pick opens
+  // the card for one); otherwise exactly FLOOD_STATEMENTS.
+  const triadsHere = triadsOn(search) && family !== undefined && family.siblings.length > 0;
+  const card = createStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : FLOOD_STATEMENTS, {
     certainty: certaintyOn(search),
     runChoices: floodRunChoices,
     // Plan 018, I2: only with ask=1.
@@ -309,6 +334,7 @@ export function mountFloodStatement(
     runs: () => floodRunChoices(record.entries()),
   };
   // Plan 018, FT1: the triad poser, only with triads=1 and a family.
+  let triadPoser: TriadPoser | null = null;
   if (triadsOn(search)) {
     if (family === undefined || family.siblings.length === 0) {
       const reason = "triads=1 is refused: it needs a family on the page (family=)";
@@ -319,16 +345,21 @@ export function mountFloodStatement(
         record,
         dispatch: family.dispatch,
         siblings: family.siblings,
-        table: FLOOD_STATEMENTS,
+        // Plan 018, FT2: the approved statements and proposals (answer 4).
+        table: FLOOD_TRIAD_STATEMENTS,
         signWordings: FLOOD_SIGN_WORDINGS,
         triads: FLOOD_TRIADS,
         runOpen: floodRunOpen,
         whyNot: (id) => floodPoseProblem(record.entries(), id, page, rules),
+        // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
+        rivalWhyNot: (id) => floodTriadSignProblem(record.entries(), id, rules),
+        targetOnPage: (id) => (FLOOD_STATEMENTS.find((s) => s.id === id)?.pages as readonly string[] | undefined)?.includes(page) === true,
       });
+      triadPoser = triads;
       ctx.debug.triads = triadsDebug(triads, FLOOD_TRIADS);
     }
   }
-  const sib = bySibling ? { bySibling } : {};
+  const sib = { ...(bySibling ? { bySibling } : {}), ...(triadPoser ? { triads: triadPoser } : {}) };
   if (!floodRevisitOn(search)) return { card, pose, whyNot, ...sib };
   // Plan 018, unit I4: bringing a claim back, behind revisit=1.
   const revisitWhyNot = (id: unknown, runRef: unknown): string | null => floodRevisitProblem(record.entries(), id, runRef, page, rules);

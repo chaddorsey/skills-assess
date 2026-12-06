@@ -98,6 +98,60 @@ const POINTABLE = [
 const POINTABLE_BASIS =
   "Wildfire: terrain-button (Setup: drought, vegetation, terrain), terrain-wind (wind speed and direction), spark-button, fireline-button, helitack-button (ANCHOR_IDS), right-panel-tab (graph), region targets zone and burned (the map). Flood: rain-intensity (rain-amount), rain-duration (storm-length), starting-water-level, levees-button, time-slider (FLOOD_BAR_ANCHORS), graph-tab, gauge-1/2/3-tab, maps-tab (FLOOD_ANCHORS), regions (the map). The pairing of an anchor with a G3 id was G9's reading; since unit G14 the exact table is claim-affordances.ts (each affordance's `targets`), and a pick's pointing is checked against it (apps/activity/src/claims/pick.ts). This list still decides which claims the move is offered for.";
 
+// ---- Plan 018, units FT1 and FT2 (plan 018 amendments of 2026-12-06: "(family signs and triads on flood ...)",
+// "(owner's triad answers T1-T10; FT2 restated)", "(owner's answers on triad pages, budget, re-pin, recurrence, tray
+// polish; units FT2, RC2)") ------------------------------------------------------------------------------------------
+//
+// `pose:triad`: the family dispute. FT1 built the poser (debug handle only) and kept the row out of MOVES beside
+// MOVES_NOT_BUILT's "dispute-triad"; FT2 removes "dispute-triad" and puts this row in MOVES with the `rule` channel
+// (plan 018 FT2's final scope, "Cleanup", after the FT1 review deferred it there: the schemas' enums, the reach
+// fixtures and menu.test.ts re-pinned, each listed in docs/completion/018-FT2.md).
+// On a menu only for a claim that is the TARGET of an unretired triad serving it (claims/menu.ts: the flood rule
+// raises a triad in place of that claim's card; the wildfire rule in place of the statement row's posing of it).
+// The switch `triads=1` is carried by the rule's presence (flood: the situations get `triadPoseable` only with
+// triads=1; wildfire: the engine gets the triad table only with triads=1), not in `switches`: adding it to PageSwitch
+// would add a value to the `claims-switch` enum of both snapshot schemas.
+const FT_FILES = {
+  triads: "packages/contracts/src/statements/triads.ts",
+  situations: "apps/activity/src/engine/external/flood-situations.ts",
+} as const;
+
+const POSE_TRIAD_ROW: MoveEntry = {
+  id: "pose:triad",
+  kind: "statement-posing",
+  who: "sibling",
+  what: "A family dispute: one sibling per sign enters and holds up a triad's signs in one showSigns (stagger); the student picks one, the card opens for that statement and the other signs come down; with no pick, the signs come down at the next Start.",
+  tier: "edit",
+  actions: ["familyEnter", "showSigns", "lowerSigns"],
+  rung: 6,
+  channels: ["rule", "debug-handle"],
+  trigger:
+    "Behind triads=1 with family=. Flood (statements=1, with situations=1 for the rule): the situations table's R-triad, in place of an R-card whose claim is a triad's target when the student was at P2 or P3 for it, and at the route steps (an effect attested, then a triad holding one of its conditions; two factor claims attested, then TR-F-03, then TR-F-16); a card under the budget (one card, the quiet interval, never during a run). Wildfire (engine=causal): in place of the statement row's posing when the statement it chose is a triad's target (engine/policy/causal.ts decideTriad). Each triad once per student. The debug handle window.__hazbot.triads.pose(id) too. Refused (a closed reason) for an unknown or retired triad, a family with fewer siblings than the triad has signs (the owner: triads do not degrade to fewer signs; the card is used instead), a target the page may not pose (a rival opens on this page through the triad only), or an open run.",
+  switches: ["family"],
+  writes: ["action-dispatched", "sign-pick", "support", "statement"],
+  assistance: "prompted-content",
+  assistanceNote: "A rule's showing writes the ask rung's support first (presenter sibling, target the triad's target; flood decisionKey \"R-triad:<triggerSeq>:<triad>\", wildfire the statement row's key) and the pick appends the posing of the picked statement naming it; a debug-handle pick writes the support then (decisionKey \"<triad id>:<showSigns seq>\"). Answers on the card are prompted-content.",
+  words: "approved-table",
+  where: [ALL_WILDFIRE, ALL_FLOOD],
+  aimsAt: ["stated", "predicted"],
+  aimsAtNone: null,
+  scope: "statement",
+  reaches: [],
+  reachesBasis: "Matched by the triad's target statement id. Each sign shows the statement table's words or its approved sign wording.",
+  menu: { offered: true },
+  limits: [
+    "Never fewer signs than the triad has: with a smaller family the claim is posed on the interface's card.",
+    "On a menu only for a claim that is an unretired triad's target; the rule channel only with situations=1 on flood (D10).",
+    "Siblings never ask and never speak: the card asks (answer e1).",
+  ],
+  code: [
+    { file: F.statementFamily, symbol: "createTriadPoser" },
+    { file: FT_FILES.triads, symbol: "FLOOD_TRIADS" },
+    { file: FT_FILES.situations, symbol: "FLOOD_TRIAD_ROW" },
+    { file: F.causal, symbol: "decideTriad" },
+  ],
+};
+
 export const MOVES: readonly MoveEntry[] = [
   // ---- Offered by G10 ----------------------------------------------------------------
   {
@@ -396,7 +450,7 @@ export const MOVES: readonly MoveEntry[] = [
     actions: ["familyEnter", "showSigns"],
     rung: 6,
     channels: ["rule", "proposal", "debug-handle"],
-    trigger: "As pose:card, when the page has a family: the statement row and idea-target proposals pose through the sibling poser (source rules); nothing is posed during a run.",
+    trigger: "As pose:card, when the page has a family AND the test switch signs=1 (plan 018 FT2): the statement row and idea-target proposals pose through the sibling poser (source rules); nothing is posed during a run.",
     switches: ["engine=causal", "family"],
     writes: ["support", "action-dispatched", "statement", "sign-pick"],
     assistance: "prompted-content",
@@ -409,7 +463,7 @@ export const MOVES: readonly MoveEntry[] = [
     reaches: [],
     reachesBasis: "Matched by the claim's own statement id. The sign shows the table's words or the approved sign wording (WILDFIRE_SIGN_WORDINGS).",
     menu: { offered: true },
-    limits: ["One sign only: a posed three-sign dispute is not built (MOVES_NOT_BUILT dispute-triad).", "A model never dispatches a sign-word action itself (edit tier is off for source model)."],
+    limits: ["One sign only. Retired as a product path by the owner (plan 018 \"Amendment 2026-12-06 (wildfire single signs retired ...)\"): with family= alone the card poses; one sign only behind the test switch signs=1 (plan 018 FT2). The family dispute is pose:triad.", "A model never dispatches a sign-word action itself (edit tier is off for source model)."],
     code: [
       { file: F.statementFamily, symbol: "createFamilyPoser" },
       { file: F.statementFamily, symbol: "signRequest" },
@@ -446,6 +500,8 @@ export const MOVES: readonly MoveEntry[] = [
       { file: F.floodStatement, symbol: "floodPoseProblem" },
     ],
   },
+  // Plan 018, unit FT2 (was MOVES_NOT_BUILT "dispute-triad"; FT1's POSE_TRIAD_MOVE): the family dispute.
+  POSE_TRIAD_ROW,
 
   // ---- Never offered by G10 (with the reason) --------------------------------------------
   ...(
@@ -1075,13 +1131,6 @@ export const MOVES_NOT_BUILT: readonly MoveNotBuilt[] = [
     why: "Unit G16 built the question as data (a draft awaiting the owner), its `connect` opening answer, and the reading of an answer into stated pieces with recorded replies only (packages/reporting/src/claim-reading.ts); no page, rule, script or proposal asks it (the open-exploration page is a later plan) and no model reads it (plan 010 K4).",
   },
   {
-    id: "dispute-triad",
-    unit: "G13-posing",
-    what: "A family dispute: three siblings hold up a triad's three signs; the student picks one to bolster or refute, and the card opens for it.",
-    aimsAt: ["stated", "predicted"],
-    why: "The bank exists (G13) but nothing invokes a triad: the sibling poser shows one sign (statement-family.ts); a three-sign posing of approved statements with the card is not built.",
-  },
-  {
     id: "rung-8-show",
     unit: "owner-decision-4",
     what: "Ladder rung 8, \"show\": Hazbot does it (operate tier).",
@@ -1248,45 +1297,8 @@ export const FLOOD_SIGN_MOVE: MoveEntry = {
   ],
 };
 
-// ---- Plan 018, unit FT1 (plan 018 "Amendment 2026-12-06", FT1; the owner's rulings of 2026-12-06) -----------------
-//
-// `pose:triad`: the family dispute, built. Kept OUT of MOVES, and MOVES_NOT_BUILT keeps its "dispute-triad" row, on
-// purpose: removing that row changes the not-built enum of both snapshot schemas and every menu's `notBuilt` (pinned
-// in apps/activity/src/claims/menu.test.ts and the menu fixtures under fixtures/claims-map/reach/). Channels:
-// debug-handle only until FT2 (no rule chooses a triad), so it is never on a menu.
-const FT1_FILES = {
-  triads: "packages/contracts/src/statements/triads.ts",
-} as const;
-
-export const POSE_TRIAD_MOVE: MoveEntry = {
-  id: "pose:triad",
-  kind: "statement-posing",
-  who: "sibling",
-  what: "A family dispute: one sibling per sign enters and holds up a triad's signs in one showSigns (stagger); the student picks one, the card opens for that statement and the other signs come down.",
-  tier: "edit",
-  actions: ["familyEnter", "showSigns", "lowerSigns"],
-  rung: 6,
-  channels: ["debug-handle"],
-  trigger:
-    "Behind triads=1 with family= (flood with statements=1; wildfire with engine=causal): the debug handle window.__hazbot.triads.pose(id) only, until FT2. Refused (a closed reason) for an unknown or retired triad, a family with fewer siblings than the triad has signs (the owner: triads do not degrade to fewer signs), a proposal sign (FT2 answer T4), a statement the page may not pose, or an open run.",
-  switches: ["family"],
-  writes: ["action-dispatched", "sign-pick", "support", "statement"],
-  assistance: "prompted-content",
-  assistanceNote: "The pick writes the ask rung's support (presenter sibling, decisionKey \"<triad id>:<showSigns seq>\": which triad was shown) and then the posing of the picked statement; answers on the card are prompted-content.",
-  words: "approved-table",
-  where: [ALL_WILDFIRE, ALL_FLOOD],
-  aimsAt: ["stated", "predicted"],
-  aimsAtNone: null,
-  scope: "statement",
-  reaches: [],
-  reachesBasis: "Matched by the picked statement's own id. Each sign shows the statement table's words or its approved sign wording.",
-  menu: { offered: false, why: "Debug handle only until plan 018 FT2 (no rule chooses a triad yet)." },
-  limits: ["Never fewer signs than the triad has: a smaller family is refused (family-too-small).", "A proposal sign is refused until FT2 adds the proposals to the statement tables (answer T4)."],
-  code: [
-    { file: F.statementFamily, symbol: "createTriadPoser" },
-    { file: FT1_FILES.triads, symbol: "FLOOD_TRIADS" },
-  ],
-};
+// ---- Plan 018, unit FT1 / FT2: `pose:triad` (defined above MOVES as POSE_TRIAD_ROW, a row of MOVES since FT2). -----
+export const POSE_TRIAD_MOVE: MoveEntry = POSE_TRIAD_ROW;
 
 // The only target offer-first-run may point at (FLOOD_BAR_ANCHORS "start-stop-button").
 export const FLOOD_FIRST_RUN_TARGET = { kind: "anchor", id: "start-stop-button" } as const;

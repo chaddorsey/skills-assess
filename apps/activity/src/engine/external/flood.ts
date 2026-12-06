@@ -122,6 +122,18 @@
 // replaced by contracts' FLOOD_SIGN_MOVE (`withFloodSignMove`), so D7's R-card
 // pick of pose:sibling-sign is checked against a flood menu that offers it.
 // Without `poseBySibling` nothing of this exists.
+//
+// Plan 018, unit FT2 (docs/completion/018-FT2.md): ONLY when the poser has `poseTriad` (features/engine.ts: triads=1
+// with a family, the flood card's triad poser). A rule's pick of `pose:triad` (the situations' R-triad, its triad in
+// `meta.triad`) is held to the menu as any rule pick (pose:triad is a row of MOVES, offered for a triad's target), then
+// must be an intent { name, target: the triad's target, rung 6 } with no words (else `invalid-intent`), then the page's
+// rule for the triad (`triadWhyNot`: the target on this page, every other sign without the page, the family's size,
+// no open run; else `statement-refused`). Accepted: ONE `support` { intent (the target's), target: the triad's
+// target, ladderRung 6, source "rules", presenter "sibling", decisionKey }, then the triad is put up naming it; the
+// student's pick appends the posing of the picked statement with that support (statement-family.ts). Its `uptake`:
+// `taken` at the first answer to that posing; `superseded` if the showing fails, if a `rung` entry or another posing
+// comes first, or if a run starts with nothing picked (the signs come down then). Without `poseTriad` a pick of
+// pose:triad is refused `statement-refused` (the page has no triad poser).
 import {
   FLOOD_CLAIM_MAP,
   ACTION_SPECS,
@@ -132,7 +144,9 @@ import {
   INTENT_NAMES,
   LADDER_WAIT_MS,
   FLOOD_STATEMENTS,
+  FLOOD_TRIADS,
   MOVES,
+  POSE_TRIAD_MOVE,
   PROPOSAL_REJECTIONS,
   type Action,
   type ActionRequest,
@@ -160,6 +174,17 @@ import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE, isFloodLadderTarget } 
 import type { LadderDispatchHandle, LadderSubject } from "../ladder/ports";
 import { checkProposalPick, dispatchActions, recordable, settleRejected, validateActions, type ProposalResult } from "./propose";
 
+// Plan 018, FT2: whether a flood run is open in the record (flood's lifecycle; features/flood-statement.ts floodRunOpen,
+// the same reading: engine/external does not import the page's modules).
+function runIsOpen(entries: readonly EvidenceEntry[]): boolean {
+  const t = floodRunLifecycle.create();
+  for (const e of entries) {
+    if (e.kind === "student-event") t.observe(e.name, e.data, e.seq);
+    else if (e.kind === "session") t.observeSession?.(e.seq);
+  }
+  return t.openSeq !== null;
+}
+
 // The card, as the flood external needs it (features/flood-statement.ts).
 const FLOOD_POSING_MOVE_ID = "pose:flood-card";
 
@@ -177,6 +202,10 @@ export interface FloodPoser {
   // sibling on a sign with `supportSeq`; resolves with the posing, or null when nothing was posed. Present, EVERY card
   // posing of this external but a revisit goes through it.
   poseBySibling?(id: string, supportSeq: number): Promise<{ readonly statementId: string; readonly posedSeq: number } | null>;
+  // Plan 018, FT2 (only with triads=1 and a family): why triad `triad` may not be put up now, or null; and putting it up
+  // with the rule's support (resolves true once the signs are up, false when nothing was shown).
+  triadWhyNot?(triad: string): string | null;
+  poseTriad?(triad: string, supportSeq: number): Promise<boolean>;
 }
 
 // Plan 018, S2: D8 (strict reading) for the situations' cards.
@@ -192,6 +221,8 @@ export interface FloodRuleMeta {
   readonly check: "moment" | "reach";
   // The moment's claim, for the moment check.
   readonly moment: { readonly claim: string } | null;
+  // Plan 018, FT2: the triad of a pose:triad pick (the situations' R-triad).
+  readonly triad?: string;
 }
 
 export type FloodRuleResult =
@@ -201,6 +232,8 @@ export type FloodRuleResult =
   | { readonly ok: true; readonly form: "actions"; readonly dispatched: number; readonly pick: MenuPick }
   // Plan 018, FS1: a card posing set going through a sibling (its posing is appended once the sign is up).
   | { readonly ok: true; readonly form: "sign"; readonly statementId: string; readonly supportSeq: number; readonly pick: MenuPick }
+  // Plan 018, FT2: a triad set going (the posing is appended at the student's pick).
+  | { readonly ok: true; readonly form: "triad"; readonly triad: string; readonly statementId: string; readonly supportSeq: number; readonly pick: MenuPick }
   | { readonly ok: false; readonly code: string; readonly reason: string };
 
 // Plan 018, S2: the card moves of the situations table.
@@ -320,10 +353,31 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
 
   // Supports awaiting their uptake: support seq -> the posing's seq.
   const open = new Map<number, number>();
+  // Plan 018, FT2: a triad's support awaiting the student's pick (its posing), by support seq.
+  const triadOpen = new Set<number>();
   const uptake = (supportSeq: number, outcome: "taken" | "superseded") => {
     open.delete(supportSeq);
+    triadOpen.delete(supportSeq);
     record.append({ kind: "uptake", supportSeq, outcome });
   };
+  const unsubscribeTriads = record.subscribe((e) => {
+    if (triadOpen.size === 0) return;
+    if (e.kind === "rung") {
+      for (const s of [...triadOpen]) uptake(s, "superseded");
+      return;
+    }
+    if (e.kind === "statement" && e.response === null) {
+      for (const s of [...triadOpen]) {
+        if (e.supportSeq === s) {
+          triadOpen.delete(s);
+          open.set(s, e.seq);
+        } else uptake(s, "superseded");
+      }
+      return;
+    }
+    // The signs come down at the next Start when nothing was picked (statement-family.ts).
+    if (e.kind === "student-event" && runIsOpen(record.entries())) for (const s of [...triadOpen]) uptake(s, "superseded");
+  });
   const unsubscribe = record.subscribe((e) => {
     if (open.size === 0) return;
     if (e.kind === "rung") {
@@ -540,6 +594,31 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       if (!r.ok) return { ok: false, code: r.code, reason: r.reason };
       return { ok: true, form: "ladder", target: r.target, episode: r.episode, rung: r.rung, supportSeq: r.supportSeq, pick };
     }
+    // Plan 018, FT2: a family dispute (see the header).
+    if (pick.move === POSE_TRIAD_MOVE.id) {
+      const id = pick.claim as FloodIdeaTargetId;
+      const name = floodPosingIntent(id);
+      const i = input.intent;
+      const triad = meta.triad;
+      if (name === null) return refuseRule(input, meta, "invalid-intent", `${shown(id)} is not an approved flood statement`);
+      if (!isPlain(i) || i.name !== name || i.rung !== FLOOD_POSING_RUNG || i.target !== id) return refuseRule(input, meta, "invalid-intent", `${id} is posed with intent {name: ${name}, target: ${id}, rung: ${FLOOD_POSING_RUNG}}`);
+      if (triad === undefined || !FLOOD_TRIADS.some((t) => t.id === triad && t.target === id)) return refuseRule(input, meta, "invalid-intent", `pose:triad for ${id} names no triad whose target it is (${shown(triad)})`);
+      const p = opts.poser;
+      if (!p || !p.poseTriad || !p.triadWhyNot) return refuseRule(input, meta, "statement-refused", "statement-refused: the page has no triad poser (triads=1 with family= is off)");
+      const problem = p.triadWhyNot(triad);
+      if (problem !== null) return refuseRule(input, meta, "statement-refused", `statement-refused: ${problem}`);
+      const support = record.append({ kind: "support", intent: name, target: id, ladderRung: FLOOD_POSING_RUNG, source: "rules", presenter: "sibling", decisionKey: meta.decisionKey });
+      triadOpen.add(support.seq);
+      void p.poseTriad(triad, support.seq).then(
+        (ok) => {
+          if (!ok && triadOpen.has(support.seq)) uptake(support.seq, "superseded");
+        },
+        () => {
+          if (triadOpen.has(support.seq)) uptake(support.seq, "superseded");
+        },
+      );
+      return { ok: true, form: "triad", triad, statementId: id, supportSeq: support.seq, pick };
+    }
     if (FLOOD_RULE_CARD_MOVES.includes(pick.move)) {
       const id = pick.claim as FloodIdeaTargetId;
       const name = floodPosingIntent(id);
@@ -624,6 +703,7 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     ladder: () => (ladder === null ? null : (JSON.parse(JSON.stringify(ladder.state())) as ReturnType<Ladder<FloodLadderTargetId>["state"]>)),
     dispose() {
       unsubscribe();
+      unsubscribeTriads();
       unsubscribeLadder();
       ring?.cancel();
       ring = null;

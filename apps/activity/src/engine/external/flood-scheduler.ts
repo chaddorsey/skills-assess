@@ -95,6 +95,12 @@
 // maxResources (1 per visit), quietMs, never during a run, never maxCards, and
 // a statement card due at the same time goes first. RC1's rule (an engine move
 // under maxMoves) is kept as the option `resourcesUseMoves` (default false).
+//
+// Plan 018, unit FT2: a TRIAD (row R-triad, flood-situations.ts FLOOD_TRIAD_ROW) is a card under the budget (one
+// card a visit, the quiet interval, priority 2) that is NEVER delivered while a run is open, not even paused past the
+// peak (the owner's T8, "never raised during a run"; the triad poser refuses an open run): it waits until the run
+// has ended or been cut (due no earlier than that entry's `at`), and at a leave with a run open it is held as a card
+// (D8). Its decision key is "R-triad:<triggerSeq>:<triad>" (two triads can be raised at one entry).
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
@@ -191,22 +197,26 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const held = new Map<string, FloodCandidate[]>();
   // Per page: the open run, whether it is running, whether it was paused past the peak, and the
   // `at` at which cards were last unblocked.
-  const run = new Map<string, { open: boolean; running: boolean; pastPeak: boolean; unblockedAt: number }>();
-  const runOf = (p: string) => run.get(p) ?? run.set(p, { open: false, running: false, pastPeak: false, unblockedAt: 0 }).get(p)!;
-  const blocked = (p: string): boolean => {
+  const run = new Map<string, { open: boolean; running: boolean; pastPeak: boolean; unblockedAt: number; closedAt: number }>();
+  const runOf = (p: string) => run.get(p) ?? run.set(p, { open: false, running: false, pastPeak: false, unblockedAt: 0, closedAt: 0 }).get(p)!;
+  const blockedPage = (p: string): boolean => {
     const r = runOf(p);
     if (r.running) return true;
     return r.open && !(dec.d8.pausedPastPeak && r.pastPeak);
   };
-  const key = (c: FloodCandidate) => (isResource(c) ? `${c.row}:${c.triggerSeq}:${c.resource ?? ""}` : `${c.row}:${c.triggerSeq}`);
+  // Plan 018 FT2: a triad is blocked by any open run.
+  const isTriad = (c: FloodCandidate): boolean => c.row === "R-triad";
+  const blockedFor = (c: FloodCandidate): boolean => (isTriad(c) ? runOf(c.page).open : blockedPage(c.page));
+  const key = (c: FloodCandidate) =>
+    isResource(c) ? `${c.row}:${c.triggerSeq}:${c.resource ?? ""}` : isTriad(c) ? `${c.row}:${c.triggerSeq}:${c.triad ?? ""}` : `${c.row}:${c.triggerSeq}`;
   // A card, or a resource offer (RC1): waits while a run blocks it.
   const waitsForRun = (c: FloodCandidate): boolean => c.card || isResource(c);
   const decide = (c: FloodCandidate, outcome: FloodDecision["outcome"], why: FloodSuppression | null, at: number): FloodDecision => ({ candidate: c, outcome, why, at, decisionKey: key(c) });
 
   const dueOf = (x: Pending): number | null => {
-    if (waitsForRun(x.c) && blocked(x.c.page)) return null;
+    if (waitsForRun(x.c) && blockedFor(x.c)) return null;
     let t = Math.max(x.c.at, lastAct + dec.d4.quietMs);
-    if (waitsForRun(x.c)) t = Math.max(t, runOf(x.c.page).unblockedAt);
+    if (waitsForRun(x.c)) t = Math.max(t, isTriad(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
     return t;
   };
 
@@ -236,12 +246,12 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     for (const f of fired) {
       if (f.trigger === "page-left") {
         for (const x of pend) {
-          if (x.c.card && blocked(x.c.page)) {
+          if (x.c.card && blockedFor(x.c)) {
             if (dec.d8.heldToNextEntry) {
               (held.get(x.c.page) ?? held.set(x.c.page, []).get(x.c.page)!).push(x.c);
               out.push(decide(x.c, "suppressed", "held: offered at the next entry", e.at));
             } else out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
-          } else if (isResource(x.c) && blocked(x.c.page)) out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
+          } else if (isResource(x.c) && blockedFor(x.c)) out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
           else out.push(decide(x.c, "suppressed", "no quiet moment before the student left", e.at));
         }
         pend = [];
@@ -258,17 +268,17 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     // Run state, for cards.
     if (p !== null) {
       const r = runOf(p);
-      const wasBlocked = blocked(p);
+      const wasBlocked = blockedPage(p);
       for (const f of fired) {
         if (f.trigger === "run-started") Object.assign(r, { open: true, running: true, pastPeak: false });
-        else if (f.trigger === "run-ended" || f.trigger === "run-cut") Object.assign(r, { open: false, running: false, pastPeak: false });
+        else if (f.trigger === "run-ended" || f.trigger === "run-cut") Object.assign(r, { open: false, running: false, pastPeak: false, closedAt: e.at });
         else if (f.trigger === "paused-past-peak") r.pastPeak = true;
       }
       if (e.kind === "student-event" && r.open && !fired.some((f) => f.trigger === "run-started")) {
         if (e.name === "SimulationStopped") r.running = false;
         else if (e.name === "SimulationStarted") r.running = true;
       }
-      if (wasBlocked && !blocked(p)) r.unblockedAt = e.at;
+      if (wasBlocked && !blockedPage(p)) r.unblockedAt = e.at;
       // D4's alternative: an interface prompt uses one of the visit's moves.
       if (dec.d4.promptsCount) delivered += fired.filter((f) => f.trigger === "stance-given").length;
     }

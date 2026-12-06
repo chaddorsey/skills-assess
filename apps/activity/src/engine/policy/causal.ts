@@ -919,3 +919,39 @@ export interface StatementSignals {
   // statements need it.
   readonly wishToTestSeq: number | null;
 }
+
+// ---- Plan 018, unit FT2 (docs/completion/018-FT2.md): the wildfire triad rule, behind `triads=1` with `family=`.
+// The owner's answers of 2026-12-06 (plan 018, amendment "owner's triad answers T1-T10"; answers 2 and 7): the family
+// presents statements only as triads (disputes); precedence is "a triad, else the interface's card", and a triad is
+// never posed with fewer signs than it has. Wildfire has no situations table, so its rule rides on the statement row:
+// when the row (never a proposal) has decided a statement, `decideTriad` names the triad to show instead of the card,
+// or null for the card. A triad qualifies when
+//   - it is not retired and its TARGET is the decided statement (the row's page rules already hold for the target:
+//     its page, its test, the row's gate; the owner's answer 1 of 2026-12-06: a triad may come up wherever its
+//     target can be posed);
+//   - it fits the page now (`fits`: the page's triad poser's lasting checks: every sign in the table, the family has
+//     as many siblings as it has signs; features/statement-family.ts `TriadPoser.fits`);
+//   - it has not been shown to this student (`shown`: the record's showSigns, features/statement-family.ts
+//     `triadsShown`; once per student).
+// The first in the table's order wins. Pure; the page supplies `fits` and `shown`.
+export interface TriadRuleRow {
+  readonly id: string;
+  readonly target: string;
+  readonly retired: boolean;
+}
+export const TRIAD_ROW = {
+  name: "show the decided statement's triad (a family dispute) in place of the card, once per student",
+  source: "plan 018 FT2; the owner's answers 1, 2 and 7 of 2026-12-06 (triad, else the interface's card)",
+} as const;
+export function decideTriad(
+  s: Pick<StatementDecision, "statementId">,
+  triads: readonly TriadRuleRow[],
+  ctx: { readonly fits: (triad: string) => boolean; readonly shown: ReadonlySet<string> },
+): string | null {
+  for (const t of triads) {
+    if (t.retired || t.target !== s.statementId) continue;
+    if (ctx.shown.has(t.id) || !ctx.fits(t.id)) continue;
+    return t.id;
+  }
+  return null;
+}

@@ -195,7 +195,30 @@ export function createFamilyPoser(o: {
 //  - `lowerSigns` for the other siblings (the other signs come down when the card opens).
 // Later picks of that showing open nothing (one pick per showing). A second pose replaces the showing.
 
+// Plan 018, unit FT2 (plan 018 amendments of 2026-12-06: "(owner's triad answers T1-T10; FT2 restated)" and "(owner's
+// answers on triad pages, budget, re-pin, recurrence, tray polish; units FT2, RC2)"; docs/completion/018-FT2.md):
+//  - the page rule (the owner's answer 1): a triad may come up wherever its TARGET statement may be posed (`whyNot`
+//    of the target); every other sign's statement must be in the table and pass the page's rules but the page
+//    (`rivalWhyNot`; default `whyNot`), so a rival's card opens on this page through the triad only. The statement
+//    tables' pages are unchanged;
+//  - the proposals (answer 4): a sign is posable when its statement is in the table given (flood:
+//    FLOOD_TRIAD_STATEMENTS, which holds the approved proposals); `proposal-sign` now means "not in the table";
+//  - a rule's showing (`pose(id, { supportSeq })`): the rule has written the ask rung's support before the showing;
+//    the pick appends only the posing, naming that support (no second support);
+//  - no pick: the signs come down at the next Start (answer T3): at the first student event after which a run is
+//    open, `lowerSigns` for every sibling of the unpicked showing, and that showing poses nothing afterwards;
+//  - `fits(id)`: the checks that do not change while the student works (the triad, the family's size, the signs in
+//    the table, the target a statement of this page: `targetOnPage`), for a rule deciding whether a triad can take a
+//    card's place (precedence: a triad, else the interface's card);
+//  - `triadsShown(entries, triads)`: which triads the record shows were put up (an `action-dispatched` showSigns whose
+//    ideas are exactly a triad's signs, in order), for "each triad once per student".
+
 // The switch (TD4: one switch per feature, off by default; it needs `family=`), on flood and on wildfire.
+// Plan 018, unit FT2: wildfire's single sibling sign (plan 007 T6) is retired as a product path (the owner,
+// 2026-12-06: "yes retire it"); it stays behind this test switch, as FS1's flood sign does (flood-statement.ts
+// FLOOD_SIGNS_PARAM, the same name), never default-on.
+export const SIGNS_PARAM = "signs";
+export const signsOn = (search: string): boolean => new URLSearchParams(search).get(SIGNS_PARAM) === "1";
 export const TRIADS_PARAM = "triads";
 export const triadsOn = (search: string): boolean => new URLSearchParams(search).get(TRIADS_PARAM) === "1";
 
@@ -219,7 +242,21 @@ export interface TriadSignLike {
 export interface TriadLike {
   readonly id: string;
   readonly retired: boolean;
+  // Plan 018 FT2: the target statement (a triad may carry no sign for it).
+  readonly target: string;
   readonly signs: readonly TriadSignLike[];
+}
+
+// Plan 018 FT2: the triads the record shows were put up: an `action-dispatched` showSigns whose ideas are exactly a
+// triad's sign refs, in order (the poser's own request), by any source. A pure read of the record.
+export function triadsShown(entries: readonly EvidenceEntry[], triads: readonly TriadLike[]): Set<string> {
+  const out = new Set<string>();
+  for (const e of entries) {
+    if (e.kind !== "action-dispatched" || e.action.type !== "showSigns") continue;
+    const ideas = e.action.signs.map((s) => s.idea);
+    for (const t of triads) if (t.signs.length === ideas.length && t.signs.every((s, i) => s.ref === ideas[i])) out.add(t.id);
+  }
+  return out;
 }
 
 export interface TriadShowing {
@@ -230,10 +267,18 @@ export interface TriadShowing {
 
 export type TriadPoseResult = { readonly ok: true; readonly showing: TriadShowing } | { readonly ok: false; readonly code: TriadRefusal; readonly reason: string };
 
+export interface TriadPoseOptions {
+  // Plan 018 FT2: the rule's support, written before the showing; the pick's posing names it (no second support).
+  readonly supportSeq?: number;
+}
+
 export interface TriadPoser {
   // Why `id` may not be posed now (step 1 above, before anything is dispatched), or null.
   whyNot(id: unknown): { readonly code: TriadRefusal; readonly reason: string } | null;
-  pose(id: unknown): Promise<TriadPoseResult>;
+  // Plan 018 FT2: the checks that do not change while the student works, or null when the triad can come up on this
+  // page at a quiet moment.
+  fits(id: unknown): { readonly code: TriadRefusal; readonly reason: string } | null;
+  pose(id: unknown, options?: TriadPoseOptions): Promise<TriadPoseResult>;
   // The latest showing (plain), or null.
   showing(): TriadShowing | null;
   dispose(): void;
@@ -247,21 +292,43 @@ export function createTriadPoser(o: {
   readonly signWordings: SignWordings;
   readonly triads: readonly TriadLike[];
   readonly runOpen: (entries: readonly EvidenceEntry[]) => boolean;
-  // The page's rule for posing one statement now (as the card's), or null when it may.
+  // The page's rule for posing one statement now (as the card's), or null when it may. Applied to the target.
   readonly whyNot: (statementId: string) => string | null;
+  // Plan 018 FT2: the same rule without the page (a rival opens on this page through the triad only). Default whyNot.
+  readonly rivalWhyNot?: (statementId: string) => string | null;
+  // Plan 018 FT2: whether the target is a statement of this page (for `fits`). Default: whyNot(target) === null.
+  readonly targetOnPage?: (statementId: string) => boolean;
 }): TriadPoser {
-  let current: (TriadShowing & { picked: boolean }) | null = null;
+  let current: (TriadShowing & { picked: boolean; supportSeq: number | null }) | null = null;
   const rowOf = (id: string) => o.table.find((r) => r.id === id) ?? null;
+  const rivalWhyNot = o.rivalWhyNot ?? o.whyNot;
+  const targetOnPage = o.targetOnPage ?? ((id: string) => o.whyNot(id) === null);
+
+  const structural = (id: unknown): { t: TriadLike | null; no: { code: TriadRefusal; reason: string } | null } => {
+    const t = typeof id === "string" ? (o.triads.find((x) => x.id === id) ?? null) : null;
+    if (!t) return { t, no: { code: "unknown-triad", reason: `${String(id)} is not a triad of this simulation` } };
+    if (t.retired) return { t, no: { code: "retired", reason: `${t.id} is retired` } };
+    if (o.siblings.length < t.signs.length) return { t, no: { code: "family-too-small", reason: `${t.id} has ${t.signs.length} signs and the family ${o.siblings.length} sibling(s): a triad is never posed with fewer signs` } };
+    const missing = t.signs.find((s) => rowOf(s.ref) === null);
+    if (missing) return { t, no: { code: "proposal-sign", reason: `${t.id}: ${missing.ref} is in no statement table of this page (a proposal not entered)` } };
+    return { t, no: null };
+  };
+
+  const fits = (id: unknown): { code: TriadRefusal; reason: string } | null => {
+    const { t, no } = structural(id);
+    if (no || !t) return no;
+    if (!targetOnPage(t.target)) return { code: "statement-refused", reason: `${t.id}: its target ${t.target} is not a statement of this page` };
+    return null;
+  };
 
   const whyNot = (id: unknown): { code: TriadRefusal; reason: string } | null => {
-    const t = typeof id === "string" ? (o.triads.find((x) => x.id === id) ?? null) : null;
-    if (!t) return { code: "unknown-triad", reason: `${String(id)} is not a triad of this simulation` };
-    if (t.retired) return { code: "retired", reason: `${t.id} is retired` };
-    if (o.siblings.length < t.signs.length) return { code: "family-too-small", reason: `${t.id} has ${t.signs.length} signs and the family ${o.siblings.length} sibling(s): a triad is never posed with fewer signs` };
-    const prop = t.signs.find((s) => s.proposed || rowOf(s.ref) === null);
-    if (prop) return { code: "proposal-sign", reason: `${t.id}: ${prop.ref} is a proposal, in no statement table (not posable until plan 018 FT2, answer T4)` };
+    const { t, no } = structural(id);
+    if (no || !t) return no;
+    const target = o.whyNot(t.target);
+    if (target !== null) return { code: "statement-refused", reason: `${t.id}: ${target}` };
     for (const s of t.signs) {
-      const p = o.whyNot(s.ref);
+      if (s.ref === t.target) continue;
+      const p = rivalWhyNot(s.ref);
       if (p !== null) return { code: "statement-refused", reason: `${t.id}: ${p}` };
     }
     if (o.runOpen(o.record.entries())) return { code: "run-open", reason: "a run is in progress" };
@@ -270,29 +337,39 @@ export function createTriadPoser(o: {
 
   const unsubscribe = o.record.subscribe((e) => {
     const sh = current;
-    if (!sh || sh.picked || e.kind !== "sign-pick" || e.shownSeq !== sh.shownSeq) return;
+    if (!sh || sh.picked) return;
+    // Plan 018 FT2 (T3): with no pick, the signs come down at the next Start.
+    if (e.kind === "student-event" && o.runOpen(o.record.entries())) {
+      sh.picked = true;
+      o.dispatch({ source: "rules", action: { type: "lowerSigns", siblings: sh.signs.map((s) => s.sibling) } });
+      return;
+    }
+    if (e.kind !== "sign-pick" || e.shownSeq !== sh.shownSeq) return;
     const sign = sh.signs.find((s) => s.sibling === e.sibling && s.statementId === e.idea);
     if (!sign) return;
     sh.picked = true;
     if (o.runOpen(o.record.entries())) return;
     const row = rowOf(sign.statementId)!;
-    const support = o.record.append({
-      kind: "support",
-      intent: row.nodeKind === "misconception" ? "rival" : "compare",
-      target: row.id as never,
-      ladderRung: 6,
-      source: "rules",
-      presenter: "sibling",
-      decisionKey: `${sh.triad}:${sh.shownSeq}`,
-    });
-    o.record.append({ kind: "statement", statementId: row.id, presenter: "sibling", sibling: sign.sibling, words: sign.text, response: null, supportSeq: support.seq, shownSeq: sh.shownSeq });
+    const supportSeq =
+      sh.supportSeq ??
+      o.record.append({
+        kind: "support",
+        intent: row.nodeKind === "misconception" ? "rival" : "compare",
+        target: row.id as never,
+        ladderRung: 6,
+        source: "rules",
+        presenter: "sibling",
+        decisionKey: `${sh.triad}:${sh.shownSeq}`,
+      }).seq;
+    o.record.append({ kind: "statement", statementId: row.id, presenter: "sibling", sibling: sign.sibling, words: sign.text, response: null, supportSeq, shownSeq: sh.shownSeq });
     const others = sh.signs.map((s) => s.sibling).filter((s) => s !== sign.sibling);
     if (others.length > 0) o.dispatch({ source: "rules", action: { type: "lowerSigns", siblings: others } });
   });
 
   return {
     whyNot,
-    async pose(id) {
+    fits,
+    async pose(id, options = {}) {
       const no = whyNot(id);
       if (no) return { ok: false, ...no };
       const t = o.triads.find((x) => x.id === id)!;
@@ -308,7 +385,7 @@ export function createTriadPoser(o: {
         action: { type: "showSigns", presenter: "sibling", signs: signs.map((s) => ({ sibling: s.sibling, idea: s.statementId, text: s.text })), layout: "stagger" },
       }).accepted;
       if (!shown.ok) return { ok: false, code: "dispatch-refused", reason: "showSigns was refused" };
-      current = { triad: t.id, shownSeq: shown.seq, signs, picked: false };
+      current = { triad: t.id, shownSeq: shown.seq, signs, picked: false, supportSeq: options.supportSeq ?? null };
       return { ok: true, showing: { triad: t.id, shownSeq: shown.seq, signs } };
     },
     showing: () => (current ? { triad: current.triad, shownSeq: current.shownSeq, signs: current.signs.map((s) => ({ ...s })) } : null),

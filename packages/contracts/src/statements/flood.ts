@@ -387,3 +387,59 @@ export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>> 
   "ST-F-041": { about: "variation" },
   "ST-F-042": { claim: "mechanism" },
 };
+
+// Plan 018, unit FT2: the triad bank's approved flood proposals (docs/pedagogy/store/authored/triads-flood.json
+// `proposals`, `approved: true`), words exactly the bank's. Posed only through a triad (`pages` empty: a triad comes
+// up where its target may be posed, the owner's answer 1 of 2026-12-06). No idea node and no claim record; kept
+// apart from FLOOD_STATEMENTS, whose readers (reach, menus, ideas, schemas, the reporting lenses) are unchanged.
+export interface FloodProposalStatementRow {
+  readonly id: string;
+  readonly words: string;
+  readonly nodeId: null;
+  readonly nodeKind: "proposal";
+  readonly proposalKind: "claim" | "opinion";
+  readonly pages: readonly string[];
+  readonly responses: readonly StatementRow["responses"][number][];
+}
+
+export const FLOOD_PROPOSAL_STATEMENTS = [
+  {
+    id: "PROP-F-O1",
+    words: "A home right by the river is worth it, even if it floods sometimes.",
+    nodeId: null,
+    nodeKind: "proposal",
+    proposalKind: "opinion",
+    pages: [],
+    responses: ["agree", "disagree", "wonder", "opinion"],
+  },
+  {
+    id: "PROP-F-O2",
+    words: "If the city can only protect one place, it should be the school.",
+    nodeId: null,
+    nodeKind: "proposal",
+    proposalKind: "opinion",
+    pages: [],
+    responses: ["agree", "disagree", "wonder", "opinion"],
+  },
+  {
+    id: "PROP-F-O3",
+    words: "It's better to sit through one short, heavy storm than a long, light one.",
+    nodeId: null,
+    nodeKind: "proposal",
+    proposalKind: "opinion",
+    pages: [],
+    responses: ["agree", "disagree", "wonder", "opinion"],
+  },
+  {
+    id: "PROP-F-R1",
+    words: "Where levees are placed along the river does not matter.",
+    nodeId: null,
+    nodeKind: "proposal",
+    proposalKind: "claim",
+    pages: [],
+    responses: ["agree", "disagree", "wonder"],
+  },
+] as const satisfies readonly FloodProposalStatementRow[];
+
+// The table a flood triad and its card pose from: the approved statements, then the approved proposals.
+export const FLOOD_TRIAD_STATEMENTS: readonly ((typeof FLOOD_STATEMENTS)[number] | FloodProposalStatementRow)[] = [...FLOOD_STATEMENTS, ...FLOOD_PROPOSAL_STATEMENTS];

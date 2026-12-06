@@ -144,6 +144,8 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
   let current: { rung: LadderRung; seq: number } | null = null;
   let highest: { rung: LadderRung; seq: number } | null = null;
   const supportSeqs: number[] = [];
+  // Plan 018, FT2: the posings naming this episode's support (see observe).
+  const posedForSupport = new Set<number>();
   const cleanups: Action[] = [];
   let cardShown = false;
   let timer: Cancel | null = null;
@@ -258,7 +260,13 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
     },
     observe(e) {
       if (ended) return;
-      if (isUptake(spec.target, e)) self.end("taken", "uptake");
+      // Plan 018, unit FT2: a triad's pick opens the card of the statement picked (on wildfire's triad rule, perhaps a
+      // rival of the decided target), its posing naming this episode's support; the answer to THAT posing is this
+      // episode's uptake. Before FT2 every posing naming an idea episode's support was its target's own, so this adds
+      // nothing to an existing record.
+      if (spec.target.idea === true && e.kind === "statement" && e.response === null && typeof e.supportSeq === "number" && supportSeqs.includes(e.supportSeq)) posedForSupport.add(e.seq);
+      const answersOwnSupport = spec.target.idea === true && e.kind === "statement" && e.response !== null && posedForSupport.has(e.posedSeq) && studentAuthored(e);
+      if (isUptake(spec.target, e) || answersOwnSupport) self.end("taken", "uptake");
       else if (!spec.target.observable && studentAuthored(e) && spec.target.movesOn(e)) self.end("timed-out", "moved-on");
     },
     end(o, reason, why) {

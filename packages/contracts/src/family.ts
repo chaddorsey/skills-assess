@@ -17,8 +17,10 @@ export type RaiseStyle = (typeof RAISE_STYLES)[number];
 // The idea a sign holds (G1): plan 007's statement id when a statement is
 // shown (`ST-W-001`), else a free id (`idea-<n>`). The validator checks the
 // form only, not membership of any table.
+// Plan 018, unit FT2: or an approved proposal of the triad bank posed through a triad (`PROP-F-O1`; the owner's
+// answer 4 of 2026-12-06), whose id the sign's pick and the posing carry as the statement id.
 export type IdeaId = string;
-export const IDEA_ID_PATTERN = /^(ST-[A-Z]+-\d{3}|idea-\d+)$/;
+export const IDEA_ID_PATTERN = /^(ST-[A-Z]+-\d{3}|PROP-[A-Z]+-[A-Z]\d+|idea-\d+)$/;
 
 // A sign: which sibling holds it, the idea it holds, and its words.
 export interface Sign {
