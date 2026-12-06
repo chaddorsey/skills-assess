@@ -104,7 +104,7 @@ export interface LiveReadStatus {
 export interface FloodFactsHandle {
   facts(): FloodFacts;
   // Plan 012, G11: `{ claims: true }` supplies flood's claim table.
-  // Plan 018, F2: `{ tiers: true }` adds the `seenEnough` part.
+  // Plan 018, F2: `{ tiers: true }` adds the `seenEnough` part; X1: `{ claimTiers: true }` adds the `claimTiers` part.
   snapshot(options?: FloodSnapshotOptions): FloodSnapshot;
   // Plan 011, F7: every natural end the page handled, in order.
   timeCourseLog(): TimeCourseLogLine[];
@@ -122,6 +122,9 @@ export interface FloodSnapshotOptions {
   readonly menusFor?: readonly string[];
   // Plan 018, F2: adds the `seenEnough` part.
   readonly tiers?: boolean;
+  // Plan 018, X1 (finding 2 of docs/completion/018-X1.md): adds F4's `claimTiers` part (buildFloodSnapshot's own
+  // `claimTiers` option). Read-only, like every option here.
+  readonly claimTiers?: boolean;
 }
 
 // The read of a finished run's series (the bridge's flood reader by default).
@@ -207,8 +210,11 @@ export function mountFloodFacts(
               ...(options.menusFor ? { menusFor: options.menusFor } : {}),
             }
           : undefined;
-      // Plan 018, F2: without `tiers` the call is exactly as before.
-      return options?.tiers === true ? buildFloodSnapshot(record.entries(), page, claims, { tiers: true }) : claims ? buildFloodSnapshot(record.entries(), page, claims) : buildFloodSnapshot(record.entries(), page);
+      // Plan 018, F2 and X1: without `tiers` or `claimTiers` the call is exactly as before.
+      const tiers = options?.tiers === true;
+      const claimTiers = options?.claimTiers === true;
+      if (tiers || claimTiers) return buildFloodSnapshot(record.entries(), page, claims, { ...(tiers ? { tiers } : {}), ...(claimTiers ? { claimTiers } : {}) });
+      return claims ? buildFloodSnapshot(record.entries(), page, claims) : buildFloodSnapshot(record.entries(), page);
     },
     timeCourseLog: () => log.map((l) => ({ ...l })),
     seenEnough: () => JSON.parse(JSON.stringify(buildFloodSnapshot(record.entries(), page, undefined, { tiers: true }).seenEnough)) as FloodSeenEnough,

@@ -2,9 +2,8 @@
 // switch on and `drafts=1`, played by the test as a student's hand (tools/e2e/pointer.ts clickAsStudent after
 // Playwright's actionability check). The spec never calls a debug handle to make something happen; it only reads
 // (`record`, `statement.card`, `statement.runs`, `statement.revisits`, `floodChooser.decisions/ladder/status`,
-// `flood.seenEnough`, `flood.snapshot`, the *Refused flags). The tiers part and the reporting items are derived in
-// Node from the page's own record by the product's own pure code (the debug handle gives no `claimTiers` option; see
-// the note).
+// `flood.seenEnough`, `flood.snapshot` with `tiers` and `claimTiers`, the *Refused flags). The reporting items are
+// derived in Node from the page's own record by the product's own pure code.
 //
 // URL: every switch of plan 018 is on. `situations=1` needs `claims=1&statements=1&facts=1&tiers=1`; then `ask=1`,
 // `revisit=1`, `glosses=1`, `resources=1`, `flood-ladder=1`, `drafts=1`; `opening=beside` because plan 007 amendment
@@ -30,7 +29,6 @@
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
 import { ACTION_SPECS } from "@hazbot/contracts";
 import { readRecord } from "@hazbot/reporting";
-import { buildClaimTiersPart } from "../src/claims/snapshot-part";
 import { floodExtractor } from "../src/sims/flooding-model/reporting/extractor";
 import { expect, test } from "../../../tools/e2e/fixtures";
 import { clickAsStudent } from "../../../tools/e2e/pointer";
@@ -363,8 +361,8 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   const snap = await h<any>(page, "flood.snapshot", { tiers: true });
   expect(snap.seenEnough.moments).toHaveLength(9);
 
-  // The snapshot's claimTiers part, from the record by the product's own derivation (the handle has no such option).
-  const tiers = buildClaimTiersPart(rec, "a2p1");
+  // The snapshot's claimTiers part, through the debug handle (read-only).
+  const tiers = (await h<any>(page, "flood.snapshot", { claimTiers: true })).claimTiers;
   const row = tiers.claims.find((c: any) => c.id === "ST-F-042")!;
   console.log(`X1 ST-F-042 tiers row: ${JSON.stringify(row)}`);
   expect(row.stances.map((s: any) => [s.seq, s.response, s.citedRuns, s.noEvidence, s.revises, s.rationales.length])).toEqual([
