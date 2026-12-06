@@ -46,6 +46,7 @@ import type { Actions } from "./actions";
 import type { StatementPoser } from "./statement";
 import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type FloodStatement } from "./flood-statement";
 import { pauseForViewer } from "./replay";
+import { pageSearch } from "../defaults";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -251,7 +252,7 @@ export function triadsEngineUi(statements: StatementPoser | null): Pick<EngineUi
 // `busy` (plan 009, unit M2): true while the page's wordless tour waits or
 // plays (features/tour.ts); the engine does nothing while it is.
 export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementPoser | null = null, busy?: () => boolean): Engine {
-  const model = modelParam(window.location.search);
+  const model = modelParam(pageSearch());
   let engine: Engine | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
     engine?.answer(questionId, { choice, text });
@@ -303,7 +304,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // carries `ideas` and a proposal may name an approved statement by id.
     statements: WILDFIRE_STATEMENT_POLICY,
     // Plan 012, unit G12: wildfire's claim table, only with `claims=1`.
-    ...(claimsOn(window.location.search) ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, switches: knownSwitches(window.location.search) } } : {}),
+    ...(claimsOn(pageSearch()) ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, switches: knownSwitches(pageSearch()) } } : {}),
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;

@@ -19,6 +19,7 @@ import { parseScript } from "../sources/script/language";
 import type { Actions } from "./actions";
 import { createTour, tourOn, type Tour } from "./tour";
 import { checkReady, placed, READY_POLL_MS, startReady, tourTargets, type ReadyVerdict } from "./tour-ready";
+import { pageSearch } from "../defaults";
 
 export function mountTour(
   ctx: FeatureContext,
@@ -26,7 +27,7 @@ export function mountTour(
   bridge: Pick<Bridge, "ready">,
   loading: () => boolean,
   onIdle: () => void,
-  search: string = window.location.search,
+  search: string = pageSearch(),
   after?: Promise<void>,
 ): Tour | null {
   if (!tourOn(search)) return null;

@@ -34,6 +34,7 @@ import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
 import { createTour, tourOn, tourScriptName, type Tour } from "./tour";
 import { readyFor, type Readiness } from "./tour-mount";
+import { pageSearch } from "../defaults";
 
 export const AFFORDANCE_PARAM = "affordance";
 export const affordanceParam = (search: string): string | null => new URLSearchParams(search).get(AFFORDANCE_PARAM);
@@ -61,7 +62,7 @@ export function mountAffordanceTour(
   page: string,
   loading: () => boolean,
   onIdle: () => void,
-  search: string = window.location.search,
+  search: string = pageSearch(),
   // The pre-simulation opening's dismissal, when it is on (as mountTour's `after`): the opening comes first.
   after?: Promise<void>,
 ): Tour | null {

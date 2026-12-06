@@ -48,6 +48,7 @@ import {
 } from "./model";
 import { INSPECTOR_CSS } from "./style";
 import { renderGenericRuns, renderIdeas, renderLadder, renderLearner, renderPolicy, renderRecord, renderRuns, type ViewCtx } from "./views";
+import { pageSearch } from "../../defaults";
 
 export interface InspectorDeps {
   readonly record: {
@@ -106,7 +107,7 @@ export function mountInspector(deps: InspectorDeps): Inspector {
   // Owner, 2026-11-23: mouse enter/leave events are hidden until asked for.
   let hideMouse = true;
   // With `model=` in the URL the built-in policy does not act (Unit E8).
-  const externalModel = new URLSearchParams(window.location.search).get("model");
+  const externalModel = new URLSearchParams(pageSearch()).get("model");
   const expanded = new Set<number>();
   let evalChoice: "auto" | "now" | number = "auto";
   const waits = new Map<string, number>();

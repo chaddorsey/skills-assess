@@ -59,6 +59,7 @@ import { simUrl } from "../sim-frame";
 import type { PageChangePort } from "../actions/dispatcher";
 import type { StatementCard } from "./statement";
 import { viewerOpen } from "./replay";
+import { pageSearch } from "../defaults";
 
 // The order of the three wildfire pages: Concord's own (src/rungs/rungs.json),
 // plan 009 amendment 10 (the owner, 2026-12-02: "Concord's own sequence").
@@ -358,7 +359,7 @@ export function mountPageChange(
   ctx: FeatureContext,
   record: EvidenceRecord,
   card: StatementCard | null,
-  search: string = window.location.search,
+  search: string = pageSearch(),
   // Plan 005, V2: the saved-runs feature's "a finished run is not saved" (B5).
   unsavedRun?: () => boolean,
 ): PageChange | null {
