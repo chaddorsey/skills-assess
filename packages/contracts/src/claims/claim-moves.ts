@@ -1248,6 +1248,46 @@ export const FLOOD_SIGN_MOVE: MoveEntry = {
   ],
 };
 
+// ---- Plan 018, unit FT1 (plan 018 "Amendment 2026-12-06", FT1; the owner's rulings of 2026-12-06) -----------------
+//
+// `pose:triad`: the family dispute, built. Kept OUT of MOVES, and MOVES_NOT_BUILT keeps its "dispute-triad" row, on
+// purpose: removing that row changes the not-built enum of both snapshot schemas and every menu's `notBuilt` (pinned
+// in apps/activity/src/claims/menu.test.ts and the menu fixtures under fixtures/claims-map/reach/). Channels:
+// debug-handle only until FT2 (no rule chooses a triad), so it is never on a menu.
+const FT1_FILES = {
+  triads: "packages/contracts/src/statements/triads.ts",
+} as const;
+
+export const POSE_TRIAD_MOVE: MoveEntry = {
+  id: "pose:triad",
+  kind: "statement-posing",
+  who: "sibling",
+  what: "A family dispute: one sibling per sign enters and holds up a triad's signs in one showSigns (stagger); the student picks one, the card opens for that statement and the other signs come down.",
+  tier: "edit",
+  actions: ["familyEnter", "showSigns", "lowerSigns"],
+  rung: 6,
+  channels: ["debug-handle"],
+  trigger:
+    "Behind triads=1 with family= (flood with statements=1; wildfire with engine=causal): the debug handle window.__hazbot.triads.pose(id) only, until FT2. Refused (a closed reason) for an unknown or retired triad, a family with fewer siblings than the triad has signs (the owner: triads do not degrade to fewer signs), a proposal sign (FT2 answer T4), a statement the page may not pose, or an open run.",
+  switches: ["family"],
+  writes: ["action-dispatched", "sign-pick", "support", "statement"],
+  assistance: "prompted-content",
+  assistanceNote: "The pick writes the ask rung's support (presenter sibling, decisionKey \"<triad id>:<showSigns seq>\": which triad was shown) and then the posing of the picked statement; answers on the card are prompted-content.",
+  words: "approved-table",
+  where: [ALL_WILDFIRE, ALL_FLOOD],
+  aimsAt: ["stated", "predicted"],
+  aimsAtNone: null,
+  scope: "statement",
+  reaches: [],
+  reachesBasis: "Matched by the picked statement's own id. Each sign shows the statement table's words or its approved sign wording.",
+  menu: { offered: false, why: "Debug handle only until plan 018 FT2 (no rule chooses a triad yet)." },
+  limits: ["Never fewer signs than the triad has: a smaller family is refused (family-too-small).", "A proposal sign is refused until FT2 adds the proposals to the statement tables (answer T4)."],
+  code: [
+    { file: F.statementFamily, symbol: "createTriadPoser" },
+    { file: FT1_FILES.triads, symbol: "FLOOD_TRIADS" },
+  ],
+};
+
 // The only target offer-first-run may point at (FLOOD_BAR_ANCHORS "start-stop-button").
 export const FLOOD_FIRST_RUN_TARGET = { kind: "anchor", id: "start-stop-button" } as const;
 

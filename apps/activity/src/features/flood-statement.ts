@@ -75,7 +75,11 @@
 //    offer sibling signs for triad disputes -- later soon we will offer a different single-sibling 'debate me'
 //    option, but not yet"): one-sign posing on flood is never to become default-on; the product's family mode for
 //    statements is the triad (unit FT1).
-import { FLOOD_CLAIM_MAP, FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
+//  - Plan 018, unit FT1 (docs/completion/018-FT1.md): with `triads=1` AND a family, `window.__hazbot.triads.pose(id)`
+//    puts a flood triad (contracts FLOOD_TRIADS) on the stage through statement-family.ts `createTriadPoser`, with
+//    the card's own posing rule for each statement (`floodPoseProblem`, no D8 pause allowance) and flood's run
+//    lifecycle; a pick opens this card. Only the debug handle until FT2. Without `triads=1`, nothing of it exists.
+import { FLOOD_CLAIM_MAP, FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
 import { upgradeEntry } from "../evidence/upgrade";
@@ -87,7 +91,7 @@ import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
 import { certaintyOn, createStatementCard, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
-import { createFamilyPoser, type FamilyPosing } from "./statement-family";
+import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing } from "./statement-family";
 import { runLabel } from "./thinking";
 
 // ---- Pure ---------------------------------------------------------------------------------
@@ -304,6 +308,26 @@ export function mountFloodStatement(
     ideas: () => JSON.parse(JSON.stringify(floodIdeas(record.entries(), page))) as Ideas,
     runs: () => floodRunChoices(record.entries()),
   };
+  // Plan 018, FT1: the triad poser, only with triads=1 and a family.
+  if (triadsOn(search)) {
+    if (family === undefined || family.siblings.length === 0) {
+      const reason = "triads=1 is refused: it needs a family on the page (family=)";
+      ctx.debug.triadsRefused = reason;
+      console.warn(reason);
+    } else {
+      const triads = createTriadPoser({
+        record,
+        dispatch: family.dispatch,
+        siblings: family.siblings,
+        table: FLOOD_STATEMENTS,
+        signWordings: FLOOD_SIGN_WORDINGS,
+        triads: FLOOD_TRIADS,
+        runOpen: floodRunOpen,
+        whyNot: (id) => floodPoseProblem(record.entries(), id, page, rules),
+      });
+      ctx.debug.triads = triadsDebug(triads, FLOOD_TRIADS);
+    }
+  }
   const sib = bySibling ? { bySibling } : {};
   if (!floodRevisitOn(search)) return { card, pose, whyNot, ...sib };
   // Plan 018, unit I4: bringing a claim back, behind revisit=1.
