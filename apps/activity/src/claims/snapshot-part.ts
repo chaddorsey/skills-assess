@@ -31,9 +31,31 @@
 // (./seen-enough-moments.ts), the flood snapshot's `seenEnough` part, which
 // sims/flooding-model/facts/snapshot.ts adds only with `tiers` set.
 //
+// Plan 018, unit F4: this module also builds the flood snapshot's `claimTiers`
+// part, `buildClaimTiersPart(entries, page)` (per claim: its kind from the
+// contracts claim-kinds table, its stance history ./stances.ts, its tiers
+// ./tiers.ts and its path position on the page ./path-position.ts), and its
+// schema fragment `claimTiersPartSchema()`; sims/flooding-model/facts/snapshot.ts
+// adds the part only with the option `claimTiers` set, and only
+// snapshot.claim-tiers.schema.json describes it (unit F2's seen-enough.test.ts
+// pins that `tiers` adds `seenEnough` alone, docs/completion/018-F4.md).
+// `buildClaimsPart` and `claimsPartSchema` are unchanged, so wildfire's schema,
+// the flood facts schema and the flood tiers schema keep their bytes.
+//
 // Stated interest is an input (`interest`), echoed as supplied; nothing here
 // derives it. Pure: no clock, no page, no network.
 import {
+  ABOUT_LABEL_IDS,
+  CLAIM_KIND_IDS,
+  FLOOD_ATTENTION_SIGNALS,
+  FLOOD_CLAIM_MAP,
+  FLOOD_PATH_POSITIONS,
+  FLOOD_SEEN_ENOUGH_CONDITIONS,
+  FLOOD_SEEN_ENOUGH_HOW,
+  FLOOD_STANCE_FORMS,
+  FLOOD_STATED_NOTHING_BEHIND,
+  NO_EVIDENCE_REASONS,
+  STATEMENT_CLAIM_KINDS,
   FLOOD_STATEMENT_IDS,
   FRAME_DIRECTIONS,
   FRAME_OUTCOMES,
@@ -53,6 +75,7 @@ import {
   type ClaimsSnapshot,
   type EvidenceEntry,
   type ExperienceFact,
+  type FloodClaimTiers,
   type ExperienceSnapshot,
   type MenuInterest,
   type MoveChannel,
@@ -64,6 +87,10 @@ import { deriveExperiences } from "./experiences";
 import { deriveTransitionMenu } from "./menu";
 import { deriveClaimsWithinReach } from "./reach";
 import { deriveClaimStates } from "./state";
+import { deriveLiveReads } from "../sims/flooding-model/facts/seen-enough";
+import { deriveClaimPositions } from "./path-position";
+import { deriveStances } from "./stances";
+import { deriveClaimTiers } from "./tiers";
 // Plan 018, unit F2: the flood snapshot's `seenEnough` part (./seen-enough-moments.ts),
 // re-exported here because the flood snapshot builder reaches src/claims only
 // through this module (./unchanged.test.ts).
@@ -394,4 +421,97 @@ export function claimsPartSchema(input: Pick<ClaimsInput, "map" | "paths" | "mov
     }),
   };
   return { schema: ref("claims-snapshot"), defs };
+}
+
+// ---- Plan 018, unit F4: the `claimTiers` part (flood, only with `claimTiers: true`) --------
+
+// Per claim of flood's map: its kind, its stances, its tiers (unit F3) and its
+// path position on `page`. The live reads are derived once and shared by the
+// tiers and the positions. Plain JSON; seqs, hours, run numbers, ids and
+// closed words only (no student text: a rationale is linked by seq and version).
+export function buildClaimTiersPart(entries: readonly EvidenceEntry[], page: string, map: ClaimMap = FLOOD_CLAIM_MAP): FloodClaimTiers {
+  const reads = deriveLiveReads(entries, "").reads;
+  const tiers = deriveClaimTiers(entries, map, { reads })!;
+  const states = deriveClaimStates(entries, map)!;
+  const stances = deriveStances(entries, map);
+  const positions = deriveClaimPositions(entries, page, { map, tiers: tiers.claims, stances, states, reads });
+  const part: FloodClaimTiers = {
+    page,
+    claims: map.claims.map((claim) => {
+      const { id: _id, ...t } = tiers.claims.find((c) => c.id === claim.id)!;
+      const { id: _p, ...position } = positions.find((p) => p.id === claim.id)!;
+      return {
+        id: claim.id,
+        kind: STATEMENT_CLAIM_KINDS[claim.id] ?? null,
+        stances: stances.find((s) => s.id === claim.id)!.stances,
+        ...t,
+        position,
+      };
+    }),
+  };
+  return JSON.parse(JSON.stringify(part)) as FloodClaimTiers;
+}
+
+// The part's schema: `$defs` named `claimTiers-*`, referring to the claims
+// part's `claims-id`, `claims-assistance` and `claims-run-piece` (both are in
+// the flood tiers schema's `$defs`). Exact all the way down.
+export function claimTiersPartSchema(): { readonly schema: Json; readonly defs: Record<string, Json> } {
+  const assistance = ref("claims-assistance");
+  const int0: Json = { type: "integer", minimum: 0 };
+  const int0OrNull: Json = { type: ["integer", "null"], minimum: 0 };
+  const numOrNull: Json = { type: ["number", "null"] };
+  const answer = { page: str, seq, posedSeq: seq, response: oneOf(["agree", "disagree"]), assistance, supportSeq: seqOrNull };
+  const defs: Record<string, Json> = {
+    "claimTiers-exposed": {
+      anyOf: [
+        obj({ source: { const: "produced" }, piece: ref("claims-run-piece") }),
+        obj({
+          source: { const: "seen-enough" },
+          page: str,
+          condition: oneOf(FLOOD_SEEN_ENOUGH_CONDITIONS),
+          how: oneOf(FLOOD_SEEN_ENOUGH_HOW),
+          startedSeq: seq,
+          run: runOrNull,
+          seq,
+          courseSeq: seq,
+          hour: int0,
+          staleHours: int0OrNull,
+          with: arr(seq),
+          assistance,
+          supportSeq: seqOrNull,
+        }),
+      ],
+    },
+    "claimTiers-signal": obj({ signal: oneOf(FLOOD_ATTENTION_SIGNALS), seq, startedSeq: seq, which: strOrNull, hour: numOrNull, assistance, supportSeq: seqOrNull }),
+    "claimTiers-stance": obj({
+      seq,
+      page: str,
+      posedSeq: seq,
+      response: oneOf(STATEMENT_RESPONSES),
+      form: oneOf(FLOOD_STANCE_FORMS),
+      citedRuns: arr(run),
+      noEvidence: oneOf([...NO_EVIDENCE_REASONS, null]),
+      assistance,
+      supportSeq: seqOrNull,
+      revises: seqOrNull,
+      rationales: arr(obj({ seq, version: { type: "integer", minimum: 1 } })),
+    }),
+    "claimTiers-row": obj({
+      id: ref("claims-id"),
+      kind: { anyOf: [{ type: "null" }, obj({ claim: oneOf(CLAIM_KIND_IDS) }), obj({ about: oneOf(ABOUT_LABEL_IDS) })] },
+      stances: arr(ref("claimTiers-stance")),
+      exposedDerivable: bool,
+      exposed: arr(ref("claimTiers-exposed")),
+      attended: arr(obj({ exposed: ref("claimTiers-exposed"), signals: arr(ref("claimTiers-signal")) })),
+      attested: arr(obj({ ...answer, citedRun: run, citedStartedSeq: seq, exposed: arr(ref("claimTiers-exposed")) })),
+      mismatches: arr(obj({ ...answer, mismatch: { const: "cited does not match exposed" }, citedRun: run, citedStartedSeq: seqOrNull })),
+      statedNothingBehind: arr(obj({ ...answer, noEvidence: oneOf(NO_EVIDENCE_REASONS) })),
+      position: obj({
+        pageCanReveal: bool,
+        path: oneOf([...FLOOD_PATH_POSITIONS, null]),
+        position: oneOf([...FLOOD_PATH_POSITIONS, FLOOD_STATED_NOTHING_BEHIND, null]),
+      }),
+    }),
+  };
+  return { schema: obj({ page: str, claims: arr(ref("claimTiers-row")) }), defs };
 }

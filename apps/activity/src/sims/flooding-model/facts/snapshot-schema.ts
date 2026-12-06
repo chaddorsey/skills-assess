@@ -40,7 +40,7 @@ import {
   FLOOD_SEEN_ENOUGH_CONDITIONS,
   FLOOD_SEEN_ENOUGH_HOW,
 } from "@hazbot/contracts";
-import { claimsPartSchema } from "../../../claims/snapshot-part";
+import { claimTiersPartSchema, claimsPartSchema } from "../../../claims/snapshot-part";
 
 type Json = Record<string, unknown>;
 
@@ -358,6 +358,10 @@ export const FLOOD_SNAPSHOT_OPTIONAL_FIELDS: readonly FloodSnapshotField[] = [
   },
 ];
 
+// Plan 018, unit F4: the `claimTiers` part (claims/snapshot-part.ts), only
+// with `claimTiers: true`; its definitions are the `claimTiers-*` entries.
+const CLAIM_TIERS_PART = claimTiersPartSchema();
+
 // Plan 018, unit F2: the key written only with the option `tiers: true`, after
 // every other key. It is not in snapshot.schema.json: with the option off the
 // facts schema keeps its bytes (the plan's "Amendment 2026-12-05 (M0 and F2)",
@@ -373,7 +377,38 @@ export const FLOOD_SNAPSHOT_TIERS_FIELDS: readonly FloodSnapshotField[] = [
 
 export const FLOOD_SNAPSHOT_TIERS_SCHEMA_ID = "hazbot-flood-snapshot.tiers.schema.json";
 
-export function buildFloodSnapshotSchema(options?: { readonly tiers?: boolean }): Json {
+// Plan 018, unit F4: the key written only with the option `claimTiers: true`,
+// after every other key. Not in snapshot.schema.json nor in
+// snapshot.tiers.schema.json (unit F2's seen-enough.test.ts pins that the tiers
+// schema adds `seenEnough` alone). buildFloodSnapshotSchema({ claimTiers: true })
+// has every optional key (`claims`, `seenEnough`, `claimTiers`) and the
+// `claimTiers-*` definitions; that schema is snapshot.claim-tiers.schema.json.
+export const FLOOD_SNAPSHOT_CLAIM_TIERS_FIELDS: readonly FloodSnapshotField[] = [
+  {
+    key: "claimTiers",
+    schema: CLAIM_TIERS_PART.schema,
+    doc: "Plan 018, F4, only with the option claimTiers: true: per flood claim its kind (the claim-kinds table), its stance history (each answer with its posing, response, cited runs or no-evidence reason, assistance stamp, the stance it revises and its rationale entries by seq and version, never their words), its evidence by tier (exposed, attended, attested, cited does not match exposed, stated with nothing behind it) and its position on the claim-testing path on this page (P0 to P6, or stated with nothing behind it). No score, no level, no verdict.",
+  },
+];
+
+export const FLOOD_SNAPSHOT_CLAIM_TIERS_SCHEMA_ID = "hazbot-flood-snapshot.claim-tiers.schema.json";
+
+export function buildFloodSnapshotSchema(options?: { readonly tiers?: boolean; readonly claimTiers?: boolean }): Json {
+  // Plan 018, F4: `claimTiers` is the tiers schema plus the `claimTiers` key.
+  if (options?.claimTiers === true) {
+    const base = buildFloodSnapshotSchema({ tiers: true });
+    const optional = [...FLOOD_SNAPSHOT_OPTIONAL_FIELDS, ...FLOOD_SNAPSHOT_TIERS_FIELDS, ...FLOOD_SNAPSHOT_CLAIM_TIERS_FIELDS];
+    return {
+      $schema: base.$schema,
+      $id: FLOOD_SNAPSHOT_CLAIM_TIERS_SCHEMA_ID,
+      title: "Hazbot flood snapshot, with tiers and claim tiers",
+      ...obj(
+        Object.fromEntries(FLOOD_SNAPSHOT_FIELDS.map((f) => [f.key, f.schema])),
+        Object.fromEntries(optional.map((f) => [f.key, f.schema])),
+      ),
+      $defs: { ...(base.$defs as Json), ...CLAIM_TIERS_PART.defs },
+    };
+  }
   const tiers = options?.tiers === true;
   const optional = tiers ? [...FLOOD_SNAPSHOT_OPTIONAL_FIELDS, ...FLOOD_SNAPSHOT_TIERS_FIELDS] : FLOOD_SNAPSHOT_OPTIONAL_FIELDS;
   return {

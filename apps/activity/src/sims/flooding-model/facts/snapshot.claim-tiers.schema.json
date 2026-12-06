@@ -1,0 +1,4898 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hazbot-flood-snapshot.claim-tiers.schema.json",
+  "title": "Hazbot flood snapshot, with tiers and claim tiers",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "sim",
+    "page",
+    "throughSeq",
+    "pageRow",
+    "facts",
+    "ideas",
+    "statements",
+    "conditions",
+    "truncatedPaths"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "hazbot-flood-snapshot.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "sim": {
+      "const": "flooding-model"
+    },
+    "page": {
+      "type": "string",
+      "maxLength": 280
+    },
+    "throughSeq": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "pageRow": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "asks",
+            "targets",
+            "prescribed",
+            "offered",
+            "leveesAvailable",
+            "leveesMax",
+            "displays",
+            "comparesWith",
+            "inquiry",
+            "flags"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "enum": [
+                "a1p7",
+                "a2p1",
+                "a2p6",
+                "a3p4",
+                "a4p5",
+                "a4p7",
+                "a5p2",
+                "a5p4",
+                "a5p5"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "asks": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rain-amount",
+                  "storm-length",
+                  "starting-water-level",
+                  "time-period",
+                  "levees"
+                ]
+              }
+            },
+            "prescribed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "setting",
+                  "values",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "setting": {
+                    "enum": [
+                      "rain-amount",
+                      "storm-length",
+                      "starting-water-level",
+                      "time-period",
+                      "levees"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 280
+                    }
+                  },
+                  "source": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "days": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "leveeCount": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "offered": {
+              "type": "object",
+              "required": [
+                "rain-amount",
+                "storm-length",
+                "starting-water-level",
+                "time-period"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "rain-amount": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "light",
+                      "medium",
+                      "heavy",
+                      "extreme"
+                    ]
+                  }
+                },
+                "storm-length": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "short",
+                      "medium",
+                      "long",
+                      "very long"
+                    ]
+                  }
+                },
+                "starting-water-level": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  }
+                },
+                "time-period": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "past",
+                      "present",
+                      "future"
+                    ]
+                  }
+                }
+              }
+            },
+            "leveesAvailable": {
+              "type": "boolean"
+            },
+            "leveesMax": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "displays": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "maps",
+                  "graph",
+                  "gauge1",
+                  "gauge2",
+                  "gauge3"
+                ]
+              }
+            },
+            "comparesWith": {
+              "enum": [
+                "runs",
+                "a-given-picture"
+              ]
+            },
+            "inquiry": {
+              "enum": [
+                "causal",
+                "forecasting",
+                "mitigation"
+              ]
+            },
+            "flags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "field",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "disagreement",
+                      "unknown",
+                      "note"
+                    ]
+                  },
+                  "field": {
+                    "enum": [
+                      "asks",
+                      "targets",
+                      "prescribed",
+                      "offered",
+                      "leveesAvailable",
+                      "displays",
+                      "comparesWith",
+                      "inquiry"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "textTruncated": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            "asksTruncated": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "facts": {
+      "type": "object",
+      "required": [
+        "sim",
+        "page",
+        "pageId",
+        "runs",
+        "abandoned",
+        "inProgress",
+        "coverage",
+        "consulted",
+        "thinking",
+        "notObservable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sim": {
+          "const": "flooding-model"
+        },
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "pageId": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "a1p7",
+                "a2p1",
+                "a2p6",
+                "a3p4",
+                "a4p5",
+                "a4p7",
+                "a5p2",
+                "a5p4",
+                "a5p5"
+              ]
+            }
+          ]
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        },
+        "abandoned": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/abandoned"
+          }
+        },
+        "inProgress": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "startedSeq",
+                "settings"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "startedSeq": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "settings": {
+                  "$ref": "#/$defs/settings"
+                }
+              }
+            }
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "consulted": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/consulted"
+          }
+        },
+        "thinking": {
+          "type": "object",
+          "required": [
+            "versionSeqs",
+            "latestSeq",
+            "latestVersion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "versionSeqs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "latestSeq": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "latestVersion": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        },
+        "notObservable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "what",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "what": {
+                "type": "string",
+                "maxLength": 280
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 280
+              },
+              "reasonTruncated": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "ideas": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "const": "not-observed"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "status",
+              "items"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "const": "observed"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "seq",
+                        "page",
+                        "assistance",
+                        "kind",
+                        "polarity",
+                        "statementId"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "seq": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "page": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 280
+                        },
+                        "assistance": {
+                          "enum": [
+                            "unaided",
+                            "cued",
+                            "revealed",
+                            "prompted-neutral",
+                            "prompted-content",
+                            "told",
+                            "unaided-after-support"
+                          ]
+                        },
+                        "kind": {
+                          "const": "response"
+                        },
+                        "polarity": {
+                          "enum": [
+                            "supports",
+                            "refutes",
+                            "prediction",
+                            "opinion"
+                          ]
+                        },
+                        "statementId": {
+                          "enum": [
+                            "ST-F-001",
+                            "ST-F-002",
+                            "ST-F-003",
+                            "ST-F-004",
+                            "ST-F-005",
+                            "ST-F-006",
+                            "ST-F-007",
+                            "ST-F-008",
+                            "ST-F-009",
+                            "ST-F-010",
+                            "ST-F-011",
+                            "ST-F-012",
+                            "ST-F-013",
+                            "ST-F-014",
+                            "ST-F-015",
+                            "ST-F-016",
+                            "ST-F-017",
+                            "ST-F-018",
+                            "ST-F-019",
+                            "ST-F-020",
+                            "ST-F-021",
+                            "ST-F-022",
+                            "ST-F-023",
+                            "ST-F-024",
+                            "ST-F-025",
+                            "ST-F-026",
+                            "ST-F-027",
+                            "ST-F-028",
+                            "ST-F-029",
+                            "ST-F-030",
+                            "ST-F-031",
+                            "ST-F-032",
+                            "ST-F-033",
+                            "ST-F-034",
+                            "ST-F-035",
+                            "ST-F-036",
+                            "ST-F-037",
+                            "ST-F-038",
+                            "ST-F-039",
+                            "ST-F-041",
+                            "ST-F-042"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "seq",
+                        "page",
+                        "assistance",
+                        "kind",
+                        "polarity"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "seq": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "page": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 280
+                        },
+                        "assistance": {
+                          "enum": [
+                            "unaided",
+                            "cued",
+                            "revealed",
+                            "prompted-neutral",
+                            "prompted-content",
+                            "told",
+                            "unaided-after-support"
+                          ]
+                        },
+                        "kind": {
+                          "const": "shown-by"
+                        },
+                        "polarity": {
+                          "const": "neither"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nodeId",
+          "nodeKind",
+          "claim",
+          "about",
+          "responses",
+          "posed",
+          "answered",
+          "posedSeqs",
+          "answers"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "ST-F-001",
+              "ST-F-002",
+              "ST-F-003",
+              "ST-F-004",
+              "ST-F-005",
+              "ST-F-006",
+              "ST-F-007",
+              "ST-F-008",
+              "ST-F-009",
+              "ST-F-010",
+              "ST-F-011",
+              "ST-F-012",
+              "ST-F-013",
+              "ST-F-014",
+              "ST-F-015",
+              "ST-F-016",
+              "ST-F-017",
+              "ST-F-018",
+              "ST-F-019",
+              "ST-F-020",
+              "ST-F-021",
+              "ST-F-022",
+              "ST-F-023",
+              "ST-F-024",
+              "ST-F-025",
+              "ST-F-026",
+              "ST-F-027",
+              "ST-F-028",
+              "ST-F-029",
+              "ST-F-030",
+              "ST-F-031",
+              "ST-F-032",
+              "ST-F-033",
+              "ST-F-034",
+              "ST-F-035",
+              "ST-F-036",
+              "ST-F-037",
+              "ST-F-038",
+              "ST-F-039",
+              "ST-F-041",
+              "ST-F-042"
+            ]
+          },
+          "nodeId": {
+            "type": "string",
+            "maxLength": 280
+          },
+          "nodeKind": {
+            "enum": [
+              "knowledge",
+              "misconception"
+            ]
+          },
+          "claim": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 280
+          },
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 280
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "agree",
+                "disagree",
+                "wonder",
+                "opinion"
+              ]
+            }
+          },
+          "posed": {
+            "type": "boolean"
+          },
+          "answered": {
+            "type": "boolean"
+          },
+          "posedSeqs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "seq",
+                "posedSeq",
+                "response",
+                "assistance",
+                "citedRuns",
+                "prediction"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "seq": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "posedSeq": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "response": {
+                  "enum": [
+                    "agree",
+                    "disagree",
+                    "wonder",
+                    "opinion"
+                  ]
+                },
+                "assistance": {
+                  "enum": [
+                    "unaided",
+                    "cued",
+                    "revealed",
+                    "prompted-neutral",
+                    "prompted-content",
+                    "told",
+                    "unaided-after-support"
+                  ]
+                },
+                "citedRuns": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "prediction": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "required": [
+        "runOpen",
+        "runCompletedInRecord",
+        "posingAwaitingAnswer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "runOpen": {
+          "type": "boolean"
+        },
+        "runCompletedInRecord": {
+          "type": "boolean"
+        },
+        "posingAwaitingAnswer": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "statementId",
+                "posedSeq"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "statementId": {
+                  "enum": [
+                    "ST-F-001",
+                    "ST-F-002",
+                    "ST-F-003",
+                    "ST-F-004",
+                    "ST-F-005",
+                    "ST-F-006",
+                    "ST-F-007",
+                    "ST-F-008",
+                    "ST-F-009",
+                    "ST-F-010",
+                    "ST-F-011",
+                    "ST-F-012",
+                    "ST-F-013",
+                    "ST-F-014",
+                    "ST-F-015",
+                    "ST-F-016",
+                    "ST-F-017",
+                    "ST-F-018",
+                    "ST-F-019",
+                    "ST-F-020",
+                    "ST-F-021",
+                    "ST-F-022",
+                    "ST-F-023",
+                    "ST-F-024",
+                    "ST-F-025",
+                    "ST-F-026",
+                    "ST-F-027",
+                    "ST-F-028",
+                    "ST-F-029",
+                    "ST-F-030",
+                    "ST-F-031",
+                    "ST-F-032",
+                    "ST-F-033",
+                    "ST-F-034",
+                    "ST-F-035",
+                    "ST-F-036",
+                    "ST-F-037",
+                    "ST-F-038",
+                    "ST-F-039",
+                    "ST-F-041",
+                    "ST-F-042"
+                  ]
+                },
+                "posedSeq": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "truncatedPaths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 280
+      }
+    },
+    "claims": {
+      "$ref": "#/$defs/claims-snapshot"
+    },
+    "seenEnough": {
+      "type": "object",
+      "required": [
+        "reads",
+        "moments",
+        "visits",
+        "leftOpen"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seenEnough-read"
+          }
+        },
+        "moments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seenEnough-moment"
+          }
+        },
+        "visits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seenEnough-visit"
+          }
+        },
+        "leftOpen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seenEnough-leftOpen"
+          }
+        }
+      }
+    },
+    "claimTiers": {
+      "type": "object",
+      "required": [
+        "page",
+        "claims"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claimTiers-row"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "leveePosition": {
+      "type": "object",
+      "required": [
+        "segmentIndex",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "segmentIndex": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "x": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "y": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "rain-amount",
+        "storm-length",
+        "starting-water-level",
+        "time-period",
+        "levees"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rain-amount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "storm-length": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "starting-water-level": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "time-period": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "levees": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/leveePosition"
+          }
+        }
+      }
+    },
+    "leveeSet": {
+      "type": "object",
+      "required": [
+        "count",
+        "positions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/leveePosition"
+          }
+        }
+      }
+    },
+    "difference": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "setting",
+            "from",
+            "to",
+            "direction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "setting": {
+              "enum": [
+                "rain-amount",
+                "starting-water-level",
+                "time-period"
+              ]
+            },
+            "from": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 280
+            },
+            "to": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 280
+            },
+            "direction": {
+              "enum": [
+                "more",
+                "less",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "setting",
+            "from",
+            "to",
+            "direction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "setting": {
+              "const": "storm-length"
+            },
+            "from": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "to": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "direction": {
+              "enum": [
+                "more",
+                "less",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "setting",
+            "from",
+            "to",
+            "direction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "setting": {
+              "const": "levees"
+            },
+            "from": {
+              "$ref": "#/$defs/leveeSet"
+            },
+            "to": {
+              "$ref": "#/$defs/leveeSet"
+            },
+            "direction": {
+              "type": "null"
+            }
+          }
+        }
+      ]
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "run",
+        "startedSeq",
+        "endedSeq",
+        "settings",
+        "leveesAddedDuringRun",
+        "leveeEventSeqsDuringRun",
+        "differsFromPrevious",
+        "repeatOfPrevious",
+        "identicalInARow",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "run": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "settings": {
+          "$ref": "#/$defs/settings"
+        },
+        "leveesAddedDuringRun": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/leveePosition"
+          }
+        },
+        "leveeEventSeqsDuringRun": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "differsFromPrevious": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/difference"
+              }
+            }
+          ]
+        },
+        "repeatOfPrevious": {
+          "type": "boolean"
+        },
+        "identicalInARow": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outcome": {
+          "type": "object",
+          "required": [
+            "endedAtDay",
+            "floodAreaAcresAtEnd",
+            "gauges",
+            "timeCourse"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "endedAtDay": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "floodAreaAcresAtEnd": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "gauges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "gaugeIndex",
+                  "riverDepthAtStart",
+                  "riverDepthAtEnd"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "gaugeIndex": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "riverDepthAtStart": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "riverDepthAtEnd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "timeCourse": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "inRecord",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "inRecord": {
+                      "const": false
+                    },
+                    "reason": {
+                      "type": "string",
+                      "maxLength": 280
+                    },
+                    "reasonTruncated": {
+                      "const": true
+                    }
+                  }
+                },
+                {
+                  "$ref": "#/$defs/timeCourse"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "timeCourse": {
+      "type": "object",
+      "required": [
+        "inRecord",
+        "entrySeq",
+        "points",
+        "holes",
+        "nonFinite",
+        "peakAcres",
+        "peakHour",
+        "peakDay",
+        "hoursFlooded",
+        "daysFlooded",
+        "firstFloodedHour",
+        "firstFloodedDay",
+        "lastFloodedHour",
+        "lastFloodedDay",
+        "gauges",
+        "comparedWithPrevious"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "inRecord": {
+          "const": true
+        },
+        "entrySeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "holes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nonFinite": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peakAcres": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peakHour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peakDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hoursFlooded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "daysFlooded": {
+          "type": "number"
+        },
+        "firstFloodedHour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "firstFloodedDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lastFloodedHour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "lastFloodedDay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gauges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "gaugeIndex",
+              "peakFeet",
+              "peakHour",
+              "peakDay"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "gaugeIndex": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "peakFeet": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "peakHour": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "peakDay": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "comparedWithPrevious": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "run",
+                "same",
+                "differences"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "run": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "same": {
+                  "type": "boolean"
+                },
+                "differences": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "quantity",
+                          "from",
+                          "to",
+                          "direction"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "quantity": {
+                            "const": "peak-acres"
+                          },
+                          "from": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "to": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "direction": {
+                            "enum": [
+                              "higher",
+                              "lower"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "quantity",
+                          "from",
+                          "to",
+                          "direction"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "quantity": {
+                            "const": "hours-flooded"
+                          },
+                          "from": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "to": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "direction": {
+                            "enum": [
+                              "longer",
+                              "shorter"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "abandoned": {
+      "type": "object",
+      "required": [
+        "startedSeq",
+        "endedSeq",
+        "endedBy",
+        "settings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endedBy": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "settings": {
+          "$ref": "#/$defs/settings"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "pageInTable",
+        "targets",
+        "settings",
+        "oneSettingChanged",
+        "severalSettingsChanged",
+        "prescribed",
+        "comparison"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pageInTable": {
+          "type": "boolean"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "rain-amount",
+              "storm-length",
+              "starting-water-level",
+              "time-period",
+              "levees"
+            ]
+          }
+        },
+        "settings": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "setting",
+                  "isTarget",
+                  "used",
+                  "offered"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "setting": {
+                    "enum": [
+                      "rain-amount",
+                      "starting-water-level",
+                      "time-period"
+                    ]
+                  },
+                  "isTarget": {
+                    "type": "boolean"
+                  },
+                  "used": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 280
+                    }
+                  },
+                  "offered": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 280
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "setting",
+                  "isTarget",
+                  "usedDays",
+                  "offered"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "setting": {
+                    "const": "storm-length"
+                  },
+                  "isTarget": {
+                    "type": "boolean"
+                  },
+                  "usedDays": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "offered": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "word",
+                            "days"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "word": {
+                              "enum": [
+                                "short",
+                                "medium",
+                                "long",
+                                "very long"
+                              ]
+                            },
+                            "days": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "setting",
+                  "isTarget",
+                  "countsUsed",
+                  "available",
+                  "max"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "setting": {
+                    "const": "levees"
+                  },
+                  "isTarget": {
+                    "type": "boolean"
+                  },
+                  "countsUsed": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "available": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "max": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "oneSettingChanged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "run",
+              "change"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "run": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "change": {
+                "$ref": "#/$defs/difference"
+              }
+            }
+          }
+        },
+        "severalSettingsChanged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "run",
+              "settings"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "run": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "settings": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "rain-amount",
+                    "storm-length",
+                    "starting-water-level",
+                    "time-period",
+                    "levees"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "prescribed": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "settings",
+                "runs",
+                "runsAt",
+                "runsUnknown"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "settings": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "rain-amount",
+                      "storm-length",
+                      "starting-water-level",
+                      "time-period",
+                      "levees"
+                    ]
+                  }
+                },
+                "runs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "run",
+                      "at",
+                      "bySetting"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "run": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "at": {
+                        "enum": [
+                          true,
+                          false,
+                          "unknown"
+                        ]
+                      },
+                      "bySetting": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "setting",
+                            "prescribedValues",
+                            "ran",
+                            "at"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "setting": {
+                              "enum": [
+                                "rain-amount",
+                                "storm-length",
+                                "starting-water-level",
+                                "time-period",
+                                "levees"
+                              ]
+                            },
+                            "prescribedValues": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 280
+                              }
+                            },
+                            "ran": {
+                              "type": [
+                                "string",
+                                "number",
+                                "null"
+                              ],
+                              "maxLength": 280
+                            },
+                            "at": {
+                              "enum": [
+                                true,
+                                false,
+                                "unknown"
+                              ]
+                            },
+                            "prescribedDays": {
+                              "type": "array",
+                              "items": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "prescribedLeveeCount": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "runsAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "runsUnknown": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "comparison": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "with"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "with": {
+                      "const": "runs"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "with",
+                    "inRecord",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "with": {
+                      "const": "a-given-picture"
+                    },
+                    "inRecord": {
+                      "const": false
+                    },
+                    "reason": {
+                      "type": "string",
+                      "maxLength": 280
+                    },
+                    "reasonTruncated": {
+                      "const": true
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "consulted": {
+      "type": "object",
+      "required": [
+        "kind",
+        "which",
+        "firstSeq",
+        "seqs",
+        "followsRun",
+        "whileRunOpenFromSeq"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "graph-tab",
+            "gauge-tab",
+            "time-slider",
+            "map-layer",
+            "places-layer",
+            "points-of-interest-layer",
+            "levee-mode",
+            "pause-mid-run"
+          ]
+        },
+        "which": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "firstSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seqs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "followsRun": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "whileRunOpenFromSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "claims-id": {
+      "enum": [
+        "ST-F-001",
+        "ST-F-002",
+        "ST-F-004",
+        "ST-F-005",
+        "ST-F-006",
+        "ST-F-008",
+        "ST-F-009",
+        "ST-F-010",
+        "ST-F-011",
+        "ST-F-014",
+        "ST-F-015",
+        "ST-F-019",
+        "ST-F-020",
+        "ST-F-021",
+        "ST-F-023",
+        "ST-F-026",
+        "ST-F-027",
+        "ST-F-028",
+        "ST-F-029",
+        "ST-F-030",
+        "ST-F-031",
+        "ST-F-032",
+        "ST-F-034",
+        "ST-F-035",
+        "ST-F-036",
+        "ST-F-042"
+      ]
+    },
+    "claims-statement-id": {
+      "enum": [
+        "ST-F-001",
+        "ST-F-002",
+        "ST-F-003",
+        "ST-F-004",
+        "ST-F-005",
+        "ST-F-006",
+        "ST-F-007",
+        "ST-F-008",
+        "ST-F-009",
+        "ST-F-010",
+        "ST-F-011",
+        "ST-F-012",
+        "ST-F-013",
+        "ST-F-014",
+        "ST-F-015",
+        "ST-F-016",
+        "ST-F-017",
+        "ST-F-018",
+        "ST-F-019",
+        "ST-F-020",
+        "ST-F-021",
+        "ST-F-022",
+        "ST-F-023",
+        "ST-F-024",
+        "ST-F-025",
+        "ST-F-026",
+        "ST-F-027",
+        "ST-F-028",
+        "ST-F-029",
+        "ST-F-030",
+        "ST-F-031",
+        "ST-F-032",
+        "ST-F-033",
+        "ST-F-034",
+        "ST-F-035",
+        "ST-F-036",
+        "ST-F-037",
+        "ST-F-038",
+        "ST-F-039",
+        "ST-F-041",
+        "ST-F-042"
+      ]
+    },
+    "claims-value": {
+      "enum": [
+        "extreme",
+        "future",
+        "heavy",
+        "high",
+        "light",
+        "long",
+        "low",
+        "medium",
+        "none",
+        "past",
+        "placed",
+        "placed at another place",
+        "placed on one bank",
+        "present",
+        "short"
+      ]
+    },
+    "claims-setting-or-tool": {
+      "enum": [
+        "levees",
+        "rain-amount",
+        "starting-water-level",
+        "storm-length",
+        "time-period"
+      ]
+    },
+    "claims-edge-id": {
+      "enum": [
+        "DE-F-01",
+        "DE-F-02",
+        "DE-F-03",
+        "DE-F-04",
+        "DE-F-05",
+        "DE-F-06",
+        "DE-F-07",
+        "DE-F-08",
+        "DE-F-09",
+        "DE-F-10",
+        "DE-F-11",
+        "DE-F-12",
+        "DE-F-13",
+        "DE-F-14",
+        "DE-F-15",
+        "DE-F-16",
+        "DE-F-17",
+        "DE-F-18",
+        "DE-F-19",
+        "DE-F-20",
+        "DE-F-21",
+        "DE-F-22",
+        "DE-F-23",
+        "DE-F-24",
+        "DE-F-25",
+        "DE-F-26"
+      ]
+    },
+    "claims-move-id": {
+      "enum": [
+        "ladder:thinking-box",
+        "ladder:setup-button",
+        "ladder:graph-tab",
+        "ladder:graph-line",
+        "ladder:burned-region",
+        "attend:hazbot",
+        "attend:sibling",
+        "reveal:graph",
+        "tour:affordance",
+        "pose:card",
+        "pose:sibling-sign",
+        "pose:flood-card",
+        "rung:0",
+        "rung:1",
+        "rung:2",
+        "rung:3",
+        "rung:4",
+        "rung:5",
+        "rung:6",
+        "rung:7",
+        "policy:row-1",
+        "policy:row-2",
+        "policy:row-3",
+        "policy:row-4",
+        "policy:row-5",
+        "policy:row-6",
+        "policy:row-7",
+        "policy:row-8",
+        "policy:statement-row",
+        "tour:a2p3",
+        "tour:a2p4",
+        "tour:a2p5",
+        "script:first-run-reward",
+        "script:fixture-cross",
+        "script:family-demo",
+        "script:next-page",
+        "script:flood-tour",
+        "script:cbio-population-tour",
+        "opening",
+        "page-change",
+        "action:moveTo",
+        "action:stepTo",
+        "action:lookAt",
+        "action:pointAt",
+        "action:emote",
+        "action:goHome",
+        "action:pulse",
+        "action:clearPulse",
+        "action:say",
+        "action:view",
+        "action:restoreView",
+        "action:openGraph",
+        "action:closeGraph",
+        "action:setGraphRange",
+        "action:highlight",
+        "action:clearHighlight",
+        "action:highlightGraph",
+        "action:clearGraphHighlight",
+        "action:cover",
+        "action:uncover",
+        "action:hold",
+        "action:operate",
+        "action:setPrompt",
+        "action:clearPrompt",
+        "action:nextPage",
+        "action:familyEnter",
+        "action:familyLeave",
+        "action:familyDeliberate",
+        "action:showSigns",
+        "action:changeSign",
+        "action:lowerSigns",
+        "action:raiseSign",
+        "action:siblingReact",
+        "action:siblingLookAt",
+        "action:siblingPointAt"
+      ]
+    },
+    "claims-item-id": {
+      "enum": [
+        "ST-F-001",
+        "ST-F-002",
+        "ST-F-004",
+        "ST-F-005",
+        "ST-F-006",
+        "ST-F-008",
+        "ST-F-009",
+        "ST-F-010",
+        "ST-F-011",
+        "ST-F-014",
+        "ST-F-015",
+        "ST-F-019",
+        "ST-F-020",
+        "ST-F-021",
+        "ST-F-023",
+        "ST-F-026",
+        "ST-F-027",
+        "ST-F-028",
+        "ST-F-029",
+        "ST-F-030",
+        "ST-F-031",
+        "ST-F-032",
+        "ST-F-034",
+        "ST-F-035",
+        "ST-F-036",
+        "ST-F-042",
+        "drought",
+        "fireline-button",
+        "gauge1",
+        "gauge2",
+        "gauge3",
+        "graph",
+        "helitack-button",
+        "levees",
+        "map",
+        "maps",
+        "rain-amount",
+        "spark-position",
+        "starting-water-level",
+        "storm-length",
+        "terrain",
+        "time-period",
+        "time-slider",
+        "town-markers",
+        "vegetation",
+        "wind-direction",
+        "wind-speed"
+      ]
+    },
+    "claims-triad-id": {
+      "enum": [
+        "TR-F-01",
+        "TR-F-02",
+        "TR-F-03",
+        "TR-F-04",
+        "TR-F-17",
+        "TR-F-05",
+        "TR-F-06",
+        "TR-F-07",
+        "TR-F-08",
+        "TR-F-09",
+        "TR-F-10",
+        "TR-F-11",
+        "TR-F-12",
+        "TR-F-13",
+        "TR-F-14",
+        "TR-F-15",
+        "TR-F-16"
+      ]
+    },
+    "claims-unit": {
+      "enum": [
+        "G13-posing",
+        "G15",
+        "G16",
+        "owner-decision-4",
+        "owner-plan-010-C13"
+      ]
+    },
+    "claims-interest-setting": {
+      "enum": [
+        "levees",
+        "rain-amount",
+        "starting-water-level",
+        "storm-length",
+        "time-period"
+      ]
+    },
+    "claims-experience-id": {
+      "enum": [
+        "EXP-F-ran",
+        "EXP-F-predicted-then-ran",
+        "EXP-F-changed-one-setting",
+        "EXP-F-repeated-setup",
+        "EXP-F-opened-graph",
+        "EXP-F-opened-gauge",
+        "EXP-F-moved-time-slider",
+        "EXP-F-opened-map-layer",
+        "EXP-F-placed-levee",
+        "EXP-F-ran-with-levee",
+        "EXP-F-saw-flood-after-rain",
+        "EXP-F-saw-other-bank-worse",
+        "EXP-F-compared-given-picture",
+        "EXP-F-met-flood-diamond",
+        "EXP-F-saw-levees-not-keep-dry",
+        "EXP-F-answered-opening",
+        "EXP-F-surprising-outcome"
+      ]
+    },
+    "claims-affordance-id": {
+      "enum": [
+        "rain-amount",
+        "storm-length",
+        "starting-water-level",
+        "levees",
+        "time-period",
+        "graph",
+        "gauge1",
+        "gauge2",
+        "gauge3",
+        "maps",
+        "map",
+        "time-slider"
+      ]
+    },
+    "claims-assistance": {
+      "enum": [
+        "unaided",
+        "cued",
+        "revealed",
+        "prompted-neutral",
+        "prompted-content",
+        "told",
+        "unaided-after-support"
+      ]
+    },
+    "claims-channel": {
+      "enum": [
+        "rule",
+        "proposal",
+        "script",
+        "page-entry",
+        "debug-handle",
+        "student"
+      ]
+    },
+    "claims-switch": {
+      "enum": [
+        "engine=causal",
+        "family",
+        "tour=1",
+        "statements=1",
+        "opening",
+        "script",
+        "model=recorded",
+        "nextbutton"
+      ]
+    },
+    "claims-heading": {
+      "enum": [
+        "predicted",
+        "produced",
+        "consulted",
+        "stated"
+      ]
+    },
+    "claims-presence": {
+      "enum": [
+        "pieces",
+        "empty",
+        "not-derivable"
+      ]
+    },
+    "claims-reveals": {
+      "enum": [
+        "in-full",
+        "separate-page-piece",
+        "in-part-only",
+        "instruction-cannot-reveal",
+        "not-offered",
+        "cannot-show",
+        "no-page"
+      ]
+    },
+    "claims-run-ref": {
+      "type": "object",
+      "required": [
+        "page",
+        "run",
+        "startedSeq",
+        "endedSeq",
+        "assistance",
+        "supportSeq"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "assistance": {
+          "$ref": "#/$defs/claims-assistance"
+        },
+        "supportSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "claims-run-piece": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "via",
+            "run",
+            "zones",
+            "differsOn"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "zones"
+            },
+            "via": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/claims-id"
+                }
+              ]
+            },
+            "run": {
+              "$ref": "#/$defs/claims-run-ref"
+            },
+            "zones": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maxItems": 2
+            },
+            "differsOn": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/claims-setting-or-tool"
+                  },
+                  "from": {
+                    "$ref": "#/$defs/claims-value"
+                  },
+                  "to": {
+                    "$ref": "#/$defs/claims-value"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "via",
+            "runs",
+            "zones",
+            "differsOn"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "runs"
+            },
+            "via": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/claims-id"
+                }
+              ]
+            },
+            "runs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claims-run-ref"
+              },
+              "maxItems": 2
+            },
+            "zones": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "differsOn": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/claims-setting-or-tool"
+                  },
+                  "from": {
+                    "$ref": "#/$defs/claims-value"
+                  },
+                  "to": {
+                    "$ref": "#/$defs/claims-value"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "via",
+            "run",
+            "tools"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "within-run"
+            },
+            "via": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/claims-id"
+                }
+              ]
+            },
+            "run": {
+              "$ref": "#/$defs/claims-run-ref"
+            },
+            "tools": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claims-setting-or-tool"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "via",
+            "run",
+            "arm",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "separate-page-run"
+            },
+            "via": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/claims-id"
+                }
+              ]
+            },
+            "run": {
+              "$ref": "#/$defs/claims-run-ref"
+            },
+            "arm": {
+              "$ref": "#/$defs/claims-value"
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/claims-setting-or-tool"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/claims-value"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "claims-prediction-piece": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "page",
+            "seq",
+            "box",
+            "frame",
+            "assistance",
+            "supportSeq"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "const": "thinking-frame"
+            },
+            "page": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "box": {
+              "enum": [
+                "think",
+                "maybe"
+              ]
+            },
+            "frame": {
+              "type": "object",
+              "required": [
+                "variable",
+                "outcome",
+                "direction"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "variable": {
+                  "enum": [
+                    "drought",
+                    "wind-speed",
+                    "wind-direction",
+                    "terrain",
+                    "vegetation",
+                    "spark-position"
+                  ]
+                },
+                "outcome": {
+                  "enum": [
+                    "spread",
+                    "burned-area",
+                    "intensity"
+                  ]
+                },
+                "direction": {
+                  "enum": [
+                    "increase",
+                    "decrease",
+                    "stay-the-same"
+                  ]
+                }
+              }
+            },
+            "assistance": {
+              "$ref": "#/$defs/claims-assistance"
+            },
+            "supportSeq": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "page",
+            "seq",
+            "posedSeq",
+            "frame",
+            "assistance",
+            "supportSeq"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "const": "wonder"
+            },
+            "page": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "posedSeq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "frame": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "variable",
+                    "outcome",
+                    "direction"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "variable": {
+                      "enum": [
+                        "drought",
+                        "wind-speed",
+                        "wind-direction",
+                        "terrain",
+                        "vegetation",
+                        "spark-position"
+                      ]
+                    },
+                    "outcome": {
+                      "enum": [
+                        "spread",
+                        "burned-area",
+                        "intensity"
+                      ]
+                    },
+                    "direction": {
+                      "enum": [
+                        "increase",
+                        "decrease",
+                        "stay-the-same"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "assistance": {
+              "$ref": "#/$defs/claims-assistance"
+            },
+            "supportSeq": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    },
+    "claims-consulted-piece": {
+      "type": "object",
+      "required": [
+        "page",
+        "display",
+        "which",
+        "seq",
+        "followsRun",
+        "assistance",
+        "supportSeq"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "display": {
+          "enum": [
+            "gauge1",
+            "gauge2",
+            "gauge3",
+            "graph",
+            "map",
+            "maps",
+            "time-slider"
+          ]
+        },
+        "which": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "followsRun": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "assistance": {
+          "$ref": "#/$defs/claims-assistance"
+        },
+        "supportSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "claims-statement-piece": {
+      "type": "object",
+      "required": [
+        "page",
+        "seq",
+        "posedSeq",
+        "response",
+        "citedRuns",
+        "assistance",
+        "supportSeq"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "posedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "response": {
+          "enum": [
+            "agree",
+            "disagree",
+            "wonder",
+            "opinion"
+          ]
+        },
+        "citedRuns": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "assistance": {
+          "$ref": "#/$defs/claims-assistance"
+        },
+        "supportSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "claims-state": {
+      "type": "object",
+      "required": [
+        "id",
+        "predicted",
+        "produced",
+        "consulted",
+        "stated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/claims-id"
+        },
+        "predicted": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "derivable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "derivable",
+                "limited",
+                "pieces"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": true
+                },
+                "limited": {
+                  "type": "boolean"
+                },
+                "pieces": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-prediction-piece"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "produced": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "derivable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "derivable",
+                "limited",
+                "pieces"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": true
+                },
+                "limited": {
+                  "type": "boolean"
+                },
+                "pieces": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-run-piece"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "consulted": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "derivable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "derivable",
+                "limited",
+                "pieces"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": true
+                },
+                "limited": {
+                  "type": "boolean"
+                },
+                "pieces": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-consulted-piece"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "stated": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "derivable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "derivable",
+                "limited",
+                "pieces"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "derivable": {
+                  "const": true
+                },
+                "limited": {
+                  "type": "boolean"
+                },
+                "pieces": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-statement-piece"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "claims-experience": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "of",
+            "detectable",
+            "observable",
+            "limited",
+            "pieces"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/claims-experience-id"
+            },
+            "of": {
+              "enum": [
+                "experience",
+                "skill"
+              ]
+            },
+            "detectable": {
+              "enum": [
+                "today",
+                "after",
+                "never"
+              ]
+            },
+            "observable": {
+              "const": true
+            },
+            "limited": {
+              "type": "boolean"
+            },
+            "pieces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "seqs",
+                  "run",
+                  "assistance",
+                  "supportSeq"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 280
+                  },
+                  "seqs": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "run": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  },
+                  "assistance": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/$defs/claims-assistance"
+                      }
+                    ]
+                  },
+                  "supportSeq": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "of",
+            "detectable",
+            "observable"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/claims-experience-id"
+            },
+            "of": {
+              "enum": [
+                "experience",
+                "skill"
+              ]
+            },
+            "detectable": {
+              "enum": [
+                "today",
+                "after",
+                "never"
+              ]
+            },
+            "observable": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "claims-affordance": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "observable",
+            "used",
+            "pieces"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/claims-affordance-id"
+            },
+            "observable": {
+              "const": true
+            },
+            "used": {
+              "type": "boolean"
+            },
+            "pieces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "seq"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "observable"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/claims-affordance-id"
+            },
+            "observable": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "claims-reach": {
+      "type": "object",
+      "required": [
+        "id",
+        "inReach",
+        "evidence",
+        "reveals",
+        "outOfReachBecause"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/claims-id"
+        },
+        "inReach": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "object",
+          "required": [
+            "predicted",
+            "produced",
+            "consulted",
+            "stated"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "predicted": {
+              "$ref": "#/$defs/claims-presence"
+            },
+            "produced": {
+              "$ref": "#/$defs/claims-presence"
+            },
+            "consulted": {
+              "$ref": "#/$defs/claims-presence"
+            },
+            "stated": {
+              "$ref": "#/$defs/claims-presence"
+            }
+          }
+        },
+        "reveals": {
+          "$ref": "#/$defs/claims-reveals"
+        },
+        "outOfReachBecause": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "headings"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "evidenced"
+                  },
+                  "headings": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "produced",
+                        "stated"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "edge",
+                  "to",
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "requires"
+                  },
+                  "edge": {
+                    "$ref": "#/$defs/claims-edge-id"
+                  },
+                  "to": {
+                    "enum": [
+                      "EXP-F-answered-opening",
+                      "EXP-F-changed-one-setting",
+                      "EXP-F-compared-given-picture",
+                      "EXP-F-met-flood-diamond",
+                      "EXP-F-moved-time-slider",
+                      "EXP-F-opened-gauge",
+                      "EXP-F-opened-graph",
+                      "EXP-F-opened-map-layer",
+                      "EXP-F-placed-levee",
+                      "EXP-F-predicted-then-ran",
+                      "EXP-F-ran",
+                      "EXP-F-ran-with-levee",
+                      "EXP-F-repeated-setup",
+                      "EXP-F-saw-flood-after-rain",
+                      "EXP-F-saw-levees-not-keep-dry",
+                      "EXP-F-saw-other-bank-worse",
+                      "EXP-F-surprising-outcome",
+                      "ST-F-001",
+                      "ST-F-002",
+                      "ST-F-004",
+                      "ST-F-005",
+                      "ST-F-006",
+                      "ST-F-008",
+                      "ST-F-009",
+                      "ST-F-010",
+                      "ST-F-011",
+                      "ST-F-014",
+                      "ST-F-015",
+                      "ST-F-019",
+                      "ST-F-020",
+                      "ST-F-021",
+                      "ST-F-023",
+                      "ST-F-026",
+                      "ST-F-027",
+                      "ST-F-028",
+                      "ST-F-029",
+                      "ST-F-030",
+                      "ST-F-031",
+                      "ST-F-032",
+                      "ST-F-034",
+                      "ST-F-035",
+                      "ST-F-036",
+                      "ST-F-042"
+                    ]
+                  },
+                  "status": {
+                    "enum": [
+                      "not-observed",
+                      "cannot-observe"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "group"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "any-of"
+                  },
+                  "group": {
+                    "enum": [
+                      "ANY-F-028-routes"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "reveals"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "page"
+                  },
+                  "reveals": {
+                    "$ref": "#/$defs/claims-reveals"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "claims-menu-item": {
+      "type": "object",
+      "required": [
+        "move",
+        "rung",
+        "feeds",
+        "about",
+        "addresses",
+        "triads",
+        "channels",
+        "needsSwitches",
+        "notNow"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "move": {
+          "$ref": "#/$defs/claims-move-id"
+        },
+        "rung": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            null
+          ]
+        },
+        "feeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "heading",
+              "now"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "heading": {
+                "$ref": "#/$defs/claims-heading"
+              },
+              "now": {
+                "$ref": "#/$defs/claims-presence"
+              }
+            }
+          }
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-item-id"
+          }
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-edge-id"
+          }
+        },
+        "triads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-triad-id"
+          }
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-channel"
+          }
+        },
+        "needsSwitches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-switch"
+          }
+        },
+        "notNow": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "page"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "page"
+                  },
+                  "page": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 280
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "switch"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "switch-off"
+                  },
+                  "switch": {
+                    "$ref": "#/$defs/claims-switch"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "unit"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "not-built"
+                  },
+                  "unit": {
+                    "$ref": "#/$defs/claims-unit"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "heading"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "heading-not-derivable"
+                  },
+                  "heading": {
+                    "$ref": "#/$defs/claims-heading"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "statement",
+                  "page"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "statement-not-on-page"
+                  },
+                  "statement": {
+                    "$ref": "#/$defs/claims-statement-id"
+                  },
+                  "page": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 280
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "statement",
+                  "page"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "statement-not-poseable"
+                  },
+                  "statement": {
+                    "$ref": "#/$defs/claims-statement-id"
+                  },
+                  "page": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 280
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "channels"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "no-chooser-channel"
+                  },
+                  "channels": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/claims-channel"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "claims-menu-triad": {
+      "type": "object",
+      "required": [
+        "triad",
+        "kind",
+        "interestSettings",
+        "interestStatements",
+        "holds",
+        "notYet",
+        "holdsExperiences",
+        "notYetExperiences",
+        "experiencesNotEvaluated",
+        "onPage",
+        "signsNotInTable",
+        "needs",
+        "openExplorationOnly"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "triad": {
+          "$ref": "#/$defs/claims-triad-id"
+        },
+        "kind": {
+          "enum": [
+            "interaction",
+            "opinion",
+            "rival-pair-plus-third",
+            "two-rivals",
+            "whole-and-parts"
+          ]
+        },
+        "interestSettings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-interest-setting"
+          }
+        },
+        "interestStatements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-statement-id"
+          }
+        },
+        "holds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "statement",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "statement": {
+                "$ref": "#/$defs/claims-statement-id"
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "notYet": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "statement",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "statement": {
+                "$ref": "#/$defs/claims-statement-id"
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "holdsExperiences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "targets",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "enum": [
+                  "compared-two-runs",
+                  "compared-with-given-picture",
+                  "made-prediction-then-ran",
+                  "placed-levees",
+                  "read-a-gauge",
+                  "read-the-graph",
+                  "saw-flood-continue-after-rain",
+                  "saw-levee-worsen-other-bank"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/claims-experience-id"
+                }
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "notYetExperiences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "targets",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "enum": [
+                  "compared-two-runs",
+                  "compared-with-given-picture",
+                  "made-prediction-then-ran",
+                  "placed-levees",
+                  "read-a-gauge",
+                  "read-the-graph",
+                  "saw-flood-continue-after-rain",
+                  "saw-levee-worsen-other-bank"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/claims-experience-id"
+                }
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "not-observed"
+                ]
+              }
+            }
+          }
+        },
+        "experiencesNotEvaluated": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "compared-two-runs",
+              "compared-with-given-picture",
+              "made-prediction-then-ran",
+              "placed-levees",
+              "read-a-gauge",
+              "read-the-graph",
+              "saw-flood-continue-after-rain",
+              "saw-levee-worsen-other-bank"
+            ]
+          }
+        },
+        "onPage": {
+          "type": "boolean"
+        },
+        "signsNotInTable": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "PROP-F-O1",
+              "PROP-F-O2",
+              "PROP-F-O3",
+              "PROP-F-R1",
+              "ST-F-001",
+              "ST-F-002",
+              "ST-F-003",
+              "ST-F-004",
+              "ST-F-005",
+              "ST-F-006",
+              "ST-F-007",
+              "ST-F-008",
+              "ST-F-009",
+              "ST-F-010",
+              "ST-F-011",
+              "ST-F-012",
+              "ST-F-013",
+              "ST-F-014",
+              "ST-F-015",
+              "ST-F-016",
+              "ST-F-017",
+              "ST-F-018",
+              "ST-F-019",
+              "ST-F-020",
+              "ST-F-021",
+              "ST-F-022",
+              "ST-F-023",
+              "ST-F-024",
+              "ST-F-025",
+              "ST-F-026",
+              "ST-F-027",
+              "ST-F-028",
+              "ST-F-029",
+              "ST-F-030",
+              "ST-F-031",
+              "ST-F-032",
+              "ST-F-033",
+              "ST-F-034",
+              "ST-F-035",
+              "ST-F-036",
+              "ST-F-037",
+              "ST-F-038",
+              "ST-F-039",
+              "ST-F-041",
+              "ST-F-042"
+            ]
+          }
+        },
+        "needs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-unit"
+          }
+        },
+        "openExplorationOnly": {
+          "type": "boolean"
+        }
+      }
+    },
+    "claims-menu": {
+      "type": "object",
+      "required": [
+        "sim",
+        "page",
+        "claim",
+        "interestSupplied",
+        "order",
+        "items",
+        "triads",
+        "notBuilt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sim": {
+          "const": "flooding-model"
+        },
+        "page": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "claim": {
+          "$ref": "#/$defs/claims-id"
+        },
+        "interestSupplied": {
+          "type": "boolean"
+        },
+        "order": {
+          "const": "least-help-then-moves-table"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-menu-item"
+          }
+        },
+        "triads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-menu-triad"
+          }
+        },
+        "notBuilt": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "unit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "enum": [
+                  "cannot-test-answer",
+                  "system-view-question",
+                  "dispute-triad",
+                  "rung-8-show",
+                  "flood-posing-rule"
+                ]
+              },
+              "unit": {
+                "$ref": "#/$defs/claims-unit"
+              }
+            }
+          }
+        }
+      }
+    },
+    "claims-snapshot": {
+      "type": "object",
+      "required": [
+        "sim",
+        "page",
+        "interest",
+        "states",
+        "experiences",
+        "affordances",
+        "reach",
+        "menusFor",
+        "menus"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sim": {
+          "const": "flooding-model"
+        },
+        "page": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "interest": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "settings",
+                "statements"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "settings": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-interest-setting"
+                  }
+                },
+                "statements": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claims-statement-id"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-state"
+          }
+        },
+        "experiences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-experience"
+          }
+        },
+        "affordances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-affordance"
+          }
+        },
+        "reach": {
+          "type": "object",
+          "required": [
+            "order",
+            "withinReach",
+            "claims"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "order": {
+              "const": "claims-file"
+            },
+            "withinReach": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claims-id"
+              }
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/claims-reach"
+              }
+            }
+          }
+        },
+        "menusFor": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-id"
+          }
+        },
+        "menus": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claims-menu"
+          }
+        }
+      }
+    },
+    "seenEnough-read": {
+      "type": "object",
+      "required": [
+        "seq",
+        "courseSeq",
+        "startedSeq",
+        "how",
+        "hour",
+        "staleHours",
+        "conditions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "courseSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "how": {
+          "enum": [
+            "natural end",
+            "pause",
+            "cut"
+          ]
+        },
+        "hour": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "staleHours": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "water-table-at-surface"
+            ]
+          }
+        }
+      }
+    },
+    "seenEnough-moment": {
+      "type": "object",
+      "required": [
+        "claim",
+        "condition",
+        "startedSeq",
+        "run",
+        "seq",
+        "courseSeq",
+        "hour",
+        "how",
+        "staleHours",
+        "with"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "enum": [
+            "ST-F-001",
+            "ST-F-002",
+            "ST-F-004",
+            "ST-F-005",
+            "ST-F-006",
+            "ST-F-008",
+            "ST-F-009",
+            "ST-F-010",
+            "ST-F-011",
+            "ST-F-014",
+            "ST-F-015",
+            "ST-F-019",
+            "ST-F-020",
+            "ST-F-021",
+            "ST-F-023",
+            "ST-F-026",
+            "ST-F-027",
+            "ST-F-028",
+            "ST-F-029",
+            "ST-F-030",
+            "ST-F-031",
+            "ST-F-032",
+            "ST-F-034",
+            "ST-F-035",
+            "ST-F-036",
+            "ST-F-042"
+          ]
+        },
+        "condition": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "water-table-at-surface"
+          ]
+        },
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "run": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "courseSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hour": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "how": {
+          "enum": [
+            "natural end",
+            "pause",
+            "cut"
+          ]
+        },
+        "staleHours": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "with": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "seenEnough-visit": {
+      "type": "object",
+      "required": [
+        "enteredSeq",
+        "leftSeq",
+        "runsStarted",
+        "displayOpened",
+        "settingTouched"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "enteredSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "leftSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "runsStarted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "displayOpened": {
+          "type": "boolean"
+        },
+        "settingTouched": {
+          "type": "boolean"
+        }
+      }
+    },
+    "seenEnough-leftOpen": {
+      "type": "object",
+      "required": [
+        "leftSeq",
+        "startedSeq",
+        "paused",
+        "conditionsMet"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "leftSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "conditionsMet": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "water-table-at-surface"
+            ]
+          }
+        }
+      }
+    },
+    "claimTiers-exposed": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "piece"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "const": "produced"
+            },
+            "piece": {
+              "$ref": "#/$defs/claims-run-piece"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "page",
+            "condition",
+            "how",
+            "startedSeq",
+            "run",
+            "seq",
+            "courseSeq",
+            "hour",
+            "staleHours",
+            "with",
+            "assistance",
+            "supportSeq"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "const": "seen-enough"
+            },
+            "page": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "condition": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "water-table-at-surface"
+              ]
+            },
+            "how": {
+              "enum": [
+                "natural end",
+                "pause",
+                "cut"
+              ]
+            },
+            "startedSeq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "run": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "courseSeq": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "hour": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "staleHours": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "with": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "assistance": {
+              "$ref": "#/$defs/claims-assistance"
+            },
+            "supportSeq": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    },
+    "claimTiers-signal": {
+      "type": "object",
+      "required": [
+        "signal",
+        "seq",
+        "startedSeq",
+        "which",
+        "hour",
+        "assistance",
+        "supportSeq"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "signal": {
+          "enum": [
+            "display-opened",
+            "time-slider",
+            "pause-at-state"
+          ]
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "which": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280
+        },
+        "hour": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "assistance": {
+          "$ref": "#/$defs/claims-assistance"
+        },
+        "supportSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "claimTiers-stance": {
+      "type": "object",
+      "required": [
+        "seq",
+        "page",
+        "posedSeq",
+        "response",
+        "form",
+        "citedRuns",
+        "noEvidence",
+        "assistance",
+        "supportSeq",
+        "revises",
+        "rationales"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "posedSeq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "response": {
+          "enum": [
+            "agree",
+            "disagree",
+            "wonder",
+            "opinion"
+          ]
+        },
+        "form": {
+          "enum": [
+            "statement-card"
+          ]
+        },
+        "citedRuns": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "noEvidence": {
+          "enum": [
+            "not-seen-yet",
+            "none-of-these",
+            "cannot-show",
+            null
+          ]
+        },
+        "assistance": {
+          "$ref": "#/$defs/claims-assistance"
+        },
+        "supportSeq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "revises": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "rationales": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "seq",
+              "version"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "seq": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "claimTiers-row": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "stances",
+        "exposedDerivable",
+        "exposed",
+        "attended",
+        "attested",
+        "mismatches",
+        "statedNothingBehind",
+        "position"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/claims-id"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "claim"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "claim": {
+                  "enum": [
+                    "effect",
+                    "condition",
+                    "interaction",
+                    "mechanism",
+                    "whole"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "about"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "about": {
+                  "enum": [
+                    "procedure",
+                    "variation",
+                    "representation",
+                    "model-limits",
+                    "risk-and-consequence",
+                    "certainty-and-decision",
+                    "definition-or-structure",
+                    "outside-the-model"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "stances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claimTiers-stance"
+          }
+        },
+        "exposedDerivable": {
+          "type": "boolean"
+        },
+        "exposed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claimTiers-exposed"
+          }
+        },
+        "attended": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "exposed",
+              "signals"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "exposed": {
+                "$ref": "#/$defs/claimTiers-exposed"
+              },
+              "signals": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/claimTiers-signal"
+                }
+              }
+            }
+          }
+        },
+        "attested": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "page",
+              "seq",
+              "posedSeq",
+              "response",
+              "assistance",
+              "supportSeq",
+              "citedRun",
+              "citedStartedSeq",
+              "exposed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "page": {
+                "type": "string",
+                "maxLength": 280
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "posedSeq": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "response": {
+                "enum": [
+                  "agree",
+                  "disagree"
+                ]
+              },
+              "assistance": {
+                "$ref": "#/$defs/claims-assistance"
+              },
+              "supportSeq": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "citedRun": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "citedStartedSeq": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "exposed": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/claimTiers-exposed"
+                }
+              }
+            }
+          }
+        },
+        "mismatches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "page",
+              "seq",
+              "posedSeq",
+              "response",
+              "assistance",
+              "supportSeq",
+              "mismatch",
+              "citedRun",
+              "citedStartedSeq"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "page": {
+                "type": "string",
+                "maxLength": 280
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "posedSeq": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "response": {
+                "enum": [
+                  "agree",
+                  "disagree"
+                ]
+              },
+              "assistance": {
+                "$ref": "#/$defs/claims-assistance"
+              },
+              "supportSeq": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "mismatch": {
+                "const": "cited does not match exposed"
+              },
+              "citedRun": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "citedStartedSeq": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "statedNothingBehind": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "page",
+              "seq",
+              "posedSeq",
+              "response",
+              "assistance",
+              "supportSeq",
+              "noEvidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "page": {
+                "type": "string",
+                "maxLength": 280
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "posedSeq": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "response": {
+                "enum": [
+                  "agree",
+                  "disagree"
+                ]
+              },
+              "assistance": {
+                "$ref": "#/$defs/claims-assistance"
+              },
+              "supportSeq": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "noEvidence": {
+                "enum": [
+                  "not-seen-yet",
+                  "none-of-these",
+                  "cannot-show"
+                ]
+              }
+            }
+          }
+        },
+        "position": {
+          "type": "object",
+          "required": [
+            "pageCanReveal",
+            "path",
+            "position"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pageCanReveal": {
+              "type": "boolean"
+            },
+            "path": {
+              "enum": [
+                "P0",
+                "P1",
+                "P2",
+                "P3",
+                "P4",
+                "P5",
+                "P6",
+                null
+              ]
+            },
+            "position": {
+              "enum": [
+                "P0",
+                "P1",
+                "P2",
+                "P3",
+                "P4",
+                "P5",
+                "P6",
+                "stated-nothing-behind",
+                null
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

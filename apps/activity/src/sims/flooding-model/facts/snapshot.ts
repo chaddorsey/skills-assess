@@ -47,7 +47,7 @@ import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
 import { floodRunLifecycle } from "../run-lifecycle";
 import { deriveFloodFacts } from "./fold";
-import { buildClaimsPart, deriveSeenEnough, type ClaimsInput } from "../../../claims/snapshot-part";
+import { buildClaimTiersPart, buildClaimsPart, deriveSeenEnough, type ClaimsInput } from "../../../claims/snapshot-part";
 
 // Plan 018, unit F2: options that add parts. `tiers: true` adds `seenEnough`
 // (claims/seen-enough-moments.ts via claims/snapshot-part.ts, on
@@ -55,8 +55,17 @@ import { buildClaimsPart, deriveSeenEnough, type ClaimsInput } from "../../../cl
 // open), written last, checked by snapshot.tiers.schema.json; without it
 // nothing is computed, the bytes are what they were, and snapshot.schema.json
 // keeps its bytes.
+// Plan 018, unit F4: `claimTiers: true` adds `claimTiers`, written last
+// (claims/snapshot-part.ts `buildClaimTiersPart`: per claim its kind, stance
+// history, evidence tiers and path position on this page), checked by
+// snapshot.claim-tiers.schema.json. Its own option, not `tiers`, because unit
+// F2's seen-enough.test.ts pins that `tiers: true` adds only `seenEnough` and
+// that snapshot.tiers.schema.json describes only that key (docs/completion/018-F4.md).
+// Without it nothing is computed, and the bytes and both earlier schemas are
+// what they were.
 export interface FloodSnapshotParts {
   readonly tiers?: boolean;
+  readonly claimTiers?: boolean;
 }
 
 const TABLE: readonly FloodPageRow[] = FLOOD_PAGE_TABLE;
@@ -141,6 +150,7 @@ export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: stri
     truncatedPaths: [],
     ...(claims ? { claims: buildClaimsPart(entries, page, claims) } : {}),
     ...(parts?.tiers === true ? { seenEnough: deriveSeenEnough(entries, page) } : {}),
+    ...(parts?.claimTiers === true ? { claimTiers: buildClaimTiersPart(entries, page) } : {}),
   };
   const paths: string[] = [];
   const cutSnapshot = truncateStrings(raw, SNAPSHOT_TEXT_MAX, paths) as FloodSnapshot;
