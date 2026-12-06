@@ -776,6 +776,34 @@ two-engine question above. The owner: "yes on your recommendation for plan 019 q
 - **Status of this plan:** approved as drafted with these answers; no longer a draft. Student-facing content (OD3,
   OD5, OD8, the words of OD10) still waits for the owner's approval, as section 6 says.
 
+## 6b. Feature N1: notes on run cards (the owner, 2026-12-06)
+
+The owner, while trying the merged page: "First feature that's obvious: The student should be able to annotate run
+cards with a brief text note (Prompt them to add a note on saving, allow the note to be edited once created, and add a
+text "Add a note" link to the bottom of a card that doesn't yet have a note."
+
+### N1: a brief note on every saved item, on the common saved-runs feature (build now, in parallel with A4 to A7)
+
+- **Where:** `features/saved-runs.ts` (the common shelf since RR1), so every simulation with the saved-runs member gets
+  it (wildfire and flood now; Lab later). Worktree `/Users/chaddorsey/.hazbot-worktrees/n1`, branch `n1`, from
+  `flood-engine`; merged after the A-units, conflicts resolved by the orchestrator.
+- **Behaviour (the owner's three points):** (1) on saving, the new card opens a short note field with a prompt, which
+  the student may fill or skip; (2) a note, once written, shows on the card and can be edited; (3) a card with no note
+  shows a text link "Add a note" at its bottom (the owner's words, used as given).
+- **Best guesses (proceed; the owner may change):** brief = one line, at most 140 characters, plain text; saved on
+  blur, on Enter, or on a Save button; an empty note removes it; the prompt's words are draft rows ("A note about this
+  run?" placeholder "What did you try, or what did you see?"), shown only with `drafts=1` until the owner approves
+  them, while "Add a note" is the owner's own wording and shows always. Nothing reacts to a note (Hazbot and the
+  family never read or answer it); it is the student's own record. In the record, each note change is one entry the
+  inspector and export show; the shape is chosen to change no existing fixture, replay sha1 or H2 (an optional field
+  or a new entry kind, decided by the unit and stated in its note; a new evidence kind is a contracts change and must
+  keep `rationale` last, as the existing test requires).
+- **Done when:** unit tests for prompt, edit, empty-removes, the "Add a note" link and the record entries; a spec
+  `apps/activity/e2e/run-notes.spec.ts` on flood (with `defaults=on`) and wildfire: save a run, write a note at the
+  prompt, see it on the card, edit it, save a second run and skip the prompt, then use "Add a note" on it; pictures to
+  `docs/completion/019-N1-shots/`; `saved-runs`, `replay`, `replay-exact`, `saved-probe`, `flood-saved-runs` pass
+  UNEDITED; the standard gates; replay `2ffbf03f…` and H2 `49b21b12…` unchanged.
+
 ## 7. Standing rules, boundaries, bail-outs
 
 ### Standing rules (carried from plan 018, unchanged)
