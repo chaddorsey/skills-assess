@@ -81,14 +81,14 @@ describe("mergeDefaults: precedence", () => {
     expect(f.added).toEqual(DEFAULTS_PROFILE["flooding-model"]!.map(([k, v]) => `${k}=${v}`));
     for (const [k] of DEFAULTS_PROFILE["flooding-model"]!) expect(q(f.search).getAll(k)).toHaveLength(1);
     const w = mergeDefaults("", "wildfire-model", ON);
-    expect(w.search).toBe("?engine=causal&triads=1&family=1");
+    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1");
   });
   it("the profile's contents, as plan 018's amendment (unit DF1) lists them", () => {
     expect(Object.fromEntries(DEFAULTS_PROFILE["flooding-model"]!)).toEqual({
       claims: "1", statements: "1", facts: "1", tiers: "1", situations: "1", ask: "1", revisit: "1", glosses: "1",
       resources: "1", "flood-ladder": "1", triads: "1", drafts: "1", open: "1", family: "1",
     });
-    expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({ engine: "causal", triads: "1", family: "1" });
+    expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({ engine: "causal", claims: "1", triads: "1", family: "1" });
     // Off: signs=1, model=, script=, opening= (and everything else not listed).
     for (const rows of Object.values(DEFAULTS_PROFILE)) {
       for (const [k] of rows) expect(["signs", "model", "script", "opening", "tour", "affordance", "inspect", "sim", "page"]).not.toContain(k);
@@ -125,14 +125,14 @@ describe("every switch in the profile reads the merged value", () => {
     const flood = simByKey("flooding-model");
     expect(chooseEngine(s, flood.ok ? flood.adapter : (null as never))).toEqual({ kind: "off" });
   });
-  it("wildfire: the engine on, triads on, the family; no flood switch", () => {
+  it("wildfire: the engine on, claims on (DF2), triads on, the family; no other flood switch", () => {
     const s = mergeDefaults("?page=a2p5", "wildfire-model", ON).search;
     const lookup = simByKey(null);
     expect(lookup.ok && lookup.key).toBe("wildfire-model");
     expect(chooseEngine(s, lookup.ok ? lookup.adapter : (null as never))).toMatchObject({ kind: "on" });
     expect(triadsOn(s)).toBe(true);
     expect(parseFamily(q(s).get("family")!)).toEqual(parseFamily("1"));
-    expect(claimsOn(s)).toBe(false);
+    expect(claimsOn(s)).toBe(true);
     expect(draftsOn(s)).toBe(false);
     expect(signsOn(s)).toBe(false);
   });
