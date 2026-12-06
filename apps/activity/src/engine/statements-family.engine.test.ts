@@ -12,6 +12,8 @@ import {
   ACTION_SPECS,
   ENGINE_BUDGET,
   WILDFIRE_STATEMENTS,
+  WILDFIRE_SIGN_WORDINGS,
+  WILDFIRE_TRIADS,
   type ActionRequest,
   type EvidenceEntry,
   type SiblingId,
@@ -28,10 +30,11 @@ import { createDispatcher, isFamilyAction, type FamilyOps, type FamilyPort } fro
 import { createRecord, type AssistHook, type EvidenceRecord } from "../evidence/record";
 import { recordSignPick } from "../evidence/sign-pick";
 import { createMemoryStore, type EvidenceStore } from "../evidence/store";
+import { triadsEngineUi } from "../features/engine";
 import { mountStatement, type StatementPoser } from "../features/statement";
 import { createEngine, type Engine, type EngineOptions } from "./index";
 import type { LadderDispatchOutcome } from "./ladder/index";
-import { WILDFIRE_STATEMENT_POLICY } from "./policy/causal";
+import { WILDFIRE_STATEMENT_POLICY, decideTriad } from "./policy/causal";
 
 const { FLAT_1, FLAT_2 } = RESULTS;
 const QUIET = ENGINE_BUDGET.minQuietIntervalMs;
@@ -179,6 +182,10 @@ function load(
     failure?: string;
     // T5's engine ui, built exactly as statements.engine.test.ts builds it: no `statementPresenter`.
     t5ui?: boolean;
+    // Plan 018 FT2 (changed in the open; the owner, 2026-12-06, "yes retire it"): wildfire's single sign is behind the
+    // test switch `signs=1` now. This file tests that path, so the page's URL carries `signs=1` unless a case says
+    // otherwise (`search`).
+    search?: string;
     extra?: Partial<EngineOptions>;
   } = {},
 ): World {
@@ -211,6 +218,7 @@ function load(
     { surface: { thinking: region } as never, debug: debug as never },
     record,
     family ? { siblings: family.port.ids, dispatch } : undefined,
+    o.search ?? "?engine=causal&family=1&signs=1",
   );
   const engine = createEngine({
     record,
@@ -228,6 +236,7 @@ function load(
             // As features/engine.ts.
             poseStatement: (id: string, supportSeq: number) => poser.pose(id, supportSeq),
             statementPresenter: () => poser.presenter,
+            ...triadsEngineUi(poser),
           }),
     },
     places: { thinkingBox: { kind: "surface", id: "thinking" } },
@@ -578,3 +587,97 @@ describe("without the family: exactly the page's card, as T5 built it", () => {
   });
 });
 
+
+// Plan 018, unit FT2 (docs/completion/018-FT2.md; the owner, 2026-12-06: "yes retire it"; answers 2 and 7: a triad,
+// else the interface's card).
+describe("plan 018 FT2: wildfire's single sign retired (the family without signs=1)", () => {
+  it("the statement row poses on the page's card: support presenter activity, the posing T5's, no family action", async () => {
+    const w = await postedAfterFirstRun("a2p5", { search: "?engine=causal&family=1" });
+    expect(w.poser.presenter).toBe("activity");
+    expect("poseByFamily" in (w.debug.statement as object)).toBe(false);
+    const [support] = w.ideaSupports();
+    const [posing] = w.posings();
+    expect(support).toMatchObject({ target: "ST-W-012", presenter: "activity", ladderRung: 6, source: "rules" });
+    expect(posing).toMatchObject({ statementId: "ST-W-012", presenter: "activity", supportSeq: support!.seq });
+    expect(card(w)).toMatchObject({ statementId: "ST-W-012", posedSeq: posing!.seq });
+    expect(w.requests.filter((r) => isFamilyAction(r.action))).toEqual([]);
+  });
+});
+
+describe("plan 018 FT2: the wildfire triad rule (engine/policy/causal.ts decideTriad, triads=1 with a family)", () => {
+  const TRIADS = "?engine=causal&family=1&triads=1";
+  it("decideTriad: the first unretired triad whose target is the decided statement, that fits and was not shown; else null (the card)", () => {
+    const all = { fits: () => true, shown: new Set<string>() };
+    expect(decideTriad({ statementId: "ST-W-011" }, WILDFIRE_TRIADS, all)).toBe("TR-W-04");
+    expect(decideTriad({ statementId: "ST-W-011" }, WILDFIRE_TRIADS, { ...all, shown: new Set(["TR-W-04"]) })).toBe("TR-W-05");
+    expect(decideTriad({ statementId: "ST-W-011" }, WILDFIRE_TRIADS, { ...all, fits: (t) => t === "TR-W-20" })).toBe("TR-W-20");
+    expect(decideTriad({ statementId: "ST-W-011" }, WILDFIRE_TRIADS, { ...all, fits: () => false })).toBeNull();
+    expect(decideTriad({ statementId: "ST-W-012" }, WILDFIRE_TRIADS, all)).toBeNull();
+    // A retired triad never qualifies (TR-W-19 targets ST-W-011 and is retired).
+    expect(decideTriad({ statementId: "ST-W-011" }, WILDFIRE_TRIADS.filter((t) => t.id === "TR-W-19"), all)).toBeNull();
+  });
+
+  async function twoVisits(search: string, siblings: readonly SiblingId[] = SIBLINGS) {
+    const a = await postedAfterFirstRun("a2p5", { search, siblings });
+    await a.clock.advance(5 * 60_000);
+    a.engine.dispose();
+    const b = load("a2p5", { shared: { store: a.store, clock: a.clock }, search, siblings });
+    for (let t = 0; t < 10 * 60_000 && b.ideaSupports().length < 2; t += 1_000) await b.clock.advance(1_000);
+    await b.clock.advance(1_000);
+    return { a, b };
+  }
+
+  it("visit 1 decides ST-W-012 (no triad targets it): the card. Visit 2 decides ST-W-011: TR-W-04's three signs with the rule's support; the pick of ST-W-013 opens its card, the posing names the support; the answer takes it up", async () => {
+    const { a, b } = await twoVisits(TRIADS);
+    expect(a.posings()).toMatchObject([{ statementId: "ST-W-012", presenter: "activity" }]);
+    const support = b.ideaSupports().at(-1)!;
+    expect(support).toMatchObject({ intent: "compare", target: "ST-W-011", ladderRung: 6, source: "rules", presenter: "sibling", decisionKey: `statement:${b.of("rung").at(-1)!.seq}` });
+    const show = b.requests.find((r) => r.action.type === "showSigns")!;
+    expect(show).toEqual({
+      source: "rules",
+      action: {
+        type: "showSigns",
+        presenter: "sibling",
+        layout: "stagger",
+        signs: [
+          { sibling: "chick", idea: "ST-W-011", text: WILDFIRE_SIGN_WORDINGS["ST-W-011"] ?? words("ST-W-011") },
+          { sibling: "crocodile", idea: "ST-W-012", text: WILDFIRE_SIGN_WORDINGS["ST-W-012"] ?? words("ST-W-012") },
+          { sibling: "rabbit", idea: "ST-W-013", text: WILDFIRE_SIGN_WORDINGS["ST-W-013"] ?? words("ST-W-013") },
+        ],
+      },
+    });
+    // Nothing posed on visit 2 until the pick.
+    expect(b.posings().filter((p) => p.seq > support.seq)).toEqual([]);
+    const shownSeq = b.of("action-dispatched").find((e) => e.action.type === "showSigns" && e.seq > support.seq)!.seq;
+    recordSignPick(b.record, { sibling: "rabbit", slot: 2, idea: "ST-W-013", text: WILDFIRE_SIGN_WORDINGS["ST-W-013"] ?? words("ST-W-013"), shownSeq });
+    const posing = b.posings().at(-1)!;
+    expect(posing).toMatchObject({ statementId: "ST-W-013", presenter: "sibling", sibling: "rabbit", supportSeq: support.seq, shownSeq });
+    expect(b.ideaSupports().filter((s) => s.seq > support.seq)).toEqual([]);
+    expect(card(b)).toMatchObject({ statementId: "ST-W-013", posedSeq: posing.seq });
+    q<HTMLButtonElement>(b, "statement-wonder").click();
+    for (const k of ["if", "then", "will", "because"]) q<HTMLInputElement>(b, `statement-frame-${k}`).value = `${k} blank`;
+    q<HTMLButtonElement>(b, "statement-save-prediction").click();
+    expect(b.of("statement").at(-1)).toMatchObject({ response: "wonder", posedSeq: posing.seq, supportSeq: support.seq });
+    expect(b.of("uptake").filter((u) => u.supportSeq === support.seq)).toMatchObject([{ outcome: "taken" }]);
+    // The other two signs came down.
+    expect(b.requests.filter((r) => r.action.type === "lowerSigns").at(-1)!.action).toEqual({ type: "lowerSigns", siblings: ["chick", "crocodile"] });
+  });
+
+  it("a family of two: no three-sign triad fits, so ST-W-011 goes on the card (never fewer signs)", async () => {
+    const { b } = await twoVisits(TRIADS, ["chick", "crocodile"]);
+    expect(b.posings().map((p) => [p.statementId, (p as { presenter?: string }).presenter])).toEqual([
+      ["ST-W-012", "activity"],
+      ["ST-W-011", "activity"],
+    ]);
+    expect(b.requests.filter((r) => r.action.type === "showSigns")).toEqual([]);
+  });
+
+  it("without triads=1 the same two visits are two cards and no family action (the switch)", async () => {
+    const { b } = await twoVisits("?engine=causal&family=1");
+    expect(b.posings().map((p) => [p.statementId, (p as { presenter?: string }).presenter])).toEqual([
+      ["ST-W-012", "activity"],
+      ["ST-W-011", "activity"],
+    ]);
+    expect(b.requests.filter((r) => isFamilyAction(r.action))).toEqual([]);
+  });
+});

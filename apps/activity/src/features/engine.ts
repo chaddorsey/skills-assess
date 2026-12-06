@@ -28,7 +28,7 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_CLAIM_MAP, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_CLAIM_MAP, WILDFIRE_TRIADS, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal } from "../engine/external/propose";
@@ -223,6 +223,26 @@ export function startEngine<E>(
   return mounts.engine();
 }
 
+// Plan 018, unit FT2: the wildfire triad rule's port (engine/index.ts `EngineUi.triads`), only when the statement
+// poser has a triad poser (triads=1 with a family; features/statement.ts). The triad is shown with the rule's support;
+// a pick opens that statement's card. Otherwise nothing (the engine is as before).
+export function triadsEngineUi(statements: StatementPoser | null): Pick<EngineUi, "triads"> {
+  const tp = statements?.triads;
+  const shown = statements?.triadsShown;
+  if (!tp || !shown) return {};
+  return {
+    triads: {
+      table: WILDFIRE_TRIADS,
+      fits: (t) => tp.fits(t) === null,
+      shown: () => shown(),
+      pose: (t, supportSeq) => {
+        void tp.pose(t, { supportSeq }).catch((e: unknown) => console.warn("the family could not show a triad:", e));
+        return true;
+      },
+    },
+  };
+}
+
 // `statements` (plan 007, unit T5): who poses a statement, mounted with the
 // thinking box (features/statement.ts): the page's statement card, or (unit
 // T6) a sibling when the page has a family. The engine is given the statement
@@ -237,7 +257,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     engine?.answer(questionId, { choice, text });
   });
   const ui: EngineUi = statements
-    ? { ...card, poseStatement: (statementId, supportSeq) => statements.pose(statementId, supportSeq), statementPresenter: () => statements.presenter }
+    ? { ...card, poseStatement: (statementId, supportSeq) => statements.pose(statementId, supportSeq), statementPresenter: () => statements.presenter, ...triadsEngineUi(statements) }
     : card;
 
   // Plan 005, unit V8 (amendment 75): while the replay viewer is open
@@ -442,7 +462,7 @@ export function mountFloodChooser(
   actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
   search: string,
-  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling">> | null,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads">> | null,
   // Plan 018, unit RC1: the page's resource offers (features/resources.ts, resources=1 only), scheduled by the
   // situations table's scaffold when situations=1 mounts; ignored by the recorded path.
   resources: FloodResourcePresenter | null = null,
@@ -520,7 +540,7 @@ function mountFloodSituations(
   actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
   search: string,
-  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling">> | null,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads">> | null,
   resources: FloodResourcePresenter | null = null,
 ): FloodChooser | null {
   const refuse = (reason: string): null => {
@@ -551,6 +571,13 @@ function mountFloodSituations(
       : {}),
     // Plan 018, FS1: only with signs=1 and a family.
     ...(fs.bySibling ? { poseBySibling: (id: string, supportSeq: number) => fs.bySibling!(id, supportSeq) } : {}),
+    // Plan 018, FT2: only with triads=1 and a family (the flood card's triad poser).
+    ...(fs.triads
+      ? {
+          triadWhyNot: (triad: string) => fs.triads!.whyNot(triad)?.reason ?? null,
+          poseTriad: async (triad: string, supportSeq: number) => (await fs.triads!.pose(triad, { supportSeq })).ok,
+        }
+      : {}),
   };
   const external = createFloodExternal({
     record: actions.record,
@@ -577,6 +604,9 @@ function mountFloodSituations(
     ...(resources !== null ? { resources } : {}),
     // Plan 018, FS1: D7's sibling signs, only when the card poses through a sibling (signs=1 with a family).
     ...(fs.bySibling ? { signPoseable: () => true } : {}),
+    // Plan 018, FT2: the triad rule, only with triads=1 and a family; a triad fits when the poser's lasting checks
+    // pass on this page (the family's size, every sign in the table, the target a statement of the page).
+    ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === page && fs.triads!.fits(triad) === null } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),

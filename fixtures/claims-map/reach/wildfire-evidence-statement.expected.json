@@ -1429,6 +1429,42 @@
           ]
         },
         {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-001"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-01",
+            "TR-W-02"
+          ],
+          "channels": [
+            "rule",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-001",
+              "page": "a2p5"
+            }
+          ]
+        },
+        {
           "move": "attend:hazbot",
           "rung": null,
           "feeds": [
@@ -1604,10 +1640,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -1915,10 +1947,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -2093,6 +2121,41 @@
           ]
         },
         {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-006"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-03"
+          ],
+          "channels": [
+            "rule",
+            "debug-handle"
+          ],
+          "needsSwitches": [
+            "family"
+          ],
+          "notNow": [
+            {
+              "kind": "statement-not-on-page",
+              "statement": "ST-W-006",
+              "page": "a2p5"
+            }
+          ]
+        },
+        {
           "move": "attend:hazbot",
           "rung": null,
           "feeds": [
@@ -2235,10 +2298,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -2531,10 +2590,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -2700,6 +2755,39 @@
           ],
           "needsSwitches": [
             "engine=causal",
+            "family"
+          ],
+          "notNow": []
+        },
+        {
+          "move": "pose:triad",
+          "rung": 6,
+          "feeds": [
+            {
+              "heading": "stated",
+              "now": "empty"
+            },
+            {
+              "heading": "predicted",
+              "now": "empty"
+            }
+          ],
+          "about": [
+            "ST-W-011"
+          ],
+          "addresses": [],
+          "triads": [
+            "TR-W-04",
+            "TR-W-05",
+            "TR-W-06",
+            "TR-W-07",
+            "TR-W-20"
+          ],
+          "channels": [
+            "rule",
+            "debug-handle"
+          ],
+          "needsSwitches": [
             "family"
           ],
           "notNow": []
@@ -2972,10 +3060,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -3309,10 +3393,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -3616,10 +3696,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -3921,10 +3997,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -4228,10 +4300,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     },
@@ -4569,10 +4637,6 @@
         {
           "id": "system-view-question",
           "unit": "G16"
-        },
-        {
-          "id": "dispute-triad",
-          "unit": "G13-posing"
         }
       ]
     }

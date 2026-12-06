@@ -2059,6 +2059,7 @@
         "pose:card",
         "pose:sibling-sign",
         "pose:flood-card",
+        "pose:triad",
         "rung:0",
         "rung:1",
         "rung:2",
@@ -2198,7 +2199,6 @@
     },
     "claims-unit": {
       "enum": [
-        "G13-posing",
         "G15",
         "G16",
         "owner-decision-4",
@@ -3901,7 +3901,6 @@
                 "enum": [
                   "cannot-test-answer",
                   "system-view-question",
-                  "dispute-triad",
                   "rung-8-show",
                   "flood-posing-rule"
                 ]

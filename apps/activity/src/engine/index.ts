@@ -65,6 +65,8 @@ import {
   decide,
   decideStatement,
   decideStatementFor,
+  decideTriad,
+  type TriadRuleRow,
   firedFromRecord,
   nextLapseAt,
   policySignals,
@@ -95,6 +97,17 @@ export interface EngineUi {
   // ask rung's support then records `presenter: "sibling"`. Absent or
   // "activity": the page's card, exactly as T5 built it.
   statementPresenter?(): "activity" | "sibling";
+  // Plan 018, unit FT2 (docs/completion/018-FT2.md): the wildfire triad rule (policy/causal.ts `decideTriad`), given
+  // ONLY with `triads=1` and a family (features/engine.ts). When the statement row has decided a statement and one of
+  // its triads qualifies, the support is started as for the card (presenter `sibling`) and the page shows the triad
+  // (`pose`, features/statement-family.ts) instead of posing the card; a pick then opens that statement's card with a
+  // posing naming the support. Absent: exactly as before.
+  readonly triads?: {
+    readonly table: readonly TriadRuleRow[];
+    fits(triad: string): boolean;
+    shown(): ReadonlySet<string>;
+    pose(triad: string, supportSeq: number): boolean;
+  };
 }
 
 export interface EngineOptions {
@@ -405,7 +418,9 @@ export function createEngine(opts: EngineOptions): Engine {
     if (!table || !ui.poseStatement) return false;
     const s = decideStatement(r.facts, r.state, { table, signals: statementSignals(r.entries, page), fired });
     if (!s) return false;
-    const started = startStatement(s, "rules", s.key);
+    // Plan 018, FT2: the rule's own decision only (a proposal names a statement and is posed on the card, as before).
+    const triad = ui.triads ? decideTriad(s, ui.triads.table, { fits: (t) => ui.triads!.fits(t), shown: ui.triads.shown() }) : null;
+    const started = startStatement(s, "rules", s.key, triad);
     // Waiting out the quiet interval, as for every start; any other refusal
     // (not an idea target of the generated table, the page's interventions
     // spent, the ladder) leaves nothing posed on this visit. It is not
@@ -424,6 +439,7 @@ export function createEngine(opts: EngineOptions): Engine {
     s: StatementDecision,
     source: Source,
     decisionKey?: string,
+    triad: string | null = null,
   ): StartResult | { readonly ok: false; readonly reason: "quiet-interval"; readonly detail: string; readonly until: number } => {
     const target = s.statementId;
     // Not an idea target of the generated table (a test table): nothing to pose.
@@ -441,7 +457,7 @@ export function createEngine(opts: EngineOptions): Engine {
     // WILDFIRE_SIGN_WORDINGS, also an approved table), else the statement
     // table's words (features/statement-family.ts, signWordsFor). The
     // policy's posing is source `rules`; a proposal's is `model` (plan 009, M1).
-    const bySibling = ui.statementPresenter?.() === "sibling";
+    const bySibling = triad !== null || ui.statementPresenter?.() === "sibling";
     const started = ladder.start(
       { name: s.intent, target, rung: IDEA_RUNG },
       { ceiling: IDEA_RUNG, source, ...(decisionKey !== undefined ? { decisionKey } : {}), ...(bySibling ? { presenter: "sibling" as const } : {}) },
@@ -449,7 +465,10 @@ export function createEngine(opts: EngineOptions): Engine {
     if (!started.ok) return started;
     const ep = ladder.state().open ?? ladder.state().last;
     const supportSeq = ep?.supportSeqs[0];
-    if (supportSeq !== undefined) ui.poseStatement?.(target, supportSeq);
+    if (supportSeq !== undefined) {
+      if (triad !== null) ui.triads?.pose(triad, supportSeq);
+      else ui.poseStatement?.(target, supportSeq);
+    }
     return started;
   };
 

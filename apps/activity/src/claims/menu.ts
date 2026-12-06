@@ -178,7 +178,10 @@ function onPage(move: MoveEntry, sim: ClaimMap["sim"], page: string | null): boo
 const statementPages = (sim: ClaimMap["sim"], id: string): readonly string[] =>
   ((sim === "wildfire-model" ? WILDFIRE_STATEMENTS : FLOOD_STATEMENTS) as readonly { readonly id: string; readonly pages: readonly string[] }[]).find((s) => s.id === id)?.pages ?? [];
 
-const STATEMENT_ROW_MOVES = new Set(["pose:card", "pose:sibling-sign"]);
+const STATEMENT_ROW_MOVES = new Set(["pose:card", "pose:sibling-sign", "pose:triad"]);
+// Plan 018, unit FT2: the family dispute is offered only for a claim that is the target of an unretired triad serving it
+// (contracts claim-moves.ts POSE_TRIAD_MOVE).
+const TRIAD_MOVE = "pose:triad";
 
 export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: ClaimsWithinReach, claim: string, options: MenuOptions = {}): TransitionMenu {
   if (paths.sim !== map.sim || reach.sim !== map.sim) throw new Error(`deriveTransitionMenu: the map is of ${map.sim}, the paths of ${paths.sim}, the reach of ${reach.sim}`);
@@ -247,6 +250,7 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     let about: string[] = [];
     let addresses: string[] = [];
     let feeds: EvidenceHeading[] = [...move.aimsAt];
+    if (move.id === TRIAD_MOVE && !serving.some((t) => t.target === claim)) return;
     if (move.scope === "statement") about = [claim];
     else if (move.kind === "tour" && move.scope === "items") {
       const t = toursFor(sim, claim, page, options.affordanceUse);
@@ -309,8 +313,6 @@ export function deriveTransitionMenu(map: ClaimMap, paths: ClaimPaths, reach: Cl
     switch (n.id) {
       case "cannot-test-answer":
         return serving.some((t) => t.needs.includes("G15"));
-      case "dispute-triad":
-        return serving.length > 0;
       case "system-view-question":
         return true;
       case "flood-posing-rule":

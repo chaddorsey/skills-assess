@@ -54,6 +54,10 @@
 //    only when the card poses through a sibling, signs=1 with a family), the
 //    situations get it (D7's second half), so an R-card with an approved sign
 //    pair is the move pose:sibling-sign, carried as an intent as any card move.
+//  - Plan 018, unit FT2: with the option `triadPoseable` (features/engine.ts: only with triads=1 and a family, from
+//    the flood card's triad poser), the situations raise R-triad (flood-situations.ts FLOOD_TRIAD_ROW), carried as a
+//    pick of pose:triad on the triad's target with the intent of a card posing, its triad in the rule's `meta.triad`
+//    (flood.ts carryRule). Its decision key is "R-triad:<triggerSeq>:<triad>".
 // Pure (the engine/external rule): no DOM, no clock, no timer of its own; the
 // caller gives `schedule` and `now`.
 import { FLOOD_AFFORDANCES, FLOOD_CLAIM_AFFORDANCES, type EvidenceEntry, type MenuPick } from "@hazbot/contracts";
@@ -82,6 +86,8 @@ export interface FloodSituationsSourceOptions {
   // Plan 018, FS1: whether a sibling sign can be posed on the page (D7's second half; flood-situations.ts). Default:
   // never (features/engine.ts passes it only when the card poses through a sibling: signs=1 with a family).
   readonly signPoseable?: (page: string) => boolean;
+  // Plan 018, FT2: whether a triad can come up on the page (flood-situations.ts). Default: never.
+  readonly triadPoseable?: (page: string, triad: string) => boolean;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
 }
@@ -103,6 +109,8 @@ export interface FloodSourceDecision {
   readonly move: string;
   // Plan 018, RC1: the resource offer of an R-resource decision.
   readonly resource?: string;
+  // Plan 018, FT2: the triad of an R-triad decision.
+  readonly triad?: string;
   readonly outcome: FloodDecision["outcome"] | "replayed";
   readonly why: string | null;
   readonly at: number;
@@ -145,6 +153,7 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     ...(opts.refusedUsesBudget !== undefined ? { refusedUsesBudget: opts.refusedUsesBudget } : {}),
     ...(opts.resources !== undefined ? { resources: opts.resources } : {}),
     ...(opts.signPoseable ? { signPoseable: opts.signPoseable } : {}),
+    ...(opts.triadPoseable ? { triadPoseable: opts.triadPoseable } : {}),
   });
   opts.resources?.connect();
   const log: FloodSourceDecision[] = [];
@@ -167,7 +176,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
   const proposalOf = (c: FloodCandidate): Proposal => {
     const claim = claimFor(c);
     const pick = { claim, move: c.move };
-    if (FLOOD_RULE_CARD_MOVES.includes(c.move)) return { pick, intent: { name: floodPosingIntent(claim), target: claim, rung: FLOOD_POSING_RUNG } };
+    // Plan 018, FT2: a triad is carried as a card posing's intent on its target.
+    if (FLOOD_RULE_CARD_MOVES.includes(c.move) || c.row === "R-triad") return { pick, intent: { name: floodPosingIntent(claim), target: claim, rung: FLOOD_POSING_RUNG } };
     // Plan 018, L2: the display's ladder target, when the ladder is on and the row points with attend:hazbot.
     if (opts.ladder === true && c.move === "attend:hazbot") {
       const lt = c.points.map(floodLadderTargetId).find((t) => t !== null) ?? null;
@@ -180,7 +190,7 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
   const carry: FloodCarry = (c, decisionKey) => {
     // Plan 018, RC1: a resource offer is the page's to present, not the flood external's.
     if (c.row === "R-resource") return opts.resources !== undefined && c.resource !== undefined && opts.resources.present(c.resource, decisionKey);
-    const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment });
+    const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment, ...(c.triad !== undefined ? { triad: c.triad } : {}) });
     results.set(decisionKey + "|" + (c.claim ?? ""), result);
     return result.ok;
   };
@@ -194,6 +204,7 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
       claim: d.candidate.claim,
       move: d.candidate.move,
       ...(d.candidate.resource !== undefined ? { resource: d.candidate.resource } : {}),
+      ...(d.candidate.triad !== undefined ? { triad: d.candidate.triad } : {}),
       outcome: replayed ? "replayed" : d.outcome,
       why: d.why,
       at: d.at,
@@ -201,7 +212,7 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
         r === undefined
           ? null
           : r.ok
-            ? r.form === "intent" || r.form === "sign"
+            ? r.form === "intent" || r.form === "sign" || r.form === "triad"
               ? { ok: true, supportSeq: r.supportSeq }
               : r.form === "ladder"
                 ? { ok: true, ...(r.supportSeq !== null ? { supportSeq: r.supportSeq } : {}) }

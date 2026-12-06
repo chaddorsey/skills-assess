@@ -110,7 +110,7 @@ import {
 } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
-import { createFamilyPoser, createTriadPoser, runOpen, signWordsFor, triadsDebug, triadsOn, type FamilyDispatch, type FamilyPosing, type SignWordings } from "./statement-family";
+import { createFamilyPoser, createTriadPoser, runOpen, signsOn, signWordsFor, triadsDebug, triadsOn, triadsShown, type FamilyDispatch, type FamilyPosing, type SignWordings, type TriadPoser } from "./statement-family";
 import { scaffoldWording } from "./scaffold-words";
 import { runChoices as wildfireRunChoices } from "./thinking";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_G15 as WG15, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
@@ -949,6 +949,11 @@ export interface StatementPoser {
   pose(statementId: string, supportSeq: number | null): boolean;
   // The card, for the debug handle and tests.
   readonly card: StatementCard;
+  // Plan 018, unit FT2: the page's triad poser (only with triads=1 and a family), for the engine's triad rule
+  // (features/engine.ts hands it to the engine as `ui.triads`).
+  readonly triads?: TriadPoser;
+  // The triads shown to this student so far (once per student), read from the record.
+  triadsShown?(): ReadonlySet<string>;
 }
 
 // The page's family, for posing (plan 007, T6): its siblings in slot order and
@@ -972,7 +977,10 @@ export function mountStatement(
   search: string = typeof window === "undefined" ? "" : window.location.search,
 ): StatementPoser {
   const card = createStatementCard(ctx.surface.thinking, record, WILDFIRE_STATEMENTS, { certainty: certaintyOn(search) });
-  const poser = family && family.siblings.length > 0 ? createFamilyPoser({ record, dispatch: family.dispatch, siblings: family.siblings }) : null;
+  // Plan 018, unit FT2 (the owner, 2026-12-06, "yes retire it"): wildfire's single sibling sign is retired. With the
+  // family on, the engine's statements go on this card unless a triad is posed; the one-sign poser exists only with
+  // the test switch `signs=1` (statement-family.ts SIGNS_PARAM), as FS1's flood sign.
+  const poser = family && family.siblings.length > 0 && signsOn(search) ? createFamilyPoser({ record, dispatch: family.dispatch, siblings: family.siblings }) : null;
   ctx.debug.statement = {
     // Plan 012, G15, for tests only: an optional second argument, a list of
     // STATEMENT_RESPONSES, offered on this posing's card in place of the row's
@@ -995,11 +1003,12 @@ export function mountStatement(
   // window.__hazbot.triads poses a wildfire triad (contracts WILDFIRE_TRIADS) through the triad poser; each
   // statement must be in the table and of the page the record is on; a pick opens this card. Debug handle only until
   // FT2. Without triads=1 nothing of it exists.
+  let triads: TriadPoser | undefined;
   if (triadsOn(search)) {
     if (!family || family.siblings.length === 0) {
       ctx.debug.triadsRefused = "triads=1 is refused: it needs a family on the page (family=)";
     } else {
-      const triads = createTriadPoser({
+      triads = createTriadPoser({
         record,
         dispatch: family.dispatch,
         siblings: family.siblings,
@@ -1013,12 +1022,17 @@ export function mountStatement(
           if (!row) return `${id} is not an approved wildfire statement`;
           return page !== null && (row.pages as readonly string[]).includes(page) ? null : `${id} is not a statement of this page (${String(page)})`;
         },
+        // Plan 018 FT2 (the owner's answer 1 of 2026-12-06): a rival's card opens on this page through the triad
+        // only; the statements' page lists are unchanged.
+        rivalWhyNot: (id) => (WILDFIRE_STATEMENTS.some((r) => r.id === id) ? null : `${id} is not an approved wildfire statement`),
       });
       ctx.debug.triads = triadsDebug(triads, WILDFIRE_TRIADS);
     }
   }
-  if (!poser) return { presenter: "activity", pose: (id, supportSeq) => card.pose(id, supportSeq) !== null, card };
+  const withTriads = triads ? { triads, triadsShown: () => triadsShown(record.entries(), WILDFIRE_TRIADS) } : {};
+  if (!poser) return { presenter: "activity", pose: (id, supportSeq) => card.pose(id, supportSeq) !== null, card, ...withTriads };
   return {
+    ...withTriads,
     presenter: "sibling",
     pose(id, supportSeq) {
       if (findStatement(id) === null) return false;

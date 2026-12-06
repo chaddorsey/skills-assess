@@ -89,6 +89,8 @@ import {
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
   FLOOD_STATEMENTS,
+  FLOOD_TRIADS,
+  type TriadRow,
   type ClaimMapRecord,
   type EvidenceEntry,
   type FloodClaimTiers,
@@ -165,11 +167,12 @@ export type FloodSituationRowId = "R-revisit" | "R-card" | "R-suggest" | "R-disp
 // Plan 018, unit RC1: a candidate's row is a row of the situations table, or the resource row (FLOOD_RESOURCE_ROW),
 // which is not a situation of the table: its candidates come from the resource reader (features/resources.ts),
 // handed to the scaffold by the page (flood-scheduler.ts FloodResourceOffers).
-export type FloodCandidateRowId = FloodSituationRowId | "R-resource";
+export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad";
 
 export interface FloodSituationRow {
   readonly id: FloodCandidateRowId;
-  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4";
+  // Plan 018 FT2: "route" for a triad at the design's route steps (T1 (c)).
+  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route";
   // Situations folded into this row (M7); kept as recorded facts.
   readonly folds: readonly string[];
   // What raises it: trigger names (contracts FLOOD_SCAFFOLD_TRIGGERS, FLOOD_PROPOSAL_TRIGGERS),
@@ -217,7 +220,35 @@ export const FLOOD_NEVER_POSED: readonly string[] = ["ST-F-040"];
 // resource offers (resources=1 with situations=1).
 export const FLOOD_RESOURCE_ROW: FloodSituationRow = { id: "R-resource", situation: "P4", folds: [], when: ["resource-due"], move: "usher:resource", card: false, priority: 7, check: "reach", dropWhen: null, newMove: false };
 
-export const rowOf = (id: FloodCandidateRowId): FloodSituationRow => (id === "R-resource" ? FLOOD_RESOURCE_ROW : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!);
+// Plan 018, unit FT2 (plan 018 amendments of 2026-12-06 "(owner's triad answers T1-T10; FT2 restated)" and "(owner's
+// answers on triad pages, ...; units FT2, RC2)"; docs/completion/018-FT2.md): THE TRIAD RULE, a family dispute
+// (contracts pose:triad) raised by the situations, only when the page says triads can be posed (`triadPoseable`:
+// triads=1 with a family on the page; default never, so without it nothing here changes). Not a row of
+// FLOOD_SITUATION_ROWS (the table and its tests are unchanged, as RC1's R-resource). A card: one card of the budget,
+// priority 2 (the card's), the quiet interval, and NEVER while a run is open, not even paused past the peak
+// (flood-scheduler.ts; the triad poser refuses an open run). Two ways it is raised (T1 (a) and (c)):
+//  (a) IN PLACE OF AN R-CARD: the card's claim is the target of an unretired triad (FLOOD_TRIADS, authored order:
+//      the first that fits) and the student was at P2 or P3 for the claim on the page just BEFORE the moment's entry
+//      (unit F4's path position over the entries before it; read at the moment itself the claim is P4 or above,
+//      because the moment is an exposed piece and P4 to P6 come first in F4's order, so P2 and P3 could never hold).
+//      The candidate keeps the R-card's moment and its moment check, situation S7.
+//  (c) AT THE ROUTE STEPS, at a stance (stance-given) or a page entry (page-entered), state-based, situation
+//      "route", checked by reach: two factor claims (claim kind effect or condition) attested (unit F3's attested
+//      tier, any page), then TR-F-03, else TR-F-16 once TR-F-03 has been shown; else an effect claim attested, then
+//      the first triad holding one of its conditions (a condition claim sharing a cause with it, by id; the triads
+//      serving that claim, authored order). One route candidate per entry.
+// Precedence (the owner's answers 2 and 7): a triad, else the interface's card; a triad never degrades to fewer
+// signs: `triadPoseable` is false for a family smaller than the triad (and for a target that is not a statement of
+// the page, answer 1), and then the R-card stands. Each triad once per student: not raised when the record shows it
+// was put up (`triadsShown`, any page, any visit) or when it was raised on this visit already. A claim the triad
+// posed may still be brought back beside a later run by R-revisit (I4), which is a card, not a triad.
+export const FLOOD_TRIAD_ROW: FloodSituationRow = { id: "R-triad", situation: "S7", folds: [], when: ["seen-enough", "stance-given", "page-entered"], move: "pose:triad", card: true, priority: 2, check: "moment", dropWhen: null, newMove: false };
+
+// The two route-step triads of T1 (c), in order.
+export const FLOOD_ROUTE_TRIADS = ["TR-F-03", "TR-F-16"] as const;
+
+export const rowOf = (id: FloodCandidateRowId): FloodSituationRow =>
+  id === "R-resource" ? FLOOD_RESOURCE_ROW : id === "R-triad" ? FLOOD_TRIAD_ROW : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!;
 
 // ---- What the rows raise.
 
@@ -244,6 +275,8 @@ export interface FloodCandidate {
   readonly signPair: boolean | null;
   // R-resource only (plan 018 RC1): the resource offer's id (features/resources.ts FLOOD_RESOURCES).
   readonly resource?: string;
+  // R-triad only (plan 018 FT2): the triad's id (contracts FLOOD_TRIADS).
+  readonly triad?: string;
 }
 
 export interface FloodSituationFact {
@@ -270,7 +303,43 @@ export interface FloodSituationsOptions {
   readonly pageReveals?: (page: string, claim: string, entries: readonly EvidenceEntry[]) => string | null;
   // Whether a sibling sign can be posed on the page (D7's second half). Default: never.
   readonly signPoseable?: (page: string) => boolean;
+  // Plan 018 FT2: whether triad `triad` can come up on `page` (triads=1 with a family at least as large as the triad,
+  // every sign in the table, the target a statement of the page). Default: never (no triad is raised).
+  readonly triadPoseable?: (page: string, triad: string) => boolean;
+  // Plan 018 FT2: the triads the record shows were put up (default: features/statement-family.ts's reading,
+  // `floodTriadsShown`).
+  readonly triadsShown?: (entries: readonly EvidenceEntry[]) => ReadonlySet<string>;
 }
+
+// Plan 018 FT2: the triads the record shows were put up: an `action-dispatched` showSigns whose ideas are exactly a
+// flood triad's sign refs, in order (features/statement-family.ts `triadsShown`, the same reading; repeated here so this
+// module stays free of the page's modules).
+export function floodTriadsShown(entries: readonly EvidenceEntry[]): Set<string> {
+  const out = new Set<string>();
+  for (const e of entries) {
+    if (e.kind !== "action-dispatched" || e.action.type !== "showSigns") continue;
+    const ideas = e.action.signs.map((x) => x.idea);
+    for (const t of FLOOD_TRIADS) if (t.signs.length === ideas.length && t.signs.every((x, i) => x.ref === ideas[i])) out.add(t.id);
+  }
+  return out;
+}
+
+// Plan 018 FT2, T1 (c): the condition claims of an effect claim: condition claims sharing one of its causes, by id.
+export function floodConditionsOf(effect: string): string[] {
+  const e = FLOOD_CLAIM_MAP.claims.find((c) => c.id === effect);
+  if (!e || e.claimKind !== "effect" || e.causes.length === 0) return [];
+  return FLOOD_CLAIM_MAP.claims
+    .filter((c) => c.claimKind === "condition" && c.causes.some((x) => e.causes.includes(x)))
+    .map((c) => c.id)
+    .sort();
+}
+
+const triadById = (id: string): TriadRow | undefined => FLOOD_TRIADS.find((t) => t.id === id);
+// The unretired triads serving a claim, in the bank's authored order.
+const triadsServing = (claim: string): TriadRow[] => {
+  const serving = new Set(FLOOD_CLAIM_PATHS.triads.filter((t) => !t.retired && t.serves.includes(claim)).map((t) => t.id));
+  return FLOOD_TRIADS.filter((t) => serving.has(t.id));
+};
 
 // ---- Static reads of the map (pure, computed once).
 
@@ -413,6 +482,8 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const factsOf = opts.facts ?? defaultFacts;
   const revealsOf = opts.pageReveals ?? defaultPageReveals;
   const signPoseable = opts.signPoseable ?? (() => false);
+  const triadPoseable = opts.triadPoseable ?? null;
+  const shownOf = opts.triadsShown ?? floodTriadsShown;
   const rowOn = (r: FloodSituationRow) => dec.d10 === "approved" || !r.newMove;
 
   const seen: EvidenceEntry[] = [];
@@ -448,10 +519,47 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const add = (out: FloodCandidate[], c: FloodCandidate): void => {
     if (!rowOn(rowOf(c.row))) return;
     if (c.claim !== null && FLOOD_NEVER_POSED.includes(c.claim)) return;
-    const k = `${c.row}|${c.claim ?? ""}`;
+    const k = c.row === "R-triad" ? `R-triad|${c.triad ?? ""}` : `${c.row}|${c.claim ?? ""}`;
     if (once.has(k)) return;
     once.add(k);
     out.push(c);
+  };
+
+  // Plan 018 FT2: a triad that may come up on page `p` now: unretired, posable here (the page's `triadPoseable`), not
+  // shown before in the record, not raised on this visit.
+  const eligible = (t: TriadRow | undefined, p: string): t is TriadRow =>
+    t !== undefined && !t.retired && triadPoseable !== null && triadPoseable(p, t.id) && !once.has(`R-triad|${t.id}`) && !shownOf(seen).has(t.id);
+  // T1 (a): the triad in place of the R-card for `claim` at the moment on entry `e`, or null.
+  const triadInPlaceOf = (claim: string, e: EvidenceEntry, p: string): string | null => {
+    if (triadPoseable === null) return null;
+    const ts = FLOOD_TRIADS.filter((t) => t.target === claim && eligible(t, p));
+    if (ts.length === 0) return null;
+    const before = factsOf(
+      seen.filter((x) => x.seq < e.seq),
+      p,
+    ).claimTiers.claims.find((r) => r.id === claim)?.position.path;
+    return before === "P2" || before === "P3" ? ts[0]!.id : null;
+  };
+  // T1 (c): the route step's triad at entry `e` on page `p`, or null.
+  const routeTriad = (p: string): TriadRow | null => {
+    if (triadPoseable === null) return null;
+    const rows = factsOf(seen, p).claimTiers.claims;
+    const kindOf = (id: string) => recordOf(id)?.claimKind ?? null;
+    const attested = rows.filter((r) => r.attested.length > 0).map((r) => r.id);
+    const factors = attested.filter((id) => kindOf(id) === "effect" || kindOf(id) === "condition");
+    if (factors.length >= 2) {
+      const first = triadById(FLOOD_ROUTE_TRIADS[0]);
+      if (eligible(first, p)) return first;
+      const second = triadById(FLOOD_ROUTE_TRIADS[1]);
+      if (shownOf(seen).has(FLOOD_ROUTE_TRIADS[0]) && eligible(second, p)) return second;
+    }
+    for (const eff of attested.filter((id) => kindOf(id) === "effect").sort()) {
+      for (const c of floodConditionsOf(eff)) {
+        const t = triadsServing(c).find((x) => eligible(x, p));
+        if (t !== undefined) return t;
+      }
+    }
+    return null;
   };
 
   const momentGroup = (e: EvidenceEntry, p: string, group: readonly FloodSeenEnoughMoment[], out: FloodCandidate[], facts: FloodSituationFact[]): void => {
@@ -475,6 +583,12 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
       add(out, make(rowOf("R-revisit"), m.claim, e, p, { folded: contradicted ? "S9" : null, moment: { claim: m.claim } }));
     };
     const card = (claim: string, m: FloodSeenEnoughMoment) => {
+      // Plan 018 FT2, T1 (a): a triad in place of the card (see FLOOD_TRIAD_ROW).
+      const t = triadInPlaceOf(claim, e, p);
+      if (t !== null) {
+        add(out, make(FLOOD_TRIAD_ROW, claim, e, p, { moment: { claim: m.claim }, triad: t }));
+        return;
+      }
       const pair = floodSignPair(claim, p);
       const signs = dec.d7.signs === "preferred" && pair && signPoseable(p);
       add(out, make(rowOf("R-card"), claim, e, p, { moment: { claim: m.claim }, signPair: pair, ...(signs ? { move: "pose:sibling-sign" } : {}) }));
@@ -594,6 +708,11 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
       if (group.length > 0) {
         moments.push(...group);
         momentGroup(e, p, group, out, facts);
+      }
+      // Plan 018 FT2, T1 (c): the route steps, at a stance or a page entry.
+      if (triadPoseable !== null && fired.some((f) => (f.trigger === "stance-given" && f.source === "statement") || f.trigger === "page-entered")) {
+        const t = routeTriad(p);
+        if (t !== null) add(out, make(FLOOD_TRIAD_ROW, t.target, e, p, { situation: "route", check: "reach", triad: t.id }));
       }
     }
     if (isItsSeries && pending !== null) {
