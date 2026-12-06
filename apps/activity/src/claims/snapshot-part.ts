@@ -97,6 +97,10 @@ import { deriveClaimTiers } from "./tiers";
 // re-exported here because the flood snapshot builder reaches src/claims only
 // through this module (./unchanged.test.ts).
 export { deriveSeenEnough } from "./seen-enough-moments";
+// Plan 018, unit I4: bringing a claim back (./stances.ts), re-exported for the
+// flood card (features/flood-statement.ts), which reaches src/claims only
+// through the flood snapshot builder (./unchanged.test.ts).
+export { deriveRevisits, revisitBasis, type RevisitBasis, type RevisitLink } from "./stances";
 
 // The claim table a caller supplies, and the optional inputs of the menu.
 export interface ClaimsInput {

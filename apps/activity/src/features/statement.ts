@@ -81,6 +81,14 @@
 //    whose words may not be shown is not drawn, so with every row still a draft and no `drafts=1` the card's DOM is
 //    exactly today's; with `drafts=1` each drafted element carries data-wording="draft" and a visible "[draft]".
 //    Hazbot says nothing (no action is dispatched by the card).
+//  - Plan 018, unit I4 (docs/completion/018-I4.md; design section 5, "Bringing a claim back"): `poseRevisit(id,
+//    view, supportSeq)` poses the statement exactly as `pose` does (the same posing entry: the record does not mark
+//    a revisit) and shows the card with the student's earlier stance beside the new run: above the statement, W3-earlier
+//    ("{answer}" the earlier answer in its approved button words) and one W3-earlier-run per run it cited; under the
+//    statement, W3-new-run (only for a run with a number: a cut run or one still open has none, so the line is not
+//    drawn); above the buttons, W3-question. Each through `scaffoldWording` with the page's search from the option
+//    `revisit` (TD5): with W3 still a draft and no `drafts=1`, none is drawn and the card is exactly a plain posing's
+//    card. The answer, the evidence request and "Why?" are the card's own (I2's options). Nothing judges the reply.
 //
 // The first half of the file is pure (no DOM) and is what most tests cover.
 import {
@@ -349,6 +357,18 @@ export interface StatementCard {
   shown(): CardView | null;
   // Hides the card. Records nothing.
   close(): void;
+  // Plan 018, unit I4: poses `id` as `pose` does and shows the earlier stance beside the new run (`view`), each line
+  // only when its W3 words may be shown (option `revisit`). Null, appending nothing, for an id the table does not hold.
+  poseRevisit(id: string, view: RevisitView, supportSeq?: number | null): { readonly statementId: string; readonly posedSeq: number } | null;
+}
+
+// Plan 018, unit I4: what a brought-back card shows beside the statement. The caller (features/flood-statement.ts)
+// reads both from the record.
+export interface RevisitView {
+  // The student's earlier stance on the statement: its answer and the runs it cited (none for an uncited answer).
+  readonly earlier: { readonly response: StatementResponse; readonly citedRuns: readonly number[] };
+  // The run that has just met the claim's seen-enough moment, as the picker lists it; null when it has no number.
+  readonly newRun: RunChoice | null;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(
@@ -390,6 +410,8 @@ export interface StatementCardOptions {
   readonly evidenceChoices?: EvidenceChoicesOptions;
   // Plan 018, unit I2: "Why?" after every answer (e2). Absent, no box.
   readonly askWhy?: AskWhyOptions;
+  // Plan 018, unit I4: the page's search for the brought-back card's W3 lines (TD5). Absent, `poseRevisit` draws none.
+  readonly revisit?: { readonly search: string };
 }
 
 export interface EvidenceChoicesOptions {
@@ -421,6 +443,36 @@ function setWords(node: HTMLElement, w: { readonly text: string; readonly draft:
   if (attr) node.setAttribute(attr, shown);
   else node.textContent = shown;
   if (w.draft) node.dataset.wording = "draft";
+}
+
+// Plan 018, unit I4: the approved button words of an answer, for W3-earlier's "{answer}".
+const ANSWER_WORDS: Readonly<Record<StatementResponse, string>> = { agree: W.agree, disagree: W.disagree, wonder: W.wonder, opinion: WG15.opinion };
+
+// Plan 018, unit I4: the brought-back card's lines (W3), each drawn only when its words may be shown, its
+// placeholders filled from the record. `before` goes above the statement, `after` under it, `question` (also in
+// `after`) above the buttons.
+function revisitLines(view: RevisitView, search: string): { readonly before: HTMLElement[]; readonly after: HTMLElement[]; readonly question: HTMLElement | null } {
+  const line = (rowId: string, testId: string, fill: (t: string) => string): HTMLElement | null => {
+    const w = wordsOf(rowId, search);
+    if (!w) return null;
+    const p = el("p", { class: "statement-card-revisit", "data-testid": testId });
+    setWords(p, { text: fill(w.text), draft: w.draft });
+    return p;
+  };
+  const before: HTMLElement[] = [];
+  const earlier = line("W3-earlier", "statement-revisit-earlier", (t) => t.replace("{answer}", ANSWER_WORDS[view.earlier.response]));
+  if (earlier) before.push(earlier);
+  for (const run of view.earlier.citedRuns) {
+    const r = line("W3-earlier-run", "statement-revisit-earlier-run", (t) => t.replace("{n}", String(run)));
+    if (r) before.push(r);
+  }
+  const after: HTMLElement[] = [];
+  const nr = view.newRun;
+  const newRun = nr ? line("W3-new-run", "statement-revisit-new-run", (t) => t.replace("{n}", String(nr.run)).replace("{setup}", nr.description)) : null;
+  if (newRun) after.push(newRun);
+  const question = line("W3-question", "statement-revisit-question", (t) => t);
+  if (question) after.push(question);
+  return { before, after, question };
 }
 
 // One completed run the picker offers.
@@ -477,7 +529,7 @@ export function createStatementCard(
     if (hadFocus) region.querySelector<HTMLElement>("textarea, button:not([disabled])")?.focus();
   };
 
-  const show = (posing: StatementPosedEntry, words: string, responses: readonly StatementResponse[] | undefined): void => {
+  const show = (posing: StatementPosedEntry, words: string, responses: readonly StatementResponse[] | undefined, revisit?: RevisitView): void => {
     live?.root.remove();
     const id = `statement-card-${posing.seq}`;
     const root = el("section", {
@@ -604,7 +656,9 @@ export function createStatementCard(
           })()
         : null;
 
-    root.append(text, buttons, noRun, cite, frame, ...(why ? [why.box] : []), status, close);
+    // Plan 018, I4: the brought-back card's lines, each only when its W3 words may be shown (TD5).
+    const rv = revisit && options.revisit ? revisitLines(revisit, options.revisit.search) : null;
+    root.append(...(rv?.before ?? []), text, ...(rv?.after ?? []), buttons, noRun, cite, frame, ...(why ? [why.box] : []), status, close);
     region.prepend(root);
 
     const clearBlanks = (): void => {
@@ -650,6 +704,7 @@ export function createStatementCard(
         disagree.disabled = none && !canStanceWithoutRun;
         noRun.hidden = !none;
         buttons.hidden = state.mode !== "ask";
+        if (rv?.question) rv.question.hidden = state.mode !== "ask";
         cite.hidden = state.mode !== "cite";
         frame.hidden = state.mode !== "wonder";
         if (why) why.box.hidden = state.mode !== "why";
@@ -859,6 +914,13 @@ export function createStatementCard(
       return { statementId: posing.statementId, posedSeq: posing.seq };
     },
     open,
+    poseRevisit(id, view, supportSeq = null) {
+      const row = findStatement(id, table);
+      if (!row) return null;
+      const posing = record.append(posingDraft(row, supportSeq)) as StatementPosedEntry;
+      show(posing, row.words, row.responses, view);
+      return { statementId: posing.statementId, posedSeq: posing.seq };
+    },
     shown() {
       if (!live) return null;
       return {
