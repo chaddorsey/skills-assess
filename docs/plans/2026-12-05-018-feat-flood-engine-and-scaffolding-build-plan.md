@@ -1656,6 +1656,28 @@ passed, 6 skipped (3156 + GF1's 9 + RC1's 34); pictures 2 and 3 of `docs/complet
 - **Note for later briefs:** there is no `CLAUDE.md` in this repository (both GF1 and RC1 found none); the standing
   rules are this plan's sections "Standing rules (carried)", "Boundaries" and "Bail-outs".
 
+## Amendment 2026-12-06 (FS1 and FT1 review), by the orchestrator (Claude Opus 5.5)
+
+FS1 (`docs/completion/018-FS1.md`) and FT1 (`docs/completion/018-FT1.md`) accepted and merged into `flood-engine`
+(`584a0bc`, after RC1; two conflicts in `features/engine.ts` and `engine/external/flood-situations-source.ts`, both
+additive, resolved keeping both sides). Gates rerun by the orchestrator on the merged tree: tsc exit 0 in all five;
+vitest contracts 53, sim-host 167, stage 341, reporting 148; activity 188 files, 3225 passed, 6 skipped (3156 + GF1 9 +
+RC1 34 + FS1 15 + FT1 11); test:scripts 251, 249 pass, 0 fail, 2 skipped; check-no-notify ok; pedagogy-check 21;
+pedagogy-surface --check 0; gate C fixture diff empty; replay sha1 `2ffbf03f03320221154b8e06492be1657bc37c1d`.
+Picture `018-FT1-shots/01-flood-three-signs.png` viewed: three signs readable, not overlapping.
+- **The owner's rulings applied:** FS1's one-sign posing is behind `signs=1` only (a test switch, never default-on);
+  a triad poses only with as many siblings as signs, else refuses `family-too-small`; proposal signs refused
+  (`proposal-sign`) until FT2; the handle works on wildfire (`engine=causal`).
+- **Departures accepted:** `pose:triad` sits beside `MOVES_NOT_BUILT`'s "dispute-triad" rather than replacing it
+  (replacing changes four schemas' enums, 19 reach fixtures and a pinned menu test; cleanup deferred to FT2 with the
+  re-pins listed); the triad is recorded in the existing `support.decisionKey` as `"<triad>:<showSigns seq>"`.
+- **Limit found, for FT2 and the owner:** each sign must open a card, so each sign's statement must be poseable on the
+  page. With the statement tables' pages as they are, only four flood triads share a page (TR-F-02 a1p7, TR-F-03 a2p1,
+  TR-F-05 a5p2, TR-F-06 a2p6); seven share none. On wildfire only TR-W-04 is on a page with a card. Asked of the owner
+  2026-12-06, with the orchestrator's recommendation: a triad may come up on any page where its TARGET statement can be
+  posed, and its rival signs' cards may open there too (a triad-scoped exception to the statements' page lists, not a
+  change to them).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
