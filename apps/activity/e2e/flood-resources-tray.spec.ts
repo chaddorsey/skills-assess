@@ -12,6 +12,16 @@
 //     outside it.
 //  2. With situations=1 (and the switches it needs): the card arrives only when the scheduler delivers it, after the
 //     20 s quiet interval, as an R-resource decision.
+//
+// PLAN 018, UNIT RC2 (docs/completion/018-RC2.md; the owner's answer 5 of 2026-12-06) changed this spec in the open:
+//  - Hazbot WALKS to stand beside the tray before pointing: the actions are lookAt, moveTo, pointAt at `surface:
+//    tray-card` (RC1: lookAt, pointAt); its foot is asserted at the standing spot the page resolves for the card,
+//    left of the tray, and its hand short of the card's left edge; then it goes home (goHome) at the student's click.
+//  - The larger view is a LARGE MODAL: at least 70% of the viewport's width and height at 1440x900 (RC1 asserted it
+//    inside the simulation's slot, about 560 px wide), its text scaled to fill it (`data-font-px`, no overflow).
+//  - "A click outside" now clicks the page's top-left corner (RC1's point, the simulation's lower left, is inside the
+//    large modal).
+//  - Pictures go to docs/completion/018-RC2-shots/ (RC1's pictures in 018-RC1-shots/ are left as committed).
 import type { Page } from "@playwright/test";
 import { ACTION_SPECS, type ActionType } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -20,7 +30,7 @@ const SIM = '[data-testid="sim-frame"]';
 const FRAME_PATH = "/sim/flooding-model/index.html";
 const LOAD_MS = 300_000;
 const STEP_MS = 60_000;
-const SHOTS = new URL("../../../docs/completion/018-RC1-shots/", import.meta.url);
+const SHOTS = new URL("../../../docs/completion/018-RC2-shots/", import.meta.url);
 const BASE = "/?sim=flooding-model&page=a2p6&resources=1&drafts=1";
 const SITUATIONS = `${BASE}&claims=1&statements=1&facts=1&tiers=1&situations=1`;
 const TRAY_CARD = { kind: "surface", id: "tray-card" };
@@ -71,7 +81,7 @@ async function openGauge(page: Page): Promise<any> {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("RC1: a card arrives in the tray, Hazbot points at it, the student opens the larger view and closes it", async ({ page }) => {
+test("RC1, RC2: a card arrives in the tray, Hazbot walks beside the tray and points at it, the student opens the large modal and closes it", async ({ page }) => {
   test.setTimeout(LOAD_MS + 180_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -89,13 +99,33 @@ test("RC1: a card arrives in the tray, Hazbot points at it, the student opens th
   expect(await page.locator("dialog").count()).toBe(0);
   await shot(page, "1-tray-at-load");
 
-  // The first gauge tab: the card arrives; Hazbot looks and points at it.
+  // The first gauge tab: the card arrives; Hazbot looks at it, walks beside the tray (RC2) and points at it.
   await openGauge(page);
   const card = page.locator('[data-testid="resource-card"][data-card="water-table"]');
   await expect(card).toHaveText("The water table [draft]", { timeout: STEP_MS });
   await expect.poll(async () => (await dispatched(page, "pointAt")).length, { timeout: STEP_MS }).toBe(1);
   expect((await dispatched(page, "lookAt")).map((e) => [e.source, e.action.target])).toEqual([["rules", TRAY_CARD]]);
+  expect((await dispatched(page, "moveTo")).map((e) => [e.source, e.action.target])).toEqual([["rules", TRAY_CARD]]);
   expect((await dispatched(page, "pointAt")).map((e) => [e.source, e.action.target])).toEqual([["rules", TRAY_CARD]]);
+  // RC2: Hazbot stands beside the tray, at the spot the page resolves for the card: left of the tray, the hand short
+  // of the card's left edge (never on it).
+  const stand = await page.evaluate(() => (window as any).__hazbot.resolveTarget({ kind: "surface", id: "tray-card" }).stand as { x: number; y: number });
+  let at: any = null;
+  await expect
+    .poll(
+      async () => {
+        at = await h<any>(page, "hazbot");
+        return Math.abs(at.foot.x - stand.x) <= 4 && Math.abs(at.foot.y - stand.y) <= 8;
+      },
+      { timeout: 15_000, intervals: [250] },
+    )
+    .toBe(true);
+  const cardBox = await box(page, '[data-card="water-table"]');
+  const hand = at.handR.x > at.handL.x ? at.handR : at.handL;
+  console.log(`RC2 beside the tray: foot ${JSON.stringify(at.foot)}, stand ${JSON.stringify(stand)}, hand ${JSON.stringify(hand)}, card ${JSON.stringify(cardBox)}, tray ${JSON.stringify(tray)}, home ${JSON.stringify(await h<any>(page, "homeSpot"))}`);
+  expect(at.foot.x).toBeLessThan(tray.x);
+  expect(at.foot.x).toBeGreaterThan(sim.x + sim.width / 2);
+  expect(hand.x).toBeLessThanOrEqual(cardBox.x + 4);
   const where = await page.evaluate(() => {
     const p = (window as any).__hazbot.resolveTarget({ kind: "surface", id: "tray-card" }).point as { x: number; y: number } | null;
     const b = (document.querySelector('[data-card="water-table"]') as HTMLElement).getBoundingClientRect();
@@ -108,41 +138,54 @@ test("RC1: a card arrives in the tray, Hazbot points at it, the student opens th
   expect(where.point!.y).toBeGreaterThanOrEqual(where.card.y);
   expect(where.point!.y).toBeLessThanOrEqual(where.card.y + where.card.height);
   await page.waitForTimeout(800);
-  await shot(page, "2-arrival-hazbot-points");
+  await shot(page, "2-hazbot-beside-tray-points");
   // Nothing covers the simulation: no dialog, no element of ours over the simulation's slot.
   expect(await page.locator("dialog").count()).toBe(0);
   expect(await h<any>(page, "resources.tray")).toMatchObject({ view: null, scheduled: false });
 
-  // The student's click: the larger view over the simulation.
+  // The student's click: the large modal (RC2); Hazbot goes home.
   await card.click();
   const view = page.getByTestId("resource-view");
   await expect(view).toBeVisible();
   await expect(view.locator('p[data-row="W5-water-table"]')).toHaveText("The water table is the top of the water in the ground. You can see it in a river, but not underground. [draft]");
   const v = await box(page, '[data-testid="resource-view"]');
-  console.log(`RC1 larger view: ${JSON.stringify(v)} over sim ${JSON.stringify(sim)}`);
-  expect(v.x).toBeGreaterThanOrEqual(sim.x);
-  expect(v.x + v.width).toBeLessThanOrEqual(sim.x + sim.width);
-  expect(v.y).toBeGreaterThanOrEqual(sim.y);
-  await shot(page, "3-larger-view");
+  const fit = await page.evaluate(() => {
+    const d = document.querySelector('[data-testid="resource-view"]') as HTMLDialogElement;
+    const b = d.querySelector(".resource-view-body") as HTMLElement;
+    return { fontPx: Number(d.dataset.fontPx), bodyHeight: b.scrollHeight, viewHeight: d.clientHeight, bodyWidth: b.scrollWidth, viewWidth: d.clientWidth };
+  });
+  console.log(`RC2 large modal: ${JSON.stringify(v)} (viewport 1440x900: ${((100 * v.width) / 1440).toFixed(1)}% x ${((100 * v.height) / 900).toFixed(1)}%), fit ${JSON.stringify(fit)}`);
+  expect(v.width).toBeGreaterThanOrEqual(0.7 * 1440);
+  expect(v.height).toBeGreaterThanOrEqual(0.7 * 900);
+  expect(fit.fontPx).toBeGreaterThan(16);
+  expect(fit.bodyHeight).toBeLessThanOrEqual(fit.viewHeight);
+  expect(fit.bodyWidth).toBeLessThanOrEqual(fit.viewWidth);
+  await expect.poll(async () => (await dispatched(page, "goHome")).length, { timeout: STEP_MS }).toBe(1);
+  await page.waitForTimeout(800);
+  await shot(page, "3-large-modal");
 
   // Closed by the student: the title, then Escape, then a click outside it.
   await page.getByTestId("resource-view-title").click();
   await expect(view).toHaveCount(0);
-  await shot(page, "4-closed-back-to-tray");
   await card.click();
   await expect(view).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(view).toHaveCount(0);
   await card.click();
   await expect(view).toBeVisible();
-  await page.mouse.click(sim.x + 10, sim.y + sim.height - 10);
+  await page.mouse.click(10, 10);
   await expect(view).toHaveCount(0);
   await expect(card).toBeFocused();
 
   // Wordless, through the gate, nothing operates the simulation; no target was missing.
   const rec = await record(page);
   const actions = rec.filter((e) => e.kind === "action-dispatched");
-  expect(actions.map((e) => e.action.type)).toEqual(["lookAt", "pointAt"]);
+  expect(actions.map((e) => e.action.type)).toEqual(["lookAt", "moveTo", "pointAt", "goHome"]);
+  expect(actions.every((e) => e.source === "rules")).toBe(true);
+  // RC2: home again.
+  const homeAt = await h<any>(page, "homeSpot");
+  await expect.poll(async () => Math.abs((await h<any>(page, "hazbot")).foot.x - homeAt.stand.x) <= 4, { timeout: 15_000, intervals: [250] }).toBe(true);
+  await shot(page, "4-home-again");
   expect(actions.filter((e) => ACTION_SPECS[e.action.type as ActionType].tier === "operate")).toEqual([]);
   expect(rec.filter((e) => e.kind === "action-rejected")).toEqual([]);
   expect(errors).toEqual([]);
@@ -166,6 +209,8 @@ test("RC1 with situations=1: the card arrives when the scheduler delivers it, af
   expect(res).toMatchObject([{ decisionKey: `R-resource:${gauge.seq}:water-table`, resource: "water-table", outcome: "delivered" }]);
   expect(res[0].at - gauge.at).toBeGreaterThanOrEqual(20_000);
   await expect.poll(async () => (await dispatched(page, "pointAt")).filter((e) => e.action.target?.id === "tray-card").length, { timeout: STEP_MS }).toBe(1);
+  // RC2: the walk beside the tray before the point.
+  expect((await dispatched(page, "moveTo")).map((e) => [e.source, e.action.target])).toEqual([["rules", TRAY_CARD]]);
   await page.waitForTimeout(800);
   await shot(page, "5-scheduled-arrival");
   expect(await page.locator("dialog").count()).toBe(0);
