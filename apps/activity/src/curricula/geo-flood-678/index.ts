@@ -3,13 +3,28 @@
 // (`sims/flooding-model/adapter.ts`, `sims/lab/adapter.ts`, `curriculum`). Members are added by plan 019's units A2 to
 // A7; at A1 every member is absent.
 //
-// Data only: everything under sims/ may import this file, so it imports nothing from features/, realisers/,
+// Data only (tables from contracts): everything under sims/ may import this file, so it imports nothing from features/, realisers/,
 // actions/dispatcher or the stage (actions/import-graph.test.ts, "nothing under sims/ realises an action").
-import type { Curriculum } from "@hazbot/contracts";
+import {
+  FLOOD_AFFORDANCES,
+  FLOOD_CLAIM_AFFORDANCES,
+  FLOOD_CLAIM_MAP,
+  FLOOD_CLAIM_PATHS,
+  FLOOD_OPENING,
+  FLOOD_PAGE_IDS,
+  type Curriculum,
+} from "@hazbot/contracts";
 
 export const FLOOD_CURRICULUM_ID = "geo-flood-678";
 
 export const floodCurriculum: Curriculum = {
   id: FLOOD_CURRICULUM_ID,
   title: "GEO flood (Concord sequence 678)",
+  // K1 (unit A2): the nine pages that embed the Flood Explorer. The Lab model's two pages are not among them yet
+  // (plan 016 L5), so this curriculum does not reach the Lab model (curricula/index.ts `reaches`).
+  pages: { ids: FLOOD_PAGE_IDS },
+  // K4 (unit A2, for the affordance tours; unit A3 makes the claims machinery read it).
+  claims: { map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS, affordances: FLOOD_AFFORDANCES, claimAffordances: FLOOD_CLAIM_AFFORDANCES },
+  // K11 (unit A2): contracts' FLOOD_OPENING, unchanged (page a1p7; its captions and questions are the owner's).
+  opening: FLOOD_OPENING,
 };

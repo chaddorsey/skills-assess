@@ -13,7 +13,9 @@
 // Not imported by any adapter: it reads the defaults profile, and is given the adapter.
 import type { SimAdapter } from "@hazbot/contracts";
 import { DEFAULTS_PROFILE } from "../defaults";
-import { curriculumParts, simParts, type CurriculumPartsChecked } from "./parts";
+import type { CurriculumMember } from "@hazbot/contracts";
+import { curriculumParts, simParts } from "./parts";
+import { reaches } from "./index";
 
 export const FEATURES = [
   "bridge",
@@ -52,20 +54,20 @@ export interface Capability {
 }
 export type Capabilities = { readonly [F in Feature]: Capability };
 
+// What a row says when the simulation's curriculum reaches none of its pages (curricula/index.ts `reaches`).
+export const CP = "curriculum for this simulation's pages";
+
 const ON: Capability = { status: "on-capable", missing: [] };
 const no = (...missing: string[]): Capability => ({ status: "no", missing });
 const part = (...missing: string[]): Capability => ({ status: "part", missing });
-// "on-capable" when nothing is missing, else "no" with what is.
+// "on-capable" when nothing is missing, else "no" with what is (each named once).
 const needs = (missing: readonly (string | null)[]): Capability => {
-  const m = missing.filter((x): x is string => x !== null);
+  const m = [...new Set(missing.filter((x): x is string => x !== null))];
   return m.length === 0 ? ON : no(...m);
 };
 
 // A1: the features still decided by the simulation's key, with where the key is tested and the keys that pass.
 const KEYED: { readonly [F in Feature]?: { readonly where: string; readonly keys: readonly string[] } } = {
-  opening: { where: "contracts opening.ts OPENINGS", keys: ["wildfire-model", "flooding-model"] },
-  "affordance-tour": { where: "features/affordance-tour.ts TABLES", keys: ["wildfire-model", "flooding-model"] },
-  "page-change": { where: "features/page-change.ts PAGE_CHANGE_SIM", keys: ["wildfire-model"] },
   "statement-card": { where: "features/flood-statement.ts", keys: ["flooding-model"] },
   resources: { where: "features/resources.ts", keys: ["flooding-model"] },
   situations: { where: "features/engine.ts mountFloodChooser", keys: ["flooding-model"] },
@@ -91,8 +93,10 @@ const hasAnchors = (a: SimAdapter): boolean => Object.keys(a.vocabulary.anchors)
 export function capabilitiesOf(adapter: SimAdapter): Capabilities {
   // The checks throw, as at start-up, on a malformed member.
   simParts(adapter);
-  const curriculum: CurriculumPartsChecked | null = curriculumParts(adapter.curriculum, adapter);
-  void curriculum;
+  const curriculum = curriculumParts(adapter.curriculum, adapter);
+  const reached = adapter.curriculum !== undefined && reaches(adapter.curriculum, adapter);
+  // A curriculum member: absent, or present in a curriculum that reaches none of this simulation's pages (CP).
+  const member = (m: CurriculumMember): string | null => (curriculum === null || curriculum[m] === null ? `curriculum.${m}` : reached ? null : CP);
   const key = adapter.key;
   const engine = adapter.engine !== undefined ? null : "engine";
   const row = (feature: Feature): Capability => {
@@ -118,6 +122,12 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
         return needs([adapter.runRecord !== undefined ? null : "runRecord", adapter.runPhase !== undefined ? null : "runPhase"]);
       case "open-page":
         return adapter.pages.behindSwitch && adapter.pages.behindSwitch.length > 0 ? part("curriculum.openPages") : no("pages.behindSwitch");
+      case "opening":
+        return needs([member("opening")]);
+      case "affordance-tour":
+        return needs([member("claims")]);
+      case "page-change":
+        return needs([member("pageOrder")]);
       case "inspector":
         return engine === null ? ON : part("engine");
       case "defaults":

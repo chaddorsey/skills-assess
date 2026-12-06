@@ -2,13 +2,34 @@
 // the wildfire adapter (`sims/wildfire-model/adapter.ts`, `curriculum`). Members are added by plan 019's units A2 to
 // A7, each moving a table that a feature used to choose by the simulation's key; at A1 every member is absent.
 //
-// Data only: everything under sims/ may import this file, so it imports nothing from features/, realisers/,
+// Data only (tables from contracts): everything under sims/ may import this file, so it imports nothing from features/, realisers/,
 // actions/dispatcher or the stage (actions/import-graph.test.ts, "nothing under sims/ realises an action").
-import type { Curriculum } from "@hazbot/contracts";
+import {
+  WILDFIRE_AFFORDANCES,
+  WILDFIRE_CLAIM_AFFORDANCES,
+  WILDFIRE_CLAIM_MAP,
+  WILDFIRE_CLAIM_PATHS,
+  WILDFIRE_OPENING,
+  WILDFIRE_PAGE_TABLE,
+  type Curriculum,
+} from "@hazbot/contracts";
 
 export const WILDFIRE_CURRICULUM_ID = "wildfire-830";
+
+// Unit A2 (K12): the order of the three wildfire pages "Next page" follows: Concord's own (src/rungs/rungs.json), plan
+// 009 amendment 10 (the owner, 2026-12-02: "Concord's own sequence"). Moved unchanged from features/page-change.ts,
+// which re-exports it.
+export const WILDFIRE_PAGE_ORDER = ["a2p3", "a2p4", "a2p5"] as const;
 
 export const wildfireCurriculum: Curriculum = {
   id: WILDFIRE_CURRICULUM_ID,
   title: "Wildfire Explorer (Concord sequence 830)",
+  // K1 (unit A2): the wildfire page table's pages.
+  pages: { ids: WILDFIRE_PAGE_TABLE.map((r) => r.id) },
+  // K4 (unit A2, for the affordance tours; unit A3 makes the claims machinery read it).
+  claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, affordances: WILDFIRE_AFFORDANCES, claimAffordances: WILDFIRE_CLAIM_AFFORDANCES },
+  // K11 (unit A2): contracts' WILDFIRE_OPENING, unchanged (page a2p3).
+  opening: WILDFIRE_OPENING,
+  // K12 (unit A2).
+  pageOrder: WILDFIRE_PAGE_ORDER,
 };
