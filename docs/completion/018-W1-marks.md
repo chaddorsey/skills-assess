@@ -95,3 +95,14 @@ The marks are applied by a unit after plan 019's A5 (the wording member) is merg
 table's code path: through `docs/pedagogy/store/authored/` and its generator only; each row's `text`/`parts` set to
 the chosen words and its status to `approved` (rows `approved-reuse` confirmed with "a" stay reuse, confirmed); rows
 whose choice is an instruction carried out in code and stated; approved rows then show without "[draft]".
+
+## Readings and one conflict (orchestrator, 2026-12-06)
+
+- `W1-skip-line`: no button chosen; the note "Skip button alone" matches B ("(no line: the skip button alone)"):
+  read as B.
+- `W1-why-after-wonder` B: "Do not ask "Why?" after Wonder" is a behaviour change on the statement card, carried out
+  in code by the applying unit.
+- `W5-upstream` A and `W9-hazard-near-people` A are "Not drafted" rows: approving A keeps them undrafted (no card).
+- **Conflict, put to the owner:** `W5-warming` B is "Do not build this card", but earlier the same day, asked whether
+  to build flood's warming card, the owner said "build it" (plan 018 amendment "(owner: flood's module pictures ...)").
+  Nothing acts on W5-warming until the owner says which stands.
