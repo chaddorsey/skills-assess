@@ -1882,6 +1882,11 @@ pass, 0 fail; pedagogy-check 21; pedagogy-surface 0; check-no-notify ok; replay 
   errors collected by the new spec are not asserted. G1-9 (one surface id per card) is not part of DF1.
 - **Still open with the owner:** whether wildfire's `engine=causal` belongs in the defaults (DF1 includes it).
 
+## Amendment 2026-12-06 (owner: wildfire engine=causal in the defaults), by the orchestrator (Claude Opus 5.5)
+
+The owner, asked whether wildfire's `engine=causal` belongs in the defaults profile (DF1 includes it): "the causal is
+okay." Closed: `DEFAULTS_PROFILE["wildfire-model"]` keeps `engine=causal`.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
