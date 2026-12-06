@@ -7,6 +7,7 @@ export * from "./bridge";
 export * from "./shield";
 export * from "./rung";
 export * from "./sim";
+export * from "./curriculum";
 export * from "./sims/flooding-model";
 export * from "./sims/flood-page-table";
 export * from "./sims/flood-facts";

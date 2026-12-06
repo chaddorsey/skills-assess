@@ -14,6 +14,8 @@
 // Later units may amend this file and must record why (plan 004, amendment 68).
 
 import type { Source } from "./actions";
+import type { Curriculum } from "./curriculum";
+import type { EvidenceEntry } from "./evidence";
 
 // ---- Vocabulary (K3) --------------------------------------------------------
 
@@ -241,6 +243,35 @@ export interface SimParts {
   // (`src/evidence/run-record.ts`, `SimRunRecord`); the bridge checks its shape
   // (sim-host `bridgeParts`).
   readonly runRecord: unknown;
+  // Plan 019, unit A1: the simulation's facts member (`SimFacts`), narrowed by an adapter that declares one.
+  readonly facts: SimFacts;
+}
+
+// ---- Plan 019, unit A1: the generalized API's simulation members (section 3.2, S8, S9, S11) ----------------------
+//
+// Checked, as `bridgeParts` checks the bridge's members, by apps/activity/src/curricula/parts.ts `simParts`: absent,
+// the features that need them are off on that page; present and malformed, a stated start-up error naming the
+// simulation and the member.
+
+// S8: the simulation's facts, read from the record. `fold` gives the page's facts (settings per run, visits, the run's
+// state at a pause, seen-enough moments with their condition; the shape is the simulation's own, `F`); `runOpen`
+// whether a run is open now. The optional members are what some simulations can read and others cannot.
+export interface SimFacts<F = unknown> {
+  fold(entries: readonly EvidenceEntry[], page: string): F;
+  runOpen(entries: readonly EvidenceEntry[]): boolean;
+  // A run paused past the peak of its outcome (flood's D8).
+  pausedPastPeak?(entries: readonly EvidenceEntry[]): boolean;
+  // Seen-enough moments and an in-frame series reader: their types live in the app (left open here).
+  readonly seenEnough?: unknown;
+  readonly series?: unknown;
+}
+
+// S9: the settings and outcomes a sentence starter can name, by id. Each variable is tied to the setting id the
+// simulation's facts read. The words a student reads are the curriculum's (`Curriculum.starters`), never these ids.
+export interface StarterVocabulary {
+  readonly variables: readonly { readonly id: string; readonly setting: string }[];
+  readonly outcomes: readonly string[];
+  readonly directions: readonly string[];
 }
 
 // Members, by name, are those of K7 and the design sketch. Not members (S1):
@@ -275,4 +306,10 @@ export interface SimAdapter<T extends SimParts = SimParts> {
   // Plan 018, unit RR1: optional. Saved runs, the shelf and the replay viewer
   // mount on a page whose simulation declares it (with `runPhase`).
   readonly runRecord?: T["runRecord"];
+  // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to. Two simulations may name
+  // one curriculum (flood and the Lab model both name `geo-flood-678`).
+  readonly curriculum?: Curriculum;
+  // Plan 019, unit A1 (S8, S9): optional; absent until a unit declares them.
+  readonly facts?: T["facts"];
+  readonly starterVocabulary?: StarterVocabulary;
 }

@@ -1,0 +1,209 @@
+// Plan 019, unit A1: the capability table for all four simulations, pinned twice.
+//  1. TODAY: section 1.1 of plan 019 (read at 6f647c5), "on-capable" exactly where 1.1 says "yes", "part" where it says
+//     "part", "no" elsewhere. Two departures from 1.1, both because the base (255c138) is later than 6f647c5:
+//     row 12 (saved runs) is on-capable on flood (plan 018 RR1 is merged: flood declares runRecord and runPhase); and
+//     row 15 (wildfire's triads and signs inside the engine's statement card) is "no" on flood, where 1.1 has "—"
+//     (flood's triads are row 14, the flood statement card). Only statuses are pinned: until A7 some rows are still
+//     decided by key, and their `missing` says where.
+//  2. AFTER RETROFIT (`afterRetrofit`): the target after unit A7, every row decided by members, statuses equal to
+//     today's (the retrofit changes no behaviour) and `missing` naming members. Unit A7 replaces table 1 by it.
+import { describe, expect, it } from "vitest";
+import { SIMS } from "../sims/index";
+import { capabilitiesOf, FEATURES, type Capabilities, type CapabilityStatus, type Feature } from "./capabilities";
+
+const KEYS = ["wildfire-model", "flooding-model", "connected-bio-spaces", "lab"] as const;
+type Key = (typeof KEYS)[number];
+const S: Record<string, CapabilityStatus> = { Y: "on-capable", P: "part", N: "no" };
+
+// Feature -> statuses for wildfire, flood, Connected Bio, Lab (Y on-capable, P part, N no).
+const TODAY: { readonly [F in Feature]: string } = {
+  bridge: "YYYY",
+  hazbot: "YYYY",
+  actions: "YYYP",
+  family: "YYYY",
+  scripts: "YYYN",
+  opening: "YYNN",
+  "page-tour": "YNNN",
+  "affordance-tour": "YYNN",
+  "causal-engine": "YNNN",
+  "thinking-frames": "YNNN",
+  "engine-statement-card": "YNNN",
+  "saved-runs": "YYNN",
+  "page-change": "YNNN",
+  "statement-card": "NYNN",
+  "engine-triads-signs": "YNNN",
+  resources: "NYNN",
+  situations: "NYNN",
+  "wordless-ladder": "NYNN",
+  "facts-tiers": "NYNN",
+  "words-box": "NYNN",
+  glosses: "NYNN",
+  claims: "YYNN",
+  wording: "NYNN",
+  "open-page": "NPNN",
+  inspector: "YPPP",
+  defaults: "YYNN",
+};
+
+// The curriculum a simulation names does not reach any of its pages (the Lab model's two pages are not among flood's
+// curriculum pages until plan 016 L5 adds them).
+const CP = "curriculum for this simulation's pages";
+const ON = { status: "on-capable", missing: [] } as const;
+const no = (...missing: string[]) => ({ status: "no", missing }) as const;
+const part = (...missing: string[]) => ({ status: "part", missing }) as const;
+
+export const afterRetrofit: { readonly [K in Key]: Capabilities } = {
+  "wildfire-model": {
+    bridge: ON,
+    hazbot: ON,
+    actions: ON,
+    family: ON,
+    scripts: ON,
+    opening: ON,
+    "page-tour": ON,
+    "affordance-tour": ON,
+    "causal-engine": ON,
+    "thinking-frames": ON,
+    "engine-statement-card": ON,
+    "saved-runs": ON,
+    "page-change": ON,
+    "statement-card": no("facts"),
+    "engine-triads-signs": ON,
+    resources: no("curriculum.resources", "facts"),
+    situations: no("curriculum.situations", "facts"),
+    "wordless-ladder": no("curriculum.ladder", "facts"),
+    "facts-tiers": no("facts"),
+    "words-box": no("facts"),
+    glosses: no("curriculum.glosses", "facts"),
+    claims: ON,
+    wording: no("curriculum.wording"),
+    "open-page": no("pages.behindSwitch"),
+    inspector: ON,
+    defaults: ON,
+  },
+  "flooding-model": {
+    bridge: ON,
+    hazbot: ON,
+    actions: ON,
+    family: ON,
+    scripts: ON,
+    opening: ON,
+    "page-tour": no("scripts tour-<page>"),
+    "affordance-tour": ON,
+    "causal-engine": no("engine"),
+    "thinking-frames": no("engine"),
+    "engine-statement-card": no("engine"),
+    "saved-runs": ON,
+    "page-change": no("curriculum.pageOrder"),
+    "statement-card": ON,
+    "engine-triads-signs": no("engine"),
+    resources: ON,
+    situations: ON,
+    "wordless-ladder": ON,
+    "facts-tiers": ON,
+    "words-box": ON,
+    glosses: ON,
+    claims: ON,
+    wording: ON,
+    "open-page": part("curriculum.openPages"),
+    inspector: part("engine"),
+    defaults: ON,
+  },
+  "connected-bio-spaces": {
+    bridge: ON,
+    hazbot: ON,
+    actions: ON,
+    family: ON,
+    scripts: ON,
+    opening: no("curriculum.opening"),
+    "page-tour": no("scripts tour-<page>"),
+    "affordance-tour": no("curriculum.claims"),
+    "causal-engine": no("engine"),
+    "thinking-frames": no("engine"),
+    "engine-statement-card": no("engine"),
+    "saved-runs": no("runRecord", "runPhase"),
+    "page-change": no("curriculum.pageOrder"),
+    "statement-card": no("curriculum.statements", "facts"),
+    "engine-triads-signs": no("engine"),
+    resources: no("curriculum.resources", "facts"),
+    situations: no("curriculum.situations", "curriculum.claims", "facts"),
+    "wordless-ladder": no("curriculum.ladder", "facts"),
+    "facts-tiers": no("facts"),
+    "words-box": no("facts"),
+    glosses: no("curriculum.glosses", "facts"),
+    claims: no("curriculum.claims"),
+    wording: no("curriculum.wording"),
+    "open-page": no("pages.behindSwitch"),
+    inspector: part("engine"),
+    defaults: no("defaults profile entry"),
+  },
+  lab: {
+    bridge: ON,
+    hazbot: ON,
+    actions: part("vocabulary.anchors"),
+    family: ON,
+    scripts: no("scripts"),
+    opening: no(CP),
+    "page-tour": no("scripts tour-<page>"),
+    "affordance-tour": no(CP),
+    "causal-engine": no("engine"),
+    "thinking-frames": no("engine"),
+    "engine-statement-card": no("engine"),
+    "saved-runs": no("runRecord", "runPhase"),
+    "page-change": no("curriculum.pageOrder"),
+    "statement-card": no(CP, "facts"),
+    "engine-triads-signs": no("engine"),
+    resources: no(CP, "facts"),
+    situations: no(CP, "facts"),
+    "wordless-ladder": no(CP, "facts"),
+    "facts-tiers": no("facts"),
+    "words-box": no("facts"),
+    glosses: no(CP, "facts"),
+    claims: no(CP),
+    wording: no(CP),
+    "open-page": no("pages.behindSwitch"),
+    inspector: part("engine"),
+    defaults: no("defaults profile entry"),
+  },
+};
+
+const pinsToday = (i: number): void => {
+  const key = KEYS[i]!;
+  const table = capabilitiesOf(SIMS[key]!);
+  const got = Object.fromEntries(FEATURES.map((f) => [f, table[f].status]));
+  const want = Object.fromEntries(FEATURES.map((f) => [f, S[TODAY[f][i]!]]));
+  expect([key, got]).toEqual([key, want]);
+};
+
+describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
+  it("lists the 26 features of section 1.1, in its order", () => {
+    expect(FEATURES).toHaveLength(26);
+    expect(Object.keys(TODAY)).toEqual([...FEATURES]);
+    for (const k of KEYS) expect(Object.keys(afterRetrofit[k])).toEqual([...FEATURES]);
+  });
+
+  it("covers exactly the registry's four simulations", () => {
+    expect(Object.keys(SIMS).sort()).toEqual([...KEYS].sort());
+  });
+
+  it("pins today's statuses for wildfire-model", () => pinsToday(0));
+  it("pins today's statuses for flooding-model", () => pinsToday(1));
+  it("pins today's statuses for connected-bio-spaces", () => pinsToday(2));
+  it("pins today's statuses for lab", () => pinsToday(3));
+
+  it("the table after the retrofit has today's statuses (the retrofit changes no behaviour)", () => {
+    for (const [i, key] of KEYS.entries()) {
+      for (const f of FEATURES) expect([key, f, afterRetrofit[key][f].status]).toEqual([key, f, S[TODAY[f][i]!]]);
+    }
+  });
+
+  it("a row that is not on-capable says what is missing, and an on-capable row says nothing", () => {
+    for (const key of KEYS) {
+      const table = capabilitiesOf(SIMS[key]!);
+      for (const f of FEATURES) {
+        const c = table[f];
+        expect([key, f, c.status === "on-capable" ? c.missing.length === 0 : c.missing.length > 0]).toEqual([key, f, true]);
+      }
+    }
+  });
+});

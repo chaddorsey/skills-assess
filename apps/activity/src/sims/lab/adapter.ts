@@ -13,6 +13,7 @@
 
 import { LAB_ANCHORS, LAB_GRAPH_SERIES, LAB_KEY, LAB_REGION_NAMES, type LabPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary } from "@hazbot/contracts";
 import data from "./pages.json";
+import { floodCurriculum } from "../../curricula/geo-flood-678/index";
 
 export { LAB_KEY };
 
@@ -52,4 +53,6 @@ export const labAdapter: SimAdapter<LabParts> = {
   vocabulary,
   pages: { list: LAB_PAGES, query: labQuery },
   layout: labLayout,
+  // Plan 019, unit A1 (section 3.2, S11): the Lab model's two pages belong to flood's curriculum (sequence 678).
+  curriculum: floodCurriculum,
 };

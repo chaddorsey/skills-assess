@@ -37,6 +37,7 @@ import { wildfireRunData } from "./run-data";
 import { wildfireRunLifecycle, wildfireRunPhases } from "./run-lifecycle";
 import { wildfireRunRecord } from "./run-record";
 import { wildfireScripts } from "./scripts";
+import { wildfireCurriculum } from "../../curricula/wildfire-830/index";
 
 export const WILDFIRE_KEY = "wildfire-model";
 
@@ -91,4 +92,6 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   predicates: PREDICATES,
   scripts: wildfireScripts,
   engine: { name: "causal" },
+  // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to.
+  curriculum: wildfireCurriculum,
 };

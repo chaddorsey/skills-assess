@@ -26,6 +26,7 @@ import { CBIO_ANCHORS, CBIO_GRAPH_SERIES, CBIO_KEY, CBIO_REGION_NAMES, type Cbio
 import data from "./pages.json";
 import { cbioLayout } from "./layout";
 import { cbioScripts } from "./scripts";
+import { cbioCurriculum } from "../../curricula/connected-bio-573/index";
 
 export { CBIO_KEY };
 
@@ -64,4 +65,6 @@ export const cbioAdapter: SimAdapter<CbioParts> = {
   pages: { list: CBIO_PAGES, query: cbioQuery },
   layout: cbioLayout,
   scripts: cbioScripts,
+  // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to.
+  curriculum: cbioCurriculum,
 };
