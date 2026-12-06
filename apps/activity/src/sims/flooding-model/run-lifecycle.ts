@@ -29,17 +29,17 @@
 //    tab changes, TimeSliderChanged, mouse events.
 //
 //  - A load of the activity's page (a `session` entry, `observeSession`; plan
-//    018, X1 Defect 1) ends the "finished" state: the simulation's frame
-//    starts afresh, so the next Start opens a new run. Without this, a run
-//    started after a natural end and a reload (with no Restart between) was
-//    no run at all: no time-course entry, no moment, no revisit (X1's scratch
-//    run `x1-try5`). Every reader feeds its tracker each `session` entry of
-//    the record, whatever its page: a load reloads every page's frame.
-//
-// What this tracker still does not do (docs/completion/S5.md, "What was not
-// verified"; docs/completion/018-X1.md, "Defects fixed"): a load does not
-// abandon a run left OPEN at the reload; the next Start is read as a resume
-// of it.
+//    018, X1 Defect 1) resets the simulation as Restart does: the
+//    simulation's frame starts afresh, so the "finished" state ends and the
+//    next Start opens a new run. Without this, a run started after a natural
+//    end and a reload (with no Restart between) was no run at all: no
+//    time-course entry, no moment, no revisit (X1's scratch run `x1-try5`).
+//    Plan 018, GF1 (owner's answer G1-15): a run left OPEN at the load is
+//    abandoned there (`observeSession` returns the `abandoned` transition);
+//    before GF1 the next Start was read as its resume, and the run completed
+//    with the first Start's settings. Every reader feeds its tracker each
+//    `session` entry of the record, whatever its page: a load reloads every
+//    page's frame.
 
 import type { SimRunLifecycle, SimRunTracker, SimRunTransition } from "@hazbot/contracts";
 
@@ -86,7 +86,7 @@ export function createFloodRunTracker(): SimRunTracker {
       return NONE;
     },
     observeSession() {
-      finished = false;
+      return reset();
     },
   };
 }

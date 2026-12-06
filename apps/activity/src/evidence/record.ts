@@ -404,7 +404,9 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
   // `sim` only for a simulation other than the default (plan 004, K8), last,
   // so wildfire's session entry keeps its keys and bytes.
   const loaded = append({ kind: "session", sessionId, persisted: store.persisted, ...(store.sim !== undefined ? { sim: store.sim } : {}) });
-  // Plan 018, X1 Defect 1: this load starts the simulation's frame afresh (run-lifecycle.ts).
-  tracker.observeSession?.(loaded.seq);
+  // Plan 018, X1 Defect 1: this load starts the simulation's frame afresh (run-lifecycle.ts). Plan 018, GF1: a run
+  // left open at the reload is abandoned by it, and the record says so as it does for a Restart.
+  const atLoad = tracker.observeSession?.(loaded.seq);
+  if (atLoad?.kind === "abandoned") append({ kind: "abandoned", startedSeq: atLoad.startedSeq });
   return self;
 }

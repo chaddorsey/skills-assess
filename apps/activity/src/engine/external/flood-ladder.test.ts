@@ -63,8 +63,10 @@ function gate(record: EvidenceRecord) {
 }
 
 // The record of plan 014's synthetic A2P1 moment (its first `prefix` entries) with a bindable assist hook, and the
-// flood external over it, with or without the ladder.
-function world(prefix: number, o: { ladder?: boolean; switches?: FloodExternalOptions["switches"] } = {}) {
+// flood external over it, with or without the ladder. `startAfterLoad` (plan 018, GF1): the fixture's entry
+// `prefix` + 1 (its SimulationStarted when `prefix` is 3) arrives after this load, so the run is open now; a run
+// stored before the load is abandoned by it (run-lifecycle.ts, owner's answer G1-15).
+function world(prefix: number, o: { ladder?: boolean; switches?: FloodExternalOptions["switches"]; startAfterLoad?: boolean } = {}) {
   const c = clock();
   let hook: ((s: LadderSubject) => AssistanceStamp) | null = null;
   let bound = 0;
@@ -75,6 +77,11 @@ function world(prefix: number, o: { ladder?: boolean; switches?: FloodExternalOp
     runLifecycle: floodRunLifecycle,
     assist: (s) => (hook ? hook(s) : { assistance: "unaided", supportSeq: null }),
   });
+  if (o.startAfterLoad) {
+    const e = FIXTURE[prefix]!;
+    if (e.kind !== "student-event") throw new Error("startAfterLoad: not a student event");
+    record.appendStreamEvent({ name: e.name, data: e.data, at: e.at });
+  }
   const g = gate(record);
   const external = createFloodExternal({
     record,
@@ -194,7 +201,7 @@ describe("with the ladder: a recorded proposer's pick (source model)", () => {
   });
 
   it("during an open run a rung-3 start is refused run-in-progress (one action-rejected); after the natural end it climbs to the walk", async () => {
-    const w = world(4, { ladder: true });
+    const w = world(3, { ladder: true, startAfterLoad: true });
     const res = await w.external.propose({ ...STORM, intent: { ...STORM.intent, rung: 3 } });
     expect(res).toMatchObject({ ok: false, code: "run-in-progress" });
     expect(w.of("action-rejected").map((e) => e.reason.split(":")[0])).toEqual(["ladder run-in-progress"]);
@@ -242,7 +249,7 @@ describe("with the ladder: a rule's pick (source rules, the situations' path)", 
   });
 
   it("a rule's ladder refusal is one action-rejected carrying the decisionKey", () => {
-    const w = world(4, { ladder: true });
+    const w = world(3, { ladder: true, startAfterLoad: true });
     const res = w.external.carryRule({ pick: { claim: "ST-F-001", move: "ladder:flood-time-slider" }, intent: { name: "notice", target: "flood-time-slider", rung: 3 } }, { decisionKey: "R-slider:4", check: "reach", moment: null });
     expect(res).toMatchObject({ ok: false, code: "run-in-progress" });
     expect(w.of("action-rejected").map((e) => [e.source, e.code, e.action.decisionKey, e.reason.split(":")[0]])).toEqual([["rules", "refused", "R-slider:4", "ladder run-in-progress"]]);
