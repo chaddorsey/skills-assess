@@ -1198,6 +1198,56 @@ export const FLOOD_RULE_MOVES: readonly MoveEntry[] = [
 // changes (claims/menu.ts).
 export const FLOOD_RULE_CHANNEL_MOVES: readonly string[] = ["pose:flood-card", "attend:hazbot"];
 
+// ---- Plan 018, unit FS1 (plan 018 "Amendment 2026-12-06", FS1; the owner's G1-5 note "Implement siblings on flood
+// across the board") ----------------------------------------------------------------------------------------------
+//
+// `pose:sibling-sign` widened to flood: the same move (a sibling enters and holds up one approved statement on a sign;
+// picking the sign opens the card), on every flood page. Kept OUT of MOVES on purpose, as FLOOD_RULE_MOVES and
+// FLOOD_LADDER_MOVES are: MOVES' own `pose:sibling-sign` row keeps its bytes (wildfire's causal pages), so every menu,
+// menu fixture and snapshot schema keeps its bytes. A flood menu carries this row only when its caller passes a moves
+// table with it in place of MOVES' row (engine/external/flood.ts `withFloodSignMove`), which it does only when the page's card poses through a
+// sibling (`signs=1` with `family=`, features/flood-statement.ts). The switch `signs=1` is therefore carried by the
+// row's presence, not in `switches` (as `situations=1` for FLOOD_RULE_MOVES): adding it to `PageSwitch` would change
+// the `claims-switch` enum of both snapshot schemas.
+const FS1_FILES = {
+  floodExternal: "apps/activity/src/engine/external/flood.ts",
+} as const;
+
+export const FLOOD_SIGN_MOVE: MoveEntry = {
+  id: "pose:sibling-sign",
+  kind: "statement-posing",
+  who: "sibling",
+  what: "A sibling enters and holds up one approved flood statement on a sign (stagger layout); picking the sign opens the flood statement card.",
+  tier: "edit",
+  actions: ["familyEnter", "showSigns"],
+  rung: 6,
+  channels: ["rule", "proposal", "debug-handle"],
+  trigger:
+    "Behind signs=1 with family= on a flood page (statements=1). The situations table's R-card where D7 prefers sibling signs (an approved sign pair, flood-situations.ts signPoseable); every other flood posing (the debug handle, a recorded proposal's pose:flood-card, the situations' other card moves) is also held by a sibling then. Refused while a run is open (no D8 pause allowance) and by the card's own rules (floodPoseProblem).",
+  switches: ["statements=1", "family"],
+  writes: ["support", "action-dispatched", "statement", "sign-pick"],
+  assistance: "prompted-content",
+  assistanceNote: "The posing carries the ask rung's support (presenter sibling) when a rule or proposal posed it; answers on the card are prompted-content. A sign pick is stamped by the assist hook.",
+  words: "approved-table",
+  where: [ALL_FLOOD],
+  aimsAt: ["stated", "predicted"],
+  aimsAtNone: null,
+  scope: "statement",
+  reaches: [],
+  reachesBasis: "Matched by the claim's own statement id. The sign shows the flood table's words or the approved sign wording (FLOOD_SIGN_WORDINGS).",
+  menu: { offered: true },
+  limits: [
+    "On a flood menu only when the caller passes it in the moves table (signs=1 with family=).",
+    "One sign only: the triad poser is unit FT1's.",
+    "A model never dispatches a sign-word action itself (edit tier is off for source model).",
+  ],
+  code: [
+    { file: F.statementFamily, symbol: "createFamilyPoser" },
+    { file: F.floodStatement, symbol: "mountFloodStatement" },
+    { file: FS1_FILES.floodExternal, symbol: "createFloodExternal" },
+  ],
+};
+
 // The only target offer-first-run may point at (FLOOD_BAR_ANCHORS "start-stop-button").
 export const FLOOD_FIRST_RUN_TARGET = { kind: "anchor", id: "start-stop-button" } as const;
 

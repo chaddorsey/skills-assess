@@ -108,12 +108,27 @@
 //    pulsed (pulse takes anchors), so a point at a region rings nothing.
 // Without `ladder` nothing of this exists: no ladder, no assist hook, the
 // moves table and every proposal exactly as before.
+//
+// Plan 018, unit FS1 (docs/completion/018-FS1.md): ONLY when the poser has
+// `poseBySibling` (features/flood-statement.ts `bySibling`: signs=1 with a
+// family on the page). Then every card posing but a revisit goes through a
+// sibling on a sign: the page's rules are checked with no D8 pause allowance
+// (`whyNot(id)`), the ONE `support` is written with `presenter: "sibling"`
+// (plan 007 T6's convention), and the posing is appended once the sign is up;
+// its `uptake` follows as before (`superseded` at once if nothing was posed).
+// A recorded proposal's posing awaits the sibling; a rule's posing is set going
+// (carryRule stays synchronous) and returns the form `sign` with the support's
+// seq. On the rules' path the moves table has MOVES' pose:sibling-sign row
+// replaced by contracts' FLOOD_SIGN_MOVE (`withFloodSignMove`), so D7's R-card
+// pick of pose:sibling-sign is checked against a flood menu that offers it.
+// Without `poseBySibling` nothing of this exists.
 import {
   FLOOD_CLAIM_MAP,
   ACTION_SPECS,
   FLOOD_CLAIM_PATHS,
   FLOOD_LADDER_MOVES,
   FLOOD_RULE_MOVES,
+  FLOOD_SIGN_MOVE,
   INTENT_NAMES,
   LADDER_WAIT_MS,
   FLOOD_STATEMENTS,
@@ -131,6 +146,7 @@ import {
   type IntentName,
   type LadderRung,
   type MenuPick,
+  type MoveEntry,
   type PageSwitch,
   type ProposalRejection,
   type RejectionCode,
@@ -157,6 +173,10 @@ export interface FloodPoser {
   // and bringing it back beside the run that last met its seen-enough moment.
   revisitWhyNot?(id: string): string | null;
   revisit?(id: string, supportSeq: number): { readonly statementId: string; readonly posedSeq: number } | null;
+  // Plan 018, FS1 (only with signs=1 and a family: features/flood-statement.ts `bySibling`): poses `id` through a
+  // sibling on a sign with `supportSeq`; resolves with the posing, or null when nothing was posed. Present, EVERY card
+  // posing of this external but a revisit goes through it.
+  poseBySibling?(id: string, supportSeq: number): Promise<{ readonly statementId: string; readonly posedSeq: number } | null>;
 }
 
 // Plan 018, S2: D8 (strict reading) for the situations' cards.
@@ -179,10 +199,19 @@ export type FloodRuleResult =
   // Plan 018, L2: a ladder episode started (its first support's seq).
   | { readonly ok: true; readonly form: "ladder"; readonly target: FloodLadderTargetId; readonly episode: number; readonly rung: LadderRung; readonly supportSeq: number | null; readonly pick: MenuPick }
   | { readonly ok: true; readonly form: "actions"; readonly dispatched: number; readonly pick: MenuPick }
+  // Plan 018, FS1: a card posing set going through a sibling (its posing is appended once the sign is up).
+  | { readonly ok: true; readonly form: "sign"; readonly statementId: string; readonly supportSeq: number; readonly pick: MenuPick }
   | { readonly ok: false; readonly code: string; readonly reason: string };
 
 // Plan 018, S2: the card moves of the situations table.
-export const FLOOD_RULE_CARD_MOVES: readonly string[] = [FLOOD_POSING_MOVE_ID, "revisit-stance", "suggest-comparison"];
+// Plan 018, FS1: and pose:sibling-sign (D7's R-card where a sign can be posed: signs=1 with a family).
+export const FLOOD_RULE_CARD_MOVES: readonly string[] = [FLOOD_POSING_MOVE_ID, "revisit-stance", "suggest-comparison", FLOOD_SIGN_MOVE.id];
+
+// Plan 018, FS1: a moves table with MOVES' `pose:sibling-sign` row replaced, in place, by contracts' FLOOD_SIGN_MOVE
+// (its flood row; same index, so a menu's order is unchanged). Every other row is the same object.
+export function withFloodSignMove(moves: readonly MoveEntry[]): MoveEntry[] {
+  return moves.map((m) => (m.id === FLOOD_SIGN_MOVE.id ? FLOOD_SIGN_MOVE : m));
+}
 
 export interface FloodExternalOptions {
   readonly record: {
@@ -421,7 +450,7 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     return { ok: true, form: "ladder", target: r.target, episode: r.episode, rung: r.rung, supportSeq: r.supportSeq, pick: checked.pick };
   }
 
-  function posing(input: Record<string, unknown>, pick: MenuPick): FloodProposalResult {
+  async function posing(input: Record<string, unknown>, pick: MenuPick): Promise<FloodProposalResult> {
     if (pick.move !== FLOOD_POSING_MOVE) return refuse(input, "invalid-intent", `on flood only ${FLOOD_POSING_MOVE} is carried as an intent, not ${shown(pick.move)}`, "intent");
     const i = input.intent;
     if (!isPlain(i)) return refuse(input, "invalid-intent", `intent must be an object {name, target, rung}, got ${shown(i)}`, "intent");
@@ -438,8 +467,10 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     if (i.rung !== FLOOD_POSING_RUNG) return refuse(input, "invalid-intent", `a statement is posed at the ask rung (${FLOOD_POSING_RUNG}) only, got ${shown(i.rung)}`, "intent");
     const problem = opts.poser ? opts.poser.whyNot(id) : "the page has no statement card (statements=1 is off)";
     if (problem !== null) return refuse(input, "statement-refused", `statement-refused: ${problem}`, "intent", "statement");
-    const support = record.append({ kind: "support", intent: name, target: id, ladderRung: FLOOD_POSING_RUNG, source: "model", presenter: "activity" });
-    const posed = opts.poser!.pose(id, support.seq);
+    // Plan 018, FS1: through a sibling (signs=1 with a family); the support's presenter is the sibling (plan 007 T6).
+    const bySibling = opts.poser!.poseBySibling;
+    const support = record.append({ kind: "support", intent: name, target: id, ladderRung: FLOOD_POSING_RUNG, source: "model", presenter: bySibling ? "sibling" : "activity" });
+    const posed = bySibling ? await bySibling(id, support.seq) : opts.poser!.pose(id, support.seq);
     if (posed === null) {
       uptake(support.seq, "superseded");
       return { ok: false, form: "intent", stage: "statement", code: "statement-refused", reason: "statement-refused: the card did not pose it" };
@@ -474,8 +505,12 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
 
   // ---- Plan 018, S2: the situations table's path.
   // Plan 018, L2: with the ladder on, the ladder's rows too (and the parts are built with that moves table).
-  const RULE_MOVES = ladder !== null ? [...MOVES, ...FLOOD_RULE_MOVES, ...FLOOD_LADDER_MOVES] : [...MOVES, ...FLOOD_RULE_MOVES];
-  const ruleInput = (menusFor: readonly string[]) => ({ ...claimsInput(menusFor), floodRules: true, ...(ladder !== null ? { moves: RULE_MOVES } : {}) });
+  // Plan 018, FS1: with a sibling poser, MOVES' pose:sibling-sign row is replaced by its flood row (and the parts are
+  // built with that moves table); without one, unchanged.
+  const signs = opts.poser?.poseBySibling !== undefined;
+  const BASE_MOVES = signs ? withFloodSignMove(MOVES) : MOVES;
+  const RULE_MOVES = ladder !== null ? [...BASE_MOVES, ...FLOOD_RULE_MOVES, ...FLOOD_LADDER_MOVES] : [...BASE_MOVES, ...FLOOD_RULE_MOVES];
+  const ruleInput = (menusFor: readonly string[]) => ({ ...claimsInput(menusFor), floodRules: true, ...(ladder !== null || signs ? { moves: RULE_MOVES } : {}) });
   const refuseRule = (input: unknown, meta: FloodRuleMeta, code: ProposalRejection, reason: string): FloodRuleResult => {
     const full = reason.startsWith(`${code}: `) ? reason : `${code}: ${reason}`;
     record.append({ kind: "action-rejected", source: "rules", action: { proposal: recordable(input), decisionKey: meta.decisionKey }, code: PROPOSAL_REJECTIONS[code], reason: full });
@@ -513,6 +548,20 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       if (!isPlain(i) || i.name !== name || i.rung !== FLOOD_POSING_RUNG || i.target !== id) return refuseRule(input, meta, "invalid-intent", `${id} is posed with intent {name: ${name}, target: ${id}, rung: ${FLOOD_POSING_RUNG}}`);
       const revisit = pick.move === "revisit-stance";
       const rules = opts.rules ?? { pausedPastPeak: false };
+      // Plan 018, FS1: every card move but a revisit goes through a sibling when the page has one (signs=1 with a
+      // family); its rules have no D8 pause allowance (nothing is posed while a run is open, as wildfire's family).
+      const bySibling = !revisit ? opts.poser?.poseBySibling : undefined;
+      if (pick.move === FLOOD_SIGN_MOVE.id && bySibling === undefined) return refuseRule(input, meta, "statement-refused", "statement-refused: the page has no sibling poser (signs=1 with family= is off)");
+      if (bySibling !== undefined) {
+        const problem = opts.poser!.whyNot(id);
+        if (problem !== null) return refuseRule(input, meta, "statement-refused", `statement-refused: ${problem}`);
+        const support = record.append({ kind: "support", intent: name, target: id, ladderRung: FLOOD_POSING_RUNG, source: "rules", presenter: "sibling", decisionKey: meta.decisionKey });
+        void bySibling(id, support.seq).then(
+          (posed) => (posed === null ? uptake(support.seq, "superseded") : open.set(support.seq, posed.posedSeq)),
+          () => uptake(support.seq, "superseded"),
+        );
+        return { ok: true, form: "sign", statementId: id, supportSeq: support.seq, pick };
+      }
       const problem = !opts.poser
         ? "the page has no statement card (statements=1 is off)"
         : revisit

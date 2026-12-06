@@ -442,7 +442,7 @@ export function mountFloodChooser(
   actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
   search: string,
-  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> | null,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling">> | null,
 ): FloodChooser | null {
   if (ctx.sim.key === "flooding-model" && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement);
   if (ctx.sim.key !== "flooding-model" || !claimsOn(search)) return null;
@@ -465,7 +465,16 @@ export function mountFloodChooser(
     page,
     vocabulary: ctx.sim.vocabulary,
     switches: floodKnownSwitches(search),
-    ...(floodStatement ? { poser: { whyNot: (id: string) => floodStatement.whyNot(id), pose: (id: string, supportSeq: number) => floodStatement.pose(id, supportSeq) } } : {}),
+    ...(floodStatement
+      ? {
+          poser: {
+            whyNot: (id: string) => floodStatement.whyNot(id),
+            pose: (id: string, supportSeq: number) => floodStatement.pose(id, supportSeq),
+            // Plan 018, FS1: only with signs=1 and a family.
+            ...(floodStatement.bySibling ? { poseBySibling: (id: string, supportSeq: number) => floodStatement.bySibling!(id, supportSeq) } : {}),
+          },
+        }
+      : {}),
     // Plan 018, L2: only with flood-ladder=1.
     ...(floodLadderOn(search) ? { ladder: floodLadderPorts(search, actions)! } : {}),
   });
@@ -508,7 +517,7 @@ function mountFloodSituations(
   actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
   search: string,
-  floodStatement: Pick<FloodStatement, "pose" | "whyNot" | "revisit" | "revisitWhyNot"> | null,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling">> | null,
 ): FloodChooser | null {
   const refuse = (reason: string): null => {
     ctx.debug.floodChooserRefused = reason;
@@ -536,6 +545,8 @@ function mountFloodSituations(
           },
         }
       : {}),
+    // Plan 018, FS1: only with signs=1 and a family.
+    ...(fs.bySibling ? { poseBySibling: (id: string, supportSeq: number) => fs.bySibling!(id, supportSeq) } : {}),
   };
   const external = createFloodExternal({
     record: actions.record,
@@ -558,6 +569,8 @@ function mountFloodSituations(
     now: Date.now,
     // Plan 018, L2: R-display and R-slider start the flood ladder (only with flood-ladder=1).
     ...(floodLadderOn(search) ? { ladder: true } : {}),
+    // Plan 018, FS1: D7's sibling signs, only when the card poses through a sibling (signs=1 with a family).
+    ...(fs.bySibling ? { signPoseable: () => true } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),

@@ -199,7 +199,14 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // the URL carries statements=1 (features/flood-statement.ts). Flood has no
   // engine: a statement is posed only through window.__hazbot.statement.pose,
   // within the page's rules. Without the switch nothing of it is created.
-  const floodStatement = mountFloodStatement(ctx, actions.record, page.id, window.location.search);
+  // Plan 018, unit FS1: with signs=1 and family= as well, a sibling poses every flood statement on a sign.
+  const floodStatement = mountFloodStatement(
+    ctx,
+    actions.record,
+    page.id,
+    window.location.search,
+    family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
+  );
   // Plan 014, unit P1: the flood chooser, only on a flood page whose URL
   // carries both claims=1 and model=recorded:<name> naming a flood file
   // (features/engine.ts mountFloodChooser): a recorded file's picks, checked

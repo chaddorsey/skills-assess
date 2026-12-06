@@ -47,6 +47,11 @@
 // held by a different sibling than the rival was, whenever the family has two
 // or more. One sign at a time: a second posing (only the debug handle makes
 // one on a visit) replaces the sign that was up.
+//
+// Plan 018, unit FS1 (docs/completion/018-FS1.md): the same poser on flood, behind `signs=1` with `family=`
+// (features/flood-statement.ts): given flood's table (`FLOOD_STATEMENTS`), flood's sign wordings
+// (`FLOOD_SIGN_WORDINGS`) and flood's run lifecycle (`runOpen`, flood-statement.ts `floodRunOpen`). Every option has
+// wildfire's default, so wildfire's calls are unchanged.
 import {
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENTS,
@@ -129,9 +134,13 @@ export function createFamilyPoser(o: {
   readonly table?: StatementTableLike;
   // Plan 012 G13c: the sign wordings for `table`'s statements (default wildfire's).
   readonly signWordings?: SignWordings;
+  // Plan 018, unit FS1: whether a run is open in the record, by the simulation's own run lifecycle (flood passes
+  // features/flood-statement.ts `floodRunOpen`). Default: `runOpen` above (wildfire's calls keep their bytes).
+  readonly runOpen?: (entries: readonly EvidenceEntry[]) => boolean;
 }): FamilyPoser {
   const table = o.table ?? WILDFIRE_STATEMENTS;
   const signWordings = o.signWordings ?? WILDFIRE_SIGN_WORDINGS;
+  const isRunOpen = o.runOpen ?? runOpen;
   return {
     siblings: [...o.siblings],
     async pose(id, supportSeq) {
@@ -140,7 +149,7 @@ export function createFamilyPoser(o: {
       if (!row || !sibling) return null;
       const enter = await o.dispatch({ source: "rules", action: { type: "familyEnter", siblings: [sibling] } }).completed;
       if (!enter.ok) return null;
-      if (runOpen(o.record.entries())) return null;
+      if (isRunOpen(o.record.entries())) return null;
       const shown = await o.dispatch(signRequest(sibling, row, signWordings)).accepted;
       if (!shown.ok) return null;
       const posing = o.record.append({
