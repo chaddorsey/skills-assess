@@ -1,7 +1,7 @@
 ---
 title: "feat: the Lab water model beside the Flood Explorer, linked: a mechanism tested in one model, its consequence in the other (adapter, stage and switching, recording, facts, claims, tours, scaffolding)"
 type: feat
-status: L0 done (merged to main 2026-12-06); O2, O3, O4 (with an exception), O6 answered 2026-12-06 (section 7a); O5 awaiting confirmation
+status: L0 done (merged to main 2026-12-06); O2 to O6 answered 2026-12-06 (section 7a); units L1 onward to be rewritten on plan 019's common framework
 date: 2026-12-05
 ---
 
@@ -685,11 +685,16 @@ one; O5) yes, I think? Explain; O6) yes".
   runs).
 - **O3:** accepted as recommended.
 - **O4:** accepted with the owner's exception: the Lab model is the open flood page's companion, AND a guided page has
-  it where the corresponding page of the module had the Lab model. Orchestrator's reading (best guess, to confirm):
+  it where the corresponding page of the module had the Lab model. Orchestrator's reading (confirmed by the owner, below):
   the module's own Lab pages, a2p5 ("Water Model", the water-table interactive) and a3p2 ("That's how we flow", the
   permeability interactive), become real guided pages of the flood curriculum, not testing-only; no other guided flood
   page gains a Lab tab.
-- **O5:** "yes, I think? Explain" — explanation given in conversation; awaiting the owner's confirmation.
+- **O5:** "yes, I think? Explain". Explained (2026-12-06): one model, two setups (a2p5 water table: Starting Water
+  Level menu, rain slider, play/reset, follow droplet; a3p2 permeability: rain slider, play/reset, follow droplet; same
+  model, different interactive definition); recommended = one `lab` simulation with two page setups, each its own
+  companion choice; rejected = a new combined interactive (students would not see the curriculum's model). The owner:
+  "yes on that description of O5." **Accepted as recommended.**
+- **O4 confirmed:** asked whether the reading above is right, the owner: "correct on O4."
 - **O6:** accepted as recommended.
 
 ## 8. Standing rules, boundaries, bail-outs, rejected options, open questions, risks
