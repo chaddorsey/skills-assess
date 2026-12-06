@@ -1550,6 +1550,48 @@ on 2026-12-06 after the owner said the page was answered; 17 of 17. `yes` means 
 - **G1-16:** after the units above: merge `lab-model`, run the full browser gate once, merge to `main` (owner's yes;
   no push).
 
+## Amendment 2026-12-06 (owner's triad answers T1-T10; FT2 restated), by the orchestrator (Claude Opus 5.5)
+
+**The owner's words, verbatim (conversation of 2026-12-06):** "Triad answers -- 1) your suggestions, yes; 2) Triads /
+disputes are the family mode for statements -- they don't degrade to two or one card -- the interface presents claims
+to accept otherwise; 3) yes; 4) Approve the wordings and the opinion answer -- we can move ahead with these; 5) yes;
+6) sure; 7) right now, we only offer sibling signs for triad disputes -- later soon we will offer a different
+single-sibling "debate me" option, but not yet; 8) yes; 9) if we're equipped, let's switch it on for both so we can
+test and tweak unless there's a good reason not to; 10) yes."
+
+**What changes:**
+- **The family presents statements only as triads (disputes).** Answers 2 and 7 replace T2's "triad, then the sign pair
+  (D7), then the card" with **triad, else the interface's card**, and replace T7. A triad is posed only with at least
+  as many siblings as it has signs; otherwise the claim is presented on the interface's card. No single sibling sign is
+  a product path: FS1's one-sign posing stays behind `signs=1` as a test switch, never default-on; D7's sign
+  preference (`signs: "preferred"`) stays inert. A single-sibling "debate me" move is future work, not planned here.
+  Instruction sent to the FS1/FT1 agent on 2026-12-06 before its report.
+- **P4's recurrence dispute** (two signs, ST-F-037 against ST-F-038, answer d5 "siblings hold the two readings") is
+  kept as built (answer 6, "sure"); it is a dispute by design, not a degraded triad.
+- **Answer 4:** PROP-F-O1, O2, O3 and PROP-F-R1 enter the flood statement table through `authored/` with their approved
+  words unchanged; the opinion answer ("Can't test: this statement is an opinion") is offered on the three opinion
+  statements. All 17 flood triads become posable. Done in FT2.
+- **Answer 9 (both sims):** the poser is sim-neutral (FT1 makes the debug handle work on wildfire). A rule on wildfire
+  needs its own trigger: wildfire has no situations table (its engine is `engine=causal`, the statement row policy).
+  FT1's note states what that needs; FT2 builds flood's rule and, if FT1 shows wildfire is equipped, a wildfire rule
+  behind the same switch; otherwise FT2 reports what is missing.
+- **Open (asked of the owner 2026-12-06):** wildfire with `family=` already poses every statement on a single sibling
+  sign (plan 007 T6). Whether answer 7 retires that too.
+
+### FT2 (restated; after FT1 and RC1 merge, since both change files it needs)
+
+- The rule (T1 (a) and (c)): a triad replaces the R-card when the card's claim is a triad's target and the student is
+  at P2 or P3 for it; and at the route steps (an effect attested, then a triad on its condition; two factor claims
+  attested, then TR-F-03 and TR-F-16). Stall (T1 (b)) waits for a definition.
+- Precedence: triad, else the interface's card; each triad once per student, except brought back beside a later run
+  (I4). Pick: one per showing opens that statement's card; the other signs come down; with no pick, the signs come
+  down at the next Start (T3). Pages: wherever all its statements can be posed (T5). Budget: one card, quiet interval,
+  never during a run (T8). The pick is recorded but is not a stance (T10). Siblings never ask "Why?" (e1).
+- Store: the four proposals into the statement table, and the opinion answer on the opinion statements (answer 4).
+- Switch `triads=1` (default-on comes with DF1, G1-1). Done when: unit tests per rule; a browser spec where a triad
+  comes up from the rule on a flood page and its pick opens a card; H2's product path rerun with triads on (aggregates:
+  triads raised, cards replaced), reported, not a gate; standard gates.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
