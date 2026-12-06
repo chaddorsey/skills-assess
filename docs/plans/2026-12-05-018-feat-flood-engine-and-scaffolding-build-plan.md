@@ -1255,6 +1255,11 @@ now on: no module under `apps/activity/src/claims/`, `engine/` or a simulation's
 3. Readings for G1: resource offers do not count against S1's budget; the recurrence trigger is the first answer on a
    risk card; cards appear when there is no family.
 
+**Browser check of the merge (queued run `018-wave6-merge`, tree `06985da`, 2026-12-05 21:58 to 22:19; summary
+`/tmp/hazbot-e2e/e2e-018-wave6-merge-summary.txt`):** `claims-demo` 3 passed (5.5 min; it loads again after the JSON
+fix, and its intermittent wildfire test passed this time); `flood-chooser` 2 passed; `flood-situations` 1 passed;
+`flood-revisit` 1 passed; `flood-resources` 2 passed; `ct-report` 1 passed. Every spec unedited by this check.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
