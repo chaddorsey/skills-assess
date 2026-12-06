@@ -155,15 +155,18 @@ test("RC1, RC2: a card arrives in the tray, Hazbot walks beside the tray and poi
     const t = d.querySelector('[data-testid="resource-view-title"]') as HTMLElement;
     const p = d.querySelector("p") as HTMLElement;
     const px = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize);
-    // The width of one "0" at the line's size (CSS's ch), for the line length in characters.
-    const probe = document.createElement("span");
-    probe.textContent = "0".repeat(100);
-    probe.style.font = getComputedStyle(p).font;
-    probe.style.position = "absolute";
-    d.appendChild(probe);
-    const ch = probe.getBoundingClientRect().width / 100;
-    probe.remove();
-    return { titlePx: px(t), linePx: px(p), lineChars: p.getBoundingClientRect().width / ch, titleTop: t.getBoundingClientRect().top - d.getBoundingClientRect().top };
+    // The characters on the line's first row, counted in the rendered text (a range per character).
+    const node = p.firstChild as Text;
+    const r = document.createRange();
+    const topOf = (i: number) => {
+      r.setStart(node, i);
+      r.setEnd(node, i + 1);
+      return r.getBoundingClientRect().top;
+    };
+    const top0 = topOf(0);
+    let firstRow = 0;
+    while (firstRow < node.length && Math.abs(topOf(firstRow) - top0) < 2) firstRow++;
+    return { titlePx: px(t), linePx: px(p), firstRowChars: firstRow, titleTop: t.getBoundingClientRect().top - d.getBoundingClientRect().top };
   });
   await expect.poll(async () => (await dispatched(page, "goHome")).length, { timeout: STEP_MS }).toBe(1);
   await page.waitForTimeout(800);

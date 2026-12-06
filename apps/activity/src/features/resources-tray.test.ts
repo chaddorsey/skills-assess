@@ -476,7 +476,7 @@ describe("RC2: the larger view is a large modal, its text at a reading size", ()
     const rule = (sel: string) => html.slice(html.indexOf(`      ${sel} {`), html.indexOf("}", html.indexOf(`      ${sel} {`)));
     expect(rule(".resource-view")).toContain("font: 400 23px/1.5 system-ui, sans-serif;");
     expect(rule(".resource-view-title")).toContain("font: 700 32px/1.25 system-ui, sans-serif;");
-    expect(rule(".resource-view-body > p")).toContain("max-width: 70ch;");
+    expect(rule(".resource-view-body > p")).toContain("max-width: 34em;");
     expect(html).not.toContain("fitText");
     expect(readFileSync(join(process.cwd(), "src", "features", "resources.ts"), "utf8")).not.toContain("fontSize");
   });

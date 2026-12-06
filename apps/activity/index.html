@@ -170,7 +170,8 @@
          modal, 80% of the viewport's width and height, centred over the page
          (RC1's was a 560 px dialog over the simulation). Its text is at a
          reading size from the top: the title 32 px, the lines 23 px, about
-         70 characters a line (the orchestrator's RC2 review; "scaled to fill"
+         70 characters a line (34em: "ch" is the width of a "0", wider than
+         an average letter, so 70ch gave about 100 characters a line) (the orchestrator's RC2 review; "scaled to fill"
          is for a picture, and no card has one). */
       .resource-view {
         position: fixed;
@@ -202,7 +203,7 @@
         font-size: inherit;
       }
       .resource-view-body > p {
-        max-width: 70ch;
+        max-width: 34em;
         margin: 0.5em 0 0;
       }
       .resource-view-title {
