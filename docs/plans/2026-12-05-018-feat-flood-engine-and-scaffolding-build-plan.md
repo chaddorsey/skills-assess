@@ -1808,6 +1808,26 @@ moves, report why and do not re-pin).
 
 **Then:** DF1 (defaults on, family included, draft words visible), then G1-16.
 
+## Amendment 2026-12-06 (SC1 review), by the orchestrator (Claude Opus 5.5)
+
+SC1 (`docs/completion/018-SC1.md`) accepted and merged into `flood-engine` (`f36d7da`, no conflicts). Gates rerun by
+the orchestrator on the merged tree: tsc exit 0 in all five; vitest 53 / 167 / 341 / 148; activity 3303 passed, 6
+skipped (FT2's 3273 + 30); gate C clean; test:scripts 249 pass, 0 fail; pedagogy-check 21; pedagogy-surface 0;
+check-no-notify ok; replay sha1 `2ffbf03f…`; H2 product path with every switch off `49b21b12…` (orch-root).
+- **Triad timing measured (`HAZBOT_E2_TRIADS=1`, 306 records):** triads delivered 29 → 116; R-card delivered 152 → 72;
+  cards plus triads 181 → 188 (the reference's 188 cards); all moves 1,732 (reference 1,732). Lost to "one card
+  already" 129 → 94; held at a leave 118 → 35. FT2's timing kept as option `triadWaitsForClose` (default false).
+- **G1-6 sized (opt-in tally `HAZBOT_E2_FIRSTRUN=1`, counts only):** of 864 cards delivered (no triads), 88 come before
+  any completed run while a run is paused past the peak (now posed with `situations=1`); 63 come with no run open
+  (amendment 11 still refuses them).
+- **Departures accepted:** (1) G1-13's hold is also wired on wildfire's recorded proposer (`model=recorded:`): G1-13
+  names "a recorded or model proposer" and the owner said yes; it acts only under `model=recorded:`. (2)
+  `flood-situations-chooser.test.ts`'s amendment-11 case changed its expected values (old: no support, two
+  `action-rejected`; new: ST-F-042's support, one `action-rejected`), the exact reversal G1-6 asks for; the old values
+  kept in a comment. (3) FT2's three T8 budget tests run under `triadWaitsForClose: true`, no expected value changed.
+- **Not verified in a browser:** a triad delivered at a pause past the peak; a card before any completed run without
+  `opening=`; a held proposal released. `claims-demo` and `inspector` queued by the orchestrator after the merge.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
