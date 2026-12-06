@@ -20,8 +20,11 @@ import {
 import { deriveAffordanceUse } from "../../../claims/affordances";
 import { deriveExperiences } from "../../../claims/experiences";
 import { deriveTransitionMenu } from "../../../claims/menu";
+import { checkMomentPick, MOMENT_PAGE_REVEALS, type Carried, type PickCheck } from "../../../claims/pick";
 import { deriveClaimsWithinReach } from "../../../claims/reach";
 import { deriveClaimStates } from "../../../claims/state";
+import { createFloodScaffold, type FloodDecision } from "../../../engine/external/flood-scheduler";
+import { isFloodStudentAct, type FloodCandidate, type FloodSituationFacts, type FloodSituationRowId } from "../../../engine/external/flood-situations";
 import { parseExport } from "../../../evidence/export";
 import { deriveFloodFacts } from "../facts/fold";
 import { createFloodRunTracker } from "../run-lifecycle";
@@ -80,6 +83,17 @@ const fix = (id: (typeof SWITCH_IDS)[number]): boolean => FIXES.has(id);
 const FIXES_LABEL =
   FIXES_RAW === undefined ? null : FIXES.size === 0 ? "none" : FIX_IDS.every((m) => FIXES.has(m)) ? ["all", ...[...FIXES].filter((x) => !(FIX_IDS as readonly string[]).includes(x)).sort()].join("+") : [...FIXES].sort().join("+");
 const FIXES_ON = FIXES.size > 0;
+// ---- Plan 018, unit H2: HAZBOT_E2_PRODUCT=1 replaces the harness's own copies of the situations rows, the budget
+// (scheduler) and the moment check by the product's: engine/external/flood-situations.ts and flood-scheduler.ts
+// (createFloodScaffold, driven entry by entry) and claims/pick.ts checkMomentPick. Everything else (the facts: runs,
+// pauses, seen-enough moments from B1's curves, stances from the codes, visits; the triggers, situations, positions,
+// "Why?" and evidence tables; reach's check of non-moment picks; E2's hindsight priority variant) stays the harness's.
+// The converted records hold no `time-course` and no `statement` entries, so the product is shown the record with
+// synthetic entries carrying the harness's facts (see "H2: the product path" below). Needs HAZBOT_E2_FIXES; output
+// to analysis/e3-out/<fixes>+product/ (the aggregates carry no mark of the switch, so the two runs can be compared
+// byte for byte), plus h2-diag.json there (adapter counts only).
+const PRODUCT = process.env.HAZBOT_E2_PRODUCT === "1";
+if (PRODUCT && ROOT && FIXES_LABEL === null) throw new Error("HAZBOT_E2_PRODUCT=1 needs HAZBOT_E2_FIXES (plan 018 H2: all,D8-strict)");
 // Reach's page fact depends only on the map and the page (reach.ts pageFact), so it is cached across students.
 const PAGE_REVEAL = new Map<string, string>();
 
@@ -285,7 +299,9 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
   it("runs the situations, triggers, budget, interface prompts and the chooser check; writes on the data side only", () => {
     const AN = path.join(ROOT!, "analysis");
     const recDir = path.join(AN, "records");
-    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", FIXES_LABEL);
+    const outDir = FIXES_LABEL === null ? path.join(AN, "e2-out") : path.join(AN, "e3-out", PRODUCT ? `${FIXES_LABEL}+product` : FIXES_LABEL);
+    // H2 only: what the adapter did (counts, no id), written beside the aggregates, never into them.
+    const H2D: Record<string, number> = {};
     for (const f of [path.join(AN, "b1-out", "curves.json"), path.join(AN, "codes", "merged", "answer-codes.jsonl"), path.join(AN, "c3-out", "page-visits.csv")]) {
       if (!existsSync(f)) throw new Error(`E2 needs ${path.relative(ROOT!, f)} (run B1, the C1 merge and C3 first)`);
     }
@@ -449,13 +465,46 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         if (!PAGE_REVEAL.has(k)) for (const x of deriveClaimsWithinReach(MAP, PATHS, lens.L1.states, lens.L1.exps, page).claims) PAGE_REVEAL.set(`${page}|${x.id}`, x.page.reveals);
         return PAGE_REVEAL.get(k)!;
       };
-      const chooserCheck = (which: "L1" | "L3", page: string, claim: string | null, move: string | null, seq: number, atMoment = false): string => {
+      // The lens's states, experiences and affordance use as they stood at `seq`, and reach on the page then.
+      const reachAt = (which: "L1" | "L3", page: string, seq: number) => {
         const L = lens[which];
         const t = seq * L.scale;
         const states: ClaimEvidenceStates = { ...L.states, claims: L.states.claims.map((c) => ({ ...c, predicted: hAt(c.predicted, seqT, t), produced: hAt(c.produced, runPieceT, t), consulted: hAt(c.consulted, seqT, t), stated: hAt(c.stated, seqT, t) })) };
         const exps: ExperienceFacts = { ...L.exps, experiences: L.exps.experiences.map((x) => (x.observable ? { ...x, pieces: x.pieces.filter((p) => Math.max(...p.seqs) <= t) } : x)), skills: L.exps.skills.map((x) => (x.observable ? { ...x, pieces: x.pieces.filter((p) => Math.max(...p.seqs) <= t) } : x)) };
         const aff: AffordanceUseFacts = { ...L.aff, affordances: L.aff.affordances.map((a) => (a.observable ? { ...a, pieces: a.pieces.filter((p) => p.seq <= t), used: a.pieces.some((p) => p.seq <= t) } : a)) };
-        const reach = deriveClaimsWithinReach(MAP, PATHS, states, exps, page);
+        return { exps, aff, reach: deriveClaimsWithinReach(MAP, PATHS, states, exps, page) };
+      };
+      // H2: a pick at a moment, checked by the product's checkMomentPick (claims/pick.ts) on the same lens, page and
+      // time as the harness's own check below, with the menu derived as the product derives a moment menu
+      // (claims/snapshot-part.ts buildMomentMenus: option `atMoment`, only for a claim whose page reveals it in
+      // full, in part or as a separate page piece). The menu options, moves table and channel are E2's chooser's
+      // (plan 014: `floodProposals`, MOVES, channel `proposal`), so the E2.4 tables keep measuring the same chooser;
+      // what is carried is the move's own form (a card: an intent naming the claim; a point: lookAt and pointAt,
+      // with no targets, which pick.ts checks by action type alone). A move the harness's menu does not have
+      // (MENU_MOVE null) is not checked, as in the harness. The product's answer is written in the harness's words.
+      const momentCheckProduct = (which: "L1" | "L3", page: string, claim: string, move: string | null, seq: number, momentClaim: string): string => {
+        const { exps, aff, reach } = reachAt(which, page, seq);
+        const facts = reach.claims.find((x) => x.id === claim);
+        if (!facts) return "moment: not a claim of the map";
+        if (move === null) return MOMENT_PAGE_REVEALS.includes(facts.page.reveals) ? "new-move-at-moment" : `moment: page ${facts.page.reveals}`;
+        const part = { sim: "flooding-model", page, reach: { claims: reach.claims.map((x) => ({ id: x.id, reveals: x.page.reveals, inReach: x.inReach, outOfReachBecause: x.outOfReachBecause })) }, menus: [], menusFor: [] } as unknown as Parameters<typeof checkMomentPick>[0];
+        const menus = MOMENT_PAGE_REVEALS.includes(facts.page.reveals) ? [deriveTransitionMenu(MAP, PATHS, reach, claim, { affordanceUse: aff, experiences: exps, floodProposals: true, atMoment: true })] : [];
+        const carried: Carried = move === "attend:hazbot" ? { form: "actions", types: ["lookAt", "pointAt"] } : { form: "intent", target: claim };
+        const r: PickCheck = checkMomentPick(part, { claim, move }, carried, { claim: momentClaim }, menus, undefined, "proposal");
+        if (r.ok) return "accepted";
+        if (r.code === "pick-not-within-reach") {
+          const pg = / page \S+ (\S+)$/.exec(r.reason);
+          return r.reason.includes("is not a claim of the") ? "moment: not a claim of the map" : pg && r.reason.includes("at its moment") ? `moment: page ${pg[1]}` : `product: ${r.code} (not the moment's claim)`;
+        }
+        if (r.code === "pick-not-on-menu") return "not-on-menu";
+        if (r.code === "pick-not-available") {
+          const nn = /cannot be used now: (.+)$/.exec(r.reason);
+          return nn ? `not-now:${nn[1]!.split(", ").sort().join("+")}` : `product: ${r.code} (channel)`;
+        }
+        return `product: ${r.code}`;
+      };
+      const chooserCheck = (which: "L1" | "L3", page: string, claim: string | null, move: string | null, seq: number, atMoment = false): string => {
+        const { exps, aff, reach } = reachAt(which, page, seq);
         // H1, M1 (TD6, the owner's D3 (a)): a pick made at a seen-enough moment about that moment's claim is checked by
         // the moment check, not by reach: the page can reveal the claim (in-full, in-part-only or separate-page-piece),
         // the move is on a menu derived for it with reach's within-reach assertion skipped for that claim only, and the
@@ -580,7 +629,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
 
       // ---- Seen-enough moments: every L3 produced piece, timed at the first pause that met the claim's group
       // during its run(s), else the run's end or cut. One per claim per run.
-      interface Moment { claim: string; page: string; seq: number; at: number; how: "pause" | "natural end" | "cut"; runStarts: number[]; attended: boolean; attendedRefined: boolean }
+      interface Moment { claim: string; page: string; seq: number; at: number; how: "pause" | "natural end" | "cut"; runStarts: number[]; lastStart: number; attended: boolean; attendedRefined: boolean }
       const moments: Moment[] = [];
       const seenKey = new Set<string>();
       for (const c of l3States.claims) {
@@ -643,7 +692,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
           const showing = tab ?? "graph";
           // The moment happens on the page where the last arm was completed when that is later than the piece's run.
           const momentPage = collapsed ? ((bySeq.get(seq)?.rung as string | null) ?? last.page) : last.page;
-          moments.push({ claim: c.id, page: momentPage, seq, at: atOf(seq), how, runStarts: rs.map((r) => r.start), attended, attendedRefined: attended || disp.includes(showing) });
+          moments.push({ claim: c.id, page: momentPage, seq, at: atOf(seq), how, runStarts: rs.map((r) => r.start), lastStart: last.start, attended, attendedRefined: attended || disp.includes(showing) });
         }
       }
       moments.sort((a, b) => a.seq - b.seq || a.claim.localeCompare(b.claim));
@@ -739,6 +788,179 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
       A.perStudent.whyFully.push(whyFullyN);
       A.perStudent.evidence.push(evidenceN);
 
+      // ---- H2: the product path. The product's scaffold (createFloodScaffold: T1's trigger reader, S1's rows, S1's
+      // scheduler with S2's additions, FLOOD_SCAFFOLD_DEFAULTS) is shown the record entry by entry, with synthetic
+      // entries for what the converted records lack, all renumbered in record order:
+      //  - a `time-course` entry right after each entry that anchors a read: every pause of an open run (readAt
+      //    "pause"; its conditions are the harness's seenOf groups, so a pause meeting A fires `paused-past-peak`),
+      //    every run end and cut (its series, so S1 and S2 are decided there; a natural end meets A, a cut the
+      //    groups of its recorded outcome), and every harness moment (each moment is carried by the read at its
+      //    entry, so the trigger reader fires `seen-enough` there; its run is the moment's last run, `with` the others);
+      //  - a `statement` answer (agree for asserted, disagree for denied, wonder otherwise; rung null) for every
+      //    coded stance with exactly one claim, placed immediately before the first run end or cut at or after its
+      //    time and stamped with that entry's time (the harness's S2 reads `s.t <= run end`), so R-suggest reads the
+      //    last card answer as M9 has it. Placed there because a statement answer is an act for the product
+      //    (isFloodStudentAct) while the harness counts no answer save as an act unless the save names the visit's
+      //    page; at a run end (itself an act at that time) it moves no quiet interval and no first act;
+      //  - a `thinking` entry for every answer save the harness counts as an act (on the visit's page, inside the
+      //    visit), placed after the entries at or before its time.
+      // The facts the product reads are injected through the options S1 provides for this: `seenEnough` (reads,
+      // moments, and each leave with a run open, its conditions met by reads before the leave, as F2 defines it),
+      // `facts` (those, plus each claim's stances as of the entry's time: every coded stance, as the harness's
+      // revisit reads them), `pageReveals` (the harness's reach page fact). Deliveries: before each entry every
+      // candidate due before it is delivered (at or before it for an entry that is not an act, as
+      // replayFloodScaffold does), but only before the harness's leave time of the visit (C3's page visits); at the
+      // record's end a synthetic page leave decides what is still pending. Only candidates of the nine module pages
+      // inside a harness visit are counted (the live scaffold mounts on those pages only).
+      interface Decided { c: Candidate; delivered: boolean; why: string; T: number; momentClaim: string | null }
+      const prod = new Map<number, { decided: Decided[]; heldOffered: number; held: number }>();
+      if (PRODUCT) {
+        const KIND: Readonly<Record<FloodSituationRowId, MoveKind>> = { "R-revisit": "revisit-S9b", "R-card": "pose-card-S7", "R-suggest": "suggest-S2", "R-display": "point-display-S4", "R-slider": "point-slider-S1", "R-first-run": "offer-first-run-P0" };
+        const groupsOf = (seen: Record<Group, boolean>) => GROUPS.filter((g) => seen[g]);
+        // Anchors: original seq -> page -> what its time-course carries.
+        interface Anchor { page: string; read: { start: number; how: "pause" | "natural end" | "cut"; conditions: Group[] } | null; end: boolean; moments: Moment[] }
+        const anchors = new Map<number, Map<string, Anchor>>();
+        const anchorOf = (seq: number, page: string): Anchor => {
+          const m = anchors.get(seq) ?? anchors.set(seq, new Map()).get(seq)!;
+          return m.get(page) ?? m.set(page, { page, read: null, end: false, moments: [] }).get(page)!;
+        };
+        for (const p of pauses) anchorOf(p.seq, p.page).read = { start: p.runStart, how: "pause", conditions: groupsOf(p.seen) };
+        for (const r of runs) {
+          if (r.endSeq === null) continue;
+          const a = anchorOf(r.endSeq, r.page);
+          a.end = true;
+          const cut = cuts.find((c) => c.startedSeq === r.startedSeq);
+          a.read = { start: r.startedSeq, how: r.how === "natural" ? "natural end" : "cut", conditions: r.how === "natural" ? ["A"] : cut ? groupsOf(cut.seen) : [] };
+        }
+        for (const m of moments) anchorOf(m.seq, m.page).moments.push(m);
+        // Injected stance answers and act saves, by time.
+        const stmts = placed.filter((s) => Object.keys(s.claims).length === 1).map((s) => ({ t: s.t, claim: Object.keys(s.claims)[0]!, v: s.claims[Object.keys(s.claims)[0]!]! }));
+        const actSaves = saves.filter((s) => visits.some((v) => s.page === v.page && s.at >= v.startAt && s.at < v.leaveAt)).map((s) => s.at).sort((a, b) => a - b);
+        const aug: EvidenceEntry[] = [];
+        const nseq = new Map<number, number>();
+        const reads: { seq: number; courseSeq: number; startedSeq: number; how: "pause" | "natural end" | "cut"; hour: number; staleHours: null; conditions: Group[]; page: string }[] = [];
+        const pendingMoments: { m: Moment; courseSeq: number; anchor: number }[] = [];
+        const push = (e: Obj): number => {
+          const seq = aug.length + 1;
+          aug.push({ ...e, seq } as unknown as EvidenceEntry);
+          return seq;
+        };
+        let si = 0;
+        let ti = 0;
+        const endSeqs = new Set(runs.flatMap((r) => (r.endSeq === null ? [] : [r.endSeq])));
+        for (let i = 0; i < entries.length; i++) {
+          const e = entries[i]!;
+          if (endSeqs.has(e.seq)) {
+            if (!isFloodStudentAct(e)) bump(H2D, "run ends that are not a student act");
+            while (si < stmts.length && stmts[si]!.t <= e.at) {
+              const s = stmts[si++]!;
+              const response = s.v === "asserted" ? "agree" : s.v === "denied" ? "disagree" : "wonder";
+              const seq = aug.length + 1;
+              push({ at: e.at, rung: null, kind: "statement", statementId: s.claim, posedSeq: seq, response, actor: "student", assistance: "unaided", supportSeq: null, causeSeq: null });
+              bump(H2D, "statements injected");
+            }
+          }
+          const ns = push(e as unknown as Obj);
+          nseq.set(e.seq, ns);
+          for (const a of (anchors.get(e.seq) ?? new Map<string, Anchor>()).values()) {
+            const readAt = a.read?.how === "pause" ? { readAt: "pause" } : a.read?.how === "cut" ? { readAt: "cut" } : {};
+            const cs = push({ at: e.at, rung: a.page, kind: "time-course", endedSeq: ns, ...readAt, actor: "system", assistance: "unaided", supportSeq: null, causeSeq: null });
+            bump(H2D, "time-course entries injected");
+            if (a.read) reads.push({ seq: ns, courseSeq: cs, startedSeq: a.read.start, how: a.read.how, hour: 0, staleHours: null, conditions: a.read.conditions, page: a.page });
+            for (const m of a.moments) pendingMoments.push({ m, courseSeq: cs, anchor: ns });
+          }
+          const nextAt = i + 1 < entries.length ? entries[i + 1]!.at : Number.POSITIVE_INFINITY;
+          while (ti < actSaves.length && actSaves[ti]! < nextAt) {
+            push({ at: actSaves[ti++]!, rung: null, kind: "thinking", actor: "student", assistance: "unaided", supportSeq: null, causeSeq: null });
+            bump(H2D, "act saves injected");
+          }
+        }
+        bump(H2D, "statements after the last run end (not injected: no close reads them)", stmts.length - si);
+        // Stance answers the harness would not count as acts (outside every visit of their own page), for the note.
+        // Read starts in the renumbered record (the run's start entry is an original entry).
+        const rs = (seq: number) => nseq.get(seq)!;
+        const productReads = reads.map((r) => ({ ...r, startedSeq: rs(r.startedSeq) }));
+        const productMoments = pendingMoments.map(({ m, courseSeq, anchor }) => ({
+          claim: m.claim, condition: CLAIM_SEEN[m.claim]!, startedSeq: rs(m.lastStart), run: null, seq: anchor, courseSeq, hour: 0, how: m.how, staleHours: null,
+          with: m.runStarts.filter((x) => x !== m.lastStart).map(rs).sort((a, b) => a - b), page: m.page,
+        }));
+        // Leaves with a run open: the visit's next `rung` entry; conditions met by reads before the leave (F2).
+        const leftOpen: { leftSeq: number; startedSeq: number; paused: boolean; conditionsMet: Group[] }[] = [];
+        const endRung = aug.length + 1;
+        for (const v of visits) {
+          const idx = entries.findIndex((x) => x.seq === v.endSeq);
+          const leftSeq = idx + 1 < entries.length ? nseq.get(entries[idx + 1]!.seq)! : endRung;
+          const r = runs.find((x) => x.page === v.page && x.startedSeq <= v.endSeq && (x.endSeq === null || x.endSeq > v.endSeq));
+          if (!r) continue;
+          const met = pauses.some((p) => p.runStart === r.startedSeq && p.seen.A && p.seq <= v.endSeq);
+          leftOpen.push({ leftSeq, startedSeq: rs(r.startedSeq), paused: false, conditionsMet: met ? ["A"] : [] });
+        }
+        const stanceRows = (t: number, page: string): FloodSituationFacts["claimTiers"] => {
+          const rows = new Map<string, { seq: number; response: string }[]>();
+          let n = 0;
+          for (const s of placed) {
+            if (s.t > t) continue;
+            for (const c of Object.keys(s.claims)) (rows.get(c) ?? rows.set(c, []).get(c)!).push({ seq: -1e9 + n++, response: s.claims[c] === "asserted" ? "agree" : s.claims[c] === "denied" ? "disagree" : "wonder" });
+          }
+          return { page, claims: [...rows].map(([id, stances]) => ({ id, stances, kind: null, position: { pageCanReveal: false, path: null, position: null } })) } as unknown as FloodSituationFacts["claimTiers"];
+        };
+        const seenEnoughOf = (es: readonly EvidenceEntry[], page: string): FloodSituationFacts["seenEnough"] => {
+          const last = es[es.length - 1]?.seq ?? 0;
+          return {
+            reads: productReads.filter((r) => r.courseSeq <= last && r.page === page),
+            moments: productMoments.filter((m) => m.courseSeq <= last && m.page === page),
+            visits: [],
+            leftOpen: leftOpen.filter((l) => l.leftSeq <= last),
+          } as unknown as FloodSituationFacts["seenEnough"];
+        };
+        const scaffold = createFloodScaffold({
+          seenEnough: seenEnoughOf,
+          facts: (es, page) => ({ seenEnough: seenEnoughOf(es, page), claimTiers: stanceRows(es[es.length - 1]?.at ?? 0, page) }),
+          pageReveals: (page, claim) => pageRevealOf(claim, page) ?? null,
+        });
+        // Drive it; attribute decisions to harness visits.
+        const visitOfRung = new Map(visits.map((v, i) => [nseq.get(v.startSeq)!, i]));
+        let cur: number | null = null;
+        const heldBy = new Map<string, number>();
+        const slot = (i: number) => prod.get(i) ?? prod.set(i, { decided: [], heldOffered: 0, held: 0 }).get(i)!;
+        const take = (ds: readonly FloodDecision[]) => {
+          for (const d of ds) {
+            const c: FloodCandidate = d.candidate;
+            if (cur === null || !PAGES.includes(c.page) || visits[cur]!.page !== c.page) {
+              bump(H2D, "decisions outside a harness visit (not counted)");
+              continue;
+            }
+            const why = d.outcome === "delivered" ? "" : d.why === "did it unaided first (a run started)" ? "student did it unaided first (a run started)" : d.why === "did it unaided first (looked)" ? "student did it unaided first (looked)" : (d.why ?? `product: ${d.outcome}`);
+            if (d.why === "held: offered at the next entry") {
+              slot(cur).held++;
+              heldBy.set(c.page, (heldBy.get(c.page) ?? 0) + 1);
+            }
+            slot(cur).decided.push({ c: { kind: KIND[c.row], claim: c.claim, at: c.at, situation: c.situation }, delivered: d.outcome === "delivered", why, T: d.at, momentClaim: c.check === "moment" ? (c.moment?.claim ?? c.claim) : null });
+          }
+        };
+        const deliverBefore = (e: { at: number } | null, act: boolean) => {
+          const cap = cur === null ? Number.POSITIVE_INFINITY : visits[cur]!.leaveAt;
+          for (let t = scaffold.nextDue(); t !== null && t < cap && (e === null || t < e.at || (!act && t <= e.at)); t = scaffold.nextDue()) take(scaffold.deliver(t));
+        };
+        for (const e of aug) {
+          deliverBefore(e, isFloodStudentAct(e));
+          const step = scaffold.observe(e);
+          take(step.decisions);
+          if (e.kind === "rung") {
+            cur = visitOfRung.get(e.seq) ?? null;
+            if (cur !== null) {
+              const page = visits[cur]!.page;
+              slot(cur).heldOffered += heldBy.get(page) ?? 0;
+              heldBy.delete(page);
+            }
+          }
+        }
+        deliverBefore(null, false);
+        const lastAt = aug[aug.length - 1]?.at ?? 0;
+        take(scaffold.observe({ seq: aug.length + 1, at: lastAt, rung: null, kind: "rung", enteredRung: "h2-end-of-record", actor: "system", assistance: "unaided", supportSeq: null, causeSeq: null } as unknown as EvidenceEntry).decisions);
+        bump(H2D, "records driven");
+      }
+
       // ---- Per visit: triggers, situations, candidate moves, the budget, the chooser.
       const studentLine: Obj = { opaque: o, visits: [] as Obj[] };
       let sitTotal = 0;
@@ -746,7 +968,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
       const pagesSeen = new Set<string>();
       const heldForReturn = new Map<string, Candidate[]>(); // H1, M6: cards held by a run at leave, per page
       const leftOpenBefore = new Set<string>(); // pages left with a run open, not past the peak (S1 at the next entry)
-      for (const v of visits) {
+      for (const [vi, v] of visits.entries()) {
         pagesSeen.add(v.page);
         const ev = entries.filter((e) => e.seq >= v.startSeq && e.seq <= v.endSeq);
         const studentEv = ev.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.rung === v.page);
@@ -783,7 +1005,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         const latestStance = (c: string, t: number) => [...placed].reverse().find((s) => s.t <= t && s.claims[c] !== undefined) ?? null;
         // H1, M6 (D8): cards held by a run when the student last left this page are offered at this entry (`returned`).
         for (const c of heldForReturn.get(v.page) ?? []) {
-          A.h1.heldOfferedAtTheNextEntry++;
+          if (!PRODUCT) A.h1.heldOfferedAtTheNextEntry++;
           add({ ...c, at: v.startAt });
         }
         heldForReturn.delete(v.page);
@@ -844,7 +1066,8 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         if (FIXES_ON) {
           // H1, M4's check: candidates (and below, delivered moves) for both members of a pair at one moment.
           for (const [kind, key] of [["pose-card-S7", "candidatesS7"], ["point-display-S4", "candidatesS4"]] as const) {
-            const xs = cands.filter((c) => c.kind === kind);
+            // H2: the product's candidates of this visit in place of the harness's.
+            const xs = (PRODUCT ? (prod.get(vi)?.decided ?? []).map((d) => d.c) : cands).filter((c) => c.kind === kind);
             if (xs.some((a) => COUNTERPART.has(a.claim ?? "") && xs.some((b) => b.claim === COUNTERPART.get(a.claim!) && b.at === a.at))) A.h1.pairBothAtOneMoment[key]++;
           }
         }
@@ -962,7 +1185,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
           // H1, M6 (D8): a card still held by a run when the student leaves is offered at the next entry to the page.
           if (fix("M6") && why === "a run in progress until the student left" && visits.some((w) => w.page === v.page && w.startSeq > v.endSeq)) {
             why = "held: offered at the next entry";
-            A.h1.heldToTheNextEntry++;
+            if (!PRODUCT) A.h1.heldToTheNextEntry++;
             (heldForReturn.get(v.page) ?? heldForReturn.set(v.page, []).get(v.page)!).push(c);
           }
           timed.push({ c, T: why ? null : T, why });
@@ -984,6 +1207,67 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         timed.sort((a, b) => (a.T ?? Infinity) - (b.T ?? Infinity) || a.c.at - b.c.at || a.c.kind.localeCompare(b.c.kind));
         // H1, M2 (D5): the budget admits candidates in the priority order, then time (the variant E2 ran beside it).
         if (fix("M2")) timed.sort((a, b) => PRIORITY.indexOf(a.c.kind) - PRIORITY.indexOf(b.c.kind) || (a.T ?? Infinity) - (b.T ?? Infinity));
+        if (PRODUCT) {
+          // H2: the product scheduler's decisions for this visit (in the order it took them), with the delivered
+          // moves' effects counted exactly as below; the chooser's moment picks go to the product's moment check.
+          const P = prod.get(vi) ?? { decided: [], heldOffered: 0, held: 0 };
+          A.h1.heldOfferedAtTheNextEntry += P.heldOffered;
+          A.h1.heldToTheNextEntry += P.held;
+          let delivered = 0;
+          const deliveredHere: Candidate[] = [];
+          for (const x of P.decided) {
+            const row = (A.candidates[x.c.kind] ??= {});
+            bump(row, "candidates");
+            if (!x.delivered) {
+              bump(row, `suppressed: ${x.why.replace(/^budget: two moves already this visit$/, "budget (two moves already this visit)").replace(/^budget: one card already this visit$/, "budget (one card already this visit)")}`);
+              continue;
+            }
+            delivered++;
+            bump(row, "delivered");
+            if (CARD.has(x.c.kind) && runningAt(v.page, x.T)) A.cardsDuringRun++;
+            const seq = Math.max(v.startSeq, Math.min(v.endSeq, seqAt(x.T)));
+            for (const L of ["L1", "L3"] as const) {
+              const r = x.momentClaim !== null && x.c.claim !== null ? momentCheckProduct(L, v.page, x.c.claim, MENU_MOVE[x.c.kind], seq, x.momentClaim) : chooserCheck(L, v.page, x.c.claim, MENU_MOVE[x.c.kind], seq, false);
+              bump(((A.chooser[L] ??= {})[x.c.kind] ??= {}), r);
+              // The same pick through the harness's own moment check, to separate the check from the scheduler.
+              if (x.momentClaim !== null) bump(H2D, `moment picks, ${L}: harness's own check ${chooserCheck(L, v.page, x.c.claim, MENU_MOVE[x.c.kind], seq, true) === r ? "agrees" : "differs"}`);
+            }
+            deliveredHere.push(x.c);
+            bump(A.h1.deliveredBySituation, x.c.situation);
+            if (CARD.has(x.c.kind)) {
+              const open = runs.find((r) => r.page === v.page && atOf(r.startedSeq) <= x.T && (r.endSeq === null || atOf(r.endSeq) > x.T));
+              if (open && !runningAt(v.page, x.T)) {
+                const past = pauses.some((p) => p.runStart === open.startedSeq && p.seen.A && atOf(p.seq) <= x.T);
+                A.h1.cardsDeliveredAtAPause[past ? "pastThePeak" : "notPastThePeak"]++;
+              }
+            }
+            if (x.c.kind === "pose-card-S7") {
+              A.h1.signs.s7Delivered++;
+              if (fix("D7-signs") && signPairFor(x.c.claim!, v.page)) {
+                A.h1.signs.s7DeliveredWithAPair++;
+                bump(A.h1.signs.byClaim, x.c.claim!);
+              }
+            }
+            bump((A.deliveredByKindClaimKind[x.c.kind] ??= {}), x.c.claim ? kindOf(x.c.claim) : "no claim named");
+            bump((A.deliveredByKindPosition[x.c.kind] ??= {}), x.c.claim ? positionOf(x.c.claim, v.page, x.T) : "no claim named");
+            if (x.c.claim) bump((A.deliveredByClaim[x.c.kind] ??= {}), x.c.claim);
+          }
+          for (const [kind, key] of [["pose-card-S7", "deliveredS7"], ["point-display-S4", "deliveredS4"]] as const) {
+            const xs = deliveredHere.filter((c) => c.kind === kind);
+            if (xs.some((a) => COUNTERPART.has(a.claim ?? "") && xs.some((b) => b.claim === COUNTERPART.get(a.claim!) && b.at === a.at))) A.h1.pairBothAtOneMoment[key]++;
+          }
+          for (const x of P.decided.filter((d) => d.c.kind === "pose-card-S7")) {
+            A.h1.signs.s7Candidates++;
+            if (fix("D7-signs") && signPairFor(x.c.claim!, v.page)) A.h1.signs.s7CandidatesWithAPair++;
+          }
+          A.candidatesPerVisit.push(P.decided.length);
+          A.deliveredPerVisit.push(delivered);
+          (A.deliveredPerVisitByPage[v.page] ??= []).push(delivered);
+          bump(A.visitsPerPage, v.page);
+          deliveredTotal += delivered;
+          (studentLine.visits as Obj[]).push({ page: v.page, n: v.n, trig, sit, delivered, timed: P.decided.map((x) => ({ kind: x.c.kind, claim: x.c.claim, situation: x.c.situation, delivered: x.delivered, why: x.why })) });
+          continue;
+        }
         let delivered = 0;
         let cards = 0;
         const deliveredHere: Candidate[] = [];
@@ -1109,8 +1393,9 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
       kindPaths: sorted(Object.fromEntries(Object.entries(A.kindPaths).map(([k, v]) => [k, sorted(v)]))),
       ...(FIXES_ON ? { h1: { ...A.h1, deliveredBySituation: sorted(A.h1.deliveredBySituation), signs: { ...A.h1.signs, byClaim: sorted(A.h1.signs.byClaim) } } } : {}),
     };
-    // The design's hard rule: never a card while a run is in progress.
-    expect(out.cardsDuringRun).toBe(0);
+    // The design's hard rule: never a card while a run is in progress. (H2: checked after writing, so that a product
+    // run that breaks it still leaves its aggregates to compare.)
+    if (!PRODUCT) expect(out.cardsDuringRun).toBe(0);
     expect(out.refusals).toBe(0);
     mkdirSync(outDir, { recursive: true });
     const agg = JSON.stringify(out, null, 2) + "\n";
@@ -1118,6 +1403,10 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
     writeFileSync(path.join(outDir, "e2-aggregates.json"), agg);
     const stu = studentsLines.join("\n") + "\n";
     writeFileSync(path.join(outDir, "students.jsonl"), stu);
+    if (PRODUCT) {
+      writeFileSync(path.join(outDir, "h2-diag.json"), JSON.stringify(sorted(H2D), null, 2) + "\n");
+      expect(out.cardsDuringRun).toBe(0);
+    }
     const sha = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 16);
     console.log(`[e2] records ${out.records}, refusals ${out.refusals}; sha256 aggregates ${sha(agg)}, students ${sha(stu)}`);
   }, 3_600_000);
