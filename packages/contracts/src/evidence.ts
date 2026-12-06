@@ -65,6 +65,9 @@ export const EVIDENCE_KINDS = [
   "attachment",
   // Added by plan 005, unit V8 (K3, K13; owner's answer B1).
   "replay",
+  // Added by plan 019, unit N1 (the owner's notes on run cards): placed
+  // before `rationale`, which stays last as plan 019 section 6b requires.
+  "note",
   // Added by plan 018, unit I1 (technical decision TD3): a reply to "Why?".
   "rationale",
 ] as const;
@@ -595,6 +598,28 @@ export interface AttachmentEntry extends EntryBase, AssistanceStamp {
 
 export type SavedRunEntry = SavedEntry | UnsavedEntry | AttachmentEntry;
 
+// ---- Notes on saved items (plan 019, unit N1; the owner, 2026-12-06) --------
+//
+// The student's brief text note on a saved item (a card on the shelf): one
+// entry per change. `text` is the note as it now stands, trimmed, one line, at
+// most NOTE_MAX_CHARS characters; null when the student emptied it (the note
+// removed). The item's note is the `text` of its latest `note` entry
+// (apps/activity/src/evidence/note.ts, `noteOf`). An entry is written only
+// when the note changes: a skipped prompt, or an edit that leaves the words as
+// they were, writes nothing.
+//
+// The student's own record, nothing more: no assistance stamp (no support
+// prompts it; the ladder never sees it), not a `student-event`, so no run
+// tracker, policy, ladder, situation, family member or engine fact reads it.
+// The text is never judged, scored or read by the page. No field is a score,
+// a verdict or a rating.
+export const NOTE_MAX_CHARS = 140;
+export interface NoteEntry extends EntryBase {
+  readonly kind: "note";
+  readonly item: string;
+  readonly text: string | null;
+}
+
 // ---- Replay (plan 005, unit V8; K11, K13, amendment 75) ---------------------
 //
 // The record gets ONLY these from a replay (K13; R14): that the student opened
@@ -673,6 +698,7 @@ export type EvidenceEntry =
   | UnsavedEntry
   | AttachmentEntry
   | ReplayEntry
+  | NoteEntry
   | RationaleEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
