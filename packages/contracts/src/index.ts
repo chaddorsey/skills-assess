@@ -16,6 +16,7 @@ export * from "./sims/flood-seen-enough";
 export * from "./sims/flood-claim-tiers";
 export * from "./sims/flood-levee-banks";
 export * from "./sims/connected-bio-spaces";
+export * from "./sims/lab";
 export * from "./sims/wildfire-page-table";
 export * from "./statements/wildfire";
 export * from "./statements/wildfire-nodes";

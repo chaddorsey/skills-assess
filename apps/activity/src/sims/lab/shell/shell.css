@@ -1,0 +1,148 @@
+/* The Lab water model's shell (plan 016, unit L0, option A). Drawn after Lab's
+   look (lab src/sass/lab/_interactive-components.sass at 79ef76b): Lato, the
+   light-grey gradient buttons with 0.7em corners, a disabled component at
+   opacity 0.7. Sizes are in em; shell.js sets the font size from the width. */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+body {
+  font-family: Lato, Verdana, Geneva, sans-serif;
+  color: #333;
+}
+.lab-interactive {
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0.5em 0.7em 0 0.5em;
+}
+.lab-interactive.error {
+  padding: 1em;
+  color: #a00;
+}
+#model-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--model-aspect, 2.8);
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+#model-container iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#bottom {
+  padding-top: 0.5em;
+  text-align: center;
+}
+#bottom .row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.2em;
+  margin-bottom: 0.4em;
+}
+.component {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+.lab-disabled {
+  opacity: 0.7;
+}
+button {
+  font-family: inherit;
+  font-size: 1em;
+}
+.interactive-button button,
+.playback button {
+  background: linear-gradient(#fafafa, #c2c2c2);
+  border: 1px solid #ccc;
+  border-radius: 0.7em;
+  color: #333;
+  text-shadow: 0 1px 0 #eee;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+.interactive-button button {
+  width: 100%;
+  padding: 0.4em 1em;
+}
+.interactive-button button:disabled {
+  cursor: default;
+}
+.interactive-button button:active:not(:disabled),
+.playback button:active {
+  background: linear-gradient(#e6e6e6, #fff);
+  border: 1px solid #aaa;
+  border-bottom: 1px solid #888;
+}
+.interactive-slider {
+  width: 14em;
+  padding: 0 0.7em;
+}
+.interactive-slider .title {
+  font-size: 0.9em;
+  margin-bottom: 0.15em;
+}
+.interactive-slider .slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.interactive-slider input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  accent-color: #777;
+}
+.interactive-slider .end svg {
+  width: 1.5em;
+  height: 1.5em;
+  display: block;
+}
+.playback {
+  display: inline-flex;
+  gap: 0.5em;
+}
+.playback button {
+  width: 2.6em;
+  height: 2.2em;
+  padding: 0.2em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.playback svg {
+  width: 1.2em;
+  height: 1.2em;
+  display: block;
+}
+.playback .icon-pause { display: none; }
+.playback .playing .icon-pause { display: inline; }
+.playback .playing .icon-play { display: none; }
+.pulldown .label-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+}
+.pulldown .label {
+  font-size: 0.9em;
+}
+.pulldown select {
+  font-family: inherit;
+  font-size: 1em;
+  min-width: 7em;
+  padding: 0.2em 0.4em;
+  border: 1px solid #aaa;
+  border-radius: 0.3em;
+  background: linear-gradient(#fafafa, #e0e0e0);
+}

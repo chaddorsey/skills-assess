@@ -1,0 +1,22 @@
+[
+  {
+    "id": "a2p5",
+    "title": "Water Model",
+    "sourceActivity": 2,
+    "sourcePage": 5,
+    "embedRef": "103720",
+    "params": {
+      "interactive": "water-table"
+    }
+  },
+  {
+    "id": "a3p2",
+    "title": "That's how we flow",
+    "sourceActivity": 3,
+    "sourcePage": 2,
+    "embedRef": "103723",
+    "params": {
+      "interactive": "water-permeability"
+    }
+  }
+]

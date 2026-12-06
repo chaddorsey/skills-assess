@@ -14,5 +14,22 @@
   "coachmarks": {
     "url": "https://github.com/concord-consortium/coachmarks.git",
     "commit": "ace70bc11f84333f3737286bc87400755a524bb3"
+  },
+  "lab": {
+    "url": "https://github.com/concord-consortium/agentscript-models.git",
+    "commit": "bf713f1392aaf3da13dbe8cde1f3790b4fc5a84e",
+    "submodules": {
+      "lib/agentscript": "https://github.com/concord-consortium/agentscript.git",
+      "lib/iframe-phone": "https://github.com/concord-consortium/iframe-phone.git",
+      "lib/shutterbug.js": "https://github.com/concord-consortium/shutterbug.js.git"
+    }
+  },
+  "lab-interactives-site": {
+    "url": "https://github.com/concord-consortium/lab-interactives-site.git",
+    "commit": "d1942de00d4b644fedd573a2dc32f8121764abb3"
+  },
+  "lab-framework": {
+    "url": "https://github.com/concord-consortium/lab.git",
+    "commit": "79ef76bbc0f8cae65b8593a7ada969878c580305"
   }
 }

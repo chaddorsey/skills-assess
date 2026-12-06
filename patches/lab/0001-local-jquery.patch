@@ -1,0 +1,30 @@
+From 21ab4cb0ef9cad54babb9711203827871f9bd715 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] water: load jQuery and jQuery UI from the repository's own
+ copies
+
+lab-embeddable.html loads jQuery 1.11.3, jQuery UI 1.10.3 and its
+smoothness theme from code.jquery.com and ajax.googleapis.com. Load the
+copies this repository already carries under
+air-pollution/bower_components (jQuery 1.11.1, jQuery UI 1.10.3, theme
+1.10.4) so the page runs with no request to a CDN.
+
+diff --git a/water/lab-embeddable.html b/water/lab-embeddable.html
+index 9bc025c..c3f89eb 100644
+--- a/water/lab-embeddable.html
++++ b/water/lab-embeddable.html
+@@ -3,10 +3,10 @@
+ <head>
+   <meta charset="UTF-8">
+   <title>Water Model</title>
+-  <link href="//code.jquery.com/ui/1.10.3/themes/smoothness/jquery-ui.css" rel="stylesheet" type="text/css" />
++  <link href="../air-pollution/bower_components/jqueryui/themes/smoothness/jquery-ui.css" rel="stylesheet" type="text/css" />
+   <link href="css/water.css" rel="stylesheet" type="text/css" />
+-  <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+-  <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
++  <script src="../air-pollution/bower_components/jquery/dist/jquery.min.js"></script>
++  <script src="../air-pollution/bower_components/jqueryui/ui/minified/jquery-ui.min.js"></script>
+   <script src="../lib/agentscript/agentscript.js"></script>
+   <script src="../lib/agentscript/coffee-script.js"></script>
+   <script src="../lib/import-export.coffee" type="text/coffeescript"></script>

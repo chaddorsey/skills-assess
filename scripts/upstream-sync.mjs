@@ -41,6 +41,14 @@ export const readLock = (lockPath, name = DEFAULT_SIM) => {
   if (!entry || !/^[0-9a-f]{40}$/.test(entry.commit) || !entry.url) {
     throw new Error(`${lockPath}: entry "${name}" needs a url and a full 40-char commit sha`);
   }
+  // Optional: the submodules this key needs, path -> anonymous https url (plan 016, L0). Only
+  // these are fetched; others the upstream declares stay absent. The commit each is checked out
+  // at is the one the pinned superproject records, so the pin still names everything.
+  if (entry.submodules !== undefined) {
+    const ok = entry.submodules && typeof entry.submodules === 'object' && !Array.isArray(entry.submodules) &&
+      Object.entries(entry.submodules).every(([p, u]) => /^[A-Za-z0-9._/-]+$/.test(p) && !p.includes('..') && /^https:\/\//.test(u));
+    if (!ok) throw new Error(`${lockPath}: entry "${name}" submodules must map relative paths to https urls`);
+  }
   return entry;
 };
 
@@ -59,7 +67,7 @@ export const listPatches = (patchesDir) =>
  * @param {{cloneDir: string, patchesDir: string, url: string, commit: string, log?: (s: string) => void}} o
  * @returns {{head: string, applied: string[], fetched: boolean, cloned: boolean}}
  */
-export const syncUpstream = ({ cloneDir, patchesDir, url, commit, log = () => {} }) => {
+export const syncUpstream = ({ cloneDir, patchesDir, url, commit, submodules = {}, log = () => {} }) => {
   let cloned = false;
   let fetched = false;
 
@@ -108,7 +116,33 @@ export const syncUpstream = ({ cloneDir, patchesDir, url, commit, log = () => {}
     log(`applied ${file}`);
   }
 
-  return { head: git(cloneDir, ['rev-parse', 'HEAD']), applied, fetched, cloned };
+  const submoduleHeads = syncSubmodules(cloneDir, submodules, log);
+  return { head: git(cloneDir, ['rev-parse', 'HEAD']), applied, fetched, cloned, submoduleHeads };
+};
+
+// Checks out each named submodule at the commit the superproject's HEAD records, from the url
+// the lock gives (an upstream may declare a git:// url GitHub no longer serves). Returns
+// {path: sha}. Network: a clone or fetch of a submodule only when its commit is absent.
+export const syncSubmodules = (cloneDir, submodules, log = () => {}) => {
+  const heads = {};
+  for (const [sub, subUrl] of Object.entries(submodules).sort(([a], [b]) => a.localeCompare(b))) {
+    const line = git(cloneDir, ['ls-tree', 'HEAD', sub]);
+    const m = /^160000 commit ([0-9a-f]{40})\t/.exec(line);
+    if (!m) throw new Error(`submodule ${sub} is not a submodule at HEAD`);
+    const name = git(cloneDir, ['config', '-f', '.gitmodules', '--get-regexp', '^submodule\\..*\\.path$'])
+      .split('\n').map((l) => l.split(' ')).find(([, p]) => p === sub)?.[0].replace(/^submodule\.|\.path$/g, '');
+    if (!name) throw new Error(`submodule ${sub} is not declared in .gitmodules`);
+    git(cloneDir, ['config', `submodule.${name}.url`, subUrl]);
+    git(cloneDir, ['-c', 'protocol.file.allow=always', 'submodule', 'update', '--init', '--checkout', '--force', '--', sub],
+      { stdio: ['ignore', 'pipe', 'inherit'] });
+    const subDir = path.join(cloneDir, sub);
+    disablePush(subDir);
+    git(subDir, ['clean', '-fdq']);
+    heads[sub] = git(subDir, ['rev-parse', 'HEAD']);
+    if (heads[sub] !== m[1]) throw new Error(`submodule ${sub} is at ${heads[sub]}, not ${m[1]}`);
+    log(`submodule ${sub} at ${heads[sub]}`);
+  }
+  return heads;
 };
 
 // One clone and one patch series per simulation, both named by its lock entry.
@@ -128,10 +162,11 @@ const main = () => {
     process.exit(1);
   }
   const { cloneDir, patchesDir, lockPath } = defaultPaths(repoRoot, name);
-  const { url, commit } = readLock(lockPath, name);
+  const { url, commit, submodules } = readLock(lockPath, name);
   try {
-    const r = syncUpstream({ cloneDir, patchesDir, url, commit, log: (s) => console.log(`[upstream-sync] ${s}`) });
+    const r = syncUpstream({ cloneDir, patchesDir, url, commit, submodules, log: (s) => console.log(`[upstream-sync] ${s}`) });
     console.log(`[upstream-sync] HEAD ${r.head} (pin ${commit} + ${r.applied.length} patch(es))`);
+    for (const [sub, sha] of Object.entries(r.submoduleHeads)) console.log(`[upstream-sync] submodule ${sub} ${sha}`);
   } catch (e) {
     console.error(`[upstream-sync] FAILED: ${e.message}`);
     process.exit(1);
