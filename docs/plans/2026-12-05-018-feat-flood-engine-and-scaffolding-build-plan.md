@@ -1138,6 +1138,15 @@ bail out again); (b) add them to `RECORDED_DESCRIPTORS`, extend the pinned list 
 the items reach neither lens; (c) a third descriptor list outside the rule inputs; or hold R1 until G1. Recommended:
 (a). R1 does not block S2, L2 or P4; H2 and X1 run without R1's items until it is answered.
 
+**The owner's answer, 2026-12-05 (verbatim):** "I'm fine with changing the rules if we're just adding a row in a way
+that comports with our goals". **Applied as option (a):** R1 adds its descriptors to `DESCRIPTORS` and re-pins the
+replay sha1 (and any other pin that lists descriptors), only under these conditions, each checked and recorded in
+R1's note: (1) the diff of the replay output, old against new, consists only of new descriptor rows and, if a new
+descriptor fires on a flood fixture, that row's counts; (2) every critical-thinking indicator row and every systems
+profile rating in the replay output is byte-identical; (3) no wildfire item changes; (4) the new descriptors are
+unscored and never negative (S4), a skipped "Why?" is no item, and no reply text is read. If any condition fails,
+bail out and report — do not decide. Every re-pinned value is listed old and new in R1's note and here.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
