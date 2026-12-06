@@ -1635,6 +1635,27 @@ files, 843 passed, 4 skipped.
   (`9eb4d9c6…` at `529f4ec`; `f57baece…` after GF1), because the harness takes claim states from the product's readers.
   X1's note did not report it. Recorded; it is a comparison column, not a pinned value.
 
+## Amendment 2026-12-06 (RC1 review), by the orchestrator (Claude Opus 5.5)
+
+RC1 (`docs/completion/018-RC1.md`) accepted and merged into `flood-engine` after GF1. Checked by the orchestrator on
+the merged tree: contracts vitest 53 passed; activity tsc exit 0; activity vitest (`--maxWorkers=3`) 186 files, 3199
+passed, 6 skipped (3156 + GF1's 9 + RC1's 34); pictures 2 and 3 of `docs/completion/018-RC1-shots/` viewed.
+- **Pinned edit accepted:** `SURFACE_IDS` gains `tray-card` (`packages/contracts/src/contracts.test.ts`'s whole-list
+  assertion edited, as unit E4 did for `thinking`), with the two generated lists regenerated. Authorised by the owner's
+  direction (Hazbot points at resource cards) and G1-9 (a target per card).
+- **No close label:** the larger view closes by its title, Escape or a click outside; no new wording row.
+- **Seen in the pictures, for the owner:** Hazbot points from its home at the lower left, so its arm reads as pointing
+  into the simulation, not at the tray (a walk to the tray is not built); no ring (`pulse` takes only a simulation
+  anchor). The larger view is a dialog about 560 px wide over the simulation, not a large modal.
+- **The measure (`docs/analysis/flood-data/RC1-resources-measure.md`, aggregates, 306 records, 3,400 visits, on the
+  pre-GF1 product path):** statement cards delivered 848 without resource offers, 767 with (-81, 9.6%; revisits 286 →
+  264, cards 178 → 154, suggestions 384 → 349), every loss to the two-move limit; display points 237 → 200; resource
+  offers 2,641 candidates, 1,071 delivered. This is the kind of limit the owner excluded ("as long as that won't limit
+  what we want to do in problematic ways"); asked of the owner 2026-12-06, with the orchestrator's recommendation that
+  resource offers not count against `maxMoves` (keep their own limit, the quiet interval and never during a run).
+- **Note for later briefs:** there is no `CLAUDE.md` in this repository (both GF1 and RC1 found none); the standing
+  rules are this plan's sections "Standing rules (carried)", "Boundaries" and "Bail-outs".
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
