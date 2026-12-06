@@ -30,6 +30,18 @@
 // follow the lifecycle over every student-event, whoever caused it, as the
 // card's run numbering does; so "run-ended index n" is "run n completed".
 // Pure: no clock, no DOM.
+//
+// Plan 018, unit F2 (design section 4 item 6, "one meaning of a visit"): the
+// run lifecycle follows the facts' rule for a leave and a return. Before F2 a
+// `rung` entry gave the reader a fresh lifecycle; the facts fold
+// (sims/flooding-model/facts/fold.ts) reads each page's student-events as one
+// stream across all its visits, so a run left open on a page was still open on
+// return there, and a Start on return was a resume. Now the reader keeps one
+// lifecycle PER PAGE (keyed by the `rung` entry's `enteredRung`), carried
+// across visits: a `rung` entry switches to that page's lifecycle (a fresh one
+// on a first visit). The current tab still starts unknown at each visit
+// (unchanged). Plan 014's literal counts (flood-triggers.test.ts) are
+// unchanged: each of its visits is a page's first.
 import type { EvidenceEntry, FloodProposalTrigger, SimRunTracker } from "@hazbot/contracts";
 import { createFloodRunTracker } from "../../sims/flooding-model/run-lifecycle";
 
@@ -40,12 +52,20 @@ export interface FloodTriggerReader {
 const SETTINGS: ReadonlySet<string> = new Set(["RainIntensityUpdated", "StormDurationUpdated", "StartingWaterLevelUpdated"]);
 
 export function createFloodTriggerReader(): FloodTriggerReader {
-  let tracker: SimRunTracker = createFloodRunTracker();
+  // Plan 018, F2: one lifecycle per page, carried across visits (the header).
+  // Entries read before any `rung` entry share the lifecycle under `null`.
+  const trackers = new Map<string | null, SimRunTracker>();
+  const trackerOf = (page: string | null): SimRunTracker => {
+    let t = trackers.get(page);
+    if (t === undefined) trackers.set(page, (t = createFloodRunTracker()));
+    return t;
+  };
+  let tracker: SimRunTracker = trackerOf(null);
   let tab: string | null = null;
   return {
     read(e) {
       if (e.kind === "rung") {
-        tracker = createFloodRunTracker();
+        tracker = trackerOf(e.enteredRung);
         tab = null;
         return null;
       }

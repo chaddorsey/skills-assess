@@ -14,4 +14,4 @@ export { floodGaugeLocator, readGaugeMarkers, FLOOD_GAUGE_NAMES, type GaugeMarke
 export { floodMapLocator, floodPlaceLocator, isFloodPlace, FLOOD_PLACE_TABLE, FLOOD_RIVER_NAMES, type FloodPeriod, type PlaceImage, type PlacePin } from "./places";
 export { floodCamera, floodControls, FLOOD_CAMERA_LIMITS, FLOOD_CAMERA_READ_ONLY_REASON, type FloodCamera } from "./camera";
 // Plan 011, unit F7: the run's time course from the simulation's own datasets (read only).
-export { readFloodTimeCourse, type FloodTimeCourseRead, type FloodTimeCourseRefusal } from "./time-course";
+export { readFloodTimeCourse, readFloodTimeCourseSince, type FloodTimeCourseRead, type FloodTimeCourseRefusal, type FloodTimeCourseSinceRead } from "./time-course";

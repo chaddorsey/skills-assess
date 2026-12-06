@@ -32,6 +32,29 @@
 // `window.__hazbot.flood.timeCourseLog()` lists what was written and why
 // anything was not.
 //
+// Plan 018, unit F2 (the plan's "Amendment 2026-12-05 (M0 and F2)"): with a
+// SECOND switch, `tiers=1` (beside `facts=1`; alone it does nothing), the page
+// also keeps the series of unfinished runs, so that what a student saw in a
+// paused or cut run can be judged (sims/flooding-model/facts/seen-enough.ts):
+//  - while a run is running, once a second, it reads ONLY the points added
+//    since its last read (`readFloodTimeCourseSince`, the same read of the same
+//    datasets as `readFloodTimeCourse`; nothing is pressed, set, called or
+//    listened to inside the simulation's frame) and appends them to its own
+//    copy, which it keeps until the next run starts (M0's "incremental" reader:
+//    0 to 14 simulated hours stale at a cut, 36 of 36 cuts judged right, reads
+//    under 0.1 ms);
+//  - at a pause (the simulation's `SimulationStopped` while a run is open) it
+//    reads the series whole, as at a natural end (M0: exact at every pause),
+//    and appends a `time-course` entry with `readAt: "pause"` tied to the pause
+//    entry (not again at a pause that adds no hour);
+//  - at a cut (the entry that abandons the open run: `SimulationEnded` with
+//    another reason, or Restart / Reload), whose series the simulation has
+//    already emptied (M0), it appends the KEPT series as a `time-course` entry
+//    with `readAt: "cut"` tied to that entry, if it holds a point;
+//  - at a natural end it reads the last points and notes whether the kept
+//    series equals the `time-course` entry F7 wrote (`liveReadLog()`).
+// Without `tiers=1` none of this exists: no timer, no read, no entry.
+//
 // What this does not do: it adds no `engine` member to the flood adapter
 // (`engine=causal` stays refused on flood), calls no policy, dispatches
 // nothing, creates no element and sends nothing anywhere. The only entries it
@@ -41,16 +64,22 @@
 // nothing is read or written.
 import { FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, type EvidenceEntry, type FloodFacts, type FloodSnapshot, type MenuInterest, type StreamEvent } from "@hazbot/contracts";
 import { createReachIn } from "@hazbot/sim-host";
-import { readFloodTimeCourse, type FloodTimeCourseRead } from "@hazbot/sim-host/sims/flooding-model";
+import { readFloodTimeCourse, readFloodTimeCourseSince, type FloodTimeCourseRead, type FloodTimeCourseSinceRead } from "@hazbot/sim-host/sims/flooding-model";
+import type { FloodSeenEnough, SimRunTracker } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
-import { expectedPointsOf, timeCourseDraft, timeCourseWanted } from "../evidence/time-course";
+import { expectedPointsOf, timeCourseDraft, timeCourseWanted, type TimeCourseSeries } from "../evidence/time-course";
 import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
-import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
+import { createFloodRunTracker, floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import type { FeatureContext } from "../main";
 
 export const FLOOD_FACTS_PARAM = "facts";
 export const floodFactsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_FACTS_PARAM) === "1";
+// Plan 018, F2: the live reads' switch (needs facts=1).
+export const FLOOD_TIERS_PARAM = "tiers";
+export const floodTiersOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_TIERS_PARAM) === "1";
+// Plan 018, F2: the interval of the incremental read (the amendment's "once a second").
+export const LIVE_READ_INTERVAL_MS = 1000;
 
 const FLOOD_KEY = "flooding-model";
 
@@ -59,12 +88,31 @@ export type TimeCourseLogLine =
   | { readonly endedSeq: number; readonly written: number }
   | { readonly endedSeq: number | null; readonly notWritten: string };
 
+// Plan 018, F2: one line of `liveReadLog()` (only with tiers=1).
+export type LiveReadLogLine =
+  | { readonly at: "pause" | "cut"; readonly eventSeq: number | null; readonly written: number; readonly points: number }
+  | { readonly at: "pause" | "cut"; readonly eventSeq: number | null; readonly notWritten: string }
+  | { readonly at: "natural end"; readonly eventSeq: number | null; readonly keptPoints: number; readonly keptEqualsEntry: boolean | null; readonly why?: string };
+
+export interface LiveReadStatus {
+  readonly reading: boolean;
+  readonly reads: number;
+  readonly refused: number;
+  readonly keptPoints: number;
+}
+
 export interface FloodFactsHandle {
   facts(): FloodFacts;
   // Plan 012, G11: `{ claims: true }` supplies flood's claim table.
+  // Plan 018, F2: `{ tiers: true }` adds the `seenEnough` part.
   snapshot(options?: FloodSnapshotOptions): FloodSnapshot;
   // Plan 011, F7: every natural end the page handled, in order.
   timeCourseLog(): TimeCourseLogLine[];
+  // Plan 018, F2: the snapshot's `seenEnough` part (built with tiers), as plain JSON.
+  seenEnough(): FloodSeenEnough;
+  // Plan 018, F2 (tiers=1 only; empty / not reading otherwise).
+  liveReadLog(): LiveReadLogLine[];
+  liveStatus(): LiveReadStatus;
 }
 
 export interface FloodSnapshotOptions {
@@ -72,10 +120,19 @@ export interface FloodSnapshotOptions {
   readonly interest?: MenuInterest;
   // Plan 012, G12: the claim ids whose menus are carried.
   readonly menusFor?: readonly string[];
+  // Plan 018, F2: adds the `seenEnough` part.
+  readonly tiers?: boolean;
 }
 
 // The read of a finished run's series (the bridge's flood reader by default).
 export type TimeCourseReader = (expectedPoints: number) => FloodTimeCourseRead;
+// Plan 018, F2: the incremental read (the bridge's by default) and the timer.
+export type TimeCourseSinceReader = (from: number) => FloodTimeCourseSinceRead;
+export interface LiveReadOptions {
+  readonly readSince?: TimeCourseSinceReader;
+  // Calls `fn` every `ms` until the returned function is called.
+  readonly every?: (fn: () => void, ms: number) => () => void;
+}
 
 const isNaturalEnd = (e: StreamEvent): boolean =>
   e.name === "SimulationEnded" && (e.data as { reason?: unknown } | null | undefined)?.reason === "ByItself";
@@ -90,6 +147,7 @@ export function mountFloodFacts(
   page: string,
   search: string,
   readTimeCourse?: TimeCourseReader,
+  live?: LiveReadOptions,
 ): FloodFactsHandle | null {
   if (!floodFactsOn(search)) return null;
   if (ctx.sim.key !== FLOOD_KEY) {
@@ -135,19 +193,154 @@ export function mountFloodFacts(
       not(end.seq, String(error instanceof Error ? error.message : error));
     }
   });
+  const liveLog: LiveReadLogLine[] = [];
+  const liveReads = floodTiersOn(search) ? mountLiveReads(ctx, record, read, frame, liveLog, live) : null;
   const handle: FloodFactsHandle = {
     facts: () => JSON.parse(JSON.stringify(deriveFloodFacts(record.entries(), page))) as FloodFacts,
-    snapshot: (options?: FloodSnapshotOptions) =>
-      options?.claims === true
-        ? buildFloodSnapshot(record.entries(), page, {
-            map: FLOOD_CLAIM_MAP,
-            paths: FLOOD_CLAIM_PATHS,
-            ...(options.interest ? { interest: options.interest } : {}),
-            ...(options.menusFor ? { menusFor: options.menusFor } : {}),
-          })
-        : buildFloodSnapshot(record.entries(), page),
+    snapshot: (options?: FloodSnapshotOptions) => {
+      const claims =
+        options?.claims === true
+          ? {
+              map: FLOOD_CLAIM_MAP,
+              paths: FLOOD_CLAIM_PATHS,
+              ...(options.interest ? { interest: options.interest } : {}),
+              ...(options.menusFor ? { menusFor: options.menusFor } : {}),
+            }
+          : undefined;
+      // Plan 018, F2: without `tiers` the call is exactly as before.
+      return options?.tiers === true ? buildFloodSnapshot(record.entries(), page, claims, { tiers: true }) : claims ? buildFloodSnapshot(record.entries(), page, claims) : buildFloodSnapshot(record.entries(), page);
+    },
     timeCourseLog: () => log.map((l) => ({ ...l })),
+    seenEnough: () => JSON.parse(JSON.stringify(buildFloodSnapshot(record.entries(), page, undefined, { tiers: true }).seenEnough)) as FloodSeenEnough,
+    liveReadLog: () => liveLog.map((l) => ({ ...l })),
+    liveStatus: () => liveReads?.status() ?? { reading: false, reads: 0, refused: 0, keptPoints: 0 },
   };
   ctx.debug.flood = handle;
   return handle;
+}
+
+// ---- Plan 018, unit F2: the live reads (tiers=1). See the header.
+
+const lastEntryOf = (entries: readonly EvidenceEntry[], event: StreamEvent): EvidenceEntry | undefined => {
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i]!;
+    if (e.kind === "student-event" && e.data === event.data && e.name === event.name) return e;
+  }
+  return undefined;
+};
+
+function mountLiveReads(
+  ctx: Partial<Pick<FeatureContext, "host">>,
+  record: Pick<EvidenceRecord, "entries"> & Partial<Pick<EvidenceRecord, "append">>,
+  read: TimeCourseReader | null,
+  frame: FeatureContext["frame"] | undefined,
+  log: LiveReadLogLine[],
+  live: LiveReadOptions | undefined,
+): { status(): LiveReadStatus } {
+  const readSince: TimeCourseSinceReader | null = live?.readSince ?? (frame ? (from) => readFloodTimeCourseSince(createReachIn(frame), from) : null);
+  const every =
+    live?.every ??
+    ((fn: () => void, ms: number) => {
+      const id = setInterval(fn, ms);
+      return () => clearInterval(id);
+    });
+  const append = record.append;
+  // The page's own copy of the running run's series.
+  let kept = { area: [] as (number | null)[], gauges: [] as (number | null)[][], holes: 0, nonFinite: 0 };
+  let reads = 0;
+  let refused = 0;
+  let stop: (() => void) | null = null;
+  let lastPausePoints = -1;
+  const tracker: SimRunTracker = createFloodRunTracker();
+  let n = 0;
+
+  const readOnce = (): void => {
+    if (readSince === null) return;
+    let r: FloodTimeCourseSinceRead;
+    try {
+      r = readSince(kept.area.length);
+    } catch {
+      refused++;
+      return;
+    }
+    if (!r.ok) {
+      refused++;
+      return;
+    }
+    reads++;
+    if (r.area.length === 0) return;
+    if (kept.gauges.length === 0) kept.gauges = r.gauges.map(() => []);
+    if (r.gauges.length !== kept.gauges.length) {
+      refused++;
+      return;
+    }
+    kept.area.push(...r.area);
+    r.gauges.forEach((g, k) => kept.gauges[k]!.push(...g));
+    kept.holes += r.holes;
+    kept.nonFinite += r.nonFinite;
+  };
+  const keptSeries = (): TimeCourseSeries => ({ points: kept.area.length, holes: kept.holes, nonFinite: kept.nonFinite, area: kept.area, gauges: kept.gauges });
+  const halt = (): void => {
+    stop?.();
+    stop = null;
+  };
+  const write = (at: "pause" | "cut", eventSeq: number, s: TimeCourseSeries): void => {
+    if (append === undefined) return void log.push({ at, eventSeq, notWritten: "no record append on this page" });
+    try {
+      const entry = append(timeCourseDraft(eventSeq, s, at));
+      log.push({ at, eventSeq, written: entry.seq, points: s.points });
+    } catch (error) {
+      log.push({ at, eventSeq, notWritten: String(error instanceof Error ? error.message : error) });
+    }
+  };
+
+  ctx.host?.subscribe((event) => {
+    const t = tracker.observe(event.name, event.data, ++n);
+    if (t.kind === "started") {
+      kept = { area: [], gauges: [], holes: 0, nonFinite: 0 };
+      lastPausePoints = -1;
+      halt();
+      stop = every(readOnce, LIVE_READ_INTERVAL_MS);
+      return;
+    }
+    if (t.kind === "completed") {
+      readOnce();
+      halt();
+      const entries = record.entries();
+      const end = lastEntryOf(entries, event);
+      const tc = end === undefined ? undefined : entries.find((e) => e.kind === "time-course" && e.readAt === undefined && e.endedSeq === end.seq);
+      if (end === undefined || tc === undefined || tc.kind !== "time-course") {
+        return void log.push({ at: "natural end", eventSeq: end?.seq ?? null, keptPoints: kept.area.length, keptEqualsEntry: null, why: "no time-course entry for this end" });
+      }
+      const mine = timeCourseDraft(end.seq, keptSeries());
+      const same = JSON.stringify([mine.points, mine.holes, mine.nonFinite, mine.area, mine.gauges]) === JSON.stringify([tc.points, tc.holes, tc.nonFinite, tc.area, tc.gauges]);
+      return void log.push({ at: "natural end", eventSeq: end.seq, keptPoints: kept.area.length, keptEqualsEntry: same });
+    }
+    if (t.kind === "abandoned") {
+      halt();
+      const cut = lastEntryOf(record.entries(), event);
+      if (cut === undefined) return void log.push({ at: "cut", eventSeq: null, notWritten: "the cut is not in the record (held or refused)" });
+      if (kept.area.length === 0) return void log.push({ at: "cut", eventSeq: cut.seq, notWritten: "the kept series holds no point" });
+      return write("cut", cut.seq, keptSeries());
+    }
+    if (event.name === "SimulationStopped" && tracker.openSeq !== null) {
+      readOnce();
+      const pause = lastEntryOf(record.entries(), event);
+      if (pause === undefined) return void log.push({ at: "pause", eventSeq: null, notWritten: "the pause is not in the record (held or refused)" });
+      if (read === null) return void log.push({ at: "pause", eventSeq: pause.seq, notWritten: "no bridge read on this page" });
+      const expected = expectedPointsOf(event.data);
+      if (expected === null) return void log.push({ at: "pause", eventSeq: pause.seq, notWritten: "the pause message gives no timeInHours" });
+      if (expected === lastPausePoints) return void log.push({ at: "pause", eventSeq: pause.seq, notWritten: "no hour added since the last pause read" });
+      let got: FloodTimeCourseRead;
+      try {
+        got = read(expected);
+      } catch (error) {
+        return void log.push({ at: "pause", eventSeq: pause.seq, notWritten: `the read threw: ${String(error)}` });
+      }
+      if (!got.ok) return void log.push({ at: "pause", eventSeq: pause.seq, notWritten: `${got.reason}: ${got.detail}` });
+      lastPausePoints = expected;
+      write("pause", pause.seq, got);
+    }
+  });
+  return { status: () => ({ reading: stop !== null, reads, refused, keptPoints: kept.area.length }) };
 }

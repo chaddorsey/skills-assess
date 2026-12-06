@@ -460,11 +460,32 @@ export interface RationaleEntry extends EntryBase, AssistanceStamp {
 // (0.00024709661477637757, the dataset's own; the end outcome's floodAreaAcres
 // uses 0.000247105), and feet = river depth in metres times `gaugeFactor`
 // (3.281). Every key is always present, in this order.
+//
+// Plan 018, unit F2 (the plan's "Amendment 2026-12-05 (M0 and F2)"): with the
+// page switch `tiers=1` (beside `facts=1`) the page also writes a series that is
+// NOT a finished run's, marked by the optional last key `readAt`:
+//  - `readAt: "pause"`: read at a pause (in the handler of `SimulationStopped`
+//    while a run is open) by the same reader, whole (M0 measured it exact);
+//    `endedSeq` names that `SimulationStopped` entry;
+//  - `readAt: "cut"`: the series the page KEPT while the run was running (a
+//    read-only incremental read once a second; M0 measured the simulation
+//    empties its series before the cut's message arrives), written at the
+//    entry that abandoned the run (`SimulationEnded` with another reason, or
+//    Restart / Reload); `endedSeq` names that entry. It may lag the cut by up
+//    to one interval of simulated time; it is never mixed with the cut's
+//    recorded outcome.
+// Absent means a natural end, so every entry written before F2 keeps its bytes.
+// (The plan called the field `at`; every entry already has an `at`, the time it
+// was appended, so the field is `readAt`.)
+export const TIME_COURSE_READ_POINTS = ["pause", "cut"] as const;
+export type TimeCourseReadPoint = (typeof TIME_COURSE_READ_POINTS)[number];
+
 export interface TimeCourseEntry extends EntryBase {
   readonly kind: "time-course";
   readonly sim: "flooding-model";
   readonly actor: "activity";
-  // The `student-event` entry of the run's SimulationEnded (reason ByItself).
+  // The `student-event` entry of the run's SimulationEnded (reason ByItself);
+  // with `readAt`, the pause or cut entry (above).
   readonly endedSeq: number;
   // Points per series (hours 0..points-1; 337 for a 14-day run).
   readonly points: number;
@@ -477,6 +498,8 @@ export interface TimeCourseEntry extends EntryBase {
   readonly decimals: number;
   readonly area: readonly (number | null)[];
   readonly gauges: readonly (readonly (number | null)[])[];
+  // Plan 018, F2: absent for a natural end (above).
+  readonly readAt?: TimeCourseReadPoint;
 }
 
 // ---- Saved runs (plan 005, unit V1; K1–K4) ----------------------------------

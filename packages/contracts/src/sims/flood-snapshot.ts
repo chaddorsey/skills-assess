@@ -25,6 +25,7 @@
 
 import type { AssistanceState, IdeaNodeKind, IdeaNodeState, StatementResponse } from "../engine";
 import type { ClaimsSnapshot } from "../claims/claim-snapshot";
+import type { FloodSeenEnough } from "./flood-seen-enough";
 import type { FloodFacts } from "./flood-facts";
 import type { FloodPageRow } from "./flood-page-table";
 
@@ -103,4 +104,9 @@ export interface FloodSnapshot {
   // handle's `snapshot({ claims: true })` behind `facts=1`). Absent otherwise,
   // so the snapshot is byte-identical to what it was before G11.
   readonly claims?: ClaimsSnapshot;
+  // Plan 018, unit F2: present ONLY with the option `tiers: true`
+  // (buildFloodSnapshot's fourth argument; on the page, the debug handle's
+  // `snapshot({ tiers: true })`). Absent otherwise, so the snapshot is
+  // byte-identical to what it was before F2.
+  readonly seenEnough?: FloodSeenEnough;
 }

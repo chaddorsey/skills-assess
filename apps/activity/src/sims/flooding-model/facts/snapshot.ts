@@ -47,7 +47,17 @@ import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
 import { floodRunLifecycle } from "../run-lifecycle";
 import { deriveFloodFacts } from "./fold";
-import { buildClaimsPart, type ClaimsInput } from "../../../claims/snapshot-part";
+import { buildClaimsPart, deriveSeenEnough, type ClaimsInput } from "../../../claims/snapshot-part";
+
+// Plan 018, unit F2: options that add parts. `tiers: true` adds `seenEnough`
+// (claims/seen-enough-moments.ts via claims/snapshot-part.ts, on
+// ./seen-enough.ts: the reads, seen-enough moments, visits and runs left
+// open), written last, checked by snapshot.tiers.schema.json; without it
+// nothing is computed, the bytes are what they were, and snapshot.schema.json
+// keeps its bytes.
+export interface FloodSnapshotParts {
+  readonly tiers?: boolean;
+}
 
 const TABLE: readonly FloodPageRow[] = FLOOD_PAGE_TABLE;
 const STATEMENTS: readonly StatementRow[] = FLOOD_STATEMENTS;
@@ -113,7 +123,7 @@ function conditionsOf(entries: readonly EvidenceEntry[], pageEntries: readonly E
   };
 }
 
-export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: string, claims?: ClaimsInput): FloodSnapshot {
+export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: string, claims?: ClaimsInput, parts?: FloodSnapshotParts): FloodSnapshot {
   const pageEntries = entries.map(upgradeEntry).filter((e) => e.rung === page);
   const raw: FloodSnapshot = {
     schema: FLOOD_SNAPSHOT_SCHEMA_ID,
@@ -130,6 +140,7 @@ export function buildFloodSnapshot(entries: readonly EvidenceEntry[], page: stri
     conditions: conditionsOf(entries, pageEntries),
     truncatedPaths: [],
     ...(claims ? { claims: buildClaimsPart(entries, page, claims) } : {}),
+    ...(parts?.tiers === true ? { seenEnough: deriveSeenEnough(entries, page) } : {}),
   };
   const paths: string[] = [];
   const cutSnapshot = truncateStrings(raw, SNAPSHOT_TEXT_MAX, paths) as FloodSnapshot;

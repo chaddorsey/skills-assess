@@ -71,12 +71,12 @@ interface Copied {
   readonly mismatchAt: number | null;
 }
 
-function copySeries(points: ArrayLike<unknown>, n: number): Copied {
+function copySeries(points: ArrayLike<unknown>, n: number, from = 0): Copied {
   const values: (number | null)[] = [];
   let holes = 0;
   let nonFinite = 0;
   let mismatchAt: number | null = null;
-  for (let i = 0; i < n; i++) {
+  for (let i = from; i < n; i++) {
     const p = points[i] as { x?: unknown; y?: unknown } | null | undefined;
     if (p === null || p === undefined || typeof p !== "object") {
       holes++;
@@ -130,6 +130,69 @@ export function readFloodTimeCourse(reach: ReachIn, expectedPoints: number): Flo
     points: expectedPoints,
     holes: area.holes + gauges.reduce((n, c) => n + c.holes, 0),
     nonFinite: area.nonFinite + gauges.reduce((n, c) => n + c.nonFinite, 0),
+    area: area.values,
+    gauges: gauges.map((c) => c.values),
+  };
+}
+
+// Plan 018, unit F2 (the plan's "Amendment 2026-12-05 (M0 and F2)", option C):
+// the same read, of only the points added since `from`, while a run is running.
+// The page calls it about once a second and appends what it returns to its own
+// copy, so that at a cut (whose series the simulation empties before the cut's
+// message arrives: docs/completion/018-M0.md, section 2) it still holds the
+// series up to its last read. It reads `stores` exactly as readFloodTimeCourse
+// does (the same datasets, the same copy, the same hour check); nothing is
+// called, pressed or set. The series are read up to the SHORTEST of the area
+// and gauge lists (the simulation appends them one after the other within an
+// hour), so every returned slice has the same length. `points` is the new total
+// (`from` + the slice's length). A series shorter than `from` (the simulation
+// has emptied it at a cut or a reload, or a new run has begun) returns
+// `{ok: true, points: from}` with empty slices: the caller's copy is never
+// shortened here.
+export type FloodTimeCourseSinceRead =
+  | {
+      readonly ok: true;
+      readonly from: number;
+      readonly points: number;
+      readonly holes: number;
+      readonly nonFinite: number;
+      readonly area: readonly (number | null)[];
+      readonly gauges: readonly (readonly (number | null)[])[];
+    }
+  | { readonly ok: false; readonly reason: FloodTimeCourseRefusal; readonly detail: string };
+
+export function readFloodTimeCourseSince(reach: ReachIn, from: number): FloodTimeCourseSinceRead {
+  if (!(Number.isInteger(from) && from >= 0)) return { ok: false, reason: "bad-expected-points", detail: `from ${String(from)}` };
+  const stores = reach.global<any>("stores", "unreachable");
+  if (!stores.ok) return { ok: false, reason: "no-stores", detail: `stores: ${stores.reason}` };
+  let areaPoints: unknown;
+  let gaugePoints: unknown;
+  try {
+    areaPoints = stores.value?.floodAreaDataset?.points;
+    gaugePoints = stores.value?.gaugeReadingDataset?.points;
+  } catch {
+    return { ok: false, reason: "no-stores", detail: "stores could not be read" };
+  }
+  if (!isList(areaPoints)) return { ok: false, reason: "no-area-dataset", detail: "floodAreaDataset.points is not a list" };
+  if (!isList(gaugePoints)) return { ok: false, reason: "no-gauge-dataset", detail: "gaugeReadingDataset.points is not a list" };
+  const gaugeLists: ArrayLike<unknown>[] = [];
+  for (let g = 0; g < gaugePoints.length; g++) {
+    const list = gaugePoints[g];
+    if (!isList(list)) return { ok: false, reason: "no-gauge-dataset", detail: `gaugeReadingDataset.points[${g}] is not a list` };
+    gaugeLists.push(list);
+  }
+  const n = Math.min(areaPoints.length, ...gaugeLists.map((l) => l.length));
+  if (n <= from) return { ok: true, from, points: from, holes: 0, nonFinite: 0, area: [], gauges: gaugeLists.map(() => []) };
+  const area = copySeries(areaPoints, n, from);
+  const gauges = gaugeLists.map((list) => copySeries(list, n, from));
+  const mismatch = [area, ...gauges].find((c) => c.mismatchAt !== null);
+  if (mismatch) return { ok: false, reason: "hour-mismatch", detail: `a point's x is not its hour / 24 (at index ${mismatch.mismatchAt})` };
+  return {
+    ok: true,
+    from,
+    points: n,
+    holes: area.holes + gauges.reduce((k, c) => k + c.holes, 0),
+    nonFinite: area.nonFinite + gauges.reduce((k, c) => k + c.nonFinite, 0),
     area: area.values,
     gauges: gauges.map((c) => c.values),
   };

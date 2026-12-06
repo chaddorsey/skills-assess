@@ -27,6 +27,10 @@
 // sims/flooding-model/facts/snapshot.ts (flood). With no table neither calls
 // this module, and neither snapshot's bytes change (snapshot-unchanged.test.ts).
 //
+// Plan 018, unit F2: this module also re-exports `deriveSeenEnough`
+// (./seen-enough-moments.ts), the flood snapshot's `seenEnough` part, which
+// sims/flooding-model/facts/snapshot.ts adds only with `tiers` set.
+//
 // Stated interest is an input (`interest`), echoed as supplied; nothing here
 // derives it. Pure: no clock, no page, no network.
 import {
@@ -60,6 +64,10 @@ import { deriveExperiences } from "./experiences";
 import { deriveTransitionMenu } from "./menu";
 import { deriveClaimsWithinReach } from "./reach";
 import { deriveClaimStates } from "./state";
+// Plan 018, unit F2: the flood snapshot's `seenEnough` part (./seen-enough-moments.ts),
+// re-exported here because the flood snapshot builder reaches src/claims only
+// through this module (./unchanged.test.ts).
+export { deriveSeenEnough } from "./seen-enough-moments";
 
 // The claim table a caller supplies, and the optional inputs of the menu.
 export interface ClaimsInput {

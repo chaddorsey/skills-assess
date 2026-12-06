@@ -71,9 +71,11 @@ export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string
   const mine = entries.map(upgradeEntry).filter((e) => e.rung === page);
   const events = mine.filter((e): e is StudentEventEntry => e.kind === "student-event");
   // Plan 011, F7: each run's time-course entry, by the seq of its natural end
-  // (the first one, should a record ever hold two).
+  // (the first one, should a record ever hold two). Plan 018, F2: a series
+  // read at a pause or kept until a cut (`readAt`) is not a finished run's and
+  // is read only by ./seen-enough.ts.
   const courses = new Map<number, TimeCourseEntry>();
-  for (const e of mine) if (e.kind === "time-course" && !courses.has(e.endedSeq)) courses.set(e.endedSeq, e);
+  for (const e of mine) if (e.kind === "time-course" && e.readAt === undefined && !courses.has(e.endedSeq)) courses.set(e.endedSeq, e);
 
   // ---- Completed runs (the generic derivation with flood's lifecycle).
   const runs: FloodRunFacts[] = [];

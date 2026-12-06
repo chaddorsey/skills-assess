@@ -37,6 +37,8 @@ import {
   STATEMENT_RESPONSES,
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
+  FLOOD_SEEN_ENOUGH_CONDITIONS,
+  FLOOD_SEEN_ENOUGH_HOW,
 } from "@hazbot/contracts";
 import { claimsPartSchema } from "../../../claims/snapshot-part";
 
@@ -310,6 +312,41 @@ export const FLOOD_SNAPSHOT_FIELDS: readonly FloodSnapshotField[] = [
   { key: "truncatedPaths", schema: arr(str), doc: "JSON paths of strings cut to 280 characters; each has `<key>Truncated: true` beside it. Empty when nothing was cut." },
 ];
 
+// Plan 018, unit F2: the `seenEnough` part (written only with `tiers: true`).
+const CONDITION = oneOf(FLOOD_SEEN_ENOUGH_CONDITIONS);
+const FLOOD_CLAIM_IDS = FLOOD_CLAIM_MAP.claims.map((c) => c.id);
+const SEEN_ENOUGH_DEFS: Record<string, Json> = {
+  "seenEnough-read": obj({
+    seq,
+    courseSeq: seq,
+    startedSeq: seq,
+    how: oneOf(FLOOD_SEEN_ENOUGH_HOW),
+    hour: int,
+    staleHours: intOrNull,
+    conditions: arr(CONDITION),
+  }),
+  "seenEnough-moment": obj({
+    claim: oneOf(FLOOD_CLAIM_IDS),
+    condition: CONDITION,
+    startedSeq: seq,
+    run: seqOrNull,
+    seq,
+    courseSeq: seq,
+    hour: int,
+    how: oneOf(FLOOD_SEEN_ENOUGH_HOW),
+    staleHours: intOrNull,
+    with: arr(seq),
+  }),
+  "seenEnough-visit": obj({ enteredSeq: seq, leftSeq: seqOrNull, runsStarted: int, displayOpened: bool, settingTouched: bool }),
+  "seenEnough-leftOpen": obj({ leftSeq: seq, startedSeq: seq, paused: bool, conditionsMet: arr(CONDITION) }),
+};
+const SEEN_ENOUGH_PART: Json = obj({
+  reads: arr(ref("seenEnough-read")),
+  moments: arr(ref("seenEnough-moment")),
+  visits: arr(ref("seenEnough-visit")),
+  leftOpen: arr(ref("seenEnough-leftOpen")),
+});
+
 // Plan 012, unit G11: keys written only when the caller supplies flood's claim
 // table, after every key of FLOOD_SNAPSHOT_FIELDS. Never required.
 const CLAIMS_PART = claimsPartSchema({ map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS });
@@ -321,15 +358,30 @@ export const FLOOD_SNAPSHOT_OPTIONAL_FIELDS: readonly FloodSnapshotField[] = [
   },
 ];
 
-export function buildFloodSnapshotSchema(): Json {
+// Plan 018, unit F2: the key written only with the option `tiers: true`, after
+// every other key. It is not in snapshot.schema.json: with the option off the
+// facts schema keeps its bytes (the plan's "Amendment 2026-12-05 (M0 and F2)",
+// item 5). buildFloodSnapshotSchema({ tiers: true }) adds it, with its $defs;
+// that schema is snapshot.tiers.schema.json beside this file.
+export const FLOOD_SNAPSHOT_TIERS_FIELDS: readonly FloodSnapshotField[] = [
+  {
+    key: "seenEnough",
+    schema: SEEN_ENOUGH_PART,
+    doc: "Plan 018, F2, only with the option tiers: true: each series of a run on this page that the record holds (natural end, pause, or kept until a cut, with how many hours a kept series lagged the cut) and the seen-enough conditions it meets; each claim's seen-enough moment per run (claim, condition, run, the read's seq and hour, how, the other run of a pair); each visit to the page (runs started, a display opened, a setting touched); each run left open at a leave. Seqs, hours, counts, ids and booleans.",
+  },
+];
+
+export function buildFloodSnapshotSchema(options?: { readonly tiers?: boolean }): Json {
+  const tiers = options?.tiers === true;
+  const optional = tiers ? [...FLOOD_SNAPSHOT_OPTIONAL_FIELDS, ...FLOOD_SNAPSHOT_TIERS_FIELDS] : FLOOD_SNAPSHOT_OPTIONAL_FIELDS;
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     $id: FLOOD_SNAPSHOT_SCHEMA_ID,
-    title: "Hazbot flood snapshot",
+    title: tiers ? "Hazbot flood snapshot, with tiers" : "Hazbot flood snapshot",
     ...obj(
       Object.fromEntries(FLOOD_SNAPSHOT_FIELDS.map((f) => [f.key, f.schema])),
-      Object.fromEntries(FLOOD_SNAPSHOT_OPTIONAL_FIELDS.map((f) => [f.key, f.schema])),
+      Object.fromEntries(optional.map((f) => [f.key, f.schema])),
     ),
-    $defs: { ...DEFS, ...CLAIMS_PART.defs },
+    $defs: tiers ? { ...DEFS, ...CLAIMS_PART.defs, ...SEEN_ENOUGH_DEFS } : { ...DEFS, ...CLAIMS_PART.defs },
   };
 }

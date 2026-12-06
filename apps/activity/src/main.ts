@@ -210,6 +210,9 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // it to act. Unit F7: under the same switch, each run's time course is read
   // from the simulation's own datasets at its natural end and recorded (one
   // `time-course` entry per run). Without the switch nothing of it is created.
+  // Plan 018, unit F2: with tiers=1 as well, the page also keeps unfinished
+  // runs' series (a read-only incremental read once a second while a run is
+  // running; a whole read at a pause) and records them at pauses and cuts.
   mountFloodFacts(ctx, actions.record, page.id, window.location.search);
   // Plan 011, unit F8: under the same switch, a free-text box with no sentence
   // frame on flood pages (features/flood-words.ts); each saved version is a
