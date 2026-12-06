@@ -61,7 +61,25 @@
 //    strict reading, as `revisit` already uses it), set only by the flood situations table's cards (features/engine.ts
 //    mountFloodChooser with situations=1). Absent, the page's posing rules are exactly as before; the debug handle
 //    passes none.
-import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
+//  - Plan 018, unit FS1 (docs/completion/018-FS1.md; plan 018 "Amendment 2026-12-06", FS1): with `signs=1` AND a
+//    family on the page (`family=`, at least one sibling), every flood statement the page poses (the debug handle, a
+//    recorded proposal, the situations table) is posed by a sibling holding a sign, exactly as wildfire's family path
+//    poses (statement-family.ts `createFamilyPoser`, given flood's table, `FLOOD_SIGN_WORDINGS` and `floodRunOpen`):
+//    `familyEnter`, then `showSigns` with one sign through the page's dispatcher (source `rules`), then the posing
+//    with `presenter: "sibling"`; the card opens when the student picks the sign. The page's posing rules are checked
+//    first (`floodPoseProblem`, with no D8 pause allowance: nothing is posed while a run is open) and the run is
+//    checked again once the sibling has entered. `bySibling` is the path; the debug handle's `pose(id)` then returns
+//    a promise of the posing (as wildfire's `poseByFamily`), and `poseByFamily` is the same function. A brought-back
+//    claim (`revisit`, unit I4) stays on the page's card. Without `signs=1`, or without a family, nothing of this
+//    exists and the page is exactly as before. **A test switch only** (the owner, 2026-12-06: "right now, we only
+//    offer sibling signs for triad disputes -- later soon we will offer a different single-sibling 'debate me'
+//    option, but not yet"): one-sign posing on flood is never to become default-on; the product's family mode for
+//    statements is the triad (unit FT1).
+//  - Plan 018, unit FT1 (docs/completion/018-FT1.md): with `triads=1` AND a family, `window.__hazbot.triads.pose(id)`
+//    puts a flood triad (contracts FLOOD_TRIADS) on the stage through statement-family.ts `createTriadPoser`, with
+//    the card's own posing rule for each statement (`floodPoseProblem`, no D8 pause allowance) and flood's run
+//    lifecycle; a pick opens this card. Only the debug handle until FT2. Without `triads=1`, nothing of it exists.
+import { FLOOD_CLAIM_MAP, FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
 import { upgradeEntry } from "../evidence/upgrade";
@@ -72,7 +90,8 @@ import { deriveLiveReads } from "../sims/flooding-model/facts/seen-enough";
 import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
-import { certaintyOn, createStatementCard, type CardView, type RevisitView, type RunChoice, type StatementCard } from "./statement";
+import { certaintyOn, createStatementCard, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
+import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing } from "./statement-family";
 import { runLabel } from "./thinking";
 
 // ---- Pure ---------------------------------------------------------------------------------
@@ -81,6 +100,10 @@ export const FLOOD_STATEMENTS_PARAM = "statements";
 export const floodStatementsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_STATEMENTS_PARAM) === "1";
 
 const FLOOD_KEY = "flooding-model";
+
+// Plan 018, unit FS1: sibling signs on flood (TD4: one switch per feature, off by default; it needs `family=`).
+export const FLOOD_SIGNS_PARAM = "signs";
+export const floodSignsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_SIGNS_PARAM) === "1";
 
 // Plan 018, unit I2: the card's evidence request and "Why?" (TD4: one switch per feature, off by default).
 export const FLOOD_ASK_PARAM = "ask";
@@ -221,6 +244,9 @@ export interface FloodStatement {
   // `floodRevisitProblem` allows it; else records nothing and returns null.
   readonly revisit?: (id: unknown, runRef: unknown, supportSeq?: number | null) => { readonly statementId: string; readonly posedSeq: number } | null;
   readonly revisitWhyNot?: (id: unknown, runRef: unknown) => string | null;
+  // Plan 018, unit FS1, only with `signs=1` and a family: poses `id` through a sibling on a sign when the page's rules
+  // allow it (with no D8 pause allowance); resolves with the posing, or null when nothing was posed.
+  readonly bySibling?: (id: unknown, supportSeq?: number | null) => Promise<FamilyPosing | null>;
 }
 
 // Called from main.ts on every page. Returns null, and creates nothing, unless
@@ -231,6 +257,8 @@ export function mountFloodStatement(
   record: EvidenceRecord,
   page: string,
   search: string,
+  // Plan 018, unit FS1: the page's family (main.ts passes it only with `family=`). Used only with `signs=1`.
+  family?: StatementFamily,
 ): FloodStatement | null {
   if (!floodStatementsOn(search)) return null;
   if (ctx.sim.key !== FLOOD_KEY) {
@@ -241,6 +269,13 @@ export function mountFloodStatement(
   }
   ctx.surface.root.dataset.statements = "flood";
   const ask = floodAskOn(search);
+  // Plan 018, FS1: sibling signs only with signs=1 and at least one sibling.
+  const signs = floodSignsOn(search) && family !== undefined && family.siblings.length > 0;
+  if (floodSignsOn(search) && !signs) {
+    const reason = "signs=1 is refused: it needs a family on the page (family=)";
+    ctx.debug.signsRefused = reason;
+    console.warn(reason);
+  }
   const card = createStatementCard(ctx.surface.thinking, record, FLOOD_STATEMENTS, {
     certainty: certaintyOn(search),
     runChoices: floodRunChoices,
@@ -248,21 +283,53 @@ export function mountFloodStatement(
     ...(ask ? { evidenceChoices: { search, bearsOnRuns: floodBearsOnRuns }, askWhy: { search } } : {}),
     // Plan 018, I4: only with revisit=1.
     ...(floodRevisitOn(search) ? { revisit: { search } } : {}),
+    // Plan 018, FS1: only with signs=1 and a family (a sibling's posing shows flood's sign wording on its sign).
+    ...(signs ? { signWordings: FLOOD_SIGN_WORDINGS } : {}),
   });
   const form = openingForm(search);
   const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside" };
   const whyNot = (id: unknown, extra?: FloodPoseExtra): string | null =>
     floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules);
   const pose = (id: unknown, supportSeq: number | null = null, extra?: FloodPoseExtra) => (whyNot(id, extra) === null ? card.pose(id as string, supportSeq) : null);
+  // Plan 018, FS1: the sibling path (only with signs=1 and a family).
+  const poser = signs
+    ? createFamilyPoser({ record, dispatch: family!.dispatch, siblings: family!.siblings, table: FLOOD_STATEMENTS, signWordings: FLOOD_SIGN_WORDINGS, runOpen: floodRunOpen })
+    : null;
+  const bySibling = poser
+    ? async (id: unknown, supportSeq: number | null = null): Promise<FamilyPosing | null> => (whyNot(id) === null ? poser.pose(id as string, supportSeq) : null)
+    : null;
   ctx.debug.statement = {
     // One argument, as before plan 014: the debug handle poses with no support.
-    pose: (id: unknown) => pose(id),
+    // Plan 018, FS1: with signs=1 and a family, through a sibling (a promise of the posing).
+    pose: bySibling ? (id: unknown) => bySibling(id) : (id: unknown) => pose(id),
+    ...(bySibling ? { poseByFamily: (id: unknown) => bySibling(id) } : {}),
     whyNot: (id: unknown) => whyNot(id),
     card: () => JSON.parse(JSON.stringify(card.shown())) as CardView | null,
     ideas: () => JSON.parse(JSON.stringify(floodIdeas(record.entries(), page))) as Ideas,
     runs: () => floodRunChoices(record.entries()),
   };
-  if (!floodRevisitOn(search)) return { card, pose, whyNot };
+  // Plan 018, FT1: the triad poser, only with triads=1 and a family.
+  if (triadsOn(search)) {
+    if (family === undefined || family.siblings.length === 0) {
+      const reason = "triads=1 is refused: it needs a family on the page (family=)";
+      ctx.debug.triadsRefused = reason;
+      console.warn(reason);
+    } else {
+      const triads = createTriadPoser({
+        record,
+        dispatch: family.dispatch,
+        siblings: family.siblings,
+        table: FLOOD_STATEMENTS,
+        signWordings: FLOOD_SIGN_WORDINGS,
+        triads: FLOOD_TRIADS,
+        runOpen: floodRunOpen,
+        whyNot: (id) => floodPoseProblem(record.entries(), id, page, rules),
+      });
+      ctx.debug.triads = triadsDebug(triads, FLOOD_TRIADS);
+    }
+  }
+  const sib = bySibling ? { bySibling } : {};
+  if (!floodRevisitOn(search)) return { card, pose, whyNot, ...sib };
   // Plan 018, unit I4: bringing a claim back, behind revisit=1.
   const revisitWhyNot = (id: unknown, runRef: unknown): string | null => floodRevisitProblem(record.entries(), id, runRef, page, rules);
   const revisit = (id: unknown, runRef: unknown, supportSeq: number | null = null) => {
@@ -275,5 +342,5 @@ export function mountFloodStatement(
     revisitWhyNot,
     revisits: (): RevisitLink[] => JSON.parse(JSON.stringify(deriveRevisits(record.entries(), FLOOD_CLAIM_MAP))) as RevisitLink[],
   });
-  return { card, pose, whyNot, revisit, revisitWhyNot };
+  return { card, pose, whyNot, revisit, revisitWhyNot, ...sib };
 }

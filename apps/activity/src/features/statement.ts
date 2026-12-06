@@ -96,6 +96,7 @@ import {
   STATEMENT_RESPONSES,
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENTS,
+  WILDFIRE_TRIADS,
   type Certainty,
   type EvidenceDraft,
   type NoEvidenceReason,
@@ -109,7 +110,7 @@ import {
 } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
-import { createFamilyPoser, signWordsFor, type FamilyDispatch, type FamilyPosing, type SignWordings } from "./statement-family";
+import { createFamilyPoser, createTriadPoser, runOpen, signWordsFor, triadsDebug, triadsOn, type FamilyDispatch, type FamilyPosing, type SignWordings } from "./statement-family";
 import { scaffoldWording } from "./scaffold-words";
 import { runChoices as wildfireRunChoices } from "./thinking";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_G15 as WG15, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
@@ -990,6 +991,32 @@ export function mountStatement(
       ? { poseByFamily: async (id: unknown): Promise<FamilyPosing | null> => (typeof id === "string" ? poser.pose(id, null) : null) }
       : {}),
   };
+  // Plan 018, unit FT1 (docs/completion/018-FT1.md): with triads=1 and a family, the debug handle
+  // window.__hazbot.triads poses a wildfire triad (contracts WILDFIRE_TRIADS) through the triad poser; each
+  // statement must be in the table and of the page the record is on; a pick opens this card. Debug handle only until
+  // FT2. Without triads=1 nothing of it exists.
+  if (triadsOn(search)) {
+    if (!family || family.siblings.length === 0) {
+      ctx.debug.triadsRefused = "triads=1 is refused: it needs a family on the page (family=)";
+    } else {
+      const triads = createTriadPoser({
+        record,
+        dispatch: family.dispatch,
+        siblings: family.siblings,
+        table: WILDFIRE_STATEMENTS,
+        signWordings: WILDFIRE_SIGN_WORDINGS,
+        triads: WILDFIRE_TRIADS,
+        runOpen,
+        whyNot: (id) => {
+          const row = WILDFIRE_STATEMENTS.find((r) => r.id === id);
+          const page = currentPage(record.entries());
+          if (!row) return `${id} is not an approved wildfire statement`;
+          return page !== null && (row.pages as readonly string[]).includes(page) ? null : `${id} is not a statement of this page (${String(page)})`;
+        },
+      });
+      ctx.debug.triads = triadsDebug(triads, WILDFIRE_TRIADS);
+    }
+  }
   if (!poser) return { presenter: "activity", pose: (id, supportSeq) => card.pose(id, supportSeq) !== null, card };
   return {
     presenter: "sibling",

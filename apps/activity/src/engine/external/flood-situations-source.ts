@@ -50,6 +50,10 @@
 //    (`present`: the card arrives in the tray and Hazbot points at it, wordless)
 //    instead of the flood external. `connect()` is called once, at creation, so
 //    the page knows its offers are scheduled here.
+//  - Plan 018, unit FS1: with the option `signPoseable` (features/engine.ts:
+//    only when the card poses through a sibling, signs=1 with a family), the
+//    situations get it (D7's second half), so an R-card with an approved sign
+//    pair is the move pose:sibling-sign, carried as an intent as any card move.
 // Pure (the engine/external rule): no DOM, no clock, no timer of its own; the
 // caller gives `schedule` and `now`.
 import { FLOOD_AFFORDANCES, FLOOD_CLAIM_AFFORDANCES, type EvidenceEntry, type MenuPick } from "@hazbot/contracts";
@@ -75,6 +79,9 @@ export interface FloodSituationsSourceOptions {
   readonly ladder?: boolean;
   // Plan 018, RC1: the page's resource offers and their presenter (resources=1). Absent: none.
   readonly resources?: FloodResourcePresenter;
+  // Plan 018, FS1: whether a sibling sign can be posed on the page (D7's second half; flood-situations.ts). Default:
+  // never (features/engine.ts passes it only when the card poses through a sibling: signs=1 with a family).
+  readonly signPoseable?: (page: string) => boolean;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
 }
@@ -137,6 +144,7 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     ...(opts.decisions ? { decisions: opts.decisions } : {}),
     ...(opts.refusedUsesBudget !== undefined ? { refusedUsesBudget: opts.refusedUsesBudget } : {}),
     ...(opts.resources !== undefined ? { resources: opts.resources } : {}),
+    ...(opts.signPoseable ? { signPoseable: opts.signPoseable } : {}),
   });
   opts.resources?.connect();
   const log: FloodSourceDecision[] = [];
@@ -193,7 +201,7 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
         r === undefined
           ? null
           : r.ok
-            ? r.form === "intent"
+            ? r.form === "intent" || r.form === "sign"
               ? { ok: true, supportSeq: r.supportSeq }
               : r.form === "ladder"
                 ? { ok: true, ...(r.supportSeq !== null ? { supportSeq: r.supportSeq } : {}) }

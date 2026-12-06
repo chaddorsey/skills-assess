@@ -47,6 +47,11 @@
 // held by a different sibling than the rival was, whenever the family has two
 // or more. One sign at a time: a second posing (only the debug handle makes
 // one on a visit) replaces the sign that was up.
+//
+// Plan 018, unit FS1 (docs/completion/018-FS1.md): the same poser on flood, behind `signs=1` with `family=`
+// (features/flood-statement.ts): given flood's table (`FLOOD_STATEMENTS`), flood's sign wordings
+// (`FLOOD_SIGN_WORDINGS`) and flood's run lifecycle (`runOpen`, flood-statement.ts `floodRunOpen`). Every option has
+// wildfire's default, so wildfire's calls are unchanged.
 import {
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENTS,
@@ -129,9 +134,13 @@ export function createFamilyPoser(o: {
   readonly table?: StatementTableLike;
   // Plan 012 G13c: the sign wordings for `table`'s statements (default wildfire's).
   readonly signWordings?: SignWordings;
+  // Plan 018, unit FS1: whether a run is open in the record, by the simulation's own run lifecycle (flood passes
+  // features/flood-statement.ts `floodRunOpen`). Default: `runOpen` above (wildfire's calls keep their bytes).
+  readonly runOpen?: (entries: readonly EvidenceEntry[]) => boolean;
 }): FamilyPoser {
   const table = o.table ?? WILDFIRE_STATEMENTS;
   const signWordings = o.signWordings ?? WILDFIRE_SIGN_WORDINGS;
+  const isRunOpen = o.runOpen ?? runOpen;
   return {
     siblings: [...o.siblings],
     async pose(id, supportSeq) {
@@ -140,7 +149,7 @@ export function createFamilyPoser(o: {
       if (!row || !sibling) return null;
       const enter = await o.dispatch({ source: "rules", action: { type: "familyEnter", siblings: [sibling] } }).completed;
       if (!enter.ok) return null;
-      if (runOpen(o.record.entries())) return null;
+      if (isRunOpen(o.record.entries())) return null;
       const shown = await o.dispatch(signRequest(sibling, row, signWordings)).accepted;
       if (!shown.ok) return null;
       const posing = o.record.append({
@@ -155,5 +164,154 @@ export function createFamilyPoser(o: {
       });
       return { statementId: row.id, posedSeq: posing.seq, sibling, shownSeq: shown.seq };
     },
+  };
+}
+
+// ---- Plan 018, unit FT1: the triad poser ------------------------------------------------------
+//
+// docs/completion/018-FT1.md; plan 018 "Amendment 2026-12-06", FT1, with the owner's rulings of 2026-12-06 ("Triads
+// / disputes are the family mode for statements -- they don't degrade to two or one card"). Sim-neutral: given the
+// simulation's statement table, sign wordings, triad table (contracts FLOOD_TRIADS / WILDFIRE_TRIADS) and run
+// lifecycle, and the page's rule for one statement (`whyNot`). Invoked only by the debug handle until FT2.
+//
+// pose(id), all through the page's dispatcher as source `rules`:
+//  1. refused, with ONE closed code (TRIAD_REFUSALS) and nothing dispatched, for: an id not in the table
+//     (`unknown-triad`), a retired triad (`retired`), a family with fewer siblings than the triad has signs
+//     (`family-too-small`: never fewer signs; the caller presents the statement on the card instead), a proposal
+//     sign (`proposal-sign`: in no statement table until FT2's answer T4), a statement the page may not pose
+//     (`statement-refused`: `whyNot`), an open run (`run-open`);
+//  2. `familyEnter` for the first n siblings in the family's order (n = the triad's signs), sibling i to hold sign
+//     i (the authored order); if a run is open once they have entered: `run-open`;
+//  3. ONE `showSigns` with all n signs, layout `stagger`, each sign `{ sibling, idea: <statement id>, text:
+//     signWordsFor(row) }` (its approved sign wording, else the table's words); refused by the gate:
+//     `dispatch-refused`.
+// Nothing is posed yet. On the student's first pick of one of those signs (a `sign-pick` naming that showSigns'
+// seq, that sibling and that idea), unless a run is open then:
+//  - ONE `support` { intent (rival for a misconception, compare otherwise), target: the picked statement,
+//    ladderRung 6, source "rules", presenter "sibling", decisionKey "<triad id>:<showSigns seq>" }: which triad was
+//    shown, in an existing optional field (no contracts addition);
+//  - the posing of the picked statement (presenter sibling, that sibling, the sign's words, that support, the
+//    showSigns seq), which opens the card (features/statement.ts: a posing appended after a pick of its sign);
+//  - `lowerSigns` for the other siblings (the other signs come down when the card opens).
+// Later picks of that showing open nothing (one pick per showing). A second pose replaces the showing.
+
+// The switch (TD4: one switch per feature, off by default; it needs `family=`), on flood and on wildfire.
+export const TRIADS_PARAM = "triads";
+export const triadsOn = (search: string): boolean => new URLSearchParams(search).get(TRIADS_PARAM) === "1";
+
+// The debug handle `window.__hazbot.triads` (plain JSON results).
+export function triadsDebug(poser: TriadPoser, triads: readonly TriadLike[]): Record<string, unknown> {
+  return {
+    pose: async (id: unknown) => JSON.parse(JSON.stringify(await poser.pose(id))) as TriadPoseResult,
+    whyNot: (id: unknown) => poser.whyNot(id),
+    showing: () => poser.showing(),
+    list: () => triads.map((t) => t.id),
+  };
+}
+
+export const TRIAD_REFUSALS = ["unknown-triad", "retired", "family-too-small", "proposal-sign", "statement-refused", "run-open", "dispatch-refused"] as const;
+export type TriadRefusal = (typeof TRIAD_REFUSALS)[number];
+
+export interface TriadSignLike {
+  readonly ref: string;
+  readonly proposed: boolean;
+}
+export interface TriadLike {
+  readonly id: string;
+  readonly retired: boolean;
+  readonly signs: readonly TriadSignLike[];
+}
+
+export interface TriadShowing {
+  readonly triad: string;
+  readonly shownSeq: number;
+  readonly signs: readonly { readonly sibling: SiblingId; readonly statementId: string; readonly text: string }[];
+}
+
+export type TriadPoseResult = { readonly ok: true; readonly showing: TriadShowing } | { readonly ok: false; readonly code: TriadRefusal; readonly reason: string };
+
+export interface TriadPoser {
+  // Why `id` may not be posed now (step 1 above, before anything is dispatched), or null.
+  whyNot(id: unknown): { readonly code: TriadRefusal; readonly reason: string } | null;
+  pose(id: unknown): Promise<TriadPoseResult>;
+  // The latest showing (plain), or null.
+  showing(): TriadShowing | null;
+  dispose(): void;
+}
+
+export function createTriadPoser(o: {
+  readonly record: { entries(): readonly EvidenceEntry[]; append(draft: EvidenceDraft): EvidenceEntry; subscribe(listener: (entry: EvidenceEntry) => void): () => void };
+  readonly dispatch: FamilyDispatch;
+  readonly siblings: readonly SiblingId[];
+  readonly table: readonly (StatementTableLike[number] & { readonly nodeKind: string })[];
+  readonly signWordings: SignWordings;
+  readonly triads: readonly TriadLike[];
+  readonly runOpen: (entries: readonly EvidenceEntry[]) => boolean;
+  // The page's rule for posing one statement now (as the card's), or null when it may.
+  readonly whyNot: (statementId: string) => string | null;
+}): TriadPoser {
+  let current: (TriadShowing & { picked: boolean }) | null = null;
+  const rowOf = (id: string) => o.table.find((r) => r.id === id) ?? null;
+
+  const whyNot = (id: unknown): { code: TriadRefusal; reason: string } | null => {
+    const t = typeof id === "string" ? (o.triads.find((x) => x.id === id) ?? null) : null;
+    if (!t) return { code: "unknown-triad", reason: `${String(id)} is not a triad of this simulation` };
+    if (t.retired) return { code: "retired", reason: `${t.id} is retired` };
+    if (o.siblings.length < t.signs.length) return { code: "family-too-small", reason: `${t.id} has ${t.signs.length} signs and the family ${o.siblings.length} sibling(s): a triad is never posed with fewer signs` };
+    const prop = t.signs.find((s) => s.proposed || rowOf(s.ref) === null);
+    if (prop) return { code: "proposal-sign", reason: `${t.id}: ${prop.ref} is a proposal, in no statement table (not posable until plan 018 FT2, answer T4)` };
+    for (const s of t.signs) {
+      const p = o.whyNot(s.ref);
+      if (p !== null) return { code: "statement-refused", reason: `${t.id}: ${p}` };
+    }
+    if (o.runOpen(o.record.entries())) return { code: "run-open", reason: "a run is in progress" };
+    return null;
+  };
+
+  const unsubscribe = o.record.subscribe((e) => {
+    const sh = current;
+    if (!sh || sh.picked || e.kind !== "sign-pick" || e.shownSeq !== sh.shownSeq) return;
+    const sign = sh.signs.find((s) => s.sibling === e.sibling && s.statementId === e.idea);
+    if (!sign) return;
+    sh.picked = true;
+    if (o.runOpen(o.record.entries())) return;
+    const row = rowOf(sign.statementId)!;
+    const support = o.record.append({
+      kind: "support",
+      intent: row.nodeKind === "misconception" ? "rival" : "compare",
+      target: row.id as never,
+      ladderRung: 6,
+      source: "rules",
+      presenter: "sibling",
+      decisionKey: `${sh.triad}:${sh.shownSeq}`,
+    });
+    o.record.append({ kind: "statement", statementId: row.id, presenter: "sibling", sibling: sign.sibling, words: sign.text, response: null, supportSeq: support.seq, shownSeq: sh.shownSeq });
+    const others = sh.signs.map((s) => s.sibling).filter((s) => s !== sign.sibling);
+    if (others.length > 0) o.dispatch({ source: "rules", action: { type: "lowerSigns", siblings: others } });
+  });
+
+  return {
+    whyNot,
+    async pose(id) {
+      const no = whyNot(id);
+      if (no) return { ok: false, ...no };
+      const t = o.triads.find((x) => x.id === id)!;
+      const signs = t.signs.map((s, i) => {
+        const row = rowOf(s.ref)!;
+        return { sibling: o.siblings[i]!, statementId: row.id, text: signWordsFor(row, o.signWordings) };
+      });
+      const enter = await o.dispatch({ source: "rules", action: { type: "familyEnter", siblings: signs.map((s) => s.sibling) } }).completed;
+      if (!enter.ok) return { ok: false, code: "dispatch-refused", reason: "familyEnter was refused" };
+      if (o.runOpen(o.record.entries())) return { ok: false, code: "run-open", reason: "a run started while the family entered" };
+      const shown = await o.dispatch({
+        source: "rules",
+        action: { type: "showSigns", presenter: "sibling", signs: signs.map((s) => ({ sibling: s.sibling, idea: s.statementId, text: s.text })), layout: "stagger" },
+      }).accepted;
+      if (!shown.ok) return { ok: false, code: "dispatch-refused", reason: "showSigns was refused" };
+      current = { triad: t.id, shownSeq: shown.seq, signs, picked: false };
+      return { ok: true, showing: { triad: t.id, shownSeq: shown.seq, signs } };
+    },
+    showing: () => (current ? { triad: current.triad, shownSeq: current.shownSeq, signs: current.signs.map((s) => ({ ...s })) } : null),
+    dispose: unsubscribe,
   };
 }
