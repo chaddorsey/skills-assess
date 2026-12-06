@@ -263,7 +263,9 @@ export function createFloodTriggerReader(opts?: FloodScaffoldOptions): FloodTrig
       if (n >= 2) out.push({ trigger: "returned", seq: e.seq, page, visit: n, leftOpen: lastLeftOpen.get(page) ?? null });
       return out;
     }
-    if (e.kind === "session") for (const t of trackers.values()) t.observeSession?.(e.seq); // X1 Defect 1, as the plain reader
+    // X1 Defect 1, as the plain reader. Plan 018, GF1: a run open at a load is abandoned there, but a load is not the
+    // student's cut: it fires no `run-cut` (the visit's leave reads it as left open, seen-enough.ts).
+    if (e.kind === "session") for (const t of trackers.values()) t.observeSession?.(e.seq);
     if (e.kind === "student-event") {
       const t = tracker.observe(e.name, e.data, e.seq);
       if (t.kind !== "abandoned") return [];

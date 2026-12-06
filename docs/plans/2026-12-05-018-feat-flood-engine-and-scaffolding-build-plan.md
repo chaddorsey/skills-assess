@@ -1307,6 +1307,12 @@ with `2f3153e4…`; a difference is reported, not absorbed. The owner did not ch
 delivered stay at 286 against the harness's 342, and D5 stays at the recommendation unless the owner says otherwise at
 G1.
 
+**Re-pinned by GF1 (owner's yes to G1-14, 2026-12-06):** the reference is now
+`5952831609515132622ed80854351798e275e767` (was `2f3153e4b8ae390248531c3874e4b4982b82894d`), the same product run
+after the X1 reload fix `e5fd730`; reproduced by GF1 at `529f4ec`, identical on two runs (data side:
+`/Users/chaddorsey/hazbot-data/flood/analysis/gf1-out/ref-59528316-e2-aggregates.json`). Later changes compare with
+`59528316…`. Evidence: `docs/completion/018-GF1.md`, step 1.
+
 **The owner's answer on D5, 2026-12-05 (verbatim):** "keep D5 as is; revisits don't need to win". D5 stays
 `"priority"` as built in `FLOOD_SCAFFOLD_DEFAULTS`; the 286 revisits delivered (against the harness's 342) are
 accepted. D5 is settled and comes off the G1 list.

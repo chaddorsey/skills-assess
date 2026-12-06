@@ -119,7 +119,16 @@ export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string
   const abandoned: FloodAbandonedRunFacts[] = [];
   for (const e of lifecycleEntries) {
     if (e.kind === "session") {
-      tracker.observeSession?.(e.seq);
+      // Plan 018, GF1: a run left open at a load is abandoned there (run-lifecycle.ts); `endedBy` names the entry.
+      const t = tracker.observeSession?.(e.seq);
+      if (t?.kind === "abandoned") {
+        abandoned.push({
+          startedSeq: t.startedSeq,
+          endedSeq: e.seq,
+          endedBy: "session",
+          settings: floodRunSettings(floodRunData.readSetup(starts.get(t.startedSeq)?.data), null),
+        });
+      }
       continue;
     }
     if (e.kind !== "student-event") continue;

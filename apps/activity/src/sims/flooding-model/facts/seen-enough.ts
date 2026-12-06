@@ -201,6 +201,8 @@ export function deriveLiveReads(entries0: readonly EvidenceEntry[], page: string
   const visits: FloodVisitFacts[] = [];
   const leftOpen: FloodLeftOpenFacts[] = [];
   let visit: OpenVisit | null = null;
+  // Plan 018, GF1: per page, the run a load abandoned while it was open, until the next `rung` closes the visit.
+  const openAtLoad = new Map<string, number>();
 
   const metBy = (startedSeq: number, beforeSeq: number): SeenEnoughCondition[] => {
     const s = new Set(reads.filter((r) => r.startedSeq === startedSeq && r.courseSeq < beforeSeq).flatMap((r) => r.conditions));
@@ -209,7 +211,7 @@ export function deriveLiveReads(entries0: readonly EvidenceEntry[], page: string
   const closeVisit = (leftSeq: number | null): void => {
     if (visit === null) return;
     visits.push({ enteredSeq: visit.enteredSeq, leftSeq, runsStarted: visit.runsStarted, displayOpened: visit.displayOpened, settingTouched: visit.settingTouched });
-    const open = trackers.get(visit.page)?.openSeq ?? null;
+    const open = trackers.get(visit.page)?.openSeq ?? openAtLoad.get(visit.page) ?? null;
     if (leftSeq !== null && open !== null && visit.page === page) {
       leftOpen.push({ leftSeq, startedSeq: open, paused: runs.get(open)?.running === false, conditionsMet: metBy(open, leftSeq) });
     }
@@ -218,12 +220,20 @@ export function deriveLiveReads(entries0: readonly EvidenceEntry[], page: string
   for (const e of entries) {
     if (e.kind === "rung") {
       closeVisit(e.seq);
+      openAtLoad.clear();
       // Only this page's visits are kept; a visit to another page closes this one.
       visit = e.enteredRung === page ? { page, enteredSeq: e.seq, runsStarted: 0, displayOpened: false, settingTouched: false } : null;
       continue;
     }
-    // Plan 018, X1 Defect 1: a load of the page reaches every page's lifecycle (run-lifecycle.ts).
-    if (e.kind === "session") for (const t of trackers.values()) t.observeSession?.(e.seq);
+    // Plan 018, X1 Defect 1: a load of the page reaches every page's lifecycle (run-lifecycle.ts). Plan 018, GF1: a
+    // run left open at the load is abandoned there; the visit the load ends (closed at the next `rung`) still left
+    // it open (`openAtLoad`).
+    if (e.kind === "session") {
+      for (const [p, t] of trackers) {
+        const x = t.observeSession?.(e.seq);
+        if (x?.kind === "abandoned") openAtLoad.set(p, x.startedSeq);
+      }
+    }
     if (e.kind === "student-event" && e.rung !== null) {
       const p = e.rung;
       const tracker = trackerOf(p);

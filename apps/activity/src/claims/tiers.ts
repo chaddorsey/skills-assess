@@ -240,8 +240,16 @@ function scan(entries: readonly EvidenceEntry[]): RecordScan {
       layer = null;
       continue;
     }
-    // Plan 018, X1 Defect 1: a load of the page reaches every page's lifecycle (run-lifecycle.ts).
-    if (e.kind === "session") for (const t of trackers.values()) t.observeSession?.(e.seq);
+    // Plan 018, X1 Defect 1: a load of the page reaches every page's lifecycle (run-lifecycle.ts). Plan 018, GF1: a
+    // run left open at the load is closed (abandoned) there.
+    if (e.kind === "session") {
+      for (const t of trackers.values()) {
+        const x = t.observeSession?.(e.seq);
+        if (x?.kind !== "abandoned") continue;
+        const span = runs.get(x.startedSeq);
+        if (span) span.closeSeq = e.seq;
+      }
+    }
     if (e.kind !== "student-event" || e.rung === null) continue;
     const p = e.rung;
     const tracker = trackerOf(p);

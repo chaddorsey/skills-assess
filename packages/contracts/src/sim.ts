@@ -116,8 +116,9 @@ export interface SimRunTracker {
   // The seq that opened the run in progress, or null when none is open.
   readonly openSeq: number | null;
   // Optional (plan 018, X1 Defect 1): the activity's page was loaded, a `session` entry with seq `seq`. The
-  // simulation's frame starts afresh at a load. A tracker without it ignores loads (wildfire's).
-  observeSession?(seq: number): void;
+  // simulation's frame starts afresh at a load. A tracker without it ignores loads (wildfire's). Plan 018, GF1
+  // (owner's G1-15): a run open at the load is abandoned there, and the transition says so (`abandoned`, else `none`).
+  observeSession?(seq: number): SimRunTransition;
 }
 
 // A tracker holds state, so the adapter hands out a fresh one per derivation.
