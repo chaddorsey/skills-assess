@@ -96,7 +96,7 @@ import {
   type FloodSeenEnoughMoment,
 } from "@hazbot/contracts";
 import { buildFloodSnapshot } from "../../sims/flooding-model/facts/snapshot";
-import pages from "../../sims/flooding-model/pages.json";
+import { FLOOD_LOAD_TABS } from "../../sims/flooding-model/load-tabs";
 import type { FloodTriggerFired } from "./flood-triggers";
 
 // ---- The owner's decisions D3 to D10 as options (plan 018, "Owner decisions needed"; answers of
@@ -323,7 +323,7 @@ export function evidenceRequestAsked(claim: string, d6: FloodScaffoldDecisions["
   return r !== undefined && r.kind !== "cannot-show";
 }
 
-const loadTab = (page: string): string => (pages as readonly { id: string; params: Record<string, string> }[]).find((p) => p.id === page)?.params.activeTab ?? "graph";
+const loadTab = (page: string): string => FLOOD_LOAD_TABS[page] ?? "graph";
 
 const POINTER: ReadonlySet<string> = new Set(["SimulationMouseEnter", "SimulationMouseLeave"]);
 

@@ -76,7 +76,7 @@ import {
 import { upgradeEntry } from "../evidence/upgrade";
 import { createFloodRunTracker } from "../sims/flooding-model/run-lifecycle";
 import { deriveLiveReads, type LiveRead } from "../sims/flooding-model/facts/seen-enough";
-import pages from "../sims/flooding-model/pages.json";
+import { FLOOD_LOAD_TABS } from "../sims/flooding-model/load-tabs";
 import { revealFor } from "./reveal";
 import { deriveSeenEnoughMoments } from "./seen-enough-moments";
 import { deriveClaimStates } from "./state";
@@ -189,10 +189,7 @@ const RESETS: ReadonlySet<string> = new Set(["SimulationRestarted", "SimulationR
 const isReset = (e: StudentEventEntry): boolean =>
   RESETS.has(e.name) || (e.name === "SimulationEnded" && (e.data as { reason?: unknown } | null | undefined)?.reason !== "ByItself");
 
-const loadTab = (page: string): string | null => {
-  const row = (pages as readonly { id: string; params: Record<string, string> }[]).find((p) => p.id === page);
-  return row?.params.activeTab ?? null;
-};
+const loadTab = (page: string): string | null => FLOOD_LOAD_TABS[page] ?? null;
 
 const outcomeHour = (e: StudentEventEntry): number | null => {
   const h = (e.data as { outcome?: { timeInHours?: unknown } } | null | undefined)?.outcome?.timeInHours;
