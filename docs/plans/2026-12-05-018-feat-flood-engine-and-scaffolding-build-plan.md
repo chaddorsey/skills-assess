@@ -1738,6 +1738,23 @@ the RC2 agent before merge, with a rerun of the measure giving the per-student d
 table 806, levees 334, the note 119; `docs/analysis/flood-data/RC2-resources-measure.md`); a student opening a gauge
 tab on five pages got the water-table card five times.
 
+## Amendment 2026-12-06 (RC2 review), by the orchestrator (Claude Opus 5.5)
+
+RC2 (`docs/completion/018-RC2.md`) accepted and merged into `flood-engine`. Checked by the orchestrator on the merged
+tree: activity tsc exit 0, vitest 188 files, 3247 passed, 6 skipped; contracts, test:scripts, pedagogy checks, gate C
+and replay as recorded in the merge's gate run; pictures `2-hazbot-beside-tray-points.png` and `3-large-modal.png`
+viewed (after the lower spot: Hazbot clear of the tabs and Share/About, its arm level with the tray just below the
+card, covering the cross-section's right edge for up to 10 s; modal 80% × 80%, title 32 px, body 23 px).
+- **Measure (`docs/analysis/flood-data/RC2-resources-measure.md`, 306 students):** statement moves byte-identical to the
+  reference `49b21b12…` (864 statement cards). Resource deliveries per student, once per student: mean 1.94, median 2,
+  maximum 3 (the flood-diamond card is never due in the harness); 0: 67 (21.9%), 1: 31, 2: 62, 3: 146 (47.7%). Per
+  visit (the old rule) mean 4.11, maximum 13. Deliveries: water table 217, levees 200, the note 176 (593 in all).
+- **Accepted departures:** RC1's rule kept as option `resourcesUseMoves` (default false); Hazbot goes home at the
+  student's tray click, next act, or 10 s; "once per student" is read from Hazbot's ushers in the record (no new entry
+  kind), which can re-usher if a look was rejected or the page has no gate (noted, not fixed); two P4 tests read a
+  test-local copy of the removed recurrence rows (assertions unchanged); `main.ts`'s comment about recurrence is stale
+  (fixed in DF1).
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
