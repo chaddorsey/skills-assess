@@ -87,11 +87,13 @@
          left column widens as above from page load, so the simulation keeps
          its full height and loses width only, once. */
       .surface[data-statements="flood"],
-      .surface[data-words="flood"] {
+      .surface[data-words="flood"],
+      .surface[data-resources="flood"] {
         --home-width: 300px;
       }
       .surface[data-statements="flood"] .surface-home,
-      .surface[data-words="flood"] .surface-home {
+      .surface[data-words="flood"] .surface-home,
+      .surface[data-resources="flood"] .surface-home {
         width: 168px;
       }
       .surface-thinking {

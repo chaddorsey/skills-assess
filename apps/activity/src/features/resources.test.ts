@@ -1,0 +1,436 @@
+// @vitest-environment jsdom
+// Plan 018, unit P4 (docs/completion/018-P4.md): resource cards, the "about this model" note, and the family's risk
+// and recurrence claims (answers c3, c4, c7, d1, d3, d5), behind resources=1, words only through the wording table
+// (TD5). Synthetic records only.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { FLOOD_SCAFFOLD_WORDS, FLOOD_STATEMENTS, SIBLINGS, type ActionRequest, type EvidenceEntry, type SiblingId } from "@hazbot/contracts";
+import { describe, expect, it } from "vitest";
+import { LiveRecord } from "../sims/flooding-model/seen-enough.testkit";
+import {
+  FACTOR_CLAIMS,
+  FLOOD_RESOURCES,
+  NOT_BUILT,
+  cardLines,
+  disputeSigns,
+  mountResources,
+  noteLines,
+  resourcesDue,
+  type ExposedOf,
+  type ResourceCard,
+  type ResourceDispute,
+  type ResourceNoteSpec,
+} from "./resources";
+
+// The repository root (vitest runs in apps/activity).
+const REPO = join(process.cwd(), "..", "..");
+const DRAFTS = "?resources=1&drafts=1";
+const PLAIN = "?resources=1";
+const nothingExposed: ExposedOf = () => new Set();
+const seqOf = (r: LiveRecord): number => r.entries().at(-1)!.seq;
+const short = (entries: readonly EvidenceEntry[], page: string, exposedOf: ExposedOf = nothingExposed) =>
+  resourcesDue(entries, page, FLOOD_RESOURCES, { exposedOf }).due.map((d) => [d.offer, d.seq, d.triggerSeq]);
+
+const words = (id: string): string => FLOOD_STATEMENTS.find((s) => s.id === id)!.words;
+function pose(r: LiveRecord, id: string): number {
+  return r.record.append({ kind: "statement", statementId: id, presenter: "activity", words: words(id), response: null, supportSeq: null }).seq;
+}
+function stance(r: LiveRecord, id: string, response: "agree" | "disagree", posedSeq: number): number {
+  return r.record.append({ kind: "statement", statementId: id, posedSeq, response, evidence: [], noEvidence: "not-seen-yet", prediction: null, assistance: "prompted-content", supportSeq: null }).seq;
+}
+function wonder(r: LiveRecord, id: string, posedSeq: number): number {
+  return r.record.append({ kind: "statement", statementId: id, posedSeq, response: "wonder", evidence: [], prediction: { text: "an invented guess", frame: null }, assistance: "prompted-content", supportSeq: null }).seq;
+}
+
+describe("when: each offer only after its trigger, at most once per visit", () => {
+  it("the water-table and levees cards at their first acts, and never again in the visit; again in a new visit", () => {
+    const r = new LiveRecord("a2p6", "p4-acts");
+    r.ev("RainIntensityUpdated", { value: "Heavy" });
+    r.ev("SidePanelTabChanged", { value: "maps" });
+    expect(short(r.entries(), "a2p6")).toEqual([]);
+    r.ev("SidePanelTabChanged", { value: "gauge2" });
+    const gauge = seqOf(r);
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    r.ev("StartingWaterLevelUpdated", { value: "High" });
+    r.ev("AddRemoveLeveeModeEnabled");
+    const levee = seqOf(r);
+    r.ev("AddRemoveLeveeModeDisabled");
+    r.ev("AddRemoveLeveeModeEnabled");
+    expect(short(r.entries(), "a2p6")).toEqual([
+      ["water-table", gauge, gauge],
+      ["levees", levee, levee],
+    ]);
+    r.rung("a2p6");
+    r.ev("StartingWaterLevelUpdated", { value: "Low" });
+    const again = seqOf(r);
+    expect(short(r.entries(), "a2p6").slice(2)).toEqual([["water-table", again, again]]);
+  });
+
+  it("nothing is offered on a visit to another page, and nothing before any trigger", () => {
+    const r = new LiveRecord("a2p1", "p4-other-page");
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    r.ev("AddRemoveLeveeModeEnabled");
+    expect(short(r.entries(), "a2p6")).toEqual([]);
+    const q = new LiveRecord("a2p6", "p4-no-trigger");
+    q.ev("RainIntensityUpdated", { value: "Heavy" });
+    q.start().ev("SimulationEnded", { reason: "ByItself", outcome: {} });
+    expect(short(q.entries(), "a2p6")).toEqual([]);
+  });
+
+  it("a trigger while a run is open (a pause included) waits for the visit's first entry with no run open", () => {
+    const r = new LiveRecord("a2p6", "p4-open-run");
+    r.start();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    const gauge = seqOf(r);
+    r.pause(40);
+    expect(short(r.entries(), "a2p6")).toEqual([]);
+    r.resume();
+    r.ev("SimulationEnded", { reason: "ByItself", outcome: {} });
+    const end = seqOf(r);
+    expect(short(r.entries(), "a2p6")).toEqual([["water-table", end, gauge]]);
+  });
+
+  it("a trigger in a run still open when the visit ends is not carried into the next visit", () => {
+    const r = new LiveRecord("a2p6", "p4-open-leave");
+    r.start();
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    r.rung("a2p1");
+    r.rung("a2p6");
+    r.ev("RainIntensityUpdated", { value: "Light" });
+    expect(short(r.entries(), "a2p6")).toEqual([]);
+  });
+});
+
+describe("the four factor names (W11, answer d3): once two factor claims each have an exposed piece", () => {
+  it("at the first reading entry where two of ST-F-001, 008, 011, 014 are exposed, and only at reading entries", () => {
+    expect([...FACTOR_CLAIMS]).toEqual(["ST-F-001", "ST-F-008", "ST-F-011", "ST-F-014"]);
+    const r = new LiveRecord("a2p1", "p4-factors");
+    r.start().ev("SimulationEnded", { reason: "ByItself", outcome: {} });
+    const firstEnd = seqOf(r);
+    r.ev("SimulationRestarted");
+    r.ev("RainIntensityUpdated", { value: "Light" });
+    const rain = seqOf(r);
+    r.start().ev("SimulationEnded", { reason: "ByItself", outcome: {} });
+    const secondEnd = seqOf(r);
+    // One factor until the rain change, two from it on: the card waits for the next reading entry (the second end).
+    const exposedOf: ExposedOf = (entries) => new Set(entries.at(-1)!.seq >= rain ? ["ST-F-001", "ST-F-008", "ST-F-028"] : ["ST-F-001", "ST-F-002"]);
+    expect(short(r.entries(), "a2p1", exposedOf)).toEqual([["flood-diamond", secondEnd, secondEnd]]);
+    expect(secondEnd).toBeGreaterThan(firstEnd);
+  });
+
+  it("through the real snapshot: the F3 fixture tiers-a2p1 exposes one factor claim (ST-F-001), so no card", () => {
+    const entries = JSON.parse(readFileSync(join(REPO, "fixtures/claims-map/tiers-a2p1.entries.json"), "utf8")) as EvidenceEntry[];
+    const expected = JSON.parse(readFileSync(join(REPO, "fixtures/claims-map/tiers-a2p1.expected.json"), "utf8")) as { claims: { id: string; exposed: unknown[] }[] };
+    expect(expected.claims.filter((c) => (FACTOR_CLAIMS as readonly string[]).includes(c.id) && c.exposed.length > 0).map((c) => c.id)).toEqual(["ST-F-001"]);
+    expect(resourcesDue(entries, "a2p1").due.filter((d) => d.offer === "flood-diamond")).toEqual([]);
+  });
+
+  it("on the open page (not known to the claims maps) nothing is exposed and nothing throws", () => {
+    const r = new LiveRecord("open", "p4-open-page");
+    r.start().ev("SimulationEnded", { reason: "ByItself", outcome: {} });
+    expect(resourcesDue(r.entries(), "open").due).toEqual([]);
+  });
+});
+
+describe("never a correction: no card is offered in reply to a stance it contradicts", () => {
+  it("the recurrence card after a rival stance (agree with ST-F-038, or disagree with ST-F-037) is withheld; after the other answers it is offered", () => {
+    const rival = new LiveRecord("a2p6", "p4-rival");
+    const p = pose(rival, "ST-F-038");
+    const agree038 = stance(rival, "ST-F-038", "agree", p);
+    const r1 = resourcesDue(rival.entries(), "a2p6", FLOOD_RESOURCES, { exposedOf: nothingExposed });
+    expect(r1.due.filter((d) => d.offer === "recurrence")).toEqual([]);
+    expect(r1.withheld).toEqual([{ offer: "recurrence", seq: agree038, why: "the student's latest answer on ST-F-038 is agree, which this card contradicts" }]);
+
+    const other = new LiveRecord("a2p6", "p4-not-rival");
+    const q = pose(other, "ST-F-038");
+    const disagree038 = stance(other, "ST-F-038", "disagree", q);
+    expect(short(other.entries(), "a2p6").filter(([o]) => o === "recurrence")).toEqual([["recurrence", disagree038, disagree038]]);
+
+    const d037 = new LiveRecord("a2p6", "p4-rival-037");
+    const s = pose(d037, "ST-F-037");
+    stance(d037, "ST-F-037", "disagree", s);
+    expect(short(d037.entries(), "a2p6").filter(([o]) => o === "recurrence")).toEqual([]);
+    const a037 = new LiveRecord("a2p6", "p4-agree-037");
+    const t = pose(a037, "ST-F-037");
+    const agree037 = stance(a037, "ST-F-037", "agree", t);
+    expect(short(a037.entries(), "a2p6").filter(([o]) => o === "recurrence")).toEqual([["recurrence", agree037, agree037]]);
+  });
+
+  it("an earlier rival stance still holds the card back when the family raises the recurrence claims", () => {
+    const r = new LiveRecord("a2p6", "p4-rival-then-dispute");
+    const p = pose(r, "ST-F-038");
+    const rivalSeq = stance(r, "ST-F-038", "agree", p);
+    r.rung("a2p6");
+    const risk = pose(r, "ST-F-013");
+    const answer = stance(r, "ST-F-013", "agree", risk);
+    const out = resourcesDue(r.entries(), "a2p6", FLOOD_RESOURCES, { exposedOf: nothingExposed });
+    // The note at the rival stance (ST-F-038 is outside the model); in the next visit the risk dispute at the posing,
+    // the recurrence dispute at the answer, and the note; the recurrence card withheld both times.
+    expect(out.due.map((d) => [d.offer, d.kind, d.seq])).toEqual([
+      ["about-model", "note", rivalSeq],
+      ["risk-claims", "dispute", risk],
+      ["recurrence-claims", "dispute", answer],
+      ["about-model", "note", answer],
+    ]);
+    expect(out.due.some((d) => d.offer === "recurrence" && d.kind === "card" && d.seq === answer)).toBe(false);
+    expect(out.withheld.map((w) => [w.offer, w.seq])).toEqual([
+      ["recurrence", rivalSeq],
+      ["recurrence", answer],
+    ]);
+  });
+
+  it("every card's contradicts rows name approved statements; only the recurrence card bears on a stance", () => {
+    for (const o of FLOOD_RESOURCES) {
+      if (o.kind === "dispute") continue;
+      for (const c of o.contradicts) expect(FLOOD_STATEMENTS.some((s) => s.id === c.statement)).toBe(true);
+    }
+    expect(FLOOD_RESOURCES.filter((o) => o.kind !== "dispute" && o.contradicts.length > 0).map((o) => o.id)).toEqual(["recurrence"]);
+  });
+});
+
+describe("the note and the disputes", () => {
+  it("the family looks at the note after an agree or disagree on a statement no run can bear on (D6), not after one a run can bear on, nor after a Wonder", () => {
+    const r = new LiveRecord("a3p4", "p4-note");
+    const p = pose(r, "ST-F-035");
+    wonder(r, "ST-F-035", p);
+    expect(short(r.entries(), "a3p4")).toEqual([]);
+    const q = pose(r, "ST-F-014");
+    stance(r, "ST-F-014", "agree", q);
+    expect(short(r.entries(), "a3p4")).toEqual([]);
+    const s = pose(r, "ST-F-035");
+    const disagree = stance(r, "ST-F-035", "disagree", s);
+    expect(short(r.entries(), "a3p4")).toEqual([["about-model", disagree, disagree]]);
+  });
+
+  it("risk is raised at the first risk card's posing; recurrence (with its card) at the first answer on a risk card; each once a visit", () => {
+    const r = new LiveRecord("a2p6", "p4-disputes");
+    const p1 = pose(r, "ST-F-012");
+    const p2 = pose(r, "ST-F-013");
+    const a1 = r.record.append({ kind: "statement", statementId: "ST-F-012", posedSeq: p1, response: "opinion", assistance: "prompted-content", supportSeq: null }).seq;
+    stance(r, "ST-F-013", "agree", p2);
+    expect(short(r.entries(), "a2p6")).toEqual([
+      ["risk-claims", p1, p1],
+      ["recurrence-claims", a1, a1],
+      ["recurrence", a1, a1],
+      ["about-model", seqOf(r), seqOf(r)],
+    ]);
+    const kinds = resourcesDue(r.entries(), "a2p6", FLOOD_RESOURCES, { exposedOf: nothingExposed }).due.map((d) => `${d.offer}:${d.kind}`);
+    expect(kinds).toEqual(["risk-claims:dispute", "recurrence-claims:dispute", "recurrence:card", "about-model:note"]);
+  });
+
+  it("the signs: risk on a2p6 is ST-F-013 against ST-F-012; on a3p4 ST-F-016 joins; two siblings hold two; one sibling raises nothing; no sign without drafts=1", () => {
+    const risk = FLOOD_RESOURCES.find((o): o is ResourceDispute => o.kind === "dispute" && o.id === "risk-claims")!;
+    const rec = FLOOD_RESOURCES.find((o): o is ResourceDispute => o.kind === "dispute" && o.id === "recurrence-claims")!;
+    const three = [...SIBLINGS] as SiblingId[];
+    expect(disputeSigns(risk, "a2p6", three, DRAFTS)).toEqual({
+      signs: [
+        { sibling: "chick", idea: "ST-F-013", text: words("ST-F-013"), row: "W13-risk-013", draft: true },
+        { sibling: "crocodile", idea: "ST-F-012", text: words("ST-F-012"), row: "W13-risk-012", draft: true },
+      ],
+      spare: "rabbit",
+    });
+    expect(disputeSigns(risk, "a3p4", three, DRAFTS)!.signs.map((s) => s.idea)).toEqual(["ST-F-013", "ST-F-012", "ST-F-016"]);
+    expect(disputeSigns(risk, "a3p4", three, DRAFTS)!.spare).toBeNull();
+    expect(disputeSigns(risk, "a3p4", ["chick", "rabbit"], DRAFTS)!.signs.map((s) => s.idea)).toEqual(["ST-F-013", "ST-F-012"]);
+    expect(disputeSigns(risk, "a3p4", ["chick"], DRAFTS)).toBeNull();
+    expect(disputeSigns(rec, "a2p6", three, DRAFTS)!.signs.map((s) => [s.sibling, s.idea])).toEqual([
+      ["chick", "ST-F-037"],
+      ["crocodile", "ST-F-038"],
+    ]);
+    for (const d of [risk, rec]) for (const page of ["a2p6", "a3p4", "a5p4"]) expect(disputeSigns(d, page, three, PLAIN)).toBeNull();
+  });
+
+  it("ST-F-040 is never named, every statement named is approved, and no row names a Lab model route", () => {
+    expect(JSON.stringify(FLOOD_RESOURCES)).not.toContain("ST-F-040");
+    const named = JSON.stringify(FLOOD_RESOURCES).match(/ST-F-\d{3}/g)!;
+    for (const id of new Set(named)) expect(FLOOD_STATEMENTS.some((s) => s.id === id), id).toBe(true);
+    expect(JSON.stringify(FLOOD_RESOURCES).toLowerCase()).not.toContain("companion");
+  });
+});
+
+describe("what: words only through the wording table (TD5), no picture, licences as the W5 rows give them", () => {
+  const rows = new Map(FLOOD_SCAFFOLD_WORDS.map((r) => [r.id, r]));
+  const authored = JSON.parse(readFileSync(join(REPO, "docs/pedagogy/store/authored/scaffold-wording-flood.json"), "utf8")) as { rows: { id: string; source: string }[] };
+  const sourceOf = (id: string): string => authored.rows.find((r) => r.id === id)!.source;
+
+  it("without drafts=1 no card, no note and no sign has words; with it every line is marked draft", () => {
+    for (const o of FLOOD_RESOURCES) {
+      if (o.kind === "card") {
+        expect(cardLines(o, PLAIN)).toBeNull();
+        expect(cardLines(o, "?resources=1&drafts=0")).toBeNull();
+        const w = cardLines(o, DRAFTS)!;
+        expect([w.title, ...w.lines].every((l) => l.draft)).toBe(true);
+        expect(w.title.text).toBe(rows.get(o.titleRow)!.parts[0]);
+        expect(w.lines.length).toBe(o.textRows.length);
+      }
+      if (o.kind === "note") {
+        expect(noteLines(o, PLAIN)).toBeNull();
+        expect(noteLines(o, DRAFTS)!.lines.map((l) => l.row)).toEqual(o.lineRows);
+      }
+    }
+  });
+
+  it("the factor names say nothing of how the factors act together (d3)", () => {
+    const fd = FLOOD_RESOURCES.find((o): o is ResourceCard => o.id === "flood-diamond")!;
+    const text = cardLines(fd, DRAFTS)!.lines.map((l) => l.text).join(" ").toLowerCase();
+    for (const w of ["together", "decide", "because", "cause", "depends"]) expect(text).not.toContain(w);
+  });
+
+  it("each picture's licence note agrees with its W5 row's source cell, and only an established licence is marked established", () => {
+    for (const o of FLOOD_RESOURCES) {
+      if (o.kind !== "card") continue;
+      const src = sourceOf(o.titleRow);
+      for (const p of o.pictures) {
+        if (p.established) expect(src).toContain("module's own, non-commercial attribution");
+        else expect(src).toContain("not established");
+      }
+    }
+    expect(sourceOf("W5-levees")).toContain("Without an established licence the card is text only");
+    expect(sourceOf("W5-flood-diamond")).toContain("The card works without it");
+    expect(sourceOf("W5-recurrence")).toContain("Text only");
+  });
+
+  it("every row named, built or not built, is a row of the generated table", () => {
+    for (const o of FLOOD_RESOURCES) {
+      const ids = o.kind === "card" ? [o.titleRow, ...o.textRows] : o.kind === "note" ? [o.titleRow, ...o.lineRows] : o.signs.map((s) => s.row);
+      for (const id of ids) expect(rows.has(id), id).toBe(true);
+    }
+    for (const n of NOT_BUILT) expect(rows.has(n.row), n.row).toBe(true);
+  });
+});
+
+// ---- The page (jsdom) -------------------------------------------------------------------------------------------
+
+function surface() {
+  const root = document.createElement("div");
+  const thinking = document.createElement("div");
+  root.appendChild(thinking);
+  document.body.replaceChildren(root);
+  return { root, thinking } as unknown as Parameters<typeof mountResources>[0]["surface"];
+}
+function fakeDispatch() {
+  const requests: ActionRequest[] = [];
+  let seq = 1000;
+  const dispatch = (request: ActionRequest) => {
+    requests.push(request);
+    const outcome = Promise.resolve({ ok: true, seq: ++seq });
+    return { accepted: outcome, completed: outcome };
+  };
+  return { requests, dispatch };
+}
+const flood = { key: "flooding-model" } as Parameters<typeof mountResources>[0]["sim"];
+
+describe("the page", () => {
+  it("without resources=1 nothing exists; on another simulation the switch is refused", () => {
+    const r = new LiveRecord("a2p6", "p4-off");
+    const s = surface();
+    expect(mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", "?drafts=1")).toBeNull();
+    const debug: Record<string, unknown> = {};
+    expect(mountResources({ sim: { key: "wildfire-model" } as never, debug: debug as never, surface: s }, r.record, "a2p6", DRAFTS)).toBeNull();
+    expect(debug.resourcesRefused).toBe('resources=1 is refused: it is flood\'s switch, and the simulation is "wildfire-model"');
+    expect(document.body.innerHTML).toBe("<div><div></div></div>");
+  });
+
+  it("with resources=1 and no drafts=1 (every row a draft): every trigger fires, nothing is drawn and the family does nothing", async () => {
+    const r = new LiveRecord("a2p6", "p4-plain");
+    const s = surface();
+    const { requests, dispatch } = fakeDispatch();
+    const h = mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", PLAIN, { siblings: [...SIBLINGS], dispatch, exposedOf: nothingExposed })!;
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    r.ev("AddRemoveLeveeModeEnabled");
+    const p = pose(r, "ST-F-013");
+    stance(r, "ST-F-013", "agree", p);
+    await h.idle();
+    expect(h.due().due.map((d) => d.offer)).toEqual(["water-table", "levees", "risk-claims", "recurrence-claims", "recurrence", "about-model"]);
+    expect(requests).toEqual([]);
+    expect(document.body.innerHTML).toBe("<div><div></div></div>");
+    expect(h.log().every((l) => l.shown === false)).toBe(true);
+  });
+
+  it("with drafts=1 and a family: the note from the start, cards in the column, the family looks at the column and holds the signs; nothing else is dispatched", async () => {
+    const r = new LiveRecord("a2p6", "p4-drafts");
+    const s = surface();
+    const { requests, dispatch } = fakeDispatch();
+    const h = mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", DRAFTS, { siblings: [...SIBLINGS], dispatch, exposedOf: nothingExposed })!;
+    const thinking = (s as unknown as { thinking: HTMLElement }).thinking;
+    const root = (s as unknown as { root: HTMLElement }).root;
+    expect(root.dataset.resources).toBe("flood");
+    const note = thinking.querySelector('[data-testid="resource-note"]')!;
+    expect(note.querySelector("summary")!.textContent).toBe("About this model [draft]");
+    expect(note.querySelectorAll('[data-wording="draft"]').length).toBe(7);
+    expect(thinking.querySelectorAll('[data-testid="resource-card"]').length).toBe(0);
+
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await h.idle();
+    const card = thinking.querySelector('[data-testid="resource-card"][data-card="water-table"]')!;
+    expect(card.querySelector("summary")!.textContent).toBe("The water table [draft]");
+    expect((card as HTMLDetailsElement).open).toBe(false);
+    expect(requests).toEqual([
+      { source: "rules", action: { type: "familyEnter", siblings: ["chick"] } },
+      { source: "rules", action: { type: "siblingLookAt", sibling: "chick", target: { kind: "surface", id: "thinking" } } },
+    ]);
+
+    requests.length = 0;
+    pose(r, "ST-F-013");
+    await h.idle();
+    expect(requests).toEqual([
+      { source: "rules", action: { type: "familyEnter", siblings: ["chick", "crocodile", "rabbit"] } },
+      {
+        source: "rules",
+        action: {
+          type: "showSigns",
+          presenter: "sibling",
+          signs: [
+            { sibling: "chick", idea: "ST-F-013", text: words("ST-F-013") },
+            { sibling: "crocodile", idea: "ST-F-012", text: words("ST-F-012") },
+          ],
+          layout: "stagger",
+        },
+      },
+    ]);
+    expect(thinking.querySelector('[data-testid="resource-dispute"][data-dispute="risk-claims"]')!.getAttribute("data-rows")).toBe("W13-risk-013 W13-risk-012");
+
+    requests.length = 0;
+    const posed = r.entries().filter((e) => e.kind === "statement").at(-1)!.seq;
+    stance(r, "ST-F-013", "agree", posed);
+    await h.idle();
+    // The recurrence claims with their card, which the sibling holding no sign looks at; then the note (ST-F-013 is a
+    // statement no run can bear on).
+    expect(requests.map((q) => q.action.type)).toEqual(["familyEnter", "showSigns", "familyEnter", "siblingLookAt", "familyEnter", "siblingLookAt"]);
+    expect((requests[1]!.action as unknown as { signs: { idea: string }[] }).signs.map((x) => x.idea)).toEqual(["ST-F-037", "ST-F-038"]);
+    expect(requests[3]!.action).toEqual({ type: "siblingLookAt", sibling: "rabbit", target: { kind: "surface", id: "thinking" } });
+    expect(thinking.querySelector('[data-card="recurrence"] summary')!.textContent).toBe("Elkader, Iowa [draft]");
+    expect(h.showing()).toEqual({ cards: ["water-table", "recurrence"], note: true, disputes: ["risk-claims", "recurrence-claims"] });
+
+    // Never Hazbot, never the simulation: only these three family actions, all from source rules.
+    const all = h.log();
+    expect(all.filter((l) => l.shown).map((l) => l.offer)).toEqual(["water-table", "risk-claims", "recurrence-claims", "recurrence", "about-model"]);
+    expect(document.querySelectorAll("img").length).toBe(0);
+
+    // A new visit clears the cards and markers, keeps the note.
+    r.rung("a2p6");
+    expect(thinking.querySelectorAll('[data-testid="resource-card"], [data-testid="resource-dispute"]').length).toBe(0);
+    expect(thinking.querySelector('[data-testid="resource-note"]')).not.toBeNull();
+  });
+
+  it("without a family the cards still appear in the column and nothing is dispatched; a dispute is not raised", async () => {
+    const r = new LiveRecord("a2p6", "p4-no-family");
+    const s = surface();
+    const h = mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", DRAFTS, { exposedOf: nothingExposed })!;
+    r.ev("StartingWaterLevelUpdated", { value: "High" });
+    pose(r, "ST-F-012");
+    await h.idle();
+    expect(h.showing()).toEqual({ cards: ["water-table"], note: true, disputes: [] });
+    expect(h.log().find((l) => l.offer === "risk-claims")).toMatchObject({ shown: false, why: "a dispute needs a family of two or more on the page" });
+  });
+
+  it("the record as it stands at mount is read, never shown", async () => {
+    const r = new LiveRecord("a2p6", "p4-mount");
+    r.ev("SidePanelTabChanged", { value: "gauge1" });
+    const s = surface();
+    const h = mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", DRAFTS, { exposedOf: nothingExposed })!;
+    r.ev("StartingWaterLevelUpdated", { value: "High" });
+    await h.idle();
+    expect(h.showing().cards).toEqual([]);
+  });
+});
