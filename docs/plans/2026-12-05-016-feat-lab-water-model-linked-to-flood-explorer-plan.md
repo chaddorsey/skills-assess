@@ -1,7 +1,7 @@
 ---
 title: "feat: the Lab water model beside the Flood Explorer, linked: a mechanism tested in one model, its consequence in the other (adapter, stage and switching, recording, facts, claims, tours, scaffolding)"
 type: feat
-status: draft; unit L0 started on the owner's go-ahead of 2026-12-05; decisions O2 to O6 open
+status: L0 done (merged to main 2026-12-06); O2, O3, O4 (with an exception), O6 answered 2026-12-06 (section 7a); O5 awaiting confirmation
 date: 2026-12-05
 ---
 
@@ -673,6 +673,24 @@ wait on the owner as stated.
   changing the model the curriculum uses).
 - **O6. Option 3 alongside.** Recommended: keep the water-table proxy for ST-F-034 in the Flood Explorer; the Lab
   reveal is a second, direct route.
+
+## 7a. The owner's answers, 2026-12-06 (verbatim; recorded by the orchestrator, Claude Opus 5.5)
+
+Put to the owner as the five open decisions with this plan's recommendations (O2 and O2b in one item: "one stage with
+tabs to switch between flood and lab, plus a strip for items carried between them. O2b: no switching while the
+visible model is running"). The owner: "O2) yes; 03) agreed; O4) true except where the corresponding activity page had
+one; O5) yes, I think? Explain; O6) yes".
+
+- **O2 and O2b:** accepted as recommended (tabs in one stage, the carried strip; no switch while the visible model
+  runs).
+- **O3:** accepted as recommended.
+- **O4:** accepted with the owner's exception: the Lab model is the open flood page's companion, AND a guided page has
+  it where the corresponding page of the module had the Lab model. Orchestrator's reading (best guess, to confirm):
+  the module's own Lab pages, a2p5 ("Water Model", the water-table interactive) and a3p2 ("That's how we flow", the
+  permeability interactive), become real guided pages of the flood curriculum, not testing-only; no other guided flood
+  page gains a Lab tab.
+- **O5:** "yes, I think? Explain" — explanation given in conversation; awaiting the owner's confirmation.
+- **O6:** accepted as recommended.
 
 ## 8. Standing rules, boundaries, bail-outs, rejected options, open questions, risks
 
