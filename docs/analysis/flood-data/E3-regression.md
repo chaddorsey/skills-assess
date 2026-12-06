@@ -195,3 +195,8 @@ delivered 382 → 384; `point-display-S4` candidates 473 → 475, delivered 235 
 not move. Cause (X1's note, "Defects fixed" 1): 14 runs of 14 students that start after a natural end and a reload are
 now counted as runs.
 
+
+**After GF1 (`2a8be0a`, a reload abandons a run left open; owner's G1-15):** the product run gives
+`49b21b124590002e4793c5cac5ae95dcadf5c4a8` (two runs identical), which differs from the reference `59528316…`. That is
+reported and not re-pinned. The first differing cell is E2.1, "run-cut, a condition met", "fires": 1,413 → 1,411. E2.3
+delivered changes: `revisit-S9b` 286 → 314; all moves 1,739 → 1,732. Full list: `docs/completion/018-GF1.md`.
