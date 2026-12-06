@@ -4,8 +4,14 @@
 // default). Without the switch nothing of this exists: main.ts calls `mountResources`, which returns at once. On
 // another simulation the switch is refused with a stated reason (`window.__hazbot.resourcesRefused`).
 //
+// PLAN 018, UNIT RC1 CHANGED WHO PRESENTS AND WHERE (docs/completion/018-RC1.md; "The page" below): cards and the
+// note are presented by the interface in a TRAY on the side of the simulation opposite our column, a card opens in a
+// larger view only on the student's click, Hazbot ushers wordlessly (looks and points at the card), and the family no
+// longer looks at cards or the note. Where this header says "column" or "the family looks", read "tray" and "Hazbot
+// points"; the when (the reader) and the words are P4's, unchanged.
+//
 // What is offered (the table FLOOD_RESOURCES below; docs/completion/018-P4.md lists every row with its licence):
-//  - CARDS in our page's column (`surface.thinking`, flood's column), each an openable box (title, then its text when
+//  - CARDS (P4: in our page's column; RC1: in the tray), each openable (title, then its text when
 //    opened), offered when the student's path reaches its idea: a first act in the visit (the water-table card at the
 //    first gauge tab or Starting Water Level change; the levees card at the Levee button), two of the four factor
 //    claims each exposed (the four names as labels, W11, answer d3), a Wonder on a claim the card explains, or
@@ -18,10 +24,10 @@
 //    approved statement on a sign (`showSigns`, stagger layout, the statement table's words); no card is posed and
 //    nothing asks the student to test it. ST-F-040 is never named (held, answer f2).
 //
-// The rules (plan 018 P4 and the brief):
-//  - Never Hazbot: nothing here dispatches a Hazbot action, `say` or `setPrompt`. The family only looks and holds
-//    signs (indicate and edit tiers, source `rules`, through the page's single gate, the dispatcher); nothing operates
-//    or touches the simulation.
+// The rules (plan 018 P4 and the brief; RC1 where marked):
+//  - P4: never Hazbot. RC1 reverses this for cards and the note only (the owner, 2026-12-06): Hazbot looks and points
+//    at the arriving card, wordless (no `say`, no `setPrompt`). The family only holds signs (indicate and edit tiers,
+//    source `rules`, through the page's single gate, the dispatcher); nothing operates or touches the simulation.
 //  - Never a correction: an offer is withheld while the student's latest agree or disagree on a statement the card
 //    contradicts is the contradicted answer (`contradicts`; the recurrence card contradicts an agree with ST-F-038 and
 //    a disagree with ST-F-037). A card with no `contradicts` row bears on no stance.
@@ -41,10 +47,9 @@
 //    from the record by the pure reader (`resourcesDue`); opening a card is not recorded (it would need a new entry
 //    kind, as unit R1 found for glosses).
 //
-// How a sibling points (the bail-out of plan 018 P4 does not apply): `siblingLookAt` with the existing target
-// `{ kind: "surface", id: "thinking" }`, our page's column, which holds the cards and the note. The vocabulary has no
-// target for one element inside the column; the look lands on the column's centre (measured in
-// e2e/flood-resources.spec.ts and reported in the completion note). No action type or target kind is added.
+// How the card is pointed at: P4 had a sibling look at the column's centre (`surface: thinking`), which landed beside
+// the card (018-P4.md). RC1 adds one surface id to the vocabulary, `tray-card` (the ushered item), so Hazbot's point
+// lands on the card itself. No action type or target kind is added.
 //
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").
@@ -456,30 +461,78 @@ export function disputeSigns(
 }
 
 // ---- The page ----------------------------------------------------------------------------------------------------
+//
+// Plan 018, unit RC1 (the plan's amendments "(resource cards: who presents them)" and "(resource cards: placement and
+// budget; unit RC1)"; the owner's option 3): the INTERFACE presents cards and the note, Hazbot USHERS them wordlessly,
+// and the family presents claims only.
+//  - THE TRAY: an `aside` on the side of the simulation opposite our column (a third grid column, index.html
+//    `.surface[data-tray="flood"]`), created only when something may be shown in it. A card arrives in it as its title
+//    (a button; no picture exists, no licence established, P4); the "about this model" note is in it from the start.
+//  - THE LARGER VIEW: a dialog over the simulation, opened ONLY by the student's click on a tray item (the item's click
+//    handler is the one place that opens it) and closed by the student: the view's title (a disclosure toggle, as a
+//    card's title was in P4's openable box, so no new word is needed), Escape, or a click outside it. Nothing else
+//    opens it and nothing else covers the simulation.
+//  - HAZBOT: when a card arrives, and when the note is relevant (P4's trigger: an agree or disagree on a statement no
+//    run can bear on), the item is marked as ushered and Hazbot looks and points at it (`lookAt`, `pointAt`, target
+//    `{ kind: "surface", id: "tray-card" }`, source `rules`, through the single gate): wordless, no `say`, no
+//    `setPrompt`. A ring (`pulse`) takes a simulation anchor, so on our own surface Hazbot points only.
+//  - THE FAMILY: no longer looks at cards or the note; P4's two disputes stay as built (signs), and the recurrence
+//    dispute's card arrives through the tray like any card.
+//  - WHEN: with the situations table on the page (situations=1, features/engine.ts mountFloodSituations), the offers
+//    that fall due are handed to its scheduler as R-resource candidates (`offers`, engine/external/flood-scheduler.ts:
+//    an engine move under maxMoves, its own limit maxResources 1, quietMs, never during a run, a statement card first),
+//    and a card arrives when the scheduler delivers it. Without it, P4's own timing stands: a card arrives when it falls
+//    due. "Never as a correction" (`contradicts`) stands either way.
+//  - Words only through the wording table, as P4: without drafts=1 (every row a draft) nothing renders, no tray is
+//    made and Hazbot does nothing.
+// RC1: the offers as the flood scheduler's candidates. The same shape as engine/external/flood-situations-source.ts
+// FloodResourcePresenter (only features/engine.ts may import engine/external, actions/import-graph.test.ts), which
+// features/engine.ts accepts.
+export interface ResourceOffersPort {
+  // Called once by the situations source when it is created: the offers are scheduled from then on.
+  connect(): void;
+  // The ids of the cards and notes that fall due at this entry (each read once).
+  observe(e: EvidenceEntry): readonly string[];
+  // Carries a delivered offer out: the card arrives in the tray (or the note is ushered) and Hazbot points.
+  present(offer: string, decisionKey: string): boolean;
+}
 
 export type ResourceDispatch = (request: ActionRequest) => { readonly accepted: Promise<{ readonly ok: boolean; readonly seq: number }>; readonly completed: Promise<{ readonly ok: boolean; readonly seq: number }> };
 
 export type ResourceLogLine =
-  | { readonly offer: string; readonly seq: number; readonly shown: true; readonly rows: readonly string[]; readonly family: string }
+  | { readonly offer: string; readonly seq: number; readonly shown: true; readonly rows: readonly string[]; readonly who: string; readonly decisionKey?: string }
   | { readonly offer: string; readonly seq: number; readonly shown: false; readonly why: string };
+
+export interface TrayItem {
+  readonly id: string;
+  readonly kind: "card" | "note";
+  readonly ushered: boolean;
+}
 
 export interface ResourcesHandle {
   log(): ResourceLogLine[];
-  // The offers in the column now (cards, the note) and the disputes raised this visit.
+  // The offers in the tray now (cards, the note) and the disputes raised this visit.
   showing(): { readonly cards: readonly string[]; readonly note: boolean; readonly disputes: readonly string[] };
   // Every offer due over the record so far, and every one withheld (the pure reader).
   due(): { readonly due: ResourceDue[]; readonly withheld: ResourceWithheld[] };
-  // Settles when every family act queued so far has finished (tests).
+  // Settles when every act queued so far (Hazbot's, the family's) has finished (tests).
   idle(): Promise<void>;
+  // RC1: the tray's items in order and which is ushered; the offer whose larger view is open (null when none); whether
+  // the offers are scheduled by the situations table (true once `offers.connect()` was called).
+  tray(): { readonly items: readonly TrayItem[]; readonly view: string | null; readonly scheduled: boolean };
+  // RC1: the offers as the flood scheduler's candidates (features/engine.ts hands it to the situations source).
+  readonly offers: ResourceOffersPort;
 }
 
 export interface ResourcesOptions extends ResourceReaderOptions {
-  // The page's family (`family=`) and the single gate; without them the family does nothing and cards still appear.
+  // The page's family (`family=`); without it no dispute is raised.
   readonly siblings?: readonly SiblingId[];
+  // The single gate, for Hazbot's usher and the family's signs; without it nothing is dispatched (cards still arrive).
   readonly dispatch?: ResourceDispatch | null;
 }
 
-const LOOK_TARGET = { kind: "surface", id: "thinking" } as const;
+// RC1: the vocabulary's one target for the ushered tray card (packages/contracts SURFACE_IDS).
+export const USHER_TARGET = { kind: "surface", id: "tray-card" } as const;
 
 export function mountResources(
   ctx: Pick<FeatureContext, "sim" | "debug" | "surface">,
@@ -501,95 +554,180 @@ export function mountResources(
   const log: ResourceLogLine[] = [];
   const reader = createResourceReader(page, FLOOD_RESOURCES, readerOpts);
   // The record as it stands at mount belongs to earlier visits (or this one's start): read, never shown.
+  let handledSeq = 0;
   {
     const seen: EvidenceEntry[] = [];
     for (const e of record.entries()) {
       seen.push(e);
       reader.observe(e, seen);
+      handledSeq = e.seq;
     }
   }
-
-  let panel: HTMLElement | null = null;
-  const ensurePanel = (): HTMLElement => {
-    if (panel !== null) return panel;
-    panel = document.createElement("section");
-    panel.className = "resources";
-    panel.dataset.testid = "resources";
-    Object.assign(panel.style, { margin: "8px 0 0", display: "grid", gap: "6px" });
-    ctx.surface.root.dataset.resources = "flood";
-    ctx.surface.thinking.appendChild(panel);
-    return panel;
-  };
+  const offerOf = (id: string): ResourceOffer => FLOOD_RESOURCES.find((o) => o.id === id)!;
   const textOf = (l: ResourceLine): string => (l.draft ? `${l.text} [draft]` : l.text);
-  const para = (l: ResourceLine, tag: "p" | "summary" = "p"): HTMLElement => {
-    const el = document.createElement(tag);
-    el.textContent = textOf(l);
-    el.dataset.row = l.row;
-    if (l.draft) el.dataset.wording = "draft";
-    if (tag === "p") el.style.margin = "4px 0 0";
-    return el;
+  const wordsOf = (o: ResourceOffer) => (o.kind === "card" ? cardLines(o, search) : o.kind === "note" ? noteLines(o, search) : null);
+
+  // ---- The tray.
+  let tray: HTMLElement | null = null;
+  const ensureTray = (): HTMLElement => {
+    if (tray !== null) return tray;
+    tray = document.createElement("aside");
+    tray.className = "surface-tray";
+    tray.dataset.testid = "resource-tray";
+    ctx.surface.root.dataset.tray = "flood";
+    ctx.surface.root.appendChild(tray);
+    return tray;
   };
-  const box = (testId: string, title: ResourceLine, lines: readonly ResourceLine[]): HTMLDetailsElement => {
-    const d = document.createElement("details");
-    d.dataset.testid = testId;
-    Object.assign(d.style, { padding: "6px 8px", background: "#fff", border: "1px solid rgba(52,44,34,0.18)", borderRadius: "6px" });
-    const s = para(title, "summary");
-    s.style.fontWeight = "600";
-    s.style.cursor = "pointer";
-    d.appendChild(s);
-    for (const l of lines) d.appendChild(para(l));
-    return d;
+  const trayItem = (testId: "resource-card" | "resource-note", o: ResourceCard | ResourceNoteSpec, title: ResourceLine): HTMLButtonElement => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tray-item";
+    b.dataset.testid = testId;
+    if (o.kind === "card") b.dataset.card = o.id;
+    else b.dataset.note = o.id;
+    b.dataset.row = title.row;
+    if (title.draft) b.dataset.wording = "draft";
+    b.textContent = textOf(title);
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-expanded", "false");
+    // The ONE place the larger view is opened: the student's click on the item.
+    b.addEventListener("click", () => openView(o, b));
+    return b;
   };
 
-  // The note: in the column from the start, when its words may be shown.
+  // ---- The larger view: opened only from a tray item's click handler, closed by the student.
+  let view: { readonly el: HTMLDialogElement; readonly offer: string; readonly opener: HTMLElement } | null = null;
+  const closeView = (): void => {
+    if (view === null) return;
+    const v = view;
+    view = null;
+    if (v.el.open && typeof v.el.close === "function") v.el.close();
+    v.el.remove();
+    v.opener.setAttribute("aria-expanded", "false");
+    if (v.opener.isConnected) v.opener.focus();
+  };
+  const openView = (o: ResourceCard | ResourceNoteSpec, opener: HTMLElement): void => {
+    const words = wordsOf(o);
+    if (words === null) return;
+    closeView();
+    const d = document.createElement("dialog");
+    d.className = "resource-view";
+    d.dataset.testid = "resource-view";
+    d.dataset.offer = o.id;
+    d.setAttribute("aria-labelledby", "resource-view-title");
+    const body = document.createElement("div");
+    body.className = "resource-view-body";
+    const h = document.createElement("h2");
+    const t = document.createElement("button");
+    t.type = "button";
+    t.id = "resource-view-title";
+    t.className = "resource-view-title";
+    t.dataset.testid = "resource-view-title";
+    t.dataset.row = words.title.row;
+    if (words.title.draft) t.dataset.wording = "draft";
+    t.setAttribute("aria-expanded", "true");
+    t.textContent = textOf(words.title);
+    t.addEventListener("click", () => closeView());
+    h.appendChild(t);
+    body.appendChild(h);
+    for (const l of words.lines) {
+      const p = document.createElement("p");
+      p.textContent = textOf(l);
+      p.dataset.row = l.row;
+      if (l.draft) p.dataset.wording = "draft";
+      body.appendChild(p);
+    }
+    d.appendChild(body);
+    // A click outside the body is on the dialog itself (its backdrop): close. Escape closes it natively.
+    d.addEventListener("click", (ev) => {
+      if (ev.target === d) closeView();
+    });
+    d.addEventListener("close", () => {
+      if (view !== null && view.el === d) closeView();
+    });
+    // Over the simulation (the larger view the student asked for).
+    const sim = typeof ctx.surface.rectOf === "function" ? ctx.surface.rectOf("sim") : null;
+    if (sim !== null && sim.width > 0 && sim.height > 0) {
+      const width = Math.max(240, Math.min(560, sim.width - 48));
+      Object.assign(d.style, { left: `${Math.round(sim.x + (sim.width - width) / 2)}px`, top: `${Math.round(sim.y + 40)}px`, width: `${Math.round(width)}px`, maxHeight: `${Math.round(Math.max(160, sim.height - 80))}px` });
+    }
+    ctx.surface.root.appendChild(d);
+    view = { el: d, offer: o.id, opener };
+    opener.setAttribute("aria-expanded", "true");
+    if (typeof d.showModal === "function") d.showModal();
+    else d.setAttribute("open", "");
+    t.focus();
+  };
+
+  // ---- The note: in the tray from the start, when its words may be shown.
   const noteSpec = FLOOD_RESOURCES.find((o): o is ResourceNoteSpec => o.kind === "note")!;
   const noteWords = noteLines(noteSpec, search);
   let note: HTMLElement | null = null;
   if (noteWords !== null) {
-    note = box("resource-note", noteWords.title, noteWords.lines);
-    note.dataset.note = noteSpec.id;
-    ensurePanel().appendChild(note);
+    note = trayItem("resource-note", noteSpec, noteWords.title);
+    ensureTray().appendChild(note);
   }
   const cards = new Map<string, HTMLElement>();
   let disputes: string[] = [];
   let markers: HTMLElement[] = [];
 
-  // The family's acts, one after another.
+  // ---- Acts through the gate, one after another.
   let queue: Promise<void> = Promise.resolve();
   const enqueue = (f: () => Promise<void>): void => {
-    queue = queue.then(f).catch((e: unknown) => console.warn("resources: a family act failed:", e));
+    queue = queue.then(f).catch((e: unknown) => console.warn("resources: an act failed:", e));
   };
-  const look = (sibling: SiblingId): void => {
-    if (dispatch === null) return;
+  // Hazbot ushers: the item is marked (the `tray-card` target), then Hazbot looks and points at it. Wordless.
+  const usher = (el: HTMLElement): string => {
+    for (const x of ensureTray().querySelectorAll("[data-ushered]")) x.removeAttribute("data-ushered");
+    el.dataset.ushered = "";
+    el.classList.remove("tray-arrived");
+    void el.offsetWidth;
+    el.classList.add("tray-arrived");
+    if (dispatch === null) return "no gate on the page: nobody points";
     enqueue(async () => {
-      const enter = await dispatch({ source: "rules", action: { type: "familyEnter", siblings: [sibling] } }).completed;
-      if (!enter.ok) return;
-      await dispatch({ source: "rules", action: { type: "siblingLookAt", sibling, target: LOOK_TARGET } }).completed;
+      const look = await dispatch({ source: "rules", action: { type: "lookAt", target: USHER_TARGET } }).completed;
+      if (!look.ok) return;
+      await dispatch({ source: "rules", action: { type: "pointAt", target: USHER_TARGET } }).completed;
     });
-  };
-  const familyLine = (what: string): string => (dispatch === null || siblings.length === 0 ? "no family on the page" : what);
-
-  const showCard = (id: string, seq: number, lookBy: SiblingId | null): void => {
-    const c = FLOOD_RESOURCES.find((o): o is ResourceCard => o.kind === "card" && o.id === id)!;
-    const words = cardLines(c, search);
-    if (words === null) return void log.push({ offer: id, seq, shown: false, why: "no words of its rows may be shown (TD5)" });
-    const el = box("resource-card", words.title, words.lines);
-    el.dataset.card = id;
-    ensurePanel().appendChild(el);
-    cards.set(id, el);
-    if (lookBy !== null) look(lookBy);
-    log.push({ offer: id, seq, shown: true, rows: [words.title.row, ...words.lines.map((l) => l.row)], family: lookBy === null ? familyLine("no sibling free to look") : `${lookBy} looks at the column` });
+    return "Hazbot looks and points at it in the tray";
   };
 
-  const raise = (d: ResourceDispute, seq: number, cardDue: boolean): void => {
+  // A card arrives in the tray, or the note is ushered. False when it cannot be shown.
+  const present = (id: string, seq: number, decisionKey: string | null): boolean => {
+    const o = offerOf(id);
+    if (o.kind === "dispute") return false;
+    let el: HTMLElement;
+    let rows: string[];
+    if (o.kind === "card") {
+      const words = cardLines(o, search);
+      if (words === null || cards.has(id)) return false;
+      el = trayItem("resource-card", o, words.title);
+      // Newest first, under the note.
+      const t = ensureTray();
+      const first = t.querySelector('[data-testid="resource-card"]');
+      if (first !== null) t.insertBefore(el, first);
+      else if (markers.length > 0) t.insertBefore(el, markers[0]!);
+      else t.appendChild(el);
+      cards.set(id, el);
+      rows = [words.title.row, ...words.lines.map((l) => l.row)];
+    } else {
+      if (note === null) return false;
+      el = note;
+      rows = [o.titleRow, ...o.lineRows];
+    }
+    const who = usher(el);
+    log.push({ offer: id, seq, shown: true, rows, who, ...(decisionKey !== null ? { decisionKey } : {}) });
+    return true;
+  };
+
+  const raise = (d: ResourceDispute, seq: number): void => {
     const held = disputeSigns(d, page, siblings, search);
     if (dispatch === null || held === null) {
       log.push({ offer: d.id, seq, shown: false, why: dispatch === null || siblings.length < 2 ? "a dispute needs a family of two or more on the page" : "no words of its sign rows may be shown (TD5)" });
-      if (cardDue && d.card !== null) showCard(d.card, seq, null);
       return;
     }
     disputes.push(d.id);
-    const ids = [...new Set([...held.signs.map((s) => s.sibling), ...(held.spare ? [held.spare] : [])])];
+    const ids = held.signs.map((s) => s.sibling);
     enqueue(async () => {
       const enter = await dispatch({ source: "rules", action: { type: "familyEnter", siblings: ids } }).completed;
       if (!enter.ok) return;
@@ -606,50 +744,83 @@ export function mountResources(
       m.dataset.wording = "draft";
       m.dataset.rows = drafted.map((s) => s.row).join(" ");
       m.textContent = "[draft]";
-      Object.assign(m.style, { margin: "0", fontSize: "12px", color: "#6b5d48" });
-      ensurePanel().appendChild(m);
+      m.className = "tray-dispute";
+      ensureTray().appendChild(m);
       markers.push(m);
     }
-    log.push({ offer: d.id, seq, shown: true, rows: held.signs.map((s) => s.row), family: `${held.signs.map((s) => `${s.sibling} holds ${s.idea}`).join(", ")}` });
-    if (cardDue && d.card !== null) showCard(d.card, seq, held.spare);
+    log.push({ offer: d.id, seq, shown: true, rows: held.signs.map((s) => s.row), who: `${held.signs.map((s) => `${s.sibling} holds ${s.idea}`).join(", ")}` });
   };
 
-  record.subscribe((entry) => {
+  // ---- When. Each entry is handled once (by this feature's own subscription, or first by the scheduler's `observe`,
+  // whichever comes first). Scheduled: a due card or note waits in `waiting` for the scaffold to read it at its entry.
+  let scheduled = false;
+  const waiting = new Map<number, string[]>();
+  const dueSeq = new Map<string, number>();
+  const handle = (entry: EvidenceEntry): void => {
+    if (entry.seq <= handledSeq) return;
+    handledSeq = entry.seq;
     if (entry.kind === "rung") {
+      closeView();
       for (const el of cards.values()) el.remove();
       for (const m of markers) m.remove();
       cards.clear();
       markers = [];
       disputes = [];
+      waiting.clear();
+      note?.removeAttribute("data-ushered");
     }
-    const { due, withheld } = reader.observe(entry, record.entries());
+    const all = record.entries();
+    const upTo = all.length > 0 && all[all.length - 1]!.seq === entry.seq ? all : all.filter((x) => x.seq <= entry.seq);
+    const { due, withheld } = reader.observe(entry, upTo);
     for (const w of withheld) log.push({ offer: w.offer, seq: w.seq, shown: false, why: w.why });
     for (const d of due) {
-      const o = FLOOD_RESOURCES.find((x) => x.id === d.offer)!;
+      const o = offerOf(d.offer);
       if (o.kind === "dispute") {
-        raise(o, d.seq, due.some((x) => x.offer === o.card));
-      } else if (o.kind === "card") {
-        // A dispute's card is shown by `raise`, looked at by its spare sibling.
-        if (due.some((x) => x.kind === "dispute" && (FLOOD_RESOURCES.find((y) => y.id === x.offer) as ResourceDispute).card === o.id)) continue;
-        showCard(o.id, d.seq, siblings[0] ?? null);
-      } else {
-        if (note === null) {
-          log.push({ offer: o.id, seq: d.seq, shown: false, why: "no words of its rows may be shown (TD5)" });
-          continue;
-        }
-        const by = siblings[0] ?? null;
-        if (by !== null) look(by);
-        log.push({ offer: o.id, seq: d.seq, shown: true, rows: [o.titleRow, ...o.lineRows], family: by === null ? familyLine("no sibling") : `${by} looks at the column` });
+        raise(o, d.seq);
+        continue;
       }
+      if (wordsOf(o) === null) {
+        log.push({ offer: o.id, seq: d.seq, shown: false, why: "no words of its rows may be shown (TD5)" });
+        continue;
+      }
+      if (scheduled) {
+        dueSeq.set(o.id, d.seq);
+        (waiting.get(entry.seq) ?? waiting.set(entry.seq, []).get(entry.seq)!).push(o.id);
+      } else present(o.id, d.seq, null);
     }
-  });
+  };
+  record.subscribe(handle);
 
-  const handle: ResourcesHandle = {
+  const offers: ResourceOffersPort = {
+    connect() {
+      scheduled = true;
+    },
+    observe(e) {
+      handle(e);
+      const ids = waiting.get(e.seq) ?? [];
+      for (const k of [...waiting.keys()]) if (k <= e.seq) waiting.delete(k);
+      return ids;
+    },
+    present(offer, decisionKey) {
+      return present(offer, dueSeq.get(offer) ?? -1, decisionKey);
+    },
+  };
+
+  const handleOut: ResourcesHandle = {
     log: () => JSON.parse(JSON.stringify(log)) as ResourceLogLine[],
     showing: () => ({ cards: [...cards.keys()], note: note !== null, disputes: [...disputes] }),
     due: () => resourcesDue(record.entries(), page, FLOOD_RESOURCES, readerOpts),
     idle: () => queue,
+    tray: () => ({
+      items:
+        tray === null
+          ? []
+          : [...tray.querySelectorAll<HTMLElement>(".tray-item")].map((el) => ({ id: el.dataset.card ?? el.dataset.note ?? "", kind: el.dataset.card !== undefined ? ("card" as const) : ("note" as const), ushered: el.dataset.ushered !== undefined })),
+      view: view === null ? null : view.offer,
+      scheduled,
+    }),
+    offers,
   };
-  ctx.debug.resources = handle;
-  return handle;
+  ctx.debug.resources = handleOut;
+  return handleOut;
 }

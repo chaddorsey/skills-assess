@@ -347,34 +347,38 @@ describe("the page", () => {
     expect(h.log().every((l) => l.shown === false)).toBe(true);
   });
 
-  it("with drafts=1 and a family: the note from the start, cards in the column, the family looks at the column and holds the signs; nothing else is dispatched", async () => {
+  // Plan 018, unit RC1 replaced the family's part of this test (docs/completion/018-RC1.md, "P4's tests, changed"): the
+  // note and cards are in the tray, not the column (data-tray, not data-resources); a card arrives as its title only
+  // (its text is in the larger view); Hazbot, not a sibling, looks and points at an arriving card and at the note
+  // (lookAt + pointAt, surface tray-card); the risk dispute's familyEnter names only the two sign holders (the spare
+  // sibling entered only to look at the recurrence card). The when, the disputes' signs and the log are P4's, unchanged.
+  it("with drafts=1 and a family: the note from the start, cards in the tray, Hazbot points at each arrival, the family holds the signs; nothing else is dispatched", async () => {
     const r = new LiveRecord("a2p6", "p4-drafts");
     const s = surface();
     const { requests, dispatch } = fakeDispatch();
     const h = mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", DRAFTS, { siblings: [...SIBLINGS], dispatch, exposedOf: nothingExposed })!;
-    const thinking = (s as unknown as { thinking: HTMLElement }).thinking;
     const root = (s as unknown as { root: HTMLElement }).root;
-    expect(root.dataset.resources).toBe("flood");
-    const note = thinking.querySelector('[data-testid="resource-note"]')!;
-    expect(note.querySelector("summary")!.textContent).toBe("About this model [draft]");
-    expect(note.querySelectorAll('[data-wording="draft"]').length).toBe(7);
-    expect(thinking.querySelectorAll('[data-testid="resource-card"]').length).toBe(0);
+    expect(root.dataset.tray).toBe("flood");
+    const tray = root.querySelector('[data-testid="resource-tray"]')!;
+    const note = tray.querySelector('[data-testid="resource-note"]')!;
+    expect(note.textContent).toBe("About this model [draft]");
+    expect(note.getAttribute("data-wording")).toBe("draft");
+    expect(tray.querySelectorAll('[data-testid="resource-card"]').length).toBe(0);
 
     r.ev("SidePanelTabChanged", { value: "gauge1" });
     await h.idle();
-    const card = thinking.querySelector('[data-testid="resource-card"][data-card="water-table"]')!;
-    expect(card.querySelector("summary")!.textContent).toBe("The water table [draft]");
-    expect((card as HTMLDetailsElement).open).toBe(false);
+    const card = tray.querySelector('[data-testid="resource-card"][data-card="water-table"]')!;
+    expect(card.textContent).toBe("The water table [draft]");
     expect(requests).toEqual([
-      { source: "rules", action: { type: "familyEnter", siblings: ["chick"] } },
-      { source: "rules", action: { type: "siblingLookAt", sibling: "chick", target: { kind: "surface", id: "thinking" } } },
+      { source: "rules", action: { type: "lookAt", target: { kind: "surface", id: "tray-card" } } },
+      { source: "rules", action: { type: "pointAt", target: { kind: "surface", id: "tray-card" } } },
     ]);
 
     requests.length = 0;
     pose(r, "ST-F-013");
     await h.idle();
     expect(requests).toEqual([
-      { source: "rules", action: { type: "familyEnter", siblings: ["chick", "crocodile", "rabbit"] } },
+      { source: "rules", action: { type: "familyEnter", siblings: ["chick", "crocodile"] } },
       {
         source: "rules",
         action: {
@@ -388,29 +392,29 @@ describe("the page", () => {
         },
       },
     ]);
-    expect(thinking.querySelector('[data-testid="resource-dispute"][data-dispute="risk-claims"]')!.getAttribute("data-rows")).toBe("W13-risk-013 W13-risk-012");
+    expect(tray.querySelector('[data-testid="resource-dispute"][data-dispute="risk-claims"]')!.getAttribute("data-rows")).toBe("W13-risk-013 W13-risk-012");
 
     requests.length = 0;
     const posed = r.entries().filter((e) => e.kind === "statement").at(-1)!.seq;
     stance(r, "ST-F-013", "agree", posed);
     await h.idle();
-    // The recurrence claims with their card, which the sibling holding no sign looks at; then the note (ST-F-013 is a
-    // statement no run can bear on).
-    expect(requests.map((q) => q.action.type)).toEqual(["familyEnter", "showSigns", "familyEnter", "siblingLookAt", "familyEnter", "siblingLookAt"]);
+    // The recurrence claims; their card arrives in the tray and Hazbot points at it; then Hazbot points at the note
+    // (ST-F-013 is a statement no run can bear on).
+    expect(requests.map((q) => q.action.type)).toEqual(["familyEnter", "showSigns", "lookAt", "pointAt", "lookAt", "pointAt"]);
     expect((requests[1]!.action as unknown as { signs: { idea: string }[] }).signs.map((x) => x.idea)).toEqual(["ST-F-037", "ST-F-038"]);
-    expect(requests[3]!.action).toEqual({ type: "siblingLookAt", sibling: "rabbit", target: { kind: "surface", id: "thinking" } });
-    expect(thinking.querySelector('[data-card="recurrence"] summary')!.textContent).toBe("Elkader, Iowa [draft]");
+    expect(tray.querySelector('[data-card="recurrence"]')!.textContent).toBe("Elkader, Iowa [draft]");
+    expect(h.tray().items.find((i) => i.ushered)).toEqual({ id: "about-model", kind: "note", ushered: true });
     expect(h.showing()).toEqual({ cards: ["water-table", "recurrence"], note: true, disputes: ["risk-claims", "recurrence-claims"] });
 
-    // Never Hazbot, never the simulation: only these three family actions, all from source rules.
+    // The family dispatches nothing for cards or the note: only its two dispute actions, all from source rules.
     const all = h.log();
     expect(all.filter((l) => l.shown).map((l) => l.offer)).toEqual(["water-table", "risk-claims", "recurrence-claims", "recurrence", "about-model"]);
     expect(document.querySelectorAll("img").length).toBe(0);
 
     // A new visit clears the cards and markers, keeps the note.
     r.rung("a2p6");
-    expect(thinking.querySelectorAll('[data-testid="resource-card"], [data-testid="resource-dispute"]').length).toBe(0);
-    expect(thinking.querySelector('[data-testid="resource-note"]')).not.toBeNull();
+    expect(tray.querySelectorAll('[data-testid="resource-card"], [data-testid="resource-dispute"]').length).toBe(0);
+    expect(tray.querySelector('[data-testid="resource-note"]')).not.toBeNull();
   });
 
   it("without a family the cards still appear in the column and nothing is dispatched; a dispute is not raised", async () => {

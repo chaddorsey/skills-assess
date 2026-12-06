@@ -87,14 +87,134 @@
          left column widens as above from page load, so the simulation keeps
          its full height and loses width only, once. */
       .surface[data-statements="flood"],
-      .surface[data-words="flood"],
-      .surface[data-resources="flood"] {
+      .surface[data-words="flood"] {
         --home-width: 300px;
       }
       .surface[data-statements="flood"] .surface-home,
-      .surface[data-words="flood"] .surface-home,
-      .surface[data-resources="flood"] .surface-home {
+      .surface[data-words="flood"] .surface-home {
         width: 168px;
+      }
+      /* Plan 018, unit RC1: the resource tray (resources=1 on a flood page,
+         and only once something may be shown in it): a third column on the
+         side of the simulation opposite our column. The simulation keeps its
+         full height and loses width only. Cards arrive in it as titles; a
+         card's larger view (.resource-view) opens over the simulation only on
+         the student's click. Unit P4's cards in our column are gone, so the
+         column no longer widens for them. */
+      .surface[data-tray="flood"] {
+        grid-template-columns: var(--home-width) minmax(0, 1fr) var(--tray-width, 176px);
+      }
+      .surface-tray {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+        box-sizing: border-box;
+        max-height: 100%;
+        overflow-y: auto;
+        margin-left: 12px;
+        padding: 8px;
+        display: grid;
+        gap: 6px;
+        border-radius: 10px;
+        background: #faf8f4;
+        box-shadow:
+          0 0 0 1px var(--frame-edge),
+          0 1px 2px rgba(52, 44, 34, 0.06);
+        font: 400 14px/1.35 system-ui, sans-serif;
+        color: #2f2a24;
+      }
+      .tray-item {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 6px 8px;
+        text-align: left;
+        font: 600 14px/1.3 system-ui, sans-serif;
+        color: inherit;
+        background: #fff;
+        border: 1px solid rgba(52, 44, 34, 0.18);
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .tray-item:focus-visible,
+      .resource-view-title:focus-visible {
+        outline: 3px solid #1a5fb4;
+        outline-offset: 2px;
+      }
+      .tray-item[data-ushered] {
+        border-color: #c98a1b;
+      }
+      .tray-item.tray-arrived {
+        animation: tray-arrive 1.6s ease-out 1;
+      }
+      @keyframes tray-arrive {
+        from {
+          box-shadow: 0 0 0 5px rgba(201, 138, 27, 0.55);
+        }
+        to {
+          box-shadow: 0 0 0 0 rgba(201, 138, 27, 0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tray-item.tray-arrived {
+          animation: none;
+        }
+      }
+      .tray-dispute {
+        margin: 0;
+        font-size: 12px;
+        color: #6b5d48;
+      }
+      .resource-view {
+        position: fixed;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 12px;
+        background: #faf8f4;
+        box-shadow: 0 12px 40px rgba(52, 44, 34, 0.35);
+        overflow-y: auto;
+        font: 400 16px/1.45 system-ui, sans-serif;
+        color: #2f2a24;
+      }
+      .resource-view::backdrop {
+        background: rgba(47, 42, 36, 0.35);
+      }
+      .resource-view-body {
+        padding: 16px 18px 18px;
+      }
+      .resource-view-body > h2 {
+        margin: 0 0 8px;
+      }
+      .resource-view-body > p {
+        margin: 6px 0 0;
+      }
+      .resource-view-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        text-align: left;
+        font: 700 19px/1.3 system-ui, sans-serif;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      /* A drawn fold mark (no glyph, no word): the title folds the view back. */
+      .resource-view-title::after {
+        content: "";
+        flex: none;
+        width: 9px;
+        height: 9px;
+        margin-top: 5px;
+        border-left: 2px solid currentColor;
+        border-top: 2px solid currentColor;
+        transform: rotate(45deg);
       }
       .surface-thinking {
         grid-column: 1;

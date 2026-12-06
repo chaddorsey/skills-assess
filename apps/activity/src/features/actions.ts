@@ -688,8 +688,13 @@ export function mountActions(
         const found = bridge.anchorRect(target.id);
         return found.found ? centre(found.rect) : null;
       }
-      case "surface":
-        return target.id === "home" && hazbot ? hazbot.homePoint() : centre(surface.rectOf(target.id));
+      case "surface": {
+        if (target.id === "home" && hazbot) return hazbot.homePoint();
+        const r = surface.rectOf(target.id);
+        // Plan 018, unit RC1: the ushered tray card exists only while the tray marks one (an empty rectangle).
+        if (target.id === "tray-card" && (r.width <= 0 || r.height <= 0)) return null;
+        return centre(r);
+      }
       case "region": {
         // Without the capability this is not "does not currently exist" but
         // "cannot exist": the realiser records the reason (it throws through).

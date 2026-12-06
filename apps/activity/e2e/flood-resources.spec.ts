@@ -17,6 +17,12 @@
 //  2. Without drafts=1 (every row a draft): the same acts draw nothing and the family does nothing.
 //
 // The family's feet are not read (docs/completion/HANDOFF-2026-12-05.md: family.spec.ts's open fault).
+//
+// PLAN 018, UNIT RC1 replaced the family's part of this spec (docs/completion/018-RC1.md, "P4's spec, changed"): the
+// note and cards are in the tray (data-tray, not data-resources), a card is a title button whose text opens in the
+// larger view on a click, and Hazbot (not a sibling) looks and points at each arrival (`lookAt`/`pointAt`, target
+// `surface: tray-card`); no sibling looks at anything. The disputes, the words and the log are P4's, unchanged.
+// Where Hazbot's point lands is asserted inside the card (P4 measured the sibling's look outside it).
 import type { Page } from "@playwright/test";
 import { ACTION_SPECS, type ActionType } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -27,6 +33,7 @@ const LOAD_MS = 300_000;
 const STEP_MS = 60_000;
 const BASE = "/?sim=flooding-model&page=a2p6&resources=1&statements=1&ask=1&opening=beside&family=1";
 const FAMILY_TYPES = new Set(["familyEnter", "siblingLookAt", "showSigns"]);
+const TRAY_CARD = { kind: "surface", id: "tray-card" };
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
   page.evaluate(([f, a]) => {
@@ -59,53 +66,49 @@ async function openGauge(page: Page): Promise<void> {
   await expect.poll(async () => (await record(page)).some((e) => e.kind === "student-event" && e.name === "SidePanelTabChanged" && e.data?.value === "gauge1"), { timeout: STEP_MS }).toBe(true);
 }
 
-// Where the column's look lands (the centre of `surface: thinking`, as the page's resolveTarget computes it) against
-// a card's rectangle.
-async function lookAgainst(page: Page, card: string) {
+// RC1: where Hazbot's point lands (the page's resolveTarget for `surface: tray-card`) against a card's rectangle.
+async function pointAgainst(page: Page, card: string) {
   return page.evaluate((c) => {
-    const col = (window as any).__hazbot.rectOf("thinking");
+    const p = (window as any).__hazbot.resolveTarget({ kind: "surface", id: "tray-card" }).point as { x: number; y: number } | null;
     const el = document.querySelector(`[data-testid="resource-card"][data-card="${c}"]`) as HTMLElement;
     const b = el.getBoundingClientRect();
     const r = { x: Math.round(b.left), y: Math.round(b.top), width: Math.round(b.width), height: Math.round(b.height) };
-    const p = { x: Math.round(col.x + col.width / 2), y: Math.round(col.y + col.height / 2) };
-    return {
-      point: p,
-      column: { x: Math.round(col.x), y: Math.round(col.y), width: Math.round(col.width), height: Math.round(col.height) },
-      card: r,
-      insideColumn: p.x >= col.x && p.x <= col.x + col.width && p.y >= col.y && p.y <= col.y + col.height,
-      insideCard: p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height,
-    };
+    return { point: p && { x: Math.round(p.x), y: Math.round(p.y) }, card: r, insideCard: p !== null && p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height };
   }, card);
 }
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("resources=1 with drafts=1 and a family: the note, the water-table card, the risk and recurrence claims, the family looking at the column", async ({ page }) => {
+test("resources=1 with drafts=1 and a family: the note, the water-table card, the risk and recurrence claims; Hazbot points at the arrivals, the family holds the signs", async ({ page }) => {
   test.setTimeout(LOAD_MS + 180_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await boot(page, `${BASE}&drafts=1`);
 
-  // The note, openable, from the start; no card yet.
+  // The note, openable, from the start (RC1: in the tray; its lines in the larger view); no card yet.
   const note = page.getByTestId("resource-note");
-  await expect(note.locator("summary")).toHaveText("About this model [draft]");
-  await expect(page.getByTestId("surface")).toHaveAttribute("data-resources", "flood");
+  await expect(note).toHaveText("About this model [draft]");
+  await expect(page.getByTestId("surface")).toHaveAttribute("data-tray", "flood");
   await expect(page.getByTestId("resource-card")).toHaveCount(0);
-  await note.locator("summary").click();
-  await expect(note.locator('p[data-row="W6-no-damage"]')).toHaveText("It does not show damage to homes, roads or people. [draft]");
+  await note.click();
+  await expect(page.locator('[data-testid="resource-view"] p[data-row="W6-no-damage"]')).toHaveText("It does not show damage to homes, roads or people. [draft]");
+  await page.getByTestId("resource-view-title").click();
+  await expect(page.getByTestId("resource-view")).toHaveCount(0);
 
-  // The first gauge tab: the water-table card, and a sibling looks at the column.
+  // The first gauge tab: the water-table card arrives in the tray, and Hazbot looks and points at it (RC1).
   await openGauge(page);
   const card = page.locator('[data-testid="resource-card"][data-card="water-table"]');
-  await expect(card.locator("summary")).toHaveText("The water table [draft]", { timeout: STEP_MS });
-  await expect.poll(async () => (await dispatched(page, "siblingLookAt")).length, { timeout: STEP_MS }).toBe(1);
-  const look1 = (await dispatched(page, "siblingLookAt"))[0];
-  expect(look1).toMatchObject({ source: "rules", action: { type: "siblingLookAt", sibling: "chick", target: { kind: "surface", id: "thinking" } } });
-  const where1 = await lookAgainst(page, "water-table");
-  expect(where1.insideColumn).toBe(true);
-  console.log(`P4 look at the water-table card: ${JSON.stringify(where1)}`);
-  await card.locator("summary").click();
-  await expect(card.locator('p[data-row="W5-water-table"]')).toContainText("[draft]");
+  await expect(card).toHaveText("The water table [draft]", { timeout: STEP_MS });
+  await expect.poll(async () => (await dispatched(page, "pointAt")).length, { timeout: STEP_MS }).toBe(1);
+  expect((await dispatched(page, "lookAt"))[0]).toMatchObject({ source: "rules", action: { type: "lookAt", target: TRAY_CARD } });
+  expect((await dispatched(page, "pointAt"))[0]).toMatchObject({ source: "rules", action: { type: "pointAt", target: TRAY_CARD } });
+  const where1 = await pointAgainst(page, "water-table");
+  console.log(`RC1 point at the water-table card: ${JSON.stringify(where1)}`);
+  expect(where1.insideCard).toBe(true);
+  await card.click();
+  await expect(page.locator('[data-testid="resource-view"] p[data-row="W5-water-table"]')).toContainText("[draft]");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("resource-view")).toHaveCount(0);
 
   // A risk card posed: the family raises ST-F-013 against ST-F-012 (ST-F-016 is not a2p6's).
   const posed = await h<{ posedSeq: number }>(page, "statement.pose", "ST-F-013");
@@ -125,11 +128,12 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
     ["chick", "ST-F-037"],
     ["crocodile", "ST-F-038"],
   ]);
-  await expect(page.locator('[data-testid="resource-card"][data-card="recurrence"] summary')).toHaveText("Elkader, Iowa [draft]");
-  await expect.poll(async () => (await dispatched(page, "siblingLookAt")).map((e) => e.action.sibling), { timeout: STEP_MS }).toEqual(["chick", "rabbit", "chick"]);
-  const where2 = await lookAgainst(page, "recurrence");
-  console.log(`P4 look at the recurrence card: ${JSON.stringify(where2)}`);
-  expect(where2.insideColumn).toBe(true);
+  await expect(page.locator('[data-testid="resource-card"][data-card="recurrence"]')).toHaveText("Elkader, Iowa [draft]");
+  // RC1: Hazbot points at the recurrence card, then at the note (ST-F-013: no run can bear on it); no sibling looks.
+  await expect.poll(async () => (await dispatched(page, "pointAt")).length, { timeout: STEP_MS }).toBe(3);
+  expect((await dispatched(page, "pointAt")).every((e) => e.source === "rules" && e.action.target.kind === "surface" && e.action.target.id === "tray-card")).toBe(true);
+  expect(await dispatched(page, "siblingLookAt")).toEqual([]);
+  expect(await page.locator('[data-testid="resource-note"][data-ushered]').count()).toBe(1);
 
   // Never Hazbot, never the simulation: every action from the resources is a family action from source rules; none
   // of any source is of tier operate; nothing speaks.
@@ -140,7 +144,7 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
   expect(actions.filter((e) => e.action.type === "say" || e.action.type === "setPrompt")).toEqual([]);
   expect(rec.filter((e) => e.kind === "action-rejected")).toEqual([]);
   expect(JSON.stringify(rec)).not.toContain("ST-F-040");
-  expect(await page.locator("[data-testid=resources] img").count()).toBe(0);
+  expect(await page.locator("[data-testid=resource-tray] img").count()).toBe(0);
   const log = await h<any[]>(page, "resources.log");
   expect(log.filter((l) => l.shown).map((l) => l.offer)).toEqual(["water-table", "risk-claims", "recurrence-claims", "recurrence", "about-model"]);
   console.log(`P4 log: ${JSON.stringify(log)}`);
@@ -159,9 +163,11 @@ test("resources=1 without drafts=1 (every row a draft): the same acts draw nothi
   await page.waitForTimeout(1_000);
   expect(await page.locator('[data-testid^="resource"]').count()).toBe(0);
   expect(await page.locator('[data-wording="draft"]').count()).toBe(0);
-  await expect(page.getByTestId("surface")).not.toHaveAttribute("data-resources", "flood");
+  await expect(page.getByTestId("surface")).not.toHaveAttribute("data-tray", "flood");
   const rec = await record(page);
   expect(rec.filter((e) => e.kind === "action-dispatched" && FAMILY_TYPES.has(e.action.type))).toEqual([]);
+  // RC1: nor does Hazbot point at the tray (there is none).
+  expect(rec.filter((e) => e.kind === "action-dispatched" && e.action.target?.id === "tray-card")).toEqual([]);
   expect((await h<any[]>(page, "resources.log")).every((l) => l.shown === false)).toBe(true);
   expect(errors).toEqual([]);
 });

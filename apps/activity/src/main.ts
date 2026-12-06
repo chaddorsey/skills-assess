@@ -206,7 +206,14 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // against the flood claims menu, carried out at its triggers; a posing goes
   // through the card above (statements=1). Without both switches nothing of
   // it is created. Debug: __hazbot.floodChooser.
-  const floodChooser = mountFloodChooser(ctx, actions, page.id, window.location.search, floodStatement);
+  // Plan 018, units P4 and RC1: resource cards, the "about this model" note, and the family's risk and recurrence
+  // claims, only when the URL carries resources=1 on a flood page (features/resources.ts): cards and the note in a
+  // tray opposite our column, opened in a larger view only by the student's click; Hazbot ushers each card in with a
+  // wordless point; the family (with family=) holds approved statements on signs; words only through the wording
+  // table (none without drafts=1 while every row is a draft); never a correction. Mounted before the chooser, which
+  // schedules its offers when situations=1 mounts. Debug: __hazbot.resources.
+  const resources = mountResources(ctx, actions.record, page.id, window.location.search, { ...(family ? { siblings: family.ids } : {}), dispatch: (request) => actions.dispatcher.dispatch(request) });
+  const floodChooser = mountFloodChooser(ctx, actions, page.id, window.location.search, floodStatement, resources?.offers ?? null);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
   // it to act. Unit F7: under the same switch, each run's time course is read
@@ -226,12 +233,6 @@ bootSim(app, window.location.search, simByKey, ({ key, adapter, page, params }) 
   // the wording table (none without drafts=1 while every row is a draft). It
   // writes nothing and dispatches nothing. Debug: __hazbot.glosses.
   mountGlosses(ctx, bridge, actions.record, page.id, window.location.search);
-  // Plan 018, unit P4: resource cards, the "about this model" note, and the family's risk and recurrence claims,
-  // only when the URL carries resources=1 on a flood page (features/resources.ts): cards and the note in the page's
-  // column, the family (with family=) looking at the column or holding approved statements on signs through the
-  // dispatcher; words only through the wording table (none without drafts=1 while every row is a draft). Never
-  // Hazbot, never a correction. Debug: __hazbot.resources.
-  mountResources(ctx, actions.record, page.id, window.location.search, family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : {});
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }
