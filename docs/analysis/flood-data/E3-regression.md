@@ -1,5 +1,7 @@
 # E3 regression: the offline check through the product's situations, scheduler and moment check (plan 018, unit H2)
 
+**Reference (the owner, 2026-12-05):** the product's run, `e2-aggregates.json` sha1 `2f3153e4b8ae390248531c3874e4b4982b82894d`, is E3's regression reference. The harness's own figures (`e675bb9a…`) below are the hindsight comparison.
+
 Written 2026-12-05 by a build agent (Claude Opus 5.5) for the orchestrator, in worktree
 `/Users/chaddorsey/.hazbot-worktrees/engine`, branch `flood-engine`. Plan:
 `docs/plans/2026-12-05-018-feat-flood-engine-and-scaffolding-build-plan.md`, unit "H2: offline regression through the

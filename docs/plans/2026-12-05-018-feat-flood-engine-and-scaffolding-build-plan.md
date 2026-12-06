@@ -1297,6 +1297,16 @@ met, and the decision is the owner's, at G1.**
    `docs/completion/012-G12-shots/` and `014-E1-shots/` on every run. The orchestrator restored them with
    `git checkout`. For G1: point those specs at a scratch directory.
 
+**The owner's answer, 2026-12-05 (verbatim):** "use the product's run as the reference for H2". **Applied:** E3's
+regression reference is the product's run, `HAZBOT_E2_FIXES=all,D8-strict` with `HAZBOT_E2_PRODUCT=1`,
+`e2-aggregates.json` sha1 `2f3153e4b8ae390248531c3874e4b4982b82894d` (data side:
+`/Users/chaddorsey/hazbot-data/flood/analysis/h2-out/all+D8-strict+product/`). The harness's own figures
+(`e675bb9a…`) are kept beside it in `docs/analysis/flood-data/E3-regression.md` as the hindsight comparison. **H2 is
+done on this basis.** A later change to the situations, scheduler or moment check reruns the product run and compares
+with `2f3153e4…`; a difference is reported, not absorbed. The owner did not change D5's priority option: revisits
+delivered stay at 286 against the harness's 342, and D5 stays at the recommendation unless the owner says otherwise at
+G1.
+
 ## Rejected options (with reasons)
 
 - **A hand-written flood policy on wildfire's pattern:** rejected by answer e3 (a situations table over the menu).
