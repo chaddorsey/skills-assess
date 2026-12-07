@@ -881,6 +881,19 @@ missed it; the L1 agent stopped on it, and the owner, asked, said "yes - make it
   spans L1's done-when 1 names for the a2p5 stream embedded in it; `ModelShown` carries `{from, to}`; `export.ts` loads
   the synthetic fixture with no refusal; both snapshot schema sha1s and `engine/external/snapshot.schema.json` unchanged.
 - **Bail-outs:** any existing fixture's bytes change; a snapshot schema changes.
+- **Amended 2026-12-07 by the orchestrator after L3's bail-out** (`docs/completion/016-L3.md`, branch `l3` commit
+  `e0dd2b1`; a plan gap, decided under the owner's standing direction "make your best guesses as well"):
+  1. Named edit: `apps/activity/src/evidence/stance-uncited.test.ts` line 37, `toHaveLength(31)` becomes
+     `toHaveLength(32)`, title amended "+ 1 companion fixture at L3" (the precedent: L0's merge `ba59c42`, 29 to 31).
+     *Rejected:* filtering the fixture out of that test (it would lose the round-trip check L3's done-when needs);
+     a file other than the named `.jsonl` (the done-when loads it from disk).
+  2. Files gain `apps/activity/src/evidence/saved.ts`: it refuses a `frame` on `saved` today (record and parse);
+     L3 accepts the optional field. The saved Lab span's run link stays L6's.
+  3. Adopted from the L3 agent's findings: `frameView` assigns an `abandoned` entry to the frame of the entry its
+     `startedSeq` names (no new field); `ModelShown` back to the host leaves `frame` absent (one spelling for the
+     host); `companion.ts` `feedHost` passes the host only entries with no `frame`; `frame` is omitted, not
+     `undefined`, when not given (`record.test.ts` line 154 pins key order). Echo matching by name and
+     `deriveRunCores` across frames are recorded in L3's note as not changed here; callers filter through `frameView`.
 
 #### L4: the Lab facts member (S8), its state reading, its seen-enough moments; the Lab's starters (S9) after plan 019 F1
 
