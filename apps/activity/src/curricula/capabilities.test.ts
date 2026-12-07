@@ -236,12 +236,24 @@ export const afterL4: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 016, unit L6 (6b.3 named edit, done-when: "capability saved-runs ON for lab"): the Lab row after L6 is
+// `afterL4.lab` with this one row on (L6a gives the Lab its `runRecord` member, sims/lab/run-record.ts). Old value, from
+// `afterL4.lab` (= `afterL1.lab`): saved-runs no("runRecord"). `afterL4` is kept as it was.
+export const afterL6: { readonly [K in Key]: Capabilities } = {
+  ...afterL4,
+  lab: {
+    ...afterL4.lab,
+    "saved-runs": ON,
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
   // Plan 016, unit L1 (named edit; was `afterR2[key]`): `afterL1`, which is `afterR2` except the Lab row.
   // Plan 016, unit L4 (named edit; was `afterL1[key]`): `afterL4`, which is `afterL1` except two rows of the Lab's.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL4[key]]);
+  // Plan 016, unit L6 (named edit; was `afterL4[key]`): `afterL6`, which is `afterL4` except one row of the Lab's.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL6[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

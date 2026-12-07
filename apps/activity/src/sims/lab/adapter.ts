@@ -12,8 +12,8 @@
 // `runPhase` (observation spans: `run-lifecycle.ts`, `run-data.ts`,
 // `run-phase.ts`), and the curriculum's Lab face (`labFace`). Absent (plan 004
 // K7: absent, not stubbed), so the page refuses every action that needs one:
-// graphRead, graphControl, highlight, camera, predicates, engine, scripts,
-// runCapture, runRecord. Plan 016, unit L4 declares `facts` (S8, `./facts/`)
+// graphRead, graphControl, highlight, camera, predicates, engine, scripts.
+// Plan 016, unit L6a declares `runCapture` and `runRecord` (S7). Plan 016, unit L4 declares `facts` (S8, `./facts/`)
 // and `starterVocabulary` (S9).
 
 import { FRAME_DIRECTIONS, LAB_ANCHORS, LAB_GRAPH_SERIES, LAB_KEY, LAB_REGION_NAMES, type LabPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary, type StarterVocabulary } from "@hazbot/contracts";
@@ -24,6 +24,8 @@ import { labRunLifecycle } from "./run-lifecycle";
 import { labRunData } from "./run-data";
 import { labRunPhases } from "./run-phase";
 import { labFacts, type LabFactsMember } from "./facts/index";
+import { labRunHook } from "@hazbot/sim-host/sims/lab";
+import { labRunRecord } from "./run-record";
 
 export { LAB_KEY };
 
@@ -83,4 +85,8 @@ export const labAdapter: SimAdapter<LabParts> = {
   // starter vocabulary.
   facts: labFacts,
   starterVocabulary: LAB_STARTER_VOCABULARY,
+  // Plan 016, unit L6a (S7): saved runs and replay. The run hook is the shell's (`./shell/run.js`, sim-host's
+  // `labRunHook`); the member reads its record (`./run-record.ts`, with the replay view `./replay-view.ts`).
+  runCapture: labRunHook,
+  runRecord: labRunRecord,
 };

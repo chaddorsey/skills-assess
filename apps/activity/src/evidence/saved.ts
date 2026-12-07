@@ -59,8 +59,13 @@ export function sessionAt(entries: readonly EvidenceEntry[], seq: number): strin
   return id;
 }
 
-const isStart = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && e.name === "SimulationStarted";
-const isStop = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && e.name === "SimulationStopped";
+// A run's start and pause, by each simulation's own event names: flood's and wildfire's `SimulationStarted` and
+// `SimulationStopped`; the Lab's span start and pause, `StartedModel` and `StoppedModel` (plan 016, unit L6a; the Lab's
+// run phase, sims/lab/run-phase.ts, opens a span at a `StartedModel` the span tracker starts it at).
+const START_NAMES: ReadonlySet<string> = new Set(["SimulationStarted", "StartedModel"]);
+const STOP_NAMES: ReadonlySet<string> = new Set(["SimulationStopped", "StoppedModel"]);
+const isStart = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && START_NAMES.has(e.name);
+const isStop = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && STOP_NAMES.has(e.name);
 
 // The identity of the run opened at `startedSeq`, or of a moment of it paused
 // at `pausedSeq`; null when the record holds no such start (or stop after it).
@@ -88,7 +93,7 @@ const KEYS = {
 const STAMPS = ["seq", "at", "rung"];
 // Plan 016, unit L3: optional fields (absent on every entry written before L3). `frame` on `saved`: the companion
 // simulation the item came from (evidence/frames.ts); absent for the page's own. A saved Lab span's link to its run
-// (savedRunLinkProblem, itemOf) is plan 016 L6's, not L3's.
+// (savedRunLinkProblem, itemOf: a `StartedModel` start) is plan 016 L6a's.
 const OPTIONAL: { readonly [kind: string]: readonly string[] } = { saved: ["frame"] };
 // The record fills these from its assist hook when a draft leaves them out.
 const FILLED = ["assistance", "supportSeq"];
