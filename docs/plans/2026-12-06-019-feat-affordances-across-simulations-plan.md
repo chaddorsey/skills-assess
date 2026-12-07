@@ -697,6 +697,12 @@ before this.
 
 ### F7: the Lab model and Connected Bio declared
 
+- **Orchestrator note (2026-12-07):** the Lab half of F7 is taken by plan 016 section 6b, unit L1 (rewritten on this
+  plan's API at `ac9b84a`, merged at the commit after `63c52ac`). F7 keeps Connected Bio only. Plan 016 6b.2 proposes
+  two API additions this plan does not have: one curriculum with a face per simulation (`labFace`, so reach is not
+  all-or-nothing; `curricula/index.ts` `reaches()`), and a K15 `companions` member for a page hosting a second
+  simulation. Both proceed on the orchestrator's best guess; the owner may overrule.
+
 - **Depends on:** A1; for the Lab, plan 016 L1 (anchors, lifecycle).
 - **Done when:** `capabilities.test.ts` pins Lab's and Connected Bio's rows as section 3.4 states; with plan 016 L1
   merged, the Lab row gains exactly the features whose members L1 supplies, and `lab-boots.spec.ts` passes UNEDITED.
