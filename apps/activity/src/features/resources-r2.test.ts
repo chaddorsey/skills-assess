@@ -76,14 +76,23 @@ describe("R2: wildfire's cards and note in the tray", () => {
       const named = o.kind === "card" ? [o.titleRow, ...o.textRows] : o.kind === "note" ? [o.titleRow, ...o.lineRows] : [];
       for (const id of named) expect(ids.has(id), id).toBe(true);
     }
-    expect(cards(WILDFIRE_RESOURCES).map((c) => c.id)).toEqual(["fire-triangle", "fire-natural", "how-fires-start", "suppression", "risk-words", "smoke", "impacts", "containment", "warming", "uphill-why"]);
+    // Changed: owner 2026-12-07, plan 019 6e (W5-W-risk-words as three cards). Was: [..., "suppression", "risk-words", "smoke", ...].
+    expect(cards(WILDFIRE_RESOURCES).map((c) => c.id)).toEqual(["fire-triangle", "fire-natural", "how-fires-start", "suppression", "hazard-word", "impact-word", "risk-word", "smoke", "impacts", "containment", "warming", "uphill-why"]);
   });
 
-  it("without drafts=1 exactly the approved cards can show; the draft card (risk-words) only with drafts=1, marked", () => {
+  // Changed: owner 2026-12-07, plan 019 6e (W5-W-risk-words as three cards). Was: "without drafts=1 exactly the approved
+  // cards can show; the draft card (risk-words) only with drafts=1, marked", with plain lacking "risk-words" and
+  // cardLines(risk-words, "?resources=1&drafts=1") every line draft. Now no card is draft, and the three risk words show
+  // without drafts=1, unmarked, each one string in flood's W9 form (its own title, no lines).
+  it("without drafts=1 exactly the approved cards can show; the three risk-word cards are approved, unmarked, one string each", () => {
     const plain = cards(WILDFIRE_RESOURCES).filter((c) => cardLines(c, "?resources=1", WILDFIRE_SCAFFOLD_WORDS) !== null).map((c) => c.id);
-    expect(plain).toEqual(["fire-triangle", "fire-natural", "how-fires-start", "suppression", "smoke", "impacts", "containment", "warming", "uphill-why"]);
-    const draft = cardLines(cards(WILDFIRE_RESOURCES).find((c) => c.id === "risk-words")!, "?resources=1&drafts=1", WILDFIRE_SCAFFOLD_WORDS)!;
-    expect([draft.title, ...draft.lines].every((l) => l.draft)).toBe(true);
+    expect(plain).toEqual(cards(WILDFIRE_RESOURCES).map((c) => c.id));
+    const words = ["hazard-word", "impact-word", "risk-word"].map((id) => cardLines(cards(WILDFIRE_RESOURCES).find((c) => c.id === id)!, "?resources=1", WILDFIRE_SCAFFOLD_WORDS)!);
+    expect(words.map((w) => [w.title.text, w.title.draft, w.lines.length])).toEqual([
+      ["Hazard: anything that can harm people or the environment; for wildfires, fire and smoke.", false, 0],
+      ["Impact: what a hazard does, such as homes burning.", false, 0],
+      ["Risk: how likely a hazard is to cause an impact.", false, 0],
+    ]);
     const n = noteLines(WILDFIRE_RESOURCES.find((o) => o.kind === "note") as never, "?resources=1", WILDFIRE_SCAFFOLD_WORDS)!;
     expect([n.title.text, ...n.lines.map((l) => l.text)]).toEqual([
       "About this model",

@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 019, unit R2: the wildfire resource wording (rows W5-W-* cards and W6-W-* the \"About this model\" note), from R0's proposals (tools/wildfire-data/concept-map.json `proposals`, cells where, a, b, source, flag copied unchanged except W5-W-uphill-why, whose cells are the orchestrator's draft in docs/completion/019-R1.md) and the owner's marks recorded verbatim in docs/completion/019-R1.md. An approved row's words are the owner's choice applied as 019-R1.md reads it (`reading`); every sentence of an approved string is in the row's A or B cell (checked by scripts/pedagogy-scaffold-wording.mjs). The filled review sheet docs/pedagogy/review/wildfire-resources.md is never regenerated. Generated: packages/contracts/src/statements/scaffold-wording-wildfire.ts (WILDFIRE_SCAFFOLD_WORDS).",
+  "_about": "Plan 019, unit R2: the wildfire resource wording (rows W5-W-* cards and W6-W-* the \"About this model\" note), from R0's proposals (tools/wildfire-data/concept-map.json `proposals`, cells where, a, b, source, flag copied unchanged except W5-W-uphill-why, whose cells are the orchestrator's draft in docs/completion/019-R1.md) and the owner's marks recorded verbatim in docs/completion/019-R1.md. An approved row's words are the owner's choice applied as 019-R1.md reads it (`reading`); every sentence of an approved string is in the row's A or B cell (checked by scripts/pedagogy-scaffold-wording.mjs). Amended 2026-12-07 (owner, plan 019 section 6e): the draft row W5-W-risk-words is replaced by three approved rows W5-W-hazard, W5-W-impact and W5-W-risk, each carrying W5-W-risk-words' cells unchanged; their strings are in flood's W9 form (\"Hazard: ...\"), checked against B's label and quoted words. The filled review sheet docs/pedagogy/review/wildfire-resources.md is never regenerated. Generated: packages/contracts/src/statements/scaffold-wording-wildfire.ts (WILDFIRE_SCAFFOLD_WORDS).",
   "date": "2026-12-07",
   "sim": "wildfire-model",
   "reviewSheet": "docs/pedagogy/review/wildfire-resources.md",
@@ -100,7 +100,7 @@
       "reading": "B adds its sentence to A's text; as B's note says, the card is withheld while the student's latest stance on ST-W-022 is agree (the table's contradicts)."
     },
     {
-      "id": "W5-W-risk-words",
+      "id": "W5-W-hazard",
       "section": "W5-W",
       "concept": "CN-W-hazard-impact-risk",
       "where": "Offered after the first run that ends on a4p1 (Estimating risk), or on a stance on ST-W-033.",
@@ -108,13 +108,50 @@
       "b": "Flood's d1 form: three cards, one per word (hazard: \"anything that can harm people or the environment; for wildfires, fire and smoke\"; impact: \"what a hazard does, such as homes burning\"; risk: \"how likely a hazard is to cause an impact\"). Or add the wildland-fire line: \"A wildfire becomes a hazard when it comes near people.\"",
       "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md:250 (\"A hazard is anything that has the potential to harm people or the environment.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:252 (\"An impact is an outcome of a hazard.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:254 (\"Risk is the likelihood of a hazard to cause a specific impact.\"); docs/pedagogy/wildfire-model/PAGES.md:1546 (\"Risk describes how likely it is that these harmful impacts will happen.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:231 (\"becomes a natural hazard when it occurs near people\")",
       "flag": "definition",
-      "text": null,
-      "parts": [
-        "Hazard, impact, risk",
-        "A hazard is anything that can harm people or the environment. Risk is how likely a hazard is to cause an impact, such as homes burning."
-      ],
-      "status": "draft",
-      "heldBecause": "The owner chose B (docs/completion/019-R1.md, row W5-W-risk-words: choice \"approve B\"), and B offers two forms joined by \"Or\" (three cards, one per word, with no titles drafted; or A plus the wildland-fire line). Which form is not settled: the row stays draft (A's words, shown only with drafts=1) until the owner says which."
+      "text": "Hazard: anything that can harm people or the environment; for wildfires, fire and smoke.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-risk-words: choice b; plan 019 section 6e (2026-12-07): three cards"
+      },
+      "reading": "B's first form, three cards, one per word (the owner, plan 019 section 6e, 2026-12-07: \"go with three cards and we'll see how that looks\"), each one string in flood's W9 form (\"Hazard: ...\", as W9-hazard, W9-impact, W9-risk), with B's quoted words for its word and nothing added; the wildland-fire line (B's second form) is not used; no pictures. One of three rows that replace the draft row W5-W-risk-words (A's words, draft until 2026-12-07); the where, a, b, source and flag cells are W5-W-risk-words' cells, copied unchanged."
+    },
+    {
+      "id": "W5-W-impact",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "Offered after the first run that ends on a4p1 (Estimating risk), or on a stance on ST-W-033.",
+      "a": "Title: \"Hazard, impact, risk\". Text: \"A hazard is anything that can harm people or the environment. Risk is how likely a hazard is to cause an impact, such as homes burning.\"",
+      "b": "Flood's d1 form: three cards, one per word (hazard: \"anything that can harm people or the environment; for wildfires, fire and smoke\"; impact: \"what a hazard does, such as homes burning\"; risk: \"how likely a hazard is to cause an impact\"). Or add the wildland-fire line: \"A wildfire becomes a hazard when it comes near people.\"",
+      "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md:250 (\"A hazard is anything that has the potential to harm people or the environment.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:252 (\"An impact is an outcome of a hazard.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:254 (\"Risk is the likelihood of a hazard to cause a specific impact.\"); docs/pedagogy/wildfire-model/PAGES.md:1546 (\"Risk describes how likely it is that these harmful impacts will happen.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:231 (\"becomes a natural hazard when it occurs near people\")",
+      "flag": "definition",
+      "text": "Impact: what a hazard does, such as homes burning.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-risk-words: choice b; plan 019 section 6e (2026-12-07): three cards"
+      },
+      "reading": "B's first form, three cards, one per word (the owner, plan 019 section 6e, 2026-12-07: \"go with three cards and we'll see how that looks\"), each one string in flood's W9 form (\"Hazard: ...\", as W9-hazard, W9-impact, W9-risk), with B's quoted words for its word and nothing added; the wildland-fire line (B's second form) is not used; no pictures. One of three rows that replace the draft row W5-W-risk-words (A's words, draft until 2026-12-07); the where, a, b, source and flag cells are W5-W-risk-words' cells, copied unchanged."
+    },
+    {
+      "id": "W5-W-risk",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "Offered after the first run that ends on a4p1 (Estimating risk), or on a stance on ST-W-033.",
+      "a": "Title: \"Hazard, impact, risk\". Text: \"A hazard is anything that can harm people or the environment. Risk is how likely a hazard is to cause an impact, such as homes burning.\"",
+      "b": "Flood's d1 form: three cards, one per word (hazard: \"anything that can harm people or the environment; for wildfires, fire and smoke\"; impact: \"what a hazard does, such as homes burning\"; risk: \"how likely a hazard is to cause an impact\"). Or add the wildland-fire line: \"A wildfire becomes a hazard when it comes near people.\"",
+      "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md:250 (\"A hazard is anything that has the potential to harm people or the environment.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:252 (\"An impact is an outcome of a hazard.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:254 (\"Risk is the likelihood of a hazard to cause a specific impact.\"); docs/pedagogy/wildfire-model/PAGES.md:1546 (\"Risk describes how likely it is that these harmful impacts will happen.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:231 (\"becomes a natural hazard when it occurs near people\")",
+      "flag": "definition",
+      "text": "Risk: how likely a hazard is to cause an impact.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-risk-words: choice b; plan 019 section 6e (2026-12-07): three cards"
+      },
+      "reading": "B's first form, three cards, one per word (the owner, plan 019 section 6e, 2026-12-07: \"go with three cards and we'll see how that looks\"), each one string in flood's W9 form (\"Hazard: ...\", as W9-hazard, W9-impact, W9-risk), with B's quoted words for its word and nothing added; the wildland-fire line (B's second form) is not used; no pictures. One of three rows that replace the draft row W5-W-risk-words (A's words, draft until 2026-12-07); the where, a, b, source and flag cells are W5-W-risk-words' cells, copied unchanged."
     },
     {
       "id": "W5-W-smoke",

@@ -27,7 +27,8 @@
 //    of docs/pedagogy/store/authored/scaffold-wording-wildfire.json (W5-W-* resource cards, W6-W-* the "About this
 //    model" note; R0's proposals with the owner's R1 marks, docs/completion/019-R1.md), each written by rowLine. Checked
 //    by the same row rules, ids W<n>-W-<name>, and every sentence of an approved row's words found in its A or B cell
-//    (the owner chose A or B; R2 only applies the choice). No review sheet is written for it: the owner's filled sheet,
+//    (the owner chose A or B; R2 only applies the choice), or, for flood's W9 form "Word: words." (amendment 2026-12-07,
+//    plan 019 section 6e), the cell's `word: "words"` (isLabelForm). No review sheet is written for it: the owner's filled sheet,
 //    docs/pedagogy/review/wildfire-resources.md, is never regenerated.
 //
 // Fails (with every problem named) if: an id is repeated or not of the form W<n>-<name>, or its section is not its
@@ -252,6 +253,13 @@ export function renderStartersTs(doc) {
 // sections W5-W and W6-W; an approved row's every sentence is in its A or B cell, so R2 applied the owner's choice and
 // wrote no new words; no row reuses or names a statement.
 export const sentencesOf = (s) => s.split(/(?<=[.?!:])\s+/).map((x) => x.trim()).filter(Boolean);
+// Amendment 2026-12-07 (the owner, plan 019 section 6e: W5-W-risk-words as three cards): flood's W9 form, "Word: words."
+// (as W9-hazard), is accepted when a cell holds that word in lower case with those words quoted, `word: "words"`, as
+// W5-W-risk-words' B cell writes each of its three cards. Only the capital and the final full stop are the form's.
+export const isLabelForm = (s, cells) => {
+  const m = /^([A-Z][a-z]+): (.+)\.$/.exec(s);
+  return m !== null && cells.includes(`${m[1].toLowerCase()}: "${m[2]}"`);
+};
 export function checkWildfireTable(doc, readFile = readRoot) {
   const errs = [];
   const e = (m) => errs.push(`R2: ${m}`);
@@ -261,8 +269,10 @@ export function checkWildfireTable(doc, readFile = readRoot) {
   for (const r of doc.rows || []) {
     if (r.status === 'approved-reuse' || r.statement !== undefined) e(`${r.id}: the wildfire table reuses nothing and names no statement`);
     if (r.status !== 'approved') continue;
-    for (const s of [r.text, ...(r.parts || [])].filter((x) => typeof x === 'string'))
+    for (const s of [r.text, ...(r.parts || [])].filter((x) => typeof x === 'string')) {
+      if (isLabelForm(s, `${r.a}\n${r.b}`)) continue;
       for (const sentence of sentencesOf(s)) if (!`${r.a}\n${r.b}`.includes(sentence)) e(`${r.id}: "${sentence}" is in neither its A nor its B cell`);
+    }
   }
   return errs;
 }

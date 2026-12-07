@@ -20,10 +20,18 @@
 //     the impacts gallery (built by R2, offered only with pictures=1); "What floods can do" opens with its approved
 //     words and its pictures. Screenshot to R2_SCRATCH.
 //
+//  4. (Added 2026-12-07: the owner, plan 019 section 6e, W5-W-risk-words as three approved cards, W5-W-hazard,
+//     W5-W-impact, W5-W-risk.) A2P3, resources=1, WITHOUT drafts=1: one spark through the simulation's own controls
+//     and Start (so a run exists to cite), then ST-W-033 posed through the debug handle and answered Agree citing that
+//     run, as a student would. The stance is the cards' trigger ("or on a stance on ST-W-033"): the three risk words
+//     arrive, unmarked; each opens by a click and its view's title is its approved words (flood's W9 form: one string,
+//     no further lines), with no picture. Screenshot (no module picture) to docs/completion/019-R2-shots/.
+//
 // Every test is at most 5 minutes; every wait has its own timeout.
 import { mkdirSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 180_000;
@@ -156,5 +164,66 @@ test("flood A2P6 with pictures=1 (internal testing): a risk card brings the thre
   const present = await page.evaluate(async () => (await fetch("/resource-media/flood/Inundation.png", { method: "HEAD" })).ok);
   await expect(page.locator('[data-testid="resource-view-picture"][data-loaded]')).toHaveCount(present ? 3 : 0, { timeout: STEP_MS });
   await page.screenshot({ path: `${SCRATCH}flood-impacts-gallery.png` });
+  expect(errors).toEqual([]);
+});
+
+// Added 2026-12-07 (owner, plan 019 section 6e): W5-W-risk-words as three approved cards, without drafts=1.
+const RISK_WORDS: readonly (readonly [string, string])[] = [
+  ["hazard-word", "Hazard: anything that can harm people or the environment; for wildfires, fire and smoke."],
+  ["impact-word", "Impact: what a hazard does, such as homes burning."],
+  ["risk-word", "Risk: how likely a hazard is to cause an impact."],
+];
+
+test("wildfire A2P3, resources=1 without drafts=1: a stance on ST-W-033 brings the three risk-word cards; each opens with its approved words", async ({ page }) => {
+  test.setTimeout(TEST_MS);
+  mkdirSync(SHOTS, { recursive: true });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await bootWildfire(page, WILDFIRE);
+  const sim = page.frameLocator(SIM);
+
+  // A run to cite: one spark and Start, through the simulation's own controls.
+  await sim.locator('[data-testid="spark-button"]').click({ timeout: STEP_MS });
+  await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled({ timeout: STEP_MS });
+  const at = await h<{ x: number; y: number }>(page, "bridge.projectCell", { x: 60, y: 80 });
+  await clickAsStudent(page, at.x, at.y);
+  await expect.poll(async () => (await h<any[]>(page, "record")).some((e) => e.kind === "student-event" && e.name === "SparkPlaced"), { timeout: STEP_MS }).toBe(true);
+  await sim.locator('[data-testid="start-button"]').click({ timeout: STEP_MS });
+  await page.mouse.move(640, 780);
+  await expect.poll(async () => (await h<any[]>(page, "record")).some((e) => e.kind === "student-event" && e.name === "SimulationStarted"), { timeout: STEP_MS }).toBe(true);
+
+  // The stance on ST-W-033, citing that run.
+  const posed = await h<{ statementId: string } | null>(page, "statement.pose", "ST-W-033");
+  expect(posed?.statementId).toBe("ST-W-033");
+  await expect(page.getByTestId("statement-agree")).toBeEnabled({ timeout: STEP_MS });
+  await page.getByTestId("statement-agree").click({ timeout: STEP_MS });
+  const runSelect = page.getByTestId("statement-run");
+  await expect(runSelect).toBeVisible({ timeout: STEP_MS });
+  const firstRun = await runSelect.locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value).find((v) => v !== "") ?? "");
+  expect(firstRun).not.toBe("");
+  await runSelect.selectOption(firstRun, { timeout: STEP_MS });
+  await page.getByTestId("statement-use-run").click({ timeout: STEP_MS });
+  await expect.poll(async () => (await h<any[]>(page, "record")).some((e) => e.kind === "statement" && e.statementId === "ST-W-033" && e.response === "agree"), { timeout: STEP_MS }).toBe(true);
+
+  // The three cards arrive, unmarked, with no picture.
+  for (const [id, words] of RISK_WORDS) await expect(page.locator(`[data-testid="resource-card"][data-card="${id}"]`)).toHaveText(words, { timeout: STEP_MS });
+  await expect(page.getByText("[draft]")).toHaveCount(0);
+  await expect(page.locator(".surface-tray img, .surface-tray video")).toHaveCount(0);
+
+  // Each opens by a click; its words are the view's title, with no further lines and no picture.
+  const view = page.getByTestId("resource-view");
+  for (const [id, words] of RISK_WORDS) {
+    await page.locator(`[data-testid="resource-card"][data-card="${id}"]`).click({ timeout: STEP_MS });
+    await expect(view).toBeVisible({ timeout: STEP_MS });
+    await expect(page.getByTestId("resource-view-title")).toHaveText(words, { timeout: STEP_MS });
+    await expect(view.locator("p")).toHaveCount(0, { timeout: STEP_MS });
+    await expect(view.locator("img, video")).toHaveCount(0);
+    if (id === "hazard-word") await page.screenshot({ path: `${SHOTS}4-wildfire-hazard-card-open.png` });
+    await page.keyboard.press("Escape");
+    await expect(view).toHaveCount(0, { timeout: STEP_MS });
+  }
+
+  const log = await h<any[]>(page, "resources.log");
+  expect(log.filter((l) => l.shown && ["hazard-word", "impact-word", "risk-word"].includes(l.offer)).map((l) => l.offer).sort()).toEqual(["hazard-word", "impact-word", "risk-word"]);
   expect(errors).toEqual([]);
 });
