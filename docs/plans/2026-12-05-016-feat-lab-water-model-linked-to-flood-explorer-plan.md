@@ -751,6 +751,9 @@ the open page only; O5: each setup its own choice). The companion's events enter
 `frame: <sim key>` (section 3.4's design, unchanged), and every per-simulation reader of the companion (its
 lifecycle, run data, facts, run record) is given `frameView(entries, "lab")`, the host record filtered to that frame,
 so the Lab's members read the same way on a guided Lab page (its own record) and as a companion (6b.3 L3).
+**As built (unit L2, 2026-12-07, accepted by the orchestrator):** K15 is `{ pages: {[hostPageId]: [{sim, page}]},
+wording: {prefix: "W-CO-", rows} }`: the tab labels and the switching reason are draft rows under a `companions` key of
+the authored flood wording file (as F1's `starters`), so flood's 88-row K5 table is unchanged.
 *Rejected:* a flat `companion` member on the flood adapter (which companions a page offers is curriculum content,
 O4); a second record per frame (section 8 "Rejected options": linking needs one ordered record).
 

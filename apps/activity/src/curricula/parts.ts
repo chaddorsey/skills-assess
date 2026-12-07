@@ -4,7 +4,7 @@
 // or the curriculum and the member. The checks are of shape only; what a member says is its curriculum's.
 //
 // - `simParts(sim)`: the simulation members this plan adds (S8 `facts`, S9 `starterVocabulary`, S11 `curriculum`).
-// - `curriculumParts(curriculum, sim)`: every curriculum member (K1 to K14, contracts `CURRICULUM_MEMBERS`).
+// - `curriculumParts(curriculum, sim)`: every curriculum member (K1 to K14, and K15 since plan 016 unit L2; contracts `CURRICULUM_MEMBERS`).
 //
 // Data only, as the curricula are: it imports nothing from features/ (sims/ may reach it).
 import type { Curriculum, CurriculumMember, SimFacts, StarterVocabulary } from "@hazbot/contracts";
@@ -93,6 +93,17 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
   pageOrder: { is: (x) => isStrings(x) && x.length > 0, shape: "a page order (a list of page ids)" },
   openPages: { is: isObject, shape: "an open-pages member (an object)" },
   reporting: { is: isObject, shape: "a reporting member (an object)" },
+  // K15 (plan 016, unit L2): host page id -> [{sim, page}], and the tab row's words ({prefix, rows}).
+  companions: {
+    is: (x) =>
+      isObject(x) &&
+      isObject(x.pages) &&
+      Object.values(x.pages).every((list) => isArrayOf(list, (c) => isObject(c) && typeof c.sim === "string" && c.sim !== "" && typeof c.page === "string" && c.page !== "")) &&
+      isObject(x.wording) &&
+      typeof x.wording.prefix === "string" &&
+      isArrayOf(x.wording.rows, (r) => hasId(r) && typeof (r as { status?: unknown }).status === "string"),
+    shape: "a companions member ({pages: {<host page>: [{sim, page}]}, wording: {prefix, rows}})",
+  },
 };
 
 export type CurriculumPartsChecked = { readonly [M in CurriculumMember]: NonNullable<Curriculum[M]> | null };

@@ -28,6 +28,8 @@ const MALFORMED: { readonly [member: string]: readonly [unknown, string] } = {
   pageOrder: [[], "a page order (a list of page ids)"],
   openPages: [true, "an open-pages member (an object)"],
   reporting: ["extractor", "a reporting member (an object)"],
+  // Plan 016, unit L2 (6b.3 named edit: MALFORMED gains one entry, `companions`; was: no entry).
+  companions: [{ pages: { open: [{ sim: "lab" }] }, wording: { prefix: "W-CO-", rows: [] } }, "a companions member ({pages: {<host page>: [{sim, page}]}, wording: {prefix, rows}})"],
 };
 
 const throwsFor = (member: string): void => {
@@ -68,6 +70,7 @@ describe("curriculumParts", () => {
   it("throws the stated message for a malformed pageOrder member", () => throwsFor("pageOrder"));
   it("throws the stated message for a malformed openPages member", () => throwsFor("openPages"));
   it("throws the stated message for a malformed reporting member", () => throwsFor("reporting"));
+  it("throws the stated message for a malformed companions member", () => throwsFor("companions"));
 
   it("accepts the three curricula and every adapter's curriculum", () => {
     for (const c of [wildfireCurriculum, floodCurriculum, cbioCurriculum]) expect(curriculumParts(c)).not.toBeNull();

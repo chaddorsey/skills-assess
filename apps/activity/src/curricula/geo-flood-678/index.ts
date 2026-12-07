@@ -9,6 +9,7 @@
 // ladder member's target table, engine/ladder/flood-targets.ts, which imports contracts and types only.
 import {
   FLOOD_AFFORDANCES,
+  FLOOD_COMPANION_WORDS,
   FLOOD_CLAIM_AFFORDANCES,
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
@@ -80,4 +81,11 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
   },
   // K11 (unit A2): contracts' FLOOD_OPENING, unchanged (page a1p7; its captions and questions are the owner's).
   opening: FLOOD_OPENING,
+  // K15 (plan 016, unit L2; 6b.2 Addition 2): the open flood page hosts the Lab water model, each of its two setups its
+  // own tab (owner answers O4: the open page only; O5: each setup its own companion choice). The tab row's words are
+  // contracts' generated FLOOD_COMPANION_WORDS (rows W-CO-*, all draft: OL4, the owner's alone).
+  companions: {
+    pages: { open: [{ sim: "lab", page: "a2p5" }, { sim: "lab", page: "a3p2" }] },
+    wording: { prefix: "W-CO-", rows: FLOOD_COMPANION_WORDS },
+  },
 };

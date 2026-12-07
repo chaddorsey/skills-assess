@@ -73,6 +73,24 @@ export interface StarterWording {
   readonly rows: readonly ScaffoldWordRow[];
 }
 
+// K15 (plan 016, unit L2; section 6b.2 Addition 2, owner decision OL2): a page that hosts a second simulation beside its
+// own, as tabs within one stage (owner answers O2, O4, O5). One companion is a simulation key and one of that
+// simulation's pages (its setup); a host page offers its companions in tab order. Read by the one common feature
+// apps/activity/src/features/companion.ts, which can host any simulation in any other simulation's page.
+export interface CurriculumCompanion {
+  readonly sim: string;
+  readonly page: string;
+}
+// `pages`: the plan's map, host page id -> the companions that page offers. `wording`: the tab row's words, as K6's
+// starters carry theirs (a prefix and the rows): `<prefix>tab-<host simulation key>` (the host's tab),
+// `<prefix>tab-<sim>-<page>` (each companion's tab) and `<prefix>running` (the reason a tab is disabled while the
+// visible model runs). Plan 016 6b.2 names only the map; the words travel with it because the curriculum's K5 table is
+// the generated 88-row flood table, which this member does not change (docs/completion/016-L2.md says why).
+export interface CurriculumCompanions {
+  readonly pages: { readonly [hostPageId: string]: readonly CurriculumCompanion[] };
+  readonly wording: StarterWording;
+}
+
 // The members whose types live outside contracts. A curriculum narrows them; the defaults leave them open.
 export interface CurriculumParts {
   readonly glosses: unknown;
@@ -116,9 +134,11 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   readonly openPages?: T["openPages"];
   // K14
   readonly reporting?: T["reporting"];
+  // K15 (plan 016, unit L2): the companions a page hosts.
+  readonly companions?: CurriculumCompanions;
 }
 
-// The member names, in the checklist's order (K1 to K14). `curriculumParts` checks each one present.
+// The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2, last). `curriculumParts` checks each one present.
 export const CURRICULUM_MEMBERS = [
   "pages",
   "statements",
@@ -134,5 +154,6 @@ export const CURRICULUM_MEMBERS = [
   "pageOrder",
   "openPages",
   "reporting",
+  "companions",
 ] as const;
 export type CurriculumMember = (typeof CURRICULUM_MEMBERS)[number];
