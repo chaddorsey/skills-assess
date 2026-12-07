@@ -579,6 +579,10 @@ export function mountResources(
     } else {
       el.alt = "";
       el.decoding = "async";
+      // Hidden until its file has loaded (index.html), so a slow or missing file never shows an empty box.
+      el.addEventListener("load", () => {
+        el.dataset.loaded = "";
+      });
       el.className = thumb ? "tray-thumb" : "resource-view-picture";
       el.dataset.testid = thumb ? "resource-thumb" : "resource-view-picture";
       el.src = `${RESOURCE_MEDIA_BASE}${m.src}`;

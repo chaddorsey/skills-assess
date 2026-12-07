@@ -221,6 +221,10 @@
         object-fit: cover;
         border-radius: 4px;
       }
+      .tray-thumb:not([data-loaded]),
+      .resource-view-picture:not([data-loaded]) {
+        display: none;
+      }
       .resource-view-media {
         display: flex;
         flex-wrap: wrap;
@@ -236,7 +240,6 @@
         max-height: 52vh;
         object-fit: contain;
         border-radius: 8px;
-        background: #fff;
       }
       .resource-view-title {
         display: flex;

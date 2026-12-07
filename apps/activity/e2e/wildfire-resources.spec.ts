@@ -122,6 +122,7 @@ test("wildfire A2P3 with pictures=1 (internal testing): the card's thumbnail and
   if (present) {
     await expect(pic).toHaveCount(1, { timeout: STEP_MS });
     await expect.poll(() => pic.evaluate((i) => (i as HTMLImageElement).naturalWidth), { timeout: STEP_MS }).toBeGreaterThan(0);
+    await expect(pic).toHaveAttribute("data-loaded", "", { timeout: STEP_MS });
     expect(await pic.getAttribute("data-licence")).toBe("not-established");
     expect(await pic.getAttribute("data-internal-test-only")).toBe("");
     expect(await pic.getAttribute("alt")).toBe("");
@@ -151,6 +152,9 @@ test("flood A2P6 with pictures=1 (internal testing): a risk card brings the thre
   await page.locator('[data-testid="resource-card"][data-card="impacts"]').click({ timeout: STEP_MS });
   await expect(page.getByTestId("resource-view-title")).toHaveText("What floods can do", { timeout: STEP_MS });
   await expect(page.getByTestId("resource-view").locator("p")).toHaveText(["Floods can damage homes, ruin farms and close roads. People may have to leave their homes."], { timeout: STEP_MS });
+  // The gallery's three pictures, each shown once its file has loaded (when the files are present).
+  const present = await page.evaluate(async () => (await fetch("/resource-media/flood/Inundation.png", { method: "HEAD" })).ok);
+  await expect(page.locator('[data-testid="resource-view-picture"][data-loaded]')).toHaveCount(present ? 3 : 0, { timeout: STEP_MS });
   await page.screenshot({ path: `${SCRATCH}flood-impacts-gallery.png` });
   expect(errors).toEqual([]);
 });
