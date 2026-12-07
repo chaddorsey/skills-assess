@@ -94,7 +94,9 @@ describe("coverage of the code's moves", () => {
     // Plan 012, unit G12: flood's "claims-demo" (the worked demonstration's flood
     // moment) joins "tour". It is an instance of attend:hazbot (its every action is
     // one of that move's; sims/flooding-model/claims-demo.test.ts), not a new move.
-    expect(Object.keys(floodAdapter.scripts ?? {})).toEqual(["tour", "claims-demo"]);
+    // Plan 019, unit F6 (orchestrator-named edit, 2026-12-07; was ["tour", "claims-demo"]): flood's nine page tours,
+    // PROPOSED, behind tour=1. Whether they get `tour:<page>` moves in claim-moves.ts (wildfire's do) is open.
+    expect(Object.keys(floodAdapter.scripts ?? {})).toEqual(["tour", "claims-demo", "tour-a1p7", "tour-a2p1", "tour-a2p6", "tour-a3p4", "tour-a4p5", "tour-a4p7", "tour-a5p2", "tour-a5p4", "tour-a5p5"]);
   });
 });
 
