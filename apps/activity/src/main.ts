@@ -191,7 +191,12 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // record again. Without the switch nothing of it exists. Debug:
   // __hazbot.affordanceTour.
   const affordanceTour = mountAffordanceTour(ctx, actions, bridge, page.id, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed);
-  const busy = busyOf(tour, opening, affordanceTour);
+  // Plan 016, unit L7: the model-tab tour (`tour:model-tab`), only on a page with a companion and only when the URL
+  // carries tour=model-tab (features/companion.ts). It plays as a page tour does, once, when the page is ready; while
+  // it waits or plays the engine does nothing. Without both switches nothing of it exists. Debug:
+  // __hazbot.modelTabTour.
+  const modelTabTour = companion?.mountTour(ctx, actions, bridge, page.id, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed) ?? null;
+  const busy = busyOf(tour, opening, affordanceTour, modelTabTour);
   const engine = startEngine(chooseEngine(search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);

@@ -24,7 +24,9 @@
 //  - K3 `triads`: LAB_TRIADS, the two NEW triads (TR-F-L1, TR-F-L2), proposed; no approved triad is changed.
 //  - K4 `claims`: LAB_CLAIM_MAP and LAB_CLAIM_PATHS (generated from claims-flood.json, reveal-lab.json and the
 //    `labProposals` of dependencies-flood.json and triads-flood.json), read with the "lab-fold" set
-//    (claims/curriculum.ts); no affordance tours until unit L7 (empty lists).
+//    (claims/curriculum.ts). Plan 016, unit L7: its affordances and the derived claim -> affordances table are
+//    LAB_AFFORDANCES and LAB_CLAIM_AFFORDANCES (generated from affordances-lab.json, PROPOSED; the owner's sheet is
+//    docs/pedagogy/review/affordance-tours-lab.md), so their tours are refused without drafts=1 with the rest of K4.
 //
 // Data only, as ./index.ts is.
 import {
@@ -32,6 +34,8 @@ import {
   FLOOD_CLAIM_PATHS,
   FLOOD_SIGN_WORDINGS,
   FLOOD_STATEMENTS,
+  LAB_AFFORDANCES,
+  LAB_CLAIM_AFFORDANCES,
   LAB_CLAIM_MAP,
   LAB_CLAIM_PATHS,
   LAB_STARTER_WORDS,
@@ -66,7 +70,8 @@ export const labFace: Curriculum<FloodCurriculumParts> = {
   // K2 to K4 (plan 016, unit L5), every one PROPOSED (OL13): see the header.
   statements: { table: LAB_STATEMENTS, ids: LAB_STATEMENTS.map((s) => s.id), signWordings: FLOOD_SIGN_WORDINGS },
   triads: LAB_TRIADS,
-  claims: { map: LAB_CLAIM_MAP, paths: LAB_CLAIM_PATHS, affordances: [], claimAffordances: [], reading: "lab-fold" },
+  // Plan 016, unit L7: affordances and claimAffordances (were empty lists until L7).
+  claims: { map: LAB_CLAIM_MAP, paths: LAB_CLAIM_PATHS, affordances: LAB_AFFORDANCES, claimAffordances: LAB_CLAIM_AFFORDANCES, reading: "lab-fold" },
   drafts: ["statements", "triads", "claims"],
 };
 

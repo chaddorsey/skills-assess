@@ -1051,6 +1051,19 @@ missed it; the L1 agent stopped on it, and the owner, asked, said "yes - make it
   exists; `affordance-tour.spec.ts`, `wordless-tour.spec.ts` pass UNEDITED; capability rows `page-tour`, `scripts` ON
   for `lab` (named edit); the owner's marks recorded in `016-L7.md`.
 - **Bail-outs:** a tour needs a pressed control or words.
+- **Owner's answers, 2026-12-07 (verbatim):** asked (1) how Lab tours may start, since `bridge.ready()` needs
+  `window.sim` and a camera the Lab lacks (A: the bridge treats a simulation with no camera as ready once its document
+  has loaded, recommended; B: a per-adapter ready member; C: the tour mount skips the check), (2) whether a Lab run cited
+  as evidence points to the saved item, (3) a short draft label for Lab runs, and with the Lab claims review sheet
+  (`docs/pedagogy/review/lab-link-2026-12-07.md`) outstanding, the owner: "approve the best guesses 1) your
+  recommendation; yes on evidence as pointing to saved item (this will include annotated snapshots from runs among
+  other things), and short draft label for Lab runs to differentiate, yes -- will review claims later but proceed in
+  draft for now". Settled: (1) A, built by the orchestrator in `packages/sim-host/src/bridge/index.ts` (a simulation
+  whose region locator declares `project` is ready once its document is reachable; others unchanged) with
+  `bridge/planar-ready.test.ts`; (2) and (3) go to unit L6c part (b): a new evidence reference `{kind: "item", item}`
+  naming a saved item (the owner: it "will include annotated snapshots from runs among other things"), flood's run
+  references unchanged, and a short draft label for Lab run choices; (4) the Lab claims content (L5 sheet) and the Lab
+  tours (L7 sheet) stay PROPOSED, built on and shown only with `drafts=1`, until the owner reviews them.
 
 #### L8: the scaffolding: situations rows and moves for the Lab and the companion (K9, K10)
 

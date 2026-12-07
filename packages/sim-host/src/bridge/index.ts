@@ -318,14 +318,24 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
     return cache.regions;
   };
 
+  // Plan 016, unit L7 (owner, 2026-12-07: option A, "your recommendation"): a simulation whose regions project without a
+  // camera (its region locator declares `project`, the Lab's since L1) has no `window.sim` and no camera to wait for, so
+  // it is ready once its document can be reached. Every other simulation keeps `reach.notReady()` unchanged.
+  const planar = typeof parts.regions?.project === "function";
+  const notReady = (): NotReadyReason | null => {
+    if (!planar) return reach.notReady();
+    const d = reach.query("hazbot-ready-probe");
+    return d.ok ? null : d.reason;
+  };
+
   const status = (): BridgeStatus => {
-    const reason = reach.notReady();
+    const reason = notReady();
     const sim = reach.status();
     return { ready: reason === null, reason, sim: sim.ok ? sim.value : null };
   };
 
   return {
-    ready: () => reach.notReady() === null,
+    ready: () => notReady() === null,
     status,
     anchorRect: (testId) => anchorRect(reach, testId, anchorOf(testId)),
     readCellState: () => parts.regions?.cellState?.(reach) ?? null,

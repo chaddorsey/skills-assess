@@ -6,6 +6,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
 import { DEFAULT_OUT, SHEET_OUT, SIMS, build, checkAffordances, checkCommitted, deriveClaimAffordances, g3Items, inputsOf, parseStep, run } from './pedagogy-affordances.mjs';
+// Plan 016, unit L7: the Lab water model's block.
+import { LAB, LAB_OUT, LAB_SHEET_OUT, checkLab, runLab } from './pedagogy-affordances.mjs';
 
 const json = (f) => JSON.parse(readFileSync(path.join(ROOT, f), 'utf8'));
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -112,4 +114,57 @@ test('the sheet: status APPROVED, one row per affordance with the owner\'s answe
       if (a.tour === null) assert.ok(row.includes('**No tour.**'), `${s.short} ${a.id}`);
     }
   }
+});
+
+// ---- Plan 016, unit L7: the Lab water model's tours (affordances-lab.json, PROPOSED) ----------------------------------
+
+test('Lab: two runs write identical bytes, the committed table and sheet are what the generator writes, and wildfire and flood are untouched', () => {
+  const d = mkdtempSync(path.join(tmpdir(), 'affordances-lab-'));
+  runLab(path.join(d, 'a.ts'), path.join(d, 'a.md'));
+  runLab(path.join(d, 'b.ts'), path.join(d, 'b.md'));
+  assert.deepEqual(readFileSync(path.join(d, 'a.ts')), readFileSync(path.join(d, 'b.ts')));
+  assert.deepEqual(readFileSync(path.join(d, 'a.md')), readFileSync(path.join(d, 'b.md')));
+  assert.deepEqual(readFileSync(path.join(d, 'a.ts')), readFileSync(LAB_OUT));
+  assert.deepEqual(readFileSync(path.join(d, 'a.md')), readFileSync(LAB_SHEET_OUT));
+  assert.deepEqual(SIMS.map((s) => s.sim), ['wildfire-model', 'flooding-model']);
+  const table = readFileSync(DEFAULT_OUT, 'utf8');
+  assert.doesNotMatch(table, /LAB_/);
+});
+
+test('Lab: the authored file passes, is PROPOSED, and every G3 item of reveal-lab.json has exactly one affordance', () => {
+  const f = inputsOf(LAB.short);
+  const file = json(f.affordances);
+  const reveal = json(f.reveal);
+  assert.deepEqual(checkLab(file, reveal), []);
+  assert.deepEqual(new Set(file.affordances.map((a) => a.id)), g3Items(reveal));
+  assert.equal(file.status, 'PROPOSED');
+  assert.equal(file.reviewed_by_owner, false);
+  const sheet = readFileSync(LAB_SHEET_OUT, 'utf8');
+  assert.match(sheet, /\*\*Status: PROPOSED\.\*\*/);
+  // One row per tour (3 affordance tours, 2 page tours, the model tab), each with an empty owner column.
+  const rows = sheet.split('\n').filter((l) => /^\| \d+ \| \*\*/.test(l));
+  assert.equal(rows.length, 6);
+  for (const r of rows) assert.ok(r.endsWith('|  |'), r);
+});
+
+test('Lab: the checks are not blind', () => {
+  const f = inputsOf(LAB.short);
+  const reveal = json(f.reveal);
+  const base = json(f.affordances);
+  const broken = (edit) => {
+    const x = clone(base);
+    edit(x);
+    return checkLab(x, reveal).join('\n');
+  };
+  assert.match(broken((x) => x.pageTours[1].tour.splice(0, 0, 'pulse follow-droplet')), /page tour a3p2: pulses follow-droplet, which is disabled/);
+  assert.match(broken((x) => x.pageTours[1].tour.splice(0, 0, 'lookAt anchor:template-pulldown')), /page tour a3p2: anchor template-pulldown is not on page a3p2/);
+  assert.match(broken((x) => x.pageTours[0].tour.splice(0, 0, 'pointAt region:farm:0')), /page tour a2p5: region farm is not on page a2p5/);
+  assert.match(broken((x) => x.affordances[0].pages.push('a3p2')), /starting-water-level: anchor template-pulldown is not on page a3p2/);
+  assert.match(broken((x) => x.pageTours.pop()), /want one per Lab page/);
+  assert.match(broken((x) => (x.pageTours[0].script = 'tour-a3p2')), /script tour-a3p2, want tour-a2p5/);
+  assert.match(broken((x) => x.pageTours[0].tour.splice(2, 0, 'say hazbot "Look"')), /is not lookAt, pointAt, pulse/);
+  assert.match(broken((x) => x.pageTours[0].tour.pop()), /does not end clearPulse, goHome/);
+  assert.match(broken((x) => (x.affordances[1].bestGuess = 'Z')), /rain: the best guess "Z" is not one of its options/);
+  assert.match(broken((x) => x.commonTours[0].tour.splice(0, 0, 'moveTo anchor:model-tab:<tab>')), /model-tab: step "moveTo anchor:model-tab:<tab>" is not a wait/);
+  assert.match(broken((x) => { x.status = 'APPROVED'; x.reviewed_by_owner = true; }), /APPROVED with no review record/);
 });

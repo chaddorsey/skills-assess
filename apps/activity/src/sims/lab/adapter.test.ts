@@ -78,7 +78,9 @@ describe("the Lab water model adapter", () => {
     expect(Object.keys(LAB_ANCHORS)).toEqual(["template-pulldown", "rain-slider", "reset", "start-pause", "follow-droplet", "model-view"]);
     // Plan 016, unit L1 (6b.3 named edit; the list was "runLifecycle", "runData", "graphRead", "graphControl",
     // "regions", "highlight", "camera", "predicates", "engine", "scripts"): L1 declares runLifecycle, runData, regions.
-    for (const absent of ["graphRead", "graphControl", "highlight", "camera", "predicates", "engine", "scripts"] as const) {
+    // Plan 016, unit L7 (6b.3 named edit; the list was "graphRead", "graphControl", "highlight", "camera",
+    // "predicates", "engine", "scripts"): L7 declares scripts (S10, the two page tours).
+    for (const absent of ["graphRead", "graphControl", "highlight", "camera", "predicates", "engine"] as const) {
       expect(labAdapter[absent], absent).toBeUndefined();
     }
     // As Connected Bio: no graph, no highlight, no camera, no predicates.
