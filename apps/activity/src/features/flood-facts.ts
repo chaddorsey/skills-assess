@@ -67,12 +67,13 @@ import { createReachIn } from "@hazbot/sim-host";
 import { readFloodTimeCourse, readFloodTimeCourseSince, type FloodTimeCourseRead, type FloodTimeCourseSinceRead } from "@hazbot/sim-host/sims/flooding-model";
 import type { FloodSeenEnough, SimRunTracker } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
-import { expectedPointsOf, timeCourseDraft, timeCourseWanted, type TimeCourseSeries } from "../evidence/time-course";
+import { expectedPointsOf, isSeriesTimeCourse, timeCourseDraft, timeCourseWanted, type TimeCourseSeries } from "../evidence/time-course";
 import type { FloodFactsMember } from "../sims/flooding-model/facts/index";
 import { resolveSim } from "../curricula/index";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import { createFloodRunTracker, floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import type { FeatureContext } from "../main";
+import { isStateReadFacts } from "./lab-facts";
 
 export const FLOOD_FACTS_PARAM = "facts";
 export const floodFactsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_FACTS_PARAM) === "1";
@@ -156,6 +157,9 @@ export function mountFloodFacts(
   // The refusal keeps its words, which name flood: flood is the one simulation today with a facts member (and
   // features/flood-facts.test.ts pins them).
   const simFacts = resolveSim(ctx.sim)?.facts as FloodFactsMember | undefined;
+  // Plan 016, unit L4: a facts member that reads its state in the frame (`series.read`; the Lab's) is mounted by
+  // features/lab-facts.ts, not here: nothing of this mount is created, and nothing is refused.
+  if (isStateReadFacts(simFacts)) return null;
   if (simFacts === undefined) {
     const reason = `facts=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
     ctx.debug.factsRefused = reason;
@@ -317,8 +321,8 @@ function mountLiveReads(
       halt();
       const entries = record.entries();
       const end = lastEntryOf(entries, event);
-      const tc = end === undefined ? undefined : entries.find((e) => e.kind === "time-course" && e.readAt === undefined && e.endedSeq === end.seq);
-      if (end === undefined || tc === undefined || tc.kind !== "time-course") {
+      const tc = end === undefined ? undefined : entries.find((e) => isSeriesTimeCourse(e) && e.readAt === undefined && e.endedSeq === end.seq);
+      if (end === undefined || tc === undefined || !isSeriesTimeCourse(tc)) {
         return void log.push({ at: "natural end", eventSeq: end?.seq ?? null, keptPoints: kept.area.length, keptEqualsEntry: null, why: "no time-course entry for this end" });
       }
       const mine = timeCourseDraft(end.seq, keptSeries());

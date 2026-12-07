@@ -1,0 +1,134 @@
+// Plan 016, unit L4 (section 6b.3, S8): the Lab water model's facts, as plain data. Types and constant tables only.
+//
+// What the Lab model showed is read from its own state (docs/completion/016-L0.md, "What is readable without a
+// patch"): the water page's `window.APP` (`anim.ticks`, `template`, `patches` with a `type` each, `rain` with every water
+// agent's x and y), through two same-origin frames. The reader is sim-host's `readLabWorld`
+// (packages/sim-host/src/sims/lab/read.ts), the method `READ_SATURATION` and `READ_STATE` of
+// apps/activity/e2e/lab-measure.spec.ts (L0) measured. One read gives a `LabStateRead`; the activity writes it into the
+// record as a `time-course` entry with `sim: "lab"` (evidence.ts `LabTimeCourseEntry`) at a Stop, a Reset and the first
+// read at which a seen-enough condition holds.
+//
+// No field is a score, a level or a verdict: ticks, a template's file, counts of patch columns or water agents, a y.
+
+// The read points of a Lab time-course entry (evidence.ts `LabTimeCourseEntry.readAt`), each naming the student-event
+// the read is tied to (`endedSeq`):
+//  - "pause": read at the student's Stop (`StoppedModel` while a span is open); the model is stopped, so the read is
+//    exact;
+//  - "cut": at Reset or a template change (`ReloadedModel` closing an open span); the model's frame is being replaced,
+//    so the read is the page's LAST periodic read of the span, kept until then (it may lag the cut);
+//  - "moment": the first periodic read of a span (while it runs) at which a seen-enough condition holds; `endedSeq`
+//    names the `StartedModel` that opened or last resumed the span.
+export const LAB_READ_POINTS = ["pause", "cut", "moment"] as const;
+export type LabReadPoint = (typeof LAB_READ_POINTS)[number];
+
+// The reading method and the entry's bounds (L0's measurement, lab-measure.spec.ts):
+//  - a column's surface is its top non-sky patch;
+//  - on a water-table template (a2p5), a BANK column is one whose surface is at or above y `bankSurfaceAtOrAbove`
+//    (-17 and -18 in all three templates; 253 columns), the RIVER the columns whose surface is at or below
+//    `riverSurfaceAtOrBelow` (the valley's bed); a bank column is SATURATED when its surface patch and the
+//    `saturatedDepth - 1` ground patches below it all hold a water agent, and has STANDING water when, on top of that,
+//    the sky patch above its surface holds one; the river's top y is the median, over river columns, of the top of the
+//    unbroken water run that starts just above the bed (the bed's own y when the run is empty);
+//  - on the permeability template (a3p2), the FARM is the columns whose surface patch is `farmSurface`, the PAVEMENT
+//    those whose surface is `pavementSurface`; standing water on each is the number of water agents in a sky patch no
+//    more than `standingAbove` patches above its column's surface;
+//  - a water agent is at the patch of its rounded x and y.
+export const LAB_TIME_COURSE_FORMAT = {
+  sim: "lab",
+  bankSurfaceAtOrAbove: -20,
+  riverSurfaceAtOrBelow: -45,
+  saturatedDepth: 4,
+  farmSurface: "soil",
+  pavementSurface: "rock4",
+  standingAbove: 3,
+  // The most bytes one entry may take as JSON (its fields are a handful of numbers and one template path).
+  maxEntryBytes: 1_000,
+} as const;
+
+// The templates (the model's `APP.template`, as the shell logs it).
+export const LAB_TEMPLATE_HIGH = "state/low-res/water-table-high.json";
+
+// One read of the model's state. The fields of the template not loaded are null (no bank or river on the
+// permeability template; no farm or pavement on a water-table template); `template` is null when the model's template
+// is neither (then every count is null).
+export interface LabStateRead {
+  // The model's own clock (`APP.anim.ticks`; 61 a model month, 732 a model year).
+  readonly ticks: number;
+  // `APP.template`, the file loaded.
+  readonly template: string | null;
+  readonly bankColumns: number | null;
+  readonly saturatedBankColumns: number | null;
+  readonly standingBankColumns: number | null;
+  readonly riverTopY: number | null;
+  readonly farmStanding: number | null;
+  readonly pavementStanding: number | null;
+}
+
+// The keys of a read, in the entry's order (after the entry's own keys).
+export const LAB_READ_KEYS = ["ticks", "template", "bankColumns", "saturatedBankColumns", "standingBankColumns", "riverTopY", "farmStanding", "pavementStanding"] as const;
+
+// ---- Seen-enough (plan 016 6b.6 OL6, best guess, proceeding; not student-facing; the owner may revise) ------------------
+//
+// A condition holds at ONE read (no comparison across reads or spans):
+//  - "water-table-at-surface" (ST-F-034, the condition the flood claim map already names for it): on page a2p5, at the
+//    High starting water level (`LAB_TEMPLATE_HIGH`), the read has standing water on at least one bank column. L0 run
+//    `lab5` at High, rain 0.5: first at ticks 1,037 to 1,098 (model months 17 to 18).
+//  - "pavement-standing-over-farm" (ST-F-035): on page a3p2, the read has more water standing on the pavement than on the
+//    farm. L0 run `lab3`: pavement 170 against farm 33 at tick 295 (rain 0.5, in the first rain season).
+export type LabSeenEnoughCondition = "water-table-at-surface" | "pavement-standing-over-farm";
+
+export interface LabSeenEnoughRule {
+  readonly claim: string;
+  readonly condition: LabSeenEnoughCondition;
+  readonly page: string;
+}
+
+export const LAB_SEEN_ENOUGH_RULES: readonly LabSeenEnoughRule[] = [
+  { claim: "ST-F-034", condition: "water-table-at-surface", page: "a2p5" },
+  { claim: "ST-F-035", condition: "pavement-standing-over-farm", page: "a3p2" },
+];
+
+// How a moment was found (plan 018 F2's shape, `how`): from a read of the model's state.
+export const LAB_SEEN_ENOUGH_HOW = "state-read";
+
+// The first read (in the record) at which a claim's condition held, on the page. Shape copied from plan 018 F2
+// (`{claim, condition, run, at, how}`): `run` is the span's number among the page's spans in the record (1-based, in
+// order of opening), `at` the read's model ticks.
+export interface LabSeenEnoughMoment {
+  readonly claim: string;
+  readonly condition: LabSeenEnoughCondition;
+  readonly run: number;
+  readonly at: number;
+  readonly how: typeof LAB_SEEN_ENOUGH_HOW;
+  // The span's opening `StartedModel`, the read's `time-course` entry, and the entry's read point.
+  readonly startedSeq: number;
+  readonly courseSeq: number;
+  readonly readAt: LabReadPoint;
+}
+
+// One read in the record, as the fold gives it.
+export interface LabFactsRead extends LabStateRead {
+  readonly courseSeq: number;
+  readonly endedSeq: number;
+  readonly readAt: LabReadPoint;
+}
+
+// One observation span on the page (the Lab's run lifecycle: plan 016 L1).
+export interface LabFactsSpan {
+  readonly run: number;
+  readonly startedSeq: number;
+  // The entry that closed it (`ReloadedModel`, or the `session` that abandoned it); null while it is open.
+  readonly endedSeq: number | null;
+  readonly status: "open" | "completed" | "abandoned";
+  // The setup of the `StartedModel` that opened it (the Lab's runData, `readSetup`).
+  readonly settings: { readonly rainProbability: number | null; readonly template: string | null };
+  readonly reads: readonly LabFactsRead[];
+}
+
+// The Lab's facts of one page (`labFacts.fold(entries, page)`).
+export interface LabFacts {
+  readonly sim: "lab";
+  readonly page: string;
+  readonly spans: readonly LabFactsSpan[];
+  readonly moments: readonly LabSeenEnoughMoment[];
+}

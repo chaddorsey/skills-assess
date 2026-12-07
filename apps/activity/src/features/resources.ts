@@ -85,6 +85,7 @@
 //
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").
+import { isSeriesTimeCourse } from "../evidence/time-course";
 import {
   FLOOD_SCAFFOLD_WORDS,
   FLOOD_STATEMENTS,
@@ -240,7 +241,7 @@ export function createResourceReader(page: string, table: readonly ResourceOffer
     if ("answer" in t) return isAnswer(entry) && t.answer.statements.includes(entry.statementId) && t.answer.responses.includes(entry.response);
     if ("stanceNoRunCanShow" in t) return isAnswer(entry) && (entry.response === "agree" || entry.response === "disagree") && !bearsOnRuns(entry.statementId);
     if ("posed" in t) return entry.kind === "statement" && entry.response === null && t.posed.includes(entry.statementId);
-    const reads = entry.kind === "time-course" || (entry.kind === "student-event" && entry.name === "SimulationEnded");
+    const reads = isSeriesTimeCourse(entry) || (entry.kind === "student-event" && entry.name === "SimulationEnded");
     if (!reads) return false;
     const got = exposed();
     return t.exposed.claims.filter((c) => got.has(c)).length >= t.exposed.atLeast;

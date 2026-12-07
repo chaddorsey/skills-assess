@@ -80,6 +80,7 @@ export const glossesOn = (search: string): boolean => new URLSearchParams(search
 // Plan 019, unit A7: the table and its types are the flood curriculum's (curricula/geo-flood-678/glosses.ts, moved
 // there verbatim); re-exported here unchanged. The page reads the curriculum's `glosses` member.
 import { FLOOD_GLOSSES, type GlossLine, type GlossSpec, type GlossWhen } from "../curricula/geo-flood-678/glosses";
+import { isSeriesTimeCourse } from "../evidence/time-course";
 export { FLOOD_GLOSSES, type GlossLine, type GlossSpec, type GlossWhen };
 
 // The student's acts that end a showing gloss when they are of another kind than the one that brought it.
@@ -130,7 +131,8 @@ const reasonOf = (data: unknown): string | null => {
 // Whether the moment's read had flooded area at some hour up to the moment's hour.
 export function momentFlooded(m: FloodSeenEnoughMoment, bySeq: ReadonlyMap<number, EvidenceEntry>): boolean {
   const course = bySeq.get(m.courseSeq);
-  if (course === undefined || course.kind !== "time-course") return false;
+  // Plan 016, unit L4: a Lab read (`sim: "lab"`) has no series.
+  if (course === undefined || !isSeriesTimeCourse(course)) return false;
   for (let h = 0; h <= m.hour && h < course.area.length; h++) {
     const a = course.area[h];
     if (a !== null && a !== undefined && a > FLOOD_TIME_COURSE_FORMAT.floodedAboveAcres) return true;
@@ -171,7 +173,8 @@ export function createGlossReader(page: string, glosses: readonly GlossSpec[] = 
           due.push({ gloss: g.id, seq: entry.seq, anchor, value });
         }
       }
-      if (entry.kind === "time-course") {
+      // Plan 016, unit L4: flood's series only (a Lab read is `sim: "lab"`).
+      if (isSeriesTimeCourse(entry)) {
         const wanting = glosses.filter((g) => !used.has(g.id) && "seenFlooded" in g.when);
         if (wanting.length > 0) {
           let moments: readonly FloodSeenEnoughMoment[] = [];

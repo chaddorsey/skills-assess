@@ -13,10 +13,11 @@
 //
 // Members, unit by unit (plan 016 6b.3): L1 gives K1 (the Lab's two pages) and K5 (flood's wording rows, by
 // reference). Claims content (K2 to K4) is plan 016 L5's and the owner's (OL13); the face gains no opening, glosses or
-// resources (OL11).
+// resources (OL11). L4 gives K6 (the Lab's sentence starter words: draft rows W-ST-lab-*, the owner's alone, OL5; the
+// Lab adapter's starterVocabulary names their ids).
 //
 // Data only, as ./index.ts is.
-import type { Curriculum } from "@hazbot/contracts";
+import { LAB_STARTER_WORDS, type Curriculum } from "@hazbot/contracts";
 import { FLOOD_CURRICULUM_ID, floodCurriculum, type FloodCurriculumParts } from "./index";
 
 export const labFace: Curriculum<FloodCurriculumParts> = {
@@ -26,4 +27,7 @@ export const labFace: Curriculum<FloodCurriculumParts> = {
   pages: { ids: ["a2p5", "a3p2"] },
   // K5: flood's interface wording rows, the same array (so no row is copied, and a row's status is one row's).
   wording: floodCurriculum.wording,
+  // K6 (plan 016, unit L4): the Lab's starter rows (contracts LAB_STARTER_WORDS, generated from the authored flood
+  // wording file's `labStarters`), every one a draft until the owner's marks.
+  starters: { prefix: "W-ST-lab-", rows: LAB_STARTER_WORDS },
 };
