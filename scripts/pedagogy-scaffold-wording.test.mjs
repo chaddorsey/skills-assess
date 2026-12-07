@@ -276,3 +276,24 @@ test('L4: the Lab starter rows are 13 drafts W-ST-lab-*, outside rows and starte
   mut((x) => { x.labStarters.push({ ...x.labStarters[0] }); }, /row id W-ST-lab-legend appears twice/);
   mut((x) => { x.labStarters = {}; }, /labStarters is not a list/);
 });
+
+// Plan 016, unit L6a: the Lab run card's rows (W-RC-lab-*), under the document's own key `labRunCard`: all draft (OL7,
+// the owner's alone), checked by W0's rules, written to their own table; every other table and the review sheet unchanged.
+import { LAB_RUN_CARD_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('L6a: the Lab run card rows are 2 drafts W-RC-lab-*, outside every other list; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
+  const d = doc();
+  assert.deepEqual(d.labRunCard.map((r) => [r.id, r.status, r.section, r.text]), [
+    ['W-RC-lab-template', 'draft', 'W-RC', 'Starting Water Level: {level}'],
+    ['W-RC-lab-rain', 'draft', 'W-RC', 'Rain amount: {value}'],
+  ]);
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters]) assert.ok(list.every((r) => !r.id.startsWith('W-RC-')));
+  const ts = read(LAB_RUN_CARD_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.labRunCard.map(rowLine));
+  for (const f of [TS_OUT, STARTERS_TS_OUT, LAB_STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-RC-lab-'), f);
+  assert.equal(build().labRunCardTs, ts);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.labRunCard[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-RC-lab-template: a Lab run card row is approved/);
+  mut((x) => { x.labRunCard[0].id = 'W-RC-template'; }, /row id "W-RC-template" is not W-RC-lab-<name>/);
+  mut((x) => { x.labRunCard.push({ ...x.labRunCard[0] }); }, /row id W-RC-lab-template appears twice/);
+  mut((x) => { x.labRunCard = {}; }, /labRunCard is not a list/);
+});
