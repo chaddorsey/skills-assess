@@ -275,6 +275,9 @@ export interface Companion {
   // is given to it as one more source (its run phase, run hook, capture and frame) when the frame exists, and it is
   // told which model is in view.
   attachShelf(shelf: CompanionShelf): void;
+  // Plan 016, unit L6c (b): each companion simulation once, in the tabs' order: its key (the `frame` its entries carry)
+  // and its adapter. The statement card's picker reads their saved runs (features/flood-statement.ts).
+  readonly sims: readonly { readonly sim: string; readonly adapter: SimAdapter }[];
 }
 
 // Plan 016, unit L6c: what the companion needs of the shelf (saved-runs.ts `SavedRuns`).
@@ -504,5 +507,7 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
     return tour;
   };
 
-  return { targets, mount, attachShelf, mountTour };
+  // Plan 016, unit L6c (b): each companion simulation once (two setups of the Lab share one frame key, L3).
+  const sims = companionSims.map((sim) => ({ sim, adapter: chosen.companions.find((c) => c.sim === sim)!.adapter }));
+  return { targets, mount, attachShelf, mountTour, sims };
 }

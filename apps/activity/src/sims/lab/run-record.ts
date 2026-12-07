@@ -11,7 +11,7 @@
 // The card's setup lines are draft wording rows (OL7, the owner's alone: contracts LAB_RUN_CARD_WORDS, generated from
 // the authored flood wording file's `labRunCard`), shown only on a page with drafts=1 and marked "[draft]"; without it
 // a Lab card has no setup lines. The card has no outcome line (L6a).
-import { LAB_RUN_CARD_WORDS, type ScaffoldWordRow } from "@hazbot/contracts";
+import { LAB_CHOICE_WORDS, LAB_RUN_CARD_WORDS, type ScaffoldWordRow } from "@hazbot/contracts";
 import type { LabModelState, LabRunRead, LabRunRecord, PackedLabRunRecord } from "@hazbot/sim-host/sims/lab";
 import { LAB_RUN_BREEDS, LAB_RUN_HOOK_FORMAT, packLabRun, unpackLabRun } from "@hazbot/sim-host/sims/lab";
 import { pageSearch } from "../../defaults";
@@ -110,7 +110,8 @@ export async function labDigestOf(s: LabModelState, subtle: SubtleCrypto = globa
 
 const DRAFT_MARK = "[draft]";
 const rowOf = (id: string): ScaffoldWordRow => {
-  const r = LAB_RUN_CARD_WORDS.find((x) => x.id === id);
+  // Plan 016, unit L6c (b): the choice label's row (W-CH-lab-run) is read by the same rule.
+  const r = [...LAB_RUN_CARD_WORDS, ...LAB_CHOICE_WORDS].find((x) => x.id === id);
   if (!r) throw new Error(`the Lab run card has no wording row ${id}`);
   return r;
 };
@@ -148,6 +149,14 @@ export function labCardSetup(startData: unknown, search: string = pageSearch()):
   return lines;
 }
 
+// Plan 016, unit L6c (b): a saved Lab run's label among the statement card's evidence choices on the companion page
+// (draft row W-CH-lab-run, {n} the Lab run's own ordinal), so it is told apart from the Flood Explorer's "Run n". Null
+// without drafts=1 (the row is a draft): no Lab run is offered then.
+export function labChoiceLabel(n: number, search: string = pageSearch()): string | null {
+  const w = rowWords("W-CH-lab-run", search);
+  return w === null ? null : w.replace("{n}", String(n));
+}
+
 // ---- The member --------------------------------------------------------------------------
 
 // Model minutes per tick: a model year is 732 ticks (`WaterModel.ticksPerYear`), taken as 365 days.
@@ -183,6 +192,7 @@ export const labRunRecord: SimRunRecord<LabRunRead, LabReplayPiece, LabRunRecord
   },
   card: {
     setup: (startData) => labCardSetup(startData),
+    choiceLabel: (n) => labChoiceLabel(n),
   },
   // N3: the replay as the simulation (replay-view.ts; the shell's replayMode).
   replayView: labReplayView,

@@ -98,6 +98,11 @@ export interface SimRunCard<Outcome = unknown> {
     graph(o: Outcome | null): Graph | null;
     graphFromState(state: unknown): Graph | null;
   };
+  // Plan 016, unit L6c (b): the label of this simulation's completed run `n` (its own ordinal) when a saved item of it is
+  // offered among the statement card's evidence choices on another simulation's page (the companion page), told apart
+  // from that page's own "Run n". Null when its words may not be shown there (a draft without drafts=1); absent, a
+  // saved run of this simulation is never offered on another simulation's card.
+  choiceLabel?(n: number): string | null;
 }
 
 export interface SimRunRecord<Read extends SimRunRead = any, Piece extends RunPiece = any, Rec extends { readonly ticks: number } = any> {

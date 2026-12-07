@@ -16,6 +16,7 @@ import {
 } from "@hazbot/contracts";
 import { isPrediction } from "./claim";
 import { runSeqs, sortedSeqs } from "./seqs";
+import { citedRunNumbers } from "../../evidence/refs"; // Plan 016, unit L6c (b): run numbers by kind
 
 // The process axis (REQ §4.3; 8-geoscience-reasoning-frame.md §5): what has
 // been observed in each phase, and for a causal page what a well-formed
@@ -65,7 +66,7 @@ export function processState(
     // The version, and the end of each cited run that exists on the page.
     "run-cited": sortedSeqs(
       think.flatMap((t) => {
-        const cited = t.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : []));
+        const cited = citedRunNumbers(t.evidence);
         if (cited.length === 0) return [];
         return [t.seq, ...cited.flatMap((n) => endOf(n) ?? [])];
       }),

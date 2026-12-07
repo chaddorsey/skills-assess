@@ -297,3 +297,21 @@ test('L6a: the Lab run card rows are 2 drafts W-RC-lab-*, outside every other li
   mut((x) => { x.labRunCard.push({ ...x.labRunCard[0] }); }, /row id W-RC-lab-template appears twice/);
   mut((x) => { x.labRunCard = {}; }, /labRunCard is not a list/);
 });
+
+// Plan 016, unit L6c (b): the Lab run choice label's rows (W-CH-lab-*), under the document's own key `labChoices`: all
+// draft (the owner's alone), checked by W0's rules, written to their own table; every other table and the sheet unchanged.
+import { LAB_CHOICES_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('L6c (b): the Lab choice rows are 1 draft W-CH-lab-run, outside every other list; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
+  const d = doc();
+  assert.deepEqual(d.labChoices.map((r) => [r.id, r.status, r.section, r.text]), [['W-CH-lab-run', 'draft', 'W-CH', 'Water close-up, run {n}']]);
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard]) assert.ok(list.every((r) => !r.id.startsWith('W-CH-')));
+  const ts = read(LAB_CHOICES_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.labChoices.map(rowLine));
+  for (const f of [TS_OUT, STARTERS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-CH-lab-'), f);
+  assert.equal(build().labChoicesTs, ts);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.labChoices[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-CH-lab-run: a Lab choice row is approved/);
+  mut((x) => { x.labChoices[0].id = 'W-CH-run'; }, /row id "W-CH-run" is not W-CH-lab-<name>/);
+  mut((x) => { x.labChoices.push({ ...x.labChoices[0] }); }, /row id W-CH-lab-run appears twice/);
+  mut((x) => { x.labChoices = {}; }, /labChoices is not a list/);
+});

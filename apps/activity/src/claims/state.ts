@@ -38,6 +38,7 @@ import {
 import { evaluateReveal, revealFor } from "./reveal";
 import { readRecord, recordSim, type PageRead, type RecordRead } from "./runs";
 import { factsOf, readingOf } from "./curriculum";
+import { citedRunNumbers } from "../evidence/refs"; // Plan 016, unit L6c (b): an `item` reference is not a run number
 
 const lim = (what: string, reason: string, seqs: readonly number[] = []): ClaimLimit => ({ what, reason, seqs: [...seqs] });
 const notDerivable = <P>(reasons: readonly ClaimLimit[]): ClaimHeading<P> => ({ derivable: false, reasons });
@@ -175,7 +176,7 @@ function statedHeading(record: RecordRead, claim: ClaimMapRecord): ClaimHeading<
   const opinions = mine.filter((e) => e.response === "opinion").map((e) => e.seq);
   const pieces = mine.flatMap((e) =>
     "evidence" in e
-      ? [{ page: e.rung ?? "", seq: e.seq, posedSeq: e.posedSeq, response: e.response, citedRuns: e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])), assistance: e.assistance, supportSeq: e.supportSeq }]
+      ? [{ page: e.rung ?? "", seq: e.seq, posedSeq: e.posedSeq, response: e.response, citedRuns: citedRunNumbers(e.evidence), assistance: e.assistance, supportSeq: e.supportSeq }]
       : [],
   );
   return derived(pieces, opinions.length === 0 ? [] : [opinionLimit(opinions)]);

@@ -142,6 +142,11 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
   const log: EvidenceEntry[] = store.load().map(upgradeEntry);
   const listeners = new Set<(e: EvidenceEntry) => void>();
   const tracker: SimRunTracker = opts.runLifecycle === undefined ? createRunTracker() : trackerOf(opts.runLifecycle);
+  // Plan 016, unit L6c (b): each frame's run lifecycle (null: the page's own, by the same rule as `tracker`; a
+  // companion's from addFrame), so a statement answer citing a saved item is checked against that item's frame.
+  const ownLifecycle: SimRunLifecycle | null = opts.runLifecycle === undefined ? { create: createRunTracker } : opts.runLifecycle;
+  const frameLifecycles = new Map<string, SimRunLifecycle | null>();
+  const lifecycleOf = (frame: string | null): SimRunLifecycle | null | undefined => (frame === null ? ownLifecycle : frameLifecycles.get(frame));
 
   let seq = 0;
   let rung: string | null = null;
@@ -200,7 +205,7 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       // Plan 007, T2: a malformed statement, or an answer to no posing of the
       // same statement, is refused before it takes a seq (statement.ts). The
       // appender supplies the assistance stamp; the record does not.
-      const problem = statementProblem(draft) ?? statementLinkProblem(draft, log);
+      const problem = statementProblem(draft) ?? statementLinkProblem(draft, log, lifecycleOf);
       if (problem !== null) throw new Error(`statement entry refused: ${problem}`);
       return orderedStatement(draft);
     }
@@ -413,6 +418,7 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     },
     addFrame(frame, lifecycle) {
       if (frameTrackers.has(frame)) return;
+      frameLifecycles.set(frame, lifecycle);
       const t = trackerOf(lifecycle);
       frameTrackers.set(frame, t);
       const recorded = new Set<number>();

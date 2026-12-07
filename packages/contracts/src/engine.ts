@@ -316,17 +316,26 @@ export type IdeaSource = (typeof IDEA_SOURCES)[number];
 
 // ---- Evidence references (REQ §7.2: typed slots that may stay empty) ------------------
 
-export const EVIDENCE_REF_KINDS = ["run", "runPoint", "graph", "snapshot"] as const;
+export const EVIDENCE_REF_KINDS = ["run", "runPoint", "graph", "snapshot", "item"] as const;
 export type EvidenceRefKind = (typeof EVIDENCE_REF_KINDS)[number];
 
 // In this pass only `run` can be filled (plan KE6). `run` is the 1-based run
-// number of RunRecord.run (evidence.ts). The other three kinds are reserved:
-// they carry no fields yet, and whichever unit first fills one defines them.
+// number of RunRecord.run (evidence.ts). `runPoint`, `graph` and `snapshot` are
+// reserved: they carry no fields yet, and whichever unit first fills one
+// defines them.
+//
+// Plan 016, unit L6c (b) (the owner, 2026-12-07: "yes on evidence as pointing to saved item (this will include
+// annotated snapshots from runs among other things)"): `item` names a SAVED item by its id (`saved` entry `item`,
+// apps/activity/src/evidence/saved.ts `itemIdOf`), whatever simulation or frame it came from. It is general on
+// purpose: a saved item is today a run or a moment (SAVED_ITEM_KINDS), and later may be an annotated snapshot; the
+// reference stays `{kind, item}` and the record's check decides, per item kind, what may be cited
+// (apps/activity/src/evidence/statement.ts). Flood's and wildfire's own runs are still cited as `run`, unchanged.
 export type EvidenceRef =
   | { readonly kind: "run"; readonly run: number }
   | { readonly kind: "runPoint" }
   | { readonly kind: "graph" }
-  | { readonly kind: "snapshot" };
+  | { readonly kind: "snapshot" }
+  | { readonly kind: "item"; readonly item: string };
 
 // ---- Elicitation (REQ §7) --------------------------------------------------------------
 

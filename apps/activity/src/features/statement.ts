@@ -99,6 +99,7 @@ import {
   WILDFIRE_TRIADS,
   type Certainty,
   type EvidenceDraft,
+  type EvidenceRef,
   type NoEvidenceReason,
   type EvidenceEntry,
   type SiblingId,
@@ -174,12 +175,19 @@ const withCertainty = (certainty: Certainty | null | undefined): { certainty?: C
 export function citedDraft(posing: PosingRef, response: "agree" | "disagree", run: number | readonly number[], certainty: Certainty | null = null): StatementDraft {
   const runs = typeof run === "number" ? [run] : [...run];
   if (runs.length === 0) throw new Error("an agree or disagree cites at least one run");
+  return citedRefsDraft(posing, response, runs.map((r) => ({ kind: "run" as const, run: r })), certainty);
+}
+
+// Plan 016, unit L6c (b): an answer citing any evidence references, in order (a run cited is `{kind: "run", run}`, a
+// saved item `{kind: "item", item}`). `citedDraft` is this with runs only, so its drafts are exactly as before.
+export function citedRefsDraft(posing: PosingRef, response: "agree" | "disagree", refs: readonly EvidenceRef[], certainty: Certainty | null = null): StatementDraft {
+  if (refs.length === 0) throw new Error("an agree or disagree cites at least one run");
   return {
     kind: "statement",
     statementId: posing.statementId,
     posedSeq: posing.seq,
     response,
-    evidence: runs.map((r) => ({ kind: "run" as const, run: r })) as [{ kind: "run"; run: number }, ...{ kind: "run"; run: number }[]],
+    evidence: [...refs] as [EvidenceRef, ...EvidenceRef[]],
     prediction: null,
     assistance: "prompted-content",
     supportSeq: posing.supportSeq ?? null,
@@ -336,6 +344,8 @@ export interface CardView {
   readonly noRun: boolean;
   // The runs the picker offers, by number.
   readonly runs: readonly number[];
+  // Plan 016, unit L6c (b): the saved items the picker offers (a companion's runs), by id; absent when none.
+  readonly items?: readonly string[];
   // The line under the buttons, if any.
   readonly note: string | null;
 }
@@ -485,6 +495,32 @@ export interface RunChoice {
   readonly run: number;
   readonly label: string;
   readonly description: string;
+  // Plan 016, unit L6c (b): a saved item's id. Present, the choice is cited as `{kind: "item", item}` (a companion's
+  // run on the companion page: features/flood-statement.ts `companionItemChoices`), and `run` is that simulation's own
+  // ordinal, for its label only. Absent, the choice is cited as `{kind: "run", run}`, exactly as before.
+  readonly item?: string;
+}
+
+// Plan 016, unit L6c (b): a choice's value in the picker's selects: the run number as before, or `item:<id>`.
+export const choiceValue = (c: RunChoice): string => (c.item !== undefined ? `item:${c.item}` : String(c.run));
+// A choice's option text: as before; an item choice with no description is its label alone.
+export const choiceText = (c: RunChoice): string => (c.item !== undefined && c.description === "" ? c.label : `${c.label} — ${c.description}`);
+
+// Plan 016, unit L6c (b): the references an answer cites, from the picker's selects in their order: `citationRuns`'s
+// rules over the choices offered (by `choiceValue`), each pick written as its reference. Null as there.
+export function citationRefs(picks: readonly string[], available: readonly RunChoice[]): EvidenceRef[] | null {
+  if (picks.length === 0 || picks[0] === "") return null;
+  const seen: string[] = [];
+  const out: EvidenceRef[] = [];
+  for (const p of picks) {
+    if (p === "") continue;
+    const c = available.find((x) => choiceValue(x) === p);
+    if (c === undefined) return null;
+    if (seen.includes(p)) continue;
+    seen.push(p);
+    out.push(c.item !== undefined ? { kind: "item", item: c.item } : { kind: "run", run: c.run });
+  }
+  return out.length > MAX_CITED_RUNS ? null : out;
 }
 
 // One certainty question (plan 010, C10): a radio group with nothing chosen.
@@ -523,7 +559,10 @@ export function createStatementCard(
   options: StatementCardOptions = {},
 ): StatementCard {
   let live: Live | null = null;
-  const runChoices = options.runChoices ?? wildfireRunChoices;
+  const runChoices: (entries: readonly EvidenceEntry[]) => readonly RunChoice[] = options.runChoices ?? wildfireRunChoices;
+  // Plan 016, unit L6c (b): the picker's choices as last drawn (their values), so a save, an unsave or a companion's
+  // event that changes them redraws the card (see the record's subscriber).
+  let shownChoices: string | null = null;
   const signWordings = options.signWordings ?? WILDFIRE_SIGN_WORDINGS;
 
   const remove = (): void => {
@@ -536,6 +575,7 @@ export function createStatementCard(
 
   const show = (posing: StatementPosedEntry, words: string, responses: readonly StatementResponse[] | undefined, revisit?: RevisitView): void => {
     live?.root.remove();
+    shownChoices = null;
     const id = `statement-card-${posing.seq}`;
     const root = el("section", {
       class: "statement-card",
@@ -678,12 +718,12 @@ export function createStatementCard(
       secondRow.hidden = choices.length < MAX_CITED_RUNS;
       const first = runSelect.value;
       const chosen = secondSelect.value;
-      const offered = choices.filter((c) => String(c.run) !== first);
+      const offered = choices.filter((c) => choiceValue(c) !== first);
       secondSelect.replaceChildren(
         el("option", { value: "" }, W10.pickSecondRunNone),
-        ...offered.map((c) => el("option", { value: String(c.run) }, `${c.label} — ${c.description}`)),
+        ...offered.map((c) => el("option", { value: choiceValue(c) }, choiceText(c))),
       );
-      secondSelect.value = offered.some((c) => String(c.run) === chosen) ? chosen : "";
+      secondSelect.value = offered.some((c) => choiceValue(c) === chosen) ? chosen : "";
       updateUseLabel();
     };
     const updateUseLabel = (): void => {
@@ -698,6 +738,7 @@ export function createStatementCard(
       note: null,
       update() {
         const choices = runChoices(record.entries());
+        shownChoices = choices.map(choiceValue).join("\n");
         const none = choices.length === 0;
         const answered = answersTo(record.entries(), posing.seq).length > 0;
         root.classList.toggle("statement-card-quiet", answered);
@@ -719,9 +760,9 @@ export function createStatementCard(
         const chosen = runSelect.value;
         runSelect.replaceChildren(
           el("option", { value: "" }, W.pickRunNone),
-          ...choices.map((c) => el("option", { value: String(c.run) }, `${c.label} — ${c.description}`)),
+          ...choices.map((c) => el("option", { value: choiceValue(c) }, choiceText(c))),
         );
-        runSelect.value = choices.some((c) => String(c.run) === chosen) ? chosen : "";
+        runSelect.value = choices.some((c) => choiceValue(c) === chosen) ? chosen : "";
         updateSecond(choices);
         status.textContent = state.note ?? "";
       },
@@ -813,18 +854,16 @@ export function createStatementCard(
     runSelect.addEventListener("change", () => updateSecond(runChoices(record.entries())));
     secondSelect.addEventListener("change", updateUseLabel);
     useRun.addEventListener("click", () => {
-      const runs = citationRuns(
-        [runSelect.value, secondRow.hidden ? "" : secondSelect.value],
-        runChoices(record.entries()).map((c) => c.run),
-      );
-      if (runs === null || state.citing === null) {
+      // Plan 016, unit L6c (b): the picks as references (a run as before, a saved item by its id).
+      const refs = citationRefs([runSelect.value, secondRow.hidden ? "" : secondSelect.value], runChoices(record.entries()));
+      if (refs === null || state.citing === null) {
         state.note = W.chooseRunFirst;
         state.update();
         runSelect.focus();
         return;
       }
       const response = state.citing;
-      const answer = record.append(citedDraft(posing, response, runs, citeCertainty?.value() ?? null));
+      const answer = record.append(citedRefsDraft(posing, response, refs, citeCertainty?.value() ?? null));
       citeCertainty?.clear();
       afterAnswer(answer, response);
     });
@@ -899,6 +938,12 @@ export function createStatementCard(
       if (pickedSign(record.entries(), e)) open(e.seq);
       return;
     }
+    // Plan 016, unit L6c (b): a saved item (or its removal), or an event of a companion's frame (a Lab span completed),
+    // can change the choices: the card is redrawn only when they did.
+    if (live && (e.kind === "saved" || e.kind === "unsaved" || (e.kind === "student-event" && e.frame !== undefined))) {
+      if (runChoices(record.entries()).map(choiceValue).join("\n") !== shownChoices) live.update();
+      return;
+    }
     if (!live || e.kind !== "student-event") return;
     if (e.name === "SimulationStarted") live.discardFrame();
     else if (e.name === "SimulationEnded") live.update();
@@ -929,6 +974,7 @@ export function createStatementCard(
     },
     shown() {
       if (!live) return null;
+      const choices = runChoices(record.entries());
       return {
         statementId: live.posing.statementId,
         posedSeq: live.posing.seq,
@@ -936,8 +982,10 @@ export function createStatementCard(
         mode: live.mode,
         citing: live.citing,
         answered: answersTo(record.entries(), live.posing.seq).length > 0,
-        noRun: runChoices(record.entries()).length === 0,
-        runs: runChoices(record.entries()).map((c) => c.run),
+        noRun: choices.length === 0,
+        runs: choices.flatMap((c) => (c.item === undefined ? [c.run] : [])),
+        // Plan 016, unit L6c (b): only when the picker offers a saved item, so a card without one reads as before.
+        ...(choices.some((c) => c.item !== undefined) ? { items: choices.flatMap((c) => (c.item !== undefined ? [c.item] : [])) } : {}),
         note: live.note,
       };
     },
