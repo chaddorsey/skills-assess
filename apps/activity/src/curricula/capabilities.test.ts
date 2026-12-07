@@ -334,6 +334,19 @@ export const afterF2b: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 019, unit F4 (named in plan 019's "F2b built 2026-12-07" bullet and the F4 brief): the wildfire curriculum gains
+// its `situations` member (K10, PROPOSED), and the situations table runs on a curriculum whose engine poses its
+// statements (features/engine.ts mountSituations, behind situations=1 with engine=causal and claims=1), so wildfire's
+// situations row is ON. Old value, from `afterF2b["wildfire-model"]`: situations no("curriculum.situations", EP)
+// (i.e. no("curriculum.situations", "statements no engine poses")). `afterF2b` is kept as it was.
+export const afterF4: { readonly [K in Key]: Capabilities } = {
+  ...afterF2b,
+  "wildfire-model": {
+    ...afterF2b["wildfire-model"],
+    situations: ON,
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -347,7 +360,8 @@ const pinsToday = (i: number): void => {
   // Plan 019 unit F3 (named edit; was `afterF6[key]`): `afterF3`, which is `afterF6` except wildfire's glosses row.
   // Plan 019, unit F2b (named in F2's amendment; was `afterF3[key]`): `afterF2b`, which is `afterF3` except wildfire's
   // five rows that read the facts member on a page no engine poses.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterF2b[key]]);
+  // Plan 019, unit F4 (named; was `afterF2b[key]`): `afterF4`, which is `afterF2b` except wildfire's situations row.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterF4[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

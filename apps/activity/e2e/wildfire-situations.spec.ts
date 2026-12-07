@@ -1,0 +1,135 @@
+// Plan 019, unit F4 (docs/completion/019-F4.md): the situations table on wildfire's a2p5, behind
+// `situations=1` with `engine=causal&claims=1` (OD6 reversed, plan 019 section 6a).
+//
+// The completed run is RECORDED, not played: this spec may not wait for a run's natural end (unit F2's limit), and the
+// table's one row (R-card) is raised at a seen-enough moment, which on wildfire is a run's natural end (OD9, provisional;
+// a pause rarely meets it). So the recorded run of fixtures/wildfire-model/evidence-statement.jsonl (its
+// `SimulationStarted` and its `SimulationEnded` "ByItself" payloads) is delivered LIVE through the page's real bridge:
+// posted from the simulation frame to the page as the simulation's own LARA `log` messages are (the host accepts a
+// message whose source is the frame's window and whose origin is the frame's: packages/sim-host/src/lara/host.ts).
+// Everything after that is the page's own: the record, the facts member's moment, the candidates, the common scheduler
+// (20 s with no student act), the engine's statement rules, and the card.
+//
+//  Test 1 (situations on): the engine's built-in policy is off (`engine.proposer().policy` "off"); after the recorded
+//  run, nothing is posed within the quiet interval; then EXACTLY ONE `support` of source `rules` at the ask rung, the
+//  posing of that statement naming it, the card showing the approved table's words, and exactly one decision
+//  "delivered" naming that claim; no `action-dispatched` at all; every refused decision is one `action-rejected` of
+//  source `rules`.
+//  Test 2 (situations off, the control): no table, no refusal, the policy on, as before F4.
+//  Test 3 (situations=1 without claims=1): refused with the stated reason; the policy stays on.
+import { readFileSync } from "node:fs";
+import type { Frame, Page } from "@playwright/test";
+import { WILDFIRE_STATEMENTS } from "@hazbot/contracts";
+import { expect, test } from "../../../tools/e2e/fixtures";
+
+const SIM = '[data-testid="sim-frame"]';
+const LOAD_MS = 180_000;
+const STEP_MS = 60_000;
+const QUIET_MS = 20_000;
+const SHOTS = new URL("../../../docs/completion/019-F4-shots/", import.meta.url);
+
+const FIXTURE = readFileSync(new URL("../../../fixtures/wildfire-model/evidence-statement.jsonl", import.meta.url), "utf8")
+  .trim()
+  .split("\n")
+  .map((l) => JSON.parse(l) as Record<string, unknown>);
+const recorded = (name: string): unknown => {
+  const e = FIXTURE.find((x) => x.kind === "student-event" && x.name === name);
+  if (!e) throw new Error(`no ${name} in the fixture`);
+  return e.data;
+};
+
+const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
+  page.evaluate(([f, a]) => {
+    const path = (f as string).split(".");
+    let target: any = (window as any).__hazbot;
+    for (const p of path.slice(0, -1)) target = target[p];
+    return target[path.at(-1)!](...(a as unknown[]));
+  }, [fn, args] as const) as Promise<T>;
+const record = (page: Page): Promise<any[]> => h<any[]>(page, "record");
+const liveFrame = (page: Page): Frame => {
+  const f = page.frames().find((x) => x.url().includes("/sim/wildfire-model/index.html") && !x.url().includes("runSeed="));
+  if (!f) throw new Error("simulation frame not found");
+  return f;
+};
+
+// One LARA log message from the simulation frame to the page, as the simulation posts its own.
+async function logFromFrame(page: Page, action: string, data: unknown): Promise<any> {
+  const before = (await record(page)).length;
+  await liveFrame(page).evaluate(([a, d]) => window.parent.postMessage({ type: "log", content: { action: a, data: d } }, window.location.origin), [action, data] as const);
+  await expect.poll(async () => (await record(page)).slice(before).some((e) => e.kind === "student-event" && e.name === action), { timeout: STEP_MS }).toBe(true);
+  return (await record(page)).slice(before).find((e) => e.kind === "student-event" && e.name === action);
+}
+
+async function boot(page: Page, search: string): Promise<void> {
+  await page.goto(`/?page=a2p5${search}`, { waitUntil: "commit", timeout: LOAD_MS });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.engine, undefined, { timeout: LOAD_MS });
+  const sim = page.frameLocator(SIM);
+  await expect(sim.locator('[data-testid="start-button"]')).toBeVisible({ timeout: LOAD_MS });
+  await page.waitForFunction(() => (window as any).__hazbot.bridge.ready(), undefined, { timeout: LOAD_MS });
+  await h(page, "hazbotReady");
+  expect(await h<any>(page, "engine.status")).toMatchObject({ page: "a2p5", active: true });
+}
+
+test.use({ viewport: { width: 1440, height: 900 } });
+
+test("situations=1&engine=causal&claims=1 on a2p5: the policy is off; after a recorded run, one card, posed by the table through the engine", async ({ page }) => {
+  test.setTimeout(300_000);
+  page.setDefaultTimeout(STEP_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await boot(page, "&engine=causal&claims=1&situations=1");
+  expect(await page.evaluate(() => (window as any).__hazbot.situationsRefused)).toBeUndefined();
+  expect(await h<any>(page, "situations.status")).toEqual({ source: "situations", delivered: 0, refused: 0, suppressed: 0, pending: 0 });
+  expect(await h<any>(page, "engine.proposer")).toMatchObject({ policy: "off", note: "the situations table chooses (situations=1); the built-in policy is off" });
+
+  await logFromFrame(page, "SimulationStarted", recorded("SimulationStarted"));
+  const end = await logFromFrame(page, "SimulationEnded", recorded("SimulationEnded"));
+  expect(end).toMatchObject({ rung: "a2p5", actor: "student" });
+  // Candidates are raised at the end's entry and wait out the quiet interval.
+  await expect.poll(async () => (await h<any>(page, "situations.status")).pending, { timeout: STEP_MS }).toBeGreaterThan(0);
+  const pendingAtEnd = (await h<any>(page, "situations.status")).pending;
+  let rec = await record(page);
+  expect(rec.filter((e) => e.kind === "support")).toEqual([]);
+
+  // Within the quiet interval and a margin: exactly one card, posed through the engine, source rules.
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "support").length, { timeout: QUIET_MS + 25_000, intervals: [1_000] }).toBe(1);
+  rec = await record(page);
+  const support = rec.find((e) => e.kind === "support")!;
+  expect(support).toMatchObject({ source: "rules", ladderRung: 6, presenter: "activity" });
+  expect(support.at - end.at).toBeGreaterThanOrEqual(QUIET_MS);
+  const posing = rec.find((e) => e.kind === "statement" && e.response === null && e.supportSeq === support.seq);
+  expect(posing).toMatchObject({ statementId: support.target });
+  const words = WILDFIRE_STATEMENTS.find((s) => s.id === support.target)!.words;
+  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", support.target, { timeout: STEP_MS });
+  await expect(page.getByTestId("statement-card-text")).toHaveText(words);
+  await page.getByTestId("statement-card").screenshot({ path: new URL("situations-card.png", SHOTS).pathname });
+
+  const decisions = await h<any[]>(page, "situations.decisions");
+  const delivered = decisions.filter((d) => d.outcome === "delivered");
+  expect(delivered).toHaveLength(1);
+  expect(delivered[0]).toMatchObject({ row: "R-card", move: "pose:card", claim: support.target, result: { ok: true, supportSeq: support.seq } });
+  expect(decisions).toHaveLength(pendingAtEnd);
+  const refused = decisions.filter((d) => d.outcome === "refused");
+  const rejected = rec.filter((e) => e.kind === "action-rejected");
+  expect(rejected).toHaveLength(refused.length);
+  for (const r of rejected) expect(r).toMatchObject({ source: "rules", action: { decisionKey: delivered[0].decisionKey } });
+  expect(rec.filter((e) => e.kind === "action-dispatched")).toEqual([]);
+  // What was measured, for the completion note.
+  console.log("F4 decisions:", JSON.stringify(decisions.map((d) => [d.claim, d.outcome, d.why, d.result?.ok === false ? d.result.reason : null])));
+  expect(errors).toEqual([]);
+});
+
+test("without situations=1 (the control): no table, no refusal, the policy on, as before F4", async ({ page }) => {
+  test.setTimeout(240_000);
+  await boot(page, "&engine=causal&claims=1");
+  expect(await page.evaluate(() => Object.keys((window as any).__hazbot).filter((k) => k.startsWith("situations")))).toEqual([]);
+  expect(await h<any>(page, "engine.proposer")).toMatchObject({ policy: "on", note: "no external proposer (the built-in policy acts)" });
+});
+
+test("situations=1 without claims=1: refused with the stated reason; the policy stays on", async ({ page }) => {
+  test.setTimeout(240_000);
+  await boot(page, "&engine=causal&situations=1");
+  expect(await page.evaluate(() => (window as any).__hazbot.situationsRefused)).toBe("situations=1 is refused: it needs claims=1 as well");
+  expect(await page.evaluate(() => (window as any).__hazbot.situations)).toBeUndefined();
+  expect(await h<any>(page, "engine.proposer")).toMatchObject({ policy: "on" });
+});

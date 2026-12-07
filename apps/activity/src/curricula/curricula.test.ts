@@ -82,7 +82,8 @@ describe("plan 019 A7: glosses, resources, ladder and situations on the flood cu
     // Plan 019, unit R2: the wildfire curriculum gains its resources member (curricula/wildfire-830/resources.ts).
     expect(Object.fromEntries(Object.keys(SIMS).map((k) => [k, members.filter((m) => curriculumOf(k)?.[m] !== undefined)]))).toEqual({
       // Plan 019, unit F3 (orchestrator-named edit, 2026-12-07; was ["resources"]): wildfire's glosses member.
-      "wildfire-model": ["glosses", "resources"],
+      // Plan 019, unit F4 (named; was ["glosses", "resources"]): wildfire's situations member (K10, PROPOSED).
+      "wildfire-model": ["glosses", "resources", "situations"],
       "flooding-model": [...members],
       "connected-bio-spaces": [],
       // Plan 016, unit L8 (named by the orchestrator after L8's bail-out, 2026-12-07): the Lab face's own ladder and

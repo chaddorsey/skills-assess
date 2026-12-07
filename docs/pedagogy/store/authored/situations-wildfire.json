@@ -1,0 +1,68 @@
+{
+  "_about": "Plan 019, unit F4 (docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md, \"F4\" and section 6a, OD6 reversed): the wildfire curriculum's situations member (K10), PROPOSED. The parameters (`defaults`: the owner's flood decisions D3 to D10 in flood's shape, curricula/geo-flood-678/situations.ts FloodScaffoldDecisions, read for wildfire) and the rows (`rows`: flood's row shape, FloodSituationRow) that the common scheduler (apps/activity/src/engine/external/flood-scheduler.ts createFloodScheduler) decides over on a wildfire page with situations=1 (apps/activity/src/engine/external/wildfire-situations.ts raises the candidates; apps/activity/src/features/engine.ts mounts it). A row writes no words: every move it names poses an owner-approved wildfire statement through the engine's card, with the approved table's words (contracts WILDFIRE_STATEMENTS), and only a statement whose `pages` names the page. Read by scripts/pedagogy-situations.mjs, which checks this file and writes apps/activity/src/curricula/wildfire-830/situations.ts (WILDFIRE_SITUATIONS, GENERATED) and the owner's review sheet docs/pedagogy/review/situations-wildfire.md (GENERATED). Status PROPOSED until the owner marks the sheet; the marks are then entered here, never in the sheet. Nothing here runs without situations=1, which is in no defaults profile.",
+  "date": "2026-12-07",
+  "sim": "wildfire-model",
+  "curriculum": "wildfire-830",
+  "status": "PROPOSED",
+  "reviewed_by_owner": false,
+  "sheet": "docs/pedagogy/review/situations-wildfire.md",
+  "coexistence": {
+    "rule": "With situations=1 (and engine=causal and claims=1, which it needs), the situations table is the page's only chooser: the causal engine is created with its built-in policy OFF, exactly as it is with model= (plan 004 unit E8: \"with model= only proposals act; the policy is off\"), and the table's cards are started through the engine's own statement start (engine.startStatement, source rules), so the engine's statement rules (its page, its test, not posed before, a knowledge statement only beside a rival already posed, after a completed run, no run open, one posing a visit), its budget and its quiet interval still decide whether a card is posed. Without situations=1 nothing changes: the policy acts as before and no table exists.",
+    "options": [
+      "A: the table is the only chooser; the engine's policy is off (all its rows: its prompts and hints as well as its posings), as with model=. Built.",
+      "B: the table poses cards and the engine's policy keeps its other rows (prompts, hints, questions) but not its statement row. Needs a new option in the causal engine (engine/index.ts) to turn off only its statement row: a change to wildfire's engine, which plan 019 section 7 forbids without the owner.",
+      "C: both choose; whichever is due first poses (no suppression). Two posers for one card: the engine's once-a-visit rule would then decide which, by timing alone.",
+      "D: the table only advises (its decisions on the debug handle), the engine's policy acts as before."
+    ],
+    "bestGuess": "A: one chooser per page, as flood's chooser takes one source (situations=1 is refused with model= there) and as wildfire already runs with model=. B is the closer reading of \"only the engine's posing is suppressed\" but needs an engine change; ask before building it."
+  },
+  "defaults": {
+    "d3": "moment",
+    "d4": { "maxMoves": 2, "maxCards": 1, "quietMs": 20000, "promptsCount": false },
+    "d5": "priority",
+    "d6": "run-can-bear",
+    "d7": { "side": "knowledge", "signs": "never" },
+    "d8": { "pausedPastPeak": false, "heldToNextEntry": true },
+    "d9": "first-act",
+    "d10": "approved"
+  },
+  "defaultsBasis": [
+    { "decision": "d3", "basis": "A card at a seen-enough moment is checked by the moment check (claims/pick.ts checkMomentPick), as flood's D3 answer (a): at its moment a claim may be evidenced and so out of reach, and reach would refuse it.", "options": ["moment (flood's answer)", "reach: checkPick, which refuses a claim already evidenced"], "bestGuess": "moment, flood's answer." },
+    { "decision": "d4", "basis": "Flood's budget: two moves and one card a page visit, 20 s with no student act before a move. The engine's own budget and quiet interval also apply to every card (engine.startStatement), and its statement row poses at most once a visit, so one card a visit is what the engine would allow anyway.", "options": ["flood's numbers", "other numbers"], "bestGuess": "flood's numbers." },
+    { "decision": "d5", "basis": "Priority order among candidates due together, as flood. With one row the order is the row's then the order raised (the claims map's order).", "options": ["priority", "first-come"], "bestGuess": "priority." },
+    { "decision": "d6", "basis": "Not read on wildfire: D6 governs flood's evidence request (features/flood-statement.ts); wildfire's card has its own (ask=1, plan 019 F2). Kept at flood's value so the parameters have flood's shape.", "options": ["run-can-bear", "always"], "bestGuess": "run-can-bear (unread)." },
+    { "decision": "d7", "basis": "signs \"never\": the owner retired single signs on wildfire (plan 018, \"Amendment 2026-12-06 (wildfire single signs retired ...)\"); the side is not read (no counterpart pairing on wildfire's row, see R-card).", "options": ["knowledge / never", "knowledge / preferred (a single sign: retired)"], "bestGuess": "knowledge / never." },
+    { "decision": "d8", "basis": "pausedPastPeak false: a fire has no peak in flood's sense (sims/wildfire-model/facts, no pausedPastPeak), and the engine poses nothing while a run is open. heldToNextEntry true, as flood: a card still blocked by an open run when the student leaves is offered at the next entry to that page.", "options": ["false / true", "false / false"], "bestGuess": "false / true." },
+    { "decision": "d9", "basis": "Not read: wildfire has no first-run row (see Not built).", "options": ["first-act", "returned-only"], "bestGuess": "first-act (unread)." },
+    { "decision": "d10", "basis": "Not read: wildfire's row uses no new move (pose:card is wildfire's existing card posing).", "options": ["approved", "withheld"], "bestGuess": "approved (unread)." }
+  ],
+  "rows": [
+    {
+      "id": "R-card",
+      "situation": "S7",
+      "folds": [],
+      "when": ["seen-enough"],
+      "move": "pose:card",
+      "card": true,
+      "priority": 2,
+      "check": "moment",
+      "dropWhen": null,
+      "newMove": false,
+      "what": "At a wildfire seen-enough moment (OD9, PROVISIONAL: a run's natural end, or a pause at which the fire has stopped spreading; sims/wildfire-model/facts) for a claim the page offers, when the claim is an approved statement of this page (its `pages` names the page) and the student has not answered that statement before the moment: the engine's card poses that statement (pose:card, the approved table's words). One candidate per claim per page visit; the scheduler delivers at most one card a visit; a card the engine's rules refuse is one action-rejected and uses no budget, so the next candidate is tried.",
+      "basis": "Flood's R-card (S7) over wildfire's facts member: the moment is the facts member's `seenEnough.moments` (unit F2), the claims are the curriculum's claims map, the posing is the engine card's existing pose:card move (contracts claim-moves.ts, channels rule and proposal). No new statement and no new words.",
+      "options": [
+        "A: as described (every claim of the page at its moment, the engine's rules choosing among them).",
+        "B: as A, but only misconception (rival) statements, since the engine's rules pose a knowledge statement only beside a rival already posed.",
+        "C: drop the row (no situations on wildfire)."
+      ],
+      "bestGuess": "A: the engine's own rules already order rival before knowledge; B would duplicate them in the table."
+    }
+  ],
+  "notBuilt": [
+    { "what": "R-revisit (S9b), bringing a claim back beside a later run", "why": "Wildfire's revisit (features/statement.ts, revisit=1) is a debug-handle path with no support; carrying it as a move needs a support the engine does not write for it (an engine change), and its words (W3-*) are drafts." },
+    { "what": "R-suggest (S2), suggest-comparison", "why": "A flood rule move (FLOOD_RULE_MOVES) with no wildfire menu entry; wildfire's own policy row 3 compares, and is off with the table (coexistence A)." },
+    { "what": "R-display (S4) and R-slider (S1), wordless points", "why": "They point at flood displays and the time slider; wildfire's wordless help is its engine's ladder, which the table does not start: the engine's public start (engine.startIntent) takes no ceiling, so a table's point could climb to the ladder's ask and tell rungs, which carry words." },
+    { "what": "R-first-run (P0), offer-first-run", "why": "A flood rule move; wildfire's policy row 1 (a prediction before the first run) is the engine's, off with the table (coexistence A)." },
+    { "what": "A decision key on the card's support", "why": "engine.startStatement writes the support without one (its public start takes only a source); the decision key is on the debug handle (__hazbot.situations.decisions()). Adding it needs an engine change." }
+  ]
+}

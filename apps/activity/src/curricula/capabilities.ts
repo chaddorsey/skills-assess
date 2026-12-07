@@ -150,7 +150,10 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
         return needs([member("resources"), resourcesReadFacts(adapter) ? factsPresent : null]);
       case "situations":
         // The situations table reads the claims machinery (its rows pose claims' cards).
-        return needs([member("situations"), member("claims"), facts]);
+        // Plan 019, unit F4 (named in plan 019's "F2b built 2026-12-07" bullet; was `facts`, F2b's engine-free reading):
+        // the facts member by presence: on a curriculum whose engine poses its statements (wildfire's), the table runs
+        // with that engine (features/engine.ts mountSituations), so ENGINE_POSES no longer keeps it off.
+        return needs([member("situations"), member("claims"), factsPresent]);
       case "wordless-ladder":
         return needs([member("ladder"), facts]);
       case "glosses":

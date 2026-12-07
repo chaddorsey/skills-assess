@@ -123,6 +123,7 @@ import {
   type FloodScaffoldDecisions,
   type FloodScaffoldDecisionsInput,
   type FloodSituationFact,
+  type FloodSituationRow,
   type FloodSituationsOptions,
 } from "./flood-situations";
 
@@ -178,6 +179,10 @@ export interface FloodSchedulerOptions {
   // Plan 018, unit SC1: FT2's triad timing, a triad blocked by any open run (even paused past the peak) and due no
   // earlier than the run's close. Default false (the owner's "yes, make both changes": a triad is due as a card is).
   readonly triadWaitsForClose?: boolean;
+  // Plan 019, unit F4: the curriculum's rows, read for each candidate's priority and what drops it (a row not among
+  // them, and every row when absent, is read from flood's table, `rowOf`, exactly as before). Wildfire's situations
+  // (wildfire-situations.ts) give the wildfire curriculum's rows; flood's callers give none.
+  readonly rows?: readonly FloodSituationRow[];
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -200,6 +205,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const maxResources = options.maxResources ?? 1;
   const resourcesUseMoves = options.resourcesUseMoves === true;
   const triadWaitsForClose = options.triadWaitsForClose === true;
+  // Plan 019, unit F4: the row of a candidate (the given rows first; flood's table otherwise, as before).
+  const rows = options.rows;
+  const rowFor = (id: FloodCandidate["row"]): FloodSituationRow => rows?.find((r) => r.id === id) ?? rowOf(id);
   // RC2: whether this candidate counts against (and uses) the visit's maxMoves.
   const usesMoves = (c: FloodCandidate): boolean => !isResource(c) || resourcesUseMoves;
   let page: string | null = null;
@@ -224,7 +232,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const strictTriad = (c: FloodCandidate): boolean => triadWaitsForClose && isTriad(c);
   const blockedFor = (c: FloodCandidate): boolean => (strictTriad(c) ? runOf(c.page).open : blockedPage(c.page));
   // Plan 018 SC1: the order among candidates due together; a triad ahead of a plain card (between R-revisit and R-card).
-  const rank = (c: FloodCandidate): number => (isTriad(c) ? 1.5 : rowOf(c.row).priority);
+  const rank = (c: FloodCandidate): number => (isTriad(c) ? 1.5 : rowFor(c.row).priority);
   const key = (c: FloodCandidate) =>
     isResource(c) ? `${c.row}:${c.triggerSeq}:${c.resource ?? ""}` : isTriad(c) ? `${c.row}:${c.triggerSeq}:${c.triad ?? ""}` : `${c.row}:${c.triggerSeq}`;
   // A card, or a resource offer (RC1): waits while a run blocks it.
@@ -252,7 +260,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       const started = fired.some((f) => f.trigger === "run-started");
       const value = (e.data as { value?: unknown } | null | undefined)?.value;
       pend = pend.filter((x) => {
-        const drop = rowOf(x.c.row).dropWhen;
+        const drop = rowFor(x.c.row).dropWhen;
         if (drop === "run-started" && started) return out.push(decide(x.c, "suppressed", "did it unaided first (a run started)", e.at)), false;
         if (drop === "looked") {
           const looked = (e.name === "SidePanelTabChanged" && typeof value === "string" && x.c.points.includes(value)) || e.name === "TimeSliderChanged" || (e.name === "MapLayerChanged" && x.c.points.includes("maps"));
