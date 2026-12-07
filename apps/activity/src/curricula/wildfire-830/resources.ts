@@ -3,7 +3,8 @@
 // on the same mechanism as flood's (features/resources.ts; types curricula/resource-types.ts). Every card and note
 // line is a row of the wildfire wording table (WILDFIRE_SCAFFOLD_WORDS, generated from
 // docs/pedagogy/store/authored/scaffold-wording-wildfire.json), shown only as its status allows: the approved rows
-// without drafts=1, W5-W-risk-words (draft: the owner's B offers two forms) only with drafts=1, marked.
+// without drafts=1. (Amended 2026-12-07, the owner, plan 019 section 6e: the draft card W5-W-risk-words, shown only
+// with drafts=1, is now three approved cards, W5-W-hazard, W5-W-impact and W5-W-risk; no row of the table is draft.)
 //
 // The form: a typed table in the curriculum's folder, as unit A7 chose for flood (019-A7.md: the words are already
 // wording rows; the table holds only ids, triggers and picture notes), not the authored `resources-wildfire.json` the
@@ -23,7 +24,7 @@
 // checked: "not-established").
 //
 // Data only: imports nothing but contracts types and the common resource types (sims/ may import the curricula).
-import type { ResourceMedia, ResourceOffer } from "../resource-types";
+import type { ResourceMedia, ResourceOffer, ResourceTrigger } from "../resource-types";
 
 const media = (ref: string, file: string, kind: ResourceMedia["kind"] = "picture"): ResourceMedia => ({
   ref,
@@ -39,6 +40,8 @@ const STANCE = ["agree", "disagree"] as const;
 // The pages with a wildfire run in our activity (R0: "the module teaches the triangle on a2p2, before these pages").
 const OUR_PAGES = ["a2p3", "a2p4", "a2p5"] as const;
 const RISK_PAGES = ["a4p1", "a4p4", "a4p6", "a5p5"] as const;
+// W5-W-risk-words' trigger, shared by its three cards (amendment 2026-12-07).
+const RISK_WORDS_TRIGGERS: readonly ResourceTrigger[] = [{ runCompleted: { pages: ["a4p1"] } }, { answer: { statements: ["ST-W-033"], responses: STANCE } }];
 
 export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
   {
@@ -93,14 +96,37 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
   },
   {
     kind: "card",
-    id: "risk-words",
-    titleRow: "W5-W-risk-words",
-    textRows: ["W5-W-risk-words"],
+    id: "hazard-word",
+    titleRow: "W5-W-hazard",
+    textRows: [],
     pictures: [],
     textOnlyBecause: "the row has no picture",
-    // "Offered after the first run that ends on a4p1 (Estimating risk), or on a stance on ST-W-033." A draft row (the
-    // owner's B offers two forms; R2 left it unresolved), so shown only with drafts=1.
-    triggers: [{ runCompleted: { pages: ["a4p1"] } }, { answer: { statements: ["ST-W-033"], responses: STANCE } }],
+    // Amended 2026-12-07 (the owner, plan 019 section 6e: "go with three cards and we'll see how that looks"): the draft
+    // card risk-words (rows W5-W-risk-words, A's words, drafts=1 only) is three approved cards, one per word, in flood's
+    // W9 form (hazard-word, impact-word, risk-word in FLOOD_RESOURCES: one string, its own title, textRows []). Not
+    // onlyWithPictures: they have no picture (flood's do, answer d1). The trigger is W5-W-risk-words' own, unchanged:
+    // "Offered after the first run that ends on a4p1 (Estimating risk), or on a stance on ST-W-033."
+    triggers: RISK_WORDS_TRIGGERS,
+    contradicts: [],
+  },
+  {
+    kind: "card",
+    id: "impact-word",
+    titleRow: "W5-W-impact",
+    textRows: [],
+    pictures: [],
+    textOnlyBecause: "the row has no picture",
+    triggers: RISK_WORDS_TRIGGERS,
+    contradicts: [],
+  },
+  {
+    kind: "card",
+    id: "risk-word",
+    titleRow: "W5-W-risk",
+    textRows: [],
+    pictures: [],
+    textOnlyBecause: "the row has no picture",
+    triggers: RISK_WORDS_TRIGGERS,
     contradicts: [],
   },
   {
@@ -111,8 +137,9 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     pictures: [note("CI-a4p3-369485 (WildfireSmoke.png)")],
     textOnlyBecause: TEXT_ONLY_WITHOUT_PICTURES,
     // "Offered after W5-W-risk-words has been offered, at the next run end on a risk page (a4p1, a4p4, a4p6, a5p5)."
-    // Left out: "after W5-W-risk-words has been offered" (the reader has no ordering between offers); none of the
-    // pages is ours.
+    // Left out: "after W5-W-risk-words has been offered" (the reader has no ordering between offers; since 2026-12-07
+    // W5-W-risk-words is the three cards hazard-word, impact-word and risk-word, and the half stays left out); none of
+    // the pages is ours.
     triggers: [{ runCompleted: { pages: RISK_PAGES } }],
     contradicts: [],
     media: [media("CI-a4p3-369485", "WildfireSmoke.png")],

@@ -190,9 +190,16 @@ test('R2: the wildfire table passes its checks, its generated table is rowLine o
   assert.deepEqual(checkWildfireTable(d), []);
   assert.equal(read(WILDFIRE_TS_OUT), renderWildfireTs(d));
   const by = Object.fromEntries(d.rows.map((r) => [r.id, r.status]));
-  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), ['W5-W-risk-words']);
+  // Changed: owner 2026-12-07, plan 019 6e (W5-W-risk-words as three approved cards). Was: drafts ['W5-W-risk-words'],
+  // approved 15.
+  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), []);
   assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'withdrawn'), ['W5-W-vulnerability']);
-  assert.equal(Object.values(by).filter((s) => s === 'approved').length, 15);
+  assert.equal(Object.values(by).filter((s) => s === 'approved').length, 18);
+  assert.deepEqual(d.rows.filter((r) => ['W5-W-hazard', 'W5-W-impact', 'W5-W-risk'].includes(r.id)).map((r) => [r.text, r.parts]), [
+    ['Hazard: anything that can harm people or the environment; for wildfires, fire and smoke.', []],
+    ['Impact: what a hazard does, such as homes burning.', []],
+    ['Risk: how likely a hazard is to cause an impact.', []],
+  ]);
   for (const r of d.rows) if (r.status === 'approved') assert.match(r.approvedBy.answer, /docs\/completion\/019-R1\.md/);
 });
 
@@ -204,7 +211,18 @@ test('R2: the check refuses a changed approved word, an id not W<n>-W-<name>, an
   const badId = structuredClone(d);
   badId.rows[0].id = 'W5-fire-triangle';
   assert.ok(checkWildfireTable(badId).some((e) => e.includes('is not W<n>-W-<name>')));
+  // Changed: owner 2026-12-07, plan 019 6e. Was: W5-W-risk-words (then the only draft row) with parts[0] 'Risk words'.
+  // No row is draft now, so W5-W-smoke is made draft (A's words) and its title changed.
   const draft = structuredClone(d);
-  draft.rows.find((r) => r.id === 'W5-W-risk-words').parts[0] = 'Risk words';
-  assert.ok(checkWildfireTable(draft).some((e) => e.includes('W5-W-risk-words') && e.includes('not what the draft cell holds')));
+  const smoke = draft.rows.find((r) => r.id === 'W5-W-smoke');
+  smoke.status = 'draft';
+  delete smoke.approvedBy;
+  smoke.parts[0] = 'Smoke words';
+  assert.ok(checkWildfireTable(draft).some((e) => e.includes('W5-W-smoke') && e.includes('not what the draft cell holds')));
+  // Amendment 2026-12-07: flood's W9 form is checked against the cell's `word: "words"`; a changed word or label fails.
+  for (const [id, text] of [['W5-W-hazard', 'Hazard: anything that can harm people or the planet; for wildfires, fire and smoke.'], ['W5-W-impact', 'Harm: what a hazard does, such as homes burning.'], ['W5-W-risk', 'Risk: how likely a hazard is to cause an impact']]) {
+    const label = structuredClone(d);
+    label.rows.find((r) => r.id === id).text = text;
+    assert.ok(checkWildfireTable(label).some((e) => e.includes(id) && e.includes('neither its A nor its B cell')), id);
+  }
 });
