@@ -474,8 +474,148 @@ export function checkReveal(doc, ctx) {
   return errs;
 }
 
+// ---- The Lab water model (plan 016, unit L5) ---------------------------------------------
+// The Lab shares flood's claim records (one curriculum, geo-flood-678: plan 016 6b.2 Addition 1) and has its own
+// reveal file, docs/pedagogy/store/authored/reveal-lab.json, with an entry only for the claims the Lab can show
+// (section 2.3: "a claim may have a flood entry, a Lab entry, or both"). It is not in REVEAL_SIMS, so every loop over
+// REVEAL_SIMS (flood's and wildfire's checks, sheets and the dependency check) is unchanged; pedagogy-check runs
+// `checkLabReveal` inside G3. Its vocabulary: two settings (the Starting Water Level menu, a2p5 only; the Rain amount
+// slider, both pages), displays that are the Lab's anchors and places that are its regions
+// (packages/contracts/src/sims/lab.ts), and seen-enough conditions that must equal LAB_SEEN_ENOUGH_RULES
+// (packages/contracts/src/sims/lab-facts.ts, unit L4).
+export const LAB_REVEAL = { reveal: 'docs/pedagogy/store/authored/reveal-lab.json', claims: 'docs/pedagogy/store/authored/claims-flood.json', contracts: 'packages/contracts/src/sims/lab.ts', facts: 'packages/contracts/src/sims/lab-facts.ts', pages: 'apps/activity/src/sims/lab/pages.json' };
+const LAB_INV = 'docs/sims/lab/INVENTORY.md';
+export const LAB_VALUES = { 'starting-water-level': ['low', 'medium', 'high'], rain: 'any' };
+export const LAB_SOURCES = [
+  { what: 'the Starting Water Level menu: Low, Medium, High; on a2p5, not on a3p2', file: LAB_INV, quote: 'pulldown, label "Starting Water Level" on top; options Low, Medium, High' },
+  { what: 'the rain slider: 0 to 1, on both pages', file: LAB_INV, quote: 'slider "Rain amount", 0 to 1 in 50 steps (0.02)' },
+  { what: 'a3p2 has no Starting Water Level menu', file: LAB_INV, quote: 'a3p2 one row, `[rainSlider, playback, followRainButton]`' },
+];
+// Which page draws which region (contracts lab.ts: "A region of the other page's template does not currently exist").
+export const LAB_PAGE_REGIONS = { 'water-table': ['river', 'left-bank', 'right-bank'], 'water-permeability': ['farm', 'pavement'] };
+
+export function labVocabulary(readFile = readRoot) {
+  const text = strip(readFile(LAB_REVEAL.contracts));
+  const anchorsBlock = /export const LAB_ANCHORS = \{([^]*?)\n\} as const/.exec(text)?.[1] ?? '';
+  const anchors = [...anchorsBlock.matchAll(/^\s*"?([a-z-]+)"?:\s*\{/gm)].map((m) => m[1]);
+  const regions = [...(/export const LAB_REGION_NAMES = \[([^\]]*)\]/.exec(text)?.[1] ?? '').matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const facts = strip(readFile(LAB_REVEAL.facts));
+  const rulesBlock = /export const LAB_SEEN_ENOUGH_RULES[^=]*=\s*\[([^]*?)\];/.exec(facts)?.[1] ?? '';
+  const seenEnough = new Map([...rulesBlock.matchAll(/claim:\s*"([^"]+)",\s*condition:\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  return { anchors, regions, seenEnough };
+}
+
+export function labPages(readFile = readRoot) {
+  return JSON.parse(readFile(LAB_REVEAL.pages)).map((p) => {
+    const regions = LAB_PAGE_REGIONS[p.params?.interactive] ?? [];
+    return {
+      id: p.id,
+      values: { ...(p.params?.interactive === 'water-table' ? { 'starting-water-level': [...LAB_VALUES['starting-water-level']] } : {}), rain: 'any' },
+      tools: [],
+      displays: ['model-view'],
+      regions,
+      zoneCount: 0,
+    };
+  });
+}
+
+// A flood-style requirement list, plus one Lab rule: a read at a region is offered only where the page draws it.
+export function labRequirements(entry, page) {
+  const out = requirements(entry, page, []);
+  for (const r of entry.read || []) {
+    const missing = (r.at || []).filter((a) => !page.regions.includes(a));
+    if (missing.length) out.push({ kind: 'read', ok: false, what: `region ${missing.join(' and ')}` });
+  }
+  return out;
+}
+
+export function deriveLabAvailability(entry, pages) {
+  const out = [];
+  for (const p of pages) {
+    const miss = labRequirements(entry, p).filter((r) => !r.ok).map((r) => r.what);
+    if (!miss.length) out.push({ page: p.id, offers: 'all' });
+    else if (miss.length === 1) out.push({ page: p.id, offers: 'part', missing: miss });
+  }
+  return out;
+}
+
+export function loadLabContext(readFile = readRoot) {
+  return { claims: JSON.parse(readFile(LAB_REVEAL.claims)), vocab: labVocabulary(readFile), pages: labPages(readFile), readFile };
+}
+
+export function checkLabReveal(doc, ctx) {
+  const errs = [];
+  const e = (m) => errs.push(`G3 lab: ${m}`);
+  const cache = new Map();
+  const checkBasis = (where, b) => {
+    if (!b || typeof b !== 'object') { e(`${where}: no basis item`); return; }
+    if (b.kind === 'data') { const q = quoteError(b, 'flooding-model', ctx.readFile, cache); if (q) e(`${where}: ${q}`); }
+    else if (b.kind === 'reading') { if (!b.reason || !String(b.reason).trim()) e(`${where}: a reading with no reason`); }
+    else if (b.kind === 'derived') { if (!b.from) e(`${where}: derived with no "from"`); }
+    else e(`${where}: basis kind "${b.kind}" is not data, reading or derived`);
+  };
+  if (doc.sim !== 'lab') e(`sim is "${doc.sim}", want "lab"`);
+  if (doc.claims !== LAB_REVEAL.claims) e(`claims is "${doc.claims}", want "${LAB_REVEAL.claims}"`);
+  // OL13: the owner's alone. Until the owner's marks are applied the file says so.
+  if (doc.reviewed_by_owner !== true && doc.status !== 'PROPOSED, NOT APPROVED') e('status is not "PROPOSED, NOT APPROVED" and the owner has not reviewed the file');
+  for (const s of LAB_SOURCES) { const q = quoteError({ file: s.file, quote: s.quote }, 'lab', ctx.readFile, cache); if (q) e(`lab source (${s.what}): ${q}`); }
+  if ((doc.named || []).length) e('named places, times or displays are not used: the Lab\'s places are its regions');
+  const records = new Map(ctx.claims.claims.map((r) => [r.id, r]));
+  const entries = doc.entries || [];
+  const count = new Map();
+  for (const x of entries) count.set(x.id, (count.get(x.id) || 0) + 1);
+  for (const [id, n] of count) if (n > 1) e(`${id} has ${n} entries`);
+  const { anchors, regions, seenEnough } = ctx.vocab;
+  if (!anchors.length || !regions.length) e('the Lab vocabulary (anchors, regions) could not be read');
+  for (const [claim, condition] of seenEnough) if (count.has(claim) && entries.find((x) => x.id === claim)?.seenEnough !== condition) e(`${claim}: seenEnough must be "${condition}" (LAB_SEEN_ENOUGH_RULES)`);
+  for (const x of entries) {
+    const id = x.id, r = records.get(id);
+    if (!r) { e(`${id} has a reveal entry but is not a claim record of ${LAB_REVEAL.claims}`); continue; }
+    if (x.cannotShow || x.seeCounterpart) e(`${id}: a Lab entry has conditions only (a claim the Lab cannot show has no entry)`);
+    if (x.seenEnough !== undefined && seenEnough.get(id) !== x.seenEnough) e(`${id}: seenEnough "${x.seenEnough}" is not LAB_SEEN_ENOUGH_RULES's condition for it`);
+    const basis = x.basis || {};
+    if (!(x.read || []).length) e(`${id} has no read`);
+    if (!COMPARISONS.includes(x.comparison) || ['zones', 'zones-or-runs'].includes(x.comparison)) e(`${id} comparison "${x.comparison}" is not runs or within-run`);
+    if (!Number.isInteger(x.minimumRuns) || x.minimumRuns < 1) e(`${id} minimumRuns ${JSON.stringify(x.minimumRuns)} is not a positive integer`);
+    else if (x.comparison === 'runs') {
+      if (x.minimumRuns < combinations(x.vary)) e(`${id} minimumRuns ${x.minimumRuns} is fewer than the ${combinations(x.vary)} combinations its vary names`);
+      if (!(x.vary || []).length) e(`${id} compares runs with nothing to vary`);
+    }
+    if (!x.minimumRunsReason) e(`${id} gives no reason for minimumRuns`);
+    if (r.trueInModel === 'unknown' && !(x.settles && x.settles.measure)) e(`${id} is unknown in the model with no "settles"`);
+    if (r.trueInModel !== 'unknown' && x.settles) e(`${id} is ${r.trueInModel} in the model but has "settles"`);
+    for (const [i, it] of [...(x.vary || []).map((v) => ['vary', v]), ...(x.hold || []).map((h) => ['hold', h])].entries()) {
+      const [where, item] = it;
+      if (item.tool || !Object.hasOwn(LAB_VALUES, item.setting)) { e(`${id} ${where}: "${item.setting ?? item.tool}" is not a Lab setting (${Object.keys(LAB_VALUES).join(', ')})`); continue; }
+      const allowed = LAB_VALUES[item.setting];
+      const vals = where === 'vary' ? (item.compare || []).flat() : item.values || [];
+      if (where === 'vary' && (!Array.isArray(item.compare) || item.compare.length < 2)) e(`${id} vary ${item.setting}: compare is not two or more groups`);
+      if (where === 'hold' && !!item.same === !!item.values) e(`${id} hold ${item.setting}: exactly one of same or values`);
+      for (const v of vals) if (allowed !== 'any' && !allowed.includes(v)) e(`${id} ${where} ${item.setting}: "${v}" is not one of ${allowed.join(', ')}`);
+      void i;
+    }
+    for (const [i, rd] of (x.read || []).entries()) {
+      if (!anchors.includes(rd.display)) e(`${id} read[${i}]: display "${rd.display}" is not an anchor of ${LAB_REVEAL.contracts}`);
+      for (const a of rd.at || []) if (!regions.includes(a)) e(`${id} read[${i}]: place "${a}" is not a region of ${LAB_REVEAL.contracts}`);
+      if (rd.outcome != null || rd.when != null) e(`${id} read[${i}]: the Lab has no outcome or named time`);
+      if (!rd.what) e(`${id} read[${i}] says nothing about what to read`);
+    }
+    const want = deriveLabAvailability(x, ctx.pages);
+    const got = (x.availableOn || []).map(({ page, offers, missing }) => (offers === 'part' ? { page, offers, missing } : { page, offers }));
+    if (JSON.stringify(got) !== JSON.stringify(want)) e(`${id} availableOn differs from the Lab's page table: listed ${JSON.stringify(got)}, derived ${JSON.stringify(want)}`);
+    for (const f of Object.keys(basis)) if (!FIELDS.includes(f)) e(`${id} basis names "${f}", not one of ${FIELDS.join(', ')}`);
+    for (const f of FIELDS) {
+      const present = f === 'minimumRuns' ? x.minimumRuns != null : f === 'availableOn' ? (x.availableOn || []).length > 0 : f === 'vary' || f === 'hold' || f === 'read' ? (x[f] || []).length > 0 : !!x[f];
+      if (present && !(basis[f] || []).length) e(`${id} has ${f} with no basis`);
+      for (const b of basis[f] || []) checkBasis(`${id} basis.${f}`, b);
+    }
+  }
+  for (const s of strings(doc)) for (const w of FORBIDDEN) if (s.toLowerCase().includes(w)) e(`forbidden word "${w}" in "${s.slice(0, 80)}"`);
+  return errs;
+}
+
 // ---- The review sheet -----------------------------------------------------------------
-const tv = (t) => (t === true ? 'true' : t === false ? 'false' : 'unknown');
+const tv =(t) => (t === true ? 'true' : t === false ? 'false' : 'unknown');
 const fmtGroup = (g) => g.map((v) => (typeof v === 'number' ? `${v} mph` : v)).join(' or ');
 const fmtItem = (x) => (x.setting ? `\`${x.setting}\`` : `the \`${x.tool}\` tool`);
 const fmtBasis = (bs) => (bs || []).map((b) => (b.kind === 'data' ? `data: ${b.file}${b.key ? ' ' + b.key : ''}, "${b.quote}"` : b.kind === 'reading' ? `reading: ${b.reason}` : `derived: ${b.from}`)).join('; ');

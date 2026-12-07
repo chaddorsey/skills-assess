@@ -136,6 +136,12 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   readonly reporting?: T["reporting"];
   // K15 (plan 016, unit L2): the companions a page hosts.
   readonly companions?: CurriculumCompanions;
+  // Plan 016, unit L5: the members whose content is PROPOSED, NOT APPROVED (the owner's to approve: a statement's pages,
+  // triads, reveal entries, experiences and edges). A feature that would show any of them to a student mounts only with
+  // `drafts=1` (apps/activity/src/features/scaffold-words.ts `draftsOn`), and otherwise refuses with a stated reason
+  // (`draftMembersRefusal`, the same file). Not a member (not in CURRICULUM_MEMBERS): it describes members, so the
+  // capability table is unchanged by it. Absent: every member is approved content.
+  readonly drafts?: readonly CurriculumMember[];
 }
 
 // The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2, last). `curriculumParts` checks each one present.
