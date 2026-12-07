@@ -8,8 +8,10 @@ import type { Curriculum } from "@hazbot/contracts";
 import { wildfireCurriculum } from "./wildfire-830/index";
 import { floodCurriculum } from "./geo-flood-678/index";
 import { cbioCurriculum } from "./connected-bio-573/index";
+import { labFace } from "./geo-flood-678/lab";
 
-export const CURRICULA: readonly Curriculum[] = [wildfireCurriculum, floodCurriculum, cbioCurriculum];
+// Plan 016, unit L5: and the flood curriculum's Lab face, whose claims map is of the Lab (`sim: "lab"`; 6b.2 Addition 1).
+export const CURRICULA: readonly Curriculum[] = [wildfireCurriculum, floodCurriculum, cbioCurriculum, labFace];
 
 // The curriculum whose claims map is of simulation `sim`, or null.
 export function curriculumOfClaimsSim(sim: string): Curriculum | null {

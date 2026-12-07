@@ -28,6 +28,7 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
+import { draftMembersRefusal } from "./scaffold-words";
 import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
@@ -491,6 +492,9 @@ export function mountSituations(
     console.warn(reason);
     return null;
   };
+  // Plan 016, unit L5: a curriculum whose claims are proposed (the Lab face's, OL13) runs the chooser only with drafts=1.
+  const draftRefusal = curriculum !== null ? draftMembersRefusal(curriculum, ["claims"], search, "claims=1") : null;
+  if (draftRefusal !== null) return refuse(draftRefusal);
   if (model.kind === "invalid") return refuse(`model=${model.value} is refused: the flood chooser takes model=recorded:<name>`);
   if (!(model.name in FLOOD_RECORDED_PROPOSALS)) {
     return refuse(`model=recorded:${model.name} is refused: no flood recorded proposals of that name (known: ${Object.keys(FLOOD_RECORDED_PROPOSALS).sort().join(", ")})`);

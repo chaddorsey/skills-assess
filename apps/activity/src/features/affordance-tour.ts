@@ -29,6 +29,7 @@
 //
 // Debug: window.__hazbot.affordanceTour.status() (plain data: the affordance,
 // the page, the tour's state and visits, and how its wait ended).
+import { draftMembersRefusal } from "./scaffold-words";
 import type { Bridge } from "@hazbot/sim-host";
 import type { AffordanceEntry } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
@@ -71,6 +72,13 @@ export function mountAffordanceTour(
   if (id === null) return null;
   if (tourOn(search)) {
     ctx.debug.affordanceTourRefused = `affordance=${id} is refused: tour=1 is on (one tour at a time)`;
+    return null;
+  }
+  // Plan 016, unit L5: a curriculum whose claims are proposed (the Lab face's, OL13) plays their tours only with drafts=1.
+  const proposed = curriculumOf(ctx.sim.key);
+  const draftRefusal = proposed !== null ? draftMembersRefusal(proposed, ["claims"], search, `affordance=${id}`) : null;
+  if (draftRefusal !== null) {
+    ctx.debug.affordanceTourRefused = draftRefusal;
     return null;
   }
   const found = affordanceTourFor(ctx.sim.key, id, page);
