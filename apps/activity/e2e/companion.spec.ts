@@ -195,8 +195,10 @@ test.describe("1440 x 900", () => {
     const state = await companion(page);
     console.log("L2-STATE", JSON.stringify(state));
     expect(state.shown).toBe("host");
-    // L3 is not built: the Lab's events reach no record yet.
-    expect((await record(page)).filter((e) => e.kind === "student-event" && ["StartedModel", "StoppedModel"].includes(e.name))).toEqual([]);
+    // Plan 016, unit L3 (named by the orchestrator, plan 016 6b.3 L3 amendment item 4): the Lab's events reach the one
+    // record with frame "lab" (was: L2's placeholder "L3 is not built", expecting no StartedModel/StoppedModel).
+    const labEvents = (await record(page)).filter((e) => e.kind === "student-event" && ["StartedModel", "StoppedModel"].includes(e.name));
+    expect(labEvents.map((e) => [e.name, e.frame])).toEqual([["StartedModel", "lab"], ["StoppedModel", "lab"]]);
     await page.screenshot({ path: new URL("05-back-to-town-1440.png", SHOTS).pathname });
     expect(errors).toEqual([]);
   });

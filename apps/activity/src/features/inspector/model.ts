@@ -9,6 +9,7 @@ import {
   ENGINE_BUDGET,
   ENGINE_TIMING,
   LADDER_RUNGS,
+  MODEL_SHOWN_EVENT,
   type AssistanceState,
   type AttachmentStance,
   type EvidenceEntry,
@@ -220,8 +221,9 @@ export function summaryOf(e: EvidenceEntry): string {
   switch (e.kind) {
     case "session":
       return `session ${e.sessionId.slice(0, 8)} (${e.persisted ? "kept in this browser" : "memory only"})`;
+    // Plan 016, L3: a companion's event shows its frame first; the page's `ModelShown` shows which models.
     case "student-event":
-      return `${e.name}${e.causeSeq !== null ? ` (echo of #${e.causeSeq})` : ""}`;
+      return `${framePrefix(e.frame)}${e.name}${e.name === MODEL_SHOWN_EVENT ? modelShownText(e.data) : ""}${e.causeSeq !== null ? ` (echo of #${e.causeSeq})` : ""}`;
     case "action-dispatched":
       return actionActor(e.action) === "sibling" ? `family: ${actionText(e.action)}` : actionText(e.action);
     case "action-rejected":
@@ -264,7 +266,7 @@ export function summaryOf(e: EvidenceEntry): string {
       return `time course of the run ended at #${e.endedSeq}: ${e.points} points, ${e.gauges.length} gauges${e.holes + e.nonFinite > 0 ? `, ${e.holes + e.nonFinite} null` : ""}`;
     // Plan 005, V1: a plain label; the saved items' view is V4's.
     case "saved":
-      return `saved the ${e.itemKind} started at #${e.startedSeq}${e.pausedSeq !== null ? `, paused at #${e.pausedSeq}` : ""} (page ${e.page ?? "none"})`;
+      return `${framePrefix(e.frame)}saved the ${e.itemKind} started at #${e.startedSeq}${e.pausedSeq !== null ? `, paused at #${e.pausedSeq}` : ""} (page ${e.page ?? "none"})`;
     case "unsaved":
       return `removed ${e.item} from the saved items`;
     case "attachment":
@@ -280,6 +282,14 @@ export function summaryOf(e: EvidenceEntry): string {
     case "rationale":
       return `why (#${e.stanceSeq}) v${e.version}: "${clip(e.text, 50)}"`;
   }
+}
+
+// Plan 016, unit L3 (evidence/frames.ts): "[lab] " for an entry of a companion's frame; nothing for the page's own.
+const framePrefix = (frame: string | undefined): string => (frame !== undefined ? `[${frame}] ` : "");
+// ": flooding-model → lab:a2p5" from a `ModelShown`'s `{from, to}`; nothing when the data is not that.
+function modelShownText(data: unknown): string {
+  const d = data as { from?: unknown; to?: unknown } | null;
+  return d !== null && typeof d === "object" && typeof d.from === "string" && typeof d.to === "string" ? `: ${d.from} → ${d.to}` : "";
 }
 
 // "m:ss.s" since the first entry; negative never.

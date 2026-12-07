@@ -18,6 +18,10 @@ import type { EvidenceEntry } from "@hazbot/contracts";
 // Unit E7 (plan amendment 19) added `kept` to `thinking` entries; one written
 // before it is read as `kept: false` (nothing could be kept before the
 // control existed).
+//
+// Plan 016, unit L3: `frame` on a `student-event` or `saved` entry (evidence/frames.ts) needs no upgrade: absence is
+// the page's own simulation, which is what every entry written before L3 records. An upgraded stream event keeps a
+// `frame` it has (the spread below), in its place.
 export function upgradeEntry(entry: EvidenceEntry): EvidenceEntry {
   if (entry === null || typeof entry !== "object") return entry;
   if (entry.kind === "thinking") {

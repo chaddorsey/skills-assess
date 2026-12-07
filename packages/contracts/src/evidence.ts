@@ -119,12 +119,37 @@ export interface AssistanceStamp {
 // Entries written before KE4 lack `actor`, `causeSeq`, `assistance` and
 // `supportSeq`; they are read as student / null / unaided / null (see
 // upgradeEntry in apps/activity/src/evidence/upgrade.ts).
+//
+// Plan 016, unit L3 (section 3.4; 6b.3 L3): a page may host a second
+// simulation beside its own (a companion, K15). The companion's events enter
+// the page's ONE record as `student-event` entries carrying `frame`, the
+// companion simulation's key (`"lab"`). Absence means the page's own
+// simulation, so every entry written before L3 keeps its bytes (the pattern
+// of `session.sim`); `frame` is omitted, never undefined, when not given.
+// The record also writes ONE event of the page's own, not of any simulation's
+// stream: `ModelShown` (MODEL_SHOWN_EVENT), the student's press of a model's
+// tab, with data `{from, to}` and `frame` = the model now shown (absent when
+// it is the page's own). So the kind's older wording, "one event of the
+// simulation's stream", now reads "one event of a simulation's stream, or the
+// page's `ModelShown`". No new kind (section 3.4: rejected `view`).
 export interface StudentEventEntry extends EntryBase, AssistanceStamp {
   readonly kind: "student-event";
   readonly name: string;
   readonly data: unknown;
+  // Plan 016, L3: the companion simulation's key; absent for the page's own.
+  readonly frame?: string;
   readonly actor: Actor;
   readonly causeSeq: number | null;
+}
+
+// Plan 016, unit L3: the page's record of the student pressing a model's tab
+// (features/companion.ts). `from` and `to` name the models: the page's own
+// simulation by its key (`"flooding-model"`), a companion by `<sim>:<page>`
+// as the `companion=` switch names it (`"lab:a2p5"`).
+export const MODEL_SHOWN_EVENT = "ModelShown";
+export interface ModelShownData {
+  readonly from: string;
+  readonly to: string;
 }
 export interface ActionDispatchedEntry extends EntryBase {
   readonly kind: "action-dispatched";
@@ -587,6 +612,10 @@ export interface SavedEntry extends EntryBase, AssistanceStamp {
   readonly reproducible: boolean;
   // Why it is not reproducible; null when it is.
   readonly reason: string | null;
+  // Plan 016, unit L3: the companion simulation the item came from; absent
+  // for the page's own (and on every entry written before L3). Written after
+  // `reason`, only when given.
+  readonly frame?: string;
 }
 
 // The student removed an item from the shelf. Its content is kept: an idea

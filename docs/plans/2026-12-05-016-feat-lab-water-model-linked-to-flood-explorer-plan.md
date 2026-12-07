@@ -894,6 +894,10 @@ missed it; the L1 agent stopped on it, and the owner, asked, said "yes - make it
      host); `companion.ts` `feedHost` passes the host only entries with no `frame`; `frame` is omitted, not
      `undefined`, when not given (`record.test.ts` line 154 pins key order). Echo matching by name and
      `deriveRunCores` across frames are recorded in L3's note as not changed here; callers filter through `frameView`.
+  4. Named edit (after L3's second bail-out, 2026-12-07): `apps/activity/e2e/companion.spec.ts` lines 198 to 199, L2's
+     placeholder "L3 is not built" (no Lab `StartedModel`/`StoppedModel` in the record) becomes: exactly one
+     `StartedModel` then one `StoppedModel`, each with `frame: "lab"`. *Rejected:* deleting the assertion; filtering
+     the record to the host frame (a workaround).
 
 #### L4: the Lab facts member (S8), its state reading, its seen-enough moments; the Lab's starters (S9) after plan 019 F1
 
