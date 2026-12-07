@@ -11,6 +11,8 @@
 //    (contracts EvidenceRef `run`), and a run number is the host's run (the record's run tracker for entries with no
 //    `frame`), so a card answer carries host items only and cannot yet be a linked piece; unit L6b's picker
 //    (saved items of both frames) is what can make one. The fold reads card answers now so that it needs no change then.
+//    Plan 016, unit L6c (b): that picker is built; a card answer may cite `{kind: "item", item}` (a saved item), read
+//    here as that saved item, so an answer citing a host run and a companion's saved run is a linked piece.
 //
 // Which pair an idea's companion item is for: the pairs whose mechanism the companion reveals IN FULL on the page the
 // item's run happened on (the companion map's `availableOn`, offers all): a2p5 gives ST-F-034 with ST-F-011, a3p2 gives
@@ -120,10 +122,18 @@ export function linkedPieces(entries0: readonly EvidenceEntry[], options: LinkOp
     }
   }
 
-  // Card answers: the items the answer cites (runs today: the host's).
+  // Card answers: the items the answer cites: a `run` is the host's run by number; plan 016, unit L6c (b): an `item` is
+  // the saved item it names (of the host or of the companion its `frame` names), through `itemOf` as an idea's are.
   for (const e of entries) {
     if (e.kind !== "statement" || (e.response !== "agree" && e.response !== "disagree") || !Array.isArray(e.evidence)) continue;
-    const items: LinkedItem[] = e.evidence.flatMap((r) => (r.kind === "run" ? [{ sim: options.host.sim, frame: null, kind: "run" as const, ref: r.run, page: e.rung }] : []));
+    const items: LinkedItem[] = e.evidence.flatMap((r): LinkedItem[] => {
+      if (r.kind === "run") return [{ sim: options.host.sim, frame: null, kind: "run" as const, ref: r.run, page: e.rung }];
+      if (r.kind === "item") {
+        const s = saved.get(r.item);
+        return s ? [itemOf(s)] : [];
+      }
+      return []; // `runPoint`, `graph`, `snapshot`: reserved, no fields (contracts engine.ts)
+    });
     for (const pair of pairs) {
       if (e.statementId !== pair.mechanism && e.statementId !== pair.effect) continue;
       const companion = options.companions.find((c) => c.sim === pair.mechanismSim)!;

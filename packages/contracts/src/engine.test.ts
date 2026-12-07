@@ -176,7 +176,8 @@ describe("the other closed lists", () => {
   });
 
   it("evidence reference kinds, elicitation formats, uptake outcomes", () => {
-    expect(EVIDENCE_REF_KINDS).toEqual(["run", "runPoint", "graph", "snapshot"]);
+    // Plan 016, unit L6c (b), owner 2026-12-07 (named edit). Was: ["run", "runPoint", "graph", "snapshot"].
+    expect(EVIDENCE_REF_KINDS).toEqual(["run", "runPoint", "graph", "snapshot", "item"]);
     expect(ELICITATION_FORMATS).toHaveLength(6);
     expect(UPTAKE_OUTCOMES).toEqual(["taken", "timed-out", "superseded"]);
   });

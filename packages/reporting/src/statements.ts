@@ -56,6 +56,9 @@ export const kindOfStatement = (id: string): StatementKindRow | undefined =>
 type Answer = Exclude<StatementAnsweredEntry, StatementOpinionEntry>;
 const isPosing = (e: EvidenceEntry): e is StatementPosedEntry => e.kind === "statement" && e.response === null;
 const isAnswer = (e: EvidenceEntry): e is Answer => e.kind === "statement" && e.response !== null && e.response !== "opinion";
+// Plan 016, unit L6c (b): only `run` references are run numbers. An `item` reference names a saved item (a companion
+// simulation's run on the companion page), not a run of the page's simulation, so it is not counted here (and no
+// descriptor reads it yet); `runPoint`, `graph` and `snapshot` are reserved and carry no run.
 const citedRunNumbers = (a: Answer): number[] =>
   [...new Set(a.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])))].sort((x, y) => x - y);
 
@@ -182,6 +185,7 @@ export function thinkingDrafts(entries: readonly EvidenceEntry[], ctx: Pick<Stat
       const r = pageRuns.find((x) => x.startedSeq > t.seq);
       if (r) out.push({ descriptor: "ran-after-framing-an-idea", seqs: [t.seq, r.startedSeq, r.endedSeq], act: r.startedSeq });
     }
+    // Run references only (plan 016, unit L6c (b): the think box writes no `item` reference; one would not be a run).
     const cited = [...new Set(t.evidence.flatMap((x) => (x.kind === "run" ? [x.run] : [])))]
       .map((n) => runByNumber.get(n))
       .filter((r): r is CompletedRunRef => r !== undefined);

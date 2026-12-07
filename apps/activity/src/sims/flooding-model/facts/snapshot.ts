@@ -45,6 +45,7 @@ import { truncateStrings } from "../../../engine/truncate";
 import { ideaState } from "../../../engine/state/ideas";
 import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
+import { citedRunNumbers } from "../../../evidence/refs";
 import { floodRunLifecycle } from "../run-lifecycle";
 import { deriveFloodFacts } from "./fold";
 import {
@@ -114,7 +115,8 @@ function answerOf(e: StatementAnsweredEntry): FloodSnapshotAnswer {
     assistance: e.assistance,
     // Plan 012, G15: an opinion answer has no evidence list: it cites no run
     // (and `prediction` is false for it). Its `response` is `opinion`.
-    citedRuns: "evidence" in e ? e.evidence.flatMap((ref) => (ref.kind === "run" ? [ref.run] : [])) : [],
+    // Plan 016, unit L6c (b): flood's run numbers only (evidence/refs.ts: an `item` reference is not one).
+    citedRuns: "evidence" in e ? citedRunNumbers(e.evidence) : [],
     prediction: e.response === "wonder",
   };
 }

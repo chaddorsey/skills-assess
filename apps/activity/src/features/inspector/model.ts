@@ -32,6 +32,7 @@ import {
 import type { ContentLine } from "../../evidence/content";
 import { isContentLine, parseExport } from "../../evidence/export";
 import { deriveRunCores, trackerOf } from "../../evidence/runs";
+import { citedItems, citedRunNumbers } from "../../evidence/refs";
 import { deriveFacts } from "../../engine/facts/index";
 import { deriveSavedFacts, type AttachmentFacts } from "../../engine/facts/saved";
 import { deriveState, mergeAcrossPages } from "../../engine/state/index";
@@ -805,6 +806,8 @@ export interface AnswerView {
   // opinion."): no runs, no prediction; shown as written, no verdict.
   readonly response: "agree" | "disagree" | "wonder" | "opinion";
   readonly runs: readonly number[];
+  // Plan 016, unit L6c (b): the saved items the answer cites (`{kind: "item"}`), present only when it cites one.
+  readonly items?: readonly string[];
   readonly predicted: boolean;
   readonly assistance: AssistanceState;
 }
@@ -836,7 +839,9 @@ export function ideasView(entries: readonly EvidenceEntry[], table: readonly Sta
     list.push({
       seq: e.seq,
       response: e.response,
-      runs: "evidence" in e ? e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])) : [],
+      runs: "evidence" in e ? citedRunNumbers(e.evidence) : [],
+      // Plan 016, unit L6c (b): the saved items it cites (a companion's runs), only when it cites one.
+      ...("evidence" in e && citedItems(e.evidence).length > 0 ? { items: citedItems(e.evidence) } : {}),
       predicted: "prediction" in e && e.prediction !== null,
       assistance: e.assistance,
     });

@@ -442,7 +442,10 @@ export function deriveClaimTiers(entries0: readonly EvidenceEntry[], map: ClaimM
       const page = e.rung ?? "";
       const base: AnswerFields = { page, seq: e.seq, posedSeq: e.posedSeq, response: e.response, assistance: e.assistance, supportSeq: e.supportSeq };
       for (const ref of e.evidence) {
-        if (ref.kind !== "run") continue; // the other kinds are reserved and carry no run (contracts engine.ts)
+        // Only flood's own runs are read here. Plan 016, unit L6c (b): an `item` reference names a saved item (a
+        // companion's run on the companion page), whose tiers are the linked pieces' (claims/linked.ts), not flood's;
+        // `runPoint`, `graph` and `snapshot` are reserved and carry no run (contracts engine.ts).
+        if (ref.kind !== "run") continue;
         const startedSeq = rec.completed.get(page)?.get(ref.run) ?? null;
         const held = startedSeq === null ? [] : exposures.filter((x) => x.fromSeq < e.seq && x.runs.some((r) => r.startedSeq === startedSeq)).map((x) => x.piece);
         if (startedSeq !== null && held.length > 0) attested.push({ ...base, citedRun: ref.run, citedStartedSeq: startedSeq, exposed: held });

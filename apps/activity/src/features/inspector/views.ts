@@ -629,7 +629,8 @@ export function renderIdeas(panel: HTMLElement, ctx: ViewCtx, view: IdeasView): 
                 "li",
                 { "data-testid": "inspector-ideas-answer", "data-seq": a.seq },
                 ctx.seqLink(a.seq),
-                ` ${a.response}; runs cited: ${a.runs.length ? a.runs.join(", ") : "none"}; prediction ${a.predicted ? "given" : "not given"}; `,
+                // Plan 016, unit L6c (b): "items cited" only when the answer cites a saved item.
+                ` ${a.response}; runs cited: ${a.runs.length ? a.runs.join(", ") : "none"}; ${a.items ? `items cited: ${a.items.join(", ")}; ` : ""}prediction ${a.predicted ? "given" : "not given"}; `,
                 assistChip(a.assistance),
               ),
             ),

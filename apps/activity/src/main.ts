@@ -249,6 +249,8 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     page.id,
     search,
     family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
+    // Plan 016, unit L6c (b): the companion simulations, whose saved runs the card's picker offers (only with companion=).
+    companion?.sims,
   );
   // Plan 014, unit P1: the flood chooser, only on a flood page whose URL
   // carries both claims=1 and model=recorded:<name> naming a flood file

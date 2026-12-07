@@ -44,6 +44,8 @@
 // Pure: no clock, no page.
 import type { ClaimMap, EvidenceEntry, FloodSeenEnoughHow, FloodStance, NoEvidenceReason, SeenEnoughCondition, StatementAnsweredEntry, StatementPosedEntry, StatementResponse } from "@hazbot/contracts";
 import { upgradeEntry } from "../evidence/upgrade";
+// Plan 016, unit L6c (b): run numbers by kind (an `item` reference names a saved item, not a run of this simulation).
+import { citedRunNumbers } from "../evidence/refs";
 import { deriveLiveReads } from "../sims/flooding-model/facts/seen-enough";
 import { deriveSeenEnoughMoments, type SeenEnoughMap } from "./seen-enough-moments";
 
@@ -75,7 +77,7 @@ export function deriveStances(entries0: readonly EvidenceEntry[], map: Pick<Clai
         posedSeq: e.posedSeq,
         response: e.response,
         form: "statement-card",
-        citedRuns: evidence.flatMap((ref) => (ref.kind === "run" ? [ref.run] : [])),
+        citedRuns: citedRunNumbers(evidence),
         noEvidence: "noEvidence" in e ? e.noEvidence : null,
         assistance: e.assistance,
         supportSeq: e.supportSeq,
@@ -144,7 +146,7 @@ function basisOf(entries: readonly EvidenceEntry[], moments: readonly Moment[], 
     earlier: {
       seq: earlier.seq,
       response: earlier.response,
-      citedRuns: evidence.flatMap((ref) => (ref.kind === "run" ? [ref.run] : [])),
+      citedRuns: citedRunNumbers(evidence),
       noEvidence: "noEvidence" in earlier ? earlier.noEvidence : null,
     },
     moment: { startedSeq: moment.startedSeq, run: moment.run, seq: moment.seq, courseSeq: moment.courseSeq, condition: moment.condition, how: moment.how, page: moment.page },

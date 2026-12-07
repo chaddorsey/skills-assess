@@ -91,8 +91,17 @@
 //    `floodTriadSignProblem` (the same rules without the page: a rival's card opens here through the triad only).
 //    `triads` (the poser) is handed to the flood chooser (features/engine.ts) for the situations' R-triad. The debug
 //    handle `pose(id)` and `whyNot(id)` keep FLOOD_STATEMENTS: a proposal is posed only through a triad.
+//  - Plan 016, unit L6c (b) (the owner, 2026-12-07: evidence pointing to a saved item; a short draft label for Lab runs;
+//    docs/completion/016-L6d.md): on a page with a companion simulation (main.ts passes `companions` only with
+//    companion=), the picker lists flood's completed runs exactly as before, then one choice per saved, completed run
+//    of each companion (`companionItemChoices`), labelled by that simulation's member (`card.choiceLabel`: the Lab's
+//    draft row W-CH-lab-run) and cited as `{kind: "item", item}`. A companion whose label may not be shown (a draft
+//    without drafts=1) offers nothing. Without a companion the picker is flood's, unchanged.
 import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
+import { frameView } from "../evidence/frames";
+import { shelf } from "../evidence/saved";
+import { runLifecycleOf, runRecordOf, type RunsSim } from "./run-record";
 import type { EvidenceRecord } from "../evidence/record";
 import { upgradeEntry } from "../evidence/upgrade";
 import { ideaState, type Ideas } from "../engine/state/ideas";
@@ -148,6 +157,42 @@ export function floodRunChoices(entries: readonly EvidenceEntry[]): RunChoice[] 
       .join(", ");
     return { run: core.run, label: runLabel(core.run), description };
   });
+}
+
+// Plan 016, unit L6c (b): a companion simulation on the page, as the picker reads it: its key (the `frame` its entries
+// carry) and its adapter (run lifecycle and saved-runs member).
+export interface CompanionSim {
+  readonly sim: string;
+  readonly adapter: RunsSim;
+}
+
+// Plan 016, unit L6c (b): one choice per saved item of a companion that is a run completed in that companion's view of
+// the record, in each companion's order, then by the run's ordinal there. The label is the member's `choiceLabel` of
+// that ordinal; no description (OL7: a set-up line would be new words). A companion with no lifecycle, no member, no
+// `choiceLabel`, or a label that may not be shown, offers nothing.
+export function companionItemChoices(entries: readonly EvidenceEntry[], companions: readonly CompanionSim[]): RunChoice[] {
+  const out: RunChoice[] = [];
+  const onShelf = shelf(entries);
+  for (const c of companions) {
+    const label = runRecordOf(c.adapter)?.card.choiceLabel;
+    const lifecycle = runLifecycleOf(c.adapter);
+    if (!label || !lifecycle) continue;
+    const runs = deriveRunCores(frameView(entries, c.sim), lifecycle);
+    for (const { core } of runs) {
+      const saved = onShelf.find((e) => e.frame === c.sim && e.itemKind === "run" && e.startedSeq === core.startedSeq);
+      if (!saved) continue;
+      const words = label(core.run);
+      if (words === null) continue;
+      out.push({ run: core.run, label: words, description: "", item: saved.item });
+    }
+  }
+  return out;
+}
+
+// Plan 016, unit L6c (b): flood's choices, then the companions' saved runs; without companions, `base` itself.
+export function withCompanionChoices(base: (entries: readonly EvidenceEntry[]) => RunChoice[], companions: readonly CompanionSim[] | undefined): (entries: readonly EvidenceEntry[]) => RunChoice[] {
+  if (!companions || companions.length === 0) return base;
+  return (entries) => [...base(entries), ...companionItemChoices(entries, companions)];
 }
 
 // Whether a flood run is open now: sims/flooding-model/run-open.ts (moved there unchanged by plan 019 A6, re-exported).
@@ -316,6 +361,8 @@ export function mountFloodStatement(
   search: string,
   // Plan 018, unit FS1: the page's family (main.ts passes it only with `family=`). Used only with `signs=1`.
   family?: StatementFamily,
+  // Plan 016, unit L6c (b): the page's companion simulations (main.ts passes them only with companion=).
+  companions?: readonly CompanionSim[],
 ): FloodStatement | null {
   if (!floodStatementsOn(search)) return null;
   const curriculum = statementCurriculum(ctx.sim);
@@ -354,7 +401,7 @@ export function mountFloodStatement(
   // run choices read that simulation's members (PoseMembers); flood's table keeps flood's rules, unchanged.
   const members: PoseMembers | undefined =
     statements.table === FLOOD_STATEMENTS || adapter.runLifecycle === undefined ? undefined : { table: statements.table, runOpen: facts.runOpen, ...(facts.pausedPastPeak ? { pausedPastPeak: facts.pausedPastPeak } : {}), runLifecycle: adapter.runLifecycle };
-  const runChoices = members ? memberRunChoices(members.runLifecycle) : floodRunChoices;
+  const runChoices = withCompanionChoices(members ? memberRunChoices(members.runLifecycle) : floodRunChoices, companions);
   const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : statements.table, {
     certainty: certaintyOn(search),
     runChoices,
