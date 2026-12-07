@@ -27,6 +27,17 @@
 //    (claims/curriculum.ts). Plan 016, unit L7: its affordances and the derived claim -> affordances table are
 //    LAB_AFFORDANCES and LAB_CLAIM_AFFORDANCES (generated from affordances-lab.json, PROPOSED; the owner's sheet is
 //    docs/pedagogy/review/affordance-tours-lab.md), so their tours are refused without drafts=1 with the rest of K4.
+// L8 gives K9 and K10, PROPOSED (plan 016 6b.3 L8; docs/completion/016-L8.md):
+//  - K10 `situations`: flood's parameters (the owner's D3 to D10, the same object), the guided Lab pages' rows
+//    LAB_SITUATION_ROWS, and `hosted`, the rows the Lab brings to a page that hosts it as a companion,
+//    COMPANION_SITUATION_ROWS (read both frames; machinery until plan 019 F5). Read by claims/lab-situations.ts
+//    and claims/companion-situations.ts; no page mounts them yet (features/engine.ts mounts flood's scaffold
+//    only for flood's rows, and refuses the Lab's with a stated reason).
+//  - K9 `ladder`: the Lab's wordless targets (engine/ladder/lab-targets.ts, from unit L7's LAB_AFFORDANCES).
+//  - K4 gains `ruleMoves` (contracts LAB_RULE_MOVES: pose:flood-card and tour:affordance widened to the Lab's pages), so a
+//    Lab menu built with the menu option `floodRules` keeps the `rule` channel for them.
+// They are not added to `drafts` (lab-face.test.ts pins that list); every reader of them also reads the claims member,
+// which is in `drafts`, so none runs without drafts=1.
 //
 // Data only, as ./index.ts is.
 import {
@@ -38,12 +49,21 @@ import {
   LAB_CLAIM_AFFORDANCES,
   LAB_CLAIM_MAP,
   LAB_CLAIM_PATHS,
+  LAB_RULE_MOVES,
   LAB_STARTER_WORDS,
   LAB_TRIADS,
   type Curriculum,
   type CurriculumStatement,
 } from "@hazbot/contracts";
+import { LAB_LADDER_CEILING, LAB_LADDER_TARGET_TABLE } from "../../engine/ladder/lab-targets";
 import { FLOOD_CURRICULUM_ID, floodCurriculum, type FloodCurriculumParts } from "./index";
+import { COMPANION_SITUATION_ROWS, FLOOD_SCAFFOLD_DEFAULTS, LAB_SITUATION_ROWS, type FloodScaffoldDecisions, type LabSituationRow } from "./situations";
+
+// Plan 016, unit L8: the Lab face's member types (flood's, with the Lab's ladder and situations).
+export interface LabFaceParts extends Omit<FloodCurriculumParts, "ladder" | "situations"> {
+  readonly ladder: { readonly targets: typeof LAB_LADDER_TARGET_TABLE; readonly ceiling: typeof LAB_LADDER_CEILING };
+  readonly situations: { readonly defaults: FloodScaffoldDecisions; readonly rows: readonly LabSituationRow[]; readonly hosted: readonly LabSituationRow[] };
+}
 
 // The Lab pages each claim's Lab reveal entry offers in full (LAB_CLAIM_MAP, from reveal-lab.json `availableOn`).
 const labPagesOf = (id: string): readonly string[] => {
@@ -57,7 +77,7 @@ export const LAB_STATEMENTS: readonly CurriculumStatement[] = FLOOD_STATEMENTS.f
   pages: labPagesOf(s.id),
 }));
 
-export const labFace: Curriculum<FloodCurriculumParts> = {
+export const labFace: Curriculum<LabFaceParts> = {
   id: FLOOD_CURRICULUM_ID,
   title: "GEO flood (Concord sequence 678): the Lab water model's pages",
   // K1: the two pages of sequence 678 that embed the Lab water model (contracts LAB_PAGE_IDS, in the module's order).
@@ -71,7 +91,11 @@ export const labFace: Curriculum<FloodCurriculumParts> = {
   statements: { table: LAB_STATEMENTS, ids: LAB_STATEMENTS.map((s) => s.id), signWordings: FLOOD_SIGN_WORDINGS },
   triads: LAB_TRIADS,
   // Plan 016, unit L7: affordances and claimAffordances (were empty lists until L7).
-  claims: { map: LAB_CLAIM_MAP, paths: LAB_CLAIM_PATHS, affordances: LAB_AFFORDANCES, claimAffordances: LAB_CLAIM_AFFORDANCES, reading: "lab-fold" },
+  // Plan 016, unit L8: ruleMoves (LAB_RULE_MOVES, PROPOSED).
+  claims: { map: LAB_CLAIM_MAP, paths: LAB_CLAIM_PATHS, affordances: LAB_AFFORDANCES, claimAffordances: LAB_CLAIM_AFFORDANCES, reading: "lab-fold", ruleMoves: LAB_RULE_MOVES },
+  // Plan 016, unit L8 (K9, K10), PROPOSED: see the header.
+  ladder: { targets: LAB_LADDER_TARGET_TABLE, ceiling: LAB_LADDER_CEILING },
+  situations: { defaults: FLOOD_SCAFFOLD_DEFAULTS, rows: LAB_SITUATION_ROWS, hosted: COMPANION_SITUATION_ROWS },
   drafts: ["statements", "triads", "claims"],
 };
 
