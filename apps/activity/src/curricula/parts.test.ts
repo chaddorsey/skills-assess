@@ -7,6 +7,7 @@ import { SIMS } from "../sims/index";
 import { curriculumParts, simParts } from "./parts";
 import { wildfireCurriculum } from "./wildfire-830/index";
 import { floodCurriculum } from "./geo-flood-678/index";
+import { labFace } from "./geo-flood-678/lab";
 import { cbioCurriculum } from "./connected-bio-573/index";
 
 const base = { id: "test-1", title: "Test curriculum" };
@@ -99,7 +100,10 @@ describe("simParts", () => {
 
   it("the flood adapter and the Lab adapter name one curriculum, geo-flood-678", () => {
     expect(SIMS["flooding-model"]!.curriculum).toBe(floodCurriculum);
-    expect(SIMS["lab"]!.curriculum).toBe(floodCurriculum);
+    // Plan 016, unit L1 (owner, 2026-12-07: "yes - make it"; plan 016 6b.2 Addition 1): the Lab names flood's
+    // curriculum through its own face, same id (was: expect(SIMS["lab"]!.curriculum).toBe(floodCurriculum)).
+    expect(SIMS["lab"]!.curriculum).toBe(labFace);
+    expect(SIMS["lab"]!.curriculum!.id).toBe(floodCurriculum.id);
     expect(floodCurriculum.id).toBe("geo-flood-678");
     expect(SIMS["wildfire-model"]!.curriculum!.id).toBe("wildfire-830");
     expect(SIMS["connected-bio-spaces"]!.curriculum!.id).toBe("connected-bio-573");
