@@ -12,7 +12,8 @@
 // `runPhase` (observation spans: `run-lifecycle.ts`, `run-data.ts`,
 // `run-phase.ts`), and the curriculum's Lab face (`labFace`). Absent (plan 004
 // K7: absent, not stubbed), so the page refuses every action that needs one:
-// graphRead, graphControl, highlight, camera, predicates, engine, scripts.
+// graphRead, graphControl, highlight, camera, predicates, engine.
+// Plan 016, unit L7 declares `scripts` (S10: the two page tours, `./scripts.ts`).
 // Plan 016, unit L6a declares `runCapture` and `runRecord` (S7). Plan 016, unit L4 declares `facts` (S8, `./facts/`)
 // and `starterVocabulary` (S9).
 
@@ -26,6 +27,7 @@ import { labRunPhases } from "./run-phase";
 import { labFacts, type LabFactsMember } from "./facts/index";
 import { labRunHook } from "@hazbot/sim-host/sims/lab";
 import { labRunRecord } from "./run-record";
+import { labScripts } from "./scripts";
 
 export { LAB_KEY };
 
@@ -89,4 +91,6 @@ export const labAdapter: SimAdapter<LabParts> = {
   // `labRunHook`); the member reads its record (`./run-record.ts`, with the replay view `./replay-view.ts`).
   runCapture: labRunHook,
   runRecord: labRunRecord,
+  // Plan 016, unit L7 (S10): the page tours `tour-a2p5`, `tour-a3p2` (PROPOSED, wordless; played with tour=1).
+  scripts: labScripts,
 };

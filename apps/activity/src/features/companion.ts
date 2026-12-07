@@ -30,8 +30,22 @@
 // MODEL_SHOWN_EVENT), data `{from, to}` naming the models (the page's own by its key, a companion as `<sim>:<page>`),
 // `frame` = the companion shown, absent when the page's own is shown.
 //
+// Plan 016, unit L7 (section 6b.3 L7, section 3.3): the MODEL-TAB TOUR (`tour:model-tab`), common to any page with a
+// companion. Each companion tab is a page control of ours that Hazbot may look at, point at and ring: its anchor is
+// `model-tab:<tab>` (for example `model-tab:lab:a2p5`), added to the page's vocabulary beside the prefixed companion
+// anchors, located on our page (the tab button), and at no model (never refused as "not in view"). The tour, chosen at
+// page load with `tour=model-tab` (the tour switch's second value; `tour=1` is still the page's own tour), plays once
+// when the page is ready, through the page tour's machinery (features/tour.ts): for each companion tab in order, look,
+// point, ring, wait, clear; then go home. Wordless; it never presses a tab (the student switches models). Its steps
+// are the generated MODEL_TAB_TOUR (contracts claim-affordances-lab.ts, authored in affordances-lab.json
+// `commonTours`, PROPOSED: the owner's sheet is docs/pedagogy/review/affordance-tours-lab.md). Refused, with the reason
+// on window.__hazbot.modelTabTourRefused and nothing dispatched, when `affordance=` is on too (one tour at a time).
+// It exists only where the tab row does, so today only with drafts=1 (the tab labels are drafts, OL4).
+// Debug: window.__hazbot.modelTabTour.status().
+//
 // Debug: window.__hazbot.companion() (plain data), window.__hazbot.companionRefused (the reason, when refused).
 import { createBridge, createLaraHost, type Bridge, type LaraHost } from "@hazbot/sim-host";
+import { MODEL_TAB_TOUR, MODEL_TAB_TOUR_PLACEHOLDER } from "@hazbot/contracts";
 import type {
   Action,
   AnchorLookup,
@@ -48,10 +62,15 @@ import { createCompanionFrame } from "../sim-frame";
 import { modelShownDraft } from "../evidence/frames";
 import type { SimLookup } from "../sims/index";
 import type { EvidenceRecord } from "../evidence/record";
-import type { DebugHandle } from "../main";
+import type { DebugHandle, FeatureContext } from "../main";
 import type { Surface } from "../surface";
 import type { CompanionTargets } from "./actions";
 import { wordingRow, shownAs } from "./scaffold-words";
+import type { Bridge as PageBridge } from "@hazbot/sim-host";
+import type { Actions } from "./actions";
+import { createTour, TOUR_PARAM, tourScriptName, type Tour } from "./tour";
+import { readyFor, type Readiness } from "./tour-mount";
+import { affordanceParam } from "./affordance-tour";
 
 export const COMPANION_PARAM = "companion";
 export const NOT_IN_VIEW = "that model is not in view";
@@ -78,6 +97,32 @@ export function readSwitch(search: string): SwitchRead {
     wanted.push({ sim: m[1]!, page: m[2]! });
   }
   return { on: true, ok: true, wanted };
+}
+
+// Plan 016, unit L7: a companion tab as a target of Hazbot's (a page control of ours, at no model).
+export const MODEL_TAB_PREFIX = "model-tab:";
+export const modelTabAnchor = (tab: string): string => `${MODEL_TAB_PREFIX}${tab}`;
+// `tour=model-tab` plays the model-tab tour at page load (`tour=1` is the page's own tour, features/tour.ts).
+export const MODEL_TAB_TOUR_VALUE = "model-tab";
+export const modelTabTourOn = (search: string): boolean => new URLSearchParams(search).get(TOUR_PARAM) === MODEL_TAB_TOUR_VALUE;
+
+// The model-tab tour for these companion tabs (ids `<sim>:<page>`, in the tab row's order): the generated steps for
+// each tab with its id in place of the placeholder, each tab's clearPulse kept, one goHome at the end.
+export function modelTabTourScript(tabs: readonly string[]): string {
+  const perTab = MODEL_TAB_TOUR.at(-1) === "goHome" ? MODEL_TAB_TOUR.slice(0, -1) : [...MODEL_TAB_TOUR];
+  const lines = tabs.flatMap((tab) => perTab.map((l) => l.split(MODEL_TAB_TOUR_PLACEHOLDER).join(tab)));
+  return `${[...lines, "goHome"].join("\n")}\n`;
+}
+
+// The page's vocabulary with each companion tab added as an anchor (`model-tab:<tab>`), located on our page.
+export function withTabAnchors(vocabulary: SimVocabulary, tabs: readonly string[]): { readonly ok: true; readonly vocabulary: SimVocabulary } | { readonly ok: false; readonly reason: string } {
+  const anchors: Record<string, SimVocabulary["anchors"][string]> = { ...vocabulary.anchors };
+  for (const tab of tabs) {
+    const id = modelTabAnchor(tab);
+    if (Object.hasOwn(anchors, id)) return { ok: false, reason: `the model tab's anchor "${id}" is already an anchor of the page` };
+    anchors[id] = { by: "css", selector: `[data-testid="companion-tab"][data-tab="${tab}"]` };
+  }
+  return { ok: true, vocabulary: { ...vocabulary, anchors } };
 }
 
 // The tab row's words: the row ids for a host simulation and its companions.
@@ -125,7 +170,8 @@ export function unionVocabulary(host: SimVocabulary, companions: readonly { read
 const GRAPH_ACTIONS: readonly string[] = ["openGraph", "closeGraph", "highlightGraph", "setGraphRange"];
 export function modelOf(action: Action, hostKey: string, companionSims: readonly string[]): string | null {
   const a = action as unknown as Record<string, unknown>;
-  const anchorModel = (id: string): string => companionSims.find((s) => id.startsWith(`${s}:`)) ?? hostKey;
+  // Plan 016, unit L7: a model tab is a page control of ours, at no model.
+  const anchorModel = (id: string): string | null => (id.startsWith(MODEL_TAB_PREFIX) ? null : (companionSims.find((s) => id.startsWith(`${s}:`)) ?? hostKey));
   const target = a.target as { kind?: unknown; id?: unknown } | undefined;
   if (target && typeof target === "object") {
     if (target.kind === "anchor" && typeof target.id === "string") return anchorModel(target.id);
@@ -192,7 +238,10 @@ export function companionChoice(search: string, host: SimAdapter, pageId: string
   if (!running.ok) return { ok: false, reason: running.reason };
   const union = unionVocabulary(host.vocabulary, companions.map((c) => ({ sim: c.sim, vocabulary: c.adapter.vocabulary })));
   if (!union.ok) return { ok: false, reason: union.reason };
-  return { ok: true, tabs, running: running.words, companions, vocabulary: union.vocabulary };
+  // Plan 016, unit L7: and each companion tab, for the model-tab tour.
+  const withTabs = withTabAnchors(union.vocabulary, companions.map((c) => c.tab));
+  if (!withTabs.ok) return { ok: false, reason: withTabs.reason };
+  return { ok: true, tabs, running: running.words, companions, vocabulary: withTabs.vocabulary };
 }
 
 // ---- The page ----------------------------------------------------------------------------------------------------------
@@ -210,6 +259,17 @@ export interface Companion {
   readonly targets: CompanionTargets;
   // Puts the tab row on the page; the page's own phase is read from its record.
   mount(record: EvidenceRecord): void;
+  // Plan 016, unit L7: the model-tab tour, after `mount`; null without `tour=model-tab` or when refused.
+  mountTour(
+    ctx: FeatureContext,
+    actions: Pick<Actions, "record" | "dispatcher" | "hazbotReady" | "locate" | "frameBox">,
+    bridge: Pick<PageBridge, "ready">,
+    page: string,
+    loading: () => boolean,
+    onIdle: () => void,
+    search: string,
+    after?: Promise<void>,
+  ): Tour | null;
 }
 
 interface FrameState {
@@ -239,10 +299,20 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
   for (const c of choice.companions) frames.set(c.tab, { tab: c.tab, sim: c.sim, iframe: null, bridge: null, phase: null });
   let shown = HOST_TAB;
   const shownSim = (): string => frames.get(shown)!.sim;
+  // The tab buttons, once mounted (Plan 016, unit L7: located for the model-tab anchors).
+  const tabButtons = new Map<string, HTMLButtonElement>();
 
   const targets: CompanionTargets = {
     vocabulary: choice.vocabulary,
     anchorRect(id: string): AnchorLookup | null {
+      // Plan 016, unit L7: a model tab, on our page.
+      if (id.startsWith(MODEL_TAB_PREFIX)) {
+        const b = tabButtons.get(id.slice(MODEL_TAB_PREFIX.length));
+        if (!b || !b.isConnected) return { found: false, testId: id };
+        const r = b.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return { found: false, testId: id };
+        return { found: true, testId: id, rect: { x: r.left, y: r.top, width: r.width, height: r.height } };
+      }
       const sim = companionSims.find((s) => id.startsWith(`${s}:`));
       if (sim === undefined) return null;
       const f = frames.get(shown)!;
@@ -306,6 +376,7 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
       if (t.words.draft) b.dataset.wording = "draft";
       b.addEventListener("click", () => press(t.id));
       buttons.set(t.id, b);
+      tabButtons.set(t.id, b);
       list.append(b);
     }
     row.append(list, reason);
@@ -376,5 +447,35 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
     });
   };
 
-  return { targets, mount };
+  // Plan 016, unit L7: the model-tab tour (see the header).
+  const mountTour: Companion["mountTour"] = (fctx, actions, bridge, page, loading, onIdle, search, after) => {
+    if (!modelTabTourOn(search)) return null;
+    const id = affordanceParam(search);
+    if (id !== null) {
+      ctx.debug.modelTabTourRefused = `tour=${MODEL_TAB_TOUR_VALUE} is refused: affordance=${id} is on (one tour at a time)`;
+      return null;
+    }
+    const tabs = chosen.companions.map((c) => c.tab);
+    const scripts = { [tourScriptName(page)]: modelTabTourScript(tabs) };
+    const tourCtx: FeatureContext = { ...fctx, sim: { ...fctx.sim, vocabulary: chosen.vocabulary } };
+    // A tab is on our page, outside the simulation's frame by design: its point must resolve and settle anywhere in the
+    // window (tour-ready.ts `placed` keeps only points inside the box it is given).
+    const viewport = () => ({ x: 0, y: 0, width: window.innerWidth, height: window.innerHeight });
+    const readiness: Readiness[] = [];
+    const readyNow = readyFor(tourCtx, { hazbotReady: actions.hazbotReady, locate: actions.locate, frameBox: viewport }, bridge, loading, scripts, readiness);
+    const tour = createTour({
+      record: actions.record,
+      stream: fctx.host,
+      scripts,
+      vocabulary: chosen.vocabulary,
+      dispatch: (request) => actions.dispatcher.dispatch(request),
+      cancelOwner: (owner) => actions.dispatcher.cancelOwner(owner),
+      ready: after ? (name: string): Promise<void> => after.then(() => readyNow(name)) : readyNow,
+      onIdle,
+    });
+    ctx.debug.modelTabTour = { status: () => JSON.parse(JSON.stringify({ tabs, page, ...tour.status(), readiness })) as unknown };
+    return tour;
+  };
+
+  return { targets, mount, mountTour };
 }

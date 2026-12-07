@@ -266,14 +266,27 @@ export const afterL6: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 016, unit L7 (6b.3 named edit, done-when: "capability rows page-tour, scripts ON for lab"): L7 gives the Lab its
+// `scripts` member (S10: the page tours `tour-a2p5`, `tour-a3p2`). Old values, from `afterL6.lab`: scripts no("scripts");
+// page-tour no("scripts tour-<page>"). `afterL6` is kept as it was.
+export const afterL7: { readonly [K in Key]: Capabilities } = {
+  ...afterL6,
+  lab: {
+    ...afterL6.lab,
+    scripts: ON,
+    "page-tour": ON,
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
   // Plan 016, unit L1 (named edit; was `afterR2[key]`): `afterL1`, which is `afterR2` except the Lab row.
   // Plan 016, unit L4 (named edit; was `afterL1[key]`): `afterL4`, which is `afterL1` except two rows of the Lab's.
   // Plan 016, unit L5 (named edit; was `afterL4[key]`): `afterL5`. Unit L6 (named edit; was `afterL5[key]` after the
-  // merge): `afterL6`, which is `afterL5` except the Lab's saved-runs row.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL6[key]]);
+  // merge): `afterL6`, which is `afterL5` except the Lab's saved-runs row. Unit L7 (named edit; was `afterL6[key]`):
+  // `afterL7`, which is `afterL6` except the Lab's scripts and page-tour rows.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL7[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
