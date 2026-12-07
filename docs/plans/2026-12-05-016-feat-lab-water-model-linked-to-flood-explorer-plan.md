@@ -775,7 +775,9 @@ exactly the expectation it names, to the exact value it names, and no other; thi
 weakened check: `sims/lab/adapter.test.ts` lines 75 to 85, the list of absent members and of capability refusals (L1, L7); `curricula/curricula.test.ts` "the Lab
 model's curriculum (flood's) reaches none of its pages" (L1) and the `statementCurriculum` table's `lab: null` (L5);
 `curricula/capabilities.test.ts` `afterRetrofit.lab` and, for K15, "lists the 26 features" (L1, L2, L4, L5, L6, L7,
-L8); `curricula/parts.test.ts` `MALFORMED` gains one entry `companions` (L2: an added case).
+L8); `curricula/parts.test.ts` `MALFORMED` gains one entry `companions` (L2: an added case). **Added 2026-12-07 (owner):** `curricula/parts.test.ts` "the flood adapter and the Lab adapter name one curriculum,
+geo-flood-678": `SIMS["lab"].curriculum` toBe `labFace`, and its `id` toBe `floodCurriculum.id` (L1). This list had
+missed it; the L1 agent stopped on it, and the owner, asked, said "yes - make it".
 
 #### L1: the Lab's simulation members and its curriculum face (S3, S5, S6 regions, S11 face, K1, K5). Replaces plan 019 F7 for the Lab
 

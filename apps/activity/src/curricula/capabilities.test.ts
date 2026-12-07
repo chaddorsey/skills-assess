@@ -178,10 +178,37 @@ export const afterR2: { readonly [K in Key]: Capabilities } = {
   "wildfire-model": { ...afterRetrofit["wildfire-model"], resources: ON, wording: ON },
 };
 
+// Plan 016, unit L1 (6b.3 named edit, done-when 2): the Lab row after L1 is `afterRetrofit.lab` with exactly these
+// changes, and no other row changes. L1 gives the Lab its anchors (actions on), its run phase (saved runs now lacks
+// only runRecord), and the flood curriculum's Lab face, which reaches the Lab's two pages (so CP is gone) with K1 and K5
+// only (wording on; every other curriculum member is named as missing). Old values, from `afterRetrofit.lab`:
+// actions part("vocabulary.anchors"); opening, affordance-tour, claims, wording no(CP); statement-card, resources,
+// wordless-ladder, glosses no(CP, "facts"); situations no(CP, "facts"); saved-runs no("runRecord", "runPhase").
+// `afterRetrofit` and `afterR2` are kept as they were (the retrofit's and R2's own record); wildfire, flood and
+// Connected Bio pin against `afterR2` unedited.
+export const afterL1: { readonly [K in Key]: Capabilities } = {
+  ...afterR2,
+  lab: {
+    ...afterRetrofit.lab,
+    actions: ON,
+    opening: no("curriculum.opening"),
+    "affordance-tour": no("curriculum.claims"),
+    claims: no("curriculum.claims"),
+    wording: ON,
+    "statement-card": no("curriculum.statements", "facts"),
+    resources: no("curriculum.resources", "facts"),
+    glosses: no("curriculum.glosses", "facts"),
+    "wordless-ladder": no("curriculum.ladder", "facts"),
+    situations: no("curriculum.situations", "curriculum.claims", "facts"),
+    "saved-runs": no("runRecord"),
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterR2[key]]);
+  // Plan 016, unit L1 (named edit; was `afterR2[key]`): `afterL1`, which is `afterR2` except the Lab row.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL1[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

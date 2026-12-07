@@ -3,7 +3,8 @@
 //    its curriculum's, and OPENINGS lists exactly those;
 //  - the page order "Next page" follows is the wildfire curriculum's, Concord's own;
 //  - the defaults profile (configuration, keyed by simulation; plan 019 section 4 item 1) names only known simulations;
-//  - the Lab model names flood's curriculum, which reaches none of its pages.
+//  - the Lab model names flood's curriculum's Lab face, which reaches its two pages (plan 016, unit L1; until L1 it
+//    named flood's curriculum, which reached none of them).
 import { describe, expect, it } from "vitest";
 import { OPENINGS, WILDFIRE_AFFORDANCES, FLOOD_AFFORDANCES } from "@hazbot/contracts";
 import { SIMS } from "../sims/index";
@@ -29,9 +30,15 @@ describe("the curricula against the tables they replaced", () => {
     for (const key of ["flooding-model", "connected-bio-spaces"]) expect(curriculumOf(key)!.pageOrder).toBeUndefined();
   });
 
-  it("the Lab model's curriculum (flood's) reaches none of its pages; an unknown key has none", () => {
+  // Plan 016, unit L1 (6b.3 named edit, done-when 3). Was: it("the Lab model's curriculum (flood's) reaches none of
+  // its pages; an unknown key has none"), expecting `curriculumOf("lab")` toBeNull(). The Lab now names flood's
+  // curriculum's Lab face (curricula/geo-flood-678/lab.ts), whose K1 is the Lab's two pages and whose K5 is flood's
+  // wording rows by reference.
+  it("the Lab model's curriculum is flood's Lab face: same id, the Lab's two pages, flood's wording rows; an unknown key has none", () => {
     expect(SIMS["lab"]!.curriculum!.id).toBe("geo-flood-678");
-    expect(curriculumOf("lab")).toBeNull();
+    expect(curriculumOf("lab")!.id).toBe("geo-flood-678");
+    expect(curriculumOf("lab")!.pages!.ids).toEqual(["a2p5", "a3p2"]);
+    expect(curriculumOf("lab")!.wording).toBe(floodCurriculum.wording);
     expect(curriculumOf("nope")).toBeNull();
   });
 

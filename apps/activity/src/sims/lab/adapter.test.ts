@@ -74,8 +74,11 @@ describe("the Lab water model adapter", () => {
 
   it("passes the page's start-up table check and refuses what it lacks (empty vocabulary at L0)", () => {
     expect(surfaceTables(labAdapter).ok).toBe(true);
-    expect(LAB_ANCHORS).toEqual({});
-    for (const absent of ["runLifecycle", "runData", "graphRead", "graphControl", "regions", "highlight", "camera", "predicates", "engine", "scripts"] as const) {
+    // Plan 016, unit L1 (6b.3 named edit; was `expect(LAB_ANCHORS).toEqual({})`): the six anchors L1 adds.
+    expect(Object.keys(LAB_ANCHORS)).toEqual(["template-pulldown", "rain-slider", "reset", "start-pause", "follow-droplet", "model-view"]);
+    // Plan 016, unit L1 (6b.3 named edit; the list was "runLifecycle", "runData", "graphRead", "graphControl",
+    // "regions", "highlight", "camera", "predicates", "engine", "scripts"): L1 declares runLifecycle, runData, regions.
+    for (const absent of ["graphRead", "graphControl", "highlight", "camera", "predicates", "engine", "scripts"] as const) {
       expect(labAdapter[absent], absent).toBeUndefined();
     }
     // As Connected Bio: no graph, no highlight, no camera, no predicates.
