@@ -337,8 +337,10 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
       const shown = reach.canvasShownAt(point.x - frame.x, point.y - frame.y);
       return shown.ok && !shown.value;
     },
-    projectCell: (cell) => projectCell(reach, cell),
-    projectCells: (cells) => projectCells(reach, cells),
+    // Plan 016, unit L1: a region locator that projects its own cells (the Lab's 2D grid) does so; otherwise the
+    // camera projection, unchanged.
+    projectCell: (cell) => (parts.regions?.project ? (parts.regions.project(reach, [cell])?.[0] ?? null) : projectCell(reach, cell)),
+    projectCells: (cells) => (parts.regions?.project ? parts.regions.project(reach, cells) : projectCells(reach, cells)),
     camera: {
       readCamera: () => snapshotCamera(reach),
       writePose: (pose) => writePose(reach, pose),
