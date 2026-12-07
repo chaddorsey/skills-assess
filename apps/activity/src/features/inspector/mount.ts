@@ -19,7 +19,7 @@
 // content piece of the saved items (evidence/content.ts); Load accepts those
 // lines and holds them in memory only; "Start over" removes this simulation's
 // content, waits for that, then erases its record and reloads.
-import { WILDFIRE_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
+import type { EvidenceEntry } from "@hazbot/contracts";
 import { openContentStore, startOver, type ContentLine, type ContentStore } from "../../evidence/content";
 import { exportWithContent } from "../../evidence/export";
 import { DEFAULT_STORE_SIM, refuseOtherSim } from "../../evidence/store";
@@ -34,6 +34,7 @@ import {
   floodChooserNote,
   genericRuns,
   hasEngine,
+  ideasTable,
   ideasView,
   INSPECTOR_TABS,
   pageOf,
@@ -432,7 +433,8 @@ export function mountInspector(deps: InspectorDeps): Inspector {
         renderLadder(panel, ctx);
         break;
       case "ideas":
-        renderIdeas(panel, ctx, ideasView(es, WILDFIRE_STATEMENTS));
+        // Plan 019, unit F8: the curriculum's statements member (wildfire's is its statement table, as before).
+        renderIdeas(panel, ctx, ideasView(es, ideasTable(sim) ?? [], { shownBy: simHasEngine }));
         break;
     }
     // The record follows new entries when it was scrolled to the bottom.
