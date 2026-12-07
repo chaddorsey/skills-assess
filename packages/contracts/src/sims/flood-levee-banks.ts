@@ -6,7 +6,7 @@
 // Each area will get different index." A segment never crosses the river, so each segment is on one bank.
 // A run records a levee as { x: cellX / gridWidth, y: cellY / gridHeight } of its segment's second cell
 // (simulation.ts LeveeAdded and SimulationStarted `levees`), with `segmentIndex` at Start only.
-// Upstream flooding-model commit: da3da9bf6c982e261e27b5bdcb5498a4e529ecff.
+// Upstream flooding-model commit: 3110b2faedaf117313e323e163bcee7624bb77bc.
 // src/models/utils/load-and-initialize-cells.ts sha1 c33b5cfe506e462965b467b139457c75b145e323
 // src/models/cell.ts sha1 6962e47d8939b9b2afecebeac5f73d677e25bf54
 // src/models/utils/image-utils.ts sha1 657106e5d171c220e9226ae760c29d68df8f71c2

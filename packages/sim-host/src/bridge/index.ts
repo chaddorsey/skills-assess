@@ -62,7 +62,7 @@ import { createPointerWatch } from "./pointer";
 import { projectCell, projectCells } from "./projection";
 import { createReachIn, type NotReadyReason, type ReachIn, type SimStatus } from "./reach-in";
 import { findRegion, isRegionLocator, type SimRegionLocator } from "./regions";
-import { driveReplay, isRunHook, type DriveOptions, type DriveResult, type SimRunHook } from "./run";
+import { driveReplay, isRunHook, type DriveOptions, type DriveResult, type ReplayCheckpoint, type SimRunHook } from "./run";
 
 export interface BridgeStatus {
   // True when the document, `sim`, its data and the camera are all there.
@@ -208,6 +208,12 @@ export interface Replayer {
   modelState(): unknown;
   // The instance's own record of what it replayed.
   read(): SimRunRead | null;
+  // Plan 019, unit N2: present only when the simulation's hook has checkpoints
+  // (run.ts, `replayCheckpoints`). A checkpoint of the loaded replay now (null
+  // when it cannot give one), and putting the loaded replay back to one taken
+  // since its last load (null, or why it cannot).
+  readonly checkpoint?: () => ReplayCheckpoint | null;
+  readonly restore?: (checkpoint: ReplayCheckpoint) => string | null;
 }
 
 // The parts, checked.
@@ -391,12 +397,21 @@ function createReplayer(hook: SimRunHook, reach: ReachIn): Replayer {
       const r = hook.read(reach);
       return r.ok ? r.value : null;
     },
+    ...(hook.replay.checkpoint && hook.replay.restore
+      ? {
+          checkpoint: (): ReplayCheckpoint | null => {
+            const r = hook.replay.checkpoint!(reach);
+            return r.ok ? r.value : null;
+          },
+          restore: (checkpoint: ReplayCheckpoint): string | null => hook.replay.restore!(reach, checkpoint),
+        }
+      : {}),
   };
 }
 
 export type { ReplayProgress };
-export type { DriveOptions, DriveResult, SimRunHook } from "./run";
-export { driveReplay, isRunHook } from "./run";
+export type { DriveOptions, DriveResult, ReplayCheckpoint, SimRunHook } from "./run";
+export { driveReplay, isRunHook, replayCheckpoints } from "./run";
 export type { LiveCamera, LiveControls, LiveModel, NotReadyReason, Reach, ReachIn, SimStatus } from "./reach-in";
 export { createReachIn } from "./reach-in";
 export type { CameraLimits, SimCamera, WorldBox } from "./camera";
