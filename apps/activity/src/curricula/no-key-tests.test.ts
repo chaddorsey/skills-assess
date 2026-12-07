@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const FILES = ["features/opening.ts", "features/affordance-tour.ts", "features/page-change.ts", "features/flood-statement.ts", "features/statement-mount.ts"];
+const FILES = ["features/opening.ts", "features/affordance-tour.ts", "features/page-change.ts", "features/flood-statement.ts", "features/statement-mount.ts", "features/flood-facts.ts"];
 const KEY_STRINGS = ['"wildfire-model"', '"flooding-model"'];
 
 const offencesIn = (file: string, text: string): string[] => KEY_STRINGS.filter((k) => text.includes(k)).map((k) => `${file} contains ${k}`);

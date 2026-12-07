@@ -5,7 +5,7 @@
 // once.
 //
 // With it, on a flood page, `window.__hazbot.flood` gets two readers:
-//  - `facts()`: deriveFloodFacts(record entries, page) (unit F3);
+//  - `facts()`: deriveFloodFacts(record entries, page) (unit F3), through the facts member `fold` (plan 019 A6);
 //  - `snapshot()`: buildFloodSnapshot(record entries, page) (this unit).
 // Each is computed on demand from the record and returned as plain JSON.
 // Plan 012, unit G11: `snapshot({ claims: true })` (optionally with
@@ -68,7 +68,8 @@ import { readFloodTimeCourse, readFloodTimeCourseSince, type FloodTimeCourseRead
 import type { FloodSeenEnough, SimRunTracker } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import { expectedPointsOf, timeCourseDraft, timeCourseWanted, type TimeCourseSeries } from "../evidence/time-course";
-import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
+import type { FloodFactsMember } from "../sims/flooding-model/facts/index";
+import { resolveSim } from "../curricula/index";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import { createFloodRunTracker, floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import type { FeatureContext } from "../main";
@@ -80,8 +81,6 @@ export const FLOOD_TIERS_PARAM = "tiers";
 export const floodTiersOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_TIERS_PARAM) === "1";
 // Plan 018, F2: the interval of the incremental read (the amendment's "once a second").
 export const LIVE_READ_INTERVAL_MS = 1000;
-
-const FLOOD_KEY = "flooding-model";
 
 // One line of `timeCourseLog()`: an entry written, or why none was.
 export type TimeCourseLogLine =
@@ -153,7 +152,11 @@ export function mountFloodFacts(
   live?: LiveReadOptions,
 ): FloodFactsHandle | null {
   if (!floodFactsOn(search)) return null;
-  if (ctx.sim.key !== FLOOD_KEY) {
+  // Plan 019, unit A6: decided by the simulation's facts member (sims/flooding-model/facts/index.ts), not by its key.
+  // The refusal keeps its words, which name flood: flood is the one simulation today with a facts member (and
+  // features/flood-facts.test.ts pins them).
+  const simFacts = resolveSim(ctx.sim)?.facts as FloodFactsMember | undefined;
+  if (simFacts === undefined) {
     const reason = `facts=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
     ctx.debug.factsRefused = reason;
     console.warn(reason);
@@ -199,7 +202,7 @@ export function mountFloodFacts(
   const liveLog: LiveReadLogLine[] = [];
   const liveReads = floodTiersOn(search) ? mountLiveReads(ctx, record, read, frame, liveLog, live) : null;
   const handle: FloodFactsHandle = {
-    facts: () => JSON.parse(JSON.stringify(deriveFloodFacts(record.entries(), page))) as FloodFacts,
+    facts: () => JSON.parse(JSON.stringify(simFacts.fold(record.entries(), page))) as FloodFacts,
     snapshot: (options?: FloodSnapshotOptions) => {
       const claims =
         options?.claims === true

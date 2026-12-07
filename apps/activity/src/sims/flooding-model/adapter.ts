@@ -36,6 +36,7 @@ import { floodRunLifecycle, floodRunPhases } from "./run-lifecycle";
 import { floodRunHook } from "@hazbot/sim-host/sims/flooding-model";
 import { floodRunRecord } from "./run-record";
 import { floodCurriculum } from "../../curricula/geo-flood-678/index";
+import { floodFacts } from "./facts/index";
 
 export { FLOOD_KEY };
 
@@ -99,4 +100,6 @@ export const floodAdapter: SimAdapter<FloodParts> = {
   runRecord: floodRunRecord,
   // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to.
   curriculum: floodCurriculum,
+  // Plan 019, unit A6 (section 3.2, S8): flood's facts member (facts/index.ts; every function flood's own, unchanged).
+  facts: floodFacts,
 };

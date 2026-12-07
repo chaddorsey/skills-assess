@@ -22,6 +22,9 @@
 // Nothing here realises an action (`actions/import-graph.test.ts`).
 
 import {
+  FRAME_DIRECTIONS,
+  FRAME_OUTCOMES,
+  FRAME_VARIABLES,
   WILDFIRE_INTERACTIVE_NAME,
   WILDFIRE_VOCABULARY,
   type Rung,
@@ -94,4 +97,12 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   engine: { name: "causal" },
   // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to.
   curriculum: wildfireCurriculum,
+  // Plan 019, unit A6 (section 3.2, S9): the ids a sentence starter can name, wrapping the thinking frame's own lists
+  // (contracts FRAME_VARIABLES, FRAME_OUTCOMES, FRAME_DIRECTIONS, unchanged). Each variable's setting is its own id:
+  // the frame's variable ids are the settings the engine's facts read (engine/facts).
+  starterVocabulary: {
+    variables: FRAME_VARIABLES.map((id) => ({ id, setting: id })),
+    outcomes: FRAME_OUTCOMES,
+    directions: FRAME_DIRECTIONS,
+  },
 };

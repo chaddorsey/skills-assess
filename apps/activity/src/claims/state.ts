@@ -35,10 +35,9 @@ import {
   type StatementAnsweredEntry,
   type ThinkingEntry,
 } from "@hazbot/contracts";
-import { floodConsultedEvents } from "../sims/flooding-model/facts/consulted";
 import { evaluateReveal, revealFor } from "./reveal";
 import { readRecord, recordSim, type PageRead, type RecordRead } from "./runs";
-import { readingOf } from "./curriculum";
+import { factsOf, readingOf } from "./curriculum";
 
 const lim = (what: string, reason: string, seqs: readonly number[] = []): ClaimLimit => ({ what, reason, seqs: [...seqs] });
 const notDerivable = <P>(reasons: readonly ClaimLimit[]): ClaimHeading<P> => ({ derivable: false, reasons });
@@ -108,7 +107,8 @@ function consultedPieces(record: RecordRead, display: string): ClaimConsultedPie
       }
       continue;
     }
-    for (const c of floodConsultedEvents(page.events)) {
+    // Plan 019, unit A6: the consulted fold through the reading set's facts member (flood's `consulted`).
+    for (const c of factsOf(record.sim)!.consulted(page.events)) {
       const hit =
         (display === "graph" && c.kind === "graph-tab") ||
         (/^gauge\d$/.test(display) && c.kind === "gauge-tab" && c.which === display) ||

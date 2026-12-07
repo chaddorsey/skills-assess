@@ -99,6 +99,7 @@ import { ideaState, type Ideas } from "../engine/state/ideas";
 import { floodRunData } from "../sims/flooding-model/run-data";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { floodPausedPastPeak } from "../sims/flooding-model/paused-past-peak";
+import { floodRunOpen } from "../sims/flooding-model/run-open";
 import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
@@ -106,6 +107,7 @@ import { certaintyOn, type CardView, type RevisitView, type RunChoice, type Stat
 import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
 import { runLabel } from "./thinking";
 import { mountStatementCard, statementCurriculum } from "./statement-mount";
+import { resolveSim } from "../curricula/index";
 
 // ---- Pure ---------------------------------------------------------------------------------
 
@@ -147,16 +149,8 @@ export function floodRunChoices(entries: readonly EvidenceEntry[]): RunChoice[] 
   });
 }
 
-// Whether a flood run is open now (started, not yet ended or reset), by flood's
-// own lifecycle over the record's student events.
-export function floodRunOpen(entries: readonly EvidenceEntry[]): boolean {
-  const t = floodRunLifecycle.create();
-  for (const e of entries) {
-    if (e.kind === "student-event") t.observe(e.name, e.data, e.seq);
-    else if (e.kind === "session") t.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
-  }
-  return t.openSeq !== null;
-}
+// Whether a flood run is open now: sims/flooding-model/run-open.ts (moved there unchanged by plan 019 A6, re-exported).
+export { floodRunOpen };
 
 // Plan 018, unit I4: bringing a claim back (TD4: one switch per feature, off by default).
 export const FLOOD_REVISIT_PARAM = "revisit";
@@ -307,6 +301,8 @@ export function mountFloodStatement(
   const triadsHere = triadsOn(search) && family !== undefined && family.siblings.length > 0;
   // Plan 019, unit A4: the curriculum's statements (K2) and triads (K3), through the one card mount.
   const statements = curriculum.statements!;
+  // Plan 019, unit A6: the simulation's facts member (statementCurriculum requires one): whether a run is open, and D8.
+  const facts = resolveSim(ctx.sim)!.facts!;
   const triadBank = curriculum.triads ?? [];
   const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : statements.table, {
     certainty: certaintyOn(search),
@@ -326,7 +322,7 @@ export function mountFloodStatement(
   const pose = (id: unknown, supportSeq: number | null = null, extra?: FloodPoseExtra) => (whyNot(id, extra) === null ? card.pose(id as string, supportSeq) : null);
   // Plan 018, FS1: the sibling path (only with signs=1 and a family).
   const poser = signs
-    ? createFamilyPoser({ record, dispatch: family!.dispatch, siblings: family!.siblings, table: statements.table, signWordings: statements.signWordings, runOpen: floodRunOpen })
+    ? createFamilyPoser({ record, dispatch: family!.dispatch, siblings: family!.siblings, table: statements.table, signWordings: statements.signWordings, runOpen: facts.runOpen })
     : null;
   const bySibling = poser
     ? async (id: unknown, supportSeq: number | null = null): Promise<FamilyPosing | null> => (whyNot(id) === null ? poser.pose(id as string, supportSeq) : null)
@@ -357,9 +353,9 @@ export function mountFloodStatement(
         table: FLOOD_TRIAD_STATEMENTS,
         signWordings: statements.signWordings,
         triads: triadBank,
-        runOpen: floodRunOpen,
+        runOpen: facts.runOpen,
         // Plan 018, SC1: a rule's triad at a pause past the peak (D8, strict), as a card's (`extra.pausedPastPeak`).
-        pausedPastPeak: floodPausedPastPeak,
+        pausedPastPeak: facts.pausedPastPeak ?? floodPausedPastPeak,
         whyNot: (id, extra) => floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
         rivalWhyNot: (id, extra) => floodTriadSignProblem(record.entries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),

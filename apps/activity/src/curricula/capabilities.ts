@@ -71,7 +71,6 @@ const KEYED: { readonly [F in Feature]?: { readonly where: string; readonly keys
   resources: { where: "features/resources.ts", keys: ["flooding-model"] },
   situations: { where: "features/engine.ts mountFloodChooser", keys: ["flooding-model"] },
   "wordless-ladder": { where: "features/engine.ts mountFloodChooser (engine/ladder/flood-targets.ts)", keys: ["flooding-model"] },
-  "facts-tiers": { where: "features/flood-facts.ts", keys: ["flooding-model"] },
   "words-box": { where: "features/flood-words.ts", keys: ["flooding-model"] },
   glosses: { where: "features/glosses.ts", keys: ["flooding-model"] },
 };
@@ -96,6 +95,7 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
   const member = (m: CurriculumMember): string | null => (curriculum === null || curriculum[m] === null ? `curriculum.${m}` : reached ? null : CP);
   const key = adapter.key;
   const engine = adapter.engine !== undefined ? null : "engine";
+  const facts = adapter.facts !== undefined ? null : "facts";
   const row = (feature: Feature): Capability => {
     const byKey = keyed(feature, key);
     if (byKey) return byKey;
@@ -130,8 +130,10 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
       case "wording":
         return needs([member("wording")]);
       case "statement-card":
-        // A4: no engine (an engine poses through its own card); A6 replaces this by the facts member.
-        return needs([member("statements"), engine === null ? "no engine (the engine's card poses)" : null]);
+        // A6: the statements member and the facts member (A4 read "no engine" until the facts member existed).
+        return needs([member("statements"), facts]);
+      case "facts-tiers":
+        return needs([facts]);
       case "inspector":
         return engine === null ? ON : part("engine");
       case "defaults":

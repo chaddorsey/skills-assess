@@ -13,6 +13,7 @@
 // these sets, or a new set is added here with its branches.
 import type { Curriculum, CurriculumClaims, CurriculumStatements } from "@hazbot/contracts";
 import { curriculumOfClaimsSim } from "../curricula/registry";
+import { floodFacts, type FloodFactsMember } from "../sims/flooding-model/facts/index";
 
 // The registry is fixed at load, so each simulation's curriculum is looked up once (the folds call these in loops).
 const found = new Map<string, Curriculum | null>();
@@ -23,10 +24,12 @@ const curriculum = (sim: string): Curriculum | null => {
 
 export const CLAIMS_READINGS = {
   // Settings vary per zone of a run (terrain, vegetation, drought, spark position); no setting is fixed per page.
-  "wildfire-fold": { zones: true, fixedPerPage: [] as readonly string[] },
+  // Plan 019, unit A6: `facts`, the simulation's facts member (S8) the set reads the record with; wildfire's fold reads
+  // through engine/facts and has none.
+  "wildfire-fold": { zones: true, fixedPerPage: [] as readonly string[], facts: null },
   // One value per run; the time period is fixed by each page (docs/sims/flooding-model/INVENTORY.md: "Time period only
   // comes from the preset."), so a claim varying it is read across pages as separate-page pieces.
-  "flood-fold": { zones: false, fixedPerPage: ["time-period"] as readonly string[] },
+  "flood-fold": { zones: false, fixedPerPage: ["time-period"] as readonly string[], facts: floodFacts as FloodFactsMember },
 } as const;
 export type ClaimsReading = keyof typeof CLAIMS_READINGS;
 
@@ -62,3 +65,11 @@ export function pageIdsOf(sim: string): readonly string[] {
 // without has no engine rules and no engine policy; its chooser is external (plan 014) or the situations table (plan
 // 018 S1).
 export const hasEngine = (sim: string): boolean => claimsOf(sim).engine !== undefined;
+
+// Plan 019, unit A6: the facts member the simulation's reading set reads with (flood's: sims/flooding-model/facts/index.ts,
+// the object the flood adapter names as `facts`), or null when the set has none or no curriculum declares claims for
+// the simulation.
+export function factsOf(sim: string): FloodFactsMember | null {
+  if (curriculum(sim)?.claims === undefined) return null;
+  return CLAIMS_READINGS[readingOf(sim)].facts;
+}

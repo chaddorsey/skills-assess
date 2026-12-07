@@ -6,8 +6,9 @@
 //
 // Which mount a page gets is decided by members, never by the simulation's key:
 //  - a simulation with an engine (`adapter.engine`) poses through the engine's card (wildfire's `engine=causal`);
-//  - a simulation without one gets the `statements=1` card when its curriculum declares statements that reach its
-//    pages (curricula/index.ts `curriculumFor`). Unit A6 adds the facts member to this rule.
+//  - a simulation with a facts member (S8; plan 019 A6) gets the `statements=1` card when its curriculum declares
+//    statements that reach its pages (curricula/index.ts `curriculumFor`). The card reads the record through that
+//    member (whether a run is open, D8); a simulation with an engine has no facts member and poses through its card.
 import type { Curriculum, CurriculumStatements } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import { curriculumFor, resolveSim, type SimLike } from "../curricula/index";
@@ -18,10 +19,10 @@ export function statementsFor(sim: SimLike): CurriculumStatements | null {
   return curriculumFor(sim)?.statements ?? null;
 }
 
-// The page's curriculum, when its statements reach the page and the simulation poses them without an engine: the
-// statement card of `statements=1`. Null otherwise.
+// The page's curriculum, when its statements reach the page and the simulation has a facts member to read them with:
+// the statement card of `statements=1`. Null otherwise. (Unit A4 read "no engine" here until the facts member existed.)
 export function statementCurriculum(sim: SimLike): Curriculum | null {
-  if (resolveSim(sim)?.engine !== undefined) return null;
+  if (resolveSim(sim)?.facts === undefined) return null;
   const c = curriculumFor(sim);
   return c !== null && c.statements !== undefined ? c : null;
 }
