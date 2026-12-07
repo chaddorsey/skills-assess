@@ -256,3 +256,23 @@ test('R2: the check refuses a changed approved word, an id not W<n>-W-<name>, an
     assert.ok(checkWildfireTable(label).some((e) => e.includes(id) && e.includes('neither its A nor its B cell')), id);
   }
 });
+
+// Plan 016, unit L4: the Lab's starter rows (W-ST-lab-*), under the document's own key `labStarters`: all draft (OL5, the
+// owner's alone), checked by W0's rules, written to their own table; the 88 rows, the 16 flood starter rows, their tables
+// and the review sheet unchanged.
+import { LAB_STARTERS_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('L4: the Lab starter rows are 13 drafts W-ST-lab-*, outside rows and starters; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
+  const d = doc();
+  assert.equal(d.labStarters.length, 13);
+  assert.ok(d.labStarters.every((r) => r.status === 'draft' && /^W-ST-lab-/.test(r.id) && r.section === 'W-ST'));
+  assert.ok(d.rows.every((r) => !r.id.startsWith('W-ST-lab-')) && d.starters.every((r) => !r.id.startsWith('W-ST-lab-')));
+  const ts = read(LAB_STARTERS_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.labStarters.map(rowLine));
+  assert.ok(!read(TS_OUT).includes('W-ST-lab-') && !read(STARTERS_TS_OUT).includes('W-ST-lab-') && !read(d.sheet).includes('W-ST-lab-'));
+  assert.equal(build().labStartersTs, ts);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.labStarters[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-ST-lab-legend: a Lab starter row is approved/);
+  mut((x) => { x.labStarters[0].id = 'W-ST-legend2'; }, /row id "W-ST-legend2" is not W-ST-lab-<name>/);
+  mut((x) => { x.labStarters.push({ ...x.labStarters[0] }); }, /row id W-ST-lab-legend appears twice/);
+  mut((x) => { x.labStarters = {}; }, /labStarters is not a list/);
+});

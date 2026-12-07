@@ -26,6 +26,7 @@ import type {
 import type { IdeaId, SiblingId } from "./family";
 import type { OpeningForm, OpeningId, OpeningQuestionId } from "./opening";
 import type { SimRunCore } from "./sim";
+import type { LabReadPoint, LabStateRead } from "./sims/lab-facts";
 
 export const EVIDENCE_KINDS = [
   "session",
@@ -547,6 +548,26 @@ export interface TimeCourseEntry extends EntryBase {
   readonly readAt?: TimeCourseReadPoint;
 }
 
+// Plan 016, unit L4 (section 6b.3): the Lab water model's variant of the `time-course` entry, `sim: "lab"`, with its
+// own keys (sims/lab-facts.ts, LAB_TIME_COURSE_FORMAT and `LabStateRead`): ONE read of the model's state, not a series.
+// Written by the activity (`actor: "activity"`, the page's `facts=1` mount, features/lab-facts.ts) at a Stop
+// (`readAt: "pause"`), at a Reset (`"cut"`) and at the first read at which a seen-enough condition holds (`"moment"`);
+// `endedSeq` names the student-event the read is tied to (sims/lab-facts.ts, LAB_READ_POINTS). `readAt` is always
+// present. Flood's entry (`TimeCourseEntry` above) and its checks are unchanged: every flood entry keeps its bytes.
+// Every key is always present, in this order. Flood's series keys are declared absent (`?: never`) so that code which
+// narrows a `time-course` entry by its kind alone still type-checks (it reads `undefined` on a Lab entry); the runtime
+// check (apps/activity/src/evidence/time-course.ts) refuses a Lab entry that carries any of them.
+export interface LabTimeCourseEntry extends EntryBase, LabStateRead, FloodSeriesKeysAbsent {
+  readonly kind: "time-course";
+  readonly sim: "lab";
+  readonly actor: "activity";
+  readonly endedSeq: number;
+  readonly readAt: LabReadPoint;
+}
+type FloodSeriesKeysAbsent = {
+  readonly [K in "points" | "holes" | "nonFinite" | "areaUnit" | "areaFactor" | "gaugeUnit" | "gaugeFactor" | "decimals" | "area" | "gauges"]?: never;
+};
+
 // ---- Saved runs (plan 005, unit V1; K1–K4) ----------------------------------
 //
 // An ITEM is something the student saved: a whole RUN, or a MOMENT (a paused
@@ -736,6 +757,8 @@ export type EvidenceEntry =
   | SignPickEntry
   | StatementEntry
   | TimeCourseEntry
+  // Plan 016, unit L4: the Lab's variant of `time-course` (above).
+  | LabTimeCourseEntry
   | OpeningEntry
   | SavedEntry
   | UnsavedEntry

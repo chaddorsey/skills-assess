@@ -263,6 +263,8 @@ export function summaryOf(e: EvidenceEntry): string {
       return `opening ${e.questionId} v${e.version}: "${clip(e.text, 50)}"`;
     // Plan 011, F7: the run's hourly series, read at its natural end.
     case "time-course":
+      // Plan 016, unit L4: the Lab's read of its model's state (one read, not a series).
+      if (e.sim === "lab") return `lab read (${e.readAt}) at #${e.endedSeq}: ${e.ticks} ticks`;
       return `time course of the run ended at #${e.endedSeq}: ${e.points} points, ${e.gauges.length} gauges${e.holes + e.nonFinite > 0 ? `, ${e.holes + e.nonFinite} null` : ""}`;
     // Plan 005, V1: a plain label; the saved items' view is V4's.
     case "saved":

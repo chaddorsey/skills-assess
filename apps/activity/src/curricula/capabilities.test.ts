@@ -214,11 +214,34 @@ export const afterL1: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 016, unit L4 (6b.3 named edit, done-when: "capability rows facts-tiers and words-box become ON for lab"): the Lab
+// row after L4 is `afterL1.lab` with exactly these two rows on-capable (L4 gives the Lab its facts member). Old values,
+// from `afterL1.lab` (= `afterRetrofit.lab`): facts-tiers no("facts"); words-box no("facts"). `afterL1` is kept as it was.
+export const afterL4: { readonly [K in Key]: Capabilities } = {
+  ...afterL1,
+  lab: {
+    ...afterL1.lab,
+    "facts-tiers": ON,
+    "words-box": ON,
+    // Named by the orchestrator after L4's bail-out (plan 016 6b.3, L4 amendment, 2026-12-07): the Lab no longer lacks
+    // "facts", so it leaves these rows' missing lists; status stays no. Old values: statement-card
+    // no("curriculum.statements","facts"); resources no("curriculum.resources","facts"); glosses
+    // no("curriculum.glosses","facts"); wordless-ladder no("curriculum.ladder","facts"); situations
+    // no("curriculum.situations","curriculum.claims","facts").
+    "statement-card": no("curriculum.statements"),
+    resources: no("curriculum.resources"),
+    glosses: no("curriculum.glosses"),
+    "wordless-ladder": no("curriculum.ladder"),
+    situations: no("curriculum.situations", "curriculum.claims"),
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
   // Plan 016, unit L1 (named edit; was `afterR2[key]`): `afterL1`, which is `afterR2` except the Lab row.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL1[key]]);
+  // Plan 016, unit L4 (named edit; was `afterL1[key]`): `afterL4`, which is `afterL1` except two rows of the Lab's.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL4[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

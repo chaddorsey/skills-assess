@@ -13,15 +13,17 @@
 // `run-phase.ts`), and the curriculum's Lab face (`labFace`). Absent (plan 004
 // K7: absent, not stubbed), so the page refuses every action that needs one:
 // graphRead, graphControl, highlight, camera, predicates, engine, scripts,
-// runCapture, runRecord, facts, starterVocabulary.
+// runCapture, runRecord. Plan 016, unit L4 declares `facts` (S8, `./facts/`)
+// and `starterVocabulary` (S9).
 
-import { LAB_ANCHORS, LAB_GRAPH_SERIES, LAB_KEY, LAB_REGION_NAMES, type LabPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary } from "@hazbot/contracts";
+import { FRAME_DIRECTIONS, LAB_ANCHORS, LAB_GRAPH_SERIES, LAB_KEY, LAB_REGION_NAMES, type LabPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary, type StarterVocabulary } from "@hazbot/contracts";
 import data from "./pages.json";
 import { labFace } from "../../curricula/geo-flood-678/lab";
 import { labLayout, labSurface } from "./layout";
 import { labRunLifecycle } from "./run-lifecycle";
 import { labRunData } from "./run-data";
 import { labRunPhases } from "./run-phase";
+import { labFacts, type LabFactsMember } from "./facts/index";
 
 export { LAB_KEY };
 
@@ -45,7 +47,20 @@ export interface LabParts extends SimParts {
   readonly page: LabPage;
   readonly layout: SimLayout;
   readonly runData: typeof labRunData;
+  readonly facts: LabFactsMember;
 }
+
+// Plan 016, unit L4 (S9; plan 019 OD3's pattern, after plan 019 F1): the ids a sentence starter can name on a Lab page.
+// Each variable is tied to the setting id the Lab's run data reads (`StartedModel`'s `template` and `rainProbability`).
+// The words are the curriculum's (`labFace.starters`, draft rows W-ST-lab-*, the owner's alone: OL5).
+export const LAB_STARTER_VOCABULARY: StarterVocabulary = {
+  variables: [
+    { id: "starting-water-level", setting: "template" },
+    { id: "rain", setting: "rainProbability" },
+  ],
+  outcomes: ["water-table", "standing-water"],
+  directions: FRAME_DIRECTIONS,
+};
 
 export const labAdapter: SimAdapter<LabParts> = {
   key: LAB_KEY,
@@ -64,4 +79,8 @@ export const labAdapter: SimAdapter<LabParts> = {
   // Plan 016, unit L1 (S11; 6b.2 Addition 1): the flood curriculum's face for the Lab (sequence 678, its two Lab pages).
   // Plan 019 A1 named flood's own curriculum here, which reached none of the Lab's pages.
   curriculum: labFace,
+  // Plan 016, unit L4 (S8, S9): the facts member (fold, runOpen, seen-enough, the in-frame state reader) and the
+  // starter vocabulary.
+  facts: labFacts,
+  starterVocabulary: LAB_STARTER_VOCABULARY,
 };

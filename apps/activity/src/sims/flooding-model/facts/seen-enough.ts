@@ -265,7 +265,8 @@ export function deriveLiveReads(entries0: readonly EvidenceEntry[], page: string
       }
       continue;
     }
-    if (e.kind === "time-course") {
+    // Plan 016, unit L4: flood's series only (a Lab read is `sim: "lab"`).
+    if (e.kind === "time-course" && e.sim !== "lab") {
       const how: FloodSeenEnoughHow = e.readAt === undefined ? "natural end" : e.readAt;
       const startedSeq = (how === "natural end" ? atEnd : how === "pause" ? atPause : atCut).get(e.endedSeq);
       const info = startedSeq === undefined ? undefined : runs.get(startedSeq);

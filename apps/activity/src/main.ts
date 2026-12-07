@@ -29,6 +29,7 @@ import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
+import { mountLabFacts } from "./features/lab-facts";
 import { mountFloodWords } from "./features/flood-words";
 import { mountGlosses } from "./features/glosses";
 import { mountResources } from "./features/resources";
@@ -266,6 +267,10 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // runs' series (a read-only incremental read once a second while a run is
   // running; a whole read at a pause) and records them at pauses and cuts.
   mountFloodFacts(ctx, actions.record, page.id, search);
+  // Plan 016, unit L4: under the same switch, on a simulation whose facts member reads its state in the frame (the
+  // Lab water model's), reads of the model's state at a pause, a cut and a seen-enough moment are recorded
+  // (features/lab-facts.ts; `time-course` entries with `sim: "lab"`). Debug: __hazbot.labFacts.
+  mountLabFacts(ctx, actions.record, page.id, search);
   // Plan 011, unit F8: under the same switch, a free-text box with no sentence
   // frame on flood pages (features/flood-words.ts); each saved version is a
   // `thinking` entry with a null frame. Debug: __hazbot.floodWords.

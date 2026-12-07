@@ -78,7 +78,7 @@ export function deriveFloodFacts(entries: readonly EvidenceEntry[], page: string
   // read at a pause or kept until a cut (`readAt`) is not a finished run's and
   // is read only by ./seen-enough.ts.
   const courses = new Map<number, TimeCourseEntry>();
-  for (const e of mine) if (e.kind === "time-course" && e.readAt === undefined && !courses.has(e.endedSeq)) courses.set(e.endedSeq, e);
+  for (const e of mine) if (e.kind === "time-course" && e.sim !== "lab" && e.readAt === undefined && !courses.has(e.endedSeq)) courses.set(e.endedSeq, e);
 
   // ---- Completed runs (the generic derivation with flood's lifecycle).
   const runs: FloodRunFacts[] = [];

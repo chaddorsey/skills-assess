@@ -590,7 +590,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
     const facts: FloodSituationFact[] = [];
     // A run's close waits for its series: decide it now unless this entry is that series, or the
     // record's own `abandoned` entry for the cut (written between the cut and its series).
-    const isItsSeries = pending !== null && e.kind === "time-course" && e.endedSeq === pending.seq;
+    const isItsSeries = pending !== null && e.kind === "time-course" && e.sim !== "lab" && e.endedSeq === pending.seq;
     if (pending !== null && !isItsSeries && e.kind !== "abandoned") {
       const pc = pending;
       pending = null;
