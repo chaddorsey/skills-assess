@@ -210,6 +210,42 @@ describe("N1, mounted: the prompt, the note, editing, removing, and 'Add a note'
     expect(li.querySelector<HTMLDetailsElement>("details")!.open).toBe(true);
   });
 
+  // Orchestrator, 2026-12-06: flood-saved-runs 1280x800 failed 2 of 6 in N2's runs with the prompt open and unfocused.
+  it("a field that never held the focus closes after the next press ends elsewhere; a field opened by that press stays", async () => {
+    mount("?drafts=1");
+    const focus = HTMLInputElement.prototype.focus;
+    HTMLInputElement.prototype.focus = function () {};
+    let item: string;
+    try {
+      item = await saveARun();
+    } finally {
+      HTMLInputElement.prototype.focus = focus;
+    }
+    const li = document.querySelector<HTMLElement>(`[data-testid="saved-card"][data-item="${item}"]`)!;
+    const input = within(item, "saved-card-note-input") as HTMLInputElement;
+    expect(document.activeElement).not.toBe(input);
+    const summary = li.querySelector<HTMLElement>("summary")!;
+    summary.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    summary.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+    summary.click();
+    await settle();
+    await new Promise((r) => setTimeout(r, 5));
+    await settle();
+    expect(li.querySelector<HTMLDetailsElement>("details")!.open).toBe(true);
+    expect(within(item, "saved-card-note-input")).toBeNull();
+    expect(within(item, "saved-card-add-note")).not.toBeNull();
+    expect(noteEntries()).toEqual([]);
+    // A press whose own click opens a field ("Add a note") leaves that field open.
+    const add = within(item, "saved-card-add-note") as HTMLElement;
+    add.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    add.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+    add.click();
+    await settle();
+    await new Promise((r) => setTimeout(r, 5));
+    await settle();
+    expect(within(item, "saved-card-note-input")).not.toBeNull();
+  });
+
   it("the record's note entries: one per change, on the item, in key order, no stamp; the field stays put while the card re-renders", async () => {
     const debug = mount("?drafts=1");
     const item = await saveARun();

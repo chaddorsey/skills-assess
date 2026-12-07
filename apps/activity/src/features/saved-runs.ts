@@ -589,6 +589,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   // field's card leaves the full row), so the release would land elsewhere and
   // the click (on a card's summary, a button) would be lost.
   let pressing = false;
+  const openFields = new Map<string, { input: HTMLInputElement; finish: (keep: boolean) => void }>();
   const afterPress: (() => void)[] = [];
   let pressTimer: ReturnType<typeof setTimeout> | null = null;
   const flushPress = (): void => {
@@ -596,14 +597,27 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     pressTimer = null;
     for (const fn of afterPress.splice(0)) fn();
   };
+  // The fields open when the press began: only those may be closed by it (a field the press's own click opens stays).
+  let openAtPress: ReadonlySet<HTMLInputElement> = new Set();
   const onPress = (): void => {
     pressing = true;
+    openAtPress = new Set([...openFields.values()].map((f) => f.input));
+  };
+  // Every note field now open, by item, with how it closes. A press that ends with the focus outside a field closes
+  // it too: a field that never held the focus (its focus() was refused while it opened) fires no blur, and was left
+  // open (orchestrator, 2026-12-06: flood-saved-runs 1280x800 failed 2 of 6 in N2's runs, the prompt open, unfocused,
+  // 522.97 px against 497).
+  const closeUnfocused = (): void => {
+    for (const f of [...openFields.values()]) if (openAtPress.has(f.input) && document.activeElement !== f.input) f.finish(true);
   };
   const onRelease = (): void => {
     if (!pressing) return;
     pressing = false;
     // After this event's task: the click that follows the release comes first.
-    if (afterPress.length > 0) setTimeout(flushPress, 0);
+    setTimeout(() => {
+      flushPress();
+      closeUnfocused();
+    }, 0);
   };
   const PRESS_EVENTS = ["pointerdown", "mousedown"] as const;
   const RELEASE_EVENTS = ["pointerup", "mouseup", "pointercancel"] as const;
@@ -650,6 +664,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     const finish = (keep: boolean): void => {
       if (done) return;
       done = true;
+      if (openFields.get(item)?.input === input) openFields.delete(item);
       editing.delete(item);
       const change = keep ? noteChange(record.entries(), item, input.value) : null;
       if (change) {
@@ -678,6 +693,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       // A release the page never sees (outside the window) still closes it.
       if (pressTimer === null) pressTimer = setTimeout(() => ((pressing = false), flushPress()), 2000);
     });
+    openFields.set(item, { input, finish });
     box.append(input);
     return box;
   };
