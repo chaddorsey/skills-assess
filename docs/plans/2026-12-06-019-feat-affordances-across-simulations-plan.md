@@ -911,6 +911,12 @@ F1 next, the four marks wait, the Lab guesses stand, and the day wording stays a
   OL4, OL5, OL7, OL8, OL9 and OL13 remain the owner's alone.
 - **W15 "day {d} of {length}" on wildfire** (`docs/completion/019-A5.md`): unchanged for now; the owner may revisit.
 
+- **W5-W-risk-words** (2026-12-07): asked "You chose B, but B offers two forms joined by 'Or': three separate cards,
+  one per word, the way flood does it; or the single card plus the line 'A wildfire becomes a hazard when it comes near
+  people.' My guess is the three cards", the owner: "go with three cards and we'll see how that looks". Settled: three
+  approved cards, one per word, in flood's W9 form ("Hazard: ...", "Impact: ...", "Risk: ..."), with B's words; the
+  wildland-fire line is not used; no pictures. The owner will look at them and may revise.
+
 ## 7. Standing rules, boundaries, bail-outs
 
 ### Standing rules (carried from plan 018, unchanged)
