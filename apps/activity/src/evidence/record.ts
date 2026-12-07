@@ -14,6 +14,7 @@ import type {
 } from "@hazbot/contracts";
 import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
+import { noteLinkProblem, noteProblem, orderedNote } from "./note";
 import { orderedRationale, rationaleLinkProblem, rationaleProblem } from "./rationale";
 import { orderedSavedRun, savedRunLinkProblem, savedRunProblem } from "./saved";
 import { orderedStatement, statementLinkProblem, statementProblem } from "./statement";
@@ -203,6 +204,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = rationaleProblem(draft) ?? rationaleLinkProblem(draft, log);
       if (problem !== null) throw new Error(`rationale entry refused: ${problem}`);
       return orderedRationale(draft);
+    }
+    if (draft.kind === "note") {
+      // Plan 019, N1: a malformed note, a note on an item never saved, or one that changes nothing, is refused before
+      // it takes a seq (note.ts). No assistance stamp: nothing prompts a note but the page's own field.
+      const problem = noteProblem(draft) ?? noteLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`note entry refused: ${problem}`);
+      return orderedNote(draft);
     }
     if (draft.kind === "time-course") {
       // Plan 011, F7: a malformed time-course entry, or one naming no earlier

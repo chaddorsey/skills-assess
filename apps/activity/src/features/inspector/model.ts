@@ -111,6 +111,9 @@ export function actorOf(e: EvidenceEntry): RowActor {
     // student's; the check is the page's.
     case "replay":
       return e.op === "checked" ? "activity" : "student";
+    // Plan 019, N1: a note on a saved item is the student's.
+    case "note":
+      return "student";
     default:
       return "activity";
   }
@@ -270,6 +273,9 @@ export function summaryOf(e: EvidenceEntry): string {
     case "replay":
       if (e.op === "checked") return `replay of ${e.item} checked at tick ${e.tick}: ${e.result} (${e.engine.family} ${e.engine.major})`;
       return `replay of ${e.item} ${e.op}${e.tick !== null ? ` at tick ${e.tick}` : ""}`;
+    // Plan 019, N1: a note on a saved item, as written (as a reply to "Why?" is shown), or its removal.
+    case "note":
+      return e.text === null ? `note on ${e.item} removed` : `note on ${e.item}: "${clip(e.text, 50)}"`;
     // Plan 018, I1: a reply to "Why?", as written (as the opening's answers are shown).
     case "rationale":
       return `why (#${e.stanceSeq}) v${e.version}: "${clip(e.text, 50)}"`;
