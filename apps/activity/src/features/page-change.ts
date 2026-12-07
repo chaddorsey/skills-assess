@@ -60,7 +60,7 @@ import type { PageChangePort } from "../actions/dispatcher";
 import type { StatementCard } from "./statement";
 import { viewerOpen } from "./replay";
 import { pageSearch } from "../defaults";
-import { curriculumFor, curriculumOf } from "../curricula/index";
+import { curriculumFor, curriculumOf, resolveSim } from "../curricula/index";
 import { WILDFIRE_PAGE_ORDER as WILDFIRE_CURRICULUM_PAGE_ORDER } from "../curricula/wildfire-830/index";
 
 // The order of the three wildfire pages: Concord's own (src/rungs/rungs.json),
@@ -97,6 +97,14 @@ export const PAGE_CHANGE_REFUSALS: { readonly [B in PageChangeBlock | "no-next-p
 export const NEXT_BUTTON_PARAM = "nextbutton";
 export function nextButtonShown(search: string): boolean {
   return new URLSearchParams(search).get(NEXT_BUTTON_PARAM) !== "0";
+}
+
+// Plan 019, unit F6 (OD10): the switch for the control on a simulation with no engine (flood): `nextpage=1`, off by
+// default (plan 019 6a: it joins flood's defaults profile only at DF3). A simulation with an engine (wildfire) keeps
+// plan 009's switch, `engine=causal`, and never reads this one.
+export const NEXT_PAGE_PARAM = "nextpage";
+export function nextPageOn(search: string): boolean {
+  return new URLSearchParams(search).get(NEXT_PAGE_PARAM) === "1";
 }
 
 // The page after `page` in the owner's order, or null: on the last page, on a
@@ -214,6 +222,10 @@ export interface PageChangeOptions {
   readonly sim: Pick<FeatureContext["sim"], "key" | "pages">;
   // Updates the page's address to the new page; defaults to history.replaceState.
   readonly setAddress?: (page: string) => void;
+  // Plan 019, unit F6: whether a run is open, by the simulation's own lifecycle (its facts member's `runOpen`: flood's
+  // re-watch of a finished run opens no run, which the record's generic tracker would count as open). Absent (wildfire,
+  // which has no facts member): `runOpen` above, exactly as before.
+  readonly runOpen?: (entries: readonly EvidenceEntry[]) => boolean;
   // Plan 005, V2 (B5): true while a run has ended, is not saved, and could
   // still be saved (features/saved-runs.ts). Only the status line reads it:
   // the control is never disabled or delayed by it. Absent: never.
@@ -237,6 +249,7 @@ export function createPageChange(o: PageChangeOptions): PageChange {
   const { record, card, region, host, frame, sim } = o;
   const showButton = o.showButton !== false;
   const setAddress = o.setAddress ?? replaceAddress;
+  const isRunOpen = o.runOpen ?? runOpen;
   let loading = false;
   let changes = 0;
   let root: HTMLElement | null = null;
@@ -249,7 +262,7 @@ export function createPageChange(o: PageChangeOptions): PageChange {
   };
   const input = (): PageChangeInput => {
     const entries = record.entries();
-    return { next: nextPage(sim.key, recordPage(entries)), loading, runOpen: runOpen(entries), replayOpen: viewerOpen(entries), statementOpen: statementOpen() };
+    return { next: nextPage(sim.key, recordPage(entries)), loading, runOpen: isRunOpen(entries), replayOpen: viewerOpen(entries), statementOpen: statementOpen() };
   };
 
   const render = (): void => {
@@ -368,6 +381,10 @@ export function mountPageChange(
   unsavedRun?: () => boolean,
 ): PageChange | null {
   if (curriculumFor(ctx.sim)?.pageOrder === undefined) return null;
+  // Plan 019, unit F6 (OD10): on a simulation with no engine (flood), only with `nextpage=1`.
+  const adapter = resolveSim(ctx.sim);
+  if (adapter?.engine === undefined && !nextPageOn(search)) return null;
+  const factsRunOpen = adapter?.facts?.runOpen;
   const control = createPageChange({
     record,
     card,
@@ -377,6 +394,7 @@ export function mountPageChange(
     sim: ctx.sim,
     showButton: nextButtonShown(search),
     ...(unsavedRun ? { unsavedRun } : {}),
+    ...(factsRunOpen ? { runOpen: (entries: readonly EvidenceEntry[]) => factsRunOpen(entries) } : {}),
   });
   ctx.debug.pageChange = {
     status: () => control.status(),

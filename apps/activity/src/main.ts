@@ -306,6 +306,7 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // an engine keeps plan 005's rule (B7): only with its engine, above, and wildfire's placement. Only the student
   // saves, removes or replays; nothing reacts to a save. Debug: __hazbot.savedRuns.
   const ourColumn = surface.root.dataset.statements === "flood" || surface.root.dataset.words === "flood";
+  let floodShelf: ReturnType<typeof mountSavedRuns> = null;
   if (!adapter.engine && adapter.runRecord && adapter.runPhase && ourColumn) {
     surface.root.dataset.saved = "flood";
     const left = document.createElement("div");
@@ -317,6 +318,18 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     // Plan 016, unit L6c: the shelf takes one source per frame: a companion frame's (its run phase, run hook, capture
     // and frame) is supplied by features/companion.ts once the frame exists (docs/completion/016-L6c.md).
     if (shelf) companion?.attachShelf(shelf);
+    floodShelf = shelf;
+  }
+  // Plan 019, unit F6 (OD10): the student's "Next page" control on a simulation with no engine whose curriculum has a
+  // page order (flood: Concord's order, curricula/geo-flood-678), only when the URL carries nextpage=1
+  // (features/page-change.ts `mountPageChange` refuses it otherwise). The same control as wildfire's (between runs
+  // only, by the simulation's own run lifecycle; refused while the page's statement card waits for an answer; the
+  // record carries on with one `rung` entry); the same words. Without the switch nothing of it exists. Debug:
+  // window.__hazbot.pageChange.
+  if (!adapter.engine) {
+    const pageChange = mountPageChange(ctx, actions.record, floodStatement?.card ?? null, search, floodShelf ? () => floodShelf!.unsavedEndedRun() : undefined);
+    if (pageChange) actions.bindPageChange(pageChangePort(pageChange));
+    pageChangeControl = pageChange;
   }
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));

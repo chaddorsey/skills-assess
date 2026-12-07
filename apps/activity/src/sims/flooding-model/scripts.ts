@@ -8,7 +8,7 @@
 // point. Every name is in flood's vocabulary
 // (packages/contracts/src/sims/flooding-model.ts).
 
-import type { MenuPick, SimScripts } from "@hazbot/contracts";
+import { FLOOD_AFFORDANCES, FLOOD_PAGE_IDS, type AffordanceEntry, type MenuPick, type SimScripts } from "@hazbot/contracts";
 
 // A wordless tour of flood's inputs and its graph: ring and point at the three
 // inputs and Start, look at the Graph tab, then go home. Runs on any flood page
@@ -70,7 +70,38 @@ clearPulse
 goHome
 `;
 
-export const floodScripts: SimScripts = { tour, "claims-demo": claimsDemo };
+// Plan 019, unit F6 (OD11, proceeding on the best guess): flood's wordless page tours, one per curriculum page,
+// `tour-<page>`, played by features/tour.ts when the page is entered with `tour=1` (features/tour-mount.ts). PROPOSED:
+// the owner's sheet is docs/pedagogy/review/page-tours-flood.md. Gated as plan 016 L7 gated the Lab's page tours
+// (docs/completion/016-L7.md, departure 5): `tour=1` alone, since the scripts are a simulation member and `drafts=1`
+// reaches only curriculum members; the sheet asks it (general question 1).
+//
+// Built, not written: a page's tour is the APPROVED flood affordance tours (contracts FLOOD_AFFORDANCES, generated from
+// docs/pedagogy/store/authored/affordances-flood.json; the owner's review of 2026-12-04) of every affordance whose
+// `pages` include the page, in that table's order, each tour's actions unchanged except its closing `goHome`, which is
+// kept only once, at the end. So every action of a page tour is an action of an approved tour; no new words, no
+// `moveTo`, nothing pressed. An affordance with no tour (time-period: `pages` empty) contributes nothing.
+export const FLOOD_PAGE_TOURS_STATUS = "PROPOSED" as const;
+
+// The affordances whose tours make up `page`'s tour, in the table's order.
+export function floodPageTourParts(page: string, table: readonly AffordanceEntry[] = FLOOD_AFFORDANCES): readonly AffordanceEntry[] {
+  return table.filter((a) => a.tour !== null && a.tour !== undefined && (a.pages as readonly string[]).includes(page));
+}
+
+// The page tour's text: each part's tour without its last `goHome`, then one `goHome`.
+export function floodPageTour(page: string, table: readonly AffordanceEntry[] = FLOOD_AFFORDANCES): string {
+  const parts = floodPageTourParts(page, table);
+  const body = parts.map((a) => {
+    const lines = a.tour!.trimEnd().split("\n");
+    if (lines.at(-1)!.trim() !== "goHome") throw new Error(`the flood affordance tour "${a.id}" does not end with goHome`);
+    return `# ${a.id}\n${lines.slice(0, -1).join("\n")}\n`;
+  });
+  return `# Plan 019 (F6): the wordless page tour of ${page} (PROPOSED), built from the approved flood affordance tours.\n${body.join("")}goHome\n`;
+}
+
+export const FLOOD_PAGE_TOURS: SimScripts = Object.fromEntries(FLOOD_PAGE_IDS.map((p) => [`tour-${p}`, floodPageTour(p)]));
+
+export const floodScripts: SimScripts = { tour, "claims-demo": claimsDemo, ...FLOOD_PAGE_TOURS };
 
 // Plan 012, unit G12: what each script picks from the claims menu, by script
 // name. Read by the demonstration's tests only (the claims-demo unit test and
