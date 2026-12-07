@@ -893,6 +893,24 @@ the replay to it. Unit test: the stored state equals the page's params for one f
   pictures to `docs/completion/019-N3-shots/`; `replay`, `replay-exact`, `saved-runs`, `flood-saved-runs`, `run-notes`
   pass UNEDITED; standard gates; replay sha1 and H2 unchanged.
 
+## 6e. The owner's "go" (2026-12-07, verbatim) and what it settles
+
+Put to the owner by the orchestrator (Claude Opus 5.5), with a recommendation on each: "(1) Next order: sentence
+starters on every simulation (F1), then the picture cards (R2 and flood), then the Lab units? (2) The four wording
+marks that need new behaviour (the peak point, the Maps-tab point, the permeability key kept visible, the key under
+the graph): build them as a small unit now, or wait? (3) Any objection to the Lab design guesses in plan 016 section
+6b.6, including the two common-API additions (a per-simulation face of a curriculum, and a page hosting two
+simulations)? (4) Does 'day {d} of {length}' suit wildfire? If you just say 'go', I'll take my recommendation on each:
+F1 next, the four marks wait, the Lab guesses stand, and the day wording stays as is for now." The owner: "go".
+
+- **Order:** F1 next, then R2 and flood's picture cards, then plan 016 L1 to L10 (plan 016 section 6b), then F2 to F8,
+  DF3, G2.
+- **The four W1 behaviour marks** (W4-graph-peak, W4-relief, W4-permeability-key, W4-read-graph B as a key under the
+  graph; `docs/completion/018-W1.md`): wait. Not built until the owner raises them again.
+- **Plan 016 section 6b.6 guesses** (OL1 to OL3b, OL6, OL6b, OL10 to OL12, `labFace`, K15 `companions`): stand.
+  OL4, OL5, OL7, OL8, OL9 and OL13 remain the owner's alone.
+- **W15 "day {d} of {length}" on wildfire** (`docs/completion/019-A5.md`): unchanged for now; the owner may revisit.
+
 ## 7. Standing rules, boundaries, bail-outs
 
 ### Standing rules (carried from plan 018, unchanged)
