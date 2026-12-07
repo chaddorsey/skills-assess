@@ -738,6 +738,16 @@ before this.
 - **Done when:** on flood the Ideas tab lists flood statements (a test with a flood fixture); `inspector.spec.ts`,
   `inspector-ideas.spec.ts`, `inspector-family.spec.ts` pass UNEDITED.
 
+- **Amended 2026-12-07 (orchestrator, merging F8 after plan 016 L5m):** F8 (built at `36961d5`) gave the Lab no Ideas
+  tab because its face listed `statements` in `drafts`, and bailed out on what the Lab should show. L5m (merged first)
+  entered the owner's approval ("lab claims review is good as it stands now"), so `statements` left `labFace.drafts`
+  and F8's own rule now gives the Lab an Ideas tab with its face's table. Named merge edit in
+  `features/inspector/ideas-members.test.ts` (old values kept in comments): Lab `drafts` not.toContain("statements")
+  (was toContain), `ideasTable(labAdapter)` is the face's table (was null), `tabAvailable("ideas", lab, …)` true (was
+  false). The bail-out's question (drafts shown in the inspector with `drafts=1`) no longer arises for the Lab's
+  statements; it stays open for any future curriculum whose statements are drafts (best guess: `drafts=1` shows them
+  marked as drafts).
+
 ### DF3: the defaults profile (OD13)
 
 - **Done when:** `DEFAULTS_PROFILE` gains the new switches named in OD13's answer; `defaults.test.ts` passes with only

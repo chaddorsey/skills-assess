@@ -2,8 +2,9 @@
 // simulation's curriculum (`curriculum.statements.table`), not under wildfire's table: on flood it lists flood
 // statements (OD15, proceeding on the best guess "yes"); on wildfire it reads the same table as before
 // (WILDFIRE_STATEMENTS); where no curriculum with approved statements reaches the simulation's pages the tab stays
-// absent, as before: Connected Bio (no statements member) and the Lab model (its face's statements are PROPOSED,
-// `drafts`; what the inspector shows for them is not decided, docs/completion/019-F8.md).
+// absent, as before: Connected Bio (no statements member). The Lab model: F8 was built when its face's statements were
+// PROPOSED (`drafts`), and gave it no tab. Orchestrator, merge of f8 after l5m (2026-12-07): L5m entered the owner's
+// approval, so `statements` left `labFace.drafts` and the Lab gets the Ideas tab with its face's table, by F8's own rule.
 //
 // The flood fixture is the committed synthetic flood record fixtures/claims-map/claims-flood-synthetic.jsonl
 // (claims/fixtures.testkit.ts `floodSynthetic`): ST-F-014 posed on a3p4 and answered "wonder", ST-F-027 posed on a5p4
@@ -22,23 +23,24 @@ import { ideasTable, ideasView, IDEAS_NO_TABLE, tabAvailable } from "./model";
 const floodFile: EvidenceEntry[] = parseJsonl(readFileSync(new URL("../../../../../fixtures/claims-map/claims-flood-synthetic.jsonl", import.meta.url), "utf8"));
 
 describe("plan 019 F8: the Ideas tab reads the curriculum's statements member", () => {
-  it("reads each simulation's table from its curriculum: wildfire's is WILDFIRE_STATEMENTS, flood's FLOOD_STATEMENTS; Lab (proposed) and Connected Bio have none", () => {
+  it("reads each simulation's table from its curriculum: wildfire's is WILDFIRE_STATEMENTS, flood's FLOOD_STATEMENTS; Lab's is its face's (approved by L5m); Connected Bio has none", () => {
     expect(labAdapter.curriculum?.statements).toBeDefined();
-    expect(labAdapter.curriculum?.drafts).toContain("statements");
+    // Was: toContain("statements"); and ideasTable(labAdapter) toBeNull() (F8 at 36961d5, before L5m).
+    expect(labAdapter.curriculum?.drafts ?? []).not.toContain("statements");
     expect(ideasTable(wildfireAdapter)).toBe(WILDFIRE_STATEMENTS);
     expect(ideasTable(floodAdapter)).toBe(FLOOD_STATEMENTS);
-    expect(ideasTable(labAdapter)).toBeNull();
+    expect(ideasTable(labAdapter)).toBe(labAdapter.curriculum!.statements!.table);
     expect(ideasTable(cbioAdapter)).toBeNull();
     expect(ideasTable(null)).toBeNull();
     // Given only a key, the registry's adapter of that key.
     expect(ideasTable({ key: "flooding-model" } as Parameters<typeof ideasTable>[0])).toBe(FLOOD_STATEMENTS);
   });
 
-  it("offers the Ideas tab on flood, live and loaded, with or without an engine switch; not on the Lab or Connected Bio", () => {
+  it("offers the Ideas tab on flood, live and loaded, with or without an engine switch; on the Lab (after L5m); not on Connected Bio", () => {
     for (const live of [true, false]) {
       for (const liveEngine of [true, false]) {
         expect(tabAvailable("ideas", floodAdapter, live, liveEngine), `flood ${live} ${liveEngine}`).toBe(true);
-        expect(tabAvailable("ideas", labAdapter, live, liveEngine), `lab ${live} ${liveEngine}`).toBe(false);
+        expect(tabAvailable("ideas", labAdapter, live, liveEngine), `lab ${live} ${liveEngine}`).toBe(true); // was false before L5m
         expect(tabAvailable("ideas", cbioAdapter, live, liveEngine), `cbio ${live} ${liveEngine}`).toBe(false);
         expect(tabAvailable("ideas", null, live, liveEngine)).toBe(false);
         for (const t of ["learner", "policy", "ladder"] as const) expect(tabAvailable(t, floodAdapter, live, liveEngine)).toBe(false);
