@@ -630,6 +630,18 @@ The orchestrator reruns every gate and one queued pass of every spec (profile OF
   geometry check `placeGloss` asserts no overlap); the wildfire specs pass UNEDITED.
 - **Bail-outs:** an event the gloss needs is not logged by wildfire → bail out and report — do not decide.
 
+- **Amended 2026-12-07 (orchestrator-named edits after F3's bail-out, `docs/completion/019-F3.md`):** three pinned
+  values that change because wildfire's curriculum now declares `glosses`; old values kept in comments:
+  (1) `curricula/capabilities.test.ts` gains `afterF3` (= `afterF6` with wildfire `glosses` ON; was
+  `no("curriculum.glosses","facts")`) and `pinsToday` compares against it; (2) `curricula/curricula.test.ts` wildfire
+  members `["glosses","resources"]` (was `["resources"]`); (3) `features/glosses.test.ts` "refused on another
+  simulation" stub key `connected-bio-spaces` (was `wildfire-model`, which now has the member). Owner content waiting:
+  `docs/pedagogy/review/glosses-wildfire.md` (7 rows, PROPOSED, words under the `glosses` key of
+  `scaffold-wording-wildfire.json`). To check, not decided: R2's "warming" trigger in `curricula/wildfire-830/resources.ts`
+  reads `ZoneUpdated.droughtLevel`; F3 reports the live simulation logs `moisture`, but `droughtLevel` appears in
+  `fixtures/wildfire-model/evidence-two-runs.jsonl` and `log-stream-rung1.jsonl`, so which key the current build logs
+  must be measured in a browser before changing the trigger.
+
 ### R0: the wildfire resource inventory, made as flood's was (no product change)
 
 - **How flood's was made (traced):** the teacher materials were catalogued in

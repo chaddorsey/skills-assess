@@ -84,6 +84,14 @@ const resourcesReadFacts = (a: SimAdapter): boolean => {
   return t.some((o: { triggers?: readonly object[] }) => (o.triggers ?? []).some((x) => "exposed" in x || "stanceNoRunCanShow" in x));
 };
 
+// Plan 019, unit F3: whether the curriculum's gloss table has a moment-timed gloss (`seenFlooded`, read with facts);
+// true when there is no table to read. features/glosses.ts asks the same (`glossesReadFacts`).
+const glossesReadFacts = (a: SimAdapter): boolean => {
+  const t = a.curriculum?.glosses;
+  if (!Array.isArray(t)) return true;
+  return t.some((g: { when?: object }) => g.when !== undefined && "seenFlooded" in g.when);
+};
+
 export function capabilitiesOf(adapter: SimAdapter): Capabilities {
   // The checks throw, as at start-up, on a malformed member.
   simParts(adapter);
@@ -141,7 +149,9 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
       case "wordless-ladder":
         return needs([member("ladder"), facts]);
       case "glosses":
-        return needs([member("glosses"), facts]);
+        // Plan 019, unit F3: the facts member only where the table has a moment-timed gloss (flood's floodplain);
+        // features/glosses.ts asks the same.
+        return needs([member("glosses"), glossesReadFacts(adapter) ? facts : null]);
       case "inspector":
         return engine === null ? ON : part("engine");
       case "companion":

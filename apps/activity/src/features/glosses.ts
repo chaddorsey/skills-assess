@@ -3,6 +3,18 @@
 // calls `mountGlosses`, which returns at once. On another simulation the switch is refused with a stated reason
 // (`window.__hazbot.glossesRefused`), as `facts=1` is.
 //
+// Plan 019, unit F3: it mounts on any simulation whose curriculum declares the `glosses` member (K7): flood's
+// (curricula/geo-flood-678/glosses.ts) and wildfire's (curricula/wildfire-830/glosses.ts, generated from
+// docs/pedagogy/store/authored/glosses-wildfire.json, PROPOSED, every row a draft). The simulation's facts member is
+// needed only by a table with a moment-timed gloss (`seenFlooded`: flood's floodplain), as resources.ts asks since R2;
+// wildfire's table has none, and wildfire's facts are not on its adapter (plan 019 F2, amended 2026-12-07). A table's
+// own trigger events also end a showing gloss (GLOSS_ACT_EVENTS holds flood's; flood's triggers are all in it, so
+// flood is unchanged). A `when.field` (wildfire's ZoneUpdated and WindUpdated) says which data key names the control.
+// Words: flood's W rows and wildfire's W4-W rows (contracts WILDFIRE_GLOSS_WORDS; ids never collide: W<n>-W-* is
+// not a flood id form).
+//
+// What follows describes flood's table.
+//
 // What a gloss is. An interface caption: a small box of words beside one of the simulation's anchors (its controls,
 // tabs and side panel, `FLOOD_ANCHORS`), shown the first time in a page visit that the student uses that control or
 // display, and never again in that visit (design 6a: "the first time a control or display is used, its gloss or key
@@ -58,6 +70,7 @@
 // when its anchor is gone.
 import {
   FLOOD_SCAFFOLD_WORDS,
+  WILDFIRE_GLOSS_WORDS,
   FLOOD_TIME_COURSE_FORMAT,
   type AnchorLookup,
   type EvidenceEntry,
@@ -104,6 +117,16 @@ export const GLOSS_ACT_EVENTS: ReadonlySet<string> = new Set([
   "CameraResetClicked",
 ]);
 
+// Plan 019, unit F3: the acts that end a showing gloss for this table: GLOSS_ACT_EVENTS and the table's own triggers.
+export function glossActEvents(table: readonly GlossSpec[]): ReadonlySet<string> {
+  const out = new Set(GLOSS_ACT_EVENTS);
+  for (const g of table) if ("event" in g.when) out.add(g.when.event);
+  return out;
+}
+
+// Plan 019, unit F3: whether a table needs the simulation's facts (a moment-timed gloss).
+export const glossesReadFacts = (table: readonly GlossSpec[]): boolean => table.some((g) => "seenFlooded" in g.when);
+
 // ---- When: the pure reader ---------------------------------------------------------------------------------------
 
 export interface GlossDue {
@@ -123,6 +146,13 @@ const valueOf = (data: unknown): string | null => {
   const v = (data as { value?: unknown } | null | undefined)?.value;
   return typeof v === "string" ? v : null;
 };
+// Plan 019, unit F3: the value a `when.field` reads (a string, or null when the key is absent or not a string).
+const fieldOf = (data: unknown, field: string): string | null => {
+  if (data === null || typeof data !== "object" || !Object.hasOwn(data, field)) return null;
+  const v = (data as Record<string, unknown>)[field];
+  return typeof v === "string" ? v : null;
+};
+const hasField = (data: unknown, field: string): boolean => data !== null && typeof data === "object" && Object.hasOwn(data, field);
 const reasonOf = (data: unknown): string | null => {
   const v = (data as { reason?: unknown } | null | undefined)?.reason;
   return typeof v === "string" ? v : null;
@@ -162,9 +192,11 @@ export function createGlossReader(page: string, glosses: readonly GlossSpec[] = 
       if (!active) return [];
       const due: GlossDue[] = [];
       if (entry.kind === "student-event" && entry.actor === "student" && (entry.rung === null || entry.rung === page)) {
-        const value = valueOf(entry.data);
         for (const g of glosses) {
           if (used.has(g.id) || !("event" in g.when) || g.when.event !== entry.name) continue;
+          const field = g.when.field;
+          if (field !== undefined && !hasField(entry.data, field)) continue;
+          const value = field !== undefined ? fieldOf(entry.data, field) : valueOf(entry.data);
           if (g.when.values && (value === null || !g.when.values.includes(value))) continue;
           if (g.when.reason !== undefined && reasonOf(entry.data) !== g.when.reason) continue;
           const anchor = anchorFor(g, value);
@@ -214,7 +246,8 @@ export interface GlossText {
   readonly draft: boolean;
 }
 
-const ROWS: ReadonlyMap<string, ScaffoldWordRow> = new Map(FLOOD_SCAFFOLD_WORDS.map((r) => [r.id, r]));
+// Plan 019, unit F3: with wildfire's gloss rows (W4-W-*, all draft).
+const ROWS: ReadonlyMap<string, ScaffoldWordRow> = new Map([...FLOOD_SCAFFOLD_WORDS, ...WILDFIRE_GLOSS_WORDS].map((r) => [r.id, r]));
 
 // The lines a gloss shows on a page with this search: only words its rows allow (TD5); none when none may be shown.
 export function glossLines(g: GlossSpec, value: string | null, search: string): GlossText[] {
@@ -336,8 +369,9 @@ export function mountGlosses(
   if (!glossesOn(search)) return null;
   // Plan 019, unit A7: decided by members (the curriculum's `glosses` and the simulation's facts, which the moments
   // are read with), not by the key. The refusal keeps its words, which name flood (flood-glosses.test.ts pins them).
+  // Unit F3: the facts member only where the table has a moment-timed gloss (`seenFlooded`), as resources.ts since R2.
   const table = curriculumFor(ctx.sim)?.glosses as readonly GlossSpec[] | undefined;
-  if (table === undefined || resolveSim(ctx.sim)?.facts === undefined) {
+  if (table === undefined || (glossesReadFacts(table) && resolveSim(ctx.sim)?.facts === undefined)) {
     const reason = `glosses=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
     ctx.debug.glossesRefused = reason;
     console.warn(reason);
@@ -464,10 +498,11 @@ export function mountGlosses(
     }, opts.pollMs ?? RING_POLL_MS);
   };
 
+  const acts = glossActEvents(table);
   record.subscribe((entry) => {
     const due = reader.observe(entry, record.entries());
     if (due.length > 0) return show(due, entry.kind === "student-event" ? entry.name : null);
-    if (showing !== null && entry.kind === "student-event" && entry.actor === "student" && GLOSS_ACT_EVENTS.has(entry.name) && entry.name !== showing.trigger) {
+    if (showing !== null && entry.kind === "student-event" && entry.actor === "student" && acts.has(entry.name) && entry.name !== showing.trigger) {
       end(`the student's ${entry.name}`);
     }
   });

@@ -333,3 +333,22 @@ test('L8: the ask:link rows are 1 draft W-LK-*, outside every other list; their 
   mut((x) => { x.labLink.push({ ...x.labLink[0] }); }, /row id W-LK-ask-link appears twice/);
   mut((x) => { x.labLink = {}; }, /labLink is not a list/);
 });
+
+// Plan 019, unit F3: the words of wildfire's glosses (W4-W-*), under the wildfire document's own key `glosses`: all draft
+// (the owner's alone), checked by W0's rules, written to their own table; the wildfire resource table unchanged.
+import { WILDFIRE_GLOSS_TS_OUT, renderWildfireGlossTs } from './pedagogy-scaffold-wording.mjs';
+test('F3: the gloss rows are 7 draft W4-W-*, outside the resource rows; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
+  const d = wdoc();
+  assert.deepEqual(d.glosses.map((r) => [r.id, r.status, r.section]), ['drought', 'vegetation', 'terrain', 'wind-speed', 'wind-direction', 'spark', 'graph'].map((n) => [`W4-W-${n}`, 'draft', 'W4-W']));
+  assert.ok(d.rows.every((r) => !r.id.startsWith('W4-W-')));
+  const ts = read(WILDFIRE_GLOSS_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.glosses.map(rowLine));
+  assert.equal(renderWildfireGlossTs(d), ts);
+  assert.ok(!read(WILDFIRE_TS_OUT).includes('W4-W-'));
+  const mut = (fn, re) => { const x = wdoc(); fn(x); assert.ok(checkWildfireTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.glosses[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W4-W-drought: a gloss row is approved/);
+  mut((x) => { x.glosses[0].id = 'W4-W-Drought'; }, /row id "W4-W-Drought" is not W4-W-<name>/);
+  mut((x) => { x.glosses.push({ ...x.glosses[0] }); }, /row id W4-W-drought appears twice/);
+  mut((x) => { x.glosses = {}; }, /glosses is not a list/);
+  mut((x) => { x.glosses[0].text = 'Drought is dry weather.'; }, /W4-W-drought: text and parts are not what the draft cell holds/);
+});

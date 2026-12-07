@@ -300,10 +300,12 @@ describe("the page: mountGlosses", () => {
     expect(mount("").h).toBeNull();
   });
 
+  // Plan 019, unit F3 (orchestrator-named edit, 2026-12-07): the stub's key was "wildfire-model", which now declares
+  // glosses; the refusal is kept on a simulation with no glosses member (Connected Bio).
   it("refused on another simulation, with a stated reason", () => {
     const debug: Record<string, unknown> = {};
     const r = new LiveRecord("a2p1", "p3-wildfire");
-    expect(mountGlosses({ sim: { key: "wildfire-model", vocabulary: { anchors: {} } } as never, debug: debug as never, frame }, { anchorRect: lookup }, r.record, "a2p1", "?glosses=1")).toBeNull();
+    expect(mountGlosses({ sim: { key: "connected-bio-spaces", vocabulary: { anchors: {} } } as never, debug: debug as never, frame }, { anchorRect: lookup }, r.record, "a2p1", "?glosses=1")).toBeNull();
     expect(debug.glossesRefused).toMatch(/glosses=1 is refused/);
   });
 
