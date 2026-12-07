@@ -710,13 +710,21 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     }
     const same = ordered.length === list.children.length && ordered.every((li, i) => list.children[i] === li);
     if (!same) list.replaceChildren(...ordered);
-    // A field just opened takes the focus; the list scrolls to its card.
+    // A field just opened takes the focus; the list scrolls so the whole field
+    // shows (on wildfire's short shelf the card's top alone leaves it below the
+    // fold), keeping as much of the card above it as fits.
     if (focusNote !== null) {
-      const input = noteShown.get(focusNote)?.el.querySelector("input") ?? null;
+      const area = noteShown.get(focusNote)?.el ?? null;
+      const input = area?.querySelector("input") ?? null;
       const li = shown.get(focusNote)?.li ?? null;
       focusNote = null;
-      if (input && li) {
-        if (li.offsetTop < list.scrollTop || li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop;
+      if (area && input && li) {
+        // Positions in the list's scrolled content.
+        const origin = list.getBoundingClientRect().top - list.scrollTop;
+        const liTop = li.getBoundingClientRect().top - origin;
+        const areaBottom = area.getBoundingClientRect().bottom - origin;
+        if (liTop < list.scrollTop) list.scrollTop = liTop;
+        if (areaBottom > list.scrollTop + list.clientHeight) list.scrollTop = Math.max(0, areaBottom - list.clientHeight);
         input.focus({ preventScroll: true });
         input.setSelectionRange(input.value.length, input.value.length);
       }

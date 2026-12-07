@@ -132,7 +132,8 @@ async function runAndSave(page: Page, sim: FrameLocator, c: SimCase): Promise<st
   return saved.item as string;
 }
 
-// The note area lies inside its card, the card's top inside the shelf's list, and nothing is cut off sideways.
+// The note area lies inside its card, the card inside the list's width, nothing is cut off sideways, and an open
+// field shows whole in the list's visible box.
 async function checkCard(page: Page, item: string, label: string): Promise<Record<string, unknown>> {
   const r = await card(page, item).evaluate((li) => {
     const box = (e: Element | null) => {
@@ -144,6 +145,7 @@ async function checkCard(page: Page, item: string, label: string): Promise<Recor
     return {
       card: box(li),
       note: box(note),
+      input: box(li.querySelector('[data-testid="saved-card-note-input"]')),
       list: box(li.closest('[data-testid="saved-runs-shelf"]')),
       noteOverflowX: note ? note.scrollWidth > note.clientWidth + 1 : null,
     };
@@ -155,6 +157,12 @@ async function checkCard(page: Page, item: string, label: string): Promise<Recor
   expect(n.y + n.height, `${label}: note inside the card (bottom)`).toBeLessThanOrEqual(c.y + c.height + 0.5);
   expect(c.x + c.width, `${label}: card inside the list`).toBeLessThanOrEqual(l.x + l.width + 0.5);
   expect(r.noteOverflowX, `${label}: nothing cut off sideways`).toBe(false);
+  // An open field shows whole in the list's visible box (the list scrolls to it).
+  if (r.input) {
+    const i = r.input as any;
+    expect(i.y, `${label}: the open field's top is in view`).toBeGreaterThanOrEqual(l.y - 0.5);
+    expect(i.y + i.height, `${label}: the open field's bottom is in view`).toBeLessThanOrEqual(l.y + l.height + 0.5);
+  }
   return r;
 }
 
@@ -205,6 +213,7 @@ for (const c of [FLOOD, WILDFIRE]) {
     await expect(editA).toBeFocused();
     await expect(editA).toHaveValue(first);
     await expect(a.getByTestId("saved-card-note-prompt")).toHaveCount(0);
+    notes.editing = await checkCard(page, itemA, "editing");
     await shot(page, `${c.name}-03-editing`);
     const edited = `${first}; next time a smaller change`;
     await editA.fill(edited);
@@ -232,6 +241,7 @@ for (const c of [FLOOD, WILDFIRE]) {
     const inputB = b.getByTestId("saved-card-note-input");
     await expect(inputB).toBeFocused();
     await expect(b.getByTestId("saved-card-note-prompt")).toHaveCount(0);
+    notes.adding = await checkCard(page, itemB, "Add a note open");
     const second = c.name === "flood" ? "Heavier rain, same river" : "Less wind, slower spread";
     await inputB.fill(second);
     await shot(page, `${c.name}-06-add-a-note-open`);
