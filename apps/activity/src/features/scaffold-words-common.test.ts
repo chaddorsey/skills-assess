@@ -20,7 +20,8 @@ describe("the curriculum's wording, then the common table", () => {
   it("the curriculum's own row wins over the common one; an id in neither throws", () => {
     const own: readonly ScaffoldWordRow[] = [{ id: "W1-why-prompt", status: "approved", text: "Why do you say so?", parts: [], statement: null, placeConfirmed: false }];
     expect(scaffoldWording("W1-why-prompt", "", own)).toEqual({ text: "Why do you say so?", draft: false });
-    expect(scaffoldWording("W1-saved", "?drafts=1", own)).toEqual({ text: "Saved.", draft: true });
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-saved's place is confirmed, so it is no longer a draft (was draft: true).
+    expect(scaffoldWording("W1-saved", "?drafts=1", own)).toEqual({ text: "Saved.", draft: false });
     expect(() => wordingRow("W9-nope", own)).toThrow("scaffoldWords: no wording row W9-nope");
   });
 });

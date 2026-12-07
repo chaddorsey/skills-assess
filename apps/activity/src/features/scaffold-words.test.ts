@@ -11,16 +11,24 @@ const NO_DRAFTS = ["", "?statements=1&claims=1&engine=causal", "?drafts=0", "?dr
 const DRAFTS = ["?drafts=1", "?statements=1&drafts=1"];
 
 describe("the W0 table's statuses (plan 018, owner answer D16, the drafting sheet's reuse rows)", () => {
-  it("88 rows; two withdrawn (no \"Why?\" at the opening), ten approved-reuse, the rest draft, none approved yet", () => {
+  it("88 rows; two withdrawn (no \"Why?\" at the opening) and, by the owner's W1 marks, 14 more withdrawn, 55 approved, nine approved-reuse, eight draft", () => {
     expect(FLOOD_SCAFFOLD_WORDS).toHaveLength(88);
     const ids = (s: string) => FLOOD_SCAFFOLD_WORDS.filter((r) => r.status === s).map((r) => r.id);
-    expect(ids("withdrawn")).toEqual(["W1-opening-know-why", "W1-opening-wonder-why"]);
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): withdrawn was only the two D16 rows; the 14 rows that hold no words by the owner's
+    // choice are added.
+    expect(ids("withdrawn")).toEqual([
+      "W1-why-after-wonder", "W1-skip-line", "W1-opening-know-why", "W1-opening-wonder-why", "W1-opening-skip", "W2-no-run-finished",
+      "W4-graph-peak", "W4-relief", "W4-map-water", "W4-permeability-key", "W4-lab-water-table", "W4-lab-permeability",
+      "W5-warming", "W5-upstream", "W6-one-storm", "W9-hazard-near-people",
+    ]);
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-skip-line left approved-reuse (withdrawn, read as B).
     expect(ids("approved-reuse")).toEqual([
-      "W1-skip-line", "W1-save-button", "W1-saved",
+      "W1-save-button", "W1-saved",
       "W13-risk-013", "W13-risk-012", "W13-risk-016", "W13-recurrence-037", "W13-recurrence-038", "W13-recurrence-039", "W13-recurrence-041",
     ]);
-    expect(ids("approved")).toEqual([]);
-    expect(ids("draft")).toHaveLength(76);
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): 55 approved (was none), 8 draft (was 76).
+    expect(ids("approved")).toHaveLength(55);
+    expect(ids("draft")).toHaveLength(8);
   });
 
   it("the reuse rows' words are the approved strings they cite; the sign rows carry no words and name an approved statement", () => {
@@ -76,23 +84,29 @@ describe("scaffoldWords: TD5's guard, over every row id", () => {
       expect(scaffoldWording(id, "?drafts=1")).toBeNull();
     }
     // A draft with words is shown with drafts=1, marked as a draft.
-    expect(scaffoldWording("W1-why-prompt", "?drafts=1")).toEqual({ text: "Why?", draft: true });
-    expect(scaffoldWording("W1-why-prompt", "")).toBeNull();
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-why-prompt ("Why?") is approved now, so a row still draft is used.
+    expect(scaffoldWording("W14-heading", "?drafts=1")).toEqual({ text: "Time Period", draft: true });
+    expect(scaffoldWording("W14-heading", "")).toBeNull();
   });
 
   it("amendment 2026-12-05 (W0): an approved-reuse row whose place is not confirmed is shown only with drafts=1, as a draft; once confirmed, always", () => {
-    // Real rows: none is confirmed yet, so the three W1 reuse strings are hidden without drafts=1.
-    for (const id of ["W1-skip-line", "W1-save-button", "W1-saved"]) {
-      expect(scaffoldWords(id, "")).toBeNull();
-      expect(scaffoldWording(id, "?drafts=1")).toMatchObject({ draft: true });
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the owner confirmed the places of W1-save-button and W1-saved (W1-skip-line is withdrawn),
+    // so they are shown without drafts=1 (was: none confirmed, the three W1 reuse strings hidden without drafts=1).
+    for (const id of ["W1-save-button", "W1-saved"]) {
+      expect(scaffoldWords(id, "")).not.toBeNull();
+      expect(scaffoldWording(id, "?drafts=1")).toMatchObject({ draft: false });
     }
     // The W13 sign rows follow the same rule (and carry no words of their own).
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the three risk rows are confirmed (shown); the four recurrence rows are not (was: none confirmed).
     for (const r of FLOOD_SCAFFOLD_WORDS.filter((x) => x.statement !== null)) {
-      expect(shownAs(r, "")).toBeNull();
-      expect(shownAs(r, "?drafts=1")).toBe("draft");
+      expect(shownAs(r, "")).toBe(r.id.startsWith("W13-risk-") ? "approved" : null);
+      expect(shownAs(r, "?drafts=1")).toBe(r.id.startsWith("W13-risk-") ? "approved" : "draft");
     }
     const row = FLOOD_SCAFFOLD_WORDS.find((x) => x.id === "W1-saved")!;
-    expect(row.placeConfirmed).toBe(false);
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-saved's place is confirmed (was false); the unconfirmed case is the same row with it false.
+    expect(row.placeConfirmed).toBe(true);
+    expect(shownAs({ ...row, placeConfirmed: false }, "")).toBeNull();
+    expect(shownAs({ ...row, placeConfirmed: false }, "?drafts=1")).toBe("draft");
     expect(shownAs({ ...row, placeConfirmed: true }, "")).toBe("approved");
     expect(shownAs({ ...row, placeConfirmed: true }, "?drafts=1")).toBe("approved");
   });

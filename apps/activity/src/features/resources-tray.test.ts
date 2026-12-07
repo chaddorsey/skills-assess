@@ -61,13 +61,22 @@ const usher = [
 const home = { source: "rules", action: { type: "goHome" } };
 
 describe("the tray", () => {
-  it("is made only when something may be shown: with drafts=1 it holds the note from the start; without, no tray and nothing is dispatched", async () => {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the note's and the water-table card's rows are approved, so without drafts=1 the tray is made
+  // and does what it does with drafts=1, unmarked (was: "without, no tray and nothing is dispatched": no tray element, no
+  // data-tray, requests []).
+  it("is made only when something may be shown: with drafts=1 it holds the note from the start; without, the same (its rows approved), unmarked", async () => {
     const plain = mount("?resources=1");
     plain.r.ev("SidePanelTabChanged", { value: "gauge1" });
     await plain.h.idle();
-    expect(app.querySelector('[data-testid="resource-tray"]')).toBeNull();
-    expect(app.dataset.tray).toBeUndefined();
-    expect(plain.requests).toEqual([]);
+    expect(app.querySelector('[data-testid="resource-tray"]')).not.toBeNull();
+    expect(app.dataset.tray).toBe("flood");
+    expect(app.querySelector("[data-wording]")).toBeNull();
+    const plainSeen = { tray: plain.h.tray(), requests: plain.requests };
+    document.body.replaceChildren((app = document.createElement("div")));
+    const drafted = mount();
+    drafted.r.ev("SidePanelTabChanged", { value: "gauge1" });
+    await drafted.h.idle();
+    expect(plainSeen).toEqual({ tray: drafted.h.tray(), requests: drafted.requests });
 
     document.body.replaceChildren((app = document.createElement("div")));
     const { h } = mount();
@@ -86,8 +95,10 @@ describe("the tray", () => {
     r.ev("AddRemoveLeveeModeEnabled");
     await h.idle();
     const items = [...app.querySelectorAll<HTMLElement>(".tray-item")];
-    expect(items.map((el) => el.textContent)).toEqual(["About this model [draft]", "Levees [draft]", "The water table [draft]"]);
-    expect(items.every((el) => el.tagName === "BUTTON" && el.dataset.wording === "draft")).toBe(true);
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W6-title B "What this model leaves out", all approved, so unmarked (was "About this model [draft]",
+    // "Levees [draft]", "The water table [draft]", each data-wording "draft").
+    expect(items.map((el) => el.textContent)).toEqual(["What this model leaves out", "Levees", "The water table"]);
+    expect(items.every((el) => el.tagName === "BUTTON" && el.dataset.wording === undefined)).toBe(true);
     expect(app.querySelectorAll('[data-row="W5-water-table"]').length).toBe(1);
     expect(h.tray().items).toEqual([
       { id: "about-model", kind: "note", ushered: false },
@@ -181,8 +192,10 @@ describe("the larger view: opened only by the student's click, closed by the stu
     let view = document.querySelector<HTMLDialogElement>('[data-testid="resource-view"]')!;
     expect(view.open).toBe(true);
     expect(view.dataset.offer).toBe("water-table");
-    expect(view.querySelector('[data-testid="resource-view-title"]')!.textContent).toBe("The water table [draft]");
-    expect(view.querySelector('p[data-row="W5-water-table"]')!.textContent).toBe("The water table is the top of the water in the ground. You can see it in a river, but not underground. [draft]");
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W5-water-table B (second sentence "Below it, the ground is full of water."), approved, unmarked (was
+    // "The water table [draft]" and "... You can see it in a river, but not underground. [draft]").
+    expect(view.querySelector('[data-testid="resource-view-title"]')!.textContent).toBe("The water table");
+    expect(view.querySelector('p[data-row="W5-water-table"]')!.textContent).toBe("The water table is the top of the water in the ground. Below it, the ground is full of water.");
     expect(item.getAttribute("aria-expanded")).toBe("true");
     expect(h.tray().view).toBe("water-table");
     // A click inside the body keeps it open; the title closes it.
@@ -207,7 +220,8 @@ describe("the larger view: opened only by the student's click, closed by the stu
     const { h } = mount();
     app.querySelector<HTMLButtonElement>('[data-note="about-model"]')!.click();
     const view = document.querySelector<HTMLDialogElement>("dialog")!;
-    expect([...view.querySelectorAll("p")].map((p) => p.dataset.row)).toEqual(["W6-intro", "W6-no-damage", "W6-levees-hold", "W6-no-rain-on-land", "W6-no-upstream", "W6-one-storm"]);
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W6-one-storm B "(omit the line)", so the note has five lines (was six, ending "W6-one-storm").
+    expect([...view.querySelectorAll("p")].map((p) => p.dataset.row)).toEqual(["W6-intro", "W6-no-damage", "W6-levees-hold", "W6-no-rain-on-land", "W6-no-upstream"]);
     expect(h.tray().view).toBe("about-model");
   });
 

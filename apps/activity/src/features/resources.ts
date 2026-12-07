@@ -108,7 +108,7 @@ export { FACTOR_CLAIMS, FLOOD_RESOURCES, type PictureNote, type ResourceCard, ty
 // W rows of section W5, W9 and W13 that are not built, each with its reason (docs/completion/018-P4.md).
 export const NOT_BUILT: readonly { readonly row: string; readonly why: string }[] = [
   { row: "W5-impacts", why: "its pictures (NWS, weather.gov) are third-party, licence not established, and the row defines no text-only card (E1b: \"a small openable gallery of the module's photos\")" },
-  { row: "W5-warming", why: "its pictures (Climate Central, NASA) are not established; its row is flagged \"claim (for the owner: fact or claim)\" and its alternative is \"Do not build this card\"" },
+  { row: "W5-warming", why: "the owner chose B, \"Do not build this card\", and confirmed it 2026-12-06: \"don't build the warming card\" (docs/completion/018-W1-marks.md; the row is withdrawn)" },
   { row: "W5-upstream", why: "not drafted (a claim; its only picture is stock video, not established)" },
   { row: "W9-hazard", why: "answer d1 gives the three words \"with a picture each\"; none of the three pictures' licences is established" },
   { row: "W9-impact", why: "as W9-hazard" },

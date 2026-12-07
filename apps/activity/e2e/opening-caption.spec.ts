@@ -2,8 +2,9 @@
 // a1p7 with `opening=beside`. Plan 018 named this file `opening-why.spec.ts`; the "Why?" at the opening is withdrawn
 // by the owner (D16), so the spec covers the caption only and is named for it.
 //
-// With `drafts=1`: the caption is under the clip, marked "[draft]" (row W7-caption is a draft), beside the
-// simulation and not over it. Without `drafts=1`: no caption element. In neither is anything at the opening a "Why?",
+// With `drafts=1` and without: the caption is under the clip, unmarked (row W7-caption approved by the owner's wording
+// marks, docs/completion/018-W1-marks.md, applied by plan 018 unit W1; before: marked "[draft]" with drafts=1 and no
+// caption element without), beside the simulation and not over it. In neither is anything at the opening a "Why?",
 // and dismissing the opening writes no `rationale`.
 import type { Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -22,7 +23,7 @@ const overlap = (a: { x: number; y: number; width: number; height: number }, b: 
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("drafts=1: the scenario caption under the clip, marked as a draft, beside the simulation; no Why? at the opening", async ({ page }) => {
+test("drafts=1: the scenario caption under the clip, unmarked (approved), beside the simulation; no Why? at the opening", async ({ page }) => {
   test.setTimeout(LOAD_MS + 120_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -30,8 +31,9 @@ test("drafts=1: the scenario caption under the clip, marked as a draft, beside t
   const opening = page.getByTestId("opening");
   await expect(opening).toBeVisible({ timeout: LOAD_MS });
   const caption = page.getByTestId("opening-caption");
-  await expect(caption).toHaveText(`${CAPTION} [draft]`);
-  await expect(caption).toHaveAttribute("data-wording", "draft");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W7-caption approved, unmarked (was `${CAPTION} [draft]`, data-wording "draft").
+  await expect(caption).toHaveText(CAPTION);
+  await expect(caption).not.toHaveAttribute("data-wording");
   expect(await caption.evaluate((el) => el.parentElement?.dataset.testid)).toBe("opening-clip");
   expect(overlap((await caption.boundingBox())!, (await page.locator(SIM).boundingBox())!)).toBe(false);
   await page.getByTestId("opening-to-questions").click();
@@ -45,11 +47,12 @@ test("drafts=1: the scenario caption under the clip, marked as a draft, beside t
   expect(errors).toEqual([]);
 });
 
-test("without drafts=1: no caption element (W7 is a draft)", async ({ page }) => {
+// Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W7-caption is approved, so the caption is drawn without
+// drafts=1, unmarked (was: "without drafts=1: no caption element (W7 is a draft)", count 0, no "Silverton").
+test("without drafts=1: the caption under the clip, unmarked (W7 approved)", async ({ page }) => {
   test.setTimeout(LOAD_MS + 120_000);
   await bootTo(page, "/?sim=flooding-model&page=a1p7&opening=beside");
   await expect(page.getByTestId("opening")).toBeVisible({ timeout: LOAD_MS });
-  await expect(page.getByTestId("opening-caption")).toHaveCount(0);
+  await expect(page.getByTestId("opening-caption")).toHaveText(CAPTION);
   await expect(page.locator("[data-wording]")).toHaveCount(0);
-  await expect(page.getByTestId("opening")).not.toContainText("Silverton");
 });

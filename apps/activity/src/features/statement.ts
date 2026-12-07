@@ -75,8 +75,8 @@
 //    run) and "I haven't seen it yet" (always), each recording an uncited answer (StatementUncitedEntry); with no
 //    completed run, Agree and Disagree open the picker if "I haven't seen it yet" can be drawn. For a statement no
 //    run can bear on (`bearsOnRuns` false: M3 and D6), Agree and Disagree open no picker and record an uncited
-//    answer `cannot-show`. `askWhy`: after every answer (Agree, Disagree, Wonder unless `whyAfterWonder` is false,
-//    the opinion answer) a "Why?" box: a reply writes one `rationale` entry; Skip writes nothing; the reply is never
+//    answer `cannot-show`. `askWhy`: after every answer (Agree, Disagree, the opinion answer; after Wonder only when
+//    `whyAfterWonder` is true, see AskWhyOptions) a "Why?" box: a reply writes one `rationale` entry; Skip writes nothing; the reply is never
 //    shown back. Every new string comes only through `scaffoldWording` (features/scaffold-words.ts, TD5): an element
 //    whose words may not be shown is not drawn, so with every row still a draft and no `drafts=1` the card's DOM is
 //    exactly today's; with `drafts=1` each drafted element carries data-wording="draft" and a visible "[draft]".
@@ -430,7 +430,9 @@ export interface EvidenceChoicesOptions {
 
 export interface AskWhyOptions {
   readonly search: string;
-  // Wording row W1-why-after-wonder, draft A: ask "Why?" after Wonder too (default). One switchable place.
+  // Wording row W1-why-after-wonder. The owner chose B (docs/completion/018-W1-marks.md, applied by plan 018 unit W1):
+  // "Do not ask "Why?" after Wonder: the frame's "because" blank already asks for a reason." So "Why?" follows Wonder
+  // only when this is true; absent or false (the default), it does not. One switchable place.
   readonly whyAfterWonder?: boolean;
 }
 
@@ -735,8 +737,9 @@ export function createStatementCard(
     };
 
     const afterAnswer = (answer?: EvidenceEntry, response?: StatementResponse): void => {
-      // Plan 018, I2: "Why?" after the answer, when the box exists (and, after Wonder, unless switched off).
-      if (why && answer && !(response === "wonder" && aw?.whyAfterWonder === false)) {
+      // Plan 018, I2: "Why?" after the answer, when the box exists. After Wonder only when switched on (W1-why-after-wonder
+      // B, the owner's choice: docs/completion/018-W1-marks.md).
+      if (why && answer && !(response === "wonder" && aw?.whyAfterWonder !== true)) {
         whyFor = answer.seq;
         why.input.value = "";
         state.mode = "why";

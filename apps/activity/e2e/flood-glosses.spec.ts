@@ -6,10 +6,12 @@
 // opens tabs and map layers, presses a Time Period button, Start and Start/Stop (a pause), as a student would.
 // Nothing of ours presses anything; the gloss box has pointer-events: none.
 //
-//  1. The open page with glosses=1&drafts=1: each act brings its gloss once, beside its anchor, marked [draft]; a
+//  1. The open page with glosses=1&drafts=1: each act brings its gloss once, beside its anchor, unmarked (its rows
+//     approved by the owner's wording marks, docs/completion/018-W1-marks.md, plan 018 unit W1; was marked [draft]); a
 //     second act of the same kind brings nothing new; for every gloss shown, the box's rectangle overlaps NO anchor's
 //     rectangle (every FLOOD_ANCHORS id the bridge finds at that moment), measured here.
-//  2. The same page with glosses=1 and no drafts=1 (every W4, W10, W12 row is a draft): no gloss element, ever.
+//  2. The same page with glosses=1 and no drafts=1 (every W4, W10, W12 row it uses approved, plan 018 unit W1): the
+//     glosses are shown, unmarked; none is refused for its words (was: every row a draft, no gloss element, ever).
 //  3. a2p1 with facts=1&tiers=1&glosses=1&drafts=1: "floodplain" is absent while a Heavy, Long run has not been seen
 //     past its peak with flooded area, and appears at the pause read past the peak (the first seen-enough moment with
 //     flooded area), measured for overlap too.
@@ -122,8 +124,10 @@ async function expectGloss(page: Page, id: string, label: string, seen: any[]): 
   expect(m!.gloss, label).toBe(id);
   expect(m!.overlapping, label).toEqual([]);
   expect(m!.aboveBarBy, label).toBeGreaterThanOrEqual(0);
-  expect(m!.draftLines, label).toBe(m!.lines);
-  expect(m!.text, label).toContain("[draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the rows are approved, so no line is marked (was: draftLines equal to lines, text containing
+  // "[draft]").
+  expect(m!.draftLines, label).toBe(0);
+  expect(m!.text, label).not.toContain("[draft]");
   expect(m!.pointerEvents, label).toBe("none");
   seen.push({ label, ...m });
   if (SHOTS) {
@@ -206,7 +210,10 @@ test("open page, glosses=1&drafts=1: each act's gloss once, beside its anchor, o
   console.log(`P3 open page log: ${JSON.stringify(await glossLog(page))}`);
 });
 
-test("open page, glosses=1 without drafts=1: no gloss element, ever", async ({ page }) => {
+// Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the gloss rows are approved, so glosses are shown without
+// drafts=1, unmarked (was: "no gloss element, ever": gloss count 0, every log line { shown: false, why: "no words of
+// its rows may be shown (TD5)" }).
+test("open page, glosses=1 without drafts=1: glosses shown, unmarked; none refused for its words", async ({ page }) => {
   test.setTimeout(LOAD_MS + 5 * STEP_MS);
   const sim = await boot(page, "/?sim=flooding-model&page=open&open=1&glosses=1");
   await slideTo(page, sim, "rain-intensity", "Heavy");
@@ -218,11 +225,11 @@ test("open page, glosses=1 without drafts=1: no gloss element, ever", async ({ p
   await sim.locator('[data-testid="levees-button"]').click();
   await pressStart(page, sim);
   await page.waitForTimeout(1000);
-  await expect(page.locator('[data-testid="gloss"]')).toHaveCount(0);
   await expect(page.locator("[data-wording]")).toHaveCount(0);
   const log = await glossLog(page);
   expect(log.length).toBeGreaterThanOrEqual(6);
-  for (const l of log) expect(l).toMatchObject({ shown: false, why: "no words of its rows may be shown (TD5)" });
+  expect(log.some((l) => l.shown === true)).toBe(true);
+  for (const l of log) expect(l).not.toMatchObject({ why: "no words of its rows may be shown (TD5)" });
 });
 
 test('a2p1, facts=1&tiers=1&glosses=1&drafts=1: "floodplain" only at the first seen-enough moment with flooded area', async ({ page }) => {
