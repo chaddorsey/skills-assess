@@ -74,7 +74,6 @@ const KEYED: { readonly [F in Feature]?: { readonly where: string; readonly keys
   "facts-tiers": { where: "features/flood-facts.ts", keys: ["flooding-model"] },
   "words-box": { where: "features/flood-words.ts", keys: ["flooding-model"] },
   glosses: { where: "features/glosses.ts", keys: ["flooding-model"] },
-  wording: { where: "features/scaffold-words.ts FLOOD_SCAFFOLD_WORDS", keys: ["flooding-model"] },
 };
 
 const keyed = (feature: Feature, key: string): Capability | null => {
@@ -128,6 +127,8 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
         return needs([member("pageOrder")]);
       case "claims":
         return needs([member("claims")]);
+      case "wording":
+        return needs([member("wording")]);
       case "statement-card":
         // A4: no engine (an engine poses through its own card); A6 replaces this by the facts member.
         return needs([member("statements"), engine === null ? "no engine (the engine's card poses)" : null]);

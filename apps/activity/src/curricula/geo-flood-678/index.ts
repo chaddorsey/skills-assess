@@ -17,6 +17,7 @@ import {
   FLOOD_SIGN_WORDINGS,
   FLOOD_STATEMENT_IDS,
   FLOOD_STATEMENTS,
+  FLOOD_SCAFFOLD_WORDS,
   FLOOD_TRIADS,
   type Curriculum,
 } from "@hazbot/contracts";
@@ -33,6 +34,9 @@ export const floodCurriculum: Curriculum = {
   statements: { table: FLOOD_STATEMENTS, ids: FLOOD_STATEMENT_IDS, signWordings: FLOOD_SIGN_WORDINGS },
   // K3 (unit A4): the triad bank (contracts' generated FLOOD_TRIADS, unchanged).
   triads: FLOOD_TRIADS,
+  // K5 (unit A5): the interface wording rows (contracts' generated FLOOD_SCAFFOLD_WORDS, all 88, unchanged). The rows
+  // that name no simulation are also the common table (COMMON_SCAFFOLD_WORDS), read after a curriculum's own.
+  wording: FLOOD_SCAFFOLD_WORDS,
   // K4 (unit A2 for the affordance tours; unit A3 for the claims machinery, read with the "flood-fold" set, and the
   // situations table's rule moves, plan 018 S1).
   claims: {

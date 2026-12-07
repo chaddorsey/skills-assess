@@ -1,0 +1,23 @@
+{
+  "_about": "Plan 019, unit A5 (docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md, A5, resolved as option (b)): the scaffold wording rows that name no simulation, by id only. No row moves and no words are here: each row's words and status stay in scaffold-wording-flood.json, the one place they change (the owner's W1 marks apply there). node scripts/pedagogy-scaffold-wording.mjs reads each listed row from that document and writes packages/contracts/src/statements/scaffold-wording-common.ts (COMMON_SCAFFOLD_WORDS), which apps/activity/src/features/scaffold-words.ts reads after the curriculum's own table. Which rows name no simulation is the build agent's reading (docs/completion/019-A5.md), for the owner.",
+  "from": "docs/pedagogy/store/authored/scaffold-wording-flood.json",
+  "ids": [
+    "W1-why-prompt",
+    "W1-why-after-wonder",
+    "W1-reply-label",
+    "W1-reply-placeholder",
+    "W1-skip-line",
+    "W1-skip-button",
+    "W1-save-button",
+    "W1-saved",
+    "W2-none-of-these",
+    "W2-not-seen",
+    "W2-no-run-finished",
+    "W15-stopped",
+    "W15-ended-early",
+    "W3-earlier",
+    "W3-earlier-run",
+    "W3-new-run",
+    "W3-question"
+  ]
+}

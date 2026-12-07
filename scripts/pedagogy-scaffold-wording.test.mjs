@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
-import { AUTHORED, TS_OUT, build, checkCommitted, checkTable, renderSheet, renderTs, run, wordsOfCell } from './pedagogy-scaffold-wording.mjs';
+import { AUTHORED, COMMON, COMMON_TS_OUT, TS_OUT, build, checkCommitted, checkCommon, checkTable, renderSheet, renderTs, rowLine, run, wordsOfCell } from './pedagogy-scaffold-wording.mjs';
 
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const doc = () => JSON.parse(read(AUTHORED));
@@ -116,4 +116,32 @@ test('words of a draft cell: one quoted string is text; several are parts; a bol
   const ts = renderTs(doc());
   assert.ok(!ts.includes('"where"') && !ts.includes('"source"') && !ts.includes('"b"'));
   assert.match(renderSheet(doc()), /\*\*Counts\.\*\* 88 rows: 76 draft, 0 approved, 10 approved-reuse, 2 withdrawn\./);
+});
+
+// Plan 019, unit A5 (option (b)): the common table is a list of ids; each of its rows is the flood row, byte for byte.
+test('A5: every common row is byte-equal to its flood row, in the generated tables and in the authored document', () => {
+  const common = JSON.parse(read(COMMON));
+  const floodTs = read(TS_OUT);
+  const commonTs = read(COMMON_TS_OUT);
+  const lineOf = (ts, id) => ts.split('\n').filter((l) => l.startsWith(`  {"id":${JSON.stringify(id)},`));
+  const byId = new Map(doc().rows.map((r) => [r.id, r]));
+  assert.ok(common.ids.length > 0);
+  for (const id of common.ids) {
+    const f = lineOf(floodTs, id);
+    assert.equal(f.length, 1, id);
+    assert.deepEqual(lineOf(commonTs, id), f, id);
+    assert.equal(rowLine(byId.get(id)), f[0], id);
+  }
+  // Exactly the listed rows, in the list's order; the flood table keeps every row.
+  assert.deepEqual(commonTs.split('\n').filter((l) => l.startsWith('  {"id":')).map((l) => JSON.parse(l.trim().slice(0, -1)).id), common.ids);
+  assert.equal(floodTs.split('\n').filter((l) => l.startsWith('  {"id":')).length, doc().rows.length);
+});
+
+test('A5: the common list refuses an id the flood table does not hold, a repeated id, and another source', () => {
+  const d = doc();
+  const ok = JSON.parse(read(COMMON));
+  assert.deepEqual(checkCommon(ok, d), []);
+  assert.ok(checkCommon({ ...ok, ids: [...ok.ids, 'W1-nope'] }, d).some((e) => /common id "W1-nope" is not a row/.test(e)));
+  assert.ok(checkCommon({ ...ok, ids: [...ok.ids, ok.ids[0]] }, d).some((e) => /appears twice/.test(e)));
+  assert.ok(checkCommon({ ...ok, from: 'x.json' }, d).some((e) => /"from" is "x.json"/.test(e)));
 });
