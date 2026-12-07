@@ -72,13 +72,13 @@ const type = (input: HTMLInputElement, text: string, key: "Enter" | "Escape" | n
 
 describe("N1, pure: the words and what a card's note area shows", () => {
   // The prompt was approved by the owner, 2026-12-06 ("approve note prompt"): its expectations moved from draft to approved.
-  it("'Add a note' and the prompt are the owner's wording, shown always; the placeholder is a draft, shown only with drafts=1", () => {
+  // The placeholder was withdrawn by the owner, 2026-12-06 ("No hint"): its row and its expectations are gone.
+  it("'Add a note' and the prompt are the owner's wording, shown always; there is no placeholder row", () => {
     expect(RUN_NOTE_WORDS.addNote).toEqual({ text: "Add a note", status: "approved" });
     expect(runNoteWording("addNote", "")).toEqual({ text: "Add a note", draft: false });
     expect(runNoteWording("prompt", "")).toEqual({ text: "A note about this run?", draft: false });
-    expect(runNoteWording("placeholder", "?drafts=0")).toBeNull();
     expect(runNoteWording("prompt", "?drafts=1")).toEqual({ text: "A note about this run?", draft: false });
-    expect(runNoteWording("placeholder", "?drafts=1")).toEqual({ text: "What did you try, or what did you see?", draft: true });
+    expect(Object.keys(RUN_NOTE_WORDS)).toEqual(["addNote", "prompt"]);
   });
 
   it("a card shows its field while editing, else its note, else the link; a change is one entry, a non-change none", () => {
@@ -107,7 +107,7 @@ describe("N1, mounted: the prompt, the note, editing, removing, and 'Add a note'
     const prompt = within(item, "saved-card-note-prompt")!;
     expect(prompt.textContent).toBe("A note about this run?");
     expect(prompt.dataset.wording).toBeUndefined();
-    expect(input.placeholder).toBe("What did you try, or what did you see? [draft]");
+    expect(input.placeholder).toBe("");
     expect(within(item, "saved-card-add-note")).toBeNull();
     type(input, "  Dry grass burned fast  ", "Enter");
     await settle();

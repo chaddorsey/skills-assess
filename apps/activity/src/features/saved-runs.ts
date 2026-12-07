@@ -134,19 +134,18 @@ export const SAVED_RUNS_WORDS = {
 
 // Plan 019, N1: the words of a card's note. "Add a note" is the owner's own
 // wording (plan 019 section 6b), shown always. The prompt is approved too (the
-// owner, 2026-12-06, "approve note prompt"), shown always at a save. The field's
-// placeholder is a draft (the plan's best guess, not yet approved): shown
-// only when the page's search has drafts=1, and then marked as the flood
-// wording table's drafts are (features/scaffold-words.ts): a visible
-// "[draft]", and data-wording="draft" on the element. They are kept here, in
-// this feature's own table beside SAVED_RUNS_WORDS, not as rows of the flood
-// wording table: the note is on every simulation's shelf, and that table is
-// flood's. Without drafts=1 the field opens with the prompt and no placeholder.
+// owner, 2026-12-06, "approve note prompt"), shown always at a save. The field
+// has no placeholder (the owner, 2026-12-06, "No hint": the draft "What did you
+// try, or what did you see?" is withdrawn). A future draft row here would show
+// only with drafts=1, marked as the flood wording table's drafts are
+// (features/scaffold-words.ts): a visible "[draft]" and data-wording="draft".
+// The words are kept here, in this feature's own table beside SAVED_RUNS_WORDS,
+// not as rows of the flood wording table: the note is on every simulation's
+// shelf, and that table is flood's.
 export const RUN_NOTE_WORDS = {
   addNote: { text: "Add a note", status: "approved" },
   // Approved by the owner, 2026-12-06: "approve note prompt" (plan 019 section 6b).
   prompt: { text: "A note about this run?", status: "approved" },
-  placeholder: { text: "What did you try, or what did you see?", status: "draft" },
 } as const;
 export type RunNoteWordId = keyof typeof RUN_NOTE_WORDS;
 export const DRAFT_MARK = "[draft]";
@@ -644,11 +643,6 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       const label = el("label", { class: "saved-card-note-prompt", "data-testid": "saved-card-note-prompt", for: input.id }, shownText(prompt));
       if (prompt.draft) label.dataset.wording = "draft";
       box.append(label);
-    }
-    const placeholder = runNoteWording("placeholder", search);
-    if (placeholder) {
-      input.placeholder = shownText(placeholder);
-      if (placeholder.draft) input.dataset.wording = "draft";
     }
     // Enter, or leaving the field, keeps what was typed (empty: no note);
     // Escape leaves the note as it was. Either way the field closes.

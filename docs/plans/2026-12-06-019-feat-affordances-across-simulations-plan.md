@@ -819,6 +819,9 @@ text "Add a note" link to the bottom of a card that doesn't yet have a note."
   you see?" stays a draft (shown only with `drafts=1`) until the owner rules on it, since "note prompt" names the prompt
   only. Applied on `flood-engine` in `features/saved-runs.ts` `RUN_NOTE_WORDS`, with the unit test and `run-notes.spec.ts`
   expectations moved from draft to approved (an owner approval, not a weakened check).
+- **Owner ruling on the placeholder (2026-12-06):** asked whether to approve "What did you try, or what did you see?" or
+  leave the field without a hint, the owner: "No hint". The placeholder row is withdrawn; the field has no placeholder
+  on any page, with or without `drafts=1`.
 - **Done when:** unit tests for prompt, edit, empty-removes, the "Add a note" link and the record entries; a spec
   `apps/activity/e2e/run-notes.spec.ts` on flood (with `defaults=on`) and wildfire: save a run, write a note at the
   prompt, see it on the card, edit it, save a second run and skip the prompt, then use "Add a note" on it; pictures to

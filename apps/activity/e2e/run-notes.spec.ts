@@ -2,8 +2,8 @@
 // note (Prompt them to add a note on saving, allow the note to be edited once created, and add a text "Add a note"
 // link to the bottom of a card that doesn't yet have a note." Built on the common saved-runs feature
 // (features/saved-runs.ts), so it is checked here on both simulations that have it:
-//  - flood, A2P1, with the defaults profile on (`defaults=on`: our column and its shelf; `drafts=1`, so the placeholder's
-//    draft words show, marked "[draft]"; the prompt is approved);
+//  - flood, A2P1, with the defaults profile on (`defaults=on`: our column and its shelf; `drafts=1`; the prompt is
+//    approved, and the field has no placeholder: the owner, 2026-12-06, "No hint");
 //  - wildfire, A2P3, `engine=causal` (no `drafts=1`: the field opens with the approved prompt and no placeholder, and
 //    no draft is shown anywhere; "Add a note" and the prompt, the owner's wording, show always).
 //
@@ -25,7 +25,6 @@ const SHOTS = new URL("../../../docs/completion/019-N1-shots/", import.meta.url)
 const ADD_A_NOTE = "Add a note";
 // Approved by the owner, 2026-12-06 ("approve note prompt"): shown on every page, unmarked.
 const PROMPT = "A note about this run?";
-const PLACEHOLDER = "What did you try, or what did you see? [draft]";
 
 const shot = async (page: Page, name: string): Promise<void> => {
   mkdirSync(SHOTS, { recursive: true });
@@ -187,7 +186,7 @@ for (const c of [FLOOD, WILDFIRE]) {
     if (c.drafts) {
       await expect(a.getByTestId("saved-card-note-prompt")).toHaveText(PROMPT);
       await expect(a.getByTestId("saved-card-note-prompt")).not.toHaveAttribute("data-wording", "draft");
-      await expect(inputA).toHaveAttribute("placeholder", PLACEHOLDER);
+      expect(await inputA.getAttribute("placeholder")).toBeNull();
     } else {
       await expect(a.getByTestId("saved-card-note-prompt")).toHaveText(PROMPT);
       expect(await inputA.getAttribute("placeholder")).toBeNull();
