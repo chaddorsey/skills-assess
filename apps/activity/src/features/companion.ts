@@ -51,6 +51,7 @@ import type { EvidenceRecord } from "../evidence/record";
 import type { DebugHandle } from "../main";
 import type { Surface } from "../surface";
 import type { CompanionTargets } from "./actions";
+import type { FrameSource } from "./saved-runs";
 import { wordingRow, shownAs } from "./scaffold-words";
 
 export const COMPANION_PARAM = "companion";
@@ -210,6 +211,16 @@ export interface Companion {
   readonly targets: CompanionTargets;
   // Puts the tab row on the page; the page's own phase is read from its record.
   mount(record: EvidenceRecord): void;
+  // Plan 016, unit L6c: the page's saved-runs shelf (features/saved-runs.ts), once it is mounted: each companion frame
+  // is given to it as one more source (its run phase, run hook, capture and frame) when the frame exists, and it is
+  // told which model is in view.
+  attachShelf(shelf: CompanionShelf): void;
+}
+
+// Plan 016, unit L6c: what the companion needs of the shelf (saved-runs.ts `SavedRuns`).
+export interface CompanionShelf {
+  addSource(source: FrameSource): boolean;
+  show(id: string | null): void;
 }
 
 interface FrameState {
@@ -218,6 +229,8 @@ interface FrameState {
   iframe: HTMLIFrameElement | null;
   bridge: Bridge | null;
   phase: SimRunPhaseTracker | null;
+  // Plan 016, unit L6c: the frame as a saved-runs source, once created (null for the page's own).
+  source: FrameSource | null;
 }
 
 const draftText = (w: Words): string => (w.draft ? `${w.text} [draft]` : w.text);
@@ -235,9 +248,12 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
   const hostKey = ctx.sim.key;
   const companionSims = [...new Set(choice.companions.map((c) => c.sim))];
   const frames = new Map<string, FrameState>();
-  frames.set(HOST_TAB, { tab: HOST_TAB, sim: hostKey, iframe: ctx.frame, bridge: null, phase: null });
-  for (const c of choice.companions) frames.set(c.tab, { tab: c.tab, sim: c.sim, iframe: null, bridge: null, phase: null });
+  frames.set(HOST_TAB, { tab: HOST_TAB, sim: hostKey, iframe: ctx.frame, bridge: null, phase: null, source: null });
+  for (const c of choice.companions) frames.set(c.tab, { tab: c.tab, sim: c.sim, iframe: null, bridge: null, phase: null, source: null });
   let shown = HOST_TAB;
+  // Plan 016, unit L6c: the page's shelf, once attached.
+  let shelf: CompanionShelf | null = null;
+  const shelfShow = (): void => shelf?.show(shown === HOST_TAB ? null : shown);
   const shownSim = (): string => frames.get(shown)!.sim;
 
   const targets: CompanionTargets = {
@@ -351,6 +367,9 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
         state.phase?.handshake();
         render();
       });
+      // Plan 016, unit L6c: the frame as one more source of the page's shelf.
+      state.source = { id: c.tab, frame: c.sim, sim: c.adapter, run: state.bridge.run, capture: state.bridge.capture, liveFrame: iframe, subscribeHello: (fn) => host.subscribeHello(fn) };
+      shelf?.addSource(state.source);
     }
 
     function press(tab: string): void {
@@ -361,6 +380,7 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
       const from = shown;
       shown = tab;
       for (const f of frames.values()) if (f.iframe) f.iframe.hidden = f.tab !== shown;
+      shelfShow();
       // Plan 016, L3: the student's press, in the record (render follows through the record's listener).
       record.append(modelShownDraft(modelName(from), modelName(tab), tab === HOST_TAB ? null : state.sim));
       render();
@@ -376,5 +396,11 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
     });
   };
 
-  return { targets, mount };
+  const attachShelf = (s: CompanionShelf): void => {
+    shelf = s;
+    for (const f of frames.values()) if (f.source) s.addSource(f.source);
+    shelfShow();
+  };
+
+  return { targets, mount, attachShelf };
 }

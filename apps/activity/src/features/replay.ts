@@ -436,8 +436,9 @@ export interface ReplayViewerOptions {
   readonly frameTitle?: string;
   // Where the dialog goes; default document.body.
   readonly host?: HTMLElement;
-  // The live frame, whose box the viewer covers.
-  readonly liveFrame?: HTMLElement;
+  // The live frame, whose box the viewer covers. Plan 016, unit L6c: or a function giving it at the opening (on a page
+  // with a companion, the frame of the model in view).
+  readonly liveFrame?: HTMLElement | (() => HTMLElement | null);
   readonly userAgent?: string;
   // Told after every change of what the viewer shows (cards re-render).
   readonly onChange?: () => void;
@@ -785,7 +786,8 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     scrubber.max = String(lastTick);
     scrubber.value = String(start);
     // Cover the live frame's box (the viewer is over the page; R11).
-    const box = o.liveFrame?.getBoundingClientRect();
+    const live = typeof o.liveFrame === "function" ? o.liveFrame() : o.liveFrame;
+    const box = live?.getBoundingClientRect();
     if (box && box.width > 0 && box.height > 0) {
       dialog.style.left = `${Math.round(box.left)}px`;
       dialog.style.top = `${Math.round(box.top)}px`;
