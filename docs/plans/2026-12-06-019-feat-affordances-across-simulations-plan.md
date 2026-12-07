@@ -608,6 +608,18 @@ The orchestrator reruns every gate and one queued pass of every spec (profile OF
   UNEDITED; replay `2ffbf03f…` unchanged (the replay runner never sets the new switches).
 - **Bail-outs:** wildfire's engine, policy or facts module needs a change → bail out and report — do not decide.
 
+- **Amended 2026-12-07 (orchestrator, after F2's report, `docs/completion/019-F2.md`):** departure accepted. Wildfire's
+  facts (`sims/wildfire-model/facts/index.ts`, OD9 PROVISIONAL) are NOT on `adapter.facts`; `features/statement.ts`
+  (wildfire's engine card) imports `wildfireFacts` directly. Measured reason: adding `facts: wildfireFacts` to the
+  wildfire adapter failed 10 existing tests, and more than pins: every flood-switch feature that tests `adapter.facts`
+  (flood-facts, flood-statement, flood-words, words-box, flood-chooser, facts-time-course) would mount on wildfire,
+  and `flood-facts.ts` casts the member to flood's shape. Follow-up, named here so it is not lost (common framework):
+  guard those features by the facts member's shape, not by its presence, then move wildfire's facts onto the adapter
+  with the named edits (`facts-member.test.ts` has("facts") gains wildfire; `capabilities.test.ts` wildfire rows drop
+  "facts" from missing lists; the five "on wildfire ... refused" tests become shape-guard tests). Best place: F8 or
+  a small unit before DF3. Also open: OD9's moment is read as "natural end, or a pause with something burned and a
+  zero last hourly burn rate in every zone"; the zero-rate reading is the agent's interpretation.
+
 ### F3: glosses on wildfire
 
 - **Depends on:** F2; owner content (wildfire gloss rows, drafted here).

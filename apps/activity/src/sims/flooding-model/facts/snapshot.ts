@@ -60,8 +60,11 @@ import {
   type Carried,
   type PickCheck,
   deriveRevisits,
+  deriveRevisitsFrom,
   deriveSeenEnough,
   revisitBasis,
+  revisitBasisFrom,
+  type RevisitMoment,
   type ClaimsInput,
   type RevisitBasis,
   type RevisitLink,
@@ -72,6 +75,10 @@ import {
 // src/claims itself (claims/unchanged.test.ts). Not part of any snapshot: no
 // snapshot's bytes or schema change.
 export { deriveRevisits, revisitBasis, type RevisitBasis, type RevisitLink };
+// Plan 019, unit F2: the same rule over another simulation's seen-enough moments (claims/stances.ts
+// `deriveRevisitsFrom`, `revisitBasisFrom`), passed through for features/statement-mount.ts (wildfire's engine card
+// with revisit=1), which may not import src/claims either. Not part of any snapshot.
+export { deriveRevisitsFrom, revisitBasisFrom, type RevisitMoment };
 // Plan 018, unit S2: the moment menus and the pick checks, passed through for
 // the flood external's rule path (engine/external/flood.ts), which may not
 // import src/claims itself. Not part of any snapshot.

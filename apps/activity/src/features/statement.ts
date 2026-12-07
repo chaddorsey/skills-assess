@@ -112,11 +112,15 @@ import {
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import { createFamilyPoser, createTriadPoser, runOpen, signsOn, signWordsFor, triadsDebug, triadsOn, triadsShown, type FamilyDispatch, type FamilyPosing, type SignWordings, type TriadPoser } from "./statement-family";
-import { scaffoldWording } from "./scaffold-words";
+import { scaffoldWording, type WordingTable } from "./scaffold-words";
 import { runChoices as wildfireRunChoices } from "./thinking";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_G15 as WG15, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
 import { pageSearch } from "../defaults";
-import { mountStatementCard, statementsFor } from "./statement-mount";
+import { askOn, bearsOnRunsIn, mountStatementCard, revisitOn, revisitProblem, revisitsOf, revisitViewOf, statementsFor, type RevisitRules } from "./statement-mount";
+import { curriculumFor } from "../curricula/index";
+// Plan 019, unit F2: wildfire's facts (not the engine's: sims/wildfire-model/facts/index.ts), read by the engine card's
+// revisit rule. The engine card is wildfire's (mounted only with engine=causal), as its run choices (./thinking) are.
+import { wildfireFacts, type WildfireSeenEnoughCondition, type WildfireSeenEnoughHow } from "../sims/wildfire-model/facts/index";
 
 export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 // Plan 012, G15: `responses`, when a row has it, decides whether the card
@@ -425,6 +429,9 @@ export interface StatementCardOptions {
   readonly askWhy?: AskWhyOptions;
   // Plan 018, unit I4: the page's search for the brought-back card's W3 lines (TD5). Absent, `poseRevisit` draws none.
   readonly revisit?: { readonly search: string };
+  // Plan 019, unit F2: the wording table the card's W rows are read from (the page's curriculum's `wording`, or null
+  // for none; the common table is read after it: features/scaffold-words.ts). Absent, the default table, as before.
+  readonly wording?: WordingTable;
 }
 
 export interface EvidenceChoicesOptions {
@@ -447,8 +454,10 @@ export interface AskWhyOptions {
 }
 
 // The words of a W row on this page (TD5), with the draft mark when they are a draft; null when not allowed.
-function wordsOf(id: string, search: string): { readonly text: string; readonly draft: boolean } | null {
-  return scaffoldWording(id, search);
+// Plan 019, unit F2: `table` is the card's option `wording` (the page's curriculum's table, the common table read after
+// it); absent, the default table, as before.
+function wordsIn(id: string, search: string, table: WordingTable | undefined): { readonly text: string; readonly draft: boolean } | null {
+  return table === undefined ? scaffoldWording(id, search) : scaffoldWording(id, search, table);
 }
 
 // Puts a W row's words on `node` (as text, or as an attribute), marking a draft (TD5): data-wording="draft" and a
@@ -466,9 +475,9 @@ const ANSWER_WORDS: Readonly<Record<StatementResponse, string>> = { agree: W.agr
 // Plan 018, unit I4: the brought-back card's lines (W3), each drawn only when its words may be shown, its
 // placeholders filled from the record. `before` goes above the statement, `after` under it, `question` (also in
 // `after`) above the buttons.
-function revisitLines(view: RevisitView, search: string): { readonly before: HTMLElement[]; readonly after: HTMLElement[]; readonly question: HTMLElement | null } {
+function revisitLines(view: RevisitView, search: string, table: WordingTable | undefined): { readonly before: HTMLElement[]; readonly after: HTMLElement[]; readonly question: HTMLElement | null } {
   const line = (rowId: string, testId: string, fill: (t: string) => string): HTMLElement | null => {
-    const w = wordsOf(rowId, search);
+    const w = wordsIn(rowId, search, table);
     if (!w) return null;
     const p = el("p", { class: "statement-card-revisit", "data-testid": testId });
     setWords(p, { text: fill(w.text), draft: w.draft });
@@ -559,6 +568,8 @@ export function createStatementCard(
   options: StatementCardOptions = {},
 ): StatementCard {
   let live: Live | null = null;
+  // Plan 019, unit F2: the W rows from the option's table (absent: the default, as before).
+  const wordsOf = (id: string, search: string) => wordsIn(id, search, options.wording);
   const runChoices: (entries: readonly EvidenceEntry[]) => readonly RunChoice[] = options.runChoices ?? wildfireRunChoices;
   // Plan 016, unit L6c (b): the picker's choices as last drawn (their values), so a save, an unsave or a companion's
   // event that changes them redraws the card (see the record's subscriber).
@@ -702,7 +713,7 @@ export function createStatementCard(
         : null;
 
     // Plan 018, I4: the brought-back card's lines, each only when its W3 words may be shown (TD5).
-    const rv = revisit && options.revisit ? revisitLines(revisit, options.revisit.search) : null;
+    const rv = revisit && options.revisit ? revisitLines(revisit, options.revisit.search, options.wording) : null;
     root.append(...(rv?.before ?? []), text, ...(rv?.after ?? []), buttons, noRun, cite, frame, ...(why ? [why.box] : []), status, close);
     region.prepend(root);
 
@@ -1032,7 +1043,21 @@ export function mountStatement(
   // Plan 019, unit A4: the card through the one mount (statement-mount.ts), over the page's curriculum's statements
   // (wildfire's, the same table); a caller that gives no simulation (unit tests) gets wildfire's, the card's default.
   const table = (ctx.sim ? statementsFor(ctx.sim)?.table : undefined) ?? WILDFIRE_STATEMENTS;
-  const card = mountStatementCard(ctx.surface.thinking, record, table, { certainty: certaintyOn(search) });
+  // Plan 019, unit F2: with ask=1 the evidence request's two choices and "Why?" (plan 018 I2), with revisit=1 bringing
+  // a claim back (plan 018 I4), on the engine's card: OD8, flood's common rows (W1, W2, W3), statuses unchanged; OD7, the
+  // interface asks, Hazbot does nothing new. They read the page's curriculum's claims map and wording, and wildfire's
+  // facts (sims/wildfire-model/facts: the run tracker, and OD9's provisional seen-enough moments). Without either switch,
+  // or with no curriculum claims map, the options are exactly as before.
+  const curriculum = ctx.sim ? curriculumFor(ctx.sim) : null;
+  const map = curriculum?.claims?.map ?? null;
+  const ask = askOn(search) && map !== null;
+  const revisitHere = revisitOn(search) && map !== null;
+  const wording = { wording: curriculum?.wording ?? null };
+  const card = mountStatementCard(ctx.surface.thinking, record, table, {
+    certainty: certaintyOn(search),
+    ...(ask ? { evidenceChoices: { search, bearsOnRuns: bearsOnRunsIn(map!) }, askWhy: { search }, ...wording } : {}),
+    ...(revisitHere ? { revisit: { search }, ...wording } : {}),
+  });
   // Plan 018, unit FT2 (the owner, 2026-12-06, "yes retire it"): wildfire's single sibling sign is retired. With the
   // family on, the engine's statements go on this card unless a triad is posed; the one-sign poser exists only with
   // the test switch `signs=1` (statement-family.ts SIGNS_PARAM), as FS1's flood sign.
@@ -1084,6 +1109,28 @@ export function mountStatement(
       });
       ctx.debug.triads = triadsDebug(triads, WILDFIRE_TRIADS);
     }
+  }
+  // Plan 019, unit F2: bringing a claim back, behind revisit=1: the debug handle gains `revisit(id, runRef)`,
+  // `revisitWhyNot(id, runRef)` and `revisits()` (the linked pairs), as flood's card has them (plan 018 I4). A revisit
+  // is posed only through the handle: when the engine brings a claim back is the engine's policy, which F2 does not
+  // change.
+  if (revisitHere) {
+    const rules: RevisitRules<WildfireSeenEnoughCondition, WildfireSeenEnoughHow> = {
+      table,
+      map: map!,
+      runOpen: wildfireFacts.runOpen,
+      moments: (entries) => wildfireFacts.seenEnough.moments(entries, map!),
+    };
+    const revisitWhyNot = (id: unknown, runRef: unknown): string | null => revisitProblem(record.entries(), id, runRef, currentPage(record.entries()), rules);
+    Object.assign(ctx.debug.statement as object, {
+      revisitWhyNot,
+      revisit: (id: unknown, runRef: unknown) => {
+        if (revisitWhyNot(id, runRef) !== null) return null;
+        const shown = revisitViewOf(record.entries(), id as string, currentPage(record.entries())!, rules, wildfireRunChoices);
+        return shown === null ? null : card.poseRevisit(id as string, shown);
+      },
+      revisits: () => JSON.parse(JSON.stringify(revisitsOf(record.entries(), rules))) as unknown,
+    });
   }
   const withTriads = triads ? { triads, triadsShown: () => triadsShown(record.entries(), WILDFIRE_TRIADS) } : {};
   if (!poser) return { presenter: "activity", pose: (id, supportSeq) => card.pose(id, supportSeq) !== null, card, ...withTriads };
