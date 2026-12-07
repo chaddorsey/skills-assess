@@ -8,6 +8,8 @@
 //  - drafts: the three members are marked proposed, and the statement card, the triad poser, the chooser and an
 //    affordance tour on a Lab page are refused without drafts=1 (nothing PROPOSED shown without it).
 import {
+  LAB_AFFORDANCES,
+  LAB_CLAIM_AFFORDANCES,
   FLOOD_SIGN_WORDINGS,
   FLOOD_STATEMENTS,
   FLOOD_TRIADS,
@@ -59,7 +61,10 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
     expect(labFace.claims!.map).toBe(LAB_CLAIM_MAP);
     expect(labFace.claims!.paths).toBe(LAB_CLAIM_PATHS);
     expect(labFace.claims!.reading).toBe("lab-fold");
-    expect([labFace.claims!.affordances, labFace.claims!.claimAffordances]).toEqual([[], []]);
+    // Plan 016, unit L7 (named by the orchestrator after L7's bail-out, 2026-12-07): L7 fills the lists L5 left empty
+    // (was: toEqual([[], []])).
+    expect(labFace.claims!.affordances).toBe(LAB_AFFORDANCES);
+    expect(labFace.claims!.claimAffordances).toBe(LAB_CLAIM_AFFORDANCES);
     expect(labFace.drafts).toEqual(["statements", "triads", "claims"]);
     expect(curriculumOfClaimsSim("lab")).toBe(labFace);
     expect(readingFlags("lab")).toEqual({ zones: false, fixedPerPage: [], facts: null, pageScoped: true });
