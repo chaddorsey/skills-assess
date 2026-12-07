@@ -314,6 +314,26 @@ export const afterF3: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 019, unit F2b (named in F2's amendment, 2026-12-07): wildfire's adapter declares its facts member
+// (sims/wildfire-model/facts, OD9 PROVISIONAL), so "facts" leaves the wildfire rows' missing lists. The rows stay "no":
+// those features read the facts member only on a page whose curriculum names no engine (curricula/parts.ts
+// `engineFreeFacts`), and wildfire's names "causal"; what they miss is now "statements no engine poses" (`ENGINE_POSES`),
+// in the place "facts" had. Old values, from `afterF3["wildfire-model"]`: statement-card no("facts"); situations
+// no("curriculum.situations", "facts"); wordless-ladder no("curriculum.ladder", "facts"); facts-tiers no("facts");
+// words-box no("facts"). `afterF3` is kept as it was.
+const EP = "statements no engine poses";
+export const afterF2b: { readonly [K in Key]: Capabilities } = {
+  ...afterF3,
+  "wildfire-model": {
+    ...afterF3["wildfire-model"],
+    "statement-card": no(EP),
+    situations: no("curriculum.situations", EP),
+    "wordless-ladder": no("curriculum.ladder", EP),
+    "facts-tiers": no(EP),
+    "words-box": no(EP),
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -325,7 +345,9 @@ const pinsToday = (i: number): void => {
   // `afterL8`, which is `afterL7` except the Lab's situations and wordless-ladder rows. Plan 019 unit F6 (named edit;
   // was `afterL8[key]`): `afterF6`, which is `afterL8` except flood's page-tour and page-change rows.
   // Plan 019 unit F3 (named edit; was `afterF6[key]`): `afterF3`, which is `afterF6` except wildfire's glosses row.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterF3[key]]);
+  // Plan 019, unit F2b (named in F2's amendment; was `afterF3[key]`): `afterF2b`, which is `afterF3` except wildfire's
+  // five rows that read the facts member on a page no engine poses.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterF2b[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

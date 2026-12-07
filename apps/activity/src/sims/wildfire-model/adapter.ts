@@ -41,6 +41,7 @@ import { wildfireRunLifecycle, wildfireRunPhases } from "./run-lifecycle";
 import { wildfireRunRecord } from "./run-record";
 import { wildfireScripts } from "./scripts";
 import { wildfireCurriculum } from "../../curricula/wildfire-830/index";
+import { wildfireFacts } from "./facts/index";
 
 export const WILDFIRE_KEY = "wildfire-model";
 
@@ -65,6 +66,8 @@ export interface WildfireParts extends SimParts {
   readonly engine: WildfireEngine;
   readonly runCapture: typeof wildfireRunHook;
   readonly runRecord: typeof wildfireRunRecord;
+  // Plan 019, unit F2b: wildfire's facts member (S8).
+  readonly facts: typeof wildfireFacts;
 }
 
 export const wildfireAdapter: SimAdapter<WildfireParts> = {
@@ -97,6 +100,12 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   engine: { name: "causal" },
   // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to.
   curriculum: wildfireCurriculum,
+  // Plan 019, unit F2b (F2's amendment of 2026-12-07): wildfire's facts member (S8; facts/index.ts, OD9 PROVISIONAL),
+  // read by the engine's card (features/statement.ts: ask=1, revisit=1). It is not the causal engine's facts
+  // (engine/facts). The features that read a facts member on a page no engine poses (the statements=1 card, facts=1,
+  // the words box, the situations and the recorded chooser) refuse here by the curriculum's engine
+  // (curricula/parts.ts `engineFreeFacts`), not by this member's absence.
+  facts: wildfireFacts,
   // Plan 019, unit A6 (section 3.2, S9): the ids a sentence starter can name, wrapping the thinking frame's own lists
   // (contracts FRAME_VARIABLES, FRAME_OUTCOMES, FRAME_DIRECTIONS, unchanged). Each variable's setting is its own id:
   // the frame's variable ids are the settings the engine's facts read (engine/facts).

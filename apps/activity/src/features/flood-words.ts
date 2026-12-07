@@ -32,6 +32,7 @@ import type { FeatureContext } from "../main";
 import { floodFactsOn } from "./flood-facts";
 import { floodRunChoices } from "./flood-statement";
 import { curriculumFor, resolveSim } from "../curricula/index";
+import { engineFreeFacts } from "../curricula/parts";
 import { mountWordsBox, starterOffer, type WordsBox } from "./words-box";
 
 
@@ -62,8 +63,10 @@ export function mountFloodWords(
 ): FloodWords | null {
   if (!floodFactsOn(search)) return null;
   // Plan 019, unit A7: decided by the facts member, not by the key (`factsRefused` is already set by mountFloodFacts).
+  // Unit F2b: and by the curriculum's engine (curricula/parts.ts `engineFreeFacts`): a simulation whose statements an
+  // engine poses (wildfire's) has the engine's thinking box, and gets no words box though it has a facts member.
   const adapter = resolveSim(ctx.sim);
-  if (adapter?.facts === undefined) return null;
+  if (adapter === null || engineFreeFacts(adapter).facts === null) return null;
   ctx.surface.root.dataset.words = "flood";
   // Plan 019, unit F1: the starter, from the members (null without starters=1, or when a row is not shown here).
   const vocabulary = adapter.starterVocabulary ?? null;

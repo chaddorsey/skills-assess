@@ -51,6 +51,7 @@ import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type Floo
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
 import { curriculumFor, resolveSim } from "../curricula/index";
+import { engineFreeFacts } from "../curricula/parts";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -484,7 +485,9 @@ export function mountSituations(
   // the situations table's chooser; ignored by the recorded path. Absent: exactly as before.
   openView: OpenView | null = null,
 ): FloodChooser | null {
-  if (resolveSim(ctx.sim)?.facts === undefined) return null;
+  // Plan 019, unit F2b: the facts member on a simulation whose curriculum names no engine (curricula/parts.ts
+  // `engineFreeFacts`): wildfire's engine is its chooser (mountEngine), though it has a facts member.
+  if (engineFreeFacts(resolveSim(ctx.sim)).facts === null) return null;
   const curriculum = curriculumFor(ctx.sim);
   const situations = curriculum?.situations as { readonly defaults: FloodScaffoldDecisions; readonly rows?: unknown } | undefined;
   // Plan 016, unit L8: the flood scaffold evaluates flood's rows (FLOOD_SITUATION_ROWS) and the flood ladder realises flood's

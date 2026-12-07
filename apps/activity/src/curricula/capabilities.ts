@@ -14,7 +14,7 @@
 import type { SimAdapter } from "@hazbot/contracts";
 import { DEFAULTS_PROFILE } from "../defaults";
 import type { CurriculumMember } from "@hazbot/contracts";
-import { curriculumParts, simParts } from "./parts";
+import { curriculumParts, engineFreeFacts, simParts } from "./parts";
 import { reaches } from "./index";
 
 export const FEATURES = [
@@ -101,7 +101,12 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
   const member = (m: CurriculumMember): string | null => (curriculum === null || curriculum[m] === null ? `curriculum.${m}` : reached ? null : CP);
   const key = adapter.key;
   const engine = adapter.engine !== undefined ? null : "engine";
-  const facts = adapter.facts !== undefined ? null : "facts";
+  // Plan 019, unit F2b: the features that read the facts member on a page no engine poses (parts.ts `engineFreeFacts`)
+  // miss "facts" when there is none, or ENGINE_POSES when the simulation's curriculum names an engine (wildfire's).
+  // Resources and glosses read the facts member only where their table needs it, by presence as before (their
+  // features ask the same: features/resources.ts, features/glosses.ts); `factsPresent`.
+  const facts = engineFreeFacts(adapter).missing;
+  const factsPresent = adapter.facts !== undefined ? null : "facts";
   const row = (feature: Feature): Capability => {
     switch (feature) {
       case "bridge":
@@ -142,7 +147,7 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
       case "resources":
         // Plan 019, unit R2: the facts member only where the table's triggers read facts (flood's `exposed` and
         // `stanceNoRunCanShow`; features/resources.ts asks the same); a curriculum with no table needs it as before.
-        return needs([member("resources"), resourcesReadFacts(adapter) ? facts : null]);
+        return needs([member("resources"), resourcesReadFacts(adapter) ? factsPresent : null]);
       case "situations":
         // The situations table reads the claims machinery (its rows pose claims' cards).
         return needs([member("situations"), member("claims"), facts]);
@@ -151,7 +156,7 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
       case "glosses":
         // Plan 019, unit F3: the facts member only where the table has a moment-timed gloss (flood's floodplain);
         // features/glosses.ts asks the same.
-        return needs([member("glosses"), glossesReadFacts(adapter) ? facts : null]);
+        return needs([member("glosses"), glossesReadFacts(adapter) ? factsPresent : null]);
       case "inspector":
         return engine === null ? ON : part("engine");
       case "companion":

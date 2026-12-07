@@ -120,7 +120,9 @@ import { askOn, bearsOnRunsIn, mountStatementCard, revisitOn, revisitProblem, re
 import { curriculumFor } from "../curricula/index";
 // Plan 019, unit F2: wildfire's facts (not the engine's: sims/wildfire-model/facts/index.ts), read by the engine card's
 // revisit rule. The engine card is wildfire's (mounted only with engine=causal), as its run choices (./thinking) are.
-import { wildfireFacts, type WildfireSeenEnoughCondition, type WildfireSeenEnoughHow } from "../sims/wildfire-model/facts/index";
+// Unit F2b: the facts are read from the simulation's adapter (`adapter.facts`, S8), not imported; only their types are.
+import type { WildfireFactsMember, WildfireSeenEnoughCondition, WildfireSeenEnoughHow } from "../sims/wildfire-model/facts/index";
+import { resolveSim } from "../curricula/index";
 
 export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 // Plan 012, G15: `responses`, when a row has it, decides whether the card
@@ -1027,6 +1029,13 @@ export interface StatementFamily {
   readonly dispatch: FamilyDispatch;
 }
 
+// Plan 019, unit F2b: whether a simulation's facts member gives what the engine card's revisit reads: `runOpen` and
+// seen-enough moments over a claims map (`seenEnough.moments`; wildfire's, sims/wildfire-model/facts, OD9 PROVISIONAL).
+function isMomentFacts(f: unknown): f is WildfireFactsMember {
+  const m = f as { runOpen?: unknown; seenEnough?: { moments?: unknown } } | null | undefined;
+  return m != null && typeof m.runOpen === "function" && typeof m.seenEnough?.moments === "function";
+}
+
 // Mounted from main.ts with the thinking box (only with `engine=causal`).
 // Without `family`, exactly T3's and T5's page card. With it, the engine's
 // statements are posed by a sibling (features/statement-family.ts), and the
@@ -1051,7 +1060,11 @@ export function mountStatement(
   const curriculum = ctx.sim ? curriculumFor(ctx.sim) : null;
   const map = curriculum?.claims?.map ?? null;
   const ask = askOn(search) && map !== null;
-  const revisitHere = revisitOn(search) && map !== null;
+  // Plan 019, unit F2b: the simulation's facts member (wildfire's, on its adapter), when it gives seen-enough moments
+  // (`isMomentFacts`); without one, no revisit (no simulation without an engine mounts this card).
+  const simFacts = ctx.sim ? resolveSim(ctx.sim)?.facts : undefined;
+  const momentFacts = isMomentFacts(simFacts) ? simFacts : null;
+  const revisitHere = revisitOn(search) && map !== null && momentFacts !== null;
   const wording = { wording: curriculum?.wording ?? null };
   const card = mountStatementCard(ctx.surface.thinking, record, table, {
     certainty: certaintyOn(search),
@@ -1118,8 +1131,8 @@ export function mountStatement(
     const rules: RevisitRules<WildfireSeenEnoughCondition, WildfireSeenEnoughHow> = {
       table,
       map: map!,
-      runOpen: wildfireFacts.runOpen,
-      moments: (entries) => wildfireFacts.seenEnough.moments(entries, map!),
+      runOpen: momentFacts!.runOpen,
+      moments: (entries) => momentFacts!.seenEnough.moments(entries, map!),
     };
     const revisitWhyNot = (id: unknown, runRef: unknown): string | null => revisitProblem(record.entries(), id, runRef, currentPage(record.entries()), rules);
     Object.assign(ctx.debug.statement as object, {
