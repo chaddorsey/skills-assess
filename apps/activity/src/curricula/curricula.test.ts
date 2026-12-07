@@ -81,7 +81,9 @@ describe("plan 019 A7: glosses, resources, ladder and situations on the flood cu
       "wildfire-model": ["resources"],
       "flooding-model": [...members],
       "connected-bio-spaces": [],
-      lab: [],
+      // Plan 016, unit L8 (named by the orchestrator after L8's bail-out, 2026-12-07): the Lab face's own ladder and
+      // situations tables (LAB_LADDER_TARGET_TABLE, LAB_SITUATION_ROWS), not flood's (was: lab: []).
+      lab: ["ladder", "situations"],
     });
   });
 });

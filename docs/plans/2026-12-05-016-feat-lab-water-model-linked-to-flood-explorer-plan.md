@@ -1083,6 +1083,12 @@ missed it; the L1 agent stopped on it, and the owner, asked, said "yes - make it
   exactly on the synthetic entries its test lists and on nothing in `fixtures/flooding-model`; `flood-situations.spec.ts`,
   `m-flood-scaffold.spec.ts` pass UNEDITED; capability rows `situations`, `wordless-ladder` ON for `lab` (named edit).
 - **Bail-outs:** a flood row's firing changes; a move needs an action type, target kind, rejection code or hold.
+- **Amended 2026-12-07 by the orchestrator after L8's bail-out** (`docs/completion/016-L8.md`): named edit
+  `curricula/curricula.test.ts` line 80 `lab: []` becomes `lab: ["ladder", "situations"]`. `labFace.drafts` is left as
+  L5 set it: every reader of the new members also reads the claims member, which is in `drafts`, so nothing runs
+  without `drafts=1`. Accepted: the companion rows on `labFace.situations.hosted` (machinery until plan 019 F5); no page
+  mounts the Lab rows yet (the flood scheduler is not generalised here, to keep H2 and flood rows safe); L9 states
+  what it needs of a live mount.
 
 #### L9: the end-to-end milestone (`m-lab.spec.ts`), and L10: REVIEW GATE
 
