@@ -118,6 +118,7 @@ import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type Family
 import { runLabel } from "./thinking";
 import { mountStatementCard, statementCurriculum } from "./statement-mount";
 import { resolveSim } from "../curricula/index";
+import { engineFreeFacts } from "../curricula/parts";
 import { onPage } from "../curricula/open-pages";
 import type { OpenView } from "./open-statements";
 
@@ -374,7 +375,13 @@ export function mountFloodStatement(
   if (!floodStatementsOn(search)) return null;
   const curriculum = statementCurriculum(ctx.sim);
   if (curriculum === null) {
-    const reason = `statements=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
+    // Plan 019, unit F2b: a simulation with a facts member whose curriculum's statements an engine poses (wildfire's)
+    // is refused for that, in those words (curricula/parts.ts `engineFreeFacts`); any other, in the words it had.
+    const engineFree = engineFreeFacts(resolveSim(ctx.sim));
+    const reason =
+      engineFree.missing === "statements no engine poses"
+        ? `statements=1 is refused: ${engineFree.why}`
+        : `statements=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
     ctx.debug.statementsRefused = reason;
     console.warn(reason);
     return null;
@@ -401,8 +408,9 @@ export function mountFloodStatement(
   // Plan 019, unit A4: the curriculum's statements (K2) and triads (K3), through the one card mount.
   const statements = curriculum.statements!;
   // Plan 019, unit A6: the simulation's facts member (statementCurriculum requires one): whether a run is open, and D8.
+  // Unit F2b: read through the same predicate statementCurriculum asked (curricula/parts.ts `engineFreeFacts`).
   const adapter = resolveSim(ctx.sim)!;
-  const facts = adapter.facts!;
+  const facts = engineFreeFacts(adapter).facts!;
   const triadBank = curriculum.triads ?? [];
   // Plan 016, unit L5: on a curriculum whose statement table is not flood's (the Lab face), the posing rules and the
   // run choices read that simulation's members (PoseMembers); flood's table keeps flood's rules, unchanged.

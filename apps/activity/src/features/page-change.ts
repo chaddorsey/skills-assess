@@ -223,8 +223,9 @@ export interface PageChangeOptions {
   // Updates the page's address to the new page; defaults to history.replaceState.
   readonly setAddress?: (page: string) => void;
   // Plan 019, unit F6: whether a run is open, by the simulation's own lifecycle (its facts member's `runOpen`: flood's
-  // re-watch of a finished run opens no run, which the record's generic tracker would count as open). Absent (wildfire,
-  // which has no facts member): `runOpen` above, exactly as before.
+  // re-watch of a finished run opens no run, which the record's generic tracker would count as open). Absent: `runOpen`
+  // above, exactly as before. Plan 019, unit F2b: wildfire now has a facts member, whose `runOpen` (sims/wildfire-model/
+  // facts `wildfireRunOpen`) is the same tracker over the same entries as `runOpen` above, so wildfire's is unchanged.
   readonly runOpen?: (entries: readonly EvidenceEntry[]) => boolean;
   // Plan 005, V2 (B5): true while a run has ended, is not saved, and could
   // still be saved (features/saved-runs.ts). Only the status line reads it:

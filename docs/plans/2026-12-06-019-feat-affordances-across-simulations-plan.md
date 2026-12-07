@@ -620,6 +620,16 @@ The orchestrator reruns every gate and one queued pass of every spec (profile OF
   a small unit before DF3. Also open: OD9's moment is read as "natural end, or a pause with something burned and a
   zero last hourly burn rate in every zone"; the zero-rate reading is the agent's interpretation.
 
+- **F2b built 2026-12-07 (`docs/completion/019-F2b.md`); orchestrator rulings:** (1) in `capabilities.test.ts` the
+  wildfire rows' "facts" is REPLACED by "statements no engine poses", not dropped (dropping would mark statement-card,
+  facts-tiers and words-box on-capable on wildfire, which refuses them); accepted. (2) The guard
+  `engineFreeFacts(adapter)` (`curricula/parts.ts`) checks the curriculum's `claims.engine`, not a new facts-member
+  declaration (no shape separates wildfire's facts from flood's and the Lab's); shape is checked where read
+  (`isFloodFoldFacts`, `isMomentFacts`); accepted. (3) The words box and the chooser log no refusal reason on wildfire
+  (their unedited tests require an empty debug handle); accepted. Consequence for F4: `mountSituations` refuses any
+  curriculum whose engine poses its statements, so F4 must change that guard for situations on wildfire (a named edit
+  there, with old value).
+
 ### F3: glosses on wildfire
 
 - **Depends on:** F2; owner content (wildfire gloss rows, drafted here).

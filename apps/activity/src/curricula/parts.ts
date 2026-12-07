@@ -126,3 +126,38 @@ export function curriculumParts(curriculum: unknown, sim: { readonly key?: strin
   }
   return out as CurriculumPartsChecked;
 }
+
+// ---- Plan 019, unit F2b: the facts member the engine-free features read ---------------------------------------------
+//
+// Six features read a simulation's facts member (S8) on a page whose curriculum's statements no engine poses: the
+// statements=1 card (features/statement-mount.ts `statementCurriculum`, features/flood-statement.ts), facts=1's facts
+// and time course (features/flood-facts.ts), the words box (features/flood-words.ts, features/words-box.ts), and the
+// situations table and recorded chooser (features/engine.ts `mountSituations`, `mountFloodChooser`). A simulation whose
+// curriculum names the engine that poses its statements (the claims member's `engine`, contracts `CurriculumClaims`:
+// wildfire's "causal") has each of these from its engine instead (the engine's card, its thinking box, its policy as the
+// chooser, its own facts); its facts member (wildfire's, sims/wildfire-model/facts) is read by the engine's card only
+// (features/statement.ts). So these features decide by both members they need, never by the facts member's presence
+// alone (plan 019, F2's amendment of 2026-12-07; until unit F2b wildfire had no facts member, and presence was enough).
+//
+// `missing` is the word a capability row names (curricula/capabilities.ts): "facts" when the simulation has no facts
+// member (as before F2b), ENGINE_POSES when it has one but an engine poses its curriculum's statements. `why` is the
+// stated reason, phrased to follow "<switch> is refused: ".
+export const ENGINE_POSES = "statements no engine poses";
+
+export type EngineFreeFacts =
+  | { readonly facts: SimFacts; readonly missing: null; readonly why: null }
+  | { readonly facts: null; readonly missing: "facts" | typeof ENGINE_POSES; readonly why: string };
+
+export function engineFreeFacts(sim: { readonly key?: string; readonly facts?: unknown; readonly curriculum?: Curriculum } | null): EngineFreeFacts {
+  const who = `the simulation${sim?.key ? ` "${sim.key}"` : ""}`;
+  if (sim === null || !isSimFacts(sim.facts)) return { facts: null, missing: "facts", why: `${who} has no facts member` };
+  const engine = sim.curriculum?.claims?.engine;
+  if (engine !== undefined) {
+    return {
+      facts: null,
+      missing: ENGINE_POSES,
+      why: `${who} has a facts member, but the engine "${engine}" poses its curriculum's statements (the engine's own card, thinking box and chooser serve its pages)`,
+    };
+  }
+  return { facts: sim.facts, missing: null, why: null };
+}

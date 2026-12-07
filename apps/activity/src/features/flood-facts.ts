@@ -70,6 +70,7 @@ import type { EvidenceRecord } from "../evidence/record";
 import { expectedPointsOf, isSeriesTimeCourse, timeCourseDraft, timeCourseWanted, type TimeCourseSeries } from "../evidence/time-course";
 import type { FloodFactsMember } from "../sims/flooding-model/facts/index";
 import { resolveSim } from "../curricula/index";
+import { engineFreeFacts } from "../curricula/parts";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import { createFloodRunTracker, floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import type { FeatureContext } from "../main";
@@ -137,6 +138,17 @@ export interface LiveReadOptions {
   readonly every?: (fn: () => void, ms: number) => () => void;
 }
 
+// Plan 019, unit F2b: whether a facts member is of flood's record-fold shape (sims/flooding-model/facts/index.ts
+// `FloodFactsMember`), the shape this mount's `facts()` and its readers assume: `fold` and `runOpen` (S8), with flood's
+// own `pausedPastPeak` (D8), `consulted` and `seenEnough.liveReads`. Wildfire's member (no pause past the peak, its
+// seen-enough moments by OD9) and the Lab's (its state read in the frame) are not.
+export const FLOOD_FOLD_SHAPE = "fold, runOpen, pausedPastPeak, consulted, seenEnough.liveReads";
+export function isFloodFoldFacts(f: unknown): f is FloodFactsMember {
+  const m = f as { fold?: unknown; runOpen?: unknown; pausedPastPeak?: unknown; consulted?: unknown; seenEnough?: { liveReads?: unknown } } | null | undefined;
+  const fn = (x: unknown): boolean => typeof x === "function";
+  return m != null && fn(m.fold) && fn(m.runOpen) && fn(m.pausedPastPeak) && fn(m.consulted) && fn(m.seenEnough?.liveReads);
+}
+
 const isNaturalEnd = (e: StreamEvent): boolean =>
   e.name === "SimulationEnded" && (e.data as { reason?: unknown } | null | undefined)?.reason === "ByItself";
 
@@ -154,18 +166,27 @@ export function mountFloodFacts(
 ): FloodFactsHandle | null {
   if (!floodFactsOn(search)) return null;
   // Plan 019, unit A6: decided by the simulation's facts member (sims/flooding-model/facts/index.ts), not by its key.
-  // The refusal keeps its words, which name flood: flood is the one simulation today with a facts member (and
-  // features/flood-facts.test.ts pins them).
-  const simFacts = resolveSim(ctx.sim)?.facts as FloodFactsMember | undefined;
+  // Unit F2b: by what this mount reads, never by the member's presence alone. The member must be read on a page whose
+  // curriculum names no engine (curricula/parts.ts `engineFreeFacts`: wildfire's engine has its own facts, and its facts
+  // member is its engine card's), and be of flood's record-fold shape (`isFloodFoldFacts`, below; it replaces A6's cast).
+  // A simulation with no facts member (Connected Bio's) is refused in the words it had, which name flood's switch.
+  const adapter = resolveSim(ctx.sim);
+  const engineFree = engineFreeFacts(adapter);
   // Plan 016, unit L4: a facts member that reads its state in the frame (`series.read`; the Lab's) is mounted by
   // features/lab-facts.ts, not here: nothing of this mount is created, and nothing is refused.
-  if (isStateReadFacts(simFacts)) return null;
-  if (simFacts === undefined) {
-    const reason = `facts=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
+  if (isStateReadFacts(engineFree.facts)) return null;
+  if (!isFloodFoldFacts(engineFree.facts)) {
+    const reason =
+      engineFree.missing === "facts"
+        ? `facts=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`
+        : engineFree.why !== null
+          ? `facts=1 is refused: ${engineFree.why}`
+          : `facts=1 is refused: the simulation "${ctx.sim.key}" has a facts member that is not of flood's record-fold shape (${FLOOD_FOLD_SHAPE})`;
     ctx.debug.factsRefused = reason;
     console.warn(reason);
     return null;
   }
+  const simFacts: FloodFactsMember = engineFree.facts;
   const log: TimeCourseLogLine[] = [];
   const frame = ctx.frame;
   const read: TimeCourseReader | null = readTimeCourse ?? (frame ? (n) => readFloodTimeCourse(createReachIn(frame), n) : null);
