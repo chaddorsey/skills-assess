@@ -96,6 +96,7 @@ import {
   type StatePosition,
 } from "../evidence/saved";
 import { noteOf, noteText } from "../evidence/note";
+import { frameView } from "../evidence/frames";
 import { pageSearch } from "../defaults";
 import { simUrl } from "../sim-frame";
 import { draftsOn } from "./scaffold-words";
@@ -265,9 +266,17 @@ export interface CardContext {
   readonly sim?: RunsSim;
 }
 
-export function cardModel(entries: readonly EvidenceEntry[], saved: SavedEntry, state: unknown, c: CardContext): CardModel {
-  const member = runRecordOf(c.sim);
-  const lifecycle = runLifecycleOf(c.sim);
+// Plan 016, unit L6b: the simulation whose member builds a saved item's card: its `frame`'s (a companion simulation's
+// item, evidence/frames.ts), else the page's own. Read over that frame's view of the record (`frameView`).
+export function cardSimOf(saved: SavedEntry, host: RunsSim | undefined): RunsSim | undefined {
+  return saved.frame ? { key: saved.frame } : host;
+}
+
+export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, state: unknown, c: CardContext): CardModel {
+  const sim = cardSimOf(saved, c.sim);
+  const entries = saved.frame ? frameView(all, saved.frame) : all;
+  const member = runRecordOf(sim);
+  const lifecycle = runLifecycleOf(sim);
   const start = entries.find((e) => e.seq === saved.startedSeq);
   const completed = deriveRunCores(entries, lifecycle).find((r) => r.core.startedSeq === saved.startedSeq);
   const runText = completed ? runTitle(completed.core.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
@@ -511,8 +520,10 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     readonly offer: ReplayOffer;
     readonly label: "differs" | null;
   }
+  // Plan 016, unit L6b: the viewer replays the page's own simulation's items (its run port and frame); a companion's
+  // item (`frame`) is not offered a Replay here (no words: the offer is not shown).
   const cardReplay = (entries: readonly EvidenceEntry[], saved: SavedEntry, piece: unknown): CardReplay => ({
-    offer: viewer
+    offer: viewer && !saved.frame
       ? replayOffer({ saved, piece, build: o.run?.build() ?? null, running: phase.current.phase === "running", member })
       : { shown: false, why: null },
     label: replayLabel(entries, saved.item),
