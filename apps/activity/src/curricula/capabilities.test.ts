@@ -219,7 +219,21 @@ export const afterL1: { readonly [K in Key]: Capabilities } = {
 // from `afterL1.lab` (= `afterRetrofit.lab`): facts-tiers no("facts"); words-box no("facts"). `afterL1` is kept as it was.
 export const afterL4: { readonly [K in Key]: Capabilities } = {
   ...afterL1,
-  lab: { ...afterL1.lab, "facts-tiers": ON, "words-box": ON },
+  lab: {
+    ...afterL1.lab,
+    "facts-tiers": ON,
+    "words-box": ON,
+    // Named by the orchestrator after L4's bail-out (plan 016 6b.3, L4 amendment, 2026-12-07): the Lab no longer lacks
+    // "facts", so it leaves these rows' missing lists; status stays no. Old values: statement-card
+    // no("curriculum.statements","facts"); resources no("curriculum.resources","facts"); glosses
+    // no("curriculum.glosses","facts"); wordless-ladder no("curriculum.ladder","facts"); situations
+    // no("curriculum.situations","curriculum.claims","facts").
+    "statement-card": no("curriculum.statements"),
+    resources: no("curriculum.resources"),
+    glosses: no("curriculum.glosses"),
+    "wordless-ladder": no("curriculum.ladder"),
+    situations: no("curriculum.situations", "curriculum.claims"),
+  },
 };
 
 const pinsToday = (i: number): void => {

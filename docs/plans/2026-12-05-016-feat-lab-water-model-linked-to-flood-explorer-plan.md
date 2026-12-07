@@ -936,6 +936,14 @@ missed it; the L1 agent stopped on it, and the owner, asked, said "yes - make it
   edit) and nothing else changes; standard gates.
 - **Bail-outs:** the `time-course` type cannot take a `sim: "lab"` variant without changing a schema sha1 or a flood
   fixture; a reading needs a patch.
+- **Amended 2026-12-07 by the orchestrator after L4's bail-out** (`docs/completion/016-L4.md`): two more named edits,
+  each a direct consequence of the Lab gaining `facts` and `starterVocabulary`: (1) `capabilities.test.ts` `afterL4.lab`
+  drops `"facts"` from the missing lists of `statement-card`, `resources`, `glosses`, `wordless-ladder`, `situations`
+  (statuses stay `no`); (2) `facts-member.test.ts` `has("facts")` becomes `["flooding-model","lab"]` and
+  `has("starterVocabulary")` `["wildfire-model","flooding-model","lab"]`, title amended. Also accepted: the Lab's
+  starter rows under their own key `labStarters` (L2's `companions` precedent); flood readers skip entries with
+  `sim: "lab"` (guard `sim !== "lab"`, because `e2-offline.test.ts` injects `time-course` entries with no `sim`: the
+  guard `sim === "flooding-model"` moved H2 to `90805c15…`, recorded in the note).
 
 #### L5: the Lab's claims content on its face (K2, K3, K4), linked pieces, the owner's review
 
