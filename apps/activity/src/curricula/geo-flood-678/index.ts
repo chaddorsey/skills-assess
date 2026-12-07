@@ -20,8 +20,10 @@ import {
   FLOOD_STATEMENT_IDS,
   FLOOD_STATEMENTS,
   FLOOD_SCAFFOLD_WORDS,
+  FLOOD_STARTER_WORDS,
   FLOOD_TRIADS,
   type Curriculum,
+  type StarterWording,
 } from "@hazbot/contracts";
 import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE } from "../../engine/ladder/flood-targets";
 import { FLOOD_GLOSSES, type GlossSpec } from "./glosses";
@@ -35,7 +37,7 @@ export interface FloodCurriculumParts {
   readonly ladder: { readonly targets: typeof FLOOD_LADDER_TARGET_TABLE; readonly ceiling: typeof FLOOD_LADDER_CEILING };
   readonly situations: { readonly defaults: FloodScaffoldDecisions; readonly rows: readonly FloodSituationRow[] };
   readonly openPages: unknown;
-  readonly starters: unknown;
+  readonly starters: StarterWording;
   readonly reporting: unknown;
 }
 
@@ -54,6 +56,9 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
   // K5 (unit A5): the interface wording rows (contracts' generated FLOOD_SCAFFOLD_WORDS, all 88, unchanged). The rows
   // that name no simulation are also the common table (COMMON_SCAFFOLD_WORDS), read after a curriculum's own.
   wording: FLOOD_SCAFFOLD_WORDS,
+  // K6 (unit F1): the words of the sentence starter, rows W-ST-* (contracts' generated FLOOD_STARTER_WORDS, from the
+  // authored flood wording document's `starters`), all draft: the owner's alone (OD3).
+  starters: { prefix: "W-ST-", rows: FLOOD_STARTER_WORDS },
   // K7 to K10 (unit A7): the gloss table, the resource table, the wordless ladder's targets and ceiling (engine/ladder/
   // flood-targets.ts, unchanged), and the situations table's parameters (the owner's D3 to D10 defaults) and rows. The
   // gloss, resource and situations tables were moved verbatim into this folder from features/glosses.ts,

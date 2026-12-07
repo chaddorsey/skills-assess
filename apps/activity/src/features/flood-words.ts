@@ -18,14 +18,21 @@
 //
 // Where it sits: the page's thinking region (left column), below the C13
 // statement card when that is on too. Our column, never over the simulation.
-import type { EvidenceEntry, FloodThinkingFact } from "@hazbot/contracts";
+//
+// Plan 019, unit F1: the box itself is now the common words box
+// (features/words-box.ts); this file is its flood mount. Without `starters=1`
+// the box's DOM and behaviour are exactly as before. With `starters=1` the box
+// offers flood's optional sentence starter (the adapter's starterVocabulary,
+// the curriculum's starters member: draft rows W-ST-*, shown only with
+// drafts=1 and marked), and a version built with it carries `starter`.
+import type { FloodThinkingFact, StarterWording } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import { floodThinkingFact } from "../sims/flooding-model/facts/thinking";
 import type { FeatureContext } from "../main";
 import { floodFactsOn } from "./flood-facts";
 import { floodRunChoices } from "./flood-statement";
-import { latestVersions, planSave, runLabel } from "./thinking";
-import { resolveSim } from "../curricula/index";
+import { curriculumFor, resolveSim } from "../curricula/index";
+import { mountWordsBox, starterOffer, type WordsBox } from "./words-box";
 
 
 // Student-facing wording of the box. Approved as written by the owner,
@@ -43,18 +50,9 @@ export const FLOOD_WORDS = {
   nothingYet: "Write something first.",
 } as const;
 
-export interface FloodWords {
-  // What is on screen now: the text and the chosen run (null for none).
-  values(): { text: string; run: number | null };
+export interface FloodWords extends WordsBox {
   thinking(): FloodThinkingFact;
 }
-
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<Record<string, string>> = {}, text?: string): HTMLElementTagNameMap[K] => {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) if (v !== undefined) node.setAttribute(k, v);
-  if (text !== undefined) node.textContent = text;
-  return node;
-};
 
 export function mountFloodWords(
   ctx: Pick<FeatureContext, "sim" | "surface" | "debug">,
@@ -64,86 +62,27 @@ export function mountFloodWords(
 ): FloodWords | null {
   if (!floodFactsOn(search)) return null;
   // Plan 019, unit A7: decided by the facts member, not by the key (`factsRefused` is already set by mountFloodFacts).
-  if (resolveSim(ctx.sim)?.facts === undefined) return null;
+  const adapter = resolveSim(ctx.sim);
+  if (adapter?.facts === undefined) return null;
   ctx.surface.root.dataset.words = "flood";
-  const W = FLOOD_WORDS;
-  const pageEntries = (): EvidenceEntry[] => record.entries().filter((e) => e.rung === page);
-
-  const set = el("fieldset", { class: "thinking-box", "data-testid": "flood-words" });
-  set.append(el("legend", {}, W.legend));
-  const area = el("textarea", { id: "flood-words-text", rows: "3", "data-testid": "flood-words-text" });
-  const runSel = el("select", { id: "flood-words-run", "data-testid": "flood-words-run" });
-  const save = el("button", { type: "button", class: "thinking-save", "data-testid": "flood-words-save" }, W.save);
-  const status = el("span", { class: "thinking-status", role: "status", "aria-live": "polite", "data-testid": "flood-words-status" });
-  set.append(
-    el("label", { for: "flood-words-text" }, W.label),
-    area,
-    el("label", { for: "flood-words-run" }, W.runSlot),
-    runSel,
-    save,
-    status,
-  );
-  ctx.surface.thinking.append(set);
-
-  const refreshRuns = (): void => {
-    const chosen = runSel.value;
-    const options = [el("option", { value: "" }, W.noRun)];
-    for (const c of floodRunChoices(record.entries())) options.push(el("option", { value: String(c.run) }, `${c.label}: ${c.description}`));
-    if (chosen && !options.some((o) => o.value === chosen)) options.push(el("option", { value: chosen }, runLabel(Number(chosen))));
-    runSel.replaceChildren(...options);
-    runSel.value = chosen;
-  };
-  const chosenRun = (): number | null => {
-    const n = Number(runSel.value);
-    return runSel.value !== "" && Number.isInteger(n) ? n : null;
-  };
-
-  const doSave = (explicit: boolean): void => {
-    const run = chosenRun();
-    const draft = planSave(pageEntries(), "think", {
-      text: area.value,
-      because: "",
-      frame: null,
-      evidence: run === null ? [] : [{ kind: "run", run }],
-    });
-    if (draft) {
-      record.append(draft);
-      status.textContent = W.saved;
-    } else if (explicit) {
-      status.textContent = area.value.trim() ? W.alreadySaved : W.nothingYet;
-    }
-  };
-  save.addEventListener("click", () => doSave(true));
-  set.addEventListener("input", () => (status.textContent = ""));
-  set.addEventListener("change", () => (status.textContent = ""));
-  // Saves when focus leaves the whole box (moving between its parts does not count).
-  set.addEventListener("focusout", (ev) => {
-    const next = (ev as FocusEvent).relatedTarget as Node | null;
-    if (!next || !set.contains(next)) doSave(false);
+  // Plan 019, unit F1: the starter, from the members (null without starters=1, or when a row is not shown here).
+  const vocabulary = adapter.starterVocabulary ?? null;
+  const starters = curriculumFor(ctx.sim)?.starters as StarterWording | undefined;
+  const box = mountWordsBox(ctx, record, page, {
+    name: "flood-words",
+    words: FLOOD_WORDS,
+    runChoices: floodRunChoices,
+    starter: starterOffer(vocabulary, starters ?? null, search),
+    vocabulary,
   });
-  // A run finishing adds a choice to the run slot.
-  record.subscribe((e) => {
-    if (e.kind === "student-event" && e.name === "SimulationEnded") refreshRuns();
-  });
-
-  // Restore this page's latest version from the record.
-  refreshRuns();
-  const latest = latestVersions(pageEntries()).think;
-  if (latest) {
-    area.value = latest.text;
-    const ref = latest.evidence.find((x) => x.kind === "run");
-    if (ref && ref.kind === "run") {
-      if (!Array.from(runSel.options).some((o) => o.value === String(ref.run))) runSel.append(el("option", { value: String(ref.run) }, runLabel(ref.run)));
-      runSel.value = String(ref.run);
-    }
-  }
 
   const feature: FloodWords = {
-    values: () => ({ text: area.value, run: chosenRun() }),
+    ...box,
     thinking: () => floodThinkingFact(record.entries(), page),
   };
   ctx.debug.floodWords = {
     values: () => feature.values(),
+    starter: () => feature.starter(),
     thinking: () => JSON.parse(JSON.stringify(feature.thinking())) as FloodThinkingFact,
   };
   return feature;

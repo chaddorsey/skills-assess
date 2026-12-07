@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
-import { AUTHORED, COMMON, COMMON_TS_OUT, TS_OUT, build, checkCommitted, checkCommon, checkTable, renderSheet, renderTs, rowLine, run, wordsOfCell } from './pedagogy-scaffold-wording.mjs';
+import { AUTHORED, COMMON, COMMON_TS_OUT, STARTERS_TS_OUT, TS_OUT, build, checkCommitted, checkCommon, checkTable, renderSheet, renderTs, rowLine, run, wordsOfCell } from './pedagogy-scaffold-wording.mjs';
 
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const doc = () => JSON.parse(read(AUTHORED));
@@ -155,4 +155,28 @@ test('A5: the common list refuses an id the flood table does not hold, a repeate
   assert.ok(checkCommon({ ...ok, ids: [...ok.ids, 'W1-nope'] }, d).some((e) => /common id "W1-nope" is not a row/.test(e)));
   assert.ok(checkCommon({ ...ok, ids: [...ok.ids, ok.ids[0]] }, d).some((e) => /appears twice/.test(e)));
   assert.ok(checkCommon({ ...ok, from: 'x.json' }, d).some((e) => /"from" is "x.json"/.test(e)));
+});
+
+// Plan 019, unit F1: the starter rows (W-ST-*), under the document's own key `starters`: all draft (OD3, the owner's
+// alone), checked by W0's rules, written to their own table; the 88 rows, their table and the review sheet unchanged.
+test('F1: the starter rows are 16 drafts W-ST-*, outside rows; their table is rowLine of each, and neither the flood table nor the sheet holds them', () => {
+  const d = doc();
+  assert.equal(d.starters.length, 16);
+  assert.ok(d.starters.every((r) => r.status === 'draft' && /^W-ST-/.test(r.id) && r.section === 'W-ST'));
+  assert.ok(d.rows.every((r) => !r.id.startsWith('W-ST-')));
+  const startersTs = read(STARTERS_TS_OUT);
+  assert.deepEqual(startersTs.split('\n').filter((l) => l.startsWith('  {"id":')), d.starters.map(rowLine));
+  assert.ok(!read(TS_OUT).includes('W-ST-'));
+  assert.ok(!read(d.sheet).includes('W-ST-'));
+  assert.equal(build().startersTs, startersTs);
+});
+
+test('F1: the check refuses a starter row that is not a draft, an id not W-ST-<name>, an id repeated across the lists, and words that differ from the draft cell', () => {
+  const mut = (fn, re) => { const d = doc(); fn(d); assert.ok(checkTable(d).some((e) => re.test(e)), String(re)); };
+  mut((d) => { const r = d.starters[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-ST-legend: a starter row is approved/);
+  mut((d) => { d.starters[0].id = 'W99-legend'; }, /row id "W99-legend" is not W-ST-<name>/);
+  mut((d) => { d.starters.push({ ...d.starters[0] }); }, /row id W-ST-legend appears twice/);
+  mut((d) => { d.starters[0].text = 'Start here'; }, /W-ST-legend: text and parts are not what the draft cell holds/);
+  mut((d) => { d.starters = {}; }, /starters is not a list/);
+  assert.deepEqual(checkTable(doc()), []);
 });

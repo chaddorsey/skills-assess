@@ -63,6 +63,16 @@ export interface CurriculumPages {
   readonly ids: readonly string[];
 }
 
+// K6 (plan 019, unit F1): the words of a simulation's sentence starter, as wording rows with status (scaffold-words'
+// rules: a draft shows only with drafts=1, marked). Rows are found by id: `<prefix>variable-<id>`, `<prefix>outcome-<id>`
+// and `<prefix>direction-<id>` for each id of the simulation's starterVocabulary, and the box's own lines
+// `<prefix>legend`, `<prefix>choose`, `<prefix>slot-variable`, `<prefix>slot-outcome`, `<prefix>slot-direction` and
+// `<prefix>sentence` (whose text holds {variable}, {outcome} and {direction}).
+export interface StarterWording {
+  readonly prefix: string;
+  readonly rows: readonly ScaffoldWordRow[];
+}
+
 // The members whose types live outside contracts. A curriculum narrows them; the defaults leave them open.
 export interface CurriculumParts {
   readonly glosses: unknown;

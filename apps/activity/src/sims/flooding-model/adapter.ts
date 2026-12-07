@@ -18,6 +18,7 @@
 import {
   FLOOD_ANCHORS,
   FLOOD_OPEN_PAGE_SWITCH,
+  FRAME_DIRECTIONS,
   FLOOD_GRAPH_SERIES,
   FLOOD_KEY,
   FLOOD_REGION_NAMES,
@@ -102,4 +103,13 @@ export const floodAdapter: SimAdapter<FloodParts> = {
   curriculum: floodCurriculum,
   // Plan 019, unit A6 (section 3.2, S8): flood's facts member (facts/index.ts; every function flood's own, unchanged).
   facts: floodFacts,
+  // Plan 019, unit F1 (section 3.2, S9; OD3, OD4): the ids a sentence starter can name, in OD3's order. Each variable's
+  // setting is its own id: they are the setting ids flood's facts read (facts/settings.ts, contracts
+  // FLOOD_PAGE_SETTING_IDS). The outcomes are the run's flooded area and river stage; the directions are wildfire's
+  // (contracts FRAME_DIRECTIONS). Ids only: the words a student reads are the curriculum's (K6, draft rows W-ST-*).
+  starterVocabulary: {
+    variables: (["rain-amount", "storm-length", "starting-water-level", "levees", "time-period"] as const).map((id) => ({ id, setting: id })),
+    outcomes: ["flooded-area", "river-stage"],
+    directions: FRAME_DIRECTIONS,
+  },
 };

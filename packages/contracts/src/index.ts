@@ -25,6 +25,7 @@ export * from "./statements/flood";
 export * from "./statements/flood-nodes";
 export * from "./statements/scaffold-wording-flood";
 export * from "./statements/scaffold-wording-common";
+export * from "./statements/scaffold-wording-flood-starters";
 export * from "./statements/sign-wordings";
 export * from "./statements/triads";
 export * from "./rubrics/critical-thinking";
