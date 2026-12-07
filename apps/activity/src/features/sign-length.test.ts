@@ -104,5 +104,7 @@ describe("plan 008 amendment 17: approved statements on the family's signs", () 
     for (const layout of ["stagger", "plain"] as const) out[layout] = longestFitting(source, (t) => fitsAtMinimum(t, cell("chick"), measure, layout, metrics.gap), starts);
     console.log(`SIGN-LENGTH chick capacity ${JSON.stringify(out)}`);
     expect(out.stagger!.min).toBeGreaterThanOrEqual(118);
-  });
+    // Orchestrator, 2026-12-07: timeout only (was the 5 s default). The search takes 1.6-1.8 s alone and timed out
+    // twice in the full suite at load averages of 35-75 with agents running; the expected value is unchanged.
+  }, 30_000);
 });
