@@ -45,6 +45,18 @@
 // Seeking forward advances; seeking backward loads the record again and
 // advances from the first tick. Closing destroys the frame, mid-seek too.
 //
+// Plan 019, unit N2 (checkpoints): when the simulation's replay instance has
+// checkpoints (sim-host `Replayer.checkpoint` / `restore`, present only when
+// its run hook has them: wildfire patch 0006, flood patch 0003), the viewer
+// keeps one at tick 0 and at every CHECKPOINT_EVERY-th tick the replay
+// reaches, under CHECKPOINT_MAX checkpoints and CHECKPOINT_MAX_BYTES; at
+// either cap it keeps every other one and doubles the interval. A backward
+// seek puts the replay back to the nearest checkpoint at or before the tick
+// asked for and advances from there; a forward seek past a checkpoint ahead
+// of the replay starts from it. A checkpoint is the instance's own object,
+// kept until the viewer closes or the record is loaded again. Without the
+// members (or when a restore is refused) the viewer does as above.
+//
 // Plan 018, unit RR1: the piece's check and unpacking, the replay frame's
 // query, the model time per tick and the digest come from the simulation's
 // `runRecord` member (features/run-record.ts); this file imports nothing of
@@ -53,7 +65,7 @@
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
 import type { EvidenceDraft, EvidenceEntry, ReplayCheckedEntry, ReplayResult, SavedEntry } from "@hazbot/contracts";
-import type { Bridge, Replayer } from "@hazbot/sim-host";
+import type { Bridge, Replayer, ReplayCheckpoint } from "@hazbot/sim-host";
 import type { ContentStore } from "../evidence/content";
 import { browserEngine, sameEngine, type BrowserEngine } from "../evidence/digest";
 import { createReplayFrame } from "../sim-frame";
@@ -323,6 +335,81 @@ export const replayDraft = {
   closed: (item: string, tick: number | null): EvidenceDraft => ({ kind: "replay", item, op: "closed", tick }),
 };
 
+// ---- Pure: the checkpoints a replay keeps (plan 019, unit N2) ---------------------------------
+
+// A checkpoint at every this many ticks to begin with.
+export const CHECKPOINT_EVERY = 10;
+// At most this many checkpoints, holding at most this many bytes (as each
+// instance counts them: wildfire about 33 bytes a cell, flood 64).
+export const CHECKPOINT_MAX = 48;
+export const CHECKPOINT_MAX_BYTES = 128 * 1024 * 1024;
+
+export interface CheckpointStore {
+  // The interval now (doubled at each thinning); Infinity once none can be kept.
+  every(): number;
+  // The tick at which the next checkpoint after `tick` falls due.
+  nextDue(tick: number): number;
+  // Keeps `cp` when one is due at its tick; returns whether it was kept.
+  keep(cp: ReplayCheckpoint): boolean;
+  // The kept checkpoint with the most ticks not more than `tick`, or null.
+  atOrBefore(tick: number): ReplayCheckpoint | null;
+  // The ticks kept, ascending, and the bytes held.
+  ticks(): number[];
+  bytes(): number;
+  clear(): void;
+}
+
+export function createCheckpointStore(o: { every?: number; max?: number; maxBytes?: number } = {}): CheckpointStore {
+  const first = o.every ?? CHECKPOINT_EVERY;
+  const max = o.max ?? CHECKPOINT_MAX;
+  const maxBytes = o.maxBytes ?? CHECKPOINT_MAX_BYTES;
+  let every = first;
+  let list: ReplayCheckpoint[] = [];
+  const sum = (xs: readonly ReplayCheckpoint[]): number => xs.reduce((n, cp) => n + cp.bytes, 0);
+  return {
+    every: () => every,
+    nextDue: (tick) => (Number.isFinite(every) ? (Math.floor(tick / every) + 1) * every : Number.POSITIVE_INFINITY),
+    keep(cp) {
+      if (!Number.isFinite(every) || cp.ticks % every !== 0 || list.some((k) => k.ticks === cp.ticks)) return false;
+      if (cp.bytes > maxBytes) {
+        // One alone is over the cap: keep none (today's behaviour).
+        every = Number.POSITIVE_INFINITY;
+        list = [];
+        return false;
+      }
+      let next = [...list, cp].sort((a, b) => a.ticks - b.ticks);
+      while (next.length > max || sum(next) > maxBytes) {
+        every *= 2;
+        next = next.filter((k) => k.ticks % every === 0);
+      }
+      list = next;
+      return list.includes(cp);
+    },
+    atOrBefore(tick) {
+      let best: ReplayCheckpoint | null = null;
+      for (const cp of list) if (cp.ticks <= tick && (best === null || cp.ticks > best.ticks)) best = cp;
+      return best;
+    },
+    ticks: () => list.map((cp) => cp.ticks),
+    bytes: () => sum(list),
+    clear() {
+      list = [];
+      every = first;
+    },
+  };
+}
+
+// How a settled seek reached its tick (the viewer's status; N2's measurements).
+export interface SeekTrace {
+  readonly from: number | null;
+  readonly to: number;
+  // "load": the record loaded again, from tick 0; "checkpoint": from a kept
+  // checkpoint at `restoredAt`; "advance": on from where the replay was.
+  readonly via: "load" | "checkpoint" | "advance";
+  readonly restoredAt: number | null;
+  readonly ms: number;
+}
+
 // ---- DOM: the viewer -------------------------------------------------------------------------
 
 export type RunPort = Bridge["run"];
@@ -382,6 +469,8 @@ const SLICE_MS = 8;
 // A whole run plays in about this long (Play; the scrubber seeks as fast as it can).
 const PLAY_MS = 10_000;
 const PLAY_MAX_TICKS = 4;
+// The seeks a viewer's status reports, at most.
+const SEEK_TRACES = 50;
 
 export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const W = REPLAY_WORDS;
@@ -421,6 +510,11 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     // Bumped by every new seek, play and the close: a running drive stops at its next yield.
     generation: number;
     closed: boolean;
+    // N2: the checkpoints kept since the record was last loaded, and how the
+    // last drive began (for the seek's trace).
+    readonly checkpoints: CheckpointStore;
+    via: SeekTrace["via"];
+    restoredAt: number | null;
   }
   let cur: Opening | null = null;
 
@@ -451,11 +545,41 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const yieldFor = (c: Opening, gen: number) => (): Promise<void> =>
     c.closed || c.generation !== gen ? Promise.reject(new Closed()) : new Promise<void>((r) => setTimeout(r, 0));
 
-  // Advances the loaded replay to `to` (sliced), or loads it again first when `to` is behind.
-  // `sliced`: in 8 ms slices with a yield between (a seek; K13); otherwise in
-  // one call (Play's step to the next frame: one redraw of the replay frame).
+  // N2: a checkpoint of the replay where it is now, when one is due there.
+  const keepCheckpoint = (c: Opening): void => {
+    if (!c.replayer.checkpoint || c.tick === null || c.tick % c.checkpoints.every() !== 0) return;
+    const cp = c.replayer.checkpoint();
+    if (cp && cp.ticks === c.tick) c.checkpoints.keep(cp);
+  };
+
+  // N2: puts the replay back to a kept checkpoint; false (and the checkpoints
+  // dropped) when the instance refuses it.
+  const restoreTo = (c: Opening, cp: ReplayCheckpoint): boolean => {
+    const refused = c.replayer.restore ? c.replayer.restore(cp) : "no restore";
+    if (refused !== null) {
+      checkpointFailures.push(refused);
+      c.checkpoints.clear();
+      return false;
+    }
+    c.tick = cp.ticks;
+    c.via = "checkpoint";
+    c.restoredAt = cp.ticks;
+    return true;
+  };
+
+  // Advances the loaded replay to `to` (sliced). When `to` is behind: from the
+  // nearest kept checkpoint at or before it (N2), or else loads the record
+  // again first. `sliced`: in 8 ms slices with a yield between (a seek; K13);
+  // otherwise in one call (Play's step to the next frame: one redraw of the
+  // replay frame).
   const driveTo = async (c: Opening, to: number, gen: number, sliced = true): Promise<boolean> => {
-    if (c.tick === null || to < c.tick) {
+    c.via = "advance";
+    c.restoredAt = null;
+    // N2: a kept checkpoint nearer `to` than the replay is (behind it, or ahead of it on the way).
+    const near = c.tick === null ? null : c.checkpoints.atOrBefore(to);
+    const useNear = near !== null && c.tick !== null && (to < c.tick || near.ticks > c.tick);
+    if (!(useNear && restoreTo(c, near)) && (c.tick === null || to < c.tick)) {
+      c.checkpoints.clear();
       const refused = await Promise.race([
         c.replayer.load(c.record),
         sleep(RECORD_LOAD_LIMIT_MS).then(() => "the replay instance did not finish loading the record"),
@@ -468,9 +592,14 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
         return false;
       }
       c.tick = 0;
+      c.via = "load";
+      keepCheckpoint(c);
     }
-    if (to > c.tick) {
-      const r = await c.replayer.advanceTo(to, sliced ? { sliceMs: SLICE_MS, yieldTo: yieldFor(c, gen) } : {});
+    // On to `to`, stopping at each tick a checkpoint falls due (N2; without
+    // checkpoints, in one drive as before).
+    while (to > c.tick!) {
+      const stop = c.replayer.checkpoint ? Math.min(to, c.checkpoints.nextDue(c.tick!)) : to;
+      const r = await c.replayer.advanceTo(stop, sliced ? { sliceMs: SLICE_MS, yieldTo: yieldFor(c, gen) } : {});
       if (c.closed || c.generation !== gen) throw new Closed();
       c.tick = r.progress?.ticks ?? c.tick;
       if (!r.ok) {
@@ -479,6 +608,7 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
         failures.push(r.reason ?? "the replay stopped");
         return false;
       }
+      keepCheckpoint(c);
     }
     return true;
   };
@@ -508,6 +638,8 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   // A settled seek (the scrubber's `change`), or the opening's first move.
   const seek = async (c: Opening, to: number): Promise<void> => {
     const gen = ++c.generation;
+    const from = c.tick;
+    const began = performance.now();
     c.phase = "seeking";
     c.text = W.seeking;
     changed();
@@ -519,6 +651,8 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
       // The check first, so "ready" at the last tick always carries its result.
       await checkAtEnd(c);
       if (c.closed || c.generation !== gen) return;
+      seekTraces.push({ from, to, via: c.via, restoredAt: c.restoredAt, ms: Math.round(performance.now() - began) });
+      if (seekTraces.length > SEEK_TRACES) seekTraces.shift();
       c.phase = "ready";
       changed();
     } catch (e) {
@@ -595,6 +729,9 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   });
 
   const failures: string[] = [];
+  // N2: restores an instance refused (the viewer then loaded the record again), and the last seeks.
+  const checkpointFailures: string[] = [];
+  const seekTraces: SeekTrace[] = [];
 
   async function open(saved: SavedEntry, cardTitle: string): Promise<boolean> {
     if (cur || viewerOpen(o.record.entries()) || !member) return false;
@@ -637,6 +774,9 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
       text: W.loading,
       generation: 0,
       closed: false,
+      checkpoints: createCheckpointStore(),
+      via: "load",
+      restoredAt: null,
     };
     cur = c;
     // (A browser without modal dialogs, such as the unit tests' jsdom, opens it plainly.)
@@ -700,7 +840,16 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   return {
     open,
     close,
-    status: () => ({ ...status(), failures: [...failures], loadMs: [...loadTimes] }) as ReplayViewerStatus,
+    status: () =>
+      ({
+        ...status(),
+        failures: [...failures],
+        loadMs: [...loadTimes],
+        // N2 (read only, for the inspector of a spec): the checkpoints kept now, and the last seeks.
+        checkpoints: cur ? { every: cur.checkpoints.every(), ticks: cur.checkpoints.ticks(), bytes: cur.checkpoints.bytes() } : null,
+        checkpointFailures: [...checkpointFailures],
+        seeks: [...seekTraces],
+      }) as ReplayViewerStatus,
     dispose() {
       close();
       dialog.remove();

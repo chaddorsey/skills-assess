@@ -1,0 +1,411 @@
+From 3110b2faedaf117313e323e163bcee7624bb77bc Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Keep checkpoints of a replay, and put a replay back to one
+
+A replay that goes back to a tick it has already reached loads the record
+again and ticks from the first tick, so going back near the end of a long run
+replays almost all of it. window.hazbotReplay now also has checkpoint(), which
+returns everything the next tick depends on: the values the model's own
+snapshot holds (time, every cell's water, fluxes and levee height), packed as
+cellValues() packs them, and what that snapshot does not hold (every cell's
+initial water saturation, the engine's water saturation increment and sums,
+the three settings, the levee count, the run flags, the Time slider's
+snapshots so far, and the replaying instance's own record); and
+restore(checkpoint), which puts the loaded replay back to it through the
+model's own restoreSnapshot() so it goes on exactly as it did. A checkpoint is
+refused once the record has been loaded again. Nothing is logged and a live
+run is unchanged.
+
+diff --git a/src/models/replay-checkpoint.test.ts b/src/models/replay-checkpoint.test.ts
+new file mode 100644
+index 0000000..44f4916
+--- /dev/null
++++ b/src/models/replay-checkpoint.test.ts
+@@ -0,0 +1,163 @@
++import { SimulationModel } from "./simulation";
++import { SnapshotsManager } from "./snapshots-manager";
++import { installRunHooks } from "./run-hook";
++import { IRunRecord } from "./run-record";
++import { RainIntensity, RiverStage } from "../types";
++
++jest.mock("../log", () => ({
++  log: jest.fn()
++}));
++
++// Patch 0003 (hazbot's plan 019, unit N2): a replay put back to a checkpoint continues exactly as
++// the replay from the first tick did. The same small valley as run-record.test.ts.
++const SIZE = 20;
++const elevation = Array.from({ length: SIZE }, () =>
++  Array.from({ length: SIZE }, (_, c) => Math.abs(c - SIZE / 2) * 2 + 10));
++const riverData = Array.from({ length: SIZE }, () =>
++  Array.from({ length: SIZE }, (_, c) => (c === SIZE / 2 ? 1 : 0)));
++const GRID = {
++  elevation,
++  riverData,
++  gridWidth: SIZE,
++  modelWidth: SIZE * 40,
++  modelHeight: SIZE * 40,
++  minElevation: 0,
++  maxElevation: 60,
++  riverBankSegmentLength: 120,
++  crossSections: [],
++  rainStartDay: 0.25,
++  useGPU: false
++};
++
++const make = async () => {
++  const sim = new SimulationModel(GRID as any);
++  await sim.dataReadyPromise;
++  const snapshots = new SnapshotsManager(sim);
++  return { sim, snapshots };
++};
++
++const runTicks = (sim: SimulationModel, n: number) => {
++  for (let i = 0; i < n && sim.timeInDays < sim.config.simulationLength; i++) sim.tick();
++};
++
++// Every value a tick reads or writes, as plain data.
++const everything = (sim: SimulationModel, snapshots: SnapshotsManager) => ({
++  state: { ...sim.modelState(), cells: Array.from(sim.modelState().cells) },
++  initial: sim.cells.map(c => c.initialWaterSaturation),
++  engine: {
++    inc: sim.engineCPU?.waterSaturationIncrement, sum: sim.engineCPU?.waterSum,
++    river: sim.engineCPU?.riverWaterSum, area: sim.engineCPU?.floodArea
++  },
++  levees: sim.leveesCount,
++  timeSlider: { n: snapshots.snapshots.length, times: snapshots.snapshots.map(s => s?.simulationSnapshot.time), maxDay: snapshots.maxDay },
++  record: { times: sim.runRecord?.times.slice(), water: sim.runRecord?.water.slice(), inputs: sim.runRecord?.inputs.slice() }
++});
++
++// A live run with settings, a levee before the start and one mid-run, the rain and the starting
++// water level changed while running, a pause, a Time slider restore and a resume, to the end.
++const liveRecord = async (): Promise<IRunRecord> => {
++  const { sim, snapshots } = await make();
++  sim.setRainIntensity(RainIntensity.heavy);
++  sim.setRainDurationInDays(3);
++  sim.applyLeveeToggle(0);
++  sim.start();
++  runTicks(sim, 30);
++  sim.setRainIntensity(RainIntensity.extreme);
++  sim.setInitialWaterSaturation(RiverStage.high);
++  runTicks(sim, 20);
++  sim.applyLeveeToggle(3);
++  runTicks(sim, 40);
++  sim.stop();
++  snapshots.restoreSnapshot(0.5);
++  sim.applyLeveeToggle(0);
++  sim.start();
++  runTicks(sim, 100000);
++  sim.stop();
++  const { state, ...record } = sim.currentRun()!;
++  return record;
++};
++
++const replayInstance = async () => {
++  const { sim, snapshots } = await make();
++  installRunHooks(sim, snapshots);
++  return { sim, snapshots, replay: (window as any).hazbotReplay };
++};
++
++describe("replay checkpoints (flood patch 0003)", () => {
++  beforeEach(() => {
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++  });
++  afterEach(() => {
++    jest.restoreAllMocks();
++    delete (window as any).hazbotRun;
++    delete (window as any).hazbotReplay;
++  });
++
++  it("a replay put back to any tick's checkpoint reaches every later tick exactly as from the first tick", async () => {
++    const record = await liveRecord();
++    expect(record.ticks).toBeGreaterThan(200);
++    expect(record.inputs.map(i => i.kind)).toEqual(
++      ["rainIntensity", "startingWaterLevel", "levee", "pause", "restore", "levee", "resume", "pause"]);
++    const { sim, snapshots, replay } = await replayInstance();
++    expect(await replay.load(record)).toBeNull();
++    const reference = [everything(sim, snapshots)];
++    const checkpoints = [replay.checkpoint()];
++    expect(checkpoints[0].ticks).toBe(0);
++    for (let t = 1; t <= record.ticks; t++) {
++      expect(replay.advance(t).ticks).toBe(t);
++      reference.push(everything(sim, snapshots));
++      checkpoints.push(replay.checkpoint());
++    }
++    expect(replay.advance(record.ticks).firstDifference).toBeNull();
++    expect(checkpoints[5].bytes).toBe(SIZE * SIZE * (7 * 8 + 8));
++
++    // Back to every tick's checkpoint from a later tick (the end first), then on: 12 ticks on,
++    // compared at each of them, and, from every 64th tick and the inputs' ticks, on to the end.
++    const inputTicks = new Set(record.inputs.map(i => i.tick));
++    const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
++    const toTheEnd: Array<{ k: number; progress: unknown; equal: boolean }> = [];
++    for (let k = record.ticks; k >= 0; k--) {
++      expect(replay.restore(checkpoints[k])).toBeNull();
++      expect(replay.ticks()).toBe(k);
++      expect(everything(sim, snapshots)).toEqual(reference[k]);
++      for (let t = k + 1; t <= Math.min(record.ticks, k + 12); t++) {
++        replay.advance(t);
++        expect(everything(sim, snapshots)).toEqual(reference[t]);
++      }
++      if (k % 64 === 0 || inputTicks.has(k)) {
++        toTheEnd.push({ k, progress: replay.advance(record.ticks), equal: equal(everything(sim, snapshots), reference[record.ticks]) });
++      }
++    }
++    expect(toTheEnd.length).toBeGreaterThan(12);
++    toTheEnd.forEach(r => expect(r).toEqual({ k: r.k, progress: { ticks: record.ticks, firstDifference: null }, equal: true }));
++    // Back, then to a middle tick; forward to a checkpoint ahead; a checkpoint is not changed by use.
++    const mid = Math.floor(record.ticks / 2);
++    expect(replay.restore(checkpoints[3])).toBeNull();
++    replay.advance(mid);
++    expect(everything(sim, snapshots)).toEqual(reference[mid]);
++    expect(replay.restore(checkpoints[record.ticks - 2])).toBeNull();
++    expect(everything(sim, snapshots)).toEqual(reference[record.ticks - 2]);
++    expect(replay.restore(checkpoints[mid])).toBeNull();
++    expect(everything(sim, snapshots)).toEqual(reference[mid]);
++  });
++
++  it("is refused after the record is loaded again, and finds a differing tick again after a restore", async () => {
++    const record = await liveRecord();
++    const { replay } = await replayInstance();
++    expect(replay.checkpoint()).toBeNull();
++    expect(await replay.load(record)).toBeNull();
++    replay.advance(4);
++    const early = replay.checkpoint();
++    expect(await replay.load(record)).toBeNull();
++    expect(replay.restore(early)).toMatch(/not of the record loaded now/);
++
++    const altered: IRunRecord = { ...record, inputs: record.inputs.filter(i => i.kind !== "levee") };
++    expect(await replay.load(altered)).toBeNull();
++    replay.advance(10);
++    const before = replay.checkpoint();
++    const first = replay.advance(record.ticks).firstDifference;
++    expect(first).not.toBeNull();
++    expect(replay.restore(before)).toBeNull();
++    expect(replay.advance(record.ticks).firstDifference).toEqual(first);
++  });
++});
+diff --git a/src/models/replay-checkpoint.ts b/src/models/replay-checkpoint.ts
+new file mode 100644
+index 0000000..5c6112c
+--- /dev/null
++++ b/src/models/replay-checkpoint.ts
+@@ -0,0 +1,64 @@
++// A replay's checkpoint: everything the next tick of a replayed run depends on, kept so a replay
++// instance can go back to a tick it has already reached without replaying from the first tick
++// (hazbot's plan 019, unit N2; run-hook.ts `checkpoint()` and `restore()`).
++//
++// The model's own snapshot (simulation.snapshot(), kept every 6 model hours by
++// snapshots-manager.ts for the Time slider) holds the time and every cell's water depth, water
++// saturation, four fluxes and levee height. A checkpoint holds the same values, packed as
++// cellValues() packs them (8 bytes a value, 56 a cell, where a snapshot's object per cell takes
++// about 186 bytes in node), and is put back through the model's own restoreSnapshot(). What a
++// tick also depends on, which that snapshot does not hold, and so is kept beside it:
++// - every cell's initial water saturation (the starting water level; a change while the run is
++//   open sets it, and the engine's addWater reads it once the rain stops);
++// - the engine's water saturation increment (set by a tick only once the rain has started, so
++//   kept from tick to tick) and its outputs (water sum, river water sum, flood area);
++// - the three settings (rain intensity, rain duration, starting water level), which a run's
++//   inputs can change, the levee count, and the started, running and ended flags;
++// - the Time slider's snapshots so far and its last day (a recorded restore reads them);
++// - the replaying instance's own record of the run so far (times, water sums and inputs), so
++//   the first tick that differs from the stored record is found as before.
++// The model draws nothing at random, so there is no generator to keep.
++//
++// A checkpoint belongs to the engine it was taken from: it is refused by any other.
++
++import { ICellSnapshot } from "./cell";
++import { RunInput } from "./run-record";
++
++// simulation.ts's ISimulationSnapshot and snapshots-manager.ts's ISnapshot, by shape (both of
++// those files import this one).
++export interface ICheckpointSnapshot {
++  time: number;
++  cellSnapshots: ICellSnapshot[];
++}
++export interface ITimeSlider {
++  snapshots: Array<{ simulationSnapshot: ICheckpointSnapshot }>;
++  maxDay: number;
++}
++
++export const CHECKPOINT_FORMAT = 1;
++
++export interface IReplayCheckpoint {
++  format: number;
++  // The engine it was taken from (never copied out of this window: the host keeps the object).
++  engine: unknown;
++  // The model's snapshot, packed: the time, and every cell's CELL_VALUES (run-record.ts) in order.
++  time: number;
++  cells: Float64Array;
++  initialWaterSaturation: Float64Array;
++  engineState: { waterSaturationIncrement: number; waterSum: number; riverWaterSum: number; floodArea: number };
++  simulation: {
++    rainIntensity: number;
++    rainDurationInDays: number;
++    initialRiverStage: number;
++    leveesCount: number;
++    simulationStarted: boolean;
++    simulationRunning: boolean;
++    simulationEndedFired: boolean;
++  };
++  // The Time slider's snapshots (each is never changed once taken, so the list is copied, not
++  // the snapshots), and its last day.
++  timeSlider: ITimeSlider;
++  record: { times: number[]; water: number[]; inputs: RunInput[] } | null;
++  // The bytes its two typed arrays hold (what the host counts against its memory cap).
++  bytes: number;
++}
+diff --git a/src/models/run-hook.ts b/src/models/run-hook.ts
+index 0261d15..d2c6c94 100644
+--- a/src/models/run-hook.ts
++++ b/src/models/run-hook.ts
+@@ -4,6 +4,16 @@ import { SnapshotsManager } from "./snapshots-manager";
+ import { IRunRecord, RUN_RECORD_FORMAT, RunInput } from "./run-record";
+ import { getSilverCityPreset } from "../presets";
+ import { TimePeriod } from "../config";
++import { IReplayCheckpoint } from "./replay-checkpoint";
++
++// What checkpoint() returns: the model's checkpoint and the hook's own progress.
++interface IHookCheckpoint {
++  ticks: number;
++  bytes: number;
++  record: IRunRecord;
++  firstDifference: IReplayProgress["firstDifference"];
++  model: IReplayCheckpoint;
++}
+ 
+ // Two globals for a host page in the same origin (hazbot's plan 018, unit RR1; modelled on the
+ // wildfire model's patch 0005):
+@@ -25,6 +35,12 @@ import { TimePeriod } from "../config";
+ //                      { ticks, firstDifference }: the first tick whose water sum differs from
+ //                      the record's, or null
+ //   ticks()            ticks completed since the last load
++//   checkpoint()       (patch 0003) everything the next tick depends on, now, with the ticks
++//                      completed: { ticks, bytes, ... } (replay-checkpoint.ts); null before a
++//                      record is loaded. The host keeps the object as it is and only gives it back
++//   restore(cp)        (patch 0003) puts the loaded replay back to a checkpoint taken since the
++//                      record was last loaded, so it continues from there exactly as it did;
++//                      returns null, or why it cannot
+ //
+ // Neither logs anything or changes how a live run advances. The pacing and any digest of the
+ // model state are the host's.
+@@ -129,6 +145,20 @@ export const installRunHooks = (simulation: SimulationModel, snapshots: Snapshot
+       }
+       return { ticks: done, firstDifference };
+     },
+-    ticks: () => done
++    ticks: () => done,
++    checkpoint: (): IHookCheckpoint | null => {
++      if (!replaying) return null;
++      const model = simulation.replayCheckpoint(snapshots);
++      if (!model) return null;
++      return { ticks: done, bytes: model.bytes, record: replaying, firstDifference: firstDifference && { ...firstDifference }, model };
++    },
++    restore: (cp: IHookCheckpoint): string | null => {
++      if (!replaying || !cp || cp.record !== replaying) return "the checkpoint is not of the record loaded now";
++      const why = runInAction(() => simulation.restoreReplayCheckpoint(cp.model, snapshots));
++      if (why) return why;
++      done = cp.ticks;
++      firstDifference = cp.firstDifference && { ...cp.firstDifference };
++      return null;
++    }
+   };
+ };
+diff --git a/src/models/simulation.ts b/src/models/simulation.ts
+index 49d4f53..d27bba0 100644
+--- a/src/models/simulation.ts
++++ b/src/models/simulation.ts
+@@ -10,6 +10,7 @@ import { EventEmitter } from "eventemitter3";
+ import { RainIntensity, RiverStage } from "../types";
+ import { getSilverCityPreset } from "../presets";
+ import { CELL_VALUES, IModelState, IRunRecord, RUN_RECORD_FORMAT, RunRecorder, stateHash } from "./run-record";
++import { CHECKPOINT_FORMAT, IReplayCheckpoint, ITimeSlider } from "./replay-checkpoint";
+ 
+ const MIN_RAIN_DURATION_IN_DAYS = 1;
+ const MAX_RAIN_DURATION_IN_DAYS = 4;
+@@ -687,4 +688,84 @@ export class SimulationModel {
+     this.emit("start");
+     return null;
+   }
++
++  // ---- Replay checkpoints (hazbot's plan 019, unit N2, patch 0003; replay-checkpoint.ts) ----
++
++  // Everything the next tick depends on, now: the model's own snapshot and what it does not hold.
++  // Null without a CPU engine (a GPU run is not recorded, so never replayed).
++  public replayCheckpoint(snapshots: ITimeSlider): IReplayCheckpoint | null {
++    const engine = this.engineCPU;
++    if (!engine || this.engineGPU) return null;
++    const record = this.runRecord;
++    const cells = this.cellValues();
++    const initialWaterSaturation = Float64Array.from(this.cells, c => c.initialWaterSaturation);
++    return {
++      format: CHECKPOINT_FORMAT,
++      engine,
++      time: this.time,
++      cells,
++      initialWaterSaturation,
++      engineState: {
++        waterSaturationIncrement: engine.waterSaturationIncrement,
++        waterSum: engine.waterSum,
++        riverWaterSum: engine.riverWaterSum,
++        floodArea: engine.floodArea
++      },
++      simulation: {
++        rainIntensity: this.rainIntensity,
++        rainDurationInDays: this.rainDurationInDays,
++        initialRiverStage: this._initialRiverStage,
++        leveesCount: this.leveesCount,
++        simulationStarted: this.simulationStarted,
++        simulationRunning: this.simulationRunning,
++        simulationEndedFired: this.simulationEndedFired
++      },
++      timeSlider: { snapshots: snapshots.snapshots.slice(), maxDay: snapshots.maxDay },
++      record: record ? { times: record.times.slice(), water: record.water.slice(), inputs: record.inputs.map(i => ({ ...i })) } : null,
++      bytes: cells.byteLength + initialWaterSaturation.byteLength
++    };
++  }
++
++  // Puts the model back to a checkpoint taken from this run's engine. Returns why it cannot, or null.
++  @action.bound public restoreReplayCheckpoint(cp: IReplayCheckpoint, snapshots: ITimeSlider): string | null {
++    const engine = this.engineCPU;
++    if (!cp || cp.format !== CHECKPOINT_FORMAT) return "not a checkpoint of this format";
++    if (!engine || cp.engine !== engine) return "the checkpoint is not of this run's engine";
++    const n = CELL_VALUES.length;
++    if (cp.cells.length !== this.cells.length * n) return "the checkpoint has another number of cells";
++    // Settings first: restoreSnapshot updates the cross sections, which read the cells only.
++    const s = cp.simulation;
++    this.rainIntensity = s.rainIntensity;
++    this.rainDurationInDays = s.rainDurationInDays;
++    this._initialRiverStage = s.initialRiverStage;
++    this.leveesCount = s.leveesCount;
++    this.simulationStarted = s.simulationStarted;
++    this.simulationRunning = s.simulationRunning;
++    this.simulationEndedFired = s.simulationEndedFired;
++    this.cells.forEach((c, i) => { c.initialWaterSaturation = cp.initialWaterSaturation[i]; });
++    engine.waterSaturationIncrement = cp.engineState.waterSaturationIncrement;
++    engine.waterSum = cp.engineState.waterSum;
++    engine.riverWaterSum = cp.engineState.riverWaterSum;
++    engine.floodArea = cp.engineState.floodArea;
++    snapshots.snapshots = cp.timeSlider.snapshots.slice();
++    snapshots.maxDay = cp.timeSlider.maxDay;
++    if (this.runRecord && cp.record) {
++      this.runRecord.times = cp.record.times.slice();
++      this.runRecord.water = cp.record.water.slice();
++      this.runRecord.inputs = cp.record.inputs.map(i => ({ ...i }));
++    }
++    // The model's own snapshot, unpacked (the order of cellValues()), through its own restore.
++    const v = cp.cells;
++    this.restoreSnapshot({
++      time: cp.time,
++      cellSnapshots: this.cells.map((_, i) => {
++        const at = i * n;
++        return {
++          waterDepth: v[at], waterSaturation: v[at + 1], fluxL: v[at + 2], fluxR: v[at + 3], fluxT: v[at + 4],
++          fluxB: v[at + 5], leveeHeight: v[at + 6]
++        };
++      })
++    });
++    return null;
++  }
+ }

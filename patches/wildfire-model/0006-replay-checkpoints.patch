@@ -1,0 +1,450 @@
+From 36dce9d9a8c281ea395913a4827c7b546cc80b14 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Keep checkpoints of a replay, and put a replay back to one
+
+A replay that goes back to a tick it has already reached loads the record
+again and ticks from the first tick, so going back near the end of a long run
+replays almost all of it. window.hazbotReplay now also has checkpoint(), which
+returns everything the next tick depends on (every cell's changing values, the
+engine's day, low-intensity and stop flags and burned cells per zone, the
+time, the wind and whether it changed, the fire lines and helitack drops so
+far, and the replaying instance's own record), and restore(checkpoint), which
+puts the loaded replay back to it so it goes on exactly as it did. The draws
+are keyed by the run seed and by what is decided, so there is no generator
+position to keep. A checkpoint is refused once the record has been loaded
+again. Nothing is logged and a live run is unchanged.
+
+diff --git a/src/models/replay-checkpoint.test.ts b/src/models/replay-checkpoint.test.ts
+new file mode 100644
+index 0000000..778d766
+--- /dev/null
++++ b/src/models/replay-checkpoint.test.ts
+@@ -0,0 +1,149 @@
++import { SimulationModel } from "./simulation";
++import { FireState } from "./cell";
++import { installRunHooks } from "./run-hook";
++import { IRunRecord } from "./run-record";
++
++// Patch 0006 (hazbot's plan 019, unit N2): a replay put back to a checkpoint continues exactly as
++// the replay from the first tick did. The same flat 20x20 grass grid as run-record.test.ts, with
++// a wind change on day 1 so the checkpoint must carry the changed wind and the wind it replaced.
++const SIZE = 20;
++const CELL = 1000;
++const islands = Array.from({ length: SIZE }, (_, r) =>
++  Array.from({ length: SIZE }, (__, c) => (r >= 8 && r <= 11 && c >= 3 && c <= 6 ? 1 : 0)));
++const GRID = {
++  modelWidth: SIZE * CELL,
++  modelHeight: SIZE * CELL,
++  gridWidth: SIZE,
++  zoneIndex: [[0]],
++  elevation: [[0]],
++  unburntIslands: islands,
++  riverData: null,
++  fillTerrainEdges: false,
++  windSpeed: 10,
++  windDirection: 45,
++  changeWindOnDay: 1,
++  sparks: [[10.5 * CELL, 10.5 * CELL]]
++};
++
++const stepAt = (i: number) => (i === 0 ? 1 : 20 + ((i * 7919) % 97) / 3);
++
++// Every value of every cell, and the simulation's and engine's own state, as plain data.
++const everything = (sim: SimulationModel) => ({
++  state: sim.modelState(),
++  cells: sim.cells.map(c => [
++    c.fireState, c.ignitionTime, c.burnTime, c.spreadRate, c.isFireSurvivor, c.isUnburntIsland, c.isFireLine,
++    c.isFireLineUnderConstruction, c.helitackDropCount
++  ]),
++  engine: {
++    day: sim.engine?.day, low: sim.engine?.endOfLowIntensityFire, stop: sim.engine?.fireDidStop,
++    burned: { ...sim.engine?.burnedCellsInZone }
++  },
++  wind: { ...sim.wind },
++  windDidChange: sim.windDidChange,
++  userDefinedWind: sim.userDefinedWind && { ...sim.userDefinedWind },
++  fireLineSegments: sim.fireLineSegments.map(s => [...s]),
++  helitackDrops: sim.helitackDrops.map(d => ({ ...d })),
++  order: [sim.fireLineActionOrder, sim.helitackActionOrder, sim.lastFireLineTimestamp, sim.lastHelitackTimestamp],
++  record: { steps: sim.runRecord?.steps.slice(), burned: sim.runRecord?.burned.slice(), inputs: sim.runRecord?.inputs.slice() }
++});
++
++// A live run with a helitack drop mid-run and a fire line built at a resume, to the end.
++const liveRecord = async (): Promise<IRunRecord> => {
++  const sim = new SimulationModel(GRID as any);
++  await sim.dataReadyPromise;
++  sim.start();
++  let i = 0;
++  for (; i < 4; i++) sim.tick(stepAt(i));
++  sim.setHelitackPoint(13 * CELL, 13 * CELL);
++  for (; i < 9; i++) sim.tick(stepAt(i));
++  sim.stop();
++  sim.addFireLineMarker(15 * CELL, 3 * CELL);
++  sim.addFireLineMarker(15 * CELL, 9 * CELL);
++  sim.start();
++  sim.tick(1);
++  i++;
++  while (!sim.engine!.fireDidStop && i < 2000) sim.tick(stepAt(i++));
++  const { state, ...record } = sim.currentRun()!;
++  return record;
++};
++
++const replayInstance = async (record: IRunRecord) => {
++  const sim = new SimulationModel({ ...GRID, islandSeed: record.islandSeed, runSeed: record.runSeed } as any);
++  await sim.dataReadyPromise;
++  installRunHooks(sim);
++  return { sim, replay: (window as any).hazbotReplay };
++};
++
++describe("replay checkpoints (patch 0006)", () => {
++  beforeEach(() => {
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++  });
++  afterEach(() => {
++    jest.restoreAllMocks();
++    delete (window as any).hazbotRun;
++    delete (window as any).hazbotReplay;
++  });
++
++  it("a replay put back to any tick's checkpoint reaches every later tick exactly as from the first tick", async () => {
++    const record = await liveRecord();
++    expect(record.ticks).toBeGreaterThan(20);
++    const { sim, replay } = await replayInstance(record);
++    expect(await replay.load(record)).toBeNull();
++    // From the first tick, a tick at a time: the reference, and a checkpoint at every tick.
++    const reference = [everything(sim)];
++    const checkpoints = [replay.checkpoint()];
++    expect(checkpoints[0].ticks).toBe(0);
++    for (let t = 1; t <= record.ticks; t++) {
++      expect(replay.advance(t).ticks).toBe(t);
++      reference.push(everything(sim));
++      checkpoints.push(replay.checkpoint());
++    }
++    expect(reference[record.ticks].windDidChange).toBe(true);
++    expect(reference[record.ticks].state.fireState.filter((s: number) => s === FireState.Burnt).length).toBeGreaterThan(100);
++    expect(checkpoints[5].bytes).toBe(SIZE * SIZE * (3 * 8 + 5 * 1 + 4));
++
++    // From the end, back to every tick's checkpoint, then on to the end.
++    for (let k = 0; k <= record.ticks; k++) {
++      expect(replay.restore(checkpoints[k])).toBeNull();
++      expect(replay.ticks()).toBe(k);
++      expect(everything(sim)).toEqual(reference[k]);
++      const progress = replay.advance(record.ticks);
++      expect(progress).toEqual({ ticks: record.ticks, firstDifference: null });
++      expect(everything(sim)).toEqual(reference[record.ticks]);
++    }
++    // Back, then to a middle tick: the same as from the first tick.
++    const mid = Math.floor(record.ticks / 2);
++    expect(replay.restore(checkpoints[3])).toBeNull();
++    replay.advance(mid);
++    expect(everything(sim)).toEqual(reference[mid]);
++    // Forward to a checkpoint ahead of where the replay is.
++    expect(replay.restore(checkpoints[record.ticks - 2])).toBeNull();
++    expect(everything(sim)).toEqual(reference[record.ticks - 2]);
++    // A checkpoint is not changed by being restored and replayed past.
++    expect(replay.restore(checkpoints[mid])).toBeNull();
++    expect(everything(sim)).toEqual(reference[mid]);
++  });
++
++  it("is refused after the record is loaded again, and finds a differing tick again after a restore", async () => {
++    const record = await liveRecord();
++    const { replay } = await replayInstance(record);
++    expect(replay.checkpoint()).toBeNull();
++    expect(await replay.load(record)).toBeNull();
++    replay.advance(4);
++    const early = replay.checkpoint();
++    expect(await replay.load(record)).toBeNull();
++    expect(replay.restore(early)).toMatch(/not of the record loaded now/);
++
++    // One step altered: the first differing tick is found, and found again after going back.
++    const steps = record.steps.slice();
++    steps[6] = steps[6] * 3;
++    const altered = { ...record, steps };
++    expect(await replay.load(altered)).toBeNull();
++    replay.advance(2);
++    const before = replay.checkpoint();
++    const first = replay.advance(record.ticks).firstDifference;
++    expect(first).not.toBeNull();
++    expect(replay.restore(before)).toBeNull();
++    expect(replay.advance(record.ticks).firstDifference).toEqual(first);
++  });
++});
+diff --git a/src/models/replay-checkpoint.ts b/src/models/replay-checkpoint.ts
+new file mode 100644
+index 0000000..aa124da
+--- /dev/null
++++ b/src/models/replay-checkpoint.ts
+@@ -0,0 +1,118 @@
++// A replay's checkpoint: everything the next tick of a replayed run depends on, kept so a replay
++// instance can go back to a tick it has already reached without replaying from the first tick
++// (hazbot's plan 019, unit N2; run-hook.ts `checkpoint()` and `restore()`).
++//
++// What a tick depends on, and so what is kept:
++// - every cell's changing values: ignition time, spread rate, burn time, fire state, the
++//   unburnt-island, fire-survivor, fire-line and fire-line-under-construction flags, and the
++//   helitack drop count. A cell's position, zone, elevation and river flag never change in a
++//   run, so they are not kept;
++// - the engine's own state: the model day it last checked, whether the low intensity fire has
++//   ended, whether the fire stopped, and the burned cells per zone. Its draws are keyed by the
++//   run seed and by what is decided (keyed-random.ts): a draw does not depend on how many came
++//   before it, so there is no generator position to keep, and the run seed does not change in
++//   a run;
++// - the simulation's: time, the wind (shared with the engine), whether the wind has changed and
++//   the wind it changed from, the fire lines and helitack drops made so far, their timestamps
++//   and action order, the fire line markers, and the running and ended flags;
++// - the replaying instance's own record of the run so far (steps, burned counts and inputs),
++//   so the first tick that differs from the stored record is found as before.
++//
++// A checkpoint belongs to the engine it was taken from: it is refused by any other (a record
++// loaded again makes a new engine), so a checkpoint never mixes two loads.
++
++import { Cell, FireState } from "./cell";
++import { RunInput } from "./run-record";
++
++export const CHECKPOINT_FORMAT = 1;
++
++export interface ICellValues {
++  ignitionTime: Float64Array;
++  spreadRate: Float64Array;
++  burnTime: Float64Array;
++  fireState: Uint8Array;
++  // 1 or 0, per cell.
++  isUnburntIsland: Uint8Array;
++  isFireSurvivor: Uint8Array;
++  isFireLine: Uint8Array;
++  isFireLineUnderConstruction: Uint8Array;
++  helitackDropCount: Uint32Array;
++}
++
++export interface IReplayCheckpoint {
++  format: number;
++  // The engine it was taken from (never copied out of this window: the host keeps the object).
++  engine: unknown;
++  cells: ICellValues;
++  engineState: {
++    day: number;
++    endOfLowIntensityFire: boolean;
++    fireDidStop: boolean;
++    burnedCellsInZone: { [zone: number]: number };
++  };
++  simulation: {
++    time: number;
++    wind: { speed: number; direction: number };
++    windDidChange: boolean;
++    userDefinedWind: { speed: number; direction: number } | undefined;
++    fireLineSegments: Array<[number, number, number, number]>;
++    helitackDrops: Array<{ x: number; y: number; time: number }>;
++    lastFireLineTimestamp: number;
++    lastHelitackTimestamp: number;
++    interventionCount: number;
++    fireLineActionOrder: number;
++    helitackActionOrder: number;
++    fireLineMarkers: Array<[number, number]>;
++    simulationRunning: boolean;
++    simulationEndedLogged: boolean;
++  };
++  record: { steps: number[]; burned: number[]; inputs: RunInput[] } | null;
++  // The bytes the typed arrays hold (what the host counts against its memory cap).
++  bytes: number;
++}
++
++export const cellValuesOf = (cells: Cell[]): ICellValues => {
++  const n = cells.length;
++  const out: ICellValues = {
++    ignitionTime: new Float64Array(n),
++    spreadRate: new Float64Array(n),
++    burnTime: new Float64Array(n),
++    fireState: new Uint8Array(n),
++    isUnburntIsland: new Uint8Array(n),
++    isFireSurvivor: new Uint8Array(n),
++    isFireLine: new Uint8Array(n),
++    isFireLineUnderConstruction: new Uint8Array(n),
++    helitackDropCount: new Uint32Array(n)
++  };
++  for (let i = 0; i < n; i++) {
++    const c = cells[i];
++    out.ignitionTime[i] = c.ignitionTime;
++    out.spreadRate[i] = c.spreadRate;
++    out.burnTime[i] = c.burnTime;
++    out.fireState[i] = c.fireState;
++    out.isUnburntIsland[i] = c.isUnburntIsland ? 1 : 0;
++    out.isFireSurvivor[i] = c.isFireSurvivor ? 1 : 0;
++    out.isFireLine[i] = c.isFireLine ? 1 : 0;
++    out.isFireLineUnderConstruction[i] = c.isFireLineUnderConstruction ? 1 : 0;
++    out.helitackDropCount[i] = c.helitackDropCount;
++  }
++  return out;
++};
++
++export const restoreCellValues = (cells: Cell[], v: ICellValues) => {
++  for (let i = 0; i < cells.length; i++) {
++    const c = cells[i];
++    c.ignitionTime = v.ignitionTime[i];
++    c.spreadRate = v.spreadRate[i];
++    c.burnTime = v.burnTime[i];
++    c.fireState = v.fireState[i] as FireState;
++    c.isUnburntIsland = v.isUnburntIsland[i] === 1;
++    c.isFireSurvivor = v.isFireSurvivor[i] === 1;
++    c.isFireLine = v.isFireLine[i] === 1;
++    c.isFireLineUnderConstruction = v.isFireLineUnderConstruction[i] === 1;
++    c.helitackDropCount = v.helitackDropCount[i];
++  }
++};
++
++export const cellValuesBytes = (v: ICellValues) =>
++  Object.values(v).reduce((n: number, a: ArrayBufferView) => n + a.byteLength, 0);
+diff --git a/src/models/run-hook.ts b/src/models/run-hook.ts
+index 50a839a..037d976 100644
+--- a/src/models/run-hook.ts
++++ b/src/models/run-hook.ts
+@@ -1,6 +1,16 @@
+ import { SimulationModel } from "./simulation";
+ import { IRunRecord, RUN_RECORD_FORMAT } from "./run-record";
+ import { Zone } from "./zone";
++import { IReplayCheckpoint } from "./replay-checkpoint";
++
++// What checkpoint() returns: the model's checkpoint and the hook's own progress.
++interface IHookCheckpoint {
++  ticks: number;
++  bytes: number;
++  record: IRunRecord;
++  firstDifference: IReplayProgress["firstDifference"];
++  model: IReplayCheckpoint;
++}
+ 
+ // Two globals for a host page in the same origin (hazbot's plan 005, K9 and K10):
+ //
+@@ -20,6 +30,12 @@ import { Zone } from "./zone";
+ //                      least one tick). Returns { ticks, firstDifference }: the first tick
+ //                      whose burned-cell count differs from the record's, or null
+ //   ticks()            ticks completed since the last load
++//   checkpoint()       (patch 0006) everything the next tick depends on, now, with the ticks
++//                      completed: { ticks, bytes, ... } (replay-checkpoint.ts); null before a
++//                      record is loaded. The host keeps the object as it is and only gives it back
++//   restore(cp)        (patch 0006) puts the loaded replay back to a checkpoint taken since the
++//                      record was last loaded, so it continues from there exactly as it did;
++//                      returns null, or why it cannot
+ //
+ // Neither logs anything or changes how a live run advances time. The pacing and any digest
+ // of the model state are the host's.
+@@ -98,6 +114,20 @@ export const installRunHooks = (simulation: SimulationModel) => {
+       }
+       return { ticks: done, firstDifference };
+     },
+-    ticks: () => done
++    ticks: () => done,
++    checkpoint: (): IHookCheckpoint | null => {
++      if (!replaying) return null;
++      const model = simulation.replayCheckpoint();
++      if (!model) return null;
++      return { ticks: done, bytes: model.bytes, record: replaying, firstDifference: firstDifference && { ...firstDifference }, model };
++    },
++    restore: (cp: IHookCheckpoint): string | null => {
++      if (!replaying || !cp || cp.record !== replaying) return "the checkpoint is not of the record loaded now";
++      const why = simulation.restoreReplayCheckpoint(cp.model);
++      if (why) return why;
++      done = cp.ticks;
++      firstDifference = cp.firstDifference && { ...cp.firstDifference };
++      return null;
++    }
+   };
+ };
+diff --git a/src/models/simulation.ts b/src/models/simulation.ts
+index 8d56ff6..483458e 100644
+--- a/src/models/simulation.ts
++++ b/src/models/simulation.ts
+@@ -10,6 +10,7 @@ import { FireEngine } from "./engine/fire-engine";
+ import { getGridIndexForLocation, forEachPointBetween, dist } from "./utils/grid-utils";
+ import { KeyedSite, drawSeed, isSeed, keyedRandom } from "./utils/keyed-random";
+ import { IModelState, IRunRecord, RunInput, RunRecorder } from "./run-record";
++import { CHECKPOINT_FORMAT, IReplayCheckpoint, cellValuesBytes, cellValuesOf, restoreCellValues } from "./replay-checkpoint";
+ 
+ export interface ICoords {
+   x: number;
+@@ -975,6 +976,85 @@ export class SimulationModel {
+     return done;
+   }
+ 
++  // ---- Replay checkpoints (hazbot's plan 019, unit N2, patch 0006; replay-checkpoint.ts) --
++
++  // Everything the next tick depends on, now. Null when no run has an engine.
++  public replayCheckpoint(): IReplayCheckpoint | null {
++    const engine = this.engine;
++    if (!engine) return null;
++    const cells = cellValuesOf(this.cells);
++    const record = this.runRecord;
++    return {
++      format: CHECKPOINT_FORMAT,
++      engine,
++      cells,
++      engineState: {
++        day: engine.day,
++        endOfLowIntensityFire: engine.endOfLowIntensityFire,
++        fireDidStop: engine.fireDidStop,
++        burnedCellsInZone: { ...engine.burnedCellsInZone }
++      },
++      simulation: {
++        time: this.time,
++        wind: { speed: this.wind.speed, direction: this.wind.direction },
++        windDidChange: this.windDidChange,
++        userDefinedWind: this.userDefinedWind ? { ...this.userDefinedWind } : undefined,
++        fireLineSegments: this.fireLineSegments.map(s => [...s] as [number, number, number, number]),
++        helitackDrops: this.helitackDrops.map(d => ({ ...d })),
++        lastFireLineTimestamp: this.lastFireLineTimestamp,
++        lastHelitackTimestamp: this.lastHelitackTimestamp,
++        interventionCount: this.interventionCount,
++        fireLineActionOrder: this.fireLineActionOrder,
++        helitackActionOrder: this.helitackActionOrder,
++        fireLineMarkers: this.fireLineMarkers.map(m => [m.x, m.y] as [number, number]),
++        simulationRunning: this.simulationRunning,
++        simulationEndedLogged: this.simulationEndedLogged
++      },
++      record: record ? { steps: record.steps.slice(), burned: record.burned.slice(), inputs: record.inputs.map(i => ({ ...i })) } : null,
++      bytes: cellValuesBytes(cells)
++    };
++  }
++
++  // Puts the model back to a checkpoint taken from this run's engine. Returns why it cannot, or null.
++  @action.bound public restoreReplayCheckpoint(cp: IReplayCheckpoint): string | null {
++    const engine = this.engine;
++    if (!cp || cp.format !== CHECKPOINT_FORMAT) return "not a checkpoint of this format";
++    if (!engine || cp.engine !== engine) return "the checkpoint is not of this run's engine";
++    if (cp.cells.fireState.length !== this.cells.length) return "the checkpoint has another number of cells";
++    restoreCellValues(this.cells, cp.cells);
++    engine.day = cp.engineState.day;
++    engine.endOfLowIntensityFire = cp.engineState.endOfLowIntensityFire;
++    engine.fireDidStop = cp.engineState.fireDidStop;
++    engine.burnedCellsInZone = { ...cp.engineState.burnedCellsInZone };
++    const s = cp.simulation;
++    this.time = s.time;
++    // The engine shares the simulation's wind object; both are set, as changeWindIfNecessary does.
++    this.wind.speed = s.wind.speed;
++    this.wind.direction = s.wind.direction;
++    engine.wind.speed = s.wind.speed;
++    engine.wind.direction = s.wind.direction;
++    this.windDidChange = s.windDidChange;
++    this.userDefinedWind = s.userDefinedWind ? { ...s.userDefinedWind } : undefined;
++    this.fireLineSegments = s.fireLineSegments.map(x => [...x] as [number, number, number, number]);
++    this.helitackDrops = s.helitackDrops.map(d => ({ ...d }));
++    this.lastFireLineTimestamp = s.lastFireLineTimestamp;
++    this.lastHelitackTimestamp = s.lastHelitackTimestamp;
++    this.interventionCount = s.interventionCount;
++    this.fireLineActionOrder = s.fireLineActionOrder;
++    this.helitackActionOrder = s.helitackActionOrder;
++    this.fireLineMarkers = s.fireLineMarkers.map(([x, y]) => new Vector2(x, y));
++    this.simulationRunning = s.simulationRunning;
++    this.simulationEndedLogged = s.simulationEndedLogged;
++    if (this.runRecord && cp.record) {
++      this.runRecord.steps = cp.record.steps.slice();
++      this.runRecord.burned = cp.record.burned.slice();
++      this.runRecord.inputs = cp.record.inputs.map(i => ({ ...i }));
++    }
++    this.updateCellsStateFlag();
++    this.updateCellsElevationFlag();
++    return null;
++  }
++
+   @action.bound public updateZones(zones: Zone[], zoneIndex?: number[][] | string) {
+     this.zones = zones.map(z => z.clone());
+     this.zoneIndex = zoneIndex ?? DEFAULT_ZONE_DIVISION[this.zones.length as (2 | 3)];

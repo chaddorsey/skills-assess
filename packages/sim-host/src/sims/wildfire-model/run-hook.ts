@@ -17,7 +17,7 @@ import type {
   ReplayRecordStart,
 } from "@hazbot/contracts";
 import type { Reach, ReachIn } from "../../bridge/reach-in";
-import type { SimRunHook } from "../../bridge/run";
+import { replayCheckpoints, type SimRunHook } from "../../bridge/run";
 
 // The record format of patch 0005's hook that this reader knows.
 export const RUN_HOOK_FORMAT = 1;
@@ -262,5 +262,7 @@ export const wildfireRunHook: SimRunHook = {
         return { ok: false, reason: "no-replay-hook" };
       }
     },
+    // Plan 019, unit N2: the replay instance's checkpoints (patch 0006).
+    ...replayCheckpoints("hazbotReplay"),
   },
 };

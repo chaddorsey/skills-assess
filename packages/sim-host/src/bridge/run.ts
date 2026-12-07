@@ -32,14 +32,78 @@ export interface SimRunHook {
     load(reach: ReachIn, record: unknown): Promise<string | null>;
     // Advances towards `to` ticks for at most about `budgetMs` (at least one tick).
     advance(reach: ReachIn, to: number, budgetMs: number): Reach<ReplayProgress>;
+    // Plan 019, unit N2 (optional; both or neither): a checkpoint of the loaded replay now, and
+    // putting the loaded replay back to one. A hook without them keeps plan 005's behaviour: a
+    // backward seek loads the record again and advances from the first tick.
+    checkpoint?(reach: ReachIn): Reach<ReplayCheckpoint | null>;
+    restore?(reach: ReachIn, checkpoint: ReplayCheckpoint): string | null;
   };
+}
+
+// Plan 019, unit N2: a replay instance's checkpoint. `handle` is the instance's own object (in
+// the replay frame's realm), never copied or read here: the host only keeps it and gives it back
+// to the same instance. `ticks` is the ticks completed when it was taken; `bytes` about what it
+// holds (what the viewer counts against its memory cap).
+export interface ReplayCheckpoint {
+  readonly ticks: number;
+  readonly bytes: number;
+  readonly handle: unknown;
 }
 
 const fn = (x: unknown): boolean => typeof x === "function";
 
 export function isRunHook(x: unknown): x is SimRunHook {
   const h = x as SimRunHook | null;
-  return !!h && fn(h.read) && fn(h.modelState) && fn(h.build) && !!h.replay && fn(h.replay.ready) && fn(h.replay.load) && fn(h.replay.advance);
+  if (!h || !fn(h.read) || !fn(h.modelState) || !fn(h.build) || !h.replay || !fn(h.replay.ready) || !fn(h.replay.load) || !fn(h.replay.advance)) return false;
+  // N2: the checkpoint pair is optional, but both or neither.
+  const c = h.replay.checkpoint;
+  const r = h.replay.restore;
+  return (c === undefined && r === undefined) || (fn(c) && fn(r));
+}
+
+// ---- Checkpoints through a replay global (plan 019, unit N2) ----------------------------
+
+interface CheckpointGlobal {
+  checkpoint?(): unknown;
+  restore?(handle: unknown): unknown;
+}
+
+const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
+
+// The checkpoint pair of a hook whose replay instance is the global `name` (patch 0006 on
+// wildfire, patch 0003 on flood: `checkpoint()` and `restore(cp)` beside `load` and
+// `advance`). A build of the simulation without them gives no checkpoint (null), so the viewer
+// keeps none and loads the record again, as before. Any simulation whose replay global has
+// the same two functions can use it.
+export function replayCheckpoints(name: string): Required<Pick<SimRunHook["replay"], "checkpoint" | "restore">> {
+  return {
+    checkpoint(reach) {
+      const h = reach.global<CheckpointGlobal>(name, "no-replay-hook");
+      if (!h.ok) return h;
+      try {
+        if (typeof h.value.checkpoint !== "function") return { ok: true, value: null };
+        const cp = h.value.checkpoint();
+        if (cp === null || cp === undefined) return { ok: true, value: null };
+        if (!isRecord(cp) || !Number.isInteger(cp.ticks) || (cp.ticks as number) < 0 || typeof cp.bytes !== "number" || !Number.isFinite(cp.bytes) || cp.bytes < 0) {
+          return { ok: false, reason: "no-replay-hook" };
+        }
+        return { ok: true, value: { ticks: cp.ticks as number, bytes: cp.bytes, handle: cp } };
+      } catch {
+        return { ok: false, reason: "no-replay-hook" };
+      }
+    },
+    restore(reach, checkpoint) {
+      const h = reach.global<CheckpointGlobal>(name, "no-replay-hook");
+      if (!h.ok) return `the replay instance cannot be reached: ${h.reason}`;
+      try {
+        if (typeof h.value.restore !== "function") return "the replay instance cannot restore a checkpoint";
+        const answer = h.value.restore(checkpoint.handle);
+        return answer === null || answer === undefined ? null : String(answer);
+      } catch (error) {
+        return `the replay instance failed to restore the checkpoint: ${String((error as Error)?.message ?? error)}`;
+      }
+    },
+  };
 }
 
 // ---- Pacing ---------------------------------------------------------------------------
