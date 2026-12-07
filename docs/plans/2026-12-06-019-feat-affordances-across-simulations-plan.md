@@ -743,6 +743,13 @@ before this.
   Not verified in a browser by F6: the statement card blocking the button, the unsaved-run line, tours on pages
   other than a1p7, a tour after "Next page", a tour alongside the chooser, resources or glosses.
 
+- **Closed 2026-12-07 by F6b (`docs/completion/019-F6b.md`):** on flood with a persisted record, "Next page" writes
+  its one `rung` entry, sets the address (`replaceState`, every switch kept) and reloads the document; a sessionStorage
+  arrival mark (`features/page-arrival.ts`) stops the new load writing a second `rung`. Every feature mounts fresh on
+  the new page (browser: a1p7-only statements refused on a2p1 with "not a statement of this page (a2p1)"; `tour-a2p1`
+  plays after the change). Orchestrator accepted: an in-memory record keeps F6's in-place change (a reload would lose
+  it); no history entry (Back does not return); wildfire unchanged.
+
 ### F7: the Lab model and Connected Bio declared
 
 - **Orchestrator note (2026-12-07):** the Lab half of F7 is taken by plan 016 section 6b, unit L1 (rewritten on this
