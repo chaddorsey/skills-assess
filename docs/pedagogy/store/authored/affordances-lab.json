@@ -1,0 +1,153 @@
+{
+  "_about": "Plan 016, unit L7 (docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md, section 6b.3 L7): the Lab water model's affordances, on plan 012 G14's pattern (affordances-flood.json). One entry per control or display that a reveal condition of the Lab's reveal file names (docs/pedagogy/store/authored/reveal-lab.json, unit L5: every `vary`, `hold` and `read` item), with the targets that stand for it on the page (LAB_ANCHORS and LAB_REGION_NAMES, packages/contracts/src/sims/lab.ts), the Lab pages where they exist (LAB_PAGE_IDS, a2p5 and a3p2), a short WORDLESS Hazbot tour (look, point, pulse, then clear and go home; no words, no hold, never operating the model), and how the record shows the student used it. Also, under `pageTours`, the wordless page tours of the two Lab pages (S10 scripts `tour-a2p5`, `tour-a3p2`, plan 019 OD11's pattern), and under `commonTours` the tour of the model tab on a page with a companion (features/companion.ts, `tour:model-tab`). Read by scripts/pedagogy-affordances.mjs, which writes packages/contracts/src/claims/claim-affordances-lab.ts and docs/pedagogy/review/affordance-tours-lab.md. Status PROPOSED: nothing here is reviewed by the owner (what Hazbot shows is the owner's to review, even with no words). Each tour carries options and a best guess for the owner's sheet.",
+  "date": "2026-12-07",
+  "sim": "lab",
+  "status": "PROPOSED",
+  "reviewed_by_owner": false,
+  "conventions": [
+    "As affordances-flood.json, with the Lab's anchors and regions. No tour uses moveTo: Hazbot looks and points from where it stands (the Lab layout's reach rule places the hand; docs/completion/016-L1.md).",
+    "\"Follow water droplet\" (anchor follow-droplet) is disabled until the model runs (docs/completion/016-L0.md, \"Proposed amendments\", L5 and L7). A tour only looks and points at it, never pulses it (a ring on a control the student cannot press yet would invite a press that does nothing), and never waits for it to become enabled.",
+    "A region exists on one page only (a2p5: river, left-bank, right-bank; a3p2: farm, pavement), so a tour that names a region is a page's tour, never an affordance tour that plays on both pages.",
+    "`use` of kind `student-event` names one of the six events our shell logs for the Lab (LAB_EVENTS; apps/activity/src/sims/lab/shell/shell.js), counted only from the student's own events."
+  ],
+  "affordances": [
+    {
+      "id": "starting-water-level",
+      "kind": "setting",
+      "name": "Starting Water Level (the menu above the model; a2p5 only)",
+      "targets": ["anchor:template-pulldown"],
+      "targetsBasis": "LAB_ANCHORS template-pulldown is `#templatePulldown select`, the Starting Water Level menu (docs/sims/lab/INVENTORY.md: pulldown, label \"Starting Water Level\" on top; options Low, Medium, High).",
+      "pages": ["a2p5"],
+      "pagesBasis": "a3p2 has no Starting Water Level menu (INVENTORY.md: a3p2 one row, `[rainSlider, playback, followRainButton]`).",
+      "tour": ["lookAt anchor:template-pulldown", "pointAt anchor:template-pulldown", "pulse template-pulldown", "wait 3s", "clearPulse", "goHome"],
+      "plain": { "looks": "the Starting Water Level menu", "points": "the Starting Water Level menu", "pulses": "the Starting Water Level menu" },
+      "noTour": null,
+      "use": { "kind": "student-event", "event": "PulldownChanged", "dataKey": null },
+      "useBasis": "PulldownChanged (fixtures/lab/log-stream-a2p5.jsonl line 6: {\"id\":\"templatePulldown\",\"selected\":\"High\",...}); the menu is the Lab's only pulldown.",
+      "notes": ["A change of the menu reloads the model (ReloadedModel, then PulldownChanged; docs/completion/016-L0.md)."],
+      "options": [
+        { "id": "A", "what": "Look at, point at and ring the Starting Water Level menu, then clear and go home." },
+        { "id": "B", "what": "The same, then also look and point at the river banks in the model (the place the setting changes)." },
+        { "id": "C", "what": "No tour for this setting." }
+      ],
+      "bestGuess": "A",
+      "bestGuessWhy": "The same shape as the approved flood tour for its Starting Water Level control (affordance-tours.md, flood row 3)."
+    },
+    {
+      "id": "rain",
+      "kind": "setting",
+      "name": "Rain amount (the slider under the model; both pages)",
+      "targets": ["anchor:rain-slider"],
+      "targetsBasis": "LAB_ANCHORS rain-slider is `#rainSlider input` (INVENTORY.md: slider \"Rain amount\", 0 to 1 in 50 steps (0.02)).",
+      "pages": ["a2p5", "a3p2"],
+      "pagesBasis": "The rain slider is on both pages (INVENTORY.md).",
+      "tour": ["lookAt anchor:rain-slider", "pointAt anchor:rain-slider", "pulse rain-slider", "wait 3s", "clearPulse", "goHome"],
+      "plain": { "looks": "the Rain amount slider", "points": "the Rain amount slider", "pulses": "the Rain amount slider" },
+      "noTour": null,
+      "use": { "kind": "student-event", "event": "SliderChanged", "dataKey": null },
+      "useBasis": "SliderChanged (fixtures/lab/log-stream-a2p5.jsonl line 7: {\"id\":\"rainSlider\",\"property\":\"rainProbability\",...}); the slider is the Lab's only slider.",
+      "notes": ["The Lab's reveal entries only ever hold the rain the same (reveal-lab.json), so no claim needs this tour today; the menu offers it to no claim until a claim varies the rain."],
+      "options": [
+        { "id": "A", "what": "Look at, point at and ring the Rain amount slider, then clear and go home." },
+        { "id": "B", "what": "No tour: no Lab claim asks the student to change the rain." }
+      ],
+      "bestGuess": "A",
+      "bestGuessWhy": "Every G3 item gets a tour where it can be pointed at (G14's rule); with no claim needing it, the menu never offers it, so A costs nothing."
+    },
+    {
+      "id": "model-view",
+      "kind": "display",
+      "name": "the model itself (the ground, the water in it and on it, the river; or the farm and the pavement)",
+      "targets": ["anchor:model-view", "region:river", "region:left-bank", "region:right-bank", "region:farm", "region:pavement"],
+      "targetsBasis": "LAB_ANCHORS model-view is `#model-container`, the whole model picture; LAB_REGION_NAMES are the places in it (unit L1, packages/sim-host/src/sims/lab/regions.ts), each present only while its page's template is loaded.",
+      "pages": ["a2p5", "a3p2"],
+      "pagesBasis": "The tour names only anchor:model-view, which is on both pages; the regions are on one page each and are not in this tour.",
+      "tour": ["lookAt anchor:model-view", "pointAt anchor:model-view", "wait 3s", "clearPulse", "goHome"],
+      "plain": { "looks": "the middle of the model picture", "points": "the middle of the model picture", "pulses": "nothing (a ring round the whole picture would not show where to look)" },
+      "noTour": null,
+      "use": { "kind": "not-observable", "reason": "The model is on screen whenever the page is; looking at it logs no event (the Lab logs only Start, Stop, Reset, the slider, the menu and the follow button)." },
+      "useBasis": "LAB_EVENTS has no event for looking at the model.",
+      "notes": ["A tour of the places a claim reads (the banks and the river on a2p5; the farm and the pavement on a3p2) needs a tour per page; those places are in the page tours below."],
+      "options": [
+        { "id": "A", "what": "Look at and point at the middle of the model picture, no ring, then go home." },
+        { "id": "B", "what": "A tour per page: on a2p5 the river banks then the river; on a3p2 the farm then the pavement. Needs two entries for one affordance (a change to the table's shape)." },
+        { "id": "C", "what": "No tour: the model is the whole page; the page tours already point at its places." }
+      ],
+      "bestGuess": "A",
+      "bestGuessWhy": "One tour that works on both pages with today's table; the places are shown by the page tours (rows 4 and 5)."
+    }
+  ],
+  "pageTours": [
+    {
+      "page": "a2p5",
+      "script": "tour-a2p5",
+      "tour": [
+        "lookAt anchor:template-pulldown", "pointAt anchor:template-pulldown", "pulse template-pulldown", "wait 2s", "clearPulse",
+        "lookAt anchor:rain-slider", "pointAt anchor:rain-slider", "pulse rain-slider", "wait 2s", "clearPulse",
+        "lookAt anchor:start-pause", "pointAt anchor:start-pause", "pulse start-pause", "wait 2s", "clearPulse",
+        "lookAt region:left-bank:0", "pointAt region:left-bank:0", "wait 1500ms",
+        "lookAt region:river:0", "pointAt region:river:0", "wait 1500ms",
+        "clearPulse", "goHome"
+      ],
+      "plain": "Rings and points at the Starting Water Level menu, then the Rain amount slider, then Start; then points at the land beside the river (left bank), then the river; then goes home.",
+      "basis": "What the page asks (PAGES.md line 841: \"Try different starting water levels.\") and what its claims read (reveal-lab.json: ST-F-010 and ST-F-034 read the banks and the river).",
+      "options": [
+        { "id": "A", "what": "As written: the menu, the slider, Start, then the bank and the river." },
+        { "id": "B", "what": "Only the controls (menu, slider, Start), no places in the model." },
+        { "id": "C", "what": "Only the menu and Start (the two the page's question needs)." }
+      ],
+      "bestGuess": "A",
+      "bestGuessWhy": "The page's question is about starting levels, and the student needs to know where to look in the model; the tour stops at the student's first act."
+    },
+    {
+      "page": "a3p2",
+      "script": "tour-a3p2",
+      "tour": [
+        "lookAt anchor:rain-slider", "pointAt anchor:rain-slider", "pulse rain-slider", "wait 2s", "clearPulse",
+        "lookAt anchor:start-pause", "pointAt anchor:start-pause", "pulse start-pause", "wait 2s", "clearPulse",
+        "lookAt anchor:follow-droplet", "pointAt anchor:follow-droplet", "wait 2s",
+        "lookAt region:farm:0", "pointAt region:farm:0", "wait 1500ms",
+        "lookAt region:pavement:0", "pointAt region:pavement:0", "wait 1500ms",
+        "clearPulse", "goHome"
+      ],
+      "plain": "Rings and points at the Rain amount slider, then Start; points at Follow water droplet (no ring: it is disabled until the model runs); then points at the farm, then the pavement; then goes home.",
+      "basis": "ST-F-035 reads the farm and the pavement (reveal-lab.json); its proposed experience is following a droplet (dependencies-flood.json labProposals, DE-F-L02).",
+      "options": [
+        { "id": "A", "what": "As written: the slider, Start, Follow water droplet (pointed at, not ringed), then the farm and the pavement." },
+        { "id": "B", "what": "As A without Follow water droplet (it cannot be pressed until the model runs)." },
+        { "id": "C", "what": "Only Start, then the farm and the pavement." }
+      ],
+      "bestGuess": "A",
+      "bestGuessWhy": "Following a droplet is how a student sees water soak in or run off (L5's proposed experience); pointing without a ring shows where it is without inviting a press that does nothing yet."
+    }
+  ],
+  "commonTours": [
+    {
+      "id": "model-tab",
+      "move": "tour:model-tab",
+      "where": "a page with a companion model (companion=lab:<page>, drafts=1; today the open flood page), features/companion.ts",
+      "tour": ["lookAt anchor:model-tab:<tab>", "pointAt anchor:model-tab:<tab>", "pulse model-tab:<tab>", "wait 3s", "clearPulse", "goHome"],
+      "plain": "For each companion tab in the tab row (for example \"Water close-up: water table\"), in order: looks at it, points at it and rings it; then clears and goes home. It never presses a tab: the student switches models.",
+      "basis": "Plan 016 section 3.3 (Hazbot shows where the other model is) and 6b.3 L7 (`tour:model-tab`, a page control of ours from unit L2).",
+      "options": [
+        { "id": "A", "what": "Ring and point at each companion tab in turn, then go home." },
+        { "id": "B", "what": "Ring and point at the first companion tab only." },
+        { "id": "C", "what": "Look at the tab row without a ring." }
+      ],
+      "bestGuess": "A",
+      "bestGuessWhy": "Each tab is a model the student can open; with one companion named (the usual case) A and B are the same."
+    }
+  ],
+  "general": [
+    {
+      "row": "gen-lab-drafts",
+      "question": "Until you approve this sheet, the Lab's affordance tours play only with drafts=1 (the Lab's claims are proposed, unit L5); the page tours play with tour=1 alone, as flood's affordance tours did with affordance=<id> before your review of 2026-12-04; the model-tab tour plays only where the tab row shows, which needs drafts=1 (its labels are drafts).",
+      "bestGuess": "approve"
+    },
+    {
+      "row": "gen-lab-stop",
+      "question": "A tour stops at the student's first act on the model. Today that list (features/tour.ts) is wildfire's events plus every `...Clicked`: on the Lab only the follow button (ButtonClicked) stops a tour; Start, the slider and the menu do not. Making them stop it is a change to a common list, not made here.",
+      "bestGuess": "approve as a known gap; fix in a later unit"
+    }
+  ]
+}

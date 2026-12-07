@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Plan 012, unit G14: affordance tours mapped to claim paths.
-//   node scripts/pedagogy-affordances.mjs            writes the contracts table and the review sheet
+//   node scripts/pedagogy-affordances.mjs            writes the contracts table and the review sheet (and, plan 016 L7, the Lab's)
 //   node scripts/pedagogy-affordances.mjs --check    checks the authored files and that both outputs are current
 //
 // Inputs (read, never written), per simulation:
@@ -47,9 +47,12 @@ export const inputsOf = (short) => ({
 
 const { WILDFIRE_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/wildfire-page-table.ts')).href);
 const { FLOOD_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/flood-page-table.ts')).href);
+const { LAB_PAGE_IDS, LAB_ANCHORS } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/lab.ts')).href);
 export const PAGE_IDS = {
   'wildfire-model': WILDFIRE_PAGE_TABLE.map((r) => r.id),
   'flooding-model': FLOOD_PAGE_TABLE.map((r) => r.id),
+  // Plan 016, unit L7: the Lab water model's two pages (read by the Lab's own block below; SIMS is unchanged).
+  lab: [...LAB_PAGE_IDS],
 };
 
 export const KINDS = ['setting', 'tool', 'display'];
@@ -338,11 +341,231 @@ export function run(out = DEFAULT_OUT, sheet = SHEET_OUT, readFile = readRoot) {
   return [out, sheet];
 }
 
+// ---- Plan 016, unit L7: the Lab water model's tours ---------------------------------------------------------------
+// The Lab is NOT in SIMS: wildfire's and flood's table (claim-affordances.ts) and sheet (affordance-tours.md) are
+// approved and keep their bytes. The Lab has its own authored file (affordances-lab.json, PROPOSED), its own generated
+// table (claim-affordances-lab.ts: LAB_AFFORDANCES, LAB_CLAIM_AFFORDANCES, the page tours LAB_PAGE_TOURS and the common
+// model-tab tour MODEL_TAB_TOUR) and its own owner's sheet (affordance-tours-lab.md), on the pattern of unit L5's
+// separate Lab tables. Beyond checkAffordances, the Lab file is checked for: every tour target (affordance, page and
+// common tours) an anchor or region that exists on each page the tour plays on (the Starting Water Level menu only on
+// a2p5; a region only on its page, as scripts/pedagogy-reveal.mjs LAB_PAGE_REGIONS has it); no pulse on the follow
+// button (disabled until the model runs: docs/completion/016-L0.md); a page tour per Lab page named `tour-<page>`;
+// every tour wordless and ending clearPulse, goHome; options with a best guess on every tour row.
+export const LAB = { sim: 'lab', short: 'lab', title: 'Lab water model', tableName: 'LAB_AFFORDANCES', claimsName: 'LAB_CLAIM_AFFORDANCES' };
+export const LAB_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-affordances-lab.ts');
+export const LAB_SHEET_OUT = path.join(ROOT, 'docs', 'pedagogy', 'review', 'affordance-tours-lab.md');
+// The anchors each Lab page draws: all of LAB_ANCHORS, except the Starting Water Level menu on a3p2 (docs/sims/lab/
+// INVENTORY.md: a3p2 one row, `[rainSlider, playback, followRainButton]`). The regions each page draws, by its
+// interactive (a2p5 water-table, a3p2 water-permeability; contracts lab.ts and pedagogy-reveal.mjs LAB_PAGE_REGIONS).
+export const LAB_PAGE_ANCHORS = {
+  a2p5: Object.keys(LAB_ANCHORS),
+  a3p2: Object.keys(LAB_ANCHORS).filter((a) => a !== 'template-pulldown'),
+};
+export const LAB_PAGE_REGION_NAMES = { a2p5: ['river', 'left-bank', 'right-bank'], a3p2: ['farm', 'pavement'] };
+// A pulse invites a press; the follow button cannot be pressed until the model runs.
+export const LAB_NO_PULSE = ['follow-droplet'];
+// The common model-tab tour's placeholder for a companion tab's id (`lab:a2p5`): its anchor is `model-tab:<tab>`.
+export const TAB_PLACEHOLDER = '<tab>';
+
+// A step's target on a Lab page: `anchor:<id>` or `region:<name>:<n>`, or a pulse's anchor.
+function labStepTarget(line) {
+  let m = /^(?:lookAt|pointAt) (anchor|region):([a-z0-9-]+)(?::\d+)?$/.exec(line);
+  if (m) return { kind: m[1], id: m[2] };
+  m = /^pulse ([a-z0-9-]+)$/.exec(line);
+  if (m) return { kind: 'anchor', id: m[1], pulse: true };
+  return null;
+}
+
+// The steps of one Lab tour, checked against the pages it plays on.
+function checkLabSteps(where, tour, pages, errs) {
+  if (!Array.isArray(tour) || tour.length === 0) {
+    errs.push(`L7 lab ${where}: no tour`);
+    return;
+  }
+  for (const line of tour) {
+    if (parseStep(line) === null) errs.push(`L7 lab ${where}: tour step ${JSON.stringify(line)} is not lookAt, pointAt, pulse, clearPulse, goHome or a wait`);
+    const t = labStepTarget(line);
+    if (t === null) continue;
+    if (t.pulse && LAB_NO_PULSE.includes(t.id)) errs.push(`L7 lab ${where}: pulses ${t.id}, which is disabled until the model runs (point at it, never ring it)`);
+    for (const p of pages) {
+      const known = t.kind === 'anchor' ? LAB_PAGE_ANCHORS[p] : LAB_PAGE_REGION_NAMES[p];
+      if (!known?.includes(t.id)) errs.push(`L7 lab ${where}: ${t.kind} ${t.id} is not on page ${p}`);
+    }
+  }
+  if (tour.slice(-2).join(' | ') !== 'clearPulse | goHome') errs.push(`L7 lab ${where}: the tour does not end clearPulse, goHome`);
+  if (!tour.some((line) => labStepTarget(line) !== null)) errs.push(`L7 lab ${where}: the tour points at nothing`);
+}
+
+function checkOptions(where, x, errs) {
+  const ids = Array.isArray(x.options) ? x.options.map((o) => o.id) : [];
+  if (ids.length < 2 || !x.options.every((o) => typeof o.id === 'string' && typeof o.what === 'string' && o.what !== '')) errs.push(`L7 lab ${where}: needs at least two options, each with an id and what`);
+  if (!ids.includes(x.bestGuess)) errs.push(`L7 lab ${where}: the best guess ${JSON.stringify(x.bestGuess)} is not one of its options`);
+  if (typeof x.bestGuessWhy !== 'string' || x.bestGuessWhy === '') errs.push(`L7 lab ${where}: no reason for the best guess`);
+}
+
+export function checkLab(file, reveal) {
+  const errs = checkAffordances(LAB.sim, file, reveal);
+  if (file.status !== 'PROPOSED' || file.reviewed_by_owner !== false) errs.push(`L7 lab: status ${file.status}, reviewed_by_owner ${file.reviewed_by_owner}: the Lab tours are PROPOSED until the owner's marks are entered (then this rule changes with them)`);
+  for (const a of file.affordances) {
+    if (Array.isArray(a.tour)) checkLabSteps(a.id, a.tour, a.pages, errs);
+    checkOptions(a.id, a, errs);
+  }
+  const pageTours = Array.isArray(file.pageTours) ? file.pageTours : [];
+  if (JSON.stringify(pageTours.map((t) => t.page)) !== JSON.stringify(PAGE_IDS.lab)) errs.push(`L7 lab: page tours for ${pageTours.map((t) => t.page).join(', ') || 'no page'}; want one per Lab page, in order (${PAGE_IDS.lab.join(', ')})`);
+  for (const t of pageTours) {
+    if (t.script !== `tour-${t.page}`) errs.push(`L7 lab page tour ${t.page}: script ${t.script}, want tour-${t.page}`);
+    checkLabSteps(`page tour ${t.page}`, t.tour, [t.page], errs);
+    if (typeof t.plain !== 'string' || t.plain === '') errs.push(`L7 lab page tour ${t.page}: no plain words`);
+    checkOptions(`page tour ${t.page}`, t, errs);
+  }
+  const common = Array.isArray(file.commonTours) ? file.commonTours : [];
+  if (JSON.stringify(common.map((t) => t.id)) !== '["model-tab"]') errs.push('L7 lab: commonTours must be exactly [model-tab]');
+  for (const t of common) {
+    const tour = Array.isArray(t.tour) ? t.tour : [];
+    const tab = `model-tab:${TAB_PLACEHOLDER}`;
+    const want = [`lookAt anchor:${tab}`, `pointAt anchor:${tab}`, `pulse ${tab}`];
+    if (!want.every((w) => tour.includes(w))) errs.push(`L7 lab common tour ${t.id}: must look at, point at and ring anchor ${tab}`);
+    for (const l of tour.filter((x) => !want.includes(x))) if (!['clearPulse', 'goHome'].includes(l) && !/^wait \d+(ms|s)$/.test(l)) errs.push(`L7 lab common tour ${t.id}: step ${JSON.stringify(l)} is not a wait, clearPulse or goHome`);
+    if (tour.slice(-2).join(' | ') !== 'clearPulse | goHome') errs.push(`L7 lab common tour ${t.id}: the tour does not end clearPulse, goHome`);
+    if (t.move !== `tour:${t.id}`) errs.push(`L7 lab common tour ${t.id}: move ${t.move}, want tour:${t.id}`);
+    checkOptions(`common tour ${t.id}`, t, errs);
+  }
+  for (const g of file.general ?? []) if (!g.row || !g.question || !g.bestGuess) errs.push(`L7 lab: general ${g.row ?? '?'} needs row, question and bestGuess`);
+  return errs;
+}
+
+export function buildLab(readFile = readRoot) {
+  const f = inputsOf(LAB.short);
+  const file = JSON.parse(readFile(f.affordances));
+  const reveal = JSON.parse(readFile(f.reveal));
+  const errs = checkLab(file, reveal);
+  if (errs.length > 0) throw new Error(errs.join('\n'));
+  const ids = file.affordances.map((a) => a.id);
+  const table = file.affordances.map((a) => ({
+    id: a.id,
+    kind: a.kind,
+    targets: a.targets.map(parseTarget),
+    pages: [...a.pages],
+    tour: Array.isArray(a.tour) ? `${a.tour.join('\n')}\n` : null,
+    use: useOut(a.use),
+  }));
+  return { ...LAB, file, table, claims: deriveClaimAffordances(reveal, ids) };
+}
+
+export function renderLab(b) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-affordances.mjs` from `docs/pedagogy/store/authored/affordances-lab.json`',
+    `// (plan 016 L7, lab ${b.file.status}) and \`reveal-lab.json\` (plan 016 L5, PROPOSED). Do not edit by hand: change the inputs and rerun.`,
+    '//',
+    "// Plan 016, unit L7: the Lab water model's affordances (G14's shape, ./claim-affordance.ts), the DERIVED table from",
+    "// each claim the Lab reveals to the affordances its path needs, the two Lab pages' wordless tours (S10 scripts, by",
+    '// script name; apps/activity/src/sims/lab/scripts.ts), and the common model-tab tour of a page with a companion',
+    '// (apps/activity/src/features/companion.ts; `<tab>` stands for a companion tab\'s id, e.g. `lab:a2p5`). Ids, targets',
+    '// and script lines only; nothing shown to a student. PROPOSED: the owner reviews docs/pedagogy/review/affordance-tours-lab.md.',
+    '',
+    'import type { AffordanceEntry, ClaimAffordances } from "./claim-affordance";',
+    '',
+    `export const ${b.tableName}: readonly AffordanceEntry[] = [`,
+  ];
+  for (const a of b.table) L.push(`  ${JSON.stringify(a)},`);
+  L.push('];', '');
+  L.push(`export const ${b.claimsName}: readonly ClaimAffordances[] = [`);
+  for (const c of b.claims) L.push(`  ${JSON.stringify(c)},`);
+  L.push('];', '');
+  L.push('export const LAB_PAGE_TOURS: { readonly [script: string]: string } = {');
+  for (const t of b.file.pageTours) L.push(`  ${JSON.stringify(t.script)}: ${JSON.stringify(`${t.tour.join('\n')}\n`)},`);
+  L.push('};', '');
+  const tab = b.file.commonTours.find((t) => t.id === 'model-tab');
+  L.push(`export const MODEL_TAB_TOUR_PLACEHOLDER = ${JSON.stringify(TAB_PLACEHOLDER)};`);
+  L.push(`export const MODEL_TAB_TOUR: readonly string[] = ${JSON.stringify(tab.tour)};`, '');
+  return L.join('\n');
+}
+
+export function renderLabSheet(b) {
+  const f = b.file;
+  const L = [
+    "# The Lab water model's tours (plan 016, unit L7): what Hazbot looks at, points at and rings",
+    '',
+    '**Status: PROPOSED.** Not reviewed by the owner. Generated by `node scripts/pedagogy-affordances.mjs` from',
+    '`docs/pedagogy/store/authored/affordances-lab.json`; do not edit this file (the script rewrites it). Each row is one',
+    "tour, with its options and the agent's best guess. Mark each row in the last column (`approve`, a letter from the",
+    'options, or `change:` with what to change), and answer the general questions at the end. The orchestrator records',
+    'the marks verbatim in `docs/completion/016-L7.md` and enters them in the authored file (status APPROVED, each row\'s',
+    'answer), as plan 012 R1 did for the flood and wildfire tours.',
+    '',
+    'What a tour is (as on the approved sheet `affordance-tours.md`): Hazbot, without words, looks at a control or a place',
+    'in the model, points at it and, where it is a control, makes a ring pulse on it; then the ring is cleared and Hazbot',
+    'goes back home. It never presses anything, never holds the student back and never covers anything. No tour here has',
+    'a word. An affordance tour plays when a chooser picks it (today the page address `affordance=<id>`, with `drafts=1`);',
+    'a page tour plays when the page is entered with `tour=1`; the model-tab tour plays with `tour=model-tab` on a page',
+    'that shows the model tabs.',
+    '',
+    `## Affordance tours (${f.affordances.length})`,
+    '',
+    'An affordance is a setting or display that a Lab reveal condition names (`reveal-lab.json`, unit L5, itself PROPOSED).',
+    '',
+    '| # | Affordance | Looks at | Points at | Rings | Pages | Claims that need it | Record shows use by | Options | Best guess | Owner (approve \\| letter \\| change:) |',
+    '|---|---|---|---|---|---|---|---|---|---|---|',
+  ];
+  const opts = (x) => x.options.map((o) => `${o.id}: ${o.what}`).join(' ');
+  const guess = (x) => `**${x.bestGuess}**. ${x.bestGuessWhy}`;
+  let n = 0;
+  for (const a of f.affordances) {
+    n += 1;
+    const need = b.claims.filter((c) => c.needs.some((x) => x.affordance === a.id)).map((c) => c.claim.replace(/^ST-F-/, ''));
+    const pages = a.pages.length === PAGE_IDS.lab.length ? `both pages (${a.pages.join(', ')})` : a.pages.join(', ');
+    const use = a.use.kind === 'student-event' ? `${a.use.event}${a.use.dataKey ? ` (${a.use.dataKey})` : ''}` : `cannot tell: ${a.use.reason}`;
+    L.push(`| ${n} | **${cell(a.id)}**: ${cell(a.name)} | ${cell(a.plain.looks)} | ${cell(a.plain.points)} | ${cell(a.plain.pulses)} | ${cell(pages)} | ${need.length ? cell(need.join(', ')) : '(none)'} | ${cell(use)} | ${cell(opts(a))} | ${cell(guess(a))} |  |`);
+  }
+  L.push('');
+  const notes = f.affordances.filter((a) => a.notes.length > 0);
+  if (notes.length > 0) {
+    L.push('Notes:', '');
+    for (const a of notes) for (const x of a.notes) L.push(`- **${a.id}**: ${x}`);
+    L.push('');
+  }
+  L.push(`## Page tours (${f.pageTours.length})`, '', "Each plays once when its page is entered with `tour=1`, and stops at the student's first act on the model (general question 2).", '');
+  L.push('| # | Page | What Hazbot does | Why | Options | Best guess | Owner (approve \\| letter \\| change:) |', '|---|---|---|---|---|---|---|');
+  for (const t of f.pageTours) {
+    n += 1;
+    L.push(`| ${n} | **${t.page}** (\`${t.script}\`) | ${cell(t.plain)} | ${cell(t.basis)} | ${cell(opts(t))} | ${cell(guess(t))} |  |`);
+  }
+  L.push('');
+  L.push(`## The model tab (${f.commonTours.length})`, '');
+  L.push('| # | Tour | Where | What Hazbot does | Why | Options | Best guess | Owner (approve \\| letter \\| change:) |', '|---|---|---|---|---|---|---|---|');
+  for (const t of f.commonTours) {
+    n += 1;
+    L.push(`| ${n} | **${t.move}** | ${cell(t.where)} | ${cell(t.plain)} | ${cell(t.basis)} | ${cell(opts(t))} | ${cell(guess(t))} |  |`);
+  }
+  L.push('');
+  L.push('## The tour scripts', '');
+  for (const a of f.affordances) L.push(`- **${a.id}**: \`${a.tour.join('; ')}\``);
+  for (const t of f.pageTours) L.push(`- **${t.script}**: \`${t.tour.join('; ')}\``);
+  for (const t of f.commonTours) L.push(`- **${t.move}** (once per companion tab; \`${TAB_PLACEHOLDER}\` is the tab's id, e.g. \`lab:a2p5\`): \`${t.tour.join('; ')}\``);
+  L.push('');
+  L.push('## General questions', '');
+  f.general.forEach((g, i) => L.push(`${i + 1}. **${g.row}**: ${g.question} Best guess: ${g.bestGuess}. Owner: `));
+  L.push('');
+  return L.join('\n');
+}
+
+export function runLab(out = LAB_OUT, sheet = LAB_SHEET_OUT, readFile = readRoot) {
+  const b = buildLab(readFile);
+  mkdirSync(path.dirname(out), { recursive: true });
+  writeFileSync(out, renderLab(b));
+  mkdirSync(path.dirname(sheet), { recursive: true });
+  writeFileSync(sheet, renderLabSheet(b));
+  return [out, sheet];
+}
+
 // For pedagogy-check: the authored files pass the checks, and both committed outputs are what the generator writes now.
+// Plan 016, unit L7: and the Lab's file passes its checks, and its two outputs are what the generator writes now.
 export function checkCommitted(readFile = readRoot) {
   let built;
+  let lab;
   try {
     built = build(readFile);
+    lab = buildLab(readFile);
   } catch (e) {
     return e.message.split('\n');
   }
@@ -350,6 +573,8 @@ export function checkCommitted(readFile = readRoot) {
   for (const [file, want] of [
     [DEFAULT_OUT, render(built)],
     [SHEET_OUT, renderSheet(built)],
+    [LAB_OUT, renderLab(lab)],
+    [LAB_SHEET_OUT, renderLabSheet(lab)],
   ]) {
     let have = null;
     try {
@@ -371,7 +596,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (errs.length > 0) process.exit(1);
       console.log('pedagogy-affordances: check passed');
     } else {
-      for (const f of run()) console.log(`wrote ${path.relative(ROOT, f)}`);
+      for (const f of [...run(), ...runLab()]) console.log(`wrote ${path.relative(ROOT, f)}`);
     }
   } catch (e) {
     console.error(`pedagogy-affordances: ${e.message}`);
