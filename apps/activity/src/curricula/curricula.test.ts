@@ -43,12 +43,15 @@ describe("the curricula against the tables they replaced", () => {
   });
 
   // Plan 019, unit A4: the statements=1 card's rule, by members (a key alone resolves through the registry).
-  it("the statements=1 card can mount on flood only: wildfire has an engine; Connected Bio and the Lab model no statements for their pages", () => {
+  // Plan 016, unit L5 (6b.3 named edit; was `lab: null`, and the title "... Connected Bio and the Lab model no
+  // statements for their pages"): the Lab face declares statements for the Lab's pages (K2, proposed: shown only with
+  // drafts=1), so the card's rule resolves the Lab to the flood curriculum's id.
+  it("the statements=1 card can mount on flood and the Lab model: wildfire has an engine; Connected Bio no statements for its pages", () => {
     expect(Object.fromEntries(Object.keys(SIMS).map((k) => [k, statementCurriculum({ key: k })?.id ?? null]))).toEqual({
       "wildfire-model": null,
       "flooding-model": "geo-flood-678",
       "connected-bio-spaces": null,
-      lab: null,
+      lab: "geo-flood-678",
     });
   });
 
