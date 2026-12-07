@@ -101,7 +101,8 @@
          card's larger view (.resource-view) opens over the simulation only on
          the student's click. Unit P4's cards in our column are gone, so the
          column no longer widens for them. */
-      .surface[data-tray="flood"] {
+      .surface[data-tray="flood"],
+      .surface[data-tray="wildfire"] {
         grid-template-columns: var(--home-width) minmax(0, 1fr) var(--tray-width, 176px);
       }
       .surface-tray {
@@ -206,6 +207,39 @@
       .resource-view-body > p {
         max-width: 30em;
         margin: 0.5em 0 0;
+      }
+      /* Plan 019, unit R2: a card's pictures, with pictures=1 only (internal
+         testing; features/resources.ts). A thumbnail under the tray item's
+         title; in the larger view, the pictures after the words, each whole
+         and as large as the view allows. A picture whose file is missing is
+         removed by the page, so nothing here shows an empty box. */
+      .tray-thumb {
+        display: block;
+        width: 100%;
+        max-height: 72px;
+        margin-top: 4px;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+      .tray-thumb:not([data-loaded]),
+      .resource-view-picture:not([data-loaded]) {
+        display: none;
+      }
+      .resource-view-media {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .resource-view-picture,
+      .resource-view-video {
+        display: block;
+        flex: 1 1 320px;
+        min-width: 0;
+        max-width: 100%;
+        max-height: 52vh;
+        object-fit: contain;
+        border-radius: 8px;
       }
       .resource-view-title {
         display: flex;

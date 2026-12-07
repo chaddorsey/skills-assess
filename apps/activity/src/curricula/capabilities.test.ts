@@ -169,10 +169,19 @@ export const afterRetrofit: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 019, unit R2: the table after R2 is `afterRetrofit` with two wildfire rows on-capable, and no other change: the
+// wildfire curriculum gains its wording member (K5, the W5-W and W6-W rows) and its resources member (K8), whose
+// triggers read no facts (so `resources` no longer needs the facts member there). `afterRetrofit` and TODAY are kept
+// as they were (the retrofit's own record).
+export const afterR2: { readonly [K in Key]: Capabilities } = {
+  ...afterRetrofit,
+  "wildfire-model": { ...afterRetrofit["wildfire-model"], resources: ON, wording: ON },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
-  // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing).
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterRetrofit[key]]);
+  // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterR2[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

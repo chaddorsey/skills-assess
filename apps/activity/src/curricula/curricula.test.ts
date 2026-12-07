@@ -66,8 +66,9 @@ describe("plan 019 A7: glosses, resources, ladder and situations on the flood cu
     expect(floodCurriculum.situations!.defaults).toBe(FLOOD_SCAFFOLD_DEFAULTS);
     expect(floodCurriculum.situations!.rows).toBe(FLOOD_SITUATION_ROWS);
     const members = ["glosses", "resources", "ladder", "situations"] as const;
+    // Plan 019, unit R2: the wildfire curriculum gains its resources member (curricula/wildfire-830/resources.ts).
     expect(Object.fromEntries(Object.keys(SIMS).map((k) => [k, members.filter((m) => curriculumOf(k)?.[m] !== undefined)]))).toEqual({
-      "wildfire-model": [],
+      "wildfire-model": ["resources"],
       "flooding-model": [...members],
       "connected-bio-spaces": [],
       lab: [],

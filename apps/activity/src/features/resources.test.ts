@@ -318,7 +318,8 @@ describe("what: words only through the wording table (TD5), no picture, licences
         expect(cardLines(o, "?resources=1&drafts=0")).toEqual(cardLines(o, DRAFTS));
         const w = cardLines(o, DRAFTS)!;
         expect([w.title, ...w.lines].every((l) => !l.draft)).toBe(true);
-        expect(w.title.text).toBe(rows.get(o.titleRow)!.parts[0]);
+        // Plan 019, unit R2: a title row with no parts (W9-hazard, W9-impact) is its one string (was: parts[0] only).
+        expect(w.title.text).toBe(rows.get(o.titleRow)!.parts[0] ?? rows.get(o.titleRow)!.text);
         expect(w.lines.length).toBe(o.textRows.length);
       }
       if (o.kind === "note") {
@@ -384,8 +385,10 @@ describe("the page", () => {
     const s = surface();
     expect(mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", "?drafts=1")).toBeNull();
     const debug: Record<string, unknown> = {};
-    expect(mountResources({ sim: { key: "wildfire-model" } as never, debug: debug as never, surface: s }, r.record, "a2p6", DRAFTS)).toBeNull();
-    expect(debug.resourcesRefused).toBe('resources=1 is refused: it is flood\'s switch, and the simulation is "wildfire-model"');
+    // Plan 019, unit R2: wildfire now has a resources member (its cards and note), so the refusal is shown on Connected
+    // Bio, which has none (was: on "wildfire-model"; the refusal's words are unchanged).
+    expect(mountResources({ sim: { key: "connected-bio-spaces" } as never, debug: debug as never, surface: s }, r.record, "a2p6", DRAFTS)).toBeNull();
+    expect(debug.resourcesRefused).toBe('resources=1 is refused: it is flood\'s switch, and the simulation is "connected-bio-spaces"');
     expect(document.body.innerHTML).toBe("<div><div></div></div>");
   });
 

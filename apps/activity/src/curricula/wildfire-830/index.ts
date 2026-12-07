@@ -2,7 +2,7 @@
 // the wildfire adapter (`sims/wildfire-model/adapter.ts`, `curriculum`). Members are added by plan 019's units A2 to
 // A7, each moving a table that a feature used to choose by the simulation's key; at A1 every member is absent.
 //
-// Data only (tables from contracts): everything under sims/ may import this file, so it imports nothing from features/, realisers/,
+// Data only (tables from contracts, and from this folder: unit R2's resource table): everything under sims/ may import this file, so it imports nothing from features/, realisers/,
 // actions/dispatcher or the stage (actions/import-graph.test.ts, "nothing under sims/ realises an action").
 import {
   WILDFIRE_AFFORDANCES,
@@ -11,12 +11,21 @@ import {
   WILDFIRE_CLAIM_PATHS,
   WILDFIRE_OPENING,
   WILDFIRE_PAGE_TABLE,
+  WILDFIRE_SCAFFOLD_WORDS,
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENT_IDS,
   WILDFIRE_STATEMENTS,
   WILDFIRE_TRIADS,
   type Curriculum,
+  type CurriculumParts,
 } from "@hazbot/contracts";
+import type { ResourceOffer } from "../resource-types";
+import { WILDFIRE_RESOURCES } from "./resources";
+
+// Plan 019, unit R2: the type of the member whose type lives in the app (contracts CurriculumParts).
+export interface WildfireCurriculumParts extends CurriculumParts {
+  readonly resources: readonly ResourceOffer[];
+}
 
 export const WILDFIRE_CURRICULUM_ID = "wildfire-830";
 
@@ -25,7 +34,7 @@ export const WILDFIRE_CURRICULUM_ID = "wildfire-830";
 // which re-exports it.
 export const WILDFIRE_PAGE_ORDER = ["a2p3", "a2p4", "a2p5"] as const;
 
-export const wildfireCurriculum: Curriculum = {
+export const wildfireCurriculum: Curriculum<WildfireCurriculumParts> = {
   id: WILDFIRE_CURRICULUM_ID,
   title: "Wildfire Explorer (Concord sequence 830)",
   // K1 (unit A2): the wildfire page table's pages.
@@ -47,4 +56,10 @@ export const wildfireCurriculum: Curriculum = {
   opening: WILDFIRE_OPENING,
   // K12 (unit A2).
   pageOrder: WILDFIRE_PAGE_ORDER,
+  // K5 (unit R2): the wildfire resource wording, rows W5-W-* and W6-W-* (contracts' generated WILDFIRE_SCAFFOLD_WORDS,
+  // from docs/pedagogy/store/authored/scaffold-wording-wildfire.json; the owner's R1 marks, docs/completion/019-R1.md).
+  wording: WILDFIRE_SCAFFOLD_WORDS,
+  // K8 (unit R2): the resource cards and the "About this model" note, read by features/resources.ts behind
+  // resources=1 (pictures only with pictures=1, internal testing).
+  resources: WILDFIRE_RESOURCES,
 };

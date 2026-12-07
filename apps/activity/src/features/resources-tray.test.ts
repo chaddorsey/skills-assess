@@ -501,7 +501,9 @@ describe("RC2: the larger view is a large modal, its text at a reading size", ()
 
 describe("RC2: recurrence removed (the owner's answer 4)", () => {
   it("no recurrence card or dispute is offered; both are in NOT_BUILT with the owner's ruling; the risk dispute and the note stay", () => {
-    expect(FLOOD_RESOURCES.map((o) => o.id)).toEqual(["water-table", "levees", "flood-diamond", "risk-claims", "about-model"]);
+    // Plan 019, unit R2: the four cards plan 018 P4 held for want of pictures are in the table, offered only with
+    // pictures=1 (`onlyWithPictures`): hazard-word, impact-word, risk-word (W9) and impacts (W5-impacts).
+    expect(FLOOD_RESOURCES.map((o) => o.id)).toEqual(["water-table", "levees", "flood-diamond", "risk-claims", "hazard-word", "impact-word", "risk-word", "impacts", "about-model"]);
     const nb = new Map(NOT_BUILT.map((n) => [n.row, n.why]));
     for (const row of ["W5-recurrence", "W13-recurrence-037", "W13-recurrence-038", "W13-recurrence-039", "W13-recurrence-041"]) expect(nb.get(row), row).toContain("owner's ruling of 2026-12-06");
     expect(JSON.stringify(FLOOD_RESOURCES)).not.toMatch(/ST-F-03[789]|ST-F-041/);

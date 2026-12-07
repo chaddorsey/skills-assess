@@ -180,3 +180,31 @@ test('F1: the check refuses a starter row that is not a draft, an id not W-ST-<n
   mut((d) => { d.starters = {}; }, /starters is not a list/);
   assert.deepEqual(checkTable(doc()), []);
 });
+
+// Plan 019, unit R2: the wildfire resource wording.
+import { WILDFIRE_AUTHORED, WILDFIRE_TS_OUT, checkWildfireTable, renderWildfireTs } from './pedagogy-scaffold-wording.mjs';
+const wdoc = () => JSON.parse(read(WILDFIRE_AUTHORED));
+
+test('R2: the wildfire table passes its checks, its generated table is rowLine of each row, and the statuses are the owner\'s marks', () => {
+  const d = wdoc();
+  assert.deepEqual(checkWildfireTable(d), []);
+  assert.equal(read(WILDFIRE_TS_OUT), renderWildfireTs(d));
+  const by = Object.fromEntries(d.rows.map((r) => [r.id, r.status]));
+  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), ['W5-W-risk-words']);
+  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'withdrawn'), ['W5-W-vulnerability']);
+  assert.equal(Object.values(by).filter((s) => s === 'approved').length, 15);
+  for (const r of d.rows) if (r.status === 'approved') assert.match(r.approvedBy.answer, /docs\/completion\/019-R1\.md/);
+});
+
+test('R2: the check refuses a changed approved word, an id not W<n>-W-<name>, and a draft whose words differ from its A cell', () => {
+  const d = wdoc();
+  const changed = structuredClone(d);
+  changed.rows.find((r) => r.id === 'W5-W-smoke').parts[1] = 'Wildfire smoke is a mix of gases and small particles.';
+  assert.ok(checkWildfireTable(changed).some((e) => e.includes('W5-W-smoke') && e.includes('neither its A nor its B cell')));
+  const badId = structuredClone(d);
+  badId.rows[0].id = 'W5-fire-triangle';
+  assert.ok(checkWildfireTable(badId).some((e) => e.includes('is not W<n>-W-<name>')));
+  const draft = structuredClone(d);
+  draft.rows.find((r) => r.id === 'W5-W-risk-words').parts[0] = 'Risk words';
+  assert.ok(checkWildfireTable(draft).some((e) => e.includes('W5-W-risk-words') && e.includes('not what the draft cell holds')));
+});
