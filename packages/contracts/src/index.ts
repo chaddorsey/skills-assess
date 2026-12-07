@@ -32,11 +32,17 @@ export * from "./statements/scaffold-wording-lab-starters";
 export * from "./statements/scaffold-wording-wildfire";
 export * from "./statements/sign-wordings";
 export * from "./statements/triads";
+// Plan 016, unit L5: the Lab face's proposed triads (generated).
+export * from "./statements/triads-lab";
 export * from "./rubrics/critical-thinking";
 export * from "./claims/claim-state";
 export * from "./claims/claim-map";
+// Plan 016, unit L5: the Lab water model's claims map (generated; proposed).
+export * from "./claims/claim-map-lab";
 export * from "./claims/claim-reach";
 export * from "./claims/claim-paths";
+// Plan 016, unit L5: the Lab water model's edges and triads (generated; proposed).
+export * from "./claims/claim-paths-lab";
 export * from "./claims/claim-prerequisites";
 export * from "./claims/claim-moves";
 export * from "./claims/claim-snapshot";

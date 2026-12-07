@@ -91,7 +91,7 @@
 //    `floodTriadSignProblem` (the same rules without the page: a rival's card opens here through the triad only).
 //    `triads` (the poser) is handed to the flood chooser (features/engine.ts) for the situations' R-triad. The debug
 //    handle `pose(id)` and `whyNot(id)` keep FLOOD_STATEMENTS: a proposal is posed only through a triad.
-import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
 import { upgradeEntry } from "../evidence/upgrade";
@@ -103,6 +103,7 @@ import { floodRunOpen } from "../sims/flooding-model/run-open";
 import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
+import { draftMembersRefusal } from "./scaffold-words";
 import { certaintyOn, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
 import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
 import { runLabel } from "./thinking";
@@ -184,9 +185,33 @@ function firstRunRefuses(entries: readonly EvidenceEntry[], rules: FloodPoseRule
   return !(rules.pauseLiftsFirstRun === true && rules.pausedPastPeak === true && floodPausedPastPeak(entries));
 }
 
+// Plan 016, unit L5: the card on a simulation other than flood (the Lab face's statements, on a guided Lab page) reads
+// the same rules through that simulation's members: its curriculum's statement table, its facts member's `runOpen` (and
+// `pausedPastPeak` where it has one: the Lab has no peak) and its run lifecycle (a completed run for amendment 11).
+// Absent, the rules read flood's, exactly as before.
+export interface PoseMembers {
+  readonly table: readonly { readonly id: string; readonly pages: readonly string[] }[];
+  readonly runOpen: (entries: readonly EvidenceEntry[]) => boolean;
+  readonly pausedPastPeak?: (entries: readonly EvidenceEntry[]) => boolean;
+  readonly runLifecycle: SimRunLifecycle;
+}
+
+function firstRunRefusesBy(entries: readonly EvidenceEntry[], rules: FloodPoseRules, m: PoseMembers): boolean {
+  if (rules.beforeFirstRun || deriveRunCores(entries, m.runLifecycle).length > 0) return false;
+  return !(rules.pauseLiftsFirstRun === true && rules.pausedPastPeak === true && m.pausedPastPeak?.(entries) === true);
+}
+
 // Why statement `id` may not be posed on flood page `page` now, or null when
 // it may.
-export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown, page: string, rules: FloodPoseRules): string | null {
+export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown, page: string, rules: FloodPoseRules, members?: PoseMembers): string | null {
+  if (members !== undefined) {
+    const row = typeof id === "string" ? members.table.find((s) => s.id === id) : undefined;
+    if (row === undefined) return `${String(id)} is not an approved statement of this page's curriculum`;
+    if (!row.pages.includes(page)) return `${row.id} is not a statement of this page (${page})`;
+    if (members.runOpen(entries) && !(rules.pausedPastPeak === true && members.pausedPastPeak?.(entries) === true)) return "a run is in progress";
+    if (firstRunRefusesBy(entries, rules, members)) return "no run has been completed yet (plan 007 amendment 11)";
+    return null;
+  }
   const row = typeof id === "string" ? FLOOD_STATEMENTS.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement`;
   if (!(row.pages as readonly string[]).includes(page)) return `${row.id} is not a statement of this page (${page})`;
@@ -195,12 +220,25 @@ export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown,
   return null;
 }
 
+// Plan 016, unit L5: the card's run choices on a simulation other than flood, from its run lifecycle: each completed
+// run's label only. No set-up line: a description in words would be student-facing text the owner has not approved
+// (OL7, the Lab's card lines, are the owner's alone).
+export function memberRunChoices(runLifecycle: SimRunLifecycle): (entries: readonly EvidenceEntry[]) => RunChoice[] {
+  return (entries) => deriveRunCores(entries, runLifecycle).map(({ core }) => ({ run: core.run, label: runLabel(core.run), description: "" }));
+}
+
 // Plan 018, unit FT2 (the owner's answer 1 of 2026-12-06): why a triad's sign other than its target may not be opened
 // on a flood page now, or null: `floodPoseProblem`'s rules without the page, over FLOOD_TRIAD_STATEMENTS (the approved
 // statements and proposals). A rival's card opens on a page outside its own `pages` only through a triad.
-export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unknown, rules: FloodPoseRules): string | null {
+export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unknown, rules: FloodPoseRules, members?: PoseMembers): string | null {
   const row = typeof id === "string" ? FLOOD_TRIAD_STATEMENTS.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement or proposal`;
+  // Plan 016, unit L5: on another simulation (the Lab face), its run and first-run rules (PoseMembers).
+  if (members !== undefined) {
+    if (members.runOpen(entries) && !(rules.pausedPastPeak === true && members.pausedPastPeak?.(entries) === true)) return "a run is in progress";
+    if (firstRunRefusesBy(entries, rules, members)) return "no run has been completed yet (plan 007 amendment 11)";
+    return null;
+  }
   if (floodRunOpen(entries) && !(rules.pausedPastPeak === true && floodPausedPastPeak(entries))) return "a run is in progress";
   if (firstRunRefuses(entries, rules)) return "no run has been completed yet (plan 007 amendment 11)";
   return null;
@@ -287,6 +325,13 @@ export function mountFloodStatement(
     console.warn(reason);
     return null;
   }
+  // Plan 016, unit L5: a curriculum whose statements are proposed (the Lab face's, OL13) shows them only with drafts=1.
+  const draftRefusal = draftMembersRefusal(curriculum, ["statements"], search, "statements=1");
+  if (draftRefusal !== null) {
+    ctx.debug.statementsRefused = draftRefusal;
+    console.warn(draftRefusal);
+    return null;
+  }
   ctx.surface.root.dataset.statements = "flood";
   const ask = floodAskOn(search);
   // Plan 018, FS1: sibling signs only with signs=1 and at least one sibling.
@@ -302,11 +347,17 @@ export function mountFloodStatement(
   // Plan 019, unit A4: the curriculum's statements (K2) and triads (K3), through the one card mount.
   const statements = curriculum.statements!;
   // Plan 019, unit A6: the simulation's facts member (statementCurriculum requires one): whether a run is open, and D8.
-  const facts = resolveSim(ctx.sim)!.facts!;
+  const adapter = resolveSim(ctx.sim)!;
+  const facts = adapter.facts!;
   const triadBank = curriculum.triads ?? [];
+  // Plan 016, unit L5: on a curriculum whose statement table is not flood's (the Lab face), the posing rules and the
+  // run choices read that simulation's members (PoseMembers); flood's table keeps flood's rules, unchanged.
+  const members: PoseMembers | undefined =
+    statements.table === FLOOD_STATEMENTS || adapter.runLifecycle === undefined ? undefined : { table: statements.table, runOpen: facts.runOpen, ...(facts.pausedPastPeak ? { pausedPastPeak: facts.pausedPastPeak } : {}), runLifecycle: adapter.runLifecycle };
+  const runChoices = members ? memberRunChoices(members.runLifecycle) : floodRunChoices;
   const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : statements.table, {
     certainty: certaintyOn(search),
-    runChoices: floodRunChoices,
+    runChoices,
     // Plan 018, I2: only with ask=1.
     ...(ask ? { evidenceChoices: { search, bearsOnRuns: floodBearsOnRuns }, askWhy: { search } } : {}),
     // Plan 018, I4: only with revisit=1.
@@ -318,7 +369,7 @@ export function mountFloodStatement(
   // Plan 018, SC1 (G1-6): with situations=1, a run paused past the peak lifts amendment 11 for the rules' cards.
   const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside", ...(floodSituationsOn(search) ? { pauseLiftsFirstRun: true } : {}) };
   const whyNot = (id: unknown, extra?: FloodPoseExtra): string | null =>
-    floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules);
+    floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members);
   const pose = (id: unknown, supportSeq: number | null = null, extra?: FloodPoseExtra) => (whyNot(id, extra) === null ? card.pose(id as string, supportSeq) : null);
   // Plan 018, FS1: the sibling path (only with signs=1 and a family).
   const poser = signs
@@ -335,11 +386,16 @@ export function mountFloodStatement(
     whyNot: (id: unknown) => whyNot(id),
     card: () => JSON.parse(JSON.stringify(card.shown())) as CardView | null,
     ideas: () => JSON.parse(JSON.stringify(floodIdeas(record.entries(), page))) as Ideas,
-    runs: () => floodRunChoices(record.entries()),
+    runs: () => runChoices(record.entries()),
   };
   // Plan 018, FT1: the triad poser, only with triads=1 and a family.
   let triadPoser: TriadPoser | null = null;
-  if (triadsOn(search)) {
+  // Plan 016, unit L5: a curriculum whose triads are proposed (the Lab face's, OL13) poses them only with drafts=1.
+  const triadsDraftRefusal = triadsOn(search) ? draftMembersRefusal(curriculum, ["triads"], search, "triads=1") : null;
+  if (triadsDraftRefusal !== null) {
+    ctx.debug.triadsRefused = triadsDraftRefusal;
+    console.warn(triadsDraftRefusal);
+  } else if (triadsOn(search)) {
     if (family === undefined || family.siblings.length === 0) {
       const reason = "triads=1 is refused: it needs a family on the page (family=)";
       ctx.debug.triadsRefused = reason;
@@ -356,9 +412,9 @@ export function mountFloodStatement(
         runOpen: facts.runOpen,
         // Plan 018, SC1: a rule's triad at a pause past the peak (D8, strict), as a card's (`extra.pausedPastPeak`).
         pausedPastPeak: facts.pausedPastPeak ?? floodPausedPastPeak,
-        whyNot: (id, extra) => floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
+        whyNot: (id, extra) => floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
-        rivalWhyNot: (id, extra) => floodTriadSignProblem(record.entries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
+        rivalWhyNot: (id, extra) => floodTriadSignProblem(record.entries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
         targetOnPage: (id) => statements.table.find((s) => s.id === id)?.pages.includes(page) === true,
       });
       triadPoser = triads;

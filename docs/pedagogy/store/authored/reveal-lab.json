@@ -1,0 +1,284 @@
+{
+  "_about": "Plan 016, unit L5 (section 6b.3; section 2.3): what in the Lab water model reveals each flood claim record it can show, free of pages. The claim records are flood's (docs/pedagogy/store/authored/claims-flood.json, shared: one curriculum, geo-flood-678); this file holds the Lab's own reveal entry for the three claims the Lab can show, beside flood's entry in reveal-flood.json, which it does not change. Authored; checked by scripts/pedagogy-reveal.mjs (checkLabReveal, also run by scripts/pedagogy-check.mjs under G3); the owner's sheet is docs/pedagogy/review/lab-link-2026-12-07.md. EVERY ENTRY IS PROPOSED, NOT APPROVED (OL13, the owner's alone): the Lab face reads it only with drafts=1.",
+  "date": "2026-12-07",
+  "sim": "lab",
+  "claims": "docs/pedagogy/store/authored/claims-flood.json",
+  "status": "PROPOSED, NOT APPROVED",
+  "reviewed_by_owner": false,
+  "conventions": [
+    "One entry per claim record of the shared claims file that the Lab water model can show; a claim with no entry here is not revealed in the Lab (its reveal is flood's alone). An entry has the same fields as reveal-flood.json's: comparison, vary, hold, read, minimumRuns, availableOn, settles, seenEnough, basis.",
+    "vary and hold name the Lab's two settings: starting-water-level (the Starting Water Level menu: low, medium, high; a2p5 only) and rain (the Rain amount slider, 0 to 1; both pages).",
+    "read names a display that is an anchor of packages/contracts/src/sims/lab.ts (LAB_ANCHORS) and places (at) that are its regions (LAB_REGION_NAMES). A region exists on one page only (a2p5: river, left-bank, right-bank; a3p2: farm, pavement), so a read at a region is offered only where the region is.",
+    "A Lab observation never counts toward revealing a Flood Explorer effect claim (ST-F-011, ST-F-014): those have no entry here (the owner's O3 (ii), plan 016 section 7a). A linked piece joins a Lab item and a Flood Explorer item on one idea or card answer (apps/activity/src/claims/linked.ts); it is not a reveal.",
+    "seenEnough names the Lab's seen-enough condition for the claim (contracts LAB_SEEN_ENOUGH_RULES, plan 016 unit L4; OL6, the guess the plan proceeds on) and is checked equal to it."
+  ],
+  "named": [],
+  "entries": [
+    {
+      "id": "ST-F-010",
+      "comparison": "runs",
+      "vary": [
+        {
+          "setting": "starting-water-level",
+          "compare": [
+            [
+              "low"
+            ],
+            [
+              "high"
+            ]
+          ]
+        }
+      ],
+      "hold": [
+        {
+          "setting": "rain",
+          "same": true
+        }
+      ],
+      "read": [
+        {
+          "display": "model-view",
+          "at": [
+            "left-bank",
+            "right-bank"
+          ],
+          "what": "whether water stands on the land beside the river, with the same rain, at each starting level"
+        }
+      ],
+      "minimumRuns": 2,
+      "minimumRunsReason": "A low and a high starting level, the rain the same.",
+      "availableOn": [
+        {
+          "page": "a2p5",
+          "offers": "all"
+        }
+      ],
+      "basis": {
+        "vary": [
+          {
+            "kind": "data",
+            "file": "docs/pedagogy/flooding-model/PAGES.md",
+            "key": "line 841",
+            "quote": "Try different starting water levels."
+          }
+        ],
+        "hold": [
+          {
+            "kind": "reading",
+            "reason": "The same rain in both spans, so the starting level is the only change."
+          }
+        ],
+        "read": [
+          {
+            "kind": "data",
+            "file": "docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md",
+            "key": "section 7, O3 (accepted as recommended in section 7a)",
+            "quote": "a Lab observation reveals the mechanism claims (ST-F-034, ST-F-035, and refutes ST-F-010's mechanism side)"
+          },
+          {
+            "kind": "data",
+            "file": "docs/completion/016-L0.md",
+            "key": "High template, default rain (0.5)",
+            "quote": "first standing water on a bank"
+          }
+        ],
+        "minimumRuns": [
+          {
+            "kind": "reading",
+            "reason": "An effect is one setting compared at two values: two spans."
+          }
+        ],
+        "availableOn": [
+          {
+            "kind": "derived",
+            "from": "the Lab's page table (LAB_PAGES in scripts/pedagogy-reveal.mjs, from apps/activity/src/sims/lab/pages.json and the controls in docs/sims/lab/INVENTORY.md section 3) and the regions of packages/contracts/src/sims/lab.ts, by deriveLabAvailability in scripts/pedagogy-reveal.mjs"
+          }
+        ]
+      },
+      "notes": [
+        "The Lab shows the ground's starting wetness mattering at the scale of the ground and the river banks; it does not show the size of a flood in a town, which is ST-F-011's Flood Explorer comparison (reveal-flood.json, unchanged)."
+      ]
+    },
+    {
+      "id": "ST-F-034",
+      "seenEnough": "water-table-at-surface",
+      "comparison": "runs",
+      "vary": [
+        {
+          "setting": "starting-water-level",
+          "compare": [
+            [
+              "low"
+            ],
+            [
+              "high"
+            ]
+          ]
+        }
+      ],
+      "hold": [
+        {
+          "setting": "rain",
+          "same": true
+        }
+      ],
+      "read": [
+        {
+          "display": "model-view",
+          "at": [
+            "left-bank",
+            "right-bank"
+          ],
+          "what": "whether the water in the ground reaches the top of the ground beside the river, and new rain then stays on top of the ground"
+        },
+        {
+          "display": "model-view",
+          "at": [
+            "river"
+          ],
+          "what": "how high the water in the river rises against its banks"
+        }
+      ],
+      "minimumRuns": 2,
+      "minimumRunsReason": "A low and a high starting level, the rain the same.",
+      "availableOn": [
+        {
+          "page": "a2p5",
+          "offers": "all"
+        }
+      ],
+      "settles": {
+        "measure": "With the rain held at 0.5, run the Lab water model at the Low and at the High starting water level; record the model time at which the first column of ground beside the river holds water up to its top, and the time water first stands on top of it (unit L0 measured ticks 915 to 1,098 at High; none in the first model year)."
+      },
+      "basis": {
+        "vary": [
+          {
+            "kind": "data",
+            "file": "docs/pedagogy/flooding-model/PAGES.md",
+            "key": "line 841",
+            "quote": "How does precipitation affect the water table in and around a river? Run the model below. Try different starting water levels."
+          }
+        ],
+        "hold": [
+          {
+            "kind": "reading",
+            "reason": "The same rain in both spans, so the starting level is the only change."
+          }
+        ],
+        "read": [
+          {
+            "kind": "data",
+            "file": "docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md",
+            "key": "section 7, O3 (accepted as recommended in section 7a)",
+            "quote": "a Lab observation reveals the mechanism claims (ST-F-034, ST-F-035, and refutes ST-F-010's mechanism side)"
+          },
+          {
+            "kind": "data",
+            "file": "docs/completion/016-L0.md",
+            "key": "High template, default rain (0.5)",
+            "quote": "model time at which the water table first reaches the surface"
+          }
+        ],
+        "minimumRuns": [
+          {
+            "kind": "reading",
+            "reason": "A mechanism read at two starting levels: two spans."
+          }
+        ],
+        "availableOn": [
+          {
+            "kind": "derived",
+            "from": "the Lab's page table (LAB_PAGES in scripts/pedagogy-reveal.mjs, from apps/activity/src/sims/lab/pages.json and the controls in docs/sims/lab/INVENTORY.md section 3) and the regions of packages/contracts/src/sims/lab.ts, by deriveLabAvailability in scripts/pedagogy-reveal.mjs"
+          }
+        ],
+        "settles": [
+          {
+            "kind": "reading",
+            "reason": "The measurement the conditions above describe, as unit L0 took it; it states no result."
+          }
+        ]
+      },
+      "notes": [
+        "Beside the Flood Explorer's water-table proxy (reveal-flood.json ST-F-034, unchanged): the owner's O6 keeps the proxy; this is a second, direct route (plan 016 section 7a)."
+      ]
+    },
+    {
+      "id": "ST-F-035",
+      "seenEnough": "pavement-standing-over-farm",
+      "comparison": "within-run",
+      "vary": [],
+      "hold": [],
+      "read": [
+        {
+          "display": "model-view",
+          "at": [
+            "farm"
+          ],
+          "what": "rain sinking into the ground under the green farm surface"
+        },
+        {
+          "display": "model-view",
+          "at": [
+            "pavement"
+          ],
+          "what": "rain staying on top of the black pavement and running along it"
+        }
+      ],
+      "minimumRuns": 1,
+      "minimumRunsReason": "Both surfaces are side by side in one span: one span shows both.",
+      "availableOn": [
+        {
+          "page": "a3p2",
+          "offers": "all"
+        }
+      ],
+      "settles": {
+        "measure": "Run the Lab water model on the permeability page at the page's rain; at a model time in a rain season, count the water agents standing on each surface and below it (unit L0 at tick 295: farm 33 standing, 580 below; pavement 170 standing, 14 below)."
+      },
+      "basis": {
+        "read": [
+          {
+            "kind": "data",
+            "file": "docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md",
+            "key": "section 7, O3 (accepted as recommended in section 7a)",
+            "quote": "a Lab observation reveals the mechanism claims (ST-F-034, ST-F-035, and refutes ST-F-010's mechanism side)"
+          },
+          {
+            "kind": "data",
+            "file": "docs/pedagogy/flooding-model/PAGES.md",
+            "key": "line 1113",
+            "quote": "Run the model and follow several water droplets."
+          },
+          {
+            "kind": "data",
+            "file": "docs/completion/016-L0.md",
+            "key": "Permeability (a3p2)",
+            "quote": "standing water and runoff on the pavement, soaking in on the farm"
+          }
+        ],
+        "minimumRuns": [
+          {
+            "kind": "reading",
+            "reason": "A within-run comparison of two places in one span."
+          }
+        ],
+        "availableOn": [
+          {
+            "kind": "derived",
+            "from": "the Lab's page table (LAB_PAGES in scripts/pedagogy-reveal.mjs, from apps/activity/src/sims/lab/pages.json and the controls in docs/sims/lab/INVENTORY.md section 3) and the regions of packages/contracts/src/sims/lab.ts, by deriveLabAvailability in scripts/pedagogy-reveal.mjs"
+          }
+        ],
+        "settles": [
+          {
+            "kind": "reading",
+            "reason": "The measurement unit L0 took; it states no result for a student's run."
+          }
+        ]
+      },
+      "notes": [
+        "The Flood Explorer cannot show it (reveal-flood.json ST-F-035 cannotShow, unchanged: the owner's 2026-12-05 ruling keeps it stateable and askable there). The Lab shows the mechanism itself (O3 (i)); the effect stays ST-F-014's Flood Explorer comparison."
+      ]
+    }
+  ]
+}

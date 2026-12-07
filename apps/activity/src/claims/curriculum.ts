@@ -26,10 +26,20 @@ export const CLAIMS_READINGS = {
   // Settings vary per zone of a run (terrain, vegetation, drought, spark position); no setting is fixed per page.
   // Plan 019, unit A6: `facts`, the simulation's facts member (S8) the set reads the record with; wildfire's fold reads
   // through engine/facts and has none.
-  "wildfire-fold": { zones: true, fixedPerPage: [] as readonly string[], facts: null },
+  "wildfire-fold": { zones: true, fixedPerPage: [] as readonly string[], facts: null, pageScoped: false },
   // One value per run; the time period is fixed by each page (docs/sims/flooding-model/INVENTORY.md: "Time period only
   // comes from the preset."), so a claim varying it is read across pages as separate-page pieces.
-  "flood-fold": { zones: false, fixedPerPage: ["time-period"] as readonly string[], facts: floodFacts as FloodFactsMember },
+  "flood-fold": { zones: false, fixedPerPage: ["time-period"] as readonly string[], facts: floodFacts as FloodFactsMember, pageScoped: false },
+  // Plan 016, unit L5: the Lab water model. One value per observation span (the Lab's facts fold, sims/lab/facts/fold.ts:
+  // the starting water level from the span's template, the rain from its slider); no setting is fixed per page. `facts`
+  // is null, not the Lab's facts member (a departure from plan 016 6b.3, recorded in docs/completion/016-L5.md): the
+  // member reaches @hazbot/sim-host through its in-frame reader, which flood's facts boundary forbids on every path
+  // through claims/, and the readers of `factsOf` (the consulted fold, the live seen-enough reads of tiers) are
+  // flood-shaped. So the Lab's tiers by claim are not built here; its runs are read through ./runs.ts `labPage`.
+  // `pageScoped`: a run counts toward a claim only on a page of the claim's availableOn. The Lab's pages differ by
+  // their question, not by a setting (a2p5 the riverbanks, a3p2 the farm and the pavement), so a within-run claim of
+  // a3p2 (ST-F-035) would otherwise count every a2p5 span. False for wildfire and flood: their readings are unchanged.
+  "lab-fold": { zones: false, fixedPerPage: [] as readonly string[], facts: null, pageScoped: true },
 } as const;
 export type ClaimsReading = keyof typeof CLAIMS_READINGS;
 

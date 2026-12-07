@@ -364,6 +364,8 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
         if (zones.some((z) => valueOf(run, z, id) === null)) missing.add(run.ref.startedSeq);
       }
     }
+    // Plan 016, unit L5: a page-scoped reading (the Lab) reads a page's runs only for a claim the page offers.
+    if (readingFlags(sim).pageScoped && !reveal.availableOn.some((a) => a.page === page.page)) continue;
 
     if (zonesWanted && readingFlags(sim).zones) {
       for (const run of runs) {

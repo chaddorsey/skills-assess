@@ -23,6 +23,7 @@ import {
 import { upgradeEntry } from "../evidence/upgrade";
 import { deriveFacts } from "../engine/facts/index";
 import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
+import { deriveLabFacts } from "../sims/lab/facts/fold";
 import { pageIdsOf, readingOf } from "./curriculum";
 
 export type RunValue = string | number | null;
@@ -139,6 +140,29 @@ function floodPage(page: string, entries: readonly EvidenceEntry[], bySeq: Reado
   }));
 }
 
+// Plan 016, unit L5 ("lab-fold"): each completed observation span of the Lab water model (the Lab's facts fold,
+// sims/lab/facts/fold.ts), in the Lab's G3 vocabulary (docs/pedagogy/store/authored/reveal-lab.json): the starting
+// water level as its word, read from the span's template file (`water-table-low.json` and so on; null for the
+// permeability template, which has no starting level), and the rain as the slider's value. A span still open or
+// abandoned is not a run here, as flood's fold counts only completed runs. Nothing is placed (no levees, no tools).
+const LAB_LEVEL = /water-table-(low|medium|high)\.json$/;
+export const labStartingLevel = (template: string | null): string | null => (template === null ? null : (LAB_LEVEL.exec(template)?.[1] ?? null));
+
+function labPage(page: string, entries: readonly EvidenceEntry[], bySeq: ReadonlyMap<number, EvidenceEntry>): RunView[] {
+  return deriveLabFacts(entries, page)
+    .spans.filter((s) => s.status === "completed" && s.endedSeq !== null)
+    .map((s) => ({
+      ref: refOf(page, s.run, s.startedSeq, s.endedSeq!, bySeq),
+      global: new Map<string, RunValue>([
+        ["starting-water-level", labStartingLevel(s.settings.template)],
+        ["rain", s.settings.rainProbability],
+      ]),
+      zones: [],
+      places: new Map<string, readonly string[]>(),
+      windSpeedModel: null,
+    }));
+}
+
 // Every page of the record (entries' `rung`, in order of first student event)
 // that the simulation's page table covers, with its completed runs.
 export function readRecord(sim: ClaimMapSim, entries0: readonly EvidenceEntry[]): RecordRead {
@@ -155,7 +179,8 @@ export function readRecord(sim: ClaimMapSim, entries0: readonly EvidenceEntry[])
       continue;
     }
     const events = entries.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.rung === page);
-    pages.push({ page, events, runs: readingOf(sim) === "wildfire-fold" ? wildfirePage(page, entries, bySeq, events) : floodPage(page, entries, bySeq) });
+    const reading = readingOf(sim);
+    pages.push({ page, events, runs: reading === "wildfire-fold" ? wildfirePage(page, entries, bySeq, events) : reading === "lab-fold" ? labPage(page, entries, bySeq) : floodPage(page, entries, bySeq) });
   }
   return { sim, entries, bySeq, pages, pagesNotInTable };
 }

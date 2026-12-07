@@ -13,7 +13,7 @@ import {
   STATUSES as CT_STATUSES, FRAMEWORK_ORDER as CT_FRAMEWORKS, closingNeeds as ctClosingNeeds, render as ctRender,
 } from './pedagogy-ct-evidence.mjs';
 import { SIMS as CLAIM_SIMS, checkClaims, loadContext as loadClaimsContext } from './pedagogy-claims.mjs';
-import { REVEAL_SIMS, checkReveal, loadContext as loadRevealContext } from './pedagogy-reveal.mjs';
+import { REVEAL_SIMS, LAB_REVEAL, checkReveal, checkLabReveal, loadContext as loadRevealContext, loadLabContext as loadLabRevealContext } from './pedagogy-reveal.mjs';
 
 const REG_BEGIN = '<!-- BEGIN URL REGISTER';
 const REG_END = '<!-- END URL REGISTER -->';
@@ -520,6 +520,9 @@ add('G3 reveal-wildfire.json and reveal-flood.json: one entry per claim record; 
     if (!has(ROOT, s.reveal)) { errs.push(`G3: ${s.reveal} is missing`); continue; }
     errs.push(...checkReveal(readJson(path.join(ROOT, s.reveal)), loadRevealContext(sim)));
   }
+  // Plan 016, unit L5: the Lab water model's reveal entries for the flood claims it shows (reveal-lab.json; flood's
+  // claim records), checked inside G3 so the count of checks is unchanged.
+  if (has(ROOT, LAB_REVEAL.reveal)) errs.push(...checkLabReveal(readJson(path.join(ROOT, LAB_REVEAL.reveal)), loadLabRevealContext()));
   return errs;
 });
 
