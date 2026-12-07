@@ -362,3 +362,20 @@ describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
     }
   });
 });
+
+// Plan 019, unit F7 (Connected Bio only; OD12, "Connected Bio gets only what needs no content (family, Hazbot, record)
+// until the owner approves its statements"). F7 supplies one member, the curriculum's K1 page table (ids only), which no
+// row reads as missing, so Connected Bio's row is unchanged: it pins against `afterF3` above, and no `afterF7` table is
+// added. This test states the row as docs/completion/019-F7.md "Connected Bio against the checklists" does: on-capable
+// exactly where no content is needed (bridge, Hazbot, actions on its five anchors, family, its one script), the
+// inspector in part (the Record tab and the generic Runs tab; no engine), and every other row naming a member that is
+// either owner content (curriculum.*) or absent by plan 004 K6/K7 (facts, runRecord, runPhase, engine, page tours,
+// pages.behindSwitch) or by the defaults profile (OD13 names wildfire and flood only).
+describe("plan 019 F7: Connected Bio against the checklists", () => {
+  it("runs exactly the features that need no content, and its row is afterF3's", () => {
+    const row = capabilitiesOf(SIMS["connected-bio-spaces"]!);
+    expect(row).toEqual(afterF3["connected-bio-spaces"]);
+    expect(FEATURES.filter((f) => row[f].status === "on-capable")).toEqual(["bridge", "hazbot", "actions", "family", "scripts"]);
+    expect(FEATURES.filter((f) => row[f].status === "part")).toEqual(["inspector"]);
+  });
+});
