@@ -71,6 +71,9 @@ describe("the control on flood", () => {
     }
   });
 
+  // Plan 019, unit F6b: this record is in memory only (createMemoryStore, not persisted), so the change stays in place
+  // as F6 built it (a reload would lose the record). With a persisted record flood's change is a full page navigation:
+  // features/page-change-navigate.test.ts. No value here changed.
   it("with nextpage=1 on a1p7: shown with the existing words, enabled between runs; a press loads a2p1 and appends one rung entry", () => {
     const c = mount("a1p7", "?nextpage=1")!;
     expect(c).not.toBeNull();
