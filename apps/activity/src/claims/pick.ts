@@ -44,15 +44,9 @@
 // Pure: no clock, no record.
 import {
   ACTION_SPECS,
-  FLOOD_AFFORDANCES,
-  FLOOD_CLAIM_AFFORDANCES,
-  FLOOD_CLAIM_MAP,
   FLOOD_FIRST_RUN_TARGET,
   FLOOD_RULE_MOVES,
   MOVES,
-  WILDFIRE_AFFORDANCES,
-  WILDFIRE_CLAIM_AFFORDANCES,
-  WILDFIRE_CLAIM_MAP,
   type ActionType,
   type AffordanceTarget,
   type ClaimsSnapshot,
@@ -62,6 +56,7 @@ import {
   type ProposalRejection,
   type TransitionMenu,
 } from "@hazbot/contracts";
+import { claimsOf } from "./curriculum";
 
 export type PickRejection = Extract<ProposalRejection, "invalid-pick" | "pick-not-within-reach" | "pick-not-on-menu" | "pick-not-available" | "pick-mismatch">;
 
@@ -98,8 +93,11 @@ function matches(raw: unknown, allowed: readonly AffordanceTarget[]): boolean {
     t.kind === "anchor" ? raw.kind === "anchor" && raw.id === t.id : t.kind === "region" ? raw.kind === "region" && isPlain(raw.region) && raw.region.name === t.name : raw.kind === "graph",
   );
 }
-const tableOf = (sim: ClaimsSnapshot["sim"]) =>
-  sim === "wildfire-model" ? { affordances: WILDFIRE_AFFORDANCES, claims: WILDFIRE_CLAIM_AFFORDANCES } : { affordances: FLOOD_AFFORDANCES, claims: FLOOD_CLAIM_AFFORDANCES };
+// Plan 019, unit A3: the simulation's curriculum's affordance tables (claims member).
+const tableOf = (sim: ClaimsSnapshot["sim"]) => {
+  const c = claimsOf(sim);
+  return { affordances: c.affordances, claims: c.claimAffordances };
+};
 
 // The affordances whose targets a pick may point at, and those targets.
 function allowedFor(part: ClaimsSnapshot, claim: string, entry: MoveEntry, about: readonly string[]): { readonly ids: readonly string[]; readonly targets: readonly AffordanceTarget[] } {
@@ -216,7 +214,7 @@ export const MOMENT_PAGE_REVEALS: readonly string[] = ["in-full", "in-part-only"
 
 // A claim's counterpart in a see-counterpart pair of the map (either direction), or null.
 export function counterpartOf(sim: ClaimsSnapshot["sim"], claim: string): string | null {
-  const map = sim === "flooding-model" ? FLOOD_CLAIM_MAP : WILDFIRE_CLAIM_MAP;
+  const map = claimsOf(sim).map;
   for (const c of map.claims) {
     if (c.reveal.kind !== "see-counterpart") continue;
     if (c.id === claim) return c.reveal.counterpart;

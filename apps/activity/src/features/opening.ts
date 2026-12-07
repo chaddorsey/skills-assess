@@ -9,7 +9,7 @@
 // without it, or with any other value, `mountOpening` returns null before
 // anything is created, nothing is written to the record, and the page is
 // exactly what it was. Only on the first page of each simulation's first
-// activity (packages/contracts/src/opening.ts, OPENINGS: wildfire a2p3, flood
+// activity (plan 019 A2: the page's curriculum's `opening`, curricula/<id>/index.ts: wildfire a2p3, flood
 // a1p7); on any other page, or a simulation with no opening, nothing is shown.
 //
 // Never a hold: "Start Exploring" is never disabled, and the questions can be
@@ -32,7 +32,6 @@
 //
 // The first half of the file is pure (no DOM) and is what most unit tests cover.
 import {
-  OPENINGS,
   OPENING_FORMS,
   OPENING_SCENARIO_CAPTIONS,
   OPENING_WORDS,
@@ -48,6 +47,7 @@ import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import { scaffoldWording } from "./scaffold-words";
 import { pageSearch } from "../defaults";
+import { curriculumOf } from "../curricula/index";
 
 // ---- Pure: the switch, the page, versions ---------------------------------------------
 
@@ -62,8 +62,9 @@ export function openingForm(search: string): OpeningForm | null | "invalid" {
 }
 
 // The opening for a simulation's page: only its one first page.
+// Plan 019, unit A2: from the curriculum of the simulation (its `opening` member), not a table keyed by the simulation.
 export function openingFor(sim: string, page: string): OpeningContent | null {
-  const c = Object.hasOwn(OPENINGS, sim) ? OPENINGS[sim]! : null;
+  const c = curriculumOf(sim)?.opening ?? null;
   return c !== null && c.page === page ? c : null;
 }
 

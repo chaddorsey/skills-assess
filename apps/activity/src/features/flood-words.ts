@@ -25,8 +25,8 @@ import type { FeatureContext } from "../main";
 import { floodFactsOn } from "./flood-facts";
 import { floodRunChoices } from "./flood-statement";
 import { latestVersions, planSave, runLabel } from "./thinking";
+import { resolveSim } from "../curricula/index";
 
-const FLOOD_KEY = "flooding-model";
 
 // Student-facing wording of the box. Approved as written by the owner,
 // 2026-12-03: "Also accept the wording to review and leave the reporting on
@@ -63,7 +63,8 @@ export function mountFloodWords(
   search: string,
 ): FloodWords | null {
   if (!floodFactsOn(search)) return null;
-  if (ctx.sim.key !== FLOOD_KEY) return null; // `factsRefused` is already set by mountFloodFacts
+  // Plan 019, unit A7: decided by the facts member, not by the key (`factsRefused` is already set by mountFloodFacts).
+  if (resolveSim(ctx.sim)?.facts === undefined) return null;
   ctx.surface.root.dataset.words = "flood";
   const W = FLOOD_WORDS;
   const pageEntries = (): EvidenceEntry[] => record.entries().filter((e) => e.rung === page);

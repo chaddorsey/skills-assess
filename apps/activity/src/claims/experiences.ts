@@ -35,6 +35,7 @@ import { deriveState } from "../engine/state/index";
 import { upgradeEntry } from "../evidence/upgrade";
 import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
 import { pagesOf, recordSim } from "./runs";
+import { readingOf } from "./curriculum";
 
 const lim = (what: string, reason: string, seqs: readonly number[] = []): ClaimLimit => ({ what, reason, seqs: [...seqs] });
 
@@ -264,19 +265,21 @@ export function deriveExperiences(entries0: readonly EvidenceEntry[], map: Claim
   const order: string[] = [];
   for (const e of entries) if (e.kind === "student-event" && e.rung !== null && known.includes(e.rung) && !order.includes(e.rung)) order.push(e.rung);
   const eventsOf = (page: string) => entries.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.rung === page);
+  // Plan 019, unit A3: the readers are the claims reading set's that the map's curriculum names.
+  const reading = readingOf(map.sim);
   const ctx: Ctx = {
     entries,
     bySeq: new Map(entries.map((e) => [e.seq, e])),
     wildfire:
-      map.sim === "wildfire-model"
+      reading === "wildfire-fold"
         ? order.map((page) => {
             const facts = deriveFacts(entries, page);
             return { page, facts, state: deriveState(entries, facts, page), events: eventsOf(page) };
           })
         : [],
-    flood: map.sim === "flooding-model" ? order.map((page) => ({ page, facts: deriveFloodFacts(entries, page), events: eventsOf(page) })) : [],
+    flood: reading === "flood-fold" ? order.map((page) => ({ page, facts: deriveFloodFacts(entries, page), events: eventsOf(page) })) : [],
   };
-  const readers = map.sim === "wildfire-model" ? WILDFIRE_READERS : FLOOD_READERS;
+  const readers = reading === "wildfire-fold" ? WILDFIRE_READERS : FLOOD_READERS;
   return {
     sim: map.sim,
     pages: order,

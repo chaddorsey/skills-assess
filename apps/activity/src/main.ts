@@ -34,6 +34,7 @@ import { mountGlosses } from "./features/glosses";
 import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
+import { curriculumParts, simParts } from "./curricula/parts";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -80,6 +81,15 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   const checked = surfaceTables(adapter);
   if (!checked.ok) {
     showStartError(app, checked.problems.join(" "));
+    return;
+  }
+  // Plan 019, unit A4: the generalized API's members (curricula/parts.ts), checked as the bridge checks its own: a
+  // present member of the wrong shape is a stated start-up error naming the simulation or curriculum and the member.
+  try {
+    simParts(adapter);
+    curriculumParts(adapter.curriculum, adapter);
+  } catch (e) {
+    showStartError(app, e instanceof Error ? e.message : String(e));
     return;
   }
   document.title = adapter.interactiveName;
@@ -212,7 +222,8 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   }
   engineForTour = engine;
   // Plan 010, unit C13: plan 007's statement card on flood pages, only when
-  // the URL carries statements=1 (features/flood-statement.ts). Flood has no
+  // the URL carries statements=1 (features/flood-statement.ts). Plan 019, unit A4: on any simulation without an
+  // engine whose curriculum declares statements for its pages, through the one card mount (features/statement-mount.ts). Flood has no
   // engine: a statement is posed only through window.__hazbot.statement.pose,
   // within the page's rules. Without the switch nothing of it is created.
   // Plan 018, unit FS1: with signs=1 and family= as well, a sibling poses every flood statement on a sign.

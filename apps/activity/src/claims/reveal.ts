@@ -86,6 +86,7 @@ import type {
   ClaimValue,
 } from "@hazbot/contracts";
 import type { RecordRead, RunValue, RunView } from "./runs";
+import { readingFlags } from "./curriculum";
 
 const ZONE_SETTINGS = ["terrain", "vegetation", "drought", "spark-position"];
 const PLACED = ["fireline-button", "helitack-button", "levees"];
@@ -140,7 +141,8 @@ function factorsOf(vary: readonly ClaimRevealVary[]): Factor[] {
   return out;
 }
 
-const isZoneSetting = (sim: RecordRead["sim"], id: string) => sim === "wildfire-model" && ZONE_SETTINGS.includes(id);
+// Plan 019, unit A3: only where the claims reading set has zones (wildfire's fold).
+const isZoneSetting = (sim: RecordRead["sim"], id: string) => readingFlags(sim).zones && ZONE_SETTINGS.includes(id);
 
 // A run's (or zone's) own value for an item; null when the record holds none.
 function valueOf(run: RunView, zone: number | null, id: string): RunValue {
@@ -363,7 +365,7 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
       }
     }
 
-    if (zonesWanted && sim === "wildfire-model") {
+    if (zonesWanted && readingFlags(sim).zones) {
       for (const run of runs) {
         for (let i = 0; i < run.zones.length; i++) {
           for (let j = i + 1; j < run.zones.length; j++) {
@@ -411,7 +413,7 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
       }
     }
 
-    if (sim === "flooding-model" && runsWanted && reveal.vary.some((v) => v.id === "time-period")) {
+    if (readingFlags(sim).fixedPerPage.includes("time-period") && runsWanted && reveal.vary.some((v) => v.id === "time-period")) {
       for (const run of runs) {
         if (!singleHoldsOk(reveal.hold, run)) continue;
         const values: ClaimSettingValue[] = [];
@@ -445,7 +447,7 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
       seqs: [...missing].sort((x, y) => x - y),
     });
   }
-  if (sim === "flooding-model" && reveal.vary.some((v) => v.id === "time-period")) {
+  if (readingFlags(sim).fixedPerPage.includes("time-period") && reveal.vary.some((v) => v.id === "time-period")) {
     limits.push({
       what: "time period",
       reason:

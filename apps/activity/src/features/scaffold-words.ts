@@ -13,18 +13,36 @@
 // Anything else is null, and a surface that gets null renders nothing for that element, so a feature whose words are
 // not approved is invisible, not half-shown. A row that names a statement carries no words here: statements come only
 // from FLOOD_STATEMENTS. An id that is not in the table is a programming error and throws.
-import { FLOOD_SCAFFOLD_WORDS, type ScaffoldWordRow } from "@hazbot/contracts";
+//
+// Plan 019, unit A5 (option (b)): a row is looked up in the curriculum's table (K5 `wording`), then in the common table
+// COMMON_SCAFFOLD_WORDS (the rows that name no simulation, generated from the flood table, byte-equal to its rows). A
+// caller that names no table reads the flood curriculum's, as every caller did before (all of them are flood
+// surfaces); a curriculum without a wording member still reads the common rows.
+import { COMMON_SCAFFOLD_WORDS, type ScaffoldWordRow } from "@hazbot/contracts";
+import { floodCurriculum } from "../curricula/geo-flood-678/index";
 
 export const DRAFTS_PARAM = "drafts";
 export const draftsOn = (search: string): boolean => new URLSearchParams(search).get(DRAFTS_PARAM) === "1";
 
-const BY_ID: ReadonlyMap<string, ScaffoldWordRow> = new Map(FLOOD_SCAFFOLD_WORDS.map((r) => [r.id, r]));
+// null: the curriculum has no wording member (only the common rows read). A caller with a curriculum passes
+// `curriculum.wording ?? null`.
+export type WordingTable = readonly ScaffoldWordRow[] | null;
+const DEFAULT_TABLE: WordingTable = floodCurriculum.wording ?? null;
+const COMMON_BY_ID: ReadonlyMap<string, ScaffoldWordRow> = new Map(COMMON_SCAFFOLD_WORDS.map((r) => [r.id, r]));
+const byIdCache = new WeakMap<readonly ScaffoldWordRow[], ReadonlyMap<string, ScaffoldWordRow>>();
+const byIdOf = (table: readonly ScaffoldWordRow[]): ReadonlyMap<string, ScaffoldWordRow> => {
+  let m = byIdCache.get(table);
+  if (!m) byIdCache.set(table, (m = new Map(table.map((r) => [r.id, r]))));
+  return m;
+};
 
-function rowOf(id: string): ScaffoldWordRow {
-  const r = BY_ID.get(id);
+// The row: the curriculum's table first, then the common table. An id in neither is a programming error and throws.
+export function wordingRow(id: string, table: WordingTable = DEFAULT_TABLE): ScaffoldWordRow {
+  const r = (table !== null ? byIdOf(table).get(id) : undefined) ?? COMMON_BY_ID.get(id);
   if (!r) throw new Error(`scaffoldWords: no wording row ${id}`);
   return r;
 }
+const rowOf = wordingRow;
 
 // Whether the row's words may be shown on a page with this search, and whether they are shown as a draft.
 export function shownAs(r: ScaffoldWordRow, search: string): "approved" | "draft" | null {
@@ -35,20 +53,20 @@ export function shownAs(r: ScaffoldWordRow, search: string): "approved" | "draft
 }
 
 // The row's one string, or null (not allowed here, or the row holds several strings or none).
-export function scaffoldWords(id: string, search: string): string | null {
-  const r = rowOf(id);
+export function scaffoldWords(id: string, search: string, table: WordingTable = DEFAULT_TABLE): string | null {
+  const r = rowOf(id, table);
   return shownAs(r, search) === null ? null : r.text;
 }
 
 // The row's several strings (a card's title and text, a three-item key), or null.
-export function scaffoldWordParts(id: string, search: string): readonly string[] | null {
-  const r = rowOf(id);
+export function scaffoldWordParts(id: string, search: string, table: WordingTable = DEFAULT_TABLE): readonly string[] | null {
+  const r = rowOf(id, table);
   return shownAs(r, search) === null || r.parts.length === 0 ? null : r.parts;
 }
 
 // The one string and whether it is a draft, for a surface that marks drafts (data-wording="draft", "[draft]").
-export function scaffoldWording(id: string, search: string): { readonly text: string; readonly draft: boolean } | null {
-  const r = rowOf(id);
+export function scaffoldWording(id: string, search: string, table: WordingTable = DEFAULT_TABLE): { readonly text: string; readonly draft: boolean } | null {
+  const r = rowOf(id, table);
   const as = shownAs(r, search);
   return as === null || r.text === null ? null : { text: r.text, draft: as === "draft" };
 }

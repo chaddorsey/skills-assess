@@ -14,9 +14,7 @@
 // engine/facts/setup.ts sparkPosition). A value the record does not hold is null.
 
 import {
-  FLOOD_PAGE_IDS,
   FLOOD_STORM_LENGTHS,
-  WILDFIRE_PAGE_TABLE,
   type ClaimMapSim,
   type ClaimRunRef,
   type EvidenceEntry,
@@ -25,6 +23,7 @@ import {
 import { upgradeEntry } from "../evidence/upgrade";
 import { deriveFacts } from "../engine/facts/index";
 import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
+import { pageIdsOf, readingOf } from "./curriculum";
 
 export type RunValue = string | number | null;
 
@@ -57,8 +56,8 @@ export interface RecordRead {
   readonly pagesNotInTable: readonly string[];
 }
 
-const WILDFIRE_PAGES: readonly string[] = WILDFIRE_PAGE_TABLE.map((r) => r.id);
-export const pagesOf = (sim: ClaimMapSim): readonly string[] => (sim === "wildfire-model" ? WILDFIRE_PAGES : FLOOD_PAGE_IDS);
+// Plan 019, unit A3: the simulation's curriculum's page table (K1).
+export const pagesOf = (sim: ClaimMapSim): readonly string[] => pageIdsOf(sim);
 
 // The simulation a record is of: its session entry's `sim`, absent for wildfire
 // (evidence.ts, SessionEntry).
@@ -156,7 +155,7 @@ export function readRecord(sim: ClaimMapSim, entries0: readonly EvidenceEntry[])
       continue;
     }
     const events = entries.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.rung === page);
-    pages.push({ page, events, runs: sim === "wildfire-model" ? wildfirePage(page, entries, bySeq, events) : floodPage(page, entries, bySeq) });
+    pages.push({ page, events, runs: readingOf(sim) === "wildfire-fold" ? wildfirePage(page, entries, bySeq, events) : floodPage(page, entries, bySeq) });
   }
   return { sim, entries, bySeq, pages, pagesNotInTable };
 }

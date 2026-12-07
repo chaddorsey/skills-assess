@@ -60,13 +60,16 @@ import type { PageChangePort } from "../actions/dispatcher";
 import type { StatementCard } from "./statement";
 import { viewerOpen } from "./replay";
 import { pageSearch } from "../defaults";
+import { curriculumFor, curriculumOf } from "../curricula/index";
+import { WILDFIRE_PAGE_ORDER as WILDFIRE_CURRICULUM_PAGE_ORDER } from "../curricula/wildfire-830/index";
 
 // The order of the three wildfire pages: Concord's own (src/rungs/rungs.json),
 // plan 009 amendment 10 (the owner, 2026-12-02: "Concord's own sequence").
 // M4 was first built on plan 007 E4's "A2P5, then A2P4, then A2P3", which had
 // been asked as a build order.
-export const WILDFIRE_PAGE_ORDER = ["a2p3", "a2p4", "a2p5"] as const;
-export const PAGE_CHANGE_SIM = "wildfire-model";
+// Plan 019, unit A2: the order is the wildfire curriculum's `pageOrder` (curricula/wildfire-830); this name is kept
+// for its readers. The control reads the page's curriculum's order; `PAGE_CHANGE_SIM` is removed.
+export const WILDFIRE_PAGE_ORDER = WILDFIRE_CURRICULUM_PAGE_ORDER;
 
 // Every string the control shows (for the owner's review; not reviewed yet).
 export const PAGE_CHANGE_WORDS = {
@@ -99,10 +102,11 @@ export function nextButtonShown(search: string): boolean {
 // The page after `page` in the owner's order, or null: on the last page, on a
 // page not in the order, or on another simulation.
 export function nextPage(sim: string, page: string | null): string | null {
-  if (sim !== PAGE_CHANGE_SIM || page === null) return null;
-  const i = (WILDFIRE_PAGE_ORDER as readonly string[]).indexOf(page);
+  const order = curriculumOf(sim)?.pageOrder;
+  if (order === undefined || page === null) return null;
+  const i = order.indexOf(page);
   if (i < 0) return null;
-  return WILDFIRE_PAGE_ORDER[i + 1] ?? null;
+  return order[i + 1] ?? null;
 }
 
 // The page the record is on: its latest `rung` entry's page.
@@ -363,7 +367,7 @@ export function mountPageChange(
   // Plan 005, V2: the saved-runs feature's "a finished run is not saved" (B5).
   unsavedRun?: () => boolean,
 ): PageChange | null {
-  if (ctx.sim.key !== PAGE_CHANGE_SIM) return null;
+  if (curriculumFor(ctx.sim)?.pageOrder === undefined) return null;
   const control = createPageChange({
     record,
     card,

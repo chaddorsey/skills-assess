@@ -28,7 +28,7 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_CLAIM_MAP, WILDFIRE_TRIADS, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal } from "../engine/external/propose";
@@ -36,7 +36,7 @@ import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
-import { FLOOD_SCAFFOLD_DEFAULTS } from "../engine/external/flood-situations";
+import { FLOOD_SCAFFOLD_DEFAULTS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
 import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
 import { createFloodTriggerReader } from "../engine/external/flood-triggers";
@@ -47,6 +47,7 @@ import type { StatementPoser } from "./statement";
 import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type FloodStatement } from "./flood-statement";
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
+import { curriculumFor, resolveSim } from "../curricula/index";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -295,6 +296,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     if (entry.kind === "replay" && entry.op === "closed") paused.schedule(() => engine?.evaluate(), ENGINE_TIMING.debounceMs);
   });
   const e = engine;
+  // Plan 019, unit A3: the claim table is the page's curriculum's claims member (wildfire's map and paths).
+  const curriculumClaims = curriculumFor(ctx.sim)?.claims;
   const external = createExternal({
     record: actions.record,
     engine: e,
@@ -304,7 +307,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // carries `ideas` and a proposal may name an approved statement by id.
     statements: WILDFIRE_STATEMENT_POLICY,
     // Plan 012, unit G12: wildfire's claim table, only with `claims=1`.
-    ...(claimsOn(pageSearch()) ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, switches: knownSwitches(pageSearch()) } } : {}),
+    ...(claimsOn(pageSearch()) && curriculumClaims ? { claims: { map: curriculumClaims.map, paths: curriculumClaims.paths, switches: knownSwitches(pageSearch()) } } : {}),
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;
@@ -460,7 +463,12 @@ function floodLadderPorts(search: string, actions: Partial<Pick<Actions, "bindAs
   };
 }
 
-export function mountFloodChooser(
+// Plan 019, unit A7: the chooser of a simulation without an engine, decided by members, never by the key: it needs the
+// simulation's facts member (the situations and the recorded external read the record through flood's facts); the
+// situations source also needs the curriculum's `situations` member (its parameters: the owner's D3 to D10), and the
+// wordless ladder the curriculum's `ladder` member. `mountFloodChooser` is the same function under its old name
+// (main.ts and the unit tests call it so).
+export function mountSituations(
   ctx: Pick<FeatureContext, "sim" | "debug">,
   actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
@@ -470,8 +478,12 @@ export function mountFloodChooser(
   // situations table's scaffold when situations=1 mounts; ignored by the recorded path.
   resources: FloodResourcePresenter | null = null,
 ): FloodChooser | null {
-  if (ctx.sim.key === "flooding-model" && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources);
-  if (ctx.sim.key !== "flooding-model" || !claimsOn(search)) return null;
+  if (resolveSim(ctx.sim)?.facts === undefined) return null;
+  const curriculum = curriculumFor(ctx.sim);
+  const situations = curriculum?.situations as { readonly defaults: FloodScaffoldDecisions } | undefined;
+  const ladder = floodLadderOn(search) && curriculum?.ladder !== undefined;
+  if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder);
+  if (!claimsOn(search)) return null;
   const model = modelParam(search);
   if (model.kind === "none") return null;
   const refuse = (reason: string): null => {
@@ -502,7 +514,7 @@ export function mountFloodChooser(
         }
       : {}),
     // Plan 018, L2: only with flood-ladder=1.
-    ...(floodLadderOn(search) ? { ladder: floodLadderPorts(search, actions)! } : {}),
+    ...(ladder ? { ladder: floodLadderPorts(search, actions)! } : {}),
   });
   const proposer = createRecordedProposer({
     record: actions.record,
@@ -527,7 +539,7 @@ export function mountFloodChooser(
     propose: async (input: unknown) => plain(await external.propose(input)),
     proposer: () => plain({ name, note: `replaying recorded proposals ${name}`, ...proposer.status() }),
     // Plan 018, L2: only with flood-ladder=1.
-    ...(floodLadderOn(search) ? { ladder: () => external.ladder() } : {}),
+    ...(ladder ? { ladder: () => external.ladder() } : {}),
   };
   return {
     name,
@@ -547,6 +559,9 @@ function mountFloodSituations(
   search: string,
   floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads">> | null,
   resources: FloodResourcePresenter | null = null,
+  // Plan 019, unit A7: the curriculum's situations parameters (the owner's D3 to D10) and whether the ladder mounts.
+  decisions: FloodScaffoldDecisions = FLOOD_SCAFFOLD_DEFAULTS,
+  ladder: boolean = false,
 ): FloodChooser | null {
   const refuse = (reason: string): null => {
     ctx.debug.floodChooserRefused = reason;
@@ -592,9 +607,9 @@ function mountFloodSituations(
     vocabulary: ctx.sim.vocabulary,
     switches: floodSituationsKnownSwitches(search),
     poser,
-    rules: { pausedPastPeak: FLOOD_SCAFFOLD_DEFAULTS.d8.pausedPastPeak },
+    rules: { pausedPastPeak: decisions.d8.pausedPastPeak },
     // Plan 018, L2: only with flood-ladder=1.
-    ...(floodLadderOn(search) ? { ladder: floodLadderPorts(search, actions)! } : {}),
+    ...(ladder ? { ladder: floodLadderPorts(search, actions)! } : {}),
   });
   const source = createFloodSituationsSource({
     record: actions.record,
@@ -605,7 +620,7 @@ function mountFloodSituations(
     },
     now: Date.now,
     // Plan 018, L2: R-display and R-slider start the flood ladder (only with flood-ladder=1).
-    ...(floodLadderOn(search) ? { ladder: true } : {}),
+    ...(ladder ? { ladder: true } : {}),
     // Plan 018, RC1: resource offers as candidates (only with resources=1).
     ...(resources !== null ? { resources } : {}),
     // Plan 018, FS1: D7's sibling signs, only when the card poses through a sibling (signs=1 with a family).
@@ -619,7 +634,7 @@ function mountFloodSituations(
     decisions: () => source.decisions(),
     status: () => plain({ source: "situations", ...source.status() }),
     // Plan 018, L2: only with flood-ladder=1.
-    ...(floodLadderOn(search) ? { ladder: () => external.ladder() } : {}),
+    ...(ladder ? { ladder: () => external.ladder() } : {}),
   };
   return {
     name: "situations",
@@ -630,3 +645,5 @@ function mountFloodSituations(
     },
   };
 }
+
+export const mountFloodChooser = mountSituations;

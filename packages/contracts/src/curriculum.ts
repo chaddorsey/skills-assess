@@ -1,0 +1,128 @@
+// Plan 019, unit A1 (section 3, "The generalized API"): what a CURRICULUM supplies. A simulation is not a curriculum:
+// the Lab water model is a second simulation inside flood's curriculum (sequence 678), and a new curriculum could reuse
+// the Flood Explorer with other pages and statements. So the simulation's adapter (`SimAdapter`, ./sim.ts) names one
+// curriculum (`adapter.curriculum`), and the curriculum carries the authored content every common feature reads.
+//
+// Every member is optional (plan 004 K7: absent, not stubbed): a feature whose member is absent is off on that page,
+// with a stated reason. A present member of the wrong shape is a stated start-up error naming the curriculum and the
+// member (apps/activity/src/curricula/parts.ts `curriculumParts`, written as sim-host's `bridgeParts` is).
+//
+// Contracts holds types and constant tables only (K4). A member whose content type lives in the app is left open here
+// through `CurriculumParts`, as `SimParts` leaves the adapter's app-typed members open; each curriculum narrows it.
+//
+// The checklist for an N-th curriculum is plan 019 section 3.3 (K1 to K14); the member names below follow it.
+
+import type { OpeningContent } from "./opening";
+import type { AffordanceEntry, ClaimAffordances } from "./claims/claim-affordance";
+import type { ClaimMap } from "./claims/claim-state";
+import type { ClaimPaths, MoveEntry } from "./claims/claim-reach";
+import type { TriadRow } from "./statements/triads";
+import type { ScaffoldWordRow } from "./statements/scaffold-wording-flood";
+import type { StatementResponse } from "./engine";
+
+// K4: the claims map and everything the claims machinery reads with it (apps/activity/src/claims/).
+export interface CurriculumClaims {
+  readonly map: ClaimMap;
+  readonly paths: ClaimPaths;
+  // The affordances (settings, tools, displays) the reveal conditions name, with their wordless tours (G14).
+  readonly affordances: readonly AffordanceEntry[];
+  // Per claim, the affordances its path needs.
+  readonly claimAffordances: readonly ClaimAffordances[];
+  // Plan 019, unit A3: which of the claims machinery's reading sets reads this map's settings, tools, displays and
+  // experiences from the record (apps/activity/src/claims/curriculum.ts, `CLAIMS_READINGS`): "wildfire-fold" (zones,
+  // fire lines, helitack, the engine's facts) or "flood-fold" (page settings, levees, flood's consulted fold). A new
+  // curriculum names one, or adds its own set there.
+  readonly reading: string;
+  // Plan 019, unit A3: the engine whose policy poses this curriculum's statements ("causal", wildfire's; the adapter
+  // names the same engine). Absent: the chooser is external (plan 014) or the situations table (plan 018 S1).
+  readonly engine?: string;
+  // Plan 019, unit A3: the rule moves a chooser without the causal engine adds to the moves table (flood's situations
+  // table, plan 018 S1), and the moves that gain its rule channel. Absent: no such rules.
+  readonly ruleMoves?: readonly MoveEntry[];
+  readonly ruleChannelMoves?: readonly string[];
+}
+
+// K2: the approved statements, as the common features read them (id and the pages each may be posed on).
+export interface CurriculumStatement {
+  readonly id: string;
+  // The approved words (plan 019 A4: the statement card shows them).
+  readonly words: string;
+  readonly pages: readonly string[];
+  readonly responses?: readonly StatementResponse[];
+}
+
+export interface CurriculumStatements {
+  readonly table: readonly CurriculumStatement[];
+  readonly ids: readonly string[];
+  // The sign wordings (statement id -> the words a sibling holds).
+  readonly signWordings: { readonly [statementId: string]: string };
+}
+
+// K1: the curriculum's pages (ids in the curriculum's order).
+export interface CurriculumPages {
+  readonly ids: readonly string[];
+}
+
+// The members whose types live outside contracts. A curriculum narrows them; the defaults leave them open.
+export interface CurriculumParts {
+  readonly glosses: unknown;
+  readonly resources: unknown;
+  readonly ladder: unknown;
+  readonly situations: unknown;
+  readonly openPages: unknown;
+  readonly starters: unknown;
+  readonly reporting: unknown;
+}
+
+export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
+  // The curriculum's id: a name and Concord's sequence number (`wildfire-830`, `geo-flood-678`, `connected-bio-573`).
+  readonly id: string;
+  readonly title: string;
+  // K1
+  readonly pages?: CurriculumPages;
+  // K2
+  readonly statements?: CurriculumStatements;
+  // K3
+  readonly triads?: readonly TriadRow[];
+  // K4
+  readonly claims?: CurriculumClaims;
+  // K5: the curriculum's interface wording rows (with status); the common table is read after it.
+  readonly wording?: readonly ScaffoldWordRow[];
+  // K6
+  readonly starters?: T["starters"];
+  // K7
+  readonly glosses?: T["glosses"];
+  // K8
+  readonly resources?: T["resources"];
+  // K9
+  readonly ladder?: T["ladder"];
+  // K10
+  readonly situations?: T["situations"];
+  // K11
+  readonly opening?: OpeningContent;
+  // K12: the page order "Next page" follows.
+  readonly pageOrder?: readonly string[];
+  // K13
+  readonly openPages?: T["openPages"];
+  // K14
+  readonly reporting?: T["reporting"];
+}
+
+// The member names, in the checklist's order (K1 to K14). `curriculumParts` checks each one present.
+export const CURRICULUM_MEMBERS = [
+  "pages",
+  "statements",
+  "triads",
+  "claims",
+  "wording",
+  "starters",
+  "glosses",
+  "resources",
+  "ladder",
+  "situations",
+  "opening",
+  "pageOrder",
+  "openPages",
+  "reporting",
+] as const;
+export type CurriculumMember = (typeof CURRICULUM_MEMBERS)[number];
