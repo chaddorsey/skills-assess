@@ -74,6 +74,14 @@ const hasScripts = (a: SimAdapter): boolean => a.scripts !== undefined && Object
 const hasPageTours = (a: SimAdapter): boolean => a.scripts !== undefined && Object.keys(a.scripts).some((n) => n.startsWith("tour-"));
 const hasAnchors = (a: SimAdapter): boolean => Object.keys(a.vocabulary.anchors).length > 0;
 
+// Plan 019, unit R2: whether the curriculum's resource table has a trigger that reads facts (true when there is no
+// table to read).
+const resourcesReadFacts = (a: SimAdapter): boolean => {
+  const t = a.curriculum?.resources;
+  if (!Array.isArray(t)) return true;
+  return t.some((o: { triggers?: readonly object[] }) => (o.triggers ?? []).some((x) => "exposed" in x || "stanceNoRunCanShow" in x));
+};
+
 export function capabilitiesOf(adapter: SimAdapter): Capabilities {
   // The checks throw, as at start-up, on a malformed member.
   simParts(adapter);
@@ -122,7 +130,9 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
       case "words-box":
         return needs([facts]);
       case "resources":
-        return needs([member("resources"), facts]);
+        // Plan 019, unit R2: the facts member only where the table's triggers read facts (flood's `exposed` and
+        // `stanceNoRunCanShow`; features/resources.ts asks the same); a curriculum with no table needs it as before.
+        return needs([member("resources"), resourcesReadFacts(adapter) ? facts : null]);
       case "situations":
         // The situations table reads the claims machinery (its rows pose claims' cards).
         return needs([member("situations"), member("claims"), facts]);
