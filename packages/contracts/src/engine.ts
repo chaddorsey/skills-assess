@@ -175,6 +175,16 @@ export const FLOOD_LADDER_TARGET_IDS = [
 ] as const;
 export type FloodLadderTargetId = (typeof FLOOD_LADDER_TARGET_IDS)[number];
 
+// Plan 016, unit L8 (section 6b.3 L8: "labFace.ladder (wordless targets from L7)"): the Lab water model's ladder
+// targets, one per affordance of the Lab's table (claims/claim-affordances-lab.ts LAB_AFFORDANCES, generated from
+// docs/pedagogy/store/authored/affordances-lab.json, PROPOSED) that has an anchor and an observable use, the id being
+// `lab-<affordance id>`. `model-view` is left out (its use is not observable). A SEPARATE list again, as
+// FLOOD_LADDER_TARGET_IDS is: nothing that reads ENGINE_TARGET_IDS or the flood list changes. Realised only by
+// apps/activity/src/engine/ladder/lab-targets.ts (wordless rungs 1 to 3); PROPOSED with the Lab's tours (the owner's
+// sheet docs/pedagogy/review/affordance-tours-lab.md). Type only on the record (SupportEntry.target).
+export const LAB_LADDER_TARGET_IDS = ["lab-starting-water-level", "lab-rain"] as const;
+export type LabLadderTargetId = (typeof LAB_LADDER_TARGET_IDS)[number];
+
 // What the policy chooses and the ladder realises (REQ §4.4: "every intent
 // takes a target and a starting rung"). `rung` here is a LADDER rung.
 // `series` (added by Unit E6, as plan amendment 6 allows) names the zone's

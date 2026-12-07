@@ -15,6 +15,7 @@ import {
   type Action,
   type EngineTargetId,
   type FloodLadderTargetId,
+  type LabLadderTargetId,
   type IdeaTargetId,
   type EvidenceEntry,
   type GraphSeries,
@@ -47,7 +48,8 @@ type WordlessRung = 1 | 2 | 3 | 4 | 5;
 export interface LadderTarget {
   // An idea target (plan 007, T5) has its statement's id. Plan 018, unit L2: a
   // flood ladder target (flood-targets.ts) has a FLOOD_LADDER_TARGET_IDS id. Type only.
-  readonly id: LadderTargetId | IdeaTargetId | FloodLadderTargetId;
+  // Plan 016, unit L8: a Lab ladder target (lab-targets.ts) has a LAB_LADDER_TARGET_IDS id. Type only.
+  readonly id: LadderTargetId | IdeaTargetId | FloodLadderTargetId | LabLadderTargetId;
   // Set on an idea target only: it is realised at the ask rung alone, by the
   // page posing the statement (the engine does that; the ladder dispatches
   // nothing for it).

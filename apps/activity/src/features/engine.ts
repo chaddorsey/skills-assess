@@ -37,7 +37,8 @@ import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
-import { FLOOD_SCAFFOLD_DEFAULTS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
+import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
+import { FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
 import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
 import { createFloodTriggerReader } from "../engine/external/flood-triggers";
@@ -481,8 +482,18 @@ export function mountSituations(
 ): FloodChooser | null {
   if (resolveSim(ctx.sim)?.facts === undefined) return null;
   const curriculum = curriculumFor(ctx.sim);
-  const situations = curriculum?.situations as { readonly defaults: FloodScaffoldDecisions } | undefined;
-  const ladder = floodLadderOn(search) && curriculum?.ladder !== undefined;
+  const situations = curriculum?.situations as { readonly defaults: FloodScaffoldDecisions; readonly rows?: unknown } | undefined;
+  // Plan 016, unit L8: the flood scaffold evaluates flood's rows (FLOOD_SITUATION_ROWS) and the flood ladder realises flood's
+  // targets (FLOOD_LADDER_TARGET_TABLE). A curriculum whose situations or ladder member holds other rows or targets (the
+  // Lab face's, PROPOSED: claims/lab-situations.ts, engine/ladder/lab-targets.ts) has no page mount yet: its situations=1
+  // is refused with a stated reason, and flood-ladder=1 starts no ladder for it. Decided by the members, never by the key.
+  const ladder = floodLadderOn(search) && (curriculum?.ladder as { readonly targets?: unknown } | undefined)?.targets === FLOOD_LADDER_TARGET_TABLE;
+  if (situations !== undefined && floodSituationsOn(search) && situations.rows !== FLOOD_SITUATION_ROWS) {
+    const reason = "situations=1 is refused: this simulation's situations rows (plan 016 L8, proposed) have no page mount yet";
+    ctx.debug.floodChooserRefused = reason;
+    console.warn(reason);
+    return null;
+  }
   if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder);
   if (!claimsOn(search)) return null;
   const model = modelParam(search);

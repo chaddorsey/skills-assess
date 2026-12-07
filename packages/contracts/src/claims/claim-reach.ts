@@ -283,7 +283,9 @@ export interface MoveEntry {
   readonly assistance: AssistanceState | null;
   readonly assistanceNote: string;
   // Words shown to the student: none, an approved statement table, the engine's authored sentences, or caller-supplied.
-  readonly words: "none" | "approved-table" | "engine-sentences" | "opening-questions" | "caller-supplied";
+  // Plan 016, unit L8: "draft-rows", interface wording rows that are drafts (the owner's alone; shown only with drafts=1
+  // and marked), e.g. `ask:link`'s W-LK-* rows. Type only.
+  readonly words: "none" | "approved-table" | "engine-sentences" | "opening-questions" | "caller-supplied" | "draft-rows";
   readonly where: readonly MovePages[];
   // The G6 headings it aims at (a change of state toward them), or empty with `aimsAtNone`.
   readonly aimsAt: readonly EvidenceHeading[];

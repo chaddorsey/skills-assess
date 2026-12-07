@@ -278,6 +278,18 @@ export const afterL7: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 016, unit L8 (6b.3 named edit, done-when: "capability rows situations, wordless-ladder ON for lab"): L8 gives the
+// Lab face its `situations` (K10) and `ladder` (K9) members, PROPOSED. Old values, from `afterL7.lab`: situations
+// no("curriculum.situations"); wordless-ladder no("curriculum.ladder"). `afterL7` is kept as it was.
+export const afterL8: { readonly [K in Key]: Capabilities } = {
+  ...afterL7,
+  lab: {
+    ...afterL7.lab,
+    situations: ON,
+    "wordless-ladder": ON,
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -285,8 +297,9 @@ const pinsToday = (i: number): void => {
   // Plan 016, unit L4 (named edit; was `afterL1[key]`): `afterL4`, which is `afterL1` except two rows of the Lab's.
   // Plan 016, unit L5 (named edit; was `afterL4[key]`): `afterL5`. Unit L6 (named edit; was `afterL5[key]` after the
   // merge): `afterL6`, which is `afterL5` except the Lab's saved-runs row. Unit L7 (named edit; was `afterL6[key]`):
-  // `afterL7`, which is `afterL6` except the Lab's scripts and page-tour rows.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL7[key]]);
+  // `afterL7`, which is `afterL6` except the Lab's scripts and page-tour rows. Unit L8 (named edit; was `afterL7[key]`):
+  // `afterL8`, which is `afterL7` except the Lab's situations and wordless-ladder rows.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL8[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

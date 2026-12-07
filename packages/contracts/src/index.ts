@@ -31,6 +31,7 @@ export * from "./statements/scaffold-wording-flood-companions";
 export * from "./statements/scaffold-wording-lab-starters";
 export * from "./statements/scaffold-wording-lab-run-card";
 export * from "./statements/scaffold-wording-lab-choices";
+export * from "./statements/scaffold-wording-lab-link";
 export * from "./statements/scaffold-wording-wildfire";
 export * from "./statements/sign-wordings";
 export * from "./statements/triads";
