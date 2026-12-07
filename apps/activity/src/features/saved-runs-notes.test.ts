@@ -178,6 +178,37 @@ describe("N1, mounted: the prompt, the note, editing, removing, and 'Add a note'
     expect(noteEntries().map((e) => e.text)).toEqual(["first words", "better words", null]);
   });
 
+  it("save -> field focused -> a press on the card's summary: the field stays until the press is over, the click opens the card, then the field closes", async () => {
+    mount("?drafts=1");
+    const item = await saveARun();
+    const li = document.querySelector<HTMLElement>(`[data-testid="saved-card"][data-item="${item}"]`)!;
+    const input = within(item, "saved-card-note-input") as HTMLInputElement;
+    expect(document.activeElement).toBe(input);
+    const summary = li.querySelector<HTMLElement>("summary")!;
+    const details = li.querySelector<HTMLDetailsElement>("details")!;
+    input.value = "typed before the press";
+    // The press: mousedown on the summary moves the focus off the field (jsdom does not, so blur it as a browser would).
+    summary.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    input.blur();
+    await settle();
+    // Nothing moves while the button is down: the field and the card's layout are as they were.
+    expect(within(item, "saved-card-note-input")).toBe(input);
+    expect(li.classList.contains("saved-card-noting")).toBe(true);
+    expect(noteEntries()).toEqual([]);
+    summary.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+    summary.click();
+    await settle();
+    expect(li.querySelector("details")).toBe(details);
+    expect(details.open).toBe(true);
+    expect(within(item, "saved-card-note-input")).toBeNull();
+    expect(within(item, "saved-card-note-text")!.textContent).toBe("typed before the press");
+    expect(noteEntries().map((e) => e.text)).toEqual(["typed before the press"]);
+    // The next render keeps the card open.
+    ev("SimulationStarted", {});
+    await settle();
+    expect(li.querySelector<HTMLDetailsElement>("details")!.open).toBe(true);
+  });
+
   it("the record's note entries: one per change, on the item, in key order, no stamp; the field stays put while the card re-renders", async () => {
     const debug = mount("?drafts=1");
     const item = await saveARun();

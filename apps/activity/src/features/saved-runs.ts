@@ -582,6 +582,32 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   let focusNote: string | null = null;
   const noteShown = new Map<string, { el: HTMLDivElement; key: string }>();
   const noteFailures: { item: string; detail: string }[] = [];
+  // A field left by a press (a click elsewhere on the page) closes only once
+  // the press is over and its click has been dispatched. Closing it at the
+  // press would change the card's layout between mousedown and mouseup (the
+  // field's card leaves the full row), so the release would land elsewhere and
+  // the click (on a card's summary, a button) would be lost.
+  let pressing = false;
+  const afterPress: (() => void)[] = [];
+  let pressTimer: ReturnType<typeof setTimeout> | null = null;
+  const flushPress = (): void => {
+    if (pressTimer !== null) clearTimeout(pressTimer);
+    pressTimer = null;
+    for (const fn of afterPress.splice(0)) fn();
+  };
+  const onPress = (): void => {
+    pressing = true;
+  };
+  const onRelease = (): void => {
+    if (!pressing) return;
+    pressing = false;
+    // After this event's task: the click that follows the release comes first.
+    if (afterPress.length > 0) setTimeout(flushPress, 0);
+  };
+  const PRESS_EVENTS = ["pointerdown", "mousedown"] as const;
+  const RELEASE_EVENTS = ["pointerup", "mouseup", "pointercancel"] as const;
+  for (const t of PRESS_EVENTS) document.addEventListener(t, onPress, true);
+  for (const t of RELEASE_EVENTS) document.addEventListener(t, onRelease, true);
   const openNote = (item: string, prompt: boolean): void => {
     editing.set(item, { prompt });
     focusNote = item;
@@ -650,7 +676,12 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
         finish(false);
       }
     });
-    input.addEventListener("blur", () => finish(true));
+    input.addEventListener("blur", () => {
+      if (!pressing) return finish(true);
+      afterPress.push(() => finish(true));
+      // A release the page never sees (outside the window) still closes it.
+      if (pressTimer === null) pressTimer = setTimeout(() => ((pressing = false), flushPress()), 2000);
+    });
     box.append(input);
     return box;
   };
@@ -913,6 +944,9 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       unsubscribeRecord();
       unsubscribeState();
       unsubscribeHello();
+      for (const t of PRESS_EVENTS) document.removeEventListener(t, onPress, true);
+      for (const t of RELEASE_EVENTS) document.removeEventListener(t, onRelease, true);
+      if (pressTimer !== null) clearTimeout(pressTimer);
       viewer?.dispose();
       root.remove();
     },
