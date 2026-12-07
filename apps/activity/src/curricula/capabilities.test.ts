@@ -303,6 +303,17 @@ export const afterF6: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 019, unit F3 (orchestrator-named edit, 2026-12-07; plan 019 F3 "Amended"): the wildfire curriculum gains its
+// `glosses` member (WILDFIRE_GLOSSES, PROPOSED; no moment-timed row, so facts are not needed). Old value, from
+// `afterF6["wildfire-model"]`: glosses no("curriculum.glosses", "facts"). `afterF6` is kept as it was.
+export const afterF3: { readonly [K in Key]: Capabilities } = {
+  ...afterF6,
+  "wildfire-model": {
+    ...afterF6["wildfire-model"],
+    glosses: ON,
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -313,7 +324,8 @@ const pinsToday = (i: number): void => {
   // `afterL7`, which is `afterL6` except the Lab's scripts and page-tour rows. Unit L8 (named edit; was `afterL7[key]`):
   // `afterL8`, which is `afterL7` except the Lab's situations and wordless-ladder rows. Plan 019 unit F6 (named edit;
   // was `afterL8[key]`): `afterF6`, which is `afterL8` except flood's page-tour and page-change rows.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterF6[key]]);
+  // Plan 019 unit F3 (named edit; was `afterF6[key]`): `afterF3`, which is `afterF6` except wildfire's glosses row.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterF3[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
