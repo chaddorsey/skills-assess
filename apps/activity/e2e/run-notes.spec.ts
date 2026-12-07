@@ -252,6 +252,15 @@ for (const c of [FLOOD, WILDFIRE]) {
     notes.added = await checkCard(page, itemB, "note added");
     await shot(page, `${c.name}-07-both-notes`);
 
+    // ---- measured for the completion note: each card's note area, and card A opened with its note line.
+    const heights = async (item: string) =>
+      card(page, item).evaluate((li) => ({
+        card: Math.round(li.getBoundingClientRect().height * 100) / 100,
+        note: Math.round(li.querySelector('[data-testid="saved-card-note"]')!.getBoundingClientRect().height * 100) / 100,
+      }));
+    notes.heights = { a: await heights(itemA), b: await heights(itemB) };
+    console.log(`N1-HEIGHTS ${c.name} ${JSON.stringify(notes.heights)}`);
+
     // ---- the record: one entry per change, nothing else follows a note.
     const rec = await record(page);
     const noteRows = rec.filter((e) => e.kind === "note");

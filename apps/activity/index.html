@@ -955,7 +955,9 @@
          picture the opened card's height, so the field is wide enough to
          type in on wildfire's narrow shelf. */
       .saved-card-note {
-        padding: 0 6px 5px;
+        /* Tight: an opened card with its note line still fits flood's
+           1280x800 shelf beside the statement card (flood-saved-runs). */
+        padding: 0 6px 2px;
         font-size: 10.5px;
         line-height: 1.25;
       }
@@ -963,7 +965,7 @@
       .saved-card-note-text {
         display: block;
         width: 100%;
-        padding: 2px 0;
+        padding: 0;
         border: 0;
         background: transparent;
         text-align: left;
@@ -971,7 +973,7 @@
       }
       .saved-card-add-note {
         color: #5a5147;
-        font: 500 11px/1.2 system-ui, sans-serif;
+        font: 500 11px/1.15 system-ui, sans-serif;
         text-decoration: underline;
       }
       .saved-card-add-note:hover {
