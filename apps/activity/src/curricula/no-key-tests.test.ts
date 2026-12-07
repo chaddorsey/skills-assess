@@ -1,9 +1,9 @@
-// Plan 019, unit A2 (widened by A7): a feature that reads the curriculum's members tests no simulation's key. None of
+// Plan 019, unit A2 (widened by A4, which adds the two statement mounts, and by A7): a feature that reads the curriculum's members tests no simulation's key. None of
 // the files below may contain the string "wildfire-model" or "flooding-model" (quoted).
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const FILES = ["features/opening.ts", "features/affordance-tour.ts", "features/page-change.ts"];
+const FILES = ["features/opening.ts", "features/affordance-tour.ts", "features/page-change.ts", "features/flood-statement.ts", "features/statement-mount.ts"];
 const KEY_STRINGS = ['"wildfire-model"', '"flooding-model"'];
 
 const offencesIn = (file: string, text: string): string[] => KEY_STRINGS.filter((k) => text.includes(k)).map((k) => `${file} contains ${k}`);

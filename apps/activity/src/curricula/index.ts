@@ -18,13 +18,23 @@ export function reaches(curriculum: Curriculum, adapter: Pick<SimAdapter, "pages
   return adapter.pages.list.some((p) => ids.includes(p.id));
 }
 
+// Plan 019, unit A4: the adapter a feature is given, or, when it is given only a key (unit tests hand features
+// `{ key }`), the registry's adapter of that key: the rule RR1 set for the run-record member (features/run-record.ts
+// `runRecordOf`). Null for an unknown key.
+export type SimLike = { readonly key: string } & Partial<Pick<SimAdapter, "pages" | "curriculum" | "engine" | "vocabulary">>;
+export function resolveSim(sim: SimLike): SimAdapter | null {
+  if (sim.pages !== undefined && sim.vocabulary !== undefined) return sim as SimAdapter;
+  return Object.hasOwn(SIMS, sim.key) ? SIMS[sim.key]! : null;
+}
+
 // The curriculum whose content reaches this simulation's pages, or null.
-export function curriculumFor(adapter: Pick<SimAdapter, "pages" | "curriculum">): Curriculum | null {
-  const c = adapter.curriculum;
-  return c !== undefined && reaches(c, adapter) ? c : null;
+export function curriculumFor(sim: SimLike): Curriculum | null {
+  const adapter = resolveSim(sim);
+  const c = adapter?.curriculum;
+  return adapter !== null && c !== undefined && reaches(c, adapter) ? c : null;
 }
 
 // The same, by the simulation's key (for the pure functions that are given a key); null for an unknown key.
 export function curriculumOf(simKey: string): Curriculum | null {
-  return Object.hasOwn(SIMS, simKey) ? curriculumFor(SIMS[simKey]!) : null;
+  return curriculumFor({ key: simKey });
 }

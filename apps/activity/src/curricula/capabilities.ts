@@ -68,7 +68,6 @@ const needs = (missing: readonly (string | null)[]): Capability => {
 
 // A1: the features still decided by the simulation's key, with where the key is tested and the keys that pass.
 const KEYED: { readonly [F in Feature]?: { readonly where: string; readonly keys: readonly string[] } } = {
-  "statement-card": { where: "features/flood-statement.ts", keys: ["flooding-model"] },
   resources: { where: "features/resources.ts", keys: ["flooding-model"] },
   situations: { where: "features/engine.ts mountFloodChooser", keys: ["flooding-model"] },
   "wordless-ladder": { where: "features/engine.ts mountFloodChooser (engine/ladder/flood-targets.ts)", keys: ["flooding-model"] },
@@ -129,6 +128,9 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
         return needs([member("pageOrder")]);
       case "claims":
         return needs([member("claims")]);
+      case "statement-card":
+        // A4: no engine (an engine poses through its own card); A6 replaces this by the facts member.
+        return needs([member("statements"), engine === null ? "no engine (the engine's card poses)" : null]);
       case "inspector":
         return engine === null ? ON : part("engine");
       case "defaults":

@@ -91,7 +91,7 @@
 //    `floodTriadSignProblem` (the same rules without the page: a rival's card opens here through the triad only).
 //    `triads` (the poser) is handed to the flood chooser (features/engine.ts) for the situations' R-triad. The debug
 //    handle `pose(id)` and `whyNot(id)` keep FLOOD_STATEMENTS: a proposal is posed only through a triad.
-import { FLOOD_CLAIM_MAP, FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
 import { upgradeEntry } from "../evidence/upgrade";
@@ -102,16 +102,15 @@ import { floodPausedPastPeak } from "../sims/flooding-model/paused-past-peak";
 import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
-import { certaintyOn, createStatementCard, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
+import { certaintyOn, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
 import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
 import { runLabel } from "./thinking";
+import { mountStatementCard, statementCurriculum } from "./statement-mount";
 
 // ---- Pure ---------------------------------------------------------------------------------
 
 export const FLOOD_STATEMENTS_PARAM = "statements";
 export const floodStatementsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_STATEMENTS_PARAM) === "1";
-
-const FLOOD_KEY = "flooding-model";
 
 // Plan 018, unit FS1: sibling signs on flood (TD4: one switch per feature, off by default; it needs `family=`).
 export const FLOOD_SIGNS_PARAM = "signs";
@@ -273,8 +272,11 @@ export interface FloodStatement {
 }
 
 // Called from main.ts on every page. Returns null, and creates nothing, unless
-// the URL carries `statements=1`; on a simulation other than flood the switch
+// the URL carries `statements=1`; on a simulation that cannot run it the switch
 // is refused with a stated reason (`window.__hazbot.statementsRefused`).
+// Plan 019, unit A4: which simulation can run it is decided by members (statement-mount.ts `statementCurriculum`: no
+// engine, and a curriculum whose statements reach the page), not by the key. The refusal keeps its words, which name
+// flood: flood is the one simulation today whose members allow it (and features/flood-statement.test.ts pins them).
 export function mountFloodStatement(
   ctx: Pick<FeatureContext, "sim" | "surface" | "debug">,
   record: EvidenceRecord,
@@ -284,7 +286,8 @@ export function mountFloodStatement(
   family?: StatementFamily,
 ): FloodStatement | null {
   if (!floodStatementsOn(search)) return null;
-  if (ctx.sim.key !== FLOOD_KEY) {
+  const curriculum = statementCurriculum(ctx.sim);
+  if (curriculum === null) {
     const reason = `statements=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
     ctx.debug.statementsRefused = reason;
     console.warn(reason);
@@ -302,7 +305,10 @@ export function mountFloodStatement(
   // Plan 018, FT2: with triads=1 and a family, the card's table holds the approved proposals too (a triad's pick opens
   // the card for one); otherwise exactly FLOOD_STATEMENTS.
   const triadsHere = triadsOn(search) && family !== undefined && family.siblings.length > 0;
-  const card = createStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : FLOOD_STATEMENTS, {
+  // Plan 019, unit A4: the curriculum's statements (K2) and triads (K3), through the one card mount.
+  const statements = curriculum.statements!;
+  const triadBank = curriculum.triads ?? [];
+  const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : statements.table, {
     certainty: certaintyOn(search),
     runChoices: floodRunChoices,
     // Plan 018, I2: only with ask=1.
@@ -310,7 +316,7 @@ export function mountFloodStatement(
     // Plan 018, I4: only with revisit=1.
     ...(floodRevisitOn(search) ? { revisit: { search } } : {}),
     // Plan 018, FS1: only with signs=1 and a family (a sibling's posing shows flood's sign wording on its sign).
-    ...(signs ? { signWordings: FLOOD_SIGN_WORDINGS } : {}),
+    ...(signs ? { signWordings: statements.signWordings } : {}),
   });
   const form = openingForm(search);
   // Plan 018, SC1 (G1-6): with situations=1, a run paused past the peak lifts amendment 11 for the rules' cards.
@@ -320,7 +326,7 @@ export function mountFloodStatement(
   const pose = (id: unknown, supportSeq: number | null = null, extra?: FloodPoseExtra) => (whyNot(id, extra) === null ? card.pose(id as string, supportSeq) : null);
   // Plan 018, FS1: the sibling path (only with signs=1 and a family).
   const poser = signs
-    ? createFamilyPoser({ record, dispatch: family!.dispatch, siblings: family!.siblings, table: FLOOD_STATEMENTS, signWordings: FLOOD_SIGN_WORDINGS, runOpen: floodRunOpen })
+    ? createFamilyPoser({ record, dispatch: family!.dispatch, siblings: family!.siblings, table: statements.table, signWordings: statements.signWordings, runOpen: floodRunOpen })
     : null;
   const bySibling = poser
     ? async (id: unknown, supportSeq: number | null = null): Promise<FamilyPosing | null> => (whyNot(id) === null ? poser.pose(id as string, supportSeq) : null)
@@ -349,18 +355,18 @@ export function mountFloodStatement(
         siblings: family.siblings,
         // Plan 018, FT2: the approved statements and proposals (answer 4).
         table: FLOOD_TRIAD_STATEMENTS,
-        signWordings: FLOOD_SIGN_WORDINGS,
-        triads: FLOOD_TRIADS,
+        signWordings: statements.signWordings,
+        triads: triadBank,
         runOpen: floodRunOpen,
         // Plan 018, SC1: a rule's triad at a pause past the peak (D8, strict), as a card's (`extra.pausedPastPeak`).
         pausedPastPeak: floodPausedPastPeak,
         whyNot: (id, extra) => floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
         rivalWhyNot: (id, extra) => floodTriadSignProblem(record.entries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
-        targetOnPage: (id) => (FLOOD_STATEMENTS.find((s) => s.id === id)?.pages as readonly string[] | undefined)?.includes(page) === true,
+        targetOnPage: (id) => statements.table.find((s) => s.id === id)?.pages.includes(page) === true,
       });
       triadPoser = triads;
-      ctx.debug.triads = triadsDebug(triads, FLOOD_TRIADS);
+      ctx.debug.triads = triadsDebug(triads, triadBank);
     }
   }
   const sib = { ...(bySibling ? { bySibling } : {}), ...(triadPoser ? { triads: triadPoser } : {}) };

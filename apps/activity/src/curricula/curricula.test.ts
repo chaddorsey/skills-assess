@@ -9,6 +9,7 @@ import { OPENINGS, WILDFIRE_AFFORDANCES, FLOOD_AFFORDANCES } from "@hazbot/contr
 import { SIMS } from "../sims/index";
 import { DEFAULTS_PROFILE } from "../defaults";
 import { curriculumFor, curriculumOf } from "./index";
+import { statementCurriculum } from "../features/statement-mount";
 
 describe("the curricula against the tables they replaced", () => {
   it("OPENINGS lists exactly the openings of the curricula that reach each simulation", () => {
@@ -32,6 +33,16 @@ describe("the curricula against the tables they replaced", () => {
     expect(SIMS["lab"]!.curriculum!.id).toBe("geo-flood-678");
     expect(curriculumOf("lab")).toBeNull();
     expect(curriculumOf("nope")).toBeNull();
+  });
+
+  // Plan 019, unit A4: the statements=1 card's rule, by members (a key alone resolves through the registry).
+  it("the statements=1 card can mount on flood only: wildfire has an engine; Connected Bio and the Lab model no statements for their pages", () => {
+    expect(Object.fromEntries(Object.keys(SIMS).map((k) => [k, statementCurriculum({ key: k })?.id ?? null]))).toEqual({
+      "wildfire-model": null,
+      "flooding-model": "geo-flood-678",
+      "connected-bio-spaces": null,
+      lab: null,
+    });
   });
 
   it("every simulation the defaults profile names is in the registry", () => {

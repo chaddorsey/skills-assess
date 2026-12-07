@@ -18,6 +18,7 @@ import type { ClaimMap } from "./claims/claim-state";
 import type { ClaimPaths, MoveEntry } from "./claims/claim-reach";
 import type { TriadRow } from "./statements/triads";
 import type { ScaffoldWordRow } from "./statements/scaffold-wording-flood";
+import type { StatementResponse } from "./engine";
 
 // K4: the claims map and everything the claims machinery reads with it (apps/activity/src/claims/).
 export interface CurriculumClaims {
@@ -44,7 +45,10 @@ export interface CurriculumClaims {
 // K2: the approved statements, as the common features read them (id and the pages each may be posed on).
 export interface CurriculumStatement {
   readonly id: string;
+  // The approved words (plan 019 A4: the statement card shows them).
+  readonly words: string;
   readonly pages: readonly string[];
+  readonly responses?: readonly StatementResponse[];
 }
 
 export interface CurriculumStatements {

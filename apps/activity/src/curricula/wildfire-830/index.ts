@@ -14,6 +14,7 @@ import {
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENT_IDS,
   WILDFIRE_STATEMENTS,
+  WILDFIRE_TRIADS,
   type Curriculum,
 } from "@hazbot/contracts";
 
@@ -31,6 +32,8 @@ export const wildfireCurriculum: Curriculum = {
   pages: { ids: WILDFIRE_PAGE_TABLE.map((r) => r.id) },
   // K2 (unit A3): the approved statements (contracts' generated tables, unchanged) and the sign wordings.
   statements: { table: WILDFIRE_STATEMENTS, ids: WILDFIRE_STATEMENT_IDS, signWordings: WILDFIRE_SIGN_WORDINGS },
+  // K3 (unit A4): the triad bank (contracts' generated WILDFIRE_TRIADS, unchanged).
+  triads: WILDFIRE_TRIADS,
   // K4 (unit A2 for the affordance tours; unit A3 for the claims machinery, read with the "wildfire-fold" set).
   claims: {
     map: WILDFIRE_CLAIM_MAP,
