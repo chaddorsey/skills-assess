@@ -2,10 +2,10 @@
 // note (Prompt them to add a note on saving, allow the note to be edited once created, and add a text "Add a note"
 // link to the bottom of a card that doesn't yet have a note." Built on the common saved-runs feature
 // (features/saved-runs.ts), so it is checked here on both simulations that have it:
-//  - flood, A2P1, with the defaults profile on (`defaults=on`: our column and its shelf; `drafts=1`, so the prompt's
-//    draft words show, marked "[draft]");
-//  - wildfire, A2P3, `engine=causal` (no `drafts=1`: the field opens with no prompt words and no placeholder, and no
-//    draft is shown anywhere; "Add a note", the owner's own wording, shows always).
+//  - flood, A2P1, with the defaults profile on (`defaults=on`: our column and its shelf; `drafts=1`, so the placeholder's
+//    draft words show, marked "[draft]"; the prompt is approved);
+//  - wildfire, A2P3, `engine=causal` (no `drafts=1`: the field opens with the approved prompt and no placeholder, and
+//    no draft is shown anywhere; "Add a note" and the prompt, the owner's wording, show always).
 //
 // As the student, on each: (1) run, pause, "Save this run"; (2) the new card opens its note field (focused): write a
 // note at the prompt, press Enter, see it on the card; (3) press the note, edit it, press Enter; (4) Restart, run
@@ -23,7 +23,8 @@ const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 900_000;
 const SHOTS = new URL("../../../docs/completion/019-N1-shots/", import.meta.url);
 const ADD_A_NOTE = "Add a note";
-const PROMPT = "A note about this run? [draft]";
+// Approved by the owner, 2026-12-06 ("approve note prompt"): shown on every page, unmarked.
+const PROMPT = "A note about this run?";
 const PLACEHOLDER = "What did you try, or what did you see? [draft]";
 
 const shot = async (page: Page, name: string): Promise<void> => {
@@ -175,7 +176,7 @@ for (const c of [FLOOD, WILDFIRE]) {
     const sim = await boot(page, c);
     const recordBefore = (await record(page)).length;
 
-    // ---- 1. save a run: the new card opens its note field, focused, with the prompt (its words only with drafts=1).
+    // ---- 1. save a run: the new card opens its note field, focused, with the approved prompt.
     const itemA = await runAndSave(page, sim, c);
     const a = card(page, itemA);
     const inputA = a.getByTestId("saved-card-note-input");
@@ -185,10 +186,10 @@ for (const c of [FLOOD, WILDFIRE]) {
     await expect(a.getByTestId("saved-card-add-note")).toHaveCount(0);
     if (c.drafts) {
       await expect(a.getByTestId("saved-card-note-prompt")).toHaveText(PROMPT);
-      await expect(a.getByTestId("saved-card-note-prompt")).toHaveAttribute("data-wording", "draft");
+      await expect(a.getByTestId("saved-card-note-prompt")).not.toHaveAttribute("data-wording", "draft");
       await expect(inputA).toHaveAttribute("placeholder", PLACEHOLDER);
     } else {
-      await expect(a.getByTestId("saved-card-note-prompt")).toHaveCount(0);
+      await expect(a.getByTestId("saved-card-note-prompt")).toHaveText(PROMPT);
       expect(await inputA.getAttribute("placeholder")).toBeNull();
       expect(await page.locator('[data-testid="saved-runs"] [data-wording="draft"]').count()).toBe(0);
       expect(await page.locator('[data-testid="saved-runs"]').evaluate((e) => e.textContent ?? "")).not.toContain("[draft]");

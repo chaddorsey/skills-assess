@@ -798,6 +798,11 @@ text "Add a note" link to the bottom of a card that doesn't yet have a note."
   inspector and export show; the shape is chosen to change no existing fixture, replay sha1 or H2 (an optional field
   or a new entry kind, decided by the unit and stated in its note; a new evidence kind is a contracts change and must
   keep `rationale` last, as the existing test requires).
+- **Owner ruling on the words (2026-12-06, after N1 merged at `53aff29`):** "approve note prompt". Recorded as: the
+  prompt "A note about this run?" is approved and shows always, unmarked; the placeholder "What did you try, or what did
+  you see?" stays a draft (shown only with `drafts=1`) until the owner rules on it, since "note prompt" names the prompt
+  only. Applied on `flood-engine` in `features/saved-runs.ts` `RUN_NOTE_WORDS`, with the unit test and `run-notes.spec.ts`
+  expectations moved from draft to approved (an owner approval, not a weakened check).
 - **Done when:** unit tests for prompt, edit, empty-removes, the "Add a note" link and the record entries; a spec
   `apps/activity/e2e/run-notes.spec.ts` on flood (with `defaults=on`) and wildfire: save a run, write a note at the
   prompt, see it on the card, edit it, save a second run and skip the prompt, then use "Add a note" on it; pictures to

@@ -71,12 +71,13 @@ const type = (input: HTMLInputElement, text: string, key: "Enter" | "Escape" | n
 };
 
 describe("N1, pure: the words and what a card's note area shows", () => {
-  it("'Add a note' is the owner's wording, shown always; the prompt and placeholder are drafts, shown only with drafts=1", () => {
+  // The prompt was approved by the owner, 2026-12-06 ("approve note prompt"): its expectations moved from draft to approved.
+  it("'Add a note' and the prompt are the owner's wording, shown always; the placeholder is a draft, shown only with drafts=1", () => {
     expect(RUN_NOTE_WORDS.addNote).toEqual({ text: "Add a note", status: "approved" });
     expect(runNoteWording("addNote", "")).toEqual({ text: "Add a note", draft: false });
-    expect(runNoteWording("prompt", "")).toBeNull();
+    expect(runNoteWording("prompt", "")).toEqual({ text: "A note about this run?", draft: false });
     expect(runNoteWording("placeholder", "?drafts=0")).toBeNull();
-    expect(runNoteWording("prompt", "?drafts=1")).toEqual({ text: "A note about this run?", draft: true });
+    expect(runNoteWording("prompt", "?drafts=1")).toEqual({ text: "A note about this run?", draft: false });
     expect(runNoteWording("placeholder", "?drafts=1")).toEqual({ text: "What did you try, or what did you see?", draft: true });
   });
 
@@ -104,8 +105,8 @@ describe("N1, mounted: the prompt, the note, editing, removing, and 'Add a note'
     expect(document.activeElement).toBe(input);
     expect(input.maxLength).toBe(140);
     const prompt = within(item, "saved-card-note-prompt")!;
-    expect(prompt.textContent).toBe("A note about this run? [draft]");
-    expect(prompt.dataset.wording).toBe("draft");
+    expect(prompt.textContent).toBe("A note about this run?");
+    expect(prompt.dataset.wording).toBeUndefined();
     expect(input.placeholder).toBe("What did you try, or what did you see? [draft]");
     expect(within(item, "saved-card-add-note")).toBeNull();
     type(input, "  Dry grass burned fast  ", "Enter");
@@ -116,11 +117,11 @@ describe("N1, mounted: the prompt, the note, editing, removing, and 'Add a note'
     expect(noteEntries().map(({ kind, item: i, text }) => ({ kind, item: i, text }))).toEqual([{ kind: "note", item, text: "Dry grass burned fast" }]);
   });
 
-  it("without drafts=1 the field opens with no prompt and no placeholder; skipping (Escape, or leaving it empty) writes nothing and shows 'Add a note'", async () => {
+  it("without drafts=1 the field opens with the approved prompt and no placeholder; skipping (Escape, or leaving it empty) writes nothing and shows 'Add a note'", async () => {
     mount("");
     const first = await saveARun();
     const input = within(first, "saved-card-note-input") as HTMLInputElement;
-    expect(within(first, "saved-card-note-prompt")).toBeNull();
+    expect(within(first, "saved-card-note-prompt")!.textContent).toBe("A note about this run?");
     expect(input.placeholder).toBe("");
     expect(document.querySelector('[data-wording="draft"]')).toBeNull();
     type(input, "half typed", "Escape");
