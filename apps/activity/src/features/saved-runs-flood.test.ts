@@ -17,6 +17,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createMemoryContent } from "../evidence/content";
 import { createRecord, type EvidenceRecord } from "../evidence/record";
 import { NOT_REPRODUCIBLE, phaseFromRecord, shelf } from "../evidence/saved";
+import { labRunRecord } from "../sims/lab/run-record";
 import type { EvidenceStore } from "../evidence/store";
 import { FLOOD_PAGES, floodAdapter } from "../sims/flooding-model/adapter";
 import { floodRunLifecycle, floodRunPhases } from "../sims/flooding-model/run-lifecycle";
@@ -79,7 +80,8 @@ describe("one member per simulation, declared by its adapter", () => {
     expect(runRecordOf({ key: "flooding-model" })).toBe(floodRunRecord);
     expect(runRecordOf(floodAdapter)).toBe(floodRunRecord);
     expect(runLifecycleOf({ key: "flooding-model" })).toBe(floodRunLifecycle);
-    expect(runRecordOf({ key: "lab" })).toBeNull();
+    // Plan 016, unit L6 (named by the orchestrator, 2026-12-07): the Lab has its run-record member (was: toBeNull()).
+    expect(runRecordOf({ key: "lab" })).toBe(labRunRecord);
   });
 
   it("saved-runs.ts and replay.ts import nothing of any one simulation", () => {
