@@ -974,6 +974,12 @@ missed it; the L1 agent stopped on it, and the owner, asked, said "yes - make it
   verbatim in `016-L5.md`; nothing PROPOSED is shown without `drafts=1`; standard gates.
 - **Bail-outs:** a generator change alters a flood or wildfire generated table; an approved statement, triad or sign
   wording would change; a finding contradicts G3's cross-page ruling, TR-F-05's mechanism rule or O3.
+- **Amended 2026-12-07 by the orchestrator after L5's bail-out** (`docs/completion/016-L5.md`): named edit
+  `capabilities.test.ts` `afterL5.lab.situations` becomes `no("curriculum.situations")` (was `no("curriculum.situations",
+  "curriculum.claims")`; the Lab gained claims). Departures accepted (reasons in the note): `lab-fold` with `facts: null`
+  (Lab tiers by claim not built; the facts boundary forbids sim-host under `claims/`); the reading flag `pageScoped`
+  (Lab only; flood and wildfire false, H2 and replay unchanged); Lab tables in separate generated files; no plan 010
+  descriptor yet (it would move the replay sha1: review sheet row 14, the owner's).
 
 #### L6: Lab saved runs, replay, checkpoints and replay views (S7), and the companion's shelf as the carried strip
 

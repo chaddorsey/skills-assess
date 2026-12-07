@@ -248,6 +248,10 @@ export const afterL5: { readonly [K in Key]: Capabilities } = {
     "affordance-tour": ON,
     claims: ON,
     "statement-card": ON,
+    // Named by the orchestrator after L5's bail-out (plan 016 6b.3 L5 amendment, 2026-12-07): the Lab now has a claims
+    // member, so "curriculum.claims" leaves the missing list; status stays no (was: no("curriculum.situations",
+    // "curriculum.claims")).
+    situations: no("curriculum.situations"),
   },
 };
 
