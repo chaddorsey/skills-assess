@@ -635,6 +635,9 @@ the review gate.
   hidden model's anchor is rejected with its code; `flood-chooser.spec.ts` passes unedited.
 - **Done when:** the tests pass; `flood-chooser.spec.ts` passes unedited.
 
+- **Owner's answer on the L5 review sheet, 2026-12-07 (verbatim):** "lab claims review is good as it stands now". Read as every row approved at its best
+  guess; entering the marks in the files is unit L5m (`docs/completion/016-L5.md`, "Owner's marks").
+
 ### L9: the end-to-end milestone
 
 - **Goal:** one scripted student path: a high-start Flood Explorer run seen past its peak; Hazbot's tab tour; the
