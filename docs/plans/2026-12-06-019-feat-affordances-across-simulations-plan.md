@@ -534,6 +534,22 @@ only through `tools/e2e/run-queue.sh` (`tools/e2e/README.md`), profile OFF unles
 - **Bail-outs:** any row's status or text would change → bail out and report — do not decide. Which rows "name no
   simulation" is the agent's reading; the list goes in the note for the owner (not a gate).
 
+- **A5 bail-out resolved by the orchestrator (2026-12-06, best guess under the owner's standing direction; the owner may
+  overrule):** option (b) of `docs/completion/019-A5.md`. A move breaks four pins that predate plan 019: the 88-row and
+  76/10/2 counts in `scripts/pedagogy-scaffold-wording.test.mjs`, `FLOOD_SCAFFOLD_WORDS` length 88 in
+  `features/scaffold-words.test.ts`, the owner's review sheet generated from the flood document, and the W1 marks in
+  `018-W1-marks.md`, which name rows of one file. So **no row moves.** `scaffold-wording-flood.json` keeps all 88 rows
+  and stays the one place their words and statuses change. The new `scaffold-wording-common.json` is an authored list
+  of the ids that name no simulation (ids only, no words). The generator emits `scaffold-wording-common.ts` from that
+  list, reading each row's words from the flood document. `features/scaffold-words.ts` looks a row up in the
+  curriculum's table, then in the common table. Rejected: (a) rewriting the pinned counts over the union and
+  rendering the review sheet from two files, because it edits tests' expected values and the owner's sheet's
+  source for no gain until a second simulation has scaffold words; (c) waiting for the W1 marks, because under (b) the
+  marks apply to one file whatever the order. **Done when, under (b):** the common table's rows are byte-equal to
+  their flood rows (the same test as before); every existing pin passes UNEDITED; `git diff --exit-code --
+  docs/pedagogy/review/`; the flood specs pass UNEDITED. When a second simulation gets scaffold words, a real move is
+  planned then, with the owner.
+
 ### A6: the facts member and the starter vocabulary
 
 - **Depends on:** A5.
