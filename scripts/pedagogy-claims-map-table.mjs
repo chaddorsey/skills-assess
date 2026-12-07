@@ -130,8 +130,9 @@ export function buildMap(sim, short, readFile = readRoot) {
 // LAB_CLAIM_MAP, in its own file (packages/contracts/src/claims/claim-map-lab.ts), so claim-map.ts and FLOOD_CLAIM_MAP
 // keep their bytes. Inputs: the shared flood claim records (claims-flood.json), the Lab's reveal entries
 // (reveal-lab.json: only the claims the Lab shows are in the map, in the claims file's order) and the Lab's experiences
-// (dependencies-flood.json `labProposals.experiences`). Every one is PROPOSED (the owner's, OL13): the table says so
-// in its header, and the Lab face reads it only with drafts=1.
+// (dependencies-flood.json `labProposals.experiences`). Every one was PROPOSED (the owner's, OL13) until the owner's
+// approval of 2026-12-07 (plan 016 unit L5m): the header says which, read from the inputs (reveal-lab.json
+// `reviewed_by_owner` and `status`, and `labProposals.status`), so the header cannot drift from the authored files.
 export const LAB_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-map-lab.ts');
 export const LAB_INPUTS = { claims: 'docs/pedagogy/store/authored/claims-flood.json', reveal: 'docs/pedagogy/store/authored/reveal-lab.json', deps: 'docs/pedagogy/store/authored/dependencies-flood.json' };
 
@@ -150,6 +151,8 @@ export function buildLabMap(readFile = readRoot) {
     claims: claims.claims.filter((c) => entries.has(c.id)).map((c) => recordOf(c, { ...entries.get(c.id), seenEnough: undefined }, ids, `lab reveal ${c.id}`)),
     experiences: (lab.experiences || []).map((e) => experienceOf(e, 'lab experience')),
     skills: [],
+    // Plan 016, unit L5m: for the header only (renderLab); not written into the table.
+    approved: reveal.reviewed_by_owner === true && reveal.status === 'APPROVED' && lab.status === 'APPROVED' ? reveal.review?.date ?? null : null,
   };
 }
 
@@ -161,8 +164,16 @@ export function renderLab(map) {
     '// Do not edit by hand: change the inputs and rerun the script.',
     '//',
     '// Plan 016, unit L5: the Lab water model\'s claims map (the claims the Lab reveals, with the Lab\'s reveal conditions',
-    '// and experiences), read with the "lab-fold" set (apps/activity/src/claims/curriculum.ts). PROPOSED, NOT APPROVED',
-    '// (OL13, the owner\'s alone): the Lab face reads it only with drafts=1. The types are in ./claim-state.ts.',
+    ...(map.approved
+      ? [
+          '// and experiences), read with the "lab-fold" set (apps/activity/src/claims/curriculum.ts). APPROVED by the owner',
+          `// on ${map.approved} (docs/pedagogy/review/lab-link-2026-12-07.md; plan 016 L5m): the Lab face reads it without drafts=1.`,
+          '// The types are in ./claim-state.ts.',
+        ]
+      : [
+          '// and experiences), read with the "lab-fold" set (apps/activity/src/claims/curriculum.ts). PROPOSED, NOT APPROVED',
+          '// (OL13, the owner\'s alone): the Lab face reads it only with drafts=1. The types are in ./claim-state.ts.',
+        ]),
     '',
     'import type { ClaimMap } from "./claim-state";',
     '',

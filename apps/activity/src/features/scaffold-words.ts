@@ -18,7 +18,7 @@
 // COMMON_SCAFFOLD_WORDS (the rows that name no simulation, generated from the flood table, byte-equal to its rows). A
 // caller that names no table reads the flood curriculum's, as every caller did before (all of them are flood
 // surfaces); a curriculum without a wording member still reads the common rows.
-import { COMMON_SCAFFOLD_WORDS, type Curriculum, type CurriculumMember, type ScaffoldWordRow } from "@hazbot/contracts";
+import { COMMON_SCAFFOLD_WORDS, type Curriculum, type CurriculumDraft, type ScaffoldWordRow } from "@hazbot/contracts";
 import { floodCurriculum } from "../curricula/geo-flood-678/index";
 
 export const DRAFTS_PARAM = "drafts";
@@ -28,7 +28,9 @@ export const draftsOn = (search: string): boolean => new URLSearchParams(search)
 // face's statements, triads and claims until the owner's marks, OL13). A feature that would show one of `members` to a
 // student mounts only with drafts=1; otherwise this gives the stated reason it is refused (null: nothing proposed among
 // them, or drafts=1 is on). Decided by the curriculum's data, never by the simulation's key.
-export function draftMembersRefusal(curriculum: Pick<Curriculum, "id" | "drafts">, members: readonly CurriculumMember[], search: string, what: string): string | null {
+// Plan 016, unit L5m: `members` may name a field of the claims member (contracts `CurriculumDraftPart`), so a feature
+// that shows only that field is refused while the rest of the member is approved.
+export function draftMembersRefusal(curriculum: Pick<Curriculum, "id" | "drafts">, members: readonly CurriculumDraft[], search: string, what: string): string | null {
   const proposed = members.filter((m) => curriculum.drafts?.includes(m) === true);
   if (proposed.length === 0 || draftsOn(search)) return null;
   return `${what} is refused: the curriculum "${curriculum.id}" has its ${proposed.join(", ")} proposed, not approved (shown only with drafts=1)`;

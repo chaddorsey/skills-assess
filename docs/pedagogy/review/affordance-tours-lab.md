@@ -16,7 +16,7 @@ that shows the model tabs.
 
 ## Affordance tours (3)
 
-An affordance is a setting or display that a Lab reveal condition names (`reveal-lab.json`, unit L5, itself PROPOSED).
+An affordance is a setting or display that a Lab reveal condition names (`reveal-lab.json`, unit L5, itself APPROVED).
 
 | # | Affordance | Looks at | Points at | Rings | Pages | Claims that need it | Record shows use by | Options | Best guess | Owner (approve \| letter \| change:) |
 |---|---|---|---|---|---|---|---|---|---|---|

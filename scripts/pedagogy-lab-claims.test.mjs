@@ -22,11 +22,12 @@ const ctx = loadLabContext();
 const has = (errs, re) => assert.ok(errs.some((e) => re.test(e)), errs.join('\n') || '(no errors)');
 const entry = (d, id) => d.entries.find((x) => x.id === id);
 
-test('reveal-lab.json passes G3 for the Lab, PROPOSED, with ST-F-010, ST-F-034 and ST-F-035', () => {
+// Plan 016, unit L5m (owner approval 2026-12-07; was: PROPOSED, status 'PROPOSED, NOT APPROVED', reviewed_by_owner false).
+test('reveal-lab.json passes G3 for the Lab, APPROVED, with ST-F-010, ST-F-034 and ST-F-035', () => {
   const d = doc();
   assert.deepEqual(checkLabReveal(d, ctx), []);
-  assert.equal(d.status, 'PROPOSED, NOT APPROVED');
-  assert.equal(d.reviewed_by_owner, false);
+  assert.equal(d.status, 'APPROVED');
+  assert.equal(d.reviewed_by_owner, true);
   assert.deepEqual(d.entries.map((x) => x.id), ['ST-F-010', 'ST-F-034', 'ST-F-035']);
 });
 
@@ -47,6 +48,9 @@ test('a read naming no anchor, a place naming no region, a wrong seenEnough, a f
   entry(d, 'ST-F-035').availableOn = [{ page: 'a2p5', offers: 'all' }];
   has(checkLabReveal(d, ctx), /ST-F-035 availableOn differs from the Lab's page table/);
   d = doc();
+  // Plan 016, unit L5m (owner approval 2026-12-07; was: the committed file with only status set to 'APPROVED', when
+  // its reviewed_by_owner was false): the file is now reviewed, so the case unsets the review to stay the same case.
+  d.reviewed_by_owner = false;
   d.status = 'APPROVED';
   has(checkLabReveal(d, ctx), /status is not "PROPOSED, NOT APPROVED"/);
 });

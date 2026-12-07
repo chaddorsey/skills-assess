@@ -3,8 +3,9 @@
 // Do not edit by hand: change the inputs and rerun the script.
 //
 // Plan 016, unit L5: the Lab water model's claims map (the claims the Lab reveals, with the Lab's reveal conditions
-// and experiences), read with the "lab-fold" set (apps/activity/src/claims/curriculum.ts). PROPOSED, NOT APPROVED
-// (OL13, the owner's alone): the Lab face reads it only with drafts=1. The types are in ./claim-state.ts.
+// and experiences), read with the "lab-fold" set (apps/activity/src/claims/curriculum.ts). APPROVED by the owner
+// on 2026-12-07 (docs/pedagogy/review/lab-link-2026-12-07.md; plan 016 L5m): the Lab face reads it without drafts=1.
+// The types are in ./claim-state.ts.
 
 import type { ClaimMap } from "./claim-state";
 

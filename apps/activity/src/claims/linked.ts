@@ -19,8 +19,11 @@
 // ST-F-035 with ST-F-014. A card answer's pair is the one whose mechanism or effect is its statement.
 //
 // Tiers (section 2.2's table): each side's item was attached or cited by the student, so each side is "attested", and
-// the link is attested only (never inferred from items merely co-occurring in the record). PROPOSED with the Lab's
-// claims content (OL13); nothing on the page reads it yet (no student sees it). Pure: entries in, data out.
+// the link is attested only (never inferred from items merely co-occurring in the record). APPROVED with the Lab's
+// claims content: the owner approved what counts as a linked piece as drafted (docs/pedagogy/review/lab-link-2026-12-07.md
+// row 13 (a), 2026-12-07; entered by plan 016 unit L5m; was PROPOSED, OL13). Nothing on the page reads it yet (no
+// student sees it). The plan 010 evidence item for a linked piece (row 14 (a), approved with the replay re-pin) is not
+// built. Pure: entries in, data out.
 import type { ClaimMap, ClaimPaths, EvidenceEntry, SavedEntry } from "@hazbot/contracts";
 import { attachmentsOf, wordingOf } from "../evidence/saved";
 import { upgradeEntry } from "../evidence/upgrade";

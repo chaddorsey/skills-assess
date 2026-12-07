@@ -508,6 +508,8 @@ export function mountSituations(
     return null;
   };
   // Plan 016, unit L5: a curriculum whose claims are proposed (the Lab face's, OL13) runs the chooser only with drafts=1.
+  // Plan 016, unit L5m: the Lab face's claims member is approved (the owner, 2026-12-07), so this no longer refuses it;
+  // the chooser reads flood's tables (engine/external/flood.ts), none of the Lab face's still-proposed claims fields.
   const draftRefusal = curriculum !== null ? draftMembersRefusal(curriculum, ["claims"], search, "claims=1") : null;
   if (draftRefusal !== null) return refuse(draftRefusal);
   if (model.kind === "invalid") return refuse(`model=${model.value} is refused: the flood chooser takes model=recorded:<name>`);

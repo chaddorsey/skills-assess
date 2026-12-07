@@ -141,8 +141,16 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   // `drafts=1` (apps/activity/src/features/scaffold-words.ts `draftsOn`), and otherwise refuses with a stated reason
   // (`draftMembersRefusal`, the same file). Not a member (not in CURRICULUM_MEMBERS): it describes members, so the
   // capability table is unchanged by it. Absent: every member is approved content.
-  readonly drafts?: readonly CurriculumMember[];
+  // Plan 016, unit L5m: an entry may also name one field of the claims member (`CurriculumDraftPart`), when the owner
+  // has approved the member but not that field (the Lab face: its map and paths approved 2026-12-07; its affordances,
+  // claimAffordances (unit L7's tours sheet) and ruleMoves (unit L8) still proposed).
+  readonly drafts?: readonly CurriculumDraft[];
 }
+
+// Plan 016, unit L5m: the fields of the claims member that may be proposed while the member itself is approved.
+export type CurriculumDraftPart = "claims.affordances" | "claims.claimAffordances" | "claims.ruleMoves";
+// What `Curriculum.drafts` lists: a whole member, or one field of the claims member.
+export type CurriculumDraft = CurriculumMember | CurriculumDraftPart;
 
 // The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2, last). `curriculumParts` checks each one present.
 export const CURRICULUM_MEMBERS = [
