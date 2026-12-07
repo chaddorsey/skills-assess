@@ -1015,6 +1015,16 @@ missed it; the L1 agent stopped on it, and the owner, asked, said "yes - make it
   `2ffbf03f…` and H2 `49b21b12…` unchanged).
 - **Bail-outs:** a seeded replay does not reproduce the digest (report the first differing tick); the seeding patch
   needs to touch more than `lab-embeddable.html`; an approved wording would change.
+- **Amended 2026-12-07 by the orchestrator after L6's bail-out** (`docs/completion/016-L6.md`): three named edits, each
+  a direct consequence of L6a: `e2e/lab-boots.spec.ts` line 189 `["rainProbability"]` becomes
+  `["rainProbability","seed"]`; `features/saved-runs-flood.test.ts` line 82 `runRecordOf({key:"lab"})` toBeNull
+  becomes toBe(`labRunRecord`); `scripts/upstream-sync.test.mjs` line 230 the Lab patch list gains
+  `0002-seeded-draws.patch`. Accepted: `evidence/saved.ts` `itemOf` accepts the Lab's `StartedModel`/`StoppedModel`;
+  the first-tick `readyAtStart` flag. **L6b split:** what L6 built (a saved item's card from its frame's member) is
+  merged; the rest becomes unit **L6c**, on the orchestrator's best guesses (owner's standing direction): the shelf on
+  the companion page takes one source per frame (phase, run port, capture), saved entries carry `frame`; the
+  statement card's evidence choices list completed runs of both frames, one choice per run, recorded by item id, as
+  flood's picker does for flood runs.
 
 #### L7: tours for the Lab's affordances, its page tours, and the model tab (K4 affordances, S10)
 

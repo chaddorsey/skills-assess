@@ -227,5 +227,5 @@ test('the real lock pins the Lab water model with exactly the three submodules i
   assert.equal(lock.lab.url, 'https://github.com/concord-consortium/agentscript-models.git');
   assert.equal(lock.lab.commit, 'bf713f1392aaf3da13dbe8cde1f3790b4fc5a84e');
   assert.deepEqual(Object.keys(lock.lab.submodules).sort(), ['lib/agentscript', 'lib/iframe-phone', 'lib/shutterbug.js']);
-  assert.deepEqual(readdirSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'patches', 'lab')), ['0001-local-jquery.patch']);
+  assert.deepEqual(readdirSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'patches', 'lab')), ['0001-local-jquery.patch', '0002-seeded-draws.patch']); // Plan 016 L6 (named by the orchestrator, 2026-12-07; was ['0001-local-jquery.patch'])
 });
