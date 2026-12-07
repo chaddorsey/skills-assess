@@ -169,3 +169,83 @@ test("the companion page's shelf: a flood run and a Lab run saved, both cards, t
   await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+// Plan 016, unit L6c (b) (the owner, 2026-12-07: "yes on evidence as pointing to saved item ... and short draft label for
+// Lab runs to differentiate, yes"; docs/completion/016-L6d.md). Added case: on the same page, a flood run and a Lab run
+// are saved, the Lab run is completed (Reset: ReloadedModel closes the span as completed, OL6b), and the statement card
+// lists the Lab item after flood's runs with its draft label; the student agrees citing it, and the record's answer
+// holds `{kind: "item", item}`.
+//
+// The posing is SEEDED into the page's stored record before the page loads, because no flood statement can be posed on
+// page `open` today: every approved flood statement's `pages` names a guided page, and posing on the open page waits for
+// plan 019 F5 (`open-statements=1`, not built). The card restores an unanswered posing of this page from the record
+// (statement.ts `restorablePosing`), exactly as after a reload. Everything after the load is the student's.
+const ST_L6D = "ST-F-011";
+test("L6c (b): the companion page's card cites a saved, completed Lab run as {kind: item}, labelled by its draft row", async ({ page }) => {
+  test.setTimeout(TEST_MS);
+  page.setDefaultTimeout(STEP_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const { FLOOD_STATEMENTS } = await import("@hazbot/contracts");
+  const words = FLOOD_STATEMENTS.find((s) => s.id === ST_L6D)!.words;
+  await page.addInitScript(([w, id]) => {
+    if (window !== window.top) return;
+    const prefix = "hazbot.evidence.flooding-model.v1.";
+    for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i)?.startsWith(prefix)) return;
+    const at = Date.now();
+    const put = (e: Record<string, unknown>) => localStorage.setItem(prefix + String(e.seq).padStart(10, "0"), JSON.stringify(e));
+    put({ seq: 1, at, rung: null, kind: "session", sessionId: "l6d-seed", persisted: true, sim: "flooding-model" });
+    put({ seq: 2, at, rung: "open", kind: "rung", enteredRung: "open" });
+    put({ seq: 3, at, rung: "open", kind: "statement", statementId: id, presenter: "activity", words: w, response: null, supportSeq: null });
+  }, [words, ST_L6D] as const);
+  await page.goto(URL, { timeout: LOAD_MS });
+  const floodStart = page.frameLocator(SIM).locator('[data-testid="start-stop-button"]');
+  await expect(floodStart).toBeVisible({ timeout: LOAD_MS });
+  await expect.poll(() => floodFrame(page).evaluate(() => !!(window as any).sim?.dataReady), { timeout: LOAD_MS, intervals: [1000] }).toBe(true);
+  await expect(floodStart).toBeEnabled({ timeout: LOAD_MS });
+  await expect(page.locator(".saved-runs")).toBeVisible({ timeout: LOAD_MS });
+  const card = page.getByTestId("statement-card");
+  await expect(card).toHaveAttribute("data-statement", ST_L6D, { timeout: STEP_MS });
+  await expect(card.getByTestId("statement-agree")).toBeDisabled();
+  step("L6D booted, card restored");
+
+  // A flood run, started, paused and saved (not completed: flood's picker lists completed runs only).
+  const flood = await pressIn(page, SIM, '[data-testid="start-stop-button"]', "SimulationStarted");
+  await page.waitForTimeout(1500);
+  await pressIn(page, SIM, '[data-testid="start-stop-button"]', "SimulationStopped");
+  const floodSaved = await saveRun(page, flood.seq);
+  expect(floodSaved.frame).toBeUndefined();
+
+  // A Lab run: started, paused, saved, then completed with Reset.
+  await page.locator(TAB("lab:a2p5")).click({ timeout: 30_000 });
+  await expect(page.frameLocator(LAB).locator("#interactive")).toHaveAttribute("data-connected", "1", { timeout: LOAD_MS });
+  await expect
+    .poll(async () => (await labModel(page)?.evaluate(() => {
+      const m = (window as any).APP;
+      return Boolean(m && m.template && m.world && m.patches && m.patches.some((p: any) => p.type !== "sky"));
+    })) ?? false, { timeout: LOAD_MS, intervals: [500] })
+    .toBe(true);
+  const lab = await pressIn(page, LAB, "#playback .play-pause", "StartedModel");
+  await pressIn(page, LAB, "#playback .play-pause", "StoppedModel");
+  const labSaved = await saveRun(page, lab.seq);
+  expect(labSaved).toMatchObject({ frame: "lab", itemKind: "run" });
+  await expect(card.getByTestId("statement-agree")).toBeDisabled();
+  await pressIn(page, LAB, "#playback .reset", "ReloadedModel");
+  step("L6D lab saved and completed");
+
+  // The choices: flood's (none completed), then the Lab item with its draft label.
+  const runs = await page.evaluate(() => (window as any).__hazbot.statement.runs());
+  console.log("L6D-STATEMENT-RUNS", JSON.stringify(runs));
+  expect(runs).toEqual([{ run: 1, label: "Water close-up, run 1 [draft]", description: "", item: labSaved.item }]);
+  await expect(card.getByTestId("statement-agree")).toBeEnabled({ timeout: STEP_MS });
+  await card.getByTestId("statement-agree").click();
+  const select = card.getByTestId("statement-run");
+  await expect(select.locator(`option[value="item:${labSaved.item}"]`)).toHaveText("Water close-up, run 1 [draft]");
+  await select.selectOption(`item:${labSaved.item}`);
+  await card.getByTestId("statement-use-run").click();
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "statement" && e.response !== null).length, { timeout: STEP_MS }).toBe(1);
+  const answer = (await record(page)).find((e) => e.kind === "statement" && e.response !== null);
+  console.log("L6D-ANSWER", JSON.stringify(answer));
+  expect(answer).toMatchObject({ statementId: ST_L6D, posedSeq: 3, response: "agree", evidence: [{ kind: "item", item: labSaved.item }], prediction: null, assistance: "prompted-content" });
+  expect(errors).toEqual([]);
+});
