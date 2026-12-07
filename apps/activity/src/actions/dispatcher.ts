@@ -98,6 +98,10 @@ export interface DispatcherOptions {
   // export bound to wildfire, so the tests and engine test kits that build a
   // dispatcher are unchanged (amendment 90).
   readonly vocabulary?: SimVocabulary;
+  // Plan 016, unit L2 (section 3.3): on a page hosting a companion (features/companion.ts), whether the model an action
+  // addresses is in view: a reason to refuse it (`refused`, "that model is not in view ...") or null. Absent (every page
+  // without companion=), nothing is checked, exactly as before.
+  readonly inView?: (action: Action) => string | null;
 }
 
 export interface Dispatcher {
@@ -467,6 +471,8 @@ export function createDispatcher(options: DispatcherOptions): Dispatcher {
     const { source, action, owner } = valid.value;
     const permitted = checkPermission(source, action, options.permissions);
     if (!permitted.ok) return settled(rejectEntry(source, action, permitted.code, permitted.reason));
+    const hidden = options.inView?.(action) ?? null;
+    if (hidden !== null) return settled(rejectEntry(source, action, "refused", hidden));
     if (action.type === "hold") {
       const reachable = holds.check(action);
       if (!reachable.ok) return settled(rejectEntry(source, action, reachable.code, reachable.reason));

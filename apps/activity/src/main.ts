@@ -35,6 +35,7 @@ import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
 import { curriculumParts, simParts } from "./curricula/parts";
+import { prepareCompanion } from "./features/companion";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -141,7 +142,14 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
         }),
       }
     : undefined;
-  const actions = mountActions(ctx, bridge, hazbot, page.id, family);
+  // Plan 016, unit L2 (K15): a companion simulation on this page, as tabs within one stage, only when the URL carries
+  // companion=<sim>:<page> and the page's curriculum declares it (features/companion.ts; refused with a stated reason
+  // otherwise, and nothing of it is created). Its prefixed anchors join the actions' vocabulary, and an action at the
+  // model not in view is refused; so it is prepared before the actions and put on the page after them. Without the
+  // switch nothing of it exists and the actions are as before. Debug: __hazbot.companion, __hazbot.companionRefused.
+  const companion = prepareCompanion(ctx, page.id, search, (k) => simByKey(k));
+  const actions = mountActions(ctx, bridge, hazbot, page.id, family, companion?.targets);
+  companion?.mount(actions.record);
   // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross),
   // from the simulation's own scripts. Plan 008, unit A5: and the page's family,
   // whose picks are the page predicate `family.signPicked`.

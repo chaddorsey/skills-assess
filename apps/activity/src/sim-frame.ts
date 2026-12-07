@@ -87,6 +87,24 @@ export function createReplayFrame(
   return iframe;
 }
 
+// Plan 016, unit L2 (K15, features/companion.ts): a companion simulation's frame in the same stage slot as the page's
+// own, created on the student's first press of its tab (no cost for a student who never opens it), then kept and hidden
+// when not shown. Same origin, at /sim/<key>/index.html?<its page's query> (the Lab: `interactive=<name>`, 016-L0.md);
+// fullscreen denied as for the live frame. Unlike the replay frame it is a live model the student works.
+export const COMPANION_FRAME_TESTID = "companion-frame";
+export function createCompanionFrame(slot: HTMLElement, query: string, key: string, title: string, page: string): HTMLIFrameElement {
+  const iframe = document.createElement("iframe");
+  iframe.className = "companion-frame";
+  iframe.dataset.testid = COMPANION_FRAME_TESTID;
+  iframe.dataset.sim = key;
+  iframe.dataset.page = page;
+  iframe.title = title;
+  iframe.allow = "fullscreen 'none'";
+  iframe.src = simUrl(query, key);
+  slot.appendChild(iframe);
+  return iframe;
+}
+
 // What the page will load, resolved from its URL before anything is created.
 export type FrameResolution =
   | {

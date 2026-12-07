@@ -45,6 +45,8 @@ const TODAY: { readonly [F in Feature]: string } = {
   "open-page": "NPNN",
   inspector: "YPPP",
   defaults: "YYNN",
+  // Plan 016, unit L2 (6b.3 named edit, row 27 `companion`; was: no row): flood on-capable, the other three no.
+  companion: "NYNN",
 };
 
 // The curriculum a simulation names does not reach any of its pages (the Lab model's two pages are not among flood's
@@ -82,6 +84,8 @@ export const afterRetrofit: { readonly [K in Key]: Capabilities } = {
     "open-page": no("pages.behindSwitch"),
     inspector: ON,
     defaults: ON,
+    // Plan 016, unit L2 (row 27; was: no row).
+    companion: no("curriculum.companions"),
   },
   "flooding-model": {
     bridge: ON,
@@ -110,6 +114,8 @@ export const afterRetrofit: { readonly [K in Key]: Capabilities } = {
     "open-page": part("curriculum.openPages"),
     inspector: part("engine"),
     defaults: ON,
+    // Plan 016, unit L2 (row 27; was: no row).
+    companion: ON,
   },
   "connected-bio-spaces": {
     bridge: ON,
@@ -138,6 +144,8 @@ export const afterRetrofit: { readonly [K in Key]: Capabilities } = {
     "open-page": no("pages.behindSwitch"),
     inspector: part("engine"),
     defaults: no("defaults profile entry"),
+    // Plan 016, unit L2 (row 27; was: no row).
+    companion: no("curriculum.companions"),
   },
   lab: {
     bridge: ON,
@@ -166,6 +174,8 @@ export const afterRetrofit: { readonly [K in Key]: Capabilities } = {
     "open-page": no("pages.behindSwitch"),
     inspector: part("engine"),
     defaults: no("defaults profile entry"),
+    // Plan 016, unit L2 (row 27; was: no row).
+    companion: no("curriculum.companions"),
   },
 };
 
@@ -212,8 +222,10 @@ const pinsToday = (i: number): void => {
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
-  it("lists the 26 features of section 1.1, in its order", () => {
-    expect(FEATURES).toHaveLength(26);
+  // Plan 016, unit L2 (6b.3 named edit; was "lists the 26 features of section 1.1, in its order" and toHaveLength(26)):
+  // row 27, `companion`, follows section 1.1's 26.
+  it("lists the 27 features (section 1.1's 26, then plan 016's companion), in its order", () => {
+    expect(FEATURES).toHaveLength(27);
     expect(Object.keys(TODAY)).toEqual([...FEATURES]);
     for (const k of KEYS) expect(Object.keys(afterRetrofit[k])).toEqual([...FEATURES]);
   });

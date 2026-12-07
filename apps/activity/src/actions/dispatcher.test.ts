@@ -195,6 +195,17 @@ describe("rejected with a reason, nothing realised, and the record says so", () 
     expect(realised).toEqual(["highlight"]);
   });
 
+  // Plan 016, unit L2: on a page hosting a companion, an action at the model not in view is refused before realisation.
+  it("the inView option refuses an action at a model not in view (refused, recorded) and lets the rest through", () => {
+    const { realised, table } = countingTable();
+    const w = world({ realisers: table, inView: (a) => (a.type === "pointAt" ? "that model is not in view" : null) });
+    const out = w.dispatcher.dispatch(script({ type: "pointAt", target: startAnchor })).outcome();
+    expect(out).toMatchObject({ ok: false, code: "refused", reason: "that model is not in view" });
+    expect(w.ofKind("action-rejected").at(-1)).toMatchObject({ code: "refused", reason: "that model is not in view" });
+    expect(w.dispatcher.dispatch(script({ type: "highlight", region: { name: "burned" }, style: "tint" })).outcome()).toMatchObject({ ok: true });
+    expect(realised).toEqual(["highlight"]);
+  });
+
   it("operate is rejected under default permissions for every source", () => {
     const { realised, table } = countingTable();
     const w = world({ realisers: table });

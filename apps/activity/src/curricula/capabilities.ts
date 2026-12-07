@@ -1,5 +1,5 @@
 // Plan 019, unit A1 (section 3.1): the page knows which features it can run. `capabilitiesOf(adapter)` returns, for
-// every feature `main.ts` mounts (plan 019 section 1.1, rows 1 to 26), whether the simulation can run it:
+// every feature `main.ts` mounts (plan 019 section 1.1, rows 1 to 26; row 27 `companion`, plan 016 unit L2), whether the simulation can run it:
 //  - "on-capable": the feature runs there when its switch is on;
 //  - "part": it mounts there, with a reduced or empty effect; `missing` names what reduces it;
 //  - "no": it is refused or never mounted there; `missing` names what it lacks.
@@ -44,6 +44,8 @@ export const FEATURES = [
   "open-page",
   "inspector",
   "defaults",
+  // Plan 016, unit L2: a page hosting a second simulation (K15, features/companion.ts).
+  "companion",
 ] as const;
 export type Feature = (typeof FEATURES)[number];
 
@@ -142,6 +144,9 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
         return needs([member("glosses"), facts]);
       case "inspector":
         return engine === null ? ON : part("engine");
+      case "companion":
+        // Plan 016, unit L2: the curriculum declares which of this simulation's pages host which companions (K15).
+        return needs([member("companions")]);
       case "defaults":
         return Object.hasOwn(DEFAULTS_PROFILE, key) ? ON : no("defaults profile entry");
       default:

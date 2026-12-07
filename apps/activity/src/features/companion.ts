@@ -1,0 +1,365 @@
+// Plan 016, unit L2 (docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md, section 6b.3 L2;
+// 6b.2 Addition 2; sections 3.2 and 3.3): a companion simulation on a page, as tabs within one stage. Common: it reads
+// the page's curriculum's K15 member (`companions`) and each companion simulation's own members (pages S2, vocabulary
+// S3, run phase S5), and tests no simulation's key, so any simulation can host any other on a page whose curriculum
+// declares it. Flood's curriculum declares the Lab water model's two setups on the open flood page (owner answers O4,
+// O5).
+//
+// The switch: `companion=<sim>:<page>` (several, comma-separated, in the tabs' order), off by default and never in a
+// defaults profile (6b.7). It is refused, with a stated reason on window.__hazbot.companionRefused and nothing created,
+// when: the value is malformed; the page's curriculum does not declare that companion for this page; the companion's
+// simulation or page is unknown; a prefixed id collides with the page's own vocabulary; or a tab label or the reason
+// is not approved and the page has no drafts=1 (OL4: the labels are the owner's alone, so no unapproved word reaches a
+// student).
+//
+// With it: a tab row above the stage, the page's own simulation first, then one tab per companion the switch names.
+// A companion's frame is created on the first press of its tab (no cost for a student who never opens it), then kept
+// and hidden when not shown (016-L0.md: hidden frames keep running). Owner answer O2b: no tab is pressed while the
+// model in view is `running` (its own `runPhase`): every other tab is disabled and the reason is shown. Pressing a tab
+// is the student's act; nothing here presses anything in either model, and Hazbot never presses a tab.
+//
+// Hazbot's actions (features/actions.ts `CompanionTargets`): the page's vocabulary is the union of its own and each
+// companion's with the companion's ids prefixed (`lab:rain-slider`, plan 004 K3, checked here); a prefixed anchor is
+// located in its companion's frame; an action at the model that is not in view is refused (`refused`, "that model is
+// not in view"), never a silent switch.
+//
+// Not here (plan 016 L3): the companion's events reach no record yet. Its frame has its own LARA host, whose events
+// feed only the companion's run phase (for O2b); L3 gives them the page's one record with `frame`, and `ModelShown`.
+//
+// Debug: window.__hazbot.companion() (plain data), window.__hazbot.companionRefused (the reason, when refused).
+import { createBridge, createLaraHost, type Bridge, type LaraHost } from "@hazbot/sim-host";
+import type {
+  Action,
+  AnchorLookup,
+  CurriculumCompanion,
+  EvidenceEntry,
+  ScaffoldWordRow,
+  SimAdapter,
+  SimPage,
+  SimRunPhaseName,
+  SimRunPhaseTracker,
+  SimVocabulary,
+} from "@hazbot/contracts";
+import { createCompanionFrame } from "../sim-frame";
+import type { SimLookup } from "../sims/index";
+import type { EvidenceRecord } from "../evidence/record";
+import type { DebugHandle } from "../main";
+import type { Surface } from "../surface";
+import type { CompanionTargets } from "./actions";
+import { wordingRow, shownAs } from "./scaffold-words";
+
+export const COMPANION_PARAM = "companion";
+export const NOT_IN_VIEW = "that model is not in view";
+// The page's own simulation's tab.
+export const HOST_TAB = "host";
+
+// ---- Pure: the switch, the declaration, the words, the vocabulary ---------------------------------------------------
+
+export type SwitchRead =
+  | { readonly on: false }
+  | { readonly on: true; readonly ok: true; readonly wanted: readonly CurriculumCompanion[] }
+  | { readonly on: true; readonly ok: false; readonly reason: string };
+
+// `companion=lab:a2p5` (or `lab:a2p5,lab:a3p2`). Absent: off.
+export function readSwitch(search: string): SwitchRead {
+  const value = new URLSearchParams(search).get(COMPANION_PARAM);
+  if (value === null) return { on: false };
+  const parts = value.split(",");
+  const wanted: CurriculumCompanion[] = [];
+  for (const p of parts) {
+    const m = /^([^:,\s]+):([^:,\s]+)$/.exec(p);
+    if (!m) return { on: true, ok: false, reason: `companion=${value}: each companion is <simulation>:<page>` };
+    if (wanted.some((w) => w.sim === m[1] && w.page === m[2])) return { on: true, ok: false, reason: `companion=${value}: ${p} is named twice` };
+    wanted.push({ sim: m[1]!, page: m[2]! });
+  }
+  return { on: true, ok: true, wanted };
+}
+
+// The tab row's words: the row ids for a host simulation and its companions.
+export const tabWordId = (prefix: string, sim: string, page?: string): string => (page === undefined ? `${prefix}tab-${sim}` : `${prefix}tab-${sim}-${page}`);
+export const runningWordId = (prefix: string): string => `${prefix}running`;
+
+export interface Words {
+  readonly text: string;
+  readonly draft: boolean;
+}
+// A row's words on a page with this search (scaffold-words' rules), or the reason they may not be shown.
+export function wordsOf(id: string, rows: readonly ScaffoldWordRow[], search: string): { readonly ok: true; readonly words: Words } | { readonly ok: false; readonly reason: string } {
+  let row: ScaffoldWordRow;
+  try {
+    row = wordingRow(id, rows);
+  } catch {
+    return { ok: false, reason: `the curriculum has no wording row ${id}` };
+  }
+  const as = shownAs(row, search);
+  if (as === null || row.text === null) return { ok: false, reason: `the words of ${id} are not approved (a draft shows only with drafts=1)` };
+  return { ok: true, words: { text: row.text, draft: as === "draft" } };
+}
+
+// The page's vocabulary with each companion simulation's anchors added, prefixed `<sim>:` (plan 004 K3: every id must
+// exist in that simulation's own table, which it does by construction; a prefixed id the page already has is refused).
+// Regions, graph series, gate anchors and predicates stay the page's own.
+export function unionVocabulary(host: SimVocabulary, companions: readonly { readonly sim: string; readonly vocabulary: SimVocabulary }[]): { readonly ok: true; readonly vocabulary: SimVocabulary } | { readonly ok: false; readonly reason: string } {
+  const anchors: Record<string, SimVocabulary["anchors"][string]> = { ...host.anchors };
+  const added = new Set<string>();
+  for (const c of companions) {
+    if (added.has(c.sim)) continue;
+    added.add(c.sim);
+    for (const [id, locator] of Object.entries(c.vocabulary.anchors)) {
+      const prefixed = `${c.sim}:${id}`;
+      if (Object.hasOwn(host.anchors, prefixed)) return { ok: false, reason: `the companion "${c.sim}"'s anchor "${prefixed}" is already an anchor of the page's own simulation` };
+      anchors[prefixed] = locator;
+    }
+  }
+  return { ok: true, vocabulary: { ...host, anchors } };
+}
+
+// The simulation whose model an action addresses: a companion's key for its prefixed anchor; the page's own for its
+// own anchors, regions and graph; null for an action at no model (speech, an emote, going home, a surface target, the
+// family, the clean-ups). `companionSims` are the companion simulations' keys.
+const GRAPH_ACTIONS: readonly string[] = ["openGraph", "closeGraph", "highlightGraph", "setGraphRange"];
+export function modelOf(action: Action, hostKey: string, companionSims: readonly string[]): string | null {
+  const a = action as unknown as Record<string, unknown>;
+  const anchorModel = (id: string): string => companionSims.find((s) => id.startsWith(`${s}:`)) ?? hostKey;
+  const target = a.target as { kind?: unknown; id?: unknown } | undefined;
+  if (target && typeof target === "object") {
+    if (target.kind === "anchor" && typeof target.id === "string") return anchorModel(target.id);
+    if (target.kind === "region" || target.kind === "graph") return hostKey;
+  }
+  if (typeof a.anchor === "string") return anchorModel(a.anchor);
+  if (a.region !== undefined && typeof a.region === "object" && a.region !== null) return hostKey;
+  if (GRAPH_ACTIONS.includes(action.type)) return hostKey;
+  return null;
+}
+
+// The reason to refuse an action at a model that is not shown, or null.
+export function refusalFor(action: Action, hostKey: string, companionSims: readonly string[], shownSim: string): string | null {
+  const m = modelOf(action, hostKey, companionSims);
+  if (m === null || m === shownSim) return null;
+  return `${NOT_IN_VIEW}: ${action.type} is at the "${m}" model, and the "${shownSim}" model is shown`;
+}
+
+export interface CompanionTab {
+  readonly id: string;
+  readonly sim: string;
+  readonly page: string | null;
+  readonly words: Words;
+}
+
+export type CompanionChoice =
+  | { readonly ok: true; readonly tabs: readonly CompanionTab[]; readonly running: Words; readonly companions: readonly { readonly sim: string; readonly adapter: SimAdapter; readonly page: SimPage; readonly tab: string }[]; readonly vocabulary: SimVocabulary }
+  | { readonly ok: false; readonly reason: string };
+
+// Whether the switch can run on this page, and what it shows: pure, from the switch, the page's simulation and page,
+// and the registry's lookup.
+export function companionChoice(search: string, host: SimAdapter, pageId: string, lookup: (key: string) => SimLookup): CompanionChoice | null {
+  const read = readSwitch(search);
+  if (!read.on) return null;
+  if (!read.ok) return { ok: false, reason: read.reason };
+  const member = host.curriculum?.companions;
+  const declared = member?.pages[pageId] ?? [];
+  if (!member || declared.length === 0) {
+    return { ok: false, reason: `the page "${pageId}" of the simulation "${host.key}" hosts no companion (its curriculum declares none for it)` };
+  }
+  const companions: { sim: string; adapter: SimAdapter; page: SimPage; tab: string }[] = [];
+  for (const w of read.wanted) {
+    if (!declared.some((d) => d.sim === w.sim && d.page === w.page)) {
+      return { ok: false, reason: `the page "${pageId}" does not host ${w.sim}:${w.page} (its curriculum declares ${declared.map((d) => `${d.sim}:${d.page}`).join(", ")})` };
+    }
+    const found = lookup(w.sim);
+    if (!found.ok) return { ok: false, reason: `the companion ${w.sim}:${w.page}: ${found.message}` };
+    if (found.key === host.key) return { ok: false, reason: `the companion ${w.sim}:${w.page} is the page's own simulation` };
+    const page = found.adapter.pages.list.find((p) => p.id === w.page);
+    if (!page) return { ok: false, reason: `the companion ${w.sim}:${w.page}: the simulation "${w.sim}" has no page "${w.page}"` };
+    companions.push({ sim: w.sim, adapter: found.adapter, page, tab: `${w.sim}:${w.page}` });
+  }
+  const { prefix, rows } = member.wording;
+  const tabs: CompanionTab[] = [];
+  const hostWords = wordsOf(tabWordId(prefix, host.key), rows, search);
+  if (!hostWords.ok) return { ok: false, reason: hostWords.reason };
+  tabs.push({ id: HOST_TAB, sim: host.key, page: null, words: hostWords.words });
+  for (const c of companions) {
+    const w = wordsOf(tabWordId(prefix, c.sim, c.page.id), rows, search);
+    if (!w.ok) return { ok: false, reason: w.reason };
+    tabs.push({ id: c.tab, sim: c.sim, page: c.page.id, words: w.words });
+  }
+  const running = wordsOf(runningWordId(prefix), rows, search);
+  if (!running.ok) return { ok: false, reason: running.reason };
+  const union = unionVocabulary(host.vocabulary, companions.map((c) => ({ sim: c.sim, vocabulary: c.adapter.vocabulary })));
+  if (!union.ok) return { ok: false, reason: union.reason };
+  return { ok: true, tabs, running: running.words, companions, vocabulary: union.vocabulary };
+}
+
+// ---- The page ----------------------------------------------------------------------------------------------------------
+
+export interface CompanionContext {
+  readonly sim: SimAdapter;
+  readonly surface: Surface;
+  readonly frame: HTMLIFrameElement;
+  readonly host: LaraHost;
+  readonly debug: DebugHandle;
+}
+
+export interface Companion {
+  // Handed to the actions (features/actions.ts) before they are created.
+  readonly targets: CompanionTargets;
+  // Puts the tab row on the page; the page's own phase is read from its record.
+  mount(record: EvidenceRecord): void;
+}
+
+interface FrameState {
+  readonly tab: string;
+  readonly sim: string;
+  iframe: HTMLIFrameElement | null;
+  bridge: Bridge | null;
+  phase: SimRunPhaseTracker | null;
+}
+
+const draftText = (w: Words): string => (w.draft ? `${w.text} [draft]` : w.text);
+
+// Null without the switch. Refused: null, with the reason on the debug handle and nothing created.
+export function prepareCompanion(ctx: CompanionContext, pageId: string, search: string, lookup: (key: string) => SimLookup): Companion | null {
+  const choice = companionChoice(search, ctx.sim, pageId, lookup);
+  if (choice === null) return null;
+  if (!choice.ok) {
+    ctx.debug.companionRefused = choice.reason;
+    console.warn(`companion: refused: ${choice.reason}`);
+    return null;
+  }
+  const chosen: Extract<CompanionChoice, { ok: true }> = choice;
+  const hostKey = ctx.sim.key;
+  const companionSims = [...new Set(choice.companions.map((c) => c.sim))];
+  const frames = new Map<string, FrameState>();
+  frames.set(HOST_TAB, { tab: HOST_TAB, sim: hostKey, iframe: ctx.frame, bridge: null, phase: null });
+  for (const c of choice.companions) frames.set(c.tab, { tab: c.tab, sim: c.sim, iframe: null, bridge: null, phase: null });
+  let shown = HOST_TAB;
+  const shownSim = (): string => frames.get(shown)!.sim;
+
+  const targets: CompanionTargets = {
+    vocabulary: choice.vocabulary,
+    anchorRect(id: string): AnchorLookup | null {
+      const sim = companionSims.find((s) => id.startsWith(`${s}:`));
+      if (sim === undefined) return null;
+      const f = frames.get(shown)!;
+      if (f.sim !== sim || !f.bridge) return { found: false, testId: id };
+      return f.bridge.anchorRect(id.slice(sim.length + 1));
+    },
+    inView: (action) => refusalFor(action, hostKey, companionSims, shownSim()),
+  };
+
+  const mount = (record: EvidenceRecord): void => {
+    const root = ctx.surface.root;
+    const slot = ctx.surface.simSlot;
+    root.dataset.companion = "on";
+    // The page's own phase: fed every entry in order, then each new one and each hello (as the saved runs read it).
+    const hostState = frames.get(HOST_TAB)!;
+    hostState.phase = ctx.sim.runPhase?.create() ?? null;
+    const feedHost = (e: EvidenceEntry): void => {
+      const p = hostState.phase;
+      if (!p) return;
+      if (e.kind === "session") p.newSession();
+      else if (e.kind === "rung") p.pageChanged();
+      else if (e.kind === "student-event") p.observe(e.name, e.data, e.seq);
+    };
+    for (const e of record.entries()) feedHost(e);
+    record.subscribe((e) => {
+      feedHost(e);
+      render();
+    });
+    ctx.host.subscribeHello(() => {
+      hostState.phase?.handshake();
+      render();
+    });
+
+    // ---- the tab row
+    const row = document.createElement("div");
+    row.className = "companion-tabs";
+    row.dataset.testid = "companion-tabs";
+    const list = document.createElement("div");
+    list.className = "companion-tablist";
+    list.setAttribute("role", "tablist");
+    const reason = document.createElement("p");
+    reason.className = "companion-reason";
+    reason.dataset.testid = "companion-reason";
+    reason.id = "companion-reason";
+    reason.textContent = draftText(choice.running);
+    if (choice.running.draft) reason.dataset.wording = "draft";
+    reason.hidden = true;
+    const buttons = new Map<string, HTMLButtonElement>();
+    for (const t of choice.tabs) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "companion-tab";
+      b.dataset.testid = "companion-tab";
+      b.dataset.tab = t.id;
+      b.dataset.sim = t.sim;
+      b.setAttribute("role", "tab");
+      b.textContent = draftText(t.words);
+      if (t.words.draft) b.dataset.wording = "draft";
+      b.addEventListener("click", () => press(t.id));
+      buttons.set(t.id, b);
+      list.append(b);
+    }
+    row.append(list, reason);
+    slot.prepend(row);
+
+    const phaseName = (tab: string): SimRunPhaseName | null => frames.get(tab)?.phase?.current.phase ?? null;
+    // O2b: while the model in view runs, no other tab can be pressed.
+    const blocked = (): boolean => phaseName(shown) === "running";
+
+    function render(): void {
+      const stop = blocked();
+      for (const [id, b] of buttons) {
+        const selected = id === shown;
+        b.setAttribute("aria-selected", String(selected));
+        b.tabIndex = selected ? 0 : -1;
+        b.disabled = !selected && stop;
+        if (b.disabled) b.setAttribute("aria-describedby", reason.id);
+        else b.removeAttribute("aria-describedby");
+      }
+      reason.hidden = !stop;
+    }
+
+    // The companion's frame, on the first press of its tab: its own LARA host (its events feed only its phase until
+    // plan 016 L3 records them), its bridge (for Hazbot's prefixed anchors) and its phase.
+    function create(state: FrameState): void {
+      const c = chosen.companions.find((x) => x.tab === state.tab);
+      if (!c) return;
+      const iframe = createCompanionFrame(slot, c.adapter.pages.query(c.page), c.sim, c.adapter.title, c.page.id);
+      const host = createLaraHost({ iframe, interactiveName: c.adapter.interactiveName });
+      state.iframe = iframe;
+      state.bridge = createBridge(iframe, c.adapter);
+      state.phase = c.adapter.runPhase?.create() ?? null;
+      let seq = 0;
+      host.subscribe((e) => {
+        state.phase?.observe(e.name, e.data, ++seq);
+        render();
+      });
+      host.subscribeHello(() => {
+        state.phase?.handshake();
+        render();
+      });
+    }
+
+    function press(tab: string): void {
+      if (tab === shown || blocked()) return;
+      const state = frames.get(tab);
+      if (!state) return;
+      if (!state.iframe) create(state);
+      shown = tab;
+      for (const f of frames.values()) if (f.iframe) f.iframe.hidden = f.tab !== shown;
+      render();
+    }
+
+    render();
+    ctx.debug.companion = () => ({
+      shown,
+      shownSim: shownSim(),
+      blocked: blocked(),
+      tabs: choice.tabs.map((t) => ({ id: t.id, sim: t.sim, page: t.page, label: t.words.text, draft: t.words.draft, disabled: buttons.get(t.id)!.disabled, selected: t.id === shown })),
+      frames: [...frames.values()].map((f) => ({ tab: f.tab, sim: f.sim, created: f.iframe !== null, hidden: f.iframe ? f.iframe.hidden : null, phase: phaseName(f.tab) })),
+    });
+  };
+
+  return { targets, mount };
+}

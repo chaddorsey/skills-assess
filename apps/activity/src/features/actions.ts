@@ -12,7 +12,9 @@
 import { drawnSeries, pointOnGraph, steepestStretch, type Bridge } from "@hazbot/sim-host";
 import { posedVertices } from "@hazbot/stage";
 import type {
+  Action,
   ActionType,
+  AnchorLookup,
   AnyAnchorId,
   EvidenceEntry,
   GraphRange,
@@ -25,6 +27,7 @@ import type {
   SimLayout,
   SimPanel,
   SiblingId,
+  SimVocabulary,
   Target,
 } from "@hazbot/contracts";
 import {
@@ -230,6 +233,18 @@ export interface PageFamily {
   >;
 }
 
+// Plan 016, unit L2 (section 3.3): a page hosting a companion simulation (features/companion.ts, only with
+// companion=). The page's vocabulary is the union of its own and each companion's with the companion's ids prefixed
+// (`lab:rain-slider`); a prefixed anchor is located in the companion's frame; an action at the model that is not in
+// view is refused. Absent (every page without the switch), the actions are exactly as before.
+export interface CompanionTargets {
+  readonly vocabulary: SimVocabulary;
+  // A prefixed anchor, located in its companion's frame; null when the id is not a companion's.
+  anchorRect(id: string): AnchorLookup | null;
+  // The reason to refuse an action at a model not in view, or null.
+  inView(action: Action): string | null;
+}
+
 // Plan 008, unit A4: Hazbot's box reaches this far past its posed body (it
 // bobs while floating), and at least this far past its pointing hand.
 const HAZBOT_BOX_PAD = 6;
@@ -302,6 +317,8 @@ export function mountActions(
   // Plan 008, unit A2: absent without `family=`; every family action is then
   // refused, "this page has no family".
   family?: PageFamily,
+  // Plan 016, unit L2: absent without companion= (CompanionTargets).
+  companion?: CompanionTargets,
 ): Actions {
   const { surface, host } = ctx;
   const sim = ctx.sim;
@@ -369,6 +386,9 @@ export function mountActions(
     }
     return null;
   };
+
+  // Plan 016, unit L2: a companion's prefixed anchor is located in its own frame; every other id in the page's frame.
+  const anchorRectOf = (id: string): AnchorLookup => companion?.anchorRect(id) ?? bridge.anchorRect(id);
 
   // The simulation frame's box in viewport pixels.
   const frameBox = (): Rect => {
@@ -682,7 +702,7 @@ export function mountActions(
     pulse(anchor: AnyAnchorId, opts?: { readonly waitMs?: number }) {
       const show = placeRingWhenPresent({
         anchor,
-        lookup: (id) => bridge.anchorRect(id),
+        lookup: (id) => anchorRectOf(id),
         waitMs: opts?.waitMs,
       });
       return show.then((ring) => {
@@ -703,7 +723,7 @@ export function mountActions(
   const resolveTarget = (target: Target): Point | null => {
     switch (target.kind) {
       case "anchor": {
-        const found = bridge.anchorRect(target.id);
+        const found = anchorRectOf(target.id);
         return found.found ? centre(found.rect) : null;
       }
       case "surface": {
@@ -899,7 +919,7 @@ export function mountActions(
   };
 
   const ports: RealiserPorts = { character, surface: surfacePort, resolveTarget, ...unit10, ...unitE1, ...unitA2, pageChange: pageChangePort };
-  const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim), vocabulary: sim.vocabulary });
+  const dispatcher = createDispatcher({ record, stream: host, context: ports, realisers: capabilityRefusals(sim), vocabulary: companion?.vocabulary ?? sim.vocabulary, ...(companion ? { inView: (action: Action) => companion.inView(action) } : {}) });
 
   // For tests: issue a request and read the record, as plain data.
   ctx.debug.dispatch = async (request: unknown): Promise<{ accepted: DispatchOutcome; completed: DispatchOutcome }> => {

@@ -181,6 +181,36 @@ test('F1: the check refuses a starter row that is not a draft, an id not W-ST-<n
   assert.deepEqual(checkTable(doc()), []);
 });
 
+// Plan 016, unit L2: the model tabs' rows (W-CO-*), under the document's own key `companions`: all draft (OL4, the
+// owner's alone), checked by W0's rules, written to their own table; the 88 rows, their table and the review sheet unchanged.
+import { COMPANIONS_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('L2: the companion rows are 4 drafts W-CO-*, outside rows; their table is rowLine of each, and neither the flood table nor the sheet holds them', () => {
+  const d = doc();
+  assert.deepEqual(d.companions.map((r) => [r.id, r.text]), [
+    ['W-CO-tab-flooding-model', 'Town model'],
+    ['W-CO-tab-lab-a2p5', 'Water close-up: water table'],
+    ['W-CO-tab-lab-a3p2', 'Water close-up: farm and pavement'],
+    ['W-CO-running', 'Pause or finish the run to switch models.'],
+  ]);
+  assert.ok(d.companions.every((r) => r.status === 'draft' && r.section === 'W-CO'));
+  assert.ok(d.rows.every((r) => !r.id.startsWith('W-CO-')));
+  const companionsTs = read(COMPANIONS_TS_OUT);
+  assert.deepEqual(companionsTs.split('\n').filter((l) => l.startsWith('  {"id":')), d.companions.map(rowLine));
+  assert.ok(!read(TS_OUT).includes('W-CO-'));
+  assert.ok(!read(d.sheet).includes('W-CO-'));
+  assert.equal(build().companionsTs, companionsTs);
+});
+
+test('L2: the check refuses a companion row that is not a draft, an id not W-CO-<name>, an id repeated, and words that differ from the draft cell', () => {
+  const mut = (fn, re) => { const d = doc(); fn(d); assert.ok(checkTable(d).some((e) => re.test(e)), String(re)); };
+  mut((d) => { const r = d.companions[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-CO-tab-flooding-model: a companion row is approved/);
+  mut((d) => { d.companions[0].id = 'W99-tab'; }, /row id "W99-tab" is not W-CO-<name>/);
+  mut((d) => { d.companions.push({ ...d.companions[0] }); }, /row id W-CO-tab-flooding-model appears twice/);
+  mut((d) => { d.companions[0].text = 'Town'; }, /W-CO-tab-flooding-model: text and parts are not what the draft cell holds/);
+  mut((d) => { d.companions = {}; }, /companions is not a list/);
+  assert.deepEqual(checkTable(doc()), []);
+});
+
 // Plan 019, unit R2: the wildfire resource wording.
 import { WILDFIRE_AUTHORED, WILDFIRE_TS_OUT, checkWildfireTable, renderWildfireTs } from './pedagogy-scaffold-wording.mjs';
 const wdoc = () => JSON.parse(read(WILDFIRE_AUTHORED));
