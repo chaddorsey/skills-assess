@@ -6,8 +6,9 @@
 // and a reply records one `rationale` following that answer. ST-F-007 (a procedure statement, no claim record: no
 // run can bear on it, M3 and D6): Agree opens no picker and records `cannot-show`; a skipped "Why?" writes nothing.
 //
-// Without `drafts=1` (every new row still a draft): none of the new elements is drawn, Agree stays off with no
-// run (as today) for both statements, and no rationale or uncited answer can be made.
+// Without `drafts=1`: plan 018 unit W1 applied the owner's wording marks (docs/completion/018-W1-marks.md), so the
+// card's rows are approved and the new elements are drawn, unmarked, and Agree is on with no run (was: every new row
+// still a draft, none drawn, Agree off with no run).
 import type { Page } from "@playwright/test";
 import { ACTION_SPECS, type ActionType } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -45,11 +46,13 @@ test("ask=1 with drafts=1: the uncited stance, the cannot-show stance, and Why? 
   await page.getByTestId("statement-agree").click();
   await expect(page.getByTestId("statement-none-of-these")).toBeHidden();
   const notSeen = page.getByTestId("statement-not-seen");
-  await expect(notSeen).toHaveText("I haven't seen it yet [draft]");
-  await expect(notSeen).toHaveAttribute("data-wording", "draft");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W2-not-seen B, approved, unmarked (was "I haven't seen it yet [draft]", data-wording "draft").
+  await expect(notSeen).toHaveText("I haven't seen this happen");
+  await expect(notSeen).not.toHaveAttribute("data-wording");
   await notSeen.click();
   await expect(page.getByTestId("statement-why")).toBeVisible();
-  await expect(page.getByTestId("statement-why-prompt")).toHaveText("Why? [draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, unmarked (was "Why? [draft]").
+  await expect(page.getByTestId("statement-why-prompt")).toHaveText("Why?");
   await page.getByTestId("statement-why-text").fill("an invented reason");
   await page.getByTestId("statement-why-save").click();
   await expect(page.getByTestId("statement-why")).toBeHidden();
@@ -79,20 +82,22 @@ test("ask=1 with drafts=1: the uncited stance, the cannot-show stance, and Why? 
   expect(errors).toEqual([]);
 });
 
-test("ask=1 without drafts=1: none of the new elements is drawn; Agree stays off with no run, as today", async ({ page }) => {
+// Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the card's rows are approved, so without drafts=1 the new
+// elements are drawn, unmarked, and Agree is on with no run (was: "none of the new elements is drawn; Agree stays off
+// with no run, as today": Agree disabled for ST-F-008 and ST-F-007, no not-seen, none-of-these, choices or Why? element).
+test("ask=1 without drafts=1: the new elements are drawn, unmarked (their rows approved); Agree is on with no run", async ({ page }) => {
   test.setTimeout(LOAD_MS + 120_000);
   await boot(page, "");
   await h(page, "statement.pose", "ST-F-008");
   await expect(page.getByTestId("statement-card")).toBeVisible();
-  await expect(page.getByTestId("statement-agree")).toBeDisabled();
-  for (const id of ["statement-not-seen", "statement-none-of-these", "statement-no-evidence-choices", "statement-why", "statement-why-prompt"]) {
-    await expect(page.getByTestId(id)).toHaveCount(0);
-  }
+  await expect(page.getByTestId("statement-agree")).toBeEnabled();
+  await page.getByTestId("statement-agree").click();
+  await expect(page.getByTestId("statement-not-seen")).toHaveText("I haven't seen this happen");
+  await expect(page.getByTestId("statement-why")).toHaveCount(1);
   await expect(page.locator("[data-wording]")).toHaveCount(0);
-  // A statement no run can bear on: until "Why?" may be drawn, the card is today's (Agree off with no run).
+  // A statement no run can bear on: "Why?" may be drawn, so Agree is on with no run.
   await h(page, "statement.pose", "ST-F-007");
-  await expect(page.getByTestId("statement-agree")).toBeDisabled();
-  await expect(page.getByTestId("statement-why")).toHaveCount(0);
+  await expect(page.getByTestId("statement-agree")).toBeEnabled();
   const rec = await record(page);
   expect(rec.filter((e) => e.kind === "rationale" || (e.kind === "statement" && e.response !== null))).toEqual([]);
 });

@@ -126,7 +126,9 @@ export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
     kind: "note",
     id: "about-model",
     titleRow: "W6-title",
-    lineRows: ["W6-intro", "W6-no-damage", "W6-levees-hold", "W6-no-rain-on-land", "W6-no-upstream", "W6-one-storm"],
+    // Plan 018 unit W1: W6-one-storm is left out, the owner's choice B "(omit the line)" (docs/completion/018-W1-marks.md;
+    // the row is withdrawn).
+    lineRows: ["W6-intro", "W6-no-damage", "W6-levees-hold", "W6-no-rain-on-land", "W6-no-upstream"],
     triggers: [{ stanceNoRunCanShow: true }],
     contradicts: [],
   },

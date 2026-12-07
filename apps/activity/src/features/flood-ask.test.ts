@@ -64,8 +64,9 @@ describe("with drafts=1 (the owner's review and tests)", () => {
     m.q<HTMLSelectElement>("statement-run")!.value = "1";
     m.click("statement-use-run");
     expect(m.q("statement-why")!.hidden).toBe(false);
-    expect(m.q("statement-why-prompt")!.textContent).toBe("Why? [draft]");
-    expect(m.q("statement-why-prompt")!.dataset.wording).toBe("draft");
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-why-prompt approved, so unmarked (was "Why? [draft]", data-wording "draft").
+    expect(m.q("statement-why-prompt")!.textContent).toBe("Why?");
+    expect(m.q("statement-why-prompt")!.dataset.wording).toBeUndefined();
     m.q<HTMLTextAreaElement>("statement-why-text")!.value = "  invented  ";
     m.click("statement-why-save");
     const [a] = answers(m.r);
@@ -75,11 +76,13 @@ describe("with drafts=1 (the owner's review and tests)", () => {
     expect(app.textContent).not.toContain("invented");
   });
 
-  it("\"I haven't seen it yet\": one uncited answer, not-seen-yet, prompted-content; a skipped Why? writes nothing", () => {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W2-not-seen approved with choice b, "I haven't seen this happen" (was "I haven't seen it yet",
+  // marked "[draft]").
+  it("\"I haven't seen this happen\": one uncited answer, not-seen-yet, prompted-content; a skipped Why? writes nothing", () => {
     const m = mount("a2p1", "&ask=1&drafts=1");
     m.fs.pose("ST-F-008");
     m.click("statement-disagree");
-    expect(m.q("statement-not-seen")!.textContent).toBe("I haven't seen it yet [draft]");
+    expect(m.q("statement-not-seen")!.textContent).toBe("I haven't seen this happen");
     m.click("statement-not-seen");
     expect(answers(m.r)).toMatchObject([{ response: "disagree", evidence: [], noEvidence: "not-seen-yet", prediction: null, assistance: "prompted-content", supportSeq: null }]);
     m.q<HTMLTextAreaElement>("statement-why-text")!.value = "a reason not saved";
@@ -101,15 +104,16 @@ describe("with drafts=1 (the owner's review and tests)", () => {
     expect(n.q("statement-not-seen")!.hidden).toBe(false);
   });
 
-  it("Wonder and the opinion answer are followed by Why? too; an empty reply writes nothing", () => {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-why-after-wonder B, "Do not ask "Why?" after Wonder", so the Why? box stays hidden after
+  // Wonder and no rationale follows it (was: "Wonder and the opinion answer are followed by Why? too", the box shown
+  // after Wonder, a reply "because x" saved as a rationale following the Wonder answer).
+  it("Wonder is not followed by Why? (W1-why-after-wonder B); the opinion answer is; an empty reply writes nothing", () => {
     const m = mount("a2p1", "&ask=1&drafts=1");
     m.fs.pose("ST-F-008");
     m.click("statement-wonder");
     for (const k of ["if", "then", "will", "because"]) m.q<HTMLInputElement>(`statement-frame-${k}`)!.value = "x";
     m.click("statement-save-prediction");
-    expect(m.q("statement-why")!.hidden).toBe(false);
-    m.q<HTMLTextAreaElement>("statement-why-text")!.value = "because x";
-    m.click("statement-why-save");
+    expect(m.q("statement-why")!.hidden).toBe(true);
     const o = mount("a2p1", "&ask=1&drafts=1");
     o.fs.card.pose("ST-F-008", null, ["agree", "disagree", "wonder", "opinion"]);
     o.click("statement-opinion");
@@ -117,7 +121,8 @@ describe("with drafts=1 (the owner's review and tests)", () => {
     o.q<HTMLTextAreaElement>("statement-why-text")!.value = "   ";
     o.click("statement-why-save");
     expect(o.of("rationale")).toEqual([]);
-    expect(m.of("rationale")).toMatchObject([{ stanceSeq: answers(m.r)[0]!.seq, text: "because x" }]);
+    expect(answers(m.r)).toMatchObject([{ response: "wonder" }]);
+    expect(m.of("rationale")).toEqual([]);
   });
 
   it("a statement whose claim no run can show: no picker, the stance saved as cannot-show, then Why?", () => {
@@ -131,10 +136,14 @@ describe("with drafts=1 (the owner's review and tests)", () => {
   });
 });
 
-describe("without drafts=1 (every W row still a draft)", () => {
+// Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): every W row the card draws is approved (or its place
+// confirmed), so without drafts=1 the card draws them as drafts=1 does, unmarked; it is no longer today's card. Was:
+// "without drafts=1 (every W row still a draft)": with ask=1 the DOM exactly today's (no ask=1) before and after a
+// cited answer; with no run Agree off for ST-F-008 and ST-F-007; ST-F-007 with a run: today's DOM and picker, no answer.
+describe("without drafts=1 (the card's W rows approved)", () => {
   const html = () => app.innerHTML;
-  it("with ask=1 the card's DOM is exactly today's, before and after a cited answer", () => {
-    const a = mount("a2p1", "");
+  it("with ask=1 the card's DOM is exactly the drafts=1 card's, before and after a cited answer; nothing marked", () => {
+    const a = mount("a2p1", "&ask=1&drafts=1");
     a.fs.pose("ST-F-008");
     const before = html();
     a.click("statement-agree");
@@ -152,25 +161,26 @@ describe("without drafts=1 (every W row still a draft)", () => {
     expect(app.querySelector("[data-wording]")).toBeNull();
     expect(b.of("rationale")).toEqual([]);
   });
-  it("with no run, Agree stays off, as today, for a claim and for a statement no run can bear on", () => {
+  it("with no run, Agree is on, as with drafts=1, for a claim and for a statement no run can bear on", () => {
     const m = mount("a2p1", "&ask=1", 0);
     m.fs.pose("ST-F-008");
-    expect(m.q<HTMLButtonElement>("statement-agree")!.disabled).toBe(true);
+    expect(m.q<HTMLButtonElement>("statement-agree")!.disabled).toBe(false);
     m.fs.pose("ST-F-007");
-    expect(m.q<HTMLButtonElement>("statement-agree")!.disabled).toBe(true);
+    expect(m.q<HTMLButtonElement>("statement-agree")!.disabled).toBe(false);
   });
-  it("a statement no run can bear on, with a run: the DOM and the picker are today's until Why? may be drawn", () => {
-    const a = mount("a2p1", "");
+  it("a statement no run can bear on, with a run: no picker, the stance saved as cannot-show, then Why?, as with drafts=1", () => {
+    const a = mount("a2p1", "&ask=1&drafts=1");
     a.fs.pose("ST-F-007");
     a.click("statement-agree");
-    const today = html();
+    const withDrafts = html();
     document.body.replaceChildren((app = document.createElement("div")));
     const b = mount("a2p1", "&ask=1");
     b.fs.pose("ST-F-007");
     b.click("statement-agree");
-    expect(html()).toBe(today);
-    expect(b.q("statement-cite")!.hidden).toBe(false);
-    expect(answers(b.r)).toEqual([]);
+    expect(html()).toBe(withDrafts);
+    expect(b.q("statement-cite")!.hidden).toBe(true);
+    expect(answers(b.r)).toMatchObject([{ statementId: "ST-F-007", response: "agree", evidence: [], noEvidence: "cannot-show" }]);
+    expect(b.q("statement-why")!.hidden).toBe(false);
   });
   it("without ask=1, nothing new even with drafts=1", () => {
     const m = mount("a2p1", "&drafts=1");

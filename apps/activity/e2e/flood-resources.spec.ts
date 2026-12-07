@@ -15,6 +15,9 @@
 //     `rules`; nothing is of tier operate; no `say` or `setPrompt`. Where the look lands (the column's centre) is
 //     measured against the card's rectangle and printed for the note; it is not asserted beyond "inside the column".
 //  2. Without drafts=1 (every row a draft): the same acts draw nothing and the family does nothing.
+//     PLAN 018, UNIT W1 changed this (the owner's wording marks, docs/completion/018-W1-marks.md): the rows are
+//     approved and the risk rows' places confirmed, so without drafts=1 the same acts draw the tray, the card and the
+//     signs, unmarked; in test 1 the words are the approved ones, unmarked, and no "[draft]" dispute marker is drawn.
 //
 // The family's feet are not read (docs/completion/HANDOFF-2026-12-05.md: family.spec.ts's open fault).
 //
@@ -93,18 +96,21 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
 
   // The note, openable, from the start (RC1: in the tray; its lines in the larger view); no card yet.
   const note = page.getByTestId("resource-note");
-  await expect(note).toHaveText("About this model [draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W6-title B, approved, unmarked (was "About this model [draft]").
+  await expect(note).toHaveText("What this model leaves out");
   await expect(page.getByTestId("surface")).toHaveAttribute("data-tray", "flood");
   await expect(page.getByTestId("resource-card")).toHaveCount(0);
   await note.click();
-  await expect(page.locator('[data-testid="resource-view"] p[data-row="W6-no-damage"]')).toHaveText("It does not show damage to homes, roads or people. [draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, unmarked (was "... people. [draft]").
+  await expect(page.locator('[data-testid="resource-view"] p[data-row="W6-no-damage"]')).toHaveText("It does not show damage to homes, roads or people.");
   await page.getByTestId("resource-view-title").click();
   await expect(page.getByTestId("resource-view")).toHaveCount(0);
 
   // The first gauge tab: the water-table card arrives in the tray, and Hazbot looks and points at it (RC1).
   await openGauge(page);
   const card = page.locator('[data-testid="resource-card"][data-card="water-table"]');
-  await expect(card).toHaveText("The water table [draft]", { timeout: STEP_MS });
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, unmarked (was "The water table [draft]").
+  await expect(card).toHaveText("The water table", { timeout: STEP_MS });
   await expect.poll(async () => (await dispatched(page, "pointAt")).length, { timeout: STEP_MS }).toBe(1);
   expect((await dispatched(page, "lookAt"))[0]).toMatchObject({ source: "rules", action: { type: "lookAt", target: TRAY_CARD } });
   // RC2: the walk beside the tray.
@@ -114,7 +120,8 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
   console.log(`RC1 point at the water-table card: ${JSON.stringify(where1)}`);
   expect(where1.insideCard).toBe(true);
   await card.click();
-  await expect(page.locator('[data-testid="resource-view"] p[data-row="W5-water-table"]')).toContainText("[draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W5-water-table B, approved, unmarked (was: toContainText("[draft]")).
+  await expect(page.locator('[data-testid="resource-view"] p[data-row="W5-water-table"]')).toHaveText("The water table is the top of the water in the ground. Below it, the ground is full of water.");
   // RC2: the student's click sends Hazbot home.
   await expect.poll(async () => (await dispatched(page, "goHome")).length, { timeout: STEP_MS }).toBe(1);
   await page.keyboard.press("Escape");
@@ -128,7 +135,9 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
     source: "rules",
     action: { presenter: "sibling", layout: "stagger", signs: [{ sibling: "chick", idea: "ST-F-013" }, { sibling: "crocodile", idea: "ST-F-012" }] },
   });
-  await expect(page.locator('[data-testid="resource-dispute"][data-dispute="risk-claims"]')).toHaveAttribute("data-rows", "W13-risk-013 W13-risk-012");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the risk rows' places are confirmed, so no sign is a draft and no "[draft]" dispute marker is drawn
+  // (was: the marker with data-rows "W13-risk-013 W13-risk-012").
+  await expect(page.locator('[data-testid="resource-dispute"][data-dispute="risk-claims"]')).toHaveCount(0);
 
   // The student answers the card (ST-F-013: no run can bear on it, so no picker; "Why?" skipped).
   await page.getByTestId("statement-agree").click();
@@ -159,7 +168,11 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
   expect(errors).toEqual([]);
 });
 
-test("resources=1 without drafts=1 (every row a draft): the same acts draw nothing and the family does nothing", async ({ page }) => {
+// Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the rows are approved and the risk rows' places confirmed, so
+// without drafts=1 the same acts draw the tray, the water-table card and the risk signs, unmarked (was: "(every row a
+// draft): the same acts draw nothing and the family does nothing": no resource element, no data-tray, no family action,
+// no point at the tray, every log line not shown).
+test("resources=1 without drafts=1 (the rows approved): the same acts draw the tray, the card and the signs, unmarked", async ({ page }) => {
   test.setTimeout(LOAD_MS + 120_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -168,14 +181,13 @@ test("resources=1 without drafts=1 (every row a draft): the same acts draw nothi
   const posed = await h<{ posedSeq: number }>(page, "statement.pose", "ST-F-013");
   expect(posed).not.toBeNull();
   await expect.poll(async () => (await h<any>(page, "resources.due")).due.map((d: any) => d.offer), { timeout: STEP_MS }).toEqual(["water-table", "risk-claims"]);
-  await page.waitForTimeout(1_000);
-  expect(await page.locator('[data-testid^="resource"]').count()).toBe(0);
+  await expect(page.getByTestId("surface")).toHaveAttribute("data-tray", "flood");
+  await expect(page.locator('[data-testid="resource-card"][data-card="water-table"]')).toHaveText("The water table", { timeout: STEP_MS });
+  await expect(page.getByTestId("resource-note")).toHaveText("What this model leaves out");
+  await expect.poll(async () => (await dispatched(page, "showSigns")).length, { timeout: STEP_MS }).toBe(1);
   expect(await page.locator('[data-wording="draft"]').count()).toBe(0);
-  await expect(page.getByTestId("surface")).not.toHaveAttribute("data-tray", "flood");
   const rec = await record(page);
-  expect(rec.filter((e) => e.kind === "action-dispatched" && FAMILY_TYPES.has(e.action.type))).toEqual([]);
-  // RC1: nor does Hazbot point at the tray (there is none).
-  expect(rec.filter((e) => e.kind === "action-dispatched" && e.action.target?.id === "tray-card")).toEqual([]);
-  expect((await h<any[]>(page, "resources.log")).every((l) => l.shown === false)).toBe(true);
+  expect(rec.filter((e) => e.kind === "action-dispatched" && FAMILY_TYPES.has(e.action.type)).every((e) => e.source === "rules")).toBe(true);
+  expect((await h<any[]>(page, "resources.log")).filter((l) => l.shown).map((l) => l.offer)).toEqual(["water-table", "risk-claims"]);
   expect(errors).toEqual([]);
 });

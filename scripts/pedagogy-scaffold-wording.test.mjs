@@ -57,17 +57,21 @@ test('two renders, and two command-line runs into fresh directories, give identi
   execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'pedagogy-scaffold-wording.mjs'), '--check']);
 });
 
-test('statuses: D16 withdraws the opening\'s two "Why?" rows (kept, with the owner\'s words); ten rows only reuse approved words; nothing is approved yet', () => {
+test('statuses: D16 withdraws the opening\'s two "Why?" rows (kept, with the owner\'s words); the owner\'s W1 marks approve 55 rows, withdraw 14 and leave 9 reusing approved words', () => {
   const d = doc();
   const by = (s) => d.rows.filter((r) => r.status === s).map((r) => r.id);
-  assert.deepEqual(by('withdrawn'), ['W1-opening-know-why', 'W1-opening-wonder-why']);
-  for (const r of d.rows.filter((x) => x.status === 'withdrawn')) {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the 14 rows that hold no words by the owner's choice are
+  // withdrawn after the two D16 rows (was: only the two D16 rows).
+  assert.deepEqual(by('withdrawn'), ['W1-why-after-wonder', 'W1-skip-line', 'W1-opening-know-why', 'W1-opening-wonder-why', 'W1-opening-skip', 'W2-no-run-finished', 'W4-graph-peak', 'W4-relief', 'W4-map-water', 'W4-permeability-key', 'W4-lab-water-table', 'W4-lab-permeability', 'W5-warming', 'W5-upstream', 'W6-one-storm', 'W9-hazard-near-people']);
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the loop reads the two D16 rows only (was: every withdrawn row).
+  for (const r of d.rows.filter((x) => x.status === 'withdrawn' && ['W1-opening-know-why', 'W1-opening-wonder-why'].includes(x.id))) {
     assert.match(r.withdrawn.answer, /g5-why-opening \(D16\)/);
     assert.equal(r.withdrawn.note, 'If we already have three questions in the opening, we don\'t need a "Why?" there.');
   }
-  assert.equal(by('approved-reuse').length, 10);
-  assert.deepEqual(by('approved'), []);
-  assert.equal(by('draft').length, 76);
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): 9 approved-reuse (was 10; W1-skip-line withdrawn), 55 approved (was none), 8 draft (was 76).
+  assert.equal(by('approved-reuse').length, 9);
+  assert.equal(by('approved').length, 55);
+  assert.equal(by('draft').length, 8);
   assert.ok(d.rows.every((r) => r.status !== 'approved-reuse' || r.reuses.file), 'each reuse cites its source');
 });
 
@@ -75,6 +79,8 @@ test('a row marked approved without approvedBy naming the sheet and the answer f
   const d = doc();
   const r = d.rows.find((x) => x.id === 'W1-why-prompt');
   r.status = 'approved';
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the row is approved with an approvedBy now; removed here to test the check.
+  delete r.approvedBy;
   assert.ok(checkTable(d).some((e) => /W1-why-prompt: approved with no approvedBy naming the sheet and the answer/.test(e)));
   r.approvedBy = { sheet: 'docs/pedagogy/review/flood-scaffold-wording-table-2026-12-05.md', answer: '' };
   assert.ok(checkTable(d).some((e) => /W1-why-prompt: approved with no approvedBy/.test(e)));
@@ -89,7 +95,9 @@ test('the check refuses: a forbidden word, a reuse that is not the cited string,
   mut((d) => { const r = d.rows.find((x) => x.id === 'W13-risk-013'); r.text = 'Risk is higher where a flood is likely and there is more to lose.'; }, /W13-risk-013: a statement's words are copied/);
   mut((d) => { d.rows.find((x) => x.id === 'W13-risk-013').statement = 'ST-F-040'; }, /ST-F-040 is not an approved flood statement/);
   mut((d) => { delete d.rows.find((x) => x.id === 'W1-opening-know-why').withdrawn; }, /W1-opening-know-why: withdrawn with no answer and note/);
-  mut((d) => { d.rows.find((x) => x.id === 'W1-why-prompt').text = 'Why do you think so?'; }, /W1-why-prompt: text and parts are not what the draft cell holds/);
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-why-prompt is approved now, so a row still draft (W14-heading) is used (was W1-why-prompt,
+  // 'Why do you think so?').
+  mut((d) => { d.rows.find((x) => x.id === 'W14-heading').text = 'Map'; }, /W14-heading: text and parts are not what the draft cell holds/);
   mut((d) => { d.rows.push({ ...d.rows[0] }); }, /row id W1-why-prompt appears twice/);
   mut((d) => { d.sheet = d.drafting; }, /must be a new file/);
 });
@@ -100,12 +108,14 @@ test('amendment 2026-12-05 (W0): placeConfirmedBy needs an owner, a date and a s
   mut('W1-saved', { by: ok.by, date: ok.date }, /W1-saved: placeConfirmedBy with no source/);
   mut('W1-saved', { ...ok, source: '  ' }, /W1-saved: placeConfirmedBy with no source/);
   mut('W1-saved', { source: 'x' }, /W1-saved: placeConfirmedBy with no owner and date/);
-  mut('W1-why-prompt', ok, /W1-why-prompt: placeConfirmedBy on a row that is draft/);
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-why-prompt is approved now (was: draft).
+  mut('W1-why-prompt', ok, /W1-why-prompt: placeConfirmedBy on a row that is approved/);
   mut('W1-saved', ok, null);
   const d = doc();
   d.rows.find((x) => x.id === 'W13-risk-013').placeConfirmedBy = ok;
   assert.match(renderTs(d), /"id":"W13-risk-013"[^\n]*"placeConfirmed":true/);
-  assert.equal((renderTs(doc()).match(/"placeConfirmed":false/g) || []).length, 88);
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): five places confirmed (W1-save-button, W1-saved, W13-risk-012, -013, -016), so 83 (was 88).
+  assert.equal((renderTs(doc()).match(/"placeConfirmed":false/g) || []).length, 83);
 });
 
 test('words of a draft cell: one quoted string is text; several are parts; a bold decision has none', () => {
@@ -115,7 +125,8 @@ test('words of a draft cell: one quoted string is text; several are parts; a bol
   // The generated TypeScript carries only id, status, text, parts and statement.
   const ts = renderTs(doc());
   assert.ok(!ts.includes('"where"') && !ts.includes('"source"') && !ts.includes('"b"'));
-  assert.match(renderSheet(doc()), /\*\*Counts\.\*\* 88 rows: 76 draft, 0 approved, 10 approved-reuse, 2 withdrawn\./);
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md) (was: 76 draft, 0 approved, 10 approved-reuse, 2 withdrawn).
+  assert.match(renderSheet(doc()), /\*\*Counts\.\*\* 88 rows: 8 draft, 55 approved, 9 approved-reuse, 16 withdrawn\./);
 });
 
 // Plan 019, unit A5 (option (b)): the common table is a list of ids; each of its rows is the flood row, byte for byte.

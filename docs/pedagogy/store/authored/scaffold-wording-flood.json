@@ -134,7 +134,11 @@
       "flag": "question",
       "text": "Why?",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W1-why-prompt: choice a"
+      }
     },
     {
       "id": "W1-why-after-wonder",
@@ -146,7 +150,13 @@
       "flag": "question",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W1-why-after-wonder: choice b",
+        "note": "Do not ask \"Why?\" after Wonder: the frame's \"because\" blank already asks for a reason.",
+        "reading": "A behaviour change, no words: the statement card no longer asks \"Why?\" after a Wonder answer (apps/activity/src/features/statement.ts, AskWhyOptions.whyAfterWonder now defaults to false; plan 018 unit W1, docs/completion/018-W1.md)."
+      }
     },
     {
       "id": "W1-reply-label",
@@ -158,7 +168,11 @@
       "flag": "label",
       "text": "Your reason",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W1-reply-label: choice a"
+      }
     },
     {
       "id": "W1-reply-placeholder",
@@ -170,7 +184,11 @@
       "flag": "label",
       "text": "Write your reason here.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W1-reply-placeholder: choice a"
+      }
     },
     {
       "id": "W1-skip-line",
@@ -182,7 +200,13 @@
       "flag": "label",
       "text": "You can skip this.",
       "parts": [],
-      "status": "approved-reuse",
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W1-skip-line: choice (none)",
+        "note": "Skip button alone",
+        "reading": "No choice marked; the owner's note matches B (\"(no line: the skip button alone)\"), read as B by the orchestrator (018-W1-marks.md, \"Readings and one conflict\"). No line is drawn: the Skip button (W1-skip-button) alone."
+      },
       "reuses": {
         "file": "apps/activity/src/features/statement-words.ts",
         "symbol": "STATEMENT_CARD_WORDS_UNREVIEWED.certaintySkip",
@@ -199,7 +223,11 @@
       "flag": "label",
       "text": "Skip",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W1-skip-button: choice a"
+      }
     },
     {
       "id": "W1-save-button",
@@ -212,6 +240,11 @@
       "text": "Save",
       "parts": [],
       "status": "approved-reuse",
+      "placeConfirmedBy": {
+        "by": "the owner",
+        "date": "2026-12-06",
+        "source": "docs/completion/018-W1-marks.md, row W1-save-button: choice a"
+      },
       "reuses": {
         "file": "apps/activity/src/features/flood-words.ts",
         "symbol": "FLOOD_WORDS.save",
@@ -229,6 +262,11 @@
       "text": "Saved.",
       "parts": [],
       "status": "approved-reuse",
+      "placeConfirmedBy": {
+        "by": "the owner",
+        "date": "2026-12-06",
+        "source": "docs/completion/018-W1-marks.md, row W1-saved: choice a"
+      },
       "reuses": {
         "file": "apps/activity/src/features/flood-words.ts",
         "symbol": "FLOOD_WORDS.saved",
@@ -281,7 +319,13 @@
       "flag": "label",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W1-opening-skip: choice a",
+        "note": "(no new string)",
+        "reading": "No new string: nothing to show."
+      }
     },
     {
       "id": "W1-connect-why",
@@ -293,7 +337,11 @@
       "flag": "question",
       "text": "Why?",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W1-connect-why: choice a"
+      }
     },
     {
       "id": "W2-none-of-these",
@@ -305,7 +353,11 @@
       "flag": "label",
       "text": "None of these",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W2-none-of-these: choice a"
+      }
     },
     {
       "id": "W2-not-seen",
@@ -315,9 +367,13 @@
       "b": "\"I haven't seen this happen\"",
       "source": "e1's proposal text",
       "flag": "label",
-      "text": "I haven't seen it yet",
+      "text": "I haven't seen this happen",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W2-not-seen: choice b"
+      }
     },
     {
       "id": "W2-no-run-finished",
@@ -329,7 +385,13 @@
       "flag": "label",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W2-no-run-finished: choice a",
+        "note": "Keep the approved sentence unchanged and show W2-not-seen under it.",
+        "reading": "No new words: the card keeps the approved no-run sentence unchanged, with W2-not-seen drawn under it in the evidence request (apps/activity/src/features/statement.ts, as built in plan 018 unit I2)."
+      }
     },
     {
       "id": "W15-stopped",
@@ -341,7 +403,11 @@
       "flag": "label",
       "text": "Run {n}, stopped at day {d} of {length}: {setup}",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W15-stopped: choice a"
+      }
     },
     {
       "id": "W15-ended-early",
@@ -353,7 +419,11 @@
       "flag": "label",
       "text": "Run {n}, ended at day {d} of {length}: {setup}",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W15-ended-early: choice a"
+      }
     },
     {
       "id": "W3-earlier",
@@ -363,9 +433,13 @@
       "b": "\"You said this earlier: {answer}\" (the design's first draft, half)",
       "source": "answer words `statement-words.ts:19-21`, `:86`; the student's own record",
       "flag": "fact",
-      "text": "Earlier you chose: {answer}",
+      "text": "You said this earlier: {answer}",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W3-earlier: choice b"
+      }
     },
     {
       "id": "W3-earlier-run",
@@ -377,7 +451,11 @@
       "flag": "fact",
       "text": "Your evidence then: Run {n}",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W3-earlier-run: choice a"
+      }
     },
     {
       "id": "W3-new-run",
@@ -389,7 +467,11 @@
       "flag": "label",
       "text": "A newer run: Run {n}: {setup}",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W3-new-run: choice a"
+      }
     },
     {
       "id": "W3-question",
@@ -401,7 +483,11 @@
       "flag": "question",
       "text": "What do you think now?",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W3-question: choice a"
+      }
     },
     {
       "id": "W4-read-graph",
@@ -412,9 +498,13 @@
       "b": "A key under the graph: \"Up: Flood Area (acres). Across: Time (days).\"",
       "source": "`sim:src/components/flood-area-graph.tsx:12,15` (\"Flood Area (acres)\"); `sim:src/components/graph.tsx:110` (\"Time (days)\"); acres `sim:src/models/simulation.ts:15,493`",
       "flag": "fact",
-      "text": "This graph shows the flood area, in acres, on each day of the run.",
+      "text": "Up: Flood Area (acres). Across: Time (days).",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-read-graph: choice b"
+      }
     },
     {
       "id": "W4-graph-peak",
@@ -427,7 +517,13 @@
       "flag": "claim (left to the card)",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W4-graph-peak: choice a",
+        "note": "**No words.** A gloss would state ST-F-003 itself (\"The highest point on the flood line is the most acres that flooded.\"), which the card asks the student to take a stance on. Fixed instead by the wordless point at the peak (design 6a, \"Time and place\").",
+        "reading": "No words. The wordless point at the peak (design 6a) is not built by unit W1."
+      }
     },
     {
       "id": "W4-starting-water-level",
@@ -440,7 +536,11 @@
       "flag": "fact",
       "text": "Starting Water Level: how full of water the ground and the river are when the run starts.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-starting-water-level: choice a"
+      }
     },
     {
       "id": "W4-storm-duration",
@@ -453,7 +553,11 @@
       "flag": "fact",
       "text": "Storm Duration: how many days the rain falls. Short 1 day, Medium 2 days, Long 3 days, Very Long 4 days.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-storm-duration: choice a"
+      }
     },
     {
       "id": "W4-amount-of-rain",
@@ -466,7 +570,11 @@
       "flag": "fact",
       "text": "Amount of Rain: how heavy the rain is while it falls.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-amount-of-rain: choice a"
+      }
     },
     {
       "id": "W4-extreme",
@@ -479,7 +587,11 @@
       "flag": "label (A), fact (B)",
       "text": "Ext: Extreme rain.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-extreme: choice a"
+      }
     },
     {
       "id": "W4-relief",
@@ -492,7 +604,13 @@
       "flag": "label",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W4-relief: choice a",
+        "note": "**No new words.** The simulation's own key already says \"Flat terrain\", \"Hilly terrain\" and \"Note: darker shaded areas are steeper\" whenever the layer is on; one wordless point at the Maps tab on the first visit with the map.",
+        "reading": "No new words. The wordless point at the Maps tab is not built by unit W1."
+      }
     },
     {
       "id": "W4-map-title",
@@ -510,7 +628,11 @@
         "Silver Metropolis, 100 years from now",
         "The three maps show the same place at three times."
       ],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-map-title: choice a"
+      }
     },
     {
       "id": "W4-levee-tool",
@@ -523,7 +645,11 @@
       "flag": "fact",
       "text": "Click a river bank to add a levee. Click it again to take it away. The number shows how many levees you can still add.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-levee-tool: choice a"
+      }
     },
     {
       "id": "W4-place-names",
@@ -543,7 +669,11 @@
         "Hospital",
         "Airport"
       ],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-place-names: choice a"
+      }
     },
     {
       "id": "W4-route-8",
@@ -554,9 +684,13 @@
       "b": "\"Route 8: a highway.\"",
       "source": "Route 8 is named on a3p4, PAGES:1281; B rests only on an image file name, `sim:src/presets.ts:14` (\"…_place_labels_COMBINED_WITH_HIGHWAYS.png\")",
       "flag": "label",
-      "text": "Route 8: a road.",
+      "text": "Route 8: a highway.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-route-8: choice b"
+      }
     },
     {
       "id": "W4-flood-stage",
@@ -567,9 +701,13 @@
       "b": "(no gloss until M0 measures whether the line matches land flooding at that gauge)",
       "source": "`sim:src/components/gauge-reading-graph.tsx:12-25,47`",
       "flag": "fact (unsourced)",
-      "text": null,
+      "text": "Flood Stage: the coloured line, at {13.6 or 15 or 28} feet.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-flood-stage: choice a"
+      }
     },
     {
       "id": "W4-flood-size",
@@ -582,7 +720,11 @@
       "flag": "fact",
       "text": "Flood size here is shown as the area under water, in acres.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-flood-size: choice a"
+      }
     },
     {
       "id": "W4-graph-hover",
@@ -593,9 +735,13 @@
       "b": "The first sentence only.",
       "source": "Tooltip \"Days: …, Acres: …\", `sim:src/components/graph.tsx:76-81`; slider \"Time (days)\", `sim:src/components/bottom-bar.tsx:165`; a2p1's hint, PAGES:601",
       "flag": "fact",
-      "text": "Point at the line to see the day and the acres. Use the Time (days) slider to go back.",
+      "text": "Point at the line to see the day and the acres.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-graph-hover: choice b"
+      }
     },
     {
       "id": "W4-acre",
@@ -606,9 +752,13 @@
       "b": "\"An acre is about the size of a football field.\"",
       "source": "A: the simulation's conversion, 1 m² = 0.000247105 acres (`sim:src/models/simulation.ts:15`), so 1 acre ≈ 4,047 m² ≈ 43,560 ft², a square about 208 feet on a side (arithmetic). B: **source not found** in the repository (the concept map's label; general knowledge).",
       "flag": "fact",
-      "text": "An acre is a square of land about 208 feet on each side.",
+      "text": "An acre is about the size of a football field.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-acre: choice b"
+      }
     },
     {
       "id": "W4-clock",
@@ -621,7 +771,11 @@
       "flag": "fact",
       "text": "The clock shows days and hours since the run began. The rain starts at day 1.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-clock: choice a"
+      }
     },
     {
       "id": "W4-map-water",
@@ -634,7 +788,13 @@
       "flag": "fact",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W4-map-water: choice a",
+        "note": "**No gloss needed** (E1b Part 4: \"none needed beyond the opening's pictures\"). If the owner wants one: \"Blue on the map is water.\"",
+        "reading": "No gloss: A was chosen, not the offered sentence."
+      }
     },
     {
       "id": "W4-gauge-place",
@@ -647,7 +807,11 @@
       "flag": "fact",
       "text": "Gauge {1, 2 or 3}: the river at marker {1, 2 or 3} on the map.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-gauge-place: choice a"
+      }
     },
     {
       "id": "W4-cross-section",
@@ -664,7 +828,11 @@
         "Dark blue line: the top of the water table.",
         "Blue above the ground: flood water."
       ],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-cross-section: choice a"
+      }
     },
     {
       "id": "W4-permeability-key",
@@ -677,7 +845,13 @@
       "flag": "label",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W4-permeability-key: choice a",
+        "note": "**No new key words.** The simulation's key says \"High (rural)\", \"Medium (suburban)\", \"Low (urban)\"; make it visible whenever the layer is (E1b: a5p4 may show none). The word itself is W12.",
+        "reading": "No new key words. Making the simulation's own key visible whenever the layer is on is not built by unit W1."
+      }
     },
     {
       "id": "W4-lab-water-table",
@@ -690,7 +864,13 @@
       "flag": "label",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W4-lab-water-table: choice a",
+        "note": "**Not drafted:** wordless tour when the Lab model exists.",
+        "reading": "Approving A keeps the row undrafted: no words and no card (018-W1-marks.md, \"Readings and one conflict\"). The wordless tour waits for the Lab model."
+      }
     },
     {
       "id": "W4-lab-permeability",
@@ -703,7 +883,13 @@
       "flag": "label",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W4-lab-permeability: choice a",
+        "note": "**Not drafted:** wordless point at the droplet button when it exists.",
+        "reading": "Approving A keeps the row undrafted: no words and no card (018-W1-marks.md, \"Readings and one conflict\"). The wordless point waits for the Lab model."
+      }
     },
     {
       "id": "W4-river-stage",
@@ -716,7 +902,11 @@
       "flag": "fact",
       "text": "River Stage: how high the river is at this gauge, in feet.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-river-stage: choice a"
+      }
     },
     {
       "id": "W4-river-stage-hover",
@@ -729,7 +919,11 @@
       "flag": "fact",
       "text": "On this graph, the number after Acres is the river's height in feet.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-river-stage-hover: choice a"
+      }
     },
     {
       "id": "W4-topographic",
@@ -740,9 +934,13 @@
       "b": "\"Topography: the elevation of the land.\" (a1p4's words)",
       "source": "`sim:src/components/maps-tab.tsx:169`; a1p4, PAGES:213",
       "flag": "fact",
-      "text": "Topographic: a map of the shape and height of the land.",
+      "text": "Topography: the elevation of the land.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-topographic: choice b"
+      }
     },
     {
       "id": "W4-levee-word",
@@ -753,9 +951,13 @@
       "b": "\"Levee: a raised bank along a river.\" (design 6a's candidate)",
       "source": "a4p4, PAGES:1595 (\"Levees are high barriers built along rivers that are made of dirt, concrete, or wood.\")",
       "flag": "fact",
-      "text": "Levee: a high barrier built along a river, made of dirt, concrete or wood.",
+      "text": "Levee: a raised bank along a river.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-levee-word: choice b"
+      }
     },
     {
       "id": "W4-downstream",
@@ -768,7 +970,11 @@
       "flag": "fact (unsourced)",
       "text": "Downstream: the way the river's water flows.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W4-downstream: choice a"
+      }
     },
     {
       "id": "W5-water-table",
@@ -781,9 +987,13 @@
       "text": null,
       "parts": [
         "The water table",
-        "The water table is the top of the water in the ground. You can see it in a river, but not underground."
+        "The water table is the top of the water in the ground. Below it, the ground is full of water."
       ],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W5-water-table: choice b"
+      }
     },
     {
       "id": "W5-levees",
@@ -796,9 +1006,13 @@
       "text": null,
       "parts": [
         "Levees",
-        "Levees are high barriers built along rivers. Real levees can break and need repair."
+        "Levees are high barriers built along rivers."
       ],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W5-levees: choice b"
+      }
     },
     {
       "id": "W5-flood-diamond",
@@ -813,7 +1027,11 @@
         "The Flood Diamond",
         "Scientists use these four names when they study floods."
       ],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W5-flood-diamond: choice a"
+      }
     },
     {
       "id": "W5-warming",
@@ -828,7 +1046,13 @@
         "Warmer years, heavier rain",
         "Many areas of the United States have had more extreme rain in recent years, as temperatures have risen."
       ],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W5-warming: choice b",
+        "note": "Do not build this card (leave the climate link to the family as a claim).",
+        "reading": "No warming card is built. Confirmed by the owner when asked which stands, 2026-12-06: \"don't build the warming card\" (018-W1-marks.md, \"Conflict resolved\"); supersedes \"build it\" in plan 018's amendment \"(owner: flood's module pictures ...)\"."
+      }
     },
     {
       "id": "W5-impacts",
@@ -843,7 +1067,11 @@
         "What floods can do",
         "Floods can damage homes, ruin farms and close roads. People may have to leave their homes."
       ],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W5-impacts: choice a"
+      }
     },
     {
       "id": "W5-recurrence",
@@ -870,7 +1098,13 @@
       "flag": "claim",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W5-upstream: choice a",
+        "note": "**Not drafted.** CN-F-upstream-water is classed a claim (E1b Part 4); its only module picture is stock video (CI-a4p3-22351, iStock): **third-party: not established**. The reason for ST-F-032 is on its own sheet (W8).",
+        "reading": "Approving A keeps the row undrafted: no words and no card (018-W1-marks.md, \"Readings and one conflict\")."
+      }
     },
     {
       "id": "W6-title",
@@ -880,9 +1114,13 @@
       "b": "\"What this model leaves out\"",
       "source": "c4; design 6a",
       "flag": "label",
-      "text": "About this model",
+      "text": "What this model leaves out",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W6-title: choice b"
+      }
     },
     {
       "id": "W6-intro",
@@ -894,7 +1132,11 @@
       "flag": "fact",
       "text": "This model shows where water goes. Some things are left out:",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W6-intro: choice a"
+      }
     },
     {
       "id": "W6-no-damage",
@@ -906,7 +1148,11 @@
       "flag": "fact",
       "text": "It does not show damage to homes, roads or people.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W6-no-damage: choice a"
+      }
     },
     {
       "id": "W6-levees-hold",
@@ -918,7 +1164,11 @@
       "flag": "fact",
       "text": "Levees here never break or wear away.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W6-levees-hold: choice a"
+      }
     },
     {
       "id": "W6-no-rain-on-land",
@@ -930,7 +1180,11 @@
       "flag": "fact",
       "text": "Rain here never puts water on top of the land. The water on the land comes out of the river.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W6-no-rain-on-land: choice a"
+      }
     },
     {
       "id": "W6-no-upstream",
@@ -940,9 +1194,13 @@
       "b": "\"The river here gets no water from upstream.\"",
       "source": "The map's edges pass no water (`flooding-engine.ts:30-31`, and an edge neighbour gives zero flow at `:135-146`); the river rises everywhere at once from the rain setting (`:87-104`; `sim:src/models/simulation.ts:198-217,407-421`)",
       "flag": "fact",
-      "text": "No water flows in from farther up the river.",
+      "text": "The river here gets no water from upstream.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W6-no-upstream: choice b"
+      }
     },
     {
       "id": "W6-one-storm",
@@ -954,7 +1212,13 @@
       "flag": "fact",
       "text": "Each run has one storm. The model does not show how often floods come.",
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W6-one-storm: choice b",
+        "note": "(omit the line)",
+        "reading": "The line is left out of the model note."
+      }
     },
     {
       "id": "W7-caption",
@@ -966,7 +1230,11 @@
       "flag": "fact",
       "text": "This is Silverton, a small town on a river. A big rain storm is on the way.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W7-caption: choice a"
+      }
     },
     {
       "id": "W9-hazard",
@@ -978,7 +1246,11 @@
       "flag": "fact",
       "text": "Hazard: something that can harm people, their homes or the things they need.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W9-hazard: choice a"
+      }
     },
     {
       "id": "W9-impact",
@@ -990,7 +1262,11 @@
       "flag": "fact",
       "text": "Impact: the harm a flood does, like a flooded home.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W9-impact: choice a"
+      }
     },
     {
       "id": "W9-risk",
@@ -1004,7 +1280,11 @@
       "parts": [
         "Risk. Homes beside a river, with a storm coming."
       ],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W9-risk: choice a"
+      }
     },
     {
       "id": "W9-hazard-near-people",
@@ -1016,7 +1296,13 @@
       "flag": "claim",
       "text": null,
       "parts": [],
-      "status": "draft"
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/018-W1-marks.md, row W9-hazard-near-people: choice a",
+        "note": "**Not drafted.** a4p1's sentence \"Natural hazards can create risks when they happen close to where people live.\" (PAGES:1417) says how hazard and risk combine, which d1 leaves as a claim.",
+        "reading": "Approving A keeps the row undrafted: no words and no card (018-W1-marks.md, \"Readings and one conflict\")."
+      }
     },
     {
       "id": "W10-floodplain",
@@ -1028,7 +1314,11 @@
       "flag": "fact",
       "text": "The land beside the river that was under water in your run is called a floodplain.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W10-floodplain: choice a"
+      }
     },
     {
       "id": "W11-precipitation",
@@ -1040,7 +1330,11 @@
       "flag": "label",
       "text": "Precipitation: rain and snow. Here: Amount of Rain and Storm Duration.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W11-precipitation: choice a"
+      }
     },
     {
       "id": "W11-topography",
@@ -1052,7 +1346,11 @@
       "flag": "label",
       "text": "Topography: the elevation of the land. Here: the Topographic map.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W11-topography: choice a"
+      }
     },
     {
       "id": "W11-permeability",
@@ -1064,7 +1362,11 @@
       "flag": "label",
       "text": "Permeability: how easily water passes through a surface. Here: the Permeability map.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W11-permeability: choice a"
+      }
     },
     {
       "id": "W11-water-table",
@@ -1076,7 +1378,11 @@
       "flag": "label",
       "text": "Water Table: the top of the water in the ground. Here: Starting Water Level and the gauges.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W11-water-table: choice a"
+      }
     },
     {
       "id": "W12-permeability",
@@ -1088,7 +1394,11 @@
       "flag": "fact",
       "text": "Permeability: how easily water can pass through a surface.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W12-permeability: choice a"
+      }
     },
     {
       "id": "W13-risk-013",
@@ -1101,6 +1411,11 @@
       "text": null,
       "parts": [],
       "status": "approved-reuse",
+      "placeConfirmedBy": {
+        "by": "the owner",
+        "date": "2026-12-06",
+        "source": "docs/completion/018-W1-marks.md, row W13-risk-013: choice a"
+      },
       "statement": "ST-F-013",
       "reuses": {
         "file": "packages/contracts/src/statements/flood.ts",
@@ -1119,6 +1434,11 @@
       "text": null,
       "parts": [],
       "status": "approved-reuse",
+      "placeConfirmedBy": {
+        "by": "the owner",
+        "date": "2026-12-06",
+        "source": "docs/completion/018-W1-marks.md, row W13-risk-012: choice a"
+      },
       "statement": "ST-F-012",
       "reuses": {
         "file": "packages/contracts/src/statements/flood.ts",
@@ -1137,6 +1457,11 @@
       "text": null,
       "parts": [],
       "status": "approved-reuse",
+      "placeConfirmedBy": {
+        "by": "the owner",
+        "date": "2026-12-06",
+        "source": "docs/completion/018-W1-marks.md, row W13-risk-016: choice a"
+      },
       "statement": "ST-F-016",
       "reuses": {
         "file": "packages/contracts/src/statements/flood.ts",
@@ -1152,9 +1477,13 @@
       "b": "\"If the city can only protect one place, it should be the Retirement Village.\"",
       "source": "CN-F-vulnerability (E1b; design 11); B's frame is the approved PROP-F-O2's (\"If the city can only protect one place, it should be the school.\", `triads-flood.md` line 469); \"Retirement Village\" is a pin's label (plan 013 line 138; a4p5, PAGES:1651)",
       "flag": "claim (value)",
-      "text": "The people who would find it hardest to leave a flood should be protected first.",
+      "text": "If the city can only protect one place, it should be the Retirement Village.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/018-W1-marks.md",
+        "answer": "row W13-vulnerability: choice b"
+      }
     },
     {
       "id": "W13-recurrence-037",

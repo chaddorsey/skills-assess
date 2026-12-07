@@ -18,19 +18,25 @@ describe("the scenario caption", () => {
     expect(FLOOD_OPENING.questions.map((q) => q.id)).toEqual(["know", "wonder"]);
   });
 
-  it("with W7 a draft and no drafts=1: no caption element exists", () => {
-    expect(caption("?opening=modal")).toBeNull();
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W7-caption is approved (choice a), so the caption is shown without drafts=1, unmarked (was:
+  // "with W7 a draft and no drafts=1: no caption element exists", caption null and the opening exactly as built without it).
+  it("with W7 approved and no drafts=1: the caption under the clip, unmarked; with no caption, exactly the opening as built without it", () => {
+    expect(caption("?opening=modal")).toEqual({ text: "This is Silverton, a small town on a river. A big rain storm is on the way.", draft: false });
     const built = buildOpening(FLOOD_OPENING, "beside", on, {}, caption("?opening=beside"));
-    expect(built.root.querySelector('[data-testid="opening-caption"]')).toBeNull();
+    const p = built.root.querySelector<HTMLElement>('[data-testid="opening-caption"]')!;
+    expect(p.textContent).toBe("This is Silverton, a small town on a river. A big rain storm is on the way.");
+    expect(p.dataset.wording).toBeUndefined();
     // Exactly the opening as built without the caption argument.
-    expect(built.root.outerHTML.replace(/opening-transcript-\d+|opening-\d+-/g, "")).toBe(buildOpening(FLOOD_OPENING, "beside", on).root.outerHTML.replace(/opening-transcript-\d+|opening-\d+-/g, ""));
+    expect(buildOpening(FLOOD_OPENING, "beside", on, {}, null).root.outerHTML.replace(/opening-transcript-\d+|opening-\d+-/g, "")).toBe(buildOpening(FLOOD_OPENING, "beside", on).root.outerHTML.replace(/opening-transcript-\d+|opening-\d+-/g, ""));
   });
 
-  it("with drafts=1: the caption under the clip, marked as a draft", () => {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, so not marked with drafts=1 either (was: "marked as a draft", " [draft]" and
+  // data-wording="draft").
+  it("with drafts=1: the caption under the clip, not marked (approved)", () => {
     const built = buildOpening(FLOOD_OPENING, "beside", on, {}, caption("?opening=beside&drafts=1"));
     const p = built.root.querySelector<HTMLElement>('[data-testid="opening-caption"]')!;
-    expect(p.textContent).toBe("This is Silverton, a small town on a river. A big rain storm is on the way. [draft]");
-    expect(p.dataset.wording).toBe("draft");
+    expect(p.textContent).toBe("This is Silverton, a small town on a river. A big rain storm is on the way.");
+    expect(p.dataset.wording).toBeUndefined();
     expect(p.parentElement?.dataset.testid).toBe("opening-clip");
   });
 
