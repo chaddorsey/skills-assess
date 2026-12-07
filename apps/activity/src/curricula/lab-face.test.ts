@@ -7,6 +7,9 @@
 //    reading over a Lab record is ../claims/lab-fold.test.ts (node: the a2p5 capture is read from a file path).
 //  - drafts: the three members are marked proposed, and the statement card, the triad poser, the chooser and an
 //    affordance tour on a Lab page are refused without drafts=1 (nothing PROPOSED shown without it).
+//    Plan 016, unit L5m (the owner's approval of 2026-12-07): statements and claims are approved and leave `drafts`
+//    (the statement card mounts without drafts=1); triads (open flood page only), the claims fields affordances,
+//    claimAffordances and ruleMoves, and the ladder and situations members stay proposed.
 import {
   LAB_AFFORDANCES,
   LAB_CLAIM_AFFORDANCES,
@@ -65,7 +68,8 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
     // (was: toEqual([[], []])).
     expect(labFace.claims!.affordances).toBe(LAB_AFFORDANCES);
     expect(labFace.claims!.claimAffordances).toBe(LAB_CLAIM_AFFORDANCES);
-    expect(labFace.drafts).toEqual(["statements", "triads", "claims"]);
+    // Plan 016, unit L5m (owner approval 2026-12-07; was ["statements", "triads", "claims"]).
+    expect(labFace.drafts).toEqual(["triads", "claims.affordances", "claims.claimAffordances", "claims.ruleMoves", "ladder", "situations"]);
     expect(curriculumOfClaimsSim("lab")).toBe(labFace);
     expect(readingFlags("lab")).toEqual({ zones: false, fixedPerPage: [], facts: null, pageScoped: true });
     expect(LAB_CLAIM_PATHS.edges.every((e) => e.gates === false)).toBe(true);
@@ -92,18 +96,22 @@ describe("nothing PROPOSED is shown without drafts=1 (plan 016, unit L5)", () =>
   const ctx = () => ({ sim: labAdapter as never, surface: createSurface(app), debug: {} as Record<string, unknown> as never });
 
   it("draftMembersRefusal: refused without drafts=1, null with it, null for a member not proposed", () => {
-    expect(draftMembersRefusal(labFace, ["statements"], "?statements=1", "statements=1")).toMatch(/^statements=1 is refused: .*proposed, not approved/);
-    expect(draftMembersRefusal(labFace, ["statements"], "?statements=1&drafts=1", "statements=1")).toBeNull();
+    // Plan 016, unit L5m (owner approval 2026-12-07; was: the member "statements", refused without drafts=1). The
+    // statements member is approved, so a still-proposed member ("triads") stands in for the refusal.
+    expect(draftMembersRefusal(labFace, ["statements"], "?statements=1", "statements=1")).toBeNull();
+    expect(draftMembersRefusal(labFace, ["triads"], "?triads=1", "triads=1")).toMatch(/^triads=1 is refused: .*proposed, not approved/);
+    expect(draftMembersRefusal(labFace, ["triads"], "?triads=1&drafts=1", "triads=1")).toBeNull();
     expect(draftMembersRefusal(labFace, ["wording"], "?statements=1", "x")).toBeNull();
     expect(draftMembersRefusal({ id: "x" }, ["statements"], "", "x")).toBeNull();
   });
 
-  it("statements=1 on a2p5 without drafts=1: refused, nothing created; with drafts=1: the card mounts with the Lab's rows", () => {
+  // Plan 016, unit L5m (owner approval 2026-12-07; was: "statements=1 on a2p5 without drafts=1: refused, nothing
+  // created", mountFloodStatement null, statementsRefused /proposed, not approved \(shown only with drafts=1\)$/, the page
+  // unchanged): the statements member is approved, so the card mounts without drafts=1.
+  it("statements=1 on a2p5 without drafts=1: the card mounts (approved, unit L5m); with drafts=1: the card mounts with the Lab's rows", () => {
     const c = ctx();
-    const before = app.outerHTML;
-    expect(mountFloodStatement(c, labRecord("a2p5"), "a2p5", "?sim=lab&page=a2p5&statements=1")).toBeNull();
-    expect((c.debug as Record<string, unknown>).statementsRefused).toMatch(/proposed, not approved \(shown only with drafts=1\)$/);
-    expect(app.outerHTML).toBe(before);
+    expect(mountFloodStatement(c, labRecord("a2p5"), "a2p5", "?sim=lab&page=a2p5&statements=1")).not.toBeNull();
+    expect((c.debug as Record<string, unknown>).statementsRefused).toBeUndefined();
     const d = ctx();
     const r = labRecord("a2p5");
     const card = mountFloodStatement(d, r, "a2p5", "?sim=lab&page=a2p5&statements=1&drafts=1");
@@ -118,13 +126,16 @@ describe("nothing PROPOSED is shown without drafts=1 (plan 016, unit L5)", () =>
     expect(card!.whyNot("ST-F-034")).toBeNull();
   });
 
-  it("triads=1 with a family on a2p5 without drafts=1: the triad poser is refused (the card itself needs drafts=1 too)", () => {
+  // Plan 016, unit L5m (owner approval 2026-12-07; was: "(the card itself needs drafts=1 too)", out null and
+  // statementsRefused /has its statements proposed, not approved/): the card mounts; the triad poser is still refused,
+  // since the owner approved TR-F-L1 and TR-F-L2 for the open flood page only (sheet rows 7 and 8 (a)).
+  it("triads=1 with a family on a2p5 without drafts=1: the triad poser is refused (the card mounts: its statements are approved)", () => {
     const c = ctx();
     const fam = { siblings: ["chick"] as never, dispatch: (() => Promise.resolve({ ok: true })) as never };
     const out = mountFloodStatement(c, labRecord("a2p5"), "a2p5", "?sim=lab&page=a2p5&statements=1&triads=1&family=chick", fam);
-    expect(out).toBeNull();
-    expect((c.debug as Record<string, unknown>).statementsRefused).toMatch(/has its statements proposed, not approved/);
-    // The one drafts=1 flag admits all three members; the triad poser's own refusal is the same helper's.
+    expect(out).not.toBeNull();
+    expect((c.debug as Record<string, unknown>).statementsRefused).toBeUndefined();
+    expect((c.debug as Record<string, unknown>).triadsRefused).toMatch(/has its triads proposed, not approved/);
     expect(draftMembersRefusal(labFace, ["triads"], "?triads=1", "triads=1")).toMatch(/triads proposed/);
   });
 });

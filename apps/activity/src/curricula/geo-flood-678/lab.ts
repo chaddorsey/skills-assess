@@ -14,19 +14,35 @@
 // Members, unit by unit (plan 016 6b.3): L1 gives K1 (the Lab's two pages) and K5 (flood's wording rows, by
 // reference). Claims content (K2 to K4) is plan 016 L5's and the owner's (OL13); the face gains no opening, glosses or
 // resources (OL11). L4 gives K6 (the Lab's sentence starter words: draft rows W-ST-lab-*, the owner's alone, OL5; the
-// Lab adapter's starterVocabulary names their ids). L5 gives K2 to K4, every one PROPOSED (`drafts`), so no feature
-// shows them without drafts=1:
+// Lab adapter's starterVocabulary names their ids). L5 gives K2 to K4, every one PROPOSED (`drafts`) until the owner
+// approved the review sheet (docs/pedagogy/review/lab-link-2026-12-07.md) on 2026-12-07, verbatim "lab claims review is
+// good as it stands now"; entered by unit L5m (docs/completion/016-L5m.md). Since L5m (each departure below is named):
+//  - `statements` is approved and leaves `drafts` (sheet row 5 (a)): the card poses ST-F-010 and ST-F-034 on a2p5 and
+//    ST-F-035 on a3p2 without drafts=1, in flood's approved words; a Lab run is cited as "Run 1", "Run 2" with no
+//    description line (row 5's "then (b)", a description line for Lab runs, is a later draft for the owner, not here).
+//  - `claims` is approved (rows 1 to 4, 10, 11) and leaves `drafts`, except three fields the sheet did not cover, which
+//    stay proposed as `claims.affordances`, `claims.claimAffordances` (unit L7's tours sheet) and `claims.ruleMoves`
+//    (unit L8): the affordance tour still refuses without drafts=1 (features/affordance-tour.ts).
+//  - `triads` stays in `drafts`: TR-F-L1 and TR-F-L2 are approved to be posed only on the open flood page (rows 7 and
+//    8 (a)); posing them on a2p5 or a3p2, which is all this face's triad poser does, was option (b), not chosen.
+//  - `ladder` and `situations` (unit L8, PROPOSED) enter `drafts`: until L5m they were kept from running by the claims
+//    member's gate (L8's note below); with `claims` approved, they are named themselves.
+// L5's members:
 //  - K2 `statements`: the approved flood statements the Lab reveals (the claims of LAB_CLAIM_MAP: ST-F-010, ST-F-034,
 //    ST-F-035), each row flood's own words and responses (the same strings: asserted byte-equal in lab-face.test.ts)
 //    with `pages` remapped to the Lab pages its Lab reveal entry offers in full; flood's sign wordings by reference.
 //    The two misconceptions of section 2.3 (MC-F-rain-only-in-river, MC-F-groundwater-lake) have no approved
-//    statement, so they are not here (the owner's sheet asks).
-//  - K3 `triads`: LAB_TRIADS, the two NEW triads (TR-F-L1, TR-F-L2), proposed; no approved triad is changed.
+//    statement, so they are not here. The owner's answer (sheet row 6 (b), 2026-12-07): ask for statement wordings,
+//    drafted on a flood statements additions sheet as plan 015 A2b did; reveal entries follow once they are approved.
+//    No wording is drafted here.
+//  - K3 `triads`: LAB_TRIADS, the two NEW triads (TR-F-L1, TR-F-L2), approved for the open flood page only (L5m; were
+//    proposed); no triad approved before L5 is changed.
 //  - K4 `claims`: LAB_CLAIM_MAP and LAB_CLAIM_PATHS (generated from claims-flood.json, reveal-lab.json and the
 //    `labProposals` of dependencies-flood.json and triads-flood.json), read with the "lab-fold" set
 //    (claims/curriculum.ts). Plan 016, unit L7: its affordances and the derived claim -> affordances table are
 //    LAB_AFFORDANCES and LAB_CLAIM_AFFORDANCES (generated from affordances-lab.json, PROPOSED; the owner's sheet is
-//    docs/pedagogy/review/affordance-tours-lab.md), so their tours are refused without drafts=1 with the rest of K4.
+//    docs/pedagogy/review/affordance-tours-lab.md), so their tours are refused without drafts=1 (since L5m by the
+//    draft parts `claims.affordances` and `claims.claimAffordances`; until then with the rest of K4).
 // L8 gives K9 and K10, PROPOSED (plan 016 6b.3 L8; docs/completion/016-L8.md):
 //  - K10 `situations`: flood's parameters (the owner's D3 to D10, the same object), the guided Lab pages' rows
 //    LAB_SITUATION_ROWS, and `hosted`, the rows the Lab brings to a page that hosts it as a companion,
@@ -36,8 +52,9 @@
 //  - K9 `ladder`: the Lab's wordless targets (engine/ladder/lab-targets.ts, from unit L7's LAB_AFFORDANCES).
 //  - K4 gains `ruleMoves` (contracts LAB_RULE_MOVES: pose:flood-card and tour:affordance widened to the Lab's pages), so a
 //    Lab menu built with the menu option `floodRules` keeps the `rule` channel for them.
-// They are not added to `drafts` (lab-face.test.ts pins that list); every reader of them also reads the claims member,
-// which is in `drafts`, so none runs without drafts=1.
+// L8 did not add them to `drafts` (every reader of them also read the claims member, then in `drafts`). Plan 016, unit
+// L5m: with the claims member approved, `situations` and `ladder` are in `drafts` themselves, and `ruleMoves` is the
+// draft part `claims.ruleMoves`, so none of L8's members is approved by L5m.
 //
 // Data only, as ./index.ts is.
 import {
@@ -87,7 +104,7 @@ export const labFace: Curriculum<LabFaceParts> = {
   // K6 (plan 016, unit L4): the Lab's starter rows (contracts LAB_STARTER_WORDS, generated from the authored flood
   // wording file's `labStarters`), every one a draft until the owner's marks.
   starters: { prefix: "W-ST-lab-", rows: LAB_STARTER_WORDS },
-  // K2 to K4 (plan 016, unit L5), every one PROPOSED (OL13): see the header.
+  // K2 to K4 (plan 016, unit L5), approved by the owner 2026-12-07 (unit L5m) except as `drafts` says: see the header.
   statements: { table: LAB_STATEMENTS, ids: LAB_STATEMENTS.map((s) => s.id), signWordings: FLOOD_SIGN_WORDINGS },
   triads: LAB_TRIADS,
   // Plan 016, unit L7: affordances and claimAffordances (were empty lists until L7).
@@ -96,12 +113,14 @@ export const labFace: Curriculum<LabFaceParts> = {
   // Plan 016, unit L8 (K9, K10), PROPOSED: see the header.
   ladder: { targets: LAB_LADDER_TARGET_TABLE, ceiling: LAB_LADDER_CEILING },
   situations: { defaults: FLOOD_SCAFFOLD_DEFAULTS, rows: LAB_SITUATION_ROWS, hosted: COMPANION_SITUATION_ROWS },
-  drafts: ["statements", "triads", "claims"],
+  // Plan 016, unit L5m (the owner's approval of 2026-12-07; was ["statements", "triads", "claims"]): see the header.
+  drafts: ["triads", "claims.affordances", "claims.claimAffordances", "claims.ruleMoves", "ladder", "situations"],
 };
 
 // Plan 016, unit L5 (section 2.2): what claims/linked.ts `linkedPieces` reads for the open flood page with the Lab as
 // its companion: flood's map and edges as the host, the Lab's map under its frame name ("lab", the companion's key,
-// plan 016 L3). PROPOSED with the Lab's claims content (OL13); no feature reads it yet.
+// plan 016 L3). Approved with the Lab's claims content (sheet row 13 (a), the owner 2026-12-07; unit L5m); no feature
+// reads it yet.
 export const FLOOD_LAB_LINKS = {
   host: { sim: FLOOD_CLAIM_MAP.sim, map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS },
   companions: [{ sim: LAB_CLAIM_MAP.sim, frame: LAB_CLAIM_MAP.sim, map: LAB_CLAIM_MAP }],

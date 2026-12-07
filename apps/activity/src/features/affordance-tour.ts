@@ -75,8 +75,11 @@ export function mountAffordanceTour(
     return null;
   }
   // Plan 016, unit L5: a curriculum whose claims are proposed (the Lab face's, OL13) plays their tours only with drafts=1.
+  // Plan 016, unit L5m: the tour reads the claims member's affordances (and the claim -> affordances table), which may
+  // be proposed on their own: the Lab face's are (unit L7's tours sheet) after the owner approved its map and paths
+  // on 2026-12-07 (was: ["claims"] only).
   const proposed = curriculumOf(ctx.sim.key);
-  const draftRefusal = proposed !== null ? draftMembersRefusal(proposed, ["claims"], search, `affordance=${id}`) : null;
+  const draftRefusal = proposed !== null ? draftMembersRefusal(proposed, ["claims", "claims.affordances", "claims.claimAffordances"], search, `affordance=${id}`) : null;
   if (draftRefusal !== null) {
     ctx.debug.affordanceTourRefused = draftRefusal;
     return null;

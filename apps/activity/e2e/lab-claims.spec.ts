@@ -1,8 +1,11 @@
 // Plan 016, unit L5 (section 6b.3, done-when "nothing PROPOSED is shown without drafts=1"): the Lab face's claims
-// content on a guided Lab page (a2p5), all PROPOSED (OL13).
+// content on a guided Lab page (a2p5), all PROPOSED (OL13) until the owner approved it on 2026-12-07 (unit L5m).
 //
-//  1. `statements=1` without `drafts=1`: refused with the stated reason (`window.__hazbot.statementsRefused`), no
-//     statement handle, no card column (`data-statements` absent). No `pageerror`.
+//  1. `statements=1` without `drafts=1`: since unit L5m the statements member is approved, so the card mounts: no
+//     refusal, a statement handle, the card column (`data-statements`). No `pageerror`. (Plan 016, unit L5m (owner
+//     approval 2026-12-07; was: refused with the stated reason 'statements=1 is refused: the curriculum
+//     "geo-flood-678" has its statements proposed, not approved (shown only with drafts=1)', no statement handle, no
+//     card column).)
 //  2. `statements=1&drafts=1`: the card mounts with the Lab's rows. Before any span, ST-F-034 is refused by amendment 11;
 //     ST-F-035 is not a statement of a2p5; ST-F-011 (a Flood Explorer effect claim, the owner's O3) is not a statement
 //     of the Lab's curriculum. The student (this spec, the shell's own Start) starts the model: "a run is in progress".
@@ -43,16 +46,17 @@ async function boot(page: Page, query: string): Promise<void> {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a2p5 statements=1 without drafts=1: refused, no handle, no card column", async ({ page }) => {
+// Plan 016, unit L5m (owner approval 2026-12-07; was: "refused, no handle, no card column", statementsRefused the
+// drafts=1 refusal, typeof statement "undefined", no [data-statements]).
+test("a2p5 statements=1 without drafts=1: approved (unit L5m), the card mounts, no refusal", async ({ page }) => {
   test.setTimeout(TEST_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await boot(page, "sim=lab&page=a2p5&statements=1");
-  await expect
-    .poll(() => page.evaluate(() => (window as any).__hazbot?.statementsRefused ?? null), { timeout: 30_000, intervals: [250] })
-    .toBe('statements=1 is refused: the curriculum "geo-flood-678" has its statements proposed, not approved (shown only with drafts=1)');
-  expect(await page.evaluate(() => typeof (window as any).__hazbot.statement)).toBe("undefined");
-  expect(await page.evaluate(() => document.querySelector("[data-statements]") === null)).toBe(true);
+  await expect.poll(() => page.evaluate(() => typeof (window as any).__hazbot?.statement), { timeout: 30_000, intervals: [250] }).toBe("object");
+  expect(await page.evaluate(() => (window as any).__hazbot.statementsRefused ?? null)).toBeNull();
+  expect(await page.evaluate(() => document.querySelector("[data-statements]") !== null)).toBe(true);
+  expect(await whyNot(page, "ST-F-034")).toBe("no run has been completed yet (plan 007 amendment 11)");
   expect(errors).toEqual([]);
 });
 

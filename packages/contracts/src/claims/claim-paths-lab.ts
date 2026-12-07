@@ -2,9 +2,10 @@
 // (`labProposals.edges`), `triads-flood.json` (`labProposals.triads`) and `reveal-lab.json` (the Lab map's claims).
 // Do not edit by hand: change the inputs and rerun the script.
 //
-// Plan 016, unit L5: the Lab water model's edges (every one order-only: none gates) and its proposed triads, as
-// apps/activity/src/claims/reach.ts and menu.ts read them. PROPOSED, NOT APPROVED (OL13, the owner's alone): the
-// Lab face reads it only with drafts=1. The types are in ./claim-reach.ts.
+// Plan 016, unit L5: the Lab water model's edges (every one order-only: none gates) and its triads, as
+// apps/activity/src/claims/reach.ts and menu.ts read them. APPROVED by the owner on 2026-12-07
+// (docs/pedagogy/review/lab-link-2026-12-07.md; plan 016 L5m): the Lab face reads it without drafts=1. The types
+// are in ./claim-reach.ts.
 
 import type { ClaimPaths } from "./claim-reach";
 

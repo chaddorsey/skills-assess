@@ -196,7 +196,9 @@ export function prerequisitesOf(short, deps) {
 // FLOOD_CLAIM_PATHS keep their bytes. Inputs: the Lab's edges (dependencies-flood.json `labProposals.edges`, every one
 // order-only, so none gates), the Lab's triads (triads-flood.json `labProposals.triads`) and the Lab map's claims
 // (reveal-lab.json's ids). The route groups of `labProposals.anyOf` are proposals for FLOOD's graph (a route on DE-F-24
-// and DE-F-25) and are not copied: no Lab table holds them. PROPOSED, NOT APPROVED (OL13); read only with drafts=1.
+// and DE-F-25) and are not copied: no Lab table holds them (the owner approved them on 2026-12-07 to be entered by a
+// later unit). PROPOSED, NOT APPROVED (OL13) until the owner's approval of 2026-12-07 (plan 016 unit L5m): the header
+// says which, read from `labProposals.status` of both files.
 export const LAB_PATHS_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-paths-lab.ts');
 export const LAB_PATHS_INPUTS = { reveal: 'docs/pedagogy/store/authored/reveal-lab.json', deps: 'docs/pedagogy/store/authored/dependencies-flood.json', triads: 'docs/pedagogy/store/authored/triads-flood.json' };
 
@@ -214,6 +216,8 @@ export function buildLabPaths(readFile = readRoot) {
     triads: triadsOf('lab', { triads: triadsDoc.labProposals?.triads || [], signWordings: triadsDoc.signWordings || [] }),
     noTriad: [],
     experienceMapping: [],
+    // Plan 016, unit L5m: for the header only (renderLab); not written into the table.
+    approved: lab.status === 'APPROVED' && triadsDoc.labProposals?.status === 'APPROVED' ? lab.review?.date ?? null : null,
   };
 }
 
@@ -224,9 +228,18 @@ export function renderLab(paths) {
     '// (`labProposals.edges`), `triads-flood.json` (`labProposals.triads`) and `reveal-lab.json` (the Lab map\'s claims).',
     '// Do not edit by hand: change the inputs and rerun the script.',
     '//',
-    '// Plan 016, unit L5: the Lab water model\'s edges (every one order-only: none gates) and its proposed triads, as',
-    '// apps/activity/src/claims/reach.ts and menu.ts read them. PROPOSED, NOT APPROVED (OL13, the owner\'s alone): the',
-    '// Lab face reads it only with drafts=1. The types are in ./claim-reach.ts.',
+    ...(paths.approved
+      ? [
+          '// Plan 016, unit L5: the Lab water model\'s edges (every one order-only: none gates) and its triads, as',
+          `// apps/activity/src/claims/reach.ts and menu.ts read them. APPROVED by the owner on ${paths.approved}`,
+          '// (docs/pedagogy/review/lab-link-2026-12-07.md; plan 016 L5m): the Lab face reads it without drafts=1. The types',
+          '// are in ./claim-reach.ts.',
+        ]
+      : [
+          '// Plan 016, unit L5: the Lab water model\'s edges (every one order-only: none gates) and its proposed triads, as',
+          '// apps/activity/src/claims/reach.ts and menu.ts read them. PROPOSED, NOT APPROVED (OL13, the owner\'s alone): the',
+          '// Lab face reads it only with drafts=1. The types are in ./claim-reach.ts.',
+        ]),
     '',
     'import type { ClaimPaths } from "./claim-reach";',
     '',

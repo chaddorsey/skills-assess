@@ -2,8 +2,10 @@
 // `docs/pedagogy/store/authored/triads-flood.json`, checked against the generated flood statement table (`flood.ts`).
 // Do not edit by hand: change the inputs and rerun the script.
 //
-// Plan 016, unit L5: the NEW family dispute triads whose target is a mechanism the Lab water model shows. PROPOSED,
-// NOT APPROVED (OL13, the owner's alone): the Lab face reads them only with drafts=1. No approved triad is here.
+// Plan 016, unit L5: the NEW family dispute triads whose target is a mechanism the Lab water model shows. APPROVED
+// by the owner on 2026-12-07 (docs/pedagogy/review/lab-link-2026-12-07.md, rows 7 and 8; plan 016 L5m), to be posed
+// only on the open flood page: the Lab face's guided pages still pose them only with drafts=1. No triad of
+// FLOOD_TRIADS is here.
 
 import type { TriadRow } from "./triads";
 
