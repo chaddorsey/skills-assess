@@ -19,6 +19,7 @@ import { isReplayPiece, reproducibility, type ReplayPiece } from "../../evidence
 import type { SimRunRecord } from "../../evidence/run-record";
 import { burnedWords, graphFromOutcome, graphFromState, outcomeOf, tickTimes, windWords, zoneWords, type Outcome } from "../../evidence/run-card";
 import { wildfireRunData } from "./run-data";
+import { wildfireReplayView } from "./replay-view";
 
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 
@@ -64,4 +65,6 @@ export const wildfireRunRecord: SimRunRecord<ReplayRead, ReplayPiece, ReplayReco
       graphFromState: (state) => graphFromState(state),
     },
   },
+  // Plan 019, unit N3: the replay as the simulation (replay-view.ts, patch 0007).
+  replayView: wildfireReplayView,
 };

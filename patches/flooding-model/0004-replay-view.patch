@@ -1,0 +1,727 @@
+From a7632af4a12f80065e9884f8df5a817900111c1a Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Show a replayed run with every tab usable and nothing that
+ changes it
+
+An instance loaded only to replay a run (replayMode=true in its URL) can now
+be looked at as a live run is: the side panel's tabs, the map layers, a
+gauge's marker on the map, the zoom and camera buttons and the camera work.
+The side panel shows every tab (Maps, Graph and the three gauges) whichever
+the page's own were. Everything that would change the run is disabled: the
+rain, storm and starting water level controls, the levee button, Reload,
+Restart, Start, the Time slider, the time period buttons and the top bar's
+reload, so the replay goes only where the replay hook takes it. replayMode is
+read from the URL alone, never as a configuration key, so the replay's
+configuration still equals the record's.
+
+The graphs fill as the replay advances, as in a live run. A checkpoint now
+also carries the flood area and gauge readings beside the model's own
+checkpoint, which is unchanged, so a replay put back to a tick holds the graph
+data it held there (a Time slider restore later in a run writes earlier hours
+again). window.hazbotRun also has view(), which names the side panel's open
+tab. Nothing is logged and a live run is unchanged.
+
+diff --git a/src/components/app.tsx b/src/components/app.tsx
+index 28ca4fa..0fbb811 100644
+--- a/src/components/app.tsx
++++ b/src/components/app.tsx
+@@ -10,6 +10,7 @@ import { NavButtons } from "./nav-buttons";
+ import { SideContainer } from "./side-container";
+ import { useStores } from "../use-stores";
+ import { TopBar } from "../geohazard-components/top-bar/top-bar";
++import { isReplayMode, shownTabs } from "../models/replay-mode";
+ import { AboutDialogContent } from "./about-dialog-content";
+ import { ShareDialogContent } from "./share-dialog-content";
+ import { LogMonitor } from "@concord-consortium/log-monitor";
+@@ -62,6 +63,7 @@ export const AppComponent = observer(function WrappedComponent() {
+         aboutContent={<AboutDialogContent />}
+         shareContent={<ShareDialogContent />}
+         onBeforeReload={handleBeforeReload}
++        reloadDisabled={isReplayMode()}
+       />
+       <div className={`${css.mainContent}`}>
+         <div className={`${css.topView}`}>
+@@ -71,7 +73,7 @@ export const AppComponent = observer(function WrappedComponent() {
+           </div>
+         </div>
+         {
+-          config.tabs.length > 0 &&
++          shownTabs(config).length > 0 &&
+           <div className={`${css.sideContainer}`}>
+             <SideContainer />
+           </div>
+diff --git a/src/components/bottom-bar.tsx b/src/components/bottom-bar.tsx
+index c7f3ac0..aa0e261 100644
+--- a/src/components/bottom-bar.tsx
++++ b/src/components/bottom-bar.tsx
+@@ -12,6 +12,7 @@ import LeveeIcon from "../assets/levee.svg";
+ import LeveeHighlightIcon from "../assets/levee_highlight.svg";
+ import { TimeSlider } from "./time-slider";
+ import { log } from "../log";
++import { isReplayMode } from "../models/replay-mode";
+ 
+ import css from "./bottom-bar.scss";
+ 
+@@ -40,6 +41,8 @@ const stormDurationLabels: Record<number, string> = {
+ export const BottomBar: React.FC = observer(function WrappedComponent() {
+   const { simulation, ui } = useStores();
+   const config = simulation.config;
++  // hazbot's plan 019, unit N3: nothing here may change a replayed run (replay-mode.ts).
++  const replay = isReplayMode();
+ 
+   const handleRainIntensityChange = (event: ChangeEvent, value: number) => {
+     simulation.setRainIntensity(value);
+@@ -108,18 +111,19 @@ export const BottomBar: React.FC = observer(function WrappedComponent() {
+           max={config.extremeRain ? RainIntensity.extreme : RainIntensity.heavy}
+           step={null} // restrict values to marks values
+           marks={config.extremeRain ? rainIntensityMarks : rainIntensityMarksWithoutExtreme}
+-          disabled={simulation.simulationStarted}
++          disabled={simulation.simulationStarted || replay}
+           onChange={handleRainIntensityChange}
+           onChangeCommitted={handleRainIntensityChangeCommitted}
+         />
+       </BottomBarWidgetGroup>
+       <BottomBarWidgetGroup title={["Storm", "Duration"]} hoverable={true} className={css.stormDuration}>
+-        <div className={`${css.stormDurationSelect} ${simulation.simulationStarted ? css.disabled : ""}`} data-testid={"rain-duration"}>
++        <div className={`${css.stormDurationSelect} ${simulation.simulationStarted || replay ? css.disabled : ""}`} data-testid={"rain-duration"}>
+           <FormControl variant="outlined">
+             <Select
+               MenuProps={{autoFocus: false, disableAutoFocusItem: true, disableEnforceFocus: true, disableAutoFocus: true}}
+               className={css.selectElement}
+               value={simulation.rainDurationInDays}
++              disabled={replay}
+               onChange={handleStormDurationChange}
+               data-testid={"rain-duration-select"}
+             >
+@@ -139,7 +143,7 @@ export const BottomBar: React.FC = observer(function WrappedComponent() {
+           max={RiverStage.high}
+           step={null} // restrict values to marks values
+           marks={startingWaterLevelMarks}
+-          disabled={simulation.simulationStarted}
++          disabled={simulation.simulationStarted || replay}
+           onChange={handleStartingWaterLevel}
+           onChangeCommitted={handleStartingWaterLevelCommitted}
+         />
+@@ -150,7 +154,7 @@ export const BottomBar: React.FC = observer(function WrappedComponent() {
+           <div className={css.leveesCount}>{ simulation.remainingLevees }</div>
+           <IconButton
+             icon={<LeveeIcon />} highlightIcon={<LeveeHighlightIcon />}
+-            buttonText="Levee" dataTest="levees-button" onClick={handleLeveeMode}
++            buttonText="Levee" dataTest="levees-button" onClick={handleLeveeMode} disabled={replay}
+           />
+         </BottomBarWidgetGroup>
+       }
+@@ -160,7 +164,8 @@ export const BottomBar: React.FC = observer(function WrappedComponent() {
+         onStart={handleStart}
+         onStop={handleStop}
+         playing={simulation.simulationRunning}
+-        startStopDisabled={!simulation.ready}
++        startStopDisabled={!simulation.ready || replay}
++        reloadRestartDisabled={replay}
+       />
+       <BottomBarWidgetGroup title="Time (days)" hoverable={true} className={css.timeSlider}>
+         <TimeSlider />
+diff --git a/src/components/maps-tab.tsx b/src/components/maps-tab.tsx
+index 505f6f9..cf84b7b 100644
+--- a/src/components/maps-tab.tsx
++++ b/src/components/maps-tab.tsx
+@@ -7,6 +7,7 @@ import { getSilverCityPreset } from "../presets";
+ import { clsx } from "clsx";
+ import Checkbox from "@material-ui/core/Checkbox";
+ import { log } from "../log";
++import { isReplayMode } from "../models/replay-mode";
+ import streetThumb from "../assets/model2_map_street_thumb.png";
+ import topoThumb from "../assets/model2_map_topographic_thumb.png";
+ import permeabilityThumb from "../assets/model2_map_permeability_thumb.png";
+@@ -145,10 +146,16 @@ export const TimePeriodButton: React.FC<ITimePeriodButtonProps> = observer(({ ti
+   };
+ 
+   const active = simulation.config.timePeriod === preset;
+-  const disabled = !simulation.dataReady || simulation.simulationStarted;
++  // hazbot's plan 019, unit N3: a time period loads other maps, so never in a replay (replay-mode.ts).
++  const disabled = !simulation.dataReady || simulation.simulationStarted || isReplayMode();
+ 
+   return (
+-    <div className={clsx(css.mapButton, {[css.active]: active, [css.disabled]: disabled })} onClick={!active && !disabled ? handleClick : undefined}>
++    <div
++      className={clsx(css.mapButton, {[css.active]: active, [css.disabled]: disabled })}
++      onClick={!active && !disabled ? handleClick : undefined}
++      data-testid={`time-period-${preset}`}
++      aria-disabled={disabled}
++    >
+       { active && <ViewIcon className={css.viewIcon} /> }
+       <div className={css.background} style={{ background: `url("${background}")` }} />
+       <div className={css.title}>{ title }</div>
+diff --git a/src/components/replay-mode.test.tsx b/src/components/replay-mode.test.tsx
+new file mode 100644
+index 0000000..fe5fd68
+--- /dev/null
++++ b/src/components/replay-mode.test.tsx
+@@ -0,0 +1,94 @@
++import React from "react";
++import { act, render, screen, within } from "@testing-library/react";
++import { Provider } from "mobx-react";
++import { BottomBar } from "./bottom-bar";
++import { SideContainer } from "./side-container";
++import { MapsTab } from "./maps-tab";
++import { TopBar } from "../geohazard-components/top-bar/top-bar";
++import { createStores } from "../models/stores";
++
++jest.mock("../log", () => ({
++  log: jest.fn()
++}));
++
++// Patch 0004 (hazbot's plan 019, unit N3): an instance loaded with replayMode=true disables every control that would
++// change the run, and keeps the view's: the side panel shows every tab, whichever the page's own were.
++const at = (search: string) => window.history.replaceState({}, "", `/${search}`);
++
++describe("an instance that only shows a replayed run", () => {
++  afterEach(() => at(""));
++
++  it("disables the rain, storm and starting water level controls, the levee button, Reload, Restart, Start and the Time slider", () => {
++    at("?replayMode=true");
++    const stores = createStores();
++    act(() => {
++      stores.simulation.dataReady = true;
++    });
++    render(<Provider stores={stores}><BottomBar /></Provider>);
++    expect(stores.simulation.simulationStarted).toBe(false);
++    expect(screen.getByTestId("rain-intensity")).toHaveClass("Mui-disabled");
++    expect(screen.getByTestId("starting-water-level")).toHaveClass("Mui-disabled");
++    expect(screen.getByTestId("rain-duration")).toHaveClass("disabled");
++    expect(within(screen.getByTestId("rain-duration")).getByRole("button")).toHaveAttribute("aria-disabled", "true");
++    expect(screen.getByTestId("time-slider")).toHaveClass("Mui-disabled");
++    for (const id of ["levees-button", "reload-button", "restart-button", "start-stop-button"]) {
++      expect(screen.getByTestId(id)).toBeDisabled();
++    }
++  });
++
++  it("leaves them as they were without replayMode", () => {
++    at("");
++    const stores = createStores();
++    act(() => {
++      stores.simulation.dataReady = true;
++    });
++    render(<Provider stores={stores}><BottomBar /></Provider>);
++    expect(screen.getByTestId("rain-intensity")).not.toHaveClass("Mui-disabled");
++    expect(screen.getByTestId("time-slider")).not.toHaveClass("Mui-disabled");
++    for (const id of ["levees-button", "reload-button", "restart-button", "start-stop-button"]) {
++      expect(screen.getByTestId(id)).toBeEnabled();
++    }
++  });
++
++  it("disables the time period buttons and the top bar's reload", () => {
++    at("?replayMode=true");
++    const stores = createStores();
++    act(() => {
++      stores.simulation.dataReady = true;
++    });
++    render(<Provider stores={stores}><MapsTab /></Provider>);
++    for (const p of ["present", "past", "future"]) {
++      expect(screen.getByTestId(`time-period-${p}`)).toHaveAttribute("aria-disabled", "true");
++    }
++    render(<TopBar projectName="Flood Explorer" reloadDisabled={true} />);
++    expect(screen.getByTestId("reload")).toBeDisabled();
++  });
++
++  it("shows every tab, whichever the page's own were", () => {
++    at("?tabs=[maps,graph,gauge1]&replayMode=true");
++    const stores = createStores();
++    expect(stores.simulation.config.tabs).toEqual(["maps", "graph", "gauge1"]);
++    expect(stores.simulation.crossSections).toHaveLength(3);
++    render(<Provider stores={stores}><SideContainer /></Provider>);
++    expect(screen.getAllByRole("tab").map(t => t.textContent?.trim())).toEqual(["Maps", "Graph", "Gauge", "Gauge", "Gauge"]);
++    expect((window as any).hazbotRun.view()).toEqual({ tab: stores.simulation.config.activeTab });
++  });
++
++  it("opens on the page's own first tab, counted among every tab", () => {
++    at("?tabs=[maps,gauge1]&activeTab=gauge1&replayMode=true");
++    const replay = createStores();
++    expect(replay.ui.tabIndex).toBe(2);
++    expect((window as any).hazbotRun.view()).toEqual({ tab: "gauge1" });
++    at("?tabs=[maps,gauge1]&activeTab=gauge1");
++    const live = createStores();
++    expect(live.ui.tabIndex).toBe(1);
++    expect((window as any).hazbotRun.view()).toEqual({ tab: "gauge1" });
++  });
++
++  it("shows only the page's own tabs without replayMode", () => {
++    at("?tabs=[maps,graph,gauge1]");
++    const stores = createStores();
++    render(<Provider stores={stores}><SideContainer /></Provider>);
++    expect(screen.getAllByRole("tab")).toHaveLength(3);
++  });
++});
+diff --git a/src/components/side-container.tsx b/src/components/side-container.tsx
+index 79c7079..cc6e6e4 100644
+--- a/src/components/side-container.tsx
++++ b/src/components/side-container.tsx
+@@ -9,6 +9,7 @@ import Marker3 from "../assets/marker3.svg";
+ import { observer } from "mobx-react";
+ import { useStores } from "../use-stores";
+ import { log } from "../log";
++import { shownTabs } from "../models/replay-mode";
+ 
+ import "react-tabs/style/react-tabs.css";
+ import css from "./side-container.scss";
+@@ -31,7 +32,7 @@ const GaugeMarker = [Marker1, Marker2, Marker3];
+ 
+ export const SideContainer = observer(() => {
+   const { simulation, ui } = useStores();
+-  const tabs = simulation.config.tabs;
++  const tabs = shownTabs(simulation.config);
+   const crossSections = simulation.crossSections;
+ 
+   const tabIndex = ui.tabIndex;
+diff --git a/src/components/time-slider.tsx b/src/components/time-slider.tsx
+index 56a2a61..d8da3b1 100644
+--- a/src/components/time-slider.tsx
++++ b/src/components/time-slider.tsx
+@@ -7,6 +7,7 @@ import { withStyles } from "@material-ui/core/styles";
+ import LinearProgress from "@material-ui/core/LinearProgress";
+ import { log } from "../log";
+ import css from "./time-slider.scss";
++import { isReplayMode } from "../models/replay-mode";
+ 
+ const BorderLinearProgress = withStyles(() => ({
+   root: {
+@@ -87,6 +88,7 @@ export const TimeSlider: React.FC = observer(function WrappedComponent() {
+         max={timeMarks.length - 1}
+         step={SNAPSHOT_INTERVAL / 24}
+         marks={timeMarks}
++        disabled={isReplayMode()}
+         onChange={handleTimeChange}
+         onChangeCommitted={handleTimeChangeCommitted}
+       />
+diff --git a/src/components/view-3d/gauges.tsx b/src/components/view-3d/gauges.tsx
+index 3cceea9..6e2b1b0 100644
+--- a/src/components/view-3d/gauges.tsx
++++ b/src/components/view-3d/gauges.tsx
+@@ -2,6 +2,7 @@ import React from "react";
+ import { observer } from "mobx-react";
+ import { useStores } from "../../use-stores";
+ import { Marker } from "./marker";
++import { shownTabs } from "../../models/replay-mode";
+ 
+ export const Gauges: React.FC = observer(function WrappedComponent() {
+   const { simulation, ui } = useStores();
+@@ -12,7 +13,7 @@ export const Gauges: React.FC = observer(function WrappedComponent() {
+     {
+       simulation.crossSections.map((csConfig, idx) => {
+         const gaugeName = `gauge${idx + 1}` as "gauge1" | "gauge2" | "gauge3";
+-        const gaugeTabIdx = config.tabs.indexOf(gaugeName);
++        const gaugeTabIdx = shownTabs(config).indexOf(gaugeName);
+         if (gaugeTabIdx === -1) {
+           return null;
+         }
+diff --git a/src/geohazard-components/bottom-bar/playback-controls.tsx b/src/geohazard-components/bottom-bar/playback-controls.tsx
+index 40b8526..f3023a9 100644
+--- a/src/geohazard-components/bottom-bar/playback-controls.tsx
++++ b/src/geohazard-components/bottom-bar/playback-controls.tsx
+@@ -14,9 +14,11 @@ interface IProps {
+   onStop?: () => void;
+   playing?: boolean;
+   startStopDisabled?: boolean;
++  // Reload and Restart disabled (hazbot's plan 019, unit N3: an instance that only shows a replayed run).
++  reloadRestartDisabled?: boolean;
+ }
+ 
+-export const PlaybackControls: React.FC<IProps> = ({ onReload, onRestart, onStart, onStop, playing, startStopDisabled }) => {
++export const PlaybackControls: React.FC<IProps> = ({ onReload, onRestart, onStart, onStop, playing, startStopDisabled, reloadRestartDisabled }) => {
+   const handleStartPause = () => {
+     if (playing) {
+       onStop?.();
+@@ -36,6 +38,7 @@ export const PlaybackControls: React.FC<IProps> = ({ onReload, onRestart, onStar
+               className={css.playbackButton}
+               data-testid="reload-button"
+               onClick={onReload}
++              disabled={reloadRestartDisabled}
+               disableRipple={true}
+             >
+               <span><ReloadIcon/> Reload</span>
+@@ -47,6 +50,7 @@ export const PlaybackControls: React.FC<IProps> = ({ onReload, onRestart, onStar
+               className={css.playbackButton}
+               data-testid="restart-button"
+               onClick={onRestart}
++              disabled={reloadRestartDisabled}
+               disableRipple={true}
+             >
+               <span><RestartIcon/> Restart</span>
+diff --git a/src/geohazard-components/top-bar/top-bar.tsx b/src/geohazard-components/top-bar/top-bar.tsx
+index c495eaa..0db671d 100644
+--- a/src/geohazard-components/top-bar/top-bar.tsx
++++ b/src/geohazard-components/top-bar/top-bar.tsx
+@@ -9,9 +9,11 @@ interface IProps {
+   aboutContent?: JSX.Element;
+   shareContent?: JSX.Element;
+   onBeforeReload?: () => void;
++  // True in an instance that only shows a replayed run (hazbot's plan 019, unit N3).
++  reloadDisabled?: boolean;
+ }
+ 
+-export const TopBar: React.FC<IProps> = ({ projectName, aboutContent, shareContent, onBeforeReload }: IProps) => {
++export const TopBar: React.FC<IProps> = ({ projectName, aboutContent, shareContent, onBeforeReload, reloadDisabled }: IProps) => {
+   const [shareOpen, setShareOpen] = React.useState<boolean>(false);
+   const [aboutOpen, setAboutOpen] = React.useState<boolean>(false);
+ 
+@@ -44,6 +46,7 @@ export const TopBar: React.FC<IProps> = ({ projectName, aboutContent, shareConte
+         className={css.textButton}
+         aria-label="Reload"
+         title="Reload"
++        disabled={reloadDisabled}
+         onClick={handleReload}
+       >
+         <RefreshIcon />
+diff --git a/src/models/replay-mode.ts b/src/models/replay-mode.ts
+new file mode 100644
+index 0000000..8637265
+--- /dev/null
++++ b/src/models/replay-mode.ts
+@@ -0,0 +1,22 @@
++import { ISimulationConfig } from "../config";
++
++// An instance loaded only to show a replayed run (hazbot's plan 019, unit N3): `replayMode=true` in its URL, which
++// hazbot's replay viewer adds to the replay frame's query. The student may use what only changes the view, as in a
++// live run: the side panel's tabs (Maps, Graph and every gauge, whichever the page itself showed), the map layers, a
++// gauge's marker on the map, the zoom and camera buttons and the camera. Nothing that would change the run: the rain,
++// storm and starting water level controls, the levee button, Reload, Restart, Start, the Time slider, the time period
++// buttons and the top bar's reload are disabled, so the replay goes only where the replay hook takes it. The graphs
++// fill as the replay advances (hourChange), and a checkpoint puts their data back with the model (run-hook.ts).
++//
++// Read from the URL alone, never as a configuration key: the run record keeps the resolved configuration, and a
++// replay instance's configuration must equal it (run-hook.ts, `configProblem`).
++export const isReplayMode = (search: string = (typeof window !== "undefined" ? window.location.search : "")) =>
++  new URLSearchParams(search).get("replayMode") === "true";
++
++export const ALL_TABS: ISimulationConfig["tabs"] = ["maps", "graph", "gauge1", "gauge2", "gauge3"];
++
++// The side panel's tabs: the configuration's, or in a replay instance all of them (hazbot's owner, 2026-12-06: "all
++// three gauges is fine for now"; the live page's own tabs are kept with the saved run, so a later change can show
++// only those).
++export const shownTabs = (config: Pick<ISimulationConfig, "tabs">, replay: boolean = isReplayMode()): ISimulationConfig["tabs"] =>
++  replay ? ALL_TABS : config.tabs;
+diff --git a/src/models/replay-view.test.ts b/src/models/replay-view.test.ts
+new file mode 100644
+index 0000000..c51d079
+--- /dev/null
++++ b/src/models/replay-view.test.ts
+@@ -0,0 +1,169 @@
++import { SimulationModel } from "./simulation";
++import { SnapshotsManager } from "./snapshots-manager";
++import { FloodAreaDataset } from "./flood-area-dataset";
++import { GaugeReadingDataset } from "./gauge-reading-dataset";
++import { UIModel } from "./ui";
++import { installRunHooks } from "./run-hook";
++import { IRunRecord } from "./run-record";
++import { ALL_TABS, isReplayMode, shownTabs } from "./replay-mode";
++import { RainIntensity, RiverStage } from "../types";
++
++jest.mock("../log", () => ({
++  log: jest.fn()
++}));
++
++// Patch 0004 (hazbot's plan 019, unit N3): an instance that only shows a replayed run. Its graphs fill as the
++// replay advances, a checkpoint puts their data back with the model (so a replay put back to a tick holds the graph
++// data the replay from the first tick held there), the side panel shows every tab, and view() names the open one.
++// The small valley of replay-checkpoint.test.ts, with one gauge across the river.
++const SIZE = 20;
++const elevation = Array.from({ length: SIZE }, () =>
++  Array.from({ length: SIZE }, (_, c) => Math.abs(c - SIZE / 2) * 2 + 10));
++const riverData = Array.from({ length: SIZE }, () =>
++  Array.from({ length: SIZE }, (_, c) => (c === SIZE / 2 ? 1 : 0)));
++const GAUGE = {
++  minRiverDepth: 0, maxRiverDepth: 10, maxFloodDepth: 5,
++  riverGauge: { x: 0.525, y: 0.5 }, leftLevee: { x: 0.45, y: 0.5 }, rightLevee: { x: 0.6, y: 0.5 },
++  leftLandGauge: { x: 0.3, y: 0.5 }, rightLandGauge: { x: 0.7, y: 0.5 },
++  marker: { img: "", highlightImg: "" }
++};
++const GRID = {
++  elevation,
++  riverData,
++  gridWidth: SIZE,
++  modelWidth: SIZE * 40,
++  modelHeight: SIZE * 40,
++  minElevation: 0,
++  maxElevation: 60,
++  riverBankSegmentLength: 120,
++  crossSections: [GAUGE],
++  rainStartDay: 0.25,
++  useGPU: false
++};
++
++const make = async () => {
++  const sim = new SimulationModel(GRID as any);
++  await sim.dataReadyPromise;
++  const snapshots = new SnapshotsManager(sim);
++  return { sim, snapshots };
++};
++
++const runTicks = (sim: SimulationModel, n: number) => {
++  for (let i = 0; i < n && sim.timeInDays < sim.config.simulationLength; i++) sim.tick();
++};
++
++// A live run with the rain changed while running, a pause, a Time slider restore to day 0.5 and a resume, to the
++// end: after the restore the later hours of the graphs are written again.
++const liveRecord = async (): Promise<IRunRecord> => {
++  const { sim, snapshots } = await make();
++  sim.setRainIntensity(RainIntensity.heavy);
++  sim.setRainDurationInDays(3);
++  sim.start();
++  runTicks(sim, 60);
++  sim.setRainIntensity(RainIntensity.extreme);
++  sim.setInitialWaterSaturation(RiverStage.high);
++  runTicks(sim, 60);
++  sim.stop();
++  snapshots.restoreSnapshot(0.5);
++  sim.start();
++  runTicks(sim, 100000);
++  sim.stop();
++  const { state, ...record } = sim.currentRun()!;
++  return record;
++};
++
++const replayInstance = async () => {
++  const { sim, snapshots } = await make();
++  const floodAreaDataset = new FloodAreaDataset(sim);
++  const gaugeReadingDataset = new GaugeReadingDataset(sim);
++  const ui = new UIModel(sim.config);
++  installRunHooks(sim, snapshots, { floodAreaDataset, gaugeReadingDataset, ui });
++  return { sim, snapshots, floodAreaDataset, gaugeReadingDataset, ui, replay: (window as any).hazbotReplay, run: (window as any).hazbotRun };
++};
++
++describe("replay view (flood patch 0004)", () => {
++  beforeEach(() => {
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++  });
++  afterEach(() => {
++    jest.restoreAllMocks();
++    delete (window as any).hazbotRun;
++    delete (window as any).hazbotReplay;
++  });
++
++  it("is on only with replayMode=true in the URL, and then shows every tab", () => {
++    expect(isReplayMode("")).toBe(false);
++    expect(isReplayMode("?replayMode=true")).toBe(true);
++    expect(isReplayMode("?tabs=[maps,graph]&replayMode=true")).toBe(true);
++    expect(isReplayMode("?replayMode=false")).toBe(false);
++    expect(shownTabs({ tabs: ["maps", "graph", "gauge1"] }, false)).toEqual(["maps", "graph", "gauge1"]);
++    expect(shownTabs({ tabs: ["maps", "graph", "gauge1"] }, true)).toEqual(ALL_TABS);
++    expect(ALL_TABS).toEqual(["maps", "graph", "gauge1", "gauge2", "gauge3"]);
++  });
++
++  it("the graphs show the run up to the tick, and a checkpoint puts their data back as the replay from the first tick had it", async () => {
++    const record = await liveRecord();
++    expect(record.inputs.map(i => i.kind)).toEqual(["rainIntensity", "startingWaterLevel", "pause", "restore", "resume", "pause"]);
++    const { sim, floodAreaDataset: area, gaugeReadingDataset: gauges, replay } = await replayInstance();
++    expect(await replay.load(record)).toBeNull();
++    // What the graphs draw (the datasets' own current points) and what they hold.
++    const shown = () => ({ area: area.getCurrentPoints(), gauge: gauges.getCurrentPoints(0) });
++    const held = () => ({ area: area.points.map(p => ({ ...p })), gauges: gauges.points.map(g => g.map(p => ({ ...p }))) });
++    const reference = [{ shown: shown(), held: held() }];
++    const checkpoints = [replay.checkpoint()];
++    for (let t = 1; t <= record.ticks; t++) {
++      replay.advance(t);
++      reference.push({ shown: shown(), held: held() });
++      checkpoints.push(replay.checkpoint());
++      // The last point drawn is the hour the replay is at.
++      expect(reference[t].shown.area.length).toBe(sim.timeInHours + 1);
++      expect(reference[t].shown.area[sim.timeInHours].x).toBe(sim.timeInHours / 24);
++    }
++    expect(reference[record.ticks].shown.gauge.length).toBeGreaterThan(24);
++    expect(reference[record.ticks].shown.gauge.some(p => p.y > 0)).toBe(true);
++    // The restore input rewrote earlier hours: some tick's data differs from the end's at an hour both hold.
++    const restoreTick = record.inputs.find(i => i.kind === "restore")!.tick;
++    const before = reference[restoreTick - 1].shown.gauge;
++    const after = reference[record.ticks].held.gauges[0].slice(0, before.length);
++    expect(after).not.toEqual(before);
++
++    // From the end, back to every tick's checkpoint: the graphs are that tick's; then on to the end: the end's.
++    for (let k = 0; k <= record.ticks; k += 1) {
++      expect(replay.restore(checkpoints[k])).toBeNull();
++      expect({ shown: shown(), held: held() }).toEqual(reference[k]);
++    }
++    const ks = [0, restoreTick - 1, restoreTick, ...Array.from({ length: Math.floor(record.ticks / 16) }, (_, i) => i * 16)];
++    for (const k of ks) {
++      expect(replay.restore(checkpoints[k])).toBeNull();
++      replay.advance(record.ticks);
++      expect({ shown: shown(), held: held() }).toEqual(reference[record.ticks]);
++    }
++  });
++
++  it("the model's checkpoint and state are those of patch 0003: the graph data is beside them", async () => {
++    const record = await liveRecord();
++    const { sim: bare, snapshots } = await make();
++    installRunHooks(bare, snapshots);
++    const bareReplay = (window as any).hazbotReplay;
++    expect(await bareReplay.load(record)).toBeNull();
++    bareReplay.advance(record.ticks);
++    const bareCp = bareReplay.checkpoint();
++    expect(bareCp.graphs).toBeNull();
++    const plain = { state: bare.modelState(), bytes: bareCp.bytes };
++    const { sim, replay } = await replayInstance();
++    expect(await replay.load(record)).toBeNull();
++    replay.advance(record.ticks);
++    expect(sim.modelState()).toEqual(plain.state);
++    expect(replay.checkpoint().bytes).toBe(plain.bytes);
++  });
++
++  it("hazbotRun.view() names the side panel's open tab", async () => {
++    const { ui, run } = await replayInstance();
++    ui.setTabIndex(0);
++    expect(run.view()).toEqual({ tab: "maps" });
++    ui.setTabIndex(2);
++    expect(run.view()).toEqual({ tab: "gauge1" });
++    ui.setTabIndex(9);
++    expect(run.view()).toEqual({ tab: null });
++  });
++});
+diff --git a/src/models/run-hook.ts b/src/models/run-hook.ts
+index d2c6c94..8296bec 100644
+--- a/src/models/run-hook.ts
++++ b/src/models/run-hook.ts
+@@ -5,6 +5,18 @@ import { IRunRecord, RUN_RECORD_FORMAT, RunInput } from "./run-record";
+ import { getSilverCityPreset } from "../presets";
+ import { TimePeriod } from "../config";
+ import { IReplayCheckpoint } from "./replay-checkpoint";
++import type { FloodAreaDataset } from "./flood-area-dataset";
++import type { GaugeReadingDataset } from "./gauge-reading-dataset";
++import type { UIModel } from "./ui";
++import { shownTabs } from "./replay-mode";
++
++type Points = { x: number; y: number }[];
++
++// (patch 0004) The graphs' data at a tick: the flood area and every gauge's readings, one point per hour.
++interface IGraphData {
++  floodArea: Points;
++  gauges: Points[];
++}
+ 
+ // What checkpoint() returns: the model's checkpoint and the hook's own progress.
+ interface IHookCheckpoint {
+@@ -13,8 +25,24 @@ interface IHookCheckpoint {
+   record: IRunRecord;
+   firstDifference: IReplayProgress["firstDifference"];
+   model: IReplayCheckpoint;
++  // (patch 0004) The replay instance's graph data at that tick, when the hook has the datasets.
++  graphs: IGraphData | null;
++}
++
++// (patch 0004, hazbot's plan 019, unit N3) What the page shows, for the host to keep with a saved run: the side
++// panel's tab open now, by name.
++export interface IRunView {
++  tab: string | null;
+ }
+ 
++export interface IRunHookViews {
++  floodAreaDataset?: FloodAreaDataset;
++  gaugeReadingDataset?: GaugeReadingDataset;
++  ui?: UIModel;
++}
++
++const copyPoints = (points: Points): Points => points.map(p => ({ ...p }));
++
+ // Two globals for a host page in the same origin (hazbot's plan 018, unit RR1; modelled on the
+ // wildfire model's patch 0005):
+ //
+@@ -23,6 +51,7 @@ interface IHookCheckpoint {
+ //   current()          the current (or last) run's record with the model state it reached, as
+ //                      plain data (the state's cells as a Float64Array); null before the first run
+ //   modelState()       the model state now
++//   view()             (patch 0004) what the page shows now: { tab } (IRunView); absent without the UI model
+ //
+ // window.hazbotReplay: for a separate instance of the simulation, loaded with the same page
+ // parameters, that the host uses only to replay.
+@@ -42,6 +71,11 @@ interface IHookCheckpoint {
+ //                      record was last loaded, so it continues from there exactly as it did;
+ //                      returns null, or why it cannot
+ //
++// (patch 0004, hazbot's plan 019, unit N3) The graphs fill as the replay advances (each tick's hourChange, as in a
++// live run). Given the datasets, a checkpoint also carries their points, so a replay put back to a checkpoint holds
++// the graph data it held at that tick (a Time slider restore later in the run rewrites earlier hours, so the data
++// up to a tick is not always what a later tick holds). The model's own checkpoint is unchanged.
++//
+ // Neither logs anything or changes how a live run advances. The pacing and any digest of the
+ // model state are the host's.
+ 
+@@ -81,7 +115,11 @@ const applyInputs = (simulation: SimulationModel, snapshots: SnapshotsManager, i
+   });
+ };
+ 
+-export const installRunHooks = (simulation: SimulationModel, snapshots: SnapshotsManager) => {
++export const installRunHooks = (simulation: SimulationModel, snapshots: SnapshotsManager, views: IRunHookViews = {}) => {
++  const { floodAreaDataset, gaugeReadingDataset, ui } = views;
++  const graphData = (): IGraphData | null => (floodAreaDataset && gaugeReadingDataset
++    ? { floodArea: copyPoints(floodAreaDataset.points), gauges: gaugeReadingDataset.points.map(copyPoints) }
++    : null);
+   let replaying: IRunRecord | null = null;
+   let done = 0;
+   let firstDifference: IReplayProgress["firstDifference"] = null;
+@@ -90,7 +128,8 @@ export const installRunHooks = (simulation: SimulationModel, snapshots: Snapshot
+   (window as any).hazbotRun = {
+     format: RUN_RECORD_FORMAT,
+     current: () => simulation.currentRun(),
+-    modelState: () => simulation.modelState()
++    modelState: () => simulation.modelState(),
++    ...(ui ? { view: (): IRunView => ({ tab: shownTabs(simulation.config)[ui.tabIndex] ?? null }) } : {})
+   };
+ 
+   (window as any).hazbotReplay = {
+@@ -150,7 +189,10 @@ export const installRunHooks = (simulation: SimulationModel, snapshots: Snapshot
+       if (!replaying) return null;
+       const model = simulation.replayCheckpoint(snapshots);
+       if (!model) return null;
+-      return { ticks: done, bytes: model.bytes, record: replaying, firstDifference: firstDifference && { ...firstDifference }, model };
++      return {
++        ticks: done, bytes: model.bytes, record: replaying, firstDifference: firstDifference && { ...firstDifference }, model,
++        graphs: graphData()
++      };
+     },
+     restore: (cp: IHookCheckpoint): string | null => {
+       if (!replaying || !cp || cp.record !== replaying) return "the checkpoint is not of the record loaded now";
+@@ -158,6 +200,10 @@ export const installRunHooks = (simulation: SimulationModel, snapshots: Snapshot
+       if (why) return why;
+       done = cp.ticks;
+       firstDifference = cp.firstDifference && { ...cp.firstDifference };
++      if (cp.graphs && floodAreaDataset && gaugeReadingDataset) {
++        floodAreaDataset.points = copyPoints(cp.graphs.floodArea);
++        gaugeReadingDataset.points = cp.graphs.gauges.map(copyPoints);
++      }
+       return null;
+     }
+   };
+diff --git a/src/models/stores.ts b/src/models/stores.ts
+index 198b7a1..771bbfa 100644
+--- a/src/models/stores.ts
++++ b/src/models/stores.ts
+@@ -32,6 +32,8 @@ export const createStores = (): IStores => {
+     snapshotsManager: new SnapshotsManager(simulation)
+   };
+   (window as any).stores = stores;
+-  installRunHooks(simulation, stores.snapshotsManager);
++  installRunHooks(simulation, stores.snapshotsManager, {
++    floodAreaDataset: stores.floodAreaDataset, gaugeReadingDataset: stores.gaugeReadingDataset, ui: stores.ui
++  });
+   return stores;
+ };
+diff --git a/src/models/ui.ts b/src/models/ui.ts
+index e717cfa..e25cb4a 100644
+--- a/src/models/ui.ts
++++ b/src/models/ui.ts
+@@ -2,6 +2,7 @@ import { observable, action, makeObservable } from "mobx";
+ import { ISimulationConfig } from "../config";
+ import { planeHeightFromConfig, PLANE_WIDTH } from "../components/view-3d/helpers";
+ import { Vector3 } from "three";
++import { shownTabs } from "./replay-mode";
+ 
+ export enum Interaction {
+   HoverOverDraggable = "HoverOverDraggable",
+@@ -88,7 +89,7 @@ export class UIModel {
+   @action.bound public reload() {
+     const config = this.config;
+     this.mainLayer = config.mapType;
+-    const tabIndex = config.tabs.indexOf(config.activeTab);
++    const tabIndex = shownTabs(config).indexOf(config.activeTab);
+     this.tabIndex = tabIndex !== -1 ? tabIndex : 0;
+ 
+     this.resetInteraction();

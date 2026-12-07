@@ -1020,7 +1020,8 @@
          simulation's box (its position and size are set when it opens); the
          rest of the page is inert under it (amendment 75: everything else
          waits). The second frame fills the stage and takes no pointer or
-         focus: the controls below it are the student's. */
+         focus: the controls below it are the student's (except a frame in
+         the simulation's replay mode, plan 019 N3, below). */
       .replay-viewer {
         position: fixed;
         inset: auto;
@@ -1066,6 +1067,12 @@
         height: 100%;
         border: 0;
         pointer-events: none;
+      }
+      /* Plan 019, unit N3: a replay frame in the simulation's replay mode (its
+         own patch disables every control that would change the run) takes the
+         student's pointer, so its tabs flip as in a live run. */
+      .replay-frame[data-interactive="true"] {
+        pointer-events: auto;
       }
       .replay-viewer-controls {
         display: grid;

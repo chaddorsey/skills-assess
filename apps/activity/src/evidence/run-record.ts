@@ -14,6 +14,50 @@ export interface RunPieceCommon {
   readonly build: string;
   readonly digest: string;
   readonly engine: { readonly family: string; readonly major: number };
+  // Plan 019, unit N3 (optional, last): what the live page showed during the run (RunDisplayState), filled by the
+  // simulation's `replayView.display` at the save and kept when a later read completes the piece. Nothing reads it
+  // yet: the replay shows every tab for now (the owner, 2026-12-06), and a later change can restrict it to this.
+  readonly display?: RunDisplayState;
+}
+
+// ---- Plan 019, unit N3: the replay is the simulation -------------------------------------------
+
+// The owner (plan 019 section 6d): "save the state of what was visible (tabs/controls) and not visible during a run
+// as metadata so we can change that later." One common shape for every simulation, filled by its member; every
+// name in it is the simulation's own (its tab and control names, its settings' keys).
+export const RUN_DISPLAY_FORMAT = 1;
+export interface RunDisplayState {
+  readonly format: typeof RUN_DISPLAY_FORMAT;
+  // The simulation's tabs: shown on the page during the run, and not shown.
+  readonly tabs: { readonly shown: readonly string[]; readonly hidden: readonly string[] };
+  // The simulation's controls whose presence the page's settings decide: shown and usable; shown but never usable
+  // in this page (an availability flag off); not shown.
+  readonly controls: { readonly shown: readonly string[]; readonly unavailable: readonly string[]; readonly hidden: readonly string[] };
+  // The tab open at the save, by name; null when there is none or it could not be read.
+  readonly open: string | null;
+  // The simulation's own settings these were read from, as the run's resolved configuration held them.
+  readonly settings: { readonly [key: string]: unknown };
+}
+
+// A control of the simulation: a name, and a CSS selector for it in the simulation's own document.
+export interface ReplayControl {
+  readonly id: string;
+  readonly selector: string;
+}
+
+// What a simulation supplies so its replay is the simulation itself, looked at but never changed (an optional part
+// of the saved-runs member; without it the replay frame stays inert, as plan 005 built it).
+export interface SimReplayView<Read = any> {
+  // The replay frame's query: the replay query with the simulation's replay mode on. The simulation's patch then
+  // disables every control that would change the run, so the frame may take the student's clicks.
+  query(replayQuery: string): string;
+  // The simulation's viewing controls (usable in the replay, as in a live run) and the controls that would change
+  // the run (disabled in the replay, or not shown there). Lists only: the common viewer never reaches into the frame.
+  readonly viewing: readonly ReplayControl[];
+  readonly runChanging: readonly ReplayControl[];
+  // The live page's display state during a run, from the run read at the save (its resolved configuration) and the
+  // run hook's view read (the tab open now; null when it cannot be read). Null when the read has none.
+  display(read: Read, view: unknown): RunDisplayState | null;
 }
 
 // A stored piece: the common fields, and a record of `ticks` ticks.
@@ -76,4 +120,6 @@ export interface SimRunRecord<Read extends SimRunRead = any, Piece extends RunPi
   // What the headless check reports of the state reached, beside the digest.
   checkFacts(state: unknown): { readonly [key: string]: unknown };
   readonly card: SimRunCard;
+  // Plan 019, unit N3 (optional): the replay as the simulation, with its own tabs to flip.
+  readonly replayView?: SimReplayView<Read>;
 }

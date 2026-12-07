@@ -57,20 +57,31 @@ export function createSimFrame(
 // pointer): the student works the replay through the viewer's own controls,
 // never the replay instance's buttons. Fullscreen is denied as for the live
 // frame. The caller removes it (closing the viewer destroys it).
+//
+// Plan 019, unit N3: `interactive` when the simulation declares a replay view
+// (evidence/run-record.ts `SimReplayView`): its query then turns on the
+// simulation's replay mode, in which its own patch disables every control that
+// would change the run, so the student may flip its tabs, open a gauge and
+// move the camera as in a live run. Without one, inert as before.
 export const REPLAY_FRAME_TESTID = "replay-frame";
 export function createReplayFrame(
   slot: HTMLElement,
   query: string,
   key: string = DEFAULT_FRAME_SIM,
   title: string = SIM_TITLE,
+  o: { readonly interactive?: boolean } = {},
 ): HTMLIFrameElement {
   const iframe = document.createElement("iframe");
   iframe.className = "replay-frame";
   iframe.dataset.testid = REPLAY_FRAME_TESTID;
   iframe.title = title;
   iframe.allow = "fullscreen 'none'";
-  iframe.inert = true;
-  iframe.tabIndex = -1;
+  if (o.interactive) {
+    iframe.dataset.interactive = "true";
+  } else {
+    iframe.inert = true;
+    iframe.tabIndex = -1;
+  }
   iframe.src = simUrl(query, key);
   slot.appendChild(iframe);
   return iframe;

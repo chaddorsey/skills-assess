@@ -1,0 +1,598 @@
+From d356362358efa95670978fff00f3dc69ae3ad58a Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] Show a replayed run read-only, with a graph that follows the
+ replay
+
+An instance loaded only to replay a run (replayMode=true in its URL) can now
+be looked at as a live run is: its Graph tab, the graph's own controls, the
+vegetation key and the camera work. Everything that would change the run is
+off: the instance is read-only as in report mode (Start, Restart, Clear All,
+Setup, Spark, Fireline, Helitack, the speed and the top bar's reload), so the
+replay goes only where the replay hook takes it. replayMode is read from the
+URL alone, never as a configuration key, so the replay's configuration still
+equals the record's.
+
+The graph of a replay instance is drawn from what the replay hook samples
+after a load and after every replayed tick (the burned acres once per hour,
+and a marker for each fire line and helitack drop), so it shows the run up to
+the tick the replay is at. A checkpoint now carries that graph beside the
+model's own checkpoint, which is unchanged, so a replay put back to a tick
+shows the graph it showed there. window.hazbotRun also has view(), which says
+whether the graph panel is open. Nothing is logged and a live run is
+unchanged.
+
+diff --git a/src/components/graph.tsx b/src/components/graph.tsx
+index 3e6add1..a024505 100644
+--- a/src/components/graph.tsx
++++ b/src/components/graph.tsx
+@@ -61,6 +61,9 @@ const buildEventAnnotation = (kind: AnnotationEventKind, hour: number, actionOrd
+ 
+ export const Graph = observer(function WrappedComponent() {
+   const { simulation, chartStore, ui } = useStores();
++  // hazbot's plan 019, unit N3: a replay instance draws the graph the replay hook samples (replay-mode.ts), so the
++  // effects that build the graph live skip it, as they do for a restored run.
++  const replay = ui.replayMode;
+ 
+   useEffect(() => installGraphSource({ isOpen: () => ui.showChart, dataSets: () => chartStore.chart.dataSets }),
+     [ui, chartStore]);
+@@ -68,7 +71,7 @@ export const Graph = observer(function WrappedComponent() {
+   // A restored run draws its saved graph, so the effects that build the graph live skip it.
+   useEffect(() => {
+     // only add chart annotation after the simulation has been started
+-    if (simulation.timeInHours > 0 && !simulation.restoredRunEnded) {
++    if (simulation.timeInHours > 0 && !simulation.restoredRunEnded && !replay) {
+       chartStore.chart.addAnnotation(
+         buildEventAnnotation(FIRE_LINE_EVENT, simulation.timeInHours, simulation.fireLineActionOrder)
+       );
+@@ -76,7 +79,7 @@ export const Graph = observer(function WrappedComponent() {
+   }, [simulation.lastFireLineTimestamp]);
+ 
+   useEffect(() => {
+-    if (simulation.timeInHours > 0 && !simulation.restoredRunEnded) {
++    if (simulation.timeInHours > 0 && !simulation.restoredRunEnded && !replay) {
+       chartStore.chart.addAnnotation(
+         buildEventAnnotation(HELITACK_EVENT, simulation.timeInHours, simulation.helitackActionOrder)
+       );
+@@ -89,7 +92,7 @@ export const Graph = observer(function WrappedComponent() {
+       chartStore.chart.defaultAxisLabelA1 = "Time (hours)";
+       chartStore.chart.defaultAxisLabelA2 =  "Acres Burned (thousands)";
+     }
+-    if (simulation.restoredRunEnded) return;
++    if (simulation.restoredRunEnded || replay) return;
+     chartStore.clearData();
+     if (chartStore.chart?.dataSets) {
+       if (chartStore.chart.dataSets.length < simulation.zones.length) {
+@@ -101,7 +104,7 @@ export const Graph = observer(function WrappedComponent() {
+   }, [simulation.dataReady]);
+ 
+   useEffect(() => {
+-    if (simulation.dataReady && !simulation.restoredRunEnded) {
++    if (simulation.dataReady && !simulation.restoredRunEnded && !replay) {
+       // only add data once per hour, rather than each time tick
+       for (let i = 0; i < simulation.zones.length; i++) {
+         updateChartData(i);
+@@ -127,6 +130,25 @@ export const Graph = observer(function WrappedComponent() {
+     chart.annotations = chartStore.restoredAnnotations.map(a => buildEventAnnotation(a.kind, a.hour, a.actionOrder));
+   }, [chartStore, chartStore.restoreVersion, simulation.restoredRunEnded]);
+ 
++  // A replay instance: the graph is the samples and markers the replay hook kept up to the tick the replay is at.
++  // Each zone's points are replaced in place, so the graph's own controls (Show All Data) keep their state.
++  useEffect(() => {
++    if (!replay) return;
++    const { chart } = chartStore;
++    const samples = chartStore.rawBurnData;
++    samples.forEach((zoneSamples, zoneIdx) => {
++      const points = zoneSamples.map(({ time, acres }) => new DataPoint({ a1: time, a2: Math.ceil(acres), label: "" }));
++      const ds = chart.dataSets[zoneIdx];
++      if (ds) {
++        ds.dataPoints = points;
++      } else {
++        chart.dataSets.push(createZoneDataSet(chart, zoneIdx, points));
++      }
++    });
++    if (chart.dataSets.length > samples.length) chart.dataSets = chart.dataSets.slice(0, samples.length);
++    chart.annotations = chartStore.replayAnnotations.map(a => buildEventAnnotation(a.kind, a.hour, a.actionOrder));
++  }, [chartStore, chartStore.replayVersion, simulation.zonesCount, replay]);
++
+   const updateChartData = (zoneIdx: number) => {
+     const rawBurnAcres = simulation.getZoneBurnedThousandAcres(zoneIdx);
+     const burnAcres = Math.ceil(rawBurnAcres);
+diff --git a/src/components/vegetation-key-switch.test.tsx b/src/components/vegetation-key-switch.test.tsx
+index 87211af..ccad207 100644
+--- a/src/components/vegetation-key-switch.test.tsx
++++ b/src/components/vegetation-key-switch.test.tsx
+@@ -85,4 +85,16 @@ describe("VegetationKeySwitch", () => {
+     expect(stores.ui.showVegetationKey).toBe(true);
+     expect(stores.simulation.config.showVegetationKey).toBe(false);
+   });
++
++  // Patch 0007 (hazbot's plan 019, unit N3): a replay instance is read-only, but the key is only a view.
++  it("stays usable in an instance that only shows a replayed run (?replayMode=true)", async () => {
++    setUrl("?replayMode=true");
++    stores = createStores();
++    expect(stores.ui.readOnly).toBe(true);
++    renderSwitch();
++    const control = screen.getByTestId("vegetation-key-switch");
++    expect(control).not.toBeDisabled();
++    await userEvent.click(control);
++    expect(stores.ui.showVegetationKey).toBe(true);
++  });
+ });
+diff --git a/src/components/vegetation-key-switch.tsx b/src/components/vegetation-key-switch.tsx
+index 5734ab5..cf5d175 100644
+--- a/src/components/vegetation-key-switch.tsx
++++ b/src/components/vegetation-key-switch.tsx
+@@ -12,6 +12,8 @@ import css from "./vegetation-key-switch.scss";
+ // bottom bar gets, which is what makes the white thumb highlight readable.
+ export const VegetationKeySwitch = observer(function WrappedComponent() {
+   const { ui } = useStores();
++  // Only the key's display: usable in a replay instance (hazbot's plan 019, unit N3), not in report mode.
++  const disabled = ui.readOnly && !ui.replayMode;
+ 
+   const handleClick = () => {
+     ui.showVegetationKey = !ui.showVegetationKey;
+@@ -20,10 +22,10 @@ export const VegetationKeySwitch = observer(function WrappedComponent() {
+ 
+   return (
+     <Button
+-      className={`${css.vegetationKeySwitch} ${ui.showVegetationKey ? css.on : ""} ${ui.readOnly ? css.disabled : ""}`}
++      className={`${css.vegetationKeySwitch} ${ui.showVegetationKey ? css.on : ""} ${disabled ? css.disabled : ""}`}
+       data-testid="vegetation-key-switch"
+       onClick={handleClick}
+-      disabled={ui.readOnly}
++      disabled={disabled}
+       disableRipple={true}
+       disableTouchRipple={true}
+     >
+diff --git a/src/models/chart-store.ts b/src/models/chart-store.ts
+index 7d94c69..8e58304 100644
+--- a/src/models/chart-store.ts
++++ b/src/models/chart-store.ts
+@@ -2,6 +2,15 @@ import { observable, action, makeObservable } from "mobx";
+ import { ChartDataModel } from "../charts/models/chart-data";
+ import type { ISavedAnnotation, ISavedRunState } from "./saved-state";
+ import type { SimulationModel } from "./simulation";
++import { FIRE_LINE_EVENT, HELITACK_EVENT } from "../charts/components/annotation-icons";
++
++// What a replay instance's graph holds at a tick (hazbot's plan 019, unit N3; replay-mode.ts): the samples, the
++// event markers, and the last fire line and helitack seen, so a checkpoint can put the graph back with the model.
++export interface IReplayGraph {
++  samples: IRawBurnDataPoint[][];
++  annotations: ISavedAnnotation[];
++  seen: { fireLine: number; helitack: number };
++}
+ 
+ export interface IRawBurnDataPoint {
+   time: number;       // simulated hours
+@@ -21,6 +30,11 @@ export class ChartStore {
+   @observable public restoreVersion = 0;
+   public restoredAnnotations: ISavedAnnotation[] = [];
+   public restoredShowsAllData = false;
++  // A replay instance's event markers (replay-mode.ts), and the timestamps already marked.
++  public replayAnnotations: ISavedAnnotation[] = [];
++  private replaySeen = { fireLine: -Infinity, helitack: -Infinity };
++  // Bumped whenever a replay instance's graph changes, so the graph redraws it.
++  @observable public replayVersion = 0;
+ 
+   constructor() {
+     makeObservable(this);
+@@ -30,6 +44,9 @@ export class ChartStore {
+   @action.bound public reset = () => {
+     this.chartVersion++;
+     this.rawBurnData = [];
++    this.replayAnnotations = [];
++    this.replaySeen = { fireLine: -Infinity, helitack: -Infinity };
++    this.replayVersion++;
+     this.clearDataAndAnnotations();
+   };
+   @action.bound public clearData = () => {
+@@ -61,6 +78,53 @@ export class ChartStore {
+     });
+   }
+ 
++  // A replay instance's graph after a tick (replay-mode.ts; run-hook.ts calls it after a record is loaded and after
++  // every replayed tick and its inputs): a sample for each zone when the hour is new, and a marker for a fire line or
++  // helitack drop made since, as the live graph adds them (graph.tsx: once per hour, and a marker only after the
++  // first hour).
++  @action.bound public sampleReplay(simulation: SimulationModel) {
++    const hour = simulation.timeInHours;
++    let changed = false;
++    simulation.zones.forEach((_, zoneIdx) => {
++      const samples = this.rawBurnData[zoneIdx];
++      if (!samples || samples.length === 0 || samples[samples.length - 1].time !== hour) {
++        this.recordBurnSample(zoneIdx, hour, simulation.getZoneBurnedThousandAcres(zoneIdx));
++        changed = true;
++      }
++    });
++    if (simulation.lastFireLineTimestamp !== this.replaySeen.fireLine) {
++      this.replaySeen.fireLine = simulation.lastFireLineTimestamp;
++      if (hour > 0) {
++        this.replayAnnotations.push({ kind: FIRE_LINE_EVENT, hour, actionOrder: simulation.fireLineActionOrder });
++        changed = true;
++      }
++    }
++    if (simulation.lastHelitackTimestamp !== this.replaySeen.helitack) {
++      this.replaySeen.helitack = simulation.lastHelitackTimestamp;
++      if (hour > 0) {
++        this.replayAnnotations.push({ kind: HELITACK_EVENT, hour, actionOrder: simulation.helitackActionOrder });
++        changed = true;
++      }
++    }
++    if (changed) this.replayVersion++;
++  }
++
++  // A copy of a replay instance's graph now, and putting one back (a replay checkpoint; run-hook.ts).
++  public replayGraph(): IReplayGraph {
++    return {
++      samples: this.rawBurnData.map(zone => zone.map(p => ({ ...p }))),
++      annotations: this.replayAnnotations.map(a => ({ ...a })),
++      seen: { ...this.replaySeen }
++    };
++  }
++
++  @action.bound public restoreReplayGraph(g: IReplayGraph) {
++    this.rawBurnData = g.samples.map(zone => zone.map(p => ({ ...p })));
++    this.replayAnnotations = g.annotations.map(a => ({ ...a }));
++    this.replaySeen = { ...g.seen };
++    this.replayVersion++;
++  }
++
+   @action.bound public restoreBurnData(
+     samples: ISavedRunState["burnSamples"], annotations: ISavedAnnotation[], showsAllData: boolean
+   ) {
+diff --git a/src/models/replay-mode.ts b/src/models/replay-mode.ts
+new file mode 100644
+index 0000000..86b85e0
+--- /dev/null
++++ b/src/models/replay-mode.ts
+@@ -0,0 +1,12 @@
++// An instance loaded only to show a replayed run (hazbot's plan 019, unit N3): `replayMode=true` in its URL, which
++// hazbot's replay viewer adds to the replay frame's query. The student may use what only changes the view (the Graph
++// tab and the graph's own controls, the vegetation key, the camera), as in a live run; nothing that would change the
++// run: the instance is read-only (ui.readOnly, as in report mode: Start, Restart, Clear All, Setup, Spark, Fireline,
++// Helitack, the speed and the top bar's reload are disabled or hidden), so the replay goes only where the replay hook
++// takes it. The graph is drawn from what the replay hook samples after each tick (chart-store.ts, `sampleReplay`), so
++// it shows the run up to the tick the replay is at, and a checkpoint puts it back with the model (run-hook.ts).
++//
++// Read from the URL alone, never as a configuration key: the run record keeps the resolved configuration, and a
++// replay instance's configuration must equal it (run-hook.ts, `configProblem`).
++export const isReplayMode = (search: string = (typeof window !== "undefined" ? window.location.search : "")) =>
++  new URLSearchParams(search).get("replayMode") === "true";
+diff --git a/src/models/replay-view.test.ts b/src/models/replay-view.test.ts
+new file mode 100644
+index 0000000..f1c481c
+--- /dev/null
++++ b/src/models/replay-view.test.ts
+@@ -0,0 +1,159 @@
++import { SimulationModel } from "./simulation";
++import { ChartStore } from "./chart-store";
++import { UIModel } from "./ui";
++import { createStores } from "./stores";
++import { installRunHooks } from "./run-hook";
++import { IRunRecord } from "./run-record";
++import { isReplayMode } from "./replay-mode";
++
++// Patch 0007 (hazbot's plan 019, unit N3): an instance that only shows a replayed run. Its graph follows the replay
++// tick by tick, a checkpoint puts the graph back with the model (so a replay put back to a tick shows the graph it
++// showed there from the first tick), and the instance is read-only. The same flat 20x20 grass grid as
++// replay-checkpoint.test.ts, with a helitack drop and a fire line so the graph carries both markers.
++const SIZE = 20;
++const CELL = 1000;
++const GRID = {
++  modelWidth: SIZE * CELL,
++  modelHeight: SIZE * CELL,
++  gridWidth: SIZE,
++  zoneIndex: [[0]],
++  elevation: [[0]],
++  unburntIslands: [[0]],
++  riverData: null,
++  fillTerrainEdges: false,
++  windSpeed: 10,
++  windDirection: 45,
++  changeWindOnDay: 1,
++  sparks: [[10.5 * CELL, 10.5 * CELL]]
++};
++
++const stepAt = (i: number) => (i === 0 ? 1 : 20 + ((i * 7919) % 97) / 3);
++
++const liveRecord = async (): Promise<IRunRecord> => {
++  const sim = new SimulationModel(GRID as any);
++  await sim.dataReadyPromise;
++  sim.start();
++  let i = 0;
++  for (; i < 6; i++) sim.tick(stepAt(i));
++  sim.setHelitackPoint(13 * CELL, 13 * CELL);
++  for (; i < 11; i++) sim.tick(stepAt(i));
++  sim.stop();
++  sim.addFireLineMarker(15 * CELL, 3 * CELL);
++  sim.addFireLineMarker(15 * CELL, 9 * CELL);
++  sim.start();
++  sim.tick(1);
++  i++;
++  while (!sim.engine!.fireDidStop && i < 2000) sim.tick(stepAt(i++));
++  const { state, ...record } = sim.currentRun()!;
++  return record;
++};
++
++const replayInstance = async (record: IRunRecord) => {
++  const sim = new SimulationModel({ ...GRID, islandSeed: record.islandSeed, runSeed: record.runSeed } as any);
++  await sim.dataReadyPromise;
++  const chartStore = new ChartStore();
++  const ui = new UIModel();
++  installRunHooks(sim, { chartStore, ui });
++  return { sim, chartStore, ui, replay: (window as any).hazbotReplay, run: (window as any).hazbotRun };
++};
++
++const graphOf = (chartStore: ChartStore) => ({ version: undefined, ...chartStore.replayGraph() });
++
++describe("replay view (patch 0007)", () => {
++  beforeEach(() => {
++    jest.spyOn(window, "requestAnimationFrame").mockImplementation(() => 0);
++  });
++  afterEach(() => {
++    jest.restoreAllMocks();
++    delete (window as any).hazbotRun;
++    delete (window as any).hazbotReplay;
++    window.history.replaceState({}, "", "/");
++  });
++
++  it("is on only with replayMode=true in the URL", () => {
++    expect(isReplayMode("")).toBe(false);
++    expect(isReplayMode("?replayMode=true")).toBe(true);
++    expect(isReplayMode("?a=1&replayMode=true&b=2")).toBe(true);
++    expect(isReplayMode("?replayMode=false")).toBe(false);
++    expect(isReplayMode("?replayMode")).toBe(false);
++  });
++
++  it("the graph holds one sample an hour up to the tick, and a checkpoint puts it back as the replay from the first tick had it", async () => {
++    const record = await liveRecord();
++    expect(record.inputs.map(i => i.kind)).toEqual(expect.arrayContaining(["helitack", "fireLine"]));
++    const { sim, chartStore, replay } = await replayInstance(record);
++    expect(await replay.load(record)).toBeNull();
++    const reference = [graphOf(chartStore)];
++    const checkpoints = [replay.checkpoint()];
++    // After a load: one sample at hour 0 for each of the simulation's zones (as the live graph keeps one series per
++    // zone), no marker.
++    expect(reference[0].samples).toHaveLength(sim.zones.length);
++    expect(reference[0].samples[0]).toEqual([{ time: 0, acres: sim.getZoneBurnedThousandAcres(0) }]);
++    expect(reference[0].annotations).toEqual([]);
++    for (let t = 1; t <= record.ticks; t++) {
++      replay.advance(t);
++      reference.push(graphOf(chartStore));
++      checkpoints.push(replay.checkpoint());
++      // Never a sample past the hour the replay is at; the last sample is that hour.
++      const hours = reference[t].samples[0].map(p => p.time);
++      expect(hours[hours.length - 1]).toBe(sim.timeInHours);
++      expect(new Set(hours).size).toBe(hours.length);
++    }
++    const end = reference[record.ticks];
++    expect(end.annotations.map(a => a.kind).sort()).toEqual(["fireLine", "helitack"]);
++    expect(end.samples[0].length).toBeGreaterThan(10);
++
++    // From the end, back to every tick's checkpoint: the graph is that tick's; then on to the end: the end's.
++    for (let k = 0; k <= record.ticks; k++) {
++      expect(replay.restore(checkpoints[k])).toBeNull();
++      expect(graphOf(chartStore)).toEqual(reference[k]);
++      replay.advance(record.ticks);
++      expect(graphOf(chartStore)).toEqual(end);
++    }
++    // A load starts the graph again.
++    expect(await replay.load(record)).toBeNull();
++    expect(graphOf(chartStore)).toEqual(reference[0]);
++    replay.advance(Math.floor(record.ticks / 2));
++    expect(graphOf(chartStore)).toEqual(reference[Math.floor(record.ticks / 2)]);
++  });
++
++  it("the model's checkpoint and digest are those of patch 0006: the graph is beside them", async () => {
++    const record = await liveRecord();
++    const plain = await (async () => {
++      const bare = new SimulationModel({ ...GRID, islandSeed: record.islandSeed, runSeed: record.runSeed } as any);
++      await bare.dataReadyPromise;
++      installRunHooks(bare);
++      const bareReplay = (window as any).hazbotReplay;
++      expect(await bareReplay.load(record)).toBeNull();
++      bareReplay.advance(record.ticks);
++      const cp = bareReplay.checkpoint();
++      expect(cp.graph).toBeNull();
++      return { state: bare.modelState(), bytes: cp.bytes };
++    })();
++    const { sim, replay } = await replayInstance(record);
++    expect(await replay.load(record)).toBeNull();
++    replay.advance(record.ticks);
++    expect(sim.modelState()).toEqual(plain.state);
++    expect(replay.checkpoint().bytes).toBe(plain.bytes);
++  });
++
++  it("hazbotRun.view() reports the graph panel open or closed", async () => {
++    const record = await liveRecord();
++    const { ui, run } = await replayInstance(record);
++    ui.showChart = false;
++    expect(run.view()).toEqual({ tab: null });
++    ui.showChart = true;
++    expect(run.view()).toEqual({ tab: "graph" });
++  });
++
++  it("an instance loaded with replayMode=true is read-only, with the view-only controls usable", () => {
++    window.history.replaceState({}, "", "/?replayMode=true");
++    const stores = createStores();
++    expect(stores.ui.replayMode).toBe(true);
++    expect(stores.ui.readOnly).toBe(true);
++    window.history.replaceState({}, "", "/");
++    const live = createStores();
++    expect(live.ui.replayMode).toBe(false);
++    expect(live.ui.readOnly).toBe(false);
++  });
++});
+diff --git a/src/models/run-hook.ts b/src/models/run-hook.ts
+index 037d976..1ef8b20 100644
+--- a/src/models/run-hook.ts
++++ b/src/models/run-hook.ts
+@@ -2,6 +2,8 @@ import { SimulationModel } from "./simulation";
+ import { IRunRecord, RUN_RECORD_FORMAT } from "./run-record";
+ import { Zone } from "./zone";
+ import { IReplayCheckpoint } from "./replay-checkpoint";
++import type { ChartStore, IReplayGraph } from "./chart-store";
++import type { UIModel } from "./ui";
+ 
+ // What checkpoint() returns: the model's checkpoint and the hook's own progress.
+ interface IHookCheckpoint {
+@@ -10,6 +12,14 @@ interface IHookCheckpoint {
+   record: IRunRecord;
+   firstDifference: IReplayProgress["firstDifference"];
+   model: IReplayCheckpoint;
++  // (patch 0007) The replay instance's graph at that tick, when the hook has the chart store.
++  graph: IReplayGraph | null;
++}
++
++// (patch 0007, hazbot's plan 019, unit N3) What the page shows, for the host to keep with a saved run: the side
++// panel tab open now ("graph" while the graph panel is open, else null).
++export interface IRunView {
++  tab: "graph" | null;
+ }
+ 
+ // Two globals for a host page in the same origin (hazbot's plan 005, K9 and K10):
+@@ -19,6 +29,7 @@ interface IHookCheckpoint {
+ //   current()          the current (or last) run's record with the model state it reached,
+ //                      as plain data; null before the first run
+ //   modelState()       the model state now
++//   view()             (patch 0007) what the page shows now: { tab } (IRunView); absent without the UI model
+ //
+ // window.hazbotReplay: for a separate instance of the simulation, loaded with the record's
+ // two seeds in its URL (`islandSeed`, `runSeed`), that the host uses only to replay.
+@@ -37,6 +48,11 @@ interface IHookCheckpoint {
+ //                      record was last loaded, so it continues from there exactly as it did;
+ //                      returns null, or why it cannot
+ //
++// (patch 0007, hazbot's plan 019, unit N3) Given the chart store, the replay instance's graph follows the replay:
++// after a load and after every replayed tick the store samples the burned acres once per hour and marks fire lines
++// and helitack drops (chart-store.ts, `sampleReplay`), and a checkpoint carries the graph, so a replay put back to a
++// checkpoint shows the graph it showed at that tick. The model's own checkpoint is unchanged.
++//
+ // Neither logs anything or changes how a live run advances time. The pacing and any digest
+ // of the model state are the host's.
+ 
+@@ -62,7 +78,14 @@ const configProblem = (simulation: SimulationModel, record: IRunRecord) => {
+   return differ.length > 0 ? `the configuration differs from the record's in ${differ.join(", ")}` : null;
+ };
+ 
+-export const installRunHooks = (simulation: SimulationModel) => {
++export interface IRunHookViews {
++  chartStore?: ChartStore;
++  ui?: UIModel;
++}
++
++export const installRunHooks = (simulation: SimulationModel, views: IRunHookViews = {}) => {
++  const { chartStore, ui } = views;
++  const sampleGraph = () => chartStore?.sampleReplay(simulation);
+   let replaying: IRunRecord | null = null;
+   let done = 0;
+   let firstDifference: IReplayProgress["firstDifference"] = null;
+@@ -71,7 +94,8 @@ export const installRunHooks = (simulation: SimulationModel) => {
+   (window as any).hazbotRun = {
+     format: RUN_RECORD_FORMAT,
+     current: () => simulation.currentRun(),
+-    modelState: () => simulation.modelState()
++    modelState: () => simulation.modelState(),
++    ...(ui ? { view: (): IRunView => ({ tab: ui.showChart ? "graph" : null }) } : {})
+   };
+ 
+   (window as any).hazbotReplay = {
+@@ -88,12 +112,14 @@ export const installRunHooks = (simulation: SimulationModel) => {
+       const problem = seedProblem(simulation, record) ?? configProblem(simulation, record);
+       if (problem) return problem;
+       simulation.restart();
++      chartStore?.reset();
+       // Fresh cells from the record's setup and the given island seed, with every island.
+       simulation.updateZones(record.zones.map(z => new Zone(z)), record.zoneIndex);
+       await simulation.dataReadyPromise;
+       const begun = simulation.beginReplay(record);
+       if (begun) return begun;
+       replaying = record;
++      sampleGraph();
+       return null;
+     },
+     advance: (to: number, budgetMs = Infinity): IReplayProgress => {
+@@ -101,7 +127,10 @@ export const installRunHooks = (simulation: SimulationModel) => {
+       if (!record) return { ticks: done, firstDifference };
+       const deadline = now() + budgetMs;
+       let check = done;
+-      done = simulation.replayTicks(record, done, Math.min(to, record.ticks), () => now() < deadline);
++      done = simulation.replayTicks(record, done, Math.min(to, record.ticks), () => {
++        sampleGraph();
++        return now() < deadline;
++      });
+       if (!firstDifference && simulation.engine) {
+         // This instance keeps its own record of the replayed run, tick by tick.
+         const replayed = simulation.runRecord?.burned ?? [];
+@@ -119,7 +148,10 @@ export const installRunHooks = (simulation: SimulationModel) => {
+       if (!replaying) return null;
+       const model = simulation.replayCheckpoint();
+       if (!model) return null;
+-      return { ticks: done, bytes: model.bytes, record: replaying, firstDifference: firstDifference && { ...firstDifference }, model };
++      return {
++        ticks: done, bytes: model.bytes, record: replaying, firstDifference: firstDifference && { ...firstDifference }, model,
++        graph: chartStore ? chartStore.replayGraph() : null
++      };
+     },
+     restore: (cp: IHookCheckpoint): string | null => {
+       if (!replaying || !cp || cp.record !== replaying) return "the checkpoint is not of the record loaded now";
+@@ -127,6 +159,7 @@ export const installRunHooks = (simulation: SimulationModel) => {
+       if (why) return why;
+       done = cp.ticks;
+       firstDifference = cp.firstDifference && { ...cp.firstDifference };
++      if (chartStore && cp.graph) chartStore.restoreReplayGraph(cp.graph);
+       return null;
+     }
+   };
+diff --git a/src/models/stores.ts b/src/models/stores.ts
+index 1059b62..fe2a054 100644
+--- a/src/models/stores.ts
++++ b/src/models/stores.ts
+@@ -4,6 +4,7 @@ import { DroughtLevel, TerrainType, Vegetation } from "../types";
+ import { ChartStore } from "./chart-store";
+ import { log } from "../log";
+ import { installRunHooks } from "./run-hook";
++import { isReplayMode } from "./replay-mode";
+ 
+ export interface IStores {
+   simulation: SimulationModel;
+@@ -31,16 +32,22 @@ export const createStores = (): IStores => {
+   // the same UIModel the stores hold.
+   const ui = new UIModel();
+   ui.showVegetationKey = simulation.config.showVegetationKey;
++  // hazbot's plan 019, unit N3: an instance that only shows a replayed run is read-only (replay-mode.ts).
++  if (isReplayMode()) {
++    ui.replayMode = true;
++    ui.readOnly = true;
++  }
+   (window as any).sim = simulation;
+   (window as any).DroughtLevel = DroughtLevel;
+   (window as any).Vegetation = Vegetation;
+   (window as any).TerrainType = TerrainType;
+   (window as any).test = createTestHelpers(simulation, ui);
+-  installRunHooks(simulation);
++  const chartStore = new ChartStore();
++  installRunHooks(simulation, { chartStore, ui });
+   return {
+     simulation,
+     ui,
+-    chartStore: new ChartStore()
++    chartStore
+   };
+ };
+ 
+diff --git a/src/models/ui.ts b/src/models/ui.ts
+index 7b1c87a..7c8349a 100644
+--- a/src/models/ui.ts
++++ b/src/models/ui.ts
+@@ -19,6 +19,9 @@ export class UIModel {
+   @observable public showTerrainUI = false;
+   // True in report mode, where a saved run is only looked at.
+   @observable public readOnly = false;
++  // True in an instance that only shows a replayed run (hazbot's plan 019, unit N3; replay-mode.ts). It is also
++  // read-only; this flag keeps the view-only controls usable there.
++  public replayMode = false;
+   // True once the student met the question-unlock rule, in this visit or a saved one. Never cleared.
+   public questionsUnlocked = false;
+   // True once runtime init declared question gating to the host; no unlock is sent before it.

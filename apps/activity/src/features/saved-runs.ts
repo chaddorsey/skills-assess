@@ -100,7 +100,7 @@ import { pageSearch } from "../defaults";
 import { simUrl } from "../sim-frame";
 import { draftsOn } from "./scaffold-words";
 import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayViewer } from "./replay";
-import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunPiece, type RunsSim, type SimRunRecord } from "./run-record";
+import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunDisplayState, type RunPiece, type RunsSim, type SimRunRecord } from "./run-record";
 import type { FeatureContext } from "../main";
 
 export type { CardStatus, Graph };
@@ -413,6 +413,21 @@ export async function replayPieceOf(
   });
   return { piece, status };
 }
+
+// Plan 019, unit N3: the live page's display state during the run (evidence/run-record.ts `RunDisplayState`), by
+// the simulation's member from the run read at the save and the run hook's view read; null without the member's
+// `replayView`, without a read, or when it throws. Kept on the `replay` piece as its optional last field: the piece is
+// what the replay reads, and neither the record (no entry changes) nor the item's pieces change for it.
+export function displayOf(member: SimRunRecord, read: RunReadResult | null, view: unknown): RunDisplayState | null {
+  if (!member.replayView || !read?.ok || !read.run) return null;
+  try {
+    return member.replayView.display(read.run, view ?? null);
+  } catch {
+    return null;
+  }
+}
+
+export const withDisplay = <P extends RunPiece>(piece: P, display: RunDisplayState | null): P => (display ? { ...piece, display } : piece);
 
 export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capture: CapturePort, o: MountSavedRunsOptions = {}): SavedRuns | null {
   const phases = ctx.sim.runPhase;
@@ -844,7 +859,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
         if (!member.isPiece(was)) return;
         const next = await replayPieceOf(read, started, was.params, build, navigator.userAgent, member);
         if (!next.piece || !member.continues(was, next.piece) || next.piece.ticks < was.ticks) return;
-        await content.put(item, "replay", next.piece);
+        // Plan 019, N3: the display state stays the one read at the save.
+        await content.put(item, "replay", withDisplay(next.piece, was.display ?? null));
         replayCompletions.push({ item, from: was.ticks, to: next.piece.ticks });
       })
       .catch(() => undefined);
@@ -917,6 +933,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     // The run's record and model state, read at the press (V7).
     const runRead = o.run ? o.run.read() : null;
     const build = o.run ? o.run.build() : null;
+    // Plan 019, N3: what the page shows, read at the press too.
+    const view = o.run?.view ? o.run.view() : null;
     const started = (entries.find((e) => e.seq === target.startedSeq) as { data?: unknown } | undefined)?.data;
     busy = true;
     statusText = W.saving;
@@ -928,7 +946,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     const pieces: Partial<Record<ContentPiece, unknown>> = {};
     if (picture !== null) pieces.picture = picture;
     if (state !== null && state !== undefined) pieces.state = state;
-    if (replay.piece) pieces.replay = replay.piece;
+    if (replay.piece) pieces.replay = withDisplay(replay.piece, displayOf(member, runRead, view));
     const outcome = await saveItem(record, content, { kind: "saved", ...id, ...replay.status }, pieces);
     busy = false;
     if (outcome.ok) {
