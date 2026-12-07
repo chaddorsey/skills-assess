@@ -160,8 +160,14 @@ async function saveAndOpen(page: Page, item: string): Promise<{ opened: any; las
 }
 
 // After the viewer closes: no dialog, no event from the replay frame, every check exact.
+// Plan 016 L6c (the orchestrator's brief): the pointer is moved off both frames (to the page's corner, 0,0) and Close
+// is pressed from the keyboard, so the pointer is never over the live frame when the viewer goes; before, a click left
+// it on Close, over the live frame, and once the dialog was removed Chromium's hover update logged a
+// `SimulationMouseEnter` from the page's own frame (docs/completion/016-L6.md, "replay-views fails"). Actions only.
 async function closeAndCheck(page: Page, opened: any, last: number): Promise<void> {
-  await page.getByTestId("replay-close").click({ timeout: 30_000 });
+  await page.mouse.move(0, 0);
+  await page.getByTestId("replay-close").focus({ timeout: 30_000 });
+  await page.keyboard.press("Enter");
   await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
   expect(await page.locator("dialog").count(), "no dialog in the page once the viewer closed").toBe(0);
   const entries = (await record(page)).filter((e) => e.seq > opened.seq);
