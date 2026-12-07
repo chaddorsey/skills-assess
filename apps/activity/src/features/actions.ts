@@ -9,6 +9,7 @@
 // adapter (`ctx.sim`) — its layout (bar controls, the side panel), its
 // vocabulary (anchors, region names, graph series), and which of the optional
 // capabilities it has (K7). No wildfire control is named here.
+import { takeArrival } from "./page-arrival";
 import { drawnSeries, pointOnGraph, steepestStretch, type Bridge } from "@hazbot/sim-host";
 import { posedVertices } from "@hazbot/stage";
 import type {
@@ -344,7 +345,9 @@ export function mountActions(
     assist: (subject) => assistHook?.(subject) ?? { assistance: "unaided", supportSeq: null },
     runLifecycle: ctx.sim.runLifecycle ?? null,
   });
-  record.setRung(rungId);
+  // Plan 019, unit F6b: a load reached by flood's "Next page" finds its `rung` entry already written by the change
+  // (features/page-arrival.ts); every other load writes it here, as before.
+  if (takeArrival(ctx.sim.key, rungId, record.entries()) === null) record.setRung(rungId);
   host.subscribe((event) => void record.appendStreamEvent(event));
 
   let hazbot: Hazbot | null = null;

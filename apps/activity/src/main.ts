@@ -325,7 +325,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // (features/page-change.ts `mountPageChange` refuses it otherwise). The same control as wildfire's (between runs
   // only, by the simulation's own run lifecycle; refused while the page's statement card waits for an answer; the
   // record carries on with one `rung` entry); the same words. Without the switch nothing of it exists. Debug:
-  // window.__hazbot.pageChange.
+  // window.__hazbot.pageChange. Plan 019, unit F6b: on flood the change is a full page navigation (the address with
+  // the next page, every other switch kept; the record persists), so every feature above mounts afresh on the new
+  // page; the load reached by it writes no second `rung` entry (features/page-arrival.ts, features/actions.ts).
   if (!adapter.engine) {
     const pageChange = mountPageChange(ctx, actions.record, floodStatement?.card ?? null, search, floodShelf ? () => floodShelf!.unsavedEndedRun() : undefined);
     if (pageChange) actions.bindPageChange(pageChangePort(pageChange));

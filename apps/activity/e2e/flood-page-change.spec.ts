@@ -13,6 +13,17 @@
 //     exactly the stops pinned in sims/flooding-model/page-tours.test.ts (the owner's sheet, row 1); no `say`,
 //     `setPrompt` or `statement` entry in its window. One picture while it plays.
 //
+// Plan 019, unit F6b: "Next page" on flood is a full page navigation (the address with the next page, every other
+// switch kept; the record persists in localStorage; features/page-arrival.ts). Extended, nothing weakened:
+// (a) also: the press is followed by a new document (the old one's marker gone), the URL's page is a2p1, the record
+//     still holds exactly one `rung` entry for a2p1 (the load reached by the change writes none), at the last seq + 1,
+//     followed only by entries stamped a2p1, the new document's `session` entry among them; the new page's control
+//     still counts one change.
+// (c) `statements=1&tour=1&nextpage=1`: on a1p7 the a1p7-only statements ST-F-001..004 are statements of the page;
+//     after "Next page" (a new document) each is refused as "not a statement of this page (a2p1)" (the card mounted on
+//     a2p1), an a2p1 statement is not refused for its page, exactly one `rung` entry for a2p1, and the new page's tour
+//     `tour-a2p1` plays to its end with nothing rejected (F6's gen-flood-pt-next: the next page's tour after Next page).
+//
 // Every press is the spec's, as a student's; Hazbot presses nothing in flood. Each test is bounded at 5 minutes and
 // every wait has its own bound.
 import { mkdirSync } from "node:fs";
@@ -44,6 +55,13 @@ const record = (page: Page): Promise<any[]> => h<any[]>(page, "record");
 const events = async (page: Page, name: string): Promise<any[]> => (await record(page)).filter((e) => e.kind === "student-event" && e.name === name);
 const status = (page: Page): Promise<any> => h<any>(page, "pageChange.status");
 const nextButton = (page: Page) => page.getByRole("button", { name: "Next page" });
+// Plan 019, unit F6b: the old document is marked before the press; a new document (the navigation) has no mark.
+const markDocument = (page: Page): Promise<void> => page.evaluate(() => void ((window as any).__f6bOldDocument = true));
+async function newDocument(page: Page): Promise<void> {
+  await expect
+    .poll(async () => page.evaluate(() => !(window as any).__f6bOldDocument && !!(window as any).__hazbot?.record && !!(window as any).__hazbot?.pageChange).catch(() => false), { timeout: LOAD_MS, intervals: [500] })
+    .toBe(true);
+}
 const targetName = (t: any): string => (t?.kind === "anchor" ? `anchor:${t.id}` : t?.kind === "region" ? `region:${t.region?.name ?? t.name}` : String(t?.kind));
 
 async function liveFrame(page: Page): Promise<Frame> {
@@ -104,7 +122,10 @@ test("(a) Next page on flood, nextpage=1: a1p7 -> a2p1 between runs, refused whi
   // The press: one rung entry, at the last seq + 1, nothing else.
   const before = await record(page);
   const lastSeq = before.at(-1)!.seq;
+  await markDocument(page);
   await nextButton(page).click({ timeout: 10_000 });
+  // Plan 019, unit F6b: the press loads the whole page afresh on a2p1.
+  await newDocument(page);
   await expect.poll(async () => (await record(page)).some((e) => e.kind === "rung" && e.enteredRung === "a2p1"), { timeout: 10_000 }).toBe(true);
   const at = await record(page);
   const rung = at.find((e) => e.kind === "rung" && e.enteredRung === "a2p1")!;
@@ -113,6 +134,15 @@ test("(a) Next page on flood, nextpage=1: a1p7 -> a2p1 between runs, refused whi
   expect(at.find((e) => e.seq > lastSeq)).toMatchObject({ kind: "rung", enteredRung: "a2p1" });
   expect(at.filter((e) => (e.kind === "action-dispatched" || e.kind === "action-rejected") && e.action?.type === "nextPage")).toEqual([]);
   expect(new URL(page.url()).searchParams.get("page")).toBe("a2p1");
+  // Plan 019, unit F6b: every switch kept; after the rung entry only entries stamped a2p1, the new document's session
+  // entry among them (the record persisted across the navigation).
+  expect(new URL(page.url()).searchParams.get("nextpage")).toBe("1");
+  expect(new URL(page.url()).searchParams.get("sim")).toBe("flooding-model");
+  const afterRung = at.filter((e) => e.seq > rung.seq);
+  expect(afterRung.every((e) => e.rung === "a2p1")).toBe(true);
+  expect(afterRung.some((e) => e.kind === "session")).toBe(true);
+  expect(at.filter((e) => e.seq <= lastSeq)).toEqual(before);
+  notes.navigatedRecord = at.slice(before.length - 1, before.length + 4).map((e) => `${e.seq} ${e.kind}${e.name ? `:${e.name}` : ""}${e.enteredRung ? `:${e.enteredRung}` : ""} rung=${e.rung}`);
 
   // The new document: a2p1's parameters, the bridge ready again, the stream flowing, stamped a2p1.
   const t1 = Date.now();
@@ -166,4 +196,47 @@ test("(b) flood's page tour, tour=1, on a1p7: tour-a1p7 plays to its end, wordle
   expect(dispatched.map((e) => e.action.type).slice(-2)).toEqual(["clearPulse", "goHome"]);
   notes.tourActions = dispatched.length;
   notes.tourS = Math.round((dispatched.at(-1)!.at - dispatched[0]!.at) / 1000);
+});
+
+// Plan 019, unit F6b.
+test("(c) statements=1, tour=1, nextpage=1: after Next page from a1p7 every feature is on a2p1 (the card's page, the tour)", async ({ page }) => {
+  const A1P7_ONLY = ["ST-F-001", "ST-F-002", "ST-F-003", "ST-F-004"];
+  await page.goto("/?sim=flooding-model&page=a1p7&statements=1&tour=1&nextpage=1", { waitUntil: "commit" });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.pageChange && !!(window as any).__hazbot?.statement && !!(window as any).__hazbot?.tour, undefined, { timeout: LOAD_MS });
+  await simReady(page);
+  await h(page, "hazbotReady");
+  // On a1p7 the a1p7-only statements are the page's (refused for another reason: no completed run yet).
+  for (const id of A1P7_ONLY) expect(await h<string | null>(page, "statement.whyNot", id), id).not.toMatch(/is not a statement of this page/);
+  expect(await h<string | null>(page, "statement.whyNot", "ST-F-005")).toBe("ST-F-005 is not a statement of this page (a1p7)");
+  await expect(nextButton(page)).toBeEnabled({ timeout: 30_000 });
+  const before = await record(page);
+  const lastSeq = before.at(-1)!.seq;
+  await markDocument(page);
+  await nextButton(page).click({ timeout: 10_000 });
+  await newDocument(page);
+  expect(new URL(page.url()).searchParams.get("page")).toBe("a2p1");
+  for (const k of ["statements", "tour", "nextpage"]) expect(new URL(page.url()).searchParams.get(k), k).toBe("1");
+  await page.waitForFunction(() => !!(window as any).__hazbot?.statement && !!(window as any).__hazbot?.tour, undefined, { timeout: LOAD_MS });
+  const at = await record(page);
+  const a2p1 = at.filter((e) => e.kind === "rung" && e.enteredRung === "a2p1");
+  expect(a2p1).toHaveLength(1);
+  expect(a2p1[0].seq).toBeGreaterThan(lastSeq);
+  expect(at.filter((e) => e.kind === "rung").map((e) => e.enteredRung)).toEqual(["a1p7", "a2p1"]);
+  // The card mounted on a2p1: its debug reports the page in its refusal, and no a1p7-only statement is offered.
+  for (const id of A1P7_ONLY) {
+    expect(await h<string | null>(page, "statement.whyNot", id), id).toBe(`${id} is not a statement of this page (a2p1)`);
+    expect(await h<unknown>(page, "statement.pose", id), id).toBeNull();
+  }
+  expect(await h<string | null>(page, "statement.whyNot", "ST-F-005")).not.toMatch(/is not a statement of this page/);
+  expect(await status(page)).toMatchObject({ page: "a2p1", next: "a2p6", changes: 1 });
+  // The next page's tour plays after Next page (F6's sheet, general question 4).
+  await simReady(page);
+  const tour = (): Promise<any> => h<any>(page, "tour.status");
+  await expect.poll(async () => (await tour()).visits[0]?.end ?? null, { timeout: 200_000, intervals: [500] }).toBe("finished");
+  const st = await tour();
+  expect(st.visits.map((x: any) => [x.page, x.script])).toEqual([["a2p1", "tour-a2p1"]]);
+  const rec = await record(page);
+  expect(rec.filter((e) => e.kind === "action-rejected" && e.seq > lastSeq)).toEqual([]);
+  expect(rec.filter((e) => e.kind === "statement" && e.seq > lastSeq)).toEqual([]);
+  notes.tourAfterNextPage = { visits: st.visits, readiness: st.readiness };
 });

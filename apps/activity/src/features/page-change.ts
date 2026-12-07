@@ -60,6 +60,7 @@ import type { PageChangePort } from "../actions/dispatcher";
 import type { StatementCard } from "./statement";
 import { viewerOpen } from "./replay";
 import { pageSearch } from "../defaults";
+import { arrivalTaken, markArrival } from "./page-arrival";
 import { curriculumFor, curriculumOf, resolveSim } from "../curricula/index";
 import { WILDFIRE_PAGE_ORDER as WILDFIRE_CURRICULUM_PAGE_ORDER } from "../curricula/wildfire-830/index";
 
@@ -231,6 +232,12 @@ export interface PageChangeOptions {
   // still be saved (features/saved-runs.ts). Only the status line reads it:
   // the control is never disabled or delayed by it. Absent: never.
   readonly unsavedRun?: () => boolean;
+  // Plan 019, unit F6b: the change as a full page navigation (flood). Called after the `rung` entry is written and the
+  // address updated, with that entry and this control's count of changes including this one; the frame is then not
+  // touched (the reload replaces the whole page). Absent: the frame is reloaded in place, exactly as before (wildfire).
+  readonly navigate?: (page: string, rung: EvidenceEntry, changes: number) => void;
+  // Plan 019, unit F6b: the changes made before this page load (a page reached by a navigating change). Default 0.
+  readonly changesBefore?: number;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] => {
@@ -252,7 +259,7 @@ export function createPageChange(o: PageChangeOptions): PageChange {
   const setAddress = o.setAddress ?? replaceAddress;
   const isRunOpen = o.runOpen ?? runOpen;
   let loading = false;
-  let changes = 0;
+  let changes = o.changesBefore ?? 0;
   let root: HTMLElement | null = null;
   let button: HTMLButtonElement | null = null;
   let why: HTMLElement | null = null;
@@ -322,9 +329,11 @@ export function createPageChange(o: PageChangeOptions): PageChange {
     card?.close();
     // The new page's visit begins here, before the new document can log
     // anything, so every entry it makes is stamped with the new page.
-    record.setRung(target.id);
+    const rung = record.setRung(target.id);
     setAddress(target.id);
-    frame.src = simUrl(sim.pages.query(target), sim.key);
+    // Plan 019, unit F6b: on flood, the whole page is loaded afresh on the next page (features/page-arrival.ts).
+    if (o.navigate) o.navigate(target.id, rung, changes);
+    else frame.src = simUrl(sim.pages.query(target), sim.key);
     render();
     return true;
   }
@@ -380,12 +389,31 @@ export function mountPageChange(
   search: string = pageSearch(),
   // Plan 005, V2: the saved-runs feature's "a finished run is not saved" (B5).
   unsavedRun?: () => boolean,
+  // Plan 019, unit F6b: how a navigating change reloads the page (tests replace it). Default: location.reload().
+  reload: () => void = () => window.location.reload(),
 ): PageChange | null {
   if (curriculumFor(ctx.sim)?.pageOrder === undefined) return null;
   // Plan 019, unit F6 (OD10): on a simulation with no engine (flood), only with `nextpage=1`.
   const adapter = resolveSim(ctx.sim);
   if (adapter?.engine === undefined && !nextPageOn(search)) return null;
   const factsRunOpen = adapter?.facts?.runOpen;
+  // Plan 019, unit F6b (plan 019, F6 "Open before DF3"): on a simulation with no engine (flood), whose features are
+  // mounted with the page they load on, "Next page" is a full page navigation to the same address with the next page:
+  // the one `rung` entry is written, the arrival is marked, and the page reloads; the record persists (localStorage)
+  // and every feature mounts afresh on the new page. Only when the record is persisted: with a record in memory only
+  // (storage unusable) a reload would lose it, so the frame is reloaded in place as F6 built it. Wildfire (an engine,
+  // which reads the record's page) is unchanged: in place.
+  const navigating = adapter?.engine === undefined && record.persisted;
+  const arrival = navigating ? arrivalTaken() : null;
+  const navigation = navigating
+    ? {
+        navigate: (page: string, rung: EvidenceEntry, changes: number) => {
+          markArrival(ctx.sim.key, { page, seq: rung.seq, changes });
+          reload();
+        },
+        ...(arrival !== null && arrival.page === recordPage(record.entries()) ? { changesBefore: arrival.changes } : {}),
+      }
+    : {};
   const control = createPageChange({
     record,
     card,
@@ -396,6 +424,7 @@ export function mountPageChange(
     showButton: nextButtonShown(search),
     ...(unsavedRun ? { unsavedRun } : {}),
     ...(factsRunOpen ? { runOpen: (entries: readonly EvidenceEntry[]) => factsRunOpen(entries) } : {}),
+    ...navigation,
   });
   ctx.debug.pageChange = {
     status: () => control.status(),
