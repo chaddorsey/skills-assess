@@ -191,6 +191,20 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   readonly evidence: readonly EvidenceRef[];
   readonly ideaSource: IdeaSource;
   readonly kept: boolean;
+  // Plan 019, unit F1 (section 4 item 8; OD4): the sentence starter the text was built with, on a simulation other than
+  // wildfire (whose box records `frame`, unchanged). Ids of the simulation's starterVocabulary (contracts sim.ts), never
+  // words. Absent for free text and on every entry written before F1, so nothing older needs upgrading; any hand edit of
+  // the text drops it, as it drops `frame`.
+  readonly starter?: ThinkingStarter;
+}
+
+// Plan 019, unit F1: a sentence starter by id: a variable id, an outcome and a direction of the simulation's
+// starterVocabulary. Not `ThinkingFrame`, whose ids are wildfire's and are in the engine snapshot schema (section 8,
+// "Widening ThinkingFrame to string ids": rejected).
+export interface ThinkingStarter {
+  readonly variable: string;
+  readonly outcome: string;
+  readonly direction: string;
 }
 
 // A question put to the student and the answer given (REQ §4.4 "elicit

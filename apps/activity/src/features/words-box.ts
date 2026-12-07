@@ -1,0 +1,273 @@
+// Plan 019, unit F1 (section 4 item 8; decisions OD3, OD4): the words box, common to every simulation that mounts one.
+// One free-text box ("What I think") with an optional run slot and an OPTIONAL sentence starter. Free text is always
+// allowed (OD4: the frame-free design of plan 011 F8 is kept by making the starter optional, not by a second box). The
+// starter is three lists (a variable, an outcome, a direction) whose ids are the simulation's `starterVocabulary`
+// (contracts sim.ts, S9) and whose words are the curriculum's `starters` member (K6, wording rows with a status);
+// choosing all three fills the text with the starter's sentence, and any hand edit of the text drops the starter, as
+// wildfire's frame does (features/thinking.ts, which is not touched: wildfire keeps its own box and `frame`).
+//
+// The starter is there only when ALL of these hold; otherwise the box's DOM is exactly the box without it:
+//  - the page's search has `starters=1` (off by default; plan 019 OD13 leaves the defaults profile to unit DF3);
+//  - the simulation declares `starterVocabulary` and its curriculum declares `starters`;
+//  - every one of the starter's rows may be shown on this page (scaffold-words' rules: a draft row only with drafts=1,
+//    and then the starter is marked data-wording="draft" with a visible "[draft]"). All or nothing: a starter missing
+//    one word is not half-shown.
+// A declared vocabulary id with no row is a programming error and throws (scaffold-words' `wordingRow`).
+//
+// What it writes: a `thinking` entry (box "think", frame null, because "", ideaSource "student", kept false) for each
+// saved version whose content changed; with a starter, the entry also carries `starter: {variable, outcome, direction}`
+// (ids, contracts ThinkingStarter), and its text is the starter's sentence. Free text alone writes no `starter`. The
+// words are stored, never read, scored or answered. Saves happen on the Save button and when focus leaves the box.
+//
+// The first half of the file is pure (no DOM) and is what the unit tests cover.
+import type { EvidenceEntry, EvidenceRef, StarterVocabulary, StarterWording, ThinkingStarter } from "@hazbot/contracts";
+import type { EvidenceRecord } from "../evidence/record";
+import type { FeatureContext } from "../main";
+import { scaffoldWording } from "./scaffold-words";
+import { latestVersions, planSave, runLabel, type ThinkingDraft } from "./thinking";
+
+// ---- Pure: the switch, the offer, the sentence ------------------------------------------------------------------------
+
+export const STARTERS_PARAM = "starters";
+export const startersOn = (search: string): boolean => new URLSearchParams(search).get(STARTERS_PARAM) === "1";
+
+export interface StarterChoice {
+  readonly id: string;
+  readonly text: string;
+}
+
+// What the starter shows on this page: every line's words, and whether any of them is a draft.
+export interface StarterOffer {
+  readonly draft: boolean;
+  readonly legend: string;
+  readonly choose: string;
+  readonly slots: { readonly variable: string; readonly outcome: string; readonly direction: string };
+  readonly sentence: string;
+  readonly variables: readonly StarterChoice[];
+  readonly outcomes: readonly StarterChoice[];
+  readonly directions: readonly StarterChoice[];
+}
+
+// The starter this page may show, or null (switch off, a member missing, or a row not shown here).
+export function starterOffer(vocab: StarterVocabulary | null | undefined, wording: StarterWording | null | undefined, search: string): StarterOffer | null {
+  if (!startersOn(search) || !vocab || !wording) return null;
+  let draft = false;
+  let hidden = false;
+  const words = (name: string): string => {
+    const w = scaffoldWording(`${wording.prefix}${name}`, search, wording.rows);
+    if (w === null) {
+      hidden = true;
+      return "";
+    }
+    draft ||= w.draft;
+    return w.text;
+  };
+  const choices = (kind: string, ids: readonly string[]): StarterChoice[] => ids.map((id) => ({ id, text: words(`${kind}-${id}`) }));
+  const offer: StarterOffer = {
+    legend: words("legend"),
+    choose: words("choose"),
+    slots: { variable: words("slot-variable"), outcome: words("slot-outcome"), direction: words("slot-direction") },
+    sentence: words("sentence"),
+    variables: choices("variable", vocab.variables.map((v) => v.id)),
+    outcomes: choices("outcome", vocab.outcomes),
+    directions: choices("direction", vocab.directions),
+    draft: false,
+  };
+  return hidden ? null : { ...offer, draft };
+}
+
+// Whether every id of the starter is in the declared vocabulary.
+export function starterIn(vocab: StarterVocabulary, s: ThinkingStarter): boolean {
+  return vocab.variables.some((v) => v.id === s.variable) && vocab.outcomes.includes(s.outcome) && vocab.directions.includes(s.direction);
+}
+
+// The starter's sentence: the sentence row with each slot replaced by the chosen row's words.
+export function starterSentence(offer: StarterOffer, s: ThinkingStarter): string {
+  const of = (list: readonly StarterChoice[], id: string): string => {
+    const c = list.find((x) => x.id === id);
+    if (!c) throw new Error(`words-box: ${id} is not in the starter's lists`);
+    return c.text;
+  };
+  return offer.sentence
+    .replace("{variable}", of(offer.variables, s.variable))
+    .replace("{outcome}", of(offer.outcomes, s.outcome))
+    .replace("{direction}", of(offer.directions, s.direction));
+}
+
+// What the box holds now.
+export interface WordsContent {
+  readonly text: string;
+  readonly evidence: readonly EvidenceRef[];
+  readonly starter: ThinkingStarter | null;
+}
+
+// The entry a save should append, or null. As the free-text box always did (thinking.ts `planSave`, box "think", frame
+// null), plus the starter: a version carries `starter` only when the text was built with one, and a change of starter
+// alone (the same words typed by hand, or built with one) is a change.
+export function planWordsSave(entries: readonly EvidenceEntry[], c: WordsContent): ThinkingDraft | null {
+  const base = planSave(entries, "think", { text: c.text, because: "", frame: null, evidence: c.evidence });
+  const starter = c.starter ? { variable: c.starter.variable, outcome: c.starter.outcome, direction: c.starter.direction } : null;
+  if (base) return starter ? { ...base, starter } : base;
+  const latest = latestVersions(entries).think;
+  if (!latest || JSON.stringify(latest.starter ?? null) === JSON.stringify(starter)) return null;
+  return {
+    kind: "thinking",
+    box: "think",
+    version: latest.version + 1,
+    previousSeq: latest.seq,
+    text: latest.text,
+    because: "",
+    frame: null,
+    evidence: latest.evidence.map((e) => ({ ...e })),
+    ideaSource: "student",
+    kept: false,
+    ...(starter ? { starter } : {}),
+  };
+}
+
+// ---- The box ------------------------------------------------------------------------------------------------------------
+
+// The box's own words (the flood box's are FLOOD_WORDS, approved by the owner 2026-12-03).
+export interface WordsBoxWords {
+  readonly legend: string;
+  readonly label: string;
+  readonly runSlot: string;
+  readonly noRun: string;
+  readonly save: string;
+  readonly saved: string;
+  readonly alreadySaved: string;
+  readonly nothingYet: string;
+}
+
+export interface WordsBoxOptions {
+  // The prefix of every id and test id ("flood-words": flood-words-text, flood-words-run, ...).
+  readonly name: string;
+  readonly words: WordsBoxWords;
+  // The run slot's choices, newest last.
+  readonly runChoices: (entries: readonly EvidenceEntry[]) => readonly { readonly run: number; readonly label: string; readonly description: string }[];
+  // The starter, or null for none (the box is then exactly the free-text box).
+  readonly starter: StarterOffer | null;
+  readonly vocabulary: StarterVocabulary | null;
+}
+
+export interface WordsBox {
+  // What is on screen now: the text and the chosen run (null for none).
+  values(): { text: string; run: number | null };
+  // The starter the text was built with, or null.
+  starter(): ThinkingStarter | null;
+}
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<Record<string, string>> = {}, text?: string): HTMLElementTagNameMap[K] => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) if (v !== undefined) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+
+export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: EvidenceRecord, page: string, opts: WordsBoxOptions): WordsBox {
+  const { name, words: W, starter: offer } = opts;
+  const pageEntries = (): EvidenceEntry[] => record.entries().filter((e) => e.rung === page);
+
+  const set = el("fieldset", { class: "thinking-box", "data-testid": name });
+  set.append(el("legend", {}, W.legend));
+  const area = el("textarea", { id: `${name}-text`, rows: "3", "data-testid": `${name}-text` });
+  const runSel = el("select", { id: `${name}-run`, "data-testid": `${name}-run` });
+  const save = el("button", { type: "button", class: "thinking-save", "data-testid": `${name}-save` }, W.save);
+  const status = el("span", { class: "thinking-status", role: "status", "aria-live": "polite", "data-testid": `${name}-status` });
+  set.append(el("label", { for: `${name}-text` }, W.label), area);
+
+  // The optional starter, between the text and the run slot (as wildfire's frame sits under its text).
+  let starter: ThinkingStarter | null = null;
+  let sel: { variable: HTMLSelectElement; outcome: HTMLSelectElement; direction: HTMLSelectElement } | null = null;
+  if (offer) {
+    const mark = (t: string): string => (offer.draft ? `${t} [draft]` : t);
+    const fs = el("fieldset", { class: "thinking-frame", "data-testid": `${name}-starter`, ...(offer.draft ? { "data-wording": "draft" } : {}) });
+    fs.append(el("legend", {}, mark(offer.legend)));
+    const list = (slot: "variable" | "outcome" | "direction", choices: readonly StarterChoice[]): HTMLSelectElement => {
+      const s = el("select", { id: `${name}-starter-${slot}`, "data-testid": `${name}-starter-${slot}` });
+      s.append(el("option", { value: "" }, offer.choose), ...choices.map((c) => el("option", { value: c.id }, c.text)));
+      fs.append(el("label", { for: `${name}-starter-${slot}` }, offer.slots[slot]), s);
+      return s;
+    };
+    sel = { variable: list("variable", offer.variables), outcome: list("outcome", offer.outcomes), direction: list("direction", offer.directions) };
+    set.append(fs);
+    const lists = sel;
+    const onChange = (): void => {
+      if (lists.variable.value && lists.outcome.value && lists.direction.value) {
+        starter = { variable: lists.variable.value, outcome: lists.outcome.value, direction: lists.direction.value };
+        area.value = starterSentence(offer, starter);
+      } else starter = null;
+    };
+    for (const s of Object.values(lists)) s.addEventListener("change", onChange);
+    // Editing the words by hand makes them the student's own: the starter goes.
+    area.addEventListener("input", () => {
+      if (starter) {
+        starter = null;
+        for (const s of Object.values(lists)) s.value = "";
+      }
+    });
+  }
+
+  set.append(el("label", { for: `${name}-run` }, W.runSlot), runSel, save, status);
+  ctx.surface.thinking.append(set);
+
+  const refreshRuns = (): void => {
+    const chosen = runSel.value;
+    const options = [el("option", { value: "" }, W.noRun)];
+    for (const c of opts.runChoices(record.entries())) options.push(el("option", { value: String(c.run) }, `${c.label}: ${c.description}`));
+    if (chosen && !options.some((o) => o.value === chosen)) options.push(el("option", { value: chosen }, runLabel(Number(chosen))));
+    runSel.replaceChildren(...options);
+    runSel.value = chosen;
+  };
+  const chosenRun = (): number | null => {
+    const n = Number(runSel.value);
+    return runSel.value !== "" && Number.isInteger(n) ? n : null;
+  };
+
+  const doSave = (explicit: boolean): void => {
+    const run = chosenRun();
+    const draft = planWordsSave(pageEntries(), { text: area.value, evidence: run === null ? [] : [{ kind: "run", run }], starter });
+    if (draft) {
+      record.append(draft);
+      status.textContent = W.saved;
+    } else if (explicit) {
+      status.textContent = area.value.trim() ? W.alreadySaved : W.nothingYet;
+    }
+  };
+  save.addEventListener("click", () => doSave(true));
+  set.addEventListener("input", () => (status.textContent = ""));
+  set.addEventListener("change", () => (status.textContent = ""));
+  // Saves when focus leaves the whole box (moving between its parts does not count).
+  set.addEventListener("focusout", (ev) => {
+    const next = (ev as FocusEvent).relatedTarget as Node | null;
+    if (!next || !set.contains(next)) doSave(false);
+  });
+  // A run finishing adds a choice to the run slot.
+  record.subscribe((e) => {
+    if (e.kind === "student-event" && e.name === "SimulationEnded") refreshRuns();
+  });
+
+  // Restore this page's latest version from the record.
+  refreshRuns();
+  const latest = latestVersions(pageEntries()).think;
+  if (latest) {
+    area.value = latest.text;
+    const ref = latest.evidence.find((x) => x.kind === "run");
+    if (ref && ref.kind === "run") {
+      if (!Array.from(runSel.options).some((o) => o.value === String(ref.run))) runSel.append(el("option", { value: String(ref.run) }, runLabel(ref.run)));
+      runSel.value = String(ref.run);
+    }
+    // The starter comes back only where it is shown and its ids are still declared.
+    if (sel && latest.starter && opts.vocabulary && starterIn(opts.vocabulary, latest.starter)) {
+      starter = { ...latest.starter };
+      sel.variable.value = starter.variable;
+      sel.outcome.value = starter.outcome;
+      sel.direction.value = starter.direction;
+    }
+  }
+
+  return {
+    values: () => ({ text: area.value, run: chosenRun() }),
+    starter: () => (starter ? { ...starter } : null),
+  };
+}

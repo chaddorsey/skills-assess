@@ -22,10 +22,12 @@ describe("the facts member (S8) and the starter vocabulary (S9)", () => {
     expect(floodFacts.consulted).toBe(floodConsultedEvents);
   });
 
-  it("only flood has a facts member; only wildfire a starter vocabulary; every adapter passes the members' checks", () => {
+  it("only flood has a facts member; wildfire and flood (since F1) a starter vocabulary; every adapter passes the members' checks", () => {
     const has = (m: "facts" | "starterVocabulary") => Object.keys(SIMS).filter((k) => SIMS[k]![m] !== undefined);
     expect(has("facts")).toEqual(["flooding-model"]);
-    expect(has("starterVocabulary")).toEqual(["wildfire-model"]);
+    // Plan 019 unit F1: changed by F1's named change, flood's starterVocabulary (plan 019 section 5, F1, Files:
+    // "sims/flooding-model/adapter.ts (starterVocabulary ...)"; docs/completion/019-F1.md) (was: ["wildfire-model"]).
+    expect(has("starterVocabulary")).toEqual(["wildfire-model", "flooding-model"]);
     for (const a of Object.values(SIMS)) expect(() => simParts(a)).not.toThrow();
   });
 
