@@ -118,6 +118,8 @@ import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type Family
 import { runLabel } from "./thinking";
 import { mountStatementCard, statementCurriculum } from "./statement-mount";
 import { resolveSim } from "../curricula/index";
+import { onPage } from "../curricula/open-pages";
+import type { OpenView } from "./open-statements";
 
 // ---- Pure ---------------------------------------------------------------------------------
 
@@ -252,14 +254,15 @@ export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown,
   if (members !== undefined) {
     const row = typeof id === "string" ? members.table.find((s) => s.id === id) : undefined;
     if (row === undefined) return `${String(id)} is not an approved statement of this page's curriculum`;
-    if (!row.pages.includes(page)) return `${row.id} is not a statement of this page (${page})`;
+    if (!onPage(row.pages, page)) return `${row.id} is not a statement of this page (${page})`;
     if (members.runOpen(entries) && !(rules.pausedPastPeak === true && members.pausedPastPeak?.(entries) === true)) return "a run is in progress";
     if (firstRunRefusesBy(entries, rules, members)) return "no run has been completed yet (plan 007 amendment 11)";
     return null;
   }
   const row = typeof id === "string" ? FLOOD_STATEMENTS.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement`;
-  if (!(row.pages as readonly string[]).includes(page)) return `${row.id} is not a statement of this page (${page})`;
+  // Plan 019, unit F5: on a view page of the open page, a statement of any page of its map (curricula/open-pages.ts).
+  if (!onPage(row.pages, page)) return `${row.id} is not a statement of this page (${page})`;
   if (floodRunOpen(entries) && !(rules.pausedPastPeak === true && floodPausedPastPeak(entries))) return "a run is in progress";
   if (firstRunRefuses(entries, rules)) return "no run has been completed yet (plan 007 amendment 11)";
   return null;
@@ -363,6 +366,10 @@ export function mountFloodStatement(
   family?: StatementFamily,
   // Plan 016, unit L6c (b): the page's companion simulations (main.ts passes them only with companion=).
   companions?: readonly CompanionSim[],
+  // Plan 019, unit F5: on the open page with open-statements=1 (features/open-statements.ts), the posing rules read the
+  // record through the open view: the page is the view page of the map in view (`open:past`, ...), and a statement is
+  // of the page when it is of any curriculum page that uses that map. Absent (every other page), exactly as before.
+  openView?: OpenView | null,
 ): FloodStatement | null {
   if (!floodStatementsOn(search)) return null;
   const curriculum = statementCurriculum(ctx.sim);
@@ -415,8 +422,12 @@ export function mountFloodStatement(
   const form = openingForm(search);
   // Plan 018, SC1 (G1-6): with situations=1, a run paused past the peak lifts amendment 11 for the rules' cards.
   const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside", ...(floodSituationsOn(search) ? { pauseLiftsFirstRun: true } : {}) };
+  // Plan 019, unit F5: the entries and page the rules read (the open view's, with open-statements=1; else the record's).
+  const view = openView ?? null;
+  const rulesEntries = (): readonly EvidenceEntry[] => (view === null ? record.entries() : view.entries(record.entries()));
+  const rulesPage = (): string => (view === null ? page : view.page(record.entries()));
   const whyNot = (id: unknown, extra?: FloodPoseExtra): string | null =>
-    floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members);
+    floodPoseProblem(rulesEntries(), id, rulesPage(), extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members);
   const pose = (id: unknown, supportSeq: number | null = null, extra?: FloodPoseExtra) => (whyNot(id, extra) === null ? card.pose(id as string, supportSeq) : null);
   // Plan 018, FS1: the sibling path (only with signs=1 and a family).
   const poser = signs
@@ -459,10 +470,13 @@ export function mountFloodStatement(
         runOpen: facts.runOpen,
         // Plan 018, SC1: a rule's triad at a pause past the peak (D8, strict), as a card's (`extra.pausedPastPeak`).
         pausedPastPeak: facts.pausedPastPeak ?? floodPausedPastPeak,
-        whyNot: (id, extra) => floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
+        whyNot: (id, extra) => floodPoseProblem(rulesEntries(), id, rulesPage(), extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
-        rivalWhyNot: (id, extra) => floodTriadSignProblem(record.entries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
-        targetOnPage: (id) => statements.table.find((s) => s.id === id)?.pages.includes(page) === true,
+        rivalWhyNot: (id, extra) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
+        targetOnPage: (id) => {
+          const pages = statements.table.find((s) => s.id === id)?.pages;
+          return pages !== undefined && onPage(pages, rulesPage());
+        },
       });
       triadPoser = triads;
       ctx.debug.triads = triadsDebug(triads, triadBank);
@@ -471,11 +485,11 @@ export function mountFloodStatement(
   const sib = { ...(bySibling ? { bySibling } : {}), ...(triadPoser ? { triads: triadPoser } : {}) };
   if (!floodRevisitOn(search)) return { card, pose, whyNot, ...sib };
   // Plan 018, unit I4: bringing a claim back, behind revisit=1.
-  const revisitWhyNot = (id: unknown, runRef: unknown): string | null => floodRevisitProblem(record.entries(), id, runRef, page, rules);
+  const revisitWhyNot = (id: unknown, runRef: unknown): string | null => floodRevisitProblem(rulesEntries(), id, runRef, rulesPage(), rules);
   const revisit = (id: unknown, runRef: unknown, supportSeq: number | null = null) => {
     if (revisitWhyNot(id, runRef) !== null) return null;
-    const view = floodRevisitView(record.entries(), id as string, page);
-    return view === null ? null : card.poseRevisit(id as string, view, supportSeq);
+    const shown = floodRevisitView(rulesEntries(), id as string, rulesPage());
+    return shown === null ? null : card.poseRevisit(id as string, shown, supportSeq);
   };
   Object.assign(ctx.debug.statement as object, {
     revisit: (id: unknown, runRef: unknown) => revisit(id, runRef),

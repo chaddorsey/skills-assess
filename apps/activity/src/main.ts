@@ -37,6 +37,7 @@ import { mountSavedRuns } from "./features/saved-runs";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
+import { mountOpenView } from "./features/open-statements";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -243,6 +244,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // engine: a statement is posed only through window.__hazbot.statement.pose,
   // within the page's rules. Without the switch nothing of it is created.
   // Plan 018, unit FS1: with signs=1 and family= as well, a sibling poses every flood statement on a sign.
+  // Plan 019, unit F5: on the open flood page, only when the URL carries open-statements=1 (features/open-statements.ts):
+  // the card's posing rules and the situations' chooser read the record with each map as its own page, so the
+  // statements of the curriculum pages that use the map in view are posed at the moments the situations table raises
+  // (OD2, plan 019 6a). The record is unchanged. Without the switch nothing of it exists. Debug: __hazbot.openStatements.
+  const openView = mountOpenView(ctx, actions.record, page.id, new URLSearchParams(params).get("preset"), search);
   const floodStatement = mountFloodStatement(
     ctx,
     actions.record,
@@ -251,6 +257,7 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
     // Plan 016, unit L6c (b): the companion simulations, whose saved runs the card's picker offers (only with companion=).
     companion?.sims,
+    openView,
   );
   // Plan 014, unit P1: the flood chooser, only on a flood page whose URL
   // carries both claims=1 and model=recorded:<name> naming a flood file
@@ -266,7 +273,7 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // `recurrence-claims` dispute and the `recurrence` card; the owner, 2026-12-06). Mounted before the chooser, which
   // schedules its offers when situations=1 mounts. Debug: __hazbot.resources.
   const resources = mountResources(ctx, actions.record, page.id, search, { ...(family ? { siblings: family.ids } : {}), dispatch: (request) => actions.dispatcher.dispatch(request) });
-  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null);
+  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
   // it to act. Unit F7: under the same switch, each run's time course is read

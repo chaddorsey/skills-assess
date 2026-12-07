@@ -51,6 +51,7 @@ import type {
   ReachPageFact,
 } from "@hazbot/contracts";
 import { readingFlags } from "./curriculum";
+import { parseViewPage, viewPagesOf } from "../curricula/open-pages";
 
 const presence = (h: ClaimHeading<unknown>): HeadingPresence => (!h.derivable ? "not-derivable" : h.pieces.length > 0 ? "pieces" : "empty");
 
@@ -76,7 +77,20 @@ function edgeFact(e: ClaimDependencyEdge, states: ReadonlyMap<string, ClaimEvide
   return { ...base, ...st, reason: st.reason ?? e.awaitingReview };
 }
 
+// Plan 019, unit F5: a view page of the open page (curricula/open-pages.ts) reveals what the best of its map's curriculum
+// pages reveals (in this order: in full, a separate page piece, in part, ...), named as the view page. Every other page
+// is read exactly as before (`pageFactOf`).
+const PAGE_FACT_RANK: readonly string[] = ["in-full", "separate-page-piece", "in-part-only", "instruction-cannot-reveal", "not-offered", "no-page", "cannot-show"];
 function pageFact(record: ClaimMapRecord, byId: ReadonlyMap<string, ClaimMapRecord>, sim: ClaimMap["sim"], page: string | null): ReachPageFact {
+  if (page === null || parseViewPage(page) === null) return pageFactOf(record, byId, sim, page);
+  const rank = (f: ReachPageFact): number => PAGE_FACT_RANK.indexOf(f.reveals);
+  const best = viewPagesOf(page)
+    .map((p) => pageFactOf(record, byId, sim, p))
+    .reduce((a, b) => (rank(b) < rank(a) ? b : a));
+  return { ...best, page };
+}
+
+function pageFactOf(record: ClaimMapRecord, byId: ReadonlyMap<string, ClaimMapRecord>, sim: ClaimMap["sim"], page: string | null): ReachPageFact {
   let reveal = record.reveal;
   let via: string | null = null;
   if (reveal.kind === "see-counterpart") {

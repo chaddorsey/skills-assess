@@ -48,6 +48,8 @@ import { upgradeEntry } from "../../../evidence/upgrade";
 import { citedRunNumbers } from "../../../evidence/refs";
 import { floodRunLifecycle } from "../run-lifecycle";
 import { deriveFloodFacts } from "./fold";
+// Plan 019, unit F5: D11 on a view page of the open page: the statements of its map's pages (curricula/open-pages.ts).
+import { onPage } from "../../../curricula/open-pages";
 import {
   buildClaimTiersPart,
   buildClaimsPart,
@@ -124,7 +126,7 @@ function answerOf(e: StatementAnsweredEntry): FloodSnapshotAnswer {
 // D11: every approved flood statement whose `pages` name the page, in the
 // table's order, unranked.
 function statementsOf(pageEntries: readonly EvidenceEntry[], page: string): FloodSnapshotStatement[] {
-  return STATEMENTS.filter((row) => row.pages.includes(page)).map((row) => {
+  return STATEMENTS.filter((row) => onPage(row.pages, page)).map((row) => {
     const kind = FLOOD_STATEMENT_KIND[row.id];
     const posedSeqs = pageEntries.filter((e) => isPosing(e) && e.statementId === row.id).map((e) => e.seq);
     const answers = pageEntries.filter((e): e is StatementAnsweredEntry => isAnswer(e) && e.statementId === row.id).map(answerOf);
