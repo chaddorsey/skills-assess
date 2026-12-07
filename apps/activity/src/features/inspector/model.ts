@@ -8,6 +8,7 @@
 import {
   ENGINE_BUDGET,
   ENGINE_TIMING,
+  IDEA_NODE_KINDS,
   LADDER_RUNGS,
   MODEL_SHOWN_EVENT,
   type AssistanceState,
@@ -40,6 +41,8 @@ import { candidates, explain, firedFromRecord, policySignals, type PolicyExplana
 import { inquiryOf } from "../../engine/state/pages";
 import type { LadderState } from "../../engine/ladder/index";
 import { presenterOf } from "../../engine/ladder/assist";
+import { ideaState } from "../../engine/state/ideas";
+import { curriculumFor } from "../../curricula/index";
 
 // What the inspector reads from the live engine (engine/index.ts Engine,
 // structurally: only features/engine.ts imports that module).
@@ -372,7 +375,9 @@ export function runRow(r: RunFacts): RunRow {
 
 // What the inspector needs of the page's simulation. Absent (null): an
 // unknown key, which has no engine, no lifecycle and no run data.
-export type InspectedSim = Pick<SimAdapter, "key" | "runLifecycle" | "runData" | "engine"> | null;
+// Plan 019, unit F8: and, when given, the pages and curriculum the Ideas tab's statement table is read from
+// (`ideasTable`); a sim given without them is looked up in the registry by its key (curricula/index.ts `resolveSim`).
+export type InspectedSim = (Pick<SimAdapter, "key" | "runLifecycle" | "runData" | "engine"> & Partial<Pick<SimAdapter, "pages" | "curriculum" | "vocabulary">>) | null;
 
 // The engine's views (Learner, Policy, Ladder, and the facts-based Runs
 // content) exist only when the adapter has an engine, for the live record and
@@ -393,9 +398,30 @@ export const INSPECTOR_TABS: readonly { readonly id: InspectorTab; readonly labe
 // Whether a tab is offered. An engine tab needs the adapter's engine and,
 // live, the engine actually constructed (`engine=causal`); a loaded file is
 // recomputed from the file, so it needs only the adapter's engine.
+// Plan 019, unit F8: the Ideas tab reads the curriculum's statements member (K2), not wildfire's table. On a
+// simulation with an engine it keeps the engine tabs' rule above (wildfire unchanged); on one without an engine it is
+// offered, live or loaded, exactly when the simulation's curriculum declares statements that reach its pages (flood:
+// yes; the Lab model, whose statements are proposed, and Connected Bio: no, so the tab stays absent as before).
 export function tabAvailable(tab: InspectorTab, sim: InspectedSim, live: boolean, liveEngine: boolean): boolean {
   if (!INSPECTOR_TABS.find((t) => t.id === tab)!.needsEngine) return true;
+  if (tab === "ideas" && !hasEngine(sim)) return ideasTable(sim) !== null;
   return hasEngine(sim) && (!live || liveEngine);
+}
+
+// Plan 019, unit F8: the statement table the Ideas tab files answers under, read from the simulation's curriculum
+// (`curriculum.statements.table`, curricula/index.ts `curriculumFor`). Null when no curriculum with statements reaches
+// the simulation's pages, and null when the curriculum lists its statements as PROPOSED (`curriculum.drafts`: the Lab
+// face, plan 016 L5): what the inspector should show for proposed statements is not decided (docs/completion/019-F8.md,
+// bail-out), so such a simulation keeps what it had before F8, no Ideas tab. The member's rows need only id, words and pages (contracts CurriculumStatement); the idea
+// nodes need each row's node too, so a table whose rows do not all carry `nodeId` and `nodeKind` gives [] (the tab
+// then lists the statements posed and answered, and says no table is available: IDEAS_NO_TABLE).
+export function ideasTable(sim: InspectedSim): readonly StatementRow[] | null {
+  if (sim === null) return null;
+  const curriculum = curriculumFor(sim);
+  const table = curriculum?.statements?.table;
+  if (table === undefined || curriculum!.drafts?.includes("statements")) return null;
+  const rows = table as readonly Partial<StatementRow>[];
+  return rows.every((r) => typeof r.nodeId === "string" && (IDEA_NODE_KINDS as readonly unknown[]).includes(r.nodeKind)) ? (table as readonly StatementRow[]) : [];
 }
 
 export interface GenericRun {
@@ -830,7 +856,11 @@ export interface IdeasView {
 export const IDEAS_NO_TABLE = "No statement table is available, so no idea nodes are listed. The statements posed and answered are below.";
 export const IDEAS_NO_STATEMENTS = "No statement has been posed in this record.";
 
-export function ideasView(entries: readonly EvidenceEntry[], table: readonly StatementRow[]): IdeasView {
+// `shownBy` (plan 019, unit F8): whether the nodes carry the engine's `shown-by` items (state/shown-by.ts), which
+// are realised by the engine's facts. True for a simulation with an engine (the derivation is the engine's own,
+// unchanged); false for one without (flood): its answers are filed under the table's nodes by the same fold
+// (state/ideas.ts `ideaState`, page by page), with no `shown-by` item, since no engine facts exist to realise one.
+export function ideasView(entries: readonly EvidenceEntry[], table: readonly StatementRow[], opts: { readonly shownBy?: boolean } = {}): IdeasView {
   const statements = entries.filter((e): e is StatementPosedEntry | StatementAnsweredEntry => e.kind === "statement");
   const answers = new Map<number, AnswerView[]>();
   for (const e of statements) {
@@ -855,7 +885,10 @@ export function ideasView(entries: readonly EvidenceEntry[], table: readonly Sta
 
   const rungs = [...new Set(entries.flatMap((e) => (e.rung === null ? [] : [e.rung])))];
   const pages = rungs.length === 0 ? [null] : rungs;
-  const carried = mergeAcrossPages(pages.map((r) => deriveState(entries, deriveFacts(entries, r), r, table)));
+  const carried =
+    opts.shownBy === false
+      ? { ideas: ideaState(entries.filter((e) => rungs.length === 0 || e.rung !== null), table) }
+      : mergeAcrossPages(pages.map((r) => deriveState(entries, deriveFacts(entries, r), r, table)));
   const known = new Set(table.map((r) => r.id));
   const unknown = [...new Set(statements.map((e) => e.statementId).filter((id) => !known.has(id)))];
   const kindOf = new Map<string, "knowledge" | "misconception">();
