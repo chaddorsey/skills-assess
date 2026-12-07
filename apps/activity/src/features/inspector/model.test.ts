@@ -90,6 +90,19 @@ describe("record rows", () => {
     expect(recordRow(ev({ kind: "rung", enteredRung: "a2p5", seq: 7, at: 3_500 }), 1_000)).toEqual({ seq: 7, t: "0:02.5", kind: "rung", what: "page a2p5", actor: "activity", assistance: null, source: null });
   });
 
+  it("shows a companion's frame and the page's ModelShown in the Record tab (plan 016, L3)", () => {
+    const lab = ev({ kind: "student-event", name: "StartedModel", data: {}, frame: "lab", actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null });
+    expect(summaryOf(lab)).toBe("[lab] StartedModel");
+    const own = ev({ kind: "student-event", name: "SimulationStarted", data: {}, actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null });
+    expect(summaryOf(own)).toBe("SimulationStarted");
+    const shown = ev({ kind: "student-event", name: "ModelShown", data: { from: "flooding-model", to: "lab:a2p5" }, frame: "lab", actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null });
+    expect(summaryOf(shown)).toBe("[lab] ModelShown: flooding-model → lab:a2p5");
+    const back = ev({ kind: "student-event", name: "ModelShown", data: { from: "lab:a2p5", to: "flooding-model" }, actor: "student", causeSeq: null, assistance: "unaided", supportSeq: null });
+    expect(summaryOf(back)).toBe("ModelShown: lab:a2p5 → flooding-model");
+    const saved = ev({ kind: "saved", item: "moment:s:3:5", itemKind: "moment", sessionId: "s", startedSeq: 3, pausedSeq: 5, page: "open", pieces: [], reproducible: false, reason: "r", frame: "lab", assistance: "unaided", supportSeq: null });
+    expect(summaryOf(saved)).toBe("[lab] saved the moment started at #3, paused at #5 (page open)");
+  });
+
   it("labels the family's actions, picks and sibling supports (plan 008, A6)", () => {
     const show = ev({ kind: "action-dispatched", source: "script", action: { type: "showSigns", presenter: "sibling", layout: "stagger", signs: [{ sibling: "chick", idea: "i1", text: "Uphill is faster." }, { sibling: "rabbit", idea: "i2", text: "Wind." }] } });
     expect(actorOf(show)).toBe("sibling");

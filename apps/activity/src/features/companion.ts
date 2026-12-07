@@ -23,8 +23,12 @@
 // located in its companion's frame; an action at the model that is not in view is refused (`refused`, "that model is
 // not in view"), never a silent switch.
 //
-// Not here (plan 016 L3): the companion's events reach no record yet. Its frame has its own LARA host, whose events
-// feed only the companion's run phase (for O2b); L3 gives them the page's one record with `frame`, and `ModelShown`.
+// Recording (plan 016, unit L3; section 3.4; evidence/frames.ts): the companion's frame has its own LARA host, whose
+// events enter the page's ONE record with `frame` = the companion simulation's key (and feed the companion's run phase,
+// for O2b); the record gives each companion simulation its own run tracker (EvidenceRecord.addFrame). The page's own
+// phase is fed only entries with no `frame`. Each tab press appends the page's `ModelShown` (contracts
+// MODEL_SHOWN_EVENT), data `{from, to}` naming the models (the page's own by its key, a companion as `<sim>:<page>`),
+// `frame` = the companion shown, absent when the page's own is shown.
 //
 // Debug: window.__hazbot.companion() (plain data), window.__hazbot.companionRefused (the reason, when refused).
 import { createBridge, createLaraHost, type Bridge, type LaraHost } from "@hazbot/sim-host";
@@ -41,6 +45,7 @@ import type {
   SimVocabulary,
 } from "@hazbot/contracts";
 import { createCompanionFrame } from "../sim-frame";
+import { modelShownDraft } from "../evidence/frames";
 import type { SimLookup } from "../sims/index";
 import type { EvidenceRecord } from "../evidence/record";
 import type { DebugHandle } from "../main";
@@ -259,8 +264,11 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
       if (!p) return;
       if (e.kind === "session") p.newSession();
       else if (e.kind === "rung") p.pageChanged();
-      else if (e.kind === "student-event") p.observe(e.name, e.data, e.seq);
+      // Plan 016, L3: the page's own events only (a companion's carry `frame`).
+      else if (e.kind === "student-event" && e.frame === undefined) p.observe(e.name, e.data, e.seq);
     };
+    // Plan 016, L3: each companion simulation's run tracker in the record (before any of its events can arrive).
+    for (const c of chosen.companions) record.addFrame(c.sim, c.adapter.runLifecycle ?? null);
     for (const e of record.entries()) feedHost(e);
     record.subscribe((e) => {
       feedHost(e);
@@ -303,6 +311,8 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
     row.append(list, reason);
     slot.prepend(row);
 
+    // A model as `ModelShown` names it: the page's own by its key, a companion by its tab id `<sim>:<page>`.
+    const modelName = (tab: string): string => (tab === HOST_TAB ? hostKey : tab);
     const phaseName = (tab: string): SimRunPhaseName | null => frames.get(tab)?.phase?.current.phase ?? null;
     // O2b: while the model in view runs, no other tab can be pressed.
     const blocked = (): boolean => phaseName(shown) === "running";
@@ -332,6 +342,8 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
       state.phase = c.adapter.runPhase?.create() ?? null;
       let seq = 0;
       host.subscribe((e) => {
+        // Plan 016, L3: into the page's one record, with the companion's frame.
+        record.appendStreamEvent(e, c.sim);
         state.phase?.observe(e.name, e.data, ++seq);
         render();
       });
@@ -346,8 +358,11 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
       const state = frames.get(tab);
       if (!state) return;
       if (!state.iframe) create(state);
+      const from = shown;
       shown = tab;
       for (const f of frames.values()) if (f.iframe) f.iframe.hidden = f.tab !== shown;
+      // Plan 016, L3: the student's press, in the record (render follows through the record's listener).
+      record.append(modelShownDraft(modelName(from), modelName(tab), tab === HOST_TAB ? null : state.sim));
       render();
     }
 

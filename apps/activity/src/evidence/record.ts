@@ -21,6 +21,7 @@ import { orderedStatement, statementLinkProblem, statementProblem } from "./stat
 import { orderedTimeCourse, timeCourseLinkProblem, timeCourseProblem } from "./time-course";
 import type { EvidenceStore } from "./store";
 import { upgradeEntry } from "./upgrade";
+import { frameProblem } from "./frames";
 
 type Stamped = "seq" | "at" | "rung" | "assistance" | "supportSeq";
 // (`kept` is part of the subject: the hook may read it.)
@@ -50,7 +51,14 @@ export interface EvidenceRecord {
   // Returns the entry, or null while the event is HELD (see pendEcho): it is
   // then appended, in arrival order, as soon as the expectation it waits on
   // is bound, cancelled or runs out.
-  appendStreamEvent(e: StreamEvent): EvidenceEntry | null;
+  appendStreamEvent(e: StreamEvent, frame?: string): EvidenceEntry | null;
+  // Plan 016, unit L3 (evidence/frames.ts): `appendStreamEvent(e, frame)` appends a companion simulation's event with
+  // `frame` (absent: the page's own simulation). `addFrame(frame, lifecycle)` gives that frame its own run tracker,
+  // fed only its own events (and every page load), rebuilt from the entries the record already holds; an open span
+  // the rebuild finds abandoned by a page load that the record does not yet say was abandoned is appended as
+  // `abandoned` now. The page's own tracker sees only entries with no frame. A frame with no tracker is recorded and
+  // opens no run. Adding a frame twice does nothing.
+  addFrame(frame: string, lifecycle: SimRunLifecycle | null): void;
   // The simulation logs what Hazbot does to it exactly as if the student had
   // done it (plan KE4). Whoever causes such an event registers it BEFORE
   // causing it, with this call, and gets a ticket:
@@ -142,7 +150,10 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
   for (const e of log) {
     if (e.seq > seq) seq = e.seq;
     if (e.kind === "rung") rung = e.enteredRung;
-    else if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+    // Plan 016, L3: the page's own tracker sees only its own events (no `frame`); a companion's go to addFrame's.
+    else if (e.kind === "student-event") {
+      if (e.frame === undefined) tracker.observe(e.name, e.data, e.seq);
+    }
     // Plan 018, X1 Defect 1: each earlier load of the page, as the derivation reads it (runs.ts).
     else if (e.kind === "session") tracker.observeSession?.(e.seq);
   }
@@ -161,8 +172,11 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
   // here so the exported bytes do not depend on how a draft was built.
   const complete = (draft: EvidenceDraft): object => {
     if (draft.kind === "student-event") {
-      const { assistance, supportSeq, actor, causeSeq, ...rest } = draft;
-      const subject = { ...rest, actor: actor ?? "student", causeSeq: causeSeq ?? null };
+      const { assistance, supportSeq, actor, causeSeq, frame, ...rest } = draft;
+      // Plan 016, L3: `frame` after `data`, and only when given (an entry with none keeps its bytes).
+      const problem = frameProblem(draft);
+      if (problem !== null) throw new Error(`student-event entry refused: ${problem}`);
+      const subject = { ...rest, ...(frame !== undefined ? { frame } : {}), actor: actor ?? "student", causeSeq: causeSeq ?? null };
       const stamp = assistance !== undefined && supportSeq !== undefined ? UNAIDED : assistFor(subject);
       return {
         ...subject,
@@ -275,7 +289,7 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
   };
   // Stream events waiting, in arrival order, for the head one's expectation
   // to be bound, cancelled or run out. While any wait, every new one waits too.
-  const held: { e: StreamEvent; t: number }[] = [];
+  const held: { e: StreamEvent; t: number; frame: string | undefined }[] = [];
   const schedule = opts.schedule ?? ((fn: () => void, ms: number) => setTimeout(fn, ms));
 
   const append = (draft: EvidenceDraft): EvidenceEntry => {
@@ -293,19 +307,24 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     return entry;
   };
 
-  // Appends one stream event that arrived at `t`, unless it must wait.
-  const settleStreamEvent = (e: StreamEvent, t: number): EvidenceEntry | null => {
+  // Plan 016, L3: each companion frame's tracker (addFrame), in the order added.
+  const frameTrackers = new Map<string, SimRunTracker>();
+
+  // Appends one stream event that arrived at `t`, unless it must wait. `frame`: a companion's (absent: the page's own).
+  const settleStreamEvent = (e: StreamEvent, t: number, frame: string | undefined): EvidenceEntry | null => {
     const causeSeq = claimEcho(e.name, t);
     if (causeSeq === "hold") return null;
     const entry = append({
       kind: "student-event",
       name: e.name,
       data: e.data,
+      ...(frame !== undefined ? { frame } : {}),
       actor: causeSeq === null ? "student" : "hazbot",
       causeSeq,
     });
-    const r = tracker.observe(e.name, e.data, entry.seq);
-    if (r.kind === "abandoned") append({ kind: "abandoned", startedSeq: r.startedSeq });
+    const own = frame === undefined ? tracker : frameTrackers.get(frame);
+    const r = own ? own.observe(e.name, e.data, entry.seq) : null;
+    if (r?.kind === "abandoned") append({ kind: "abandoned", startedSeq: r.startedSeq });
     return entry;
   };
 
@@ -317,8 +336,8 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     releasing = true;
     try {
       while (held.length > 0) {
-        const { e, t } = held[0]!;
-        const entry = settleStreamEvent(e, t);
+        const { e, t, frame } = held[0]!;
+        const entry = settleStreamEvent(e, t, frame);
         if (entry === null) {
           waitFor(e.name);
           return;
@@ -347,18 +366,18 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
 
   const self: EvidenceRecord = {
     append,
-    appendStreamEvent(e) {
+    appendStreamEvent(e, frame) {
       const t = now();
       if (held.length > 0) {
-        held.push({ e, t });
+        held.push({ e, t, frame });
         release();
         const entry = released.get(e) ?? null;
         released.clear();
         return entry;
       }
-      const entry = settleStreamEvent(e, t);
+      const entry = settleStreamEvent(e, t, frame);
       if (entry === null) {
-        held.push({ e, t });
+        held.push({ e, t, frame });
         waitFor(e.name);
       }
       return entry;
@@ -391,6 +410,21 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     },
     expectEcho(name, causeSeq, ttlMs) {
       self.pendEcho(name, ttlMs).bind(causeSeq);
+    },
+    addFrame(frame, lifecycle) {
+      if (frameTrackers.has(frame)) return;
+      const t = trackerOf(lifecycle);
+      frameTrackers.set(frame, t);
+      const recorded = new Set<number>();
+      for (const e of log) if (e.kind === "abandoned") recorded.add(e.startedSeq);
+      const missing: number[] = [];
+      for (const e of [...log]) {
+        if (e.kind === "session") {
+          const r = t.observeSession?.(e.seq);
+          if (r?.kind === "abandoned" && !recorded.has(r.startedSeq)) missing.push(r.startedSeq);
+        } else if (e.kind === "student-event" && e.frame === frame) t.observe(e.name, e.data, e.seq);
+      }
+      for (const startedSeq of missing) append({ kind: "abandoned", startedSeq });
     },
     setRung(id) {
       rung = id;

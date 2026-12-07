@@ -15,6 +15,7 @@ import {
   type SimRunPhase,
   type SimRunPhases,
 } from "@hazbot/contracts";
+import { frameProblem } from "./frames";
 
 // Saved runs (plan 005, unit V1; K1–K6, K8; V7: K9, K11, K12). Pure: no
 // clock, no DOM, no content store (folds never read content). Five parts:
@@ -85,6 +86,10 @@ const KEYS = {
   attachment: ["kind", "op", "item", "stance", "thinkingSeq", "assistance", "supportSeq"],
 } as const;
 const STAMPS = ["seq", "at", "rung"];
+// Plan 016, unit L3: optional fields (absent on every entry written before L3). `frame` on `saved`: the companion
+// simulation the item came from (evidence/frames.ts); absent for the page's own. A saved Lab span's link to its run
+// (savedRunLinkProblem, itemOf) is plan 016 L6's, not L3's.
+const OPTIONAL: { readonly [kind: string]: readonly string[] } = { saved: ["frame"] };
 // The record fills these from its assist hook when a draft leaves them out.
 const FILLED = ["assistance", "supportSeq"];
 
@@ -101,7 +106,8 @@ const isSavedRunKind = (x: unknown): x is "saved" | "unsaved" | "attachment" => 
 export function savedRunProblem(x: unknown): string | null {
   if (!isRecord(x) || !isSavedRunKind(x.kind)) return null;
   const allowed: readonly string[] = KEYS[x.kind];
-  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !STAMPS.includes(k));
+  const optional = OPTIONAL[x.kind] ?? [];
+  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !STAMPS.includes(k) && !optional.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a ${x.kind} entry`;
   const missing = allowed.find((k) => !(k in x) && !FILLED.includes(k));
   if (missing !== undefined) return `field "${missing}" is missing`;
@@ -132,7 +138,7 @@ export function savedRunProblem(x: unknown): string | null {
   if (x.reproducible ? x.reason !== null : !isText(x.reason)) {
     return x.reproducible ? "a reproducible item has no reason" : "an item that is not reproducible needs a reason";
   }
-  return null;
+  return frameProblem(x);
 }
 
 // Why `x` cannot follow `earlier` in a record; null when it can (or when it is
@@ -177,6 +183,8 @@ export function orderedSavedRun(x: SavedRunDraft): object {
     pieces: [...x.pieces],
     reproducible: x.reproducible,
     reason: x.reason,
+    // Plan 016, L3: last, only when given.
+    ...(x.frame !== undefined ? { frame: x.frame } : {}),
   };
 }
 
