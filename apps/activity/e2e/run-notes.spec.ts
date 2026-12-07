@@ -235,7 +235,8 @@ for (const c of [FLOOD, WILDFIRE]) {
     const second = c.name === "flood" ? "Heavier rain, same river" : "Less wind, slower spread";
     await inputB.fill(second);
     await shot(page, `${c.name}-06-add-a-note-open`);
-    await page.getByTestId("saved-runs-heading").click();
+    // The shelf's heading (it has an id, no test id); a bounded click, so a wrong target fails instead of waiting.
+    await page.locator("#saved-runs-heading").click({ timeout: 30_000 });
     await expect(b.getByTestId("saved-card-note-text")).toHaveText(second);
     await expect(b.getByTestId("saved-card-add-note")).toHaveCount(0);
     notes.added = await checkCard(page, itemB, "note added");
