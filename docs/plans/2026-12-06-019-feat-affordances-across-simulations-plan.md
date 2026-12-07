@@ -694,6 +694,20 @@ before this.
 - **Depends on:** A2; OD10, OD11 (proceed on the guesses behind switches off by default).
 - **Done when:** `page-change.spec.ts` UNEDITED; a new spec moves a1p7 → a2p1 between runs on flood with the record
   carrying on (one `rung` entry), refused while a run is open.
+- **Amended 2026-12-07 (orchestrator-named edits, direct consequences of F6):** F6 bailed out on four expected values
+  that pinned "flood has no page order and no page tours". Edited by the orchestrator, old values kept in comments:
+  (1) `curricula/capabilities.test.ts` gains `afterF6` (= `afterL8` with flood's `page-tour` and `page-change` ON;
+  were `no("scripts tour-<page>")`, `no("curriculum.pageOrder")`) and `pinsToday` compares against it;
+  (2) `curricula/curricula.test.ts` pins flood's `pageOrder` to a1p7, a2p1, a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5
+  (was undefined); (3) `sims/flooding-model/surface.test.ts` known-scripts list and (4) `claims/moves.test.ts` flood
+  script keys gain the nine `tour-<page>` names (were `tour, claims-demo`). Open, not decided: whether flood's page
+  tours get `tour:<page>` moves in contracts' `claim-moves.ts` as wildfire's do.
+- **Open before DF3 turns `nextpage=1` on (F6 report, 2026-12-07):** after "Next page" on flood the record and frame
+  move to the next page, but statements, situations, facts, glosses, resources and the open view keep the page they
+  loaded on, so an a1p7 statement could be posed on a2p1. Orchestrator's best guess: make flood's page change a full
+  page navigation (the record persists), rather than teaching every feature to read the record's current page.
+  Not verified in a browser by F6: the statement card blocking the button, the unsaved-run line, tours on pages
+  other than a1p7, a tour after "Next page", a tour alongside the chooser, resources or glosses.
 
 ### F7: the Lab model and Connected Bio declared
 

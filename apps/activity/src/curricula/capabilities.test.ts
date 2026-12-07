@@ -290,6 +290,19 @@ export const afterL8: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 019, unit F6 (orchestrator-named edit, 2026-12-07; see plan 019 6e): F6 gives flood's curriculum its page order
+// (`FLOOD_PAGE_ORDER`, nine pages) and flood's adapter the nine `tour-<page>` scripts, both PROPOSED and behind
+// `nextpage=1` / `tour=1`. Old values, from `afterL8["flooding-model"]`: page-tour no("scripts tour-<page>");
+// page-change no("curriculum.pageOrder"). `afterL8` is kept as it was.
+export const afterF6: { readonly [K in Key]: Capabilities } = {
+  ...afterL8,
+  "flooding-model": {
+    ...afterL8["flooding-model"],
+    "page-tour": ON,
+    "page-change": ON,
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -298,8 +311,9 @@ const pinsToday = (i: number): void => {
   // Plan 016, unit L5 (named edit; was `afterL4[key]`): `afterL5`. Unit L6 (named edit; was `afterL5[key]` after the
   // merge): `afterL6`, which is `afterL5` except the Lab's saved-runs row. Unit L7 (named edit; was `afterL6[key]`):
   // `afterL7`, which is `afterL6` except the Lab's scripts and page-tour rows. Unit L8 (named edit; was `afterL7[key]`):
-  // `afterL8`, which is `afterL7` except the Lab's situations and wordless-ladder rows.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterL8[key]]);
+  // `afterL8`, which is `afterL7` except the Lab's situations and wordless-ladder rows. Plan 019 unit F6 (named edit;
+  // was `afterL8[key]`): `afterF6`, which is `afterL8` except flood's page-tour and page-change rows.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterF6[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

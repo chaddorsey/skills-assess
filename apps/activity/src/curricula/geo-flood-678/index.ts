@@ -47,6 +47,12 @@ export interface FloodCurriculumParts {
 
 export const FLOOD_CURRICULUM_ID = "geo-flood-678";
 
+// K12 (plan 019, unit F6; OD10, proceeding on the best guess): the order of the nine flood pages "Next page" follows:
+// Concord's own (sequence 678; the same order as contracts' FLOOD_PAGE_IDS, checked in features/page-change-flood.test.ts).
+// The open page is not in it, so it has no control. Read only with `nextpage=1` (features/page-change.ts), off by
+// default until DF3; the button's words are the existing, unreviewed PAGE_CHANGE_WORDS (the owner's: OD10).
+export const FLOOD_PAGE_ORDER = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"] as const;
+
 export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
   id: FLOOD_CURRICULUM_ID,
   title: "GEO flood (Concord sequence 678)",
@@ -88,6 +94,8 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
   openPages: FLOOD_OPEN_PAGES,
   // K11 (unit A2): contracts' FLOOD_OPENING, unchanged (page a1p7; its captions and questions are the owner's).
   opening: FLOOD_OPENING,
+  // K12 (plan 019, unit F6; OD10): Concord's order, above.
+  pageOrder: FLOOD_PAGE_ORDER,
   // K15 (plan 016, unit L2; 6b.2 Addition 2): the open flood page hosts the Lab water model, each of its two setups its
   // own tab (owner answers O4: the open page only; O5: each setup its own companion choice). The tab row's words are
   // contracts' generated FLOOD_COMPANION_WORDS (rows W-CO-*, all draft: OL4, the owner's alone).
