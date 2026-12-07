@@ -13,6 +13,7 @@ import type {
   EvidenceRef,
   FloodIdeaTargetId,
   FloodLadderTargetId,
+  LabLadderTargetId,
   IdeaSource,
   IdeaTargetId,
   IntentName,
@@ -265,7 +266,8 @@ export interface SupportEntry extends EntryBase {
   // target the flood statement's id. Again only the type widens.
   // Plan 018, unit L2: a rung of the flood ladder (behind flood-ladder=1) is a
   // support on a flood ladder target (FLOOD_LADDER_TARGET_IDS). Type only.
-  readonly target: EngineTargetId | IdeaTargetId | FloodIdeaTargetId | FloodLadderTargetId;
+  // Plan 016, unit L8: a rung of the Lab's ladder (LAB_LADDER_TARGET_IDS; PROPOSED, no page mounts it yet). Type only.
+  readonly target: EngineTargetId | IdeaTargetId | FloodIdeaTargetId | FloodLadderTargetId | LabLadderTargetId;
   readonly ladderRung: LadderRung;
   // Who chose it: `rules` is the engine's policy, `model` an external proposer.
   readonly source: Source;

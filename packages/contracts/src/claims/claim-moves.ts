@@ -24,6 +24,7 @@
 import type { ConcordMoveMapping, MoveChannel, MoveEntry, MoveNotBuilt, MovePages } from "./claim-reach";
 import { FLOOD_BAR_ANCHORS } from "../sims/flooding-model";
 import { FLOOD_AFFORDANCES } from "./claim-affordances";
+import { LAB_AFFORDANCES } from "./claim-affordances-lab";
 
 const ALL_WILDFIRE: MovePages = { sim: "wildfire-model", pages: "every" };
 const ALL_FLOOD: MovePages = { sim: "flooding-model", pages: "every" };
@@ -1383,3 +1384,183 @@ export const CONCORD_MOVES: readonly ConcordMoveMapping[] = [
   { concord: "orient to the interface", moves: ["tour:a2p3", "tour:a2p4", "tour:a2p5", "script:flood-tour", "ladder:graph-tab", "ladder:setup-button", "tour:affordance"], avatarCannot: null, note: "The page tours, the wordless rungs and the per-affordance tours (G14)." },
   { concord: "teacher background", moves: [], avatarCannot: "Teacher-facing: content for the teacher, not a move toward a student.", note: "" },
 ];
+
+// ---- Plan 016, unit L8 (section 6b.3 L8; section 4.4's table): the scaffolding moves for the Lab water model and the
+// companion. EVERY ONE IS PROPOSED (the Lab's claims content and tours are the owner's alone, OL13, and stay PROPOSED,
+// built on in draft: the owner's answers of 2026-12-07 in plan 016 6b.3 L7). Kept OUT of MOVES, FLOOD_RULE_MOVES and
+// FLOOD_LADDER_MOVES on purpose, as FLOOD_SIGN_MOVE is: every menu, menu fixture and snapshot schema keeps its bytes. A
+// Lab menu carries the first two only when its caller passes them (the Lab face's `claims.ruleMoves`, read with the menu
+// option `floodRules`, or a `moves` table given to the claims part); nothing on a page does so yet (no page mounts the
+// Lab's situations: docs/completion/016-L8.md). No move here needs a new action type, target kind, rejection code or
+// hold: the actions are lookAt, pointAt, pulse, clearPulse, goHome and emote at anchors and regions of the page's
+// vocabulary (the Lab's, and the companion's tab anchors `model-tab:<sim>:<page>` of features/companion.ts, unit L7).
+const L8_FILES = {
+  situations: "apps/activity/src/curricula/geo-flood-678/situations.ts",
+  labSituations: "apps/activity/src/claims/lab-situations.ts",
+  companionSituations: "apps/activity/src/claims/companion-situations.ts",
+  labTargets: "apps/activity/src/engine/ladder/lab-targets.ts",
+  companion: "apps/activity/src/features/companion.ts",
+  labAffordances: "packages/contracts/src/claims/claim-affordances-lab.ts",
+} as const;
+
+const LAB_PAGES: MovePages = { sim: "lab", pages: ["a2p5", "a3p2"] };
+const OPEN_FLOOD: MovePages = { sim: "flooding-model", pages: ["open"] };
+const moveOf = (id: string): MoveEntry => {
+  const m = MOVES.find((x) => x.id === id);
+  if (m === undefined) throw new Error(`claim-moves: no move ${id} in MOVES`);
+  return m;
+};
+const PROPOSED_L8 = "PROPOSED (plan 016 L8): runs only where the Lab's claims member runs, which is refused without drafts=1 (features/scaffold-words.ts draftMembersRefusal; the Lab face's drafts).";
+
+// `pose:flood-card` widened to the Lab's two guided pages (section 4.4: "pose:flood-card with ST-F-034 or ST-F-035 ... a
+// Lab seen-enough moment for that claim, the Lab model in view and not running"). The same move as MOVES' row (the
+// statement card of features/flood-statement.ts, which poses the Lab face's statements on a Lab page since unit L5),
+// with the `rule` channel: the Lab situations row R-lab-card raises it.
+export const LAB_CARD_MOVE: MoveEntry = {
+  ...moveOf("pose:flood-card"),
+  channels: ["rule", "debug-handle"],
+  trigger:
+    "The Lab situations row R-lab-card (curricula/geo-flood-678/situations.ts LAB_SITUATION_ROWS): a Lab seen-enough moment (the Lab facts' first read at which ST-F-034's or ST-F-035's condition holds on its page, sims/lab/facts/fold.ts) for a claim with no earlier answer; once per claim per page visit. Checked by the moment check (claims/pick.ts checkMomentPick) against a Lab claims part. Refused by the card's own rules (a span open, the statement not of the page).",
+  where: [LAB_PAGES],
+  limits: [PROPOSED_L8, "On a Lab menu only when the caller passes it (the Lab face's claims.ruleMoves with the menu option floodRules)."],
+  code: [
+    { file: L8_FILES.situations, symbol: "LAB_SITUATION_ROWS" },
+    { file: L8_FILES.labSituations, symbol: "deriveLabCandidates" },
+    { file: F.floodStatement, symbol: "mountFloodStatement" },
+  ],
+};
+
+// `tour:affordance` widened to the Lab (section 4.4: "the Lab model is in view and the mechanism's reveal names an
+// affordance not yet used"). The Lab's tours are unit L7's (LAB_AFFORDANCES, PROPOSED).
+export const LAB_TOUR_MOVE: MoveEntry = {
+  ...moveOf("tour:affordance"),
+  channels: ["rule", "script"],
+  trigger:
+    "The Lab situations row R-lab-tour (curricula/geo-flood-678/situations.ts LAB_SITUATION_ROWS): a Lab span closed (Reset or a template change) on a guided Lab page while a claim of the page has no seen-enough moment and an affordance its path needs, whose use the record can show, has not been used on the page; once per affordance per page visit. Or ?affordance=<id> at page load (unit L7). Checked by checkPick against a Lab claims part.",
+  where: [LAB_PAGES],
+  reaches: LAB_AFFORDANCES.filter((a) => a.tour !== null).map((a) => a.id),
+  reachesBasis: "The Lab affordances with a tour (claim-affordances-lab.ts LAB_AFFORDANCES, unit L7, PROPOSED).",
+  limits: [PROPOSED_L8, "An affordance whose use the record cannot show (model-view) is never raised by the row: it would be raised at every span's close."],
+  code: [
+    { file: L8_FILES.situations, symbol: "LAB_SITUATION_ROWS" },
+    { file: L8_FILES.labSituations, symbol: "deriveLabCandidates" },
+    { file: L8_FILES.labAffordances, symbol: "LAB_AFFORDANCES" },
+  ],
+};
+
+// The Lab's ladder targets as moves, `ladder:lab-<affordance>` (contracts LAB_LADDER_TARGET_IDS), on flood's L2 pattern:
+// wordless rungs 1 to 3 (look; point and ring; an encouraging gesture, then point and ring again: no Lab control has a
+// standing spot). The rule channel only: the Lab situations' R-lab-tour starts it on its affordance where the page has
+// the ladder on (machinery: no page mounts it yet).
+export const LAB_LADDER_MOVES: readonly MoveEntry[] = LAB_AFFORDANCES.flatMap((a): MoveEntry[] => {
+  const anchor = a.targets.find((t) => t.kind === "anchor");
+  if (anchor === undefined || anchor.kind !== "anchor" || a.use.kind === "not-observable") return [];
+  return [
+    {
+      id: `ladder:lab-${a.id}`,
+      kind: "ladder-target",
+      who: "hazbot",
+      what: `A wordless Lab ladder episode on ${a.id} (anchor ${anchor.id}): Hazbot looks at it (1), points at it with a ring (2), points with a ring again after an encouraging gesture (3; no Lab control has a standing spot). The ring is cleared when the episode ends.`,
+      tier: "indicate",
+      actions: ["lookAt", "pointAt", "pulse", "emote"],
+      rung: 1,
+      channels: ["rule"],
+      trigger: "The Lab situations row R-lab-tour on this affordance, where the page's ladder is on (no page mounts it yet: plan 016 L8 builds the member and the target table).",
+      switches: [],
+      writes: ["support", "action-dispatched", "uptake"],
+      assistance: "cued",
+      assistanceNote: "As flood's ladder: the student's use of the affordance during the episode or its grace period is stamped cued with the support of the highest rung reached.",
+      words: "none",
+      where: [{ sim: "lab", pages: a.pages }],
+      aimsAt: ["produced"],
+      aimsAtNone: null,
+      scope: "items",
+      reaches: [a.id],
+      reachesBasis: `The target's anchor ${anchor.id} is the affordance's anchor in claim-affordances-lab.ts LAB_AFFORDANCES.`,
+      menu: { offered: true },
+      limits: [PROPOSED_L8, "Rungs 1 to 3 only: no rung opens anything, presses anything or speaks."],
+      code: [
+        { file: L8_FILES.labTargets, symbol: "LAB_LADDER_TARGETS" },
+        { file: L8_FILES.labSituations, symbol: "labProposalOf" },
+      ],
+    },
+  ];
+});
+
+// `tour:model-tab` (section 4.4): Hazbot tours the model tab of the open flood page's companion. The tour itself is unit
+// L7's (features/companion.ts modelTabTourScript; contracts MODEL_TAB_TOUR, PROPOSED), played today only with
+// tour=model-tab at page load. The companion row R-co-model-tab raises it. Not on any menu: its pointing is at a tab
+// anchor of our page (model-tab:<sim>:<page>), which no claim's affordance table holds, so checkPick's G14 pointing
+// check would refuse it; the companion row is its check (an effect claim exposed or better, its mechanism with nothing).
+export const MODEL_TAB_TOUR_MOVE: MoveEntry = {
+  id: "tour:model-tab",
+  kind: "tour",
+  who: "hazbot",
+  what: "A short wordless Hazbot tour of the companion's model tab on the open flood page: look at the tab, point at it, ring it, wait, clear the ring, go home. Nothing is pressed.",
+  tier: "indicate",
+  actions: ["lookAt", "pointAt", "pulse", "clearPulse", "goHome"],
+  rung: null,
+  channels: ["rule", "script"],
+  trigger:
+    "The companion row R-co-model-tab (curricula/geo-flood-678/situations.ts COMPANION_SITUATION_ROWS, read by claims/companion-situations.ts): on a host page with the Lab as its companion, an effect claim (ST-F-011 or ST-F-014, the host's end of a link pair) has exposed or better evidence in the host model, its mechanism claim (ST-F-034 or ST-F-035) has none in either model, and the host model is in view; once per pair per page visit. Or tour=model-tab at page load (unit L7).",
+  switches: [],
+  writes: ["action-dispatched", "action-rejected"],
+  assistance: null,
+  assistanceNote: NO_STAMP_OUTSIDE_EPISODE,
+  words: "none",
+  where: [OPEN_FLOOD],
+  aimsAt: ["produced"],
+  aimsAtNone: null,
+  scope: "any-claim",
+  reaches: [],
+  reachesBasis: "Points only at the companion's tab anchor model-tab:<sim>:<page> for the setup that reveals the mechanism (features/companion.ts modelTabAnchor).",
+  menu: { offered: false, why: "Machinery only (plan 016 L8): posing on the open page waits for plan 019 F5 (open-statements=1); the tab is no affordance of a claim's table, so the companion row, not the menu, is its check." },
+  limits: [PROPOSED_L8, "The tab tour's script is unit L7's, PROPOSED (docs/pedagogy/review/affordance-tours-lab.md)."],
+  code: [
+    { file: L8_FILES.situations, symbol: "COMPANION_SITUATION_ROWS" },
+    { file: L8_FILES.companionSituations, symbol: "deriveCompanionCandidates" },
+    { file: L8_FILES.companion, symbol: "modelTabTourScript" },
+  ],
+};
+
+// `ask:link` (new, section 4.4; OL9 "a draft row asking which saved item shows why", the owner's alone): the card or the
+// words box asks which saved item shows why; attaching an item is the answer (an idea carrying items of both frames is a
+// linked piece, claims/linked.ts). Its words are draft rows W-LK-* (contracts LAB_LINK_WORDS, generated from the authored
+// flood wording file's `labLink`). The companion row R-co-link raises it.
+export const ASK_LINK_MOVE: MoveEntry = {
+  id: "ask:link",
+  kind: "elicitation",
+  who: "activity",
+  what: "The page asks, in its card or the words box, which of the student's saved runs shows why (a draft question); the student answers by attaching a saved item, which makes an idea with items of both models a linked piece.",
+  tier: null,
+  actions: [],
+  rung: null,
+  channels: ["rule"],
+  trigger:
+    "The companion row R-co-link (curricula/geo-flood-678/situations.ts COMPANION_SITUATION_ROWS, read by claims/companion-situations.ts): on a host page with the Lab as its companion, a link pair's effect claim has exposed or better evidence in the host model, its mechanism claim has a Lab seen-enough moment (exposed) on the companion, and no linked piece for the pair exists (claims/linked.ts linkedPieces); once per pair per page visit.",
+  switches: ["statements=1"],
+  writes: ["support"],
+  assistance: "prompted-content",
+  assistanceNote: "An item attached after the ask would carry the ask's support (as a card answer does); not built: no page carries the ask yet.",
+  words: "draft-rows",
+  where: [OPEN_FLOOD],
+  aimsAt: ["stated"],
+  aimsAtNone: null,
+  scope: "statement",
+  reaches: [],
+  reachesBasis: "Matched by the mechanism claim of the link pair (claims/linked.ts linkPairs).",
+  menu: { offered: false, why: "Machinery only (plan 016 L8): no page carries the ask until plan 019 F5 builds the open page's posing (open-statements=1); its words are draft rows (OL9)." },
+  limits: [PROPOSED_L8, "Its words are the draft row W-LK-ask-link (OL9, the owner's alone); shown only with drafts=1 and marked."],
+  code: [
+    { file: L8_FILES.situations, symbol: "COMPANION_SITUATION_ROWS" },
+    { file: L8_FILES.companionSituations, symbol: "deriveCompanionCandidates" },
+    { file: "apps/activity/src/claims/linked.ts", symbol: "linkedPieces" },
+  ],
+};
+
+// The Lab face's rule moves (labFace.claims.ruleMoves): what a Lab menu built with `floodRules` appends.
+export const LAB_RULE_MOVES: readonly MoveEntry[] = [LAB_CARD_MOVE, LAB_TOUR_MOVE];
+// The moves a Lab pick is checked against (claims/pick.ts checkPick and checkMomentPick, `moves`).
+export const LAB_PICK_MOVES: readonly MoveEntry[] = [LAB_CARD_MOVE, LAB_TOUR_MOVE, ...LAB_LADDER_MOVES];
+// The companion's moves (machinery only until plan 019 F5).
+export const COMPANION_MOVES: readonly MoveEntry[] = [MODEL_TAB_TOUR_MOVE, ASK_LINK_MOVE];

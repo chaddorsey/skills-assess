@@ -297,3 +297,21 @@ test('L6a: the Lab run card rows are 2 drafts W-RC-lab-*, outside every other li
   mut((x) => { x.labRunCard.push({ ...x.labRunCard[0] }); }, /row id W-RC-lab-template appears twice/);
   mut((x) => { x.labRunCard = {}; }, /labRunCard is not a list/);
 });
+
+// Plan 016, unit L8: the words of the move ask:link (W-LK-*), under the document's own key `labLink`: all draft (OL9, the
+// owner's alone), checked by W0's rules, written to their own table; every other table and the review sheet unchanged.
+import { LAB_LINK_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('L8: the ask:link rows are 1 draft W-LK-*, outside every other list; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
+  const d = doc();
+  assert.deepEqual(d.labLink.map((r) => [r.id, r.status, r.section, r.text]), [['W-LK-ask-link', 'draft', 'W-LK', 'Which of your saved runs shows why?']]);
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard]) assert.ok(list.every((r) => !r.id.startsWith('W-LK-')));
+  const ts = read(LAB_LINK_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.labLink.map(rowLine));
+  for (const f of [TS_OUT, STARTERS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-LK-'), f);
+  assert.equal(build().labLinkTs, ts);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.labLink[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-LK-ask-link: an ask:link row is approved/);
+  mut((x) => { x.labLink[0].id = 'W-LK-Ask'; }, /row id "W-LK-Ask" is not W-LK-<name>/);
+  mut((x) => { x.labLink.push({ ...x.labLink[0] }); }, /row id W-LK-ask-link appears twice/);
+  mut((x) => { x.labLink = {}; }, /labLink is not a list/);
+});
