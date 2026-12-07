@@ -11,8 +11,12 @@ export type GlossLine =
   | { readonly row: string; readonly partByValue: { readonly [value: string]: number } }
   | { readonly row: string; readonly allParts: true };
 
+// Plan 019, unit F3: `field` (optional, absent in every flood entry): the event's data must carry this key, and then
+// `values` (if given), the line's `partByValue` and an anchor by value read that key's value instead of `value`. Wildfire
+// logs one event name for several controls (ZoneUpdated with `moisture`, `vegetation` or `terrain`; WindUpdated with
+// `speed` or `angle`), so the key says which control was used.
 export type GlossWhen =
-  | { readonly event: string; readonly values?: readonly string[]; readonly reason?: string }
+  | { readonly event: string; readonly values?: readonly string[]; readonly reason?: string; readonly field?: string }
   | { readonly seenFlooded: true };
 
 export interface GlossSpec {
