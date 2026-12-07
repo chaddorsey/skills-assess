@@ -1,0 +1,49 @@
+// Plan 019, unit A7: flood's gloss table (K7) and its types, moved here VERBATIM from features/glosses.ts (which re-exports every name below, so its
+// readers and tests are unchanged) so the flood curriculum can carry it as a member. Data only: this file imports
+// nothing but contracts (curricula/geo-flood-678/index.ts's rule: sims/ may import it).
+
+// ---- The table ---------------------------------------------------------------------------------------------------
+
+// One line of a gloss: a W row's one string, one of its parts, or a part chosen by the triggering event's value.
+export type GlossLine =
+  | { readonly row: string }
+  | { readonly row: string; readonly part: number }
+  | { readonly row: string; readonly partByValue: { readonly [value: string]: number } }
+  | { readonly row: string; readonly allParts: true };
+
+export type GlossWhen =
+  | { readonly event: string; readonly values?: readonly string[]; readonly reason?: string }
+  | { readonly seenFlooded: true };
+
+export interface GlossSpec {
+  readonly id: string;
+  readonly lines: readonly GlossLine[];
+  // The anchor id, or one per event value (the gauge tabs).
+  readonly anchor: string | { readonly [value: string]: string };
+  readonly when: GlossWhen;
+}
+
+export const FLOOD_GLOSSES: readonly GlossSpec[] = [
+  { id: "amount-of-rain", lines: [{ row: "W4-amount-of-rain" }], anchor: "rain-intensity", when: { event: "RainIntensityUpdated" } },
+  { id: "extreme", lines: [{ row: "W4-extreme" }], anchor: "rain-intensity", when: { event: "RainIntensityUpdated", values: ["Ext"] } },
+  { id: "storm-duration", lines: [{ row: "W4-storm-duration" }], anchor: "rain-duration", when: { event: "StormDurationUpdated" } },
+  { id: "starting-water-level", lines: [{ row: "W4-starting-water-level" }], anchor: "starting-water-level", when: { event: "StartingWaterLevelUpdated" } },
+  { id: "levee", lines: [{ row: "W4-levee-word" }, { row: "W4-levee-tool" }], anchor: "levees-button", when: { event: "AddRemoveLeveeModeEnabled" } },
+  { id: "graph", lines: [{ row: "W4-read-graph" }, { row: "W4-flood-size" }], anchor: "graph-tab", when: { event: "SimulationStarted" } },
+  { id: "graph-end", lines: [{ row: "W4-graph-hover" }], anchor: "graph-tab", when: { event: "SimulationEnded", reason: "ByItself" } },
+  {
+    id: "gauge",
+    lines: [{ row: "W4-river-stage" }, { row: "W4-cross-section", allParts: true }],
+    anchor: { gauge1: "gauge-1-tab", gauge2: "gauge-2-tab", gauge3: "gauge-3-tab" },
+    when: { event: "SidePanelTabChanged", values: ["gauge1", "gauge2", "gauge3"] },
+  },
+  { id: "topographic", lines: [{ row: "W4-topographic" }], anchor: "maps-tab", when: { event: "MapLayerChanged", values: ["topo"] } },
+  { id: "permeability", lines: [{ row: "W12-permeability" }], anchor: "maps-tab", when: { event: "MapLayerChanged", values: ["permeability"] } },
+  {
+    id: "map-title",
+    lines: [{ row: "W4-map-title", partByValue: { past: 0, present: 1, future: 2 } }, { row: "W4-map-title", part: 3 }],
+    anchor: "maps-tab",
+    when: { event: "TimePeriodChanged", values: ["past", "present", "future"] },
+  },
+  { id: "floodplain", lines: [{ row: "W10-floodplain" }], anchor: "side-panel", when: { seenFlooded: true } },
+];

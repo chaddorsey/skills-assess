@@ -66,20 +66,8 @@ const needs = (missing: readonly (string | null)[]): Capability => {
   return m.length === 0 ? ON : no(...m);
 };
 
-// A1: the features still decided by the simulation's key, with where the key is tested and the keys that pass.
-const KEYED: { readonly [F in Feature]?: { readonly where: string; readonly keys: readonly string[] } } = {
-  resources: { where: "features/resources.ts", keys: ["flooding-model"] },
-  situations: { where: "features/engine.ts mountFloodChooser", keys: ["flooding-model"] },
-  "wordless-ladder": { where: "features/engine.ts mountFloodChooser (engine/ladder/flood-targets.ts)", keys: ["flooding-model"] },
-  "words-box": { where: "features/flood-words.ts", keys: ["flooding-model"] },
-  glosses: { where: "features/glosses.ts", keys: ["flooding-model"] },
-};
-
-const keyed = (feature: Feature, key: string): Capability | null => {
-  const k = KEYED[feature];
-  if (!k) return null;
-  return k.keys.includes(key) ? ON : no(`keyed: ${k.where}`);
-};
+// A7: no feature is decided by the simulation's key any more (A1's KEYED table, which named where each key test was,
+// is gone with the last of them).
 
 // Members of the simulation, by the name a row's `missing` uses.
 const hasScripts = (a: SimAdapter): boolean => a.scripts !== undefined && Object.keys(a.scripts).length > 0;
@@ -97,8 +85,6 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
   const engine = adapter.engine !== undefined ? null : "engine";
   const facts = adapter.facts !== undefined ? null : "facts";
   const row = (feature: Feature): Capability => {
-    const byKey = keyed(feature, key);
-    if (byKey) return byKey;
     switch (feature) {
       case "bridge":
       case "hazbot":
@@ -133,13 +119,22 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
         // A6: the statements member and the facts member (A4 read "no engine" until the facts member existed).
         return needs([member("statements"), facts]);
       case "facts-tiers":
+      case "words-box":
         return needs([facts]);
+      case "resources":
+        return needs([member("resources"), facts]);
+      case "situations":
+        // The situations table reads the claims machinery (its rows pose claims' cards).
+        return needs([member("situations"), member("claims"), facts]);
+      case "wordless-ladder":
+        return needs([member("ladder"), facts]);
+      case "glosses":
+        return needs([member("glosses"), facts]);
       case "inspector":
         return engine === null ? ON : part("engine");
       case "defaults":
         return Object.hasOwn(DEFAULTS_PROFILE, key) ? ON : no("defaults profile entry");
       default:
-        // Every keyed feature returned above.
         throw new Error(`capabilitiesOf: no rule for ${feature}`);
     }
   };

@@ -6,7 +6,9 @@
 //     (flood's triads are row 14, the flood statement card). Only statuses are pinned: until A7 some rows are still
 //     decided by key, and their `missing` says where.
 //  2. AFTER RETROFIT (`afterRetrofit`): the target after unit A7, every row decided by members, statuses equal to
-//     today's (the retrofit changes no behaviour) and `missing` naming members. Unit A7 replaces table 1 by it.
+//     today's (the retrofit changes no behaviour) and `missing` naming members. Unit A7 replaced table 1 by it: the
+//     live table is now pinned whole (status and missing) against `afterRetrofit`; TODAY stays as the statuses the
+//     retrofit had to keep, checked against `afterRetrofit` below.
 import { describe, expect, it } from "vitest";
 import { SIMS } from "../sims/index";
 import { capabilitiesOf, FEATURES, type Capabilities, type CapabilityStatus, type Feature } from "./capabilities";
@@ -169,10 +171,8 @@ export const afterRetrofit: { readonly [K in Key]: Capabilities } = {
 
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
-  const table = capabilitiesOf(SIMS[key]!);
-  const got = Object.fromEntries(FEATURES.map((f) => [f, table[f].status]));
-  const want = Object.fromEntries(FEATURES.map((f) => [f, S[TODAY[f][i]!]]));
-  expect([key, got]).toEqual([key, want]);
+  // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing).
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterRetrofit[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

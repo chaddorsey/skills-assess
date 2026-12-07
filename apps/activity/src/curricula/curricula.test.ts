@@ -49,3 +49,28 @@ describe("the curricula against the tables they replaced", () => {
     for (const key of Object.keys(DEFAULTS_PROFILE)) expect(Object.keys(SIMS)).toContain(key);
   });
 });
+
+// Plan 019, unit A7: the flood curriculum's K7 to K10 members are the very tables the features and the flood external
+// read (moved verbatim into curricula/geo-flood-678/ and re-exported from their old homes).
+import { FLOOD_GLOSSES } from "../features/glosses";
+import { FLOOD_RESOURCES } from "../features/resources";
+import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS } from "../engine/external/flood-situations";
+import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
+import { floodCurriculum } from "./geo-flood-678/index";
+
+describe("plan 019 A7: glosses, resources, ladder and situations on the flood curriculum only", () => {
+  it("are the tables the features read, on flood's curriculum, and on no other", () => {
+    expect(floodCurriculum.glosses).toBe(FLOOD_GLOSSES);
+    expect(floodCurriculum.resources).toBe(FLOOD_RESOURCES);
+    expect(floodCurriculum.ladder).toEqual({ targets: FLOOD_LADDER_TARGET_TABLE, ceiling: FLOOD_LADDER_CEILING });
+    expect(floodCurriculum.situations!.defaults).toBe(FLOOD_SCAFFOLD_DEFAULTS);
+    expect(floodCurriculum.situations!.rows).toBe(FLOOD_SITUATION_ROWS);
+    const members = ["glosses", "resources", "ladder", "situations"] as const;
+    expect(Object.fromEntries(Object.keys(SIMS).map((k) => [k, members.filter((m) => curriculumOf(k)?.[m] !== undefined)]))).toEqual({
+      "wildfire-model": [],
+      "flooding-model": [...members],
+      "connected-bio-spaces": [],
+      lab: [],
+    });
+  });
+});

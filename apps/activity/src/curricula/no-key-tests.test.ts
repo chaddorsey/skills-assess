@@ -1,9 +1,17 @@
-// Plan 019, unit A2 (widened by A4, which adds the two statement mounts, and by A7): a feature that reads the curriculum's members tests no simulation's key. None of
-// the files below may contain the string "wildfire-model" or "flooding-model" (quoted).
-import { readdirSync, readFileSync } from "node:fs";
+// Plan 019, unit A2 (widened by A4, which added the two statement mounts, by A6, flood-facts.ts, and by A7, every file
+// under features/ but inspector/): a feature reads the curriculum's and the simulation's members and tests no
+// simulation's key. None of the files below may contain the string "wildfire-model" or "flooding-model" (quoted).
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const FILES = ["features/opening.ts", "features/affordance-tour.ts", "features/page-change.ts", "features/flood-statement.ts", "features/statement-mount.ts", "features/flood-facts.ts"];
+// A7: every non-test .ts file under features/, in every folder but inspector/ (the exception plan 019 A7 names).
+const featureFiles = (dir: string): string[] =>
+  readdirSync(new URL(`../${dir}/`, import.meta.url)).flatMap((f) => {
+    const rel = `${dir}/${f}`;
+    if (statSync(new URL(`../${rel}`, import.meta.url)).isDirectory()) return rel === "features/inspector" ? [] : featureFiles(rel);
+    return f.endsWith(".ts") && !/\.(test|testkit)\.ts$/.test(f) ? [rel] : [];
+  });
+const FILES = featureFiles("features");
 const KEY_STRINGS = ['"wildfire-model"', '"flooding-model"'];
 
 const offencesIn = (file: string, text: string): string[] => KEY_STRINGS.filter((k) => text.includes(k)).map((k) => `${file} contains ${k}`);
@@ -11,6 +19,7 @@ const offences = (file: string): string[] => offencesIn(file, readFileSync(new U
 
 describe("no feature tests the simulation's key", () => {
   it("none of the retrofitted feature files contains a simulation key string", () => {
+    expect(FILES).toEqual(expect.arrayContaining(["features/opening.ts", "features/glosses.ts", "features/resources.ts", "features/engine.ts", "features/flood-words.ts"]));
     expect(FILES.flatMap(offences)).toEqual([]);
   });
 
