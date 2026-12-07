@@ -91,3 +91,25 @@ describe("plan 019 A7: glosses, resources, ladder and situations on the flood cu
     });
   });
 });
+
+// Plan 019, unit F7 (OD12: Connected Bio gets only what needs no content: family, Hazbot and the record). The Connected
+// Bio curriculum declares K1, its page table, as ids only (section 3.3, K1 column C), and no member that carries
+// content: no statements, triads, claims, wording, starters, glosses, resources, ladder, situations, opening, page
+// order, open pages, reporting or companions, not even as drafts.
+import { CBIO_PAGE_IDS, CURRICULUM_MEMBERS } from "@hazbot/contracts";
+import { reaches } from "./index";
+
+describe("plan 019 F7: Connected Bio's curriculum is its page ids and nothing else", () => {
+  it("K1 is the 21 pages of sequence 573, the adapter's own page ids, so it reaches every Connected Bio page", () => {
+    const a = SIMS["connected-bio-spaces"]!;
+    expect(curriculumOf("connected-bio-spaces")!.pages!.ids).toEqual([...CBIO_PAGE_IDS]);
+    expect(curriculumOf("connected-bio-spaces")!.pages!.ids).toEqual(a.pages.list.map((p) => p.id));
+    expect(reaches(a.curriculum!, a)).toBe(true);
+  });
+
+  it("declares no other member, and no drafts", () => {
+    const c = curriculumOf("connected-bio-spaces")!;
+    expect(CURRICULUM_MEMBERS.filter((m) => c[m] !== undefined)).toEqual(["pages"]);
+    expect(c.drafts).toBeUndefined();
+  });
+});
