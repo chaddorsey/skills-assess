@@ -78,7 +78,7 @@
 //
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
-import { NOTE_MAX_CHARS, type ContentPiece, type EvidenceEntry, type ReplayRead, type SavedEntry, type SimRunLifecycle, type SimRunPhase, type SimRunRead, type SimRunTracker } from "@hazbot/contracts";
+import { NOTE_MAX_CHARS, type ContentPiece, type EvidenceEntry, type ReplayRead, type SavedEntry, type SimAdapter, type SimRunLifecycle, type SimRunPhase, type SimRunPhaseTracker, type SimRunRead, type SimRunTracker } from "@hazbot/contracts";
 import type { Bridge, CaptureResult } from "@hazbot/sim-host";
 import type { EvidenceRecord } from "../evidence/record";
 import { openContentStore, saveItem, type ContentStore } from "../evidence/content";
@@ -320,6 +320,34 @@ export interface SavedRuns {
   // For the page control's status line (B5).
   unsavedEndedRun(): boolean;
   dispose(): void;
+  // Plan 016, unit L6c: a companion frame's source (features/companion.ts supplies it when the frame is created).
+  // False, and nothing added, when the simulation has no run phase or no `runRecord` member, or the id is taken.
+  addSource(source: FrameSource): boolean;
+  // Plan 016, unit L6c: the model now in view, by its source id (null: the page's own). "Save this run" and "Save
+  // this moment" offer its run.
+  show(id: string | null): void;
+}
+
+// Plan 016, unit L6c (6b.3 L6, "Amended ... after L6's bail-out"): one source per frame. The page's own simulation is
+// the shelf's first source (its phase, `bridge.run`, `bridge.capture` and frame, as before); a companion frame is one
+// more, supplied by features/companion.ts once the frame exists. Each source's phase is fed only its frame's entries
+// (evidence/frames.ts: `frame` on `student-event`; the page's own carry none) and the page's shared ones (`session`,
+// `rung`). A save from a companion's source writes `frame` on the `saved` entry (L3); its card is built by that
+// frame's member (L6b, `cardModel`).
+export interface FrameSource {
+  // The source's id (the companion's tab id, `<sim>:<page>`).
+  readonly id: string;
+  // The `frame` its entries carry: the companion simulation's key.
+  readonly frame: string;
+  // The companion simulation (its run phase, run lifecycle and `runRecord` member).
+  readonly sim: SimAdapter;
+  // Its frame's bridge's run hook and capture.
+  readonly run: RunPort;
+  readonly capture: CapturePort;
+  // Its live frame (the save's simulation parameters are this frame's `src` query, K12).
+  readonly liveFrame: HTMLIFrameElement;
+  // Its frame's hellos (its own LARA host).
+  readonly subscribeHello: (listener: () => void) => () => void;
 }
 
 // What the feature needs from the bridge (packages/sim-host, capture.ts).
@@ -453,19 +481,58 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   // This load's `session` entry (the record appends it as it is created).
   const loadSeq = [...record.entries()].reverse().find((e) => e.kind === "session" && e.sessionId === record.sessionId)?.seq ?? 0;
 
-  // ---- the phase, fed every entry in order, then each new one and each hello
-  const phase = phases.create();
-  const feed = (e: EvidenceEntry): SimRunPhase | null => {
-    if (e.kind === "session") return phase.newSession();
-    if (e.kind === "rung") return phase.pageChanged();
-    if (e.kind === "student-event") return phase.observe(e.name, e.data, e.seq);
+  // ---- Plan 016, unit L6c: the sources, one per frame; the page's own first (its phase, run port, capture, frame)
+  interface Source {
+    readonly id: string | null;
+    // The `frame` its entries carry; null for the page's own.
+    readonly frame: string | null;
+    readonly sim: SimAdapter;
+    readonly member: SimRunRecord;
+    readonly lifecycle: SimRunLifecycle | null;
+    readonly phase: SimRunPhaseTracker;
+    readonly run: RunPort | null;
+    readonly capture: CapturePort;
+    readonly liveFrame: HTMLIFrameElement;
+    // Held in memory for the save window (K6).
+    held: { startedSeq: number; picture: string | null; state: unknown } | null;
+    heldMoment: { pausedSeq: number; picture: string | null } | null;
+    viewer: ReplayViewer | null;
+    unsubscribeHello: () => void;
+  }
+  // The phase, fed every entry in order, then each new one and each hello: the page's shared entries, and of the
+  // stream events only its own frame's (the page's own carry no `frame`).
+  const feedOf = (s: Source, e: EvidenceEntry): SimRunPhase | null => {
+    if (e.kind === "session") return s.phase.newSession();
+    if (e.kind === "rung") return s.phase.pageChanged();
+    if (e.kind === "student-event" && (e.frame ?? null) === s.frame) return s.phase.observe(e.name, e.data, e.seq);
     return null;
   };
-  for (const e of record.entries()) feed(e);
-
-  // ---- held in memory for the save window (K6)
-  let held: { startedSeq: number; picture: string | null; state: unknown } | null = null;
-  let heldMoment: { pausedSeq: number; picture: string | null } | null = null;
+  const own: Source = {
+    id: null,
+    frame: null,
+    sim: ctx.sim,
+    member,
+    lifecycle,
+    phase: phases.create(),
+    run: o.run ?? null,
+    capture,
+    liveFrame: ctx.frame,
+    held: null,
+    heldMoment: null,
+    viewer: null,
+    unsubscribeHello: () => {},
+  };
+  const phase = own.phase;
+  const companions = new Map<string, Source>();
+  const sources = (): Source[] => [own, ...companions.values()];
+  let shownId: string | null = null;
+  // The source of the model in view (the page's own when its companion source is not there yet).
+  const shownSource = (): Source => (shownId !== null ? companions.get(shownId) : undefined) ?? own;
+  // The source whose member reads an item of `frame`: the page's own for none; else the first source of that frame.
+  const sourceOfFrame = (frame: string | undefined): Source | null => (frame === undefined ? own : ([...companions.values()].find((s) => s.frame === frame) ?? null));
+  // Amendment 75 with two live models: Replay waits while either runs.
+  const anyRunning = (): boolean => sources().some((s) => s.phase.current.phase === "running");
+  for (const e of record.entries()) feedOf(own, e);
   // Content read for the cards, by item.
   // V8: and the item's `replay` piece (undefined until read).
   const cache = new Map<string, { picture: string | null; state: unknown; replay?: unknown }>();
@@ -492,8 +559,9 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     return page ?? "";
   };
   const timeOf = (at: number): string => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const liveStartedSeq = (): number | null => (phase.current.phase === "running" || phase.current.phase === "paused" ? phase.current.startedSeq : null);
-  const cardContext = (): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(), pageLabel, timeOf, sim: ctx.sim });
+  const liveStartedSeq = (s: Source | null = own): number | null => (s && (s.phase.current.phase === "running" || s.phase.current.phase === "paused") ? s.phase.current.startedSeq : null);
+  // L6c: an item's card reads "still running" by its own frame's source.
+  const cardContext = (saved?: SavedEntry): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(saved ? sourceOfFrame(saved.frame) : own), pageLabel, timeOf, sim: ctx.sim });
 
   // ---- cards, keyed by item; an open card stays open across renders
   const shown = new Map<string, { li: HTMLLIElement; key: string }>();
@@ -513,21 +581,31 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   };
 
   // ---- V8: the replay viewer (features/replay.ts), and what a card offers
-  const viewer: ReplayViewer | null = o.run
-    ? createReplayViewer({ record, content, run: o.run, simKey: ctx.sim.key, member, frameTitle: ctx.frame.title, liveFrame: ctx.frame, onChange: () => later(), blocked: () => phase.current.phase === "running" })
-    : null;
+  // Plan 016, unit L6c: one viewer per source with a run port, each driving its own simulation's replay frame through
+  // that source's run hook (`run.replayer`) with that source's member. The viewer covers the box of the model in view.
+  const viewerOf = (s: Source): ReplayViewer | null =>
+    s.run
+      ? createReplayViewer({ record, content, run: s.run, simKey: s.sim.key, member: s.member, frameTitle: s.liveFrame.title, liveFrame: () => shownSource().liveFrame, onChange: () => later(), blocked: anyRunning })
+      : null;
+  own.viewer = viewerOf(own);
+  const viewer = own.viewer;
   interface CardReplay {
     readonly offer: ReplayOffer;
     readonly label: "differs" | null;
   }
-  // Plan 016, unit L6b: the viewer replays the page's own simulation's items (its run port and frame); a companion's
-  // item (`frame`) is not offered a Replay here (no words: the offer is not shown).
-  const cardReplay = (entries: readonly EvidenceEntry[], saved: SavedEntry, piece: unknown): CardReplay => ({
-    offer: viewer && !saved.frame
-      ? replayOffer({ saved, piece, build: o.run?.build() ?? null, running: phase.current.phase === "running", member })
-      : { shown: false, why: null },
-    label: replayLabel(entries, saved.item),
-  });
+  // Plan 016, unit L6c: an item is offered a Replay through the source of its frame (the page's own for an item with
+  // no `frame`; a companion's once its frame exists in this page load). A companion's item whose frame has no source
+  // yet (its tab not pressed since the page loaded) is not offered one (no words: the offer is not shown): no run hook
+  // can replay it until the frame exists.
+  const cardReplay = (entries: readonly EvidenceEntry[], saved: SavedEntry, piece: unknown): CardReplay => {
+    const s = sourceOfFrame(saved.frame);
+    return {
+      offer: s?.viewer ? replayOffer({ saved, piece, build: s.run?.build() ?? null, running: anyRunning(), member: s.member }) : { shown: false, why: null },
+      label: replayLabel(entries, saved.item),
+    };
+  };
+  // The viewer open now, if any.
+  const openViewer = (): ReplayViewer | null => sources().find((s) => s.viewer?.status().open)?.viewer ?? null;
 
   const cardOf = (saved: SavedEntry, model: CardModel, picture: string | null, open: boolean, replay: CardReplay): HTMLLIElement => {
     const li = el("li", {
@@ -570,8 +648,10 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       button.disabled = !replay.offer.enabled;
       if (replay.offer.why) button.setAttribute("aria-describedby", `saved-card-replay-why-${saved.seq}`);
       button.addEventListener("click", () => {
-        if (!viewer) return;
-        void viewer.open(saved, model.title).then(() => later());
+        // L6c: the viewer of the item's frame's source.
+        const v = sourceOfFrame(saved.frame)?.viewer ?? null;
+        if (!v) return;
+        void v.open(saved, model.title).then(() => later());
       });
       body.append(button);
     }
@@ -734,7 +814,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       keep.add(saved.item);
       load(saved.item);
       const got = cache.get(saved.item) ?? { picture: null, state: null };
-      const model = cardModel(entries, saved, got.state, cardContext());
+      const model = cardModel(entries, saved, got.state, cardContext(saved));
       const replay = cardReplay(entries, saved, cache.has(saved.item) ? got.replay : undefined);
       const key = JSON.stringify([model, got.picture !== null, got.picture?.length ?? 0, cache.has(saved.item), replay]);
       const prev = shown.get(saved.item);
@@ -801,7 +881,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   };
 
   const renderControl = (): void => {
-    const offer = offerOf(record.entries(), phase.current);
+    // L6c: the run of the model in view.
+    const offer = offerOf(record.entries(), shownSource().phase.current);
     saveRun.hidden = offer.run === null;
     saveMoment.hidden = offer.moment === null;
     saveRun.disabled = saveMoment.disabled = busy;
@@ -821,7 +902,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   };
 
   // ---- pictures: from a task (a message handler or a press), never a frame callback
-  const takePicture = (): Promise<string | null> => capture.take().then((r) => (r.ok ? r.picture : null), () => null);
+  // L6c: by the source's own capture.
+  const takePicture = (s: Source): Promise<string | null> => s.capture.take().then((r) => (r.ok ? r.picture : null), () => null);
 
   // ---- the end state (K8)
   const tryPair = (): void => {
@@ -832,7 +914,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     const { state } = pendingState;
     pendingState = null;
     if (paired.kind !== "run" || paired.startedSeq <= loadSeq) return;
-    if (held && held.startedSeq === paired.startedSeq) held.state = state;
+    if (own.held && own.held.startedSeq === paired.startedSeq) own.held.state = state;
     const sessionId = sessionAt(entries, paired.startedSeq);
     if (sessionId === null) return;
     const item = itemIdOf({ sessionId, startedSeq: paired.startedSeq, pausedSeq: null });
@@ -851,17 +933,20 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
 
   // V7: a run saved while it was open has its replay piece completed when it
   // ends, if the simulation's record is still that run's and has gone on
-  // from what was stored. Otherwise the piece stays as saved.
-  const completeReplay = (startedSeq: number): void => {
-    if (!o.run || startedSeq <= loadSeq) return;
+  // from what was stored. Otherwise the piece stays as saved. L6c: by the
+  // source whose run ended (its run hook and member).
+  const completeReplay = (src: Source, startedSeq: number): void => {
+    const run = src.run;
+    const member = src.member;
+    if (!run || startedSeq <= loadSeq) return;
     const entries = record.entries();
     const sessionId = sessionAt(entries, startedSeq);
     if (sessionId === null) return;
     const item = itemIdOf({ sessionId, startedSeq, pausedSeq: null });
     const saved = entries.find((e): e is SavedEntry => e.kind === "saved" && e.item === item);
     if (!saved?.reproducible) return;
-    const read = o.run.read();
-    const build = o.run.build();
+    const read = run.read();
+    const build = run.build();
     const started = (entries.find((x) => x.seq === startedSeq) as { data?: unknown } | undefined)?.data;
     void content
       .get(item, "replay")
@@ -878,35 +963,39 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   };
   const replayCompletions: { item: string; from: number; to: number }[] = [];
 
-  const unsubscribeRecord = record.subscribe((e) => {
-    const before = phase.current;
-    const after = feed(e);
+  // L6c: each source's phase steps by the entry (its own frame's stream events and the page's shared entries).
+  const step = (src: Source, e: EvidenceEntry): void => {
+    const before = src.phase.current;
+    const after = feedOf(src, e);
     if (after && e.kind === "student-event" && after.phase === "ended" && before.phase !== "ended" && after.startedSeq !== null) {
-      completeReplay(after.startedSeq);
+      completeReplay(src, after.startedSeq);
     }
     if (after && e.kind === "student-event") {
       // A run ended by itself: its picture now, held for its window (K6).
       if (after.phase === "ended" && after.ended === "completed" && after.startedSeq !== null && before.phase !== "ended") {
         const startedSeq = after.startedSeq;
-        held = { startedSeq, picture: null, state: null };
-        void takePicture().then((picture) => {
-          if (held?.startedSeq === startedSeq) held.picture = picture;
+        src.held = { startedSeq, picture: null, state: null };
+        void takePicture(src).then((picture) => {
+          if (src.held?.startedSeq === startedSeq) src.held.picture = picture;
         });
       }
       // A pause began: the moment's picture now.
       if (after.phase === "paused" && after.pausedSeq !== null && after.pausedSeq !== before.pausedSeq) {
         const pausedSeq = after.pausedSeq;
-        heldMoment = { pausedSeq, picture: null };
-        void takePicture().then((picture) => {
-          if (heldMoment?.pausedSeq === pausedSeq) heldMoment.picture = picture;
+        src.heldMoment = { pausedSeq, picture: null };
+        void takePicture(src).then((picture) => {
+          if (src.heldMoment?.pausedSeq === pausedSeq) src.heldMoment.picture = picture;
         });
       }
       // The window moved to another run: what was held for the old one goes.
-      if (held && after.saveable?.startedSeq !== held.startedSeq) held = null;
+      if (src.held && after.saveable?.startedSeq !== src.held.startedSeq) src.held = null;
     }
-    if (e.kind === "rung" || e.kind === "session") held = heldMoment = null;
+    if (e.kind === "rung" || e.kind === "session") src.held = src.heldMoment = null;
     // A new run: what was said about the last save no longer applies.
     if (after && after.phase === "running" && before.phase !== "running" && before.phase !== "paused") statusText = "";
+  };
+  const unsubscribeRecord = record.subscribe((e) => {
+    for (const src of sources()) step(src, e);
     tryPair();
     later();
   });
@@ -916,15 +1005,19 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   });
   // Once per document, on every hello (V0): the capture registers the
   // document; the phase goes idle, keeping the window (A9).
-  const unsubscribeHello = ctx.host.subscribeHello(() => {
-    capture.register();
-    phase.handshake();
+  const helloOf = (src: Source) => (): void => {
+    src.capture.register();
+    src.phase.handshake();
     later();
-  });
+  };
+  const unsubscribeHello = ctx.host.subscribeHello(helloOf(own));
 
   // ---- the student's presses
   const save = async (kind: "run" | "moment"): Promise<void> => {
     if (busy) return;
+    // L6c: the source of the model in view: its phase, run hook, capture, frame and member.
+    const src = shownSource();
+    const { phase, run, member } = src;
     const entries = record.entries();
     const offer = offerOf(entries, phase.current);
     const target = kind === "run" ? offer.run : offer.moment;
@@ -938,27 +1031,29 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     // The picture: the one held for this moment or ended run; else, while the
     // run is open, one taken now (from this press's task). An ended run whose
     // picture was not held has none: the screen no longer shows it.
+    const { held, heldMoment } = src;
     const heldPicture = kind === "moment" ? (heldMoment?.pausedSeq === pausedSeq ? heldMoment.picture : null) : held?.startedSeq === target.startedSeq ? held.picture : null;
-    const picturePromise: Promise<string | null> = heldPicture !== null || runEnded ? Promise.resolve(heldPicture) : takePicture();
+    const picturePromise: Promise<string | null> = heldPicture !== null || runEnded ? Promise.resolve(heldPicture) : takePicture(src);
     const state = kind === "run" && held?.startedSeq === target.startedSeq ? held.state : null;
     // The run's record and model state, read at the press (V7).
-    const runRead = o.run ? o.run.read() : null;
-    const build = o.run ? o.run.build() : null;
+    const runRead = run ? run.read() : null;
+    const build = run ? run.build() : null;
     // Plan 019, N3: what the page shows, read at the press too.
-    const view = o.run?.view ? o.run.view() : null;
+    const view = run?.view ? run.view() : null;
     const started = (entries.find((e) => e.seq === target.startedSeq) as { data?: unknown } | undefined)?.data;
     busy = true;
     statusText = W.saving;
     renderControl();
     const [picture, replay] = await Promise.all([
       picturePromise,
-      replayPieceOf(runRead, started, frameParams(ctx.frame.getAttribute("src")), build, navigator.userAgent, member),
+      replayPieceOf(runRead, started, frameParams(src.liveFrame.getAttribute("src")), build, navigator.userAgent, member),
     ]);
     const pieces: Partial<Record<ContentPiece, unknown>> = {};
     if (picture !== null) pieces.picture = picture;
     if (state !== null && state !== undefined) pieces.state = state;
     if (replay.piece) pieces.replay = withDisplay(replay.piece, displayOf(member, runRead, view));
-    const outcome = await saveItem(record, content, { kind: "saved", ...id, ...replay.status }, pieces);
+    // L6c: a companion's item carries its frame (L3; evidence/saved.ts writes it last).
+    const outcome = await saveItem(record, content, { kind: "saved", ...id, ...replay.status, ...(src.frame !== null ? { frame: src.frame } : {}) }, pieces);
     busy = false;
     if (outcome.ok) {
       cache.set(id.item, { picture, state: state ?? null });
@@ -979,7 +1074,39 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   renderControl();
   renderShelf();
 
+  // L6c: a companion frame's source, from features/companion.ts once the frame exists.
+  const addSource = (fs: FrameSource): boolean => {
+    const srcMember = runRecordOf(fs.sim);
+    const phases = fs.sim.runPhase;
+    if (!srcMember || !phases || companions.has(fs.id)) return false;
+    const src: Source = {
+      id: fs.id,
+      frame: fs.frame,
+      sim: fs.sim,
+      member: srcMember,
+      lifecycle: fs.sim.runLifecycle ?? null,
+      phase: phases.create(),
+      run: fs.run,
+      capture: fs.capture,
+      liveFrame: fs.liveFrame,
+      held: null,
+      heldMoment: null,
+      viewer: null,
+      unsubscribeHello: () => {},
+    };
+    for (const e of record.entries()) feedOf(src, e);
+    src.viewer = viewerOf(src);
+    src.unsubscribeHello = fs.subscribeHello(helloOf(src));
+    companions.set(fs.id, src);
+    later();
+    return true;
+  };
   const feature: SavedRuns = {
+    addSource,
+    show(id) {
+      shownId = id;
+      later();
+    },
     unsavedEndedRun: () => unsavedEndedRun(record.entries(), phase.current),
     dispose() {
       unsubscribeRecord();
@@ -988,7 +1115,10 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       for (const t of PRESS_EVENTS) document.removeEventListener(t, onPress, true);
       for (const t of RELEASE_EVENTS) document.removeEventListener(t, onRelease, true);
       if (pressTimer !== null) clearTimeout(pressTimer);
-      viewer?.dispose();
+      for (const src of sources()) {
+        src.viewer?.dispose();
+        if (src !== own) src.unsubscribeHello();
+      }
       root.remove();
     },
   };
@@ -1002,12 +1132,12 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
           busy,
           offer: offerOf(record.entries(), phase.current),
           unsavedEndedRun: feature.unsavedEndedRun(),
-          held: held ? { startedSeq: held.startedSeq, picture: held.picture !== null, state: held.state !== null } : null,
-          heldMoment: heldMoment ? { pausedSeq: heldMoment.pausedSeq, picture: heldMoment.picture !== null } : null,
+          held: own.held ? { startedSeq: own.held.startedSeq, picture: own.held.picture !== null, state: own.held.state !== null } : null,
+          heldMoment: own.heldMoment ? { pausedSeq: own.heldMoment.pausedSeq, picture: own.heldMoment.picture !== null } : null,
           failures: saveFailures,
         }),
       ),
-    heldPicture: () => held?.picture ?? null,
+    heldPicture: () => own.held?.picture ?? null,
     // Plan 019, N1: each card's note area as shown, newest card first, and
     // any note the record refused (read only).
     notes: () => {
@@ -1017,13 +1147,22 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     noteFailures: () => noteFailures.map((f) => ({ ...f })),
     cards: () => {
       const entries = record.entries();
-      return JSON.parse(JSON.stringify([...shelf(entries)].reverse().map((s) => cardModel(entries, s, cache.get(s.item)?.state ?? null, cardContext()))));
+      return JSON.parse(JSON.stringify([...shelf(entries)].reverse().map((s) => cardModel(entries, s, cache.get(s.item)?.state ?? null, cardContext(s)))));
     },
     // V7: an item's `replay` piece as stored, or null.
     replayPiece: async (item: string) => (await content.get(item, "replay"))?.value ?? null,
     replayCompletions: () => replayCompletions.map((c) => ({ ...c })),
     // V8: the replay viewer, as plain data (read only).
-    viewer: () => JSON.parse(JSON.stringify(viewer?.status() ?? null)),
+    // L6c: the viewer open now (a companion item's opens its frame's), else the page's own.
+    viewer: () => JSON.parse(JSON.stringify((openViewer() ?? viewer)?.status() ?? null)),
+    // L6c: the sources, one per frame (plain data): the page's own first, then each companion frame's.
+    sources: () =>
+      JSON.parse(
+        JSON.stringify({
+          shown: shownId,
+          sources: sources().map((src) => ({ id: src.id, frame: src.frame, sim: src.sim.key, phase: src.phase.current, offer: offerOf(record.entries(), src.phase.current), replay: src.viewer !== null })),
+        }),
+      ),
     // V8: what each card on the shelf offers (read only).
     replayOffers: () => {
       const entries = record.entries();

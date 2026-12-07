@@ -219,6 +219,8 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   if (engine) {
     // Plan 005, V7: and the run hook (`bridge.run`, patch 0005), read at a save.
     const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run });
+    // Plan 016, unit L6c: a companion frame's runs join the shelf (features/companion.ts).
+    if (savedRuns) companion?.attachShelf(savedRuns);
     const pageChange = mountPageChange(
       ctx,
       actions.record,
@@ -297,7 +299,10 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     left.dataset.testid = "left-column";
     surface.root.append(left);
     left.append(surface.thinking);
-    mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, host: left });
+    const shelf = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, host: left });
+    // Plan 016, unit L6c: the shelf takes one source per frame: a companion frame's (its run phase, run hook, capture
+    // and frame) is supplied by features/companion.ts once the frame exists (docs/completion/016-L6c.md).
+    if (shelf) companion?.attachShelf(shelf);
   }
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
