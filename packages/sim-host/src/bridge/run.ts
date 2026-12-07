@@ -25,6 +25,9 @@ export interface SimRunHook {
   // The identity of the simulation's build: the name of the script the
   // simulation's document loaded (a content hash), or null.
   build(reach: ReachIn): Reach<string | null>;
+  // Plan 019, unit N3 (optional): what the live page shows now, as the simulation reports it (plain data; the
+  // simulation's own, read by its saved-runs member's `replayView.display`). A hook without it reads nothing.
+  view?(reach: ReachIn): Reach<unknown>;
   readonly replay: {
     // True once the replay instance can take a record.
     ready(reach: ReachIn): Reach<boolean>;
@@ -55,6 +58,8 @@ const fn = (x: unknown): boolean => typeof x === "function";
 export function isRunHook(x: unknown): x is SimRunHook {
   const h = x as SimRunHook | null;
   if (!h || !fn(h.read) || !fn(h.modelState) || !fn(h.build) || !h.replay || !fn(h.replay.ready) || !fn(h.replay.load) || !fn(h.replay.advance)) return false;
+  // N3: the view read is optional.
+  if (h.view !== undefined && !fn(h.view)) return false;
   // N2: the checkpoint pair is optional, but both or neither.
   const c = h.replay.checkpoint;
   const r = h.replay.restore;
@@ -101,6 +106,28 @@ export function replayCheckpoints(name: string): Required<Pick<SimRunHook["repla
         return answer === null || answer === undefined ? null : String(answer);
       } catch (error) {
         return `the replay instance failed to restore the checkpoint: ${String((error as Error)?.message ?? error)}`;
+      }
+    },
+  };
+}
+
+// ---- The live page's view through a run global (plan 019, unit N3) ---------------------
+
+// The view read of a hook whose live run global is `name` (wildfire patch 0007, flood patch 0004: `view()` beside
+// `current()` and `modelState()`), as plain data. A build without it reads null. Any simulation whose run global has
+// the same function can use it.
+export function runView(name: string): Required<Pick<SimRunHook, "view">> {
+  return {
+    view(reach) {
+      const h = reach.global<{ view?(): unknown }>(name, "no-run-hook");
+      if (!h.ok) return h;
+      try {
+        if (typeof h.value.view !== "function") return { ok: true, value: null };
+        const v = h.value.view();
+        // Plain data only: a copy made here, so nothing of the frame's realm is kept.
+        return { ok: true, value: v === null || v === undefined ? null : JSON.parse(JSON.stringify(v)) };
+      } catch {
+        return { ok: true, value: null };
       }
     },
   };

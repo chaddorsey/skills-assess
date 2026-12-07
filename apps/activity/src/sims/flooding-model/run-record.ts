@@ -25,6 +25,7 @@ import type { FloodModelState, FloodRunRead, FloodRunRecord, PackedFloodRunRecor
 import { FLOOD_CELL_VALUES, FLOOD_RUN_HOOK_FORMAT, packFloodRun, unpackFloodRun } from "@hazbot/sim-host/sims/flooding-model";
 import { NOT_REPRODUCIBLE, REPLAY_PIECE_FORMAT, type Reproducibility } from "../../evidence/saved";
 import type { RunPieceCommon, SimRunRecord } from "../../evidence/run-record";
+import { floodReplayView } from "./replay-view";
 
 // A flood `replay` piece: the packed record and the common fields.
 export interface FloodReplayPiece extends PackedFloodRunRecord, RunPieceCommon {}
@@ -161,4 +162,6 @@ export const floodRunRecord: SimRunRecord<FloodRunRead, FloodReplayPiece, FloodR
   card: {
     setup: () => [],
   },
+  // Plan 019, unit N3: the replay as the simulation (replay-view.ts, patch 0004).
+  replayView: floodReplayView,
 };

@@ -26,7 +26,7 @@ import type { SimRunLifecycle } from "@hazbot/contracts";
 import { DEFAULT_SIM_KEY, simByKey } from "../sims/index";
 
 // The member's shape (evidence/run-record.ts, types only).
-export type { CardStatus, Graph, RunFacts, RunPiece, RunPieceCommon, SimRunCard, SimRunRecord } from "../evidence/run-record";
+export type { CardStatus, Graph, ReplayControl, RunDisplayState, RunFacts, RunPiece, RunPieceCommon, SimReplayView, SimRunCard, SimRunRecord } from "../evidence/run-record";
 import type { SimRunRecord } from "../evidence/run-record";
 
 // What the shelf and viewer need of a simulation (an adapter is one).

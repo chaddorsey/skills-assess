@@ -172,6 +172,9 @@ export interface Bridge {
     modelState(): unknown;
     // The simulation's build identity (run.ts, `build`), or null.
     build(): string | null;
+    // Plan 019, unit N3: what the live page shows now (run.ts, `view`), or null. Optional, so a port made
+    // without it (a test's fake) is still one.
+    view?(): unknown;
     // Null for the bridge's own (live) frame: the live simulation is never driven.
     replayer(frame: HTMLIFrameElement): Replayer | null;
   };
@@ -235,7 +238,7 @@ export function bridgeParts(sim: BridgeSim): SimBridgeParts {
   };
   // Plan 018, unit RR1: the saved-runs member is checked here too, but is not
   // a bridge part (apps/activity reads it from the adapter).
-  check("runRecord", sim.runRecord, isRunRecordMember, `a saved-runs member ({${RUN_RECORD_MEMBERS.join(", ")}})`);
+  check("runRecord", sim.runRecord, isRunRecordMember, `a saved-runs member ({${RUN_RECORD_MEMBERS.join(", ")}}, and an optional replayView)`);
   return {
     anchors: sim.vocabulary.anchors,
     graphRead: check("graphRead", sim.graphRead, isGraphReader, "a graph reader ({read(reach)})"),
@@ -252,7 +255,17 @@ export function isRunRecordMember(x: unknown): x is Record<(typeof RUN_RECORD_ME
   const m = x as Record<string, unknown> | null;
   if (!m || typeof m !== "object") return false;
   const card = m.card as Record<string, unknown> | null | undefined;
-  return RUN_RECORD_MEMBERS.every((k) => typeof m[k] === "function") && !!card && typeof card === "object" && typeof card.setup === "function";
+  return RUN_RECORD_MEMBERS.every((k) => typeof m[k] === "function") && !!card && typeof card === "object" && typeof card.setup === "function" && isReplayViewPart(m.replayView);
+}
+
+// Plan 019, unit N3: the member's optional `replayView` ({query, display, viewing, runChanging}; apps/activity's
+// `SimReplayView`), when present.
+const isControlList = (x: unknown): boolean =>
+  Array.isArray(x) && x.every((c) => !!c && typeof c === "object" && typeof (c as { id?: unknown }).id === "string" && typeof (c as { selector?: unknown }).selector === "string");
+function isReplayViewPart(x: unknown): boolean {
+  if (x === undefined) return true;
+  const v = x as Record<string, unknown> | null;
+  return !!v && typeof v === "object" && typeof v.query === "function" && typeof v.display === "function" && isControlList(v.viewing) && isControlList(v.runChanging);
 }
 
 // Plan 005, V7: the adapter's `runCapture` member as a run hook (run.ts), or
@@ -369,6 +382,10 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
         const r = runHook?.build(reach);
         return r?.ok ? r.value : null;
       },
+      view: () => {
+        const r = runHook?.view?.(reach);
+        return r?.ok ? r.value : null;
+      },
       replayer: (other) => (runHook && other !== iframe ? createReplayer(runHook, createReachIn(other)) : null),
     },
     watching: () => blocking.watching(),
@@ -411,7 +428,7 @@ function createReplayer(hook: SimRunHook, reach: ReachIn): Replayer {
 
 export type { ReplayProgress };
 export type { DriveOptions, DriveResult, ReplayCheckpoint, SimRunHook } from "./run";
-export { driveReplay, isRunHook, replayCheckpoints } from "./run";
+export { driveReplay, isRunHook, replayCheckpoints, runView } from "./run";
 export type { LiveCamera, LiveControls, LiveModel, NotReadyReason, Reach, ReachIn, SimStatus } from "./reach-in";
 export { createReachIn } from "./reach-in";
 export type { CameraLimits, SimCamera, WorldBox } from "./camera";

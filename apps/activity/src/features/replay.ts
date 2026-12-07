@@ -57,6 +57,19 @@
 // kept until the viewer closes or the record is loaded again. Without the
 // members (or when a restore is refused) the viewer does as above.
 //
+// Plan 019, unit N3 (the replay is the simulation): when the simulation's
+// member has a `replayView` (evidence/run-record.ts `SimReplayView`), the
+// replay frame loads with the simulation's replay mode on (its own patch:
+// wildfire 0007, flood 0004, which disables every control that would change
+// the run) and is not inert, so the student flips the simulation's own tabs,
+// opens a gauge and moves the camera as in a live run; the graphs follow the
+// replayed tick, and the checkpoints carry them. The replay frame is still
+// wired to nothing (R14): what the student does in it reaches no record, and
+// no `replay` entry is added for it. Without the member, inert as before.
+// The dialog exists only while the viewer is open: built at the opening,
+// removed at the close (as features/resources.ts's view), so no closed
+// <dialog> sits on a page that has saved runs.
+//
 // Plan 018, unit RR1: the piece's check and unpacking, the replay frame's
 // query, the model time per tick and the digest come from the simulation's
 // `runRecord` member (features/run-record.ts); this file imports nothing of
@@ -477,21 +490,35 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const ua = o.userAgent ?? navigator.userAgent;
   const member: SimRunRecord | null = o.member ?? runRecordOf({ key: o.simKey });
 
-  // ---- the dialog (built once, filled per opening)
-  const dialog = el("dialog", { class: "replay-viewer", "data-testid": "replay-viewer", "aria-labelledby": "replay-viewer-title" });
-  const head = el("div", { class: "replay-viewer-head" });
-  const title = el("h2", { id: "replay-viewer-title", class: "replay-viewer-title", "data-testid": "replay-viewer-title" });
-  const closeButton = el("button", { type: "button", class: "replay-viewer-close", "data-testid": "replay-close" }, W.close);
-  head.append(title, closeButton);
-  const stage = el("div", { class: "replay-viewer-stage", "data-testid": "replay-viewer-stage" });
-  const controls = el("div", { class: "replay-viewer-controls" });
-  const playButton = el("button", { type: "button", class: "replay-viewer-play", "data-testid": "replay-play" }, W.play);
-  const scrubber = el("input", { type: "range", class: "replay-viewer-scrubber", "data-testid": "replay-scrubber", "aria-label": W.scrubber, min: "0", max: "0", step: "1", value: "0" });
-  const position = el("span", { class: "replay-viewer-position", "data-testid": "replay-position" });
-  controls.append(playButton, scrubber, position);
-  const message = el("p", { class: "replay-viewer-message", role: "status", "aria-live": "polite", "data-testid": "replay-message" });
-  dialog.append(head, stage, controls, message);
-  (o.host ?? document.body).append(dialog);
+  // ---- the dialog: built at each opening, removed at the close (N3)
+  interface ViewerDom {
+    readonly dialog: HTMLDialogElement;
+    readonly title: HTMLHeadingElement;
+    readonly stage: HTMLDivElement;
+    readonly playButton: HTMLButtonElement;
+    readonly scrubber: HTMLInputElement;
+    readonly position: HTMLSpanElement;
+    readonly message: HTMLParagraphElement;
+  }
+  let dom: ViewerDom | null = null;
+  const buildDialog = (): ViewerDom => {
+    const dialog = el("dialog", { class: "replay-viewer", "data-testid": "replay-viewer", "aria-labelledby": "replay-viewer-title" });
+    const head = el("div", { class: "replay-viewer-head" });
+    const title = el("h2", { id: "replay-viewer-title", class: "replay-viewer-title", "data-testid": "replay-viewer-title" });
+    const closeButton = el("button", { type: "button", class: "replay-viewer-close", "data-testid": "replay-close" }, W.close);
+    head.append(title, closeButton);
+    const stage = el("div", { class: "replay-viewer-stage", "data-testid": "replay-viewer-stage" });
+    const controls = el("div", { class: "replay-viewer-controls" });
+    const playButton = el("button", { type: "button", class: "replay-viewer-play", "data-testid": "replay-play" }, W.play);
+    const scrubber = el("input", { type: "range", class: "replay-viewer-scrubber", "data-testid": "replay-scrubber", "aria-label": W.scrubber, min: "0", max: "0", step: "1", value: "0" });
+    const position = el("span", { class: "replay-viewer-position", "data-testid": "replay-position" });
+    controls.append(playButton, scrubber, position);
+    const message = el("p", { class: "replay-viewer-message", role: "status", "aria-live": "polite", "data-testid": "replay-message" });
+    dialog.append(head, stage, controls, message);
+    wire({ dialog, closeButton, playButton, scrubber });
+    (o.host ?? document.body).append(dialog);
+    return { dialog, title, stage, playButton, scrubber, position, message };
+  };
 
   // ---- one opening's state
   interface Opening {
@@ -525,7 +552,9 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
 
   const render = (): void => {
     const c = cur;
-    if (!c) return;
+    const d = dom;
+    if (!c || !d) return;
+    const { dialog, playButton, scrubber, position, message } = d;
     const busy = c.phase === "loading" || c.phase === "seeking" || c.phase === "failed" || c.tick === null;
     playButton.textContent = c.phase === "playing" ? W.pause : W.play;
     playButton.disabled = busy || (c.phase !== "playing" && c.tick === c.lastTick);
@@ -702,31 +731,34 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     changed();
   };
 
-  playButton.addEventListener("click", () => {
-    const c = cur;
-    if (!c) return;
-    if (c.phase === "playing") pausePlay(c);
-    else if (c.phase === "ready" && c.tick !== null && c.tick < c.lastTick) void play(c);
-  });
-  // Moving the scrubber pauses play; only a settled position (`change`) seeks
-  // and is recorded (K13: once per settled seek, not per scrub movement).
-  scrubber.addEventListener("input", () => {
-    const c = cur;
-    if (c?.phase === "playing") pausePlay(c);
-  });
-  scrubber.addEventListener("change", () => {
-    const c = cur;
-    if (!c || c.closed || c.phase === "loading" || c.phase === "failed") return;
-    const to = Math.max(0, Math.min(c.lastTick, Math.round(Number(scrubber.value))));
-    o.record.append(replayDraft.sought(c.saved.item, to));
-    void seek(c, to);
-  });
-  closeButton.addEventListener("click", () => close());
-  // Escape: the dialog's own cancel, closed the same way.
-  dialog.addEventListener("cancel", (ev) => {
-    ev.preventDefault();
-    close();
-  });
+  // The dialog's controls, wired at each build.
+  function wire(d: { dialog: HTMLDialogElement; closeButton: HTMLButtonElement; playButton: HTMLButtonElement; scrubber: HTMLInputElement }): void {
+    d.playButton.addEventListener("click", () => {
+      const c = cur;
+      if (!c) return;
+      if (c.phase === "playing") pausePlay(c);
+      else if (c.phase === "ready" && c.tick !== null && c.tick < c.lastTick) void play(c);
+    });
+    // Moving the scrubber pauses play; only a settled position (`change`) seeks
+    // and is recorded (K13: once per settled seek, not per scrub movement).
+    d.scrubber.addEventListener("input", () => {
+      const c = cur;
+      if (c?.phase === "playing") pausePlay(c);
+    });
+    d.scrubber.addEventListener("change", () => {
+      const c = cur;
+      if (!c || c.closed || c.phase === "loading" || c.phase === "failed") return;
+      const to = Math.max(0, Math.min(c.lastTick, Math.round(Number(d.scrubber.value))));
+      o.record.append(replayDraft.sought(c.saved.item, to));
+      void seek(c, to);
+    });
+    d.closeButton.addEventListener("click", () => close());
+    // Escape: the dialog's own cancel, closed the same way.
+    d.dialog.addEventListener("cancel", (ev) => {
+      ev.preventDefault();
+      close();
+    });
+  }
 
   const failures: string[] = [];
   // N2: restores an instance refused (the viewer then loaded the record again), and the last seeks.
@@ -747,6 +779,8 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     const start = openingTick(saved.itemKind, lastTick);
     // The interval of amendment 75 begins here, before the frame exists.
     o.record.append(replayDraft.opened(saved.item, start));
+    const d = (dom = buildDialog());
+    const { dialog, title, stage, scrubber } = d;
     title.textContent = viewerTitle(cardTitle);
     scrubber.max = String(lastTick);
     scrubber.value = String(start);
@@ -758,7 +792,10 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
       dialog.style.width = `${Math.round(box.width)}px`;
       dialog.style.height = `${Math.round(box.height)}px`;
     }
-    const frame = createReplayFrame(stage, member.replayQuery(piece.params, piece), o.simKey, o.frameTitle);
+    // N3: with the simulation's replay view, its replay mode on and the frame usable.
+    const view = member.replayView;
+    const query = member.replayQuery(piece.params, piece);
+    const frame = createReplayFrame(stage, view ? view.query(query) : query, o.simKey, o.frameTitle, { interactive: !!view });
     const replayer = o.run.replayer(frame);
     const c: Opening = {
       saved,
@@ -819,13 +856,18 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     cur = null;
     // The frame is destroyed, mid-seek too (a running drive stops at its next yield).
     c.frame.remove();
-    if (dialog.open) {
-      if (typeof dialog.close === "function") dialog.close();
-      else dialog.removeAttribute("open");
+    // N3: the dialog goes with it.
+    const d = dom;
+    dom = null;
+    if (d) {
+      if (d.dialog.open) {
+        if (typeof d.dialog.close === "function") d.dialog.close();
+        else d.dialog.removeAttribute("open");
+      }
+      d.dialog.remove();
     }
     // The interval of amendment 75 ends here.
     o.record.append(replayDraft.closed(c.saved.item, c.tick));
-    message.textContent = "";
     o.onChange?.();
   }
 
@@ -852,7 +894,6 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
       }) as ReplayViewerStatus,
     dispose() {
       close();
-      dialog.remove();
     },
   };
 }
