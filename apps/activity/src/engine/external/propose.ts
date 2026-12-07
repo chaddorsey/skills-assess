@@ -80,9 +80,10 @@ import {
   type ClaimsSnapshot,
   type MenuInterest,
   type MenuPick,
+  MOVES,
 } from "@hazbot/contracts";
-import { checkPick, pointingTarget, type Carried, type PickRejection } from "../../claims/pick";
-import { buildClaimsPart, type ClaimsInput } from "../../claims/snapshot-part";
+import { checkMomentPick, checkPick, pointingTarget, type Carried, type PickCheck, type PickRejection } from "../../claims/pick";
+import { buildClaimsPart, buildMomentMenus, type ClaimsInput } from "../../claims/snapshot-part";
 import { checkPermission } from "../../actions/permissions";
 import { validateAction } from "../../actions/validate";
 import type { Engine } from "../index";
@@ -354,7 +355,38 @@ export interface External {
   // Plan 018 SC1 (G1-13): as `propose`, except that a proposal stopped only by the quiet interval is held (nothing
   // recorded; see ProposalHeld). Optional, so a stand-in external need not have it (the proposer then uses `propose`).
   proposeOrHold?(input: unknown): Promise<ProposalResult | ProposalHeld>;
+  // Plan 019, unit F4: a rule's card (the situations table's, engine/external/wildfire-situations.ts, behind
+  // situations=1 only; see `carryRule` in createExternal). Synchronous. Nothing calls it without situations=1.
+  carryRule?(input: WildfireRuleInput, meta: WildfireRuleMeta): WildfireRuleResult;
 }
+
+// ---- Plan 019, unit F4: the situations table's path on wildfire (`carryRule`) ------------------------------------
+//
+// Flood's `carryRule` (flood.ts, plan 018 S2) for wildfire's one rule move, the engine card's posing (`pose:card`),
+// with these differences only:
+//  - the posing is started by the ENGINE (`engine.startStatement`, source `rules`): wildfire's statement rules
+//    (policy/causal.ts decideStatementFor: the page, the test, not posed before, a knowledge statement only beside a
+//    rival already posed, after a completed run, no run open, one posing a visit), its budget, its quiet interval and its
+//    ladder decide, exactly as for a model proposal naming the statement (plan 009 M1); the engine's ladder writes the
+//    `support` (ask rung, source `rules`, no decision key: the public start takes none) and the page poses the approved
+//    words through the card;
+//  - the pick is checked on the claims part the external already builds (claims=1), against contracts' MOVES, channel
+//    `rule`: by `checkMomentPick` (with `buildMomentMenus`) when the candidate's check is "moment", else `checkPick`.
+// A refusal is ONE `action-rejected`, source `rules`, `action: { proposal, decisionKey }`, with checkPick's code and
+// reason, `invalid-intent`, or `statement-refused: <the engine's reason>: <detail>` (no new code). Synchronous, so the
+// scheduler counts a card only once it is posed (flood-scheduler.ts `deliver(at, carry)`).
+export interface WildfireRuleInput {
+  readonly pick: MenuPick;
+  readonly intent: { readonly name: string; readonly target: string; readonly rung: number };
+}
+export interface WildfireRuleMeta {
+  readonly decisionKey: string;
+  readonly check: "moment" | "reach";
+  readonly moment: { readonly claim: string } | null;
+}
+export type WildfireRuleResult =
+  | { readonly ok: true; readonly form: "intent"; readonly statementId: string; readonly episode: number; readonly supportSeq: number | null; readonly pick: MenuPick }
+  | { readonly ok: false; readonly code: string; readonly reason: string };
 
 const RECORDED_LIMIT = 2_000;
 // The proposal as received, reduced to something the record can hold.
@@ -507,8 +539,48 @@ export function createExternal(opts: ExternalOptions): External {
     return dispatchActions(v.actions, opts, picked);
   }
 
+  // Plan 019, unit F4: see `WildfireRuleInput` above.
+  function carryRuleUnsafe(input: WildfireRuleInput, meta: WildfireRuleMeta): WildfireRuleResult {
+    const refuse = (code: ProposalRejection, reason: string): WildfireRuleResult => {
+      const full = reason.startsWith(`${code}: `) ? reason : `${code}: ${reason}`;
+      record.append({ kind: "action-rejected", source: "rules", action: { proposal: recordable(input), decisionKey: meta.decisionKey }, code: PROPOSAL_REJECTIONS[code], reason: full });
+      return { ok: false, code, reason: full };
+    };
+    const claims = claimsInput();
+    if (!claims) return refuse("invalid-pick", "the page has no claim table (claims=1 is off)");
+    const pick = input.pick;
+    const entries = record.entries();
+    const page = engine.status().page;
+    const named = isPlain(pick) && typeof pick.claim === "string" && claims.map.claims.some((c) => c.id === pick.claim) ? [pick.claim] : [];
+    const part = buildClaimsPart(entries, page, { ...claims, menusFor: named });
+    const carried: Carried = { form: "intent", target: isPlain(input.intent) ? input.intent.target : undefined };
+    const checked: PickCheck =
+      meta.check === "moment" && meta.moment !== null
+        ? checkMomentPick(part, pick, carried, meta.moment, buildMomentMenus(entries, page, named, claims), MOVES, "rule")
+        : checkPick(part, pick, carried, MOVES, "rule");
+    if (!checked.ok) return refuse(checked.code, checked.reason);
+    const i = input.intent;
+    const id = pick.claim;
+    if (!(IDEA_TARGET_IDS as readonly string[]).includes(id)) return refuse("invalid-intent", `${shown(id)} is not an approved statement (an idea target)`);
+    if (!isPlain(i) || i.target !== id || i.rung !== IDEA_RUNG || !(STATEMENT_INTENTS as readonly string[]).includes(String(i.name))) {
+      return refuse("invalid-intent", `${id} is posed with intent {name: rival or compare, target: ${id}, rung: ${IDEA_RUNG}}`);
+    }
+    const started = engine.startStatement(id, i.name as StatementIntent, { source: "rules" });
+    if (!started.ok) return refuse("statement-refused", `statement-refused: ${started.reason}: ${started.detail}`);
+    const support = [...record.entries()].reverse().find((e) => e.kind === "support" && e.target === id && e.source === "rules");
+    return { ok: true, form: "intent", statementId: id, episode: started.episode, supportSeq: support?.seq ?? null, pick: { claim: id, move: pick.move } };
+  }
+
   return {
     snapshot,
+    // Plan 019, unit F4.
+    carryRule(input, meta) {
+      try {
+        return carryRuleUnsafe(input, meta);
+      } catch (e) {
+        return { ok: false, code: "not-an-object", reason: `not-an-object: the rule's proposal could not be handled (${e instanceof Error ? e.message.slice(0, 100) : "error"})` };
+      }
+    },
     async propose(input) {
       try {
         return (await proposeUnsafe(input)) as ProposalResult;

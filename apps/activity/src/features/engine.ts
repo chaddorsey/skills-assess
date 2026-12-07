@@ -30,10 +30,11 @@
 // shown is also announced through a polite live region.
 import type { OpenView } from "./open-statements";
 import { draftMembersRefusal } from "./scaffold-words";
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
-import { createExternal } from "../engine/external/propose";
+import { createExternal, type External } from "../engine/external/propose";
+import { createWildfireSituationsSource, type WildfireSituationsMember } from "../engine/external/wildfire-situations";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
@@ -51,7 +52,7 @@ import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type Floo
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
 import { curriculumFor, resolveSim } from "../curricula/index";
-import { engineFreeFacts } from "../curricula/parts";
+import { ENGINE_POSES, engineFreeFacts } from "../curricula/parts";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -258,6 +259,10 @@ export function triadsEngineUi(statements: StatementPoser | null): Pick<EngineUi
 // plays (features/tour.ts); the engine does nothing while it is.
 export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementPoser | null = null, busy?: () => boolean): Engine {
   const model = modelParam(pageSearch());
+  // Plan 019, unit F4: with situations=1 and what it needs (engineSituationsRefusal), the situations table is this page's
+  // chooser and the built-in policy is off, as with model= (unit E8). Without situations=1 this is false and nothing
+  // below changes.
+  const situationsHere = engineSituationsRefusal(ctx.sim, pageSearch(), true) === null;
   let engine: Engine | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
     engine?.answer(questionId, { choice, text });
@@ -290,7 +295,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     places: { thinkingBox: THINKING_BOX },
     statements: WILDFIRE_STATEMENT_POLICY,
     // Unit E8: with `model=` in the URL only proposals act; the policy is off.
-    policy: model.kind === "none",
+    // Plan 019, unit F4: and with the situations table on this page (situations=1), only the table's cards act.
+    policy: model.kind === "none" && !situationsHere,
     // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.
     busy: () => paused.open() || busy?.() === true,
   });
@@ -315,7 +321,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;
-  let proposerNote = model.kind === "none" ? "no external proposer (the built-in policy acts)" : "";
+  let proposerNote = model.kind === "none" ? (situationsHere ? "the situations table chooses (situations=1); the built-in policy is off" : "no external proposer (the built-in policy acts)") : "";
   if (model.kind === "recorded") {
     const file = parseRecordedFile(RECORDED_PROPOSALS[model.name]);
     if (!(model.name in RECORDED_PROPOSALS)) proposerNote = `no recorded proposals named ${model.name} (known: ${Object.keys(RECORDED_PROPOSALS).join(", ")})`;
@@ -351,9 +357,86 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // Unit E8: what an outside model reads, how it answers, and the recorded stand-in.
     snapshot: () => external.snapshot(),
     propose: async (input: unknown) => plain(await external.propose(input)),
-    proposer: () => plain({ policy: model.kind === "none" ? "on" : "off", note: proposerNote, ...(proposer?.status() ?? {}) }),
+    proposer: () => plain({ policy: model.kind === "none" && !situationsHere ? "on" : "off", note: proposerNote, ...(proposer?.status() ?? {}) }),
   };
+  // Plan 019, unit F4: the situations table's ports, for mountSituations (only with situations=1 and what it needs).
+  if (situationsHere) ENGINE_SITUATION_PORTS.set(ctx.debug, { external });
   return engine;
+}
+
+// ---- Plan 019, unit F4: the situations table on a simulation whose engine poses its statements (wildfire) ----
+//
+// OD6 reversed (plan 019 section 6a): wildfire moves onto the common situations framework, behind `situations=1`.
+// HOW THE TABLE AND THE CAUSAL ENGINE COEXIST (docs/completion/019-F4.md; the owner's sheet
+// docs/pedagogy/review/situations-wildfire.md, "The causal engine and the table"): with situations=1, and what it needs
+// (engine=causal: the engine's card poses the table's cards; claims=1: every pick is held to the claims menu; the
+// curriculum's `situations` member; a facts member with seen-enough moments; no model=, since the page takes one source),
+// the table is the page's ONLY chooser: the engine is created with its built-in policy OFF (as with model=, unit E8), and
+// each card the table delivers is started through the engine's own statement start (engine/external/propose.ts
+// `carryRule`), so the engine's statement rules, budget and quiet interval still decide whether it is posed. Without
+// situations=1 none of this exists: the policy acts as before. With situations=1 but something missing, nothing of the
+// table is mounted, the policy acts as before, and the reason is on `window.__hazbot.situationsRefused`.
+// Debug: `window.__hazbot.situations` = { decisions(), status() }, plain JSON.
+const ENGINE_SITUATION_PORTS = new WeakMap<object, { readonly external: Pick<External, "carryRule"> }>();
+
+// Null when the table can mount on this simulation's page with `search`; otherwise why not, phrased to follow nothing
+// (it starts "situations=1 is refused"). `fromEngine`: asked by mountEngine itself, so engine=causal is on.
+export function engineSituationsRefusal(sim: SimAdapter, search: string, fromEngine = false): string | null {
+  if (!floodSituationsOn(search)) return "situations=1 is off";
+  const adapter = resolveSim(sim);
+  const curriculum = curriculumFor(sim);
+  if (adapter === null || curriculum === null || curriculum.claims?.engine === undefined) return "situations=1 is refused: no engine poses this simulation's statements";
+  if (curriculum.situations === undefined) return `situations=1 is refused: the curriculum "${curriculum.id}" has no situations member`;
+  const moments = (adapter.facts as { readonly seenEnough?: { readonly moments?: unknown } } | undefined)?.seenEnough?.moments;
+  if (typeof moments !== "function") return `situations=1 is refused: the simulation "${adapter.key}" has no facts member with seen-enough moments`;
+  const missing: string[] = [];
+  if (!fromEngine && chooseEngine(search, adapter).kind !== "on") missing.push(`engine=${engineName(adapter) ?? "causal"}`);
+  if (!claimsOn(search)) missing.push("claims=1");
+  if (missing.length > 0) return `situations=1 is refused: it needs ${missing.join(", ")} as well`;
+  if (modelParam(search).kind !== "none") return "situations=1 is refused with model=: the page takes one source, the situations table or a recorded file";
+  return null;
+}
+
+function mountEngineSituations(ctx: Pick<FeatureContext, "sim" | "debug">, actions: Pick<Actions, "record">, search: string): FloodChooser | null {
+  const refuse = (reason: string): null => {
+    ctx.debug.situationsRefused = reason;
+    console.warn(reason);
+    return null;
+  };
+  const why = engineSituationsRefusal(ctx.sim, search);
+  if (why !== null) return refuse(why);
+  const ports = ENGINE_SITUATION_PORTS.get(ctx.debug);
+  const carryRule = ports?.external.carryRule;
+  if (carryRule === undefined) return refuse("situations=1 is refused: the engine is not mounted on this page");
+  const adapter = resolveSim(ctx.sim)!;
+  const curriculum = curriculumFor(ctx.sim)!;
+  const map = curriculum.claims!.map as ClaimMap;
+  const moments = (adapter.facts as { readonly seenEnough: { moments(entries: readonly EvidenceEntry[], m: Pick<ClaimMap, "claims">): never[] } }).seenEnough.moments;
+  const source = createWildfireSituationsSource({
+    record: actions.record,
+    situations: curriculum.situations as WildfireSituationsMember,
+    map,
+    statements: curriculum.statements?.table ?? [],
+    moments: (entries, m) => moments(entries, m),
+    carry: (proposal, meta) => {
+      const r = carryRule(proposal, meta);
+      return r.ok ? { ok: true, supportSeq: r.supportSeq } : { ok: false, reason: r.reason };
+    },
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    now: Date.now,
+  });
+  ctx.debug.situations = {
+    decisions: () => source.decisions(),
+    status: () => plain({ source: "situations", ...source.status() }),
+  };
+  return {
+    name: "situations",
+    status: () => ({ source: "situations", ...source.status() }),
+    dispose: () => source.dispose(),
+  };
 }
 
 // ---- Plan 014, unit P1: the flood chooser, behind `claims=1` and `model=recorded:<name>` ----
@@ -487,7 +570,12 @@ export function mountSituations(
 ): FloodChooser | null {
   // Plan 019, unit F2b: the facts member on a simulation whose curriculum names no engine (curricula/parts.ts
   // `engineFreeFacts`): wildfire's engine is its chooser (mountEngine), though it has a facts member.
-  if (engineFreeFacts(resolveSim(ctx.sim)).facts === null) return null;
+  // Plan 019, unit F4 (named in plan 019's "F2b built 2026-12-07" bullet; was:
+  // `if (engineFreeFacts(resolveSim(ctx.sim)).facts === null) return null;`): on a simulation whose curriculum names the
+  // engine that poses its statements (ENGINE_POSES), situations=1 mounts the situations table with that engine
+  // (mountEngineSituations, above); every other refusal, and every case without situations=1, returns null as before.
+  const free = engineFreeFacts(resolveSim(ctx.sim));
+  if (free.facts === null) return free.missing === ENGINE_POSES && floodSituationsOn(search) ? mountEngineSituations(ctx, actions, search) : null;
   const curriculum = curriculumFor(ctx.sim);
   const situations = curriculum?.situations as { readonly defaults: FloodScaffoldDecisions; readonly rows?: unknown } | undefined;
   // Plan 016, unit L8: the flood scaffold evaluates flood's rows (FLOOD_SITUATION_ROWS) and the flood ladder realises flood's
