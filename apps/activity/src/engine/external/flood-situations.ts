@@ -99,6 +99,9 @@ import {
 } from "@hazbot/contracts";
 import { buildFloodSnapshot } from "../../sims/flooding-model/facts/snapshot";
 import { FLOOD_LOAD_TABS } from "../../sims/flooding-model/load-tabs";
+// Plan 019, unit F5: a view page of the open page is on a list when any page of its map is; any other page exactly when
+// the list includes it (curricula/open-pages.ts).
+import { onPage } from "../../curricula/open-pages";
 import type { FloodTriggerFired } from "./flood-triggers";
 
 // ---- The owner's decisions D3 to D10 as options, and the rows: plan 019, unit A7 moved them VERBATIM to the flood
@@ -311,14 +314,17 @@ export function floodPageClaims(page: string): string[] {
     .filter((c) => c.seenEnough !== undefined && !FLOOD_NEVER_POSED.includes(c.id))
     .filter((c) => {
       const r = ownReveal(c.id);
-      return r?.kind === "conditions" && (r.availableOn ?? []).some((a) => a.page === page);
+      return r?.kind === "conditions" && onPage((r.availableOn ?? []).map((a) => a.page), page);
     })
     .map((c) => c.id)
     .sort();
 }
 
 const isMisconception = (id: string): boolean => recordOf(id)?.nodeKind === "misconception";
-const poseableOnPage = (id: string, page: string): boolean => (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === id)?.pages.includes(page) ?? false;
+const poseableOnPage = (id: string, page: string): boolean => {
+  const pages = (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === id)?.pages;
+  return pages !== undefined && onPage(pages, page);
+};
 
 // D7: the side of a pair the card poses.
 export function pairCardClaim(a: string, b: string, page: string, side: "knowledge" | "rival"): string {
@@ -334,7 +340,7 @@ const knowledgeSide = (a: string, b: string): string => (isMisconception(a) ? b 
 // unit H1's D7-signs switch).
 export function floodSignPair(claim: string, page: string): boolean {
   return FLOOD_CLAIM_PATHS.triads.some(
-    (t) => !t.retired && t.serves.includes(claim) && t.fits.pages.includes(page) && t.positions.filter((p) => p.wordsInTable).length >= 2 && t.positions.some((p) => p.ref === claim && p.wordsInTable),
+    (t) => !t.retired && t.serves.includes(claim) && onPage(t.fits.pages, page) && t.positions.filter((p) => p.wordsInTable).length >= 2 && t.positions.some((p) => p.ref === claim && p.wordsInTable),
   );
 }
 

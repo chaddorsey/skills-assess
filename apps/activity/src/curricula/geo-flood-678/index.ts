@@ -30,6 +30,8 @@ import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE } from "../../engine/la
 import { FLOOD_GLOSSES, type GlossSpec } from "./glosses";
 import { FLOOD_RESOURCES, type ResourceOffer } from "./resources";
 import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions, type FloodSituationRow } from "./situations";
+import type { OpenPagesMember } from "../open-pages";
+import { FLOOD_OPEN_PAGES } from "./open-pages";
 
 // Plan 019, unit A7: the types of the members whose types live in the app (contracts CurriculumParts).
 export interface FloodCurriculumParts {
@@ -37,7 +39,8 @@ export interface FloodCurriculumParts {
   readonly resources: readonly ResourceOffer[];
   readonly ladder: { readonly targets: typeof FLOOD_LADDER_TARGET_TABLE; readonly ceiling: typeof FLOOD_LADDER_CEILING };
   readonly situations: { readonly defaults: FloodScaffoldDecisions; readonly rows: readonly FloodSituationRow[] };
-  readonly openPages: unknown;
+  // Plan 019, unit F5: the open page's maps and the curriculum pages that use each (./open-pages.ts).
+  readonly openPages: OpenPagesMember;
   readonly starters: StarterWording;
   readonly reporting: unknown;
 }
@@ -79,6 +82,10 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
     ruleMoves: FLOOD_RULE_MOVES,
     ruleChannelMoves: FLOOD_RULE_CHANNEL_MOVES,
   },
+  // K13 (plan 019, unit F5; OD2, confirmed in 6a): the open page -> the curriculum pages that use each map, from
+  // pages.json's `preset` (past a1p7, a2p1, a2p6; present a3p4, a4p5, a4p7, a5p2; future a5p4, a5p5; checked against
+  // pages.json in features/open-statements.test.ts). Read only with open-statements=1 (features/open-statements.ts).
+  openPages: FLOOD_OPEN_PAGES,
   // K11 (unit A2): contracts' FLOOD_OPENING, unchanged (page a1p7; its captions and questions are the owner's).
   opening: FLOOD_OPENING,
   // K15 (plan 016, unit L2; 6b.2 Addition 2): the open flood page hosts the Lab water model, each of its two setups its

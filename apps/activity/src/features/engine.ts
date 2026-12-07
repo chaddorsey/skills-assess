@@ -28,6 +28,7 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
+import type { OpenView } from "./open-statements";
 import { draftMembersRefusal } from "./scaffold-words";
 import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
@@ -479,6 +480,9 @@ export function mountSituations(
   // Plan 018, unit RC1: the page's resource offers (features/resources.ts, resources=1 only), scheduled by the
   // situations table's scaffold when situations=1 mounts; ignored by the recorded path.
   resources: FloodResourcePresenter | null = null,
+  // Plan 019, unit F5: the open view (features/open-statements.ts, open-statements=1 on the open page only), read by
+  // the situations table's chooser; ignored by the recorded path. Absent: exactly as before.
+  openView: OpenView | null = null,
 ): FloodChooser | null {
   if (resolveSim(ctx.sim)?.facts === undefined) return null;
   const curriculum = curriculumFor(ctx.sim);
@@ -494,7 +498,7 @@ export function mountSituations(
     console.warn(reason);
     return null;
   }
-  if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder);
+  if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView);
   if (!claimsOn(search)) return null;
   const model = modelParam(search);
   if (model.kind === "none") return null;
@@ -577,7 +581,13 @@ function mountFloodSituations(
   // Plan 019, unit A7: the curriculum's situations parameters (the owner's D3 to D10) and whether the ladder mounts.
   decisions: FloodScaffoldDecisions = FLOOD_SCAFFOLD_DEFAULTS,
   ladder: boolean = false,
+  // Plan 019, unit F5: with the open view, every reader below reads the record through it (each map its own view page),
+  // and the page is the view page of the map in view; writes still go to the record itself.
+  openView: OpenView | null = null,
 ): FloodChooser | null {
+  const raw = actions.record;
+  if (openView !== null) actions = { ...actions, record: openView.record(raw) };
+  const pageNow = (): string => (openView === null ? page : openView.page(raw.entries()));
   const refuse = (reason: string): null => {
     ctx.debug.floodChooserRefused = reason;
     console.warn(reason);
@@ -595,11 +605,11 @@ function mountFloodSituations(
     ...(fs.revisit && fs.revisitWhyNot
       ? {
           revisitWhyNot: (id: string) => {
-            const basis = revisitBasis(actions.record.entries(), id, page, FLOOD_CLAIM_MAP);
+            const basis = revisitBasis(actions.record.entries(), id, pageNow(), FLOOD_CLAIM_MAP);
             return fs.revisitWhyNot!(id, basis === null ? null : basis.moment.startedSeq);
           },
           revisit: (id: string, supportSeq: number) => {
-            const basis = revisitBasis(actions.record.entries(), id, page, FLOOD_CLAIM_MAP);
+            const basis = revisitBasis(actions.record.entries(), id, pageNow(), FLOOD_CLAIM_MAP);
             return fs.revisit!(id, basis === null ? null : basis.moment.startedSeq, supportSeq);
           },
         }
@@ -623,6 +633,7 @@ function mountFloodSituations(
     switches: floodSituationsKnownSwitches(search),
     poser,
     rules: { pausedPastPeak: decisions.d8.pausedPastPeak },
+    ...(openView !== null ? { pageOf: pageNow } : {}),
     // Plan 018, L2: only with flood-ladder=1.
     ...(ladder ? { ladder: floodLadderPorts(search, actions)! } : {}),
   });
@@ -642,7 +653,7 @@ function mountFloodSituations(
     ...(fs.bySibling ? { signPoseable: () => true } : {}),
     // Plan 018, FT2: the triad rule, only with triads=1 and a family; a triad fits when the poser's lasting checks
     // pass on this page (the family's size, every sign in the table, the target a statement of the page).
-    ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === page && fs.triads!.fits(triad) === null } : {}),
+    ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === pageNow() && fs.triads!.fits(triad) === null } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
