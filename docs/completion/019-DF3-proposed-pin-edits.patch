@@ -1,0 +1,85 @@
+diff --git a/apps/activity/e2e/defaults-on.spec.ts b/apps/activity/e2e/defaults-on.spec.ts
+index 6327614..6aceeb9 100644
+--- a/apps/activity/e2e/defaults-on.spec.ts
++++ b/apps/activity/e2e/defaults-on.spec.ts
+@@ -24,8 +24,11 @@ const SHOTS = new URL("../../../docs/completion/018-DF1-shots/", import.meta.url
+ const FLOOD_ADDED = [
+   "claims=1", "statements=1", "facts=1", "tiers=1", "situations=1", "ask=1", "revisit=1", "glosses=1", "resources=1",
+   "flood-ladder=1", "triads=1", "drafts=1", "open=1", "family=1",
++  // Plan 019, unit DF3 (proposed named edit; was: the list ending at "family=1").
++  "starters=1", "open-statements=1", "nextpage=1",
+ ];
+-const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1"];
++// Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
++const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"];
+ 
+ const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
+   page.evaluate(([f, a]) => {
+@@ -102,7 +105,9 @@ test("flood A2P1 with the profile on: family, tray, column; no error, no refusal
+   const rec = await record(page);
+   const rejected = rec.filter((e) => e.kind === "action-rejected");
+   expect(rejected, JSON.stringify(rejected)).toEqual([]);
+-  expect(await refusals(page)).toEqual({});
++  // Plan 019, unit DF3 (proposed named edit, option (a); was toEqual({})): open-statements=1 (OD13 amended) mounts only
++  // on the open page and says so on every other page.
++  expect(await refusals(page)).toEqual({ openStatementsRefused: "open-statements=1 is refused: page a2p1 is not an open page of this simulation's curriculum" });
+   expect(seen.errors).toEqual([]);
+   test.info().annotations.push({ type: "console-errors", description: JSON.stringify(seen.consoleErrors) });
+   test.info().annotations.push({ type: "record-kinds", description: JSON.stringify(rec.map((e) => e.kind)) });
+@@ -119,7 +124,9 @@ test("wildfire A2P5 with the profile on: engine, family, triads; column, no tray
+   expect(defaults).toMatchObject({ on: true, source: "url", added: WILDFIRE_ADDED });
+   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "crocodile", "rabbit"]);
+   expect(await familyMounts(page)).toBe(1);
+-  await expect(page.getByTestId("resource-tray")).toHaveCount(0);
++  // Plan 019, unit DF3 (proposed named edit; was toHaveCount(0), "no tray (resources are flood's)"): resources=1 is in
++  // wildfire's profile (OD13), and wildfire has its own cards since R2.
++  await expect(page.getByTestId("resource-tray")).toBeVisible();
+   const col = await column(page);
+   expect(col.children, "the thinking box in our column").toBeGreaterThan(0);
+ 
+@@ -139,7 +146,7 @@ test("the URL's family wins over the profile's, and the family is mounted once",
+   await bootWildfire(page, "/?page=a2p5&defaults=on&family=chick,rabbit");
+   await page.waitForTimeout(SETTLE_MS);
+   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
+-  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1"] });
++  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"] });
+   expect(new URLSearchParams(defaults.search).getAll("family")).toEqual(["chick,rabbit"]);
+   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "rabbit"]);
+   expect(await familyMounts(page)).toBe(1);
+diff --git a/apps/activity/src/defaults.test.ts b/apps/activity/src/defaults.test.ts
+index 76ed223..668f9e7 100644
+--- a/apps/activity/src/defaults.test.ts
++++ b/apps/activity/src/defaults.test.ts
+@@ -84,14 +84,20 @@ describe("mergeDefaults: precedence", () => {
+     expect(f.added).toEqual(DEFAULTS_PROFILE["flooding-model"]!.map(([k, v]) => `${k}=${v}`));
+     for (const [k] of DEFAULTS_PROFILE["flooding-model"]!) expect(q(f.search).getAll(k)).toHaveLength(1);
+     const w = mergeDefaults("", "wildfire-model", ON);
+-    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1");
++    // Plan 019, unit DF3 (proposed named edit; was "?engine=causal&claims=1&triads=1&family=1").
++    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1&drafts=1");
+   });
+   it("the profile's contents, as plan 018's amendment (unit DF1) lists them", () => {
+     expect(Object.fromEntries(DEFAULTS_PROFILE["flooding-model"]!)).toEqual({
+       claims: "1", statements: "1", facts: "1", tiers: "1", situations: "1", ask: "1", revisit: "1", glosses: "1",
+       resources: "1", "flood-ladder": "1", triads: "1", drafts: "1", open: "1", family: "1",
++      // Plan 019, unit DF3 (proposed named edit; was: the list ending at family).
++      starters: "1", "open-statements": "1", nextpage: "1",
++    });
++    // Plan 019, unit DF3 (proposed named edit; was { engine: "causal", claims: "1", triads: "1", family: "1" }).
++    expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({
++      engine: "causal", claims: "1", triads: "1", family: "1", ask: "1", revisit: "1", glosses: "1", resources: "1", starters: "1", drafts: "1",
+     });
+-    expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({ engine: "causal", claims: "1", triads: "1", family: "1" });
+     // Off: signs=1, model=, script=, opening= (and everything else not listed).
+     for (const rows of Object.values(DEFAULTS_PROFILE)) {
+       for (const [k] of rows) expect(["signs", "model", "script", "opening", "tour", "affordance", "inspect", "sim", "page"]).not.toContain(k);
+@@ -136,7 +142,8 @@ describe("every switch in the profile reads the merged value", () => {
+     expect(triadsOn(s)).toBe(true);
+     expect(parseFamily(q(s).get("family")!)).toEqual(parseFamily("1"));
+     expect(claimsOn(s)).toBe(true);
+-    expect(draftsOn(s)).toBe(false);
++    // Plan 019, unit DF3 (proposed named edit; was false): drafts=1 is OD13's.
++    expect(draftsOn(s)).toBe(true);
+     expect(signsOn(s)).toBe(false);
+   });
+   it("pageSearch() is the merged value once set, the address's before; a feature's default reads it", () => {

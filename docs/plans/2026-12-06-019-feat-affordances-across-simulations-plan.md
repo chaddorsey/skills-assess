@@ -819,6 +819,21 @@ before this.
 - **Done when:** `DEFAULTS_PROFILE` gains the new switches named in OD13's answer; `defaults.test.ts` passes with only
   added cases; `defaults-on.spec.ts` passes UNEDITED.
 
+- **DF3 built 2026-12-07 (`docs/completion/019-DF3.md`); orchestrator review:** the done-when ("`defaults.test.ts`
+  only added cases", "`defaults-on.spec.ts` UNEDITED") could not hold: both pin DF1/DF2's profile word for word.
+  Orchestrator-named edits (direct consequences), applied from the agent's patch
+  `docs/completion/019-DF3-proposed-pin-edits.patch`, old values in comments: `defaults.test.ts` wildfire's merged
+  search string, the profile-contents pin, wildfire `draftsOn` true (was false); `defaults-on.spec.ts` the three
+  `added` lists, test 1 expects flood a2p1's `openStatementsRefused` ("page a2p1 is not an open page of this
+  simulation's curriculum"; option (a), kept over a silent null, which would change `open-statements.test.ts:156`),
+  test 2 wildfire tray count 1 (was 0; `resources=1` and R2's cards). Profile: flood + `starters`, `open-statements`,
+  `nextpage`; wildfire + `ask`, `revisit`, `glosses`, `resources`, `starters`, `drafts`; Lab entry (OL10) `claims`,
+  `statements`, `facts`, `tiers`, `flood-ladder`, `drafts`, `family`; Connected Bio none. Left out with questions: Lab
+  `situations` (no page mount), `triads` (flood's triad set), `ask`/`revisit`/`starters` (browser check first).
+  Capability `open-page` row now `needs([member("openPages")])`; `afterDF3`. Save at 1440x900 now in view
+  (`index.html`, `.surface-left` rules only); the owner has not seen the new Save position. Open: wildfire's thinking
+  region overflows at 1440x900 (724 vs 584 px; its button stays visible).
+
 ### G2: REVIEW GATE (stop here for the owner)
 
 Pictures of each mirrored affordance on wildfire and flood, the capability table for all four simulations, the list of

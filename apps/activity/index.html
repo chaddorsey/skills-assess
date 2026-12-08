@@ -779,6 +779,36 @@
         max-height: none;
         margin-left: 0;
       }
+      /* Plan 019, unit DF3 (the open item from 019-F1's orchestrator review):
+         with the sentence starter shown (starters=1 and drafts=1, both in
+         flood's defaults profile) the words box was 39 px taller than its
+         share of the stack at 1440x900, so Save sat below the region's fold
+         (docs/completion/019-DF3.md). Layout only, in this stack only (flood
+         and the Lab; wildfire's box is not in it): Save sits at the end of the
+         run-slot row instead of on a row of its own, and the starter's three
+         lists are a little shorter. No word, order of controls or behaviour
+         changes; the status line follows Save, on its own line. */
+      .surface-left .thinking-box > select[id$="-run"] {
+        display: inline-block;
+        width: calc(100% - 72px);
+        vertical-align: middle;
+      }
+      .surface-left .thinking-box > select[id$="-run"] + .thinking-save {
+        width: 66px;
+        margin: 0 0 0 6px;
+        vertical-align: middle;
+      }
+      .surface-left .thinking-box > select[id$="-run"] + .thinking-save + .thinking-status:not(:empty) {
+        display: block;
+        margin: 4px 0 0;
+      }
+      .surface-left .thinking-frame {
+        row-gap: 3px;
+      }
+      .surface-left .thinking-frame select {
+        padding-top: 2px;
+        padding-bottom: 2px;
+      }
       .surface-left .saved-runs-save {
         grid-auto-flow: column;
         grid-auto-columns: minmax(0, 1fr);
