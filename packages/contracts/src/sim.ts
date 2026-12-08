@@ -16,6 +16,7 @@
 import type { Source } from "./actions";
 import type { Curriculum } from "./curriculum";
 import type { EvidenceEntry } from "./evidence";
+import type { DisplayMark } from "./marks";
 
 // ---- Vocabulary (K3) --------------------------------------------------------
 
@@ -317,4 +318,7 @@ export interface SimAdapter<T extends SimParts = SimParts> {
   // first. Each simulation declares its own (wildfire WILDFIRE_STUDENT_ACTS, flood FLOOD_STUDENT_ACTS, the Lab
   // LAB_STUDENT_ACTS). Absent: WILDFIRE_STUDENT_ACTS, the one list every simulation used before M2.
   readonly studentActs?: readonly string[];
+  // Plan 019, unit W1m (the owner's "all recommendations", 2026-12-07, item 4): the simulation's display marks, wordless
+  // points and keys (contracts marks.ts), read by apps/activity/src/features/marks.ts behind glosses=1. Absent: none.
+  readonly marks?: readonly DisplayMark[];
 }
