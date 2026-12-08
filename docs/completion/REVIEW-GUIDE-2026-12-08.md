@@ -184,3 +184,11 @@ G7 carries out C1 (c) before the offers are merged.
 Plan 019 unit G8 redesigns the dashboard's view (G6) to match. It is a view-only change: the pipeline and the reporting rules are untouched, and the dashboard stays for teachers and researchers only.
 
 Owner, 2026-12-08, verbatim: "merge yes" (merge G7: the seven flood offers, approved, and the `thinking` switch, C1 (c)).
+
+## Owner's answer on the dashboard redesign (2026-12-08, verbatim)
+
+"Great -- proceed in this direction and follow your best guesses"
+
+Read by the orchestrator as: merge G8 as built, and keep its two best guesses.
+- In dark mode the shade order is reversed, so the highest level is the brightest.
+- "Seen, no level yet" stays an outlined, empty ladder.
