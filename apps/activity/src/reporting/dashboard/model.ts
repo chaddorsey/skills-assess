@@ -21,6 +21,7 @@ import {
   indicatorKey,
   recordedDescriptorById,
   redactNames,
+  rubricCell,
   type CtRuleSet,
   type EvidenceItem,
   type ProfileEntry,
@@ -105,8 +106,15 @@ export interface IndicatorView {
   readonly status: IndicatorStatus;
   readonly items: readonly ItemView[];
   readonly pages: readonly PageState[];
-  // The simulation-wide provisional level, when the rules give one.
-  readonly level: { readonly level: string; readonly rule: string; readonly reason: string; readonly basis: readonly string[] } | null;
+  // The simulation-wide provisional level, when the rules give one. `cells` (plan 019 unit G8, additive): the rubric
+  // cells the rule that gave the level cites, each with the rubric's descriptor text exactly as stored.
+  readonly level: {
+    readonly level: string;
+    readonly rule: string;
+    readonly reason: string;
+    readonly basis: readonly string[];
+    readonly cells: readonly { readonly part: string; readonly level: string; readonly text: string }[];
+  } | null;
   // The simulation-wide rating's state (null with no rated page).
   readonly ratingState: string | null;
   readonly ratingRule: string | null;
@@ -252,7 +260,13 @@ function frameworkViews(live: LiveResult, rs: CtRuleSet, items: readonly ItemVie
         pages,
         level:
           simRating && simRating.state === "level"
-            ? { level: simRating.level, rule: simRating.rule, reason: rule?.reason ?? "", basis: simRating.basis }
+            ? {
+                level: simRating.level,
+                rule: simRating.rule,
+                reason: rule?.reason ?? "",
+                basis: simRating.basis,
+                cells: (rule?.cells ?? []).map((c) => ({ part: c.part, level: c.level, text: rubricCell(c)?.text ?? "" })),
+              }
             : null,
         ratingState: simRating?.state ?? null,
         ratingRule: simRating?.rule ?? null,
