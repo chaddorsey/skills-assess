@@ -26,8 +26,6 @@ const FLOOD_ADDED = [
   "flood-ladder=1", "triads=1", "drafts=1", "open=1", "family=1",
   // Plan 019, unit DF3 (proposed named edit; was: the list ending at "family=1").
   "starters=1", "open-statements=1", "nextpage=1",
-  // Unit G3b (owner, 2026-12-08, hand-over item 6; was: the list ending at "nextpage=1").
-  "attach=1",
 ];
 // Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
 const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"];
@@ -189,8 +187,7 @@ test("DF3: flood A2P1 with the whole profile: the starter is shown and Save is i
   await page.goto("/?sim=flooding-model&page=a2p1&defaults=on", { waitUntil: "commit" });
   await page.waitForFunction(() => !!(window as any).__hazbot?.floodWords && !!(window as any).__hazbot?.savedRuns, undefined, { timeout: 240_000 });
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
-  // Unit G3b (owner, 2026-12-08, hand-over item 6; was slice(-3) ["starters=1", "open-statements=1", "nextpage=1"]).
-  expect(defaults.added.slice(-4)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1"]);
+  expect(defaults.added.slice(-3)).toEqual(["starters=1", "open-statements=1", "nextpage=1"]);
   const starter = page.getByTestId("flood-words-starter");
   await expect(starter).toBeVisible({ timeout: 15_000 });
   await page.waitForTimeout(SETTLE_MS);

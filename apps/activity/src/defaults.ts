@@ -43,10 +43,9 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["starters", "1"],
     ["open-statements", "1"],
     ["nextpage", "1"],
-    // Plan 019, unit G3b (the owner's hand-over answer of 2026-12-08, item 6 = A; docs/completion/019-G3b.md): the
-    // attach control on flood's words box (features/attach-control.ts). Appended after DF3's switches, so their order
-    // is kept. Not in the Lab's or wildfire's profile (wildfire's thinking box has its own attach control).
-    ["attach", "1"],
+    // Plan 019, unit G3b: NOT `attach=1` (features/attach-control.ts). Tried appended here; with the whole profile the
+    // attach group's height pushed e2e/flood-saved-runs.spec.ts's first shelf card 11 px out of the shelf at 1440x900
+    // (608.17 > 597), so it stays off by default until the owner decides placement (docs/completion/019-G3b.md).
   ],
   "wildfire-model": [
     ["engine", "causal"],

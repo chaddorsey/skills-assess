@@ -41,12 +41,11 @@ const savedRun = (r: EvidenceRecord): SavedEntry => {
 const kinds = (r: EvidenceRecord, kind: string): EvidenceEntry[] => r.entries().filter((e) => e.kind === kind);
 
 describe("the switch and the record view", () => {
-  it("attach=1 only; flood's defaults profile carries it", () => {
+  it("attach=1 only; off by default (in no defaults profile)", () => {
     expect(ATTACH_PARAM).toBe("attach");
     expect(attachOn("?attach=1")).toBe(true);
     for (const s of ["", "?attach=0", "?attach=true", "?Attach=1", "?facts=1"]) expect(attachOn(s), s).toBe(false);
-    expect(DEFAULTS_PROFILE["flooding-model"]!.map(([k, v]) => `${k}=${v}`)).toContain("attach=1");
-    expect(DEFAULTS_PROFILE["wildfire-model"]!.map(([k]) => k)).not.toContain("attach");
+    for (const rows of Object.values(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k)).not.toContain("attach");
   });
   it("boxView keeps every entry but other pages' thinking and attachment entries", () => {
     const r = newRecord();

@@ -26,7 +26,7 @@
 // the curriculum's starters member: draft rows W-ST-*, shown only with
 // drafts=1 and marked), and a version built with it carries `starter`.
 //
-// Plan 019, unit G3b (the owner, 2026-12-08, hand-over item 6 = A): with `attach=1` (in flood's defaults profile) the
+// Plan 019, unit G3b (the owner, 2026-12-08, hand-over item 6 = A): with `attach=1` (off by default; not in the defaults profile) the
 // box gains the common attach control (features/attach-control.ts, the words box's `attach` option): saved items on the
 // shelf (flood runs and moments, and a companion's, such as the Lab's on the open page) attached to the idea, as
 // wildfire's thinking box does, in the same `attachment` entries. Without `attach=1` the box is exactly as before.
