@@ -13,8 +13,10 @@
 //    keep to `record.activity.page`), all as the same learner. `assembleReport` is NOT called: it refuses two records
 //    with one session id, which is exactly this shape. The dashboard shows `rate`'s ratings and profile and the
 //    extractors' items directly; the report's sections are only a regrouping of those.
-//  - A page with no activity offer written (`floodOffer` throws for every flood page but a2p1, a4p5 and open) has its
-//    items extracted and shown, but is left out of `rate`: no opportunity and no level is claimed for it.
+//  - A page with no activity offer written has its items extracted and shown, but is left out of `rate`: no opportunity
+//    and no level is claimed for it. (`floodOffer` threw for every flood page but a2p1, a4p5 and open until unit G7,
+//    which drafts the other seven curriculum pages' offers, docs/completion/019-G7.md; it now throws only for a page
+//    that is neither a curriculum page nor open.)
 //
 // Pure: no DOM, no clock, no storage. Its output is a function of the entries and the rule set.
 
@@ -38,9 +40,14 @@ const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: 
 
 // The page's offer. Flood's depends on the page switch `statements=1`, which the record does not name; best guess
 // (docs/completion/019-G6.md): the card was on the page when the record holds a `statement` entry on that page.
+// Plan 019, unit G7 (the owner's C1 (c), 2026-12-08; docs/completion/019-G7.md): likewise the words box (`facts=1`):
+// on when the record holds a `thinking` entry on that page.
 // Wildfire's offer is the replay's (the page as recorded with `engine=causal`).
 export function offerFor(sim: DashboardSim, page: string, entries: readonly EvidenceEntry[]): ActivityOffer {
-  if (sim === FLOOD_SIM) return floodOffer(page, { statements: entries.some((e) => e.kind === "statement" && e.rung === page) });
+  if (sim === FLOOD_SIM) {
+    const on = (kind: EvidenceEntry["kind"]) => entries.some((e) => e.kind === kind && e.rung === page);
+    return floodOffer(page, { statements: on("statement"), thinking: on("thinking") });
+  }
   return wildfireOffer(page);
 }
 
