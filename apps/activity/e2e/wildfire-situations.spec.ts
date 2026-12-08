@@ -20,7 +20,7 @@
 //  Test 4 (plan 019, unit F4b; docs/completion/019-F4b.md): with situations=1 the engine's policy still prompts (row 1,
 //  a prediction after a spark, before the first run: rungs 1, 2 and the ask at 6, source rules) and poses no statement.
 //  Test 5 (plan 019, unit F4c; docs/completion/019-F4c.md): F4b's known gap, live. A spark (row 1's prompt climbs to
-//  the ask), then the recorded run at once: the table's moment (the run's end + 20 s) falls inside the engine's quiet
+//  the ask), then the recorded run, ending 15 s after the ask: the table's moment (the run's end + 20 s) falls inside the engine's quiet
 //  interval after the prompt, so the engine refuses the card with the interval's end; the common scheduler (option
 //  holdOnQuiet, set by features/engine.ts) holds it and the engine poses it once that interval has ended, not before.
 import { readFileSync } from "node:fs";
@@ -180,13 +180,29 @@ test("situations=1&engine=causal&claims=1 on a2p5 (F4c): a card refused on the e
   await boot(page, "&engine=causal&claims=1&situations=1");
   expect(await page.evaluate(() => (window as any).__hazbot.situationsRefused)).toBeUndefined();
   const spark = FIXTURE.find((x) => x.kind === "student-event" && x.name === "SparkPlaced")!.data;
-  await logFromFrame(page, "SparkPlaced", spark);
-  // Row 1's prompt reaches the ask (rung 6); then the recorded run at once.
+  const placed = await logFromFrame(page, "SparkPlaced", spark);
+  // Row 1's prompt reaches the ask (rung 6); its episode stays open 30 s after it, then the engine is quiet 20 s more.
+  // The recorded run ends 15 s after the ask (started 3 s before, as in the unit case of
+  // engine/external/wildfire-situations.test.ts, F4c), so the table's moment (the run's end + 20 s, the ask + 35 s)
+  // falls after the episode closes and inside the engine's quiet interval after it. (Measured on this test's first two
+  // runs: posted at once after the ask, or 30 s after the spark, the moment fell before the episode closed (the ask
+  // came 20.5 s after the spark here, 18.25 s in the unit world); the engine refused "episode-open", with no end
+  // time, and nothing was held.)
   await expect.poll(async () => (await record(page)).filter((e) => e.kind === "support" && e.ladderRung === 6).length, { timeout: STEP_MS, intervals: [500] }).toBe(1);
+  const ask = (await record(page)).find((e) => e.kind === "support" && e.ladderRung === 6)!;
+  await page.waitForTimeout(Math.max(0, ask.at + 12_000 - Date.now()));
   await logFromFrame(page, "SimulationStarted", recorded("SimulationStarted"));
+  await page.waitForTimeout(Math.max(0, ask.at + 15_000 - Date.now()));
   const end = await logFromFrame(page, "SimulationEnded", recorded("SimulationEnded"));
   // The table's moment: one decision is a refusal held until the engine's interval ends.
-  await expect.poll(async () => (await h<any[]>(page, "situations.decisions")).filter((d) => d.heldUntil !== undefined).length, { timeout: QUIET_MS + 25_000, intervals: [1_000] }).toBe(1);
+  try {
+    await expect.poll(async () => (await h<any[]>(page, "situations.decisions")).filter((d) => d.heldUntil !== undefined).length, { timeout: QUIET_MS + 25_000, intervals: [1_000] }).toBe(1);
+  } catch (e) {
+    // What happened instead, for the completion note.
+    console.log("F4c no hold; decisions:", JSON.stringify(await h<any[]>(page, "situations.decisions")));
+    console.log("F4c record:", JSON.stringify((await record(page)).filter((x) => x.kind !== "student-event" || x.name.startsWith("Simulation") || x.name === "SparkPlaced").map((x) => [x.kind, x.at - placed.at, x.name ?? x.ladderRung ?? x.outcome ?? x.reason ?? ""])));
+    throw e;
+  }
   const atHold = await h<any[]>(page, "situations.decisions");
   const held = atHold.find((d) => d.heldUntil !== undefined)!;
   expect(held).toMatchObject({ row: "R-card", outcome: "refused", result: { ok: false, until: held.heldUntil } });
