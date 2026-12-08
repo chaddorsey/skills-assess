@@ -2421,6 +2421,20 @@
       "nodeKind": "knowledge",
       "about": "variation",
       "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-041].about"
+    },
+    {
+      "id": "ST-F-043",
+      "node": "MC-F-rain-only-in-river",
+      "nodeKind": "misconception",
+      "about": "outside-the-model",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-043].about"
+    },
+    {
+      "id": "ST-F-044",
+      "node": "MC-F-groundwater-lake",
+      "nodeKind": "misconception",
+      "about": "outside-the-model",
+      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-044].about"
     }
   ]
 }

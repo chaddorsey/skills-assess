@@ -710,6 +710,38 @@
    "source": "docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md",
    "locator": "section 3, Draft A (drain time); section 5, the owner's answer",
    "inferred_from": "The reason for ST-F-032 (a flood can keep going after the rain stops), raised as a separate claim at the owner's answer c9-032 of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md); the reason as the Flood Explorer has it, read from its code (the review sheet's section 4: no upstream inflow; standing water drains at the place's permeability rate once the rain stops), not the Teacher Edition's water from upstream (tg:F:17959:1), which the model lacks; Draft A approved by the owner on 2026-12-05 (OWNER-ANSWERS-2026-12-05.md, second round, j1-032-reason: Approve (Draft A), with the note \"This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think\"); Draft B waits for the Lab water model (plan 016); ST-F-040 stays reserved for the held draft, so this takes the next free id (plan 018 unit 015-F2, docs/completion/018-015-F2.md)"
+  },
+  {
+   "id": "ST-F-043",
+   "text": "Rain makes a river rise only when it falls straight into the river.",
+   "misconception": "MC-F-rain-only-in-river",
+   "pages": [],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/review/flood-statements-additions-2026-12-07.md",
+   "locator": "Statements table, row ST-F-043; docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\", item 2",
+   "inferred_from": "MC-F-rain-only-in-river (MF-04), which had no statement (misconceptions-flood.json mapping note: \"Not given a statement\"); plan 016 L5 sheet row 6 (b) (docs/pedagogy/review/lab-link-2026-12-07.md: draft wordings on a flood statement additions sheet, as plan 015 A2b did), approved by the owner 2026-12-07 at the best guess; the wording drafted by the orchestrator and approved by the owner on 2026-12-07 (\"all recommendations\", item 2, recorded verbatim in docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\"; flood-engine commit c89552c); written on docs/pedagogy/review/flood-statements-additions-2026-12-07.md by plan 019 unit G2a (docs/completion/019-G2a.md). No Flood Explorer page: no run of the Flood Explorer can show it (the node's tested_by); the Lab water model bears on it (plan 016 section 2.3), and its Lab reveal entry is a PROPOSED row on the additions sheet, not entered. Next free ids after ST-F-042 (ST-F-040 stays reserved for the held draft)."
+  },
+  {
+   "id": "ST-F-044",
+   "text": "Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock.",
+   "misconception": "MC-F-groundwater-lake",
+   "pages": [],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/review/flood-statements-additions-2026-12-07.md",
+   "locator": "Statements table, row ST-F-044; docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\", item 2",
+   "inferred_from": "MC-F-groundwater-lake (MF-01, MF-02), which had no statement (misconceptions-flood.json mapping note: \"Not given a statement\"); plan 016 L5 sheet row 6 (b) (docs/pedagogy/review/lab-link-2026-12-07.md: draft wordings on a flood statement additions sheet, as plan 015 A2b did), approved by the owner 2026-12-07 at the best guess; the wording drafted by the orchestrator and approved by the owner on 2026-12-07 (\"all recommendations\", item 2, recorded verbatim in docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\"; flood-engine commit c89552c); written on docs/pedagogy/review/flood-statements-additions-2026-12-07.md by plan 019 unit G2a (docs/completion/019-G2a.md). No Flood Explorer page: no run of the Flood Explorer can show it (the node's tested_by); the Lab water model bears on it (plan 016 section 2.3), and its Lab reveal entry is a PROPOSED row on the additions sheet, not entered. Next free ids after ST-F-042 (ST-F-040 stays reserved for the held draft)."
   }
  ]
 }

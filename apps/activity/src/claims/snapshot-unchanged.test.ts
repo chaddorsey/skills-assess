@@ -10,6 +10,10 @@
 // Re-pinned a second time, by hand, on 2026-12-05 (plan 018 unit 015-F2, docs/completion/018-015-F2.md): five flood
 // files only (a1p7 two, a2p1 two, a5p2 one). ST-F-042, the owner-approved reason for ST-F-032, is on ST-F-032's pages
 // a1p7, a2p1 and a5p2, so it adds, and only adds, one statement entry on each; every line of the old bytes is kept.
+// Re-pinned a third time, by hand, on 2026-12-08 (plan 019 unit G3a, docs/completion/019-G3a.md; owner's hand-over
+// item 1): the eight flood files only. ST-F-043 and ST-F-044 (approved 2026-12-07) put two misconception nodes in
+// flood-nodes.ts, so each file adds, and only adds, the two node entries MC-F-rain-only-in-river and
+// MC-F-groundwater-lake ("not-observed"); every line of the old bytes is kept. The wildfire files are unchanged.
 // With a claim table, the snapshot is the same bytes with one key, `claims`,
 // added last.
 import { readdirSync, readFileSync } from "node:fs";

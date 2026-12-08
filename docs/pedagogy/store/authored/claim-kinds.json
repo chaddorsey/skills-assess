@@ -156,6 +156,8 @@
     "ST-F-038": { "about": "variation", "reason": "Reads a return period as a schedule (MC-F-100yr-schedule); a rival of ST-F-037. (plan 015 A2c, 2026-12-05; not reviewed)" },
     "ST-F-039": { "about": "variation", "reason": "Reads a long gap as making a flood due (MC-R-event-due); a rival of ST-F-037. (plan 015 A2c, 2026-12-05; not reviewed)" },
     "ST-F-041": { "about": "variation", "reason": "How often floods of a size happen (bigger is rarer); one storm in the model cannot sample it. (plan 015 A2c, 2026-12-05; not reviewed)" },
+    "ST-F-043": { "about": "outside-the-model", "reason": "Where a river's water comes from when rain falls on the land: the Flood Explorer adds no rain to a land cell's surface (misconceptions-flood.json MC-F-rain-only-in-river tested_by), so it is a claim about how things happen outside that model; the Lab water model shows rain on the land (plan 016). (plan 019 G2a, 2026-12-07; not reviewed)" },
+    "ST-F-044": { "about": "outside-the-model", "reason": "Where water under the ground sits: the Flood Explorer shows the water table only as a line in a gauge cross-section, not the ground or its spaces (MC-F-groundwater-lake tested_by), so it is a claim about how things happen outside that model; the Lab water model shows water filling the spaces in the ground (plan 016). (plan 019 G2a, 2026-12-07; not reviewed)" },
     "ST-W-002": { "about": "procedure", "reason": "How to set up a comparison of two zones." },
     "ST-W-004": { "about": "procedure", "reason": "That an answer must rest on the runs done and say why: a rule of argument." },
     "ST-W-005": { "about": "procedure", "reason": "What can be told from runs that differ in two settings." },

@@ -988,7 +988,27 @@
           "stated": "empty"
         },
         "requires": [],
-        "anyOf": [],
+        "anyOf": [
+          {
+            "group": "ANY-F-034-routes",
+            "routes": [
+              {
+                "route": "effect-first",
+                "edges": [],
+                "complete": true
+              },
+              {
+                "route": "mechanism-first",
+                "edges": [],
+                "complete": true
+              }
+            ],
+            "completeRoutes": [
+              "effect-first",
+              "mechanism-first"
+            ]
+          }
+        ],
         "notGating": [
           {
             "edge": "DE-F-24",
@@ -998,6 +1018,15 @@
             "gates": false,
             "status": "not-observed",
             "reason": "dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""
+          },
+          {
+            "edge": "DE-F-L01",
+            "to": "EXP-F-lab-changed-start-level",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "cannot-observe",
+            "reason": "EXP-F-lab-changed-start-level is not in G7's output"
           }
         ],
         "page": {
@@ -1032,7 +1061,27 @@
           "stated": "empty"
         },
         "requires": [],
-        "anyOf": [],
+        "anyOf": [
+          {
+            "group": "ANY-F-035-routes",
+            "routes": [
+              {
+                "route": "effect-first",
+                "edges": [],
+                "complete": true
+              },
+              {
+                "route": "mechanism-first",
+                "edges": [],
+                "complete": true
+              }
+            ],
+            "completeRoutes": [
+              "effect-first",
+              "mechanism-first"
+            ]
+          }
+        ],
         "notGating": [
           {
             "edge": "DE-F-25",
@@ -1042,6 +1091,15 @@
             "gates": false,
             "status": "not-observed",
             "reason": "dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""
+          },
+          {
+            "edge": "DE-F-L02",
+            "to": "EXP-F-lab-followed-droplet",
+            "toKind": "experience",
+            "strength": "order-only",
+            "gates": false,
+            "status": "cannot-observe",
+            "reason": "EXP-F-lab-followed-droplet is not in G7's output"
           }
         ],
         "page": {

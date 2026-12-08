@@ -85,7 +85,10 @@ describe("a claim with an unmet dependency is never within reach (every fixture,
     for (const p of [WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_PATHS]) {
       for (const g of p.anyOf) for (const route of g.routes) if (!p.edges.some((e) => e.gates && e.route?.group === g.id && e.route.route === route)) allNonGating.push(`${g.id}/${route}`);
     }
-    expect(allNonGating).toEqual(["ANY-F-028-routes/connections-first"]);
+    // Unit G2a (owner's L5 marks, sheet row 12 (a): ANY-F-034-routes and ANY-F-035-routes entered; was
+    // `["ANY-F-028-routes/connections-first"]`): each new route's edge gates nothing today (DE-F-24 and DE-F-25 await
+    // review, D4; DE-F-L01 and DE-F-L02 are order-only, sheet row 11 (a)), so all four new routes are complete at once.
+    expect(allNonGating).toEqual(["ANY-F-028-routes/connections-first", "ANY-F-034-routes/effect-first", "ANY-F-034-routes/mechanism-first", "ANY-F-035-routes/effect-first", "ANY-F-035-routes/mechanism-first"]);
     expect(FLOOD_CLAIM_PATHS.edges.filter((e) => e.route?.route === "connections-first").map((e) => [e.id, e.strength, e.gates])).toEqual([["DE-F-06", "order-only", false]]);
   });
 });
