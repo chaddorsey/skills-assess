@@ -43,7 +43,7 @@ import {
 
 // ---- Pure ---------------------------------------------------------------------------------------------------------------
 
-// The switch (off by default; flood's defaults profile turns it on: apps/activity/src/defaults.ts).
+// The switch (off by default and in no defaults profile: apps/activity/src/defaults.ts records why).
 export const ATTACH_PARAM = "attach";
 export const attachOn = (search: string): boolean => new URLSearchParams(search).get(ATTACH_PARAM) === "1";
 
