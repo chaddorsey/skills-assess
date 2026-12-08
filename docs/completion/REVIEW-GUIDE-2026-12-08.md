@@ -205,3 +205,5 @@ Best guesses:
 - No student-facing words: the button has an icon and a tooltip for the tester.
 
 Plan 019 unit G9 builds it.
+
+The owner corrected the placement, verbatim: "actually lower right". The button sits at the **lower right**.
