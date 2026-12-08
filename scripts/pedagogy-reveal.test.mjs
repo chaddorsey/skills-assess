@@ -173,8 +173,9 @@ test('summary counts and the claims no page can reveal', () => {
   // Plan 015 A2d (2026-12-05): cannot 3 -> 2 and unknown 8 -> 7: ST-F-040 held by the owner and taken out of the store.
   // Plan 018 unit 015-F2 (2026-12-05): revealable 23 -> 24 and unknown 7 -> 8: ST-F-042 (ST-F-032's reason), read through the graph after the rain ends.
   // Unit G4 (owner, 2026-12-08, P1 (a): ST-F-044 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was [24, 2, 8, 5] and cannot ['ST-F-035', 'ST-F-036']): cannot 2 -> 3 and unknown 8 -> 9, ST-F-044 (cannotShow, unknown).
-  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [24, 3, 9, 5]);
-  assert.deepEqual(sf.cannot, ['ST-F-035', 'ST-F-036', 'ST-F-044']);
+  // Unit G4 (owner, 2026-12-08, P2 (a): ST-F-043 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was [24, 3, 9, 5] and cannot ['ST-F-035', 'ST-F-036', 'ST-F-044']): cannot 3 -> 4 and unknown 9 -> 10, ST-F-043.
+  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [24, 4, 10, 5]);
+  assert.deepEqual(sf.cannot, ['ST-F-035', 'ST-F-036', 'ST-F-043', 'ST-F-044']);
   assert.deepEqual(sf.nowhere, ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028', 'ST-F-031']);
 });
 

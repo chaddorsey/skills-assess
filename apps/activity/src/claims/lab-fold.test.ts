@@ -45,6 +45,8 @@ describe("the lab-fold reading set (plan 016, unit L5)", () => {
       ["ST-F-034", 0],
       ["ST-F-035", 0],
       // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was without it): ST-F-044, a within-run read of one span, is produced by each completed a2p5 span.
+      // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without it): ST-F-043, a within-run read of one span, as ST-F-044.
+      ["ST-F-043", 2],
       ["ST-F-044", 2],
     ]);
     const exp = deriveExperiences(r.entries(), LAB_CLAIM_MAP)!;
@@ -57,7 +59,8 @@ describe("the lab-fold reading set (plan 016, unit L5)", () => {
     });
     const reach = deriveClaimsWithinReach(LAB_CLAIM_MAP, LAB_CLAIM_PATHS, states, exp, "a2p5");
     // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was without ST-F-044).
-    expect(reach.claims.map((c) => c.id)).toEqual(["ST-F-010", "ST-F-034", "ST-F-035", "ST-F-044"]);
+    // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without ST-F-043).
+    expect(reach.claims.map((c) => c.id)).toEqual(["ST-F-010", "ST-F-034", "ST-F-035", "ST-F-043", "ST-F-044"]);
   });
 
   it("a low and a high span with the same rain produce ST-F-034's and ST-F-010's comparison", () => {

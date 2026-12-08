@@ -1320,6 +1320,24 @@
       }
     },
     {
+      "id": "ST-F-043",
+      "kind": {
+        "claim": "mechanism"
+      },
+      "stances": [],
+      "exposedDerivable": false,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": [],
+      "position": {
+        "pageCanReveal": false,
+        "path": null,
+        "position": null
+      }
+    },
+    {
       "id": "ST-F-044",
       "kind": {
         "claim": "mechanism"

@@ -2655,6 +2655,11 @@
       "needs": "an owner decision to pose it on a sign, beside ST-F-032 (TR-F-05's target)."
     },
     {
+      "claim": "ST-F-043",
+      "reason": "A misconception claim record (mechanism) entered by plan 019 unit G4 (2026-12-08) under the owner's answer P2 (a); the Flood Explorer cannot show it (G3 cannotShow), and the Lab water model reveals it on a2p5 (reveal-lab.json). The owner approved no triad for it: the answer covered its Lab reveal entry and its posing as a statement (P3 (b)), not a sign.",
+      "needs": "a true counterpart statement (GAP-F-20) and a triad drafted with both, and an owner decision."
+    },
+    {
       "claim": "ST-F-044",
       "reason": "A misconception claim record (mechanism) entered by plan 019 unit G4 (2026-12-08) under the owner's answer P1 (a); the Flood Explorer cannot show it (G3 cannotShow), and the Lab water model reveals it on a2p5 (reveal-lab.json). The owner approved no triad for it: the answer covered its Lab reveal entry and its posing as a statement (P3 (b)), not a sign.",
       "needs": "a triad drafted with it as a rival on the Lab's saturation triad TR-F-L1, and an owner decision."

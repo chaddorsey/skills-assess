@@ -1242,6 +1242,39 @@
         }
       },
       {
+        "id": "ST-F-043",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The model cannot show it (G3 cannotShow): The Flood Explorer adds no rain to any land cell's surface: the storm raises every cell's saturation by one amount and only river cells overflow, so no run can show whether rain landing on the land reaches the river (misconceptions-flood.json MC-F-rain-only-in-river tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-043).",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The claim has no reveal conditions: The Flood Explorer adds no rain to any land cell's surface: the storm raises every cell's saturation by one amount and only river cells overflow, so no run can show whether rain landing on the land reaches the river (misconceptions-flood.json MC-F-rain-only-in-river tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-043).",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
         "id": "ST-F-044",
         "predicted": {
           "derivable": true,

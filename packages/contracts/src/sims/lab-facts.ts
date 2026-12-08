@@ -32,7 +32,16 @@ export type LabReadPoint = (typeof LAB_READ_POINTS)[number];
 //  - on the permeability template (a3p2), the FARM is the columns whose surface patch is `farmSurface`, the PAVEMENT
 //    those whose surface is `pavementSurface`; standing water on each is the number of water agents in a sky patch no
 //    more than `standingAbove` patches above its column's surface;
-//  - a water agent is at the patch of its rounded x and y.
+//  - a water agent is at the patch of its rounded x and y;
+//  - (plan 019 unit G4) on a water-table template, BANK RAIN IN THE RIVER is the number of water agents that the reader
+//    first saw (at a read after its first read of that model) in a bank column, and that are now in a sky patch of a
+//    column whose surface is below y `bankSurfaceAtOrAbove` (the valley) at or below the river's top y. The column of
+//    first sight stands for the column the drop landed on: rain falls straight down (water-model.coffee
+//    `moveFallingWater` prefers the patch below) and moves slowly in the ground, and the reader reads once a second while
+//    the model runs. The agents present at the reader's first read of a model (the template's water, and any rain
+//    already falling) are never counted. Measured per tick by apps/activity/e2e/lab-bank-rain-measure.spec.ts
+//    (docs/completion/019-G4.md): at rain 0.5, bank-landed water first in the river at ticks 122 to 305 at every
+//    starting level.
 export const LAB_TIME_COURSE_FORMAT = {
   sim: "lab",
   bankSurfaceAtOrAbove: -20,
@@ -62,10 +71,15 @@ export interface LabStateRead {
   readonly riverTopY: number | null;
   readonly farmStanding: number | null;
   readonly pavementStanding: number | null;
+  // Plan 019 unit G4: bank rain in the river (LAB_TIME_COURSE_FORMAT's rules); null on the permeability template, and
+  // in a read made without the reader's memory of earlier reads (a world read alone, `readLabWorld` with no `tracked`).
+  readonly bankRainInRiver: number | null;
 }
 
 // The keys of a read, in the entry's order (after the entry's own keys).
-export const LAB_READ_KEYS = ["ticks", "template", "bankColumns", "saturatedBankColumns", "standingBankColumns", "riverTopY", "farmStanding", "pavementStanding"] as const;
+// Plan 019 unit G4: + "bankRainInRiver" (last). A Lab entry written before G4 has no such key; evidence/time-course.ts
+// accepts its absence (an older entry) and the fold reads it as null.
+export const LAB_READ_KEYS = ["ticks", "template", "bankColumns", "saturatedBankColumns", "standingBankColumns", "riverTopY", "farmStanding", "pavementStanding", "bankRainInRiver"] as const;
 
 // ---- Seen-enough (plan 016 6b.6 OL6, best guess, proceeding; not student-facing; the owner may revise) ------------------
 //
@@ -74,9 +88,14 @@ export const LAB_READ_KEYS = ["ticks", "template", "bankColumns", "saturatedBank
 //    High starting water level (`LAB_TEMPLATE_HIGH`), the read has standing water on at least one bank column. L0 run
 //    `lab5` at High, rain 0.5: first at ticks 1,037 to 1,098 (model months 17 to 18).
 //    ST-F-044 (plan 019 G4, the owner's P1 (a)) reuses it on a2p5.
+//  - "bank-rain-in-river" (ST-F-043; plan 019 unit G4, the owner's P2 (a), drafted by G4 as the measuring unit): on page
+//    a2p5, at any starting level, the read has at least one water agent of bank rain in the river (`bankRainInRiver`
+//    above 0): rain that landed on the land beside the river has reached the river. G4's measurement (rain 0.5, read
+//    per tick, 11 runs over two sessions): first at ticks 183 to 305 (Low), 183 to 244 (Medium), 122 to 183 (High),
+//    model months 2 to 5.
 //  - "pavement-standing-over-farm" (ST-F-035): on page a3p2, the read has more water standing on the pavement than on the
 //    farm. L0 run `lab3`: pavement 170 against farm 33 at tick 295 (rain 0.5, in the first rain season).
-export type LabSeenEnoughCondition = "water-table-at-surface" | "pavement-standing-over-farm";
+export type LabSeenEnoughCondition = "water-table-at-surface" | "pavement-standing-over-farm" | "bank-rain-in-river";
 
 export interface LabSeenEnoughRule {
   readonly claim: string;
@@ -90,6 +109,8 @@ export const LAB_SEEN_ENOUGH_RULES: readonly LabSeenEnoughRule[] = [
   // Plan 019 unit G4 (the owner's P1 (a), 2026-12-08; docs/completion/019-G4.md): ST-F-044 reuses ST-F-034's moment,
   // the ground full to its top beside the river; no new reader.
   { claim: "ST-F-044", condition: "water-table-at-surface", page: "a2p5" },
+  // Plan 019 unit G4 (the owner's P2 (a), 2026-12-08): ST-F-043's moment, drafted by G4 from its measurement.
+  { claim: "ST-F-043", condition: "bank-rain-in-river", page: "a2p5" },
 ];
 
 // How a moment was found (plan 018 F2's shape, `how`): from a read of the model's state.

@@ -402,7 +402,7 @@ export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>> 
   "ST-F-039": { about: "variation" },
   "ST-F-041": { about: "variation" },
   "ST-F-042": { claim: "mechanism" },
-  "ST-F-043": { about: "outside-the-model" },
+  "ST-F-043": { claim: "mechanism" },
   "ST-F-044": { claim: "mechanism" },
 };
 

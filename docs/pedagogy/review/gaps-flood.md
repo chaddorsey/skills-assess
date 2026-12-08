@@ -20,7 +20,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 |---|---|---|---|---|---|
 | a | A learning point with no approved statement | 3 | 0 / 3 / 0 | 3 | 0 |
 | a | A learning point reached only through misconception statements | 2 | 0 / 2 / 0 | 2 | 0 |
-| b | A relationship that exists only as a false statement (G1 gap records) | 1 | 1 / 0 / 0 | 1 | 1 |
+| b | A relationship that exists only as a false statement (G1 gap records) | 2 | 1 / 0 / 1 | 2 | 1 |
 | c | A claim kind with at most one true claim | 2 | 0 / 2 / 0 | 1 | 0 |
 | c | Interactions among three or more factors | 1 | 0 / 1 / 0 | 1 | 0 |
 | c | Change over time | 1 | 0 / 1 / 0 | 0 | 0 |
@@ -29,7 +29,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | d | The "about" statements (no claim kind) | 1 | 0 / 1 / 0 | 0 | 0 |
 | e | Out of scope here, recorded | 1 | 0 / 1 / 0 | 0 | 0 |
 | f | A claim the module targets that the store lacks, which the owner directed be integrated (plan 015) | 5 | 5 / 0 / 0 | 7 | 7 |
-| | **All** | **19** | **6 / 12 / 1** | **16** | **8** |
+| | **All** | **20** | **6 / 12 / 2** | **17** | **8** |
 
 **Recommendations at a glance:**
 
@@ -54,6 +54,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 | GAP-F-17 | owner-directed | author | 1 | reopened 2026-12-05 (was ST-F-035, ST-F-040) |
 | GAP-F-18 | owner-directed | author | 1 | ST-F-036 (2026-12-05) |
 | GAP-F-19 | owner-directed | author | 3 | ST-F-037, ST-F-038, ST-F-039, ST-F-041 (2026-12-05) |
+| GAP-F-20 | false-only | later | 1 |  |
 
 **How each kind is found in the data** (the check, `checkGaps`, re-derives every list and count):
 
@@ -155,6 +156,18 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Closed on 2026-12-03 by ST-F-032.** The owner marked it author (docs/completion/012-G2.md, The owner's marks) and approved the wording on 2026-12-03; entered as ST-F-032 (plan 012 G2b, docs/completion/012-G2b.md). ST-F-009 now names ST-F-032 as its counterpart; its claim record leaves it unknown in the model (the upstream reason is not settled for the model). Still closed after 2026-12-03 (plan 012 G13b): ST-F-032 was shortened to its first clause at the owner's direction, is still ST-F-009's counterpart, and is now true in the model (the node's tested_by); it is now an effect claim, not the mechanism the authoring line named (GAP-F-07 is open again for that).
 - Owner: author | leave out | later
 
+### GAP-F-20 · false-only
+
+- **Missing:** That rain falling on the land beside a river reaches the river (through the ground or over it) is not an approved statement; ST-F-043 has no true counterpart.
+- **Evidence:**
+  - Node MC-F-rain-only-in-river: "Rain only changes how high a river is if it falls straight into the river (our wording; the source says "in some cases")"
+  - G1 gap record ST-F-043 (mechanism; in the model: unknown; node MC-F-rain-only-in-river): "Rain makes a river rise only when it falls straight into the river." Gap: "That rain falling on the land beside a river reaches the river (through the ground or over it) is stated nowhere as its own approved flood statement."
+- **Note:** Plan 019 unit G4, 2026-12-08: opened when ST-F-043 became a claim record under the owner's answer P2 (a) (docs/completion/019-G4.md). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-043); the Flood Explorer cannot (MC-F-rain-only-in-river tested_by needs).
+- **Authoring it would involve:** One true mechanism statement about rain on the land reaching the river, to go through the statement wording review.
+- **New statements if authored:** 1
+- **Recommendation: later.** The Lab reveal and the misconception statement are entered; a true statement would give the student the claim to agree with, but none is drafted or approved, and drafting one is the owner's call.
+- Owner: author | leave out | later
+
 ## c. A claim kind with at most one true claim
 
 ### GAP-F-07 · claim-kind
@@ -246,7 +259,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 ### GAP-F-13 · about-group
 
-- **Missing:** Not a gap in itself: 16 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07; 17 until plan 019 G4 made ST-F-044 a claim record under the owner's P1 (a) on 2026-12-08.)
+- **Missing:** Not a gap in itself: 15 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07; 17 until plan 019 G4 made ST-F-044 and ST-F-043 claim records under the owner's P1 (a) and P2 (a) on 2026-12-08.)
 - **Evidence:**
   - ST-F-003 (K-LP-F-P3, knowledge; pages a1p7): "The highest point on the flood line is the most acres that flooded."
   - ST-F-007 (K-LP-F-R3, knowledge; pages a2p1, a2p6): "To see what the rain does, I should change only one setting at a time."
@@ -263,7 +276,6 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
   - ST-F-038 (MC-F-100yr-schedule, misconception; pages none): "A 500-year flood comes once every 500 years, so another one cannot come soon."
   - ST-F-039 (MC-R-event-due, misconception; pages none): "If there has not been a big flood for a long time, one is due soon."
   - ST-F-041 (K-LP-F-C5, knowledge; pages none): "The bigger a flood is, the less often a flood that big happens."
-  - ST-F-043 (MC-F-rain-only-in-river, misconception; pages none): "Rain makes a river rise only when it falls straight into the river."
 - **Authoring it would involve:** No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.
 - **New statements if authored:** 0
 - **Recommendation: leave out.** G1's review kept them apart (decision D1). The nearest to claims are the risk statements (ST-F-012, ST-F-013, ST-F-016), which are about judging risk rather than how the model behaves.

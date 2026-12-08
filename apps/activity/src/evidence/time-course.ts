@@ -226,7 +226,9 @@ export function isSeriesTimeCourse(e: EvidenceEntry): e is Extract<EvidenceEntry
 //  - `ticks` a whole number from 0; `template` a string or null; each count a whole number from 0 or null;
 //    `riverTopY` a whole number or null; the bank fields and `riverTopY` all null or all present, and so the farm and
 //    pavement fields (a template has one set, the other is null);
-//  - the entry as JSON no longer than LAB_TIME_COURSE_FORMAT.maxEntryBytes.
+//  - the entry as JSON no longer than LAB_TIME_COURSE_FORMAT.maxEntryBytes;
+//  - (plan 019 unit G4) `bankRainInRiver` a whole number from 0 or null, and null when the bank fields are null; an
+//    entry written before G4 has no such key, and its absence is accepted (the fold reads it as null).
 // And, against the record before it: `endedSeq` names an earlier `student-event` that is, for "pause", a
 // `StoppedModel`; for "cut", a `ReloadedModel`; for "moment", a `StartedModel`; and no earlier Lab time-course entry
 // names the same `endedSeq` with the same `readAt` (at most one read of each kind per student-event).
@@ -239,7 +241,7 @@ const LAB_SURFACE = ["farmStanding", "pavementStanding"] as const;
 function labTimeCourseProblem(x: Record<string, unknown>): string | null {
   const extra = Object.keys(x).find((k) => !(LAB_KEYS as readonly string[]).includes(k) && !STAMPS.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a Lab time-course entry`;
-  const missing = LAB_KEYS.find((k) => !(k in x));
+  const missing = LAB_KEYS.find((k) => !(k in x) && k !== "bankRainInRiver");
   if (missing !== undefined) return `field "${missing}" is missing`;
   if (x.actor !== "activity") return 'actor is not "activity"';
   if (!isSeq(x.endedSeq)) return "endedSeq is not a seq";
@@ -253,6 +255,10 @@ function labTimeCourseProblem(x: Record<string, unknown>): string | null {
   for (const group of [LAB_BANK, LAB_SURFACE]) {
     const nulls = group.filter((k) => x[k] === null).length;
     if (nulls !== 0 && nulls !== group.length) return `${group.join(", ")} are not all null or all present`;
+  }
+  if ("bankRainInRiver" in x) {
+    if (x.bankRainInRiver !== null && !isCount(x.bankRainInRiver)) return "bankRainInRiver is neither null nor a whole number from 0";
+    if (x.bankRainInRiver !== null && x.bankColumns === null) return "bankRainInRiver is present but the bank fields are null";
   }
   const bytes = JSON.stringify(x).length;
   if (bytes > LAB_TIME_COURSE_FORMAT.maxEntryBytes) return `the entry is ${bytes} bytes as JSON, more than ${LAB_TIME_COURSE_FORMAT.maxEntryBytes}`;
@@ -286,6 +292,7 @@ function orderedLabTimeCourse(x: LabTimeCourseDraft): object {
     riverTopY: x.riverTopY,
     farmStanding: x.farmStanding,
     pavementStanding: x.pavementStanding,
+    bankRainInRiver: x.bankRainInRiver,
   };
 }
 
@@ -305,5 +312,6 @@ export function labTimeCourseDraft(endedSeq: number, read: LabStateRead, readAt:
     riverTopY: read.riverTopY,
     farmStanding: read.farmStanding,
     pavementStanding: read.pavementStanding,
+    bankRainInRiver: read.bankRainInRiver,
   };
 }

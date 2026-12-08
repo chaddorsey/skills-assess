@@ -40,9 +40,9 @@ Authored edges by kind and basis (provisional edges, keyed by a proposed gap sta
 | Derived from G3 (displays and tools a reveal uses; order-only) | 38 | listed under each claim |
 | `requires` edges for your review | 16 | DE-F-01, DE-F-02, DE-F-03, DE-F-04, DE-F-07, DE-F-09, DE-F-10, DE-F-11, DE-F-12, DE-F-13, DE-F-14, DE-F-16, DE-F-17, DE-F-24, DE-F-25, DE-F-26 |
 | Alternative-route groups ("any of") | 1 | ANY-F-028-routes |
-| Entry claims (require no other claim) | 15 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-019, ST-F-026, ST-F-032, ST-F-042, ST-F-044 |
-| Top claims (no claim requires them) | 20 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032, ST-F-034, ST-F-035, ST-F-036, ST-F-042, ST-F-044 |
-| Standing alone (both) | 9 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-032, ST-F-042, ST-F-044 |
+| Entry claims (require no other claim) | 16 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-019, ST-F-026, ST-F-032, ST-F-042, ST-F-043, ST-F-044 |
+| Top claims (no claim requires them) | 21 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032, ST-F-034, ST-F-035, ST-F-036, ST-F-042, ST-F-043, ST-F-044 |
+| Standing alone (both) | 10 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-032, ST-F-042, ST-F-043, ST-F-044 |
 | Experiences detectable today | 11 | EXP-F-ran, EXP-F-changed-one-setting, EXP-F-repeated-setup, EXP-F-opened-graph, EXP-F-opened-gauge, EXP-F-moved-time-slider, EXP-F-opened-map-layer, EXP-F-placed-levee, EXP-F-ran-with-levee, EXP-F-saw-flood-after-rain, EXP-F-answered-opening |
 | Experiences detectable after | 0 |  |
 | Experiences detectable never | 6 | EXP-F-predicted-then-ran, EXP-F-saw-other-bank-worse, EXP-F-compared-given-picture, EXP-F-met-flood-diamond, EXP-F-saw-levees-not-keep-dry, EXP-F-surprising-outcome |
@@ -477,6 +477,13 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 
 - No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
 - Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`
+
+### ST-F-043 · mechanism · misconception
+
+> Rain makes a river rise only when it falls straight into the river.
+
+- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
+- Displays and tools: none (G3: the simulation cannot show it).
 
 ### ST-F-044 · mechanism · misconception
 

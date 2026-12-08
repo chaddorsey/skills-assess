@@ -108,6 +108,8 @@ describe("what is derivable, per claim", () => {
     expect(notDerivable("flooding-model")).toEqual([
       ["ST-F-035", ["reveal"]],
       ["ST-F-036", ["reveal"]],
+      // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without it): + ST-F-043, cannotShow in the Flood Explorer.
+      ["ST-F-043", ["reveal"]],
       ["ST-F-044", ["reveal"]],
     ]);
   });

@@ -180,9 +180,9 @@
     {
       "id": "GAP-F-13",
       "kind": "about-group",
-      "missing": "Not a gap in itself: 16 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07; 17 until plan 019 G4 made ST-F-044 a claim record under the owner's P1 (a) on 2026-12-08.)",
+      "missing": "Not a gap in itself: 15 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07; 17 until plan 019 G4 made ST-F-044 and ST-F-043 claim records under the owner's P1 (a) and P2 (a) on 2026-12-08.)",
       "evidence": {
-        "statements": ["ST-F-003", "ST-F-007", "ST-F-012", "ST-F-013", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-022", "ST-F-024", "ST-F-025", "ST-F-033", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041", "ST-F-043"]
+        "statements": ["ST-F-003", "ST-F-007", "ST-F-012", "ST-F-013", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-022", "ST-F-024", "ST-F-025", "ST-F-033", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041"]
       },
       "authoring": "No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.",
       "wouldNeed": 0,
@@ -341,6 +341,17 @@
       "wouldNeed": 3,
       "recommendation": { "mark": "author", "why": "The owner directed it on 2026-12-05 (plan 015, Owner's answers after unit A1): \"those are all quite important and should be integrated into / influence our claims and scaffolding.\"" },
       "closed": { "by": ["ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041"], "date": "2026-12-05", "how": "Entered in plan 015 A2c (docs/completion/015-A2c.md): ST-F-037 and its rivals ST-F-038 (MC-F-100yr-schedule) and ST-F-039 (MC-R-event-due), the owner approved the wording on 2026-12-05 (plan 015, Owner's approval of the new statements, and the Lab water model: \"approve all the seven drafted statements\"); and ST-F-041 (bigger floods are rarer), the owner added it on 2026-12-05 (\"Add the first two of the three\"; the orchestrator read that as approving the wording shown). All four are about statements (variation) with no simulation page, so no claim record and no reveal entry." },
+      "owner": null
+    },
+    {
+      "id": "GAP-F-20",
+      "kind": "false-only",
+      "missing": "That rain falling on the land beside a river reaches the river (through the ground or over it) is not an approved statement; ST-F-043 has no true counterpart.",
+      "evidence": { "g1Gaps": ["ST-F-043"], "nodes": ["MC-F-rain-only-in-river"] },
+      "note": "Plan 019 unit G4, 2026-12-08: opened when ST-F-043 became a claim record under the owner's answer P2 (a) (docs/completion/019-G4.md). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-043); the Flood Explorer cannot (MC-F-rain-only-in-river tested_by needs).",
+      "authoring": "One true mechanism statement about rain on the land reaching the river, to go through the statement wording review.",
+      "wouldNeed": 1,
+      "recommendation": { "mark": "later", "why": "The Lab reveal and the misconception statement are entered; a true statement would give the student the claim to agree with, but none is drafted or approved, and drafting one is the owner's call." },
       "owner": null
     }
   ]

@@ -23,20 +23,20 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 | | Count |
 |---|---|
 | Approved statements | 43 |
-| Claims (this sheet) | 27 |
-| "About" statements (not claims; listed at the end) | 16 |
+| Claims (this sheet) | 28 |
+| "About" statements (not claims; listed at the end) | 15 |
 | Claims of kind effect | 10 |
 | Claims of kind condition | 6 |
 | Claims of kind interaction | 3 |
-| Claims of kind mechanism | 7 |
+| Claims of kind mechanism | 8 |
 | Claims of kind whole | 1 |
-| Knowledge / misconception statements | 18 / 9 |
-| True in the model / false / unknown | 10 / 8 / 9 |
-| Misconception statements whose true claim is stated nowhere (counterpart: none) | 0 |
+| Knowledge / misconception statements | 18 / 10 |
+| True in the model / false / unknown | 10 / 8 / 10 |
+| Misconception statements whose true claim is stated nowhere (counterpart: none) | 1: ST-F-043 |
 | Misconception statements whose counterpart is on a node they do not compete with | 0 |
-| Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 0 |
-| Claims with a cause, outcome or direction left empty | 14 |
-| Claims with at least one flag | 15 |
+| Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 1: ST-F-043 |
+| Claims with a cause, outcome or direction left empty | 15 |
+| Claims with at least one flag | 16 |
 
 **The vocabulary** a relation may name (read from the code by the script):
 
@@ -298,6 +298,27 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Flag:** No source of the store states this reason: the Teacher Edition's reason for a flood going on after the rain (tg:F:17959:1, water from upstream) is one the Flood Explorer does not have, so it is not listed as evidence here.
 - **Flag:** The owner, approving Draft A on 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, second round, j1-032-reason), verbatim: "This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think". Entered as a mechanism, as the review sheet proposed; whether the kind should follow the owner's "the observation" is open for the owner.
 - **Flag:** Plan 018 unit 015-F2, 2026-12-05 (docs/completion/018-015-F2.md): entered from the owner-approved wording. Id ST-F-042: ST-F-040 stays reserved for the held draft. No dependency edge and no triad were drafted for it.
+- Owner: approve | change:
+
+### ST-F-043 · mechanism · misconception statement
+
+> Rain makes a river rise only when it falls straight into the river.
+
+- **Node:** MC-F-rain-only-in-river: Rain only changes how high a river is if it falls straight into the river (our wording; the source says "in some cases")
+- **Pages:** none
+- **Relation:** Rain makes a river rise only when it falls straight into the river (as the statement says).
+  - (none: see notes) → (none: see notes): (none: see notes); mechanism named: rain raises a river only by falling straight into it; rain on the land does not reach the river
+  - Note: Names no setting or outcome of the Flood Explorer: the Flood Explorer adds no rain to any land cell's surface (misconceptions-flood.json MC-F-rain-only-in-river tested_by needs), so no variable of it is where the rain lands. So causes is empty and outcome and direction are null.
+  - Note: Its reveal is the Lab water model's alone (reveal-lab.json ST-F-043, on a2p5); reveal-flood.json says cannotShow.
+- **In the model: unknown** (misconception-statement, tested_by)
+  - tested_by of MC-F-rain-only-in-river, settles model-cannot-show: "a model in which rain lands on the ground and can run off it into the river"
+- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042)
+- **Counterpart (reading): none.** The true claim is stated nowhere as an approved statement.
+  - Gap (for unit G2): That rain falling on the land beside a river reaches the river (through the ground or over it) is stated nowhere as its own approved flood statement.
+- **Dimensions:** none
+- **Systems:** none
+- **Flag:** Unknown in the Flood Explorer, which cannot show it (the tested_by needs above). The Lab water model shows it on a2p5: plan 019 unit G4 measured in the browser, tagging each rain drop by the column it landed on, that drops landing on the bank columns reach the river at every starting level (rain 0.5: first at ticks 122 to 305, model months 2 to 5; docs/completion/019-G4.md). Per the owner's row 15 (a) of 2026-12-07 the shared claim record is not given a per-model truth; the Lab's measurement is in reveal-lab.json's settles.
+- **Flag:** Plan 019 unit G4, 2026-12-08: moved from about (outside-the-model, plan 019 G2a) to a claim record (mechanism) under the owner's answer P2 (a) (docs/pedagogy/review/statements-flood-additions-2026-12-07.md, G3a's P2; docs/completion/019-G4.md).
 - Owner: approve | change:
 
 ### ST-F-044 · mechanism · misconception statement
@@ -594,4 +615,3 @@ model's limits and so on, and are kept apart from the claims (decision D1). List
 | ST-F-038 | variation | MC-F-100yr-schedule | A 500-year flood comes once every 500 years, so another one cannot come soon. | |
 | ST-F-039 | variation | MC-R-event-due | If there has not been a big flood for a long time, one is due soon. | |
 | ST-F-041 | variation | K-LP-F-C5 | The bigger a flood is, the less often a flood that big happens. | |
-| ST-F-043 | outside-the-model | MC-F-rain-only-in-river | Rain makes a river rise only when it falls straight into the river. | |
