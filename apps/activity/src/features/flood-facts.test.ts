@@ -74,7 +74,11 @@ describe("mountFloodFacts", () => {
     const r = newRecord();
     const before = app.outerHTML;
     expect(mountFloodFacts(ctx, r, "a2p5", "?facts=1")).toBeNull();
-    expect((ctx.debug as Record<string, unknown>).factsRefused).toBe('facts=1 is refused: it is flood\'s switch, and the simulation is "wildfire-model"');
+    // Plan 019, unit F2b (named in F2's amendment; was 'facts=1 is refused: it is flood\'s switch, and the simulation is
+    // "wildfire-model"'): wildfire has a facts member now; it is refused by its curriculum's engine, not by having none.
+    expect((ctx.debug as Record<string, unknown>).factsRefused).toBe(
+      'facts=1 is refused: the simulation "wildfire-model" has a facts member, but the engine "causal" poses its curriculum\'s statements (the engine\'s own card, thinking box and chooser serve its pages)',
+    );
     expect((ctx.debug as Record<string, unknown>).flood).toBeUndefined();
     expect(app.outerHTML).toBe(before);
     expect(r.entries()).toHaveLength(2);

@@ -338,3 +338,56 @@ describe("the statement row in the engine (plan 007, T5)", () => {
   });
 });
 
+
+// Plan 019, unit F4b (docs/completion/019-F4b.md; the owner's engine ruling of 2026-12-07, plan 019 section 7):
+// `statementPosing: "external"` keeps the policy on for every move but its statement row, which yields to an outside
+// chooser (`engine.startStatement`). The same story as above on a2p5 (sparks, one completed run, then time).
+describe("statementPosing (plan 019, F4b): the policy yields only its statement posings", () => {
+  const story = async (w: World, ms = 10 * 60_000) => {
+    sparks(w);
+    await w.clock.advance(1_000);
+    await run(w);
+    await w.clock.advance(ms);
+    return w.record.entries();
+  };
+  const notIdea = (e: EvidenceEntry) => !(e.kind === "support" && e.target.startsWith("ST-"));
+
+  it('"external": the same prompts and hints as the default up to the row\'s posing; the row poses nothing; an outside start still poses', async () => {
+    const before = await story(load());
+    const cut = before.findIndex((e) => e.kind === "support" && e.target.startsWith("ST-"));
+    expect(cut).toBeGreaterThan(0);
+    // The default policy issued ladder moves (prompts, hints) before its statement posing, on this same story.
+    const promptsBefore = before.slice(0, cut).filter((e): e is SupportEntry => e.kind === "support" && e.source === "rules" && e.ladderRung >= 1);
+    expect(promptsBefore.length).toBeGreaterThan(0);
+
+    const w = load("a2p5", undefined, { statementPosing: "external" });
+    const after = await story(w);
+    // Up to the point where the default posed, the record is entry for entry the same: the policy's other moves act.
+    expect(after.slice(0, cut)).toEqual(before.slice(0, cut));
+    expect(after.slice(0, cut).filter((e) => e.kind === "support" && e.source === "rules" && e.ladderRung >= 1)).toEqual(promptsBefore);
+    // ...and it poses no statement of its own, in ten minutes.
+    expect(w.posings()).toEqual([]);
+    expect(w.ideaSupports()).toEqual([]);
+    expect(after.every(notIdea)).toBe(true);
+    // The statement table still feeds the state, and an outside chooser's start poses through the row's own checks.
+    expect(w.engine.state()!.ideas).toBeDefined();
+    const r = w.engine.startStatement("ST-W-012", "rival", { source: "rules" });
+    expect(r).toMatchObject({ ok: true, rung: 6 });
+    expect(w.posings().map((p) => p.statementId)).toEqual(["ST-W-012"]);
+    expect(w.ideaSupports()).toMatchObject([{ target: "ST-W-012", source: "rules", ladderRung: 6 }]);
+  });
+
+  it('without the option, or with "policy", the engine is exactly as before: the same record, the row\'s posing included', async () => {
+    const none = await story(load());
+    const policy = await story(load("a2p5", undefined, { statementPosing: "policy" }));
+    expect(policy).toEqual(none);
+    expect(none.some((e) => e.kind === "statement" && e.response === null && e.statementId === "ST-W-012")).toBe(true);
+  });
+
+  it('with the policy off (model=) the option changes nothing: no support, no posing', async () => {
+    const off = await story(load("a2p5", undefined, { policy: false }));
+    const offExternal = await story(load("a2p5", undefined, { policy: false, statementPosing: "external" }));
+    expect(offExternal).toEqual(off);
+    expect(off.filter((e) => e.kind === "support" || e.kind === "statement")).toEqual([]);
+  });
+});

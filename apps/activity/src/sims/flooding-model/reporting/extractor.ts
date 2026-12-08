@@ -35,6 +35,7 @@ import {
 import {
   bearsOnClaimKind,
   itemsFromDrafts,
+  linkedPieceDrafts,
   openingDrafts,
   opinionDrafts,
   runSetDrafts,
@@ -47,13 +48,16 @@ import {
   type EvidenceItem,
   type Extractor,
   type ItemDraft,
+  type LinkedPieceRow,
   type RecordRead,
   type RunView,
 } from "@hazbot/reporting";
-import { FLOOD_CLAIM_MAP } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, LAB_CLAIM_MAP } from "@hazbot/contracts";
+import { linkedPieces } from "../../../claims/linked";
 import { deriveRevisits } from "../../../claims/stances";
 import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
+import { attachmentsOf } from "../../../evidence/saved";
 import { createFloodRunTracker, floodRunLifecycle } from "../run-lifecycle";
 import { FLOOD_SETTINGS, floodCase, floodDimensionOf, floodRunCase, type FloodCase } from "../facts/settings";
 
@@ -91,7 +95,7 @@ interface FloodRun extends RunView<FloodCase>, CompletedRunRef {}
 const GAUGE = /^gauge\d+$/;
 const TIME_COURSE_TABS = new Set(["graph"]);
 
-function extract(record: RecordRead, revisits: RevisitSource): EvidenceItem[] {
+function extract(record: RecordRead, revisits: RevisitSource, linked: LinkedSource): EvidenceItem[] {
   const page = record.activity.page;
   const entries: EvidenceEntry[] = record.entries.map(upgradeEntry);
   const runs: FloodRun[] = deriveRunCores(entries, floodRunLifecycle).map(({ core, start, end }) => ({
@@ -223,6 +227,10 @@ function extract(record: RecordRead, revisits: RevisitSource): EvidenceItem[] {
   // Plan 018, R1: the stance surface's four items.
   drafts.push(...stanceSurfaceDrafts(entries, page, pageRuns, revisits));
 
+  // Plan 019, G2c: one item per idea that links a companion's mechanism to the
+  // effect it explains here (the shared helper; the pieces come from `linked`).
+  drafts.push(...linkedPieceDrafts(entries, linked(entries), { page }));
+
   return itemsFromDrafts(record, drafts).map(stampCued);
 }
 
@@ -327,12 +335,71 @@ function stampCued(item: EvidenceItem): EvidenceItem {
   return { ...item, assistance: "cued" } as EvidenceItem;
 }
 
-export function createFloodExtractor(o: { readonly revisits?: RevisitSource } = {}): Extractor {
+// ---- Plan 019, unit G2c: linked pieces ---------------------------------------------
+//
+// Where the linked pieces come from: plan 016's fold `linkedPieces(entries,
+// links)` (apps/activity/src/claims/linked.ts), turned into rows by
+// `linkedPieceRows` below. Like the revisits, it cannot be imported here
+// without a line in src/claims/unchanged.test.ts's pinned list (the
+// orchestrator's or owner's call, as for R1's line), so it comes in through
+// `createFloodExtractor({ linked })`. The default gives none.
+export type LinkedSource = (entries: readonly EvidenceEntry[]) => readonly LinkedPieceRow[];
+const NO_LINKED: LinkedSource = () => [];
+
+// The fields of claims/linked.ts `LinkedPiece` read here (a structural subset,
+// so this module needs no import from src/claims).
+export interface LinkedPieceLike {
+  readonly source: "idea" | "card";
+  readonly seq: number;
+  readonly pair: { readonly mechanism: string; readonly effect: string; readonly mechanismSim: string; readonly effectSim: string };
+  readonly mechanismItems: readonly { readonly kind: "saved" | "run"; readonly ref: string | number }[];
+  readonly effectItems: readonly { readonly kind: "saved" | "run"; readonly ref: string | number }[];
+}
+
+// Pieces to rows, for any host and companion: each saved item rests on its
+// `saved` entry (the last one with that id, as the fold reads it) and, for an
+// idea, the `attachment` entry that tied it to the idea (evidence/saved.ts
+// `attachmentsOf`). A card's cited run number rests on nothing here (the shared
+// helper makes no item for a card piece).
+export function linkedPieceRows(entries0: readonly EvidenceEntry[], pieces: readonly LinkedPieceLike[]): LinkedPieceRow[] {
+  const entries = entries0.map(upgradeEntry);
+  const savedSeq = new Map<string, number>();
+  for (const e of entries) if (e.kind === "saved") savedSeq.set(e.item, e.seq);
+  return pieces.map((p) => {
+    const attached = p.source === "idea" ? new Map(attachmentsOf(entries, p.seq).map((a) => [a.item, a.seq])) : new Map<string, number>();
+    const seqsOf = (items: LinkedPieceLike["mechanismItems"]): number[] =>
+      items.flatMap((i) => (i.kind !== "saved" ? [] : [savedSeq.get(String(i.ref)), attached.get(String(i.ref))].filter((s): s is number => s !== undefined)));
+    return {
+      source: p.source,
+      seq: p.seq,
+      mechanism: p.pair.mechanism,
+      effect: p.pair.effect,
+      mechanismSim: p.pair.mechanismSim,
+      effectSim: p.pair.effectSim,
+      mechanismSeqs: seqsOf(p.mechanismItems),
+      effectSeqs: seqsOf(p.effectItems),
+    };
+  });
+}
+
+export function createFloodExtractor(o: { readonly revisits?: RevisitSource; readonly linked?: LinkedSource } = {}): Extractor {
   const revisits = o.revisits ?? NO_REVISITS;
-  return { sim: FLOOD_SIM, extract: (record) => extract(record, revisits) };
+  const linked = o.linked ?? NO_LINKED;
+  return { sim: FLOOD_SIM, extract: (record) => extract(record, revisits, linked) };
 }
 
 // Plan 018, R1 merge (the owner allowed this module to import claims/stances,
 // 2026-12-05): the extractor reports use takes unit I4's linked stance pairs, so
 // E6 reaches reports. Tests may still pass their own source.
-export const floodExtractor: Extractor = createFloodExtractor({ revisits: (e) => deriveRevisits(e, FLOOD_CLAIM_MAP) });
+// Plan 019, unit G2c (docs/completion/019-G2c-wiring.patch, applied by unit G2e on the owner's "build it now",
+// 2026-12-07, item 1, with its line in claims/unchanged.test.ts): plan 016's linked pieces for the flood page with the Lab beside it,
+// built from the contracts' generated tables (equal to curricula/geo-flood-678/lab.ts FLOOD_LAB_LINKS, which this
+// module does not import: it reaches the curriculum).
+const FLOOD_LAB_LINK_OPTIONS = {
+  host: { sim: FLOOD_CLAIM_MAP.sim, map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS },
+  companions: [{ sim: LAB_CLAIM_MAP.sim, frame: LAB_CLAIM_MAP.sim, map: LAB_CLAIM_MAP }],
+};
+export const floodExtractor: Extractor = createFloodExtractor({
+  revisits: (e) => deriveRevisits(e, FLOOD_CLAIM_MAP),
+  linked: (e) => linkedPieceRows(e, linkedPieces(e, FLOOD_LAB_LINK_OPTIONS)),
+});

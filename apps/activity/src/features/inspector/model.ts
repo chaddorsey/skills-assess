@@ -8,7 +8,9 @@
 import {
   ENGINE_BUDGET,
   ENGINE_TIMING,
+  IDEA_NODE_KINDS,
   LADDER_RUNGS,
+  MODEL_SHOWN_EVENT,
   type AssistanceState,
   type AttachmentStance,
   type EvidenceEntry,
@@ -31,6 +33,7 @@ import {
 import type { ContentLine } from "../../evidence/content";
 import { isContentLine, parseExport } from "../../evidence/export";
 import { deriveRunCores, trackerOf } from "../../evidence/runs";
+import { citedItems, citedRunNumbers } from "../../evidence/refs";
 import { deriveFacts } from "../../engine/facts/index";
 import { deriveSavedFacts, type AttachmentFacts } from "../../engine/facts/saved";
 import { deriveState, mergeAcrossPages } from "../../engine/state/index";
@@ -38,6 +41,8 @@ import { candidates, explain, firedFromRecord, policySignals, type PolicyExplana
 import { inquiryOf } from "../../engine/state/pages";
 import type { LadderState } from "../../engine/ladder/index";
 import { presenterOf } from "../../engine/ladder/assist";
+import { ideaState } from "../../engine/state/ideas";
+import { curriculumFor } from "../../curricula/index";
 
 // What the inspector reads from the live engine (engine/index.ts Engine,
 // structurally: only features/engine.ts imports that module).
@@ -111,6 +116,9 @@ export function actorOf(e: EvidenceEntry): RowActor {
     // student's; the check is the page's.
     case "replay":
       return e.op === "checked" ? "activity" : "student";
+    // Plan 019, N1: a note on a saved item is the student's.
+    case "note":
+      return "student";
     default:
       return "activity";
   }
@@ -217,8 +225,9 @@ export function summaryOf(e: EvidenceEntry): string {
   switch (e.kind) {
     case "session":
       return `session ${e.sessionId.slice(0, 8)} (${e.persisted ? "kept in this browser" : "memory only"})`;
+    // Plan 016, L3: a companion's event shows its frame first; the page's `ModelShown` shows which models.
     case "student-event":
-      return `${e.name}${e.causeSeq !== null ? ` (echo of #${e.causeSeq})` : ""}`;
+      return `${framePrefix(e.frame)}${e.name}${e.name === MODEL_SHOWN_EVENT ? modelShownText(e.data) : ""}${e.causeSeq !== null ? ` (echo of #${e.causeSeq})` : ""}`;
     case "action-dispatched":
       return actionActor(e.action) === "sibling" ? `family: ${actionText(e.action)}` : actionText(e.action);
     case "action-rejected":
@@ -258,10 +267,12 @@ export function summaryOf(e: EvidenceEntry): string {
       return `opening ${e.questionId} v${e.version}: "${clip(e.text, 50)}"`;
     // Plan 011, F7: the run's hourly series, read at its natural end.
     case "time-course":
+      // Plan 016, unit L4: the Lab's read of its model's state (one read, not a series).
+      if (e.sim === "lab") return `lab read (${e.readAt}) at #${e.endedSeq}: ${e.ticks} ticks`;
       return `time course of the run ended at #${e.endedSeq}: ${e.points} points, ${e.gauges.length} gauges${e.holes + e.nonFinite > 0 ? `, ${e.holes + e.nonFinite} null` : ""}`;
     // Plan 005, V1: a plain label; the saved items' view is V4's.
     case "saved":
-      return `saved the ${e.itemKind} started at #${e.startedSeq}${e.pausedSeq !== null ? `, paused at #${e.pausedSeq}` : ""} (page ${e.page ?? "none"})`;
+      return `${framePrefix(e.frame)}saved the ${e.itemKind} started at #${e.startedSeq}${e.pausedSeq !== null ? `, paused at #${e.pausedSeq}` : ""} (page ${e.page ?? "none"})`;
     case "unsaved":
       return `removed ${e.item} from the saved items`;
     case "attachment":
@@ -270,10 +281,21 @@ export function summaryOf(e: EvidenceEntry): string {
     case "replay":
       if (e.op === "checked") return `replay of ${e.item} checked at tick ${e.tick}: ${e.result} (${e.engine.family} ${e.engine.major})`;
       return `replay of ${e.item} ${e.op}${e.tick !== null ? ` at tick ${e.tick}` : ""}`;
+    // Plan 019, N1: a note on a saved item, as written (as a reply to "Why?" is shown), or its removal.
+    case "note":
+      return e.text === null ? `note on ${e.item} removed` : `note on ${e.item}: "${clip(e.text, 50)}"`;
     // Plan 018, I1: a reply to "Why?", as written (as the opening's answers are shown).
     case "rationale":
       return `why (#${e.stanceSeq}) v${e.version}: "${clip(e.text, 50)}"`;
   }
+}
+
+// Plan 016, unit L3 (evidence/frames.ts): "[lab] " for an entry of a companion's frame; nothing for the page's own.
+const framePrefix = (frame: string | undefined): string => (frame !== undefined ? `[${frame}] ` : "");
+// ": flooding-model → lab:a2p5" from a `ModelShown`'s `{from, to}`; nothing when the data is not that.
+function modelShownText(data: unknown): string {
+  const d = data as { from?: unknown; to?: unknown } | null;
+  return d !== null && typeof d === "object" && typeof d.from === "string" && typeof d.to === "string" ? `: ${d.from} → ${d.to}` : "";
 }
 
 // "m:ss.s" since the first entry; negative never.
@@ -353,7 +375,9 @@ export function runRow(r: RunFacts): RunRow {
 
 // What the inspector needs of the page's simulation. Absent (null): an
 // unknown key, which has no engine, no lifecycle and no run data.
-export type InspectedSim = Pick<SimAdapter, "key" | "runLifecycle" | "runData" | "engine"> | null;
+// Plan 019, unit F8: and, when given, the pages and curriculum the Ideas tab's statement table is read from
+// (`ideasTable`); a sim given without them is looked up in the registry by its key (curricula/index.ts `resolveSim`).
+export type InspectedSim = (Pick<SimAdapter, "key" | "runLifecycle" | "runData" | "engine"> & Partial<Pick<SimAdapter, "pages" | "curriculum" | "vocabulary">>) | null;
 
 // The engine's views (Learner, Policy, Ladder, and the facts-based Runs
 // content) exist only when the adapter has an engine, for the live record and
@@ -374,9 +398,30 @@ export const INSPECTOR_TABS: readonly { readonly id: InspectorTab; readonly labe
 // Whether a tab is offered. An engine tab needs the adapter's engine and,
 // live, the engine actually constructed (`engine=causal`); a loaded file is
 // recomputed from the file, so it needs only the adapter's engine.
+// Plan 019, unit F8: the Ideas tab reads the curriculum's statements member (K2), not wildfire's table. On a
+// simulation with an engine it keeps the engine tabs' rule above (wildfire unchanged); on one without an engine it is
+// offered, live or loaded, exactly when the simulation's curriculum declares statements that reach its pages (flood:
+// yes; the Lab model, whose statements are proposed, and Connected Bio: no, so the tab stays absent as before).
 export function tabAvailable(tab: InspectorTab, sim: InspectedSim, live: boolean, liveEngine: boolean): boolean {
   if (!INSPECTOR_TABS.find((t) => t.id === tab)!.needsEngine) return true;
+  if (tab === "ideas" && !hasEngine(sim)) return ideasTable(sim) !== null;
   return hasEngine(sim) && (!live || liveEngine);
+}
+
+// Plan 019, unit F8: the statement table the Ideas tab files answers under, read from the simulation's curriculum
+// (`curriculum.statements.table`, curricula/index.ts `curriculumFor`). Null when no curriculum with statements reaches
+// the simulation's pages, and null when the curriculum lists its statements as PROPOSED (`curriculum.drafts`: the Lab
+// face, plan 016 L5): what the inspector should show for proposed statements is not decided (docs/completion/019-F8.md,
+// bail-out), so such a simulation keeps what it had before F8, no Ideas tab. The member's rows need only id, words and pages (contracts CurriculumStatement); the idea
+// nodes need each row's node too, so a table whose rows do not all carry `nodeId` and `nodeKind` gives [] (the tab
+// then lists the statements posed and answered, and says no table is available: IDEAS_NO_TABLE).
+export function ideasTable(sim: InspectedSim): readonly StatementRow[] | null {
+  if (sim === null) return null;
+  const curriculum = curriculumFor(sim);
+  const table = curriculum?.statements?.table;
+  if (table === undefined || curriculum!.drafts?.includes("statements")) return null;
+  const rows = table as readonly Partial<StatementRow>[];
+  return rows.every((r) => typeof r.nodeId === "string" && (IDEA_NODE_KINDS as readonly unknown[]).includes(r.nodeKind)) ? (table as readonly StatementRow[]) : [];
 }
 
 export interface GenericRun {
@@ -787,6 +832,8 @@ export interface AnswerView {
   // opinion."): no runs, no prediction; shown as written, no verdict.
   readonly response: "agree" | "disagree" | "wonder" | "opinion";
   readonly runs: readonly number[];
+  // Plan 016, unit L6c (b): the saved items the answer cites (`{kind: "item"}`), present only when it cites one.
+  readonly items?: readonly string[];
   readonly predicted: boolean;
   readonly assistance: AssistanceState;
 }
@@ -809,7 +856,11 @@ export interface IdeasView {
 export const IDEAS_NO_TABLE = "No statement table is available, so no idea nodes are listed. The statements posed and answered are below.";
 export const IDEAS_NO_STATEMENTS = "No statement has been posed in this record.";
 
-export function ideasView(entries: readonly EvidenceEntry[], table: readonly StatementRow[]): IdeasView {
+// `shownBy` (plan 019, unit F8): whether the nodes carry the engine's `shown-by` items (state/shown-by.ts), which
+// are realised by the engine's facts. True for a simulation with an engine (the derivation is the engine's own,
+// unchanged); false for one without (flood): its answers are filed under the table's nodes by the same fold
+// (state/ideas.ts `ideaState`, page by page), with no `shown-by` item, since no engine facts exist to realise one.
+export function ideasView(entries: readonly EvidenceEntry[], table: readonly StatementRow[], opts: { readonly shownBy?: boolean } = {}): IdeasView {
   const statements = entries.filter((e): e is StatementPosedEntry | StatementAnsweredEntry => e.kind === "statement");
   const answers = new Map<number, AnswerView[]>();
   for (const e of statements) {
@@ -818,7 +869,9 @@ export function ideasView(entries: readonly EvidenceEntry[], table: readonly Sta
     list.push({
       seq: e.seq,
       response: e.response,
-      runs: "evidence" in e ? e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])) : [],
+      runs: "evidence" in e ? citedRunNumbers(e.evidence) : [],
+      // Plan 016, unit L6c (b): the saved items it cites (a companion's runs), only when it cites one.
+      ...("evidence" in e && citedItems(e.evidence).length > 0 ? { items: citedItems(e.evidence) } : {}),
       predicted: "prediction" in e && e.prediction !== null,
       assistance: e.assistance,
     });
@@ -832,7 +885,10 @@ export function ideasView(entries: readonly EvidenceEntry[], table: readonly Sta
 
   const rungs = [...new Set(entries.flatMap((e) => (e.rung === null ? [] : [e.rung])))];
   const pages = rungs.length === 0 ? [null] : rungs;
-  const carried = mergeAcrossPages(pages.map((r) => deriveState(entries, deriveFacts(entries, r), r, table)));
+  const carried =
+    opts.shownBy === false
+      ? { ideas: ideaState(entries.filter((e) => rungs.length === 0 || e.rung !== null), table) }
+      : mergeAcrossPages(pages.map((r) => deriveState(entries, deriveFacts(entries, r), r, table)));
   const known = new Set(table.map((r) => r.id));
   const unknown = [...new Set(statements.map((e) => e.statementId).filter((id) => !known.has(id)))];
   const kindOf = new Map<string, "knowledge" | "misconception">();

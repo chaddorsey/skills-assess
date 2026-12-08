@@ -268,15 +268,18 @@ describe("the note and the disputes", () => {
     ]);
   });
 
-  it("the signs: risk on a2p6 is ST-F-013 against ST-F-012; on a3p4 ST-F-016 joins; two siblings hold two; one sibling raises nothing; no sign without drafts=1", () => {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the three W13 risk rows' places are confirmed, so the risk signs are not drafts and are held
+  // without drafts=1 too; the recurrence rows are not confirmed (was: draft true, and no sign of either dispute without
+  // drafts=1).
+  it("the signs: risk on a2p6 is ST-F-013 against ST-F-012; on a3p4 ST-F-016 joins; two siblings hold two; one sibling raises nothing; no recurrence sign without drafts=1", () => {
     const risk = FLOOD_RESOURCES.find((o): o is ResourceDispute => o.kind === "dispute" && o.id === "risk-claims")!;
     // RC2: the recurrence dispute is the synthetic re-creation (removed from the product).
     const rec = SYNTHETIC_DISPUTE;
     const three = [...SIBLINGS] as SiblingId[];
     expect(disputeSigns(risk, "a2p6", three, DRAFTS)).toEqual({
       signs: [
-        { sibling: "chick", idea: "ST-F-013", text: words("ST-F-013"), row: "W13-risk-013", draft: true },
-        { sibling: "crocodile", idea: "ST-F-012", text: words("ST-F-012"), row: "W13-risk-012", draft: true },
+        { sibling: "chick", idea: "ST-F-013", text: words("ST-F-013"), row: "W13-risk-013", draft: false },
+        { sibling: "crocodile", idea: "ST-F-012", text: words("ST-F-012"), row: "W13-risk-012", draft: false },
       ],
       spare: "rabbit",
     });
@@ -288,7 +291,8 @@ describe("the note and the disputes", () => {
       ["chick", "ST-F-037"],
       ["crocodile", "ST-F-038"],
     ]);
-    for (const d of [risk, rec]) for (const page of ["a2p6", "a3p4", "a5p4"]) expect(disputeSigns(d, page, three, PLAIN)).toBeNull();
+    for (const page of ["a2p6", "a3p4", "a5p4"]) expect(disputeSigns(risk, page, three, PLAIN)).toEqual(disputeSigns(risk, page, three, DRAFTS));
+    for (const page of ["a2p6", "a3p4", "a5p4"]) expect(disputeSigns(rec, page, three, PLAIN)).toBeNull();
   });
 
   it("ST-F-040 is never named, every statement named is approved, and no row names a Lab model route", () => {
@@ -304,18 +308,22 @@ describe("what: words only through the wording table (TD5), no picture, licences
   const authored = JSON.parse(readFileSync(join(REPO, "docs/pedagogy/store/authored/scaffold-wording-flood.json"), "utf8")) as { rows: { id: string; source: string }[] };
   const sourceOf = (id: string): string => authored.rows.find((r) => r.id === id)!.source;
 
-  it("without drafts=1 no card, no note and no sign has words; with it every line is marked draft", () => {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): every card's and the note's rows are approved, so they have the same words without drafts=1 as
+  // with it, none marked (was: "without drafts=1 no card, no note and no sign has words; with it every line is marked
+  // draft": cardLines and noteLines null without drafts=1, every line draft with it).
+  it("without drafts=1 every card and the note have the same words as with drafts=1; no line is marked draft", () => {
     for (const o of FLOOD_RESOURCES) {
       if (o.kind === "card") {
-        expect(cardLines(o, PLAIN)).toBeNull();
-        expect(cardLines(o, "?resources=1&drafts=0")).toBeNull();
+        expect(cardLines(o, PLAIN)).toEqual(cardLines(o, DRAFTS));
+        expect(cardLines(o, "?resources=1&drafts=0")).toEqual(cardLines(o, DRAFTS));
         const w = cardLines(o, DRAFTS)!;
-        expect([w.title, ...w.lines].every((l) => l.draft)).toBe(true);
-        expect(w.title.text).toBe(rows.get(o.titleRow)!.parts[0]);
+        expect([w.title, ...w.lines].every((l) => !l.draft)).toBe(true);
+        // Plan 019, unit R2: a title row with no parts (W9-hazard, W9-impact) is its one string (was: parts[0] only).
+        expect(w.title.text).toBe(rows.get(o.titleRow)!.parts[0] ?? rows.get(o.titleRow)!.text);
         expect(w.lines.length).toBe(o.textRows.length);
       }
       if (o.kind === "note") {
-        expect(noteLines(o, PLAIN)).toBeNull();
+        expect(noteLines(o, PLAIN)).toEqual(noteLines(o, DRAFTS));
         expect(noteLines(o, DRAFTS)!.lines.map((l) => l.row)).toEqual(o.lineRows);
       }
     }
@@ -377,25 +385,36 @@ describe("the page", () => {
     const s = surface();
     expect(mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", "?drafts=1")).toBeNull();
     const debug: Record<string, unknown> = {};
-    expect(mountResources({ sim: { key: "wildfire-model" } as never, debug: debug as never, surface: s }, r.record, "a2p6", DRAFTS)).toBeNull();
-    expect(debug.resourcesRefused).toBe('resources=1 is refused: it is flood\'s switch, and the simulation is "wildfire-model"');
+    // Plan 019, unit R2: wildfire now has a resources member (its cards and note), so the refusal is shown on Connected
+    // Bio, which has none (was: on "wildfire-model"; the refusal's words are unchanged).
+    expect(mountResources({ sim: { key: "connected-bio-spaces" } as never, debug: debug as never, surface: s }, r.record, "a2p6", DRAFTS)).toBeNull();
+    expect(debug.resourcesRefused).toBe('resources=1 is refused: it is flood\'s switch, and the simulation is "connected-bio-spaces"');
     expect(document.body.innerHTML).toBe("<div><div></div></div>");
   });
 
-  it("with resources=1 and no drafts=1 (every row a draft): every trigger fires, nothing is drawn and the family does nothing", async () => {
-    const r = new LiveRecord("a2p6", "p4-plain");
-    const s = surface();
-    const { requests, dispatch } = fakeDispatch();
-    const h = mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", PLAIN, { siblings: [...SIBLINGS], dispatch, exposedOf: nothingExposed })!;
-    r.ev("SidePanelTabChanged", { value: "gauge1" });
-    r.ev("AddRemoveLeveeModeEnabled");
-    const p = pose(r, "ST-F-013");
-    stance(r, "ST-F-013", "agree", p);
-    await h.idle();
-    expect(h.due().due.map((d) => d.offer)).toEqual(["water-table", "levees", "risk-claims", "about-model"]);
-    expect(requests).toEqual([]);
-    expect(document.body.innerHTML).toBe("<div><div></div></div>");
-    expect(h.log().every((l) => l.shown === false)).toBe(true);
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the rows these offers use are approved (the risk rows' places confirmed), so without drafts=1
+  // every trigger fires and the same is drawn and dispatched as with drafts=1, unmarked (was: "(every row a draft) ...
+  // nothing is drawn and the family does nothing": requests [], the body "<div><div></div></div>", every log line not shown).
+  it("with resources=1 and no drafts=1 (the rows approved): every trigger fires, and the same is drawn and dispatched as with drafts=1, unmarked", async () => {
+    const run = async (search: string) => {
+      document.body.innerHTML = "";
+      const r = new LiveRecord("a2p6", "p4-plain");
+      const s = surface();
+      const { requests, dispatch } = fakeDispatch();
+      const h = mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", search, { siblings: [...SIBLINGS], dispatch, exposedOf: nothingExposed })!;
+      r.ev("SidePanelTabChanged", { value: "gauge1" });
+      r.ev("AddRemoveLeveeModeEnabled");
+      const p = pose(r, "ST-F-013");
+      stance(r, "ST-F-013", "agree", p);
+      await h.idle();
+      return { due: h.due().due.map((d) => d.offer), requests: [...requests], showing: h.showing(), log: h.log(), marked: document.querySelectorAll("[data-wording]").length };
+    };
+    const plain = await run(PLAIN);
+    expect(plain.due).toEqual(["water-table", "levees", "risk-claims", "about-model"]);
+    expect(plain.marked).toBe(0);
+    const { marked: _m, ...withDrafts } = await run(DRAFTS);
+    const { marked: _p, ...plainRest } = plain;
+    expect(plainRest).toEqual(withDrafts);
   });
 
   // Plan 018, unit RC1 replaced the family's part of this test (docs/completion/018-RC1.md, "P4's tests, changed"): the
@@ -414,14 +433,16 @@ describe("the page", () => {
     expect(root.dataset.tray).toBe("flood");
     const tray = root.querySelector('[data-testid="resource-tray"]')!;
     const note = tray.querySelector('[data-testid="resource-note"]')!;
-    expect(note.textContent).toBe("About this model [draft]");
-    expect(note.getAttribute("data-wording")).toBe("draft");
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W6-title B "What this model leaves out", approved, unmarked (was "About this model [draft]",
+    // data-wording "draft"); the water-table card approved, unmarked (was "The water table [draft]").
+    expect(note.textContent).toBe("What this model leaves out");
+    expect(note.getAttribute("data-wording")).toBeNull();
     expect(tray.querySelectorAll('[data-testid="resource-card"]').length).toBe(0);
 
     r.ev("SidePanelTabChanged", { value: "gauge1" });
     await h.idle();
     const card = tray.querySelector('[data-testid="resource-card"][data-card="water-table"]')!;
-    expect(card.textContent).toBe("The water table [draft]");
+    expect(card.textContent).toBe("The water table");
     expect(requests).toEqual([
       { source: "rules", action: { type: "lookAt", target: { kind: "surface", id: "tray-card" } } },
       { source: "rules", action: { type: "moveTo", target: { kind: "surface", id: "tray-card" } } },
@@ -446,7 +467,9 @@ describe("the page", () => {
         },
       },
     ]);
-    expect(tray.querySelector('[data-testid="resource-dispute"][data-dispute="risk-claims"]')!.getAttribute("data-rows")).toBe("W13-risk-013 W13-risk-012");
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the risk rows' places are confirmed, so no sign is a draft and no "[draft]" dispute marker is
+    // drawn (was: the marker with data-rows "W13-risk-013 W13-risk-012").
+    expect(tray.querySelector('[data-testid="resource-dispute"][data-dispute="risk-claims"]')).toBeNull();
 
     requests.length = 0;
     const posed = r.entries().filter((e) => e.kind === "statement").at(-1)!.seq;

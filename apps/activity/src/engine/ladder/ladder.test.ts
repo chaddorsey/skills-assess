@@ -1057,3 +1057,35 @@ describe("a telling that continues its own unanswered question (plan amendment 5
     expect(h.ladder.state().budget.started).toBe(before + 1);
   });
 });
+
+// Plan 019, unit F4d: the open episode's latest end (Ladder.openEndsBy, episode.ts latestEnd), which engine.startStatement
+// puts on an `episode-open` refusal as `until` (plus the quiet interval). Here every action completes at once, so the
+// bound is exact from the start.
+describe("openEndsBy (F4d)", () => {
+  it("null with nothing open; while open, the time the climb times out with no uptake; that is when it ends", async () => {
+    const h = harness();
+    expect(h.ladder.openEndsBy()).toBeNull();
+    const t0 = h.clock.now();
+    h.ladder.start(GRAPH_TAB, { ceiling: 5 });
+    await h.clock.advance(0);
+    const end = t0 + LADDER_WAIT_MS[1] + LADDER_WAIT_MS[2] + LADDER_WAIT_MS[3] + LADDER_WAIT_MS[4] + LADDER_WAIT_MS[5];
+    expect(h.ladder.openEndsBy()).toBe(end);
+    await h.clock.advance(LADDER_WAIT_MS[1] + LADDER_WAIT_MS[2] + 1_000);
+    expect(h.ladder.state().open?.rung).toBe(3);
+    expect(h.ladder.openEndsBy()).toBe(end);
+    await h.clock.advance(end - 1 - h.clock.now());
+    expect(h.ladder.state().open).not.toBeNull();
+    await h.clock.advance(1);
+    expect(h.ladder.state().last).toMatchObject({ endReason: "exhausted", endedAt: end });
+    expect(h.ladder.openEndsBy()).toBeNull();
+  });
+
+  it("an uptake ends it sooner: the bound is the latest end, not a promise", async () => {
+    const h = harness();
+    h.ladder.start(GRAPH_TAB, { ceiling: 2 });
+    await h.clock.advance(1_000);
+    expect(h.ladder.openEndsBy()).toBe(h.clock.now() - 1_000 + LADDER_WAIT_MS[1] + LADDER_WAIT_MS[2]);
+    h.student("ChartTabShown");
+    expect(h.ladder.openEndsBy()).toBeNull();
+  });
+});

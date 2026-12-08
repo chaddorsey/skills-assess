@@ -1,7 +1,9 @@
-import { FLOOD_TIME_COURSE_FORMAT, TIME_COURSE_READ_POINTS, type EvidenceDraft, type EvidenceEntry, type SimRunLifecycle, type TimeCourseReadPoint } from "@hazbot/contracts";
+import { FLOOD_TIME_COURSE_FORMAT, LAB_READ_KEYS, LAB_READ_POINTS, LAB_TIME_COURSE_FORMAT, TIME_COURSE_READ_POINTS, type EvidenceDraft, type LabReadPoint, type LabStateRead, type EvidenceEntry, type SimRunLifecycle, type TimeCourseReadPoint } from "@hazbot/contracts";
 import { deriveRunCores } from "./runs";
 
-type TimeCourseDraft = Extract<EvidenceDraft, { kind: "time-course" }>;
+type TimeCourseDraft = Extract<EvidenceDraft, { kind: "time-course"; sim: "flooding-model" }>;
+// Plan 016, unit L4: the Lab's variant (contracts evidence.ts, LabTimeCourseEntry).
+export type LabTimeCourseDraft = Extract<EvidenceDraft, { kind: "time-course"; sim: "lab" }>;
 
 // The `time-course` entry (plan 011, unit F7; decision D8): its builder and
 // its runtime check, modelled on opening.ts and statement.ts. The types in
@@ -67,6 +69,8 @@ function seriesProblem(name: string, s: unknown, points: number): string | null 
 // `time-course` entry; null when it is, or when it is not one at all.
 export function timeCourseProblem(x: unknown): string | null {
   if (!isRecord(x) || x.kind !== "time-course") return null;
+  // Plan 016, unit L4: the Lab's variant has its own keys and rules (below); flood's are exactly as before.
+  if (x.sim === LAB_TIME_COURSE_FORMAT.sim) return labTimeCourseProblem(x);
   const extra = Object.keys(x).find((k) => !(KEYS as readonly string[]).includes(k) && !STAMPS.includes(k) && !OPTIONAL.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a time-course entry`;
   const missing = KEYS.find((k) => !(k in x));
@@ -102,6 +106,7 @@ export function timeCourseProblem(x: unknown): string | null {
 // time-course entry may name it. Null when it can (or for another kind).
 export function timeCourseLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
   if (!isRecord(x) || x.kind !== "time-course") return null;
+  if (x.sim === LAB_TIME_COURSE_FORMAT.sim) return labTimeCourseLinkProblem(x, earlier);
   const end = earlier.find((e) => e.seq === x.endedSeq);
   if ("readAt" in x) {
     const name = end?.kind === "student-event" ? end.name : null;
@@ -123,7 +128,8 @@ export function timeCourseLinkProblem(x: unknown, earlier: readonly EvidenceEntr
 
 // A checked draft rebuilt in its fixed key order (evidence.ts), so the
 // exported bytes do not depend on how the draft was built.
-export function orderedTimeCourse(x: TimeCourseDraft): object {
+export function orderedTimeCourse(x: TimeCourseDraft | LabTimeCourseDraft): object {
+  if (x.sim === "lab") return orderedLabTimeCourse(x);
   return {
     kind: x.kind,
     sim: x.sim,
@@ -199,4 +205,105 @@ export function timeCourseWanted(
 export function expectedPointsOf(data: unknown): number | null {
   const h = (data as { outcome?: { timeInHours?: unknown } } | null | undefined)?.outcome?.timeInHours;
   return typeof h === "number" && Number.isInteger(h) && h >= 0 ? h + 1 : null;
+}
+
+// Plan 016, unit L4: whether an entry is a `time-course` entry holding a run's SERIES (flood's, FLOOD_TIME_COURSE_FORMAT),
+// not one read of a model's state (the Lab's, `sim: "lab"`, below). Every flood reader of time-course entries asks
+// this, so a Lab read in the same record changes nothing it reads. It asks "not the Lab's", not "flood's": the offline
+// H2 replay (sims/flooding-model/data-replay/e2-offline.test.ts) injects time-course entries with no `sim`, which every
+// flood reader read before L4 and still reads.
+export function isSeriesTimeCourse(e: EvidenceEntry): e is Extract<EvidenceEntry, { kind: "time-course"; sim: "flooding-model" }> {
+  return e.kind === "time-course" && e.sim !== LAB_TIME_COURSE_FORMAT.sim;
+}
+
+// ---- Plan 016, unit L4: the Lab's variant (`sim: "lab"`) ------------------------------------------------------------
+//
+// One read of the Lab model's state (contracts sims/lab-facts.ts), written by the page's `facts=1` mount on a Lab page
+// (features/lab-facts.ts). What it requires:
+//  - exactly the keys kind, sim, actor, endedSeq, readAt and the read's (LAB_READ_KEYS), in any order (the record writes
+//    them in that order), so no flood series key, score or student text can ride along;
+//  - `actor` "activity", `endedSeq` a seq, `readAt` one of LAB_READ_POINTS (always present);
+//  - `ticks` a whole number from 0; `template` a string or null; each count a whole number from 0 or null;
+//    `riverTopY` a whole number or null; the bank fields and `riverTopY` all null or all present, and so the farm and
+//    pavement fields (a template has one set, the other is null);
+//  - the entry as JSON no longer than LAB_TIME_COURSE_FORMAT.maxEntryBytes.
+// And, against the record before it: `endedSeq` names an earlier `student-event` that is, for "pause", a
+// `StoppedModel`; for "cut", a `ReloadedModel`; for "moment", a `StartedModel`; and no earlier Lab time-course entry
+// names the same `endedSeq` with the same `readAt` (at most one read of each kind per student-event).
+
+const LAB_KEYS = ["kind", "sim", "actor", "endedSeq", "readAt", ...LAB_READ_KEYS] as const;
+const LAB_LINK: { readonly [K in LabReadPoint]: string } = { pause: "StoppedModel", cut: "ReloadedModel", moment: "StartedModel" };
+const LAB_BANK = ["bankColumns", "saturatedBankColumns", "standingBankColumns", "riverTopY"] as const;
+const LAB_SURFACE = ["farmStanding", "pavementStanding"] as const;
+
+function labTimeCourseProblem(x: Record<string, unknown>): string | null {
+  const extra = Object.keys(x).find((k) => !(LAB_KEYS as readonly string[]).includes(k) && !STAMPS.includes(k));
+  if (extra !== undefined) return `field "${extra}" is not part of a Lab time-course entry`;
+  const missing = LAB_KEYS.find((k) => !(k in x));
+  if (missing !== undefined) return `field "${missing}" is missing`;
+  if (x.actor !== "activity") return 'actor is not "activity"';
+  if (!isSeq(x.endedSeq)) return "endedSeq is not a seq";
+  if (!(LAB_READ_POINTS as readonly unknown[]).includes(x.readAt)) return `readAt is not one of ${LAB_READ_POINTS.join(", ")}`;
+  if (!isCount(x.ticks)) return "ticks is not a whole number from 0";
+  if (x.template !== null && typeof x.template !== "string") return "template is neither a string nor null";
+  for (const k of ["bankColumns", "saturatedBankColumns", "standingBankColumns", "farmStanding", "pavementStanding"] as const) {
+    if (x[k] !== null && !isCount(x[k])) return `${k} is neither null nor a whole number from 0`;
+  }
+  if (x.riverTopY !== null && !Number.isInteger(x.riverTopY)) return "riverTopY is neither null nor a whole number";
+  for (const group of [LAB_BANK, LAB_SURFACE]) {
+    const nulls = group.filter((k) => x[k] === null).length;
+    if (nulls !== 0 && nulls !== group.length) return `${group.join(", ")} are not all null or all present`;
+  }
+  const bytes = JSON.stringify(x).length;
+  if (bytes > LAB_TIME_COURSE_FORMAT.maxEntryBytes) return `the entry is ${bytes} bytes as JSON, more than ${LAB_TIME_COURSE_FORMAT.maxEntryBytes}`;
+  return null;
+}
+
+function labTimeCourseLinkProblem(x: Record<string, unknown>, earlier: readonly EvidenceEntry[]): string | null {
+  const want = LAB_LINK[x.readAt as LabReadPoint];
+  const at = earlier.find((e) => e.seq === x.endedSeq);
+  if (want === undefined || at === undefined || at.kind !== "student-event" || at.name !== want) {
+    return `endedSeq ${String(x.endedSeq)} is not a ${want ?? "known read point's event"} in the record`;
+  }
+  if (earlier.some((e) => e.kind === "time-course" && e.sim === "lab" && e.endedSeq === x.endedSeq && e.readAt === x.readAt)) {
+    return `the entry #${String(x.endedSeq)} already has a Lab time-course entry read at ${String(x.readAt)}`;
+  }
+  return null;
+}
+
+function orderedLabTimeCourse(x: LabTimeCourseDraft): object {
+  return {
+    kind: x.kind,
+    sim: x.sim,
+    actor: x.actor,
+    endedSeq: x.endedSeq,
+    readAt: x.readAt,
+    ticks: x.ticks,
+    template: x.template,
+    bankColumns: x.bankColumns,
+    saturatedBankColumns: x.saturatedBankColumns,
+    standingBankColumns: x.standingBankColumns,
+    riverTopY: x.riverTopY,
+    farmStanding: x.farmStanding,
+    pavementStanding: x.pavementStanding,
+  };
+}
+
+// The draft of one Lab read tied to the student-event `endedSeq`.
+export function labTimeCourseDraft(endedSeq: number, read: LabStateRead, readAt: LabReadPoint): LabTimeCourseDraft {
+  return {
+    kind: "time-course",
+    sim: "lab",
+    actor: "activity",
+    endedSeq,
+    readAt,
+    ticks: read.ticks,
+    template: read.template,
+    bankColumns: read.bankColumns,
+    saturatedBankColumns: read.saturatedBankColumns,
+    standingBankColumns: read.standingBankColumns,
+    riverTopY: read.riverTopY,
+    farmStanding: read.farmStanding,
+    pavementStanding: read.pavementStanding,
+  };
 }

@@ -91,27 +91,42 @@
 //    `floodTriadSignProblem` (the same rules without the page: a rival's card opens here through the triad only).
 //    `triads` (the poser) is handed to the flood chooser (features/engine.ts) for the situations' R-triad. The debug
 //    handle `pose(id)` and `whyNot(id)` keep FLOOD_STATEMENTS: a proposal is posed only through a triad.
-import { FLOOD_CLAIM_MAP, FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
+//  - Plan 016, unit L6c (b) (the owner, 2026-12-07: evidence pointing to a saved item; a short draft label for Lab runs;
+//    docs/completion/016-L6d.md): on a page with a companion simulation (main.ts passes `companions` only with
+//    companion=), the picker lists flood's completed runs exactly as before, then one choice per saved, completed run
+//    of each companion (`companionItemChoices`), labelled by that simulation's member (`card.choiceLabel`: the Lab's
+//    draft row W-CH-lab-run) and cited as `{kind: "item", item}`. A companion whose label may not be shown (a draft
+//    without drafts=1) offers nothing. Without a companion the picker is flood's, unchanged.
+import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type ClaimMap, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
+import { setupsOf, setupView } from "../evidence/frames";
+import { shelf } from "../evidence/saved";
+import { runLifecycleOf, runRecordOf, type RunsSim } from "./run-record";
 import type { EvidenceRecord } from "../evidence/record";
 import { upgradeEntry } from "../evidence/upgrade";
 import { ideaState, type Ideas } from "../engine/state/ideas";
 import { floodRunData } from "../sims/flooding-model/run-data";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { floodPausedPastPeak } from "../sims/flooding-model/paused-past-peak";
+import { floodRunOpen } from "../sims/flooding-model/run-open";
 import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
-import { certaintyOn, createStatementCard, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
+import { draftMembersRefusal } from "./scaffold-words";
+import { certaintyOn, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
 import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
 import { runLabel } from "./thinking";
+import { bearsOnRunsIn, mountStatementCard, revisitProblem, revisitsOf, revisitViewOf, statementCurriculum, type RevisitRules } from "./statement-mount";
+import { curriculumOf, resolveSim } from "../curricula/index";
+import { triadBankOf } from "../curricula/hosted-triads";
+import { engineFreeFacts } from "../curricula/parts";
+import { onPage } from "../curricula/open-pages";
+import type { OpenView } from "./open-statements";
 
 // ---- Pure ---------------------------------------------------------------------------------
 
 export const FLOOD_STATEMENTS_PARAM = "statements";
 export const floodStatementsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_STATEMENTS_PARAM) === "1";
-
-const FLOOD_KEY = "flooding-model";
 
 // Plan 018, unit FS1: sibling signs on flood (TD4: one switch per feature, off by default; it needs `family=`).
 export const FLOOD_SIGNS_PARAM = "signs";
@@ -131,6 +146,13 @@ export function floodBearsOnRuns(statementId: string): boolean {
   return reveal !== undefined && reveal.kind !== "cannot-show";
 }
 
+// Plan 019, unit G2d: the card's "can a run bear on it" rule for a curriculum: over its claims map (the common rule,
+// statement-mount.ts `bearsOnRunsIn`); a curriculum with no claims map, flood's map (`floodBearsOnRuns`), as before.
+export function bearsOnRunsOf(curriculum: { readonly claims?: { readonly map: Pick<ClaimMap, "claims"> } | undefined }): (statementId: string) => boolean {
+  const map = curriculum.claims?.map;
+  return map === undefined || map === FLOOD_CLAIM_MAP ? floodBearsOnRuns : bearsOnRunsIn(map);
+}
+
 // The set-up of a run as the picker describes it: the inspector's own lines
 // for flood (run-data.ts `format`), the set-up part only.
 const SETUP_LINES = new Set(["rain", "storm", "starting water level", "time period", "levees at start"]);
@@ -148,16 +170,56 @@ export function floodRunChoices(entries: readonly EvidenceEntry[]): RunChoice[] 
   });
 }
 
-// Whether a flood run is open now (started, not yet ended or reset), by flood's
-// own lifecycle over the record's student events.
-export function floodRunOpen(entries: readonly EvidenceEntry[]): boolean {
-  const t = floodRunLifecycle.create();
-  for (const e of entries) {
-    if (e.kind === "student-event") t.observe(e.name, e.data, e.seq);
-    else if (e.kind === "session") t.observeSession?.(e.seq); // plan 018, X1 Defect 1 (run-lifecycle.ts)
-  }
-  return t.openSeq !== null;
+// Plan 016, unit L6c (b): a companion simulation on the page, as the picker reads it: its key (the `frame` its entries
+// carry) and its adapter (run lifecycle and saved-runs member).
+export interface CompanionSim {
+  readonly sim: string;
+  readonly adapter: RunsSim;
 }
+
+// Plan 016, unit L6c (b): one choice per saved item of a companion that is a run completed in that companion's view of
+// the record, in each companion's order, then by the run's ordinal there. The label is the member's `choiceLabel` of
+// that ordinal; no description (OL7: a set-up line would be new words). A companion with no lifecycle, no member, no
+// `choiceLabel`, or a label that may not be shown, offers nothing.
+export function companionItemChoices(entries: readonly EvidenceEntry[], companions: readonly CompanionSim[]): RunChoice[] {
+  const out: RunChoice[] = [];
+  const onShelf = shelf(entries);
+  for (const c of companions) {
+    const label = runRecordOf(c.adapter)?.card.choiceLabel;
+    const lifecycle = runLifecycleOf(c.adapter);
+    if (!label || !lifecycle) continue;
+    // Plan 019, unit G2b: each setup of the companion (evidence/frames.ts `setupsOf`) in the order first seen, its runs
+    // over its own view, so two setups never share a span.
+    const setups = setupsOf(entries);
+    const order: (string | null)[] = [];
+    for (const e of entries) {
+      if ((e.kind === "student-event" || e.kind === "saved") && e.frame === c.sim) {
+        const s = setups.get(e.seq) ?? null;
+        if (!order.includes(s)) order.push(s);
+      }
+    }
+    for (const setup of order) {
+      const runs = deriveRunCores(setupView(entries, c.sim, setup), lifecycle);
+      for (const { core } of runs) {
+        const saved = onShelf.find((e) => e.frame === c.sim && e.itemKind === "run" && e.startedSeq === core.startedSeq);
+        if (!saved) continue;
+        const words = label(core.run);
+        if (words === null) continue;
+        out.push({ run: core.run, label: words, description: "", item: saved.item });
+      }
+    }
+  }
+  return out;
+}
+
+// Plan 016, unit L6c (b): flood's choices, then the companions' saved runs; without companions, `base` itself.
+export function withCompanionChoices(base: (entries: readonly EvidenceEntry[]) => RunChoice[], companions: readonly CompanionSim[] | undefined): (entries: readonly EvidenceEntry[]) => RunChoice[] {
+  if (!companions || companions.length === 0) return base;
+  return (entries) => [...base(entries), ...companionItemChoices(entries, companions)];
+}
+
+// Whether a flood run is open now: sims/flooding-model/run-open.ts (moved there unchanged by plan 019 A6, re-exported).
+export { floodRunOpen };
 
 // Plan 018, unit I4: bringing a claim back (TD4: one switch per feature, off by default).
 export const FLOOD_REVISIT_PARAM = "revisit";
@@ -191,23 +253,61 @@ function firstRunRefuses(entries: readonly EvidenceEntry[], rules: FloodPoseRule
   return !(rules.pauseLiftsFirstRun === true && rules.pausedPastPeak === true && floodPausedPastPeak(entries));
 }
 
+// Plan 016, unit L5: the card on a simulation other than flood (the Lab face's statements, on a guided Lab page) reads
+// the same rules through that simulation's members: its curriculum's statement table, its facts member's `runOpen` (and
+// `pausedPastPeak` where it has one: the Lab has no peak) and its run lifecycle (a completed run for amendment 11).
+// Absent, the rules read flood's, exactly as before.
+export interface PoseMembers {
+  readonly table: readonly { readonly id: string; readonly pages: readonly string[] }[];
+  readonly runOpen: (entries: readonly EvidenceEntry[]) => boolean;
+  readonly pausedPastPeak?: (entries: readonly EvidenceEntry[]) => boolean;
+  readonly runLifecycle: SimRunLifecycle;
+}
+
+function firstRunRefusesBy(entries: readonly EvidenceEntry[], rules: FloodPoseRules, m: PoseMembers): boolean {
+  if (rules.beforeFirstRun || deriveRunCores(entries, m.runLifecycle).length > 0) return false;
+  return !(rules.pauseLiftsFirstRun === true && rules.pausedPastPeak === true && m.pausedPastPeak?.(entries) === true);
+}
+
 // Why statement `id` may not be posed on flood page `page` now, or null when
 // it may.
-export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown, page: string, rules: FloodPoseRules): string | null {
+export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown, page: string, rules: FloodPoseRules, members?: PoseMembers): string | null {
+  if (members !== undefined) {
+    const row = typeof id === "string" ? members.table.find((s) => s.id === id) : undefined;
+    if (row === undefined) return `${String(id)} is not an approved statement of this page's curriculum`;
+    if (!onPage(row.pages, page)) return `${row.id} is not a statement of this page (${page})`;
+    if (members.runOpen(entries) && !(rules.pausedPastPeak === true && members.pausedPastPeak?.(entries) === true)) return "a run is in progress";
+    if (firstRunRefusesBy(entries, rules, members)) return "no run has been completed yet (plan 007 amendment 11)";
+    return null;
+  }
   const row = typeof id === "string" ? FLOOD_STATEMENTS.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement`;
-  if (!(row.pages as readonly string[]).includes(page)) return `${row.id} is not a statement of this page (${page})`;
+  // Plan 019, unit F5: on a view page of the open page, a statement of any page of its map (curricula/open-pages.ts).
+  if (!onPage(row.pages, page)) return `${row.id} is not a statement of this page (${page})`;
   if (floodRunOpen(entries) && !(rules.pausedPastPeak === true && floodPausedPastPeak(entries))) return "a run is in progress";
   if (firstRunRefuses(entries, rules)) return "no run has been completed yet (plan 007 amendment 11)";
   return null;
 }
 
+// Plan 016, unit L5: the card's run choices on a simulation other than flood, from its run lifecycle: each completed
+// run's label only. No set-up line: a description in words would be student-facing text the owner has not approved
+// (OL7, the Lab's card lines, are the owner's alone).
+export function memberRunChoices(runLifecycle: SimRunLifecycle): (entries: readonly EvidenceEntry[]) => RunChoice[] {
+  return (entries) => deriveRunCores(entries, runLifecycle).map(({ core }) => ({ run: core.run, label: runLabel(core.run), description: "" }));
+}
+
 // Plan 018, unit FT2 (the owner's answer 1 of 2026-12-06): why a triad's sign other than its target may not be opened
 // on a flood page now, or null: `floodPoseProblem`'s rules without the page, over FLOOD_TRIAD_STATEMENTS (the approved
 // statements and proposals). A rival's card opens on a page outside its own `pages` only through a triad.
-export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unknown, rules: FloodPoseRules): string | null {
+export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unknown, rules: FloodPoseRules, members?: PoseMembers): string | null {
   const row = typeof id === "string" ? FLOOD_TRIAD_STATEMENTS.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement or proposal`;
+  // Plan 016, unit L5: on another simulation (the Lab face), its run and first-run rules (PoseMembers).
+  if (members !== undefined) {
+    if (members.runOpen(entries) && !(rules.pausedPastPeak === true && members.pausedPastPeak?.(entries) === true)) return "a run is in progress";
+    if (firstRunRefusesBy(entries, rules, members)) return "no run has been completed yet (plan 007 amendment 11)";
+    return null;
+  }
   if (floodRunOpen(entries) && !(rules.pausedPastPeak === true && floodPausedPastPeak(entries))) return "a run is in progress";
   if (firstRunRefuses(entries, rules)) return "no run has been completed yet (plan 007 amendment 11)";
   return null;
@@ -273,8 +373,11 @@ export interface FloodStatement {
 }
 
 // Called from main.ts on every page. Returns null, and creates nothing, unless
-// the URL carries `statements=1`; on a simulation other than flood the switch
+// the URL carries `statements=1`; on a simulation that cannot run it the switch
 // is refused with a stated reason (`window.__hazbot.statementsRefused`).
+// Plan 019, unit A4: which simulation can run it is decided by members (statement-mount.ts `statementCurriculum`: no
+// engine, and a curriculum whose statements reach the page), not by the key. The refusal keeps its words, which name
+// flood: flood is the one simulation today whose members allow it (and features/flood-statement.test.ts pins them).
 export function mountFloodStatement(
   ctx: Pick<FeatureContext, "sim" | "surface" | "debug">,
   record: EvidenceRecord,
@@ -282,12 +385,32 @@ export function mountFloodStatement(
   search: string,
   // Plan 018, unit FS1: the page's family (main.ts passes it only with `family=`). Used only with `signs=1`.
   family?: StatementFamily,
+  // Plan 016, unit L6c (b): the page's companion simulations (main.ts passes them only with companion=).
+  companions?: readonly CompanionSim[],
+  // Plan 019, unit F5: on the open page with open-statements=1 (features/open-statements.ts), the posing rules read the
+  // record through the open view: the page is the view page of the map in view (`open:past`, ...), and a statement is
+  // of the page when it is of any curriculum page that uses that map. Absent (every other page), exactly as before.
+  openView?: OpenView | null,
 ): FloodStatement | null {
   if (!floodStatementsOn(search)) return null;
-  if (ctx.sim.key !== FLOOD_KEY) {
-    const reason = `statements=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
+  const curriculum = statementCurriculum(ctx.sim);
+  if (curriculum === null) {
+    // Plan 019, unit F2b: a simulation with a facts member whose curriculum's statements an engine poses (wildfire's)
+    // is refused for that, in those words (curricula/parts.ts `engineFreeFacts`); any other, in the words it had.
+    const engineFree = engineFreeFacts(resolveSim(ctx.sim));
+    const reason =
+      engineFree.missing === "statements no engine poses"
+        ? `statements=1 is refused: ${engineFree.why}`
+        : `statements=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
     ctx.debug.statementsRefused = reason;
     console.warn(reason);
+    return null;
+  }
+  // Plan 016, unit L5: a curriculum whose statements are proposed (the Lab face's, OL13) shows them only with drafts=1.
+  const draftRefusal = draftMembersRefusal(curriculum, ["statements"], search, "statements=1");
+  if (draftRefusal !== null) {
+    ctx.debug.statementsRefused = draftRefusal;
+    console.warn(draftRefusal);
     return null;
   }
   ctx.surface.root.dataset.statements = "flood";
@@ -302,25 +425,48 @@ export function mountFloodStatement(
   // Plan 018, FT2: with triads=1 and a family, the card's table holds the approved proposals too (a triad's pick opens
   // the card for one); otherwise exactly FLOOD_STATEMENTS.
   const triadsHere = triadsOn(search) && family !== undefined && family.siblings.length > 0;
-  const card = createStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : FLOOD_STATEMENTS, {
+  // Plan 019, unit A4: the curriculum's statements (K2) and triads (K3), through the one card mount.
+  const statements = curriculum.statements!;
+  // Plan 019, unit A6: the simulation's facts member (statementCurriculum requires one): whether a run is open, and D8.
+  // Unit F2b: read through the same predicate statementCurriculum asked (curricula/parts.ts `engineFreeFacts`).
+  const adapter = resolveSim(ctx.sim)!;
+  const facts = engineFreeFacts(adapter).facts!;
+  // Plan 019, unit G2a: the page's triad bank: the curriculum's own (K3), plus, on a page that hosts a companion (the
+  // open flood page), the companion curricula's triads whose authored pages name that host page (TR-F-L1, TR-F-L2:
+  // curricula/hosted-triads.ts). Every other page: exactly `curriculum.triads`, as before.
+  const triadBank = triadBankOf(curriculum, page, curriculumOf);
+  // Plan 016, unit L5: on a curriculum whose statement table is not flood's (the Lab face), the posing rules and the
+  // run choices read that simulation's members (PoseMembers); flood's table keeps flood's rules, unchanged.
+  const members: PoseMembers | undefined =
+    statements.table === FLOOD_STATEMENTS || adapter.runLifecycle === undefined ? undefined : { table: statements.table, runOpen: facts.runOpen, ...(facts.pausedPastPeak ? { pausedPastPeak: facts.pausedPastPeak } : {}), runLifecycle: adapter.runLifecycle };
+  const runChoices = withCompanionChoices(members ? memberRunChoices(members.runLifecycle) : floodRunChoices, companions);
+  const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : statements.table, {
     certainty: certaintyOn(search),
-    runChoices: floodRunChoices,
+    runChoices,
     // Plan 018, I2: only with ask=1.
-    ...(ask ? { evidenceChoices: { search, bearsOnRuns: floodBearsOnRuns }, askWhy: { search } } : {}),
+    // Plan 019, unit G2d (the common-framework rule): whether a run can bear on the statement is read over the page's
+    // curriculum's claims map (statement-mount.ts `bearsOnRunsIn`), so the Lab face's card reads the Lab's map (where
+    // ST-F-035 is revealed by a Lab run) and not flood's (where it is cannot-show). Flood's curriculum's map is
+    // FLOOD_CLAIM_MAP itself, so flood's card answers exactly as `floodBearsOnRuns` did.
+    ...(ask ? { evidenceChoices: { search, bearsOnRuns: bearsOnRunsOf(curriculum) }, askWhy: { search } } : {}),
     // Plan 018, I4: only with revisit=1.
     ...(floodRevisitOn(search) ? { revisit: { search } } : {}),
     // Plan 018, FS1: only with signs=1 and a family (a sibling's posing shows flood's sign wording on its sign).
-    ...(signs ? { signWordings: FLOOD_SIGN_WORDINGS } : {}),
+    ...(signs ? { signWordings: statements.signWordings } : {}),
   });
   const form = openingForm(search);
   // Plan 018, SC1 (G1-6): with situations=1, a run paused past the peak lifts amendment 11 for the rules' cards.
   const rules: FloodPoseRules = { beforeFirstRun: form === "modal" || form === "beside", ...(floodSituationsOn(search) ? { pauseLiftsFirstRun: true } : {}) };
+  // Plan 019, unit F5: the entries and page the rules read (the open view's, with open-statements=1; else the record's).
+  const view = openView ?? null;
+  const rulesEntries = (): readonly EvidenceEntry[] => (view === null ? record.entries() : view.entries(record.entries()));
+  const rulesPage = (): string => (view === null ? page : view.page(record.entries()));
   const whyNot = (id: unknown, extra?: FloodPoseExtra): string | null =>
-    floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules);
+    floodPoseProblem(rulesEntries(), id, rulesPage(), extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members);
   const pose = (id: unknown, supportSeq: number | null = null, extra?: FloodPoseExtra) => (whyNot(id, extra) === null ? card.pose(id as string, supportSeq) : null);
   // Plan 018, FS1: the sibling path (only with signs=1 and a family).
   const poser = signs
-    ? createFamilyPoser({ record, dispatch: family!.dispatch, siblings: family!.siblings, table: FLOOD_STATEMENTS, signWordings: FLOOD_SIGN_WORDINGS, runOpen: floodRunOpen })
+    ? createFamilyPoser({ record, dispatch: family!.dispatch, siblings: family!.siblings, table: statements.table, signWordings: statements.signWordings, runOpen: facts.runOpen })
     : null;
   const bySibling = poser
     ? async (id: unknown, supportSeq: number | null = null): Promise<FamilyPosing | null> => (whyNot(id) === null ? poser.pose(id as string, supportSeq) : null)
@@ -333,11 +479,16 @@ export function mountFloodStatement(
     whyNot: (id: unknown) => whyNot(id),
     card: () => JSON.parse(JSON.stringify(card.shown())) as CardView | null,
     ideas: () => JSON.parse(JSON.stringify(floodIdeas(record.entries(), page))) as Ideas,
-    runs: () => floodRunChoices(record.entries()),
+    runs: () => runChoices(record.entries()),
   };
   // Plan 018, FT1: the triad poser, only with triads=1 and a family.
   let triadPoser: TriadPoser | null = null;
-  if (triadsOn(search)) {
+  // Plan 016, unit L5: a curriculum whose triads are proposed (the Lab face's, OL13) poses them only with drafts=1.
+  const triadsDraftRefusal = triadsOn(search) ? draftMembersRefusal(curriculum, ["triads"], search, "triads=1") : null;
+  if (triadsDraftRefusal !== null) {
+    ctx.debug.triadsRefused = triadsDraftRefusal;
+    console.warn(triadsDraftRefusal);
+  } else if (triadsOn(search)) {
     if (family === undefined || family.siblings.length === 0) {
       const reason = "triads=1 is refused: it needs a family on the page (family=)";
       ctx.debug.triadsRefused = reason;
@@ -349,28 +500,60 @@ export function mountFloodStatement(
         siblings: family.siblings,
         // Plan 018, FT2: the approved statements and proposals (answer 4).
         table: FLOOD_TRIAD_STATEMENTS,
-        signWordings: FLOOD_SIGN_WORDINGS,
-        triads: FLOOD_TRIADS,
-        runOpen: floodRunOpen,
+        signWordings: statements.signWordings,
+        triads: triadBank,
+        runOpen: facts.runOpen,
         // Plan 018, SC1: a rule's triad at a pause past the peak (D8, strict), as a card's (`extra.pausedPastPeak`).
-        pausedPastPeak: floodPausedPastPeak,
-        whyNot: (id, extra) => floodPoseProblem(record.entries(), id, page, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
+        pausedPastPeak: facts.pausedPastPeak ?? floodPausedPastPeak,
+        whyNot: (id, extra) => floodPoseProblem(rulesEntries(), id, rulesPage(), extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
-        rivalWhyNot: (id, extra) => floodTriadSignProblem(record.entries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules),
-        targetOnPage: (id) => (FLOOD_STATEMENTS.find((s) => s.id === id)?.pages as readonly string[] | undefined)?.includes(page) === true,
+        rivalWhyNot: (id, extra) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
+        targetOnPage: (id) => {
+          const pages = statements.table.find((s) => s.id === id)?.pages;
+          return pages !== undefined && onPage(pages, rulesPage());
+        },
       });
       triadPoser = triads;
-      ctx.debug.triads = triadsDebug(triads, FLOOD_TRIADS);
+      ctx.debug.triads = triadsDebug(triads, triadBank);
     }
   }
   const sib = { ...(bySibling ? { bySibling } : {}), ...(triadPoser ? { triads: triadPoser } : {}) };
   if (!floodRevisitOn(search)) return { card, pose, whyNot, ...sib };
+  // Plan 019, unit G2d: on a curriculum whose statement table is not flood's (the Lab face; `members`), bringing a claim
+  // back reads that curriculum and simulation (the common rule, statement-mount.ts `revisitProblem`, as wildfire's
+  // card): its statements, its claims map, its facts member's `runOpen` and seen-enough `moments` (the Lab's:
+  // sims/lab/facts/fold.ts `labSeenEnoughMoments`), and the card's own run choices. Before G2d the Lab's card read
+  // flood's rule here (flood's table, flood's map, flood's moments), so every revisit on a Lab page was refused ("not a
+  // statement of this page"). A simulation with no such moments brings nothing back (no debug handle; nothing refused).
+  if (members !== undefined) {
+    const moments = (facts as { readonly seenEnough?: { readonly moments?: unknown } }).seenEnough?.moments;
+    const map = curriculum.claims?.map;
+    if (typeof moments !== "function" || map === undefined) return { card, pose, whyNot, ...sib };
+    const rules: RevisitRules<string, string> = {
+      table: statements.table,
+      map,
+      runOpen: facts.runOpen,
+      moments: (entries) => (moments as (e: readonly EvidenceEntry[], m: typeof map) => ReturnType<RevisitRules<string, string>["moments"]>)(entries, map),
+    };
+    const revisitWhyNot = (id: unknown, runRef: unknown): string | null => revisitProblem(rulesEntries(), id, runRef, rulesPage(), rules);
+    const revisit = (id: unknown, runRef: unknown, supportSeq: number | null = null) => {
+      if (revisitWhyNot(id, runRef) !== null) return null;
+      const shown = revisitViewOf(rulesEntries(), id as string, rulesPage(), rules, runChoices);
+      return shown === null ? null : card.poseRevisit(id as string, shown, supportSeq);
+    };
+    Object.assign(ctx.debug.statement as object, {
+      revisit: (id: unknown, runRef: unknown) => revisit(id, runRef),
+      revisitWhyNot,
+      revisits: () => JSON.parse(JSON.stringify(revisitsOf(record.entries(), rules))) as unknown,
+    });
+    return { card, pose, whyNot, revisit, revisitWhyNot, ...sib };
+  }
   // Plan 018, unit I4: bringing a claim back, behind revisit=1.
-  const revisitWhyNot = (id: unknown, runRef: unknown): string | null => floodRevisitProblem(record.entries(), id, runRef, page, rules);
+  const revisitWhyNot = (id: unknown, runRef: unknown): string | null => floodRevisitProblem(rulesEntries(), id, runRef, rulesPage(), rules);
   const revisit = (id: unknown, runRef: unknown, supportSeq: number | null = null) => {
     if (revisitWhyNot(id, runRef) !== null) return null;
-    const view = floodRevisitView(record.entries(), id as string, page);
-    return view === null ? null : card.poseRevisit(id as string, view, supportSeq);
+    const shown = floodRevisitView(rulesEntries(), id as string, rulesPage());
+    return shown === null ? null : card.poseRevisit(id as string, shown, supportSeq);
   };
   Object.assign(ctx.debug.statement as object, {
     revisit: (id: unknown, runRef: unknown) => revisit(id, runRef),

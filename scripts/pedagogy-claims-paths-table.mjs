@@ -157,10 +157,55 @@ export function experienceMappingOf(short, triads, deps) {
   });
 }
 
+// Plan 019, unit G2a (plan 016 L5 sheet row 12 (a), approved by the owner on 2026-12-07): the route groups the
+// authored file lists in `labProposals.routesEntered.groups`, entered into the simulation's own graph. Each group of
+// `labProposals.anyOf` named there joins `anyOf` (after the file's own groups); each of its routes puts its `edge` on
+// the route: an edge of the file's own `edges` (DE-F-24, DE-F-25) keeps everything else, and a Lab edge
+// (`labProposals.edges`, DE-F-L01, DE-F-L02) is appended after the file's own edges with its far end, a Lab experience
+// (`labProposals.experiences`), appended to the experiences. Only with `labProposals.status` APPROVED. Fails, naming the
+// item, if a listed group is not in `labProposals.anyOf`, a route names no edge, or an edge is on two routes. Returns
+// the file unchanged when nothing is listed (so wildfire's, and flood's before G2a, read exactly as before).
+export function withEnteredRoutes(short, deps) {
+  const lab = deps.labProposals;
+  const listed = lab?.routesEntered?.groups;
+  if (!Array.isArray(listed) || listed.length === 0) return deps;
+  if (lab.status !== 'APPROVED') throw new Error(`${short} labProposals.routesEntered: labProposals is not APPROVED`);
+  const edges = [...(deps.edges || [])];
+  const experiences = [...(deps.experiences || [])];
+  const anyOf = [...(deps.anyOf || [])];
+  const routed = new Set();
+  for (const id of listed) {
+    const g = (lab.anyOf || []).find((x) => x.id === id);
+    if (!g) throw new Error(`${short} labProposals.routesEntered: ${id} is not in labProposals.anyOf`);
+    anyOf.push(g);
+    for (const r of g.routes) {
+      if (typeof r.edge !== 'string') throw new Error(`${short} ${id} route ${r.id}: names no edge`);
+      if (routed.has(r.edge)) throw new Error(`${short} ${id} route ${r.id}: ${r.edge} is already on a route`);
+      routed.add(r.edge);
+      const route = { group: id, route: r.id };
+      const i = edges.findIndex((e) => e.id === r.edge);
+      if (i >= 0) {
+        if (edges[i].route) throw new Error(`${short} ${id} route ${r.id}: ${r.edge} is already on route ${edges[i].route.group}/${edges[i].route.route}`);
+        edges[i] = { ...edges[i], route };
+        continue;
+      }
+      const le = (lab.edges || []).find((e) => e.id === r.edge);
+      if (!le) throw new Error(`${short} ${id} route ${r.id}: ${r.edge} is neither an edge of the file nor of labProposals.edges`);
+      const { proposedRoute, ...e } = le;
+      edges.push({ ...e, route });
+      if (!experiences.some((x) => x.id === e.to)) {
+        const x = (lab.experiences || []).find((y) => y.id === e.to);
+        if (x) experiences.push(x);
+      }
+    }
+  }
+  return { ...deps, edges, experiences, anyOf };
+}
+
 export function buildPaths(sim, short, readFile = readRoot) {
   const files = inputsOf(short);
   const claims = JSON.parse(readFile(files.claims));
-  const deps = JSON.parse(readFile(files.deps));
+  const deps = withEnteredRoutes(short, JSON.parse(readFile(files.deps)));
   const triads = JSON.parse(readFile(files.triads));
   const claimIds = new Set(claims.claims.map((c) => c.id));
   const { edges, anyOf } = edgesOf(short, deps, claimIds);
@@ -189,6 +234,70 @@ export function prerequisitesOf(short, deps) {
     return { id: x.id, from: x.from, to: x.to, kind: x.kind, gates: false };
   });
   return { prerequisites: [...nodes.values()].map((x) => ({ id: x.id, kind: x.kind })), needs };
+}
+
+// ---- The Lab water model (plan 016, unit L5) ------------------------------------------------------------------------
+// LAB_CLAIM_PATHS, in its own file (packages/contracts/src/claims/claim-paths-lab.ts), so claim-paths.ts and
+// FLOOD_CLAIM_PATHS keep their bytes. Inputs: the Lab's edges (dependencies-flood.json `labProposals.edges`, every one
+// order-only, so none gates), the Lab's triads (triads-flood.json `labProposals.triads`) and the Lab map's claims
+// (reveal-lab.json's ids). The route groups of `labProposals.anyOf` are proposals for FLOOD's graph (a route on DE-F-24
+// and DE-F-25) and are not copied: no Lab table holds them (the owner approved them on 2026-12-07 to be entered by a
+// later unit). PROPOSED, NOT APPROVED (OL13) until the owner's approval of 2026-12-07 (plan 016 unit L5m): the header
+// says which, read from `labProposals.status` of both files.
+export const LAB_PATHS_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-paths-lab.ts');
+export const LAB_PATHS_INPUTS = { reveal: 'docs/pedagogy/store/authored/reveal-lab.json', deps: 'docs/pedagogy/store/authored/dependencies-flood.json', triads: 'docs/pedagogy/store/authored/triads-flood.json' };
+
+export function buildLabPaths(readFile = readRoot) {
+  const lab = JSON.parse(readFile(LAB_PATHS_INPUTS.deps)).labProposals || {};
+  const triadsDoc = JSON.parse(readFile(LAB_PATHS_INPUTS.triads));
+  const claimIds = new Set(JSON.parse(readFile(LAB_PATHS_INPUTS.reveal)).entries.map((e) => e.id));
+  // The Lab's edges, through flood's own edge reader (no awaiting list: none is `requires`); no route is copied.
+  const { edges } = edgesOf('lab', { experiences: lab.experiences || [], skills: [], anyOf: [], edges: (lab.edges || []).map(({ proposedRoute, ...e }) => e) }, claimIds, {});
+  for (const e of edges) if (e.strength !== 'order-only') throw new Error(`lab edge ${e.id}: a Lab edge is order-only until the owner says (it would gate reach)`);
+  return {
+    sim: 'lab',
+    edges,
+    anyOf: [],
+    triads: triadsOf('lab', { triads: triadsDoc.labProposals?.triads || [], signWordings: triadsDoc.signWordings || [] }),
+    noTriad: [],
+    experienceMapping: [],
+    // Plan 016, unit L5m: for the header only (renderLab); not written into the table.
+    approved: lab.status === 'APPROVED' && triadsDoc.labProposals?.status === 'APPROVED' ? lab.review?.date ?? null : null,
+  };
+}
+
+export function renderLab(paths) {
+  const list = (key, rows) => [`  ${JSON.stringify(key)}: [`, ...rows.map((r) => `    ${JSON.stringify(r)},`), '  ],'];
+  return [
+    '// GENERATED by `node scripts/pedagogy-claims-paths-table.mjs` from `docs/pedagogy/store/authored/dependencies-flood.json`',
+    '// (`labProposals.edges`), `triads-flood.json` (`labProposals.triads`) and `reveal-lab.json` (the Lab map\'s claims).',
+    '// Do not edit by hand: change the inputs and rerun the script.',
+    '//',
+    ...(paths.approved
+      ? [
+          '// Plan 016, unit L5: the Lab water model\'s edges (every one order-only: none gates) and its triads, as',
+          `// apps/activity/src/claims/reach.ts and menu.ts read them. APPROVED by the owner on ${paths.approved}`,
+          '// (docs/pedagogy/review/lab-link-2026-12-07.md; plan 016 L5m): the Lab face reads it without drafts=1. The types',
+          '// are in ./claim-reach.ts.',
+        ]
+      : [
+          '// Plan 016, unit L5: the Lab water model\'s edges (every one order-only: none gates) and its proposed triads, as',
+          '// apps/activity/src/claims/reach.ts and menu.ts read them. PROPOSED, NOT APPROVED (OL13, the owner\'s alone): the',
+          '// Lab face reads it only with drafts=1. The types are in ./claim-reach.ts.',
+        ]),
+    '',
+    'import type { ClaimPaths } from "./claim-reach";',
+    '',
+    'export const LAB_CLAIM_PATHS: ClaimPaths = {',
+    `  "sim": ${JSON.stringify(paths.sim)},`,
+    ...list('edges', paths.edges),
+    ...list('anyOf', paths.anyOf),
+    ...list('triads', paths.triads),
+    `  "noTriad": ${JSON.stringify(paths.noTriad)},`,
+    ...list('experienceMapping', paths.experienceMapping),
+    '};',
+    '',
+  ].join('\n');
 }
 
 export function render(tables) {
@@ -269,11 +378,13 @@ export function build(readFile = readRoot) {
 }
 
 // The prerequisite table goes beside `out` (so a run into a scratch directory writes nothing in the repository).
-export function run(out = DEFAULT_OUT, readFile = readRoot, prereqOut = out === DEFAULT_OUT ? PREREQ_OUT : path.join(path.dirname(out), `${path.basename(out, '.ts')}.prerequisites.ts`)) {
+// Plan 016, unit L5: and the Lab's table, beside `out` in the same way.
+export function run(out = DEFAULT_OUT, readFile = readRoot, prereqOut = out === DEFAULT_OUT ? PREREQ_OUT : path.join(path.dirname(out), `${path.basename(out, '.ts')}.prerequisites.ts`), labOut = out === DEFAULT_OUT ? LAB_PATHS_OUT : path.join(path.dirname(out), `${path.basename(out, '.ts')}.lab.ts`)) {
   const text = render(build(readFile));
   mkdirSync(path.dirname(out), { recursive: true });
   writeFileSync(out, text);
   writeFileSync(prereqOut, renderPrerequisites(buildPrerequisites(readFile)));
+  writeFileSync(labOut, renderLab(buildLabPaths(readFile)));
   return out;
 }
 
@@ -302,6 +413,16 @@ export function checkCommitted(readFile = readRoot) {
   let havePre = null;
   try { havePre = readFile(path.relative(ROOT, PREREQ_OUT)); } catch { /* missing */ }
   if (havePre !== wantPre) errs.push('G8: packages/contracts/src/claims/claim-prerequisites.ts differs from what the generator writes (rerun node scripts/pedagogy-claims-paths-table.mjs)');
+  // Plan 016, unit L5: the Lab's table, written by the same run.
+  let wantLab;
+  try {
+    wantLab = renderLab(buildLabPaths(readFile));
+  } catch (e) {
+    return [...errs, `G8: ${e.message}`];
+  }
+  let haveLab = null;
+  try { haveLab = readFile(path.relative(ROOT, LAB_PATHS_OUT)); } catch { /* missing */ }
+  if (haveLab !== wantLab) errs.push('G8: packages/contracts/src/claims/claim-paths-lab.ts differs from what the generator writes (rerun node scripts/pedagogy-claims-paths-table.mjs)');
   return errs;
 }
 

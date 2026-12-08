@@ -273,7 +273,8 @@ export function createFloodTriggerReader(opts?: FloodScaffoldOptions): FloodTrig
       const met = new Set(p === null ? [] : facts(seen, p).reads.filter((r) => r.startedSeq === t.startedSeq && r.courseSeq < e.seq).flatMap((r) => r.conditions));
       return [{ trigger: "run-cut", seq: e.seq, startedSeq: t.startedSeq, conditionsMet: FLOOD_SEEN_ENOUGH_CONDITIONS.filter((c) => met.has(c)) }];
     }
-    if (e.kind === "time-course") {
+    // Plan 016, unit L4: flood's series only (a Lab read is `sim: "lab"`).
+    if (e.kind === "time-course" && e.sim !== "lab") {
       const p = e.rung ?? page;
       if (p === null) return [];
       const f = facts(seen, p);

@@ -29,11 +29,16 @@ import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
+import { mountLabFacts } from "./features/lab-facts";
 import { mountFloodWords } from "./features/flood-words";
 import { mountGlosses } from "./features/glosses";
+import { mountMarks } from "./features/marks";
 import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
+import { curriculumParts, simParts } from "./curricula/parts";
+import { prepareCompanion } from "./features/companion";
+import { mountOpenView } from "./features/open-statements";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -80,6 +85,15 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   const checked = surfaceTables(adapter);
   if (!checked.ok) {
     showStartError(app, checked.problems.join(" "));
+    return;
+  }
+  // Plan 019, unit A4: the generalized API's members (curricula/parts.ts), checked as the bridge checks its own: a
+  // present member of the wrong shape is a stated start-up error naming the simulation or curriculum and the member.
+  try {
+    simParts(adapter);
+    curriculumParts(adapter.curriculum, adapter);
+  } catch (e) {
+    showStartError(app, e instanceof Error ? e.message : String(e));
     return;
   }
   document.title = adapter.interactiveName;
@@ -131,7 +145,14 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
         }),
       }
     : undefined;
-  const actions = mountActions(ctx, bridge, hazbot, page.id, family);
+  // Plan 016, unit L2 (K15): a companion simulation on this page, as tabs within one stage, only when the URL carries
+  // companion=<sim>:<page> and the page's curriculum declares it (features/companion.ts; refused with a stated reason
+  // otherwise, and nothing of it is created). Its prefixed anchors join the actions' vocabulary, and an action at the
+  // model not in view is refused; so it is prepared before the actions and put on the page after them. Without the
+  // switch nothing of it exists and the actions are as before. Debug: __hazbot.companion, __hazbot.companionRefused.
+  const companion = prepareCompanion(ctx, page.id, search, (k) => simByKey(k));
+  const actions = mountActions(ctx, bridge, hazbot, page.id, family, companion?.targets);
+  companion?.mount(actions.record);
   // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross),
   // from the simulation's own scripts. Plan 008, unit A5: and the page's family,
   // whose picks are the page predicate `family.signPicked`.
@@ -172,7 +193,12 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // record again. Without the switch nothing of it exists. Debug:
   // __hazbot.affordanceTour.
   const affordanceTour = mountAffordanceTour(ctx, actions, bridge, page.id, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed);
-  const busy = busyOf(tour, opening, affordanceTour);
+  // Plan 016, unit L7: the model-tab tour (`tour:model-tab`), only on a page with a companion and only when the URL
+  // carries tour=model-tab (features/companion.ts). It plays as a page tour does, once, when the page is ready; while
+  // it waits or plays the engine does nothing. Without both switches nothing of it exists. Debug:
+  // __hazbot.modelTabTour.
+  const modelTabTour = companion?.mountTour(ctx, actions, bridge, page.id, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed) ?? null;
+  const busy = busyOf(tour, opening, affordanceTour, modelTabTour);
   const engine = startEngine(chooseEngine(search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);
@@ -200,6 +226,8 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   if (engine) {
     // Plan 005, V7: and the run hook (`bridge.run`, patch 0005), read at a save.
     const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run });
+    // Plan 016, unit L6c: a companion frame's runs join the shelf (features/companion.ts).
+    if (savedRuns) companion?.attachShelf(savedRuns);
     const pageChange = mountPageChange(
       ctx,
       actions.record,
@@ -212,16 +240,25 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   }
   engineForTour = engine;
   // Plan 010, unit C13: plan 007's statement card on flood pages, only when
-  // the URL carries statements=1 (features/flood-statement.ts). Flood has no
+  // the URL carries statements=1 (features/flood-statement.ts). Plan 019, unit A4: on any simulation without an
+  // engine whose curriculum declares statements for its pages, through the one card mount (features/statement-mount.ts). Flood has no
   // engine: a statement is posed only through window.__hazbot.statement.pose,
   // within the page's rules. Without the switch nothing of it is created.
   // Plan 018, unit FS1: with signs=1 and family= as well, a sibling poses every flood statement on a sign.
+  // Plan 019, unit F5: on the open flood page, only when the URL carries open-statements=1 (features/open-statements.ts):
+  // the card's posing rules and the situations' chooser read the record with each map as its own page, so the
+  // statements of the curriculum pages that use the map in view are posed at the moments the situations table raises
+  // (OD2, plan 019 6a). The record is unchanged. Without the switch nothing of it exists. Debug: __hazbot.openStatements.
+  const openView = mountOpenView(ctx, actions.record, page.id, new URLSearchParams(params).get("preset"), search);
   const floodStatement = mountFloodStatement(
     ctx,
     actions.record,
     page.id,
     search,
     family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
+    // Plan 016, unit L6c (b): the companion simulations, whose saved runs the card's picker offers (only with companion=).
+    companion?.sims,
+    openView,
   );
   // Plan 014, unit P1: the flood chooser, only on a flood page whose URL
   // carries both claims=1 and model=recorded:<name> naming a flood file
@@ -237,7 +274,7 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // `recurrence-claims` dispute and the `recurrence` card; the owner, 2026-12-06). Mounted before the chooser, which
   // schedules its offers when situations=1 mounts. Debug: __hazbot.resources.
   const resources = mountResources(ctx, actions.record, page.id, search, { ...(family ? { siblings: family.ids } : {}), dispatch: (request) => actions.dispatcher.dispatch(request) });
-  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null);
+  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
   // it to act. Unit F7: under the same switch, each run's time course is read
@@ -247,6 +284,10 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // runs' series (a read-only incremental read once a second while a run is
   // running; a whole read at a pause) and records them at pauses and cuts.
   mountFloodFacts(ctx, actions.record, page.id, search);
+  // Plan 016, unit L4: under the same switch, on a simulation whose facts member reads its state in the frame (the
+  // Lab water model's), reads of the model's state at a pause, a cut and a seen-enough moment are recorded
+  // (features/lab-facts.ts; `time-course` entries with `sim: "lab"`). Debug: __hazbot.labFacts.
+  mountLabFacts(ctx, actions.record, page.id, search);
   // Plan 011, unit F8: under the same switch, a free-text box with no sentence
   // frame on flood pages (features/flood-words.ts); each saved version is a
   // `thinking` entry with a null frame. Debug: __hazbot.floodWords.
@@ -257,6 +298,48 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // the wording table (none without drafts=1 while every row is a draft). It
   // writes nothing and dispatches nothing. Debug: __hazbot.glosses.
   mountGlosses(ctx, bridge, actions.record, page.id, search);
+  // Plan 019, unit W1m (the owner's "all recommendations", 2026-12-07, item 4): under the same switch, the simulation's
+  // display marks (its adapter member `marks`; flood's: a wordless point at the graph's peak, one at the Maps tab the
+  // first time the map shows, the simulation's own permeability key kept visible while that layer is on, and the key
+  // under the graph). Interface elements only: nothing written, nothing dispatched (features/marks.ts). Debug:
+  // __hazbot.marks.
+  mountMarks(ctx, bridge, actions.record, page, search, { ...(opening ? { after: opening.whenDismissed } : {}), busy });
+  // Plan 018, unit RR1: saved runs, the shelf and the replay viewer on a simulation with no engine whose adapter
+  // declares them (`runPhase` and the `runRecord` member; flood since RR1), only once our column is there (flood:
+  // statements=1 or the free-text box, facts=1; both are in the defaults profile). Unit RR1b (the owner's placement,
+  // plan 018 "Amendment 2026-12-06 (owner: plan 019 answered; flood's saved-runs shelf placement)"): directly under
+  // the thinking region ("What I think"), at the column's full width. The thinking region (the same element, its
+  // children kept) and the shelf go into one stack, `.surface-left` (index.html says how it sizes). A simulation with
+  // an engine keeps plan 005's rule (B7): only with its engine, above, and wildfire's placement. Only the student
+  // saves, removes or replays; nothing reacts to a save. Debug: __hazbot.savedRuns.
+  const ourColumn = surface.root.dataset.statements === "flood" || surface.root.dataset.words === "flood";
+  let floodShelf: ReturnType<typeof mountSavedRuns> = null;
+  if (!adapter.engine && adapter.runRecord && adapter.runPhase && ourColumn) {
+    surface.root.dataset.saved = "flood";
+    const left = document.createElement("div");
+    left.className = "surface-left";
+    left.dataset.testid = "left-column";
+    surface.root.append(left);
+    left.append(surface.thinking);
+    const shelf = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, host: left });
+    // Plan 016, unit L6c: the shelf takes one source per frame: a companion frame's (its run phase, run hook, capture
+    // and frame) is supplied by features/companion.ts once the frame exists (docs/completion/016-L6c.md).
+    if (shelf) companion?.attachShelf(shelf);
+    floodShelf = shelf;
+  }
+  // Plan 019, unit F6 (OD10): the student's "Next page" control on a simulation with no engine whose curriculum has a
+  // page order (flood: Concord's order, curricula/geo-flood-678), only when the URL carries nextpage=1
+  // (features/page-change.ts `mountPageChange` refuses it otherwise). The same control as wildfire's (between runs
+  // only, by the simulation's own run lifecycle; refused while the page's statement card waits for an answer; the
+  // record carries on with one `rung` entry); the same words. Without the switch nothing of it exists. Debug:
+  // window.__hazbot.pageChange. Plan 019, unit F6b: on flood the change is a full page navigation (the address with
+  // the next page, every other switch kept; the record persists), so every feature above mounts afresh on the new
+  // page; the load reached by it writes no second `rung` entry (features/page-arrival.ts, features/actions.ts).
+  if (!adapter.engine) {
+    const pageChange = mountPageChange(ctx, actions.record, floodStatement?.card ?? null, search, floodShelf ? () => floodShelf!.unsavedEndedRun() : undefined);
+    if (pageChange) actions.bindPageChange(pageChangePort(pageChange));
+    pageChangeControl = pageChange;
+  }
   if (familyParam) {
     familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
   }

@@ -1,0 +1,96 @@
+# Review guide for the owner (2026-12-08)
+
+Written by the orchestrator (Claude Opus 5.5) at the end of plans 019, 016 and 018's remaining work, built on best
+guesses while the owner was away, per the owner's 2026-12-07 instruction (verbatim): "if there are questions, make your
+best guesses and proceed as much as possible; I'll be away and want you to finish so I can review the full product and
+tweak from there." Every best guess is recorded in the unit's completion note with the alternatives rejected. The plan
+docs govern; this guide only points.
+
+## Where the product is
+
+- **Branch:** `flood-engine` merged into `main` locally after this guide was committed (see `git log main`; no push). Worktree
+  `/Users/chaddorsey/.hazbot-worktrees/engine` is `flood-engine`; the primary checkout `/Users/chaddorsey/Dropbox/dev/hazbot` is
+  `main`.
+- **Demo server:** `http://localhost:5400/`, served from the engine worktree with the defaults profile ON
+  (`VITE_HAZBOT_DEFAULTS` unset). If it is not running: `cd /Users/chaddorsey/.hazbot-worktrees/engine/apps/activity &&
+  npx vite --port 5400 --strictPort`.
+- **Pins:** replay sha1 `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18` (moved once, by G2c, on the owner's condition: the
+  sole difference is the added descriptor row, verified by diff); H2 `49b21b124590002e4793c5cac5ae95dcadf5c4a8`
+  (never moved).
+- **Final checks at `03f63bf`** (the last code merge): six pedagogy `--check` 0; tsc 0 in 5 packages; vitest contracts
+  53, sim-host 204, stage 341, reporting 150, activity 3780 passed / 6 skipped; test:scripts 295 / 0 / 2; replay
+  `2ba4fae3…`; H2 `49b21b12…`. **Full browser pass `eng-final`: 105 of 106 specs passed (247 tests passed, 1 failed,
+  6 skipped).** The one failure, `wildfire-resources` test 4 (the Agree button stayed disabled 30 s after posing
+  ST-W-033 during a running wildfire run), passed 3 of 3 on rerun (`eng-final-wr1`); G2b saw the same test fail once
+  under load. Recorded as an intermittent fault, below. Summaries: `/tmp/hazbot-e2e/e2e-eng-final-summary.txt`,
+  `e2e-eng-final-wr1-summary.txt`.
+
+## What to try (each URL on the demo server)
+
+| Try | URL | Look for |
+|---|---|---|
+| Wildfire, profile on | `/?page=a2p5&defaults=on` | the thinking box's button row stays in view as the idea box grows (G2b); glosses, resources tray, ask/revisit on the card, starters |
+| Flood, guided page | `/?sim=flooding-model&page=a2p1&defaults=on` | starters, statement card, glosses; Next page is a full page change with only-new-things tours (M2) |
+| Flood graph marks | `/?sim=flooding-model&page=a1p7&defaults=on`, run past the peak | ring at the graph's peak; key under the graph "Up: Flood Area (acres). Across: Time (days)." (W1m) |
+| Flood map marks | same, open the Maps tab; choose Permeability | one ring at the Maps tab the first time; permeability key under the frame |
+| Open flood page with the Lab | `/?sim=flooding-model&page=open&defaults=on&companion=lab:a2p5` | Lab tab; switch to the Past map and finish a run: ST-F-034 / ST-F-011 can be posed for real (G2d spec `open-posing`); with `triads=1` the Lab triads TR-F-L1/L2 can be posed here only (G2a) |
+| The Lab, profile on | `/?sim=lab&page=a2p5&defaults=on` and `page=a3p2` | ask, revisit and starters now on; ask reads the Lab's own claim map (G2d fixed a wrong flood map); add `&drafts=1` to see the Lab's situations rows run (PROPOSED, marked) |
+| Connected Bio | `/?sim=connected-bio-spaces&page=<page>` | unchanged ("run" left as is, 9=A) |
+| Teacher report | spec `e2e/g2e-linked-report.spec.ts`, `e2e/ct-report.spec.ts` | learner card lists `linked-mechanism-and-effect-with-evidence` under 3.2 with the owner's words; counts toward no level |
+
+Pictures for each unit are in `docs/completion/019-<unit>-shots/` (M1, M2, G2b, W1m, and earlier units).
+
+## Units finished since the G2 review
+
+| Unit | Merge | What | Note |
+|---|---|---|---|
+| M1 | `718c2a2` | wildfire marks from the G2 answers | `019-M1.md` |
+| M2 | `c959fd5` | flood page tours (only-new), per-simulation stop acts, Lab tours approved, 45 word rows approved | `019-M2.md` |
+| G2b | `10f8d9e` | thinking-region fit, warming key, queue status file, two Lab setups told apart, W15 hours (approved) | `019-G2b.md` |
+| G2a | `43209a1` | Lab triads on the open page; route groups and two statements HELD as patches | `019-G2a.md` |
+| W1m | `6afa341` | the four W1 marks, as a common `SimAdapter.marks` member | `019-W1m.md` |
+| G2c | `ab503c4` | descriptor `linked-mechanism-and-effect-with-evidence`; replay re-pinned | `019-G2c.md` |
+| G2e | `f7e8558` | the descriptor fires; flood's report offers the open page and its statements | `019-G2e.md` |
+| G2d | `03f63bf` | Lab profile ask/revisit/starters/situations; Lab situations rows mounted (drafts); real open-page posing spec | `019-G2d.md` |
+
+## Decisions waiting on the owner (each with the best guess in force)
+
+1. **Apply the two held G2a patches.** The permission system refused the agent's fixture and schema rewrite, so they
+   are not applied: `docs/completion/019-G2a-routes.patch` (Lab claims row 12, approved: route groups ANY-F-034/035)
+   and `docs/completion/019-G2a-statements.patch` (the two approved misconception statements, ST-F-043/044). Step:
+   allow the rewrite, `git apply` both, regenerate with `HAZBOT_WRITE_SCHEMA=1 HAZBOT_WRITE_FIXTURES=1`, confirm the
+   fixture diff is additions only, re-measure replay and H2. Best guess: apply.
+2. **Words for the two new statements' reveal and placement** (P1 Lab reveal for ST-F-044 on a2p5, P2 for ST-F-043 on
+   a3p2, P3 where the card poses them): `docs/pedagogy/review/statements-flood-additions-2026-12-07.md`.
+3. **Lab run labels repeat** across the two Lab setups ("run 1" twice) since G2b counts runs per setup. Draft words to
+   tell them apart, e.g. "Lab run 1 (setup a2p5)" — the setup names are the owner's (OL7). Best guess: leave until
+   the owner names the setups.
+4. **The Lab card's picker shows "Run 1 —"** with an empty set-up line (from L5; OL7 owner's words).
+5. **Permeability key shown twice** on flood's Maps tab with Permeability chosen (ours under the frame, the
+   simulation's own inside). Hiding ours there needs a new anchor (changes `surface.json`). Best guess: accept for
+   now.
+6. **An attach control on flood's words box.** Flood has no way for a student to attach a saved item to an idea, so the
+   linked-piece descriptor fires only on records with attachments (the G2e spec appends them). Product shape: owner.
+   Best guess: add one, mirroring wildfire's thinking box.
+7. **Card answers as linked pieces.** Only idea pieces make the descriptor ("to one idea"). Best guess: keep.
+8. **`situations=1` on the Lab by default** while the Lab's rows are PROPOSED: it does nothing without `drafts=1` and
+   logs no refusal. Best guess: keep in the profile.
+9. **Lab triads on the Lab pages** stay drafts (only the open flood page poses them, option (a) of rows 7–8).
+10. **W15 hour lines** are approved and generated but show on no page until the unfinished-run picker (plan 018 D2) is
+    built on some simulation.
+11. **Still the owner's from before:** Connected Bio's run (left), the Lab card's look, flood page tours as `tour:<page>`
+    moves (open from F6).
+
+## Open faults
+
+- **Intermittent:** `e2e/wildfire-resources.spec.ts` test 4: after `statement.pose` of ST-W-033 during a running
+  wildfire run, Agree sometimes stays disabled past 30 s (2 failures seen in about 8 runs; passes alone). Not
+  diagnosed: either the spec's timing or a real wait in the card's enabling rule. Best guess: diagnose in the next
+  session before any classroom use.
+
+## Known not verified (from the units' notes)
+
+- A Lab revisit in the browser (unit-tested only); the model-tab tour stopped by a student act (unit-tested only).
+- W1m marks with the opening on, at other viewport sizes, during tours, with reduced motion.
+- Two Lab setups in one browser session (G2b, unit-tested only).
+- The linked item on the class view and the systems page (only the learner card was checked).

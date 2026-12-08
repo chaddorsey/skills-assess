@@ -22,7 +22,11 @@
 // Nothing here realises an action (`actions/import-graph.test.ts`).
 
 import {
+  FRAME_DIRECTIONS,
+  FRAME_OUTCOMES,
+  FRAME_VARIABLES,
   WILDFIRE_INTERACTIVE_NAME,
+  WILDFIRE_STUDENT_ACTS,
   WILDFIRE_VOCABULARY,
   type Rung,
   type SimAdapter,
@@ -35,7 +39,10 @@ import { SIM_TITLE } from "../../sim-frame";
 import { wildfireLayout, wildfireSurface, type WildfireLayout } from "./layout";
 import { wildfireRunData } from "./run-data";
 import { wildfireRunLifecycle, wildfireRunPhases } from "./run-lifecycle";
+import { wildfireRunRecord } from "./run-record";
 import { wildfireScripts } from "./scripts";
+import { wildfireCurriculum } from "../../curricula/wildfire-830/index";
+import { wildfireFacts } from "./facts/index";
 
 export const WILDFIRE_KEY = "wildfire-model";
 
@@ -59,6 +66,9 @@ export interface WildfireParts extends SimParts {
   readonly predicates: typeof PREDICATES;
   readonly engine: WildfireEngine;
   readonly runCapture: typeof wildfireRunHook;
+  readonly runRecord: typeof wildfireRunRecord;
+  // Plan 019, unit F2b: wildfire's facts member (S8).
+  readonly facts: typeof wildfireFacts;
 }
 
 export const wildfireAdapter: SimAdapter<WildfireParts> = {
@@ -77,6 +87,9 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   // Plan 005, V7 (K9, K12): patch 0005's run hook, which the bridge reads as
   // `bridge.run` (the live run's record) and uses to drive a replay frame.
   runCapture: wildfireRunHook,
+  // Plan 018, RR1: saved runs, the shelf and the replay viewer read only this
+  // member (features/run-record.ts); it wraps plan 005's functions unchanged.
+  runRecord: wildfireRunRecord,
   runData: wildfireRunData,
   graphRead: wildfireGraphRead,
   graphControl: wildfireSurface.graphControl,
@@ -85,5 +98,24 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   camera: wildfireCamera,
   predicates: PREDICATES,
   scripts: wildfireScripts,
+  // Plan 019, unit M2: wildfire's student acts (contracts WILDFIRE_STUDENT_ACTS, the list features/tour.ts held for every
+  // simulation before M2, unchanged).
+  studentActs: WILDFIRE_STUDENT_ACTS,
   engine: { name: "causal" },
+  // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to.
+  curriculum: wildfireCurriculum,
+  // Plan 019, unit F2b (F2's amendment of 2026-12-07): wildfire's facts member (S8; facts/index.ts, OD9 PROVISIONAL),
+  // read by the engine's card (features/statement.ts: ask=1, revisit=1). It is not the causal engine's facts
+  // (engine/facts). The features that read a facts member on a page no engine poses (the statements=1 card, facts=1,
+  // the words box, the situations and the recorded chooser) refuse here by the curriculum's engine
+  // (curricula/parts.ts `engineFreeFacts`), not by this member's absence.
+  facts: wildfireFacts,
+  // Plan 019, unit A6 (section 3.2, S9): the ids a sentence starter can name, wrapping the thinking frame's own lists
+  // (contracts FRAME_VARIABLES, FRAME_OUTCOMES, FRAME_DIRECTIONS, unchanged). Each variable's setting is its own id:
+  // the frame's variable ids are the settings the engine's facts read (engine/facts).
+  starterVocabulary: {
+    variables: FRAME_VARIABLES.map((id) => ({ id, setting: id })),
+    outcomes: FRAME_OUTCOMES,
+    directions: FRAME_DIRECTIONS,
+  },
 };

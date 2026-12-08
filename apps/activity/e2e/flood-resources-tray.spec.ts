@@ -90,7 +90,8 @@ test("RC1, RC2: a card arrives in the tray, Hazbot walks beside the tray and poi
 
   // The tray: opposite our column, beside the simulation, not over it; the note in it from the start.
   await expect(page.getByTestId("surface")).toHaveAttribute("data-tray", "flood");
-  await expect(page.getByTestId("resource-note")).toHaveText("About this model [draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W6-title B, approved, unmarked (was "About this model [draft]").
+  await expect(page.getByTestId("resource-note")).toHaveText("What this model leaves out");
   const sim = await box(page, '[data-testid="sim-slot"]');
   const tray = await box(page, '[data-testid="resource-tray"]');
   const home = await box(page, '[data-testid="hazbot-home"]');
@@ -103,7 +104,8 @@ test("RC1, RC2: a card arrives in the tray, Hazbot walks beside the tray and poi
   // The first gauge tab: the card arrives; Hazbot looks at it, walks beside the tray (RC2) and points at it.
   await openGauge(page);
   const card = page.locator('[data-testid="resource-card"][data-card="water-table"]');
-  await expect(card).toHaveText("The water table [draft]", { timeout: STEP_MS });
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, unmarked (was "The water table [draft]").
+  await expect(card).toHaveText("The water table", { timeout: STEP_MS });
   await expect.poll(async () => (await dispatched(page, "pointAt")).length, { timeout: STEP_MS }).toBe(1);
   expect((await dispatched(page, "lookAt")).map((e) => [e.source, e.action.target])).toEqual([["rules", TRAY_CARD]]);
   expect((await dispatched(page, "moveTo")).map((e) => [e.source, e.action.target])).toEqual([["rules", TRAY_CARD]]);
@@ -165,7 +167,8 @@ test("RC1, RC2: a card arrives in the tray, Hazbot walks beside the tray and poi
   await card.click();
   const view = page.getByTestId("resource-view");
   await expect(view).toBeVisible();
-  await expect(view.locator('p[data-row="W5-water-table"]')).toHaveText("The water table is the top of the water in the ground. You can see it in a river, but not underground. [draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W5-water-table B, approved, unmarked (was "... You can see it in a river, but not underground. [draft]").
+  await expect(view.locator('p[data-row="W5-water-table"]')).toHaveText("The water table is the top of the water in the ground. Below it, the ground is full of water.");
   const v = await box(page, '[data-testid="resource-view"]');
   const text = await page.evaluate(() => {
     const d = document.querySelector('[data-testid="resource-view"]') as HTMLDialogElement;
@@ -234,7 +237,8 @@ test("RC1 with situations=1: the card arrives when the scheduler delivers it, af
   const card = page.locator('[data-testid="resource-card"][data-card="water-table"]');
   await page.waitForTimeout(12_000);
   expect(await card.count()).toBe(0);
-  await expect(card).toHaveText("The water table [draft]", { timeout: 30_000 });
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, unmarked (was "The water table [draft]").
+  await expect(card).toHaveText("The water table", { timeout: 30_000 });
   const arrived = Date.now();
   const decisions = await h<any[]>(page, "floodChooser.decisions");
   const res = decisions.filter((d) => d.row === "R-resource");

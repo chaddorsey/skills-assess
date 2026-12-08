@@ -31,7 +31,8 @@
 // right of Hazbot's home (grid column 1, row 1, bottom), OUTSIDE the thinking
 // region (so that region's controls and rectangle are unchanged, as plan 009
 // M5 kept them), clear of the "Next page" control and "Back to my view" (row
-// 2) and never over the simulation's frame. No text input.
+// 2) and never over the simulation's frame. No text input, except a card's
+// note field (plan 019, N1, below).
 //
 // Plan 005, unit V7 (K9, K11, K12): a save also reads the simulation's run
 // record through the bridge (`bridge.run`, patch 0005) and, when K12 is met,
@@ -44,32 +45,69 @@
 // item in a second frame, with no viewer, and compares digests: the headless
 // check V7 asks for. It drives only that second frame, never the live one.
 //
+// Plan 018, unit RR1: everything simulation-specific here (the run record's
+// packing and K12, the digest, the replay frame's query, the card's setup,
+// outcome and graph, the run ordinals) comes from the simulation's
+// `runRecord` member and run lifecycle (features/run-record.ts); this file
+// imports nothing of any one simulation. Mounted for any simulation whose
+// adapter declares the member and a run phase (main.ts says where). The card
+// words (`burnedWords`, `windWords`, `zoneWords`, `outcomeOf`, the graph
+// readers) are wildfire's; they live in evidence/run-card.ts, which imports
+// nothing that reaches the registry, and are re-exported here for plan 005's
+// tests. Wildfire's member (sims/wildfire-model/run-record.ts) imports them
+// from there, not from this file: if it imported this file, the registry
+// (sims/index.ts, which features/run-record.ts reads) would sit in an import
+// cycle with wildfire's adapter, and an entry at the adapter would build the
+// registry before the adapter exists.
+//
+// Plan 019, unit N1 (the owner, 2026-12-06): "The student should be able to
+// annotate run cards with a brief text note (Prompt them to add a note on
+// saving, allow the note to be edited once created, and add a text "Add a
+// note" link to the bottom of a card that doesn't yet have a note." Every
+// saved item (run or moment), on every simulation with this feature. At the
+// bottom of each card, outside its <details> (so it shows open or closed):
+//  - after a save, the new card opens its note field with the prompt (the
+//    prompt's words are drafts, shown only with drafts=1); Enter or leaving
+//    the field keeps what was typed; Escape, or leaving it empty, skips;
+//  - a card with a note shows the note; pressing it opens the field to edit;
+//  - a card with no note shows the owner's text link "Add a note".
+// One line, at most NOTE_MAX_CHARS characters, plain text. Each change is one
+// `note` entry (evidence/note.ts); an empty note removes the note; a skip or
+// an unchanged note writes nothing. Nothing reacts to a note: no policy,
+// ladder, situation, family member or engine fact reads `note` entries.
+//
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
-import type { ContentPiece, EvidenceEntry, ReplayRead, SavedEntry, SimRunPhase } from "@hazbot/contracts";
+import { NOTE_MAX_CHARS, type ContentPiece, type EvidenceEntry, type ReplayRead, type SavedEntry, type SimAdapter, type SimRunLifecycle, type SimRunPhase, type SimRunPhaseTracker, type SimRunRead, type SimRunTracker } from "@hazbot/contracts";
 import type { Bridge, CaptureResult } from "@hazbot/sim-host";
-import { packRun, replayQuery, unpackRun } from "@hazbot/sim-host/sims/wildfire-model";
 import type { EvidenceRecord } from "../evidence/record";
 import { openContentStore, saveItem, type ContentStore } from "../evidence/content";
-import { browserEngine, digestOf } from "../evidence/digest";
-import { createRunTracker } from "../evidence/runs";
+import { browserEngine } from "../evidence/digest";
+import { createRunTracker, deriveRunCores } from "../evidence/runs";
 import {
   REPLAY_PIECE_FORMAT,
-  isReplayPiece,
   itemIdOf,
   itemOf,
   pairState,
-  reproducibility,
   sessionAt,
   shelf,
   type ReplayPiece,
   type Reproducibility,
   type StatePosition,
 } from "../evidence/saved";
+import { noteOf, noteText } from "../evidence/note";
+import { itemView, setupsOf } from "../evidence/frames";
+import { pageSearch } from "../defaults";
 import { simUrl } from "../sim-frame";
+import { draftsOn } from "./scaffold-words";
 import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayViewer } from "./replay";
-import { deriveRuns, wildfireRunData } from "../sims/wildfire-model/run-data";
+import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunDisplayState, type RunPiece, type RunsSim, type SimRunRecord } from "./run-record";
 import type { FeatureContext } from "../main";
+
+export type { CardStatus, Graph };
+// Wildfire's card words and graph readers, in evidence/run-card.ts since RR1
+// (wildfire's member calls them there; plan 005's tests import them from here).
+export { burnedWords, graphFromOutcome, graphFromState, outcomeOf, windWords, zoneWords, type Outcome } from "../evidence/run-card";
 
 // ---- Pure: the words ---------------------------------------------------------------------
 
@@ -95,17 +133,56 @@ export const SAVED_RUNS_WORDS = {
   graphLabel: "Area burned over time",
 } as const;
 
+// Plan 019, N1: the words of a card's note. "Add a note" is the owner's own
+// wording (plan 019 section 6b), shown always. The prompt is approved too (the
+// owner, 2026-12-06, "approve note prompt"), shown always at a save. The field
+// has no placeholder (the owner, 2026-12-06, "No hint": the draft "What did you
+// try, or what did you see?" is withdrawn). A future draft row here would show
+// only with drafts=1, marked as the flood wording table's drafts are
+// (features/scaffold-words.ts): a visible "[draft]" and data-wording="draft".
+// The words are kept here, in this feature's own table beside SAVED_RUNS_WORDS,
+// not as rows of the flood wording table: the note is on every simulation's
+// shelf, and that table is flood's.
+export const RUN_NOTE_WORDS = {
+  addNote: { text: "Add a note", status: "approved" },
+  // Approved by the owner, 2026-12-06: "approve note prompt" (plan 019 section 6b).
+  prompt: { text: "A note about this run?", status: "approved" },
+} as const;
+export type RunNoteWordId = keyof typeof RUN_NOTE_WORDS;
+export const DRAFT_MARK = "[draft]";
+
+// The words of one row on a page with this search, and whether they are a
+// draft; null when they may not be shown there.
+export function runNoteWording(id: RunNoteWordId, search: string): { readonly text: string; readonly draft: boolean } | null {
+  const row = RUN_NOTE_WORDS[id];
+  if (row.status === "approved") return { text: row.text, draft: false };
+  return draftsOn(search) ? { text: row.text, draft: true } : null;
+}
+// As shown: a draft carries its visible mark.
+export const shownText = (w: { readonly text: string; readonly draft: boolean }): string => (w.draft ? `${w.text} ${DRAFT_MARK}` : w.text);
+
+// What a card's note area shows: the field (opened by a save, with the
+// prompt, or by the student, without it), the note, or the "Add a note" link.
+export type NoteView =
+  | { readonly mode: "editing"; readonly prompt: boolean; readonly text: string | null }
+  | { readonly mode: "note"; readonly text: string }
+  | { readonly mode: "add" };
+export function noteView(entries: readonly EvidenceEntry[], item: string, editing: { readonly prompt: boolean } | null): NoteView {
+  const text = noteOf(entries, item);
+  if (editing) return { mode: "editing", prompt: editing.prompt, text };
+  return text === null ? { mode: "add" } : { mode: "note", text };
+}
+
+// The `note` entry a finished edit appends, or null when it changes nothing
+// (a skipped prompt, an empty field on a card with no note, the same words).
+export function noteChange(entries: readonly EvidenceEntry[], item: string, typed: string): { readonly kind: "note"; readonly item: string; readonly text: string | null } | null {
+  const text = noteText(typed);
+  return text === noteOf(entries, item) ? null : { kind: "note", item, text };
+}
+
 export const runTitle = (n: number): string => `Run ${n}`;
 export const runStartedTitle = (time: string): string => `Run started ${time}`;
 export const momentTitle = (runTitleText: string): string => `Moment in ${runTitleText.charAt(0).toLowerCase()}${runTitleText.slice(1)}`;
-export const burnedWords = (acres: number, status: CardStatus): string => {
-  const a = `${Math.round(acres).toLocaleString("en-US")} acres`;
-  if (status === "stopped-early") return `Burned ${a} before it stopped`;
-  if (status === "moment") return `Burned ${a} by the pause`;
-  return `Burned ${a}`;
-};
-export const windWords = (speed: number): string => `Wind ${speed} mph`;
-export const zoneWords = (i: number, parts: readonly string[]): string => `Zone ${i + 1}: ${parts.join(", ")}`;
 
 // ---- Pure: what the control offers ------------------------------------------------------
 
@@ -137,85 +214,29 @@ export function unsavedEndedRun(entries: readonly EvidenceEntry[], p: SimRunPhas
 
 // ---- Pure: a card --------------------------------------------------------------------------
 
-export type CardStatus = "finished" | "stopped-early" | "running" | "moment";
-
 // How a run ended, by the record's own run tracker: completed, abandoned
 // (Restart, Clear All, an end of another reason), or still open in the record.
 export type RunEnd =
   | { readonly kind: "completed" | "abandoned"; readonly endSeq: number; readonly endData: unknown }
   | { readonly kind: "open" };
 
-export function runEndOf(entries: readonly EvidenceEntry[], startedSeq: number): RunEnd | null {
-  const tracker = createRunTracker();
+// Plan 018, RR1: by the simulation's own lifecycle when given (flood's
+// abandons an open run at a page load); else plan 005's tracker.
+export function runEndOf(entries: readonly EvidenceEntry[], startedSeq: number, lifecycle?: SimRunLifecycle | null): RunEnd | null {
+  const tracker: SimRunTracker = lifecycle ? lifecycle.create() : createRunTracker();
   let seen = false;
   for (const e of entries) {
+    if (e.kind === "session" && tracker.observeSession) {
+      const t = tracker.observeSession(e.seq);
+      if (t.kind === "abandoned" && t.startedSeq === startedSeq) return { kind: "abandoned", endSeq: e.seq, endData: null };
+      continue;
+    }
     if (e.kind !== "student-event") continue;
     const t = tracker.observe(e.name, e.data, e.seq);
     if (t.kind === "started" && t.startedSeq === startedSeq) seen = true;
     if ((t.kind === "completed" || t.kind === "abandoned") && t.startedSeq === startedSeq) return { kind: t.kind, endSeq: e.seq, endData: e.data };
   }
   return seen ? { kind: "open" } : null;
-}
-
-export interface Outcome {
-  readonly burnedAcres: number;
-  readonly hours: number | null;
-  // Per zone: the burn rates (thousands of acres per hour) as logged.
-  readonly rates: readonly (readonly number[])[];
-}
-
-const obj = (v: unknown): Record<string, unknown> => (typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {});
-const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
-const finite = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
-
-// The outcome a `SimulationEnded` or `SimulationStopped` entry carries
-// (upstream `getOutcomeData`), or null when it carries none.
-export function outcomeOf(data: unknown): Outcome | null {
-  const o = obj(data).outcome;
-  if (typeof o !== "object" || o === null) return null;
-  const zones = arr(obj(o).zones).map(obj);
-  return {
-    burnedAcres: zones.reduce((sum, z) => sum + (finite(z.burnedAcres) ?? 0), 0),
-    hours: finite(obj(o).durationHours),
-    rates: zones.map((z) => arr(z.burnRates).map((r) => finite(r) ?? 0)),
-  };
-}
-
-export interface Graph {
-  // Per zone, points [hour, thousands of acres burned so far].
-  readonly zones: readonly (readonly (readonly [number, number])[])[];
-  // The last hour drawn.
-  readonly endHour: number;
-}
-
-// From the end state (`burnSamples`: per zone, [hour, thousands of acres]).
-export function graphFromState(state: unknown): Graph | null {
-  const samples = arr(obj(state).burnSamples);
-  if (samples.length === 0) return null;
-  const zones = samples.map((z) =>
-    arr(z)
-      .map((p) => arr(p))
-      .filter((p) => finite(p[0]) !== null && finite(p[1]) !== null)
-      .map((p) => [p[0] as number, p[1] as number] as const),
-  );
-  const endHour = Math.max(0, ...zones.flatMap((z) => z.map((p) => p[0])));
-  return zones.some((z) => z.length > 0) ? { zones, endHour } : null;
-}
-
-// From a logged outcome: the rates added up hour by hour (the simulation
-// samples the burn once an hour; `getOutcomeData`), from zero.
-export function graphFromOutcome(o: Outcome | null): Graph | null {
-  if (!o || o.rates.every((r) => r.length === 0)) return null;
-  const zones = o.rates.map((rates) => {
-    let total = 0;
-    const pts: (readonly [number, number])[] = [[0, 0]];
-    rates.forEach((r, i) => {
-      total += r;
-      pts.push([i + 1, Math.round(total * 10000) / 10000]);
-    });
-    return pts;
-  });
-  return { zones, endHour: Math.max(...o.rates.map((r) => r.length)) };
 }
 
 export interface CardModel {
@@ -240,45 +261,57 @@ export interface CardContext {
   readonly pageLabel: (page: string | null) => string;
   // A clock time for a run with no completed ordinal ("10:42").
   readonly timeOf: (at: number) => string;
+  // Plan 018, RR1: the simulation (its `runRecord` member and run lifecycle);
+  // absent, the default simulation's (features/run-record.ts).
+  readonly sim?: RunsSim;
 }
 
-export function cardModel(entries: readonly EvidenceEntry[], saved: SavedEntry, state: unknown, c: CardContext): CardModel {
+// Plan 016, unit L6b: the simulation whose member builds a saved item's card: its `frame`'s (a companion simulation's
+// item, evidence/frames.ts), else the page's own. Read over that frame's view of the record (`frameView`).
+export function cardSimOf(saved: SavedEntry, host: RunsSim | undefined): RunsSim | undefined {
+  return saved.frame ? { key: saved.frame } : host;
+}
+
+export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, state: unknown, c: CardContext): CardModel {
+  const sim = cardSimOf(saved, c.sim);
+  // Plan 019, unit G2b: a companion item over its setup's view (evidence/frames.ts `itemView`).
+  const entries = saved.frame ? itemView(all, saved) : all;
+  const member = runRecordOf(sim);
+  const lifecycle = runLifecycleOf(sim);
   const start = entries.find((e) => e.seq === saved.startedSeq);
-  const completed = deriveRuns(entries).find((r) => r.startedSeq === saved.startedSeq);
-  const runText = completed ? runTitle(completed.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
-  const setupData = wildfireRunData.readSetup(start?.kind === "student-event" ? start.data : null);
-  const setup = [
-    ...setupData.zones.map((z, i) => zoneWords(i, [z.terrainType, z.vegetation, z.droughtLevel].map((v) => (v === null || v === undefined ? "not set" : String(v))))),
-    windWords(setupData.wind.speed),
-  ];
+  const completed = deriveRunCores(entries, lifecycle).find((r) => r.core.startedSeq === saved.startedSeq);
+  const runText = completed ? runTitle(completed.core.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
+  const setup = member ? [...member.card.setup(start?.kind === "student-event" ? start.data : null)] : [];
   const hasState = state !== null && state !== undefined;
   const base = { item: saved.item, itemKind: saved.itemKind, page: saved.page, pageLabel: c.pageLabel(saved.page), setup, hasState };
+  // A simulation whose card has no outcome: no outcome line, no graph.
+  const out = member?.card.outcome ?? null;
 
   if (saved.itemKind === "moment") {
     const stop = entries.find((e) => e.seq === saved.pausedSeq);
-    const o = outcomeOf(stop?.kind === "student-event" ? stop.data : null);
+    const o = out ? out.read(stop?.kind === "student-event" ? stop.data : null) : null;
     return {
       ...base,
       status: "moment",
       title: momentTitle(runText),
       kindLabel: SAVED_RUNS_WORDS.moment,
-      burned: o ? burnedWords(o.burnedAcres, "moment") : SAVED_RUNS_WORDS.noEndState,
-      graph: graphFromOutcome(o),
+      burned: !out ? "" : o ? out.words(o, "moment") : SAVED_RUNS_WORDS.noEndState,
+      graph: out ? out.graph(o) : null,
     };
   }
-  const end = runEndOf(entries, saved.startedSeq);
+  const end = runEndOf(entries, saved.startedSeq, lifecycle);
   const live = c.liveStartedSeq === saved.startedSeq && saved.startedSeq > c.loadSeq;
   const status: CardStatus = end?.kind === "completed" ? "finished" : end?.kind === "open" && live ? "running" : "stopped-early";
-  const endOutcome = end && end.kind !== "open" ? outcomeOf(end.endData) : null;
-  const outcome = endOutcome ?? (hasState ? outcomeOf(state) : null);
+  const endOutcome = out && end && end.kind !== "open" ? out.read(end.endData) : null;
+  const outcome = endOutcome ?? (out && hasState ? out.read(state) : null);
   const kindLabel = status === "finished" ? SAVED_RUNS_WORDS.finished : status === "running" ? SAVED_RUNS_WORDS.running : SAVED_RUNS_WORDS.stoppedEarly;
   return {
     ...base,
     status,
     title: runText,
     kindLabel,
-    burned: status === "running" ? "" : outcome ? burnedWords(outcome.burnedAcres, status) : SAVED_RUNS_WORDS.noEndState,
-    graph: status === "running" ? null : (hasState ? graphFromState(state) : null) ?? graphFromOutcome(outcome),
+    burned: status === "running" || !out ? "" : outcome ? out.words(outcome, status) : SAVED_RUNS_WORDS.noEndState,
+    graph: status === "running" || !out ? null : (hasState ? out.graphFromState(state) : null) ?? out.graph(outcome),
   };
 }
 
@@ -288,6 +321,34 @@ export interface SavedRuns {
   // For the page control's status line (B5).
   unsavedEndedRun(): boolean;
   dispose(): void;
+  // Plan 016, unit L6c: a companion frame's source (features/companion.ts supplies it when the frame is created).
+  // False, and nothing added, when the simulation has no run phase or no `runRecord` member, or the id is taken.
+  addSource(source: FrameSource): boolean;
+  // Plan 016, unit L6c: the model now in view, by its source id (null: the page's own). "Save this run" and "Save
+  // this moment" offer its run.
+  show(id: string | null): void;
+}
+
+// Plan 016, unit L6c (6b.3 L6, "Amended ... after L6's bail-out"): one source per frame. The page's own simulation is
+// the shelf's first source (its phase, `bridge.run`, `bridge.capture` and frame, as before); a companion frame is one
+// more, supplied by features/companion.ts once the frame exists. Each source's phase is fed only its frame's entries
+// (evidence/frames.ts: `frame` on `student-event`; the page's own carry none) and the page's shared ones (`session`,
+// `rung`). A save from a companion's source writes `frame` on the `saved` entry (L3); its card is built by that
+// frame's member (L6b, `cardModel`).
+export interface FrameSource {
+  // The source's id (the companion's tab id, `<sim>:<page>`).
+  readonly id: string;
+  // The `frame` its entries carry: the companion simulation's key.
+  readonly frame: string;
+  // The companion simulation (its run phase, run lifecycle and `runRecord` member).
+  readonly sim: SimAdapter;
+  // Its frame's bridge's run hook and capture.
+  readonly run: RunPort;
+  readonly capture: CapturePort;
+  // Its live frame (the save's simulation parameters are this frame's `src` query, K12).
+  readonly liveFrame: HTMLIFrameElement;
+  // Its frame's hellos (its own LARA host).
+  readonly subscribeHello: (listener: () => void) => () => void;
 }
 
 // What the feature needs from the bridge (packages/sim-host, capture.ts).
@@ -333,6 +394,9 @@ export interface MountSavedRunsOptions {
   readonly host?: HTMLElement;
   // The run hook (V7). Without it every item is saved not reproducible.
   readonly run?: RunPort;
+  // Plan 019, N1: the page's search, for the note's draft words (drafts=1).
+  // Defaults to the merged parameters (defaults.ts pageSearch()).
+  readonly search?: string;
 }
 
 // The page's simulation parameters as the frame was given them: its `src`
@@ -344,54 +408,154 @@ export function frameParams(src: string | null): string | null {
 }
 
 // The `replay` piece for a run as read now, with whether the item is
-// reproducible (K12). The piece is null when it is not.
-export async function replayPieceOf(
-  read: ReturnType<RunPort["read"]> | null,
+// reproducible (K12). The piece is null when it is not. Plan 018, RR1: by the
+// simulation's member. The second signature is plan 005's, kept for its tests
+// (types only): without a member, the default simulation's (wildfire's).
+export type RunReadResult<R extends SimRunRead = SimRunRead> =
+  | { readonly ok: true; readonly run: R | null }
+  | { readonly ok: false; readonly reason: Exclude<ReturnType<RunPort["read"]>, { ok: true }>["reason"] };
+export function replayPieceOf<R extends SimRunRead, P extends RunPiece>(
+  read: RunReadResult<R> | null,
   started: unknown,
   params: string | null,
   build: string | null,
   userAgent: string,
-): Promise<{ readonly piece: ReplayPiece | null; readonly status: Reproducibility }> {
-  const run: ReplayRead | null | "no-hook" = read === null || (!read.ok && read.reason === "no-run-hook") ? "no-hook" : read.ok ? read.run : null;
-  const digest = run !== null && run !== "no-hook" ? await digestOf(run.state).catch(() => null) : null;
-  const status = reproducibility({ run, started, params, build, digest });
+  member: SimRunRecord<R, P>,
+): Promise<{ readonly piece: P | null; readonly status: Reproducibility }>;
+export function replayPieceOf(
+  read: RunReadResult<ReplayRead> | null,
+  started: unknown,
+  params: string | null,
+  build: string | null,
+  userAgent: string,
+): Promise<{ readonly piece: ReplayPiece | null; readonly status: Reproducibility }>;
+export async function replayPieceOf(
+  read: RunReadResult | null,
+  started: unknown,
+  params: string | null,
+  build: string | null,
+  userAgent: string,
+  member: SimRunRecord | null = runRecordOf(),
+): Promise<{ readonly piece: RunPiece | null; readonly status: Reproducibility }> {
+  if (!member) throw new Error("no saved-runs member for this simulation");
+  const run = read === null || (!read.ok && read.reason === "no-run-hook") ? "no-hook" : read.ok ? read.run : null;
+  const digest = run !== null && run !== "no-hook" ? await member.digest(run.state).catch(() => null) : null;
+  const status = member.reproducibility({ run, started, params, build, digest });
   if (!status.reproducible || run === null || run === "no-hook") return { piece: null, status };
-  const { state: _state, ...record } = run;
-  const piece: ReplayPiece = {
+  const piece = member.piece(run, {
     pieceFormat: REPLAY_PIECE_FORMAT,
-    ...packRun(record),
     params: params!,
     build: build!,
     digest: digest!,
     engine: browserEngine(userAgent),
-  };
+  });
   return { piece, status };
 }
+
+// Plan 019, unit N3: the live page's display state during the run (evidence/run-record.ts `RunDisplayState`), by
+// the simulation's member from the run read at the save and the run hook's view read; null without the member's
+// `replayView`, without a read, or when it throws. Kept on the `replay` piece as its optional last field: the piece is
+// what the replay reads, and neither the record (no entry changes) nor the item's pieces change for it.
+export function displayOf(member: SimRunRecord, read: RunReadResult | null, view: unknown): RunDisplayState | null {
+  if (!member.replayView || !read?.ok || !read.run) return null;
+  try {
+    return member.replayView.display(read.run, view ?? null);
+  } catch {
+    return null;
+  }
+}
+
+export const withDisplay = <P extends RunPiece>(piece: P, display: RunDisplayState | null): P => (display ? { ...piece, display } : piece);
 
 export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capture: CapturePort, o: MountSavedRunsOptions = {}): SavedRuns | null {
   const phases = ctx.sim.runPhase;
   if (!phases) return null;
+  // Plan 018, RR1: the simulation's member; without one, nothing of this exists.
+  const member = runRecordOf(ctx.sim);
+  if (!member) return null;
   const lifecycle = ctx.sim.runLifecycle ?? null;
   const content = o.content ?? openContentStore(ctx.sim.key);
   const host = o.host ?? ctx.surface.root;
+  const search = o.search ?? pageSearch();
   const W = SAVED_RUNS_WORDS;
 
   // This load's `session` entry (the record appends it as it is created).
   const loadSeq = [...record.entries()].reverse().find((e) => e.kind === "session" && e.sessionId === record.sessionId)?.seq ?? 0;
 
-  // ---- the phase, fed every entry in order, then each new one and each hello
-  const phase = phases.create();
-  const feed = (e: EvidenceEntry): SimRunPhase | null => {
-    if (e.kind === "session") return phase.newSession();
-    if (e.kind === "rung") return phase.pageChanged();
-    if (e.kind === "student-event") return phase.observe(e.name, e.data, e.seq);
+  // ---- Plan 016, unit L6c: the sources, one per frame; the page's own first (its phase, run port, capture, frame)
+  interface Source {
+    readonly id: string | null;
+    // The `frame` its entries carry; null for the page's own.
+    readonly frame: string | null;
+    readonly sim: SimAdapter;
+    readonly member: SimRunRecord;
+    readonly lifecycle: SimRunLifecycle | null;
+    readonly phase: SimRunPhaseTracker;
+    readonly run: RunPort | null;
+    readonly capture: CapturePort;
+    readonly liveFrame: HTMLIFrameElement;
+    // Held in memory for the save window (K6).
+    held: { startedSeq: number; picture: string | null; state: unknown } | null;
+    heldMoment: { pausedSeq: number; picture: string | null } | null;
+    viewer: ReplayViewer | null;
+    unsubscribeHello: () => void;
+  }
+  // Plan 019, unit G2b: the companion setup of each framed entry (evidence/frames.ts `setupsOf`), recomputed when the
+  // record has grown. A companion source's id is its tab id, the setup its `ModelShown` names.
+  let setupCache: { n: number; map: Map<number, string | null> } = { n: -1, map: new Map() };
+  const setupOfEntry = (seq: number): string | null => {
+    const all = record.entries();
+    if (setupCache.n !== all.length) setupCache = { n: all.length, map: setupsOf(all) };
+    return setupCache.map.get(seq) ?? null;
+  };
+  // Whether a framed entry is of this source's setup (an entry whose setup is not known is of every source of its
+  // frame, as before G2b).
+  const ofSetup = (s: { readonly id: string | null; readonly frame: string | null }, e: EvidenceEntry): boolean => {
+    if (s.frame === null) return true;
+    const setup = setupOfEntry(e.seq);
+    return setup === null || setup === s.id;
+  };
+  // The phase, fed every entry in order, then each new one and each hello: the page's shared entries, and of the
+  // stream events only its own frame's (the page's own carry no `frame`).
+  const feedOf = (s: Source, e: EvidenceEntry): SimRunPhase | null => {
+    if (e.kind === "session") return s.phase.newSession();
+    if (e.kind === "rung") return s.phase.pageChanged();
+    if (e.kind === "student-event" && (e.frame ?? null) === s.frame && ofSetup(s, e)) return s.phase.observe(e.name, e.data, e.seq);
     return null;
   };
-  for (const e of record.entries()) feed(e);
-
-  // ---- held in memory for the save window (K6)
-  let held: { startedSeq: number; picture: string | null; state: unknown } | null = null;
-  let heldMoment: { pausedSeq: number; picture: string | null } | null = null;
+  const own: Source = {
+    id: null,
+    frame: null,
+    sim: ctx.sim,
+    member,
+    lifecycle,
+    phase: phases.create(),
+    run: o.run ?? null,
+    capture,
+    liveFrame: ctx.frame,
+    held: null,
+    heldMoment: null,
+    viewer: null,
+    unsubscribeHello: () => {},
+  };
+  const phase = own.phase;
+  const companions = new Map<string, Source>();
+  const sources = (): Source[] => [own, ...companions.values()];
+  let shownId: string | null = null;
+  // The source of the model in view (the page's own when its companion source is not there yet).
+  const shownSource = (): Source => (shownId !== null ? companions.get(shownId) : undefined) ?? own;
+  // The source whose member reads an item of `frame`: the page's own for none; else the first source of that frame.
+  const sourceOfFrame = (frame: string | undefined): Source | null => (frame === undefined ? own : ([...companions.values()].find((s) => s.frame === frame) ?? null));
+  // Plan 019, unit G2b: the source of a saved item: of its frame, and of the setup it was saved on when that source
+  // exists (two setups of one simulation share a frame key); else as sourceOfFrame.
+  const sourceOfItem = (saved: SavedEntry): Source | null => {
+    if (saved.frame === undefined) return own;
+    const setup = setupOfEntry(saved.seq);
+    return (setup !== null ? companions.get(setup) : undefined) ?? sourceOfFrame(saved.frame);
+  };
+  // Amendment 75 with two live models: Replay waits while either runs.
+  const anyRunning = (): boolean => sources().some((s) => s.phase.current.phase === "running");
+  for (const e of record.entries()) feedOf(own, e);
   // Content read for the cards, by item.
   // V8: and the item's `replay` piece (undefined until read).
   const cache = new Map<string, { picture: string | null; state: unknown; replay?: unknown }>();
@@ -418,8 +582,9 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     return page ?? "";
   };
   const timeOf = (at: number): string => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const liveStartedSeq = (): number | null => (phase.current.phase === "running" || phase.current.phase === "paused" ? phase.current.startedSeq : null);
-  const cardContext = (): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(), pageLabel, timeOf });
+  const liveStartedSeq = (s: Source | null = own): number | null => (s && (s.phase.current.phase === "running" || s.phase.current.phase === "paused") ? s.phase.current.startedSeq : null);
+  // L6c: an item's card reads "still running" by its own frame's source.
+  const cardContext = (saved?: SavedEntry): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(saved ? sourceOfItem(saved) : own), pageLabel, timeOf, sim: ctx.sim });
 
   // ---- cards, keyed by item; an open card stays open across renders
   const shown = new Map<string, { li: HTMLLIElement; key: string }>();
@@ -439,19 +604,31 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   };
 
   // ---- V8: the replay viewer (features/replay.ts), and what a card offers
-  const viewer: ReplayViewer | null = o.run
-    ? createReplayViewer({ record, content, run: o.run, simKey: ctx.sim.key, frameTitle: ctx.frame.title, liveFrame: ctx.frame, onChange: () => later(), blocked: () => phase.current.phase === "running" })
-    : null;
+  // Plan 016, unit L6c: one viewer per source with a run port, each driving its own simulation's replay frame through
+  // that source's run hook (`run.replayer`) with that source's member. The viewer covers the box of the model in view.
+  const viewerOf = (s: Source): ReplayViewer | null =>
+    s.run
+      ? createReplayViewer({ record, content, run: s.run, simKey: s.sim.key, member: s.member, frameTitle: s.liveFrame.title, liveFrame: () => shownSource().liveFrame, onChange: () => later(), blocked: anyRunning })
+      : null;
+  own.viewer = viewerOf(own);
+  const viewer = own.viewer;
   interface CardReplay {
     readonly offer: ReplayOffer;
     readonly label: "differs" | null;
   }
-  const cardReplay = (entries: readonly EvidenceEntry[], saved: SavedEntry, piece: unknown): CardReplay => ({
-    offer: viewer
-      ? replayOffer({ saved, piece, build: o.run?.build() ?? null, running: phase.current.phase === "running" })
-      : { shown: false, why: null },
-    label: replayLabel(entries, saved.item),
-  });
+  // Plan 016, unit L6c: an item is offered a Replay through the source of its frame (the page's own for an item with
+  // no `frame`; a companion's once its frame exists in this page load). A companion's item whose frame has no source
+  // yet (its tab not pressed since the page loaded) is not offered one (no words: the offer is not shown): no run hook
+  // can replay it until the frame exists.
+  const cardReplay = (entries: readonly EvidenceEntry[], saved: SavedEntry, piece: unknown): CardReplay => {
+    const s = sourceOfItem(saved);
+    return {
+      offer: s?.viewer ? replayOffer({ saved, piece, build: s.run?.build() ?? null, running: anyRunning(), member: s.member }) : { shown: false, why: null },
+      label: replayLabel(entries, saved.item),
+    };
+  };
+  // The viewer open now, if any.
+  const openViewer = (): ReplayViewer | null => sources().find((s) => s.viewer?.status().open)?.viewer ?? null;
 
   const cardOf = (saved: SavedEntry, model: CardModel, picture: string | null, open: boolean, replay: CardReplay): HTMLLIElement => {
     const li = el("li", {
@@ -494,8 +671,10 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       button.disabled = !replay.offer.enabled;
       if (replay.offer.why) button.setAttribute("aria-describedby", `saved-card-replay-why-${saved.seq}`);
       button.addEventListener("click", () => {
-        if (!viewer) return;
-        void viewer.open(saved, model.title).then(() => later());
+        // L6c: the viewer of the item's frame's source.
+        const v = sourceOfItem(saved)?.viewer ?? null;
+        if (!v) return;
+        void v.open(saved, model.title).then(() => later());
       });
       body.append(button);
     }
@@ -509,9 +688,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     });
     body.append(setup);
     // Opened: the shelf's list scrolls so the card's top is at the list's top
-    // (no animation). Presentation only; nothing is recorded.
+    // (no animation). Presentation only; nothing is recorded. Plan 019, N1: the
+    // card's <li> is kept across renders and this <details> moved into it, so
+    // the card is read from where the <details> is now.
     details.addEventListener("toggle", () => {
-      if (details.open) list.scrollTop = li.offsetTop;
+      if (details.open) list.scrollTop = (details.parentElement ?? li).offsetTop;
     });
     const remove = el("button", { type: "button", class: "saved-card-remove", "data-testid": "saved-card-remove" }, W.remove);
     remove.addEventListener("click", () => {
@@ -524,6 +705,128 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     return li;
   };
 
+  // ---- Plan 019, N1: the card's note (its field, the note, or "Add a note")
+  // The card whose field is open, and whether a save opened it (the prompt).
+  const editing = new Map<string, { prompt: boolean }>();
+  // The card whose field takes the focus at the next render.
+  let focusNote: string | null = null;
+  const noteShown = new Map<string, { el: HTMLDivElement; key: string }>();
+  const noteFailures: { item: string; detail: string }[] = [];
+  // A field left by a press (a click elsewhere on the page) closes only once
+  // the press is over and its click has been dispatched. Closing it at the
+  // press would change the card's layout between mousedown and mouseup (the
+  // field's card leaves the full row), so the release would land elsewhere and
+  // the click (on a card's summary, a button) would be lost.
+  let pressing = false;
+  const openFields = new Map<string, { input: HTMLInputElement; finish: (keep: boolean) => void }>();
+  const afterPress: (() => void)[] = [];
+  let pressTimer: ReturnType<typeof setTimeout> | null = null;
+  const flushPress = (): void => {
+    if (pressTimer !== null) clearTimeout(pressTimer);
+    pressTimer = null;
+    for (const fn of afterPress.splice(0)) fn();
+  };
+  // The fields open when the press began: only those may be closed by it (a field the press's own click opens stays).
+  let openAtPress: ReadonlySet<HTMLInputElement> = new Set();
+  const onPress = (): void => {
+    pressing = true;
+    openAtPress = new Set([...openFields.values()].map((f) => f.input));
+  };
+  // Every note field now open, by item, with how it closes. A press that ends with the focus outside a field closes
+  // it too: a field that never held the focus (its focus() was refused while it opened) fires no blur, and was left
+  // open (orchestrator, 2026-12-06: flood-saved-runs 1280x800 failed 2 of 6 in N2's runs, the prompt open, unfocused,
+  // 522.97 px against 497).
+  const closeUnfocused = (): void => {
+    for (const f of [...openFields.values()]) if (openAtPress.has(f.input) && document.activeElement !== f.input) f.finish(true);
+  };
+  const onRelease = (): void => {
+    if (!pressing) return;
+    pressing = false;
+    // After this event's task: the click that follows the release comes first.
+    setTimeout(() => {
+      flushPress();
+      closeUnfocused();
+    }, 0);
+  };
+  const PRESS_EVENTS = ["pointerdown", "mousedown"] as const;
+  const RELEASE_EVENTS = ["pointerup", "mouseup", "pointercancel"] as const;
+  for (const t of PRESS_EVENTS) document.addEventListener(t, onPress, true);
+  for (const t of RELEASE_EVENTS) document.addEventListener(t, onRelease, true);
+  const openNote = (item: string, prompt: boolean): void => {
+    editing.set(item, { prompt });
+    focusNote = item;
+    later();
+  };
+  const noteAreaOf = (item: string, view: NoteView): HTMLDivElement => {
+    const box = el("div", { class: `saved-card-note saved-card-note-${view.mode}`, "data-testid": "saved-card-note", "data-mode": view.mode });
+    if (view.mode === "add") {
+      const add = el("button", { type: "button", class: "saved-card-add-note", "data-testid": "saved-card-add-note" }, shownText(runNoteWording("addNote", search)!));
+      add.addEventListener("click", () => openNote(item, false));
+      box.append(add);
+      return box;
+    }
+    if (view.mode === "note") {
+      // The note itself; pressing it opens the field to edit it.
+      const note = el("button", { type: "button", class: "saved-card-note-text", "data-testid": "saved-card-note-text" }, view.text);
+      note.addEventListener("click", () => openNote(item, false));
+      box.append(note);
+      return box;
+    }
+    const input = el("input", {
+      type: "text",
+      class: "saved-card-note-input",
+      "data-testid": "saved-card-note-input",
+      maxlength: String(NOTE_MAX_CHARS),
+      autocomplete: "off",
+    });
+    input.value = view.text ?? "";
+    const prompt = view.prompt ? runNoteWording("prompt", search) : null;
+    if (prompt) {
+      input.id = `saved-card-note-input-${noteShown.size}-${item}`;
+      const label = el("label", { class: "saved-card-note-prompt", "data-testid": "saved-card-note-prompt", for: input.id }, shownText(prompt));
+      if (prompt.draft) label.dataset.wording = "draft";
+      box.append(label);
+    }
+    // Enter, or leaving the field, keeps what was typed (empty: no note);
+    // Escape leaves the note as it was. Either way the field closes.
+    let done = false;
+    const finish = (keep: boolean): void => {
+      if (done) return;
+      done = true;
+      if (openFields.get(item)?.input === input) openFields.delete(item);
+      editing.delete(item);
+      const change = keep ? noteChange(record.entries(), item, input.value) : null;
+      if (change) {
+        try {
+          // The student's act: one `note` entry (evidence/note.ts).
+          record.append(change);
+        } catch (err) {
+          noteFailures.push({ item, detail: String(err) });
+        }
+      }
+      later();
+    };
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        finish(true);
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        finish(false);
+      }
+    });
+    input.addEventListener("blur", () => {
+      if (!pressing) return finish(true);
+      afterPress.push(() => finish(true));
+      // A release the page never sees (outside the window) still closes it.
+      if (pressTimer === null) pressTimer = setTimeout(() => ((pressing = false), flushPress()), 2000);
+    });
+    openFields.set(item, { input, finish });
+    box.append(input);
+    return box;
+  };
+
   const renderShelf = (): void => {
     const entries = record.entries();
     const items = [...shelf(entries)].reverse();
@@ -534,25 +837,75 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       keep.add(saved.item);
       load(saved.item);
       const got = cache.get(saved.item) ?? { picture: null, state: null };
-      const model = cardModel(entries, saved, got.state, cardContext());
+      const model = cardModel(entries, saved, got.state, cardContext(saved));
       const replay = cardReplay(entries, saved, cache.has(saved.item) ? got.replay : undefined);
       const key = JSON.stringify([model, got.picture !== null, got.picture?.length ?? 0, cache.has(saved.item), replay]);
       const prev = shown.get(saved.item);
-      if (prev && prev.key === key) {
-        ordered.push(prev.li);
-        continue;
+      let li: HTMLLIElement;
+      if (prev && prev.key === key) li = prev.li;
+      else {
+        const open = prev?.li.querySelector("details")?.open ?? false;
+        const fresh = cardOf(saved, model, got.picture, open, replay);
+        li = fresh;
+        if (prev) {
+          // Plan 019, N1: the card's <li> stays (so a note field being typed
+          // in is never taken out of the document); its attributes and its
+          // <details> are the fresh card's.
+          li = prev.li;
+          for (const a of [...li.attributes]) if (!fresh.hasAttribute(a.name)) li.removeAttribute(a.name);
+          for (const a of [...fresh.attributes]) li.setAttribute(a.name, a.value);
+          const details = fresh.querySelector(":scope > details")!;
+          const was = li.querySelector(":scope > details");
+          if (was) was.replaceWith(details);
+          else li.prepend(details);
+        }
+        shown.set(saved.item, { li, key });
       }
-      const open = prev?.li.querySelector("details")?.open ?? false;
-      const li = cardOf(saved, model, got.picture, open, replay);
-      shown.set(saved.item, { li, key });
+      // The note area, last in the card; rebuilt only when what it shows changes.
+      const view = noteView(entries, saved.item, editing.get(saved.item) ?? null);
+      const noteKey = JSON.stringify(view);
+      let note = noteShown.get(saved.item);
+      if (!note || note.key !== noteKey) {
+        note?.el.remove();
+        note = { el: noteAreaOf(saved.item, view), key: noteKey };
+        noteShown.set(saved.item, note);
+      }
+      if (li.lastElementChild !== note.el) li.append(note.el);
+      li.classList.toggle("saved-card-noting", view.mode === "editing");
       ordered.push(li);
     }
     for (const item of [...shown.keys()]) if (!keep.has(item)) shown.delete(item);
-    list.replaceChildren(...ordered);
+    for (const item of [...noteShown.keys()]) {
+      if (keep.has(item)) continue;
+      noteShown.delete(item);
+      editing.delete(item);
+    }
+    const same = ordered.length === list.children.length && ordered.every((li, i) => list.children[i] === li);
+    if (!same) list.replaceChildren(...ordered);
+    // A field just opened takes the focus; the list scrolls so the whole field
+    // shows (on wildfire's short shelf the card's top alone leaves it below the
+    // fold), keeping as much of the card above it as fits.
+    if (focusNote !== null) {
+      const area = noteShown.get(focusNote)?.el ?? null;
+      const input = area?.querySelector("input") ?? null;
+      const li = shown.get(focusNote)?.li ?? null;
+      focusNote = null;
+      if (area && input && li) {
+        // Positions in the list's scrolled content.
+        const origin = list.getBoundingClientRect().top - list.scrollTop;
+        const liTop = li.getBoundingClientRect().top - origin;
+        const areaBottom = area.getBoundingClientRect().bottom - origin;
+        if (liTop < list.scrollTop) list.scrollTop = liTop;
+        if (areaBottom > list.scrollTop + list.clientHeight) list.scrollTop = Math.max(0, areaBottom - list.clientHeight);
+        input.focus({ preventScroll: true });
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+    }
   };
 
   const renderControl = (): void => {
-    const offer = offerOf(record.entries(), phase.current);
+    // L6c: the run of the model in view.
+    const offer = offerOf(record.entries(), shownSource().phase.current);
     saveRun.hidden = offer.run === null;
     saveMoment.hidden = offer.moment === null;
     saveRun.disabled = saveMoment.disabled = busy;
@@ -572,7 +925,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   };
 
   // ---- pictures: from a task (a message handler or a press), never a frame callback
-  const takePicture = (): Promise<string | null> => capture.take().then((r) => (r.ok ? r.picture : null), () => null);
+  // L6c: by the source's own capture.
+  const takePicture = (s: Source): Promise<string | null> => s.capture.take().then((r) => (r.ok ? r.picture : null), () => null);
 
   // ---- the end state (K8)
   const tryPair = (): void => {
@@ -583,7 +937,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     const { state } = pendingState;
     pendingState = null;
     if (paired.kind !== "run" || paired.startedSeq <= loadSeq) return;
-    if (held && held.startedSeq === paired.startedSeq) held.state = state;
+    if (own.held && own.held.startedSeq === paired.startedSeq) own.held.state = state;
     const sessionId = sessionAt(entries, paired.startedSeq);
     if (sessionId === null) return;
     const item = itemIdOf({ sessionId, startedSeq: paired.startedSeq, pausedSeq: null });
@@ -602,61 +956,69 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
 
   // V7: a run saved while it was open has its replay piece completed when it
   // ends, if the simulation's record is still that run's and has gone on
-  // from what was stored. Otherwise the piece stays as saved.
-  const completeReplay = (startedSeq: number): void => {
-    if (!o.run || startedSeq <= loadSeq) return;
+  // from what was stored. Otherwise the piece stays as saved. L6c: by the
+  // source whose run ended (its run hook and member).
+  const completeReplay = (src: Source, startedSeq: number): void => {
+    const run = src.run;
+    const member = src.member;
+    if (!run || startedSeq <= loadSeq) return;
     const entries = record.entries();
     const sessionId = sessionAt(entries, startedSeq);
     if (sessionId === null) return;
     const item = itemIdOf({ sessionId, startedSeq, pausedSeq: null });
     const saved = entries.find((e): e is SavedEntry => e.kind === "saved" && e.item === item);
     if (!saved?.reproducible) return;
-    const read = o.run.read();
-    const build = o.run.build();
+    const read = run.read();
+    const build = run.build();
     const started = (entries.find((x) => x.seq === startedSeq) as { data?: unknown } | undefined)?.data;
     void content
       .get(item, "replay")
       .then(async (line) => {
         const was = line?.value;
-        if (!isReplayPiece(was)) return;
-        const next = await replayPieceOf(read, started, was.params, build, navigator.userAgent);
-        if (!next.piece || next.piece.runSeed !== was.runSeed || next.piece.ticks < was.ticks) return;
-        await content.put(item, "replay", next.piece);
+        if (!member.isPiece(was)) return;
+        const next = await replayPieceOf(read, started, was.params, build, navigator.userAgent, member);
+        if (!next.piece || !member.continues(was, next.piece) || next.piece.ticks < was.ticks) return;
+        // Plan 019, N3: the display state stays the one read at the save.
+        await content.put(item, "replay", withDisplay(next.piece, was.display ?? null));
         replayCompletions.push({ item, from: was.ticks, to: next.piece.ticks });
       })
       .catch(() => undefined);
   };
   const replayCompletions: { item: string; from: number; to: number }[] = [];
 
-  const unsubscribeRecord = record.subscribe((e) => {
-    const before = phase.current;
-    const after = feed(e);
+  // L6c: each source's phase steps by the entry (its own frame's stream events and the page's shared entries).
+  const step = (src: Source, e: EvidenceEntry): void => {
+    const before = src.phase.current;
+    const after = feedOf(src, e);
     if (after && e.kind === "student-event" && after.phase === "ended" && before.phase !== "ended" && after.startedSeq !== null) {
-      completeReplay(after.startedSeq);
+      completeReplay(src, after.startedSeq);
     }
     if (after && e.kind === "student-event") {
       // A run ended by itself: its picture now, held for its window (K6).
       if (after.phase === "ended" && after.ended === "completed" && after.startedSeq !== null && before.phase !== "ended") {
         const startedSeq = after.startedSeq;
-        held = { startedSeq, picture: null, state: null };
-        void takePicture().then((picture) => {
-          if (held?.startedSeq === startedSeq) held.picture = picture;
+        src.held = { startedSeq, picture: null, state: null };
+        void takePicture(src).then((picture) => {
+          if (src.held?.startedSeq === startedSeq) src.held.picture = picture;
         });
       }
       // A pause began: the moment's picture now.
       if (after.phase === "paused" && after.pausedSeq !== null && after.pausedSeq !== before.pausedSeq) {
         const pausedSeq = after.pausedSeq;
-        heldMoment = { pausedSeq, picture: null };
-        void takePicture().then((picture) => {
-          if (heldMoment?.pausedSeq === pausedSeq) heldMoment.picture = picture;
+        src.heldMoment = { pausedSeq, picture: null };
+        void takePicture(src).then((picture) => {
+          if (src.heldMoment?.pausedSeq === pausedSeq) src.heldMoment.picture = picture;
         });
       }
       // The window moved to another run: what was held for the old one goes.
-      if (held && after.saveable?.startedSeq !== held.startedSeq) held = null;
+      if (src.held && after.saveable?.startedSeq !== src.held.startedSeq) src.held = null;
     }
-    if (e.kind === "rung" || e.kind === "session") held = heldMoment = null;
+    if (e.kind === "rung" || e.kind === "session") src.held = src.heldMoment = null;
     // A new run: what was said about the last save no longer applies.
     if (after && after.phase === "running" && before.phase !== "running" && before.phase !== "paused") statusText = "";
+  };
+  const unsubscribeRecord = record.subscribe((e) => {
+    for (const src of sources()) step(src, e);
     tryPair();
     later();
   });
@@ -666,15 +1028,19 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   });
   // Once per document, on every hello (V0): the capture registers the
   // document; the phase goes idle, keeping the window (A9).
-  const unsubscribeHello = ctx.host.subscribeHello(() => {
-    capture.register();
-    phase.handshake();
+  const helloOf = (src: Source) => (): void => {
+    src.capture.register();
+    src.phase.handshake();
     later();
-  });
+  };
+  const unsubscribeHello = ctx.host.subscribeHello(helloOf(own));
 
   // ---- the student's presses
   const save = async (kind: "run" | "moment"): Promise<void> => {
     if (busy) return;
+    // L6c: the source of the model in view: its phase, run hook, capture, frame and member.
+    const src = shownSource();
+    const { phase, run, member } = src;
     const entries = record.entries();
     const offer = offerOf(entries, phase.current);
     const target = kind === "run" ? offer.run : offer.moment;
@@ -688,29 +1054,36 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     // The picture: the one held for this moment or ended run; else, while the
     // run is open, one taken now (from this press's task). An ended run whose
     // picture was not held has none: the screen no longer shows it.
+    const { held, heldMoment } = src;
     const heldPicture = kind === "moment" ? (heldMoment?.pausedSeq === pausedSeq ? heldMoment.picture : null) : held?.startedSeq === target.startedSeq ? held.picture : null;
-    const picturePromise: Promise<string | null> = heldPicture !== null || runEnded ? Promise.resolve(heldPicture) : takePicture();
+    const picturePromise: Promise<string | null> = heldPicture !== null || runEnded ? Promise.resolve(heldPicture) : takePicture(src);
     const state = kind === "run" && held?.startedSeq === target.startedSeq ? held.state : null;
     // The run's record and model state, read at the press (V7).
-    const runRead = o.run ? o.run.read() : null;
-    const build = o.run ? o.run.build() : null;
+    const runRead = run ? run.read() : null;
+    const build = run ? run.build() : null;
+    // Plan 019, N3: what the page shows, read at the press too.
+    const view = run?.view ? run.view() : null;
     const started = (entries.find((e) => e.seq === target.startedSeq) as { data?: unknown } | undefined)?.data;
     busy = true;
     statusText = W.saving;
     renderControl();
     const [picture, replay] = await Promise.all([
       picturePromise,
-      replayPieceOf(runRead, started, frameParams(ctx.frame.getAttribute("src")), build, navigator.userAgent),
+      replayPieceOf(runRead, started, frameParams(src.liveFrame.getAttribute("src")), build, navigator.userAgent, member),
     ]);
     const pieces: Partial<Record<ContentPiece, unknown>> = {};
     if (picture !== null) pieces.picture = picture;
     if (state !== null && state !== undefined) pieces.state = state;
-    if (replay.piece) pieces.replay = replay.piece;
-    const outcome = await saveItem(record, content, { kind: "saved", ...id, ...replay.status }, pieces);
+    if (replay.piece) pieces.replay = withDisplay(replay.piece, displayOf(member, runRead, view));
+    // L6c: a companion's item carries its frame (L3; evidence/saved.ts writes it last).
+    const outcome = await saveItem(record, content, { kind: "saved", ...id, ...replay.status, ...(src.frame !== null ? { frame: src.frame } : {}) }, pieces);
     busy = false;
     if (outcome.ok) {
       cache.set(id.item, { picture, state: state ?? null });
       statusText = W.saved;
+      // Plan 019, N1: the new card opens its note field, with the prompt.
+      editing.clear();
+      openNote(id.item, true);
     } else {
       statusText = kind === "run" ? W.notSavedRun : W.notSavedMoment;
       saveFailures.push({ item: id.item, reason: outcome.reason, detail: outcome.detail });
@@ -724,13 +1097,51 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   renderControl();
   renderShelf();
 
+  // L6c: a companion frame's source, from features/companion.ts once the frame exists.
+  const addSource = (fs: FrameSource): boolean => {
+    const srcMember = runRecordOf(fs.sim);
+    const phases = fs.sim.runPhase;
+    if (!srcMember || !phases || companions.has(fs.id)) return false;
+    const src: Source = {
+      id: fs.id,
+      frame: fs.frame,
+      sim: fs.sim,
+      member: srcMember,
+      lifecycle: fs.sim.runLifecycle ?? null,
+      phase: phases.create(),
+      run: fs.run,
+      capture: fs.capture,
+      liveFrame: fs.liveFrame,
+      held: null,
+      heldMoment: null,
+      viewer: null,
+      unsubscribeHello: () => {},
+    };
+    for (const e of record.entries()) feedOf(src, e);
+    src.viewer = viewerOf(src);
+    src.unsubscribeHello = fs.subscribeHello(helloOf(src));
+    companions.set(fs.id, src);
+    later();
+    return true;
+  };
   const feature: SavedRuns = {
+    addSource,
+    show(id) {
+      shownId = id;
+      later();
+    },
     unsavedEndedRun: () => unsavedEndedRun(record.entries(), phase.current),
     dispose() {
       unsubscribeRecord();
       unsubscribeState();
       unsubscribeHello();
-      viewer?.dispose();
+      for (const t of PRESS_EVENTS) document.removeEventListener(t, onPress, true);
+      for (const t of RELEASE_EVENTS) document.removeEventListener(t, onRelease, true);
+      if (pressTimer !== null) clearTimeout(pressTimer);
+      for (const src of sources()) {
+        src.viewer?.dispose();
+        if (src !== own) src.unsubscribeHello();
+      }
       root.remove();
     },
   };
@@ -744,21 +1155,37 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
           busy,
           offer: offerOf(record.entries(), phase.current),
           unsavedEndedRun: feature.unsavedEndedRun(),
-          held: held ? { startedSeq: held.startedSeq, picture: held.picture !== null, state: held.state !== null } : null,
-          heldMoment: heldMoment ? { pausedSeq: heldMoment.pausedSeq, picture: heldMoment.picture !== null } : null,
+          held: own.held ? { startedSeq: own.held.startedSeq, picture: own.held.picture !== null, state: own.held.state !== null } : null,
+          heldMoment: own.heldMoment ? { pausedSeq: own.heldMoment.pausedSeq, picture: own.heldMoment.picture !== null } : null,
           failures: saveFailures,
         }),
       ),
-    heldPicture: () => held?.picture ?? null,
+    heldPicture: () => own.held?.picture ?? null,
+    // Plan 019, N1: each card's note area as shown, newest card first, and
+    // any note the record refused (read only).
+    notes: () => {
+      const entries = record.entries();
+      return [...shelf(entries)].reverse().map((s) => ({ item: s.item, ...noteView(entries, s.item, editing.get(s.item) ?? null) }));
+    },
+    noteFailures: () => noteFailures.map((f) => ({ ...f })),
     cards: () => {
       const entries = record.entries();
-      return JSON.parse(JSON.stringify([...shelf(entries)].reverse().map((s) => cardModel(entries, s, cache.get(s.item)?.state ?? null, cardContext()))));
+      return JSON.parse(JSON.stringify([...shelf(entries)].reverse().map((s) => cardModel(entries, s, cache.get(s.item)?.state ?? null, cardContext(s)))));
     },
     // V7: an item's `replay` piece as stored, or null.
     replayPiece: async (item: string) => (await content.get(item, "replay"))?.value ?? null,
     replayCompletions: () => replayCompletions.map((c) => ({ ...c })),
     // V8: the replay viewer, as plain data (read only).
-    viewer: () => JSON.parse(JSON.stringify(viewer?.status() ?? null)),
+    // L6c: the viewer open now (a companion item's opens its frame's), else the page's own.
+    viewer: () => JSON.parse(JSON.stringify((openViewer() ?? viewer)?.status() ?? null)),
+    // L6c: the sources, one per frame (plain data): the page's own first, then each companion frame's.
+    sources: () =>
+      JSON.parse(
+        JSON.stringify({
+          shown: shownId,
+          sources: sources().map((src) => ({ id: src.id, frame: src.frame, sim: src.sim.key, phase: src.phase.current, offer: offerOf(record.entries(), src.phase.current), replay: src.viewer !== null })),
+        }),
+      ),
     // V8: what each card on the shelf offers (read only).
     replayOffers: () => {
       const entries = record.entries();
@@ -769,11 +1196,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     // V7: the digest of the live simulation's model state now (read only).
     liveDigest: async () => {
       const s = o.run?.modelState();
-      return s ? digestOf(s) : null;
+      return s ? member.digest(s) : null;
     },
     // V7, the headless check: replays an item in a second frame and compares
     // its digest at the item's last tick with the item's.
-    checkReplay: (item: string, options: ReplayCheckOptions = {}) => checkReplay(content, o.run ?? null, ctx.sim.key, item, options),
+    checkReplay: (item: string, options: ReplayCheckOptions = {}) => checkReplay(content, o.run ?? null, ctx.sim.key, item, options, member),
   };
   return feature;
 }
@@ -785,6 +1212,7 @@ export interface ReplayPass {
   // Advance in 8 ms slices with a yield between (K13); otherwise in one go.
   readonly slices?: boolean;
   // A changed piece to replay instead of the stored one (a test's altered step).
+  // The simulation's own piece (wildfire's `ReplayPiece`, flood's `FloodReplayPiece`).
   readonly alter?: (piece: ReplayPiece) => ReplayPiece;
 }
 
@@ -798,18 +1226,18 @@ export interface ReplayCheckOptions {
 export const REPLAY_CHECK_FRAME = "replay-check-frame";
 const SLICE_MS = 8;
 
-async function checkReplay(content: ContentStore, run: RunPort | null, simKey: string, item: string, o: ReplayCheckOptions): Promise<unknown> {
+async function checkReplay(content: ContentStore, run: RunPort | null, simKey: string, item: string, o: ReplayCheckOptions, member: SimRunRecord): Promise<unknown> {
   const fail = (reason: string, extra: object = {}) => ({ ok: false, reason, ...extra });
   if (!run) return fail("no run hook");
   const stored = (await content.get(item, "replay"))?.value;
-  if (!isReplayPiece(stored)) return fail("the item has no replay piece");
+  if (!member.isPiece(stored)) return fail("the item has no replay piece");
   const frame = document.createElement("iframe");
   frame.dataset.testid = REPLAY_CHECK_FRAME;
   frame.title = "Replay check";
   frame.allow = "fullscreen 'none'";
   // Off screen, at a real size, so the simulation lays out as it does live.
   frame.style.cssText = "position:fixed;left:-20000px;top:0;width:1092px;height:702px;border:0;";
-  frame.src = simUrl(replayQuery(stored.params, stored), simKey);
+  frame.src = simUrl(member.replayQuery(stored.params, stored), simKey);
   document.body.append(frame);
   try {
     const replayer = run.replayer(frame);
@@ -822,8 +1250,8 @@ async function checkReplay(content: ContentStore, run: RunPort | null, simKey: s
     const loadMs = performance.now() - loadStarted;
     const results: unknown[] = [];
     for (const pass of o.passes ?? [{}]) {
-      const piece = pass.alter ? pass.alter(stored) : stored;
-      const record = unpackRun(piece);
+      const piece = pass.alter ? (pass.alter(stored) as unknown as typeof stored) : stored;
+      const record = member.unpack(piece);
       if (!record) {
         results.push(fail("the replay piece does not unpack"));
         continue;
@@ -839,7 +1267,7 @@ async function checkReplay(content: ContentStore, run: RunPort | null, simKey: s
       }
       const drive = await replayer.advanceTo(record.ticks, pass.slices ? { sliceMs: SLICE_MS } : {});
       const state = replayer.modelState();
-      const digest = state ? await digestOf(state) : null;
+      const digest = state ? await member.digest(state) : null;
       const own = replayer.read();
       results.push({
         ok: drive.ok && digest !== null,
@@ -854,13 +1282,9 @@ async function checkReplay(content: ContentStore, run: RunPort | null, simKey: s
         computeMs: drive.computeMs,
         longestSliceMs: drive.longestSliceMs,
         // The replaying instance's own record: what it did, step for step.
-        sameRecord:
-          !!own &&
-          JSON.stringify(own.steps) === JSON.stringify(record.steps) &&
-          JSON.stringify(own.inputs) === JSON.stringify(record.inputs) &&
-          JSON.stringify(own.burned) === JSON.stringify(record.burned),
-        burned: state ? state.fireState.filter((f) => f !== 0).length : null,
-        time: state?.time ?? null,
+        sameRecord: member.sameRecord(own, record),
+        // Wildfire: burned cells and model time; flood: model time.
+        ...member.checkFacts(state ?? null),
       });
     }
     return { ok: true, loadMs, engine: browserEngine(navigator.userAgent), savedEngine: stored.engine, results };

@@ -3,10 +3,10 @@
 // its page type and ids, its vocabulary, and the names of the events its
 // shell logs. Types and constant tables only.
 //
-// The vocabulary is empty at L0 (plan 016, L0 "Files": "empty vocabulary to
-// start"); unit L1 adds the anchors L0 located (docs/sims/lab/INVENTORY.md
-// section 3). With no anchors, every pointing action on a Lab page is refused
-// as an unknown target.
+// The vocabulary was empty at L0 (plan 016, L0 "Files": "empty vocabulary to
+// start"); plan 016 unit L1 (section 6b.3) adds the anchors L0 located
+// (docs/sims/lab/INVENTORY.md section 3) and the regions named from the
+// templates' coordinates (INVENTORY.md section 5).
 
 import type { AnchorLocator, SimPage } from "../sim";
 
@@ -38,6 +38,44 @@ export interface LabPage extends SimPage {
 export const LAB_EVENTS = ["StartedModel", "StoppedModel", "ReloadedModel", "SliderChanged", "PulldownChanged", "ButtonClicked"] as const;
 export type LabEventName = (typeof LAB_EVENTS)[number];
 
-export const LAB_ANCHORS = {} as const satisfies { readonly [id: string]: AnchorLocator };
-export const LAB_REGION_NAMES: readonly string[] = [];
+// Plan 019, unit M2 (the owner's G2 mark 3c, 2026-12-07, for flood; the same gap on the Lab's tours sheet,
+// affordance-tours-lab.md general question gen-lab-stop): the Lab's student acts (the adapter member `studentActs`).
+// Every event of LAB_EVENTS but the press ButtonClicked (a tour counts every `…Clicked` without a list): Start
+// (StartedModel), Pause (StoppedModel), Reset or a Starting Water Level change (ReloadedModel; docs/sims/lab/INVENTORY.md:
+// "Reset, or a template change"), the rain slider (SliderChanged) and the menu (PulldownChanged). Before M2 only
+// ButtonClicked stopped a Lab tour (none of these names was in the one common list, wildfire's).
+export const LAB_STUDENT_ACTS = ["StartedModel", "StoppedModel", "ReloadedModel", "SliderChanged", "PulldownChanged"] as const;
+
+// Plan 016, unit L1: the six anchors, each found by CSS in the shell's
+// document (the simulation frame), as Connected Bio's are. Each is an element
+// our shell draws (apps/activity/src/sims/lab/shell/shell.js) inside the
+// component Lab gave the same id (INVENTORY.md section 3). The table's key
+// order is the page's list of controls (features/actions.ts, `surfaceTables`);
+// none of the six encloses another (`#model-container` holds only the model's
+// frame; the controls sit in `#bottom`).
+//
+//  - `template-pulldown`: the "Starting Water Level" menu. Page a2p5 only: on
+//    a3p2 it is not drawn, so it does not currently exist there.
+//  - `rain-slider`: the rain slider's input (not its title and icons).
+//  - `reset`, `start-pause`: the two buttons of the `playback` component.
+//  - `follow-droplet`: the "Follow water droplet" button (disabled while the
+//    model is not running; pointing at it presses nothing).
+//  - `model-view`: the box the water page's frame fills.
+export const LAB_ANCHORS = {
+  "template-pulldown": { by: "css", selector: "#templatePulldown select" },
+  "rain-slider": { by: "css", selector: "#rainSlider input" },
+  reset: { by: "css", selector: "#playback .reset" },
+  "start-pause": { by: "css", selector: "#playback .play-pause" },
+  "follow-droplet": { by: "css", selector: "#followRainButton button" },
+  "model-view": { by: "css", selector: "#model-container" },
+} as const satisfies { readonly [id: string]: AnchorLocator };
+
+// Plan 016, unit L1: the named places of the two templates (INVENTORY.md
+// section 5), located by sim-host's Lab region locator
+// (packages/sim-host/src/sims/lab/regions.ts), which holds their coordinates.
+// a2p5 (the water-table templates): `river` (the valley, x -60 to 80),
+// `left-bank`, `right-bank`. a3p2 (the permeability template): `farm` (x -167
+// to 3), `pavement` (x 4 to 153). A region of the other page's template does
+// not currently exist.
+export const LAB_REGION_NAMES = ["river", "left-bank", "right-bank", "farm", "pavement"] as const;
 export const LAB_GRAPH_SERIES: readonly string[] = [];

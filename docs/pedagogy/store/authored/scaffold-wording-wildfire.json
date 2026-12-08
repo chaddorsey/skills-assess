@@ -1,0 +1,605 @@
+{
+  "_about": "Plan 019, unit R2: the wildfire resource wording (rows W5-W-* cards and W6-W-* the \"About this model\" note), from R0's proposals (tools/wildfire-data/concept-map.json `proposals`, cells where, a, b, source, flag copied unchanged except W5-W-uphill-why, whose cells are the orchestrator's draft in docs/completion/019-R1.md) and the owner's marks recorded verbatim in docs/completion/019-R1.md. An approved row's words are the owner's choice applied as 019-R1.md reads it (`reading`); every sentence of an approved string is in the row's A or B cell (checked by scripts/pedagogy-scaffold-wording.mjs). Amended 2026-12-07 (owner, plan 019 section 6e): the draft row W5-W-risk-words is replaced by three approved rows W5-W-hazard, W5-W-impact and W5-W-risk, each carrying W5-W-risk-words' cells unchanged; their strings are in flood's W9 form (\"Hazard: ...\"), checked against B's label and quoted words. The filled review sheet docs/pedagogy/review/wildfire-resources.md is never regenerated. Generated: packages/contracts/src/statements/scaffold-wording-wildfire.ts (WILDFIRE_SCAFFOLD_WORDS). Amended 2026-12-07 by unit M1 (docs/completion/019-M1.md; the owner's G2 answer 10a=A, docs/completion/019-G2-review.md): three approved rows W5-W-hazard-label, W5-W-impact-label and W5-W-risk-label hold the tray labels \"Hazard\", \"Impact\" and \"Risk\" of the three risk-word cards (the cards' trayRow); the cards' own rows W5-W-hazard, W5-W-impact and W5-W-risk are unchanged.",
+  "date": "2026-12-07",
+  "sim": "wildfire-model",
+  "reviewSheet": "docs/pedagogy/review/wildfire-resources.md",
+  "marks": "docs/completion/019-R1.md",
+  "sections": [
+    {
+      "id": "W5-W",
+      "title": "Wildfire resource cards (the tray)"
+    },
+    {
+      "id": "W6-W",
+      "title": "The \"About this model\" note (the tray)"
+    }
+  ],
+  "rows": [
+    {
+      "id": "W5-W-fire-triangle",
+      "section": "W5-W",
+      "concept": "CN-W-fire-triangle",
+      "where": "Offered after the first run that ends on a2p3, a2p4 or a2p5 (the module teaches the triangle on a2p2, before these pages), or on a Wonder on ST-W-007 or ST-W-038.",
+      "a": "Title: \"The Fire Triangle\". Text: \"A fire needs three things: heat, fuel and oxygen.\"",
+      "b": "Add a second sentence: \"Fuel is anything that can burn, like dry grass, leaves and trees.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:431 (\"According to the video, what are the three components needed for a wildfire?\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:386 (\"The Fire Triangle is a simple way of understanding the interdependent ingredients needed for a fire.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:392 (\"Oxygen** is required for fires to burn\"); docs/pedagogy/wildfire-model/PAGES.md:441 (\"Dead grasses, leaves, or trees\") Pictures: CI-a2p2-369406 (`FireTriangle.png`, credit Wikipedia Commons): **licence not established**. Without an established licence the card is text only.",
+      "flag": "fact",
+      "text": null,
+      "parts": [
+        "The Fire Triangle",
+        "A fire needs three things: heat, fuel and oxygen. Fuel is anything that can burn, like dry grass, leaves and trees."
+      ],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-fire-triangle: choice b"
+      },
+      "reading": "B adds a second sentence to A's text (019-R1.md: where B reads \"Add a second sentence\" it adds to A)."
+    },
+    {
+      "id": "W5-W-fire-natural",
+      "section": "W5-W",
+      "concept": "CN-W-fire-natural",
+      "where": "Offered on a Wonder on ST-W-046, or when ST-W-046 is posed on a5p5 and the student has not agreed with it. Never while the student's latest stance on ST-W-046 is agree.",
+      "a": "Title: \"Fire is part of nature\". Text: \"Wildfires have happened naturally for thousands of years. Some plants and animals need wildfires to survive.\"",
+      "b": "Second sentence instead: \"Tree rings show when a tree lived through a fire.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:147 (\"wildfires have occurred naturally for thousands of years\"); docs/pedagogy/wildfire-model/PAGES.md:147 (\"Some even need wildfires to survive!\"); docs/pedagogy/wildfire-model/PAGES.md:149 (\"they can see evidence of wildfires in the past\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:233 (\"naturally occurring fires can benefit native vegetation, animals and ecosystems\") Pictures: CI-a1p3-369378 (`Fire_scars_in_Pinus_ponderosa_crosscut.jpg`, credit By Chris Schnepf, University of Idaho - This image is Image Number 1171013 at Forestry Images, a source for forest health, natural resources and silviculture images operated by The Bugwood Network at the University of Georgia and the USDA Forest Service., CC BY 3.0 us.  https://commons.wikimedia.org/w/index.php?curid=2686208): **licence stated by the source credit (CC BY 3.0 us); not checked (offline)**.",
+      "flag": "fact",
+      "text": null,
+      "parts": [
+        "Fire is part of nature",
+        "Wildfires have happened naturally for thousands of years. Tree rings show when a tree lived through a fire."
+      ],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-fire-natural: choice b"
+      },
+      "reading": "B's sentence replaces A's second sentence (019-R1.md: where B reads \"instead\" it replaces A's second sentence)."
+    },
+    {
+      "id": "W5-W-how-fires-start",
+      "section": "W5-W",
+      "concept": "CN-W-human-ignition",
+      "where": "As W5-W-fire-natural (ST-W-046), offered with it or alone.",
+      "a": "Title: \"How wildfires start\". Text: \"Lightning can start a wildfire. But about 85% of wildfires are started by people.\"",
+      "b": "Second sentence: \"But about 85% of wildfires are started by people, by accident or on purpose.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:279 (\"Wildfires can start naturally by lightning. However, about 85% of wildfires are started by people either accidentally or on purpose\")",
+      "flag": "fact",
+      "text": null,
+      "parts": [
+        "How wildfires start",
+        "Lightning can start a wildfire. But about 85% of wildfires are started by people, by accident or on purpose."
+      ],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-how-fires-start: choice b"
+      },
+      "reading": "B's \"Second sentence\" is A's second sentence lengthened, so it replaces A's second sentence."
+    },
+    {
+      "id": "W5-W-suppression",
+      "section": "W5-W",
+      "concept": "CN-W-fire-suppression",
+      "where": "Offered the first time a zone is set to Forest with Suppression (a3p3, a3p5), or on a Wonder on ST-W-021 or ST-W-022.",
+      "a": "Title: \"Putting out every fire\". Text: \"In the early 1900s, the U.S. Forest Service decided to put out every wildfire as quickly as possible. This is called fire suppression.\"",
+      "b": "Add: \"After many years, fallen trees and other plants piled up on the forest floor.\" (For the owner: this sentence bears against an agree on ST-W-022; with it the card must be withheld while that stance stands.)",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:217 (\"In the early 1900s, the United States government created the Forest Service. They decided it was best to put out fires right away rather than letting them burn.\"); docs/pedagogy/wildfire-model/PAGES.md:1092 (\"the U.S. Forest Service started the practice of fire suppression\"); docs/pedagogy/wildfire-model/PAGES.md:1094 (\"After many years, fallen trees and other plants can be found on the forest floor.\") Pictures: CI-a1p4-369383 (`Wallace_Idaho_1910_fire.jpg`, credit National Photo Company - U.S. Library of Congress http://hdl.loc.gov/loc.pnp/cph.3c00916): **licence not established**; CI-a3p3-369441 (`2typesofforest.png`, credit Freepik (https://www.freepik.com/) and Ruth Ann Grissom (https://ui.charlotte.edu/)): **licence not established**. Without an established licence the card is text only.",
+      "flag": "fact",
+      "text": null,
+      "parts": [
+        "Putting out every fire",
+        "In the early 1900s, the U.S. Forest Service decided to put out every wildfire as quickly as possible. This is called fire suppression. After many years, fallen trees and other plants piled up on the forest floor."
+      ],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-suppression: choice b"
+      },
+      "reading": "B adds its sentence to A's text; as B's note says, the card is withheld while the student's latest stance on ST-W-022 is agree (the table's contradicts)."
+    },
+    {
+      "id": "W5-W-hazard",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "Offered after the first run that ends on a4p1 (Estimating risk), or on a stance on ST-W-033.",
+      "a": "Title: \"Hazard, impact, risk\". Text: \"A hazard is anything that can harm people or the environment. Risk is how likely a hazard is to cause an impact, such as homes burning.\"",
+      "b": "Flood's d1 form: three cards, one per word (hazard: \"anything that can harm people or the environment; for wildfires, fire and smoke\"; impact: \"what a hazard does, such as homes burning\"; risk: \"how likely a hazard is to cause an impact\"). Or add the wildland-fire line: \"A wildfire becomes a hazard when it comes near people.\"",
+      "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md:250 (\"A hazard is anything that has the potential to harm people or the environment.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:252 (\"An impact is an outcome of a hazard.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:254 (\"Risk is the likelihood of a hazard to cause a specific impact.\"); docs/pedagogy/wildfire-model/PAGES.md:1546 (\"Risk describes how likely it is that these harmful impacts will happen.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:231 (\"becomes a natural hazard when it occurs near people\")",
+      "flag": "definition",
+      "text": "Hazard: anything that can harm people or the environment; for wildfires, fire and smoke.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-risk-words: choice b; plan 019 section 6e (2026-12-07): three cards"
+      },
+      "reading": "B's first form, three cards, one per word (the owner, plan 019 section 6e, 2026-12-07: \"go with three cards and we'll see how that looks\"), each one string in flood's W9 form (\"Hazard: ...\", as W9-hazard, W9-impact, W9-risk), with B's quoted words for its word and nothing added; the wildland-fire line (B's second form) is not used; no pictures. One of three rows that replace the draft row W5-W-risk-words (A's words, draft until 2026-12-07); the where, a, b, source and flag cells are W5-W-risk-words' cells, copied unchanged."
+    },
+    {
+      "id": "W5-W-impact",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "Offered after the first run that ends on a4p1 (Estimating risk), or on a stance on ST-W-033.",
+      "a": "Title: \"Hazard, impact, risk\". Text: \"A hazard is anything that can harm people or the environment. Risk is how likely a hazard is to cause an impact, such as homes burning.\"",
+      "b": "Flood's d1 form: three cards, one per word (hazard: \"anything that can harm people or the environment; for wildfires, fire and smoke\"; impact: \"what a hazard does, such as homes burning\"; risk: \"how likely a hazard is to cause an impact\"). Or add the wildland-fire line: \"A wildfire becomes a hazard when it comes near people.\"",
+      "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md:250 (\"A hazard is anything that has the potential to harm people or the environment.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:252 (\"An impact is an outcome of a hazard.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:254 (\"Risk is the likelihood of a hazard to cause a specific impact.\"); docs/pedagogy/wildfire-model/PAGES.md:1546 (\"Risk describes how likely it is that these harmful impacts will happen.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:231 (\"becomes a natural hazard when it occurs near people\")",
+      "flag": "definition",
+      "text": "Impact: what a hazard does, such as homes burning.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-risk-words: choice b; plan 019 section 6e (2026-12-07): three cards"
+      },
+      "reading": "B's first form, three cards, one per word (the owner, plan 019 section 6e, 2026-12-07: \"go with three cards and we'll see how that looks\"), each one string in flood's W9 form (\"Hazard: ...\", as W9-hazard, W9-impact, W9-risk), with B's quoted words for its word and nothing added; the wildland-fire line (B's second form) is not used; no pictures. One of three rows that replace the draft row W5-W-risk-words (A's words, draft until 2026-12-07); the where, a, b, source and flag cells are W5-W-risk-words' cells, copied unchanged."
+    },
+    {
+      "id": "W5-W-risk",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "Offered after the first run that ends on a4p1 (Estimating risk), or on a stance on ST-W-033.",
+      "a": "Title: \"Hazard, impact, risk\". Text: \"A hazard is anything that can harm people or the environment. Risk is how likely a hazard is to cause an impact, such as homes burning.\"",
+      "b": "Flood's d1 form: three cards, one per word (hazard: \"anything that can harm people or the environment; for wildfires, fire and smoke\"; impact: \"what a hazard does, such as homes burning\"; risk: \"how likely a hazard is to cause an impact\"). Or add the wildland-fire line: \"A wildfire becomes a hazard when it comes near people.\"",
+      "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md:250 (\"A hazard is anything that has the potential to harm people or the environment.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:252 (\"An impact is an outcome of a hazard.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:254 (\"Risk is the likelihood of a hazard to cause a specific impact.\"); docs/pedagogy/wildfire-model/PAGES.md:1546 (\"Risk describes how likely it is that these harmful impacts will happen.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:231 (\"becomes a natural hazard when it occurs near people\")",
+      "flag": "definition",
+      "text": "Risk: how likely a hazard is to cause an impact.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-risk-words: choice b; plan 019 section 6e (2026-12-07): three cards"
+      },
+      "reading": "B's first form, three cards, one per word (the owner, plan 019 section 6e, 2026-12-07: \"go with three cards and we'll see how that looks\"), each one string in flood's W9 form (\"Hazard: ...\", as W9-hazard, W9-impact, W9-risk), with B's quoted words for its word and nothing added; the wildland-fire line (B's second form) is not used; no pictures. One of three rows that replace the draft row W5-W-risk-words (A's words, draft until 2026-12-07); the where, a, b, source and flag cells are W5-W-risk-words' cells, copied unchanged."
+    },
+    {
+      "id": "W5-W-hazard-label",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "The tray item's short label of the card hazard-word (row W5-W-hazard), in place of the card's whole string; the larger view keeps W5-W-hazard's words as its title (apps/activity/src/curricula/wildfire-830/resources.ts, the card's trayRow).",
+      "a": "\"Hazard\"",
+      "b": "(none: without a label the tray item shows W5-W-hazard's whole string, as before 2026-12-07)",
+      "source": "The owner's G2 answer 10a=A (docs/completion/019-G2-review.md, \"Owner's answers (2026-12-07, verbatim ...)\": \"10a A: the three wildfire risk cards' tray labels become \\\"Hazard\\\", \\\"Impact\\\", \\\"Risk\\\".\"); the word is the label of W5-W-hazard's approved string in flood's W9 form.",
+      "flag": "label",
+      "text": "Hazard",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 10a: A"
+      },
+      "reading": "A, the owner's mark 10a=A: the tray label is \"Hazard\", exactly as the owner's answer gives it. Only the tray item's words change; the card's own approved row W5-W-hazard is unchanged (unit M1, docs/completion/019-M1.md)."
+    },
+    {
+      "id": "W5-W-impact-label",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "The tray item's short label of the card impact-word (row W5-W-impact), in place of the card's whole string; the larger view keeps W5-W-impact's words as its title (apps/activity/src/curricula/wildfire-830/resources.ts, the card's trayRow).",
+      "a": "\"Impact\"",
+      "b": "(none: without a label the tray item shows W5-W-impact's whole string, as before 2026-12-07)",
+      "source": "The owner's G2 answer 10a=A (docs/completion/019-G2-review.md, \"Owner's answers (2026-12-07, verbatim ...)\": \"10a A: the three wildfire risk cards' tray labels become \\\"Hazard\\\", \\\"Impact\\\", \\\"Risk\\\".\"); the word is the label of W5-W-impact's approved string in flood's W9 form.",
+      "flag": "label",
+      "text": "Impact",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 10a: A"
+      },
+      "reading": "A, the owner's mark 10a=A: the tray label is \"Impact\", exactly as the owner's answer gives it. Only the tray item's words change; the card's own approved row W5-W-impact is unchanged (unit M1, docs/completion/019-M1.md)."
+    },
+    {
+      "id": "W5-W-risk-label",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "The tray item's short label of the card risk-word (row W5-W-risk), in place of the card's whole string; the larger view keeps W5-W-risk's words as its title (apps/activity/src/curricula/wildfire-830/resources.ts, the card's trayRow).",
+      "a": "\"Risk\"",
+      "b": "(none: without a label the tray item shows W5-W-risk's whole string, as before 2026-12-07)",
+      "source": "The owner's G2 answer 10a=A (docs/completion/019-G2-review.md, \"Owner's answers (2026-12-07, verbatim ...)\": \"10a A: the three wildfire risk cards' tray labels become \\\"Hazard\\\", \\\"Impact\\\", \\\"Risk\\\".\"); the word is the label of W5-W-risk's approved string in flood's W9 form.",
+      "flag": "label",
+      "text": "Risk",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 10a: A"
+      },
+      "reading": "A, the owner's mark 10a=A: the tray label is \"Risk\", exactly as the owner's answer gives it. Only the tray item's words change; the card's own approved row W5-W-risk is unchanged (unit M1, docs/completion/019-M1.md)."
+    },
+    {
+      "id": "W5-W-smoke",
+      "section": "W5-W",
+      "concept": "CN-W-smoke-hazard",
+      "where": "Offered after W5-W-risk-words has been offered, at the next run end on a risk page (a4p1, a4p4, a4p6, a5p5). The note's W6-W-no-smoke line is its partner.",
+      "a": "Title: \"Smoke\". Text: \"Wildfire smoke is a mix of gases and tiny particles. It can travel far from the fire and make it hard for people to breathe.\"",
+      "b": "First sentence only.",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:1769 (\"Wildfire brings two immediate hazards: fire and smoke.\"); docs/pedagogy/wildfire-model/PAGES.md:1773 (\"Wildfire smoke is a mixture of gases and fine particles from burning materials.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:1323 (\"smoke can travel much farther than flames\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:286 (\"smoke can travel very far and cause health problems\") Pictures: CI-a4p3-369485 (`WildfireSmoke.png`, credit NOAA (National Oceanic and Atmospheric Administration)): **licence not established**. Without an established licence the card is text only.",
+      "flag": "fact",
+      "text": null,
+      "parts": [
+        "Smoke",
+        "Wildfire smoke is a mix of gases and tiny particles. It can travel far from the fire and make it hard for people to breathe."
+      ],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-smoke: choice a"
+      },
+      "reading": "A as drafted."
+    },
+    {
+      "id": "W5-W-impacts",
+      "section": "W5-W",
+      "concept": "CN-W-wildfire-impacts",
+      "where": "Offered after the first run whose outcome has a town burned (a4p1, a4p4, a4p6, a5p5), or on a stance on ST-W-033.",
+      "a": "Title: \"What wildfires can do\". Text: \"Wildfires can burn houses, roads, bridges and whole forests. In 2018, wildfires destroyed more than 25,000 buildings in the U.S.\"",
+      "b": "First sentence only.",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:1771 (\"Trees, houses, telephone poles, shopping centers, and bridges can all be consumed by fire.\"); docs/pedagogy/wildfire-model/PAGES.md:1771 (\"In 2018, more than 25,000 buildings throughout the U.S. were destroyed due to wildfires.\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:1767 (\"Fire and smoke hazards cause negative impacts to communities\") Pictures: CI-a4p3-369484 (`Witch_Creek_Fire_at_night.jpg`, credit Wikipedia Commons https://commons.wikimedia.org/wiki/File:Witch_Creek_Fire_at_night.jpg): **licence not established**; CI-a1p4-369383 (`Wallace_Idaho_1910_fire.jpg`, credit National Photo Company - U.S. Library of Congress http://hdl.loc.gov/loc.pnp/cph.3c00916): **licence not established**. Without an established licence the card is text only.",
+      "flag": "fact",
+      "text": null,
+      "parts": [
+        "What wildfires can do",
+        "Wildfires can burn houses, roads, bridges and whole forests. In 2018, wildfires destroyed more than 25,000 buildings in the U.S."
+      ],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-impacts: choice a"
+      },
+      "reading": "A as drafted."
+    },
+    {
+      "id": "W5-W-containment",
+      "section": "W5-W",
+      "concept": "CN-W-containment",
+      "where": "Offered the first time a Fireline or a Helitack is used (events FireLineAdded, Helitack) on a4p4, a4p6 or a5p5.",
+      "a": "Title: \"Fighting a wildfire\". Text: \"Firefighters clear strips of land, called firelines, so the fire has nothing to burn. Helitacks are helicopters or planes that drop water on the flames.\"",
+      "b": "Add: \"Both take time and cost a lot of money.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:1829 (\"firefighters work to contain the fire\"); docs/pedagogy/wildfire-model/PAGES.md:1833 (\"Helitacks: Helicopters or airplanes that fly above fires and drop water to reduce the flames.\"); docs/pedagogy/wildfire-model/PAGES.md:1835 (\"Firelines: Strips of land that have firefighters clear of vegetation in order to stop fire spread.\"); docs/pedagogy/wildfire-model/PAGES.md:1983 (\"they take time and cost a lot of money\"); docs/research/pedagogy/12-presets.md:647 (\"`FireLineAdded`\") Pictures: CI-a4p4-369492 (`firefighting3.png`, credit National Geographic): **licence not established**. Without an established licence the card is text only.",
+      "flag": "fact",
+      "text": null,
+      "parts": [
+        "Fighting a wildfire",
+        "Firefighters clear strips of land, called firelines, so the fire has nothing to burn. Helitacks are helicopters or planes that drop water on the flames. Both take time and cost a lot of money."
+      ],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-containment: choice b"
+      },
+      "reading": "B adds its sentence to A's text."
+    },
+    {
+      "id": "W5-W-warming",
+      "section": "W5-W",
+      "concept": "CN-W-climate-warming-drought",
+      "where": "Offered the first time a zone is set to Severe Drought (a5p5), or on a stance on ST-W-044.",
+      "a": "Title: \"Hotter and drier\". Text: \"Scientists have found that temperatures have been rising over the past few decades. Record heat waves often come with extreme drought.\"",
+      "b": "Do not build this card (leave the climate link to the family as a claim), as flood's W5-warming B.",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:2089 (\"They have found that temperatures have been rising over the past few decades.\"); docs/pedagogy/wildfire-model/PAGES.md:2093 (\"Record-breaking heat waves are often accompanied by extreme drought.\") Pictures: CI-a5p1-369502 (`2021SummerPackage_Map_en_notitle_lg.png`, credit https://medialibrary.climatecentral.org/resources/2021-summer-package): **licence not established**; CI-a5p1-369503 (`usdroughtmonitor-weekly-ndmc--1000x704--2021-06-15.png`, credit climate.gov https://www.climate.gov/news-features/event-tracker/record-breaking-june-2021-heatwave-impacts-us-west): **licence not established**; CI-a5p2-369513 (`FutureVeryLargeFires_620.png`, credit https://www.climate.gov/news-features/featured-images/risk-very-large-fires-could-increase-sixfold-mid-century-us): **licence not established**. Without an established licence the card is text only.",
+      "flag": "claim (for the owner: fact or claim)",
+      "text": null,
+      "parts": [
+        "Hotter and drier",
+        "Scientists have found that temperatures have been rising over the past few decades. Record heat waves often come with extreme drought."
+      ],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W5-W-warming: choice a"
+      },
+      "reading": "A as drafted (019-R1.md: \"W5-W-warming A is approved (the card is built, as a fact card citing PAGES.md:2089 and :2093)\")."
+    },
+    {
+      "id": "W5-W-vulnerability",
+      "section": "W5-W",
+      "concept": "CN-W-vulnerability",
+      "where": "—",
+      "a": "**Not drafted.** A value a family member would hold, not a fact (flood W13-vulnerability's form); new words for a sign are the owner's.",
+      "b": "",
+      "source": "docs/pedagogy/wildfire-model/TEACHER-EDITION.md:217 (\"there are groups of people that are more at risk when wildfires grow close to a city\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:262 (\"Both preparing for wildfires (buying supplies and staying put) and evacuating\")",
+      "flag": "value",
+      "text": null,
+      "parts": [],
+      "status": "withdrawn",
+      "withdrawn": {
+        "by": "the owner, 2026-12-06",
+        "answer": "docs/completion/019-R1.md, row W5-W-vulnerability: choice leave undrafted",
+        "note": "leave undrafted",
+        "reading": "no words, no card"
+      }
+    },
+    {
+      "id": "W5-W-uphill-why",
+      "section": "W5-W",
+      "concept": "CN-W-preheating",
+      "where": "Offered after the first run that ends on a2p5 (\"The lay of the land\", the mountain page), or on a Wonder on a slope statement. Never as a reply to a stance.",
+      "a": "Title: \"Why fire climbs hills\". Text: \"Heat from a fire rises. It dries out the plants above the fire, so they catch fire more easily.\"",
+      "b": "Title: \"The matchstick experiment\". Text: \"Watch which way each match's flame goes at first. Where is the fire's heat going?\"",
+      "source": "Drafted by the orchestrator at the owner's request (docs/completion/019-R1.md, \"W5-W-uphill-why: the draft the owner asked for\"): docs/pedagogy/wildfire-model/TEACHER-EDITION.md:663; docs/pedagogy/wildfire-model/PAGES.md:750 and :764. Picture: CI-a2p6-369424 (`Matchstick-slope.mp4`, credit FRAMES.gov): **licence not established**; internal testing only.",
+      "flag": "mechanism (restores what the dropped ST-W-048 held; the owner asked for the draft knowing so)",
+      "text": null,
+      "parts": [
+        "The matchstick experiment",
+        "Watch which way each match's flame goes at first. Where is the fire's heat going?"
+      ],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-R1.md",
+        "answer": "docs/completion/019-R1.md, \"The owner's mark on W5-W-uphill-why (2026-12-06, in conversation)\": \"B\""
+      },
+      "reading": "B as drafted."
+    },
+    {
+      "id": "W6-W-title",
+      "section": "W6-W",
+      "concept": "CN-W-model-limits",
+      "where": "The note's title and the link that opens it (page column).",
+      "a": "\"About this model\"",
+      "b": "\"What this model leaves out\"",
+      "source": "docs/pedagogy/store/authored/scaffold-wording-flood.json:876 (\"W6-title\") (Flood's W6-title (draft) reused so the two notes match; the citation is the flood row.)",
+      "flag": "label",
+      "text": "About this model",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W6-W-title: choice a"
+      },
+      "reading": "A as drafted."
+    },
+    {
+      "id": "W6-W-intro",
+      "section": "W6-W",
+      "concept": "CN-W-model-limits",
+      "where": "First line of the note.",
+      "a": "\"This model shows how a fire spreads across the land. Some things are left out:\"",
+      "b": "\"Some things this model does not show:\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:499 (\"The Wildfire Explorer is a model that allows you to simulate wildfires\"); docs/research/pedagogy/3-publications.md:605 (\"Map view of burned area; acres-burned-over-time graph per zone; intensity colour; elapsed time.\")",
+      "flag": "fact",
+      "text": "This model shows how a fire spreads across the land. Some things are left out:",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W6-W-intro: choice a"
+      },
+      "reading": "A as drafted."
+    },
+    {
+      "id": "W6-W-no-smoke",
+      "section": "W6-W",
+      "concept": "CN-W-smoke-hazard",
+      "where": "A line of the note.",
+      "a": "\"It does not show smoke.\"",
+      "b": "\"Smoke is a wildfire hazard too, but this model does not show it.\"",
+      "source": "docs/pedagogy/review/reveal-wildfire.md:43 (\"on which zones, sparks, burning and burned cells, fire lines and towns are drawn\"); docs/research/pedagogy/3-publications.md:605 (\"Outputs students read\"); docs/pedagogy/wildfire-model/TEACHER-EDITION.md:250 (\"The two hazards of wildfires are smoke and fire.\")",
+      "flag": "fact (read from docs; not checked in the simulation's code, which is not in this repository)",
+      "text": "Smoke is a wildfire hazard too, but this model does not show it.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W6-W-no-smoke: choice b"
+      },
+      "reading": "B in place of A."
+    },
+    {
+      "id": "W6-W-no-damage",
+      "section": "W6-W",
+      "concept": "CN-W-wildfire-impacts",
+      "where": "A line of the note.",
+      "a": "\"A town here is a marker. The model does not show damage to homes or people.\"",
+      "b": "\"It shows where the fire burns, not the damage.\"",
+      "source": "docs/research/pedagogy/12-presets.md:641 (\"`burned` is true when the cell under the town is burning or burnt\"); docs/research/pedagogy/12-presets.md:643 (\"Not in the outcome\")",
+      "flag": "fact (read from docs)",
+      "text": "It shows where the fire burns, not the damage.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W6-W-no-damage: choice b"
+      },
+      "reading": "B in place of A."
+    },
+    {
+      "id": "W6-W-from-above",
+      "section": "W6-W",
+      "concept": "CN-W-ground-crown-fire",
+      "where": "A line of the note.",
+      "a": "\"It shows the land from above. It does not show what happens on the forest floor.\"",
+      "b": "(omit the line)",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:1394 (\"With the Wildfire Explorer, you see a top down view of how wildfires spread\"); docs/pedagogy/wildfire-model/PAGES.md:1394 (\"You might be wondering what is happening closer to the forest floor!\")",
+      "flag": "fact (the module's own words)",
+      "text": "It shows the land from above. It does not show what happens on the forest floor.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W6-W-from-above: choice a"
+      },
+      "reading": "A as drafted."
+    },
+    {
+      "id": "W6-W-wind-steady",
+      "section": "W6-W",
+      "concept": "CN-W-forecast-weather",
+      "where": "A line of the note.",
+      "a": "\"The wind here stays the same for the whole run. Real winds can change.\"",
+      "b": "First sentence only.",
+      "source": "docs/research/pedagogy/12-presets.md:597 (\"Off on all eleven rungs\"); docs/pedagogy/wildfire-model/PAGES.md:1739 (\"At first, winds were blowing to the east at 20 miles per hour.\")",
+      "flag": "fact (read from docs; the code has a mid-run wind change, off on every curriculum page)",
+      "text": "The wind here stays the same for the whole run. Real winds can change.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/wildfire-resources.md",
+        "answer": "docs/completion/019-R1.md, row W6-W-wind-steady: choice a"
+      },
+      "reading": "A as drafted."
+    }
+  ],
+  "_aboutGlosses": "Plan 019, unit F3 (docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md, \"F3\"): the words of wildfire's glosses, rows W4-W-* (section W4-W, after flood's W4 gloss rows), all draft: student-facing words are the owner's alone. Which gloss shows which rows, at which logged event and beside which anchor, is docs/pedagogy/store/authored/glosses-wildfire.json (PROPOSED). Shown only with glosses=1 and drafts=1, marked [draft]. Kept under their own key, not in rows, so the 19 resource rows, WILDFIRE_SCAFFOLD_WORDS and the owner's filled sheet docs/pedagogy/review/wildfire-resources.md stay as they are (the pattern of flood's labLink). Generated by node scripts/pedagogy-scaffold-wording.mjs into packages/contracts/src/statements/scaffold-wording-wildfire-glosses.ts (WILDFIRE_GLOSS_WORDS). The owner's review sheet is docs/pedagogy/review/glosses-wildfire.md (generated by node scripts/pedagogy-glosses.mjs). Amended 2026-12-07 by unit M1 (docs/completion/019-M1.md): the owner's G2 marks (docs/completion/019-G2-review.md, item 2: drought=A, vegetation=A, terrain=A, wind-speed=A, wind-direction=B, spark=B (changed), graph=B (changed)) are entered: every W4-W row is approved, its text the chosen cell's words exactly, so with glosses=1 the glosses show without drafts=1, unmarked; glosses-wildfire.json is APPROVED.",
+  "glosses": [
+    {
+      "id": "W4-W-drought",
+      "section": "W4-W",
+      "where": "Beside Setup's panel (anchor terrain-panel-container; the slider itself has no anchor), the first time in a page visit the student moves a zone's drought slider (ZoneUpdated with a `moisture` key, logged when the slider is released). Pages a2p3, a2p4, a2p5.",
+      "a": "\"Drought is a long period of unusually dry weather.\"",
+      "b": "\"In a drought, grass, shrubs and trees dry out.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:485 (\"A drought is a long period of unusually dry weather caused by warm temperatures, a lack of rain, or both.\"); docs/pedagogy/wildfire-model/PAGES.md:487 (\"Vegetation like grass, shrubs, and trees can lose moisture when drought lasts a long time.\")",
+      "flag": "fact",
+      "text": "Drought is a long period of unusually dry weather.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: drought=A"
+      },
+      "reading": "The owner's mark A: the row's text is its A cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07."
+    },
+    {
+      "id": "W4-W-vegetation",
+      "section": "W4-W",
+      "where": "Beside Setup's panel (anchor terrain-panel-container; the slider itself has no anchor), the first time in a page visit the student moves a zone's vegetation slider (ZoneUpdated with a `vegetation` key).",
+      "a": "\"Vegetation means the plants that grow in a place, such as grass, shrubs and trees.\"",
+      "b": "\"Vegetation is the fuel a wildfire burns.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:487 (\"Vegetation like grass, shrubs, and trees\"); docs/pedagogy/wildfire-model/PAGES.md:1002 (\"three common types of vegetation: grass, shrubs, and forests\"); B: the approved card W5-W-fire-triangle (\"Fuel is anything that can burn, like dry grass, leaves and trees.\").",
+      "flag": "fact",
+      "text": "Vegetation means the plants that grow in a place, such as grass, shrubs and trees.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: vegetation=A"
+      },
+      "reading": "The owner's mark A: the row's text is its A cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07."
+    },
+    {
+      "id": "W4-W-terrain",
+      "section": "W4-W",
+      "where": "Beside Setup's panel (anchor terrain-panel-container; the slider itself has no anchor), the first time in a page visit the student picks a zone's terrain (ZoneUpdated with a `terrain` key). Only pages whose Setup offers terrain (a2p3, a2p4 among the curriculum's pages).",
+      "a": "\"Terrain is the shape of the land: plains, hills or mountains.\"",
+      "b": "\"Terrain is how flat or steep the land is.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:512 (\"Adjust the terrain type\"); the three choices as Setup's radio buttons label them on a2p3: \"Plains\", \"Hills\", \"Mountains\" (seen in docs/completion/019-F3-shots/drought.png; the logged value for the middle one is \"Foothills\", the simulation's terrainLabels).",
+      "flag": "fact; the panel says \"Hills\" where the log and the zone labels say \"Foothills\"",
+      "text": "Terrain is the shape of the land: plains, hills or mountains.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: terrain=A"
+      },
+      "reading": "The owner's mark A: the row's text is its A cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07."
+    },
+    {
+      "id": "W4-W-wind-speed",
+      "section": "W4-W",
+      "where": "Beside Setup's wind step (anchor terrain-wind), the first time in a page visit the student releases the wind speed slider (WindUpdated with a `speed` key).",
+      "a": "\"Wind speed is how fast the wind blows, in miles per hour (mph).\"",
+      "b": "\"Wind speed: how fast the wind is blowing.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:582 (\"Use the slider to change the wind speed.\"); docs/pedagogy/wildfire-model/PAGES.md:618 (\"set the wind speed to 20 mph\"); the wind label of the simulation's own labels (wildfire-model at the pin, apps/activity/public/sim/wildfire-model/assets/index.*.js) reads \"<n> MPH from the <direction>\".",
+      "flag": "fact",
+      "text": "Wind speed is how fast the wind blows, in miles per hour (mph).",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: wind-speed=A"
+      },
+      "reading": "The owner's mark A: the row's text is its A cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07."
+    },
+    {
+      "id": "W4-W-wind-direction",
+      "section": "W4-W",
+      "where": "Beside Setup's wind step (anchor terrain-wind), the first time in a page visit the student lets go of the compass arrow (WindUpdated with an `angle` key).",
+      "a": "\"The compass shows the direction the wind blows from.\"",
+      "b": "\"Rotate the arrow in the compass to set the wind direction.\"",
+      "source": "A: the wind label of the simulation's own labels (wildfire-model at the pin, apps/activity/public/sim/wildfire-model/assets/index.*.js) reads \"<n> MPH from the <direction>\" (the compass names where the wind comes FROM). B: docs/pedagogy/wildfire-model/PAGES.md:584, verbatim.",
+      "flag": "fact; **decision**: whether to name \"from\" at all (the module asks about it on a2p4, docs/pedagogy/wildfire-model/PAGES.md:638-644, so the gloss could give away that answer); B gives nothing away",
+      "text": "Rotate the arrow in the compass to set the wind direction.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: wind-direction=B"
+      },
+      "reading": "The owner's mark B: the row's text is its B cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07, when its text was A's words, \"The compass shows the direction the wind blows from.\""
+    },
+    {
+      "id": "W4-W-spark",
+      "section": "W4-W",
+      "where": "Beside the Spark button (anchor spark-button), the first time in a page visit the student places a spark on the map (SparkPlaced).",
+      "a": "\"A spark is where a fire starts.\"",
+      "b": "\"Each spark you place starts a fire there.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:279 (\"Faulty electrical wires, campfires, and cigarettes often provide the spark that starts a wildfire\"); docs/pedagogy/wildfire-model/PAGES.md:515 (\"Place one Spark in each zone.\").",
+      "flag": "fact",
+      "text": "Each spark you place starts a fire there.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: spark=B"
+      },
+      "reading": "The owner's mark B (changed from the best guess A; the owner wrote \"(changed)\"): the row's text is its B cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07, when its text was A's words, \"A spark is where a fire starts.\""
+    },
+    {
+      "id": "W4-W-graph",
+      "section": "W4-W",
+      "where": "Beside the graph panel (anchor right-panel), the first time in a page visit the student opens the Graph tab (ChartTabShown, actor student; a graph Hazbot opens does not count).",
+      "a": "\"The graph shows the number of acres burned in each zone.\"",
+      "b": "\"The graph shows the acres burned in each zone as the hours go by.\"",
+      "source": "docs/pedagogy/wildfire-model/PAGES.md:608 (\"It shows you the number of acres burned in each zone.\"); B: the graph's own title and axes in the simulation's own labels (wildfire-model at the pin, apps/activity/public/sim/wildfire-model/assets/index.*.js): \"Acres Burned vs. Time\", \"Time (hours)\", \"Acres Burned (thousands)\".",
+      "flag": "fact; B: the axis reads thousands of acres, which neither draft says",
+      "text": "The graph shows the acres burned in each zone as the hours go by.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: graph=B"
+      },
+      "reading": "The owner's mark B (changed from the best guess A; the owner wrote \"(changed)\"): the row's text is its B cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07, when its text was A's words, \"The graph shows the number of acres burned in each zone.\""
+    }
+  ],
+  "_aboutRunLabels": "Plan 019, unit G2b (docs/completion/019-G2b.md, fault 6): wildfire's variants of the common picker rows W15-stopped and W15-ended-early, whose approved words count days (\"day {d} of {length}\"; docs/completion/019-A5.md) while a wildfire run counts hours. Each row names the common row it stands in for (`variantOf`); the wildfire curriculum's `wordingVariants` (apps/activity/src/curricula/wildfire-830/index.ts) shows a variant when its status allows, and otherwise the common row unchanged (apps/activity/src/features/scaffold-words.ts `scaffoldWordingVariant`). Drafted by G2b; APPROVED by the owner 2026-12-07 (docs/completion/019-G2-review.md, \"Owner's later answers\", item 3, verbatim \"all recommendations\"; was status draft). The review line: docs/pedagogy/review/wildfire-run-labels.md (generated).",
+  "runLabelsSheet": "docs/pedagogy/review/wildfire-run-labels.md",
+  "runLabels": [
+    {
+      "id": "W15-W-stopped",
+      "section": "W15-W",
+      "variantOf": "W15-stopped",
+      "where": "Wildfire's evidence picker: an entry for a run the student stopped (paused, not restarted) after a seen-enough moment for the card's claim. Stands in for the common row W15-stopped on wildfire pages, (approved: shown without drafts=1). The picker for unfinished runs (plan 018 D2) is not built yet on any simulation.",
+      "a": "\"Run {n}, stopped at hour {h} of {length}: {setup}\"",
+      "b": "Keep the common row W15-stopped (approved): \"Run {n}, stopped at day {d} of {length}: {setup}\"",
+      "source": "A wildfire run's time is in hours (docs/completion/019-A5.md, W15: \"day {d} of {length}\" fits a run counted in days); wording is W15-stopped's (approved, docs/completion/018-W1-marks.md) with \"day {d}\" read as \"hour {h}\"",
+      "flag": "label",
+      "text": "Run {n}, stopped at hour {h} of {length}: {setup}",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "Owner's later answers (2026-12-07, verbatim): \"all recommendations\"; item 3, W15, hours on wildfire, approved"
+      },
+      "reading": "The owner's approval of the A cell's words exactly, nothing added (unit G2b). A draft (unit G2b) until the owner's later answers, 2026-12-07."
+    },
+    {
+      "id": "W15-W-ended-early",
+      "section": "W15-W",
+      "variantOf": "W15-ended-early",
+      "where": "Wildfire's evidence picker: an entry for a run ended (Reload or Restart) before its end, after a seen-enough moment. Stands in for the common row W15-ended-early on wildfire pages, (approved: shown without drafts=1). The picker for unfinished runs (plan 018 D2) is not built yet on any simulation.",
+      "a": "\"Run {n}, ended at hour {h} of {length}: {setup}\"",
+      "b": "Keep the common row W15-ended-early (approved): \"Run {n}, ended at day {d} of {length}: {setup}\"",
+      "source": "As W15-W-stopped; wording is W15-ended-early's (approved, docs/completion/018-W1-marks.md) with \"day {d}\" read as \"hour {h}\"",
+      "flag": "label",
+      "text": "Run {n}, ended at hour {h} of {length}: {setup}",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "Owner's later answers (2026-12-07, verbatim): \"all recommendations\"; item 3, W15, hours on wildfire, approved"
+      },
+      "reading": "The owner's approval of the A cell's words exactly, nothing added (unit G2b). A draft (unit G2b) until the owner's later answers, 2026-12-07."
+    }
+  ]
+}

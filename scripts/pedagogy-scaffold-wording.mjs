@@ -16,6 +16,41 @@
 //  - the review sheet named by the table's `sheet` (dated by its `date`, not by the day of the run, so two runs give the
 //    same bytes): every row with its where, draft, alternative, source, flag and status, and a blank for the owner.
 //    A sheet the owner has filled is never regenerated: unit W1 reads the owner's marks back into the authored table.
+//  - packages/contracts/src/statements/scaffold-wording-common.ts (plan 019, unit A5, option (b)): COMMON_SCAFFOLD_WORDS,
+//    the rows listed by id in docs/pedagogy/store/authored/scaffold-wording-common.json (the rows that name no
+//    simulation), each read from the flood table and written exactly as FLOOD_SCAFFOLD_WORDS writes it. No row moves:
+//    the flood table keeps all its rows and stays the one place their words and statuses change.
+//  - packages/contracts/src/statements/scaffold-wording-flood-starters.ts (plan 019, unit F1): FLOOD_STARTER_WORDS, the
+//    authored document's `starters` (rows W-ST-*, the words of flood's optional sentence starter, all draft), each row
+//    written as FLOOD_SCAFFOLD_WORDS writes it. They are not in `rows`, so neither the flood table nor the sheet changes.
+//  - packages/contracts/src/statements/scaffold-wording-flood-companions.ts (plan 016, unit L2): FLOOD_COMPANION_WORDS, the
+//    authored document's `companions` (rows W-CO-*, the words of the model tabs on the open flood page, all draft: OL4,
+//    the owner's alone), each row written by rowLine, as the starters are. Neither the flood table nor the sheet changes.
+//  - packages/contracts/src/statements/scaffold-wording-lab-starters.ts (plan 016, unit L4): LAB_STARTER_WORDS, the
+//    authored document's `labStarters` (rows W-ST-lab-*, the words of the optional sentence starter on the guided Lab
+//    pages, all draft: OL5, the owner's alone), each row written by rowLine. Neither the flood table, the flood starter
+//    table nor the sheet changes.
+//  - packages/contracts/src/statements/scaffold-wording-lab-run-card.ts (plan 016, unit L6a): LAB_RUN_CARD_WORDS, the
+//    authored document's `labRunCard` (rows W-RC-lab-*, the setup lines of a saved Lab run's card, all draft: OL7, the
+//    owner's alone), each row written by rowLine. Neither the flood table, the other tables nor the sheet changes.
+//  - packages/contracts/src/statements/scaffold-wording-lab-choices.ts (plan 016, unit L6c (b)): LAB_CHOICE_WORDS, the
+//    authored document's `labChoices` (rows W-CH-lab-*, the label of a saved Lab run among the statement card's evidence
+//    choices on the companion page, all draft: the owner's alone), each row written by rowLine. Neither the flood table,
+//    the other tables nor the sheet changes.
+//  - packages/contracts/src/statements/scaffold-wording-lab-link.ts (plan 016, unit L8): LAB_LINK_WORDS, the authored
+//    document's `labLink` (rows W-LK-*, the words of the move ask:link, all draft: OL9, the owner's alone), each row
+//    written by rowLine. Neither the flood table, the other tables nor the sheet changes.
+//  - packages/contracts/src/statements/scaffold-wording-wildfire.ts (plan 019, unit R2): WILDFIRE_SCAFFOLD_WORDS, the rows
+//    of docs/pedagogy/store/authored/scaffold-wording-wildfire.json (W5-W-* resource cards, W6-W-* the "About this
+//    model" note; R0's proposals with the owner's R1 marks, docs/completion/019-R1.md), each written by rowLine. Checked
+//    by the same row rules, ids W<n>-W-<name>, and every sentence of an approved row's words found in its A or B cell
+//    (the owner chose A or B; R2 only applies the choice), or, for flood's W9 form "Word: words." (amendment 2026-12-07,
+//    plan 019 section 6e), the cell's `word: "words"` (isLabelForm). No review sheet is written for it: the owner's filled sheet,
+//    docs/pedagogy/review/wildfire-resources.md, is never regenerated.
+//  - packages/contracts/src/statements/scaffold-wording-wildfire-glosses.ts (plan 019, unit F3): WILDFIRE_GLOSS_WORDS, the
+//    wildfire table's `glosses` (rows W4-W-*, the words of wildfire's glosses, all draft: the owner's alone), each row
+//    written by rowLine. Which gloss shows which row is docs/pedagogy/store/authored/glosses-wildfire.json
+//    (scripts/pedagogy-glosses.mjs, which also writes their review sheet).
 //
 // Fails (with every problem named) if: an id is repeated or not of the form W<n>-<name>, or its section is not its
 // prefix; a status is not one of draft, approved, approved-reuse, withdrawn; an approved row has no approvedBy naming
@@ -32,8 +67,40 @@ import { ROOT } from './pedagogy/lib.mjs';
 
 export const AUTHORED = 'docs/pedagogy/store/authored/scaffold-wording-flood.json';
 export const TS_OUT = 'packages/contracts/src/statements/scaffold-wording-flood.ts';
+// Plan 019, unit A5: the common id list and the table built from it.
+export const COMMON = 'docs/pedagogy/store/authored/scaffold-wording-common.json';
+export const COMMON_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-common.ts';
+// Plan 019, unit F1: the starter rows' table.
+export const STARTERS_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-flood-starters.ts';
+// Plan 016, unit L2: the model tabs' rows' table.
+export const COMPANIONS_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-flood-companions.ts';
+// Plan 016, unit L4: the Lab's starter rows' table.
+export const LAB_STARTERS_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-lab-starters.ts';
+// Plan 016, unit L6a: the Lab run card's rows' table.
+export const LAB_RUN_CARD_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-lab-run-card.ts';
+// Plan 016, unit L6c (b): the Lab run choice label's table.
+export const LAB_CHOICES_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-lab-choices.ts';
+// Plan 016, unit L8: the ask:link rows' table.
+export const LAB_LINK_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-lab-link.ts';
+// Plan 019, unit R2: the wildfire resource wording.
+export const WILDFIRE_AUTHORED = 'docs/pedagogy/store/authored/scaffold-wording-wildfire.json';
+export const WILDFIRE_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-wildfire.ts';
+// Plan 019, unit F3: the wildfire gloss wording (the wildfire table's `glosses`).
+export const WILDFIRE_GLOSS_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-wildfire-glosses.ts';
+// Plan 019, unit G2b: wildfire's draft variants of the common picker rows W15-stopped and W15-ended-early (the wildfire
+// table's `runLabels`), and the owner's review line for them (the table's `runLabelsSheet`, generated; blank answers).
+export const WILDFIRE_RUN_LABELS_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-wildfire-run-labels.ts';
+export const WILDFIRE_RUN_LABEL_ID = /^W15-W-[a-z0-9-]+$/;
+export const WILDFIRE_RUN_LABEL_SECTION = 'W15-W';
+export const WILDFIRE_GLOSS_ID = /^W4-W-[a-z0-9-]+$/;
+export const WILDFIRE_GLOSS_SECTION = 'W4-W';
+export const WILDFIRE_ID = /^W\d+-W-[a-z0-9-]+$/;
 const APPROVED_FLOOD = 'docs/pedagogy/store/approved-statements-flood.json';
 export const STATUSES = ['draft', 'approved', 'approved-reuse', 'withdrawn'];
+// Plan 019, unit M2 (the owner's G2 mark 5=A, 2026-12-07): the starter, companion and Lab lists, drafted one row at a
+// time and "every one a draft" until then, may now hold rows the owner approved (checkRows then asks for `approvedBy`
+// naming the sheet and the answer). Was: every row of those lists `draft`.
+export const DRAFT_OR_APPROVED = ['draft', 'approved'];
 export const FORBIDDEN = ['correct', 'incorrect', 'wrong', 'failed', 'mistake', 'properly', 'fair', 'confounded'];
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
@@ -64,9 +131,89 @@ export function checkTable(doc, readFile = readRoot) {
   const seen = new Set();
   let approvedWords = null;
   const statementWords = () => (approvedWords ??= approvedFloodWords(readFile));
-  for (const r of doc.rows || []) {
+  checkRows(doc.rows || [], { idRe: /^W\d+-[a-z0-9-]+$/, idShape: 'W<n>-<name>', sections, seen, statementWords, readFile, e });
+  // Plan 019, unit F1: the starter rows (W-ST-*), kept under their own key; checked by the same rules, ids unique across
+  // both lists, and every one a draft (the owner's words: OD3; a later status comes only from the owner's marks).
+  if (doc.starters !== undefined) {
+    if (!Array.isArray(doc.starters)) e('starters is not a list');
+    else {
+      checkRows(doc.starters, { idRe: STARTER_ID, idShape: 'W-ST-<name>', sections: new Set([STARTER_SECTION]), seen, statementWords, readFile, e });
+      for (const r of doc.starters) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a starter row is ${r.status}; F1 drafts them, and only the owner's marks change a status`);
+    }
+  }
+  // Plan 016, unit L2: the model tabs' rows (W-CO-*), kept under their own key, checked as the starter rows are; every one
+  // a draft (OL4, the owner's alone; a later status comes only from the owner's marks).
+  if (doc.companions !== undefined) {
+    if (!Array.isArray(doc.companions)) e('companions is not a list');
+    else {
+      checkRows(doc.companions, { idRe: COMPANION_ID, idShape: 'W-CO-<name>', sections: new Set([COMPANION_SECTION]), seen, statementWords, readFile, e });
+      for (const r of doc.companions) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a companion row is ${r.status}; L2 drafts them, and only the owner's marks change a status`);
+    }
+  }
+  // Plan 016, unit L4: the Lab's starter rows (W-ST-lab-*), under their own key, checked as the starter rows are (ids
+  // unique across every list); every one a draft (OL5, the owner's alone; a later status comes only from the owner's marks).
+  if (doc.labStarters !== undefined) {
+    if (!Array.isArray(doc.labStarters)) e('labStarters is not a list');
+    else {
+      checkRows(doc.labStarters, { idRe: LAB_STARTER_ID, idShape: 'W-ST-lab-<name>', sections: new Set([STARTER_SECTION]), seen, statementWords, readFile, e });
+      for (const r of doc.labStarters) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a Lab starter row is ${r.status}; L4 drafts them, and only the owner's marks change a status`);
+    }
+  }
+  // Plan 016, unit L6a: the Lab run card's rows (W-RC-lab-*), under their own key, checked as the starter rows are (ids
+  // unique across every list); every one a draft (OL7, the owner's alone; a later status comes only from the owner's marks).
+  if (doc.labRunCard !== undefined) {
+    if (!Array.isArray(doc.labRunCard)) e('labRunCard is not a list');
+    else {
+      checkRows(doc.labRunCard, { idRe: LAB_RUN_CARD_ID, idShape: 'W-RC-lab-<name>', sections: new Set([LAB_RUN_CARD_SECTION]), seen, statementWords, readFile, e });
+      for (const r of doc.labRunCard) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a Lab run card row is ${r.status}; L6a drafts them, and only the owner's marks change a status`);
+    }
+  }
+  // Plan 016, unit L6c (b): the Lab run choice label's rows (W-CH-lab-*), under their own key, checked as the starter rows
+  // are (ids unique across every list); every one a draft (the owner's alone; a later status comes only from the owner's marks).
+  if (doc.labChoices !== undefined) {
+    if (!Array.isArray(doc.labChoices)) e('labChoices is not a list');
+    else {
+      checkRows(doc.labChoices, { idRe: LAB_CHOICE_ID, idShape: 'W-CH-lab-<name>', sections: new Set([LAB_CHOICE_SECTION]), seen, statementWords, readFile, e });
+      for (const r of doc.labChoices) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a Lab choice row is ${r.status}; L6c (b) drafts them, and only the owner's marks change a status`);
+    }
+  }
+  // Plan 016, unit L8: the ask:link rows (W-LK-*), under their own key, checked as the starter rows are (ids unique
+  // across every list); every one a draft (OL9, the owner's alone; a later status comes only from the owner's marks).
+  if (doc.labLink !== undefined) {
+    if (!Array.isArray(doc.labLink)) e('labLink is not a list');
+    else {
+      checkRows(doc.labLink, { idRe: LAB_LINK_ID, idShape: 'W-LK-<name>', sections: new Set([LAB_LINK_SECTION]), seen, statementWords, readFile, e });
+      for (const r of doc.labLink) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: an ask:link row is ${r.status}; L8 drafts them, and only the owner's marks change a status`);
+    }
+  }
+  for (const s of doc.sections || []) if (!/^W\d+$/.test(s.id)) e(`section id "${s.id}"`);
+  if (typeof doc.sheet !== 'string' || !doc.sheet.startsWith('docs/pedagogy/review/') || doc.sheet === doc.drafting) e(`sheet "${doc.sheet}" must be a new file under docs/pedagogy/review/, not the drafting sheet`);
+  return errs;
+}
+
+// Plan 019, unit F1: the starter rows' id form and section.
+export const STARTER_ID = /^W-ST-[a-z0-9-]+$/;
+export const STARTER_SECTION = 'W-ST';
+// Plan 016, unit L2: the model tabs' rows' id form and section.
+export const COMPANION_ID = /^W-CO-[a-z0-9-]+$/;
+export const COMPANION_SECTION = 'W-CO';
+// Plan 016, unit L4: the Lab's starter rows' id form (section W-ST, as flood's starters).
+export const LAB_STARTER_ID = /^W-ST-lab-[a-z0-9-]+$/;
+// Plan 016, unit L6a: the Lab run card's rows' id form and section.
+export const LAB_RUN_CARD_ID = /^W-RC-lab-[a-z0-9-]+$/;
+export const LAB_RUN_CARD_SECTION = 'W-RC';
+// Plan 016, unit L6c (b): the Lab run choice label's rows' id form and section.
+export const LAB_CHOICE_ID = /^W-CH-lab-[a-z0-9-]+$/;
+export const LAB_CHOICE_SECTION = 'W-CH';
+// Plan 016, unit L8: the ask:link rows' id form and section.
+export const LAB_LINK_ID = /^W-LK-[a-z0-9-]+$/;
+export const LAB_LINK_SECTION = 'W-LK';
+
+// One list of rows, checked by W0's rules (moved here unchanged from checkTable so the starter rows share them).
+function checkRows(rows, { idRe, idShape, sections, seen, statementWords, readFile, e }) {
+  for (const r of rows) {
     const id = r.id;
-    if (!/^W\d+-[a-z0-9-]+$/.test(id)) e(`row id "${id}" is not W<n>-<name>`);
+    if (!idRe.test(id)) e(`row id "${id}" is not ${idShape}`);
     if (seen.has(id)) e(`row id ${id} appears twice`);
     seen.add(id);
     if (!sections.has(r.section) || !id.startsWith(`${r.section}-`)) e(`${id}: section ${r.section} is not its prefix or not a section`);
@@ -112,9 +259,6 @@ export function checkTable(doc, readFile = readRoot) {
     }
     for (const s of shown) for (const f of FORBIDDEN) if (new RegExp(`\\b${f}\\b`, 'i').test(s)) e(`${id}: forbidden word "${f}" in "${s}"`);
   }
-  for (const s of doc.sections || []) if (!/^W\d+$/.test(s.id)) e(`section id "${s.id}"`);
-  if (typeof doc.sheet !== 'string' || !doc.sheet.startsWith('docs/pedagogy/review/') || doc.sheet === doc.drafting) e(`sheet "${doc.sheet}" must be a new file under docs/pedagogy/review/, not the drafting sheet`);
-  return errs;
 }
 
 export function renderTs(doc) {
@@ -140,7 +284,291 @@ export function renderTs(doc) {
     '}',
     '',
     'export const FLOOD_SCAFFOLD_WORDS: readonly ScaffoldWordRow[] = [',
-    ...doc.rows.map((r) => `  ${JSON.stringify({ id: r.id, status: r.status, text: r.text, parts: r.parts, statement: r.statement ?? null, placeConfirmed: r.placeConfirmedBy !== undefined })},`),
+    ...doc.rows.map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// One generated row, exactly as both tables write it.
+export const rowLine = (r) => `  ${JSON.stringify({ id: r.id, status: r.status, text: r.text, parts: r.parts, statement: r.statement ?? null, placeConfirmed: r.placeConfirmedBy !== undefined })},`;
+
+// Plan 019, unit A5: the common list names the flood table it reads, and ids that are rows of it, each once.
+export function checkCommon(common, doc) {
+  const errs = [];
+  const e = (m) => errs.push(`A5: ${m}`);
+  if (common.from !== AUTHORED) e(`common list's "from" is "${common.from}", not ${AUTHORED}`);
+  if (!Array.isArray(common.ids) || !common.ids.length) e('common list has no ids');
+  const rows = new Set((doc.rows || []).map((r) => r.id));
+  const seen = new Set();
+  for (const id of common.ids || []) {
+    if (typeof id !== 'string' || !rows.has(id)) e(`common id ${JSON.stringify(id)} is not a row of ${AUTHORED}`);
+    if (seen.has(id)) e(`common id ${id} appears twice`);
+    seen.add(id);
+  }
+  return errs;
+}
+
+export function renderCommonTs(common, doc) {
+  const byId = new Map(doc.rows.map((r) => [r.id, r]));
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${COMMON}\` (ids) and \`${AUTHORED}\` (each row).`,
+    '// Do not edit by hand: change the authored files and rerun the script.',
+    '//',
+    '// Plan 019, unit A5 (option (b)): the scaffold wording rows that name no simulation. Each row is written exactly as',
+    '// FLOOD_SCAFFOLD_WORDS writes it; no row moved, and the flood table is the one place its words and status change.',
+    '// apps/activity/src/features/scaffold-words.ts reads a row from the curriculum\'s table, then from this one.',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const COMMON_SCAFFOLD_WORDS: readonly ScaffoldWordRow[] = [',
+    ...common.ids.map((id) => rowLine(byId.get(id))),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 019, unit F1: FLOOD_STARTER_WORDS, the starter rows (the authored document's `starters`), each written by rowLine.
+export function renderStartersTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\` (its \`starters\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 019, unit F1 (OD3, OD4): the words of flood\'s optional sentence starter, rows W-ST-*, all draft until the owner',
+    '// approves them, so shown only with drafts=1 and marked. The flood curriculum\'s starters member (K6) names this table;',
+    '// apps/activity/src/features/words-box.ts reads W-ST-variable-<id>, W-ST-outcome-<id> and W-ST-direction-<id> for each id',
+    '// of the simulation\'s starterVocabulary, and the box\'s own lines (W-ST-legend, -choose, -slot-*, -sentence).',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const FLOOD_STARTER_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.starters ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 016, unit L2: FLOOD_COMPANION_WORDS, the model tabs' rows (the authored document's `companions`), each written by
+// rowLine.
+export function renderCompanionsTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\` (its \`companions\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 016, unit L2 (OL4): the words of the model tabs on the open flood page, rows W-CO-*, all draft until the owner',
+    '// approves them, so shown only with drafts=1 and marked; without them the companion switch is refused. The flood',
+    '// curriculum\'s companions member (K15) names this table; apps/activity/src/features/companion.ts reads',
+    '// W-CO-tab-<host simulation key>, W-CO-tab-<sim>-<page> for each companion, and W-CO-running.',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const FLOOD_COMPANION_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.companions ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 016, unit L4: LAB_STARTER_WORDS, the Lab's starter rows (the authored document's `labStarters`), each written by
+// rowLine.
+export function renderLabStartersTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\` (its \`labStarters\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 016, unit L4 (OL5): the words of the optional sentence starter on the guided Lab pages, rows W-ST-lab-*, all',
+    '// draft until the owner approves them, so shown only with drafts=1 and marked. The Lab face\'s starters member (K6,',
+    '// prefix W-ST-lab-) names this table; apps/activity/src/features/words-box.ts reads W-ST-lab-variable-<id>,',
+    '// W-ST-lab-outcome-<id> and W-ST-lab-direction-<id> for each id of the Lab adapter\'s starterVocabulary, and the box\'s',
+    '// own lines (W-ST-lab-legend, -choose, -slot-*, -sentence).',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const LAB_STARTER_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.labStarters ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 016, unit L6a: LAB_RUN_CARD_WORDS, the Lab run card's rows (the authored document's `labRunCard`), each written by
+// rowLine.
+export function renderLabRunCardTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\` (its \`labRunCard\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 016, unit L6a (OL7): the setup lines of a saved Lab run\'s card on the saved-runs shelf, rows W-RC-lab-*, all',
+    '// draft until the owner approves them, so shown only with drafts=1 and marked; without them a Lab card has no setup',
+    '// lines. The Lab\'s saved-runs member (apps/activity/src/sims/lab/run-record.ts, card.setup) reads W-RC-lab-template',
+    '// ({level}: the interactive\'s own option text) and W-RC-lab-rain ({value}: the rain slider\'s value).',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const LAB_RUN_CARD_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.labRunCard ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 016, unit L6c (b): LAB_CHOICE_WORDS, the Lab run choice label's rows (the authored document's `labChoices`), each
+// written by rowLine.
+export function renderLabChoicesTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\` (its \`labChoices\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 016, unit L6c (b) (the owner, 2026-12-07: "short draft label for Lab runs to differentiate, yes"): the label of',
+    '// a saved Lab run among the statement card\'s evidence choices on the companion page, rows W-CH-lab-*, all draft until',
+    '// the owner approves them, so shown only with drafts=1 and marked; without them no Lab run is offered there. The',
+    '// Lab\'s saved-runs member (apps/activity/src/sims/lab/run-record.ts, card.choiceLabel) reads W-CH-lab-run ({n}: the',
+    '// Lab run\'s own ordinal).',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const LAB_CHOICE_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.labChoices ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 016, unit L8: LAB_LINK_WORDS, the words of the move ask:link (the authored document's `labLink`), each written by
+// rowLine.
+export function renderLabLinkTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\` (its \`labLink\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 016, unit L8 (OL9): the words of the move ask:link (contracts claim-moves.ts ASK_LINK_MOVE), rows W-LK-*, all',
+    '// draft until the owner approves them, so shown only with drafts=1 and marked. No page shows them yet: the companion',
+    '// row R-co-link that raises the move is machinery until plan 019 F5 (open-statements=1).',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const LAB_LINK_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.labLink ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 019, unit R2: the wildfire table's checks. The row rules are W0's (checkRows); ids are W<n>-W-<name> in the
+// sections W5-W and W6-W; an approved row's every sentence is in its A or B cell, so R2 applied the owner's choice and
+// wrote no new words; no row reuses or names a statement.
+export const sentencesOf = (s) => s.split(/(?<=[.?!:])\s+/).map((x) => x.trim()).filter(Boolean);
+// Amendment 2026-12-07 (the owner, plan 019 section 6e: W5-W-risk-words as three cards): flood's W9 form, "Word: words."
+// (as W9-hazard), is accepted when a cell holds that word in lower case with those words quoted, `word: "words"`, as
+// W5-W-risk-words' B cell writes each of its three cards. Only the capital and the final full stop are the form's.
+export const isLabelForm = (s, cells) => {
+  const m = /^([A-Z][a-z]+): (.+)\.$/.exec(s);
+  return m !== null && cells.includes(`${m[1].toLowerCase()}: "${m[2]}"`);
+};
+export function checkWildfireTable(doc, readFile = readRoot) {
+  const errs = [];
+  const e = (m) => errs.push(`R2: ${m}`);
+  const sections = new Set((doc.sections || []).map((s) => s.id));
+  for (const id of sections) if (!/^W\d+-W$/.test(id)) e(`section id "${id}"`);
+  const seen = new Set();
+  checkRows(doc.rows || [], { idRe: WILDFIRE_ID, idShape: 'W<n>-W-<name>', sections, seen, statementWords: () => new Map(), readFile, e });
+  // Plan 019, unit F3: the gloss rows (W4-W-*), under their own key, checked by W0's rules (ids unique across both
+  // lists); every one a draft (the owner's alone; a later status comes only from the owner's marks).
+  // Unit M1 (the owner's G2 marks, 2026-12-07, docs/completion/019-M1.md): a gloss row is a draft or approved; an approved
+  // one has approvedBy (W0's rule) and its text is exactly the words of its A cell or of its B cell (the owner chose A
+  // or B; M1 only applies the choice), with no parts.
+  if (doc.glosses !== undefined) {
+    if (!Array.isArray(doc.glosses)) e('glosses is not a list');
+    else {
+      checkRows(doc.glosses, { idRe: WILDFIRE_GLOSS_ID, idShape: 'W4-W-<name>', sections: new Set([WILDFIRE_GLOSS_SECTION]), seen, statementWords: () => new Map(), readFile, e });
+      for (const r of doc.glosses) {
+        if (r.status !== 'draft' && r.status !== 'approved') e(`${r.id}: a gloss row is ${r.status}; F3 drafts them, and only the owner's marks change a status`);
+        if (r.status === 'approved') {
+          const choices = [wordsOfCell(r.a ?? ''), wordsOfCell(r.b ?? '')].filter((w) => w.text !== null).map((w) => w.text);
+          if (!choices.includes(r.text) || (r.parts || []).length) e(`${r.id}: an approved gloss row's text is neither its A cell's words nor its B cell's`);
+        }
+        if (r.statement !== undefined || r.reuses !== undefined) e(`${r.id}: a gloss row reuses nothing and names no statement`);
+      }
+    }
+  }
+  // Plan 019, unit G2b: the run-label rows (W15-W-*), under their own key, checked by W0's rules (ids unique across
+  // every list); each names the common row it stands in for (`variantOf`, one of the common ids, at most one variant per
+  // common row); a draft or, by the owner's mark, approved; the review sheet named.
+  if (doc.runLabels !== undefined) {
+    if (!Array.isArray(doc.runLabels)) e('runLabels is not a list');
+    else {
+      checkRows(doc.runLabels, { idRe: WILDFIRE_RUN_LABEL_ID, idShape: 'W15-W-<name>', sections: new Set([WILDFIRE_RUN_LABEL_SECTION]), seen, statementWords: () => new Map(), readFile, e });
+      let common = { ids: [] };
+      try { common = JSON.parse(readFile(COMMON)); } catch { e(`${COMMON} cannot be read`); }
+      const of = new Set();
+      for (const r of doc.runLabels) {
+        // The owner approved both rows (docs/completion/019-G2-review.md, "Owner's later answers", item 3): a row is a
+        // draft or approved; an approved one has approvedBy (W0's rule) and its text is exactly its A cell's words.
+        if (r.status !== 'draft' && r.status !== 'approved') e(`${r.id}: a run-label row is ${r.status}; G2b drafts them, and only the owner's marks change a status`);
+        if (r.status === 'approved' && (wordsOfCell(r.a ?? '').text !== r.text || (r.parts || []).length)) e(`${r.id}: an approved run-label row's text is not its A cell's words`);
+        if (typeof r.variantOf !== 'string' || !common.ids.includes(r.variantOf)) e(`${r.id}: variantOf "${r.variantOf}" is not a common row`);
+        else if (of.has(r.variantOf)) e(`${r.id}: a second variant of ${r.variantOf}`);
+        of.add(r.variantOf);
+        if (r.statement !== undefined || r.reuses !== undefined) e(`${r.id}: a run-label row reuses nothing and names no statement`);
+      }
+      if (typeof doc.runLabelsSheet !== 'string' || !doc.runLabelsSheet.endsWith('.md')) e('runLabelsSheet does not name a .md sheet');
+    }
+  }
+  for (const r of doc.rows || []) {
+    if (r.status === 'approved-reuse' || r.statement !== undefined) e(`${r.id}: the wildfire table reuses nothing and names no statement`);
+    if (r.status !== 'approved') continue;
+    for (const s of [r.text, ...(r.parts || [])].filter((x) => typeof x === 'string')) {
+      if (isLabelForm(s, `${r.a}\n${r.b}`)) continue;
+      for (const sentence of sentencesOf(s)) if (!`${r.a}\n${r.b}`.includes(sentence)) e(`${r.id}: "${sentence}" is in neither its A nor its B cell`);
+    }
+  }
+  return errs;
+}
+
+export function renderWildfireTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${WILDFIRE_AUTHORED}\`. Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 019, unit R2: the wildfire resource wording (W5-W-* cards, W6-W-* the "About this model" note), each row with its',
+    '// status, from R0\'s proposals and the owner\'s marks (docs/completion/019-R1.md). The wildfire curriculum\'s wording member',
+    '// (K5) names this table; apps/activity/src/features/scaffold-words.ts shows a row as it shows a flood row.',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const WILDFIRE_SCAFFOLD_WORDS: readonly ScaffoldWordRow[] = [',
+    ...doc.rows.map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 019, unit F3: WILDFIRE_GLOSS_WORDS, the words of wildfire's glosses (the wildfire table's `glosses`), each written
+// by rowLine.
+export function renderWildfireGlossTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${WILDFIRE_AUTHORED}\` (its \`glosses\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 019, unit F3: the words of wildfire\'s glosses, rows W4-W-*, each with its status: a draft is shown only with',
+    '// glosses=1 and drafts=1, marked [draft]; an approved row (unit M1, the owner\'s G2 marks, 2026-12-07) is shown with',
+    '// glosses=1 alone. Which gloss shows which row, at which logged event and beside which anchor:',
+    '// docs/pedagogy/store/authored/glosses-wildfire.json (apps/activity/src/curricula/wildfire-830/glosses.ts).',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const WILDFIRE_GLOSS_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.glosses ?? []).map(rowLine),
     '];',
     '',
   ];
@@ -191,20 +619,78 @@ export function renderSheet(doc) {
   return L.join('\n');
 }
 
+// Plan 019, unit G2b: WILDFIRE_RUN_LABEL_WORDS (the wildfire table's `runLabels`, each written by rowLine) and
+// WILDFIRE_WORDING_VARIANTS (common row id -> the variant row's id).
+export function renderWildfireRunLabelsTs(doc) {
+  const rows = doc.runLabels ?? [];
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${WILDFIRE_AUTHORED}\` (its \`runLabels\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 019, unit G2b: wildfire\'s variants of the common picker rows W15-stopped and W15-ended-early (a wildfire run',
+    '// counts hours, not days), approved by the owner 2026-12-07 (docs/completion/019-G2-review.md, "Owner\'s later',
+    '// answers", item 3). The wildfire curriculum\'s `wordingVariants` names them; a variant is shown when its status allows,',
+    '// and otherwise the common row is (apps/activity/src/features/scaffold-words.ts `scaffoldWordingVariant`).',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const WILDFIRE_RUN_LABEL_WORDS: readonly ScaffoldWordRow[] = [',
+    ...rows.map(rowLine),
+    '];',
+    '',
+    'export const WILDFIRE_WORDING_VARIANTS: Readonly<Record<string, string>> = {',
+    ...rows.map((r) => `  ${JSON.stringify(r.variantOf)}: ${JSON.stringify(r.id)},`),
+    '};',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 019, unit G2b: the owner's review line for the run-label rows (blank answers; regenerated from the table, so a
+// mark is entered in the table, never in the sheet).
+export function renderWildfireRunLabelsSheet(doc) {
+  const rows = doc.runLabels ?? [];
+  const L = [
+    '<!-- GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `\`${WILDFIRE_AUTHORED}\` (its \`runLabels\`). Do not edit by hand. -->`,
+    '',
+    '# Wildfire run labels in the evidence picker (W15-W): review sheet',
+    '',
+    'Plan 019, unit G2b (`docs/completion/019-G2b.md`, fault 6). The common picker rows W15-stopped and W15-ended-early are',
+    'approved with "day {d} of {length}" (flood counts days); a wildfire run counts hours. These rows are wildfire\'s',
+    'variants, read on wildfire pages in place of the common rows (flood keeps the common rows). Their status is in the',
+    'table below; the owner approved both on 2026-12-07 (`docs/completion/019-G2-review.md`, "Owner\'s later answers",',
+    'item 3). The picker entry for an unfinished run (plan 018 D2) is not built on any simulation yet, so neither the',
+    'common rows nor these reach a page today.',
+    '',
+    '**How to answer.** In the last column write **approve A**, **approve B** (keep the common row), **edit:** with the',
+    'exact words, or **drop**. The marks are entered in the authored table, not here.',
+    '',
+    "| Id | Stands in for | Where and when | Draft (A) | Alternative (B) | Status | Owner's answer |",
+    '|---|---|---|---|---|---|---|',
+    ...rows.map((r) => `| ${r.id} | ${r.variantOf} | ${r.where} | ${r.a} | ${r.b} | ${r.status} | ${r.status === 'approved' ? `${r.approvedBy.sheet}: ${r.approvedBy.answer}` : ''} |`),
+    '',
+  ];
+  return L.join('\n');
+}
+
 export function build(readFile = readRoot) {
   const doc = JSON.parse(readFile(AUTHORED));
-  const errs = checkTable(doc, readFile);
+  const common = JSON.parse(readFile(COMMON));
+  const wildfire = JSON.parse(readFile(WILDFIRE_AUTHORED));
+  const errs = [...checkTable(doc, readFile), ...checkCommon(common, doc), ...checkWildfireTable(wildfire, readFile)];
   if (errs.length) throw new Error(errs.join('\n'));
-  return { doc, ts: renderTs(doc), sheet: renderSheet(doc) };
+  return { doc, ts: renderTs(doc), sheet: renderSheet(doc), common, commonTs: renderCommonTs(common, doc), startersTs: renderStartersTs(doc), companionsTs: renderCompanionsTs(doc), labStartersTs: renderLabStartersTs(doc), labRunCardTs: renderLabRunCardTs(doc), labChoicesTs: renderLabChoicesTs(doc), labLinkTs: renderLabLinkTs(doc), wildfireTs: renderWildfireTs(wildfire), wildfireGlossTs: renderWildfireGlossTs(wildfire), wildfire, wildfireRunLabelsTs: renderWildfireRunLabelsTs(wildfire), wildfireRunLabelsSheet: renderWildfireRunLabelsSheet(wildfire) };
 }
 
 export function run(readFile = readRoot, root = ROOT) {
-  const { doc, ts, sheet } = build(readFile);
-  for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet]]) {
+  const { doc, ts, sheet, commonTs, startersTs, companionsTs, labStartersTs, labRunCardTs, labChoicesTs, labLinkTs, wildfireTs, wildfireGlossTs, wildfire, wildfireRunLabelsTs, wildfireRunLabelsSheet } = build(readFile);
+  const runLabelOut = wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, wildfireRunLabelsTs], [wildfire.runLabelsSheet, wildfireRunLabelsSheet]] : [];
+  for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet], [COMMON_TS_OUT, commonTs], [STARTERS_TS_OUT, startersTs], [COMPANIONS_TS_OUT, companionsTs], [LAB_STARTERS_TS_OUT, labStartersTs], [LAB_RUN_CARD_TS_OUT, labRunCardTs], [LAB_CHOICES_TS_OUT, labChoicesTs], [LAB_LINK_TS_OUT, labLinkTs], [WILDFIRE_TS_OUT, wildfireTs], [WILDFIRE_GLOSS_TS_OUT, wildfireGlossTs], ...runLabelOut]) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
   }
-  return [TS_OUT, doc.sheet];
+  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f)];
 }
 
 export function checkCommitted(readFile = readRoot) {
@@ -215,7 +701,7 @@ export function checkCommitted(readFile = readRoot) {
     return String(err.message).split('\n');
   }
   const errs = [];
-  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet]]) {
+  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet], [COMMON_TS_OUT, out.commonTs], [STARTERS_TS_OUT, out.startersTs], [COMPANIONS_TS_OUT, out.companionsTs], [LAB_STARTERS_TS_OUT, out.labStartersTs], [LAB_RUN_CARD_TS_OUT, out.labRunCardTs], [LAB_CHOICES_TS_OUT, out.labChoicesTs], [LAB_LINK_TS_OUT, out.labLinkTs], [WILDFIRE_TS_OUT, out.wildfireTs], [WILDFIRE_GLOSS_TS_OUT, out.wildfireGlossTs], ...(out.wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, out.wildfireRunLabelsTs], [out.wildfire.runLabelsSheet, out.wildfireRunLabelsSheet]] : [])]) {
     let have = null;
     try { have = readFile(f); } catch { /* missing */ }
     if (have !== t) errs.push(`W0: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);

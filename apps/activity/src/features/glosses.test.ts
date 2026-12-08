@@ -160,20 +160,30 @@ describe('"floodplain" (answer d2): only at the first seen-enough moment with fl
 });
 
 describe("what: words only through the wording table (TD5)", () => {
-  it("with every row a draft and no drafts=1, no gloss has a line", () => {
-    for (const g of FLOOD_GLOSSES) for (const search of ["", "?glosses=1", "?glosses=1&drafts=0", "?drafts=true"]) expect(glossLines(g, "past", search)).toEqual([]);
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): every gloss row is approved, so without drafts=1 each gloss has its lines, none marked (was:
+  // "with every row a draft and no drafts=1, no gloss has a line", each toEqual([])).
+  it("with every row approved and no drafts=1, each gloss has the same lines as with drafts=1, none marked a draft", () => {
+    for (const g of FLOOD_GLOSSES) for (const search of ["", "?glosses=1", "?glosses=1&drafts=0", "?drafts=true"]) {
+      const lines = glossLines(g, "past", search);
+      expect(lines).toEqual(glossLines(g, "past", "?glosses=1&drafts=1"));
+      for (const l of lines) expect(l.draft).toBe(false);
+    }
   });
 
-  it("every row used is a draft today; with drafts=1 each line is the row's own words, marked a draft", () => {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the rows are approved (was: "every row used is a draft today ... marked a draft", status "draft",
+  // l.draft true).
+  it("every row used is approved; with drafts=1 each line is the row's own words, not marked", () => {
     const byId = new Map(FLOOD_SCAFFOLD_WORDS.map((r) => [r.id, r]));
     const rows = [...new Set(FLOOD_GLOSSES.flatMap((g) => g.lines.map((l) => l.row)))];
-    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-read-graph", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain"]);
-    for (const id of rows) expect(byId.get(id)!.status).toBe("draft");
+    // Unit W1m (owner's W1 marks; was … "W4-levee-tool", "W4-read-graph", "W4-flood-size", …): W4-read-graph is the key
+    // under the graph now (features/marks.ts), not a line of the graph gloss.
+    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain"]);
+    for (const id of rows) expect(byId.get(id)!.status).toBe("approved");
     for (const g of FLOOD_GLOSSES) {
       const lines = glossLines(g, g.id === "map-title" ? "future" : null, "?glosses=1&drafts=1");
       expect(lines.length).toBeGreaterThan(0);
       for (const l of lines) {
-        expect(l.draft).toBe(true);
+        expect(l.draft).toBe(false);
         const row = byId.get(l.row)!;
         expect(row.text === l.text || row.parts.includes(l.text)).toBe(true);
       }
@@ -292,25 +302,37 @@ describe("the page: mountGlosses", () => {
     expect(mount("").h).toBeNull();
   });
 
+  // Plan 019, unit F3 (orchestrator-named edit, 2026-12-07): the stub's key was "wildfire-model", which now declares
+  // glosses; the refusal is kept on a simulation with no glosses member (Connected Bio).
   it("refused on another simulation, with a stated reason", () => {
     const debug: Record<string, unknown> = {};
     const r = new LiveRecord("a2p1", "p3-wildfire");
-    expect(mountGlosses({ sim: { key: "wildfire-model", vocabulary: { anchors: {} } } as never, debug: debug as never, frame }, { anchorRect: lookup }, r.record, "a2p1", "?glosses=1")).toBeNull();
+    expect(mountGlosses({ sim: { key: "connected-bio-spaces", vocabulary: { anchors: {} } } as never, debug: debug as never, frame }, { anchorRect: lookup }, r.record, "a2p1", "?glosses=1")).toBeNull();
     expect(debug.glossesRefused).toMatch(/glosses=1 is refused/);
   });
 
-  it("glosses=1 with every row a draft and no drafts=1: no gloss element ever, and the reason logged", () => {
-    const { r, h } = mount("?glosses=1");
-    allActs(r);
-    r.start();
-    expect(boxes()).toHaveLength(0);
-    expect(document.querySelectorAll("[data-wording]")).toHaveLength(0);
-    const log = h!.log();
-    expect(log.length).toBe(10);
-    for (const l of log) expect(l).toMatchObject({ shown: false, why: "no words of its rows may be shown (TD5)" });
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): every gloss row is approved, so glosses=1 alone shows them, as drafts=1 does, unmarked (was:
+  // "glosses=1 with every row a draft and no drafts=1: no gloss element ever, and the reason logged": no box, ten log
+  // lines each { shown: false, why: "no words of its rows may be shown (TD5)" }).
+  it("glosses=1 with every row approved and no drafts=1: the same glosses as with drafts=1, none marked", () => {
+    const run = (search: string) => {
+      document.body.innerHTML = "";
+      const { r, h } = mount(search);
+      allActs(r);
+      r.start();
+      return { log: h!.log(), boxes: boxes().map((b) => b.outerHTML), marked: document.querySelectorAll("[data-wording]").length };
+    };
+    const plain = run("?glosses=1");
+    expect(plain).toEqual(run("?glosses=1&drafts=1"));
+    expect(plain.marked).toBe(0);
+    // 17 log lines now that glosses are shown (shown and ended lines; was 10, every gloss refused).
+    expect(plain.log.length).toBe(17);
+    for (const l of plain.log) expect(l).not.toMatchObject({ why: "no words of its rows may be shown (TD5)" });
   });
 
-  it("with drafts=1: shown at the first use beside its anchor, marked, never over an anchor; not again; ended by an act of another kind; writes nothing", () => {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the rows are approved, so not marked (was: "marked", data-wording "draft", " [draft]", two
+  // p[data-wording="draft"]).
+  it("with drafts=1: shown at the first use beside its anchor, not marked (approved), never over an anchor; not again; ended by an act of another kind; writes nothing", () => {
     const { r, h, debug } = mount("?glosses=1&drafts=1");
     expect(debug.glosses).toBe(h);
     r.ev("RainIntensityUpdated", { value: "Heavy" });
@@ -318,8 +340,8 @@ describe("the page: mountGlosses", () => {
     const box = boxes()[0]!;
     expect(box.dataset.gloss).toBe("amount-of-rain");
     expect(box.style.pointerEvents).toBe("none");
-    expect(box.querySelector("p")!.dataset.wording).toBe("draft");
-    expect(box.textContent).toBe("Amount of Rain: how heavy the rain is while it falls. [draft]");
+    expect(box.querySelector("p")!.dataset.wording).toBeUndefined();
+    expect(box.textContent).toBe("Amount of Rain: how heavy the rain is while it falls.");
     const shown = h!.showing()!;
     for (const a of Object.values(rects)) expect(rectGap(shown.rect, a)).toBeGreaterThanOrEqual(GLOSS_CLEARANCE_PX);
     // Above the bar entirely (its highest control's top is 743) and below the strip over the side panel (50).
@@ -334,7 +356,9 @@ describe("the page: mountGlosses", () => {
     expect(boxes().map((b) => b.dataset.gloss)).toEqual(["storm-duration"]);
     r.ev("SimulationStarted", { rainIntensity: "heavy", stormDuration: 3, startingWaterLevel: "medium", simulationLength: 14, presetName: "past", activeTimePeriod: "past", levees: [] });
     expect(boxes().map((b) => b.dataset.gloss)).toEqual(["graph"]);
-    expect(boxes()[0]!.querySelectorAll('p[data-wording="draft"]')).toHaveLength(2);
+    // Unit W1m (owner's W1 marks; was toHaveLength(2)): the graph gloss's one line is W4-flood-size; W4-read-graph is
+    // the key under the graph (features/marks.ts).
+    expect(boxes()[0]!.querySelectorAll("p:not([data-wording])")).toHaveLength(1);
     r.ev("SimulationStopped", { outcome: {} });
     expect(boxes()).toHaveLength(0);
     // Never again in the visit.

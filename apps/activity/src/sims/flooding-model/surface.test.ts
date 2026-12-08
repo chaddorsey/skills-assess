@@ -128,6 +128,8 @@ describe("flood's scripts", () => {
     expect(s.errors).toEqual([]);
     expect(s.run).not.toBeNull();
     const none = mountScript(dispatcher, stream, floodAdapter, "?script=fixture-cross");
-    expect(none.errors).toEqual([{ line: 0, message: 'no script is named "fixture-cross" for the simulation "flooding-model" (known: tour, claims-demo)' }]);
+    // Plan 019, unit F6 (orchestrator-named edit, 2026-12-07; was "(known: tour, claims-demo, tour-a1p7, tour-a2p1, tour-a2p6, tour-a3p4, tour-a4p5, tour-a4p7, tour-a5p2, tour-a5p4, tour-a5p5)"): the nine page tours.
+    // Unit M2 (owner's G2 marks, 2026-12-07; was "(known: tour, claims-demo, tour-a1p7, tour-a2p1, tour-a2p6, tour-a3p4, tour-a4p5, tour-a4p7, tour-a5p2, tour-a5p4, tour-a5p5)"): 3a B, four page tours.
+    expect(none.errors).toEqual([{ line: 0, message: 'no script is named "fixture-cross" for the simulation "flooding-model" (known: tour, claims-demo, tour-a1p7, tour-a2p6, tour-a4p5, tour-a5p5)' }]);
   });
 });

@@ -356,6 +356,24 @@ export const DESCRIPTORS = [
     bearsOn: [sr("S6")],
     sims: [F],
   },
+  // ---- Plan 019, unit G2c: the linked piece (plan 016 section 2.2; O3 (iv)) -----
+  // The owner, 2026-12-07, "all recommendations", item 1
+  // (docs/completion/019-G2-review.md, "Owner's later answers"; Lab sheet
+  // docs/pedagogy/review/lab-link-2026-12-07.md row 14 (a)). Added last, as R1's
+  // were. Rubric 3.2, the row of `cited-a-run-in-the-thinking-box`; no rule set
+  // names it, so it counts toward no level until the owner says. Made by the
+  // shared `linkedPieceDrafts` (linked.ts) from any host's linked pieces: one
+  // idea carrying attached items of a companion simulation (the mechanism) and
+  // of the host (the effect it explains). Flood, with the Lab water model as its
+  // companion, is the only host today; the description is the owner's words
+  // verbatim (no full stop added) and names that pair.
+  {
+    id: "linked-mechanism-and-effect-with-evidence",
+    description: "Attached evidence from the Lab water model and from the Flood Explorer to one idea, for a mechanism and the effect it explains",
+    kind: "E4",
+    bearsOn: [ct("3.2")],
+    sims: [F],
+  },
 ] as const satisfies readonly Descriptor[];
 
 export type DescriptorId = (typeof DESCRIPTORS)[number]["id"];

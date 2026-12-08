@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 // The surface. The built simulation (scripts/build-sim.mjs) lives in
@@ -11,4 +12,16 @@ export default defineConfig({
   // iframe-phone is CommonJS. Pre-bundle it up front so the dev server never
   // re-optimises and reloads the page while a test is mid-run.
   optimizeDeps: { include: ["iframe-phone"] },
+  // Plan 019, unit R2: public/resource-media/ holds the module pictures copied for INTERNAL TESTING ONLY
+  // (scripts/copy-resource-media.mjs; gitignored; their licences are not established). The dev server serves them; a
+  // production build never carries them.
+  plugins: [
+    {
+      name: "no-resource-media-in-build",
+      apply: "build",
+      closeBundle() {
+        rmSync(fileURLToPath(new URL("./dist/resource-media", import.meta.url)), { recursive: true, force: true });
+      },
+    },
+  ],
 });

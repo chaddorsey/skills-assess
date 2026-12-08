@@ -9,7 +9,7 @@
 // stays here is generic: building a region from its cells, 4-neighbour
 // connected components, a one-cell region, and finding a region by reference.
 
-import type { CellBounds, CellRef, CellStateSnapshot, Region, RegionRef } from "@hazbot/contracts";
+import type { CellBounds, CellRef, CellStateSnapshot, Projected, Region, RegionRef } from "@hazbot/contracts";
 import type { ReachIn } from "./reach-in";
 
 // A simulation's region locator (the bridge's `regions`/`region`; plan 004,
@@ -29,6 +29,12 @@ export interface SimRegionLocator {
   // under one of the simulation's own controls drawn over its canvas. Absent:
   // no region is (wildfire, and flood's gauge markers, unchanged).
   coverable?(name: string): boolean;
+  // Plan 016, unit L1 (the Lab water model): cells to host-page viewport
+  // pixels, for a simulation whose regions are not on a camera-projected
+  // terrain (the Lab's 2D patch grid, drawn on canvases in a frame inside the
+  // simulation's frame). Null while not readable. Absent: the bridge projects
+  // cells through the simulation's camera (projection.ts), unchanged.
+  project?(reach: ReachIn, cells: readonly CellRef[]): Projected[] | null;
 }
 
 // True when `x` has the locator's shape (an adapter member is typed `unknown`
@@ -38,7 +44,8 @@ export const isRegionLocator = (x: unknown): x is SimRegionLocator =>
   typeof (x as SimRegionLocator).key === "function" &&
   typeof (x as SimRegionLocator).locate === "function" &&
   ((x as SimRegionLocator).cellState === undefined || typeof (x as SimRegionLocator).cellState === "function") &&
-  ((x as SimRegionLocator).coverable === undefined || typeof (x as SimRegionLocator).coverable === "function");
+  ((x as SimRegionLocator).coverable === undefined || typeof (x as SimRegionLocator).coverable === "function") &&
+  ((x as SimRegionLocator).project === undefined || typeof (x as SimRegionLocator).project === "function");
 
 // A region from its member cells (row-major indices into a w*h grid, every one
 // labelled `lab` in `label`): bounds, centroid (snapped onto the region when

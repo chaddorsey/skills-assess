@@ -1,0 +1,65 @@
+diff --git a/apps/activity/src/claims/unchanged.test.ts b/apps/activity/src/claims/unchanged.test.ts
+index af92213..dfa3e8a 100644
+--- a/apps/activity/src/claims/unchanged.test.ts
++++ b/apps/activity/src/claims/unchanged.test.ts
+@@ -132,6 +132,9 @@ describe("existing outputs are byte-identical whether or not the claim folds ran
+       "engine/external/snapshot.ts -> claims/snapshot-part",
+       "sims/flooding-model/facts/snapshot-schema.ts -> claims/snapshot-part",
+       "sims/flooding-model/facts/snapshot.ts -> claims/snapshot-part",
++      // Plan 019, unit G2c: so the linked-piece descriptor reaches reports (held as a patch for the orchestrator's or
++      // the owner's allowance, as R1's line was; docs/completion/019-G2c.md).
++      "sims/flooding-model/reporting/extractor.ts -> claims/linked",
+       // Plan 018, R1 merge: allowed by the owner on 2026-12-05 ("adding that line is ok"), so E6 reaches reports.
+       "sims/flooding-model/reporting/extractor.ts -> claims/stances",
+     ]);
+diff --git a/apps/activity/src/sims/flooding-model/reporting/extractor-linked.test.ts b/apps/activity/src/sims/flooding-model/reporting/extractor-linked.test.ts
+index 88e0969..dc3cfba 100644
+--- a/apps/activity/src/sims/flooding-model/reporting/extractor-linked.test.ts
++++ b/apps/activity/src/sims/flooding-model/reporting/extractor-linked.test.ts
+@@ -72,12 +72,13 @@ describe("made from linked pieces", () => {
+     expect(linkedLines(extract(e))).toEqual([]);
+   });
+ 
+-  it("with no source (the default of createFloodExtractor, and of floodExtractor as committed): no item, every other item the same", () => {
++  it("with no source (the default of createFloodExtractor): no item, every other item the same; floodExtractor reads the fold", () => {
+     const e = both();
+     const others = (xs: readonly EvidenceItem[]) => xs.filter((i) => i.descriptor !== D);
+     expect(linkedLines(createFloodExtractor().extract(floodRecord(e, SID, "open")))).toEqual([]);
+     expect(others(extract(e))).toEqual(others(createFloodExtractor().extract(floodRecord(e, SID, "open"))));
+-    expect(floodExtractor.extract(floodRecord(e, SID, "open")).filter((i) => i.descriptor === D)).toEqual([]);
++    // With 019-G2c-wiring.patch applied, floodExtractor reads plan 016's fold: the same item as the LINKED source.
++    expect(linkedLines(floodExtractor.extract(floodRecord(e, SID, "open")))).toEqual(linkedLines(extract(e)));
+   });
+ });
+ 
+diff --git a/apps/activity/src/sims/flooding-model/reporting/extractor.ts b/apps/activity/src/sims/flooding-model/reporting/extractor.ts
+index f9fe986..51ba813 100644
+--- a/apps/activity/src/sims/flooding-model/reporting/extractor.ts
++++ b/apps/activity/src/sims/flooding-model/reporting/extractor.ts
+@@ -52,7 +52,8 @@ import {
+   type RecordRead,
+   type RunView,
+ } from "@hazbot/reporting";
+-import { FLOOD_CLAIM_MAP } from "@hazbot/contracts";
++import { FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, LAB_CLAIM_MAP } from "@hazbot/contracts";
++import { linkedPieces } from "../../../claims/linked";
+ import { deriveRevisits } from "../../../claims/stances";
+ import { deriveRunCores } from "../../../evidence/runs";
+ import { upgradeEntry } from "../../../evidence/upgrade";
+@@ -390,4 +391,15 @@ export function createFloodExtractor(o: { readonly revisits?: RevisitSource; rea
+ // Plan 018, R1 merge (the owner allowed this module to import claims/stances,
+ // 2026-12-05): the extractor reports use takes unit I4's linked stance pairs, so
+ // E6 reaches reports. Tests may still pass their own source.
+-export const floodExtractor: Extractor = createFloodExtractor({ revisits: (e) => deriveRevisits(e, FLOOD_CLAIM_MAP) });
++// Plan 019, unit G2c (held as docs/completion/019-G2c-wiring.patch until the orchestrator or the owner allows the
++// line in claims/unchanged.test.ts, as for R1): plan 016's linked pieces for the flood page with the Lab beside it,
++// built from the contracts' generated tables (equal to curricula/geo-flood-678/lab.ts FLOOD_LAB_LINKS, which this
++// module does not import: it reaches the curriculum).
++const FLOOD_LAB_LINK_OPTIONS = {
++  host: { sim: FLOOD_CLAIM_MAP.sim, map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS },
++  companions: [{ sim: LAB_CLAIM_MAP.sim, frame: LAB_CLAIM_MAP.sim, map: LAB_CLAIM_MAP }],
++};
++export const floodExtractor: Extractor = createFloodExtractor({
++  revisits: (e) => deriveRevisits(e, FLOOD_CLAIM_MAP),
++  linked: (e) => linkedPieceRows(e, linkedPieces(e, FLOOD_LAB_LINK_OPTIONS)),
++});

@@ -45,8 +45,11 @@ import { truncateStrings } from "../../../engine/truncate";
 import { ideaState } from "../../../engine/state/ideas";
 import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
+import { citedRunNumbers } from "../../../evidence/refs";
 import { floodRunLifecycle } from "../run-lifecycle";
 import { deriveFloodFacts } from "./fold";
+// Plan 019, unit F5: D11 on a view page of the open page: the statements of its map's pages (curricula/open-pages.ts).
+import { onPage } from "../../../curricula/open-pages";
 import {
   buildClaimTiersPart,
   buildClaimsPart,
@@ -57,8 +60,11 @@ import {
   type Carried,
   type PickCheck,
   deriveRevisits,
+  deriveRevisitsFrom,
   deriveSeenEnough,
   revisitBasis,
+  revisitBasisFrom,
+  type RevisitMoment,
   type ClaimsInput,
   type RevisitBasis,
   type RevisitLink,
@@ -69,6 +75,10 @@ import {
 // src/claims itself (claims/unchanged.test.ts). Not part of any snapshot: no
 // snapshot's bytes or schema change.
 export { deriveRevisits, revisitBasis, type RevisitBasis, type RevisitLink };
+// Plan 019, unit F2: the same rule over another simulation's seen-enough moments (claims/stances.ts
+// `deriveRevisitsFrom`, `revisitBasisFrom`), passed through for features/statement-mount.ts (wildfire's engine card
+// with revisit=1), which may not import src/claims either. Not part of any snapshot.
+export { deriveRevisitsFrom, revisitBasisFrom, type RevisitMoment };
 // Plan 018, unit S2: the moment menus and the pick checks, passed through for
 // the flood external's rule path (engine/external/flood.ts), which may not
 // import src/claims itself. Not part of any snapshot.
@@ -114,7 +124,8 @@ function answerOf(e: StatementAnsweredEntry): FloodSnapshotAnswer {
     assistance: e.assistance,
     // Plan 012, G15: an opinion answer has no evidence list: it cites no run
     // (and `prediction` is false for it). Its `response` is `opinion`.
-    citedRuns: "evidence" in e ? e.evidence.flatMap((ref) => (ref.kind === "run" ? [ref.run] : [])) : [],
+    // Plan 016, unit L6c (b): flood's run numbers only (evidence/refs.ts: an `item` reference is not one).
+    citedRuns: "evidence" in e ? citedRunNumbers(e.evidence) : [],
     prediction: e.response === "wonder",
   };
 }
@@ -122,7 +133,7 @@ function answerOf(e: StatementAnsweredEntry): FloodSnapshotAnswer {
 // D11: every approved flood statement whose `pages` name the page, in the
 // table's order, unranked.
 function statementsOf(pageEntries: readonly EvidenceEntry[], page: string): FloodSnapshotStatement[] {
-  return STATEMENTS.filter((row) => row.pages.includes(page)).map((row) => {
+  return STATEMENTS.filter((row) => onPage(row.pages, page)).map((row) => {
     const kind = FLOOD_STATEMENT_KIND[row.id];
     const posedSeqs = pageEntries.filter((e) => isPosing(e) && e.statementId === row.id).map((e) => e.seq);
     const answers = pageEntries.filter((e): e is StatementAnsweredEntry => isAnswer(e) && e.statementId === row.id).map(answerOf);

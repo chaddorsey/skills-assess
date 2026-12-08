@@ -261,6 +261,9 @@ export interface FloodExternalOptions {
   dispatch(request: ActionRequest): LadderDispatchHandle;
   // The page (a flood page id).
   readonly page: string;
+  // Plan 019, unit F5: the page now, when it changes with the record (the open page's view page of the map in view,
+  // features/open-statements.ts). Absent: `page`, as before.
+  readonly pageOf?: () => string;
   // The flood adapter's vocabulary: the anchors, regions and series an action may name.
   readonly vocabulary: SimVocabulary;
   // The page switches known (G10 MenuOptions.switches).
@@ -338,7 +341,9 @@ export const floodPosingIntent = (id: string): "rival" | "compare" | null => {
 };
 
 export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
-  const { record, page } = opts;
+  const { record } = opts;
+  // Plan 019, unit F5: the page now (the open view's page of the map in view, with `pageOf`); else the page, as before.
+  const pageNow = (): string => opts.pageOf?.() ?? opts.page;
   const validator = createValidator(opts.vocabulary);
   const claimsInput = (menusFor: readonly string[]) => ({
     map: FLOOD_CLAIM_MAP,
@@ -347,11 +352,11 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     menusFor,
     ...(opts.switches ? { switches: opts.switches } : {}),
   });
-  const snapshot = (menusFor: readonly string[] = []): FloodSnapshot => buildFloodSnapshot(record.entries(), page, claimsInput(menusFor));
+  const snapshot = (menusFor: readonly string[] = []): FloodSnapshot => buildFloodSnapshot(record.entries(), pageNow(), claimsInput(menusFor));
   // The claims part a pick is held to: taken now, with the picked claim's menu.
   const partForPick = (pick: unknown): ClaimsSnapshot => {
     const claim = isPlain(pick) && typeof pick.claim === "string" && FLOOD_CLAIM_MAP.claims.some((c) => c.id === pick.claim) ? [pick.claim] : [];
-    return buildFloodSnapshot(record.entries(), page, claimsInput(claim)).claims!;
+    return buildFloodSnapshot(record.entries(), pageNow(), claimsInput(claim)).claims!;
   };
 
   const refuse = (input: unknown, code: ProposalRejection, reason: string, form: "intent" | "actions" | null, stage: "proposal" | "statement" = "proposal"): FloodProposalResult => {
@@ -515,7 +520,7 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     const entries = record.entries();
     const raw = input.pick as Record<string, unknown>;
     const claim = typeof raw.claim === "string" && FLOOD_CLAIM_MAP.claims.some((c) => c.id === raw.claim) ? [raw.claim] : [];
-    const part = buildFloodSnapshot(entries, page, { ...claimsInput(claim), moves: LADDER_PROPOSAL_MOVES }).claims!;
+    const part = buildFloodSnapshot(entries, pageNow(), { ...claimsInput(claim), moves: LADDER_PROPOSAL_MOVES }).claims!;
     const checked = checkPick(part, input.pick, carriedOf(input as { intent?: unknown; actions?: readonly unknown[] }), LADDER_PROPOSAL_MOVES, "proposal");
     if (!checked.ok) return refuse(input, checked.code, checked.reason, input.intent !== undefined ? "intent" : input.actions !== undefined ? "actions" : null);
     const r = startLadder(input, checked.pick, "model", null, hold);
@@ -600,6 +605,7 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
     const pick = input.pick;
     const entries = record.entries();
     const claim = FLOOD_CLAIM_MAP.claims.some((c) => c.id === pick.claim) ? [pick.claim] : [];
+    const page = pageNow();
     const part = buildFloodSnapshot(entries, page, ruleInput(claim)).claims!;
     const carried = carriedOf(input);
     const checked: PickCheck =

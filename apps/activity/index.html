@@ -59,6 +59,71 @@
         height: 100%;
         border: 0;
       }
+      /* Plan 016, unit L2: a companion simulation (features/companion.ts, only with companion=): a tab row above the
+         stage, then the frames, one shown at a time, each at the stage's full width. */
+      .surface[data-companion] .surface-sim {
+        display: flex;
+        flex-direction: column;
+      }
+      .surface[data-companion] .sim-frame,
+      .companion-frame {
+        display: block;
+        flex: 1 1 0;
+        min-height: 0;
+        width: 100%;
+        height: auto;
+        border: 0;
+      }
+      .surface[data-companion] .sim-frame[hidden],
+      .companion-frame[hidden] {
+        display: none;
+      }
+      .companion-tabs {
+        flex: 0 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 12px;
+        padding: 6px 8px 0;
+        border-bottom: 1px solid var(--frame-edge);
+        background: #f7f4ef;
+        font: 14px/1.2 system-ui, sans-serif;
+        color: #2f2a24;
+      }
+      .companion-tablist {
+        display: flex;
+        gap: 4px;
+      }
+      .companion-tab {
+        padding: 6px 12px;
+        border: 1px solid var(--frame-edge);
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+        background: #ece8e1;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .companion-tab[aria-selected="true"] {
+        background: #fff;
+        font-weight: 600;
+      }
+      .companion-tab:disabled {
+        color: #8a8178;
+        cursor: not-allowed;
+      }
+      .companion-tab:focus-visible {
+        outline: 3px solid #1a5fb4;
+        outline-offset: 1px;
+      }
+      .companion-reason {
+        margin: 0 0 4px;
+        font-size: 13px;
+        color: #5a5147;
+      }
+      .companion-reason[hidden] {
+        display: none;
+      }
       .surface-prompt {
         grid-column: 2;
         grid-row: 2;
@@ -101,7 +166,8 @@
          card's larger view (.resource-view) opens over the simulation only on
          the student's click. Unit P4's cards in our column are gone, so the
          column no longer widens for them. */
-      .surface[data-tray="flood"] {
+      .surface[data-tray="flood"],
+      .surface[data-tray="wildfire"] {
         grid-template-columns: var(--home-width) minmax(0, 1fr) var(--tray-width, 176px);
       }
       .surface-tray {
@@ -206,6 +272,39 @@
       .resource-view-body > p {
         max-width: 30em;
         margin: 0.5em 0 0;
+      }
+      /* Plan 019, unit R2: a card's pictures, with pictures=1 only (internal
+         testing; features/resources.ts). A thumbnail under the tray item's
+         title; in the larger view, the pictures after the words, each whole
+         and as large as the view allows. A picture whose file is missing is
+         removed by the page, so nothing here shows an empty box. */
+      .tray-thumb {
+        display: block;
+        width: 100%;
+        max-height: 72px;
+        margin-top: 4px;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+      .tray-thumb:not([data-loaded]),
+      .resource-view-picture:not([data-loaded]) {
+        display: none;
+      }
+      .resource-view-media {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .resource-view-picture,
+      .resource-view-video {
+        display: block;
+        flex: 1 1 320px;
+        min-width: 0;
+        max-width: 100%;
+        max-height: 52vh;
+        object-fit: contain;
+        border-radius: 8px;
       }
       .resource-view-title {
         display: flex;
@@ -329,6 +428,22 @@
         color: #2f2a24;
         font: 600 13px/1.2 system-ui, sans-serif;
         cursor: pointer;
+      }
+      /* Plan 019, unit G2b (docs/completion/019-G2b.md, fault 1): wildfire's
+         thinking region at 1440x900 with its defaults profile on is taller
+         than its box (DF3 measured scrollHeight 724 against clientHeight 584)
+         and scrolls inside itself. Its primary row ("That's what I think",
+         "I still think this", the status) stays in the region's view while
+         the region scrolls: it sticks to the region's bottom edge whenever it
+         would fall below it (for example once saved runs are attached).
+         Layout only: no word, order of controls or behaviour changes; the
+         row's size and place are unchanged whenever it is already in view.
+         Only thinking.ts's think box has this row (wildfire, engine=causal). */
+      .surface-thinking > .thinking-box[data-box="think"] > div:last-child {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        background: #faf8f4;
       }
       /* Plan 005, unit V3: the saved items attached to the idea, inside the
          think box. Design pass (docs/completion/DESIGN-saved-runs.md): the
@@ -646,6 +761,82 @@
         font: 400 11.5px/1.3 system-ui, sans-serif;
         color: #2f2a24;
       }
+      /* Plan 018, units RR1 and RR1b: flood's shelf (a flood page with our
+         column: statements=1 or facts=1). The owner (plan 018, "Amendment
+         2026-12-06 (owner: plan 019 answered; flood's saved-runs shelf
+         placement)"): under "What I think" in the left column. main.ts puts
+         the thinking region and the shelf in one stack, .surface-left, in the
+         column's top cell above Hazbot's home (which keeps its place and
+         168 px): the stack ends a gap above the home, so nothing in it
+         reaches Hazbot. The shelf takes the column's full width and the
+         height left below the thinking region (never less than
+         --saved-min-height); when the statement card makes the thinking
+         region taller than its share, the region scrolls, as it already did
+         at its own limit. The shelf's list of cards scrolls inside it as on
+         wildfire. Wildfire's shelf (above) is unchanged. */
+      .surface-left {
+        /* The heading, the save row and one closed card, whole. */
+        --saved-min-height: 230px;
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap);
+        height: calc(100% - var(--home-height) - var(--gap));
+        min-height: 0;
+        margin-left: 12px;
+      }
+      .surface-left > .surface-thinking {
+        flex: 0 1 auto;
+        align-self: stretch;
+        min-height: 0;
+        max-height: none;
+        margin-left: 0;
+      }
+      /* Plan 019, unit DF3 (the open item from 019-F1's orchestrator review):
+         with the sentence starter shown (starters=1 and drafts=1, both in
+         flood's defaults profile) the words box was 39 px taller than its
+         share of the stack at 1440x900, so Save sat below the region's fold
+         (docs/completion/019-DF3.md). Layout only, in this stack only (flood
+         and the Lab; wildfire's box is not in it): Save sits at the end of the
+         run-slot row instead of on a row of its own, and the starter's three
+         lists are a little shorter. No word, order of controls or behaviour
+         changes; the status line follows Save, on its own line. */
+      .surface-left .thinking-box > select[id$="-run"] {
+        display: inline-block;
+        width: calc(100% - 72px);
+        vertical-align: middle;
+      }
+      .surface-left .thinking-box > select[id$="-run"] + .thinking-save {
+        width: 66px;
+        margin: 0 0 0 6px;
+        vertical-align: middle;
+      }
+      .surface-left .thinking-box > select[id$="-run"] + .thinking-save + .thinking-status:not(:empty) {
+        display: block;
+        margin: 4px 0 0;
+      }
+      .surface-left .thinking-frame {
+        row-gap: 3px;
+      }
+      .surface-left .thinking-frame select {
+        padding-top: 2px;
+        padding-bottom: 2px;
+      }
+      .surface-left .saved-runs-save {
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+      }
+      .surface-left > .saved-runs {
+        flex: 1 1 auto;
+        width: auto;
+        height: auto;
+        min-height: var(--saved-min-height);
+        margin-right: 0;
+        align-self: stretch;
+      }
       .saved-runs-heading {
         flex: none;
         margin: 0 2px;
@@ -901,11 +1092,81 @@
       .saved-card-differs {
         font-weight: 600;
       }
+      /* Plan 019, unit N1: a card's note, at its bottom, outside the
+         <details> (it shows whether the card is open or closed): the note
+         itself (pressing it edits it), or the owner's text link "Add a note"
+         (quiet, as "Remove from shelf"), or the field. While the field is
+         open the card takes the whole row, as an opened card does, and its
+         picture the opened card's height, so the field is wide enough to
+         type in on wildfire's narrow shelf. */
+      .saved-card-note {
+        /* Tight: an opened card with its note line still fits flood's
+           1280x800 shelf beside the statement card (flood-saved-runs). */
+        padding: 0 6px 2px;
+        font-size: 10.5px;
+        line-height: 1.25;
+      }
+      .saved-card-add-note,
+      .saved-card-note-text {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+      }
+      .saved-card-add-note {
+        color: #5a5147;
+        font: 500 11px/1.15 system-ui, sans-serif;
+        text-decoration: underline;
+      }
+      .saved-card-add-note:hover {
+        color: #2f2a24;
+      }
+      .saved-card-note-text {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        color: #2f2a24;
+        font: 400 10.5px/1.25 system-ui, sans-serif;
+        overflow-wrap: anywhere;
+        cursor: text;
+      }
+      .saved-card-note-text:hover {
+        background: #f6f2ec;
+      }
+      .saved-card-note-prompt {
+        display: block;
+        margin: 2px 0;
+        font-weight: 600;
+      }
+      .saved-card-note-input {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 2px 0 0;
+        padding: 3px 5px;
+        border: 1px solid rgba(52, 44, 34, 0.45);
+        border-radius: 4px;
+        background: #fff;
+        color: #2f2a24;
+        font: 400 11px/1.25 system-ui, sans-serif;
+      }
+      .saved-card.saved-card-noting {
+        grid-column: 1 / -1;
+      }
+      .saved-card.saved-card-noting .saved-card-thumb {
+        height: 60px;
+        aspect-ratio: auto;
+      }
       /* Plan 005, unit V8: the replay viewer. A modal dialog over the live
          simulation's box (its position and size are set when it opens); the
          rest of the page is inert under it (amendment 75: everything else
          waits). The second frame fills the stage and takes no pointer or
-         focus: the controls below it are the student's. */
+         focus: the controls below it are the student's (except a frame in
+         the simulation's replay mode, plan 019 N3, below). */
       .replay-viewer {
         position: fixed;
         inset: auto;
@@ -951,6 +1212,12 @@
         height: 100%;
         border: 0;
         pointer-events: none;
+      }
+      /* Plan 019, unit N3: a replay frame in the simulation's replay mode (its
+         own patch disables every control that would change the run) takes the
+         student's pointer, so its tabs flip as in a live run. */
+      .replay-frame[data-interactive="true"] {
+        pointer-events: auto;
       }
       .replay-viewer-controls {
         display: grid;

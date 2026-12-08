@@ -50,6 +50,7 @@ import {
 import { deriveRuns } from "../sims/wildfire-model/run-data";
 import type { EvidenceRecord } from "../evidence/record";
 import { attachmentsOf, currentAttachments, latestThink, shelf, type Attachment } from "../evidence/saved";
+import { citedRunNumbers } from "../evidence/refs";
 import { SAVED_RUNS_WORDS, cardModel } from "./saved-runs";
 import type { FeatureContext } from "../main";
 
@@ -317,7 +318,8 @@ export function planKeepAttachments(entries: readonly EvidenceEntry[], newSeq: n
 }
 
 // The runs an old-slot citation names (K4: kept until the student removes it).
-export const citedRuns = (evidence: readonly EvidenceRef[]): number[] => evidence.flatMap((e) => (e.kind === "run" ? [e.run] : []));
+// Plan 016, unit L6c (b): through evidence/refs.ts (an `item` reference is not a run number of this page's simulation).
+export const citedRuns = (evidence: readonly EvidenceRef[]): number[] => citedRunNumbers(evidence);
 
 // ---- DOM ---------------------------------------------------------------------------------
 

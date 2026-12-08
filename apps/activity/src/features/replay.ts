@@ -45,15 +45,44 @@
 // Seeking forward advances; seeking backward loads the record again and
 // advances from the first tick. Closing destroys the frame, mid-seek too.
 //
+// Plan 019, unit N2 (checkpoints): when the simulation's replay instance has
+// checkpoints (sim-host `Replayer.checkpoint` / `restore`, present only when
+// its run hook has them: wildfire patch 0006, flood patch 0003), the viewer
+// keeps one at tick 0 and at every CHECKPOINT_EVERY-th tick the replay
+// reaches, under CHECKPOINT_MAX checkpoints and CHECKPOINT_MAX_BYTES; at
+// either cap it keeps every other one and doubles the interval. A backward
+// seek puts the replay back to the nearest checkpoint at or before the tick
+// asked for and advances from there; a forward seek past a checkpoint ahead
+// of the replay starts from it. A checkpoint is the instance's own object,
+// kept until the viewer closes or the record is loaded again. Without the
+// members (or when a restore is refused) the viewer does as above.
+//
+// Plan 019, unit N3 (the replay is the simulation): when the simulation's
+// member has a `replayView` (evidence/run-record.ts `SimReplayView`), the
+// replay frame loads with the simulation's replay mode on (its own patch:
+// wildfire 0007, flood 0004, which disables every control that would change
+// the run) and is not inert, so the student flips the simulation's own tabs,
+// opens a gauge and moves the camera as in a live run; the graphs follow the
+// replayed tick, and the checkpoints carry them. The replay frame is still
+// wired to nothing (R14): what the student does in it reaches no record, and
+// no `replay` entry is added for it. Without the member, inert as before.
+// The dialog exists only while the viewer is open: built at the opening,
+// removed at the close (as features/resources.ts's view), so no closed
+// <dialog> sits on a page that has saved runs.
+//
+// Plan 018, unit RR1: the piece's check and unpacking, the replay frame's
+// query, the model time per tick and the digest come from the simulation's
+// `runRecord` member (features/run-record.ts); this file imports nothing of
+// any one simulation. The viewer works for any simulation that declares one.
+//
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
 import type { EvidenceDraft, EvidenceEntry, ReplayCheckedEntry, ReplayResult, SavedEntry } from "@hazbot/contracts";
-import type { Bridge, Replayer } from "@hazbot/sim-host";
-import { replayQuery, unpackRun } from "@hazbot/sim-host/sims/wildfire-model";
+import type { Bridge, Replayer, ReplayCheckpoint } from "@hazbot/sim-host";
 import type { ContentStore } from "../evidence/content";
-import { browserEngine, digestOf, sameEngine, type BrowserEngine } from "../evidence/digest";
-import { isReplayPiece, type ReplayPiece } from "../evidence/saved";
+import { browserEngine, sameEngine, type BrowserEngine } from "../evidence/digest";
 import { createReplayFrame } from "../sim-frame";
+import { runRecordOf, type RunPiece, type RunPieceCommon, type SimRunRecord } from "./run-record";
 
 // ---- Pure: the words -----------------------------------------------------------------------
 
@@ -252,14 +281,18 @@ export interface ReplayOfferInput {
   readonly build: string | null;
   // The live run is running (not paused, not ended).
   readonly running: boolean;
+  // Plan 018, RR1: the simulation's member; absent, the default simulation's.
+  readonly member?: SimRunRecord | null;
 }
 
 export function replayOffer(x: ReplayOfferInput): ReplayOffer {
   if (!x.saved.reproducible) return { shown: false, why: notReproducibleWords(x.saved.reason) };
   if (x.piece === undefined || x.build === null) return { shown: false, why: null };
-  if (!isReplayPiece(x.piece)) return { shown: false, why: REPLAY_WORDS.noRecord };
+  const member = x.member ?? runRecordOf();
+  const piece: unknown = x.piece;
+  if (!member || !member.isPiece(piece)) return { shown: false, why: REPLAY_WORDS.noRecord };
   // V7: the patch series' identity is the build's script name (a content hash).
-  if (x.piece.build !== x.build) return { shown: false, why: REPLAY_WORDS.otherBuild };
+  if ((piece as RunPiece).build !== x.build) return { shown: false, why: REPLAY_WORDS.otherBuild };
   if (x.running) return { shown: true, enabled: false, why: REPLAY_WORDS.whileRunning };
   return { shown: true, enabled: true, why: null };
 }
@@ -285,7 +318,7 @@ export type CheckOutcome =
   // Another browser engine than the save's: nothing compared, nothing recorded.
   | { readonly kind: "not-checked" };
 
-export function checkOutcome(digest: string, piece: Pick<ReplayPiece, "digest" | "engine">, here: BrowserEngine): CheckOutcome {
+export function checkOutcome(digest: string, piece: Pick<RunPieceCommon, "digest" | "engine">, here: BrowserEngine): CheckOutcome {
   if (!sameEngine(here, piece.engine)) return { kind: "not-checked" };
   return { kind: "checked", result: digest === piece.digest ? "exact" : "differs" };
 }
@@ -294,13 +327,7 @@ export function checkOutcome(digest: string, piece: Pick<ReplayPiece, "digest" |
 // tick (its record ends there). The scrubber spans 0..last either way.
 export const openingTick = (itemKind: "run" | "moment", lastTick: number): number => (itemKind === "moment" ? lastTick : 0);
 
-// Model minutes after each count of ticks: times[0] = 0, times[n] = the sum of the first n steps.
-export function tickTimes(steps: readonly number[]): number[] {
-  const out = [0];
-  let t = 0;
-  for (const s of steps) out.push((t += s));
-  return out;
-}
+export { tickTimes } from "../evidence/run-card";
 
 const hourOf = (minutes: number): number => Math.floor(minutes / 60);
 
@@ -321,6 +348,81 @@ export const replayDraft = {
   closed: (item: string, tick: number | null): EvidenceDraft => ({ kind: "replay", item, op: "closed", tick }),
 };
 
+// ---- Pure: the checkpoints a replay keeps (plan 019, unit N2) ---------------------------------
+
+// A checkpoint at every this many ticks to begin with.
+export const CHECKPOINT_EVERY = 10;
+// At most this many checkpoints, holding at most this many bytes (as each
+// instance counts them: wildfire about 33 bytes a cell, flood 64).
+export const CHECKPOINT_MAX = 48;
+export const CHECKPOINT_MAX_BYTES = 128 * 1024 * 1024;
+
+export interface CheckpointStore {
+  // The interval now (doubled at each thinning); Infinity once none can be kept.
+  every(): number;
+  // The tick at which the next checkpoint after `tick` falls due.
+  nextDue(tick: number): number;
+  // Keeps `cp` when one is due at its tick; returns whether it was kept.
+  keep(cp: ReplayCheckpoint): boolean;
+  // The kept checkpoint with the most ticks not more than `tick`, or null.
+  atOrBefore(tick: number): ReplayCheckpoint | null;
+  // The ticks kept, ascending, and the bytes held.
+  ticks(): number[];
+  bytes(): number;
+  clear(): void;
+}
+
+export function createCheckpointStore(o: { every?: number; max?: number; maxBytes?: number } = {}): CheckpointStore {
+  const first = o.every ?? CHECKPOINT_EVERY;
+  const max = o.max ?? CHECKPOINT_MAX;
+  const maxBytes = o.maxBytes ?? CHECKPOINT_MAX_BYTES;
+  let every = first;
+  let list: ReplayCheckpoint[] = [];
+  const sum = (xs: readonly ReplayCheckpoint[]): number => xs.reduce((n, cp) => n + cp.bytes, 0);
+  return {
+    every: () => every,
+    nextDue: (tick) => (Number.isFinite(every) ? (Math.floor(tick / every) + 1) * every : Number.POSITIVE_INFINITY),
+    keep(cp) {
+      if (!Number.isFinite(every) || cp.ticks % every !== 0 || list.some((k) => k.ticks === cp.ticks)) return false;
+      if (cp.bytes > maxBytes) {
+        // One alone is over the cap: keep none (today's behaviour).
+        every = Number.POSITIVE_INFINITY;
+        list = [];
+        return false;
+      }
+      let next = [...list, cp].sort((a, b) => a.ticks - b.ticks);
+      while (next.length > max || sum(next) > maxBytes) {
+        every *= 2;
+        next = next.filter((k) => k.ticks % every === 0);
+      }
+      list = next;
+      return list.includes(cp);
+    },
+    atOrBefore(tick) {
+      let best: ReplayCheckpoint | null = null;
+      for (const cp of list) if (cp.ticks <= tick && (best === null || cp.ticks > best.ticks)) best = cp;
+      return best;
+    },
+    ticks: () => list.map((cp) => cp.ticks),
+    bytes: () => sum(list),
+    clear() {
+      list = [];
+      every = first;
+    },
+  };
+}
+
+// How a settled seek reached its tick (the viewer's status; N2's measurements).
+export interface SeekTrace {
+  readonly from: number | null;
+  readonly to: number;
+  // "load": the record loaded again, from tick 0; "checkpoint": from a kept
+  // checkpoint at `restoredAt`; "advance": on from where the replay was.
+  readonly via: "load" | "checkpoint" | "advance";
+  readonly restoredAt: number | null;
+  readonly ms: number;
+}
+
 // ---- DOM: the viewer -------------------------------------------------------------------------
 
 export type RunPort = Bridge["run"];
@@ -334,14 +436,17 @@ export interface ReplayViewerOptions {
   readonly frameTitle?: string;
   // Where the dialog goes; default document.body.
   readonly host?: HTMLElement;
-  // The live frame, whose box the viewer covers.
-  readonly liveFrame?: HTMLElement;
+  // The live frame, whose box the viewer covers. Plan 016, unit L6c: or a function giving it at the opening (on a page
+  // with a companion, the frame of the model in view).
+  readonly liveFrame?: HTMLElement | (() => HTMLElement | null);
   readonly userAgent?: string;
   // Told after every change of what the viewer shows (cards re-render).
   readonly onChange?: () => void;
   // True when the viewer may not open now (saved-runs.ts: the live run is
   // running; amendment 75). Checked again at the press.
   readonly blocked?: () => boolean;
+  // Plan 018, RR1: the simulation's member; absent, that of `simKey`'s adapter.
+  readonly member?: SimRunRecord;
 }
 
 export interface ReplayViewerStatus {
@@ -378,32 +483,49 @@ const SLICE_MS = 8;
 // A whole run plays in about this long (Play; the scrubber seeks as fast as it can).
 const PLAY_MS = 10_000;
 const PLAY_MAX_TICKS = 4;
+// The seeks a viewer's status reports, at most.
+const SEEK_TRACES = 50;
 
 export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const W = REPLAY_WORDS;
   const ua = o.userAgent ?? navigator.userAgent;
+  const member: SimRunRecord | null = o.member ?? runRecordOf({ key: o.simKey });
 
-  // ---- the dialog (built once, filled per opening)
-  const dialog = el("dialog", { class: "replay-viewer", "data-testid": "replay-viewer", "aria-labelledby": "replay-viewer-title" });
-  const head = el("div", { class: "replay-viewer-head" });
-  const title = el("h2", { id: "replay-viewer-title", class: "replay-viewer-title", "data-testid": "replay-viewer-title" });
-  const closeButton = el("button", { type: "button", class: "replay-viewer-close", "data-testid": "replay-close" }, W.close);
-  head.append(title, closeButton);
-  const stage = el("div", { class: "replay-viewer-stage", "data-testid": "replay-viewer-stage" });
-  const controls = el("div", { class: "replay-viewer-controls" });
-  const playButton = el("button", { type: "button", class: "replay-viewer-play", "data-testid": "replay-play" }, W.play);
-  const scrubber = el("input", { type: "range", class: "replay-viewer-scrubber", "data-testid": "replay-scrubber", "aria-label": W.scrubber, min: "0", max: "0", step: "1", value: "0" });
-  const position = el("span", { class: "replay-viewer-position", "data-testid": "replay-position" });
-  controls.append(playButton, scrubber, position);
-  const message = el("p", { class: "replay-viewer-message", role: "status", "aria-live": "polite", "data-testid": "replay-message" });
-  dialog.append(head, stage, controls, message);
-  (o.host ?? document.body).append(dialog);
+  // ---- the dialog: built at each opening, removed at the close (N3)
+  interface ViewerDom {
+    readonly dialog: HTMLDialogElement;
+    readonly title: HTMLHeadingElement;
+    readonly stage: HTMLDivElement;
+    readonly playButton: HTMLButtonElement;
+    readonly scrubber: HTMLInputElement;
+    readonly position: HTMLSpanElement;
+    readonly message: HTMLParagraphElement;
+  }
+  let dom: ViewerDom | null = null;
+  const buildDialog = (): ViewerDom => {
+    const dialog = el("dialog", { class: "replay-viewer", "data-testid": "replay-viewer", "aria-labelledby": "replay-viewer-title" });
+    const head = el("div", { class: "replay-viewer-head" });
+    const title = el("h2", { id: "replay-viewer-title", class: "replay-viewer-title", "data-testid": "replay-viewer-title" });
+    const closeButton = el("button", { type: "button", class: "replay-viewer-close", "data-testid": "replay-close" }, W.close);
+    head.append(title, closeButton);
+    const stage = el("div", { class: "replay-viewer-stage", "data-testid": "replay-viewer-stage" });
+    const controls = el("div", { class: "replay-viewer-controls" });
+    const playButton = el("button", { type: "button", class: "replay-viewer-play", "data-testid": "replay-play" }, W.play);
+    const scrubber = el("input", { type: "range", class: "replay-viewer-scrubber", "data-testid": "replay-scrubber", "aria-label": W.scrubber, min: "0", max: "0", step: "1", value: "0" });
+    const position = el("span", { class: "replay-viewer-position", "data-testid": "replay-position" });
+    controls.append(playButton, scrubber, position);
+    const message = el("p", { class: "replay-viewer-message", role: "status", "aria-live": "polite", "data-testid": "replay-message" });
+    dialog.append(head, stage, controls, message);
+    wire({ dialog, closeButton, playButton, scrubber });
+    (o.host ?? document.body).append(dialog);
+    return { dialog, title, stage, playButton, scrubber, position, message };
+  };
 
   // ---- one opening's state
   interface Opening {
     readonly saved: SavedEntry;
-    readonly piece: ReplayPiece;
-    readonly record: NonNullable<ReturnType<typeof unpackRun>>;
+    readonly piece: RunPiece;
+    readonly record: { readonly ticks: number };
     readonly frame: HTMLIFrameElement;
     readonly replayer: Replayer;
     readonly times: number[];
@@ -416,6 +538,11 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     // Bumped by every new seek, play and the close: a running drive stops at its next yield.
     generation: number;
     closed: boolean;
+    // N2: the checkpoints kept since the record was last loaded, and how the
+    // last drive began (for the seek's trace).
+    readonly checkpoints: CheckpointStore;
+    via: SeekTrace["via"];
+    restoredAt: number | null;
   }
   let cur: Opening | null = null;
 
@@ -426,7 +553,9 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
 
   const render = (): void => {
     const c = cur;
-    if (!c) return;
+    const d = dom;
+    if (!c || !d) return;
+    const { dialog, playButton, scrubber, position, message } = d;
     const busy = c.phase === "loading" || c.phase === "seeking" || c.phase === "failed" || c.tick === null;
     playButton.textContent = c.phase === "playing" ? W.pause : W.play;
     playButton.disabled = busy || (c.phase !== "playing" && c.tick === c.lastTick);
@@ -446,11 +575,41 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const yieldFor = (c: Opening, gen: number) => (): Promise<void> =>
     c.closed || c.generation !== gen ? Promise.reject(new Closed()) : new Promise<void>((r) => setTimeout(r, 0));
 
-  // Advances the loaded replay to `to` (sliced), or loads it again first when `to` is behind.
-  // `sliced`: in 8 ms slices with a yield between (a seek; K13); otherwise in
-  // one call (Play's step to the next frame: one redraw of the replay frame).
+  // N2: a checkpoint of the replay where it is now, when one is due there.
+  const keepCheckpoint = (c: Opening): void => {
+    if (!c.replayer.checkpoint || c.tick === null || c.tick % c.checkpoints.every() !== 0) return;
+    const cp = c.replayer.checkpoint();
+    if (cp && cp.ticks === c.tick) c.checkpoints.keep(cp);
+  };
+
+  // N2: puts the replay back to a kept checkpoint; false (and the checkpoints
+  // dropped) when the instance refuses it.
+  const restoreTo = (c: Opening, cp: ReplayCheckpoint): boolean => {
+    const refused = c.replayer.restore ? c.replayer.restore(cp) : "no restore";
+    if (refused !== null) {
+      checkpointFailures.push(refused);
+      c.checkpoints.clear();
+      return false;
+    }
+    c.tick = cp.ticks;
+    c.via = "checkpoint";
+    c.restoredAt = cp.ticks;
+    return true;
+  };
+
+  // Advances the loaded replay to `to` (sliced). When `to` is behind: from the
+  // nearest kept checkpoint at or before it (N2), or else loads the record
+  // again first. `sliced`: in 8 ms slices with a yield between (a seek; K13);
+  // otherwise in one call (Play's step to the next frame: one redraw of the
+  // replay frame).
   const driveTo = async (c: Opening, to: number, gen: number, sliced = true): Promise<boolean> => {
-    if (c.tick === null || to < c.tick) {
+    c.via = "advance";
+    c.restoredAt = null;
+    // N2: a kept checkpoint nearer `to` than the replay is (behind it, or ahead of it on the way).
+    const near = c.tick === null ? null : c.checkpoints.atOrBefore(to);
+    const useNear = near !== null && c.tick !== null && (to < c.tick || near.ticks > c.tick);
+    if (!(useNear && restoreTo(c, near)) && (c.tick === null || to < c.tick)) {
+      c.checkpoints.clear();
       const refused = await Promise.race([
         c.replayer.load(c.record),
         sleep(RECORD_LOAD_LIMIT_MS).then(() => "the replay instance did not finish loading the record"),
@@ -463,9 +622,14 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
         return false;
       }
       c.tick = 0;
+      c.via = "load";
+      keepCheckpoint(c);
     }
-    if (to > c.tick) {
-      const r = await c.replayer.advanceTo(to, sliced ? { sliceMs: SLICE_MS, yieldTo: yieldFor(c, gen) } : {});
+    // On to `to`, stopping at each tick a checkpoint falls due (N2; without
+    // checkpoints, in one drive as before).
+    while (to > c.tick!) {
+      const stop = c.replayer.checkpoint ? Math.min(to, c.checkpoints.nextDue(c.tick!)) : to;
+      const r = await c.replayer.advanceTo(stop, sliced ? { sliceMs: SLICE_MS, yieldTo: yieldFor(c, gen) } : {});
       if (c.closed || c.generation !== gen) throw new Closed();
       c.tick = r.progress?.ticks ?? c.tick;
       if (!r.ok) {
@@ -474,6 +638,7 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
         failures.push(r.reason ?? "the replay stopped");
         return false;
       }
+      keepCheckpoint(c);
     }
     return true;
   };
@@ -482,7 +647,7 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const checkAtEnd = async (c: Opening): Promise<void> => {
     if (c.tick !== c.lastTick) return;
     const state = c.replayer.modelState();
-    const digest = state ? await digestOf(state).catch(() => null) : null;
+    const digest = state && member ? await member.digest(state).catch(() => null) : null;
     if (c.closed) return;
     if (digest === null) {
       c.text = W.stopped;
@@ -503,6 +668,8 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   // A settled seek (the scrubber's `change`), or the opening's first move.
   const seek = async (c: Opening, to: number): Promise<void> => {
     const gen = ++c.generation;
+    const from = c.tick;
+    const began = performance.now();
     c.phase = "seeking";
     c.text = W.seeking;
     changed();
@@ -514,6 +681,8 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
       // The check first, so "ready" at the last tick always carries its result.
       await checkAtEnd(c);
       if (c.closed || c.generation !== gen) return;
+      seekTraces.push({ from, to, via: c.via, restoredAt: c.restoredAt, ms: Math.round(performance.now() - began) });
+      if (seekTraces.length > SEEK_TRACES) seekTraces.shift();
       c.phase = "ready";
       changed();
     } catch (e) {
@@ -563,40 +732,46 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     changed();
   };
 
-  playButton.addEventListener("click", () => {
-    const c = cur;
-    if (!c) return;
-    if (c.phase === "playing") pausePlay(c);
-    else if (c.phase === "ready" && c.tick !== null && c.tick < c.lastTick) void play(c);
-  });
-  // Moving the scrubber pauses play; only a settled position (`change`) seeks
-  // and is recorded (K13: once per settled seek, not per scrub movement).
-  scrubber.addEventListener("input", () => {
-    const c = cur;
-    if (c?.phase === "playing") pausePlay(c);
-  });
-  scrubber.addEventListener("change", () => {
-    const c = cur;
-    if (!c || c.closed || c.phase === "loading" || c.phase === "failed") return;
-    const to = Math.max(0, Math.min(c.lastTick, Math.round(Number(scrubber.value))));
-    o.record.append(replayDraft.sought(c.saved.item, to));
-    void seek(c, to);
-  });
-  closeButton.addEventListener("click", () => close());
-  // Escape: the dialog's own cancel, closed the same way.
-  dialog.addEventListener("cancel", (ev) => {
-    ev.preventDefault();
-    close();
-  });
+  // The dialog's controls, wired at each build.
+  function wire(d: { dialog: HTMLDialogElement; closeButton: HTMLButtonElement; playButton: HTMLButtonElement; scrubber: HTMLInputElement }): void {
+    d.playButton.addEventListener("click", () => {
+      const c = cur;
+      if (!c) return;
+      if (c.phase === "playing") pausePlay(c);
+      else if (c.phase === "ready" && c.tick !== null && c.tick < c.lastTick) void play(c);
+    });
+    // Moving the scrubber pauses play; only a settled position (`change`) seeks
+    // and is recorded (K13: once per settled seek, not per scrub movement).
+    d.scrubber.addEventListener("input", () => {
+      const c = cur;
+      if (c?.phase === "playing") pausePlay(c);
+    });
+    d.scrubber.addEventListener("change", () => {
+      const c = cur;
+      if (!c || c.closed || c.phase === "loading" || c.phase === "failed") return;
+      const to = Math.max(0, Math.min(c.lastTick, Math.round(Number(d.scrubber.value))));
+      o.record.append(replayDraft.sought(c.saved.item, to));
+      void seek(c, to);
+    });
+    d.closeButton.addEventListener("click", () => close());
+    // Escape: the dialog's own cancel, closed the same way.
+    d.dialog.addEventListener("cancel", (ev) => {
+      ev.preventDefault();
+      close();
+    });
+  }
 
   const failures: string[] = [];
+  // N2: restores an instance refused (the viewer then loaded the record again), and the last seeks.
+  const checkpointFailures: string[] = [];
+  const seekTraces: SeekTrace[] = [];
 
   async function open(saved: SavedEntry, cardTitle: string): Promise<boolean> {
-    if (cur || viewerOpen(o.record.entries())) return false;
+    if (cur || viewerOpen(o.record.entries()) || !member) return false;
     const line = await o.content.get(saved.item, "replay").catch(() => null);
     const piece = line?.value;
-    if (!isReplayPiece(piece)) return false;
-    const record = unpackRun(piece);
+    if (!member.isPiece(piece)) return false;
+    const record = member.unpack(piece);
     if (!record) return false;
     // Checked again at the press: never while the live run is running, and
     // never a piece of another build (K12; V7: the build's script name).
@@ -605,18 +780,24 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     const start = openingTick(saved.itemKind, lastTick);
     // The interval of amendment 75 begins here, before the frame exists.
     o.record.append(replayDraft.opened(saved.item, start));
+    const d = (dom = buildDialog());
+    const { dialog, title, stage, scrubber } = d;
     title.textContent = viewerTitle(cardTitle);
     scrubber.max = String(lastTick);
     scrubber.value = String(start);
     // Cover the live frame's box (the viewer is over the page; R11).
-    const box = o.liveFrame?.getBoundingClientRect();
+    const live = typeof o.liveFrame === "function" ? o.liveFrame() : o.liveFrame;
+    const box = live?.getBoundingClientRect();
     if (box && box.width > 0 && box.height > 0) {
       dialog.style.left = `${Math.round(box.left)}px`;
       dialog.style.top = `${Math.round(box.top)}px`;
       dialog.style.width = `${Math.round(box.width)}px`;
       dialog.style.height = `${Math.round(box.height)}px`;
     }
-    const frame = createReplayFrame(stage, replayQuery(piece.params, piece), o.simKey, o.frameTitle);
+    // N3: with the simulation's replay view, its replay mode on and the frame usable.
+    const view = member.replayView;
+    const query = member.replayQuery(piece.params, piece);
+    const frame = createReplayFrame(stage, view ? view.query(query) : query, o.simKey, o.frameTitle, { interactive: !!view });
     const replayer = o.run.replayer(frame);
     const c: Opening = {
       saved,
@@ -624,7 +805,7 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
       record,
       frame,
       replayer: replayer!,
-      times: tickTimes(record.steps),
+      times: member.tickMinutes(record),
       lastTick,
       tick: null,
       phase: "loading",
@@ -632,6 +813,9 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
       text: W.loading,
       generation: 0,
       closed: false,
+      checkpoints: createCheckpointStore(),
+      via: "load",
+      restoredAt: null,
     };
     cur = c;
     // (A browser without modal dialogs, such as the unit tests' jsdom, opens it plainly.)
@@ -674,13 +858,18 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     cur = null;
     // The frame is destroyed, mid-seek too (a running drive stops at its next yield).
     c.frame.remove();
-    if (dialog.open) {
-      if (typeof dialog.close === "function") dialog.close();
-      else dialog.removeAttribute("open");
+    // N3: the dialog goes with it.
+    const d = dom;
+    dom = null;
+    if (d) {
+      if (d.dialog.open) {
+        if (typeof d.dialog.close === "function") d.dialog.close();
+        else d.dialog.removeAttribute("open");
+      }
+      d.dialog.remove();
     }
     // The interval of amendment 75 ends here.
     o.record.append(replayDraft.closed(c.saved.item, c.tick));
-    message.textContent = "";
     o.onChange?.();
   }
 
@@ -695,10 +884,18 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   return {
     open,
     close,
-    status: () => ({ ...status(), failures: [...failures], loadMs: [...loadTimes] }) as ReplayViewerStatus,
+    status: () =>
+      ({
+        ...status(),
+        failures: [...failures],
+        loadMs: [...loadTimes],
+        // N2 (read only, for the inspector of a spec): the checkpoints kept now, and the last seeks.
+        checkpoints: cur ? { every: cur.checkpoints.every(), ticks: cur.checkpoints.ticks(), bytes: cur.checkpoints.bytes() } : null,
+        checkpointFailures: [...checkpointFailures],
+        seeks: [...seekTraces],
+      }) as ReplayViewerStatus,
     dispose() {
       close();
-      dialog.remove();
     },
   };
 }

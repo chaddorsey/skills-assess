@@ -41,7 +41,9 @@ export const DEP_SIMS = {
     deps: 'docs/pedagogy/store/authored/dependencies-wildfire.json',
     gaps: 'docs/pedagogy/store/authored/gaps-wildfire.json',
     sheet: 'docs/pedagogy/review/dependencies-wildfire.md',
-    eventFiles: ['apps/activity/src/features/tour.ts', 'apps/activity/src/engine/facts/view.ts'],
+    // Plan 019, unit M2: wildfire's student-act names moved unchanged from features/tour.ts (ACT_EVENTS) to contracts
+    // WILDFIRE_STUDENT_ACTS (was 'apps/activity/src/features/tour.ts').
+    eventFiles: ['packages/contracts/src/sims/wildfire-model.ts', 'apps/activity/src/engine/facts/view.ts'],
   },
   'flooding-model': {
     short: 'flood', name: 'Flood', letter: 'F',

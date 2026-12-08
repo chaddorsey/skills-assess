@@ -172,7 +172,8 @@ describe("the system-view question and its record entry", () => {
     expect(OPENING_QUESTION_IDS).toEqual(["know", "wonder", "connect"]);
     // 22 kinds, `opening` eighteenth, since the merge of saved-runs (docs/completion/MERGE-005-012.md); G16 added none.
     // Plan 018 unit I1 (2026-12-05): 22 -> 23, + `rationale` (a reply to "Why?", TD3), appended last; G16 still adds none.
-    expect(EVIDENCE_KINDS.length).toBe(23);
+    // Plan 019 unit N1 (2026-12-06): 23 -> 24, + `note` (a note on a saved item), before `rationale`; G16 still adds none.
+    expect(EVIDENCE_KINDS.length).toBe(24);
     expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
     const r = floodRecord();
     const a = askSystemView(r, "flooding-model", FLOOD_ANSWER);

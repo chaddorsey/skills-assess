@@ -8,7 +8,7 @@
 //  2. The student runs Heavy rain, Medium storm, to its natural end (the test moves the simulation's own controls and
 //     presses Start, as a student would). The live facts hold ST-F-042's moment (condition C) for that run.
 //  3. The debug handle brings ST-F-042 back beside that run: the card shows the earlier answer, the newer run and the
-//     question (each marked [draft]). Disagree citing run 1, then a "Why?" reply.
+//     question (each marked [draft]; plan 018 unit W1: approved by the owner's marks, now unmarked). Disagree citing run 1, then a "Why?" reply.
 //  4. The literal linked pair (`statement.revisits()`): the earlier stance and the reply, beside run 1. Hazbot did
 //     nothing: no action was dispatched at all (no ring: `pulse` takes only a simulation anchor).
 import type { Frame, FrameLocator, Page } from "@playwright/test";
@@ -98,11 +98,13 @@ test("revisit=1 with drafts=1: a stance, a later run that meets the claim, the c
   expect(await h<string | null>(page, "statement.revisitWhyNot", "ST-F-042", run1.seq)).toBeNull();
   const again = await h<{ statementId: string; posedSeq: number }>(page, "statement.revisit", "ST-F-042", run1.seq);
   expect(again).toMatchObject({ statementId: "ST-F-042" });
-  await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("Earlier you chose: Agree [draft]");
-  await expect(page.getByTestId("statement-revisit-earlier")).toHaveAttribute("data-wording", "draft");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the W3 rows are approved (W3-earlier with choice b), unmarked (was "Earlier you chose: Agree
+  // [draft]" with data-wording "draft", the new-run line ending " [draft]", "What do you think now? [draft]").
+  await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("You said this earlier: Agree");
+  await expect(page.getByTestId("statement-revisit-earlier")).not.toHaveAttribute("data-wording");
   await expect(page.getByTestId("statement-revisit-earlier-run")).toHaveCount(0);
-  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 1: rain heavy, storm 2 days, .* \[draft\]$/);
-  await expect(page.getByTestId("statement-revisit-question")).toHaveText("What do you think now? [draft]");
+  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 1: rain heavy, storm 2 days, .*levees at start \d+$/);
+  await expect(page.getByTestId("statement-revisit-question")).toHaveText("What do you think now?");
   await page.getByTestId("statement-card").screenshot({ path: new URL("revisit-card.png", SHOTS).pathname });
   await page.getByTestId("statement-disagree").click();
   await page.getByTestId("statement-run").selectOption("1");

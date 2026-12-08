@@ -101,19 +101,21 @@ describe("when a claim may be brought back", () => {
 });
 
 describe("with drafts=1 (the owner's review and tests)", () => {
-  it("the card shows the earlier stance beside the new run (W3, marked), then the answer, the evidence request and Why?", () => {
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the W3 rows are approved (W3-earlier with choice b), so the lines are not marked (was: "(W3, marked)",
+  // "Earlier you chose: Agree [draft]", data-wording "draft", "... levees at start 0 [draft]", "What do you think now? [draft]").
+  it("the card shows the earlier stance beside the new run (W3, approved, unmarked), then the answer, the evidence request and Why?", () => {
     const r = setup();
     const m = mount(r, "&ask=1&revisit=1&drafts=1");
     const posed = m.fs.revisit!("ST-F-042", 5);
     expect(posed).toEqual({ statementId: "ST-F-042", posedSeq: 8 });
-    expect(m.q("statement-revisit-earlier")!.textContent).toBe("Earlier you chose: Agree [draft]");
-    expect(m.q("statement-revisit-earlier")!.dataset.wording).toBe("draft");
+    expect(m.q("statement-revisit-earlier")!.textContent).toBe("You said this earlier: Agree");
+    expect(m.q("statement-revisit-earlier")!.dataset.wording).toBeUndefined();
     // The earlier answer cited no run: no "Your evidence then" line.
     expect(m.q("statement-revisit-earlier-run")).toBeNull();
     expect(m.q("statement-revisit-new-run")!.textContent).toBe(
-      "A newer run: Run 1: rain heavy, storm 2 days, starting water level medium, time period past, levees at start 0 [draft]",
+      "A newer run: Run 1: rain heavy, storm 2 days, starting water level medium, time period past, levees at start 0",
     );
-    expect(m.q("statement-revisit-question")!.textContent).toBe("What do you think now? [draft]");
+    expect(m.q("statement-revisit-question")!.textContent).toBe("What do you think now?");
     // Order on the card: earlier stance, statement, new run, question, buttons.
     const order = [...m.q("statement-card")!.children].map((c) => (c as HTMLElement).dataset.testid ?? c.className);
     expect(order.slice(0, 5)).toEqual(["statement-revisit-earlier", "statement-card-text", "statement-revisit-new-run", "statement-revisit-question", "statement-card-responses"]);
@@ -155,14 +157,18 @@ describe("with drafts=1 (the owner's review and tests)", () => {
     r.pause(110, curveSeries(HEAVY_LONG, 337));
     const m = mount(r, "&revisit=1&drafts=1");
     expect(m.fs.revisit!("ST-F-042", openSeq)).not.toBeNull();
-    expect([...app.querySelectorAll('[data-testid="statement-revisit-earlier-run"]')].map((n) => n.textContent)).toEqual(["Your evidence then: Run 1 [draft]"]);
+    // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, unmarked (was "Your evidence then: Run 1 [draft]").
+    expect([...app.querySelectorAll('[data-testid="statement-revisit-earlier-run"]')].map((n) => n.textContent)).toEqual(["Your evidence then: Run 1"]);
     expect(m.q("statement-revisit-new-run")).toBeNull();
     expect(m.q("statement-revisit-question")).not.toBeNull();
   });
 });
 
-describe("without drafts=1 (every W3 row still a draft)", () => {
-  it("the brought-back card is exactly a plain posing's card; the posing entry is the same; nothing marked", () => {
+// Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the W3 rows are approved, so the brought-back card shows its W3 lines without
+// drafts=1, unmarked; without them it is exactly a plain posing's card (was: "every W3 row still a draft", the whole
+// card exactly a plain posing's card).
+describe("without drafts=1 (the W3 rows approved)", () => {
+  it("the brought-back card is a plain posing's card plus its W3 lines, unmarked; the posing entry is the same; nothing marked", () => {
     const a = setup();
     const ma = mount(a, "&ask=1&revisit=1");
     ma.fs.revisit!("ST-F-042", 5);
@@ -171,7 +177,10 @@ describe("without drafts=1 (every W3 row still a draft)", () => {
     const b = setup();
     const mb = mount(b, "&ask=1", other);
     mb.fs.pose("ST-F-042");
-    expect(ma.q("statement-card")!.outerHTML).toBe(mb.q("statement-card")!.outerHTML);
+    expect(ma.q("statement-revisit-earlier")!.textContent).toBe("You said this earlier: Agree");
+    const withoutW3 = ma.q("statement-card")!.cloneNode(true) as HTMLElement;
+    for (const n of withoutW3.querySelectorAll('[data-testid^="statement-revisit-"]')) n.remove();
+    expect(withoutW3.outerHTML).toBe(mb.q("statement-card")!.outerHTML);
     expect(app.querySelector("[data-wording]")).toBeNull();
     const strip = (e: EvidenceEntry) => ({ ...e, at: 0 });
     expect(a.entries().map(strip)).toEqual(b.entries().map(strip));

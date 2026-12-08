@@ -28,18 +28,24 @@
 // region, so the region is exactly the thinking box otherwise. Every control
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_CLAIM_MAP, WILDFIRE_TRIADS, WILDFIRE_CLAIM_PATHS, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import type { OpenView } from "./open-statements";
+import { draftMembersRefusal } from "./scaffold-words";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
-import { createExternal } from "../engine/external/propose";
+import { createExternal, type External } from "../engine/external/propose";
+import { createWildfireSituationsSource, type WildfireSituationsMember } from "../engine/external/wildfire-situations";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
-import { FLOOD_SCAFFOLD_DEFAULTS } from "../engine/external/flood-situations";
+import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
+import { FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
 import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
 import { createFloodTriggerReader } from "../engine/external/flood-triggers";
+import { createRowsSituationsSource, type SituationsReader } from "../engine/external/rows-situations";
+import { situationsReaderFor } from "../engine/external/situation-readers";
 import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/policy/words";
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
@@ -47,6 +53,8 @@ import type { StatementPoser } from "./statement";
 import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type FloodStatement } from "./flood-statement";
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
+import { curriculumFor, resolveSim } from "../curricula/index";
+import { ENGINE_POSES, engineFreeFacts } from "../curricula/parts";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
 
@@ -253,6 +261,11 @@ export function triadsEngineUi(statements: StatementPoser | null): Pick<EngineUi
 // plays (features/tour.ts); the engine does nothing while it is.
 export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementPoser | null = null, busy?: () => boolean): Engine {
   const model = modelParam(pageSearch());
+  // Plan 019, unit F4: with situations=1 and what it needs (engineSituationsRefusal), the situations table is this page's
+  // statement chooser. Plan 019, unit F4b (the owner's engine ruling of 2026-12-07; coexistence option B; was: the
+  // built-in policy is off, as with model=): the policy stays on and yields only its statement posings
+  // (`statementPosing: "external"`). Without situations=1 this is false and nothing below changes.
+  const situationsHere = engineSituationsRefusal(ctx.sim, pageSearch(), true) === null;
   let engine: Engine | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
     engine?.answer(questionId, { choice, text });
@@ -285,7 +298,10 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     places: { thinkingBox: THINKING_BOX },
     statements: WILDFIRE_STATEMENT_POLICY,
     // Unit E8: with `model=` in the URL only proposals act; the policy is off.
+    // Plan 019, unit F4b (was F4's `&& !situationsHere`, the policy off): with the situations table on this page
+    // (situations=1) the policy keeps its prompts, hints and questions and only the table's cards pose statements.
     policy: model.kind === "none",
+    ...(situationsHere ? { statementPosing: "external" as const } : {}),
     // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.
     busy: () => paused.open() || busy?.() === true,
   });
@@ -295,6 +311,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     if (entry.kind === "replay" && entry.op === "closed") paused.schedule(() => engine?.evaluate(), ENGINE_TIMING.debounceMs);
   });
   const e = engine;
+  // Plan 019, unit A3: the claim table is the page's curriculum's claims member (wildfire's map and paths).
+  const curriculumClaims = curriculumFor(ctx.sim)?.claims;
   const external = createExternal({
     record: actions.record,
     engine: e,
@@ -304,11 +322,11 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // carries `ideas` and a proposal may name an approved statement by id.
     statements: WILDFIRE_STATEMENT_POLICY,
     // Plan 012, unit G12: wildfire's claim table, only with `claims=1`.
-    ...(claimsOn(pageSearch()) ? { claims: { map: WILDFIRE_CLAIM_MAP, paths: WILDFIRE_CLAIM_PATHS, switches: knownSwitches(pageSearch()) } } : {}),
+    ...(claimsOn(pageSearch()) && curriculumClaims ? { claims: { map: curriculumClaims.map, paths: curriculumClaims.paths, switches: knownSwitches(pageSearch()) } } : {}),
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;
-  let proposerNote = model.kind === "none" ? "no external proposer (the built-in policy acts)" : "";
+  let proposerNote = model.kind === "none" ? (situationsHere ? "the situations table poses statements (situations=1); the built-in policy acts for everything else" : "no external proposer (the built-in policy acts)") : "";
   if (model.kind === "recorded") {
     const file = parseRecordedFile(RECORDED_PROPOSALS[model.name]);
     if (!(model.name in RECORDED_PROPOSALS)) proposerNote = `no recorded proposals named ${model.name} (known: ${Object.keys(RECORDED_PROPOSALS).join(", ")})`;
@@ -344,9 +362,91 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // Unit E8: what an outside model reads, how it answers, and the recorded stand-in.
     snapshot: () => external.snapshot(),
     propose: async (input: unknown) => plain(await external.propose(input)),
-    proposer: () => plain({ policy: model.kind === "none" ? "on" : "off", note: proposerNote, ...(proposer?.status() ?? {}) }),
+    proposer: () => plain({ policy: model.kind === "none" ? "on" : "off", ...(situationsHere ? { statementPosing: "external" } : {}), note: proposerNote, ...(proposer?.status() ?? {}) }),
   };
+  // Plan 019, unit F4: the situations table's ports, for mountSituations (only with situations=1 and what it needs).
+  if (situationsHere) ENGINE_SITUATION_PORTS.set(ctx.debug, { external });
   return engine;
+}
+
+// ---- Plan 019, unit F4: the situations table on a simulation whose engine poses its statements (wildfire) ----
+//
+// OD6 reversed (plan 019 section 6a): wildfire moves onto the common situations framework, behind `situations=1`.
+// HOW THE TABLE AND THE CAUSAL ENGINE COEXIST (docs/completion/019-F4.md; the owner's sheet
+// docs/pedagogy/review/situations-wildfire.md, "The causal engine and the table"): with situations=1, and what it needs
+// (engine=causal: the engine's card poses the table's cards; claims=1: every pick is held to the claims menu; the
+// curriculum's `situations` member; a facts member with seen-enough moments; no model=, since the page takes one source),
+// the table is the page's ONLY statement chooser. Plan 019, unit F4b (coexistence option B; was F4's option A, the
+// engine created with its built-in policy OFF as with model=): the engine is created with its policy ON and
+// `statementPosing: "external"`, so its prompts, hints and questions act as before but its statement row poses nothing;
+// each card the table delivers is started through the engine's own statement start (engine/external/propose.ts
+// `carryRule`), so the engine's statement rules, budget and quiet interval still decide whether it is posed. Without
+// situations=1 none of this exists: the policy acts as before. With situations=1 but something missing, nothing of the
+// table is mounted, the policy acts as before, and the reason is on `window.__hazbot.situationsRefused`.
+// Debug: `window.__hazbot.situations` = { decisions(), status() }, plain JSON.
+const ENGINE_SITUATION_PORTS = new WeakMap<object, { readonly external: Pick<External, "carryRule"> }>();
+
+// Null when the table can mount on this simulation's page with `search`; otherwise why not, phrased to follow nothing
+// (it starts "situations=1 is refused"). `fromEngine`: asked by mountEngine itself, so engine=causal is on.
+export function engineSituationsRefusal(sim: SimAdapter, search: string, fromEngine = false): string | null {
+  if (!floodSituationsOn(search)) return "situations=1 is off";
+  const adapter = resolveSim(sim);
+  const curriculum = curriculumFor(sim);
+  if (adapter === null || curriculum === null || curriculum.claims?.engine === undefined) return "situations=1 is refused: no engine poses this simulation's statements";
+  if (curriculum.situations === undefined) return `situations=1 is refused: the curriculum "${curriculum.id}" has no situations member`;
+  const moments = (adapter.facts as { readonly seenEnough?: { readonly moments?: unknown } } | undefined)?.seenEnough?.moments;
+  if (typeof moments !== "function") return `situations=1 is refused: the simulation "${adapter.key}" has no facts member with seen-enough moments`;
+  const missing: string[] = [];
+  if (!fromEngine && chooseEngine(search, adapter).kind !== "on") missing.push(`engine=${engineName(adapter) ?? "causal"}`);
+  if (!claimsOn(search)) missing.push("claims=1");
+  if (missing.length > 0) return `situations=1 is refused: it needs ${missing.join(", ")} as well`;
+  if (modelParam(search).kind !== "none") return "situations=1 is refused with model=: the page takes one source, the situations table or a recorded file";
+  return null;
+}
+
+function mountEngineSituations(ctx: Pick<FeatureContext, "sim" | "debug">, actions: Pick<Actions, "record">, search: string): FloodChooser | null {
+  const refuse = (reason: string): null => {
+    ctx.debug.situationsRefused = reason;
+    console.warn(reason);
+    return null;
+  };
+  const why = engineSituationsRefusal(ctx.sim, search);
+  if (why !== null) return refuse(why);
+  const ports = ENGINE_SITUATION_PORTS.get(ctx.debug);
+  const carryRule = ports?.external.carryRule;
+  if (carryRule === undefined) return refuse("situations=1 is refused: the engine is not mounted on this page");
+  const adapter = resolveSim(ctx.sim)!;
+  const curriculum = curriculumFor(ctx.sim)!;
+  const map = curriculum.claims!.map as ClaimMap;
+  const moments = (adapter.facts as { readonly seenEnough: { moments(entries: readonly EvidenceEntry[], m: Pick<ClaimMap, "claims">): never[] } }).seenEnough.moments;
+  const source = createWildfireSituationsSource({
+    record: actions.record,
+    situations: curriculum.situations as WildfireSituationsMember,
+    map,
+    statements: curriculum.statements?.table ?? [],
+    moments: (entries, m) => moments(entries, m),
+    carry: (proposal, meta) => {
+      const r = carryRule(proposal, meta);
+      return r.ok ? { ok: true, supportSeq: r.supportSeq } : { ok: false, reason: r.reason, ...(r.until === undefined ? {} : { until: r.until }) };
+    },
+    // Plan 019, unit F4c: a card the engine refuses on its quiet interval is held until it ends (the common scheduler's
+    // option; docs/completion/019-F4c.md).
+    holdOnQuiet: true,
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    now: Date.now,
+  });
+  ctx.debug.situations = {
+    decisions: () => source.decisions(),
+    status: () => plain({ source: "situations", ...source.status() }),
+  };
+  return {
+    name: "situations",
+    status: () => ({ source: "situations", ...source.status() }),
+    dispose: () => source.dispose(),
+  };
 }
 
 // ---- Plan 014, unit P1: the flood chooser, behind `claims=1` and `model=recorded:<name>` ----
@@ -460,7 +560,12 @@ function floodLadderPorts(search: string, actions: Partial<Pick<Actions, "bindAs
   };
 }
 
-export function mountFloodChooser(
+// Plan 019, unit A7: the chooser of a simulation without an engine, decided by members, never by the key: it needs the
+// simulation's facts member (the situations and the recorded external read the record through flood's facts); the
+// situations source also needs the curriculum's `situations` member (its parameters: the owner's D3 to D10), and the
+// wordless ladder the curriculum's `ladder` member. `mountFloodChooser` is the same function under its old name
+// (main.ts and the unit tests call it so).
+export function mountSituations(
   ctx: Pick<FeatureContext, "sim" | "debug">,
   actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
   page: string,
@@ -469,9 +574,39 @@ export function mountFloodChooser(
   // Plan 018, unit RC1: the page's resource offers (features/resources.ts, resources=1 only), scheduled by the
   // situations table's scaffold when situations=1 mounts; ignored by the recorded path.
   resources: FloodResourcePresenter | null = null,
+  // Plan 019, unit F5: the open view (features/open-statements.ts, open-statements=1 on the open page only), read by
+  // the situations table's chooser; ignored by the recorded path. Absent: exactly as before.
+  openView: OpenView | null = null,
 ): FloodChooser | null {
-  if (ctx.sim.key === "flooding-model" && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources);
-  if (ctx.sim.key !== "flooding-model" || !claimsOn(search)) return null;
+  // Plan 019, unit F2b: the facts member on a simulation whose curriculum names no engine (curricula/parts.ts
+  // `engineFreeFacts`): wildfire's engine is its chooser (mountEngine), though it has a facts member.
+  // Plan 019, unit F4 (named in plan 019's "F2b built 2026-12-07" bullet; was:
+  // `if (engineFreeFacts(resolveSim(ctx.sim)).facts === null) return null;`): on a simulation whose curriculum names the
+  // engine that poses its statements (ENGINE_POSES), situations=1 mounts the situations table with that engine
+  // (mountEngineSituations, above); every other refusal, and every case without situations=1, returns null as before.
+  const free = engineFreeFacts(resolveSim(ctx.sim));
+  if (free.facts === null) return free.missing === ENGINE_POSES && floodSituationsOn(search) ? mountEngineSituations(ctx, actions, search) : null;
+  const curriculum = curriculumFor(ctx.sim);
+  const situations = curriculum?.situations as { readonly defaults: FloodScaffoldDecisions; readonly rows?: unknown } | undefined;
+  // Plan 016, unit L8: the flood scaffold evaluates flood's rows (FLOOD_SITUATION_ROWS) and the flood ladder realises flood's
+  // targets (FLOOD_LADDER_TARGET_TABLE). A curriculum whose situations or ladder member holds other rows or targets (the
+  // Lab face's, PROPOSED: claims/lab-situations.ts, engine/ladder/lab-targets.ts) has no page mount yet: its situations=1
+  // is refused with a stated reason, and flood-ladder=1 starts no ladder for it. Decided by the members, never by the key.
+  const ladder = floodLadderOn(search) && (curriculum?.ladder as { readonly targets?: unknown } | undefined)?.targets === FLOOD_LADDER_TARGET_TABLE;
+  // Plan 019, unit G2d: rows that are not flood's mount through the common source (engine/external/rows-situations.ts)
+  // with the reader their rows name (engine/external/situation-readers.ts); rows with no reader keep L8's refusal.
+  if (situations !== undefined && floodSituationsOn(search) && situations.rows !== FLOOD_SITUATION_ROWS) {
+    const reader = situationsReaderFor(situations.rows);
+    if (reader === null) {
+      const reason = "situations=1 is refused: this simulation's situations rows (plan 016 L8, proposed) have no page mount yet";
+      ctx.debug.floodChooserRefused = reason;
+      console.warn(reason);
+      return null;
+    }
+    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader);
+  }
+  if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView);
+  if (!claimsOn(search)) return null;
   const model = modelParam(search);
   if (model.kind === "none") return null;
   const refuse = (reason: string): null => {
@@ -479,6 +614,11 @@ export function mountFloodChooser(
     console.warn(reason);
     return null;
   };
+  // Plan 016, unit L5: a curriculum whose claims are proposed (the Lab face's, OL13) runs the chooser only with drafts=1.
+  // Plan 016, unit L5m: the Lab face's claims member is approved (the owner, 2026-12-07), so this no longer refuses it;
+  // the chooser reads flood's tables (engine/external/flood.ts), none of the Lab face's still-proposed claims fields.
+  const draftRefusal = curriculum !== null ? draftMembersRefusal(curriculum, ["claims"], search, "claims=1") : null;
+  if (draftRefusal !== null) return refuse(draftRefusal);
   if (model.kind === "invalid") return refuse(`model=${model.value} is refused: the flood chooser takes model=recorded:<name>`);
   if (!(model.name in FLOOD_RECORDED_PROPOSALS)) {
     return refuse(`model=recorded:${model.name} is refused: no flood recorded proposals of that name (known: ${Object.keys(FLOOD_RECORDED_PROPOSALS).sort().join(", ")})`);
@@ -502,7 +642,7 @@ export function mountFloodChooser(
         }
       : {}),
     // Plan 018, L2: only with flood-ladder=1.
-    ...(floodLadderOn(search) ? { ladder: floodLadderPorts(search, actions)! } : {}),
+    ...(ladder ? { ladder: floodLadderPorts(search, actions)! } : {}),
   });
   const proposer = createRecordedProposer({
     record: actions.record,
@@ -527,7 +667,7 @@ export function mountFloodChooser(
     propose: async (input: unknown) => plain(await external.propose(input)),
     proposer: () => plain({ name, note: `replaying recorded proposals ${name}`, ...proposer.status() }),
     // Plan 018, L2: only with flood-ladder=1.
-    ...(floodLadderOn(search) ? { ladder: () => external.ladder() } : {}),
+    ...(ladder ? { ladder: () => external.ladder() } : {}),
   };
   return {
     name,
@@ -539,6 +679,70 @@ export function mountFloodChooser(
   };
 }
 
+// ---- Plan 019, unit G2d: a face's own situations rows (not flood's, not an engine's) on its page ----
+//
+// With situations=1 on a page whose curriculum face's rows have a reader (engine/external/situation-readers.ts: today
+// the Lab face's rows, plan 016 L8), the common source (engine/external/rows-situations.ts) drives the common scheduler
+// with the face's parameters and rows, and carries each delivered candidate out through the page's card (a card) or the
+// single gate, source `rules` (a wordless tour). It needs what flood's table needs (claims=1, statements=1, facts=1,
+// tiers=1, no model=), refused with a stated reason as flood's.
+// DRAFTS (best guess, docs/completion/019-G2d.md): a face whose `drafts` names "situations" runs its rows only with
+// drafts=1. Without it nothing is mounted and nothing is refused aloud: the reason is on
+// `window.__hazbot.situationsDraftsOnly` (no `*Refused` key, no console warning), as a draft wording row is simply not
+// shown without drafts=1. The rows put up no words of their own: a card poses an approved statement in its approved
+// words, a tour is wordless. Debug: `window.__hazbot.floodChooser` = { decisions(), status(), reader, drafts }.
+function mountRowsSituations(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "record" | "dispatcher">,
+  search: string,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> | null,
+  curriculum: Curriculum,
+  decisions: FloodScaffoldDecisions,
+  reader: SituationsReader,
+): FloodChooser | null {
+  const refuse = (reason: string): null => {
+    ctx.debug.floodChooserRefused = reason;
+    console.warn(reason);
+    return null;
+  };
+  const drafts = (curriculum.drafts ?? []).includes("situations");
+  if (drafts) {
+    const held = draftMembersRefusal(curriculum, ["situations"], search, "situations=1");
+    if (held !== null) {
+      ctx.debug.situationsDraftsOnly = held.replace("situations=1 is refused: ", "situations=1 does nothing here: ");
+      return null;
+    }
+  }
+  const missing = floodSituationsMissing(search);
+  if (missing.length > 0) return refuse(`situations=1 is refused: it needs ${missing.join(", ")} as well`);
+  if (modelParam(search).kind !== "none") return refuse("situations=1 is refused with model=: the page takes one source, the situations table or a recorded file");
+  if (floodStatement === null) return refuse("situations=1 is refused: the page has no statement card");
+  const fs = floodStatement;
+  const source = createRowsSituationsSource({
+    record: actions.record,
+    reader,
+    defaults: decisions,
+    poser: { whyNot: (id) => fs.whyNot(id), pose: (id, supportSeq) => fs.pose(id, supportSeq) },
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    now: Date.now,
+  });
+  ctx.debug.floodChooser = {
+    reader: reader.name,
+    drafts,
+    decisions: () => source.decisions(),
+    status: () => plain({ source: "situations", ...source.status() }),
+  };
+  return {
+    name: "situations",
+    status: () => ({ source: "situations", ...source.status() }),
+    dispose: () => source.dispose(),
+  };
+}
+
 // Plan 018, unit S2 (see above): the chooser with the situations table as its source.
 function mountFloodSituations(
   ctx: Pick<FeatureContext, "sim" | "debug">,
@@ -547,7 +751,16 @@ function mountFloodSituations(
   search: string,
   floodStatement: Pick<FloodStatement, "pose" | "whyNot"> & Partial<Pick<FloodStatement, "revisit" | "revisitWhyNot" | "bySibling" | "triads">> | null,
   resources: FloodResourcePresenter | null = null,
+  // Plan 019, unit A7: the curriculum's situations parameters (the owner's D3 to D10) and whether the ladder mounts.
+  decisions: FloodScaffoldDecisions = FLOOD_SCAFFOLD_DEFAULTS,
+  ladder: boolean = false,
+  // Plan 019, unit F5: with the open view, every reader below reads the record through it (each map its own view page),
+  // and the page is the view page of the map in view; writes still go to the record itself.
+  openView: OpenView | null = null,
 ): FloodChooser | null {
+  const raw = actions.record;
+  if (openView !== null) actions = { ...actions, record: openView.record(raw) };
+  const pageNow = (): string => (openView === null ? page : openView.page(raw.entries()));
   const refuse = (reason: string): null => {
     ctx.debug.floodChooserRefused = reason;
     console.warn(reason);
@@ -565,11 +778,11 @@ function mountFloodSituations(
     ...(fs.revisit && fs.revisitWhyNot
       ? {
           revisitWhyNot: (id: string) => {
-            const basis = revisitBasis(actions.record.entries(), id, page, FLOOD_CLAIM_MAP);
+            const basis = revisitBasis(actions.record.entries(), id, pageNow(), FLOOD_CLAIM_MAP);
             return fs.revisitWhyNot!(id, basis === null ? null : basis.moment.startedSeq);
           },
           revisit: (id: string, supportSeq: number) => {
-            const basis = revisitBasis(actions.record.entries(), id, page, FLOOD_CLAIM_MAP);
+            const basis = revisitBasis(actions.record.entries(), id, pageNow(), FLOOD_CLAIM_MAP);
             return fs.revisit!(id, basis === null ? null : basis.moment.startedSeq, supportSeq);
           },
         }
@@ -592,9 +805,10 @@ function mountFloodSituations(
     vocabulary: ctx.sim.vocabulary,
     switches: floodSituationsKnownSwitches(search),
     poser,
-    rules: { pausedPastPeak: FLOOD_SCAFFOLD_DEFAULTS.d8.pausedPastPeak },
+    rules: { pausedPastPeak: decisions.d8.pausedPastPeak },
+    ...(openView !== null ? { pageOf: pageNow } : {}),
     // Plan 018, L2: only with flood-ladder=1.
-    ...(floodLadderOn(search) ? { ladder: floodLadderPorts(search, actions)! } : {}),
+    ...(ladder ? { ladder: floodLadderPorts(search, actions)! } : {}),
   });
   const source = createFloodSituationsSource({
     record: actions.record,
@@ -605,21 +819,21 @@ function mountFloodSituations(
     },
     now: Date.now,
     // Plan 018, L2: R-display and R-slider start the flood ladder (only with flood-ladder=1).
-    ...(floodLadderOn(search) ? { ladder: true } : {}),
+    ...(ladder ? { ladder: true } : {}),
     // Plan 018, RC1: resource offers as candidates (only with resources=1).
     ...(resources !== null ? { resources } : {}),
     // Plan 018, FS1: D7's sibling signs, only when the card poses through a sibling (signs=1 with a family).
     ...(fs.bySibling ? { signPoseable: () => true } : {}),
     // Plan 018, FT2: the triad rule, only with triads=1 and a family; a triad fits when the poser's lasting checks
     // pass on this page (the family's size, every sign in the table, the target a statement of the page).
-    ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === page && fs.triads!.fits(triad) === null } : {}),
+    ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === pageNow() && fs.triads!.fits(triad) === null } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
     decisions: () => source.decisions(),
     status: () => plain({ source: "situations", ...source.status() }),
     // Plan 018, L2: only with flood-ladder=1.
-    ...(floodLadderOn(search) ? { ladder: () => external.ladder() } : {}),
+    ...(ladder ? { ladder: () => external.ladder() } : {}),
   };
   return {
     name: "situations",
@@ -630,3 +844,5 @@ function mountFloodSituations(
     },
   };
 }
+
+export const mountFloodChooser = mountSituations;

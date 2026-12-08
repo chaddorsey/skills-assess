@@ -35,9 +35,10 @@ import {
   type StatementAnsweredEntry,
   type ThinkingEntry,
 } from "@hazbot/contracts";
-import { floodConsultedEvents } from "../sims/flooding-model/facts/consulted";
 import { evaluateReveal, revealFor } from "./reveal";
 import { readRecord, recordSim, type PageRead, type RecordRead } from "./runs";
+import { factsOf, readingOf } from "./curriculum";
+import { citedRunNumbers } from "../evidence/refs"; // Plan 016, unit L6c (b): an `item` reference is not a run number
 
 const lim = (what: string, reason: string, seqs: readonly number[] = []): ClaimLimit => ({ what, reason, seqs: [...seqs] });
 const notDerivable = <P>(reasons: readonly ClaimLimit[]): ClaimHeading<P> => ({ derivable: false, reasons });
@@ -55,7 +56,8 @@ const ON_SCREEN =
   "It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.";
 
 function displaySource(sim: ClaimMap["sim"], display: string): DisplaySource {
-  if (sim === "wildfire-model") {
+  // Plan 019, unit A3: by the claims reading set the curriculum names.
+  if (readingOf(sim) === "wildfire-fold") {
     if (display === "graph") return { kind: "events", limit: null };
     if (display === "map") return { kind: "none", reason: `The simulation's map. ${ON_SCREEN}` };
     if (display === "burn-index")
@@ -97,7 +99,7 @@ function consultedPieces(record: RecordRead, display: string): ClaimConsultedPie
       const e = record.bySeq.get(seq);
       return e && e.kind === "student-event" ? { assistance: e.assistance, supportSeq: e.supportSeq } : { assistance: "unaided" as const, supportSeq: null };
     };
-    if (record.sim === "wildfire-model") {
+    if (readingOf(record.sim) === "wildfire-fold") {
       if (display !== "graph") continue;
       for (const e of page.events) {
         if (e.name === "ChartTabShown" && e.actor === "student") {
@@ -106,7 +108,8 @@ function consultedPieces(record: RecordRead, display: string): ClaimConsultedPie
       }
       continue;
     }
-    for (const c of floodConsultedEvents(page.events)) {
+    // Plan 019, unit A6: the consulted fold through the reading set's facts member (flood's `consulted`).
+    for (const c of factsOf(record.sim)!.consulted(page.events)) {
       const hit =
         (display === "graph" && c.kind === "graph-tab") ||
         (/^gauge\d$/.test(display) && c.kind === "gauge-tab" && c.which === display) ||
@@ -132,7 +135,7 @@ function consultedHeading(record: RecordRead, claim: ClaimMapRecord, all: readon
   const limits = [
     ...withEvents.flatMap((x) => (x.s.kind === "events" && x.s.limit ? [x.s.limit] : [])),
     ...without,
-    ...(record.sim === "wildfire-model" && displays.includes("graph")
+    ...(readingOf(record.sim) === "wildfire-fold" && displays.includes("graph")
       ? [lim("graph opened by Hazbot", "Only the student's own ChartTabShown counts; a graph Hazbot opened (actor hazbot, the record's echo) is not listed, as flood's fold counts only the student's events.")]
       : []),
   ];
@@ -173,7 +176,7 @@ function statedHeading(record: RecordRead, claim: ClaimMapRecord): ClaimHeading<
   const opinions = mine.filter((e) => e.response === "opinion").map((e) => e.seq);
   const pieces = mine.flatMap((e) =>
     "evidence" in e
-      ? [{ page: e.rung ?? "", seq: e.seq, posedSeq: e.posedSeq, response: e.response, citedRuns: e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])), assistance: e.assistance, supportSeq: e.supportSeq }]
+      ? [{ page: e.rung ?? "", seq: e.seq, posedSeq: e.posedSeq, response: e.response, citedRuns: citedRunNumbers(e.evidence), assistance: e.assistance, supportSeq: e.supportSeq }]
       : [],
   );
   return derived(pieces, opinions.length === 0 ? [] : [opinionLimit(opinions)]);

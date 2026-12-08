@@ -27,6 +27,7 @@ import {
   type ExperiencePiece,
   type FloodFacts,
   type Facts,
+  type LabFacts,
   type LearnerState,
   type StudentEventEntry,
 } from "@hazbot/contracts";
@@ -34,7 +35,9 @@ import { deriveFacts } from "../engine/facts/index";
 import { deriveState } from "../engine/state/index";
 import { upgradeEntry } from "../evidence/upgrade";
 import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
+import { deriveLabFacts } from "../sims/lab/facts/fold";
 import { pagesOf, recordSim } from "./runs";
+import { readingOf } from "./curriculum";
 
 const lim = (what: string, reason: string, seqs: readonly number[] = []): ClaimLimit => ({ what, reason, seqs: [...seqs] });
 
@@ -87,6 +90,13 @@ interface Ctx {
   readonly bySeq: ReadonlyMap<number, EvidenceEntry>;
   readonly wildfire: readonly WildfirePage[];
   readonly flood: readonly FloodPage[];
+  // Plan 016, unit L5: the Lab water model's pages ("lab-fold"); empty for the other sets.
+  readonly lab?: readonly LabPage[];
+}
+interface LabPage {
+  readonly page: string;
+  readonly facts: LabFacts;
+  readonly events: readonly StudentEventEntry[];
 }
 
 const piece = (ctx: Ctx, page: string | null, seqs: readonly number[], run: number | null, detail: readonly string[] = [], stampSeq = seqs[0]): ExperiencePiece => ({
@@ -264,19 +274,22 @@ export function deriveExperiences(entries0: readonly EvidenceEntry[], map: Claim
   const order: string[] = [];
   for (const e of entries) if (e.kind === "student-event" && e.rung !== null && known.includes(e.rung) && !order.includes(e.rung)) order.push(e.rung);
   const eventsOf = (page: string) => entries.filter((e): e is StudentEventEntry => e.kind === "student-event" && e.rung === page);
+  // Plan 019, unit A3: the readers are the claims reading set's that the map's curriculum names.
+  const reading = readingOf(map.sim);
   const ctx: Ctx = {
     entries,
     bySeq: new Map(entries.map((e) => [e.seq, e])),
     wildfire:
-      map.sim === "wildfire-model"
+      reading === "wildfire-fold"
         ? order.map((page) => {
             const facts = deriveFacts(entries, page);
             return { page, facts, state: deriveState(entries, facts, page), events: eventsOf(page) };
           })
         : [],
-    flood: map.sim === "flooding-model" ? order.map((page) => ({ page, facts: deriveFloodFacts(entries, page), events: eventsOf(page) })) : [],
+    flood: reading === "flood-fold" ? order.map((page) => ({ page, facts: deriveFloodFacts(entries, page), events: eventsOf(page) })) : [],
+    lab: reading === "lab-fold" ? order.map((page) => ({ page, facts: deriveLabFacts(entries, page), events: eventsOf(page) })) : [],
   };
-  const readers = map.sim === "wildfire-model" ? WILDFIRE_READERS : FLOOD_READERS;
+  const readers = reading === "wildfire-fold" ? WILDFIRE_READERS : reading === "lab-fold" ? LAB_READERS : FLOOD_READERS;
   return {
     sim: map.sim,
     pages: order,
@@ -285,5 +298,38 @@ export function deriveExperiences(entries0: readonly EvidenceEntry[], map: Claim
   };
 }
 
+// Plan 016, unit L5: the Lab water model's experiences (dependencies-flood.json `labProposals.experiences`, PROPOSED),
+// read from the Lab's facts fold (sims/lab/facts/fold.ts): completed spans, their settings, its seen-enough moments.
+const labCompleted = (p: LabPage) => p.facts.spans.filter((s) => s.status === "completed" && s.endedSeq !== null).map((s) => ({ run: s.run, startedSeq: s.startedSeq, endedSeq: s.endedSeq! }));
+const labMoment = (claim: string): Reader => (ctx) => ({
+  pieces: (ctx.lab ?? []).flatMap((p) =>
+    p.facts.moments.filter((m) => m.claim === claim).map((m) => piece(ctx, p.page, [m.startedSeq, m.courseSeq], m.run, [m.condition], m.startedSeq)),
+  ),
+  limits: [lim("read only with facts=1", "The moment is a read of the model's state the page writes only with facts=1 (plan 016 unit L4); without it no read is in the record.")],
+});
+const LAB_READERS: Readonly<Record<string, Reader>> = {
+  "EXP-F-lab-ran": (ctx) => ({ pieces: (ctx.lab ?? []).flatMap((p) => labCompleted(p).map((r) => piece(ctx, p.page, [r.startedSeq, r.endedSeq], r.run))) }),
+  "EXP-F-lab-changed-start-level": (ctx) => ({
+    pieces: (ctx.lab ?? []).flatMap((p) => {
+      const done = p.facts.spans.filter((s) => s.status === "completed");
+      const out: ExperiencePiece[] = [];
+      for (const [i, b] of done.entries()) {
+        const a = done.slice(0, i).find((x) => x.settings.rainProbability === b.settings.rainProbability && x.settings.template !== null && b.settings.template !== null && x.settings.template !== b.settings.template);
+        if (a) out.push(piece(ctx, p.page, [a.startedSeq, b.startedSeq], b.run, [`span ${a.run} against span ${b.run}`], b.startedSeq));
+      }
+      return out;
+    }),
+  }),
+  "EXP-F-lab-followed-droplet": (ctx) => ({
+    pieces: (ctx.lab ?? []).flatMap((p) =>
+      p.events
+        .filter((e) => e.name === "ButtonClicked" && e.actor === "student" && ((e.data ?? {}) as Record<string, unknown>).label === "Follow water droplet")
+        .map((e) => piece(ctx, p.page, [e.seq], null)),
+    ),
+  }),
+  "EXP-F-lab-saw-water-table-at-surface": labMoment("ST-F-034"),
+  "EXP-F-lab-saw-pavement-standing": labMoment("ST-F-035"),
+};
+
 // The readers, for the test that every experience G4 marks `today` has one.
-export const EXPERIENCE_READER_IDS: readonly string[] = [...Object.keys(WILDFIRE_READERS), ...Object.keys(FLOOD_READERS)];
+export const EXPERIENCE_READER_IDS: readonly string[] = [...Object.keys(WILDFIRE_READERS), ...Object.keys(FLOOD_READERS), ...Object.keys(LAB_READERS)];

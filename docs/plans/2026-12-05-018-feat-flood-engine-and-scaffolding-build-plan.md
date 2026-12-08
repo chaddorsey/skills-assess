@@ -1996,8 +1996,21 @@ card or leave it out, the owner: "build it".
   (licences not established, except `CI-a2p5-22294`, established); internal testing only, marked so in code.
 - **To build** (with plan 019's R2, on one common resource-picture mechanism for both simulations, after plan 019's
   A7 puts resources on the curriculum member): pictures on the existing flood cards; W5-impacts as a small gallery
-  (E1b); W9-hazard, W9-impact, W9-risk with a picture each (d1); W5-warming (its row's draft A, with
-  `CI-a5p1-22374`). Every flood wording row is still draft, so these show only with `drafts=1`, marked "[draft]".
+  (E1b); W9-hazard, W9-impact, W9-risk with a picture each (d1). **W5-warming: not built** (the owner, on the
+  wording page and confirmed: "don't build the warming card"; `docs/completion/018-W1-marks.md`). Every flood wording row is still draft, so these show only with `drafts=1`, marked "[draft]".
+
+## Amendment 2026-12-06 (G1-16 done: merged to main; DF2, RR1, RR1b, plan 019 and R0/R1 merged into flood-engine)
+
+- **Browser gate:** all 79 specs passed in one queued run (`/tmp/hazbot-e2e/e2e-g1-16-full-summary.txt`, PORT 5190),
+  on code identical to `ba59c42` (every later commit in the run's span is under `docs/`). **`main` merged**
+  (`45318ed`, local, no push); `main` and `flood-engine` were then identical.
+- **Then merged into `flood-engine`:** `df2` (wildfire `claims=1` default; `defaults-on` 3 of 3), `rr1` (RR1 and RR1b,
+  reviewed: shelf under the thinking region, pictures `018-RR1-shots/` viewed; flood replay exact), `r0` (plan 019 and
+  its R0 inventory, R1 marks). Merge `11ab2da`, no conflicts. The flood build served by the engine worktree is RR1's
+  (`apps/activity/public/sim/flooding-model`, patch 0002, gitignored; copied from the rr1 worktree).
+- **Gates on `11ab2da`:** tsc 0 x5; vitest 53 / 174 / 341 / 148; activity 3348 passed, 6 skipped; test:scripts 256
+  pass, 0 fail, 2 skipped; pedagogy-check 21; surface 0; no-notify ok; wildfire concept map `--check` ok; gate C
+  clean; replay `2ffbf03f…`; H2 `49b21b12…`.
 
 ## Rejected options (with reasons)
 

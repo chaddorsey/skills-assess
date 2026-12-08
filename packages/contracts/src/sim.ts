@@ -14,6 +14,9 @@
 // Later units may amend this file and must record why (plan 004, amendment 68).
 
 import type { Source } from "./actions";
+import type { Curriculum } from "./curriculum";
+import type { EvidenceEntry } from "./evidence";
+import type { DisplayMark } from "./marks";
 
 // ---- Vocabulary (K3) --------------------------------------------------------
 
@@ -235,6 +238,41 @@ export interface SimParts {
   // a picture of the simulation and reads its state for a saved item. Its
   // type lives in sim-host's bridge (plan 005, V2).
   readonly runCapture: unknown;
+  // Plan 018, unit RR1: the simulation's saved-runs and replay member (how a
+  // run read through `runCapture` is stored, unpacked, replayed, digested and
+  // shown on a shelf card). Its type lives in apps/activity
+  // (`src/evidence/run-record.ts`, `SimRunRecord`); the bridge checks its shape
+  // (sim-host `bridgeParts`).
+  readonly runRecord: unknown;
+  // Plan 019, unit A1: the simulation's facts member (`SimFacts`), narrowed by an adapter that declares one.
+  readonly facts: SimFacts;
+}
+
+// ---- Plan 019, unit A1: the generalized API's simulation members (section 3.2, S8, S9, S11) ----------------------
+//
+// Checked, as `bridgeParts` checks the bridge's members, by apps/activity/src/curricula/parts.ts `simParts`: absent,
+// the features that need them are off on that page; present and malformed, a stated start-up error naming the
+// simulation and the member.
+
+// S8: the simulation's facts, read from the record. `fold` gives the page's facts (settings per run, visits, the run's
+// state at a pause, seen-enough moments with their condition; the shape is the simulation's own, `F`); `runOpen`
+// whether a run is open now. The optional members are what some simulations can read and others cannot.
+export interface SimFacts<F = unknown> {
+  fold(entries: readonly EvidenceEntry[], page: string): F;
+  runOpen(entries: readonly EvidenceEntry[]): boolean;
+  // A run paused past the peak of its outcome (flood's D8).
+  pausedPastPeak?(entries: readonly EvidenceEntry[]): boolean;
+  // Seen-enough moments and an in-frame series reader: their types live in the app (left open here).
+  readonly seenEnough?: unknown;
+  readonly series?: unknown;
+}
+
+// S9: the settings and outcomes a sentence starter can name, by id. Each variable is tied to the setting id the
+// simulation's facts read. The words a student reads are the curriculum's (`Curriculum.starters`), never these ids.
+export interface StarterVocabulary {
+  readonly variables: readonly { readonly id: string; readonly setting: string }[];
+  readonly outcomes: readonly string[];
+  readonly directions: readonly string[];
 }
 
 // Members, by name, are those of K7 and the design sketch. Not members (S1):
@@ -266,4 +304,21 @@ export interface SimAdapter<T extends SimParts = SimParts> {
   // them still type-checks. Absent: nothing can be saved on that simulation.
   readonly runPhase?: SimRunPhases;
   readonly runCapture?: T["runCapture"];
+  // Plan 018, unit RR1: optional. Saved runs, the shelf and the replay viewer
+  // mount on a page whose simulation declares it (with `runPhase`).
+  readonly runRecord?: T["runRecord"];
+  // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to. Two simulations may name
+  // one curriculum (flood and the Lab model both name `geo-flood-678`).
+  readonly curriculum?: Curriculum;
+  // Plan 019, unit A1 (S8, S9): optional; absent until a unit declares them.
+  readonly facts?: T["facts"];
+  readonly starterVocabulary?: StarterVocabulary;
+  // Plan 019, unit M2 (the owner's G2 mark 3c, 2026-12-07): the simulation's logged events that are the student acting
+  // on it, besides every press (an event named `…Clicked`). A tour (apps/activity/src/features/tour.ts) stops at the
+  // first. Each simulation declares its own (wildfire WILDFIRE_STUDENT_ACTS, flood FLOOD_STUDENT_ACTS, the Lab
+  // LAB_STUDENT_ACTS). Absent: WILDFIRE_STUDENT_ACTS, the one list every simulation used before M2.
+  readonly studentActs?: readonly string[];
+  // Plan 019, unit W1m (the owner's "all recommendations", 2026-12-07, item 4): the simulation's display marks, wordless
+  // points and keys (contracts marks.ts), read by apps/activity/src/features/marks.ts behind glosses=1. Absent: none.
+  readonly marks?: readonly DisplayMark[];
 }

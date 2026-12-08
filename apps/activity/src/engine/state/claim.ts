@@ -10,6 +10,7 @@ import type {
 } from "@hazbot/contracts";
 import { bearingOf } from "../facts/thinking";
 import { between } from "./seqs";
+import { citedRunNumbers } from "../../evidence/refs"; // Plan 016, unit L6c (b): run numbers by kind
 
 // The current claim (REQ §4.3, §7.2): the `think` box's versions on this
 // page, each placed among the runs and supports around it. Free text is
@@ -73,7 +74,7 @@ export function claimVersions(facts: Facts, thinking: readonly ThinkingEntry[]):
       ideaSource: e.ideaSource,
       assistance: e.assistance,
       supportSeq: e.supportSeq,
-      citedRuns: e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])),
+      citedRuns: citedRunNumbers(e.evidence),
       prediction: isPrediction(facts, e.seq),
       savedAfterRun: before.at(-1)?.run ?? null,
       // From the previous version ON THIS PAGE (not `previousSeq`, which may

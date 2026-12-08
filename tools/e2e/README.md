@@ -5,6 +5,11 @@ Specs live in `apps/activity/e2e/*.spec.ts` and import `test` and `expect` from
 guard: any request outside localhost and Google Fonts fails the test). Measurements behind
 everything here: `docs/completion/E2E-SPEED-2026-12-05.md`.
 
+Google Fonts are answered from a local copy (`~/Library/Caches/hazbot-e2e-fonts`, or `HAZBOT_FONT_CACHE`),
+filled the first time each font is fetched, so specs draw the same text offline or on a slow network.
+With no copy and no network a font request is aborted within 5 s and the page uses a system font.
+Added 2026-12-06 after a spec sat for 20 minutes on airplane wifi (`tools/e2e/network-guard.ts`).
+
 ## Running
 
 One browser run at a time on the machine. Use the runner, which holds a machine-wide lock:
@@ -12,6 +17,8 @@ One browser run at a time on the machine. Use the runner, which holds a machine-
 ```sh
 tools/e2e/run-queue.sh <label> <spec> [<spec>...]      # spec = file name without .spec.ts
 # results: /tmp/hazbot-e2e/e2e-<label>-summary.txt (ends in DONE) and log-<label>-<spec>.txt
+# now:     /tmp/hazbot-e2e/e2e-<label>-status.txt (why it waits: load above 20, another Playwright
+#          run, or the lock held; rewritten about once a minute; then "running <spec>", then DONE)
 ```
 
 Each worktree calls its own copy (`<worktree>/tools/e2e/run-queue.sh`); the lock

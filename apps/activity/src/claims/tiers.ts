@@ -75,7 +75,8 @@ import {
 } from "@hazbot/contracts";
 import { upgradeEntry } from "../evidence/upgrade";
 import { createFloodRunTracker } from "../sims/flooding-model/run-lifecycle";
-import { deriveLiveReads, type LiveRead } from "../sims/flooding-model/facts/seen-enough";
+import type { LiveRead } from "../sims/flooding-model/facts/seen-enough";
+import { factsOf } from "./curriculum";
 import { FLOOD_LOAD_TABS } from "../sims/flooding-model/load-tabs";
 import { revealFor } from "./reveal";
 import { deriveSeenEnoughMoments } from "./seen-enough-moments";
@@ -333,10 +334,13 @@ const isUncited = (e: EvidenceEntry): e is StatementUncitedEntry => e.kind === "
 
 export function deriveClaimTiers(entries0: readonly EvidenceEntry[], map: ClaimMap | null | undefined = FLOOD_CLAIM_MAP, facts?: TiersFacts): ClaimTiersResult | null {
   if (map === null || map === undefined) return null;
-  if (map.sim !== "flooding-model") throw new Error(`deriveClaimTiers: tiers are flood's; the claim map is of ${map.sim}`);
+  // Plan 019, unit A6: decided by the reading set's facts member (claims/curriculum.ts `factsOf`), not by the key; the
+  // error keeps its words (flood is the one simulation with a facts member today).
+  const simFacts = factsOf(map.sim);
+  if (simFacts === null) throw new Error(`deriveClaimTiers: tiers are flood's; the claim map is of ${map.sim}`);
   const entries = entries0.map(upgradeEntry);
   const states = deriveClaimStates(entries, map)!;
-  const reads = facts?.reads ?? deriveLiveReads(entries, "").reads;
+  const reads = facts?.reads ?? simFacts.seenEnough.liveReads(entries, "").reads;
   const moments = deriveSeenEnoughMoments(reads, map);
   const bySeq = new Map(entries.map((e) => [e.seq, e]));
   const rec = scan(entries);
@@ -438,7 +442,10 @@ export function deriveClaimTiers(entries0: readonly EvidenceEntry[], map: ClaimM
       const page = e.rung ?? "";
       const base: AnswerFields = { page, seq: e.seq, posedSeq: e.posedSeq, response: e.response, assistance: e.assistance, supportSeq: e.supportSeq };
       for (const ref of e.evidence) {
-        if (ref.kind !== "run") continue; // the other kinds are reserved and carry no run (contracts engine.ts)
+        // Only flood's own runs are read here. Plan 016, unit L6c (b): an `item` reference names a saved item (a
+        // companion's run on the companion page), whose tiers are the linked pieces' (claims/linked.ts), not flood's;
+        // `runPoint`, `graph` and `snapshot` are reserved and carry no run (contracts engine.ts).
+        if (ref.kind !== "run") continue;
         const startedSeq = rec.completed.get(page)?.get(ref.run) ?? null;
         const held = startedSeq === null ? [] : exposures.filter((x) => x.fromSeq < e.seq && x.runs.some((r) => r.startedSeq === startedSeq)).map((x) => x.piece);
         if (startedSeq !== null && held.length > 0) attested.push({ ...base, citedRun: ref.run, citedStartedSeq: startedSeq, exposed: held });

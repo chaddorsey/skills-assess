@@ -15,6 +15,7 @@ import {
   type SimRunPhase,
   type SimRunPhases,
 } from "@hazbot/contracts";
+import { frameProblem } from "./frames";
 
 // Saved runs (plan 005, unit V1; K1–K6, K8; V7: K9, K11, K12). Pure: no
 // clock, no DOM, no content store (folds never read content). Five parts:
@@ -58,8 +59,13 @@ export function sessionAt(entries: readonly EvidenceEntry[], seq: number): strin
   return id;
 }
 
-const isStart = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && e.name === "SimulationStarted";
-const isStop = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && e.name === "SimulationStopped";
+// A run's start and pause, by each simulation's own event names: flood's and wildfire's `SimulationStarted` and
+// `SimulationStopped`; the Lab's span start and pause, `StartedModel` and `StoppedModel` (plan 016, unit L6a; the Lab's
+// run phase, sims/lab/run-phase.ts, opens a span at a `StartedModel` the span tracker starts it at).
+const START_NAMES: ReadonlySet<string> = new Set(["SimulationStarted", "StartedModel"]);
+const STOP_NAMES: ReadonlySet<string> = new Set(["SimulationStopped", "StoppedModel"]);
+const isStart = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && START_NAMES.has(e.name);
+const isStop = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && STOP_NAMES.has(e.name);
 
 // The identity of the run opened at `startedSeq`, or of a moment of it paused
 // at `pausedSeq`; null when the record holds no such start (or stop after it).
@@ -85,6 +91,10 @@ const KEYS = {
   attachment: ["kind", "op", "item", "stance", "thinkingSeq", "assistance", "supportSeq"],
 } as const;
 const STAMPS = ["seq", "at", "rung"];
+// Plan 016, unit L3: optional fields (absent on every entry written before L3). `frame` on `saved`: the companion
+// simulation the item came from (evidence/frames.ts); absent for the page's own. A saved Lab span's link to its run
+// (savedRunLinkProblem, itemOf: a `StartedModel` start) is plan 016 L6a's.
+const OPTIONAL: { readonly [kind: string]: readonly string[] } = { saved: ["frame"] };
 // The record fills these from its assist hook when a draft leaves them out.
 const FILLED = ["assistance", "supportSeq"];
 
@@ -101,7 +111,8 @@ const isSavedRunKind = (x: unknown): x is "saved" | "unsaved" | "attachment" => 
 export function savedRunProblem(x: unknown): string | null {
   if (!isRecord(x) || !isSavedRunKind(x.kind)) return null;
   const allowed: readonly string[] = KEYS[x.kind];
-  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !STAMPS.includes(k));
+  const optional = OPTIONAL[x.kind] ?? [];
+  const extra = Object.keys(x).find((k) => !allowed.includes(k) && !STAMPS.includes(k) && !optional.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a ${x.kind} entry`;
   const missing = allowed.find((k) => !(k in x) && !FILLED.includes(k));
   if (missing !== undefined) return `field "${missing}" is missing`;
@@ -132,7 +143,7 @@ export function savedRunProblem(x: unknown): string | null {
   if (x.reproducible ? x.reason !== null : !isText(x.reason)) {
     return x.reproducible ? "a reproducible item has no reason" : "an item that is not reproducible needs a reason";
   }
-  return null;
+  return frameProblem(x);
 }
 
 // Why `x` cannot follow `earlier` in a record; null when it can (or when it is
@@ -177,6 +188,8 @@ export function orderedSavedRun(x: SavedRunDraft): object {
     pieces: [...x.pieces],
     reproducible: x.reproducible,
     reason: x.reason,
+    // Plan 016, L3: last, only when given.
+    ...(x.frame !== undefined ? { frame: x.frame } : {}),
   };
 }
 

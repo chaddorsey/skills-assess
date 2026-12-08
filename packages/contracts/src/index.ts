@@ -7,6 +7,9 @@ export * from "./bridge";
 export * from "./shield";
 export * from "./rung";
 export * from "./sim";
+// Plan 019, unit W1m: display marks (a simulation member).
+export * from "./marks";
+export * from "./curriculum";
 export * from "./sims/flooding-model";
 export * from "./sims/flood-page-table";
 export * from "./sims/flood-facts";
@@ -17,23 +20,42 @@ export * from "./sims/flood-claim-tiers";
 export * from "./sims/flood-levee-banks";
 export * from "./sims/connected-bio-spaces";
 export * from "./sims/lab";
+export * from "./sims/lab-facts";
 export * from "./sims/wildfire-page-table";
 export * from "./statements/wildfire";
 export * from "./statements/wildfire-nodes";
 export * from "./statements/flood";
 export * from "./statements/flood-nodes";
 export * from "./statements/scaffold-wording-flood";
+export * from "./statements/scaffold-wording-common";
+export * from "./statements/scaffold-wording-flood-starters";
+export * from "./statements/scaffold-wording-flood-companions";
+export * from "./statements/scaffold-wording-lab-starters";
+export * from "./statements/scaffold-wording-lab-run-card";
+export * from "./statements/scaffold-wording-lab-choices";
+export * from "./statements/scaffold-wording-lab-link";
+export * from "./statements/scaffold-wording-wildfire";
+// Plan 019, unit F3: the words of wildfire's glosses (rows W4-W-*, all draft).
+export * from "./statements/scaffold-wording-wildfire-glosses";
+export * from "./statements/scaffold-wording-wildfire-run-labels";
 export * from "./statements/sign-wordings";
 export * from "./statements/triads";
+// Plan 016, unit L5: the Lab face's proposed triads (generated).
+export * from "./statements/triads-lab";
 export * from "./rubrics/critical-thinking";
 export * from "./claims/claim-state";
 export * from "./claims/claim-map";
+// Plan 016, unit L5: the Lab water model's claims map (generated; proposed).
+export * from "./claims/claim-map-lab";
 export * from "./claims/claim-reach";
 export * from "./claims/claim-paths";
+// Plan 016, unit L5: the Lab water model's edges and triads (generated; proposed).
+export * from "./claims/claim-paths-lab";
 export * from "./claims/claim-prerequisites";
 export * from "./claims/claim-moves";
 export * from "./claims/claim-snapshot";
 export * from "./claims/claim-affordance";
 export * from "./claims/claim-affordances";
+export * from "./claims/claim-affordances-lab";
 export * from "./claims/claim-reading";
 export * from "./claims/claim-kinds";

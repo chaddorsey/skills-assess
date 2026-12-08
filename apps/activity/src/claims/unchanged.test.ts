@@ -125,13 +125,21 @@ describe("existing outputs are byte-identical whether or not the claim folds ran
       }
     };
     walk(src, "");
+    // Unit G2d (owner's best-guess instruction 2026-12-07; was the list below without the line
+    // "engine/external/lab-situations-reader.ts -> claims/lab-situations"): the Lab face's situations rows (plan 016 L8)
+    // get a page mount; their reader hands unit L8's pure readers (claims/lab-situations.ts) to the common scheduler, so
+    // it is the one module outside src/claims that imports them (docs/completion/019-G2d.md).
     expect(hits.sort()).toEqual([
+      "engine/external/lab-situations-reader.ts -> claims/lab-situations",
       "engine/external/propose.ts -> claims/pick",
       "engine/external/propose.ts -> claims/snapshot-part",
       "engine/external/snapshot-schema.ts -> claims/snapshot-part",
       "engine/external/snapshot.ts -> claims/snapshot-part",
       "sims/flooding-model/facts/snapshot-schema.ts -> claims/snapshot-part",
       "sims/flooding-model/facts/snapshot.ts -> claims/snapshot-part",
+      // Plan 019, unit G2c, so the linked-piece descriptor reaches reports (docs/completion/019-G2c.md). Unit G2e
+      // (owner, 2026-12-07, 'all recommendations' item 1, build it now; was without this line).
+      "sims/flooding-model/reporting/extractor.ts -> claims/linked",
       // Plan 018, R1 merge: allowed by the owner on 2026-12-05 ("adding that line is ok"), so E6 reaches reports.
       "sims/flooding-model/reporting/extractor.ts -> claims/stances",
     ]);

@@ -186,7 +186,9 @@ test("a3p2 (permeability): no pulldown; Start, follow and Stop are recorded with
   await play.click();
   const [started] = await waitForEvents(page, "StartedModel");
   expect(started).toMatchObject({ kind: "student-event", actor: "student", data: { rainProbability: 0.5 } });
-  expect(Object.keys(started!.data)).toEqual(["rainProbability"]);
+  // Plan 016, unit L6 (named by the orchestrator after L6's bail-out, 2026-12-07): L6a logs the span's seed
+  // (was: ["rainProbability"]).
+  expect(Object.keys(started!.data)).toEqual(["rainProbability", "seed"]);
   // Rain must have fallen before a droplet can be followed.
   await expect.poll(() => modelFrame(page)!.evaluate(() => (window as any).APP.rain.length as number), { timeout: 60_000 }).toBeGreaterThan(20);
   await follow.click();

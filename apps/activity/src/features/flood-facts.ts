@@ -5,7 +5,7 @@
 // once.
 //
 // With it, on a flood page, `window.__hazbot.flood` gets two readers:
-//  - `facts()`: deriveFloodFacts(record entries, page) (unit F3);
+//  - `facts()`: deriveFloodFacts(record entries, page) (unit F3), through the facts member `fold` (plan 019 A6);
 //  - `snapshot()`: buildFloodSnapshot(record entries, page) (this unit).
 // Each is computed on demand from the record and returned as plain JSON.
 // Plan 012, unit G11: `snapshot({ claims: true })` (optionally with
@@ -67,11 +67,14 @@ import { createReachIn } from "@hazbot/sim-host";
 import { readFloodTimeCourse, readFloodTimeCourseSince, type FloodTimeCourseRead, type FloodTimeCourseSinceRead } from "@hazbot/sim-host/sims/flooding-model";
 import type { FloodSeenEnough, SimRunTracker } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
-import { expectedPointsOf, timeCourseDraft, timeCourseWanted, type TimeCourseSeries } from "../evidence/time-course";
-import { deriveFloodFacts } from "../sims/flooding-model/facts/fold";
+import { expectedPointsOf, isSeriesTimeCourse, timeCourseDraft, timeCourseWanted, type TimeCourseSeries } from "../evidence/time-course";
+import type { FloodFactsMember } from "../sims/flooding-model/facts/index";
+import { resolveSim } from "../curricula/index";
+import { engineFreeFacts } from "../curricula/parts";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import { createFloodRunTracker, floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import type { FeatureContext } from "../main";
+import { isStateReadFacts } from "./lab-facts";
 
 export const FLOOD_FACTS_PARAM = "facts";
 export const floodFactsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_FACTS_PARAM) === "1";
@@ -80,8 +83,6 @@ export const FLOOD_TIERS_PARAM = "tiers";
 export const floodTiersOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_TIERS_PARAM) === "1";
 // Plan 018, F2: the interval of the incremental read (the amendment's "once a second").
 export const LIVE_READ_INTERVAL_MS = 1000;
-
-const FLOOD_KEY = "flooding-model";
 
 // One line of `timeCourseLog()`: an entry written, or why none was.
 export type TimeCourseLogLine =
@@ -137,6 +138,17 @@ export interface LiveReadOptions {
   readonly every?: (fn: () => void, ms: number) => () => void;
 }
 
+// Plan 019, unit F2b: whether a facts member is of flood's record-fold shape (sims/flooding-model/facts/index.ts
+// `FloodFactsMember`), the shape this mount's `facts()` and its readers assume: `fold` and `runOpen` (S8), with flood's
+// own `pausedPastPeak` (D8), `consulted` and `seenEnough.liveReads`. Wildfire's member (no pause past the peak, its
+// seen-enough moments by OD9) and the Lab's (its state read in the frame) are not.
+export const FLOOD_FOLD_SHAPE = "fold, runOpen, pausedPastPeak, consulted, seenEnough.liveReads";
+export function isFloodFoldFacts(f: unknown): f is FloodFactsMember {
+  const m = f as { fold?: unknown; runOpen?: unknown; pausedPastPeak?: unknown; consulted?: unknown; seenEnough?: { liveReads?: unknown } } | null | undefined;
+  const fn = (x: unknown): boolean => typeof x === "function";
+  return m != null && fn(m.fold) && fn(m.runOpen) && fn(m.pausedPastPeak) && fn(m.consulted) && fn(m.seenEnough?.liveReads);
+}
+
 const isNaturalEnd = (e: StreamEvent): boolean =>
   e.name === "SimulationEnded" && (e.data as { reason?: unknown } | null | undefined)?.reason === "ByItself";
 
@@ -153,12 +165,28 @@ export function mountFloodFacts(
   live?: LiveReadOptions,
 ): FloodFactsHandle | null {
   if (!floodFactsOn(search)) return null;
-  if (ctx.sim.key !== FLOOD_KEY) {
-    const reason = `facts=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
+  // Plan 019, unit A6: decided by the simulation's facts member (sims/flooding-model/facts/index.ts), not by its key.
+  // Unit F2b: by what this mount reads, never by the member's presence alone. The member must be read on a page whose
+  // curriculum names no engine (curricula/parts.ts `engineFreeFacts`: wildfire's engine has its own facts, and its facts
+  // member is its engine card's), and be of flood's record-fold shape (`isFloodFoldFacts`, below; it replaces A6's cast).
+  // A simulation with no facts member (Connected Bio's) is refused in the words it had, which name flood's switch.
+  const adapter = resolveSim(ctx.sim);
+  const engineFree = engineFreeFacts(adapter);
+  // Plan 016, unit L4: a facts member that reads its state in the frame (`series.read`; the Lab's) is mounted by
+  // features/lab-facts.ts, not here: nothing of this mount is created, and nothing is refused.
+  if (isStateReadFacts(engineFree.facts)) return null;
+  if (!isFloodFoldFacts(engineFree.facts)) {
+    const reason =
+      engineFree.missing === "facts"
+        ? `facts=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`
+        : engineFree.why !== null
+          ? `facts=1 is refused: ${engineFree.why}`
+          : `facts=1 is refused: the simulation "${ctx.sim.key}" has a facts member that is not of flood's record-fold shape (${FLOOD_FOLD_SHAPE})`;
     ctx.debug.factsRefused = reason;
     console.warn(reason);
     return null;
   }
+  const simFacts: FloodFactsMember = engineFree.facts;
   const log: TimeCourseLogLine[] = [];
   const frame = ctx.frame;
   const read: TimeCourseReader | null = readTimeCourse ?? (frame ? (n) => readFloodTimeCourse(createReachIn(frame), n) : null);
@@ -199,7 +227,7 @@ export function mountFloodFacts(
   const liveLog: LiveReadLogLine[] = [];
   const liveReads = floodTiersOn(search) ? mountLiveReads(ctx, record, read, frame, liveLog, live) : null;
   const handle: FloodFactsHandle = {
-    facts: () => JSON.parse(JSON.stringify(deriveFloodFacts(record.entries(), page))) as FloodFacts,
+    facts: () => JSON.parse(JSON.stringify(simFacts.fold(record.entries(), page))) as FloodFacts,
     snapshot: (options?: FloodSnapshotOptions) => {
       const claims =
         options?.claims === true
@@ -314,8 +342,8 @@ function mountLiveReads(
       halt();
       const entries = record.entries();
       const end = lastEntryOf(entries, event);
-      const tc = end === undefined ? undefined : entries.find((e) => e.kind === "time-course" && e.readAt === undefined && e.endedSeq === end.seq);
-      if (end === undefined || tc === undefined || tc.kind !== "time-course") {
+      const tc = end === undefined ? undefined : entries.find((e) => isSeriesTimeCourse(e) && e.readAt === undefined && e.endedSeq === end.seq);
+      if (end === undefined || tc === undefined || !isSeriesTimeCourse(tc)) {
         return void log.push({ at: "natural end", eventSeq: end?.seq ?? null, keptPoints: kept.area.length, keptEqualsEntry: null, why: "no time-course entry for this end" });
       }
       const mine = timeCourseDraft(end.seq, keptSeries());

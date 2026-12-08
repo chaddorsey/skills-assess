@@ -37,11 +37,51 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["drafts", "1"],
     ["open", "1"],
     ["family", "1"],
+    // Plan 019, unit DF3: OD13's best guess ("Proceed on the guess: yes for internal testing"; the owner may say no)
+    // adds starters=1 to flood's profile; OD13 amended (plan 019 section 6a) adds open-statements=1 and nextpage=1.
+    // Appended after DF1's switches, so DF1's order is kept.
+    ["starters", "1"],
+    ["open-statements", "1"],
+    ["nextpage", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],
+    // Unit DF2: the owner, 2026-12-06, "yes, turn wildfire claims on by default".
+    ["claims", "1"],
     ["triads", "1"],
     ["family", "1"],
+    // Plan 019, unit DF3: OD13's best guess, for internal testing. Not open-statements, nextpage or situations (OD13:
+    // "stay off" on wildfire; plan 019 F4 "Built 2026-12-07": situations=1 is NOT in wildfire's defaults).
+    ["ask", "1"],
+    ["revisit", "1"],
+    ["glosses", "1"],
+    ["resources", "1"],
+    ["starters", "1"],
+    ["drafts", "1"],
+  ],
+  // Plan 019, unit DF3, by plan 016 OL10 ("A Lab defaults profile entry: family=1 and the switches the Lab is capable
+  // of after L9, internal testing"; "yes after L9; the owner may say no"). Each switch is in flood's profile and its
+  // capability row is on-capable for the Lab (curricula/capabilities.ts; docs/completion/019-DF3.md lists the rows).
+  // Left out, as questions for the owner (019-DF3.md): situations=1 (refused on the Lab: its rows have no page mount),
+  // triads=1, ask=1, revisit=1 (no row of their own; see the note), starters=1. Not open, open-statements, glosses,
+  // resources, nextpage (their rows are "no" for the Lab). Unit G2d added ask, revisit, starters and situations (below).
+  lab: [
+    ["claims", "1"],
+    ["statements", "1"],
+    ["facts", "1"],
+    ["tiers", "1"],
+    ["flood-ladder", "1"],
+    ["drafts", "1"],
+    ["family", "1"],
+    // Plan 019, unit G2d (the owner's best-guess instruction of 2026-12-07; docs/completion/019-G2d.md), appended after
+    // DF3's switches: DF3's best guesses after a Lab browser check (e2e/lab-switches.spec.ts): ask=1 and revisit=1 (the
+    // card's rules now read the Lab face's claims map, statements and seen-enough moments, not flood's), starters=1; and
+    // situations=1, now that the Lab's rows (plan 016 L8, PROPOSED) have a page mount, shown only with drafts=1 (an
+    // approved-only boot mounts nothing and refuses nothing). Still not triads=1 (the Lab's triads stay drafts, G2a).
+    ["ask", "1"],
+    ["revisit", "1"],
+    ["starters", "1"],
+    ["situations", "1"],
   ],
 };
 

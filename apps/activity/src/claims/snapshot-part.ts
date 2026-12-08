@@ -56,7 +56,6 @@ import {
   FLOOD_STATED_NOTHING_BEHIND,
   NO_EVIDENCE_REASONS,
   STATEMENT_CLAIM_KINDS,
-  FLOOD_STATEMENT_IDS,
   FRAME_DIRECTIONS,
   FRAME_OUTCOMES,
   FRAME_VARIABLES,
@@ -67,7 +66,6 @@ import {
   SNAPSHOT_TEXT_MAX,
   STATEMENT_RESPONSES,
   THINKING_BOXES,
-  WILDFIRE_STATEMENT_IDS,
   type ClaimHeading,
   type ClaimMap,
   type ClaimPaths,
@@ -89,6 +87,7 @@ import { deriveTransitionMenu } from "./menu";
 import { MOMENT_PAGE_REVEALS } from "./pick";
 import { deriveClaimsWithinReach } from "./reach";
 import { deriveClaimStates } from "./state";
+import { statementsOf } from "./curriculum";
 import { deriveLiveReads } from "../sims/flooding-model/facts/seen-enough";
 import { deriveClaimPositions } from "./path-position";
 import { deriveStances } from "./stances";
@@ -101,6 +100,9 @@ export { deriveSeenEnough } from "./seen-enough-moments";
 // flood card (features/flood-statement.ts), which reaches src/claims only
 // through the flood snapshot builder (./unchanged.test.ts).
 export { deriveRevisits, revisitBasis, type RevisitBasis, type RevisitLink } from "./stances";
+// Plan 019, unit F2: the same rule over a simulation's own seen-enough moments (wildfire's engine card, behind
+// revisit=1), passed through the same way.
+export { deriveRevisitsFrom, revisitBasisFrom, type RevisitMoment } from "./stances";
 // Plan 018, unit S2: the pick checks (./pick.ts), re-exported for the flood
 // external's rule path (engine/external/flood.ts), which reaches src/claims
 // only through the flood snapshot builder (./unchanged.test.ts).
@@ -268,7 +270,8 @@ function idsOf(input: Pick<ClaimsInput, "map" | "paths" | "moves">) {
   const { map, paths } = input;
   const moves = input.moves ?? MOVES;
   const claims = map.claims.map((c) => c.id);
-  const statements = sorted([...(map.sim === "wildfire-model" ? WILDFIRE_STATEMENT_IDS : FLOOD_STATEMENT_IDS), ...claims]);
+  // Plan 019, unit A3: the map's curriculum's statement ids (statements member).
+  const statements = sorted([...statementsOf(map.sim).ids, ...claims]);
   const experiences = [...map.experiences, ...map.skills].map((x) => x.id);
   const settingsAndTools = new Set<string>();
   const values = new Set<string | number>();

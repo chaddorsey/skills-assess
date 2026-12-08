@@ -1830,5 +1830,219 @@
       { "reading": "ST-F-004, an interaction (rain and land together), is posed on a1p7, the first simulation page, before any rain claim." },
       { "source": { "file": "docs/pedagogy/flooding-model/TEACHER-EDITION.md", "locator": "line 430, te:F:17880 (A2P1)", "quote": "Do other combinations of Amount of Rain and Storm Duration cause flooding?" }, "reading": "the first rain page is already about combinations (ST-F-008, an interaction); no approved statement states rain amount or storm length alone, only the rival conditions ST-F-005 and ST-F-006" }
     ]
+  },
+  "labProposals": {
+    "status": "APPROVED",
+    "review": {"date": "2026-12-07", "by": "the owner", "how": "The owner read the review page (an Artifact mirroring docs/pedagogy/review/lab-link-2026-12-07.md, best guesses pre-ticked) and answered for the whole sheet; recorded verbatim in docs/completion/016-L5.md, \"Owner's marks (2026-12-07)\". Entered by plan 016 unit L5m (docs/completion/016-L5m.md).", "answer": "lab claims review is good as it stands now", "applied": "Every row of the sheet approved at its best guess. This key holds rows 10 to 12: row 10 (a), all five Lab experiences; row 11 (a), DE-F-L01, DE-F-L02 and DE-F-L03 approved as order-only (they gate nothing); row 12 (a), both route groups ANY-F-034-routes and ANY-F-035-routes approved, to be entered by a later unit named for it, with the gates re-run (entering them changes flood's FLOOD_CLAIM_PATHS); NOT entered by L5m, so no table holds them yet."},
+    "_about": "Plan 016, unit L5 (section 6b.3; section 2.3): the Lab water model's experiences and edges, and the proposed route groups for ST-F-034 and ST-F-035, for the owner's review on docs/pedagogy/review/lab-link-2026-12-07.md. ADDITIONS ONLY: nothing above this key is changed, and nothing that reads flood's dependency graph reads this key (scripts/pedagogy-claims-map-table.mjs and pedagogy-claims-paths-table.mjs read it only for the Lab's own tables, LAB_CLAIM_MAP and LAB_CLAIM_PATHS). Every item was the owner's to approve (OL13); the owner approved them on 2026-12-07 (review, below), and the Lab face reads the experiences and edges without drafts=1. The route groups in anyOf are approved to be entered by a later unit named for it (a change to flood's FLOOD_CLAIM_PATHS); they are not entered here.",
+    "conventions": [
+      "Experiences are the Lab's (ids EXP-F-lab-*), with the fields of this file's experiences; affordances name anchors of packages/contracts/src/sims/lab.ts; detectable is today only where the record and the Lab's facts (plan 016 L1, L3, L4) already show it.",
+      "Edges join a claim the Lab reveals (reveal-lab.json) to a Lab experience. Every one is order-only: none gates what is within reach until the owner says so (decision D4's rule for unreviewed edges).",
+      "anyOf holds proposals for flood's graph, not the Lab's: a route group from ST-F-034 and one from ST-F-035, each with an effect-first route (the existing edge DE-F-24 or DE-F-25, unchanged here) and a mechanism-first route (a Lab edge below), so that a student who meets the Lab model first is not shut out of reach. Applying one means adding a route to DE-F-24 or DE-F-25 (a change to flood's table FLOOD_CLAIM_PATHS); that is the owner's decision and is NOT done here."
+    ],
+    "experiences": [
+      {
+        "id": "EXP-F-lab-ran",
+        "plain": "has run the Lab water model and then reset it or changed its starting water level (one completed span)",
+        "source": [
+          {
+            "file": "docs/sims/lab/INVENTORY.md",
+            "locator": "section 3, playback",
+            "quote": "Reset: a new model frame with the current template and rain"
+          }
+        ],
+        "affordances": [
+          "start-pause",
+          "reset"
+        ],
+        "detectable": "today",
+        "shownBy": [
+          {
+            "kind": "event",
+            "name": "StartedModel"
+          },
+          {
+            "kind": "event",
+            "name": "ReloadedModel"
+          }
+        ],
+        "note": "The Lab's run lifecycle (apps/activity/src/sims/lab/run-lifecycle.ts): Start opens a span, Reset closes it as completed."
+      },
+      {
+        "id": "EXP-F-lab-changed-start-level",
+        "plain": "has run the Lab water model at two different starting water levels, the rain the same",
+        "source": [
+          {
+            "file": "docs/pedagogy/flooding-model/PAGES.md",
+            "locator": "line 841, A2P5 text block",
+            "quote": "Try different starting water levels."
+          }
+        ],
+        "affordances": [
+          "template-pulldown"
+        ],
+        "detectable": "today",
+        "shownBy": [
+          {
+            "kind": "event",
+            "name": "StartedModel"
+          }
+        ],
+        "note": "Two completed spans on a2p5 whose StartedModel templates differ and whose rain is the same (the Lab facts fold's span settings)."
+      },
+      {
+        "id": "EXP-F-lab-followed-droplet",
+        "plain": "has pressed Follow water droplet while the Lab water model ran",
+        "source": [
+          {
+            "file": "docs/pedagogy/flooding-model/PAGES.md",
+            "locator": "line 1113, A3P2 text block",
+            "quote": "Run the model and follow several water droplets."
+          }
+        ],
+        "affordances": [
+          "follow-droplet"
+        ],
+        "detectable": "today",
+        "shownBy": [
+          {
+            "kind": "event",
+            "name": "ButtonClicked"
+          }
+        ],
+        "note": "A ButtonClicked whose label is Follow water droplet (the label shown when pressed; INVENTORY.md section 4)."
+      },
+      {
+        "id": "EXP-F-lab-saw-water-table-at-surface",
+        "plain": "had the Lab water model running while the ground beside the river filled with water to its top (ST-F-034's seen-enough moment)",
+        "source": [
+          {
+            "file": "docs/completion/016-L0.md",
+            "locator": "High template, default rain (0.5)",
+            "quote": "model time at which the water table first reaches the surface"
+          }
+        ],
+        "affordances": [
+          "model-view"
+        ],
+        "detectable": "today",
+        "shownBy": [
+          {
+            "kind": "report",
+            "name": "lab-seen-enough-moment"
+          }
+        ],
+        "note": "The Lab facts fold's moment for ST-F-034 (unit L4), from a time-course read the page writes only with facts=1."
+      },
+      {
+        "id": "EXP-F-lab-saw-pavement-standing",
+        "plain": "had the Lab water model running while more water stood on the pavement than on the farm (ST-F-035's seen-enough moment)",
+        "source": [
+          {
+            "file": "docs/completion/016-L0.md",
+            "locator": "Permeability (a3p2)",
+            "quote": "standing water and runoff on the pavement, soaking in on the farm"
+          }
+        ],
+        "affordances": [
+          "model-view"
+        ],
+        "detectable": "today",
+        "shownBy": [
+          {
+            "kind": "report",
+            "name": "lab-seen-enough-moment"
+          }
+        ],
+        "note": "The Lab facts fold's moment for ST-F-035 (unit L4), from a time-course read the page writes only with facts=1."
+      }
+    ],
+    "edges": [
+      {
+        "id": "DE-F-L01",
+        "from": "ST-F-034",
+        "to": "EXP-F-lab-changed-start-level",
+        "kind": "needs-experience",
+        "basis": "inferred",
+        "strength": "order-only",
+        "reasoning": "ST-F-034's Lab reveal compares a low and a high starting level with the same rain (reveal-lab.json).",
+        "proposedRoute": {
+          "group": "ANY-F-034-routes",
+          "route": "mechanism-first"
+        }
+      },
+      {
+        "id": "DE-F-L02",
+        "from": "ST-F-035",
+        "to": "EXP-F-lab-followed-droplet",
+        "kind": "needs-experience",
+        "basis": "inferred",
+        "strength": "order-only",
+        "reasoning": "The page asks the student to follow droplets on each surface; the Lab reveal reads the farm and the pavement in one span (reveal-lab.json).",
+        "proposedRoute": {
+          "group": "ANY-F-035-routes",
+          "route": "mechanism-first"
+        }
+      },
+      {
+        "id": "DE-F-L03",
+        "from": "ST-F-010",
+        "to": "EXP-F-lab-changed-start-level",
+        "kind": "needs-experience",
+        "basis": "inferred",
+        "strength": "order-only",
+        "reasoning": "ST-F-010's Lab reveal is the same low-against-high comparison."
+      }
+    ],
+    "anyOf": [
+      {
+        "id": "ANY-F-034-routes",
+        "from": "ST-F-034",
+        "plain": "Two orders for the saturation mechanism: the Flood Explorer's effect first (a high starting level floods more, ST-F-011), or the Lab water model first (the module's own order, a2p5 before a2p6). Either route is enough.",
+        "routes": [
+          {
+            "id": "effect-first",
+            "edge": "DE-F-24",
+            "plain": "ST-F-011 in the Flood Explorer first (the existing edge DE-F-24)"
+          },
+          {
+            "id": "mechanism-first",
+            "edge": "DE-F-L01",
+            "plain": "the Lab water model's low-against-high comparison first"
+          }
+        ],
+        "source": [
+          {
+            "file": "docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md",
+            "key": "section 2.3, Dependencies",
+            "quote": "so reach is not closed to a student who meets the Lab model first"
+          }
+        ]
+      },
+      {
+        "id": "ANY-F-035-routes",
+        "from": "ST-F-035",
+        "plain": "Two orders for the runoff mechanism: the Flood Explorer's effect first (the paved map floods more, ST-F-014), or the Lab water model first (the module's own order, a3p2 before a3p4). Either route is enough.",
+        "routes": [
+          {
+            "id": "effect-first",
+            "edge": "DE-F-25",
+            "plain": "ST-F-014 in the Flood Explorer first (the existing edge DE-F-25)"
+          },
+          {
+            "id": "mechanism-first",
+            "edge": "DE-F-L02",
+            "plain": "following droplets on the farm and the pavement in the Lab water model first"
+          }
+        ],
+        "source": [
+          {
+            "file": "docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md",
+            "key": "section 2.3, Dependencies",
+            "quote": "Note the module teaches the other order (mechanism page before effect page)."
+          }
+        ]
+      }
+    ]
   }
 }

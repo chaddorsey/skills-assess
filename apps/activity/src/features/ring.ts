@@ -39,6 +39,9 @@ export interface RingOptions {
   readonly pollMs?: number;
   readonly movedPx?: number;
   readonly host?: HTMLElement;
+  // Plan 019, unit W1m: the ring's class (absent: "pulse-ring", as before). A display mark's ring is "mark-ring", styled
+  // as the pulse ring (index.html), so a spec counting Hazbot's rings never counts a mark's.
+  readonly className?: string;
 }
 
 export interface Ring {
@@ -83,7 +86,7 @@ export function placeRing(opts: RingOptions): Ring {
   if (!found.found) throw new Error(`control ${opts.anchor} is not on screen`);
   const movedPx = opts.movedPx ?? RING_MOVED_PX;
   const element = document.createElement("div");
-  element.className = "pulse-ring";
+  element.className = opts.className ?? "pulse-ring";
   element.dataset.anchor = opts.anchor;
   element.setAttribute("aria-hidden", "true");
   (opts.host ?? document.body).appendChild(element);

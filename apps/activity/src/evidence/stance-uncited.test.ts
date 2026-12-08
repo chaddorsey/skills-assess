@@ -34,7 +34,9 @@ describe("every existing fixture round-trips through the parser byte for byte", 
   const all = jsonlFiles(new URL("fixtures/", ROOT)).filter((u) => !u.pathname.endsWith("/stance-uncited-synthetic.jsonl"));
   // 29 measured at f16c110; 31 after the plan 016 L0 merge (529050e) added fixtures/lab/log-stream-a2p5.jsonl and
   // fixtures/lab/log-stream-a3p2.jsonl, which round-trip below like every other fixture.
-  it("there are 31 of them (29 at f16c110, + 2 lab fixtures at 529050e)", () => expect(all).toHaveLength(31));
+  // Plan 016, unit L3 (named edit, plan 016 6b.3 L3 amendment 1): was "there are 31 of them (29 at f16c110, + 2 lab
+  // fixtures at 529050e)" with toHaveLength(31); L3 added fixtures/claims-map/companion-synthetic.jsonl.
+  it("there are 32 of them (29 at f16c110, + 2 lab fixtures at 529050e, + 1 companion fixture at L3)", () => expect(all).toHaveLength(32));
   for (const u of all) {
     it(u.pathname.split("/fixtures/")[1]!, () => {
       const t = readFileSync(u, "utf8");

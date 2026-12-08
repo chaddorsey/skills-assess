@@ -4,7 +4,7 @@
 // Test 1, flood A2P1: every flood switch of the profile together (family, triads, resources, situations, the flood
 // ladder, drafts and the rest), a combination no earlier spec booted. The family is present (loaded once), the
 // resource tray and our column render, no page error, no feature refused, no `action-rejected` at boot.
-// Test 2, wildfire A2P5: `engine=causal` with the family and triads, also never booted together by a spec before
+// Test 2, wildfire A2P5: `engine=causal` and `claims=1` (DF2) with the family and triads, also never booted together by a spec before
 // FT2's own URL. The family, the thinking box in our column, no tray (resources are flood's), no error, no refusal,
 // no `action-rejected` at boot.
 // Test 3, the URL names a family (wildfire, `family=chick,rabbit`): the URL's family wins, the profile's `family=1`
@@ -24,8 +24,11 @@ const SHOTS = new URL("../../../docs/completion/018-DF1-shots/", import.meta.url
 const FLOOD_ADDED = [
   "claims=1", "statements=1", "facts=1", "tiers=1", "situations=1", "ask=1", "revisit=1", "glosses=1", "resources=1",
   "flood-ladder=1", "triads=1", "drafts=1", "open=1", "family=1",
+  // Plan 019, unit DF3 (proposed named edit; was: the list ending at "family=1").
+  "starters=1", "open-statements=1", "nextpage=1",
 ];
-const WILDFIRE_ADDED = ["engine=causal", "triads=1", "family=1"];
+// Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
+const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"];
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
   page.evaluate(([f, a]) => {
@@ -102,7 +105,9 @@ test("flood A2P1 with the profile on: family, tray, column; no error, no refusal
   const rec = await record(page);
   const rejected = rec.filter((e) => e.kind === "action-rejected");
   expect(rejected, JSON.stringify(rejected)).toEqual([]);
-  expect(await refusals(page)).toEqual({});
+  // Plan 019, unit DF3 (proposed named edit, option (a); was toEqual({})): open-statements=1 (OD13 amended) mounts only
+  // on the open page and says so on every other page.
+  expect(await refusals(page)).toEqual({ openStatementsRefused: "open-statements=1 is refused: page a2p1 is not an open page of this simulation's curriculum" });
   expect(seen.errors).toEqual([]);
   test.info().annotations.push({ type: "console-errors", description: JSON.stringify(seen.consoleErrors) });
   test.info().annotations.push({ type: "record-kinds", description: JSON.stringify(rec.map((e) => e.kind)) });
@@ -119,7 +124,9 @@ test("wildfire A2P5 with the profile on: engine, family, triads; column, no tray
   expect(defaults).toMatchObject({ on: true, source: "url", added: WILDFIRE_ADDED });
   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "crocodile", "rabbit"]);
   expect(await familyMounts(page)).toBe(1);
-  await expect(page.getByTestId("resource-tray")).toHaveCount(0);
+  // Plan 019, unit DF3 (proposed named edit; was toHaveCount(0), "no tray (resources are flood's)"): resources=1 is in
+  // wildfire's profile (OD13), and wildfire has its own cards since R2.
+  await expect(page.getByTestId("resource-tray")).toBeVisible();
   const col = await column(page);
   expect(col.children, "the thinking box in our column").toBeGreaterThan(0);
 
@@ -139,9 +146,102 @@ test("the URL's family wins over the profile's, and the family is mounted once",
   await bootWildfire(page, "/?page=a2p5&defaults=on&family=chick,rabbit");
   await page.waitForTimeout(SETTLE_MS);
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
-  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "triads=1"] });
+  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"] });
   expect(new URLSearchParams(defaults.search).getAll("family")).toEqual(["chick,rabbit"]);
   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "rabbit"]);
   expect(await familyMounts(page)).toBe(1);
   expect(seen.errors).toEqual([]);
+});
+
+// ---- Plan 019, unit DF3 (added cases; the three above are DF1's, unedited) ----------------------------------------
+// OD13's best guess and its amendment (plan 019 sections 6 and 6a) and plan 016 OL10. The new switches are appended to
+// each profile after the old ones. Pictures to docs/completion/019-DF3-shots/.
+const DF3_SHOTS = new URL("../../../docs/completion/019-DF3-shots/", import.meta.url);
+// Unit G2d (owner's best-guess instruction 2026-12-07; was ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]).
+const LAB_ADDED = ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1"];
+
+// Save in the words box is visible at 1440x900 without scrolling: neither the thinking region nor the window is
+// scrolled, Save lies inside the region's box and the window, and the point at Save's centre is Save.
+const saveInView = (page: Page) =>
+  page.evaluate(() => {
+    const save = document.querySelector('[data-testid="flood-words-save"]') as HTMLElement;
+    const region = document.querySelector(".surface-thinking") as HTMLElement;
+    const s = save.getBoundingClientRect();
+    const r = region.getBoundingClientRect();
+    const hit = document.elementFromPoint(s.left + s.width / 2, s.top + s.height / 2);
+    return {
+      regionScrolled: region.scrollTop,
+      windowScrolled: window.scrollY,
+      insideRegion: s.top >= r.top && s.bottom <= r.bottom - region.clientTop,
+      insideWindow: s.top >= 0 && s.bottom <= window.innerHeight,
+      hit: hit !== null && (hit === save || save.contains(hit)),
+      save: { top: Math.round(s.top), bottom: Math.round(s.bottom) },
+      region: { top: Math.round(r.top), bottom: Math.round(r.bottom), scrollHeight: region.scrollHeight, clientHeight: region.clientHeight },
+    };
+  });
+const IN_VIEW = { regionScrolled: 0, windowScrolled: 0, insideRegion: true, insideWindow: true, hit: true };
+
+test("DF3: flood A2P1 with the whole profile: the starter is shown and Save is in view at 1440x900, before and after a save", async ({ page }) => {
+  test.setTimeout(300_000);
+  const seen = watch(page);
+  await page.goto("/?sim=flooding-model&page=a2p1&defaults=on", { waitUntil: "commit" });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.floodWords && !!(window as any).__hazbot?.savedRuns, undefined, { timeout: 240_000 });
+  const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
+  expect(defaults.added.slice(-3)).toEqual(["starters=1", "open-statements=1", "nextpage=1"]);
+  const starter = page.getByTestId("flood-words-starter");
+  await expect(starter).toBeVisible({ timeout: 15_000 });
+  await page.waitForTimeout(SETTLE_MS);
+  const before = await saveInView(page);
+  test.info().annotations.push({ type: "save-before", description: JSON.stringify(before) });
+  expect(before).toMatchObject(IN_VIEW);
+  await page.screenshot({ path: new URL("02-after-flood-a2p1-save-in-view.png", DF3_SHOTS).pathname });
+
+  await page.getByTestId("flood-words-starter-variable").selectOption("rain-amount", { timeout: 15_000 });
+  await page.getByTestId("flood-words-starter-outcome").selectOption("flooded-area", { timeout: 15_000 });
+  await page.getByTestId("flood-words-starter-direction").selectOption("increase", { timeout: 15_000 });
+  const chosen = await saveInView(page);
+  expect(chosen).toMatchObject(IN_VIEW);
+  const b = (await page.getByTestId("flood-words-save").boundingBox())!;
+  await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+  await expect(page.getByTestId("flood-words-status")).toHaveText("Saved.", { timeout: 15_000 });
+  const after = await saveInView(page);
+  test.info().annotations.push({ type: "save-after", description: JSON.stringify(after) });
+  expect(after).toMatchObject(IN_VIEW);
+  await page.screenshot({ path: new URL("03-after-flood-a2p1-saved.png", DF3_SHOTS).pathname });
+  expect(seen.errors).toEqual([]);
+});
+
+test("DF3: the Lab A2P5 with the profile on (OL10): its entry is added; the family; no error, no refusal, nothing rejected at boot", async ({ page }) => {
+  test.setTimeout(300_000);
+  const seen = watch(page);
+  await page.goto("/?sim=lab&page=a2p5&defaults=on", { waitUntil: "commit" });
+  await expect(page.frameLocator(SIM).locator("#interactive")).toHaveAttribute("data-connected", "1", { timeout: 240_000 });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.family && !!(window as any).__hazbot?.labFacts && !!(window as any).__hazbot?.statement, undefined, { timeout: 120_000 });
+  await page.waitForTimeout(SETTLE_MS);
+  const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
+  expect(defaults).toMatchObject({ on: true, source: "url", added: LAB_ADDED });
+  expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "crocodile", "rabbit"]);
+  expect(await familyMounts(page)).toBe(1);
+  const rec = await record(page);
+  const rejected = rec.filter((e) => e.kind === "action-rejected");
+  expect(rejected, JSON.stringify(rejected)).toEqual([]);
+  expect(await refusals(page)).toEqual({});
+  expect(seen.errors).toEqual([]);
+  test.info().annotations.push({ type: "console-errors", description: JSON.stringify(seen.consoleErrors) });
+  await page.screenshot({ path: new URL("04-lab-a2p5-defaults-on.png", DF3_SHOTS).pathname });
+});
+
+test("DF3: the open flood page with the profile on: open-statements mounts; no error, no refusal, nothing rejected", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 120_000);
+  const seen = watch(page);
+  await page.goto("/?sim=flooding-model&page=open&defaults=on", { waitUntil: "commit" });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.openStatements && !!(window as any).__hazbot?.statement, undefined, { timeout: LOAD_MS });
+  await page.waitForTimeout(SETTLE_MS);
+  expect(await page.evaluate(() => (window as any).__hazbot.openStatements.page())).toMatch(/^open:/);
+  expect(await refusals(page)).toEqual({});
+  const rec = await record(page);
+  expect(rec.filter((e) => e.kind === "action-rejected")).toEqual([]);
+  expect(seen.errors).toEqual([]);
+  test.info().annotations.push({ type: "console-errors", description: JSON.stringify(seen.consoleErrors) });
+  await page.screenshot({ path: new URL("05-flood-open-defaults-on.png", DF3_SHOTS).pathname });
 });

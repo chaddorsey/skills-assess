@@ -121,6 +121,11 @@ export interface Episode {
   // The highest realised rung and its support's seq; null before any.
   highest(): { readonly rung: LadderRung; readonly seq: number } | null;
   endedAt(): number | null;
+  // Plan 019, unit F4d: when the episode ends at the latest if nothing takes it up (it climbs to its limit and times
+  // out). Exact while it waits on its last rung; otherwise a bound: the rungs still to come are counted at their waits,
+  // their realisation (character actions) at no time, and a rung still realising as if its wait began now. Not in the
+  // snapshot (the ladder's state is unchanged). Ended: when it ended.
+  latestEnd(): number;
   snapshot(): EpisodeSnapshot;
 }
 
@@ -149,6 +154,8 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
   const cleanups: Action[] = [];
   let cardShown = false;
   let timer: Cancel | null = null;
+  // Plan 019, F4d: when the current rung's wait ends (null while realising).
+  let waitEndsAt: number | null = null;
   let outcome: UptakeOutcome | null = null;
   let endReason: EpisodeEndReason | null = null;
   let cancelReason: string | null = null;
@@ -177,6 +184,7 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
 
   const wait = (rung: LadderRung) => {
     phase = "waiting";
+    waitEndsAt = ports.now() + deps.waits[rung];
     timer = ports.schedule(() => {
       timer = null;
       if (!ended) climb(rung);
@@ -205,6 +213,7 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
 
   const realise = (rung: LadderRung) => {
     phase = "realising";
+    waitEndsAt = null;
     const words = ports.card ? cardWords(rung, spec.options) : null;
     const support = ports.append({
       kind: "support",
@@ -286,6 +295,13 @@ export function createEpisode(spec: EpisodeSpec, deps: EpisodeDeps): Episode {
     },
     highest: () => highest,
     endedAt: () => endedAt,
+    latestEnd() {
+      if (endedAt !== null) return endedAt;
+      const rung = current?.rung ?? spec.startRung;
+      let at = waitEndsAt ?? ports.now() + deps.waits[rung];
+      for (let r = nextRung(rung); r !== null; r = nextRung(r)) at += deps.waits[r];
+      return at;
+    },
     snapshot: () => ({
       id: spec.id,
       intent: spec.intent,

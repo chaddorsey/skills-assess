@@ -41,9 +41,7 @@ import type {
   Region,
   RegionRef,
   ReplayProgress,
-  RunModelState,
-  ReplayRead,
-  ReplayRecord,
+  SimRunRead,
 } from "@hazbot/contracts";
 import { anchorRect } from "./anchors";
 import { createBlocking } from "./blocking";
@@ -64,7 +62,7 @@ import { createPointerWatch } from "./pointer";
 import { projectCell, projectCells } from "./projection";
 import { createReachIn, type NotReadyReason, type ReachIn, type SimStatus } from "./reach-in";
 import { findRegion, isRegionLocator, type SimRegionLocator } from "./regions";
-import { driveReplay, isRunHook, type DriveOptions, type DriveResult, type SimRunHook } from "./run";
+import { driveReplay, isRunHook, type DriveOptions, type DriveResult, type ReplayCheckpoint, type SimRunHook } from "./run";
 
 export interface BridgeStatus {
   // True when the document, `sim`, its data and the camera are all there.
@@ -167,11 +165,16 @@ export interface Bridge {
   // 0005): the live run's record and model state, read only, and a replayer
   // for a SEPARATE frame holding a replay instance. Without a run hook every
   // read says `no-run-hook` and `replayer` is null.
+  // Plan 018, unit RR1: any simulation's (contracts `SimRunRead`); the
+  // adapter's `runRecord` member reads what a run and a state hold.
   readonly run: {
-    read(): { readonly ok: true; readonly run: ReplayRead | null } | { readonly ok: false; readonly reason: NotReadyReason };
-    modelState(): RunModelState | null;
+    read(): { readonly ok: true; readonly run: SimRunRead | null } | { readonly ok: false; readonly reason: NotReadyReason };
+    modelState(): unknown;
     // The simulation's build identity (run.ts, `build`), or null.
     build(): string | null;
+    // Plan 019, unit N3: what the live page shows now (run.ts, `view`), or null. Optional, so a port made
+    // without it (a test's fake) is still one.
+    view?(): unknown;
     // Null for the bridge's own (live) frame: the live simulation is never driven.
     replayer(frame: HTMLIFrameElement): Replayer | null;
   };
@@ -194,18 +197,26 @@ export interface BridgeSim {
   readonly regions?: unknown;
   readonly camera?: unknown;
   readonly runCapture?: unknown;
+  // Plan 018, unit RR1: checked by `bridgeParts` (its shape only).
+  readonly runRecord?: unknown;
 }
 
 // A replay instance in a frame of its own (plan 005, V7; K13).
 export interface Replayer {
   // True once the instance can take a record.
   ready(): boolean;
-  load(record: ReplayRecord): Promise<string | null>;
+  load(record: unknown): Promise<string | null>;
   // To `to` ticks: in one go, or in slices with a yield between (K13).
   advanceTo(to: number, options?: DriveOptions): Promise<DriveResult>;
-  modelState(): RunModelState | null;
+  modelState(): unknown;
   // The instance's own record of what it replayed.
-  read(): ReplayRead | null;
+  read(): SimRunRead | null;
+  // Plan 019, unit N2: present only when the simulation's hook has checkpoints
+  // (run.ts, `replayCheckpoints`). A checkpoint of the loaded replay now (null
+  // when it cannot give one), and putting the loaded replay back to one taken
+  // since its last load (null, or why it cannot).
+  readonly checkpoint?: () => ReplayCheckpoint | null;
+  readonly restore?: (checkpoint: ReplayCheckpoint) => string | null;
 }
 
 // The parts, checked.
@@ -225,12 +236,36 @@ export function bridgeParts(sim: BridgeSim): SimBridgeParts {
     if (!is(value)) throw new Error(`${who} has a ${name} member that is not ${shape}`);
     return value;
   };
+  // Plan 018, unit RR1: the saved-runs member is checked here too, but is not
+  // a bridge part (apps/activity reads it from the adapter).
+  check("runRecord", sim.runRecord, isRunRecordMember, `a saved-runs member ({${RUN_RECORD_MEMBERS.join(", ")}}, and an optional replayView)`);
   return {
     anchors: sim.vocabulary.anchors,
     graphRead: check("graphRead", sim.graphRead, isGraphReader, "a graph reader ({read(reach)})"),
     regions: check("regions", sim.regions, isRegionLocator, "a region locator ({key(reach), locate(reach)})"),
     camera: check("camera", sim.camera, isSimCamera, "camera access ({camera(reach), controls(reach), limits})"),
   };
+}
+
+// Plan 018, unit RR1: the functions a saved-runs member has (its type is
+// apps/activity's `SimRunRecord`, src/evidence/run-record.ts), and `card`.
+export const RUN_RECORD_MEMBERS = ["reproducibility", "piece", "isPiece", "unpack", "replayQuery", "digest", "continues", "tickMinutes", "sameRecord", "checkFacts"] as const;
+
+export function isRunRecordMember(x: unknown): x is Record<(typeof RUN_RECORD_MEMBERS)[number], (...args: never[]) => unknown> & { readonly card: object } {
+  const m = x as Record<string, unknown> | null;
+  if (!m || typeof m !== "object") return false;
+  const card = m.card as Record<string, unknown> | null | undefined;
+  return RUN_RECORD_MEMBERS.every((k) => typeof m[k] === "function") && !!card && typeof card === "object" && typeof card.setup === "function" && isReplayViewPart(m.replayView);
+}
+
+// Plan 019, unit N3: the member's optional `replayView` ({query, display, viewing, runChanging}; apps/activity's
+// `SimReplayView`), when present.
+const isControlList = (x: unknown): boolean =>
+  Array.isArray(x) && x.every((c) => !!c && typeof c === "object" && typeof (c as { id?: unknown }).id === "string" && typeof (c as { selector?: unknown }).selector === "string");
+function isReplayViewPart(x: unknown): boolean {
+  if (x === undefined) return true;
+  const v = x as Record<string, unknown> | null;
+  return !!v && typeof v === "object" && typeof v.query === "function" && typeof v.display === "function" && isControlList(v.viewing) && isControlList(v.runChanging);
 }
 
 // Plan 005, V7: the adapter's `runCapture` member as a run hook (run.ts), or
@@ -283,14 +318,24 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
     return cache.regions;
   };
 
+  // Plan 016, unit L7 (owner, 2026-12-07: option A, "your recommendation"): a simulation whose regions project without a
+  // camera (its region locator declares `project`, the Lab's since L1) has no `window.sim` and no camera to wait for, so
+  // it is ready once its document can be reached. Every other simulation keeps `reach.notReady()` unchanged.
+  const planar = typeof parts.regions?.project === "function";
+  const notReady = (): NotReadyReason | null => {
+    if (!planar) return reach.notReady();
+    const d = reach.query("hazbot-ready-probe");
+    return d.ok ? null : d.reason;
+  };
+
   const status = (): BridgeStatus => {
-    const reason = reach.notReady();
+    const reason = notReady();
     const sim = reach.status();
     return { ready: reason === null, reason, sim: sim.ok ? sim.value : null };
   };
 
   return {
-    ready: () => reach.notReady() === null,
+    ready: () => notReady() === null,
     status,
     anchorRect: (testId) => anchorRect(reach, testId, anchorOf(testId)),
     readCellState: () => parts.regions?.cellState?.(reach) ?? null,
@@ -302,8 +347,10 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
       const shown = reach.canvasShownAt(point.x - frame.x, point.y - frame.y);
       return shown.ok && !shown.value;
     },
-    projectCell: (cell) => projectCell(reach, cell),
-    projectCells: (cells) => projectCells(reach, cells),
+    // Plan 016, unit L1: a region locator that projects its own cells (the Lab's 2D grid) does so; otherwise the
+    // camera projection, unchanged.
+    projectCell: (cell) => (parts.regions?.project ? (parts.regions.project(reach, [cell])?.[0] ?? null) : projectCell(reach, cell)),
+    projectCells: (cells) => (parts.regions?.project ? parts.regions.project(reach, cells) : projectCells(reach, cells)),
     camera: {
       readCamera: () => snapshotCamera(reach),
       writePose: (pose) => writePose(reach, pose),
@@ -347,6 +394,10 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
         const r = runHook?.build(reach);
         return r?.ok ? r.value : null;
       },
+      view: () => {
+        const r = runHook?.view?.(reach);
+        return r?.ok ? r.value : null;
+      },
       replayer: (other) => (runHook && other !== iframe ? createReplayer(runHook, createReachIn(other)) : null),
     },
     watching: () => blocking.watching(),
@@ -375,12 +426,21 @@ function createReplayer(hook: SimRunHook, reach: ReachIn): Replayer {
       const r = hook.read(reach);
       return r.ok ? r.value : null;
     },
+    ...(hook.replay.checkpoint && hook.replay.restore
+      ? {
+          checkpoint: (): ReplayCheckpoint | null => {
+            const r = hook.replay.checkpoint!(reach);
+            return r.ok ? r.value : null;
+          },
+          restore: (checkpoint: ReplayCheckpoint): string | null => hook.replay.restore!(reach, checkpoint),
+        }
+      : {}),
   };
 }
 
 export type { ReplayProgress };
-export type { DriveOptions, DriveResult, SimRunHook } from "./run";
-export { driveReplay, isRunHook } from "./run";
+export type { DriveOptions, DriveResult, ReplayCheckpoint, SimRunHook } from "./run";
+export { driveReplay, isRunHook, replayCheckpoints, runView } from "./run";
 export type { LiveCamera, LiveControls, LiveModel, NotReadyReason, Reach, ReachIn, SimStatus } from "./reach-in";
 export { createReachIn } from "./reach-in";
 export type { CameraLimits, SimCamera, WorldBox } from "./camera";

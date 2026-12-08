@@ -1,7 +1,7 @@
 ---
 title: "feat: the Lab water model beside the Flood Explorer, linked: a mechanism tested in one model, its consequence in the other (adapter, stage and switching, recording, facts, claims, tours, scaffolding)"
 type: feat
-status: draft; unit L0 started on the owner's go-ahead of 2026-12-05; decisions O2 to O6 open
+status: L0 done (merged to main 2026-12-06); O2 to O6 answered 2026-12-06 (section 7a); units L1 onward REWRITTEN on plan 019's common API at `ac9b84a` (section 6b, 2026-12-07), which supersedes the old L1 to L10 of section 6; this plan doc governs, not any goal statement
 date: 2026-12-05
 ---
 
@@ -77,6 +77,8 @@ line by line by the orchestrator.
 
 ## Start here (reading order for an agent with no history)
 
+0. **For any unit after L0, start at section 6b** ("Units L1+ rewritten on plan 019's API"), which carries its own
+   reading order. The old L1 to L10 in section 6 are superseded and kept only as a record.
 1. This document, all of it. Then "Standing rules" and "Bail-outs" twice.
 2. Plan 015, whole: `docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md`, especially its sections
    "Owner's direction on evidence from unfinished runs" (evidence tiers exposed / attended / attested), "Owner's
@@ -521,6 +523,10 @@ the review gate.
   value or a written reason it could not be taken; no file under `fixtures/flooding-model` or `fixtures/wildfire-model`
   changed.
 
+> **SUPERSEDED 2026-12-07.** L1 to L10 below were written before plan 019's common API existed. They are replaced by
+> section 6b, "Units L1+ rewritten on plan 019's API". Do not build from the text below; it is kept as the record of
+> what was planned and why.
+
 ### L1: the Lab adapter, vocabulary and surface
 
 - **Goal:** a `lab` adapter with its vocabulary (anchors and regions L0 found), page table, layout, and a lifecycle for
@@ -629,6 +635,9 @@ the review gate.
   hidden model's anchor is rejected with its code; `flood-chooser.spec.ts` passes unedited.
 - **Done when:** the tests pass; `flood-chooser.spec.ts` passes unedited.
 
+- **Owner's answer on the L5 review sheet, 2026-12-07 (verbatim):** "lab claims review is good as it stands now". Read as every row approved at its best
+  guess; entering the marks in the files is unit L5m (`docs/completion/016-L5.md`, "Owner's marks").
+
 ### L9: the end-to-end milestone
 
 - **Goal:** one scripted student path: a high-start Flood Explorer run seen past its peak; Hazbot's tab tour; the
@@ -648,6 +657,538 @@ rules.
 
 **Order:** O1 → L0 → L1 → (L2 · L3) → L4 → (L5 · L6 · L7) → L8 → L9 → L10. L8 waits on plan 015 E1/E3. L2, L5, L6, L7
 wait on the owner as stated.
+
+## 6b. Units L1+ rewritten on plan 019's API (written 2026-12-07 at `ac9b84a`; governs every unit after L0)
+
+**Written 2026-12-07 by a planning agent (Claude Opus 5.5) for the orchestrator, documents only, in worktree
+`/Users/chaddorsey/.hazbot-worktrees/p016`, branch `p016`, at `ac9b84a` (branch `flood-engine` with plan 019's U0 to
+A7 retrofit merged at `6d051bc`, N1 at `53aff29`, N2 at `099f7a5`, N3 at `9edad0d`). Nothing here has been built or
+run. This section replaces the old L1 to L10 of section 6, which stay above only as the record of what was planned
+before plan 019; where they and this section differ, this section wins. Sections 1 to 5, 7 and 7a stand: the owner's
+answers to O2 to O6 in section 7a are carried unchanged (summarised in 6b.1, never reworded). Where this section and
+the code differ, the code is the fact and the difference goes in the unit's completion note.**
+
+**Read before starting a unit (reading order for an agent with no history):** this section whole, then its 6b.9
+(bail-outs) twice; section 7a of this plan; plan 019
+(`docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md`) sections 3 (the API and its checklists S1
+to S11, K1 to K14), 5 "Gates (every unit)", 6c (N2), 6d (N3) and 7; `docs/completion/016-L0.md` (what exists for the
+Lab, with every measurement this section cites); `docs/sims/lab/INVENTORY.md`; `docs/completion/019-A7.md` (the
+capability table as it stands); `docs/completion/019-N2.md` and `019-N3.md` (checkpoint and replay-view members);
+plan 018 (`docs/plans/2026-12-05-018-feat-flood-engine-and-scaffolding-build-plan.md`) amendment "Unit RR1".
+
+### 6b.1 What stands from before, and what plan 019 changed
+
+**Owner answers that govern (section 7a, 2026-12-06; recorded there verbatim):** O2 tabs within one stage plus a
+carried strip; O2b no switching while the visible model runs; O3 as recommended (a Lab observation reveals mechanism
+claims, never a Flood Explorer effect claim; a mechanism shown only in the Lab counts as "shown"; a linked piece is
+its own entry, attested only); O4 the Lab model is the open flood page's companion, AND the module's own Lab pages
+a2p5 and a3p2 are real guided pages of the flood curriculum, and no other guided flood page gains a Lab tab ("correct
+on O4"); O5 one `lab` simulation with two page setups, each its own companion choice; O6 the Flood Explorer's
+water-table proxy for ST-F-034 stays beside the Lab reveal. **Note on an older answer:**
+`docs/completion/OWNER-ANSWERS-2026-12-05.md` row `l4-where` approved "stand-alone Lab pages for testing only"; the
+later answer O4 in section 7a (2026-12-06) supersedes it: the stand-alone Lab pages are guided pages.
+
+**What exists for the Lab at `ac9b84a` (with provenance):**
+
+| Item | State | Where |
+|---|---|---|
+| S1 pin, build | `agentscript-models` `bf713f1`, three submodules; static copy, no build; one build patch | `upstream.lock.json` key `lab`; `patches/lab/0001-local-jquery.patch` (commit `00c0cc9`); `docs/completion/016-L0.md` "What is pinned" |
+| S2 adapter, pages | key `lab`, pages a2p5 (`water-table`) and a3p2 (`water-permeability`), layout with no bar and no panel | `apps/activity/src/sims/lab/adapter.ts`, `pages.json` |
+| S3 vocabulary | empty: `LAB_ANCHORS = {}`, no regions, no graph series | `packages/contracts/src/sims/lab.ts` (last lines); pinned empty by `apps/activity/src/sims/lab/adapter.test.ts` lines 75 to 86 |
+| S4 events | six events (`StartedModel`, `StoppedModel`, `ReloadedModel`, `SliderChanged`, `PulldownChanged`, `ButtonClicked`), logged by our shell over the LARA host, every one `actor: "student"`, record key `hazbot.evidence.lab.v1.` | `apps/activity/src/sims/lab/shell/shell.js` lines 200 to 275; `016-L0.md` "Build and boot" |
+| S5, S6, S7, S8, S9, S10 | all absent | `adapter.ts` header comment |
+| S11 curriculum | names flood's `floodCurriculum` (`geo-flood-678`), which reaches none of the Lab's pages because its K1 page table is flood's nine pages | `adapter.ts` last member (commit `73f0fae`); `apps/activity/src/curricula/index.ts` `reaches` lines 15 to 19; `geo-flood-678/index.ts` line 49 |
+| Capability row | on-capable: bridge, hazbot, family; part: actions ("vocabulary.anchors"), inspector ("engine"); every other row "no" | `apps/activity/src/curricula/capabilities.test.ts`, `afterRetrofit.lab` |
+| Model state readable without a patch | model time, template, rain, every water agent, the followed droplet, through two same-origin `contentWindow`s to the water page's `window.APP` | `016-L0.md` "What is readable without a patch" |
+| Randomness | unseeded: `WaterModel.random(n)` is `Math.floor(Math.random()*n)`, used for rain's x (5 drops a tick), percolation, direction choice, evaporation, heading; `@rain.oneOf()` picks a droplet to follow; AgentScript's library calls `Math.random` in 7 places | pinned `water/js/water-model.coffee` lines 261, 313 to 314, 387, 406, 415, 434, 537 and `lib/agentscript/agentscript.js` (read in the built copy `/Users/chaddorsey/.hazbot-worktrees/w1/apps/activity/public/sim/lab/`, which `build-sim` copies verbatim from the pin); plan 018 "Unit RR1": "its random rain is unseeded" |
+| Fixtures | `fixtures/lab/log-stream-a2p5.jsonl` (9 events), `log-stream-a3p2.jsonl` (3) | written by run `lab1` (`016-L0.md`) |
+
+**What plan 019 makes unnecessary in the old units (each closed here, so a fresh agent does not rebuild it):**
+
+1. Old L6's `features/held-items.ts` and non-reproducible "held" Lab and flood moments: replaced by the common saved
+   runs (plan 018 RR1, `features/saved-runs.ts`, `features/run-record.ts` `runRecordOf`) plus a Lab `runRecord` member
+   with real replay (6b.3 L6). Plan 018's RR1 amendment already recorded "Plan 016 L6 ... is superseded for flood".
+2. Old L1's assertion that the Lab adapter has no `engine`, `predicates`, `graphControl`: the capability table
+   (`capabilities.test.ts`) pins every member's absence and what it costs.
+3. Old L4's Lab "snapshot part" in contracts: replaced by the facts member `SimFacts` (`packages/contracts/src/sim.ts`
+   lines 259 to 267), read by every facts consumer.
+4. Old L8's dependency on plan 015 E1 and E3 and new entries in `FLOOD_PROPOSAL_TRIGGERS`: replaced by the situations
+   member (K10, `curricula/geo-flood-678/situations.ts`) and plan 018's S1 scheduler, which already exist.
+5. The conditional `patches/lab/0001-expose-model.patch` (section 8 Boundaries): not needed, state is readable
+   (`016-L0.md` "Plan boundaries"); number 0001 is the build patch.
+6. Any per-feature key test for `"lab"`: features read members only (plan 019 A7, `curricula/no-key-tests.test.ts`).
+7. Old L7's `?affordance=lab:<id>` prefix on the Lab's own pages: on a guided Lab page the generic `affordance=<id>`
+   reads the Lab's curriculum face (6b.2). The `lab:` prefix survives only for the companion (L2).
+
+### 6b.2 Two API additions the Lab needs (proposed here; plan 019's API has neither)
+
+Plan 019 section 3.1 says "Two simulations may name one curriculum (flood and Lab both name `geo-flood-678`)", but
+its reach rule is whole-curriculum: `reaches(curriculum, adapter)` (`curricula/index.ts` lines 15 to 19) makes EVERY
+member reach a simulation once one of its pages is in K1. Two facts make that wrong for the Lab: (a) flood's members
+are flood-shaped: the gloss, resource, ladder and situations tables name flood events and flood anchors
+(`geo-flood-678/index.ts` lines 61 to 64), and the claims member's reading set is `"flood-fold"` (line 72;
+`claims/curriculum.ts` `CLAIMS_READINGS`), which reads flood settings; (b) `claims/runs.ts` line 60 `pagesOf` returns
+the curriculum's K1 ids, so adding a2p5 and a3p2 to flood's K1 would change what the flood claims fold reads (a risk to
+H2 `49b21b12…`).
+
+**Addition 1: one curriculum, one face per simulation.** A curriculum shared by several simulations is one id with
+one `Curriculum` object per simulation (a "face"). Each face carries only the members that apply to that
+simulation's pages, and shares content with the other faces BY REFERENCE (the same statement table object, the same
+wording rows), so a word approved once is approved for both. The flood adapter keeps naming `floodCurriculum`
+unchanged; the Lab adapter names a new `labFace` (`apps/activity/src/curricula/geo-flood-678/lab.ts`), with `id:
+"geo-flood-678"`, its own K1 `pages: { ids: ["a2p5", "a3p2"] }`, and members added unit by unit (6b.3). No type
+changes: `Curriculum` already allows it. The claims registry (`curricula/registry.ts` `CURRICULA`, found by
+`claims.map.sim`) lists the face once it has a claims map whose `sim` is `"lab"` (L5).
+*Rejected:* adding a2p5 and a3p2 to flood's K1 (every flood member reaches the Lab, and `pagesOf("flooding-model")`
+changes); a per-member simulation filter on the `Curriculum` type (a type change on all fourteen members for one case,
+which the face does with none); a second curriculum id such as `geo-flood-678-lab` (one Concord sequence would look
+like two curricula, and plan 019 OD12's guess is that the Lab "gets flood's curriculum").
+
+**Addition 2: K15 `companions`, a page hosting a second simulation.** The owner's O2 and O4 put the Lab on the open
+flood page as a second frame. Plan 019 has one adapter per page. Proposed: a new optional curriculum member
+`companions: { readonly [hostPageId: string]: readonly { readonly sim: string; readonly page: string }[] }` (contracts
+`curriculum.ts`, `CURRICULUM_MEMBERS` gains `"companions"` last, `CURRICULUM_SHAPES` gains its check), read by one
+common feature `features/companion.ts` that can host any simulation in any other simulation's page. Flood's
+`floodCurriculum` declares `companions: { open: [{ sim: "lab", page: "a2p5" }, { sim: "lab", page: "a3p2" }] }` (O4:
+the open page only; O5: each setup its own choice). The companion's events enter the host page's ONE record with
+`frame: <sim key>` (section 3.4's design, unchanged), and every per-simulation reader of the companion (its
+lifecycle, run data, facts, run record) is given `frameView(entries, "lab")`, the host record filtered to that frame,
+so the Lab's members read the same way on a guided Lab page (its own record) and as a companion (6b.3 L3).
+**As built (unit L2, 2026-12-07, accepted by the orchestrator):** K15 is `{ pages: {[hostPageId]: [{sim, page}]},
+wording: {prefix: "W-CO-", rows} }`: the tab labels and the switching reason are draft rows under a `companions` key of
+the authored flood wording file (as F1's `starters`), so flood's 88-row K5 table is unchanged.
+*Rejected:* a flat `companion` member on the flood adapter (which companions a page offers is curriculum content,
+O4); a second record per frame (section 8 "Rejected options": linking needs one ordered record).
+
+### 6b.3 The units
+
+Every unit: worktree and branch named by the orchestrator, cut from `flood-engine` at or after `ac9b84a`; commits on
+that branch only, `git commit -- <paths>`; never `git stash` (`HANDOFF-2026-12-05.md`: refs/stash is shared by
+worktrees); writes `docs/completion/016-<unit>.md` with a "Not verified" section. **Standard gates** are plan 019
+section 5 "Gates (every unit)", restated: `npx tsc --noEmit` exit 0 in `packages/contracts`, `packages/sim-host`,
+`packages/stage`, `packages/reporting`, `apps/activity`; vitest in the four packages and `apps/activity
+--maxWorkers=3`; `npm run -s test:scripts`; `node scripts/check-no-notify.mjs`; `node scripts/pedagogy-check.mjs`;
+`node scripts/pedagogy-surface.mjs --check`; gate C (`HAZBOT_WRITE_FIXTURES=1`, then `git diff --exit-code --
+fixtures/wildfire-model fixtures/flooding-model fixtures/claims-map` unless the unit's Files name a fixture); replay
+sha1 **`2ffbf03f03320221154b8e06492be1657bc37c1d`** unchanged; H2 `e2-aggregates.json` sha1
+**`49b21b124590002e4793c5cac5ae95dcadf5c4a8`** unchanged (run as `docs/completion/018-DF1.md` records it); every
+`*.schema.json` unchanged unless the unit names it; test counts = the unit's base count (recorded in its note before
+any change) + exactly the `it(`/`test(` cases its diff adds. Browser specs only through `tools/e2e/run-queue.sh`,
+`--workers=1`. "The flood specs" and "the wildfire specs" mean plan 019 section 5's two lists, UNEDITED.
+
+**Named expected-value edits.** Five existing tests pin the Lab's present emptiness on purpose. A unit below may edit
+exactly the expectation it names, to the exact value it names, and no other; this is the plan's change, not a
+weakened check: `sims/lab/adapter.test.ts` lines 75 to 85, the list of absent members and of capability refusals (L1, L7); `curricula/curricula.test.ts` "the Lab
+model's curriculum (flood's) reaches none of its pages" (L1) and the `statementCurriculum` table's `lab: null` (L5);
+`curricula/capabilities.test.ts` `afterRetrofit.lab` and, for K15, "lists the 26 features" (L1, L2, L4, L5, L6, L7,
+L8); `curricula/parts.test.ts` `MALFORMED` gains one entry `companions` (L2: an added case). **Added 2026-12-07 (owner):** `curricula/parts.test.ts` "the flood adapter and the Lab adapter name one curriculum,
+geo-flood-678": `SIMS["lab"].curriculum` toBe `labFace`, and its `id` toBe `floodCurriculum.id` (L1). This list had
+missed it; the L1 agent stopped on it, and the owner, asked, said "yes - make it".
+
+#### L1: the Lab's simulation members and its curriculum face (S3, S5, S6 regions, S11 face, K1, K5). Replaces plan 019 F7 for the Lab
+
+- **Depends on:** nothing unbuilt (plan 019 A1 to A7 merged at `6d051bc`).
+- **The Lab declares:** S3 anchors, by CSS as Connected Bio's are (`016-L0.md` "Proposed amendments", L1):
+  `template-pulldown` `#templatePulldown select` (a2p5 only), `rain-slider` `#rainSlider input`, `reset` `#playback
+  .reset`, `start-pause` `#playback .play-pause`, `follow-droplet` `#followRainButton button`, `model-view`
+  `#model-container`; S6 `regions` locating by name from the template coordinates in `INVENTORY.md` section 5:
+  a2p5 `river` (x -60 to 80), `left-bank`, `right-bank`; a3p2 `farm` (x -167 to 3), `pavement` (x 4 to 153); S5
+  `runLifecycle` (observation spans: `StartedModel` opens, or resumes the span a `StoppedModel` paused;
+  `StoppedModel` pauses; `ReloadedModel` closes the open span as `completed`; a `session` entry abandons it), `runData`
+  (setup `{rainProbability, template | null}`; outcome none at L1), `runPhase` (running, paused, ended; the save window
+  as `SimRunPhase` defines it, `sim.ts` lines 141 to 191). S11: `curriculum: labFace` with K1 `{ ids: ["a2p5",
+  "a3p2"] }` and K5 `wording: floodCurriculum.wording` by reference.
+- **Free from plan 019:** Hazbot can look, point and pulse at every Lab control (actions on-capable); the generic Runs
+  tab in the inspector (`renderGenericRuns`); the no-card-mid-run rule wherever a feature reads `runPhase`; the wording
+  feature's draft rendering.
+- **Lab-specific, and why:** the span semantics (the model has no end, `016-L0.md` "Does the model end on its own:
+  no"); the regions' coordinate mapping (the water page's patch grid, 2 px a patch on a 800 x 260 canvas scaled into
+  `#iframe-model`), in `packages/sim-host/src/sims/lab/regions.ts`, reaching `APP` through two `contentWindow`s.
+- **Files:** `packages/contracts/src/sims/lab.ts`; `apps/activity/src/sims/lab/{adapter,layout,run-lifecycle,run-data,run-phase}.ts`
+  and tests; `packages/sim-host/src/sims/lab/{index,regions}.ts` and tests; new
+  `apps/activity/src/curricula/geo-flood-678/lab.ts`; `apps/activity/src/sims/lab/adapter.test.ts`,
+  `curricula/curricula.test.ts`, `curricula/capabilities.test.ts` (named edits only); new
+  `apps/activity/e2e/lab-actions.spec.ts`; `docs/completion/016-L1.md`.
+- **Done when:**
+  1. Feeding `fixtures/lab/log-stream-a2p5.jsonl` with seq = line number to `runLifecycle` gives exactly two completed
+     spans, `{startedSeq: 1, endedSeq: 5}` and `{startedSeq: 8, endedSeq: 9}`, and `openSeq` null at the end;
+     `log-stream-a3p2.jsonl` gives zero completed spans and `openSeq` 1; `runPhase` after a3p2's line 3 is `paused`.
+  2. `capabilitiesOf(labAdapter)` equals `afterRetrofit.lab` with exactly these changes: `actions` ON;
+     `opening`, `affordance-tour`, `claims` `no("curriculum.opening")` / `no("curriculum.claims")` /
+     `no("curriculum.claims")` (CP gone because the face reaches); `wording` ON; `statement-card` `no("curriculum.statements",
+     "facts")`; `resources`, `glosses`, `wordless-ladder` `no("curriculum.<member>", "facts")`; `situations`
+     `no("curriculum.situations", "curriculum.claims", "facts")`; `saved-runs` `no("runRecord")`; every other row
+     unchanged. `afterRetrofit` for wildfire, flood and Connected Bio passes UNEDITED.
+  3. `curricula.test.ts`: `curriculumOf("lab")!.id` is `"geo-flood-678"`, `curriculumOf("lab")!.pages!.ids` equals
+     `["a2p5", "a3p2"]`, and `curriculumOf("lab")!.wording` is `floodCurriculum.wording` (`toBe`); every other test in
+     the file passes UNEDITED (OPENINGS, A7's member table with `lab: []`).
+  4. `lab-actions.spec.ts`: on a2p5 Hazbot points at each of the 6 anchors and on a3p2 each of 5, each within 16 px of
+     the element's centre (as `cbio-actions` measured); no `student-event` with `actor: "hazbot"`; an action at an
+     unknown Lab anchor is rejected `unknown-target`. `lab-boots.spec.ts` passes UNEDITED.
+  5. Standard gates; no fixture under `fixtures/flooding-model`, `fixtures/wildfire-model`, `fixtures/claims-map` changes.
+- **Bail-outs (bail out and report — do not decide):** an anchor cannot be located without changing the shell's
+  controls as a student sees them; any flood or wildfire capability row changes; a region needs a patch.
+
+#### L2: the companion on the open flood page, and switching (K15, common `features/companion.ts`)
+
+- **Depends on:** L1. Plan 019 F5 is NOT required (the companion mounts on page `open` whether or not
+  `open-statements=1` is on).
+- **Declares:** K15 on `floodCurriculum` (6b.2 Addition 2). The Lab declares nothing new: the companion reads the
+  Lab's S2, S3, S5 members from L1.
+- **Free from plan 019 and this unit for any future simulation:** a companion of any simulation on any page whose
+  curriculum declares one; the union vocabulary with prefixed ids (`lab:rain-slider`), checked at registration (plan
+  004 K3); the refusal "that model is not in view" for an action at a hidden frame's anchor; the O2b rule read from each
+  frame's `runPhase` (no tab press while the visible frame's phase is `running`, the reason shown).
+- **Lab-specific:** nothing beyond L1's members.
+- **Behaviour:** switch `companion=lab:<page>` (off by default; refused with a stated reason when the host page's
+  curriculum does not declare it). With it, a tab row above the stage: the host simulation and one tab per declared
+  companion; the Lab frame is created on the first press of its tab (no cost for a student who never opens it), then
+  kept and hidden when not shown (L0: hidden frames keep running, so the O2b rule is what protects a run). Tab labels
+  are draft wording rows (6b.6 OL4), shown only with `drafts=1`; without approved labels and without `drafts=1` the
+  switch is refused, so no unapproved word reaches a student.
+- **Files:** `packages/contracts/src/curriculum.ts` (K15 type, `CURRICULUM_MEMBERS`), `curricula/parts.ts`
+  (`CURRICULUM_SHAPES.companions`), `curricula/parts.test.ts` (one added `MALFORMED` case), `curricula/geo-flood-678/index.ts`,
+  `curricula/capabilities.ts` and test (row 27 `companion`; "lists the 26 features" becomes 27: named edit),
+  `apps/activity/src/main.ts`, `surface.ts`, `sim-frame.ts` (`createCompanionFrame`, URL
+  `/sim/lab/index.html?interactive=<name>` per `016-L0.md`), `index.html` (stage CSS), new `features/companion.ts`,
+  `apps/activity/src/actions/` validator construction (union vocabulary), `docs/pedagogy/store/authored/scaffold-wording-flood.json`
+  (draft rows for the tabs and the refusal reason, through the generator), new `apps/activity/e2e/companion.spec.ts`.
+- **Done when:** without `companion=` the flood specs and `flood-open.spec.ts` pass UNEDITED and H2 is unchanged;
+  `companion.spec.ts` (with `drafts=1`) on `page=open&open=1&companion=lab:a2p5`: no Lab iframe exists before the first
+  tab press; after it, exactly one Lab iframe is visible and the flood iframe has `display: none`; with the flood run
+  `running`, the Lab tab is `disabled` and its reason element is visible; a point at `lab:rain-slider` while the
+  flood frame is shown is rejected with the code for "that model is not in view"; `companion=lab:a2p5` on page `a2p6`
+  is refused (`window.__hazbot.companionRefused` set). Capability row `companion`: flood `on-capable`, the other three
+  `no("curriculum.companions")`. Pictures at 1440 x 900 and 1280 x 800 to `docs/completion/016-L2-shots/`.
+- **Bail-outs:** a switch would need pressing a control in either model; a flood spec passes only edited; two frames
+  push a flood spec past its `RUN_MS` bound (31 min) on the runner.
+
+#### L3: one record for two frames (`frame`, `ModelShown`, `frameView`)
+
+- **Depends on:** L2 (may be built beside it against a fake host, merged after). Conflict to plan for: plan 019 F1 also
+  edits `packages/contracts/src/evidence.ts` (optional `starter` on `thinking`); whichever lands second re-reads the
+  other's completion note and takes its pinned counts as its base.
+- **Declares:** nothing per simulation. Common: optional `frame` on `student-event` and `saved` (absence = the page's
+  own simulation, so every existing record keeps its bytes, the pattern of `session.sim`, plan 004 K8);
+  `ModelShown` as a `student-event` named by the page (section 3.4, unchanged: no new evidence kind);
+  `frameView(entries, frame)` in new `apps/activity/src/evidence/frames.ts`; one run tracker per frame in
+  `evidence/record.ts`; the inspector's Record tab shows the frame.
+- **Free:** every per-simulation member (lifecycle, run data, run phase, facts, run record) reads a companion exactly as
+  it reads its own page, through `frameView`.
+- **Files:** `packages/contracts/src/evidence.ts`, `apps/activity/src/evidence/{record,upgrade,export,frames}.ts`,
+  `features/inspector/` (Record tab only; plan 019 F8 edits the Ideas tab: merge order either way),
+  `features/companion.ts`; new fixture `fixtures/claims-map/companion-synthetic.jsonl` (named).
+- **Done when:** every existing `fixtures/flooding-model/*.jsonl` and `fixtures/wildfire-model/*.jsonl` round-trips
+  through the parser and serialiser byte-identically; flood's tracker fed `companion-synthetic.jsonl` gives the same runs
+  as the same file with every `frame: "lab"` entry removed; the Lab tracker fed `frameView(entries, "lab")` gives the
+  spans L1's done-when 1 names for the a2p5 stream embedded in it; `ModelShown` carries `{from, to}`; `export.ts` loads
+  the synthetic fixture with no refusal; both snapshot schema sha1s and `engine/external/snapshot.schema.json` unchanged.
+- **Bail-outs:** any existing fixture's bytes change; a snapshot schema changes.
+- **Amended 2026-12-07 by the orchestrator after L3's bail-out** (`docs/completion/016-L3.md`, branch `l3` commit
+  `e0dd2b1`; a plan gap, decided under the owner's standing direction "make your best guesses as well"):
+  1. Named edit: `apps/activity/src/evidence/stance-uncited.test.ts` line 37, `toHaveLength(31)` becomes
+     `toHaveLength(32)`, title amended "+ 1 companion fixture at L3" (the precedent: L0's merge `ba59c42`, 29 to 31).
+     *Rejected:* filtering the fixture out of that test (it would lose the round-trip check L3's done-when needs);
+     a file other than the named `.jsonl` (the done-when loads it from disk).
+  2. Files gain `apps/activity/src/evidence/saved.ts`: it refuses a `frame` on `saved` today (record and parse);
+     L3 accepts the optional field. The saved Lab span's run link stays L6's.
+  3. Adopted from the L3 agent's findings: `frameView` assigns an `abandoned` entry to the frame of the entry its
+     `startedSeq` names (no new field); `ModelShown` back to the host leaves `frame` absent (one spelling for the
+     host); `companion.ts` `feedHost` passes the host only entries with no `frame`; `frame` is omitted, not
+     `undefined`, when not given (`record.test.ts` line 154 pins key order). Echo matching by name and
+     `deriveRunCores` across frames are recorded in L3's note as not changed here; callers filter through `frameView`.
+  4. Named edit (after L3's second bail-out, 2026-12-07): `apps/activity/e2e/companion.spec.ts` lines 198 to 199, L2's
+     placeholder "L3 is not built" (no Lab `StartedModel`/`StoppedModel` in the record) becomes: exactly one
+     `StartedModel` then one `StoppedModel`, each with `frame: "lab"`. *Rejected:* deleting the assertion; filtering
+     the record to the host frame (a workaround).
+
+#### L4: the Lab facts member (S8), its state reading, its seen-enough moments; the Lab's starters (S9) after plan 019 F1
+
+- **Depends on:** L1 (guided pages); L3 for the companion test only.
+- **Declares:** `facts: labFacts` (`SimFacts`: `fold(entries, page)`, `runOpen`, `seenEnough`, `series` = the in-frame
+  reader; no `pausedPastPeak`, the Lab has no peak). The reading enters the record as a `time-course` entry variant
+  with `sim: "lab"` and its own keys (`LAB_TIME_COURSE_FORMAT`: per read point, model ticks, saturated bank columns,
+  river top y, standing water on the farm and on the pavement), written by the activity (`actor: "activity"`) at a
+  Stop (`readAt: "pause"`), at a Reset (`"cut"`), and at the first read at which a seen-enough condition holds
+  (`"moment"`; few students stop, section 5 row 4). Flood's branch of `evidence/time-course.ts` is unchanged.
+- **Seen-enough conditions (best guess, OL6; proceed):** ST-F-034: at the `water-table-high` template, the first read
+  with standing water on a bank column (L0 run `lab5`: ticks 1,037 to 1,098, model months 17 to 18); ST-F-035: on
+  a3p2 in a rain season, a read with standing water on the pavement greater than on the farm (L0 `lab3`: 170 against
+  33 at tick 295). Shape copied from plan 018 F2 (`{claim, condition, run, at, how}`), `how` naming `"state-read"`.
+- **Free:** `facts=1` tiers, the words box, revisit and "Why?" wherever their other members are present (they need
+  K2 to K4 from L5 before they say anything on a Lab page), the situations scheduler's moments (L8).
+- **Lab-specific:** the reading method (`READ_SATURATION` in `apps/activity/e2e/lab-measure.spec.ts`, moved into
+  `packages/sim-host/src/sims/lab/read.ts`), the conditions.
+- **Starters (only after plan 019 F1 is merged; OD3's pattern):** `starterVocabulary` variables
+  `starting-water-level` (setting `template`) and `rain` (setting `rainProbability`); outcomes `water-table`,
+  `standing-water`; directions as wildfire's. Words are draft rows `W-ST-lab-*`, owner's alone (OL5).
+- **Files:** `packages/contracts/src/sims/lab-facts.ts`, `packages/contracts/src/evidence.ts` (the variant's type),
+  `apps/activity/src/evidence/time-course.ts` (Lab branch), `apps/activity/src/sims/lab/facts/` (fold, seen-enough,
+  index, tests), `packages/sim-host/src/sims/lab/read.ts` and test, `features/flood-facts.ts` only if it must read
+  `adapter.facts.series` generically (stated in the note), `sims/lab/adapter.ts`, the three named tests; new
+  `apps/activity/e2e/lab-facts.spec.ts`.
+- **Done when:** a unit test over a synthetic world (patch grid and agent list built in the test) gives exact counts
+  for each read field (each asserted by value); `fold` over the a2p5 fixture gives settings `{rainProbability: 0.5,
+  template: "state/low-res/water-table-low.json"}` for span 1 and `{1, ...high.json}` for span 2; a record with no Lab
+  events gives an empty fold; flood's facts of `companion-synthetic.jsonl` equal flood's facts of the same file without
+  Lab entries; every `fixtures/flooding-model` time-course entry validates unchanged; `lab-facts.spec.ts` on a3p2,
+  advancing the model by `APP.anim.step()` 295 times as L0 did, finds a `time-course` entry with `sim: "lab"` whose
+  pavement standing count is greater than its farm standing count, and `window.__hazbot` reports the ST-F-035 moment;
+  `facts=1` on `?sim=lab&page=a2p5` mounts with no `pageerror` in the spec (or the note states the refusal the feature
+  gives and the row is pinned `part` with it); capability rows `facts-tiers` and `words-box` become ON for `lab` (named
+  edit) and nothing else changes; standard gates.
+- **Bail-outs:** the `time-course` type cannot take a `sim: "lab"` variant without changing a schema sha1 or a flood
+  fixture; a reading needs a patch.
+- **Amended 2026-12-07 by the orchestrator after L4's bail-out** (`docs/completion/016-L4.md`): two more named edits,
+  each a direct consequence of the Lab gaining `facts` and `starterVocabulary`: (1) `capabilities.test.ts` `afterL4.lab`
+  drops `"facts"` from the missing lists of `statement-card`, `resources`, `glosses`, `wordless-ladder`, `situations`
+  (statuses stay `no`); (2) `facts-member.test.ts` `has("facts")` becomes `["flooding-model","lab"]` and
+  `has("starterVocabulary")` `["wildfire-model","flooding-model","lab"]`, title amended. Also accepted: the Lab's
+  starter rows under their own key `labStarters` (L2's `companions` precedent); flood readers skip entries with
+  `sim: "lab"` (guard `sim !== "lab"`, because `e2-offline.test.ts` injects `time-course` entries with no `sim`: the
+  guard `sim === "flooding-model"` moved H2 to `90805c15…`, recorded in the note).
+
+#### L5: the Lab's claims content on its face (K2, K3, K4), linked pieces, the owner's review
+
+- **Depends on:** L4; the owner's marks on the review sheet before anything is shown (plan 016's L5 owner review
+  stands unchanged).
+- **Declares on `labFace`:** K2 `statements`: the approved flood statement objects the Lab reveals (ST-F-034, ST-F-035,
+  ST-F-010, and the two misconceptions' statements if approved), shared by reference with `pages` remapped to the Lab
+  pages their Lab reveal entries name (words byte-equal: asserted); K3 `triads`: only triads the owner approves on the
+  sheet (new triads PROPOSED, never an edit of an approved triad); K4 `claims`: `LAB_CLAIM_MAP` (`sim: "lab"`) and paths
+  generated from `claims-flood.json` (claims shared) + new `reveal-lab.json` + the dependency proposals, `reading:
+  "lab-fold"` (a new set in `claims/curriculum.ts` `CLAIMS_READINGS`: one value per span, `fixedPerPage: []`, `facts:
+  labFacts`), `affordances` and `claimAffordances` from L7's `affordances-lab.json` (empty lists until L7).
+- **Free:** the claims part and menu, the statements=1 card, single signs and triads (posers), ask and "Why?", revisit,
+  tiers by claim, the inspector's Ideas tab after plan 019 F8, all on the guided Lab pages.
+- **Lab-specific:** `reveal-lab.json` entries (section 2.3); `linkedPieces(entries)` in `apps/activity/src/claims/linked.ts`,
+  written generically as "items from two frames or two simulations on one idea or card answer, for a claim pair joined
+  by a dependency edge"; the proposed plan 010 evidence item for a linked piece (O3 (iv)).
+- **Files:** `docs/pedagogy/store/authored/reveal-lab.json`, `dependencies-flood.json` (additions only),
+  `triads-flood.json` (new triads only), the generators (`scripts/pedagogy-reveal.mjs`,
+  `scripts/pedagogy-claims-map-table.mjs`, the triads generator) and tests, generated contracts tables,
+  `claims/curriculum.ts`, `curricula/registry.ts`, `curricula/geo-flood-678/lab.ts`, `claims/linked.ts`,
+  `docs/pedagogy/review/lab-link-<date>.md`, the named tests.
+- **Done when:** the generated `FLOOD_CLAIM_MAP`, `FLOOD_CLAIM_PATHS`, `FLOOD_STATEMENTS`, `FLOOD_TRIADS` are
+  byte-identical to `ac9b84a`'s (`git diff --exit-code` on their files); every Lab `read` names an anchor or region in
+  `packages/contracts/src/sims/lab.ts`; `linkedPieces` over `companion-synthetic.jsonl` yields exactly the pieces the test
+  lists; `statementCurriculum({key: "lab"})?.id` is `"geo-flood-678"` (named edit); capability rows `statement-card`,
+  `claims`, `affordance-tour` ON for `lab` (named edit), no other row changes; the owner's marks are recorded
+  verbatim in `016-L5.md`; nothing PROPOSED is shown without `drafts=1`; standard gates.
+- **Bail-outs:** a generator change alters a flood or wildfire generated table; an approved statement, triad or sign
+  wording would change; a finding contradicts G3's cross-page ruling, TR-F-05's mechanism rule or O3.
+- **Amended 2026-12-07 by the orchestrator after L5's bail-out** (`docs/completion/016-L5.md`): named edit
+  `capabilities.test.ts` `afterL5.lab.situations` becomes `no("curriculum.situations")` (was `no("curriculum.situations",
+  "curriculum.claims")`; the Lab gained claims). Departures accepted (reasons in the note): `lab-fold` with `facts: null`
+  (Lab tiers by claim not built; the facts boundary forbids sim-host under `claims/`); the reading flag `pageScoped`
+  (Lab only; flood and wildfire false, H2 and replay unchanged); Lab tables in separate generated files; no plan 010
+  descriptor yet (it would move the replay sha1: review sheet row 14, the owner's).
+
+#### L6: Lab saved runs, replay, checkpoints and replay views (S7), and the companion's shelf as the carried strip
+
+- **Depends on:** L1 (runPhase). L6b below also needs L3.
+- **L6a, the Lab's run-record member, guided pages:**
+  - **Seeding:** `patches/lab/0002-seeded-draws.patch` (pinned `water/lab-embeddable.html` only): before any model
+    script, reads `seed` from the page's URL and replaces the water page's `Math.random` with a seeded generator whose
+    state is readable and restorable; the droplet to follow (`@rain.oneOf()`, `water-model.coffee` line 537) draws from
+    a SEPARATE generator, so following a droplet (live or in a replay) never changes the model. The shell picks a seed
+    per span and logs it in `StartedModel`'s data as `seed` (an added field: Lab's logs had none; noted).
+  - **Run hook, in our shell, not a patch:** `window.hazbotRun` / `window.hazbotReplay` in
+    `apps/activity/src/sims/lab/shell/` (`load`, `advanceTo`, `modelState`, `read`, `checkpoint`, `restore`), on the
+    contract sim-host's `isRunHook` checks (`packages/sim-host/src/bridge/run.ts`); the record of a span is the seed,
+    the template, and every input with the model tick it landed on (rain slider changes mid-span). A replay steps the
+    model with `APP.anim.step()` (L0's method) and applies each input at its tick.
+  - **Checkpoint (N2's members):** the water agents' positions, model ticks, rain probability and both generators'
+    states; digest over the agents' positions and ticks.
+  - **Replay view (N3's member):** `replayMode=true` in the shell's URL disables Start/Pause, Reset, the rain slider and
+    the template pulldown (`runChanging`); "Follow water droplet" stays usable (`viewing`). Display state: controls
+    shown per page (a3p2 hides the pulldown).
+  - **Card (`SimRunCard`):** setup lines from `StartedModel` data; no outcome line at L6a. The lines' words are draft
+    rows (OL7).
+- **L6b, the carried strip:** on the companion page, the common shelf shows items from both frames; each card is built by
+  the member of its item's `frame`; the statement card's evidence choices list saved items of both frames (plan 018
+  I1/I2's picker). Decided here (best guess, OL3b): the carried strip of O2 IS the common shelf, not a second
+  component. N1's run notes come free.
+- **Free:** shelf, Replay, notes (N1), checkpoints (N2), the replay as the simulation (N3), the "exact" check.
+- **Files:** `patches/lab/0002-seeded-draws.patch`, `patches/README.md`, `apps/activity/src/sims/lab/shell/*`,
+  `apps/activity/src/sims/lab/{run-record,replay-view}.ts` and tests, `sims/lab/adapter.ts`, `features/saved-runs.ts`
+  and `features/replay.ts` (frame-aware member lookup only, L6b), `features/statement-mount.ts` (L6b), named tests;
+  new `apps/activity/e2e/lab-saved-runs.spec.ts`, `lab-replay-views.spec.ts`.
+- **Done when:** `npm run upstream:sync -- lab` twice gives one HEAD sha (recorded) and `build-sim lab` exits 0;
+  with a fixed seed, two runs of 1,098 steps at High and rain 0.5 give identical digests (unit test in the shell's
+  test or a spec, stated); a backward seek from tick 1,098 to 549 gives the digest of a seek from tick 0 to 549;
+  `lab-saved-runs.spec.ts`: save a span, Reset, run another, Replay the first to its last tick with the digest equal;
+  `lab-replay-views.spec.ts`: in the replay the four run-changing controls are `disabled` and following a droplet
+  leaves the digest unchanged; `saved-runs`, `replay`, `replay-exact`, `saved-probe`, `flood-saved-runs`, `run-notes`,
+  `replay-views` pass UNEDITED; capability `saved-runs` ON for `lab` (named edit); standard gates (replay
+  `2ffbf03f…` and H2 `49b21b12…` unchanged).
+- **Bail-outs:** a seeded replay does not reproduce the digest (report the first differing tick); the seeding patch
+  needs to touch more than `lab-embeddable.html`; an approved wording would change.
+- **Amended 2026-12-07 by the orchestrator after L6's bail-out** (`docs/completion/016-L6.md`): three named edits, each
+  a direct consequence of L6a: `e2e/lab-boots.spec.ts` line 189 `["rainProbability"]` becomes
+  `["rainProbability","seed"]`; `features/saved-runs-flood.test.ts` line 82 `runRecordOf({key:"lab"})` toBeNull
+  becomes toBe(`labRunRecord`); `scripts/upstream-sync.test.mjs` line 230 the Lab patch list gains
+  `0002-seeded-draws.patch`. Accepted: `evidence/saved.ts` `itemOf` accepts the Lab's `StartedModel`/`StoppedModel`;
+  the first-tick `readyAtStart` flag. **L6b split:** what L6 built (a saved item's card from its frame's member) is
+  merged; the rest becomes unit **L6c**, on the orchestrator's best guesses (owner's standing direction): the shelf on
+  the companion page takes one source per frame (phase, run port, capture), saved entries carry `frame`; the
+  statement card's evidence choices list completed runs of both frames, one choice per run, recorded by item id, as
+  flood's picker does for flood runs.
+
+#### L7: tours for the Lab's affordances, its page tours, and the model tab (K4 affordances, S10)
+
+- **Depends on:** L1, L2, L5; the owner's review of the tours sheet.
+- **Declares:** `affordances-lab.json` (G14's pattern: look, point, pulse, then clear and go home; no words, no hold,
+  never operating), generated into a `LAB_AFFORDANCES` table that `labFace.claims.affordances` names; S10 page tours
+  `tour-a2p5`, `tour-a3p2` (wordless scripts from those tours, plan 019 OD11's pattern); `tour:model-tab` (a page
+  control of ours, L2) as a common tour of `features/companion.ts`.
+- **Free:** `affordance=<id>` and `tour=1` on the guided Lab pages; the wordless ladder once K9 is given (L8).
+- **Lab-specific:** "Follow water droplet" is disabled until the model runs (`016-L0.md` "Proposed amendments", L5 and
+  L7): its tour points, never waits for it to enable.
+- **Files:** `docs/pedagogy/store/authored/affordances-lab.json`, `scripts/pedagogy-affordances.mjs`, the generated
+  `packages/contracts/src/claims/claim-affordances.ts`, `docs/pedagogy/review/affordance-tours-lab.md`,
+  `apps/activity/src/sims/lab/scripts.ts`, `sims/lab/adapter.ts`, `sims/lab/adapter.test.ts` and
+  `curricula/capabilities.test.ts` (named edits), new `apps/activity/e2e/lab-tours.spec.ts`.
+- **Done when:** `WILDFIRE_AFFORDANCES` and `FLOOD_AFFORDANCES` byte-identical; each Lab tour's actions validate
+  against the Lab vocabulary; `lab-tours.spec.ts` plays each tour and no `student-event` with `actor: "hazbot"`
+  exists; `affordance-tour.spec.ts`, `wordless-tour.spec.ts` pass UNEDITED; capability rows `page-tour`, `scripts` ON
+  for `lab` (named edit); the owner's marks recorded in `016-L7.md`.
+- **Bail-outs:** a tour needs a pressed control or words.
+- **Owner's answers, 2026-12-07 (verbatim):** asked (1) how Lab tours may start, since `bridge.ready()` needs
+  `window.sim` and a camera the Lab lacks (A: the bridge treats a simulation with no camera as ready once its document
+  has loaded, recommended; B: a per-adapter ready member; C: the tour mount skips the check), (2) whether a Lab run cited
+  as evidence points to the saved item, (3) a short draft label for Lab runs, and with the Lab claims review sheet
+  (`docs/pedagogy/review/lab-link-2026-12-07.md`) outstanding, the owner: "approve the best guesses 1) your
+  recommendation; yes on evidence as pointing to saved item (this will include annotated snapshots from runs among
+  other things), and short draft label for Lab runs to differentiate, yes -- will review claims later but proceed in
+  draft for now". Settled: (1) A, built by the orchestrator in `packages/sim-host/src/bridge/index.ts` (a simulation
+  whose region locator declares `project` is ready once its document is reachable; others unchanged) with
+  `bridge/planar-ready.test.ts`; (2) and (3) go to unit L6c part (b): a new evidence reference `{kind: "item", item}`
+  naming a saved item (the owner: it "will include annotated snapshots from runs among other things"), flood's run
+  references unchanged, and a short draft label for Lab run choices; (4) the Lab claims content (L5 sheet) and the Lab
+  tours (L7 sheet) stay PROPOSED, built on and shown only with `drafts=1`, until the owner reviews them.
+
+#### L8: the scaffolding: situations rows and moves for the Lab and the companion (K9, K10)
+
+- **Depends on:** L5, L6, L7; plan 019 F5 for posing on the open page (OD2's `open-statements=1`); plan 018 S1/T1 as
+  built (situations table and scheduler).
+- **Declares:** `labFace.situations` (rows for the guided Lab pages: a seen-enough moment → card for ST-F-034 or
+  ST-F-035; a Lab affordance not yet used → its tour) and `labFace.ladder` (wordless targets from L7); on the companion,
+  rows on the flood face that read both frames: `tour:model-tab` when an effect claim (ST-F-011 or ST-F-014) is exposed
+  or better and its mechanism claim has nothing; `ask:link` (new, words draft, OL9) when both sides are exposed or
+  better and no linked piece exists. New moves in `packages/contracts/src/claims/claim-moves.ts`.
+- **Free:** the scheduler's budget, quiet interval and held cards; the wordless ladder; recorded-pick checks
+  (`checkPick`).
+- **Files:** `curricula/geo-flood-678/{lab,situations}.ts`, `packages/contracts/src/claims/claim-moves.ts`, the
+  situations source, `claims/menu.ts` if a move needs a condition; recorded picks
+  `fixtures/claims-map/proposals/lab-*.json` (named).
+- **Done when:** H2 `49b21b12…` unchanged (flood's rows untouched when no `frame: "lab"` entry exists); each new row fires
+  exactly on the synthetic entries its test lists and on nothing in `fixtures/flooding-model`; `flood-situations.spec.ts`,
+  `m-flood-scaffold.spec.ts` pass UNEDITED; capability rows `situations`, `wordless-ladder` ON for `lab` (named edit).
+- **Bail-outs:** a flood row's firing changes; a move needs an action type, target kind, rejection code or hold.
+- **Amended 2026-12-07 by the orchestrator after L8's bail-out** (`docs/completion/016-L8.md`): named edit
+  `curricula/curricula.test.ts` line 80 `lab: []` becomes `lab: ["ladder", "situations"]`. `labFace.drafts` is left as
+  L5 set it: every reader of the new members also reads the claims member, which is in `drafts`, so nothing runs
+  without `drafts=1`. Accepted: the companion rows on `labFace.situations.hosted` (machinery until plan 019 F5); no page
+  mounts the Lab rows yet (the flood scheduler is not generalised here, to keep H2 and flood rows safe); L9 states
+  what it needs of a live mount.
+
+#### L9: the end-to-end milestone (`m-lab.spec.ts`), and L10: REVIEW GATE
+
+L9's path as before (section 6), on the API: a high-start Flood Explorer run on page `open` seen past its peak;
+Hazbot's tab tour; the student opens the Lab tab; low and high templates (model advanced by its own step); a saved Lab
+span; back to the Flood Explorer; ST-F-034 posed and answered Agree citing the saved Lab item and run 1; the record
+yields one linked piece, attested on both sides. Done when `m-lab.spec.ts` passes three counted times and the flood
+specs pass UNEDITED. L10 is a stop for the owner as before (pictures, numbers, the capability table's Lab row); it
+may be shown in the same sitting as plan 019's G2 if both are ready, but neither waits for the other.
+
+### 6b.4 Order and dependencies against plan 019's remaining units
+
+```
+L1 ─┬─► L2 ─► L3 ─┬─► L6b
+    ├─► L4 ───────┤
+    ├─► L6a ──────┤
+    └───────────► L5 ─► L7 ─► L8 ─► L9 ─► L10
+```
+
+- **F7 (Lab and Connected Bio declared):** L1 replaces F7's Lab half (its done-when "the Lab row gains exactly the
+  features whose members L1 supplies, and `lab-boots.spec.ts` passes UNEDITED" is L1's done-when 2 and 4). F7 keeps
+  Connected Bio only.
+- **F1 (sentence starters):** L4's starter part waits for F1. F1 and L3 both edit `packages/contracts/src/evidence.ts`:
+  serialise them.
+- **F5 (open flood page):** L2 does not need it; L8's posing on page `open` does.
+- **F6 (page order, flood):** independent. A "Next page" that crosses into a Lab page (a2p1 → a2p5 → a2p6) is OL8,
+  not built in L-units.
+- **F8 (inspector reads members):** L3 edits the Record tab, F8 the Ideas tab; either order.
+- **F2, F3, F4, R2:** independent of every L-unit (wildfire).
+- **DF3 (defaults):** the Lab gets a defaults entry only by OL10, after L9.
+- **G2:** does not wait for the L-units; the capability table it shows includes the Lab row as it stands then.
+- **`main.ts`:** L2 and plan 019 units that edit `main.ts` (F1, F5) run one at a time.
+
+### 6b.5 Saved runs and replay for the Lab: rejected options
+
+- **Leaving the Lab unseeded and saving non-reproducible moments only** (old L6): the owner wants saved runs and replay
+  "across different models including the lab model in flood" (plan 018 amendment "(owner: saved runs and replay on
+  flood)"); a moment without replay is less than every other simulation gets.
+- **Seeding from the shell by injecting into the water page after it loads:** a race with the model's own scripts,
+  which compile CoffeeScript in the browser (`016-L0.md`, "Toolchain"); a two-line patch in `lab-embeddable.html` runs
+  first by construction.
+- **One generator for the model and the followed droplet:** following a droplet would change the run, and a replay
+  where the student follows a different droplet would not be the same run.
+- **Putting the run hook in a patch:** the shell is our code (`apps/activity/src/sims/lab/shell/`), so it carries the
+  hook with no upstream change.
+
+### 6b.6 Owner decisions, each with a best guess
+
+Student-facing words and claims stay the owner's alone (built as drafts, shown only with `drafts=1`).
+
+| Id | Decision | Best guess | Proceed on the guess? |
+|---|---|---|---|
+| OL1 | One curriculum, one face per simulation (6b.2 Addition 1) | as designed | yes (an API shape under plan 019 OD1) |
+| OL2 | K15 `companions` and a common `features/companion.ts` (Addition 2) | as designed | yes |
+| OL3 | The open page offers both Lab setups as two tabs | yes (O5: "each its own companion choice") | yes, machinery |
+| OL3b | The carried strip is the common shelf | yes | yes; the owner sees it at L10 |
+| OL4 | Tab labels | "Town model", "Water close-up: water table", "Water close-up: farm and pavement" | **owner's alone** |
+| OL5 | Lab starter words | "the starting water level", "how much it rains"; "the water table", "water standing on the ground" | **owner's alone** |
+| OL6 | Lab seen-enough conditions (L4) | as stated in L4 | yes (not student-facing; owner may revise) |
+| OL6b | Span semantics: Reset closes a span as completed | yes | yes |
+| OL7 | Lab card lines | the interactive's own labels ("Starting Water Level: High", the rain slider's value) | **owner's alone** |
+| OL8 | "Next page" across into Lab pages (module order a2p1, a2p5, a2p6; a3p2, a3p4) | yes, later, after F6, as a cross-simulation page change | no: not built until the owner says |
+| OL9 | `ask:link` words | a draft row asking which saved item shows why | **owner's alone** |
+| OL10 | A Lab defaults profile entry (DF3's kind) | `family=1` and the switches the Lab is capable of after L9, internal testing | yes after L9; the owner may say no |
+| OL11 | Glosses, resource cards, an opening for the Lab | none now | yes (none built) |
+| OL12 | A guided Lab page's record joins flood's | no: record per simulation key (`evidence/store.ts` `evidencePrefix`, line 47) | yes |
+| OL13 | Lab claims content: reveal entries, new triads, sign wordings, the anyOf route, the plan 010 item | as section 2 and 4 propose | **owner's alone** (L5 and L7 sheets) |
+
+Standing, not reopened: ST-F-040 stays on hold until the owner says (`OWNER-ANSWERS-2026-12-05.md` row `f2-st040`);
+ST-F-032 Draft B waits for the Lab (plan 018); plan 019's boundary "Put ST-F-040 anywhere" applies to every L-unit.
+
+### 6b.7 Boundaries (do not), in addition to section 8's and plan 019 section 7's
+
+- Edit any expected value except the named edits in 6b.3.
+- Change `floodCurriculum`'s existing members, flood's K1, or any flood or wildfire generated table.
+- Write a Lab patch other than `0002-seeded-draws.patch`.
+- Show a draft word to a student, or turn on `companion=` in a defaults profile.
+- Spend, use the network (beyond `upstream:sync` of the pinned repository, as L0 did), or call a model.
+
+### 6b.8 Not verified (this section)
+
+- Every claim about the code was read at `ac9b84a`; nothing was run. Test counts were not re-run: the last recorded on
+  `flood-engine` are activity 3427 passed, 6 skipped and sim-host 184 (`HANDOFF-2026-12-05.md`, "Current (2026-12-07)").
+- The water model's random calls were read in a built copy in worktree `w1`, which `build-sim` copies from the pin,
+  not in the pinned clone itself.
+- That a seeded `Math.random` makes the model deterministic: the order of draws depends on AgentScript's iteration
+  order, which is assumed stable; L6a measures it.
+- That `features/flood-facts.ts` can display a non-flood fold without change (L4 states it).
+- Whether the region coordinates of L1 match what the student sees at both stage sizes (L1 measures).
+
+### 6b.9 Bail-outs (bail out and report — do not decide)
+
+Each unit's own, plus: the replay sha1 differs from `2ffbf03f03320221154b8e06492be1657bc37c1d` or H2 from
+`49b21b124590002e4793c5cac5ae95dcadf5c4a8`; a wildfire or flood spec passes only edited; a unit needs a student-facing
+string not drafted as a wording row, an unapproved statement, or a change to a decision recorded as the owner's; any
+spending, network use beyond the pinned sync, login, or student data. An honest failure is a completion note saying
+what was tried, what happened and the measurement; it blocks only the units that depend on it.
 
 ## 7. Owner decisions needed first (each with a recommendation)
 
@@ -673,6 +1214,29 @@ wait on the owner as stated.
   changing the model the curriculum uses).
 - **O6. Option 3 alongside.** Recommended: keep the water-table proxy for ST-F-034 in the Flood Explorer; the Lab
   reveal is a second, direct route.
+
+## 7a. The owner's answers, 2026-12-06 (verbatim; recorded by the orchestrator, Claude Opus 5.5)
+
+Put to the owner as the five open decisions with this plan's recommendations (O2 and O2b in one item: "one stage with
+tabs to switch between flood and lab, plus a strip for items carried between them. O2b: no switching while the
+visible model is running"). The owner: "O2) yes; 03) agreed; O4) true except where the corresponding activity page had
+one; O5) yes, I think? Explain; O6) yes".
+
+- **O2 and O2b:** accepted as recommended (tabs in one stage, the carried strip; no switch while the visible model
+  runs).
+- **O3:** accepted as recommended.
+- **O4:** accepted with the owner's exception: the Lab model is the open flood page's companion, AND a guided page has
+  it where the corresponding page of the module had the Lab model. Orchestrator's reading (confirmed by the owner, below):
+  the module's own Lab pages, a2p5 ("Water Model", the water-table interactive) and a3p2 ("That's how we flow", the
+  permeability interactive), become real guided pages of the flood curriculum, not testing-only; no other guided flood
+  page gains a Lab tab.
+- **O5:** "yes, I think? Explain". Explained (2026-12-06): one model, two setups (a2p5 water table: Starting Water
+  Level menu, rain slider, play/reset, follow droplet; a3p2 permeability: rain slider, play/reset, follow droplet; same
+  model, different interactive definition); recommended = one `lab` simulation with two page setups, each its own
+  companion choice; rejected = a new combined interactive (students would not see the curriculum's model). The owner:
+  "yes on that description of O5." **Accepted as recommended.**
+- **O4 confirmed:** asked whether the reading above is right, the owner: "correct on O4."
+- **O6:** accepted as recommended.
 
 ## 8. Standing rules, boundaries, bail-outs, rejected options, open questions, risks
 

@@ -57,20 +57,49 @@ export function createSimFrame(
 // pointer): the student works the replay through the viewer's own controls,
 // never the replay instance's buttons. Fullscreen is denied as for the live
 // frame. The caller removes it (closing the viewer destroys it).
+//
+// Plan 019, unit N3: `interactive` when the simulation declares a replay view
+// (evidence/run-record.ts `SimReplayView`): its query then turns on the
+// simulation's replay mode, in which its own patch disables every control that
+// would change the run, so the student may flip its tabs, open a gauge and
+// move the camera as in a live run. Without one, inert as before.
 export const REPLAY_FRAME_TESTID = "replay-frame";
 export function createReplayFrame(
   slot: HTMLElement,
   query: string,
   key: string = DEFAULT_FRAME_SIM,
   title: string = SIM_TITLE,
+  o: { readonly interactive?: boolean } = {},
 ): HTMLIFrameElement {
   const iframe = document.createElement("iframe");
   iframe.className = "replay-frame";
   iframe.dataset.testid = REPLAY_FRAME_TESTID;
   iframe.title = title;
   iframe.allow = "fullscreen 'none'";
-  iframe.inert = true;
-  iframe.tabIndex = -1;
+  if (o.interactive) {
+    iframe.dataset.interactive = "true";
+  } else {
+    iframe.inert = true;
+    iframe.tabIndex = -1;
+  }
+  iframe.src = simUrl(query, key);
+  slot.appendChild(iframe);
+  return iframe;
+}
+
+// Plan 016, unit L2 (K15, features/companion.ts): a companion simulation's frame in the same stage slot as the page's
+// own, created on the student's first press of its tab (no cost for a student who never opens it), then kept and hidden
+// when not shown. Same origin, at /sim/<key>/index.html?<its page's query> (the Lab: `interactive=<name>`, 016-L0.md);
+// fullscreen denied as for the live frame. Unlike the replay frame it is a live model the student works.
+export const COMPANION_FRAME_TESTID = "companion-frame";
+export function createCompanionFrame(slot: HTMLElement, query: string, key: string, title: string, page: string): HTMLIFrameElement {
+  const iframe = document.createElement("iframe");
+  iframe.className = "companion-frame";
+  iframe.dataset.testid = COMPANION_FRAME_TESTID;
+  iframe.dataset.sim = key;
+  iframe.dataset.page = page;
+  iframe.title = title;
+  iframe.allow = "fullscreen 'none'";
   iframe.src = simUrl(query, key);
   slot.appendChild(iframe);
   return iframe;

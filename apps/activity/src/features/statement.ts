@@ -75,8 +75,8 @@
 //    run) and "I haven't seen it yet" (always), each recording an uncited answer (StatementUncitedEntry); with no
 //    completed run, Agree and Disagree open the picker if "I haven't seen it yet" can be drawn. For a statement no
 //    run can bear on (`bearsOnRuns` false: M3 and D6), Agree and Disagree open no picker and record an uncited
-//    answer `cannot-show`. `askWhy`: after every answer (Agree, Disagree, Wonder unless `whyAfterWonder` is false,
-//    the opinion answer) a "Why?" box: a reply writes one `rationale` entry; Skip writes nothing; the reply is never
+//    answer `cannot-show`. `askWhy`: after every answer (Agree, Disagree, the opinion answer; after Wonder only when
+//    `whyAfterWonder` is true, see AskWhyOptions) a "Why?" box: a reply writes one `rationale` entry; Skip writes nothing; the reply is never
 //    shown back. Every new string comes only through `scaffoldWording` (features/scaffold-words.ts, TD5): an element
 //    whose words may not be shown is not drawn, so with every row still a draft and no `drafts=1` the card's DOM is
 //    exactly today's; with `drafts=1` each drafted element carries data-wording="draft" and a visible "[draft]".
@@ -99,6 +99,7 @@ import {
   WILDFIRE_TRIADS,
   type Certainty,
   type EvidenceDraft,
+  type EvidenceRef,
   type NoEvidenceReason,
   type EvidenceEntry,
   type SiblingId,
@@ -111,10 +112,17 @@ import {
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import { createFamilyPoser, createTriadPoser, runOpen, signsOn, signWordsFor, triadsDebug, triadsOn, triadsShown, type FamilyDispatch, type FamilyPosing, type SignWordings, type TriadPoser } from "./statement-family";
-import { scaffoldWording } from "./scaffold-words";
+import { scaffoldWording, type WordingTable } from "./scaffold-words";
 import { runChoices as wildfireRunChoices } from "./thinking";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_G15 as WG15, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
 import { pageSearch } from "../defaults";
+import { askOn, bearsOnRunsIn, mountStatementCard, revisitOn, revisitProblem, revisitsOf, revisitViewOf, statementsFor, type RevisitRules } from "./statement-mount";
+import { curriculumFor } from "../curricula/index";
+// Plan 019, unit F2: wildfire's facts (not the engine's: sims/wildfire-model/facts/index.ts), read by the engine card's
+// revisit rule. The engine card is wildfire's (mounted only with engine=causal), as its run choices (./thinking) are.
+// Unit F2b: the facts are read from the simulation's adapter (`adapter.facts`, S8), not imported; only their types are.
+import type { WildfireFactsMember, WildfireSeenEnoughCondition, WildfireSeenEnoughHow } from "../sims/wildfire-model/facts/index";
+import { resolveSim } from "../curricula/index";
 
 export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 // Plan 012, G15: `responses`, when a row has it, decides whether the card
@@ -173,12 +181,19 @@ const withCertainty = (certainty: Certainty | null | undefined): { certainty?: C
 export function citedDraft(posing: PosingRef, response: "agree" | "disagree", run: number | readonly number[], certainty: Certainty | null = null): StatementDraft {
   const runs = typeof run === "number" ? [run] : [...run];
   if (runs.length === 0) throw new Error("an agree or disagree cites at least one run");
+  return citedRefsDraft(posing, response, runs.map((r) => ({ kind: "run" as const, run: r })), certainty);
+}
+
+// Plan 016, unit L6c (b): an answer citing any evidence references, in order (a run cited is `{kind: "run", run}`, a
+// saved item `{kind: "item", item}`). `citedDraft` is this with runs only, so its drafts are exactly as before.
+export function citedRefsDraft(posing: PosingRef, response: "agree" | "disagree", refs: readonly EvidenceRef[], certainty: Certainty | null = null): StatementDraft {
+  if (refs.length === 0) throw new Error("an agree or disagree cites at least one run");
   return {
     kind: "statement",
     statementId: posing.statementId,
     posedSeq: posing.seq,
     response,
-    evidence: runs.map((r) => ({ kind: "run" as const, run: r })) as [{ kind: "run"; run: number }, ...{ kind: "run"; run: number }[]],
+    evidence: [...refs] as [EvidenceRef, ...EvidenceRef[]],
     prediction: null,
     assistance: "prompted-content",
     supportSeq: posing.supportSeq ?? null,
@@ -335,6 +350,8 @@ export interface CardView {
   readonly noRun: boolean;
   // The runs the picker offers, by number.
   readonly runs: readonly number[];
+  // Plan 016, unit L6c (b): the saved items the picker offers (a companion's runs), by id; absent when none.
+  readonly items?: readonly string[];
   // The line under the buttons, if any.
   readonly note: string | null;
 }
@@ -414,6 +431,9 @@ export interface StatementCardOptions {
   readonly askWhy?: AskWhyOptions;
   // Plan 018, unit I4: the page's search for the brought-back card's W3 lines (TD5). Absent, `poseRevisit` draws none.
   readonly revisit?: { readonly search: string };
+  // Plan 019, unit F2: the wording table the card's W rows are read from (the page's curriculum's `wording`, or null
+  // for none; the common table is read after it: features/scaffold-words.ts). Absent, the default table, as before.
+  readonly wording?: WordingTable;
 }
 
 export interface EvidenceChoicesOptions {
@@ -429,13 +449,17 @@ export interface EvidenceChoicesOptions {
 
 export interface AskWhyOptions {
   readonly search: string;
-  // Wording row W1-why-after-wonder, draft A: ask "Why?" after Wonder too (default). One switchable place.
+  // Wording row W1-why-after-wonder. The owner chose B (docs/completion/018-W1-marks.md, applied by plan 018 unit W1):
+  // "Do not ask "Why?" after Wonder: the frame's "because" blank already asks for a reason." So "Why?" follows Wonder
+  // only when this is true; absent or false (the default), it does not. One switchable place.
   readonly whyAfterWonder?: boolean;
 }
 
 // The words of a W row on this page (TD5), with the draft mark when they are a draft; null when not allowed.
-function wordsOf(id: string, search: string): { readonly text: string; readonly draft: boolean } | null {
-  return scaffoldWording(id, search);
+// Plan 019, unit F2: `table` is the card's option `wording` (the page's curriculum's table, the common table read after
+// it); absent, the default table, as before.
+function wordsIn(id: string, search: string, table: WordingTable | undefined): { readonly text: string; readonly draft: boolean } | null {
+  return table === undefined ? scaffoldWording(id, search) : scaffoldWording(id, search, table);
 }
 
 // Puts a W row's words on `node` (as text, or as an attribute), marking a draft (TD5): data-wording="draft" and a
@@ -453,9 +477,9 @@ const ANSWER_WORDS: Readonly<Record<StatementResponse, string>> = { agree: W.agr
 // Plan 018, unit I4: the brought-back card's lines (W3), each drawn only when its words may be shown, its
 // placeholders filled from the record. `before` goes above the statement, `after` under it, `question` (also in
 // `after`) above the buttons.
-function revisitLines(view: RevisitView, search: string): { readonly before: HTMLElement[]; readonly after: HTMLElement[]; readonly question: HTMLElement | null } {
+function revisitLines(view: RevisitView, search: string, table: WordingTable | undefined): { readonly before: HTMLElement[]; readonly after: HTMLElement[]; readonly question: HTMLElement | null } {
   const line = (rowId: string, testId: string, fill: (t: string) => string): HTMLElement | null => {
-    const w = wordsOf(rowId, search);
+    const w = wordsIn(rowId, search, table);
     if (!w) return null;
     const p = el("p", { class: "statement-card-revisit", "data-testid": testId });
     setWords(p, { text: fill(w.text), draft: w.draft });
@@ -482,6 +506,32 @@ export interface RunChoice {
   readonly run: number;
   readonly label: string;
   readonly description: string;
+  // Plan 016, unit L6c (b): a saved item's id. Present, the choice is cited as `{kind: "item", item}` (a companion's
+  // run on the companion page: features/flood-statement.ts `companionItemChoices`), and `run` is that simulation's own
+  // ordinal, for its label only. Absent, the choice is cited as `{kind: "run", run}`, exactly as before.
+  readonly item?: string;
+}
+
+// Plan 016, unit L6c (b): a choice's value in the picker's selects: the run number as before, or `item:<id>`.
+export const choiceValue = (c: RunChoice): string => (c.item !== undefined ? `item:${c.item}` : String(c.run));
+// A choice's option text: as before; an item choice with no description is its label alone.
+export const choiceText = (c: RunChoice): string => (c.item !== undefined && c.description === "" ? c.label : `${c.label} — ${c.description}`);
+
+// Plan 016, unit L6c (b): the references an answer cites, from the picker's selects in their order: `citationRuns`'s
+// rules over the choices offered (by `choiceValue`), each pick written as its reference. Null as there.
+export function citationRefs(picks: readonly string[], available: readonly RunChoice[]): EvidenceRef[] | null {
+  if (picks.length === 0 || picks[0] === "") return null;
+  const seen: string[] = [];
+  const out: EvidenceRef[] = [];
+  for (const p of picks) {
+    if (p === "") continue;
+    const c = available.find((x) => choiceValue(x) === p);
+    if (c === undefined) return null;
+    if (seen.includes(p)) continue;
+    seen.push(p);
+    out.push(c.item !== undefined ? { kind: "item", item: c.item } : { kind: "run", run: c.run });
+  }
+  return out.length > MAX_CITED_RUNS ? null : out;
 }
 
 // One certainty question (plan 010, C10): a radio group with nothing chosen.
@@ -520,7 +570,12 @@ export function createStatementCard(
   options: StatementCardOptions = {},
 ): StatementCard {
   let live: Live | null = null;
-  const runChoices = options.runChoices ?? wildfireRunChoices;
+  // Plan 019, unit F2: the W rows from the option's table (absent: the default, as before).
+  const wordsOf = (id: string, search: string) => wordsIn(id, search, options.wording);
+  const runChoices: (entries: readonly EvidenceEntry[]) => readonly RunChoice[] = options.runChoices ?? wildfireRunChoices;
+  // Plan 016, unit L6c (b): the picker's choices as last drawn (their values), so a save, an unsave or a companion's
+  // event that changes them redraws the card (see the record's subscriber).
+  let shownChoices: string | null = null;
   const signWordings = options.signWordings ?? WILDFIRE_SIGN_WORDINGS;
 
   const remove = (): void => {
@@ -533,6 +588,7 @@ export function createStatementCard(
 
   const show = (posing: StatementPosedEntry, words: string, responses: readonly StatementResponse[] | undefined, revisit?: RevisitView): void => {
     live?.root.remove();
+    shownChoices = null;
     const id = `statement-card-${posing.seq}`;
     const root = el("section", {
       class: "statement-card",
@@ -659,7 +715,7 @@ export function createStatementCard(
         : null;
 
     // Plan 018, I4: the brought-back card's lines, each only when its W3 words may be shown (TD5).
-    const rv = revisit && options.revisit ? revisitLines(revisit, options.revisit.search) : null;
+    const rv = revisit && options.revisit ? revisitLines(revisit, options.revisit.search, options.wording) : null;
     root.append(...(rv?.before ?? []), text, ...(rv?.after ?? []), buttons, noRun, cite, frame, ...(why ? [why.box] : []), status, close);
     region.prepend(root);
 
@@ -675,12 +731,12 @@ export function createStatementCard(
       secondRow.hidden = choices.length < MAX_CITED_RUNS;
       const first = runSelect.value;
       const chosen = secondSelect.value;
-      const offered = choices.filter((c) => String(c.run) !== first);
+      const offered = choices.filter((c) => choiceValue(c) !== first);
       secondSelect.replaceChildren(
         el("option", { value: "" }, W10.pickSecondRunNone),
-        ...offered.map((c) => el("option", { value: String(c.run) }, `${c.label} — ${c.description}`)),
+        ...offered.map((c) => el("option", { value: choiceValue(c) }, choiceText(c))),
       );
-      secondSelect.value = offered.some((c) => String(c.run) === chosen) ? chosen : "";
+      secondSelect.value = offered.some((c) => choiceValue(c) === chosen) ? chosen : "";
       updateUseLabel();
     };
     const updateUseLabel = (): void => {
@@ -695,6 +751,7 @@ export function createStatementCard(
       note: null,
       update() {
         const choices = runChoices(record.entries());
+        shownChoices = choices.map(choiceValue).join("\n");
         const none = choices.length === 0;
         const answered = answersTo(record.entries(), posing.seq).length > 0;
         root.classList.toggle("statement-card-quiet", answered);
@@ -716,9 +773,9 @@ export function createStatementCard(
         const chosen = runSelect.value;
         runSelect.replaceChildren(
           el("option", { value: "" }, W.pickRunNone),
-          ...choices.map((c) => el("option", { value: String(c.run) }, `${c.label} — ${c.description}`)),
+          ...choices.map((c) => el("option", { value: choiceValue(c) }, choiceText(c))),
         );
-        runSelect.value = choices.some((c) => String(c.run) === chosen) ? chosen : "";
+        runSelect.value = choices.some((c) => choiceValue(c) === chosen) ? chosen : "";
         updateSecond(choices);
         status.textContent = state.note ?? "";
       },
@@ -734,8 +791,9 @@ export function createStatementCard(
     };
 
     const afterAnswer = (answer?: EvidenceEntry, response?: StatementResponse): void => {
-      // Plan 018, I2: "Why?" after the answer, when the box exists (and, after Wonder, unless switched off).
-      if (why && answer && !(response === "wonder" && aw?.whyAfterWonder === false)) {
+      // Plan 018, I2: "Why?" after the answer, when the box exists. After Wonder only when switched on (W1-why-after-wonder
+      // B, the owner's choice: docs/completion/018-W1-marks.md).
+      if (why && answer && !(response === "wonder" && aw?.whyAfterWonder !== true)) {
         whyFor = answer.seq;
         why.input.value = "";
         state.mode = "why";
@@ -809,18 +867,16 @@ export function createStatementCard(
     runSelect.addEventListener("change", () => updateSecond(runChoices(record.entries())));
     secondSelect.addEventListener("change", updateUseLabel);
     useRun.addEventListener("click", () => {
-      const runs = citationRuns(
-        [runSelect.value, secondRow.hidden ? "" : secondSelect.value],
-        runChoices(record.entries()).map((c) => c.run),
-      );
-      if (runs === null || state.citing === null) {
+      // Plan 016, unit L6c (b): the picks as references (a run as before, a saved item by its id).
+      const refs = citationRefs([runSelect.value, secondRow.hidden ? "" : secondSelect.value], runChoices(record.entries()));
+      if (refs === null || state.citing === null) {
         state.note = W.chooseRunFirst;
         state.update();
         runSelect.focus();
         return;
       }
       const response = state.citing;
-      const answer = record.append(citedDraft(posing, response, runs, citeCertainty?.value() ?? null));
+      const answer = record.append(citedRefsDraft(posing, response, refs, citeCertainty?.value() ?? null));
       citeCertainty?.clear();
       afterAnswer(answer, response);
     });
@@ -895,6 +951,12 @@ export function createStatementCard(
       if (pickedSign(record.entries(), e)) open(e.seq);
       return;
     }
+    // Plan 016, unit L6c (b): a saved item (or its removal), or an event of a companion's frame (a Lab span completed),
+    // can change the choices: the card is redrawn only when they did.
+    if (live && (e.kind === "saved" || e.kind === "unsaved" || (e.kind === "student-event" && e.frame !== undefined))) {
+      if (runChoices(record.entries()).map(choiceValue).join("\n") !== shownChoices) live.update();
+      return;
+    }
     if (!live || e.kind !== "student-event") return;
     if (e.name === "SimulationStarted") live.discardFrame();
     else if (e.name === "SimulationEnded") live.update();
@@ -925,6 +987,7 @@ export function createStatementCard(
     },
     shown() {
       if (!live) return null;
+      const choices = runChoices(record.entries());
       return {
         statementId: live.posing.statementId,
         posedSeq: live.posing.seq,
@@ -932,8 +995,10 @@ export function createStatementCard(
         mode: live.mode,
         citing: live.citing,
         answered: answersTo(record.entries(), live.posing.seq).length > 0,
-        noRun: runChoices(record.entries()).length === 0,
-        runs: runChoices(record.entries()).map((c) => c.run),
+        noRun: choices.length === 0,
+        runs: choices.flatMap((c) => (c.item === undefined ? [c.run] : [])),
+        // Plan 016, unit L6c (b): only when the picker offers a saved item, so a card without one reads as before.
+        ...(choices.some((c) => c.item !== undefined) ? { items: choices.flatMap((c) => (c.item !== undefined ? [c.item] : [])) } : {}),
         note: live.note,
       };
     },
@@ -964,6 +1029,13 @@ export interface StatementFamily {
   readonly dispatch: FamilyDispatch;
 }
 
+// Plan 019, unit F2b: whether a simulation's facts member gives what the engine card's revisit reads: `runOpen` and
+// seen-enough moments over a claims map (`seenEnough.moments`; wildfire's, sims/wildfire-model/facts, OD9 PROVISIONAL).
+function isMomentFacts(f: unknown): f is WildfireFactsMember {
+  const m = f as { runOpen?: unknown; seenEnough?: { moments?: unknown } } | null | undefined;
+  return m != null && typeof m.runOpen === "function" && typeof m.seenEnough?.moments === "function";
+}
+
 // Mounted from main.ts with the thinking box (only with `engine=causal`).
 // Without `family`, exactly T3's and T5's page card. With it, the engine's
 // statements are posed by a sibling (features/statement-family.ts), and the
@@ -972,12 +1044,33 @@ export interface StatementFamily {
 // support, as `pose(id)` poses on the card with none.
 // Plan 010, C10: `search` (location.search) carries the certainty switch.
 export function mountStatement(
-  ctx: Pick<FeatureContext, "surface" | "debug">,
+  ctx: Pick<FeatureContext, "surface" | "debug"> & Partial<Pick<FeatureContext, "sim">>,
   record: EvidenceRecord,
   family?: StatementFamily,
   search: string = pageSearch(),
 ): StatementPoser {
-  const card = createStatementCard(ctx.surface.thinking, record, WILDFIRE_STATEMENTS, { certainty: certaintyOn(search) });
+  // Plan 019, unit A4: the card through the one mount (statement-mount.ts), over the page's curriculum's statements
+  // (wildfire's, the same table); a caller that gives no simulation (unit tests) gets wildfire's, the card's default.
+  const table = (ctx.sim ? statementsFor(ctx.sim)?.table : undefined) ?? WILDFIRE_STATEMENTS;
+  // Plan 019, unit F2: with ask=1 the evidence request's two choices and "Why?" (plan 018 I2), with revisit=1 bringing
+  // a claim back (plan 018 I4), on the engine's card: OD8, flood's common rows (W1, W2, W3), statuses unchanged; OD7, the
+  // interface asks, Hazbot does nothing new. They read the page's curriculum's claims map and wording, and wildfire's
+  // facts (sims/wildfire-model/facts: the run tracker, and OD9's provisional seen-enough moments). Without either switch,
+  // or with no curriculum claims map, the options are exactly as before.
+  const curriculum = ctx.sim ? curriculumFor(ctx.sim) : null;
+  const map = curriculum?.claims?.map ?? null;
+  const ask = askOn(search) && map !== null;
+  // Plan 019, unit F2b: the simulation's facts member (wildfire's, on its adapter), when it gives seen-enough moments
+  // (`isMomentFacts`); without one, no revisit (no simulation without an engine mounts this card).
+  const simFacts = ctx.sim ? resolveSim(ctx.sim)?.facts : undefined;
+  const momentFacts = isMomentFacts(simFacts) ? simFacts : null;
+  const revisitHere = revisitOn(search) && map !== null && momentFacts !== null;
+  const wording = { wording: curriculum?.wording ?? null };
+  const card = mountStatementCard(ctx.surface.thinking, record, table, {
+    certainty: certaintyOn(search),
+    ...(ask ? { evidenceChoices: { search, bearsOnRuns: bearsOnRunsIn(map!) }, askWhy: { search }, ...wording } : {}),
+    ...(revisitHere ? { revisit: { search }, ...wording } : {}),
+  });
   // Plan 018, unit FT2 (the owner, 2026-12-06, "yes retire it"): wildfire's single sibling sign is retired. With the
   // family on, the engine's statements go on this card unless a triad is posed; the one-sign poser exists only with
   // the test switch `signs=1` (statement-family.ts SIGNS_PARAM), as FS1's flood sign.
@@ -1029,6 +1122,28 @@ export function mountStatement(
       });
       ctx.debug.triads = triadsDebug(triads, WILDFIRE_TRIADS);
     }
+  }
+  // Plan 019, unit F2: bringing a claim back, behind revisit=1: the debug handle gains `revisit(id, runRef)`,
+  // `revisitWhyNot(id, runRef)` and `revisits()` (the linked pairs), as flood's card has them (plan 018 I4). A revisit
+  // is posed only through the handle: when the engine brings a claim back is the engine's policy, which F2 does not
+  // change.
+  if (revisitHere) {
+    const rules: RevisitRules<WildfireSeenEnoughCondition, WildfireSeenEnoughHow> = {
+      table,
+      map: map!,
+      runOpen: momentFacts!.runOpen,
+      moments: (entries) => momentFacts!.seenEnough.moments(entries, map!),
+    };
+    const revisitWhyNot = (id: unknown, runRef: unknown): string | null => revisitProblem(record.entries(), id, runRef, currentPage(record.entries()), rules);
+    Object.assign(ctx.debug.statement as object, {
+      revisitWhyNot,
+      revisit: (id: unknown, runRef: unknown) => {
+        if (revisitWhyNot(id, runRef) !== null) return null;
+        const shown = revisitViewOf(record.entries(), id as string, currentPage(record.entries())!, rules, wildfireRunChoices);
+        return shown === null ? null : card.poseRevisit(id as string, shown);
+      },
+      revisits: () => JSON.parse(JSON.stringify(revisitsOf(record.entries(), rules))) as unknown,
+    });
   }
   const withTriads = triads ? { triads, triadsShown: () => triadsShown(record.entries(), WILDFIRE_TRIADS) } : {};
   if (!poser) return { presenter: "activity", pose: (id, supportSeq) => card.pose(id, supportSeq) !== null, card, ...withTriads };

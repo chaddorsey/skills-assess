@@ -18,9 +18,11 @@
 import {
   FLOOD_ANCHORS,
   FLOOD_OPEN_PAGE_SWITCH,
+  FRAME_DIRECTIONS,
   FLOOD_GRAPH_SERIES,
   FLOOD_KEY,
   FLOOD_REGION_NAMES,
+  FLOOD_STUDENT_ACTS,
   type FloodPage,
   type SimAdapter,
   type SimPage,
@@ -32,7 +34,12 @@ import data from "./pages.json";
 import openPage from "./open-page.json";
 import { floodLayout, floodSurface } from "./layout";
 import { floodRunData } from "./run-data";
-import { floodRunLifecycle } from "./run-lifecycle";
+import { floodRunLifecycle, floodRunPhases } from "./run-lifecycle";
+import { floodRunHook } from "@hazbot/sim-host/sims/flooding-model";
+import { floodRunRecord } from "./run-record";
+import { floodCurriculum } from "../../curricula/geo-flood-678/index";
+import { floodFacts } from "./facts/index";
+import { FLOOD_MARKS } from "./marks";
 
 export { FLOOD_KEY };
 
@@ -71,6 +78,8 @@ export interface FloodParts extends SimParts {
   readonly page: FloodPage;
   readonly layout: SimLayout;
   readonly runData: NonNullable<typeof floodRunData>;
+  readonly runCapture: typeof floodRunHook;
+  readonly runRecord: typeof floodRunRecord;
 }
 
 export const floodAdapter: SimAdapter<FloodParts> = {
@@ -86,4 +95,30 @@ export const floodAdapter: SimAdapter<FloodParts> = {
   ...(floodRunLifecycle ? { runLifecycle: floodRunLifecycle } : {}),
   ...(floodRunData ? { runData: floodRunData } : {}),
   ...floodSurface,
+  // Plan 018, unit RR1: saved runs, the shelf and the replay viewer (plan 005,
+  // V1, V7, V8) on flood: the run phase, patch 0002's run hook (`bridge.run`)
+  // and flood's saved-runs member (run-record.ts).
+  runPhase: floodRunPhases,
+  runCapture: floodRunHook,
+  runRecord: floodRunRecord,
+  // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to.
+  curriculum: floodCurriculum,
+  // Plan 019, unit A6 (section 3.2, S8): flood's facts member (facts/index.ts; every function flood's own, unchanged).
+  facts: floodFacts,
+  // Plan 019, unit M2 (the owner's G2 mark 3c): flood's student acts (contracts FLOOD_STUDENT_ACTS): a setting or tab
+  // change, the Time slider and the levee tool now stop a tour, as Start, Pause and every press did.
+  studentActs: FLOOD_STUDENT_ACTS,
+  // Plan 019, unit W1m (the owner's "all recommendations", 2026-12-07, item 4): flood's display marks (marks.ts), the
+  // wordless points at the graph's peak and at the Maps tab, the permeability key kept visible, and the key under the
+  // graph; drawn by features/marks.ts behind glosses=1.
+  marks: FLOOD_MARKS,
+  // Plan 019, unit F1 (section 3.2, S9; OD3, OD4): the ids a sentence starter can name, in OD3's order. Each variable's
+  // setting is its own id: they are the setting ids flood's facts read (facts/settings.ts, contracts
+  // FLOOD_PAGE_SETTING_IDS). The outcomes are the run's flooded area and river stage; the directions are wildfire's
+  // (contracts FRAME_DIRECTIONS). Ids only: the words a student reads are the curriculum's (K6, draft rows W-ST-*).
+  starterVocabulary: {
+    variables: (["rain-amount", "storm-length", "starting-water-level", "levees", "time-period"] as const).map((id) => ({ id, setting: id })),
+    outcomes: ["flooded-area", "river-stage"],
+    directions: FRAME_DIRECTIONS,
+  },
 };

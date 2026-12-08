@@ -67,8 +67,25 @@
 //    characters a line; the orchestrator's RC2 review: "scaled to fill" was meant for pictures, and no card has one).
 //    Still opened only by the student's click.
 //
+// PLAN 019, UNIT R2 (docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md, "R2"; plan 018's amendment
+// "(owner: flood's module pictures for internal testing; the held flood cards built)"; docs/completion/019-R2.md):
+//  - ONE MECHANISM FOR EVERY CURRICULUM: the page reads the curriculum's `resources` member (flood's, and now
+//    wildfire's: curricula/wildfire-830/resources.ts) and its `wording` member (the rows are looked up there, then in
+//    the common table), and the simulation's own run lifecycle (`runLifecycle`; flood's when a test gives none). The
+//    facts member is needed only by a table whose triggers read facts (`exposed`, `stanceNoRunCanShow`); wildfire's
+//    reads none. The tray's name (`data-tray`) is the note's `tray`.
+//  - TWO TRIGGERS: an event's data `field` other than `value`, and `runCompleted` (a natural run end on the page).
+//  - PICTURES, INTERNAL TESTING ONLY: with the NEW page switch `pictures=1` (in no defaults profile), a card shows its
+//    `media` (the module's pictures and the matchstick video): a thumbnail on its tray item and the pictures in its
+//    larger view, after its words, each `alt=""` (an alt text would be new words no wording row holds) and marked
+//    `data-licence` and `data-internal-test-only`. A file that does not load is removed: the card keeps its words and
+//    says nothing about the picture. The files are never committed (scripts/copy-resource-media.mjs) and a production
+//    build drops them (vite.config.ts). A card marked `onlyWithPictures` (flood's three risk words and impacts gallery,
+//    wildfire's matchstick card) is never due without pictures=1, so without the switch the page is as before.
+//
 // The Lab model route (design 6a, "effect → mechanism") is not offered: plan 016's `companion=lab:<page>` does not
 // exist yet (plan 018, "Plan 016": "P4 offers the Lab model only when companion=lab:<page> exists").
+import { isSeriesTimeCourse } from "../evidence/time-course";
 import {
   FLOOD_SCAFFOLD_WORDS,
   FLOOD_STATEMENTS,
@@ -76,6 +93,7 @@ import {
   type EvidenceEntry,
   type ScaffoldWordRow,
   type SiblingId,
+  type SimRunLifecycle,
   type StatementResponse,
 } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
@@ -83,150 +101,42 @@ import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { floodBearsOnRuns } from "./flood-statement";
-import { shownAs } from "./scaffold-words";
+import { shownAs, wordingRow, type WordingTable } from "./scaffold-words";
+import { curriculumFor, resolveSim } from "../curricula/index";
 
 export const RESOURCES_PARAM = "resources";
 export const resourcesOn = (search: string): boolean => new URLSearchParams(search).get(RESOURCES_PARAM) === "1";
-
-const FLOOD_KEY = "flooding-model";
+// Plan 019, unit R2: the module's pictures on the cards, for internal testing only (see the header). In no defaults
+// profile (src/defaults.ts): whether it joins one is the owner's (OD13).
+export const PICTURES_PARAM = "pictures";
+export const picturesOn = (search: string): boolean => new URLSearchParams(search).get(PICTURES_PARAM) === "1";
+// Where the dev server serves the copied pictures (apps/activity/public/resource-media/, gitignored).
+export const RESOURCE_MEDIA_BASE = "/resource-media/";
 
 // ---- The table ---------------------------------------------------------------------------------------------------
 
-export type ResourceTrigger =
-  // The first student event of this name in the visit (optionally with one of these `value`s).
-  | { readonly event: string; readonly values?: readonly string[] }
-  // A student answer with one of these responses on one of these statements.
-  | { readonly answer: { readonly statements: readonly string[]; readonly responses: readonly StatementResponse[] } }
-  // An agree or disagree on a statement no Flood Explorer run can bear on (plan 018 D6, `floodBearsOnRuns`).
-  | { readonly stanceNoRunCanShow: true }
-  // A posing (the card put up, by the page or the chooser) of one of these statements.
-  | { readonly posed: readonly string[] }
-  // At least `atLeast` of these claims each have an exposed piece (plan 018 F3's exposed tier, from the flood
-  // snapshot's `claimTiers` part), read at the entries that can add one (a time-course read, a run's end).
-  | { readonly exposed: { readonly claims: readonly string[]; readonly atLeast: number } };
+// Plan 019, unit A7: the table and its types are the flood curriculum's (curricula/geo-flood-678/resources.ts, moved
+// there verbatim); re-exported here unchanged. The page reads the curriculum's `resources` member.
+import {
+  FACTOR_CLAIMS,
+  FLOOD_RESOURCES,
+  type PictureNote,
+  type ResourceCard,
+  type ResourceDispute,
+  type ResourceMedia,
+  type ResourceNoteSpec,
+  type ResourceOffer,
+  type ResourceTrigger,
+} from "../curricula/geo-flood-678/resources";
+export { FACTOR_CLAIMS, FLOOD_RESOURCES, type PictureNote, type ResourceCard, type ResourceDispute, type ResourceMedia, type ResourceNoteSpec, type ResourceOffer, type ResourceTrigger };
 
-export interface PictureNote {
-  // The module's picture id and credit, as the W5 row's source cell names it.
-  readonly ref: string;
-  // Its licence as E1b Part 5 P3 and the W5 row's source cell give it.
-  readonly licence: string;
-  readonly established: boolean;
-}
-
-export interface ResourceCard {
-  readonly kind: "card";
-  readonly id: string;
-  // Title: part 0 of this row; text: part 1 of it, then each further row's one string (W11's labels).
-  readonly titleRow: string;
-  readonly textRows: readonly string[];
-  readonly pictures: readonly PictureNote[];
-  // Why it is built text only (no picture is ever shown here).
-  readonly textOnlyBecause: string;
-  readonly triggers: readonly ResourceTrigger[];
-  // Answers the card contradicts: while the student's latest agree or disagree on `statement` is `response`, the card
-  // is not offered.
-  readonly contradicts: readonly { readonly statement: string; readonly response: "agree" | "disagree" }[];
-}
-
-export interface ResourceNoteSpec {
-  readonly kind: "note";
-  readonly id: string;
-  readonly titleRow: string;
-  readonly lineRows: readonly string[];
-  // When the family looks at it (the note itself is in the column from the start).
-  readonly triggers: readonly ResourceTrigger[];
-  readonly contradicts: readonly { readonly statement: string; readonly response: "agree" | "disagree" }[];
-}
-
-export interface ResourceDispute {
-  readonly kind: "dispute";
-  readonly id: string;
-  // One sibling per sign, in this order: the first is the claim the dispute is about, the rest its rivals. A sign
-  // with `pages` is held only on those pages.
-  readonly signs: readonly { readonly statement: string; readonly row: string; readonly pages?: readonly string[] }[];
-  readonly triggers: readonly ResourceTrigger[];
-  // A card offered with the dispute (under the card's own rules), looked at by a sibling who holds no sign.
-  readonly card: string | null;
-}
-
-export type ResourceOffer = ResourceCard | ResourceNoteSpec | ResourceDispute;
-
-// The four factor claims (plan 018 D19: "the four factor claims (ST-F-001, 008, 011, 014)").
-export const FACTOR_CLAIMS = ["ST-F-001", "ST-F-008", "ST-F-011", "ST-F-014"] as const;
-const RISK_STATEMENTS = ["ST-F-012", "ST-F-013", "ST-F-016"] as const;
-const ST_F_016_PAGES = FLOOD_STATEMENTS.find((s) => s.id === "ST-F-016")!.pages as readonly string[];
-
-export const FLOOD_RESOURCES: readonly ResourceOffer[] = [
-  {
-    kind: "card",
-    id: "water-table",
-    titleRow: "W5-water-table",
-    textRows: ["W5-water-table"],
-    pictures: [{ ref: "CI-a2p5-22294 (watertablediagram.png, credit The Concord Consortium)", licence: "module's own, non-commercial attribution (CC BY-NC 4.0)", established: true }],
-    textOnlyBecause: "the picture's licence is established, but the file is not in the repository and nothing is fetched",
-    triggers: [
-      { event: "SidePanelTabChanged", values: ["gauge1", "gauge2", "gauge3"] },
-      { event: "StartingWaterLevelUpdated" },
-      { answer: { statements: ["ST-F-011", "ST-F-034"], responses: ["wonder"] } },
-    ],
-    contradicts: [],
-  },
-  {
-    kind: "card",
-    id: "levees",
-    titleRow: "W5-levees",
-    textRows: ["W5-levees"],
-    pictures: [
-      { ref: "CI-a4p4-22352 (credit Roy Arrigo, Greater Greater Washington)", licence: "third-party: not established", established: false },
-      { ref: "CI-a4p4-22353 (credit Army Corps of Engineers)", licence: "third-party: not established", established: false },
-    ],
-    textOnlyBecause: "no picture's licence is established; the row says \"Without an established licence the card is text only\"",
-    // The row's second trigger, "a stance on a levee claim", is not built: which levee stances the card's second
-    // sentence bears against is a reading of content, and the card must never be offered in reply to one.
-    triggers: [{ event: "AddRemoveLeveeModeEnabled" }],
-    contradicts: [],
-  },
-  {
-    kind: "card",
-    id: "flood-diamond",
-    titleRow: "W5-flood-diamond",
-    textRows: ["W5-flood-diamond", "W11-precipitation", "W11-topography", "W11-permeability", "W11-water-table"],
-    pictures: [{ ref: "CI-a1p4-22235 (flood-diamond.png, credit Ethan McElroy)", licence: "third-party: not established", established: false }],
-    textOnlyBecause: "the picture's licence is not established; the row says \"The card works without it\"",
-    triggers: [{ exposed: { claims: FACTOR_CLAIMS, atLeast: 2 } }],
-    contradicts: [],
-  },
-  {
-    kind: "dispute",
-    id: "risk-claims",
-    signs: [
-      { statement: "ST-F-013", row: "W13-risk-013" },
-      { statement: "ST-F-012", row: "W13-risk-012" },
-      { statement: "ST-F-016", row: "W13-risk-016", pages: ST_F_016_PAGES },
-    ],
-    // "When the student's path reaches risk (first risk card)" (W13-risk-013's where).
-    triggers: [{ posed: RISK_STATEMENTS }],
-    card: null,
-  },
-  // Last, so that at one entry the family raises a dispute before it looks at the note.
-  {
-    kind: "note",
-    id: "about-model",
-    titleRow: "W6-title",
-    lineRows: ["W6-intro", "W6-no-damage", "W6-levees-hold", "W6-no-rain-on-land", "W6-no-upstream", "W6-one-storm"],
-    triggers: [{ stanceNoRunCanShow: true }],
-    contradicts: [],
-  },
-];
-
-// W rows of section W5, W9 and W13 that are not built, each with its reason (docs/completion/018-P4.md).
+// W rows of section W5, W9 and W13 that are not built, each with its reason (docs/completion/018-P4.md). Plan 019,
+// unit R2 built W5-impacts, W9-hazard, W9-impact and W9-risk (cards offered only with pictures=1, FLOOD_RESOURCES) and
+// removed them from this list (plan 018's amendment "(owner: flood's module pictures for internal testing; the held
+// flood cards built)").
 export const NOT_BUILT: readonly { readonly row: string; readonly why: string }[] = [
-  { row: "W5-impacts", why: "its pictures (NWS, weather.gov) are third-party, licence not established, and the row defines no text-only card (E1b: \"a small openable gallery of the module's photos\")" },
-  { row: "W5-warming", why: "its pictures (Climate Central, NASA) are not established; its row is flagged \"claim (for the owner: fact or claim)\" and its alternative is \"Do not build this card\"" },
+  { row: "W5-warming", why: "the owner chose B, \"Do not build this card\", and confirmed it 2026-12-06: \"don't build the warming card\" (docs/completion/018-W1-marks.md; the row is withdrawn)" },
   { row: "W5-upstream", why: "not drafted (a claim; its only picture is stock video, not established)" },
-  { row: "W9-hazard", why: "answer d1 gives the three words \"with a picture each\"; none of the three pictures' licences is established" },
-  { row: "W9-impact", why: "as W9-hazard" },
-  { row: "W9-risk", why: "as W9-hazard (its picture, a still of the simulation's map, is not established)" },
   { row: "W9-hazard-near-people", why: "not drafted (how hazard and risk combine is the claim d1 leaves to the family)" },
   { row: "W13-vulnerability", why: "a value sign in new words, not an approved statement; not one of P4's disputes (risk and recurrence)" },
   // Plan 018, unit RC2: recurrence removed by the owner (answer 4 of 2026-12-06, "4) Yes": "remove recurrence: P4's
@@ -274,6 +184,10 @@ export interface ResourceReaderOptions {
   // "student" (RC2, default): a card or the note arrives once per student. "visit": P4 and RC1's rule (at most once per
   // page visit, again in every visit), kept for the measure's comparison.
   readonly once?: "student" | "visit";
+  // Plan 019, unit R2: the simulation's run lifecycle (absent: flood's, as before R2).
+  readonly lifecycle?: SimRunLifecycle;
+  // Plan 019, unit R2: pictures=1 is on, so a card marked `onlyWithPictures` may fall due (absent or false: never).
+  readonly pictures?: boolean;
 }
 
 export interface ResourceReader {
@@ -281,8 +195,8 @@ export interface ResourceReader {
   observe(entry: EvidenceEntry, entries: readonly EvidenceEntry[]): { readonly due: ResourceDue[]; readonly withheld: ResourceWithheld[] };
 }
 
-const valueOf = (data: unknown): string | null => {
-  const v = (data as { value?: unknown } | null | undefined)?.value;
+const valueOf = (data: unknown, field = "value"): string | null => {
+  const v = (data as Record<string, unknown> | null | undefined)?.[field];
   return typeof v === "string" ? v : null;
 };
 
@@ -301,7 +215,12 @@ export function createResourceReader(page: string, table: readonly ResourceOffer
   let offered = new Set<string>();
   // Offers triggered while a run was open: id -> trigger seq.
   let pending = new Map<string, number>();
-  let run = floodRunLifecycle.create();
+  const lifecycle = opts.lifecycle ?? floodRunLifecycle;
+  let run = lifecycle.create();
+  // R2: the run transition at the entry being read (for `runCompleted`).
+  let completedHere = false;
+  // R2: a card that needs its pictures is never due without pictures=1.
+  const usable = (o: ResourceOffer): boolean => !(o.kind === "card" && o.onlyWithPictures === true && opts.pictures !== true);
   // The student's latest agree or disagree per statement (the whole record, every page).
   const latest = new Map<string, "agree" | "disagree">();
 
@@ -315,12 +234,14 @@ export function createResourceReader(page: string, table: readonly ResourceOffer
     if ("event" in t) {
       if (entry.kind !== "student-event" || entry.actor !== "student" || entry.name !== t.event) return false;
       if (entry.rung !== null && entry.rung !== page) return false;
-      return t.values === undefined || (valueOf(entry.data) !== null && t.values.includes(valueOf(entry.data)!));
+      const v = valueOf(entry.data, t.field);
+      return t.values === undefined || (v !== null && t.values.includes(v));
     }
+    if ("runCompleted" in t) return completedHere && (t.runCompleted.pages === undefined || t.runCompleted.pages.includes(page));
     if ("answer" in t) return isAnswer(entry) && t.answer.statements.includes(entry.statementId) && t.answer.responses.includes(entry.response);
     if ("stanceNoRunCanShow" in t) return isAnswer(entry) && (entry.response === "agree" || entry.response === "disagree") && !bearsOnRuns(entry.statementId);
     if ("posed" in t) return entry.kind === "statement" && entry.response === null && t.posed.includes(entry.statementId);
-    const reads = entry.kind === "time-course" || (entry.kind === "student-event" && entry.name === "SimulationEnded");
+    const reads = isSeriesTimeCourse(entry) || (entry.kind === "student-event" && entry.name === "SimulationEnded");
     if (!reads) return false;
     const got = exposed();
     return t.exposed.claims.filter((c) => got.has(c)).length >= t.exposed.atLeast;
@@ -332,10 +253,10 @@ export function createResourceReader(page: string, table: readonly ResourceOffer
         active = entry.enteredRung === page;
         offered = new Set();
         pending = new Map();
-        run = floodRunLifecycle.create();
+        run = lifecycle.create();
         return { due: [], withheld: [] };
       }
-      if (entry.kind === "student-event") run.observe(entry.name, entry.data, entry.seq);
+      completedHere = entry.kind === "student-event" && run.observe(entry.name, entry.data, entry.seq).kind === "completed";
       // An answer read before this entry's triggers: a card is never offered in reply to the answer it contradicts.
       if (isAnswer(entry) && (entry.response === "agree" || entry.response === "disagree")) latest.set(entry.statementId, entry.response);
       if (!active) return { due: [], withheld: [] };
@@ -352,7 +273,7 @@ export function createResourceReader(page: string, table: readonly ResourceOffer
         return exposedMemo;
       };
       for (const o of table) {
-        if (offered.has(o.id) || pending.has(o.id) || hasArrived(o)) continue;
+        if (offered.has(o.id) || pending.has(o.id) || hasArrived(o) || !usable(o)) continue;
         if (o.triggers.some((t) => fires(t, entry, exposed))) pending.set(o.id, entry.seq);
       }
       const due: ResourceDue[] = [];
@@ -440,11 +361,14 @@ export interface ResourceLine {
   readonly draft: boolean;
 }
 
-const ROWS: ReadonlyMap<string, ScaffoldWordRow> = new Map(FLOOD_SCAFFOLD_WORDS.map((r) => [r.id, r]));
-const rowOf = (id: string): ScaffoldWordRow => {
-  const r = ROWS.get(id);
-  if (!r) throw new Error(`resources: no wording row ${id}`);
-  return r;
+// Plan 019, unit R2: a row is read from the curriculum's wording table (then the common one, scaffold-words'
+// `wordingRow`); absent, flood's, as before R2.
+const rowOf = (id: string, table: WordingTable = FLOOD_SCAFFOLD_WORDS): ScaffoldWordRow => {
+  try {
+    return wordingRow(id, table);
+  } catch {
+    throw new Error(`resources: no wording row ${id}`);
+  }
 };
 const line = (r: ScaffoldWordRow, text: string | undefined | null, search: string): ResourceLine | null => {
   const as = shownAs(r, search);
@@ -453,26 +377,41 @@ const line = (r: ScaffoldWordRow, text: string | undefined | null, search: strin
 
 // A card's title and text lines, or null when its title or any line may not be shown (a card is shown whole or not
 // at all, TD5: "a feature whose wording is not approved is invisible, not half-shown").
-export function cardLines(c: ResourceCard, search: string): { readonly title: ResourceLine; readonly lines: readonly ResourceLine[] } | null {
-  const t = rowOf(c.titleRow);
-  const title = line(t, t.parts[0], search);
+// R2: a title row with no parts (W9-hazard, W9-impact: one string each) is its one string.
+// Unit M1 (the owner's G2 mark 10a, 2026-12-07): `tray`, present only when the offer names a `trayRow`, is that row's
+// one string, the tray item's short label (the larger view keeps the title); when it may not be shown, neither may the
+// card.
+export interface ResourceWords {
+  readonly title: ResourceLine;
+  readonly lines: readonly ResourceLine[];
+  readonly tray?: ResourceLine;
+}
+const withTray = (o: { readonly trayRow?: string }, w: Omit<ResourceWords, "tray">, search: string, table: WordingTable): ResourceWords | null => {
+  if (o.trayRow === undefined) return w;
+  const r = rowOf(o.trayRow, table);
+  const tray = line(r, r.text, search);
+  return tray === null ? null : { ...w, tray };
+};
+export function cardLines(c: ResourceCard, search: string, table: WordingTable = FLOOD_SCAFFOLD_WORDS): ResourceWords | null {
+  const t = rowOf(c.titleRow, table);
+  const title = line(t, t.parts[0] ?? t.text, search);
   if (title === null) return null;
   const lines: ResourceLine[] = [];
   c.textRows.forEach((id, i) => {
-    const r = rowOf(id);
+    const r = rowOf(id, table);
     const l = i === 0 && id === c.titleRow ? line(r, r.parts[1], search) : line(r, r.text, search);
     if (l !== null) lines.push(l);
   });
-  return lines.length === c.textRows.length ? { title, lines } : null;
+  return lines.length === c.textRows.length ? withTray(c, { title, lines }, search, table) : null;
 }
 
 // The note's title and lines, or null when any may not be shown.
-export function noteLines(n: ResourceNoteSpec, search: string): { readonly title: ResourceLine; readonly lines: readonly ResourceLine[] } | null {
-  const t = rowOf(n.titleRow);
+export function noteLines(n: ResourceNoteSpec, search: string, table: WordingTable = FLOOD_SCAFFOLD_WORDS): ResourceWords | null {
+  const t = rowOf(n.titleRow, table);
   const title = line(t, t.text, search);
   if (title === null) return null;
-  const lines = n.lineRows.map((id) => line(rowOf(id), rowOf(id).text, search));
-  return lines.every((l) => l !== null) ? { title, lines: lines as ResourceLine[] } : null;
+  const lines = n.lineRows.map((id) => line(rowOf(id, table), rowOf(id, table).text, search));
+  return lines.every((l) => l !== null) ? withTray(n, { title, lines: lines as ResourceLine[] }, search, table) : null;
 }
 
 // A dispute's signs on `page` for these siblings: each sign's statement words (an approved statement, never copied
@@ -483,10 +422,11 @@ export function disputeSigns(
   page: string,
   siblings: readonly SiblingId[],
   search: string,
+  table: WordingTable = FLOOD_SCAFFOLD_WORDS,
 ): { readonly signs: readonly { readonly sibling: SiblingId; readonly idea: string; readonly text: string; readonly row: string; readonly draft: boolean }[]; readonly spare: SiblingId | null } | null {
   const usable = d.signs.filter((s) => s.pages === undefined || s.pages.includes(page));
   const shown = usable.flatMap((s) => {
-    const as = shownAs(rowOf(s.row), search);
+    const as = shownAs(rowOf(s.row, table), search);
     const words = FLOOD_STATEMENTS.find((r) => r.id === s.statement)?.words;
     return as === null || words === undefined ? [] : [{ statement: s.statement, row: s.row, text: words, draft: as === "draft" }];
   });
@@ -583,19 +523,33 @@ export function mountResources(
   opts: ResourcesOptions = {},
 ): ResourcesHandle | null {
   if (!resourcesOn(search)) return null;
-  if (ctx.sim.key !== FLOOD_KEY) {
+  // Plan 019, unit A7: decided by members (the curriculum's `resources` and the simulation's facts, which the triggers
+  // are read with), not by the key. The refusal keeps its words, which name flood (resources.test.ts pins them).
+  const curriculum = curriculumFor(ctx.sim);
+  const table = curriculum?.resources as readonly ResourceOffer[] | undefined;
+  const adapter = resolveSim(ctx.sim);
+  // R2: the facts member only where the table's triggers read facts; the run lifecycle always (a run's end).
+  const readsFacts = (table ?? []).some((o) => o.triggers.some((t) => "exposed" in t || "stanceNoRunCanShow" in t));
+  if (table === undefined || adapter?.runLifecycle === undefined || (readsFacts && adapter.facts === undefined)) {
     const reason = `resources=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
     ctx.debug.resourcesRefused = reason;
     console.warn(reason);
     return null;
   }
-  const readerOpts: ResourceReaderOptions = { ...(opts.exposedOf ? { exposedOf: opts.exposedOf } : {}), ...(opts.bearsOnRuns ? { bearsOnRuns: opts.bearsOnRuns } : {}) };
+  const pictures = picturesOn(search);
+  const wording: WordingTable = curriculum?.wording ?? null;
+  const readerOpts: ResourceReaderOptions = {
+    ...(opts.exposedOf ? { exposedOf: opts.exposedOf } : {}),
+    ...(opts.bearsOnRuns ? { bearsOnRuns: opts.bearsOnRuns } : {}),
+    lifecycle: adapter.runLifecycle,
+    pictures,
+  };
   const siblings = opts.siblings ?? [];
   const dispatch = opts.dispatch ?? null;
   const log: ResourceLogLine[] = [];
   // RC2: the cards and the note already arrived for this student, read from the record; added to as they arrive.
-  const arrived = new Set<string>(resourcesArrived(record.entries(), FLOOD_RESOURCES, readerOpts));
-  const reader = createResourceReader(page, FLOOD_RESOURCES, { ...readerOpts, once: "student", arrived: () => arrived });
+  const arrived = new Set<string>(resourcesArrived(record.entries(), table, readerOpts));
+  const reader = createResourceReader(page, table, { ...readerOpts, once: "student", arrived: () => arrived });
   // The record as it stands at mount belongs to earlier visits (or this one's start): read, never shown.
   let handledSeq = 0;
   {
@@ -606,9 +560,50 @@ export function mountResources(
       handledSeq = e.seq;
     }
   }
-  const offerOf = (id: string): ResourceOffer => FLOOD_RESOURCES.find((o) => o.id === id)!;
+  const offerOf = (id: string): ResourceOffer => table.find((o) => o.id === id)!;
   const textOf = (l: ResourceLine): string => (l.draft ? `${l.text} [draft]` : l.text);
-  const wordsOf = (o: ResourceOffer) => (o.kind === "card" ? cardLines(o, search) : o.kind === "note" ? noteLines(o, search) : null);
+  const wordsOf = (o: ResourceOffer) => (o.kind === "card" ? cardLines(o, search, wording) : o.kind === "note" ? noteLines(o, search, wording) : null);
+  const noteSpec = table.find((o): o is ResourceNoteSpec => o.kind === "note")!;
+
+  // ---- R2: the pictures (pictures=1 only). Each element is removed if its file does not load, so a missing file
+  // leaves the card's words alone and says nothing.
+  const mediaOf = (o: ResourceCard | ResourceNoteSpec): readonly ResourceMedia[] => (pictures && o.kind === "card" ? (o.media ?? []) : []);
+  const mediaEl = (m: ResourceMedia, thumb: boolean): HTMLElement => {
+    const el = m.kind === "video" ? document.createElement("video") : document.createElement("img");
+    el.dataset.ref = m.ref;
+    el.dataset.licence = m.licence;
+    if (m.internalTestOnly) el.dataset.internalTestOnly = "";
+    const drop = (): void => {
+      const box = el.parentElement;
+      el.remove();
+      if (box !== null && box.dataset.testid === "resource-view-media" && box.childElementCount === 0) box.remove();
+    };
+    el.addEventListener("error", drop);
+    if (el instanceof HTMLVideoElement) {
+      el.controls = true;
+      el.preload = "metadata";
+      el.muted = true;
+      el.playsInline = true;
+      el.className = "resource-view-video";
+      el.dataset.testid = "resource-view-video";
+      // A <video>'s own error event does not fire for a failed source in every browser; its source's does.
+      const src = document.createElement("source");
+      src.src = `${RESOURCE_MEDIA_BASE}${m.src}`;
+      src.addEventListener("error", drop);
+      el.appendChild(src);
+    } else {
+      el.alt = "";
+      el.decoding = "async";
+      // Hidden until its file has loaded (index.html), so a slow or missing file never shows an empty box.
+      el.addEventListener("load", () => {
+        el.dataset.loaded = "";
+      });
+      el.className = thumb ? "tray-thumb" : "resource-view-picture";
+      el.dataset.testid = thumb ? "resource-thumb" : "resource-view-picture";
+      el.src = `${RESOURCE_MEDIA_BASE}${m.src}`;
+    }
+    return el;
+  };
 
   // ---- The tray.
   let tray: HTMLElement | null = null;
@@ -617,10 +612,12 @@ export function mountResources(
     tray = document.createElement("aside");
     tray.className = "surface-tray";
     tray.dataset.testid = "resource-tray";
-    ctx.surface.root.dataset.tray = "flood";
+    // R2: the note's tray name (flood's "flood", wildfire's "wildfire"; index.html lays out each).
+    ctx.surface.root.dataset.tray = noteSpec.tray ?? "flood";
     ctx.surface.root.appendChild(tray);
     return tray;
   };
+  // Unit M1: `title` is the tray item's words: the offer's short label (`words.tray`) when it names one, else its title.
   const trayItem = (testId: "resource-card" | "resource-note", o: ResourceCard | ResourceNoteSpec, title: ResourceLine): HTMLButtonElement => {
     const b = document.createElement("button");
     b.type = "button";
@@ -631,6 +628,9 @@ export function mountResources(
     b.dataset.row = title.row;
     if (title.draft) b.dataset.wording = "draft";
     b.textContent = textOf(title);
+    // R2: a thumbnail, the card's first picture (pictures=1 only; never a video), after the title's text.
+    const thumb = mediaOf(o).find((m) => m.kind === "picture");
+    if (thumb !== undefined) b.appendChild(mediaEl(thumb, true));
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-expanded", "false");
     // The ONE place the larger view is opened: the student's click on the item.
@@ -684,6 +684,15 @@ export function mountResources(
       if (l.draft) p.dataset.wording = "draft";
       body.appendChild(p);
     }
+    // R2: the card's pictures after its words (pictures=1 only).
+    const shown = mediaOf(o);
+    if (shown.length > 0) {
+      const box = document.createElement("div");
+      box.className = "resource-view-media";
+      box.dataset.testid = "resource-view-media";
+      for (const m of shown) box.appendChild(mediaEl(m, false));
+      body.appendChild(box);
+    }
     d.appendChild(body);
     // A click outside the body is on the dialog itself (its backdrop): close. Escape closes it natively.
     d.addEventListener("click", (ev) => {
@@ -703,11 +712,10 @@ export function mountResources(
   };
 
   // ---- The note: in the tray from the start, when its words may be shown.
-  const noteSpec = FLOOD_RESOURCES.find((o): o is ResourceNoteSpec => o.kind === "note")!;
-  const noteWords = noteLines(noteSpec, search);
+  const noteWords = noteLines(noteSpec, search, wording);
   let note: HTMLElement | null = null;
   if (noteWords !== null) {
-    note = trayItem("resource-note", noteSpec, noteWords.title);
+    note = trayItem("resource-note", noteSpec, noteWords.tray ?? noteWords.title);
     ensureTray().appendChild(note);
   }
   const cards = new Map<string, HTMLElement>();
@@ -723,11 +731,11 @@ export function mountResources(
     else t.appendChild(el);
   };
   for (const id of arrived) {
-    const o = FLOOD_RESOURCES.find((x) => x.id === id);
+    const o = table.find((x) => x.id === id);
     if (o === undefined || o.kind !== "card") continue;
-    const words = cardLines(o, search);
+    const words = cardLines(o, search, wording);
     if (words === null) continue;
-    const el = trayItem("resource-card", o, words.title);
+    const el = trayItem("resource-card", o, words.tray ?? words.title);
     placeCard(el);
     cards.set(id, el);
   }
@@ -779,13 +787,14 @@ export function mountResources(
     let el: HTMLElement;
     let rows: string[];
     if (o.kind === "card") {
-      const words = cardLines(o, search);
+      const words = cardLines(o, search, wording);
       if (words === null || cards.has(id)) return false;
-      el = trayItem("resource-card", o, words.title);
+      el = trayItem("resource-card", o, words.tray ?? words.title);
       // Newest first, under the note.
       placeCard(el);
       cards.set(id, el);
-      rows = [words.title.row, ...words.lines.map((l) => l.row)];
+      // Unit M1: a short tray label's row is listed last (absent for every offer without one, so their logs are as before).
+      rows = [words.title.row, ...words.lines.map((l) => l.row), ...(words.tray ? [words.tray.row] : [])];
     } else {
       if (note === null) return false;
       el = note;
@@ -799,7 +808,7 @@ export function mountResources(
   };
 
   const raise = (d: ResourceDispute, seq: number): void => {
-    const held = disputeSigns(d, page, siblings, search);
+    const held = disputeSigns(d, page, siblings, search, wording);
     if (dispatch === null || held === null) {
       log.push({ offer: d.id, seq, shown: false, why: dispatch === null || siblings.length < 2 ? "a dispute needs a family of two or more on the page" : "no words of its sign rows may be shown (TD5)" });
       return;
@@ -889,7 +898,7 @@ export function mountResources(
   const handleOut: ResourcesHandle = {
     log: () => JSON.parse(JSON.stringify(log)) as ResourceLogLine[],
     showing: () => ({ cards: [...cards.keys()], note: note !== null, disputes: [...disputes] }),
-    due: () => resourcesDue(record.entries(), page, FLOOD_RESOURCES, readerOpts),
+    due: () => resourcesDue(record.entries(), page, table, readerOpts),
     idle: () => queue,
     tray: () => ({
       items:

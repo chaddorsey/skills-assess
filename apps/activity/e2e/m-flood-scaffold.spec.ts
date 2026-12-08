@@ -121,7 +121,8 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   // 1. Heavy, Long (3 days), Start; the first gloss (amount of rain) is on screen after the slider act.
   await slideTo(page, sim, "rain-intensity", "Heavy");
   await expect(page.getByTestId("gloss").first()).toBeVisible({ timeout: 10_000 });
-  await expect(page.getByTestId("gloss").first()).toContainText("[draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the gloss rows are approved, unmarked (was: toContainText("[draft]")).
+  await expect(page.getByTestId("gloss").first()).not.toContainText("[draft]");
   await shot(page, "01-gloss-amount-of-rain");
   await pickStorm(page, sim, "Long");
   await expect.poll(() => floodFrame(page).evaluate(() => (window as any).stores.simulation.rainDurationInDays), { timeout: 60_000 }).toBe(3);
@@ -165,7 +166,8 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   await shot(page, "04-agree-citing-run-1");
   await page.getByTestId("statement-use-run").click();
   await expect(page.getByTestId("statement-why")).toBeVisible();
-  await expect(page.getByTestId("statement-why-prompt")).toHaveText("Why? [draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, unmarked (was "Why? [draft]").
+  await expect(page.getByTestId("statement-why-prompt")).toHaveText("Why?");
   await page.getByTestId("statement-why-text").fill("an invented reason");
   await shot(page, "05-why");
   await page.getByTestId("statement-why-save").click();
@@ -247,13 +249,16 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   const posing2 = rec.find((e) => e.kind === "statement" && e.response === null && e.seq > card2.seq);
   expect(posing2).toMatchObject({ statementId: "ST-F-042", supportSeq: card2.seq });
   await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-F-042");
-  await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("Earlier you chose: Agree [draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W3 rows approved (W3-earlier with choice b), unmarked (was "Earlier you chose: Agree [draft]", the
+  // new-run line ending " [draft]", "What do you think now? [draft]").
+  await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("You said this earlier: Agree");
   await expect(page.getByTestId("statement-revisit-earlier-run")).toHaveText(/Run 1/);
-  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 2: rain heavy, storm 2 days, .* \[draft\]$/);
-  await expect(page.getByTestId("statement-revisit-question")).toHaveText("What do you think now? [draft]");
+  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 2: rain heavy, storm 2 days, .*levees at start \d+$/);
+  await expect(page.getByTestId("statement-revisit-question")).toHaveText("What do you think now?");
   await shot(page, "08-second-card-brought-back");
   await page.getByTestId("statement-agree").click();
-  await expect(page.getByTestId("statement-not-seen")).toHaveText("I haven't seen it yet [draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W2-not-seen B, approved, unmarked (was "I haven't seen it yet [draft]").
+  await expect(page.getByTestId("statement-not-seen")).toHaveText("I haven't seen this happen");
   await page.getByTestId("statement-not-seen").click();
   await expect(page.getByTestId("statement-why")).toBeVisible();
   await page.getByTestId("statement-why-skip").click();
@@ -304,9 +309,10 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   expect(display3[0]).toMatchObject({ source: "rules", target: "flood-time-slider", presenter: "hazbot", decisionKey: `R-display:${read3.seq}` });
   expect(dispatchedOf(rec).some((d) => d.seq > display3[0].seq && d.action.type === "pulse")).toBe(true);
   expect((await h<any[]>(page, "floodChooser.decisions")).filter((d) => d.row === "R-display" && d.outcome === "delivered").map((d) => [d.decisionKey, d.claim])).toEqual([[`R-display:${read3.seq}`, "ST-F-001"]]);
-  await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("Earlier you chose: Agree [draft]");
+  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, unmarked (was "Earlier you chose: Agree [draft]" and the line ending " [draft]").
+  await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("You said this earlier: Agree");
   await expect(page.getByTestId("statement-revisit-earlier-run")).toHaveCount(0);
-  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 3: rain heavy, storm 3 days, .* \[draft\]$/);
+  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 3: rain heavy, storm 3 days, .*levees at start \d+$/);
   await shot(page, "09-claim-brought-back-beside-run-3");
   await page.getByTestId("statement-disagree").click();
   await page.getByTestId("statement-run").selectOption("3");

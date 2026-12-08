@@ -52,6 +52,7 @@
 // students and never rank reach (plan 018, D17). Pure: no clock, no page.
 import type { ClaimMap, ClaimMapRecord, ClaimEvidenceStates, EvidenceEntry, FloodClaimPosition, FloodPathPosition, FloodStance } from "@hazbot/contracts";
 import { upgradeEntry } from "../evidence/upgrade";
+import { onPage } from "../curricula/open-pages";
 import { createFloodRunTracker } from "../sims/flooding-model/run-lifecycle";
 import type { LiveRead } from "../sims/flooding-model/facts/seen-enough";
 import { revealFor } from "./reveal";
@@ -118,7 +119,8 @@ const piecePages = (x: ExposedPiece): string[] =>
 
 const pageCanReveal = (claim: ClaimMapRecord, all: readonly ClaimMapRecord[], page: string): boolean => {
   const rv = revealFor(claim, all);
-  return !("cannot" in rv) && rv.reveal.availableOn.some((a) => a.page === page);
+  // Plan 019, unit F5: a view page of the open page by its map's pages (curricula/open-pages.ts); any other page as before.
+  return !("cannot" in rv) && rv.reveal.availableOn.some((a) => onPage([a.page], page));
 };
 
 const variesPeriod = (claim: ClaimMapRecord, all: readonly ClaimMapRecord[]): boolean => {

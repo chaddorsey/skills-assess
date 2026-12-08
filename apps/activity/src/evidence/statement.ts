@@ -11,7 +11,11 @@ import {
   STATEMENT_RESPONSES,
   type EvidenceDraft,
   type EvidenceEntry,
+  type SimRunLifecycle,
 } from "@hazbot/contracts";
+import { itemView } from "./frames";
+import { deriveRunCores } from "./runs";
+import { shelf } from "./saved";
 
 type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 
@@ -49,6 +53,15 @@ type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 //  - plan 018, unit I1 (TD2; the owner's answer D1): an agree or disagree MAY instead cite nothing, with an empty
 //    `evidence` list and `noEvidence` one of NO_EVIDENCE_REASONS (written after `evidence`). `noEvidence` is allowed
 //    on agree and disagree only, and only with an empty list; an agree or disagree without it still needs a run.
+//  - plan 016, unit L6c (b) (the owner, 2026-12-07): an evidence reference may be `{kind: "item", item}`, naming a
+//    SAVED item by its id (contracts EvidenceRef). Here: `item` is a non-empty string; it is rebuilt as `{kind, item}`.
+//    Against the record (statementItemProblem, from statementLinkProblem): the item is on the shelf when the answer is
+//    written, and it is of a kind that may be cited (CITABLE_ITEM_KINDS): a `run` whose run is COMPLETED in its
+//    frame's view of the record (evidence/frames.ts `frameView`, through that frame's run lifecycle, as the picker
+//    lists it). A `moment` is not citable yet (no picker offers one; plan 018 D2 keeps unfinished runs for
+//    `runPoint`). A later item kind (an annotated snapshot, the owner's example) adds its own rule here. Completion
+//    is checked only where the frames' lifecycles are known (the record's append, evidence/record.ts); a record file
+//    being read (export.ts parseExport) checks the shelf and the item kind only.
 // Only `statement` entries are looked at; every other kind passes untouched,
 // so nothing about how an existing kind is written or read changes.
 
@@ -74,6 +87,38 @@ const oneOf = (values: readonly string[], x: unknown): boolean => typeof x === "
 function refProblem(ref: unknown, i: number): string | null {
   if (!isRecord(ref) || !oneOf(EVIDENCE_REF_KINDS, ref.kind)) return `evidence[${i}] is not an evidence reference`;
   if (ref.kind === "run" && !isSeq(ref.run)) return `evidence[${i}] is a run reference without a run number`;
+  // Plan 016, unit L6c (b).
+  if (ref.kind === "item" && !isText(ref.item)) return `evidence[${i}] is an item reference without an item id`;
+  return null;
+}
+
+// Plan 016, unit L6c (b): the saved item kinds an answer may cite, and why one may not be cited now (null: it may).
+// `completed` says whether the run that started at a seq is completed in that frame's view; absent, not checked.
+export const CITABLE_ITEM_KINDS: readonly string[] = ["run"];
+
+// A frame's run lifecycle: `null` the page's own simulation, else a companion's key (the `frame` its entries carry).
+export type FrameLifecycles = (frame: string | null) => SimRunLifecycle | null | undefined;
+
+// Why the item references of `x` (a statement answer) cannot follow `earlier`; null when they can, or when it cites no
+// item. `lifecycles`, when given, decides whether a cited run is completed.
+export function statementItemProblem(x: Record<string, unknown>, earlier: readonly EvidenceEntry[], lifecycles?: FrameLifecycles): string | null {
+  if (!Array.isArray(x.evidence)) return null;
+  const refs = x.evidence as unknown[];
+  if (!refs.some((r) => isRecord(r) && r.kind === "item")) return null;
+  const onShelf = shelf(earlier);
+  for (let i = 0; i < refs.length; i++) {
+    const r = refs[i];
+    if (!isRecord(r) || r.kind !== "item") continue;
+    const saved = onShelf.find((e) => e.item === r.item);
+    if (saved === undefined) return `evidence[${i}] names item ${String(r.item)}, which is not on the shelf`;
+    if (!CITABLE_ITEM_KINDS.includes(saved.itemKind)) return `evidence[${i}] names a saved ${saved.itemKind}, which cannot be cited`;
+    if (lifecycles === undefined) continue;
+    const frame = saved.frame ?? null;
+    const lifecycle = lifecycles(frame);
+    // Plan 019, unit G2b: over the item's setup's view (two setups of one companion never share a span).
+    const done = deriveRunCores(itemView(earlier, saved), lifecycle).some((c) => c.core.startedSeq === saved.startedSeq);
+    if (!done) return `evidence[${i}] names item ${saved.item}, whose run is not completed`;
+  }
   return null;
 }
 
@@ -152,7 +197,8 @@ export function statementProblem(x: unknown): string | null {
 // Plan 007, T6: a sibling's posing must follow the `action-dispatched` entry
 // (`shownSeq`) that put up a sign held by that sibling, with the statement's
 // id as its idea and the posing's words as its text.
-export function statementLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
+// Plan 016, unit L6c (b): and its item references, if any (statementItemProblem; `lifecycles` as there).
+export function statementLinkProblem(x: unknown, earlier: readonly EvidenceEntry[], lifecycles?: FrameLifecycles): string | null {
   if (!isRecord(x) || x.kind !== "statement") return null;
   if (x.response === null) return x.presenter === "sibling" ? signLinkProblem(x, earlier) : null;
   const posing = earlier.find((e) => e.seq === x.posedSeq);
@@ -162,7 +208,7 @@ export function statementLinkProblem(x: unknown, earlier: readonly EvidenceEntry
   if (posing.statementId !== x.statementId) {
     return `posedSeq ${String(x.posedSeq)} poses ${posing.statementId}, not ${String(x.statementId)}`;
   }
-  return null;
+  return statementItemProblem(x, earlier, lifecycles);
 }
 
 function signLinkProblem(x: Record<string, unknown>, earlier: readonly EvidenceEntry[]): string | null {
@@ -207,7 +253,8 @@ export function orderedStatement(x: StatementDraft): object {
     statementId: x.statementId,
     posedSeq: x.posedSeq,
     response: x.response,
-    evidence: x.evidence.map((r) => (r.kind === "run" ? { kind: r.kind, run: r.run } : { kind: r.kind })),
+    // Plan 016, unit L6c (b): an item reference keeps its id; every other kind is written exactly as before.
+    evidence: x.evidence.map((r) => (r.kind === "run" ? { kind: r.kind, run: r.run } : r.kind === "item" ? { kind: r.kind, item: r.item } : { kind: r.kind })),
     // Plan 018, unit I1: only on an uncited answer, so every other answer keeps its bytes.
     ...("noEvidence" in x ? { noEvidence: x.noEvidence } : {}),
     prediction:

@@ -13,6 +13,7 @@ import type {
   EvidenceRef,
   FloodIdeaTargetId,
   FloodLadderTargetId,
+  LabLadderTargetId,
   IdeaSource,
   IdeaTargetId,
   IntentName,
@@ -26,6 +27,7 @@ import type {
 import type { IdeaId, SiblingId } from "./family";
 import type { OpeningForm, OpeningId, OpeningQuestionId } from "./opening";
 import type { SimRunCore } from "./sim";
+import type { LabReadPoint, LabStateRead } from "./sims/lab-facts";
 
 export const EVIDENCE_KINDS = [
   "session",
@@ -65,6 +67,9 @@ export const EVIDENCE_KINDS = [
   "attachment",
   // Added by plan 005, unit V8 (K3, K13; owner's answer B1).
   "replay",
+  // Added by plan 019, unit N1 (the owner's notes on run cards): placed
+  // before `rationale`, which stays last as plan 019 section 6b requires.
+  "note",
   // Added by plan 018, unit I1 (technical decision TD3): a reply to "Why?".
   "rationale",
 ] as const;
@@ -116,12 +121,37 @@ export interface AssistanceStamp {
 // Entries written before KE4 lack `actor`, `causeSeq`, `assistance` and
 // `supportSeq`; they are read as student / null / unaided / null (see
 // upgradeEntry in apps/activity/src/evidence/upgrade.ts).
+//
+// Plan 016, unit L3 (section 3.4; 6b.3 L3): a page may host a second
+// simulation beside its own (a companion, K15). The companion's events enter
+// the page's ONE record as `student-event` entries carrying `frame`, the
+// companion simulation's key (`"lab"`). Absence means the page's own
+// simulation, so every entry written before L3 keeps its bytes (the pattern
+// of `session.sim`); `frame` is omitted, never undefined, when not given.
+// The record also writes ONE event of the page's own, not of any simulation's
+// stream: `ModelShown` (MODEL_SHOWN_EVENT), the student's press of a model's
+// tab, with data `{from, to}` and `frame` = the model now shown (absent when
+// it is the page's own). So the kind's older wording, "one event of the
+// simulation's stream", now reads "one event of a simulation's stream, or the
+// page's `ModelShown`". No new kind (section 3.4: rejected `view`).
 export interface StudentEventEntry extends EntryBase, AssistanceStamp {
   readonly kind: "student-event";
   readonly name: string;
   readonly data: unknown;
+  // Plan 016, L3: the companion simulation's key; absent for the page's own.
+  readonly frame?: string;
   readonly actor: Actor;
   readonly causeSeq: number | null;
+}
+
+// Plan 016, unit L3: the page's record of the student pressing a model's tab
+// (features/companion.ts). `from` and `to` name the models: the page's own
+// simulation by its key (`"flooding-model"`), a companion by `<sim>:<page>`
+// as the `companion=` switch names it (`"lab:a2p5"`).
+export const MODEL_SHOWN_EVENT = "ModelShown";
+export interface ModelShownData {
+  readonly from: string;
+  readonly to: string;
 }
 export interface ActionDispatchedEntry extends EntryBase {
   readonly kind: "action-dispatched";
@@ -188,6 +218,20 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   readonly evidence: readonly EvidenceRef[];
   readonly ideaSource: IdeaSource;
   readonly kept: boolean;
+  // Plan 019, unit F1 (section 4 item 8; OD4): the sentence starter the text was built with, on a simulation other than
+  // wildfire (whose box records `frame`, unchanged). Ids of the simulation's starterVocabulary (contracts sim.ts), never
+  // words. Absent for free text and on every entry written before F1, so nothing older needs upgrading; any hand edit of
+  // the text drops it, as it drops `frame`.
+  readonly starter?: ThinkingStarter;
+}
+
+// Plan 019, unit F1: a sentence starter by id: a variable id, an outcome and a direction of the simulation's
+// starterVocabulary. Not `ThinkingFrame`, whose ids are wildfire's and are in the engine snapshot schema (section 8,
+// "Widening ThinkingFrame to string ids": rejected).
+export interface ThinkingStarter {
+  readonly variable: string;
+  readonly outcome: string;
+  readonly direction: string;
 }
 
 // A question put to the student and the answer given (REQ §4.4 "elicit
@@ -222,7 +266,8 @@ export interface SupportEntry extends EntryBase {
   // target the flood statement's id. Again only the type widens.
   // Plan 018, unit L2: a rung of the flood ladder (behind flood-ladder=1) is a
   // support on a flood ladder target (FLOOD_LADDER_TARGET_IDS). Type only.
-  readonly target: EngineTargetId | IdeaTargetId | FloodIdeaTargetId | FloodLadderTargetId;
+  // Plan 016, unit L8: a rung of the Lab's ladder (LAB_LADDER_TARGET_IDS; PROPOSED, no page mounts it yet). Type only.
+  readonly target: EngineTargetId | IdeaTargetId | FloodIdeaTargetId | FloodLadderTargetId | LabLadderTargetId;
   readonly ladderRung: LadderRung;
   // Who chose it: `rules` is the engine's policy, `model` an external proposer.
   readonly source: Source;
@@ -505,6 +550,26 @@ export interface TimeCourseEntry extends EntryBase {
   readonly readAt?: TimeCourseReadPoint;
 }
 
+// Plan 016, unit L4 (section 6b.3): the Lab water model's variant of the `time-course` entry, `sim: "lab"`, with its
+// own keys (sims/lab-facts.ts, LAB_TIME_COURSE_FORMAT and `LabStateRead`): ONE read of the model's state, not a series.
+// Written by the activity (`actor: "activity"`, the page's `facts=1` mount, features/lab-facts.ts) at a Stop
+// (`readAt: "pause"`), at a Reset (`"cut"`) and at the first read at which a seen-enough condition holds (`"moment"`);
+// `endedSeq` names the student-event the read is tied to (sims/lab-facts.ts, LAB_READ_POINTS). `readAt` is always
+// present. Flood's entry (`TimeCourseEntry` above) and its checks are unchanged: every flood entry keeps its bytes.
+// Every key is always present, in this order. Flood's series keys are declared absent (`?: never`) so that code which
+// narrows a `time-course` entry by its kind alone still type-checks (it reads `undefined` on a Lab entry); the runtime
+// check (apps/activity/src/evidence/time-course.ts) refuses a Lab entry that carries any of them.
+export interface LabTimeCourseEntry extends EntryBase, LabStateRead, FloodSeriesKeysAbsent {
+  readonly kind: "time-course";
+  readonly sim: "lab";
+  readonly actor: "activity";
+  readonly endedSeq: number;
+  readonly readAt: LabReadPoint;
+}
+type FloodSeriesKeysAbsent = {
+  readonly [K in "points" | "holes" | "nonFinite" | "areaUnit" | "areaFactor" | "gaugeUnit" | "gaugeFactor" | "decimals" | "area" | "gauges"]?: never;
+};
+
 // ---- Saved runs (plan 005, unit V1; K1–K4) ----------------------------------
 //
 // An ITEM is something the student saved: a whole RUN, or a MOMENT (a paused
@@ -570,6 +635,10 @@ export interface SavedEntry extends EntryBase, AssistanceStamp {
   readonly reproducible: boolean;
   // Why it is not reproducible; null when it is.
   readonly reason: string | null;
+  // Plan 016, unit L3: the companion simulation the item came from; absent
+  // for the page's own (and on every entry written before L3). Written after
+  // `reason`, only when given.
+  readonly frame?: string;
 }
 
 // The student removed an item from the shelf. Its content is kept: an idea
@@ -594,6 +663,28 @@ export interface AttachmentEntry extends EntryBase, AssistanceStamp {
 }
 
 export type SavedRunEntry = SavedEntry | UnsavedEntry | AttachmentEntry;
+
+// ---- Notes on saved items (plan 019, unit N1; the owner, 2026-12-06) --------
+//
+// The student's brief text note on a saved item (a card on the shelf): one
+// entry per change. `text` is the note as it now stands, trimmed, one line, at
+// most NOTE_MAX_CHARS characters; null when the student emptied it (the note
+// removed). The item's note is the `text` of its latest `note` entry
+// (apps/activity/src/evidence/note.ts, `noteOf`). An entry is written only
+// when the note changes: a skipped prompt, or an edit that leaves the words as
+// they were, writes nothing.
+//
+// The student's own record, nothing more: no assistance stamp (no support
+// prompts it; the ladder never sees it), not a `student-event`, so no run
+// tracker, policy, ladder, situation, family member or engine fact reads it.
+// The text is never judged, scored or read by the page. No field is a score,
+// a verdict or a rating.
+export const NOTE_MAX_CHARS = 140;
+export interface NoteEntry extends EntryBase {
+  readonly kind: "note";
+  readonly item: string;
+  readonly text: string | null;
+}
 
 // ---- Replay (plan 005, unit V8; K11, K13, amendment 75) ---------------------
 //
@@ -668,11 +759,14 @@ export type EvidenceEntry =
   | SignPickEntry
   | StatementEntry
   | TimeCourseEntry
+  // Plan 016, unit L4: the Lab's variant of `time-course` (above).
+  | LabTimeCourseEntry
   | OpeningEntry
   | SavedEntry
   | UnsavedEntry
   | AttachmentEntry
   | ReplayEntry
+  | NoteEntry
   | RationaleEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a

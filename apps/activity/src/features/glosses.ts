@@ -3,6 +3,19 @@
 // calls `mountGlosses`, which returns at once. On another simulation the switch is refused with a stated reason
 // (`window.__hazbot.glossesRefused`), as `facts=1` is.
 //
+// Plan 019, unit F3: it mounts on any simulation whose curriculum declares the `glosses` member (K7): flood's
+// (curricula/geo-flood-678/glosses.ts) and wildfire's (curricula/wildfire-830/glosses.ts, generated from
+// docs/pedagogy/store/authored/glosses-wildfire.json; APPROVED at unit M1, the owner's G2 marks 2026-12-07, every row
+// approved, so wildfire's glosses show with glosses=1 alone, unmarked; was PROPOSED, every row a draft). The simulation's facts member is
+// needed only by a table with a moment-timed gloss (`seenFlooded`: flood's floodplain), as resources.ts asks since R2;
+// wildfire's table has none, and wildfire's facts are not on its adapter (plan 019 F2, amended 2026-12-07). A table's
+// own trigger events also end a showing gloss (GLOSS_ACT_EVENTS holds flood's; flood's triggers are all in it, so
+// flood is unchanged). A `when.field` (wildfire's ZoneUpdated and WindUpdated) says which data key names the control.
+// Words: flood's W rows and wildfire's W4-W rows (contracts WILDFIRE_GLOSS_WORDS; ids never collide: W<n>-W-* is
+// not a flood id form).
+//
+// What follows describes flood's table.
+//
 // What a gloss is. An interface caption: a small box of words beside one of the simulation's anchors (its controls,
 // tabs and side panel, `FLOOD_ANCHORS`), shown the first time in a page visit that the student uses that control or
 // display, and never again in that visit (design 6a: "the first time a control or display is used, its gloss or key
@@ -20,9 +33,10 @@
 //    W4-extreme (one box when both fall due at once);
 //  - StormDurationUpdated → W4-storm-duration; StartingWaterLevelUpdated → W4-starting-water-level;
 //  - AddRemoveLeveeModeEnabled (the Levee button pressed) → W4-levee-word and W4-levee-tool;
-//  - SimulationStarted ("the first time a run draws a line" on the graph) → W4-read-graph and W4-flood-size beside
-//    the Graph tab; SimulationEnded with reason ByItself (the first natural end) → W4-graph-hover. A cut empties the
-//    graph (docs/completion/018-M0.md), so a cut does not bring a gloss about pointing at the line;
+//  - SimulationStarted ("the first time a run draws a line" on the graph) → W4-flood-size beside the Graph tab (plan
+//    019 W1m: W4-read-graph is the key under the graph, features/marks.ts; it was in this gloss until then);
+//    SimulationEnded with reason ByItself (the first natural end) → W4-graph-hover. A cut empties the graph
+//    (docs/completion/018-M0.md), so a cut does not bring a gloss about pointing at the line;
 //  - SidePanelTabChanged to gauge1, gauge2 or gauge3 → W4-river-stage and the three-item key W4-cross-section beside
 //    that gauge's tab (once for all three gauges);
 //  - MapLayerChanged to topo → W4-topographic; to permeability → W12-permeability (answer d4: "permeability" as the
@@ -58,6 +72,7 @@
 // when its anchor is gone.
 import {
   FLOOD_SCAFFOLD_WORDS,
+  WILDFIRE_GLOSS_WORDS,
   FLOOD_TIME_COURSE_FORMAT,
   type AnchorLookup,
   type EvidenceEntry,
@@ -70,57 +85,18 @@ import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { RING_POLL_MS } from "./ring";
 import { shownAs } from "./scaffold-words";
+import { curriculumFor, resolveSim } from "../curricula/index";
 
 export const GLOSSES_PARAM = "glosses";
 export const glossesOn = (search: string): boolean => new URLSearchParams(search).get(GLOSSES_PARAM) === "1";
 
-const FLOOD_KEY = "flooding-model";
-
 // ---- The table ---------------------------------------------------------------------------------------------------
 
-// One line of a gloss: a W row's one string, one of its parts, or a part chosen by the triggering event's value.
-export type GlossLine =
-  | { readonly row: string }
-  | { readonly row: string; readonly part: number }
-  | { readonly row: string; readonly partByValue: { readonly [value: string]: number } }
-  | { readonly row: string; readonly allParts: true };
-
-export type GlossWhen =
-  | { readonly event: string; readonly values?: readonly string[]; readonly reason?: string }
-  | { readonly seenFlooded: true };
-
-export interface GlossSpec {
-  readonly id: string;
-  readonly lines: readonly GlossLine[];
-  // The anchor id, or one per event value (the gauge tabs).
-  readonly anchor: string | { readonly [value: string]: string };
-  readonly when: GlossWhen;
-}
-
-export const FLOOD_GLOSSES: readonly GlossSpec[] = [
-  { id: "amount-of-rain", lines: [{ row: "W4-amount-of-rain" }], anchor: "rain-intensity", when: { event: "RainIntensityUpdated" } },
-  { id: "extreme", lines: [{ row: "W4-extreme" }], anchor: "rain-intensity", when: { event: "RainIntensityUpdated", values: ["Ext"] } },
-  { id: "storm-duration", lines: [{ row: "W4-storm-duration" }], anchor: "rain-duration", when: { event: "StormDurationUpdated" } },
-  { id: "starting-water-level", lines: [{ row: "W4-starting-water-level" }], anchor: "starting-water-level", when: { event: "StartingWaterLevelUpdated" } },
-  { id: "levee", lines: [{ row: "W4-levee-word" }, { row: "W4-levee-tool" }], anchor: "levees-button", when: { event: "AddRemoveLeveeModeEnabled" } },
-  { id: "graph", lines: [{ row: "W4-read-graph" }, { row: "W4-flood-size" }], anchor: "graph-tab", when: { event: "SimulationStarted" } },
-  { id: "graph-end", lines: [{ row: "W4-graph-hover" }], anchor: "graph-tab", when: { event: "SimulationEnded", reason: "ByItself" } },
-  {
-    id: "gauge",
-    lines: [{ row: "W4-river-stage" }, { row: "W4-cross-section", allParts: true }],
-    anchor: { gauge1: "gauge-1-tab", gauge2: "gauge-2-tab", gauge3: "gauge-3-tab" },
-    when: { event: "SidePanelTabChanged", values: ["gauge1", "gauge2", "gauge3"] },
-  },
-  { id: "topographic", lines: [{ row: "W4-topographic" }], anchor: "maps-tab", when: { event: "MapLayerChanged", values: ["topo"] } },
-  { id: "permeability", lines: [{ row: "W12-permeability" }], anchor: "maps-tab", when: { event: "MapLayerChanged", values: ["permeability"] } },
-  {
-    id: "map-title",
-    lines: [{ row: "W4-map-title", partByValue: { past: 0, present: 1, future: 2 } }, { row: "W4-map-title", part: 3 }],
-    anchor: "maps-tab",
-    when: { event: "TimePeriodChanged", values: ["past", "present", "future"] },
-  },
-  { id: "floodplain", lines: [{ row: "W10-floodplain" }], anchor: "side-panel", when: { seenFlooded: true } },
-];
+// Plan 019, unit A7: the table and its types are the flood curriculum's (curricula/geo-flood-678/glosses.ts, moved
+// there verbatim); re-exported here unchanged. The page reads the curriculum's `glosses` member.
+import { FLOOD_GLOSSES, type GlossLine, type GlossSpec, type GlossWhen } from "../curricula/geo-flood-678/glosses";
+import { isSeriesTimeCourse } from "../evidence/time-course";
+export { FLOOD_GLOSSES, type GlossLine, type GlossSpec, type GlossWhen };
 
 // The student's acts that end a showing gloss when they are of another kind than the one that brought it.
 export const GLOSS_ACT_EVENTS: ReadonlySet<string> = new Set([
@@ -143,6 +119,16 @@ export const GLOSS_ACT_EVENTS: ReadonlySet<string> = new Set([
   "CameraResetClicked",
 ]);
 
+// Plan 019, unit F3: the acts that end a showing gloss for this table: GLOSS_ACT_EVENTS and the table's own triggers.
+export function glossActEvents(table: readonly GlossSpec[]): ReadonlySet<string> {
+  const out = new Set(GLOSS_ACT_EVENTS);
+  for (const g of table) if ("event" in g.when) out.add(g.when.event);
+  return out;
+}
+
+// Plan 019, unit F3: whether a table needs the simulation's facts (a moment-timed gloss).
+export const glossesReadFacts = (table: readonly GlossSpec[]): boolean => table.some((g) => "seenFlooded" in g.when);
+
 // ---- When: the pure reader ---------------------------------------------------------------------------------------
 
 export interface GlossDue {
@@ -162,6 +148,13 @@ const valueOf = (data: unknown): string | null => {
   const v = (data as { value?: unknown } | null | undefined)?.value;
   return typeof v === "string" ? v : null;
 };
+// Plan 019, unit F3: the value a `when.field` reads (a string, or null when the key is absent or not a string).
+const fieldOf = (data: unknown, field: string): string | null => {
+  if (data === null || typeof data !== "object" || !Object.hasOwn(data, field)) return null;
+  const v = (data as Record<string, unknown>)[field];
+  return typeof v === "string" ? v : null;
+};
+const hasField = (data: unknown, field: string): boolean => data !== null && typeof data === "object" && Object.hasOwn(data, field);
 const reasonOf = (data: unknown): string | null => {
   const v = (data as { reason?: unknown } | null | undefined)?.reason;
   return typeof v === "string" ? v : null;
@@ -170,7 +163,8 @@ const reasonOf = (data: unknown): string | null => {
 // Whether the moment's read had flooded area at some hour up to the moment's hour.
 export function momentFlooded(m: FloodSeenEnoughMoment, bySeq: ReadonlyMap<number, EvidenceEntry>): boolean {
   const course = bySeq.get(m.courseSeq);
-  if (course === undefined || course.kind !== "time-course") return false;
+  // Plan 016, unit L4: a Lab read (`sim: "lab"`) has no series.
+  if (course === undefined || !isSeriesTimeCourse(course)) return false;
   for (let h = 0; h <= m.hour && h < course.area.length; h++) {
     const a = course.area[h];
     if (a !== null && a !== undefined && a > FLOOD_TIME_COURSE_FORMAT.floodedAboveAcres) return true;
@@ -200,9 +194,11 @@ export function createGlossReader(page: string, glosses: readonly GlossSpec[] = 
       if (!active) return [];
       const due: GlossDue[] = [];
       if (entry.kind === "student-event" && entry.actor === "student" && (entry.rung === null || entry.rung === page)) {
-        const value = valueOf(entry.data);
         for (const g of glosses) {
           if (used.has(g.id) || !("event" in g.when) || g.when.event !== entry.name) continue;
+          const field = g.when.field;
+          if (field !== undefined && !hasField(entry.data, field)) continue;
+          const value = field !== undefined ? fieldOf(entry.data, field) : valueOf(entry.data);
           if (g.when.values && (value === null || !g.when.values.includes(value))) continue;
           if (g.when.reason !== undefined && reasonOf(entry.data) !== g.when.reason) continue;
           const anchor = anchorFor(g, value);
@@ -211,7 +207,8 @@ export function createGlossReader(page: string, glosses: readonly GlossSpec[] = 
           due.push({ gloss: g.id, seq: entry.seq, anchor, value });
         }
       }
-      if (entry.kind === "time-course") {
+      // Plan 016, unit L4: flood's series only (a Lab read is `sim: "lab"`).
+      if (isSeriesTimeCourse(entry)) {
         const wanting = glosses.filter((g) => !used.has(g.id) && "seenFlooded" in g.when);
         if (wanting.length > 0) {
           let moments: readonly FloodSeenEnoughMoment[] = [];
@@ -251,7 +248,8 @@ export interface GlossText {
   readonly draft: boolean;
 }
 
-const ROWS: ReadonlyMap<string, ScaffoldWordRow> = new Map(FLOOD_SCAFFOLD_WORDS.map((r) => [r.id, r]));
+// Plan 019, unit F3: with wildfire's gloss rows (W4-W-*, all draft).
+const ROWS: ReadonlyMap<string, ScaffoldWordRow> = new Map([...FLOOD_SCAFFOLD_WORDS, ...WILDFIRE_GLOSS_WORDS].map((r) => [r.id, r]));
 
 // The lines a gloss shows on a page with this search: only words its rows allow (TD5); none when none may be shown.
 export function glossLines(g: GlossSpec, value: string | null, search: string): GlossText[] {
@@ -371,7 +369,11 @@ export function mountGlosses(
   opts: GlossesOptions = {},
 ): GlossesHandle | null {
   if (!glossesOn(search)) return null;
-  if (ctx.sim.key !== FLOOD_KEY) {
+  // Plan 019, unit A7: decided by members (the curriculum's `glosses` and the simulation's facts, which the moments
+  // are read with), not by the key. The refusal keeps its words, which name flood (flood-glosses.test.ts pins them).
+  // Unit F3: the facts member only where the table has a moment-timed gloss (`seenFlooded`), as resources.ts since R2.
+  const table = curriculumFor(ctx.sim)?.glosses as readonly GlossSpec[] | undefined;
+  if (table === undefined || (glossesReadFacts(table) && resolveSim(ctx.sim)?.facts === undefined)) {
     const reason = `glosses=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`;
     ctx.debug.glossesRefused = reason;
     console.warn(reason);
@@ -380,7 +382,7 @@ export function mountGlosses(
   const momentsOf = opts.momentsOf ?? momentsFromSnapshot;
   const anchors = Object.keys(ctx.sim.vocabulary.anchors);
   const log: GlossLogLine[] = [];
-  const reader = createGlossReader(page, FLOOD_GLOSSES, momentsOf);
+  const reader = createGlossReader(page, table, momentsOf);
   // The record as it stands at mount belongs to earlier visits (or this one's start): read, never shown.
   {
     const seen: EvidenceEntry[] = [];
@@ -434,7 +436,7 @@ export function mountGlosses(
     end("another gloss");
     const ids = due.map((d) => d.gloss);
     const first = due[0]!;
-    const lines = due.flatMap((d) => glossLines(FLOOD_GLOSSES.find((g) => g.id === d.gloss)!, d.value, search));
+    const lines = due.flatMap((d) => glossLines(table.find((g) => g.id === d.gloss)!, d.value, search));
     if (lines.length === 0) return void log.push({ glosses: ids, seq: first.seq, anchor: first.anchor, shown: false, why: "no words of its rows may be shown (TD5)" });
     const target = bridge.anchorRect(first.anchor);
     if (!target.found) return void log.push({ glosses: ids, seq: first.seq, anchor: first.anchor, shown: false, why: `anchor ${first.anchor} is not on screen` });
@@ -498,10 +500,11 @@ export function mountGlosses(
     }, opts.pollMs ?? RING_POLL_MS);
   };
 
+  const acts = glossActEvents(table);
   record.subscribe((entry) => {
     const due = reader.observe(entry, record.entries());
     if (due.length > 0) return show(due, entry.kind === "student-event" ? entry.name : null);
-    if (showing !== null && entry.kind === "student-event" && entry.actor === "student" && GLOSS_ACT_EVENTS.has(entry.name) && entry.name !== showing.trigger) {
+    if (showing !== null && entry.kind === "student-event" && entry.actor === "student" && acts.has(entry.name) && entry.name !== showing.trigger) {
       end(`the student's ${entry.name}`);
     }
   });
@@ -509,7 +512,7 @@ export function mountGlosses(
   const handle: GlossesHandle = {
     log: () => JSON.parse(JSON.stringify(log)) as GlossLogLine[],
     showing: () => (showing === null ? null : { glosses: [...showing.glosses], anchor: showing.anchor, rect: { ...showing.rect } }),
-    due: () => glossesDue(record.entries(), page, FLOOD_GLOSSES, momentsOf),
+    due: () => glossesDue(record.entries(), page, table, momentsOf),
   };
   ctx.debug.glosses = handle;
   return handle;
