@@ -1,9 +1,28 @@
 {
-  "_about": "Plan 016, unit L7 (docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md, section 6b.3 L7): the Lab water model's affordances, on plan 012 G14's pattern (affordances-flood.json). One entry per control or display that a reveal condition of the Lab's reveal file names (docs/pedagogy/store/authored/reveal-lab.json, unit L5: every `vary`, `hold` and `read` item), with the targets that stand for it on the page (LAB_ANCHORS and LAB_REGION_NAMES, packages/contracts/src/sims/lab.ts), the Lab pages where they exist (LAB_PAGE_IDS, a2p5 and a3p2), a short WORDLESS Hazbot tour (look, point, pulse, then clear and go home; no words, no hold, never operating the model), and how the record shows the student used it. Also, under `pageTours`, the wordless page tours of the two Lab pages (S10 scripts `tour-a2p5`, `tour-a3p2`, plan 019 OD11's pattern), and under `commonTours` the tour of the model tab on a page with a companion (features/companion.ts, `tour:model-tab`). Read by scripts/pedagogy-affordances.mjs, which writes packages/contracts/src/claims/claim-affordances-lab.ts and docs/pedagogy/review/affordance-tours-lab.md. Status PROPOSED: nothing here is reviewed by the owner (what Hazbot shows is the owner's to review, even with no words). Each tour carries options and a best guess for the owner's sheet.",
+  "_about": "Plan 016, unit L7 (docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md, section 6b.3 L7): the Lab water model's affordances, on plan 012 G14's pattern (affordances-flood.json). One entry per control or display that a reveal condition of the Lab's reveal file names (docs/pedagogy/store/authored/reveal-lab.json, unit L5: every `vary`, `hold` and `read` item), with the targets that stand for it on the page (LAB_ANCHORS and LAB_REGION_NAMES, packages/contracts/src/sims/lab.ts), the Lab pages where they exist (LAB_PAGE_IDS, a2p5 and a3p2), a short WORDLESS Hazbot tour (look, point, pulse, then clear and go home; no words, no hold, never operating the model), and how the record shows the student used it. Also, under `pageTours`, the wordless page tours of the two Lab pages (S10 scripts `tour-a2p5`, `tour-a3p2`, plan 019 OD11's pattern), and under `commonTours` the tour of the model tab on a page with a companion (features/companion.ts, `tour:model-tab`). Read by scripts/pedagogy-affordances.mjs, which writes packages/contracts/src/claims/claim-affordances-lab.ts and docs/pedagogy/review/affordance-tours-lab.md. Status PROPOSED: nothing here is reviewed by the owner (what Hazbot shows is the owner's to review, even with no words). Each tour carries options and a best guess for the owner's sheet. Plan 019, unit M2 (2026-12-07; was PROPOSED, reviewed_by_owner false): APPROVED by the owner's G2 mark 4=A, every row at its best guess (`review`, and each row's `owner`).",
   "date": "2026-12-07",
   "sim": "lab",
-  "status": "PROPOSED",
-  "reviewed_by_owner": false,
+  "status": "APPROVED",
+  "reviewed_by_owner": true,
+  "review": {
+    "date": "2026-12-07",
+    "by": "the owner",
+    "how": "Marked on the G2 review page (https://claude.ai/artifact/R6jx6t2WvrJkt17AMpjDRQ), item 4, \"Lab tours\"; the answers pasted verbatim in docs/completion/019-G2-review.md, section \"Owner's answers (2026-12-07, verbatim ...)\": \"4. Lab tours: 4=A\", read there as \"4 A: Lab tours approved as the sheet proposes\". So every row of docs/pedagogy/review/affordance-tours-lab.md is approved at its best guess (A on all six rows: three affordance tours, two page tours, the model-tab tour; each row's `owner`), and both general rows at their best guesses (`general` below). Entered by plan 019 unit M2 (docs/completion/M2.md). gen-lab-stop's best guess was \"approve as a known gap; fix in a later unit\"; the same G2 page's mark 3c (flood: add flood's acts to the tour stop list) was entered by M2 as a per-simulation member, `studentActs`, which also gives the Lab its own acts (contracts LAB_STUDENT_ACTS), so the gap is closed by M2.",
+    "general": [
+      {
+        "row": "gen-lab-drafts",
+        "question": "Until you approve this sheet, the Lab's affordance tours play only with drafts=1 (the Lab's claims are proposed, unit L5); the page tours play with tour=1 alone, as flood's affordance tours did with affordance=<id> before your review of 2026-12-04; the model-tab tour plays only where the tab row shows, which needs drafts=1 (its labels are drafts).",
+        "answer": "approve",
+        "note": ""
+      },
+      {
+        "row": "gen-lab-stop",
+        "question": "A tour stops at the student's first act on the model. Today that list (features/tour.ts) is wildfire's events plus every `...Clicked`: on the Lab only the follow button (ButtonClicked) stops a tour; Start, the slider and the menu do not. Making them stop it is a change to a common list, not made here.",
+        "answer": "approve",
+        "note": ""
+      }
+    ]
+  },
   "conventions": [
     "As affordances-flood.json, with the Lab's anchors and regions. No tour uses moveTo: Hazbot looks and points from where it stands (the Lab layout's reach rule places the hand; docs/completion/016-L1.md).",
     "\"Follow water droplet\" (anchor follow-droplet) is disabled until the model runs (docs/completion/016-L0.md, \"Proposed amendments\", L5 and L7). A tour only looks and points at it, never pulses it (a ring on a control the student cannot press yet would invite a press that does nothing), and never waits for it to become enabled.",
@@ -31,7 +50,8 @@
         { "id": "C", "what": "No tour for this setting." }
       ],
       "bestGuess": "A",
-      "bestGuessWhy": "The same shape as the approved flood tour for its Starting Water Level control (affordance-tours.md, flood row 3)."
+      "bestGuessWhy": "The same shape as the approved flood tour for its Starting Water Level control (affordance-tours.md, flood row 3).",
+      "owner": { "answer": "approve", "note": "", "letter": "A" }
     },
     {
       "id": "rain",
@@ -52,7 +72,8 @@
         { "id": "B", "what": "No tour: no Lab claim asks the student to change the rain." }
       ],
       "bestGuess": "A",
-      "bestGuessWhy": "Every G3 item gets a tour where it can be pointed at (G14's rule); with no claim needing it, the menu never offers it, so A costs nothing."
+      "bestGuessWhy": "Every G3 item gets a tour where it can be pointed at (G14's rule); with no claim needing it, the menu never offers it, so A costs nothing.",
+      "owner": { "answer": "approve", "note": "", "letter": "A" }
     },
     {
       "id": "model-view",
@@ -74,7 +95,8 @@
         { "id": "C", "what": "No tour: the model is the whole page; the page tours already point at its places." }
       ],
       "bestGuess": "A",
-      "bestGuessWhy": "One tour that works on both pages with today's table; the places are shown by the page tours (rows 4 and 5)."
+      "bestGuessWhy": "One tour that works on both pages with today's table; the places are shown by the page tours (rows 4 and 5).",
+      "owner": { "answer": "approve", "note": "", "letter": "A" }
     }
   ],
   "pageTours": [
@@ -97,7 +119,8 @@
         { "id": "C", "what": "Only the menu and Start (the two the page's question needs)." }
       ],
       "bestGuess": "A",
-      "bestGuessWhy": "The page's question is about starting levels, and the student needs to know where to look in the model; the tour stops at the student's first act."
+      "bestGuessWhy": "The page's question is about starting levels, and the student needs to know where to look in the model; the tour stops at the student's first act.",
+      "owner": { "answer": "approve", "note": "", "letter": "A" }
     },
     {
       "page": "a3p2",
@@ -118,7 +141,8 @@
         { "id": "C", "what": "Only Start, then the farm and the pavement." }
       ],
       "bestGuess": "A",
-      "bestGuessWhy": "Following a droplet is how a student sees water soak in or run off (L5's proposed experience); pointing without a ring shows where it is without inviting a press that does nothing yet."
+      "bestGuessWhy": "Following a droplet is how a student sees water soak in or run off (L5's proposed experience); pointing without a ring shows where it is without inviting a press that does nothing yet.",
+      "owner": { "answer": "approve", "note": "", "letter": "A" }
     }
   ],
   "commonTours": [
@@ -135,7 +159,8 @@
         { "id": "C", "what": "Look at the tab row without a ring." }
       ],
       "bestGuess": "A",
-      "bestGuessWhy": "Each tab is a model the student can open; with one companion named (the usual case) A and B are the same."
+      "bestGuessWhy": "Each tab is a model the student can open; with one companion named (the usual case) A and B are the same.",
+      "owner": { "answer": "approve", "note": "", "letter": "A" }
     }
   ],
   "general": [
