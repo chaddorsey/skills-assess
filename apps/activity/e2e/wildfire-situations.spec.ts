@@ -23,9 +23,17 @@
 //  the ask), then the recorded run, ending 15 s after the ask: the table's moment (the run's end + 20 s) falls inside the engine's quiet
 //  interval after the prompt, so the engine refuses the card with the interval's end; the common scheduler (option
 //  holdOnQuiet, set by features/engine.ts) holds it and the engine poses it once that interval has ended, not before.
+//  Test 6 (plan 019, unit F4d; docs/completion/019-F4d.md, item 1): F4c's neighbouring gap, live. A spark, then the
+//  recorded run posted at once after the ask (ending 2 s after it): the table's moment (the run's end + 20 s) falls
+//  while the prompt's episode is still open (it closes 30 s after the ask), so the engine refuses the card
+//  "episode-open", now with `until` (the episode's latest end + 20 s); the scheduler holds it and the engine poses it
+//  once, after that time.
+//  Test 7 (plan 019, unit F4d, item 2): with `family=1&triads=1` as well, the table's card goes through FT2's triad rule.
+//  Visit 1: the recorded run; the table delivers ST-W-012 on the card (no triad targets it). Visit 2 (a reload): the
+//  recorded run again; the table delivers ST-W-011 and the engine shows TR-W-04's three signs (presenter sibling).
 import { readFileSync } from "node:fs";
 import type { Frame, Page } from "@playwright/test";
-import { WILDFIRE_STATEMENTS } from "@hazbot/contracts";
+import { WILDFIRE_SIGN_WORDINGS, WILDFIRE_STATEMENTS } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
@@ -228,5 +236,106 @@ test("situations=1&engine=causal&claims=1 on a2p5 (F4c): a card refused on the e
   for (const r of rejected) expect(r).toMatchObject({ source: "rules", code: "refused" });
   expect(rejected.every((r) => /^statement-refused: /.test(r.reason))).toBe(true);
   console.log("F4c decisions:", JSON.stringify(decisions.map((d) => [d.claim, d.outcome, d.at - end.at, d.heldUntil === undefined ? null : d.heldUntil - end.at, d.result?.ok === false ? d.result.reason : null])));
+  expect(errors).toEqual([]);
+});
+
+// Plan 019, unit F4d, item 1: a card refused while the engine's prompt episode is open is held to its end + the interval.
+test("situations=1&engine=causal&claims=1 on a2p5 (F4d): a card refused while the engine's prompt is open is held and posed after the episode's end and the interval", async ({ page }) => {
+  test.setTimeout(300_000);
+  page.setDefaultTimeout(STEP_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await boot(page, "&engine=causal&claims=1&situations=1");
+  const spark = FIXTURE.find((x) => x.kind === "student-event" && x.name === "SparkPlaced")!.data;
+  const placed = await logFromFrame(page, "SparkPlaced", spark);
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "support" && e.ladderRung === 6).length, { timeout: STEP_MS, intervals: [500] }).toBe(1);
+  const ask = (await record(page)).find((e) => e.kind === "support" && e.ladderRung === 6)!;
+  // The run at once after the ask, ending 2 s after it: the table's moment is the ask + 22 s; the episode closes at the
+  // ask + 30 s (rung 6's wait), so the moment falls inside the open episode (F4c's first two measured runs).
+  await logFromFrame(page, "SimulationStarted", recorded("SimulationStarted"));
+  await page.waitForTimeout(Math.max(0, ask.at + 2_000 - Date.now()));
+  const end = await logFromFrame(page, "SimulationEnded", recorded("SimulationEnded"));
+  try {
+    await expect.poll(async () => (await h<any[]>(page, "situations.decisions")).filter((d) => d.heldUntil !== undefined).length, { timeout: QUIET_MS + 25_000, intervals: [1_000] }).toBe(1);
+  } catch (e) {
+    console.log("F4d no hold; decisions:", JSON.stringify(await h<any[]>(page, "situations.decisions")));
+    console.log("F4d record:", JSON.stringify((await record(page)).filter((x) => x.kind !== "student-event" || x.name.startsWith("Simulation") || x.name === "SparkPlaced").map((x) => [x.kind, x.at - placed.at, x.name ?? x.ladderRung ?? x.outcome ?? x.reason ?? ""])));
+    throw e;
+  }
+  const atHold = await h<any[]>(page, "situations.decisions");
+  const held = atHold.find((d) => d.heldUntil !== undefined)!;
+  expect(held).toMatchObject({ row: "R-card", outcome: "refused", result: { ok: false, until: held.heldUntil } });
+  expect(held.result.reason).toMatch(/^statement-refused: episode-open: episode \d+ on thinking-box is open$/);
+  expect(held.at - end.at).toBeGreaterThanOrEqual(QUIET_MS);
+  // Refused while the episode was open: the ask's uptake (the episode's end) comes after the moment.
+  await expect.poll(async () => (await record(page)).some((e) => e.kind === "uptake" && e.supportSeq === ask.seq), { timeout: STEP_MS, intervals: [500] }).toBe(true);
+  const uptakeOfAsk = (await record(page)).find((e) => e.kind === "uptake" && e.supportSeq === ask.seq)!;
+  expect(uptakeOfAsk.at).toBeGreaterThan(held.at);
+  // until: the episode's latest end (its rung-6 wait, 30 s after the ask had realised) plus the quiet interval.
+  expect(held.heldUntil).toBeGreaterThanOrEqual(ask.at + 30_000 + QUIET_MS);
+  expect(held.heldUntil).toBeLessThanOrEqual(uptakeOfAsk.at + QUIET_MS);
+  expect(atHold.filter((d) => d.outcome === "delivered")).toEqual([]);
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "support" && e.target.startsWith("ST-")).length, { timeout: 60_000, intervals: [1_000] }).toBe(1);
+  await page.waitForTimeout(3_000);
+  const rec = await record(page);
+  const supports = rec.filter((e) => e.kind === "support" && e.target.startsWith("ST-"));
+  expect(supports).toHaveLength(1);
+  expect(supports[0]).toMatchObject({ target: held.claim, source: "rules", ladderRung: 6 });
+  expect(supports[0].at).toBeGreaterThanOrEqual(held.heldUntil);
+  const posings = rec.filter((e) => e.kind === "statement" && e.response === null);
+  expect(posings).toHaveLength(1);
+  expect(posings[0]).toMatchObject({ statementId: held.claim, supportSeq: supports[0].seq });
+  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", held.claim, { timeout: STEP_MS });
+  const decisions = await h<any[]>(page, "situations.decisions");
+  expect(decisions.filter((d) => d.outcome === "delivered")).toMatchObject([{ claim: held.claim, decisionKey: held.decisionKey, result: { ok: true, supportSeq: supports[0].seq } }]);
+  const rejected = rec.filter((e) => e.kind === "action-rejected");
+  expect(rejected).toHaveLength(decisions.filter((d) => d.outcome === "refused").length);
+  for (const r of rejected) expect(Object.keys(r).sort()).toEqual(["action", "at", "code", "kind", "reason", "rung", "seq", "source"]);
+  for (const r of rejected) expect(r).toMatchObject({ source: "rules", code: "refused" });
+  console.log("F4d decisions:", JSON.stringify(decisions.map((d) => [d.claim, d.outcome, d.at - end.at, d.heldUntil === undefined ? null : d.heldUntil - end.at, d.result?.ok === false ? d.result.reason : null])));
+  console.log("F4d times from the ask:", JSON.stringify({ end: end.at - ask.at, moment: held.at - ask.at, episodeClosed: uptakeOfAsk.at - ask.at, heldUntil: held.heldUntil - ask.at, posed: supports[0].at - ask.at }));
+  expect(errors).toEqual([]);
+});
+
+// Plan 019, unit F4d, item 2: with triads=1 and a family, the table's card goes through FT2's triad rule.
+test("situations=1&engine=causal&claims=1&family=1&triads=1 on a2p5 (F4d): the table's ST-W-012 on the card; on the next visit its ST-W-011 as TR-W-04's three signs", async ({ page }) => {
+  test.setTimeout(300_000);
+  page.setDefaultTimeout(STEP_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const SEARCH = "&engine=causal&claims=1&situations=1&family=1&triads=1";
+  const bootFamily = async () => {
+    await boot(page, SEARCH);
+    await page.waitForFunction(() => !!(window as any).__hazbot?.family && !!(window as any).__hazbot?.triads, undefined, { timeout: LOAD_MS });
+    expect(await h<any>(page, "engine.proposer")).toMatchObject({ policy: "on", statementPosing: "external" });
+  };
+  const runAndCard = async () => {
+    await logFromFrame(page, "SimulationStarted", recorded("SimulationStarted"));
+    const end = await logFromFrame(page, "SimulationEnded", recorded("SimulationEnded"));
+    await expect.poll(async () => (await record(page)).filter((e) => e.kind === "support" && e.target.startsWith("ST-") && e.seq > end.seq).length, { timeout: QUIET_MS + 25_000, intervals: [1_000] }).toBe(1);
+    await page.waitForTimeout(2_000);
+    const rec = await record(page);
+    return { rec, end, support: rec.find((e) => e.kind === "support" && e.target.startsWith("ST-") && e.seq > end.seq)! };
+  };
+  // Visit 1.
+  await bootFamily();
+  const v1 = await runAndCard();
+  expect(v1.support).toMatchObject({ target: "ST-W-012", source: "rules", ladderRung: 6, presenter: "activity" });
+  expect(v1.rec.filter((e) => e.kind === "action-dispatched" && e.action.type === "showSigns")).toEqual([]);
+  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-W-012", { timeout: STEP_MS });
+  // Visit 2: a reload, and the recorded run again.
+  await bootFamily();
+  const v2 = await runAndCard();
+  expect(v2.support).toMatchObject({ intent: "compare", target: "ST-W-011", source: "rules", ladderRung: 6, presenter: "sibling" });
+  const sign = (id: string) => WILDFIRE_SIGN_WORDINGS[id] ?? WILDFIRE_STATEMENTS.find((s) => s.id === id)!.words;
+  await expect.poll(async () => (await record(page)).some((e) => e.kind === "action-dispatched" && e.action.type === "showSigns" && e.seq > v2.support.seq), { timeout: STEP_MS, intervals: [1_000] }).toBe(true);
+  const rec = await record(page);
+  const show = rec.find((e) => e.kind === "action-dispatched" && e.action.type === "showSigns" && e.seq > v2.support.seq)!;
+  expect(show).toMatchObject({ source: "rules", action: { type: "showSigns", presenter: "sibling", layout: "stagger", signs: [{ sibling: "chick", idea: "ST-W-011", text: sign("ST-W-011") }, { sibling: "crocodile", idea: "ST-W-012", text: sign("ST-W-012") }, { sibling: "rabbit", idea: "ST-W-013", text: sign("ST-W-013") }] } });
+  // Nothing on the card until a pick (the triad's posing waits for it).
+  expect(rec.filter((e) => e.kind === "statement" && e.seq > v2.support.seq)).toEqual([]);
+  const decisions = await h<any[]>(page, "situations.decisions");
+  expect(decisions.filter((d) => d.outcome === "delivered" && d.at > v2.end.at)).toMatchObject([{ claim: "ST-W-011", result: { ok: true, supportSeq: v2.support.seq } }]);
+  console.log("F4d triads decisions (visit 2):", JSON.stringify(decisions.filter((d) => d.at > v2.end.at).map((d) => [d.claim, d.outcome, d.why, d.result?.ok === false ? d.result.reason : null])));
   expect(errors).toEqual([]);
 });

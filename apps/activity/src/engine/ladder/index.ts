@@ -127,6 +127,8 @@ export interface Ladder<Id extends string = LadderTargetId> {
   // For createRecord({ assist }). Never throws.
   readonly assist: (subject: LadderSubject) => AssistanceStamp;
   state(): LadderState<Id>;
+  // Plan 019, unit F4d: the open episode's latest end (episode.ts `latestEnd`), or null when none is open.
+  openEndsBy(): number | null;
   // Unsubscribes, and ends an open episode as cancelled ("disposed").
   dispose(): void;
 }
@@ -345,6 +347,10 @@ export function createLadder<Id extends string = LadderTargetId>(opts: LadderOpt
         budget: budget.snapshot(),
         targets,
       };
+    },
+
+    openEndsBy() {
+      return open === null ? null : open.latestEnd();
     },
 
     dispose() {

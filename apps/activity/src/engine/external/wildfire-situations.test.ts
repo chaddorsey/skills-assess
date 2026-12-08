@@ -422,3 +422,119 @@ describe("holding a card the engine refuses on its quiet interval (F4c, option h
     source.dispose();
   });
 });
+
+// Plan 019, unit F4d, item 1 (docs/completion/019-F4d.md): engine.startStatement's `episode-open` refusal carries
+// `until`: the open episode's latest end (the ladder's openEndsBy) plus the quiet interval that binds after it. carryRule
+// returns it (never records it); with holdOnQuiet the scheduler holds the card as for a quiet-interval refusal (F4c).
+// The case is F4c's browser measurement (docs/completion/019-F4c.md, "A neighbouring gap"): the prompt's ask 20.5 s
+// after the spark, its episode closed at 50.5 s, the table fired at 50.0 s. The unit world's dispatch completes at once
+// (its ask comes at 18.25 s), so rung 2's wait is lengthened by 2.25 s here to stand for the browser's realisation time
+// of rungs 1 and 2; the run is posted 27 s to 30 s (so the table's moment is 30 s + 20 s = 50.0 s).
+describe("holding a card the engine refuses while its episode is open (F4d, episode-open carries until)", () => {
+  const worldD = (): World =>
+    load({ page: "a2p5", statements: true, claims: CLAIMS, extra: { statementPosing: "external", ladder: { waits: { 2: 12_250 } } } });
+  const mount = (w: World, holdOnQuiet: boolean | undefined) =>
+    createWildfireSituationsSource({
+      ...OPTS,
+      ...(holdOnQuiet === undefined ? {} : { holdOnQuiet }),
+      record: w.record,
+      // As features/engine.ts mountEngineSituations maps carryRule's result (the refusal keeps its `until`).
+      carry: (p, m) => {
+        const r = w.external.carryRule!(p, m);
+        return r.ok ? { ok: true, supportSeq: r.supportSeq } : { ok: false, reason: r.reason, ...(r.until === undefined ? {} : { until: r.until }) };
+      },
+      schedule: w.clock.schedule,
+      now: w.clock.now,
+    });
+  const ASK = 20_500;
+  const CLOSE = 50_500;
+  const FIRES = 50_000;
+  const HELD_TO = CLOSE + QUIET; // 70.5 s: the episode's end plus the engine's quiet interval (20 s)
+  const story = async (w: World) => {
+    sparks(w);
+    await w.clock.advance(27_000);
+    await runFor(w, FAIR, FLAT_1_RESULT, 3_000);
+  };
+
+  it("the measured case: ask 20.5 s, table 50.0 s refused episode-open with until 70.5 s (the episode's end 50.5 s + 20 s); ST-W-012 held and posed once, at 70.5 s", async () => {
+    const w = worldD();
+    const t0 = w.clock.now();
+    const source = mount(w, true);
+    await story(w);
+    expect(w.supports().map((s) => [s.target, s.ladderRung, s.at - t0])).toEqual([
+      ["thinking-box", 1, 250],
+      ["thinking-box", 2, 8_250],
+      ["thinking-box", 6, ASK],
+    ]);
+    await w.clock.advance(t0 + FIRES - w.clock.now());
+    const atFire = source.decisions();
+    expect(atFire.map((d) => [d.claim, d.outcome, d.at - t0, d.heldUntil === undefined ? null : d.heldUntil - t0])).toEqual([
+      ["ST-W-011", "refused", FIRES, null],
+      ["ST-W-012", "refused", FIRES, HELD_TO],
+      ["ST-W-013", "refused", FIRES, null],
+      ["ST-W-014", "refused", FIRES, null],
+      ["ST-W-015", "refused", FIRES, null],
+    ]);
+    // ST-W-011 not poseable; the rest refused because the prompt's episode is open (reason as before, with until).
+    expect(atFire[0]!.result).toMatchObject({ ok: false, reason: expect.stringMatching(/not-poseable/) });
+    for (const d of atFire.slice(1)) expect(d.result).toMatchObject({ ok: false, reason: "statement-refused: episode-open: episode 1 on thinking-box is open", until: t0 + HELD_TO });
+    // The recorded refusals: as before (no new field, no new code).
+    for (const r of w.of("action-rejected")) expect(Object.keys(r).sort()).toEqual(["action", "at", "code", "kind", "reason", "rung", "seq", "source"]);
+    expect(w.of("action-rejected").map((r) => [r.code, r.reason])).toEqual(atFire.map((d) => ["refused", d.result!.ok === false ? d.result!.reason : ""]));
+    // The episode closes at 50.5 s (its rung-6 wait), as in the browser.
+    await w.clock.advance(t0 + CLOSE - w.clock.now());
+    expect(w.of("uptake").at(-1)).toMatchObject({ outcome: "timed-out", at: t0 + CLOSE });
+    // Nothing posed before 70.5 s; at 70.5 s exactly one card, ST-W-012, through the engine (source rules, rung 6).
+    await w.clock.advance(t0 + HELD_TO - 1 - w.clock.now());
+    expect(posings(w)).toEqual([]);
+    await w.clock.advance(1);
+    expect(posings(w).map((p) => [p.statementId, p.at - t0])).toEqual([["ST-W-012", HELD_TO]]);
+    const st = w.supports().filter((s) => s.target.startsWith("ST-"));
+    expect(st.map((s) => [s.target, s.source, s.ladderRung, s.at - t0])).toEqual([["ST-W-012", "rules", 6, HELD_TO]]);
+    const after = source.decisions().slice(5);
+    expect(after.map((d) => [d.claim, d.outcome, d.at - t0])).toEqual([["ST-W-012", "delivered", HELD_TO]]);
+    expect(after[0]!.decisionKey).toBe(atFire[1]!.decisionKey);
+    // Exactly once: ten more minutes.
+    await w.clock.advance(10 * 60_000);
+    expect(posings(w)).toHaveLength(1);
+    expect(source.status()).toEqual({ delivered: 1, refused: 5, suppressed: 0, pending: 0 });
+    source.dispose();
+  });
+
+  it("without holdOnQuiet (absent, and false): F4c's result, ST-W-011 not poseable, ST-W-012..015 episode-open, nothing held, nothing posed", async () => {
+    for (const hold of [undefined, false]) {
+      const w = worldD();
+      const source = mount(w, hold);
+      await story(w);
+      await w.clock.advance(10 * 60_000);
+      expect(posings(w)).toEqual([]);
+      expect(w.supports().filter((s) => s.target.startsWith("ST-"))).toEqual([]);
+      const log = source.decisions();
+      expect(log.map((d) => [d.claim, d.outcome])).toEqual([
+        ["ST-W-011", "refused"],
+        ["ST-W-012", "refused"],
+        ["ST-W-013", "refused"],
+        ["ST-W-014", "refused"],
+        ["ST-W-015", "refused"],
+      ]);
+      expect(log.slice(1).every((d) => d.result?.ok === false && /episode-open: episode 1 on thinking-box is open/.test(d.result.reason))).toBe(true);
+      expect(log.every((d) => d.heldUntil === undefined)).toBe(true);
+      source.dispose();
+    }
+  });
+
+  it("engine.startStatement: episode-open keeps its reason and detail and gains until; after the close the quiet-interval refusal names the same moment", async () => {
+    const w = worldD();
+    const t0 = w.clock.now();
+    sparks(w);
+    await w.clock.advance(ASK + 1_000);
+    // (The run first: before the first completed run ST-W-012 is not poseable, refused before the ladder is asked.)
+    await runFor(w, FAIR, FLAT_1_RESULT, 3_000);
+    const r = w.engine.startStatement("ST-W-012", "rival", { source: "rules" });
+    expect(r).toEqual({ ok: false, reason: "episode-open", detail: "episode 1 on thinking-box is open", until: t0 + HELD_TO });
+    expect(w.engine.ladder().open).not.toBeNull();
+    await w.clock.advance(t0 + CLOSE - w.clock.now());
+    // After the close the quiet-interval refusal gives the same moment.
+    expect(w.engine.startStatement("ST-W-012", "rival", { source: "rules" })).toMatchObject({ ok: false, reason: "quiet-interval", until: t0 + HELD_TO });
+  });
+});

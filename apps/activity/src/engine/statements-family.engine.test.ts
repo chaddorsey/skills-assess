@@ -11,6 +11,7 @@
 import {
   ACTION_SPECS,
   ENGINE_BUDGET,
+  ENGINE_TIMING,
   WILDFIRE_STATEMENTS,
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_TRIADS,
@@ -728,5 +729,116 @@ describe("plan 019 F4c: triads=1 with statementPosing external (the situations t
       ["ST-W-011", "activity"],
     ]);
     expect(b.requests.filter((r) => r.action.type === "showSigns")).toEqual([]);
+  });
+});
+
+// Plan 019, unit F4d, item 2 (option B of docs/completion/019-F4c.md "Triads with the table"; docs/completion/019-F4d.md):
+// with `statementPosing: "external"` (the policy on) and a triads UI, the public `engine.startStatement` with source
+// `rules` (the table's carryRule path) applies FT2's triad rule: the chooser picks when and which statement, decideTriad
+// picks a triad or the card. With "policy" or the option absent the public start is exactly as before (the card).
+describe("plan 019 F4d: with statementPosing external and triads=1, an outside rule's start applies FT2's triad rule", () => {
+  const TRIADS = "?engine=causal&family=1&triads=1";
+  // As the table's hold does (F4c, F4d): a start refused with `until` (the policy's own question or prompt is open, or
+  // its quiet interval runs) is made again at `until`.
+  async function startWhenFree(w: World, id: string, intent: "rival" | "compare", source: "rules" | "model" = "rules") {
+    let r = w.engine.startStatement(id, intent, { source });
+    for (let i = 0; i < 5 && !r.ok && "until" in r && r.until !== undefined; i++) {
+      await w.clock.advance(r.until - w.clock.now());
+      r = w.engine.startStatement(id, intent, { source });
+    }
+    await flush();
+    return r;
+  }
+  // Visit 1: ST-W-012 through the public start (no triad targets it: the card). Visit 2: ST-W-011 through it.
+  async function outsideTwoVisits(extra: Partial<EngineOptions>, secondSource: "rules" | "model" = "rules") {
+    const a = load("a2p5", { search: TRIADS, extra });
+    sparks(a);
+    await a.clock.advance(1_000);
+    await run(a);
+    await a.clock.advance(QUIET + 1_000);
+    const first = await startWhenFree(a, "ST-W-012", "rival");
+    await a.clock.advance(5 * 60_000);
+    a.engine.dispose();
+    const b = load("a2p5", { shared: { store: a.store, clock: a.clock }, search: TRIADS, extra });
+    await b.clock.advance(QUIET + 1_000);
+    const second = await startWhenFree(b, "ST-W-011", "compare", secondSource);
+    return { a, b, first, second };
+  }
+
+  it("external: ST-W-012 on the card (no triad targets it); ST-W-011 poses TR-W-04, the triad decideTriad picks, with the start's support (presenter sibling)", async () => {
+    const { a, b, first, second } = await outsideTwoVisits({ statementPosing: "external" });
+    expect(first).toMatchObject({ ok: true });
+    expect(second).toMatchObject({ ok: true });
+    // The policy posed nothing of its own (F4b): every idea support is one of the two starts.
+    expect(a.ideaSupports().map((s) => [s.target, s.presenter, s.source])).toEqual([["ST-W-012", "activity", "rules"]]);
+    expect(a.posings().map((p) => [p.statementId, (p as { presenter?: string }).presenter])).toEqual([["ST-W-012", "activity"]]);
+    expect(decideTriad({ statementId: "ST-W-011" }, WILDFIRE_TRIADS, { fits: () => true, shown: new Set() })).toBe("TR-W-04");
+    const support = b.ideaSupports().at(-1)!;
+    expect(support).toMatchObject({ intent: "compare", target: "ST-W-011", ladderRung: 6, source: "rules", presenter: "sibling" });
+    // TR-W-04's three signs, as FT2's row poses them (same request as FT2's case above).
+    expect(b.requests.filter((r) => r.action.type === "showSigns")).toEqual([
+      {
+        source: "rules",
+        action: {
+          type: "showSigns",
+          presenter: "sibling",
+          layout: "stagger",
+          signs: [
+            { sibling: "chick", idea: "ST-W-011", text: WILDFIRE_SIGN_WORDINGS["ST-W-011"] ?? words("ST-W-011") },
+            { sibling: "crocodile", idea: "ST-W-012", text: WILDFIRE_SIGN_WORDINGS["ST-W-012"] ?? words("ST-W-012") },
+            { sibling: "rabbit", idea: "ST-W-013", text: WILDFIRE_SIGN_WORDINGS["ST-W-013"] ?? words("ST-W-013") },
+          ],
+        },
+      },
+    ]);
+    // Nothing on the card until the pick; the pick of ST-W-013 opens its card naming the support.
+    expect(b.posings().filter((p) => p.seq > support.seq)).toEqual([]);
+    const shownSeq = b.of("action-dispatched").find((e) => e.action.type === "showSigns" && e.seq > support.seq)!.seq;
+    recordSignPick(b.record, { sibling: "rabbit", slot: 2, idea: "ST-W-013", text: WILDFIRE_SIGN_WORDINGS["ST-W-013"] ?? words("ST-W-013"), shownSeq });
+    expect(b.posings().at(-1)).toMatchObject({ statementId: "ST-W-013", presenter: "sibling", sibling: "rabbit", supportSeq: support.seq, shownSeq });
+  });
+
+  // Item 1 (F4d), the question card's form of `episode-open`: measured on this story, the policy asks a question after
+  // the run; a start then is refused "a question card is open", with until = asked + the elicitation timeout + quiet.
+  it("item 1: while the policy's question card is open, the refusal keeps its reason and detail and carries the question's end plus the quiet interval", async () => {
+    const a = load("a2p5", { search: TRIADS, extra: { statementPosing: "external" } });
+    sparks(a);
+    await a.clock.advance(1_000);
+    await run(a);
+    await a.clock.advance(QUIET + 1_000);
+    const asked = a.of("elicitation").find((e) => e.response === null)!;
+    expect(asked).toBeDefined();
+    expect(a.engine.status().openQuestion).toBe(asked.questionId);
+    expect(a.engine.startStatement("ST-W-012", "rival", { source: "rules" })).toEqual({
+      ok: false,
+      reason: "episode-open",
+      detail: "a question card is open",
+      until: asked.at + ENGINE_TIMING.elicitTimeoutMs + QUIET,
+    });
+  });
+
+  it("external: a model's start (source model) takes no triad: ST-W-011 on the card, presenter activity, no sign (plan 008, 1A)", async () => {
+    const { b, second } = await outsideTwoVisits({ statementPosing: "external" }, "model");
+    expect(second).toMatchObject({ ok: true });
+    expect(b.ideaSupports().at(-1)).toMatchObject({ target: "ST-W-011", presenter: "activity", source: "model", ladderRung: 6 });
+    expect(b.posings().map((p) => [p.statementId, (p as { presenter?: string }).presenter])).toEqual([
+      ["ST-W-012", "activity"],
+      ["ST-W-011", "activity"],
+    ]);
+    expect(b.requests.filter((r) => r.action.type === "showSigns")).toEqual([]);
+  });
+
+  it("\"policy\", absent, and external with the policy off: the public start is F4c's result (both on the card, presenter activity, no sign)", async () => {
+    for (const extra of [{ policy: false, statementPosing: "policy" }, { policy: false }, { policy: false, statementPosing: "external" }] as const) {
+      const { b, first, second } = await outsideTwoVisits(extra);
+      expect(first).toMatchObject({ ok: true });
+      expect(second).toMatchObject({ ok: true });
+      expect(b.ideaSupports().at(-1)).toMatchObject({ target: "ST-W-011", presenter: "activity", source: "rules", ladderRung: 6 });
+      expect(b.posings().map((p) => [p.statementId, (p as { presenter?: string }).presenter])).toEqual([
+        ["ST-W-012", "activity"],
+        ["ST-W-011", "activity"],
+      ]);
+      expect(b.requests.filter((r) => r.action.type === "showSigns")).toEqual([]);
+    }
   });
 });
