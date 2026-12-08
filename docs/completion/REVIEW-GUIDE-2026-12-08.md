@@ -133,3 +133,11 @@ Read by the orchestrator as:
   needs a diff showing only these entries' rows.
 - **"Rows yes":** the plan 016 L8 Lab rows (R-lab-card, R-lab-tour, R-co-model-tab, R-co-link) and the Lab ladder are
   APPROVED; they run without `drafts=1`. The Lab triads (TR-F-L1/L2) on the Lab pages are NOT covered (item 9A stands).
+
+## Owner's answer on the flood attach control (2026-12-08, verbatim)
+
+"Re: the farther-above question collapse until a student opens it, then turn it on by default."
+
+Read by the orchestrator as: the attach control on flood's words box (G3b, `attach=1`) is collapsed until the student
+opens it, so it no longer pushes the saved-runs shelf past its limit; then `attach=1` joins flood's defaults profile.
+Plan 019 unit G5 carries it out.
