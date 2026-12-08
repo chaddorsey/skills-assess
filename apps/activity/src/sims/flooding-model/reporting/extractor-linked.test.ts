@@ -3,9 +3,9 @@
 // on flood's extractor, fed by plan 016's fold `linkedPieces` (claims/linked.ts)
 // through `createFloodExtractor({ linked })`. Records: ./linked.testkit.ts.
 import { readFileSync } from "node:fs";
-import type { EvidenceEntry } from "@hazbot/contracts";
+import { FLOOD_STATEMENTS, type EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
-import { DESCRIPTORS, DESCRIPTOR_NEEDS, itemProblem, rate, readCtRuleSet, type ActivityOffer, type EvidenceItem, type Rating } from "@hazbot/reporting";
+import { DESCRIPTORS, DESCRIPTOR_NEEDS, itemProblem, rate, readCtRuleSet, type ActivityOffer, type DescriptorId, type EvidenceItem, type Rating } from "@hazbot/reporting";
 import { linkedPieces } from "../../../claims/linked";
 import { FLOOD_LAB_LINKS } from "../../../curricula/geo-flood-678/lab";
 import { floodCurriculum } from "../../../curricula/geo-flood-678/index";
@@ -13,7 +13,8 @@ import { ruleSetFile } from "../../reporting-replay/fixtures";
 import { createFloodExtractor, floodExtractor, type LinkedSource } from "./extractor";
 import { LINKED, SID, attach, both, extend, fixture, floodOnly, labOnly, savedRun, think } from "./linked.testkit";
 import { floodRecord } from "./fixtures.testkit";
-import { floodOffer } from "./offers";
+import { floodOffer, floodStatementsOffered } from "./offers";
+import { FLOOD_OPEN_PAGES } from "../../../curricula/geo-flood-678/open-pages";
 
 const D = "linked-mechanism-and-effect-with-evidence";
 const stamp = { assistance: "unaided", supportSeq: null } as const;
@@ -170,6 +171,71 @@ describe("on the open page's own offer (unit G2e)", () => {
       expect(a.profile.map((p) => JSON.stringify({ ...p, basis: undefined }))).toEqual(c.profile.map((p) => JSON.stringify({ ...p, basis: undefined })));
       const opened = a.ratings.find((r) => r.framework === "critical-thinking" && r.indicator === "3.2" && r.scope.kind === "activity");
       expect(opened?.state).not.toBe("no-opportunity");
+    }
+  });
+});
+
+// Plan 019, unit G2e follow-up (the coordinator, on G2e's recorded best guess): the open page's statements. With
+// `statements: true` the open page offers the union over its maps of the curriculum pages' statements (K13,
+// FLOOD_OPEN_PAGES), so a statement answered on the open page (open-statements=1, F5) can be rated.
+describe("the open page's statements (unit G2e follow-up)", () => {
+  const RULES = ([1, 2] as const).map((n) => readCtRuleSet(JSON.parse(readFileSync(ruleSetFile(n), "utf8"))));
+  const ev = (name: string, data: unknown) => ({ kind: "student-event", name, data, actor: "student", causeSeq: null, ...stamp });
+  const PAST = { rainIntensity: "heavy", stormDuration: 3, startingWaterLevel: "high", simulationLength: 14, presetName: "present", activeTimePeriod: "past", levees: [] };
+  const ENDED = { reason: "ByItself", outcome: { presetName: "present", activeTimePeriod: "past", timeInDays: 14, timeInHours: 336, floodAreaAcres: 120, baselineGaugeReadings: [], finalGaugeReadings: [], leveeWaterLevels: [] } };
+  const ST = "ST-F-034";
+  const WORDS = FLOOD_STATEMENTS.find((s) => s.id === ST)!.words;
+  // The companion fixture's open page (its last flood start, seq 23, abandoned; a Restart), then a switch to the past map, a past run
+  // (run 3: the record's run tracker skips the abandoned start at 23) to its end, ST-F-034 posed and answered Agree citing it.
+  const record = (): EvidenceEntry[] =>
+    extend(fixture(), [
+      ev("SimulationRestarted", null),
+      ev("TimePeriodChanged", { value: "past" }),
+      ev("SimulationStarted", PAST),
+      ev("SimulationEnded", ENDED),
+      ev("SimulationRestarted", null),
+      { kind: "statement", statementId: ST, presenter: "activity", words: WORDS, response: null, supportSeq: null, assistance: "unaided" },
+      { kind: "statement", statementId: ST, posedSeq: 32, response: "agree", evidence: [{ kind: "run", run: 3 }], prediction: null, ...stamp },
+    ]);
+  const expectedIds = (): string[] => {
+    const pages = Object.values(FLOOD_OPEN_PAGES.open.maps).flat() as string[];
+    return FLOOD_STATEMENTS.filter((s) => (s.pages as readonly string[]).some((p) => pages.includes(p))).map((s) => s.id);
+  };
+
+  it("with statements=1 the open page offers the union over its maps' pages, derived from the tables, in table order; without it none", () => {
+    const on = floodOffer("open", { statements: true });
+    expect(on.statements.map((s) => s.id)).toEqual(expectedIds());
+    expect(on.statements.map((s) => s.id)).toContain(ST);
+    const union = new Set(["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"].flatMap((p) => floodStatementsOffered(p).map((s) => s.id)));
+    expect(new Set(on.statements.map((s) => s.id))).toEqual(union);
+    expect(floodOffer("open").statements).toEqual([]);
+    const { statements: _a, competing: _b, ...restOn } = on;
+    const { statements: _c, competing: _d, ...restOff } = floodOffer("open");
+    expect(restOn).toEqual(restOff);
+  });
+
+  it("every other page's offer is as it was: its own statements by the table's pages", () => {
+    for (const page of ["a2p1", "a4p5"]) {
+      const ids = FLOOD_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes(page)).map((s) => s.id);
+      expect(floodOffer(page, { statements: true }).statements.map((s) => s.id)).toEqual(ids);
+      expect(floodOffer(page).statements).toEqual([]);
+    }
+  });
+
+  it("an open-page record answering ST-F-034 after a switch to the past map: floodExtractor's statement items, and rate under both rule sets does not throw", () => {
+    const r = floodRecord(record(), SID, "open");
+    const items = floodExtractor.extract(r);
+    const statementItems = items.filter((i) => i.seqs.includes(33));
+    expect(statementItems.map((i) => i.id.slice(i.id.indexOf("#") + 1))).toEqual(["cited-runs-for-a-statement@29.30.32.33"]);
+    for (const i of items) expect(itemProblem(i)).toBeNull();
+    const offer = floodOffer("open", { statements: true });
+    for (const d of new Set(items.map((i) => i.descriptor))) expect(DESCRIPTOR_NEEDS[d as DescriptorId](offer), d).toBe(true);
+    // Without the switch the open offer lists no statement, so the statement descriptors' needs are not met.
+    for (const i of statementItems) expect(DESCRIPTOR_NEEDS[i.descriptor as DescriptorId](floodOffer("open")), i.descriptor).toBe(false);
+    for (const rs of RULES) {
+      expect(() => rate(rs, { offers: [offer], records: [r], items })).not.toThrow();
+      const a = rate(rs, { offers: [offer], records: [r], items });
+      expect(a.ratings.length).toBeGreaterThan(0);
     }
   });
 });

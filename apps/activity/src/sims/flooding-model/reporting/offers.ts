@@ -49,14 +49,17 @@
 //  - companions: the simulations the curriculum's K15 member (`companions.pages.open`, curricula/geo-flood-678)
 //    puts beside the page: the Lab water model (`lab`). Written here as data, not imported (the curriculum module
 //    reaches JSON, which the replay under Playwright refuses); a test checks it against the curriculum;
-//  - statements: none listed, even with `statements: true`: no statement's `pages` names `open` (with
-//    `open-statements=1` the maps' pages' statements are posable through F5's view pages; the offer does not list
-//    them yet: Not verified in 019-G2e.md).
+//  - statements (G2e follow-up, the coordinator's go on the recorded best guess): with `statements: true`, the
+//    union over the page's maps of the statements of the curriculum pages that use each map (the curriculum's K13
+//    member, curricula/geo-flood-678/open-pages.ts FLOOD_OPEN_PAGES, which F5's `open-statements=1` poses from;
+//    in flood's defaults profile with statements=1). No statement's `pages` names `open` itself. Without the
+//    switch: none, as every page.
 
 import { FLOOD_OPEN_PAGE_ROW, FLOOD_STATEMENTS } from "@hazbot/contracts";
 import type { ActivityOffer, OfferDisplay, OfferedStatement } from "@hazbot/reporting";
 import { FLOOD_SETTING_DIMENSION, FLOOD_SETTINGS } from "./dimensions";
 import { FLOOD_SIM, floodStatementsCompete } from "./extractor";
+import { FLOOD_OPEN_PAGES } from "../../../curricula/geo-flood-678/open-pages";
 
 interface PageOffer {
   readonly gauges: boolean;
@@ -85,9 +88,17 @@ export interface FloodOfferSwitches {
   readonly statements?: boolean;
 }
 
-// The approved flood statements whose `pages` name `page`.
+// The curriculum pages whose statements `page` poses: an open page's (K13) every map's pages; any other page, itself.
+// Plan 019, unit G2e follow-up.
+function statementPagesOf(page: string): readonly string[] {
+  const open = (FLOOD_OPEN_PAGES as Readonly<Record<string, { readonly maps: Readonly<Record<string, readonly string[]>> }>>)[page];
+  return open === undefined ? [page] : Object.values(open.maps).flat();
+}
+
+// The approved flood statements whose `pages` name `page` (an open page: any of its maps' pages), in table order.
 export function floodStatementsOffered(page: string): OfferedStatement[] {
-  return FLOOD_STATEMENTS.filter((s) => (s.pages as readonly string[]).includes(page)).map((s) => ({ id: s.id, misconception: s.nodeKind === "misconception" }));
+  const pages = statementPagesOf(page);
+  return FLOOD_STATEMENTS.filter((s) => (s.pages as readonly string[]).some((p) => pages.includes(p))).map((s) => ({ id: s.id, misconception: s.nodeKind === "misconception" }));
 }
 
 export function floodOffer(page: string, switches: FloodOfferSwitches = {}): ActivityOffer {
