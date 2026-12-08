@@ -445,7 +445,9 @@ run one at a time in one worktree. **Every unit that edits `apps/activity/src/ma
 `node scripts/pedagogy-surface.mjs --check`; gate C (`cd apps/activity && HAZBOT_WRITE_FIXTURES=1 npx vitest run
 --maxWorkers=3`, then `git diff --exit-code -- fixtures/wildfire-model fixtures/flooding-model fixtures/claims-map`,
 unless the unit's Files list names a fixture); the replay (`cd apps/activity && REPLAY_OUT=<scratch>/replay.json npm
-run -s replay`, then `shasum`) equals `2ffbf03f03320221154b8e06492be1657bc37c1d`; the H2 product run
+run -s replay`, then `shasum`) equals `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18` (Unit G2c (owner, 2026-12-07, 'all
+recommendations' item 1; was 2ffbf03f03320221154b8e06492be1657bc37c1d): the sole difference is the added descriptor
+row, `docs/completion/019-G2c.md`); the H2 product run
 (`HAZBOT_E2_PRODUCT=1 HAZBOT_E2_FIXES=all,D8-strict`, run as `docs/completion/018-DF1.md` records it) gives
 `e2-aggregates.json` sha1 `49b21b124590002e4793c5cac5ae95dcadf5c4a8`; every `*.schema.json` unchanged unless the unit
 names it. **Test counts:** activity passed = U0's count + exactly the number of `it(` / `test(` cases the unit's diff
@@ -867,6 +869,11 @@ draft rows awaiting approval, and every gate's numbers. Nothing further is built
   marks W4-graph-peak, W4-relief, W4-permeability-key, W4-read-graph (B) behind the existing switches. Units: G2a enters
   (2); G2b enters (3); new unit **W1m** builds (4); new unit **G2c** builds (1) after G2a and G2b merge, so the replay
   difference it measures is its own.
+- **G2c built 2026-12-07** (`docs/completion/019-G2c.md`): the descriptor, rubric 3.2, no rule names it. Replay
+  re-pinned `2ffbf03f…` → `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18` (one added row, `0 | 0`; nothing else moved); H2
+  `49b21b12…` unchanged. Held for the orchestrator or owner: `docs/completion/019-G2c-wiring.patch`, which lets
+  `floodExtractor` read plan 016's fold (one line in `claims/unchanged.test.ts`'s pinned list, as R1's was); replay
+  with it applied is the same `2ba4fae3…`.
 ---
 
 ## 6. Owner decisions, each with a best guess
@@ -1083,7 +1090,8 @@ no remote, no deployment, no model API, no spending, no network from the page; p
   **Amended 2026-12-07 by the owner (verbatim):** "It's okay to modify the engine if it's increasing the scaffoldig for inuiry in the direction of the pedagogy we want to encourage and helps generalizability overall." Read by the orchestrator as: an engine change is
   allowed when it (a) adds scaffolding for inquiry in the plan's pedagogy and (b) is general (an option any engine or
   simulation can use, not a wildfire special case). It stays behind a switch, wildfire's behaviour with the switch off
-  is unchanged, and the replay sha1 `2ffbf03f…` must not move with switches off; if it would, bail out (re-pin is the
+  is unchanged, and the replay sha1 `2ba4fae3…` (Unit G2c (owner, 2026-12-07, 'all recommendations' item 1; was
+  2ffbf03f…)) must not move with switches off; if it would, bail out (re-pin is the
   owner's). Wildfire's recorded files and `ThinkingFrame` stay untouched.
 - Add an `engine` or `predicates` member to the flood adapter (plan 018); add an action type, target kind, rejection
   code or hold.
@@ -1095,7 +1103,8 @@ no remote, no deployment, no model API, no spending, no network from the page; p
 
 ### Bail-outs (bail out and report — do not decide)
 
-- The replay sha1 differs from `2ffbf03f03320221154b8e06492be1657bc37c1d`, or H2 from
+- The replay sha1 differs from `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18` (Unit G2c (owner, 2026-12-07, 'all
+  recommendations' item 1; was 2ffbf03f…)), or H2 from
   `49b21b124590002e4793c5cac5ae95dcadf5c4a8`, after a unit not named as changing it.
 - A wildfire or flood spec passes only with an edited expected value; gate C's wildfire diff is non-empty; a schema
   changes in a unit that does not name it.
