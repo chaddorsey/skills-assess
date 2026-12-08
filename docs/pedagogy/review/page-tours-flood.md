@@ -4,7 +4,7 @@
 before; a page with nothing new has no tour). The owner's marks, verbatim (`docs/completion/019-G2-review.md`, section
 "Owner's answers (2026-12-07, verbatim …)"): "3. Flood page tours (wordless, nine pages): 3a=B (changed), 3b=A, 3c=A,
 3d=A, 3e=A". 3a is the rows below (one mark for all nine), 3b to 3e are general questions 1 to 4. Entered by unit M2
-(`docs/completion/M2.md`); the rows and questions below are kept as the owner saw them, with the marks in the owner
+(`docs/completion/019-M2.md`); the rows and questions below are kept as the owner saw them, with the marks in the owner
 column and after each question. Originally written by hand for plan 019 unit F6 (OD11).
 
 **What the marks build** (unit M2; `apps/activity/src/sims/flooding-model/scripts.ts`, `FLOOD_PAGE_TOURS_STATUS =
