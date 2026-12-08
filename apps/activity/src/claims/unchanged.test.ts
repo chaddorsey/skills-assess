@@ -132,6 +132,9 @@ describe("existing outputs are byte-identical whether or not the claim folds ran
       "engine/external/snapshot.ts -> claims/snapshot-part",
       "sims/flooding-model/facts/snapshot-schema.ts -> claims/snapshot-part",
       "sims/flooding-model/facts/snapshot.ts -> claims/snapshot-part",
+      // Plan 019, unit G2c, so the linked-piece descriptor reaches reports (docs/completion/019-G2c.md). Unit G2e
+      // (owner, 2026-12-07, 'all recommendations' item 1, build it now; was without this line).
+      "sims/flooding-model/reporting/extractor.ts -> claims/linked",
       // Plan 018, R1 merge: allowed by the owner on 2026-12-05 ("adding that line is ok"), so E6 reaches reports.
       "sims/flooding-model/reporting/extractor.ts -> claims/stances",
     ]);

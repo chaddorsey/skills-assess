@@ -5,9 +5,10 @@
 import { readFileSync } from "node:fs";
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
-import { DESCRIPTORS, itemProblem, rate, readCtRuleSet, type ActivityOffer, type EvidenceItem, type Rating } from "@hazbot/reporting";
+import { DESCRIPTORS, DESCRIPTOR_NEEDS, itemProblem, rate, readCtRuleSet, type ActivityOffer, type EvidenceItem, type Rating } from "@hazbot/reporting";
 import { linkedPieces } from "../../../claims/linked";
 import { FLOOD_LAB_LINKS } from "../../../curricula/geo-flood-678/lab";
+import { floodCurriculum } from "../../../curricula/geo-flood-678/index";
 import { ruleSetFile } from "../../reporting-replay/fixtures";
 import { createFloodExtractor, floodExtractor, type LinkedSource } from "./extractor";
 import { LINKED, SID, attach, both, extend, fixture, floodOnly, labOnly, savedRun, think } from "./linked.testkit";
@@ -72,19 +73,21 @@ describe("made from linked pieces", () => {
     expect(linkedLines(extract(e))).toEqual([]);
   });
 
-  it("with no source (the default of createFloodExtractor, and of floodExtractor as committed): no item, every other item the same", () => {
+  it("with no source (the default of createFloodExtractor): no item, every other item the same; floodExtractor reads the fold", () => {
     const e = both();
     const others = (xs: readonly EvidenceItem[]) => xs.filter((i) => i.descriptor !== D);
     expect(linkedLines(createFloodExtractor().extract(floodRecord(e, SID, "open")))).toEqual([]);
     expect(others(extract(e))).toEqual(others(createFloodExtractor().extract(floodRecord(e, SID, "open"))));
-    expect(floodExtractor.extract(floodRecord(e, SID, "open")).filter((i) => i.descriptor === D)).toEqual([]);
+    // With 019-G2c-wiring.patch applied, floodExtractor reads plan 016's fold: the same item as the LINKED source.
+    expect(linkedLines(floodExtractor.extract(floodRecord(e, SID, "open")))).toEqual(linkedLines(extract(e)));
   });
 });
 
 describe("no level changes (counted toward no level until the owner says)", () => {
   const RULES = ([1, 2] as const).map((n) => readCtRuleSet(JSON.parse(readFileSync(ruleSetFile(n), "utf8"))));
-  // No flood offer is written for page `open` (offers.ts); a2p1's, read as the open page with the think box and the Lab.
-  const OPEN: ActivityOffer = { ...floodOffer("a2p1"), activity: { sim: "flooding-model", page: "open" }, thinkingBox: true, companions: ["lab"] };
+  // Unit G2e: the open page's own offer (offers.ts). Was (G2c, when no flood offer was written for page `open`): a2p1's,
+  // read as the open page with the think box and the Lab.
+  const OPEN: ActivityOffer = floodOffer("open");
   const view = (r: Rating) => `${r.framework}/${r.indicator} ${r.scope.kind} ${r.state} ${"level" in r ? r.level : "-"} ${r.rule}`;
 
   it("no rule of either rule set names the descriptor", () => {
@@ -104,6 +107,69 @@ describe("no level changes (counted toward no level until the owner says)", () =
       // And the companion on the offer changes no opportunity: the need narrows cited-a-run-in-the-thinking-box's.
       const c = rate(rs, { offers: [{ ...OPEN, companions: [] }], records: [record], items: without });
       expect(c.ratings.map(view)).toEqual(b.ratings.map(view));
+    }
+  });
+});
+
+// Plan 019, unit G2e (the owner's "all recommendations" of 2026-12-07, item 1, "build it now"; docs/completion/019-G2e.md):
+// the open page's own offer (offers.ts `floodOffer("open")`), and a record written on the open page read by the
+// extractor reports use (`floodExtractor`, which now reads plan 016's fold) and rated with that offer.
+describe("on the open page's own offer (unit G2e)", () => {
+  const RULES = ([1, 2] as const).map((n) => readCtRuleSet(JSON.parse(readFileSync(ruleSetFile(n), "utf8"))));
+  const view = (r: Rating) => `${r.framework}/${r.indicator} ${r.scope.kind} ${r.state} ${"level" in r ? r.level : "-"} ${r.rule}`;
+  // The same record without the Lab item: `both()` less the Lab span's saved entry (27) and its attachment (30).
+  const withoutLab = (): EvidenceEntry[] => {
+    const kept = both().filter((e) => e.seq !== 27 && e.seq !== 30);
+    return kept.map((e, i) => {
+      const seq = i + 1;
+      const shift = (n: number) => (n > 30 ? n - 2 : n > 27 ? n - 1 : n);
+      const x = { ...e, seq } as Record<string, unknown>;
+      if (e.kind === "attachment") x.thinkingSeq = shift(e.thinkingSeq);
+      return x as unknown as EvidenceEntry;
+    });
+  };
+
+  it("the open page offers runs, every setting, the thinking box, gauges, levees and the Lab beside it; the curriculum pages are as before", () => {
+    const o = floodOffer("open");
+    expect(o.activity).toEqual({ sim: "flooding-model", page: "open" });
+    expect([o.runs, o.zones, o.thinkingBox, o.statements, o.competing, o.companions]).toEqual([true, false, true, [], [], ["lab"]]);
+    expect(o.settings.map((s) => s.name)).toEqual(["rain-amount", "storm-length", "starting-water-level", "time-period", "levees"]);
+    expect([...o.displays].sort()).toEqual(["gauge", "graph", "levee", "map-click", "map-layer", "pause", "permeability-layer", "time-slider"]);
+    for (const page of ["a2p1", "a4p5"]) {
+      expect(floodOffer(page).thinkingBox).toBe(false);
+      expect("companions" in floodOffer(page)).toBe(false);
+    }
+  });
+
+  it("its companions are the simulations the curriculum puts beside the open page (K15)", () => {
+    const pages = floodCurriculum.companions!.pages as Readonly<Record<string, readonly { sim: string }[]>>;
+    expect(floodOffer("open").companions).toEqual([...new Set(pages.open!.map((c) => c.sim))]);
+  });
+
+  it("the descriptor's need is met on the open page only", () => {
+    expect(DESCRIPTOR_NEEDS[D](floodOffer("open"))).toBe(true);
+    for (const page of ["a2p1", "a4p5"]) for (const statements of [false, true]) expect(DESCRIPTOR_NEEDS[D](floodOffer(page, { statements }))).toBe(false);
+  });
+
+  it("an open-page idea with a Lab item and a flood run: floodExtractor yields the item and rate, under both rule sets, does not throw and changes no level against the same record without the Lab item", () => {
+    const record = floodRecord(both(), SID, "open");
+    const items = floodExtractor.extract(record);
+    expect(linkedLines(items)).toEqual([
+      `${D}@27.28.29.30.31~ST-F-034>ST-F-011 E4 unaided [critical-thinking/3.2] {"mechanism":["ST-F-034"],"effect":["ST-F-011"],"sims":["lab","flooding-model"]}`,
+    ]);
+    const bare = floodRecord(withoutLab(), SID, "open");
+    const bareItems = floodExtractor.extract(bare);
+    expect(linkedLines(bareItems)).toEqual([]);
+    const offers = [floodOffer("open")];
+    for (const rs of RULES) {
+      const a = rate(rs, { offers, records: [record], items });
+      const b = rate(rs, { offers, records: [bare], items: bareItems });
+      const c = rate(rs, { offers, records: [record], items: items.filter((i) => i.descriptor !== D) });
+      expect(a.ratings.map(view)).toEqual(b.ratings.map(view));
+      expect(a.ratings.map(view)).toEqual(c.ratings.map(view));
+      expect(a.profile.map((p) => JSON.stringify({ ...p, basis: undefined }))).toEqual(c.profile.map((p) => JSON.stringify({ ...p, basis: undefined })));
+      const opened = a.ratings.find((r) => r.framework === "critical-thinking" && r.indicator === "3.2" && r.scope.kind === "activity");
+      expect(opened?.state).not.toBe("no-opportunity");
     }
   });
 });

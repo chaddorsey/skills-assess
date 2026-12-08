@@ -23,7 +23,7 @@
 //    With the switch off: no competing pair. With it on: the pairs of those
 //    statements whose idea nodes compete, by `floodStatementsCompete`
 //    (FLOOD_IDEA_NODES `competesWith`, plan 012 G5; the extractor's function).
-//    Either way: no thinking box (flood has none).
+//    Either way: no thinking box on these pages (the open page: below).
 //  - settings: rain amount, storm length, starting water level and the time
 //    period, with their dimensions from ./dimensions.ts. NOT ESTABLISHED per
 //    page: which of these the student can change on that page (they are the
@@ -35,16 +35,48 @@
 //    extractor reads events for (SimulationClicked, MapLayerChanged,
 //    TimeSliderChanged, SimulationStopped); the offer says they are on every page.
 //  - zones: false (flood has one map, no zones).
+//
+// Plan 019, unit G2e (the owner's "all recommendations" of 2026-12-07, item 1, "build it now";
+// docs/completion/019-G2e.md): the OPEN page (`page=open&open=1`, plan 018 P2, decision D15), so a record written
+// there can be rated (with no offer for `open`, `rate` throws on an item bearing on an indicator the offer gives no
+// opportunity). Read from what the page really has:
+//  - gauges and levees: contracts FLOOD_OPEN_PAGE_ROW (`displays` lists gauge1 to gauge3; `leveesMax` 10 on the
+//    present map it opens on; none on the past map, which the offer, being one per page, does not split);
+//  - settings: all five, time period included (the page's own Time Period buttons, between runs);
+//  - thinking box: yes. The flood words box (features/flood-words.ts, F8: box "think", a run slot) is on the page
+//    with `facts=1`, which is in flood's defaults profile (src/defaults.ts). NOT changed for the curriculum pages
+//    (a2p1, a4p5 still say no box): that would move the replay (its records are on those pages);
+//  - companions: the simulations the curriculum's K15 member (`companions.pages.open`, curricula/geo-flood-678)
+//    puts beside the page: the Lab water model (`lab`). Written here as data, not imported (the curriculum module
+//    reaches JSON, which the replay under Playwright refuses); a test checks it against the curriculum;
+//  - statements: none listed, even with `statements: true`: no statement's `pages` names `open` (with
+//    `open-statements=1` the maps' pages' statements are posable through F5's view pages; the offer does not list
+//    them yet: Not verified in 019-G2e.md).
 
-import { FLOOD_STATEMENTS } from "@hazbot/contracts";
+import { FLOOD_OPEN_PAGE_ROW, FLOOD_STATEMENTS } from "@hazbot/contracts";
 import type { ActivityOffer, OfferDisplay, OfferedStatement } from "@hazbot/reporting";
 import { FLOOD_SETTING_DIMENSION, FLOOD_SETTINGS } from "./dimensions";
 import { FLOOD_SIM, floodStatementsCompete } from "./extractor";
 
+interface PageOffer {
+  readonly gauges: boolean;
+  readonly maxLevees: number;
+  // Plan 019, unit G2e: the thinking box and the companion simulations (absent: none).
+  readonly thinkingBox?: boolean;
+  readonly companions?: readonly string[];
+}
+
 // From pages.json: [tabs, maxLevees] of the pages the fixtures are replayed on.
-const PAGES: Readonly<Record<string, { readonly gauges: boolean; readonly maxLevees: number }>> = {
+// Plan 019, unit G2e: and the open page, from FLOOD_OPEN_PAGE_ROW and the curriculum's K15 member (above).
+const PAGES: Readonly<Record<string, PageOffer>> = {
   a2p1: { gauges: false, maxLevees: 0 },
   a4p5: { gauges: true, maxLevees: 10 },
+  [FLOOD_OPEN_PAGE_ROW.id]: {
+    gauges: FLOOD_OPEN_PAGE_ROW.displays.some((d) => d.startsWith("gauge")),
+    maxLevees: FLOOD_OPEN_PAGE_ROW.leveesMax,
+    thinkingBox: true,
+    companions: ["lab"],
+  },
 };
 
 // What the page's URL switched on. Absent: the switch is off.
@@ -78,8 +110,9 @@ export function floodOffer(page: string, switches: FloodOfferSwitches = {}): Act
     settings: FLOOD_SETTINGS.filter((s) => s !== "levees" || levees).map((name) => ({ name, dimension: FLOOD_SETTING_DIMENSION[name] })),
     zones: false,
     displays,
-    thinkingBox: false,
+    thinkingBox: p.thinkingBox === true,
     statements,
     competing,
+    ...(p.companions !== undefined && p.companions.length > 0 ? { companions: p.companions } : {}),
   };
 }
