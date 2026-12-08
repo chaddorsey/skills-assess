@@ -858,6 +858,15 @@ draft rows awaiting approval, and every gate's numbers. Nothing further is built
   new student-facing words (draft them, marked), push, publish or spend. Remaining sequence: M1, M2 → G2a, G2b → a
   full browser pass of every spec → handoff → merge `flood-engine` into `main` locally (as at G1-16) → a review guide
   for the owner.
+- **The owner, 2026-12-07 (verbatim): "all recommendations"**, answering the orchestrator's four-item explanation
+  (recorded in full in `docs/completion/019-G2-review.md`, "Owner's later answers"). Meaning: (1) item 8a is now
+  **build** the descriptor `linked-mechanism-and-effect-with-evidence` (rubric 3.2, counted toward no level) **and
+  re-pin the replay only if the sole difference is the added descriptor row**; anything more is a bail-out. This
+  supersedes G2 8a=A ("not yet") and agrees with Lab sheet row 14. (2) item 8b: both misconception statements are
+  **approved as drafted**. (3) W15: wildfire's run picker says **hours**, both lines approved. (4) W1: **build** the four
+  marks W4-graph-peak, W4-relief, W4-permeability-key, W4-read-graph (B) behind the existing switches. Units: G2a enters
+  (2); G2b enters (3); new unit **W1m** builds (4); new unit **G2c** builds (1) after G2a and G2b merge, so the replay
+  difference it measures is its own.
 ---
 
 ## 6. Owner decisions, each with a best guess

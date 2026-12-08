@@ -154,3 +154,24 @@ build.
 + 1) is 45, and `scaffold-wording-flood.json` holds exactly 45 draft rows (M2 counted them). The owner's 5=A approves
 the rows listed; the heading's number was the orchestrator's miscount. "As drafted" for the 8 `rows` drafts that carry
 options a/b is read as their current text (option a).
+
+## Owner's later answers (2026-12-07, verbatim): "all recommendations"
+
+Given in reply to the orchestrator's explanation of four items. The recommendations, as offered:
+
+1. **8a, the linked piece:** build the evidence descriptor `linked-mechanism-and-effect-with-evidence` ("Attached
+   evidence from the Lab water model and from the Flood Explorer to one idea, for a mechanism and the effect it
+   explains"), scored under rubric 3.2, counting toward no level until the owner says. Re-pin the replay sha1 only
+   after confirming that the sole difference in the replay output is the added descriptor row; anything more, stop and
+   report. Supersedes 8a=A above ("not yet"); agrees with Lab sheet row 14.
+2. **8b, misconception statements, approved as drafted:**
+   - "Rain makes a river rise only when it falls straight into the river."
+   - "Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock."
+3. **W15, hours on wildfire, approved:** "Run {n}, stopped at hour {h} of {length}: {setup}" and "Run {n}, ended at
+   hour {h} of {length}: {setup}".
+4. **W1, build the four marks** behind the existing switches: W4-graph-peak (wordless point at the peak of flood's
+   graph), W4-relief (one wordless point at the Maps tab the first time the map shows), W4-permeability-key (keep the
+   simulation's own permeability key visible whenever that layer is on), W4-read-graph B (key under the graph: "Up:
+   Flood Area (acres). Across: Time (days).").
+
+Units: G2a enters 2, G2b enters 3, W1m builds 4, G2c builds 1 after G2a and G2b merge.
