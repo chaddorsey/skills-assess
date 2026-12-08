@@ -14,6 +14,11 @@
 //    one word is not half-shown.
 // A declared vocabulary id with no row is a programming error and throws (scaffold-words' `wordingRow`).
 //
+// Plan 019, unit G3b (the owner, 2026-12-08, hand-over item 6 = A): option `attach` adds the attach control
+// (features/attach-control.ts), wildfire's thinking-box interaction: saved items attached to the idea, each an
+// `attachment` entry tied to a version of the box (thinking.ts `planAttach`), and the ask before a changed idea with
+// attachments is saved (amendment 76). Without the option the box's DOM and behaviour are exactly as before.
+//
 // What it writes: a `thinking` entry (box "think", frame null, because "", ideaSource "student", kept false) for each
 // saved version whose content changed; with a starter, the entry also carries `starter: {variable, outcome, direction}`
 // (ids, contracts ThinkingStarter), and its text is the starter's sentence. Free text alone writes no `starter`. The
@@ -24,7 +29,9 @@ import type { EvidenceEntry, EvidenceRef, StarterVocabulary, StarterWording, Thi
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import { scaffoldWording } from "./scaffold-words";
-import { latestVersions, planSave, runLabel, type ThinkingDraft } from "./thinking";
+import { latestVersions, planSave, runLabel, type BoxContent, type ThinkingDraft } from "./thinking";
+import { boxView, createAttachControl, type TitleContext } from "./attach-control";
+import type { Attachment } from "../evidence/saved";
 
 // ---- Pure: the switch, the offer, the sentence ------------------------------------------------------------------------
 
@@ -148,6 +155,8 @@ export interface WordsBoxOptions {
   // The starter, or null for none (the box is then exactly the free-text box).
   readonly starter: StarterOffer | null;
   readonly vocabulary: StarterVocabulary | null;
+  // Plan 019, unit G3b: the attach control, or absent/null for none (the box is then exactly as before).
+  readonly attach?: { readonly titles: TitleContext } | null;
 }
 
 export interface WordsBox {
@@ -155,6 +164,8 @@ export interface WordsBox {
   values(): { text: string; run: number | null };
   // The starter the text was built with, or null.
   starter(): ThinkingStarter | null;
+  // Plan 019, unit G3b: the current idea's attachments (empty without the attach control).
+  attachments(): Attachment[];
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<Record<string, string>> = {}, text?: string): HTMLElementTagNameMap[K] => {
@@ -208,25 +219,48 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
     });
   }
 
+  // Plan 019, unit G3b: the attach control and its ask, BELOW the run slot and Save (best guess, docs/completion/019-G3b.md:
+  // Save stays where it was, which e2e/defaults-on.spec.ts pins in view at 1440x900; wildfire's sit above its save row).
+  const onScreen = (): BoxContent => {
+    const run = chosenRun();
+    return { text: area.value, because: "", frame: null, evidence: run === null ? [] : [{ kind: "run", run }] };
+  };
+  const control = opts.attach
+    ? createAttachControl({
+        name,
+        record,
+        view: () => boxView(record.entries(), page),
+        onScreen,
+        titles: opts.attach.titles,
+        focusFallback: () => [save],
+      })
+    : null;
   set.append(el("label", { for: `${name}-run` }, W.runSlot), runSel, save, status);
+  if (control) set.append(control.ask, control.group);
   ctx.surface.thinking.append(set);
 
+  function chosenRun(): number | null {
+    const n = Number(runSel.value);
+    return runSel.value !== "" && Number.isInteger(n) ? n : null;
+  }
   const refreshRuns = (): void => {
     const chosen = runSel.value;
     const options = [el("option", { value: "" }, W.noRun)];
-    for (const c of opts.runChoices(record.entries())) options.push(el("option", { value: String(c.run) }, `${c.label}: ${c.description}`));
+    // Plan 019, unit G3b (hand-over item 4 = B): a choice with no set-up line is its label alone (no separator).
+    for (const c of opts.runChoices(record.entries())) options.push(el("option", { value: String(c.run) }, c.description === "" ? c.label : `${c.label}: ${c.description}`));
     if (chosen && !options.some((o) => o.value === chosen)) options.push(el("option", { value: chosen }, runLabel(Number(chosen))));
     runSel.replaceChildren(...options);
     runSel.value = chosen;
   };
-  const chosenRun = (): number | null => {
-    const n = Number(runSel.value);
-    return runSel.value !== "" && Number.isInteger(n) ? n : null;
-  };
 
-  const doSave = (explicit: boolean): void => {
+  const plan = (): ThinkingDraft | null => {
     const run = chosenRun();
-    const draft = planWordsSave(pageEntries(), { text: area.value, evidence: run === null ? [] : [{ kind: "run", run }], starter });
+    return planWordsSave(pageEntries(), { text: area.value, evidence: run === null ? [] : [{ kind: "run", run }], starter });
+  };
+  const doSave = (explicit: boolean): void => {
+    const draft = plan();
+    // Plan 019, unit G3b (amendment 76): with attachments, a new version waits for the student's answer.
+    if (control?.holdSave(draft !== null)) return;
     if (draft) {
       record.append(draft);
       status.textContent = W.saved;
@@ -235,6 +269,26 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
     }
   };
   save.addEventListener("click", () => doSave(true));
+  control?.onAnswer(
+    () => {
+      save.focus();
+      const draft = plan();
+      if (!draft) return null;
+      const v = record.append(draft);
+      status.textContent = W.saved;
+      return v.seq;
+    },
+    () => control.refresh(),
+  );
+  // Whether the picker can be opened depends on the idea on screen being the saved one: an edit of the words, the run
+  // slot or the starter redraws the control (its own controls keep their state, as wildfire's `refreshTarget`).
+  if (control) {
+    const onEdit = (ev: Event): void => {
+      if (!control.group.contains(ev.target as Node) && !control.ask.contains(ev.target as Node)) control.refresh();
+    };
+    set.addEventListener("input", onEdit);
+    set.addEventListener("change", onEdit);
+  }
   set.addEventListener("input", () => (status.textContent = ""));
   set.addEventListener("change", () => (status.textContent = ""));
   // Saves when focus leaves the whole box (moving between its parts does not count).
@@ -265,9 +319,11 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
       sel.direction.value = starter.direction;
     }
   }
+  control?.refresh();
 
   return {
     values: () => ({ text: area.value, run: chosenRun() }),
     starter: () => (starter ? { ...starter } : null),
+    attachments: () => control?.attachments() ?? [],
   };
 }

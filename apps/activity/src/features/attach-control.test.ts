@@ -1,0 +1,214 @@
+// @vitest-environment jsdom
+// Plan 019, unit G3b (the owner's hand-over answers of 2026-12-08; docs/completion/019-G3b.md):
+//  - item 6 = A: the attach control on flood's words box (features/attach-control.ts, the words box's `attach` option,
+//    flood's switch `attach=1`): the same interaction as wildfire's thinking box and the same `attachment` entries that
+//    features/thinking.ts `planAttach` writes; without `attach=1` the box's DOM is byte-identical to before;
+//  - item 4 = B: a run choice with no set-up line is its label alone (no dash), for any simulation; a choice with a
+//    set-up line is byte-identical to before.
+import type { EvidenceEntry, SavedEntry } from "@hazbot/contracts";
+import { beforeEach, describe, expect, it } from "vitest";
+import { createRecord, type EvidenceRecord } from "../evidence/record";
+import { createMemoryStore } from "../evidence/store";
+import { itemOf, NOT_REPRODUCIBLE_BEFORE_REPLAY } from "../evidence/saved";
+import { SIMS } from "../sims/index";
+import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
+import { createSurface } from "../surface";
+import { mountFloodWords } from "./flood-words";
+import { ATTACH_PARAM, attachOn, boxView } from "./attach-control";
+import { choiceText, type RunChoice } from "./statement";
+import { ATTACH_WORDS, STANCE_WORDS, planAttach, planKeepAttachments } from "./thinking";
+import { DEFAULTS_PROFILE } from "../defaults";
+
+const PAGE = "a2p1";
+const FLOOD = SIMS["flooding-model"]!;
+const ON = "?sim=flooding-model&page=a2p1&facts=1&attach=1";
+
+let t = 9_000;
+const newRecord = (): EvidenceRecord => {
+  const r = createRecord({ store: createMemoryStore([], "flooding-model"), now: () => ++t, sessionId: "g3b", runLifecycle: floodRunLifecycle });
+  r.setRung(PAGE);
+  return r;
+};
+const ev = (r: EvidenceRecord, name: string, data: unknown = {}) => r.appendStreamEvent({ name, data, at: 0 })!;
+// A completed flood run, saved to the shelf as the saved-runs panel saves it.
+const savedRun = (r: EvidenceRecord): SavedEntry => {
+  const start = ev(r, "SimulationStarted");
+  ev(r, "SimulationEnded", { reason: "ByItself" });
+  ev(r, "SimulationRestarted");
+  const id = itemOf(r.entries(), start.seq, null)!;
+  return r.append({ kind: "saved", ...id, pieces: ["picture"], reproducible: false, reason: NOT_REPRODUCIBLE_BEFORE_REPLAY }) as SavedEntry;
+};
+const kinds = (r: EvidenceRecord, kind: string): EvidenceEntry[] => r.entries().filter((e) => e.kind === kind);
+
+describe("the switch and the record view", () => {
+  it("attach=1 only; flood's defaults profile carries it", () => {
+    expect(ATTACH_PARAM).toBe("attach");
+    expect(attachOn("?attach=1")).toBe(true);
+    for (const s of ["", "?attach=0", "?attach=true", "?Attach=1", "?facts=1"]) expect(attachOn(s), s).toBe(false);
+    expect(DEFAULTS_PROFILE["flooding-model"]!.map(([k, v]) => `${k}=${v}`)).toContain("attach=1");
+    expect(DEFAULTS_PROFILE["wildfire-model"]!.map(([k]) => k)).not.toContain("attach");
+  });
+  it("boxView keeps every entry but other pages' thinking and attachment entries", () => {
+    const r = newRecord();
+    const item = savedRun(r);
+    r.append({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "a2p1 idea", because: "", frame: null, evidence: [], ideaSource: "student", kept: false });
+    r.setRung("a2p2");
+    const other = r.append({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "a2p2 idea", because: "", frame: null, evidence: [], ideaSource: "student", kept: false });
+    r.append({ kind: "attachment", op: "attach", item: item.item, stance: "supports", thinkingSeq: other.seq });
+    const v = boxView(r.entries(), PAGE);
+    expect(v.filter((e) => e.kind === "thinking").map((e) => (e as { text: string }).text)).toEqual(["a2p1 idea"]);
+    expect(v.some((e) => e.kind === "attachment")).toBe(false);
+    expect(v.some((e) => e.kind === "saved")).toBe(true);
+    expect(boxView(r.entries(), "a2p2").filter((e) => e.kind === "attachment")).toHaveLength(1);
+  });
+});
+
+describe("the flood words box with attach=1", () => {
+  let app: HTMLElement;
+  const fresh = (): void => {
+    document.body.replaceChildren();
+    app = document.createElement("div");
+    document.body.append(app);
+  };
+  beforeEach(fresh);
+  const ctx = () => ({ sim: FLOOD as never, surface: createSurface(app), debug: {} as never });
+  const q = <T extends Element>(id: string): T => app.querySelector<T>(`[data-testid="${id}"]`)!;
+  const qa = (id: string): Element[] => Array.from(app.querySelectorAll(`[data-testid="${id}"]`));
+  const html = (search: string): string => {
+    fresh();
+    mountFloodWords(ctx(), newRecord(), PAGE, search);
+    return app.outerHTML;
+  };
+  const type = (text: string): void => {
+    const area = q<HTMLTextAreaElement>("flood-words-text");
+    area.value = text;
+    area.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  const choose = (sel: HTMLSelectElement, value: string): void => {
+    sel.value = value;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+
+  it("without attach=1 the box's DOM is byte-identical to before; with it, the ask and the attach group sit below Save", () => {
+    const base = html("?facts=1");
+    for (const s of ["?facts=1&attach=0", "?facts=1&attach=true"]) expect(html(s), s).toBe(base);
+    expect(base).not.toContain("attach");
+    html(ON);
+    const box = q("flood-words");
+    expect(Array.from(box.children).map((c) => c.getAttribute("data-testid") ?? c.tagName.toLowerCase())).toEqual([
+      "legend", "label", "flood-words-text", "label", "flood-words-run", "flood-words-save", "flood-words-status", "flood-words-ask", "flood-words-attached",
+    ]);
+    // Wildfire's approved words (docs/completion/V3.md, "The owner's rulings", 2026-12-02); nothing new.
+    expect(q("flood-words-attached").querySelector("p")!.textContent).toBe(ATTACH_WORDS.heading);
+    expect(q("flood-words-attach-open").textContent).toBe(ATTACH_WORDS.open);
+    expect(q("flood-words-attach-hint").textContent).toBe(ATTACH_WORDS.needIdea);
+    expect(q("flood-words-attached-none").textContent).toBe(ATTACH_WORDS.none);
+    expect((q("flood-words-ask") as HTMLElement).hidden).toBe(true);
+  });
+
+  it("on wildfire, nothing mounts (wildfire keeps its own thinking box)", () => {
+    const c = { sim: SIMS["wildfire-model"] as never, surface: createSurface(app), debug: {} as never };
+    expect(mountFloodWords(c, newRecord(), PAGE, "?facts=1&attach=1")).toBeNull();
+    expect(app.querySelector('[data-testid="flood-words-attached"]')).toBeNull();
+  });
+
+  it("attach, stance change, detach: planAttach's entries through the page; the ask before a changed idea; keep and leave", () => {
+    const r = newRecord();
+    const a = savedRun(r);
+    const b = savedRun(r);
+    const box = mountFloodWords(ctx(), r, PAGE, ON)!;
+    const open = q<HTMLButtonElement>("flood-words-attach-open");
+    // No idea yet: cannot open; the hint shows.
+    expect(open.disabled).toBe(true);
+    expect((q("flood-words-attach-hint") as HTMLElement).hidden).toBe(false);
+    type("Full ground makes the town flood.");
+    q<HTMLButtonElement>("flood-words-save").click();
+    const idea = kinds(r, "thinking").at(-1)!;
+    expect(open.disabled).toBe(false);
+    expect((q("flood-words-attach-hint") as HTMLElement).hidden).toBe(true);
+
+    // The picker: newest first; Attach disabled until every checked item has a stance.
+    open.click();
+    expect(open.getAttribute("aria-expanded")).toBe("true");
+    expect(qa("flood-words-picker-item").map((li) => li.getAttribute("data-item"))).toEqual([b.item, a.item]);
+    expect(qa("flood-words-picker-item").map((li) => li.querySelector("label")!.textContent)).toEqual(["Run 2, Activity 2, page 1", "Run 1, Activity 2, page 1"]);
+    const attach = q<HTMLButtonElement>("flood-words-picker-attach");
+    expect(attach.disabled).toBe(true);
+    const check = (item: string) => app.querySelector<HTMLInputElement>(`[data-testid="flood-words-picker-check"][data-item="${item}"]`)!;
+    const stance = (item: string) => app.querySelector<HTMLSelectElement>(`[data-testid="flood-words-picker-stance"][data-item="${item}"]`)!;
+    expect(Array.from(stance(a.item).options).map((o) => o.textContent)).toEqual(["choose…", STANCE_WORDS.supports, STANCE_WORDS.against]);
+    check(a.item).click();
+    expect(attach.disabled).toBe(true);
+    choose(stance(a.item), "supports");
+    check(b.item).click();
+    choose(stance(b.item), "against");
+    // What planAttach would write, before the click (list order: newest first).
+    const view = boxView(r.entries(), PAGE);
+    const expected = planAttach(view, { text: "Full ground makes the town flood.", because: "", frame: null, evidence: [] }, [
+      { item: b.item, stance: "against" },
+      { item: a.item, stance: "supports" },
+    ]);
+    expect(attach.disabled).toBe(false);
+    const before = r.entries().length;
+    attach.click();
+    const added = r.entries().slice(before);
+    expect(added.map(({ kind, op, item, stance, thinkingSeq }: any) => ({ kind, op, item, stance, thinkingSeq }))).toEqual(expected);
+    expect(added.every((e) => e.kind === "attachment" && e.rung === PAGE && e.thinkingSeq === idea.seq && "assistance" in e && "supportSeq" in e)).toBe(true);
+    expect(Object.keys(added[0]!)).toEqual(["seq", "at", "rung", "kind", "op", "item", "stance", "thinkingSeq", "assistance", "supportSeq"]);
+    expect((q("flood-words-picker") as HTMLElement).hidden).toBe(true);
+    expect(box.attachments().map((x) => [x.item, x.stance])).toEqual([[b.item, "against"], [a.item, "supports"]]);
+    expect(qa("flood-words-attached-item")).toHaveLength(2);
+    expect((q("flood-words-attached-none") as HTMLElement).hidden).toBe(true);
+    // Nothing else was written; no version.
+    expect(kinds(r, "thinking")).toHaveLength(1);
+
+    // A stance change is a detach and an attach (K4); Detach is one entry.
+    const n0 = r.entries().length;
+    choose(app.querySelector<HTMLSelectElement>(`[data-testid="flood-words-attached-stance"][data-item="${b.item}"]`)!, "supports");
+    expect(r.entries().slice(n0).map((e: any) => `${e.op} ${e.stance}`)).toEqual(["detach against", "attach supports"]);
+    app.querySelector<HTMLButtonElement>(`[data-testid="flood-words-attached-detach"][data-item="${b.item}"]`)!.click();
+    expect(box.attachments().map((x) => x.item)).toEqual([a.item]);
+
+    // A changed idea with attachments: the box asks; nothing is saved until the answer.
+    type("Full ground and long storms make the town flood.");
+    expect(open.disabled).toBe(true);
+    q<HTMLButtonElement>("flood-words-save").click();
+    expect((q("flood-words-ask") as HTMLElement).hidden).toBe(false);
+    expect(kinds(r, "thinking")).toHaveLength(1);
+    q<HTMLButtonElement>("flood-words-ask-keep").click();
+    const v2 = kinds(r, "thinking").at(-1)!;
+    expect(kinds(r, "thinking")).toHaveLength(2);
+    const keep = r.entries().at(-1) as any;
+    expect(keep).toMatchObject({ kind: "attachment", op: "keep", item: a.item, stance: "supports", thinkingSeq: v2.seq });
+    expect(planKeepAttachments(boxView(r.entries(), PAGE), v2.seq)).toHaveLength(1);
+    expect(q("flood-words-status").textContent).toBe("Saved.");
+    expect(box.attachments().map((x) => x.item)).toEqual([a.item]);
+
+    // "Leave them with the earlier idea": a version only; the new wording has none.
+    type("Rain on full ground floods the town.");
+    q<HTMLButtonElement>("flood-words-save").click();
+    q<HTMLButtonElement>("flood-words-ask-leave").click();
+    expect(kinds(r, "thinking")).toHaveLength(3);
+    expect(r.entries().at(-1)!.kind).toBe("thinking");
+    expect(box.attachments()).toEqual([]);
+
+    // Reload: the attachments are the record's.
+    fresh();
+    const again = mountFloodWords(ctx(), r, PAGE, ON)!;
+    expect(again.attachments()).toEqual([]);
+    expect(q<HTMLButtonElement>("flood-words-attach-open").disabled).toBe(false);
+    expect(r.entries().some((e) => e.kind === "action-dispatched")).toBe(false);
+  });
+});
+
+describe("hand-over item 4 = B: no dash without a set-up line", () => {
+  it("a choice with no set-up line is its label alone; with one, the text is as before, byte for byte", () => {
+    const lab: RunChoice = { run: 1, label: "Run 1", description: "" };
+    expect(choiceText(lab)).toBe("Run 1");
+    // Flood's and wildfire's set-up lines: unchanged.
+    expect(choiceText({ run: 1, label: "Run 1", description: "rain heavy, storm 3 days" })).toBe("Run 1 — rain heavy, storm 3 days");
+    expect(choiceText({ run: 2, label: "Run 2", description: "all zones set the same" })).toBe("Run 2 — all zones set the same");
+    // A companion item with no description: its label, as before.
+    expect(choiceText({ run: 1, label: "Water close-up, run 1 [draft]", description: "", item: "run:s:3" })).toBe("Water close-up, run 1 [draft]");
+  });
+});

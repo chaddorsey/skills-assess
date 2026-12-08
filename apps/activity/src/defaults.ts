@@ -43,6 +43,10 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["starters", "1"],
     ["open-statements", "1"],
     ["nextpage", "1"],
+    // Plan 019, unit G3b (the owner's hand-over answer of 2026-12-08, item 6 = A; docs/completion/019-G3b.md): the
+    // attach control on flood's words box (features/attach-control.ts). Appended after DF3's switches, so their order
+    // is kept. Not in the Lab's or wildfire's profile (wildfire's thinking box has its own attach control).
+    ["attach", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],

@@ -514,8 +514,11 @@ export interface RunChoice {
 
 // Plan 016, unit L6c (b): a choice's value in the picker's selects: the run number as before, or `item:<id>`.
 export const choiceValue = (c: RunChoice): string => (c.item !== undefined ? `item:${c.item}` : String(c.run));
-// A choice's option text: as before; an item choice with no description is its label alone.
-export const choiceText = (c: RunChoice): string => (c.item !== undefined && c.description === "" ? c.label : `${c.label} — ${c.description}`);
+// A choice's option text: its label, a dash and its set-up line. Plan 019, unit G3b (the owner, 2026-12-08, hand-over
+// item 4 = B: "hide the dash in the Lab picker's 'Run 1 —' until the set-up words exist"): any choice with no set-up
+// line (an empty description: a Lab run, `memberRunChoices`, OL7; a companion item, L6c (b)) is its label alone, for
+// every simulation. A choice with a set-up line is byte-identical to before.
+export const choiceText = (c: RunChoice): string => (c.description === "" ? c.label : `${c.label} — ${c.description}`);
 
 // Plan 016, unit L6c (b): the references an answer cites, from the picker's selects in their order: `citationRuns`'s
 // rules over the choices offered (by `choiceValue`), each pick written as its reference. Null as there.

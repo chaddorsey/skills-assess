@@ -93,6 +93,8 @@ describe("mergeDefaults: precedence", () => {
       resources: "1", "flood-ladder": "1", triads: "1", drafts: "1", open: "1", family: "1",
       // Plan 019, unit DF3 (proposed named edit; was: the list ending at family).
       starters: "1", "open-statements": "1", nextpage: "1",
+      // Unit G3b (owner, 2026-12-08, hand-over item 6; was: the list ending at nextpage).
+      attach: "1",
     });
     // Plan 019, unit DF3 (proposed named edit; was { engine: "causal", claims: "1", triads: "1", family: "1" }).
     expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({
@@ -169,8 +171,10 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
   const all = (sim: string) => DEFAULTS_PROFILE[sim]!.map(([k, v]) => `${k}=${v}`);
 
   it("flood: DF1's switches, then starters, open-statements, nextpage", () => {
-    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage"]);
-    expect(all("flooding-model").slice(-3)).toEqual(["starters=1", "open-statements=1", "nextpage=1"]);
+    // Unit G3b (owner, 2026-12-08, hand-over item 6; was [...DF1_FLOOD, "starters", "open-statements", "nextpage"] and
+    // slice(-3) ["starters=1", "open-statements=1", "nextpage=1"]): attach=1 appended after DF3's switches.
+    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage", "attach"]);
+    expect(all("flooding-model").slice(-4)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1"]);
   });
   it("wildfire: DF2's switches, then ask, revisit, glosses, resources, starters, drafts; not open-statements, nextpage, situations", () => {
     expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters", "drafts"]);

@@ -25,6 +25,11 @@
 // offers flood's optional sentence starter (the adapter's starterVocabulary,
 // the curriculum's starters member: draft rows W-ST-*, shown only with
 // drafts=1 and marked), and a version built with it carries `starter`.
+//
+// Plan 019, unit G3b (the owner, 2026-12-08, hand-over item 6 = A): with `attach=1` (in flood's defaults profile) the
+// box gains the common attach control (features/attach-control.ts, the words box's `attach` option): saved items on the
+// shelf (flood runs and moments, and a companion's, such as the Lab's on the open page) attached to the idea, as
+// wildfire's thinking box does, in the same `attachment` entries. Without `attach=1` the box is exactly as before.
 import type { FloodThinkingFact, StarterWording } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import { floodThinkingFact } from "../sims/flooding-model/facts/thinking";
@@ -34,6 +39,7 @@ import { floodRunChoices } from "./flood-statement";
 import { curriculumFor, resolveSim } from "../curricula/index";
 import { engineFreeFacts } from "../curricula/parts";
 import { mountWordsBox, starterOffer, type WordsBox } from "./words-box";
+import { attachOn, type TitleContext } from "./attach-control";
 
 
 // Student-facing wording of the box. Approved as written by the owner,
@@ -77,6 +83,7 @@ export function mountFloodWords(
     runChoices: floodRunChoices,
     starter: starterOffer(vocabulary, starters ?? null, search),
     vocabulary,
+    attach: attachOn(search) ? { titles: titlesOf(ctx.sim) } : null,
   });
 
   const feature: FloodWords = {
@@ -87,6 +94,21 @@ export function mountFloodWords(
     values: () => feature.values(),
     starter: () => feature.starter(),
     thinking: () => JSON.parse(JSON.stringify(feature.thinking())) as FloodThinkingFact,
+    attachments: () => feature.attachments(),
   };
   return feature;
+}
+
+// Plan 019, unit G3b: how the attach control names an item: its page as the saved-runs panel labels it
+// (features/saved-runs.ts `pageLabel`), and a clock time for a run with no completed ordinal.
+function titlesOf(sim: FeatureContext["sim"]): TitleContext {
+  return {
+    sim,
+    pageLabel: (page) => {
+      const p = sim.pages.list.find((x) => x.id === page) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
+      if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
+      return page ?? "";
+    },
+    timeOf: (at) => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
+  };
 }
