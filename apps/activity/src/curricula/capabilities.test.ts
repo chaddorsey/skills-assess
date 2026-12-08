@@ -347,6 +347,25 @@ export const afterF4: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 019, unit DF3 (named in the DF3 brief and in 019-F5's orchestrator review): two rows change, and no other.
+//  - flood's `open-page` is ON: the row is read from the curriculum's `openPages` member (K13, built by F5) instead of
+//    the constant it was; flood's curriculum declares it, and open-statements=1 joins flood's defaults (plan 019 6a).
+//    Old value, from `afterF4["flooding-model"]`: open-page part("curriculum.openPages").
+//  - the Lab's `defaults` is ON: DF3 gives the Lab a defaults profile entry (plan 016 OL10, after L9).
+//    Old value, from `afterF4.lab`: defaults no("defaults profile entry").
+// `afterF4` is kept as it was.
+export const afterDF3: { readonly [K in Key]: Capabilities } = {
+  ...afterF4,
+  "flooding-model": {
+    ...afterF4["flooding-model"],
+    "open-page": ON,
+  },
+  lab: {
+    ...afterF4.lab,
+    defaults: ON,
+  },
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -361,7 +380,9 @@ const pinsToday = (i: number): void => {
   // Plan 019, unit F2b (named in F2's amendment; was `afterF3[key]`): `afterF2b`, which is `afterF3` except wildfire's
   // five rows that read the facts member on a page no engine poses.
   // Plan 019, unit F4 (named; was `afterF2b[key]`): `afterF4`, which is `afterF2b` except wildfire's situations row.
-  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterF4[key]]);
+  // Plan 019, unit DF3 (named; was `afterF4[key]`): `afterDF3`, which is `afterF4` except flood's open-page row and the
+  // Lab's defaults row.
+  expect([key, capabilitiesOf(SIMS[key]!)]).toEqual([key, afterDF3[key]]);
 };
 
 describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {

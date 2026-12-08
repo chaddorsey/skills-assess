@@ -16,6 +16,9 @@ import { signsOn, triadsOn } from "./features/statement-family";
 import { tourOn } from "./features/tour";
 import { parseFamily } from "./features/family-port";
 import { mountScript } from "./features/script";
+import { startersOn } from "./features/words-box";
+import { openStatementsOn } from "./features/open-statements";
+import { nextPageOn } from "./features/page-change";
 
 const ON = { on: true, source: "build" } as const;
 const OFF = { on: false, source: "build" } as const;
@@ -144,5 +147,89 @@ describe("every switch in the profile reads the merged value", () => {
     const feature = mountScript({ dispatch: () => ({ ok: true }) } as never, { subscribe: () => () => {} }, { key: "x", scripts: {} });
     expect(feature.name).toBe("nope-merged");
     window.history.replaceState(null, "", "/");
+  });
+});
+
+// Plan 019, unit DF3 (added cases; the cases above are DF1's and DF2's). OD13's best guess ("Proceed on the guess: yes
+// for internal testing"), OD13 amended (plan 019 section 6a: open-statements=1 and nextpage=1 join flood's profile),
+// and plan 016 OL10 (a Lab entry, after L9). Each profile is the earlier one with the DF3 switches appended, in order.
+describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's entry", () => {
+  const DF1_FLOOD = [
+    "claims", "statements", "facts", "tiers", "situations", "ask", "revisit", "glosses", "resources", "flood-ladder", "triads", "drafts", "open", "family",
+  ];
+  const DF2_WILDFIRE = ["engine", "claims", "triads", "family"];
+  const keys = (sim: string) => DEFAULTS_PROFILE[sim]!.map(([k]) => k);
+  const all = (sim: string) => DEFAULTS_PROFILE[sim]!.map(([k, v]) => `${k}=${v}`);
+
+  it("flood: DF1's switches, then starters, open-statements, nextpage", () => {
+    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage"]);
+    expect(all("flooding-model").slice(-3)).toEqual(["starters=1", "open-statements=1", "nextpage=1"]);
+  });
+  it("wildfire: DF2's switches, then ask, revisit, glosses, resources, starters, drafts; not open-statements, nextpage, situations", () => {
+    expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters", "drafts"]);
+    expect(all("wildfire-model").slice(-6)).toEqual(["ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"]);
+    for (const k of ["open-statements", "nextpage", "situations", "open"]) expect(keys("wildfire-model")).not.toContain(k);
+  });
+  it("the Lab (OL10): family=1 and the switches whose capability row is on-capable for the Lab, each in flood's profile", () => {
+    expect(all("lab")).toEqual(["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]);
+    for (const k of keys("lab")) expect(keys("flooding-model")).toContain(k);
+    for (const k of ["situations", "triads", "ask", "revisit", "starters", "open", "open-statements", "nextpage", "glosses", "resources"]) {
+      expect(keys("lab")).not.toContain(k);
+    }
+  });
+  it("only wildfire, flood and the Lab have an entry (Connected Bio none)", () => {
+    expect(Object.keys(DEFAULTS_PROFILE).sort()).toEqual(["flooding-model", "lab", "wildfire-model"]);
+  });
+  it("no test switch is in any profile: signs, tour, inspect (plan 018 DF1: signs=1 'TEST SWITCH, never default')", () => {
+    for (const sim of Object.keys(DEFAULTS_PROFILE)) {
+      for (const k of ["signs", "tour", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "companion", "sim", "page"]) {
+        expect([sim, k, keys(sim).includes(k)]).toEqual([sim, k, false]);
+      }
+    }
+  });
+  it("flood: the new switches read as on from the merged parameters; signs and tour stay off", () => {
+    const s = mergeDefaults("?sim=flooding-model&page=a2p1", "flooding-model", ON).search;
+    expect(startersOn(s)).toBe(true);
+    expect(openStatementsOn(s)).toBe(true);
+    expect(nextPageOn(s)).toBe(true);
+    expect(signsOn(s)).toBe(false);
+    expect(tourOn(s)).toBe(false);
+    // The URL still wins: nextpage=0 and open-statements= turn them off.
+    const off = mergeDefaults("?sim=flooding-model&page=a2p1&nextpage=0&open-statements=", "flooding-model", ON).search;
+    expect(nextPageOn(off)).toBe(false);
+    expect(openStatementsOn(off)).toBe(false);
+  });
+  it("wildfire: the new switches read as on; situations, open-statements, nextpage, signs stay off", () => {
+    const s = mergeDefaults("?page=a2p5", "wildfire-model", ON).search;
+    expect(floodAskOn(s)).toBe(true);
+    expect(floodRevisitOn(s)).toBe(true);
+    expect(glossesOn(s)).toBe(true);
+    expect(resourcesOn(s)).toBe(true);
+    expect(startersOn(s)).toBe(true);
+    expect(draftsOn(s)).toBe(true);
+    expect(floodSituationsOn(s)).toBe(false);
+    expect(openStatementsOn(s)).toBe(false);
+    expect(nextPageOn(s)).toBe(false);
+    expect(signsOn(s)).toBe(false);
+  });
+  it("the Lab: its switches read as on from the merged parameters; the rest stay off", () => {
+    const s = mergeDefaults("?sim=lab&page=a2p5", "lab", ON).search;
+    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&facts=1&tiers=1&flood-ladder=1&drafts=1&family=1");
+    expect(claimsOn(s)).toBe(true);
+    expect(floodStatementsOn(s)).toBe(true);
+    expect(floodFactsOn(s)).toBe(true);
+    expect(floodTiersOn(s)).toBe(true);
+    expect(floodLadderOn(s)).toBe(true);
+    expect(draftsOn(s)).toBe(true);
+    expect(parseFamily(q(s).get("family")!)).toEqual(parseFamily("1"));
+    expect(floodSituationsOn(s)).toBe(false);
+    expect(triadsOn(s)).toBe(false);
+    expect(floodAskOn(s)).toBe(false);
+    expect(floodRevisitOn(s)).toBe(false);
+    expect(startersOn(s)).toBe(false);
+    expect(signsOn(s)).toBe(false);
+    expect(tourOn(s)).toBe(false);
+    // Off is still byte-identical for the Lab.
+    expect(mergeDefaults("?sim=lab&page=a2p5", "lab", OFF).search).toBe("?sim=lab&page=a2p5");
   });
 });

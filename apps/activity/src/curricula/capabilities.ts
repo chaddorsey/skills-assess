@@ -127,7 +127,12 @@ export function capabilitiesOf(adapter: SimAdapter): Capabilities {
       case "saved-runs":
         return needs([adapter.runRecord !== undefined ? null : "runRecord", adapter.runPhase !== undefined ? null : "runPhase"]);
       case "open-page":
-        return adapter.pages.behindSwitch && adapter.pages.behindSwitch.length > 0 ? part("curriculum.openPages") : no("pages.behindSwitch");
+        // Plan 019, unit DF3 (named in 019-F5's orchestrator review: "set at DF3 when open-statements=1 joins flood's
+        // defaults"). Was: `part("curriculum.openPages")` for any simulation with a page behind a switch, a constant
+        // written before F5 built the open-pages member (K13). Now read from the member, as every other curriculum row
+        // is: a page behind a switch, plus the curriculum's `openPages` (flood's, curricula/geo-flood-678/open-pages.ts),
+        // is on-capable (the open page and its statements, with open=1 and open-statements=1).
+        return adapter.pages.behindSwitch && adapter.pages.behindSwitch.length > 0 ? needs([member("openPages")]) : no("pages.behindSwitch");
       case "opening":
         return needs([member("opening")]);
       case "affordance-tour":
