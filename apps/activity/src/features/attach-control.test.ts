@@ -41,11 +41,13 @@ const savedRun = (r: EvidenceRecord): SavedEntry => {
 const kinds = (r: EvidenceRecord, kind: string): EvidenceEntry[] => r.entries().filter((e) => e.kind === kind);
 
 describe("the switch and the record view", () => {
-  it("attach=1 only; off by default (in no defaults profile)", () => {
+  // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was "attach=1 only; off by default (in no defaults profile)" with
+  // `for (const rows of Object.values(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k)).not.toContain("attach");`).
+  it("attach=1 only; in flood's defaults profile only", () => {
     expect(ATTACH_PARAM).toBe("attach");
     expect(attachOn("?attach=1")).toBe(true);
     for (const s of ["", "?attach=0", "?attach=true", "?Attach=1", "?facts=1"]) expect(attachOn(s), s).toBe(false);
-    for (const rows of Object.values(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k)).not.toContain("attach");
+    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k).includes("attach"), sim).toBe(sim === "flooding-model");
   });
   it("boxView keeps every entry but other pages' thinking and attachment entries", () => {
     const r = newRecord();
@@ -105,6 +107,43 @@ describe("the flood words box with attach=1", () => {
     expect((q("flood-words-ask") as HTMLElement).hidden).toBe(true);
   });
 
+  // Plan 019, unit G5 (added case; docs/completion/019-G5.md): collapsed until the student opens it.
+  it("G5: closed, the group shows only its open button; the first press opens it; attachments keep it open on reload", () => {
+    const r = newRecord();
+    const a = savedRun(r);
+    mountFloodWords(ctx(), r, PAGE, ON);
+    const group = q<HTMLElement>("flood-words-attached");
+    const open = q<HTMLButtonElement>("flood-words-attach-open");
+    const shown = (): string[] =>
+      Array.from(group.children)
+        .filter((c) => !(c as HTMLElement).hidden && !(c.tagName === "UL" && c.children.length === 0))
+        .map((c) => c.getAttribute("data-testid") ?? c.tagName.toLowerCase());
+    expect(group.hasAttribute("data-collapsed")).toBe(true);
+    expect(shown()).toEqual(["flood-words-attach-open"]);
+    expect(open.textContent).toBe(ATTACH_WORDS.open);
+    expect(open.disabled).toBe(false);
+    // With a saved idea, the first press opens the group and the picker.
+    type("Full ground makes the town flood.");
+    q<HTMLButtonElement>("flood-words-save").click();
+    expect(shown()).toEqual(["flood-words-attach-open"]);
+    open.click();
+    expect(group.hasAttribute("data-collapsed")).toBe(false);
+    expect(shown()).toEqual(["p", "flood-words-attached-none", "flood-words-attach-open", "flood-words-picker"]);
+    expect(open.getAttribute("aria-expanded")).toBe("true");
+    // Cancel closes the picker; the group stays open.
+    q<HTMLButtonElement>("flood-words-picker-cancel").click();
+    expect(shown()).toEqual(["p", "flood-words-attached-none", "flood-words-attach-open"]);
+    open.click();
+    app.querySelector<HTMLInputElement>(`[data-testid="flood-words-picker-check"][data-item="${a.item}"]`)!.click();
+    choose(app.querySelector<HTMLSelectElement>(`[data-testid="flood-words-picker-stance"][data-item="${a.item}"]`)!, "supports");
+    q<HTMLButtonElement>("flood-words-picker-attach").click();
+    // Reload with an attachment: open from the start.
+    fresh();
+    mountFloodWords(ctx(), r, PAGE, ON);
+    expect(q<HTMLElement>("flood-words-attached").hasAttribute("data-collapsed")).toBe(false);
+    expect(qa("flood-words-attached-item")).toHaveLength(1);
+  });
+
   it("on wildfire, nothing mounts (wildfire keeps its own thinking box)", () => {
     const c = { sim: SIMS["wildfire-model"] as never, surface: createSurface(app), debug: {} as never };
     expect(mountFloodWords(c, newRecord(), PAGE, "?facts=1&attach=1")).toBeNull();
@@ -117,7 +156,12 @@ describe("the flood words box with attach=1", () => {
     const b = savedRun(r);
     const box = mountFloodWords(ctx(), r, PAGE, ON)!;
     const open = q<HTMLButtonElement>("flood-words-attach-open");
-    // No idea yet: cannot open; the hint shows.
+    // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was: "No idea yet: cannot open; the hint shows." with
+    // `expect(open.disabled).toBe(true)` and the hint's `hidden` false). Collapsed: only the open button shows, enabled;
+    // the first press opens the group, and with no idea yet the hint shows and the button disables, as before.
+    expect(open.disabled).toBe(false);
+    expect((q("flood-words-attach-hint") as HTMLElement).hidden).toBe(true);
+    open.click();
     expect(open.disabled).toBe(true);
     expect((q("flood-words-attach-hint") as HTMLElement).hidden).toBe(false);
     type("Full ground makes the town flood.");

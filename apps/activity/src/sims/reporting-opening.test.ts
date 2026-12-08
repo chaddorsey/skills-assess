@@ -118,10 +118,13 @@ describe("an opening answer as an evidence item", () => {
   });
 
   it("feeds no rule: no packet holds it, and the ratings and profile are those of the same record without the opening", () => {
-    // No flood offer is written for a1p7 (flooding-model/reporting/offers.ts
-    // has a2p1 and a4p5 only); a1p7's pages.json parameters (tabs [maps,graph],
-    // maxLevees 0) are a2p1's, so a2p1's offer is used with a1p7's name.
-    const floodA1p7: ActivityOffer = { ...floodOffer("a2p1"), activity: { sim: "flooding-model", page: "a1p7" } };
+    // Plan 019, unit G7: a1p7's own drafted offer (flooding-model/reporting/offers.ts). It equals the stand-in used
+    // before G7, which was:
+    //   // No flood offer is written for a1p7 (...offers.ts has a2p1 and a4p5 only); a1p7's pages.json parameters
+    //   // (tabs [maps,graph], maxLevees 0) are a2p1's, so a2p1's offer is used with a1p7's name.
+    //   const floodA1p7: ActivityOffer = { ...floodOffer("a2p1"), activity: { sim: "flooding-model", page: "a1p7" } };
+    const floodA1p7: ActivityOffer = floodOffer("a1p7");
+    expect(floodA1p7).toEqual({ ...floodOffer("a2p1"), activity: { sim: "flooding-model", page: "a1p7" } });
     const cases: [string, RecordRead, RecordRead, ActivityOffer, (r: RecordRead) => readonly EvidenceItem[]][] = [
       ["wildfire-model", asRecord(wildfire(ANSWERS)), asRecord(wildfire(null)), wildfireOffer("a2p3"), (r) => wildfireExtractor.extract(r)],
       ["flooding-model", floodRecord(flood(ANSWERS), "synthetic-flood", "a1p7"), floodRecord(flood(null), "synthetic-flood", "a1p7"), floodA1p7, (r) => floodExtractor.extract(r)],

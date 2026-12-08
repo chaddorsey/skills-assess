@@ -45,7 +45,9 @@ function labRecord(page: string): EvidenceRecord {
 
 describe("the Lab face's claims content (plan 016, unit L5)", () => {
   it("K2: ST-F-010, ST-F-034, ST-F-035 in flood's order, flood's words byte-equal, pages remapped to the Lab's", () => {
-    expect(labFace.statements!.ids).toEqual(["ST-F-010", "ST-F-034", "ST-F-035"]);
+    // Unit G4 (owner, 2026-12-08, P1 (a) and P3 (b); docs/completion/019-G4.md; was ["ST-F-010", "ST-F-034", "ST-F-035"]): + ST-F-044 on a2p5.
+    // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was ["ST-F-010", "ST-F-034", "ST-F-035", "ST-F-044"]): + ST-F-043 on a2p5, in flood's order.
+    expect(labFace.statements!.ids).toEqual(["ST-F-010", "ST-F-034", "ST-F-035", "ST-F-043", "ST-F-044"]);
     expect(labFace.statements!.table).toBe(LAB_STATEMENTS);
     for (const s of LAB_STATEMENTS) {
       const f = FLOOD_STATEMENTS.find((x) => x.id === s.id)!;
@@ -53,11 +55,12 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
       expect(Buffer.from(s.words, "utf8").equals(Buffer.from(f.words, "utf8"))).toBe(true);
       expect({ ...s, pages: f.pages }).toEqual(f);
     }
-    expect(Object.fromEntries(LAB_STATEMENTS.map((s) => [s.id, s.pages]))).toEqual({ "ST-F-010": ["a2p5"], "ST-F-034": ["a2p5"], "ST-F-035": ["a3p2"] });
+    // Unit G4 (owner, 2026-12-08, P1 (a) and P3 (b); docs/completion/019-G4.md; was without ST-F-044).
+    expect(Object.fromEntries(LAB_STATEMENTS.map((s) => [s.id, s.pages]))).toEqual({ "ST-F-010": ["a2p5"], "ST-F-034": ["a2p5"], "ST-F-035": ["a3p2"], "ST-F-043": ["a2p5"], "ST-F-044": ["a2p5"] }); // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without ST-F-043).
     expect(labFace.statements!.signWordings).toBe(FLOOD_SIGN_WORDINGS);
   });
 
-  it("K3, K4: the generated Lab tables, the lab-fold set, and the three members marked proposed", () => {
+  it("K3, K4: the generated Lab tables, the lab-fold set, and the member marked proposed", () => {
     expect(labFace.triads).toBe(LAB_TRIADS);
     expect(LAB_TRIADS.map((t) => t.id)).toEqual(["TR-F-L1", "TR-F-L2"]);
     for (const t of LAB_TRIADS) expect(FLOOD_TRIADS.some((f) => f.id === t.id)).toBe(false);
@@ -71,7 +74,9 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
     // Plan 016, unit L5m (owner approval 2026-12-07; was ["statements", "triads", "claims"]).
     // Unit M2 (owner's G2 marks, 2026-12-07; was ["triads", "claims.affordances", "claims.claimAffordances",
     // "claims.ruleMoves", "ladder", "situations"]): 4=A, the Lab tours approved, so the affordances leave `drafts`.
-    expect(labFace.drafts).toEqual(["triads", "claims.ruleMoves", "ladder", "situations"]);
+    // Unit G4 (owner, 2026-12-08, "Rows yes"; docs/completion/019-G4.md; was ["triads", "claims.ruleMoves", "ladder", "situations"],
+    // and the test name "…the three members marked proposed"): the Lab rows and ladder approved; triads stay (ruling 9A).
+    expect(labFace.drafts).toEqual(["triads"]);
     expect(curriculumOfClaimsSim("lab")).toBe(labFace);
     expect(readingFlags("lab")).toEqual({ zones: false, fixedPerPage: [], facts: null, pageScoped: true });
     expect(LAB_CLAIM_PATHS.edges.every((e) => e.gates === false)).toBe(true);
@@ -79,7 +84,9 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
 
   it("every Lab read names an anchor or a region of contracts/sims/lab.ts", () => {
     const reads = LAB_CLAIM_MAP.claims.flatMap((c) => (c.reveal.kind === "conditions" ? c.reveal.read : []));
-    expect(reads.length).toBe(5);
+    // Unit G4 (owner, 2026-12-08, P1 (a) and P3 (b); docs/completion/019-G4.md; was 5): + ST-F-044's two reads.
+    // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was 7): + ST-F-043's two reads.
+    expect(reads.length).toBe(9);
     for (const r of reads) {
       expect(Object.keys(LAB_ANCHORS)).toContain(r.display);
       for (const a of r.at) expect(LAB_REGION_NAMES as readonly string[]).toContain(a);

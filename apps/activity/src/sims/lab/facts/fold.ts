@@ -74,6 +74,8 @@ export function deriveLabFacts(entries: readonly EvidenceEntry[], page: string):
         riverTopY: e.riverTopY,
         farmStanding: e.farmStanding,
         pavementStanding: e.pavementStanding,
+        // Plan 019 unit G4: absent in an entry written before G4 (evidence/time-course.ts).
+        bankRainInRiver: e.bankRainInRiver ?? null,
       });
     }
   }

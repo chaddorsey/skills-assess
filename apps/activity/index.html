@@ -821,6 +821,35 @@
       .surface-left .thinking-frame {
         row-gap: 3px;
       }
+      /* Plan 019, unit G5 (the owner, 2026-12-08: "Re: the farther-above
+         question collapse until a student opens it, then turn it on by
+         default."; docs/completion/019-G5.md). The attach control on the words
+         box starts collapsed to its open button ("Attach saved runs"). In this
+         stack the box has 7.5 px to spare at 1440x900 before the shelf drops
+         below what an opened card needs (measured, 019-G5.md), and the button
+         alone in its place below Save takes 48.7 px, so while collapsed the
+         group sits on the box's heading row, at its right, taking no height.
+         Once opened, the group is where unit G3b put it, below Save, unchanged.
+         Layout only, in this stack only (flood and the Lab; wildfire's thinking
+         box has its own attach control and no data-collapsed). */
+      .surface-left .thinking-box {
+        position: relative;
+      }
+      .surface-left .thinking-box > .thinking-attached[data-collapsed] {
+        position: absolute;
+        /* A fieldset's box starts below its legend: up by the legend's line
+           (15px/1.3, .thinking-box > legend), onto the heading row. */
+        top: -19.5px;
+        right: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      .surface-left .thinking-box > .thinking-attached[data-collapsed] > .thinking-attach-open {
+        margin: 0;
+        padding: 1px 10px;
+        font-size: 12.5px;
+      }
       .surface-left .thinking-frame select {
         padding-top: 2px;
         padding-bottom: 2px;

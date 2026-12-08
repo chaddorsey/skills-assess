@@ -133,3 +133,54 @@ Read by the orchestrator as:
   needs a diff showing only these entries' rows.
 - **"Rows yes":** the plan 016 L8 Lab rows (R-lab-card, R-lab-tour, R-co-model-tab, R-co-link) and the Lab ladder are
   APPROVED; they run without `drafts=1`. The Lab triads (TR-F-L1/L2) on the Lab pages are NOT covered (item 9A stands).
+
+## Owner's answer on the flood attach control (2026-12-08, verbatim)
+
+"Re: the farther-above question collapse until a student opens it, then turn it on by default."
+
+Read by the orchestrator as: the attach control on flood's words box (G3b, `attach=1`) is collapsed until the student
+opens it, so it no longer pushes the saved-runs shelf past its limit; then `attach=1` joins flood's defaults profile.
+Plan 019 unit G5 carries it out.
+
+## Owner's answer on a live dashboard (2026-12-08, verbatim)
+
+"yes, build the researcher dashboard; teachers and researchers only"
+
+Read by the orchestrator as: build a live researcher dashboard as a SEPARATE page (`/dashboard.html`) in the
+activity app, opened in a second tab on the same origin. It reads the same browser's record live and runs the
+reporting layer over it. Plan 010's boundary is unchanged: the activity page never imports `@hazbot/reporting`, and
+no level, rating or dashboard is ever shown to a student. Teachers and researchers only. No model, no network, no
+spend; text-only indicators are listed as needing a model, never guessed. Plan 019 unit G6 carries it out.
+
+## Owner's request on flood offers (2026-12-08, verbatim)
+
+"And please draft the entries for the other flood pages"
+
+Context: the researcher dashboard (G6) rates a flood page only where a written offer exists; today that is a2p1, a4p5 and open. Read by the orchestrator as: DRAFT the offers for flood a1p7, a2p6, a3p4, a4p7, a5p2, a5p4 and a5p5, for the owner's review. Drafted, not approved. They enter no report until the owner approves them, because entering them may move replay or H2. Plan 019 unit G7 carries it out.
+
+## Owner's answer on the H2 re-pin and merging G4 and G5 (2026-12-08, verbatim)
+
+"go on both"
+
+This answered two questions. The first asked to re-pin H2 from `49b21b124590002e4793c5cac5ae95dcadf5c4a8` to `ac95fd063faefaf04e6456dfffd4b0aea37753b7`. The only difference is two added `claimKinds` entries, `ST-F-043` and `ST-F-044`, both "mechanism". The orchestrator verified this: removing those two keys and writing the file back as 2-space JSON gives exactly `49b21b12…`. The second asked to merge G4 and G5 now. Both are approved.
+
+The owner confirmed it separately, verbatim: "approve the pin". **H2 is now pinned at `ac95fd063faefaf04e6456dfffd4b0aea37753b7`** (from `49b21b124590002e4793c5cac5ae95dcadf5c4a8`). The replay pin is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
+
+## Owner's answers on the flood offers (2026-12-08, verbatim)
+
+"1) yes; 2) c; 3) go with your guess"
+
+The sheet is `docs/pedagogy/review/flood-offers-2026-12-08.md` (plan 019 unit G7). The orchestrator reads the answers as follows:
+- **1 = yes:** the seven offers (a1p7, a2p6, a3p4, a4p7, a5p2, a5p4, a5p5) are APPROVED as drafted.
+- **C1 = (c):** add a `thinking` switch to flood's offers on all nine curriculum pages, as `statements` has. The dashboard infers it from a words (thinking) entry on the page. The replay passes no switch, so its output must not move.
+- **C2 = (a):** keep `time-period` on every page for now. Dropping it from all nine pages is a later cleanup.
+
+G7 carries out C1 (c) before the offers are merged.
+
+## Owner's request on the dashboard's layout (2026-12-08, verbatim)
+
+"Organize the dashboard so it's more apparent at a glance where the learner is with regard to critical thinking levels and the evidence is displayed more prominently when clicked. Consider card layouts that show the hierarchy and color levels and larger fonts"
+
+Plan 019 unit G8 redesigns the dashboard's view (G6) to match. It is a view-only change: the pipeline and the reporting rules are untouched, and the dashboard stays for teachers and researchers only.
+
+Owner, 2026-12-08, verbatim: "merge yes" (merge G7: the seven flood offers, approved, and the `thinking` switch, C1 (c)).

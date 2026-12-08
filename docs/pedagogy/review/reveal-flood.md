@@ -15,10 +15,10 @@ comparison is the counterpart's, the block points there.
 
 | | Count | Claims |
 |---|---|---|
-| Claim records | 26 | |
+| Claim records | 28 | |
 | Revealable (conditions written, own or the counterpart's) | 24 | |
-| Not showable in this simulation (cannotShow) | 2 | ST-F-035, ST-F-036 |
-| Unknown in the model (with what would settle it) | 8 | ST-F-004, ST-F-011, ST-F-028, ST-F-031, ST-F-034, ST-F-035, ST-F-036, ST-F-042 |
+| Not showable in this simulation (cannotShow) | 4 | ST-F-035, ST-F-036, ST-F-043, ST-F-044 |
+| Unknown in the model (with what would settle it) | 10 | ST-F-004, ST-F-011, ST-F-028, ST-F-031, ST-F-034, ST-F-035, ST-F-036, ST-F-042, ST-F-043, ST-F-044 |
 | Revealable, but no page offers everything | 5 | ST-F-014, ST-F-015, ST-F-027, ST-F-028, ST-F-031 |
 
 **By page.** "All": the page offers every setting, value, tool and display the claim's comparison needs. "Part": it lacks
@@ -608,4 +608,22 @@ exactly one of them; the claim's block says which.
 - Note: Plan 018 unit 015-F2, 2026-12-05: the reason for ST-F-032, approved by the owner as the review sheet's Draft A. The conditions are the sheet's (section 3): drain time read through the graph's flooded-acres line after the rain ends, which ST-F-032's own conditions also read. No storm is held: any storm gives a time after the rain ends. The gauge cross-section's water-table line belongs to Draft B (saturated ground), which waits for the Lab water model (plan 016), and is not read here.
 - **Flag:** The graph shows the flooded area falling after the rain, not the water draining as such; that the fall is drainage is the claim, read from the model's code (the review sheet's section 4), not from a display.
 - **Flag:** The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (G1's flag on ST-F-009); the time-course entry of plan 011 F7 holds the series only for a run that ended by itself.
+- Owner: approve | change:
+
+### ST-F-043 · mechanism · misconception · in the model: unknown
+
+> Rain makes a river rise only when it falls straight into the river.
+
+- **The simulation cannot show it:** The Flood Explorer adds no rain to any land cell's surface: the storm raises every cell's saturation by one amount and only river cells overflow, so no run can show whether rain landing on the land reaches the river (misconceptions-flood.json MC-F-rain-only-in-river tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-043). (data: docs/pedagogy/store/authored/misconceptions-flood.json MC-F-rain-only-in-river tested_by (flooding-model) needs, "the flood simulation adds no rain to any land cell's surface")
+- **Would settle it (a measurement, not a prediction):** No observation in the running simulation settles it: no rain lands on the land. The module shows it with the Lab water model on a2p5 (reveal-lab.json ST-F-043). (reading: No observation in the running simulation can be posed for it: no rain lands on the land in it.)
+- Note: Plan 019 unit G4, 2026-12-08: entered with the claim record, under the owner's answer P2 (a) (docs/completion/019-G4.md), as ST-F-035's cannotShow beside its Lab entry.
+- Owner: approve | change:
+
+### ST-F-044 · mechanism · misconception · in the model: unknown
+
+> Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock.
+
+- **The simulation cannot show it:** The Flood Explorer shows the water under the ground only as a water-table line in a gauge's cross-section; no display shows the ground or the spaces in it, so no run can tell water held in soil and rock from water in an open pool (misconceptions-flood.json MC-F-groundwater-lake tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-044). (data: docs/pedagogy/store/authored/misconceptions-flood.json MC-F-groundwater-lake tested_by (flooding-model) needs, "flood simulation shows the water table only as a line in a gauge cross-section")
+- **Would settle it (a measurement, not a prediction):** No observation in the running simulation settles it: no display shows where the water under the ground sits. The module shows it with the Lab water model on a2p5 (reveal-lab.json ST-F-044). (reading: No observation in the running simulation can be posed for it: the display it would need does not exist.)
+- Note: Plan 019 unit G4, 2026-12-08: entered with the claim record, under the owner's answer P1 (a) (docs/completion/019-G4.md), as ST-F-035's cannotShow beside its Lab entry.
 - Owner: approve | change:

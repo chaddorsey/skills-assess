@@ -3851,6 +3851,62 @@
     "The graph shows the flooded area falling after the rain, not the water draining as such; that the fall is drainage is the claim, read from the model's code (the review sheet's section 4), not from a display.",
     "The record cannot show it: run-data.ts keeps the flooded area only at the end of a run (G1's flag on ST-F-009); the time-course entry of plan 011 F7 holds the series only for a run that ended by itself."
    ]
+  },
+  {
+   "id": "ST-F-043",
+   "cannotShow": {
+    "reason": "The Flood Explorer adds no rain to any land cell's surface: the storm raises every cell's saturation by one amount and only river cells overflow, so no run can show whether rain landing on the land reaches the river (misconceptions-flood.json MC-F-rain-only-in-river tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-043)."
+   },
+   "settles": {
+    "measure": "No observation in the running simulation settles it: no rain lands on the land. The module shows it with the Lab water model on a2p5 (reveal-lab.json ST-F-043)."
+   },
+   "basis": {
+    "cannotShow": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/authored/misconceptions-flood.json",
+      "key": "MC-F-rain-only-in-river tested_by (flooding-model) needs",
+      "quote": "the flood simulation adds no rain to any land cell's surface"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "reading",
+      "reason": "No observation in the running simulation can be posed for it: no rain lands on the land in it."
+     }
+    ]
+   },
+   "notes": [
+    "Plan 019 unit G4, 2026-12-08: entered with the claim record, under the owner's answer P2 (a) (docs/completion/019-G4.md), as ST-F-035's cannotShow beside its Lab entry."
+   ]
+  },
+  {
+   "id": "ST-F-044",
+   "cannotShow": {
+    "reason": "The Flood Explorer shows the water under the ground only as a water-table line in a gauge's cross-section; no display shows the ground or the spaces in it, so no run can tell water held in soil and rock from water in an open pool (misconceptions-flood.json MC-F-groundwater-lake tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-044)."
+   },
+   "settles": {
+    "measure": "No observation in the running simulation settles it: no display shows where the water under the ground sits. The module shows it with the Lab water model on a2p5 (reveal-lab.json ST-F-044)."
+   },
+   "basis": {
+    "cannotShow": [
+     {
+      "kind": "data",
+      "file": "docs/pedagogy/store/authored/misconceptions-flood.json",
+      "key": "MC-F-groundwater-lake tested_by (flooding-model) needs",
+      "quote": "flood simulation shows the water table only as a line in a gauge cross-section"
+     }
+    ],
+    "settles": [
+     {
+      "kind": "reading",
+      "reason": "No observation in the running simulation can be posed for it: the display it would need does not exist."
+     }
+    ]
+   },
+   "notes": [
+    "Plan 019 unit G4, 2026-12-08: entered with the claim record, under the owner's answer P1 (a) (docs/completion/019-G4.md), as ST-F-035's cannotShow beside its Lab entry."
+   ]
   }
  ]
 }

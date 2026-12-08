@@ -31,7 +31,8 @@ function labRecord(page: string): EvidenceRecord {
   return r;
 }
 const lastSeq = (r: EvidenceRecord): number => r.entries().at(-1)!.seq;
-const wt = (ticks: number, standing: number, template = HIGH): LabStateRead => ({
+// Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md): + bankRainInRiver (0 unless given; null on the permeability template).
+const wt = (ticks: number, standing: number, template = HIGH, bankRainInRiver = 0): LabStateRead => ({
   ticks,
   template,
   bankColumns: 253,
@@ -40,6 +41,7 @@ const wt = (ticks: number, standing: number, template = HIGH): LabStateRead => (
   riverTopY: -21,
   farmStanding: null,
   pavementStanding: null,
+  bankRainInRiver,
 });
 const perm = (ticks: number, farm: number, pavement: number): LabStateRead => ({
   ticks,
@@ -50,6 +52,7 @@ const perm = (ticks: number, farm: number, pavement: number): LabStateRead => ({
   riverTopY: null,
   farmStanding: farm,
   pavementStanding: pavement,
+  bankRainInRiver: null,
 });
 
 describe("the Lab's facts member (plan 016, unit L4)", () => {
@@ -102,8 +105,10 @@ describe("the Lab's facts member (plan 016, unit L4)", () => {
       ["moment", moment.seq, 1037],
       ["cut", cut.seq, 1098],
     ]);
+    // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was ST-F-034's moment only): ST-F-044 reuses the condition, so the same read is its moment too.
     expect(f.moments).toEqual([
       { claim: "ST-F-034", condition: "water-table-at-surface", run: 1, at: 1037, how: "state-read", startedSeq: start, courseSeq: moment.seq, readAt: "moment" },
+      { claim: "ST-F-044", condition: "water-table-at-surface", run: 1, at: 1037, how: "state-read", startedSeq: start, courseSeq: moment.seq, readAt: "moment" },
     ]);
   });
 
@@ -127,8 +132,35 @@ describe("the Lab's facts member (plan 016, unit L4)", () => {
     expect(labConditionHolds("pavement-standing-over-farm", perm(295, 33, 170))).toBe(true);
     expect(labConditionHolds("pavement-standing-over-farm", perm(600, 0, 0))).toBe(false);
     expect(labConditionHolds("pavement-standing-over-farm", wt(10, 3))).toBe(false);
-    expect(labRulesHolding(wt(1037, 1), "a2p5").map((x) => x.claim)).toEqual(["ST-F-034"]);
+    // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was ["ST-F-034"]).
+    expect(labRulesHolding(wt(1037, 1), "a2p5").map((x) => x.claim)).toEqual(["ST-F-034", "ST-F-044"]);
     expect(labRulesHolding(wt(1037, 1), "a3p2")).toEqual([]);
+  });
+
+  it("plan 019 unit G4: bank-rain-in-river (ST-F-043) holds at a read with bank rain in the river, at any starting level", () => {
+    const LOW = "state/low-res/water-table-low.json";
+    expect(labConditionHolds("bank-rain-in-river", wt(244, 0, LOW, 1))).toBe(true);
+    expect(labConditionHolds("bank-rain-in-river", wt(244, 0, LOW, 0))).toBe(false);
+    expect(labConditionHolds("bank-rain-in-river", perm(295, 33, 170))).toBe(false);
+    expect(labRulesHolding(wt(244, 0, LOW, 3), "a2p5").map((x) => x.claim)).toEqual(["ST-F-043"]);
+    expect(labRulesHolding(wt(1037, 1, HIGH, 3), "a2p5").map((x) => x.claim)).toEqual(["ST-F-034", "ST-F-044", "ST-F-043"]);
+    // Its moment in a record: the first read of the span with bank rain in the river.
+    const r = labRecord("a2p5");
+    r.appendStreamEvent(ev("StartedModel", { rainProbability: 0.5, template: LOW }));
+    const start = lastSeq(r);
+    const m = r.append(labTimeCourseDraft(start, wt(244, 0, LOW, 2), "moment"));
+    expect(deriveLabFacts(r.entries(), "a2p5").moments.map((x) => [x.claim, x.condition, x.at, x.courseSeq])).toEqual([["ST-F-043", "bank-rain-in-river", 244, m.seq]]);
+  });
+
+  it("plan 019 unit G4: an entry written before G4 (no bankRainInRiver) is still accepted and exported without the key; a bad value is refused", () => {
+    const r = labRecord("a2p5");
+    r.appendStreamEvent(ev("StartedModel", { rainProbability: 0.5, template: HIGH }));
+    const e = r.append(labTimeCourseDraft(lastSeq(r), wt(1037, 1), "moment"));
+    const { seq: _s, at: _a, rung: _r, bankRainInRiver: _b, ...older } = e as EvidenceEntry & { bankRainInRiver: unknown };
+    expect(timeCourseProblem(older)).toBeNull();
+    expect(JSON.stringify(orderedTimeCourse(older as never))).not.toContain("bankRainInRiver");
+    expect(timeCourseProblem({ ...older, bankRainInRiver: -1 })).toBe("bankRainInRiver is neither null nor a whole number from 0");
+    expect(timeCourseProblem({ ...older, bankRainInRiver: 2 })).toBeNull();
   });
 });
 
@@ -139,7 +171,8 @@ describe("the Lab's time-course variant (evidence/time-course.ts)", () => {
     const started = lastSeq(r);
     const e = r.append(labTimeCourseDraft(started, perm(295, 33, 170), "moment"));
     const { seq: _s, at: _a, rung: _r, ...body } = e;
-    expect(Object.keys(body)).toEqual(["kind", "sim", "actor", "endedSeq", "readAt", "ticks", "template", "bankColumns", "saturatedBankColumns", "standingBankColumns", "riverTopY", "farmStanding", "pavementStanding"]);
+    // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without "bankRainInRiver"): + "bankRainInRiver", last.
+    expect(Object.keys(body)).toEqual(["kind", "sim", "actor", "endedSeq", "readAt", "ticks", "template", "bankColumns", "saturatedBankColumns", "standingBankColumns", "riverTopY", "farmStanding", "pavementStanding", "bankRainInRiver"]);
     expect(() => r.append(labTimeCourseDraft(started, perm(296, 33, 170), "moment"))).toThrow(/already has a Lab time-course entry read at moment/);
     expect(() => r.append(labTimeCourseDraft(started, perm(296, 33, 170), "pause"))).toThrow(/is not a StoppedModel/);
     expect(timeCourseProblem({ ...body, points: 3 })).toBe('field "points" is not part of a Lab time-course entry');

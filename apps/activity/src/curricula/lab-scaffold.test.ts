@@ -76,7 +76,8 @@ describe("the L8 moves (contracts claim-moves.ts, plan 016 L8)", () => {
         const text = readFileSync(url, "utf8");
         expect(new RegExp(`\\b(?:const|function|class|interface|type|let)\\s+${ref.symbol}\\b`).test(text), `${ref.file}: ${ref.symbol}`).toBe(true);
       }
-      expect(m.limits.some((l) => l.startsWith("PROPOSED (plan 016 L8)")), m.id).toBe(true);
+      // Unit G4 (owner, 2026-12-08, "Rows yes"; docs/completion/019-G4.md; was startsWith("PROPOSED (plan 016 L8)")).
+      expect(m.limits.some((l) => l.startsWith("APPROVED (plan 016 L8")), m.id).toBe(true);
     }
     expect(L8_MOVES.map((m) => m.id)).toEqual(["pose:flood-card", "tour:affordance", "ladder:lab-starting-water-level", "ladder:lab-rain", "tour:model-tab", "ask:link"]);
     expect(LAB_PICK_MOVES).toEqual([LAB_CARD_MOVE, LAB_TOUR_MOVE, ...LAB_LADDER_MOVES]);

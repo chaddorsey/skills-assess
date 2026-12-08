@@ -97,4 +97,6 @@ export const FLOOD_CLAIM_AFFORDANCES: readonly ClaimAffordances[] = [
   {"claim":"ST-F-035","from":null,"needs":[]},
   {"claim":"ST-F-036","from":null,"needs":[]},
   {"claim":"ST-F-042","from":null,"needs":[{"affordance":"graph","via":["read"]}]},
+  {"claim":"ST-F-043","from":null,"needs":[]},
+  {"claim":"ST-F-044","from":null,"needs":[]},
 ];

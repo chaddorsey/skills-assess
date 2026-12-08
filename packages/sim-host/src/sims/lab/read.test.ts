@@ -67,6 +67,9 @@ describe("the Lab state reader (plan 016, unit L4)", () => {
       riverTopY: -49,
       farmStanding: null,
       pavementStanding: null,
+      // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without bankRainInRiver): a world read without the
+      // reader's memory gives bankRainInRiver null.
+      bankRainInRiver: null,
     });
   });
 
@@ -80,6 +83,9 @@ describe("the Lab state reader (plan 016, unit L4)", () => {
       riverTopY: null,
       farmStanding: 2,
       pavementStanding: 4,
+      // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without bankRainInRiver): a world read without the
+      // reader's memory gives bankRainInRiver null.
+      bankRainInRiver: null,
     });
   });
 
@@ -95,6 +101,9 @@ describe("the Lab state reader (plan 016, unit L4)", () => {
       riverTopY: null,
       farmStanding: null,
       pavementStanding: null,
+      // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without bankRainInRiver): a world read without the
+      // reader's memory gives bankRainInRiver null.
+      bankRainInRiver: null,
     });
   });
 
@@ -106,5 +115,45 @@ describe("the Lab state reader (plan 016, unit L4)", () => {
     expect(got.ok && [got.read.farmStanding, got.read.pavementStanding, got.read.ticks]).toEqual([2, 4, 295]);
     expect(readLabState(reach(undefined))).toEqual({ ok: false, reason: "the model is not loaded" });
     expect(readLabState({ find: () => ({ ok: true, value: null }) } as unknown as ReachIn)).toEqual({ ok: false, reason: "no model frame in the simulation frame" });
+  });
+});
+
+describe("bank rain in the river (plan 019, unit G4; the owner's P2 (a))", () => {
+  const T = "state/low-res/water-table-medium.json";
+  it("a tracked world: only an agent first seen in a bank column and now in a sky patch of the valley at or below the river's top counts", () => {
+    const present = WT_RAIN.map((a) => ({ ...a, firstSeenX: null }));
+    const rain: LabWorldAgent[] = [
+      ...present,
+      { x: 0, y: -49, firstSeenX: 2 }, // landed on a bank, in the river: counts
+      { x: -1, y: -48, firstSeenX: -1 }, // landed in the valley: no
+      { x: 0, y: -45, firstSeenX: 3 }, // above the river's top (-49): no
+      { x: 1, y: -51, firstSeenX: 2 }, // in the ground under the river: no
+      { x: 5, y: -29, firstSeenX: 6 }, // in the valley above the river's top: no
+      { x: 2, y: -12, firstSeenX: 2 }, // still falling on its bank: no
+    ];
+    const r = readLabWorld({ ticks: 400, template: T, patches: WT_PATCHES, rain, tracked: true });
+    expect([r.riverTopY, r.bankRainInRiver]).toEqual([-49, 1]);
+    expect(readLabWorld({ ticks: 400, template: T, patches: WT_PATCHES, rain: present, tracked: true }).bankRainInRiver).toBe(0);
+    expect(readLabWorld({ ticks: 295, template: "state/low-res/permeability.json", patches: PERM_PATCHES, rain: PERM_RAIN, tracked: true }).bankRainInRiver).toBeNull();
+  });
+
+  it("the live read remembers each model's agents: those present at its first read never count; a new model starts again", () => {
+    const reach = (app: unknown): ReachIn =>
+      ({ find: () => ({ ok: true, value: { contentWindow: { APP: app } } }) }) as unknown as ReachIn;
+    const rain: { x: number; y: number }[] = [...WT_RAIN.map((a) => ({ ...a })), { x: 0, y: -49 }];
+    const app = { anim: { ticks: 60 }, template: T, patches: WT_PATCHES, rain };
+    const first = readLabState(reach(app));
+    expect(first.ok && first.read.bankRainInRiver).toBe(0); // the agent in the river was present at the first read
+    const drop = { x: 2, y: -12 };
+    rain.push(drop);
+    const second = readLabState(reach(app));
+    expect(second.ok && second.read.bankRainInRiver).toBe(0); // first seen falling on the bank at x 2
+    drop.x = 0;
+    drop.y = -49;
+    const third = readLabState(reach(app));
+    expect(third.ok && third.read.bankRainInRiver).toBe(1);
+    // A Reset loads a new model: its first read again counts nothing.
+    const again = readLabState(reach({ ...app, rain: [...rain] }));
+    expect(again.ok && again.read.bankRainInRiver).toBe(0);
   });
 });

@@ -23,7 +23,8 @@
 //    With the switch off: no competing pair. With it on: the pairs of those
 //    statements whose idea nodes compete, by `floodStatementsCompete`
 //    (FLOOD_IDEA_NODES `competesWith`, plan 012 G5; the extractor's function).
-//    Either way: no thinking box on these pages (the open page: below).
+//    Either way: no thinking box on these pages (the open page: below), unless the `thinking` switch is passed
+//    (plan 019 G7, below).
 //  - settings: rain amount, storm length, starting water level and the time
 //    period, with their dimensions from ./dimensions.ts. NOT ESTABLISHED per
 //    page: which of these the student can change on that page (they are the
@@ -54,6 +55,27 @@
 //    member, curricula/geo-flood-678/open-pages.ts FLOOD_OPEN_PAGES, which F5's `open-statements=1` poses from;
 //    in flood's defaults profile with statements=1). No statement's `pages` names `open` itself. Without the
 //    switch: none, as every page.
+//
+// Plan 019, unit G7 (the owner's "And please draft the entries for the other flood pages", 2026-12-08,
+// docs/completion/REVIEW-GUIDE-2026-12-08.md, last section; docs/completion/019-G7.md; review sheet
+// docs/pedagogy/review/flood-offers-2026-12-08.md, PROPOSED, NOT APPROVED): the other seven curriculum pages, a1p7,
+// a2p6, a3p4, a4p7, a5p2, a5p4 and a5p5, written exactly as a2p1 and a4p5 were (plan 010, unit C8):
+//  - gauges from the page's `tabs` in pages.json (a gauge tab listed: every page but a1p7, whose tabs are
+//    [maps,graph] as a2p1's); levees from its `maxLevees` (10 on a4p7 and a5p5, as a4p5; 0 on the other five);
+//  - no thinking box (without the `thinking` switch, below) and no companions, as a2p1 and a4p5 (K15 puts the Lab
+//    beside the open page only);
+//  - settings, the other displays and statements by the same rules as every flood page (above). Not established
+//    per page, as before: which settings the student can change. Measured by plan 018, unit M0
+//    (docs/completion/018-M0.md): no curriculum page shows the Time Period buttons, yet `time-period` is listed on
+//    every page, as on a2p1 and a4p5; it changes no opportunity (its dimension, materials, is also rain amount's).
+//  Owner's answers, 2026-12-08, verbatim: "1) yes; 2) c; 3) go with your guess" (REVIEW-GUIDE-2026-12-08.md, last
+//  section): the seven offers APPROVED as drafted; C2 (a), time-period kept; C1 (c), built here: a `thinking` switch.
+//  The words box (features/flood-words.ts, `thinking` entries with box "think") is on a page only with `facts=1`, a
+//  page switch the record does not name, as `statements=1`. So, on every curriculum page:
+//      - `floodOffer(page)` (switch off, the default; what the C8 replay uses, unchanged): no thinking box;
+//      - `floodOffer(page, { thinking: true })`: the thinking box. The dashboard (reporting/dashboard/pipeline.ts)
+//        passes it when the record holds a `thinking` entry on that page.
+//  The open page's box stays on with or without the switch (G2e).
 
 import { FLOOD_OPEN_PAGE_ROW, FLOOD_STATEMENTS } from "@hazbot/contracts";
 import type { ActivityOffer, OfferDisplay, OfferedStatement } from "@hazbot/reporting";
@@ -71,9 +93,18 @@ interface PageOffer {
 
 // From pages.json: [tabs, maxLevees] of the pages the fixtures are replayed on.
 // Plan 019, unit G2e: and the open page, from FLOOD_OPEN_PAGE_ROW and the curriculum's K15 member (above).
+// Plan 019, unit G7: and the other seven curriculum pages, in Concord's order, from pages.json the same way (DRAFTED for
+// the owner's review; their tabs and maxLevees are in each row's comment).
 const PAGES: Readonly<Record<string, PageOffer>> = {
+  a1p7: { gauges: false, maxLevees: 0 }, // tabs [maps,graph], maxLevees "0" (G7)
   a2p1: { gauges: false, maxLevees: 0 },
+  a2p6: { gauges: true, maxLevees: 0 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "0" (G7)
+  a3p4: { gauges: true, maxLevees: 0 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "0" (G7)
   a4p5: { gauges: true, maxLevees: 10 },
+  a4p7: { gauges: true, maxLevees: 10 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "10" (G7)
+  a5p2: { gauges: true, maxLevees: 0 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "0" (G7)
+  a5p4: { gauges: true, maxLevees: 0 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "0" (G7)
+  a5p5: { gauges: true, maxLevees: 10 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "10" (G7)
   [FLOOD_OPEN_PAGE_ROW.id]: {
     gauges: FLOOD_OPEN_PAGE_ROW.displays.some((d) => d.startsWith("gauge")),
     maxLevees: FLOOD_OPEN_PAGE_ROW.leveesMax,
@@ -86,6 +117,8 @@ const PAGES: Readonly<Record<string, PageOffer>> = {
 export interface FloodOfferSwitches {
   // `statements=1`: plan 007's card is on the page (plan 010, C13).
   readonly statements?: boolean;
+  // `facts=1`'s words box is on the page (plan 011 F8; plan 019 G7, the owner's C1 (c)).
+  readonly thinking?: boolean;
 }
 
 // The curriculum pages whose statements `page` poses: an open page's (K13) every map's pages; any other page, itself.
@@ -121,7 +154,7 @@ export function floodOffer(page: string, switches: FloodOfferSwitches = {}): Act
     settings: FLOOD_SETTINGS.filter((s) => s !== "levees" || levees).map((name) => ({ name, dimension: FLOOD_SETTING_DIMENSION[name] })),
     zones: false,
     displays,
-    thinkingBox: p.thinkingBox === true,
+    thinkingBox: p.thinkingBox === true || switches.thinking === true,
     statements,
     competing,
     ...(p.companions !== undefined && p.companions.length > 0 ? { companions: p.companions } : {}),

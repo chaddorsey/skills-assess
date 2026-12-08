@@ -280,6 +280,152 @@
       "notes": [
         "The Flood Explorer cannot show it (reveal-flood.json ST-F-035 cannotShow, unchanged: the owner's 2026-12-05 ruling keeps it stateable and askable there). The Lab shows the mechanism itself (O3 (i)); the effect stays ST-F-014's Flood Explorer comparison."
       ]
+    },
+    {
+      "id": "ST-F-043",
+      "seenEnough": "bank-rain-in-river",
+      "comparison": "within-run",
+      "vary": [],
+      "hold": [],
+      "read": [
+        {
+          "display": "model-view",
+          "at": [
+            "left-bank",
+            "right-bank"
+          ],
+          "what": "a followed droplet that lands on the grass beside the river sinking into the ground and moving through the sand toward the river"
+        },
+        {
+          "display": "model-view",
+          "at": [
+            "river"
+          ],
+          "what": "the water in the river rising while most of the rain falls on the land beside it"
+        }
+      ],
+      "minimumRuns": 1,
+      "minimumRunsReason": "The banks and the river are side by side in one span: one span shows both.",
+      "availableOn": [
+        {
+          "page": "a2p5",
+          "offers": "all"
+        }
+      ],
+      "settles": {
+        "measure": "Run the Lab water model on a2p5 at the page's rain; tag each rain agent by the column it lands on; once a model month, count the agents that landed on a bank column and are now in the valley below the river's water top."
+      },
+      "basis": {
+        "read": [
+          {
+            "kind": "data",
+            "file": "docs/pedagogy/flooding-model/PAGES.md",
+            "key": "line 851",
+            "quote": "The water table both near and in the river increases"
+          },
+          {
+            "kind": "data",
+            "file": "docs/completion/019-G3a.md",
+            "key": "section 7, the measurement behind P2",
+            "quote": "So about 63 % of the rain lands beside the river."
+          }
+        ],
+        "minimumRuns": [
+          {
+            "kind": "reading",
+            "reason": "A within-run read of the banks and the river in one span."
+          }
+        ],
+        "availableOn": [
+          {
+            "kind": "derived",
+            "from": "the Lab's page table (LAB_PAGES in scripts/pedagogy-reveal.mjs, from apps/activity/src/sims/lab/pages.json and the controls in docs/sims/lab/INVENTORY.md section 3) and the regions of packages/contracts/src/sims/lab.ts, by deriveLabAvailability in scripts/pedagogy-reveal.mjs"
+          }
+        ],
+        "settles": [
+          {
+            "kind": "reading",
+            "reason": "The measurement unit G4 took in the browser (apps/activity/e2e/lab-bank-rain-measure.spec.ts); it states no result for a student's run."
+          }
+        ]
+      },
+      "notes": [
+        "A misconception the Lab refutes. Curricular basis: a2p5's question 'Which of the following occurs when rain falls?', the answer the page marks 'The water table both near and in the river increases' (docs/pedagogy/flooding-model/PAGES.md line 851). The Flood Explorer cannot show it (misconceptions-flood.json tested_by: it adds no rain to any land cell).",
+        "Entered by plan 019 unit G4 on 2026-12-08 under the owner's answer P2 (a) (docs/pedagogy/review/statements-flood-additions-2026-12-07.md, G3a's P2; docs/completion/019-G4.md), as drafted, after G4 measured that rain landing on a2p5's banks reaches the river; seenEnough is the moment G4 drafted (contracts LAB_SEEN_ENOUGH_RULES). Two changes from the draft: the basis block, which the draft left out, follows the pattern of the entries above; and the note names the page's marked answer as 'the answer the page marks', because the draft's word for it is on the checks' FORBIDDEN list (scripts/pedagogy-ct-evidence.mjs)."
+      ]
+    },
+    {
+      "id": "ST-F-044",
+      "seenEnough": "water-table-at-surface",
+      "comparison": "within-run",
+      "vary": [],
+      "hold": [],
+      "read": [
+        {
+          "display": "model-view",
+          "at": [
+            "left-bank",
+            "right-bank"
+          ],
+          "what": "water under the grass held in the spaces between the grains of sand, the ground filling from below, with no open pool or tunnel under the ground"
+        },
+        {
+          "display": "model-view",
+          "at": [
+            "river"
+          ],
+          "what": "the water in the river at the same height as the water in the ground beside it"
+        }
+      ],
+      "minimumRuns": 1,
+      "minimumRunsReason": "The ground holds water from the start of any run; one span at the High starting level also shows it fill to the top.",
+      "availableOn": [
+        {
+          "page": "a2p5",
+          "offers": "all"
+        }
+      ],
+      "settles": {
+        "measure": "Load the Lab water model on a2p5 at each starting level; count the sky patches under each column's top ground patch (G3a, 2026-12-08: 0 in all three templates) and the water agents in sand patches below the bank columns at a read in a rain season."
+      },
+      "basis": {
+        "read": [
+          {
+            "kind": "data",
+            "file": "docs/completion/019-G3a.md",
+            "key": "section 7, the measurement behind P2",
+            "quote": "a2p5 has no underground cavity"
+          },
+          {
+            "kind": "data",
+            "file": "docs/completion/016-L0.md",
+            "key": "High template, default rain (0.5)",
+            "quote": "model time at which the water table first reaches the surface"
+          }
+        ],
+        "minimumRuns": [
+          {
+            "kind": "reading",
+            "reason": "A within-run read of the ground and the river in one span."
+          }
+        ],
+        "availableOn": [
+          {
+            "kind": "derived",
+            "from": "the Lab's page table (LAB_PAGES in scripts/pedagogy-reveal.mjs, from apps/activity/src/sims/lab/pages.json and the controls in docs/sims/lab/INVENTORY.md section 3) and the regions of packages/contracts/src/sims/lab.ts, by deriveLabAvailability in scripts/pedagogy-reveal.mjs"
+          }
+        ],
+        "settles": [
+          {
+            "kind": "reading",
+            "reason": "The measurement unit G3a took from the Lab's state files; it states no result for a student's run."
+          }
+        ]
+      },
+      "notes": [
+        "A misconception the Lab refutes: in this model the water under the ground is only ever water in sand. The Flood Explorer cannot show it (misconceptions-flood.json tested_by: it shows the water table only as a line).",
+        "Entered by plan 019 unit G4 on 2026-12-08 under the owner's answer P1 (a) (docs/pedagogy/review/statements-flood-additions-2026-12-07.md, G3a's P1; docs/completion/019-G4.md), as drafted; the basis block, which the draft left out, follows the pattern of the entries above."
+      ]
     }
   ]
 }

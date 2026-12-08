@@ -1,0 +1,144 @@
+// Plan 019, unit G6 (the owner's "yes, build the researcher dashboard; teachers and researchers only",
+// docs/completion/REVIEW-GUIDE-2026-12-08.md, last section; docs/completion/019-G6.md): the reporting pipeline run
+// over ONE live record, all of its simulation's pages, as ONE learner.
+//
+// Reports only. This file is in a `reporting/` folder, so sims/reporting-boundary.test.ts keeps every page module
+// from importing it. Only the dashboard page (apps/activity/dashboard.html) loads it.
+//
+// The same functions as the offline replay (sims/reporting-replay/replay.ts) and the report: `readRecord`, each
+// simulation's extractor, each simulation's activity offer, and `rate` under the rule set passed in. Two differences,
+// both forced by the live record and both stated in the completion note:
+//  - One record holds every page of its simulation under one session id (the store is per simulation, not per page).
+//    So the record is read once per page it has entries on (`readRecord(entries, sid, {sim, page})`: the extractors
+//    keep to `record.activity.page`), all as the same learner. `assembleReport` is NOT called: it refuses two records
+//    with one session id, which is exactly this shape. The dashboard shows `rate`'s ratings and profile and the
+//    extractors' items directly; the report's sections are only a regrouping of those.
+//  - A page with no activity offer written has its items extracted and shown, but is left out of `rate`: no opportunity
+//    and no level is claimed for it. (`floodOffer` threw for every flood page but a2p1, a4p5 and open until unit G7,
+//    which drafts the other seven curriculum pages' offers, docs/completion/019-G7.md; it now throws only for a page
+//    that is neither a curriculum page nor open.)
+//
+// Pure: no DOM, no clock, no storage. Its output is a function of the entries and the rule set.
+
+import type { EvidenceEntry } from "@hazbot/contracts";
+import { rate, readRecord, type ActivityOffer, type CtRuleSet, type EvidenceItem, type Extractor, type ProfileEntry, type Rating, type RecordRead } from "@hazbot/reporting";
+import { floodExtractor, FLOOD_SIM } from "../../sims/flooding-model/reporting/extractor";
+import { floodOffer } from "../../sims/flooding-model/reporting/offers";
+import { wildfireExtractor, WILDFIRE_SIM } from "../../sims/wildfire-model/reporting/extractor";
+import { wildfireOffer } from "../../sims/wildfire-model/reporting/offers";
+
+// The one learner a browser's record stands for. Not a real learner id and not the session id (K5: there is no
+// learner id in a record; this page never maps one).
+export const DASHBOARD_LEARNER = "this-browser";
+
+// The simulations the reporting layer has an extractor for, in the order the dashboard lists them.
+export const DASHBOARD_SIMS = [WILDFIRE_SIM, FLOOD_SIM] as const;
+export type DashboardSim = (typeof DASHBOARD_SIMS)[number];
+export const isDashboardSim = (s: string): s is DashboardSim => (DASHBOARD_SIMS as readonly string[]).includes(s);
+
+const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor };
+
+// The page's offer. Flood's depends on the page switch `statements=1`, which the record does not name; best guess
+// (docs/completion/019-G6.md): the card was on the page when the record holds a `statement` entry on that page.
+// Plan 019, unit G7 (the owner's C1 (c), 2026-12-08; docs/completion/019-G7.md): likewise the words box (`facts=1`):
+// on when the record holds a `thinking` entry on that page.
+// Wildfire's offer is the replay's (the page as recorded with `engine=causal`).
+export function offerFor(sim: DashboardSim, page: string, entries: readonly EvidenceEntry[]): ActivityOffer {
+  if (sim === FLOOD_SIM) {
+    const on = (kind: EvidenceEntry["kind"]) => entries.some((e) => e.kind === kind && e.rung === page);
+    return floodOffer(page, { statements: on("statement"), thinking: on("thinking") });
+  }
+  return wildfireOffer(page);
+}
+
+// The pages a record has entries on, in order of first appearance.
+export function pagesOf(entries: readonly EvidenceEntry[]): string[] {
+  const out: string[] = [];
+  for (const e of entries) if (typeof e.rung === "string" && !out.includes(e.rung)) out.push(e.rung);
+  return out;
+}
+
+export interface PageResult {
+  readonly page: string;
+  readonly items: readonly EvidenceItem[];
+  // Null when no offer is written for the page; then `offerProblem` says why and the page is not rated.
+  readonly offer: ActivityOffer | null;
+  readonly offerProblem: string | null;
+  // Set when the extractor itself failed on this page (its items are then empty).
+  readonly extractProblem: string | null;
+}
+
+export interface LiveResult {
+  readonly sim: DashboardSim;
+  // The session id the record is read under (its first session entry's); null with no session entry.
+  readonly sessionId: string | null;
+  readonly pages: readonly PageResult[];
+  // Every page's items, in time order then id.
+  readonly items: readonly EvidenceItem[];
+  // `rate`'s output over the pages that have an offer (empty when none has, or when `problem` is set).
+  readonly ratings: readonly Rating[];
+  readonly profile: readonly ProfileEntry[];
+  // Why the record could not be read or rated at all; null when it could.
+  readonly problem: string | null;
+}
+
+const message = (e: unknown): string => (e instanceof Error ? e.message : String(e));
+
+export function runLive(entries: readonly EvidenceEntry[], sim: DashboardSim, ruleSet: CtRuleSet): LiveResult {
+  const empty = (sessionId: string | null, problem: string | null, pages: PageResult[] = []): LiveResult => ({
+    sim,
+    sessionId,
+    pages,
+    items: pages.flatMap((p) => p.items),
+    ratings: [],
+    profile: [],
+    problem,
+  });
+  const sessions = entries.filter((e): e is Extract<EvidenceEntry, { kind: "session" }> => e.kind === "session");
+  if (entries.length === 0) return empty(null, null);
+  if (sessions.length === 0) return empty(null, "the record has no session entry, so it cannot be read as a record");
+  const sessionId = sessions[0]!.sessionId;
+  // Every session of this browser's record is the same learner.
+  const map: Record<string, string> = {};
+  for (const s of sessions) map[s.sessionId] = DASHBOARD_LEARNER;
+
+  const reads: RecordRead[] = [];
+  const pages: PageResult[] = [];
+  for (const page of pagesOf(entries)) {
+    let read: RecordRead;
+    try {
+      read = readRecord(entries, sessionId, { sim, page }, map);
+    } catch (e) {
+      return empty(sessionId, message(e), pages);
+    }
+    let items: readonly EvidenceItem[] = [];
+    let extractProblem: string | null = null;
+    try {
+      items = EXTRACTORS[sim].extract(read);
+    } catch (e) {
+      extractProblem = message(e);
+    }
+    let offer: ActivityOffer | null = null;
+    let offerProblem: string | null = null;
+    try {
+      offer = offerFor(sim, page, entries);
+    } catch (e) {
+      offerProblem = message(e);
+    }
+    if (offer !== null && extractProblem === null) reads.push(read);
+    pages.push({ page, items, offer, offerProblem, extractProblem });
+  }
+  const items = pages.flatMap((p) => p.items).sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  if (reads.length === 0) return { sim, sessionId, pages, items, ratings: [], profile: [], problem: null };
+  const rated = new Set(reads.map((r) => r.activity.page));
+  try {
+    const { ratings, profile } = rate(ruleSet, {
+      offers: pages.filter((p) => rated.has(p.page)).map((p) => p.offer!),
+      records: reads,
+      items: items.filter((i) => rated.has(i.activity.page)),
+    });
+    return { sim, sessionId, pages, items, ratings, profile, problem: null };
+  } catch (e) {
+    return { sim, sessionId, pages, items, ratings: [], profile: [], problem: `the rules could not be applied: ${message(e)}` };
+  }
+}

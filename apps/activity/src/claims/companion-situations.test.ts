@@ -47,11 +47,12 @@ const OPTS: CompanionSituationsOptions = { ...FLOOD_LAB_LINKS, hostPages: floodC
 const brief = (c: CompanionCandidate) => [c.row, c.triggerSeq, c.claim, c.effect, c.setup, c.move, c.points];
 
 describe("the companion rows (plan 016, unit L8)", () => {
-  it("the Lab face carries them as `hosted`, PROPOSED; flood's curriculum is unchanged (its situations rows are flood's own)", () => {
+  // Unit G4 (owner, 2026-12-08, "Rows yes"; docs/completion/019-G4.md; was: the test name "…as `hosted`, PROPOSED…" and both rows "PROPOSED").
+  it("the Lab face carries them as `hosted`, APPROVED; flood's curriculum is unchanged (its situations rows are flood's own)", () => {
     expect(labFace.situations!.hosted).toBe(COMPANION_SITUATION_ROWS);
     expect(COMPANION_SITUATION_ROWS.map((r) => [r.id, r.move, r.card, r.status])).toEqual([
-      ["R-co-model-tab", "tour:model-tab", false, "PROPOSED"],
-      ["R-co-link", "ask:link", true, "PROPOSED"],
+      ["R-co-model-tab", "tour:model-tab", false, "APPROVED"],
+      ["R-co-link", "ask:link", true, "APPROVED"],
     ]);
     expect(floodCurriculum.situations!.rows.some((r) => (r.id as string).startsWith("R-co-") || (r.id as string).startsWith("R-lab-"))).toBe(false);
   });
