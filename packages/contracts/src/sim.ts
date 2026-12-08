@@ -312,4 +312,9 @@ export interface SimAdapter<T extends SimParts = SimParts> {
   // Plan 019, unit A1 (S8, S9): optional; absent until a unit declares them.
   readonly facts?: T["facts"];
   readonly starterVocabulary?: StarterVocabulary;
+  // Plan 019, unit M2 (the owner's G2 mark 3c, 2026-12-07): the simulation's logged events that are the student acting
+  // on it, besides every press (an event named `…Clicked`). A tour (apps/activity/src/features/tour.ts) stops at the
+  // first. Each simulation declares its own (wildfire WILDFIRE_STUDENT_ACTS, flood FLOOD_STUDENT_ACTS, the Lab
+  // LAB_STUDENT_ACTS). Absent: WILDFIRE_STUDENT_ACTS, the one list every simulation used before M2.
+  readonly studentActs?: readonly string[];
 }

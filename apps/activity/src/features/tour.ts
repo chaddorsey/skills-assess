@@ -21,7 +21,8 @@
 //  - `finished`: the script ran to its end (it ends with clearPulse, goHome);
 //  - `stopped`: the student acted on the simulation (`isStudentAct`: any
 //    press, a run started or paused, a spark placed, a setup value changed, the
-//    graph opened...). The tour STOPS rather than yields: once the student is
+//    graph opened...; the simulation's own list, `studentActs`, since plan 019
+//    unit M2). The tour STOPS rather than yields: once the student is
 //    acting, what the tour points at is in their hands, and pointing on during
 //    a run would compete with the run for their attention (the reading is in
 //    the completion note). Hazbot's pulse is cleared and it goes home;
@@ -45,7 +46,7 @@
 // armed across a page change until it fires.
 //
 // Debug: window.__hazbot.tour.status() (plain data).
-import { ACTION_SPECS, type SimScripts, type SimVocabulary, type StreamEvent, type EvidenceEntry } from "@hazbot/contracts";
+import { ACTION_SPECS, WILDFIRE_STUDENT_ACTS, type SimScripts, type SimVocabulary, type StreamEvent, type EvidenceEntry } from "@hazbot/contracts";
 import type { EventStreamPort, Timers } from "../actions/holds";
 import { statementSignals } from "../engine/facts/statements";
 import { parseScript, type Script } from "../sources/script/language";
@@ -56,40 +57,14 @@ export const tourOn = (search: string): boolean => new URLSearchParams(search).g
 export const tourScriptName = (page: string): string => `tour-${page}`;
 export const REWARD_SCRIPT = "first-run-reward";
 
-// The simulation's events that are the student acting on it (wildfire's, from
-// upstream LOGGED-EVENTS.md). Every press is logged as `…Clicked`; the rest
-// are acts logged under their effect. Not acts: the pointer entering or
-// leaving the model, a run ending by itself, the simulation's own engine and
-// coach-mark notices.
-const ACT_EVENTS: ReadonlySet<string> = new Set([
-  "SimulationStarted",
-  "SimulationStopped",
-  "SimulationRestarted",
-  "SimulationReloaded",
-  "SparkPlaced",
-  "ZoneUpdated",
-  "WindUpdated",
-  "ZonesCountChanged",
-  "TerrainPanelZoneChanged",
-  "TerrainPanelSettingsSaved",
-  "TerrainPanelClosed",
-  "ChartTabShown",
-  "ChartTabHidden",
-  "GraphDataRangeToggled",
-  "SpeedChanged",
-  "FireLineAdded",
-  "FireLineFirstEndPlaced",
-  "FireLineUpdated",
-  "FireLineCanceled",
-  "Helitack",
-  "VegetationKeyShown",
-  "VegetationKeyHidden",
-  "FullscreenEnabled",
-  "FullscreenDisabled",
-  "AboutDialogOpened",
-  "ShareDialogOpened",
-]);
-export const isStudentAct = (name: string): boolean => name.endsWith("Clicked") || ACT_EVENTS.has(name);
+// The simulation's events that are the student acting on it, besides every press (`…Clicked`). Plan 019, unit M2 (the
+// owner's G2 mark 3c, 2026-12-07): each simulation declares its own, the adapter member `studentActs` (contracts
+// WILDFIRE_STUDENT_ACTS, FLOOD_STUDENT_ACTS, LAB_STUDENT_ACTS), given to createTour as `studentActs`. Absent: wildfire's
+// list, which until M2 was this file's ACT_EVENTS, the one list for every simulation (moved unchanged to contracts
+// wildfire-model.ts), so wildfire's tours stop exactly as before and a simulation that declares none is unchanged.
+export const DEFAULT_STUDENT_ACTS: readonly string[] = WILDFIRE_STUDENT_ACTS;
+export const isStudentAct = (name: string, acts: ReadonlySet<string> | readonly string[] = DEFAULT_STUDENT_ACTS): boolean =>
+  name.endsWith("Clicked") || ("has" in acts ? acts.has(name) : acts.includes(name));
 
 // True when every action of the script is wordless (ACTION_SPECS `words`).
 export function wordlessOnly(script: Script): boolean {
@@ -126,6 +101,8 @@ export interface TourOptions {
   readonly stream: EventStreamPort;
   readonly scripts: SimScripts;
   readonly vocabulary?: SimVocabulary;
+  // Plan 019, unit M2: the simulation's student acts (its adapter's `studentActs`); absent, DEFAULT_STUDENT_ACTS.
+  readonly studentActs?: readonly string[];
   readonly dispatch: (request: ScriptRequest) => DispatchHandleLike;
   readonly cancelOwner: (owner: string) => unknown;
   // Resolves when the page entered can be toured (Hazbot and the simulation
@@ -214,8 +191,9 @@ export function createTour(o: TourOptions): Tour {
   };
 
   // The student's first act on the simulation stops the tour (waiting or playing).
+  const acts: ReadonlySet<string> = new Set(o.studentActs ?? DEFAULT_STUDENT_ACTS);
   const unsubStream = o.stream.subscribe((e: StreamEvent) => {
-    if (disposed || !current || !isStudentAct(e.name)) return;
+    if (disposed || !current || !isStudentAct(e.name, acts)) return;
     const mine = current.token;
     defer(() => {
       if (current?.token === mine) end("stopped", e.name);

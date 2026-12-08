@@ -46,6 +46,8 @@ export function mountTour(
     stream: ctx.host,
     scripts,
     vocabulary: ctx.sim.vocabulary,
+    // Plan 019, unit M2: the simulation's own student acts (absent: tour.ts DEFAULT_STUDENT_ACTS, wildfire's).
+    ...(ctx.sim.studentActs ? { studentActs: ctx.sim.studentActs } : {}),
     dispatch: (request) => actions.dispatcher.dispatch(request),
     cancelOwner: (owner) => actions.dispatcher.cancelOwner(owner),
     ready,

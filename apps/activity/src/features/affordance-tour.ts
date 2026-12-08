@@ -77,7 +77,9 @@ export function mountAffordanceTour(
   // Plan 016, unit L5: a curriculum whose claims are proposed (the Lab face's, OL13) plays their tours only with drafts=1.
   // Plan 016, unit L5m: the tour reads the claims member's affordances (and the claim -> affordances table), which may
   // be proposed on their own: the Lab face's are (unit L7's tours sheet) after the owner approved its map and paths
-  // on 2026-12-07 (was: ["claims"] only).
+  // on 2026-12-07 (was: ["claims"] only). Plan 019, unit M2: the owner approved the Lab's tours (G2 mark 4=A), so the Lab
+  // face no longer lists these parts in `drafts` and this refuses nothing there; the check stays for any curriculum that
+  // lists them.
   const proposed = curriculumOf(ctx.sim.key);
   const draftRefusal = proposed !== null ? draftMembersRefusal(proposed, ["claims", "claims.affordances", "claims.claimAffordances"], search, `affordance=${id}`) : null;
   if (draftRefusal !== null) {
@@ -98,6 +100,8 @@ export function mountAffordanceTour(
     stream: ctx.host,
     scripts,
     vocabulary: ctx.sim.vocabulary,
+    // Plan 019, unit M2: the simulation's own student acts (absent: tour.ts DEFAULT_STUDENT_ACTS, wildfire's).
+    ...(ctx.sim.studentActs ? { studentActs: ctx.sim.studentActs } : {}),
     dispatch: (request) => actions.dispatcher.dispatch(request),
     cancelOwner: (owner) => actions.dispatcher.cancelOwner(owner),
     ready: after ? (name: string): Promise<void> => after.then(() => readyNow(name)) : readyNow,

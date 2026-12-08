@@ -17,7 +17,7 @@
 // Plan 016, unit L6a declares `runCapture` and `runRecord` (S7). Plan 016, unit L4 declares `facts` (S8, `./facts/`)
 // and `starterVocabulary` (S9).
 
-import { FRAME_DIRECTIONS, LAB_ANCHORS, LAB_GRAPH_SERIES, LAB_KEY, LAB_REGION_NAMES, type LabPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary, type StarterVocabulary } from "@hazbot/contracts";
+import { FRAME_DIRECTIONS, LAB_ANCHORS, LAB_GRAPH_SERIES, LAB_KEY, LAB_REGION_NAMES, LAB_STUDENT_ACTS, type LabPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary, type StarterVocabulary } from "@hazbot/contracts";
 import data from "./pages.json";
 import { labFace } from "../../curricula/geo-flood-678/lab";
 import { labLayout, labSurface } from "./layout";
@@ -91,6 +91,10 @@ export const labAdapter: SimAdapter<LabParts> = {
   // `labRunHook`); the member reads its record (`./run-record.ts`, with the replay view `./replay-view.ts`).
   runCapture: labRunHook,
   runRecord: labRunRecord,
-  // Plan 016, unit L7 (S10): the page tours `tour-a2p5`, `tour-a3p2` (PROPOSED, wordless; played with tour=1).
+  // Plan 016, unit L7 (S10): the page tours `tour-a2p5`, `tour-a3p2` (wordless; played with tour=1; PROPOSED, APPROVED
+  // since plan 019 unit M2, the owner's G2 mark 4=A).
   scripts: labScripts,
+  // Plan 019, unit M2: the Lab's student acts (contracts LAB_STUDENT_ACTS): Start, Pause, Reset, the slider and the
+  // menu stop a tour (before M2 only the follow button did).
+  studentActs: LAB_STUDENT_ACTS,
 };
