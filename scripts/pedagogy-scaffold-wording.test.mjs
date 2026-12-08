@@ -224,13 +224,21 @@ test('R2: the wildfire table passes its checks, its generated table is rowLine o
   // approved 15.
   assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), []);
   assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'withdrawn'), ['W5-W-vulnerability']);
-  assert.equal(Object.values(by).filter((s) => s === 'approved').length, 18);
+  // Unit M1 (owner's G2 answer 10a=A, 2026-12-07; was 18): the three tray-label rows W5-W-<word>-label are added, approved.
+  assert.equal(Object.values(by).filter((s) => s === 'approved').length, 21);
+  assert.deepEqual(d.rows.filter((r) => /^W5-W-(hazard|impact|risk)-label$/.test(r.id)).map((r) => [r.id, r.text, r.status]), [
+    ['W5-W-hazard-label', 'Hazard', 'approved'],
+    ['W5-W-impact-label', 'Impact', 'approved'],
+    ['W5-W-risk-label', 'Risk', 'approved'],
+  ]);
   assert.deepEqual(d.rows.filter((r) => ['W5-W-hazard', 'W5-W-impact', 'W5-W-risk'].includes(r.id)).map((r) => [r.text, r.parts]), [
     ['Hazard: anything that can harm people or the environment; for wildfires, fire and smoke.', []],
     ['Impact: what a hazard does, such as homes burning.', []],
     ['Risk: how likely a hazard is to cause an impact.', []],
   ]);
-  for (const r of d.rows) if (r.status === 'approved') assert.match(r.approvedBy.answer, /docs\/completion\/019-R1\.md/);
+  // Unit M1 (owner's G2 answer 10a=A, 2026-12-07; was: every approved row's answer names docs/completion/019-R1.md). The
+  // three tray-label rows are the owner's G2 answer, so their answer names docs/completion/019-G2-review.md, item 10a.
+  for (const r of d.rows) if (r.status === 'approved') assert.match(r.approvedBy.answer, /-label$/.test(r.id) ? /docs\/completion\/019-G2-review\.md, .*item 10a: A/ : /docs\/completion\/019-R1\.md/);
 });
 
 test('R2: the check refuses a changed approved word, an id not W<n>-W-<name>, and a draft whose words differ from its A cell', () => {
@@ -337,18 +345,31 @@ test('L8: the ask:link rows are 1 draft W-LK-*, outside every other list; their 
 // Plan 019, unit F3: the words of wildfire's glosses (W4-W-*), under the wildfire document's own key `glosses`: all draft
 // (the owner's alone), checked by W0's rules, written to their own table; the wildfire resource table unchanged.
 import { WILDFIRE_GLOSS_TS_OUT, renderWildfireGlossTs } from './pedagogy-scaffold-wording.mjs';
-test('F3: the gloss rows are 7 draft W4-W-*, outside the resource rows; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
+// Unit M1 (owner's G2 marks, 2026-12-07; was "7 draft W4-W-*", every status 'draft', and the refusal of an approved gloss
+// row /W4-W-drought: a gloss row is approved/). Now all 7 are approved with the chosen cell's words; the B words of
+// wind-direction, spark and graph are pinned; the check refuses a withdrawn gloss row, and an approved one whose text is
+// neither cell's words.
+test('F3: the gloss rows are 7 approved W4-W-* (M1), outside the resource rows; their table is rowLine of each; the check refuses a withdrawn row, words in neither cell, a bad id and a repeated id', () => {
   const d = wdoc();
-  assert.deepEqual(d.glosses.map((r) => [r.id, r.status, r.section]), ['drought', 'vegetation', 'terrain', 'wind-speed', 'wind-direction', 'spark', 'graph'].map((n) => [`W4-W-${n}`, 'draft', 'W4-W']));
+  assert.deepEqual(d.glosses.map((r) => [r.id, r.status, r.section]), ['drought', 'vegetation', 'terrain', 'wind-speed', 'wind-direction', 'spark', 'graph'].map((n) => [`W4-W-${n}`, 'approved', 'W4-W']));
+  assert.deepEqual(d.glosses.filter((r) => ['W4-W-wind-direction', 'W4-W-spark', 'W4-W-graph'].includes(r.id)).map((r) => r.text), [
+    'Rotate the arrow in the compass to set the wind direction.',
+    'Each spark you place starts a fire there.',
+    'The graph shows the acres burned in each zone as the hours go by.',
+  ]);
+  for (const r of d.glosses) assert.match(r.approvedBy.answer, /019-G2-review\.md/);
   assert.ok(d.rows.every((r) => !r.id.startsWith('W4-W-')));
   const ts = read(WILDFIRE_GLOSS_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.glosses.map(rowLine));
   assert.equal(renderWildfireGlossTs(d), ts);
   assert.ok(!read(WILDFIRE_TS_OUT).includes('W4-W-'));
   const mut = (fn, re) => { const x = wdoc(); fn(x); assert.ok(checkWildfireTable(x).some((e) => re.test(e)), String(re)); };
-  mut((x) => { const r = x.glosses[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W4-W-drought: a gloss row is approved/);
+  mut((x) => { const r = x.glosses[0]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W4-W-drought: a gloss row is withdrawn/);
+  mut((x) => { x.glosses[5].text = 'A spark starts a fire.'; }, /W4-W-spark: an approved gloss row's text is neither its A cell's words nor its B cell's/);
+  mut((x) => { delete x.glosses[5].approvedBy; }, /W4-W-spark: approved with no approvedBy/);
   mut((x) => { x.glosses[0].id = 'W4-W-Drought'; }, /row id "W4-W-Drought" is not W4-W-<name>/);
   mut((x) => { x.glosses.push({ ...x.glosses[0] }); }, /row id W4-W-drought appears twice/);
   mut((x) => { x.glosses = {}; }, /glosses is not a list/);
-  mut((x) => { x.glosses[0].text = 'Drought is dry weather.'; }, /W4-W-drought: text and parts are not what the draft cell holds/);
+  // Unit M1: a draft gloss row is still held to its draft cell (shown on a copy set back to draft).
+  mut((x) => { const r = x.glosses[0]; r.status = 'draft'; delete r.approvedBy; r.text = 'Drought is dry weather.'; }, /W4-W-drought: text and parts are not what the draft cell holds/);
 });

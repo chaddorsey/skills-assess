@@ -5,7 +5,8 @@
 //
 // Plan 019, unit F3: it mounts on any simulation whose curriculum declares the `glosses` member (K7): flood's
 // (curricula/geo-flood-678/glosses.ts) and wildfire's (curricula/wildfire-830/glosses.ts, generated from
-// docs/pedagogy/store/authored/glosses-wildfire.json, PROPOSED, every row a draft). The simulation's facts member is
+// docs/pedagogy/store/authored/glosses-wildfire.json; APPROVED at unit M1, the owner's G2 marks 2026-12-07, every row
+// approved, so wildfire's glosses show with glosses=1 alone, unmarked; was PROPOSED, every row a draft). The simulation's facts member is
 // needed only by a table with a moment-timed gloss (`seenFlooded`: flood's floodplain), as resources.ts asks since R2;
 // wildfire's table has none, and wildfire's facts are not on its adapter (plan 019 F2, amended 2026-12-07). A table's
 // own trigger events also end a showing gloss (GLOSS_ACT_EVENTS holds flood's; flood's triggers are all in it, so

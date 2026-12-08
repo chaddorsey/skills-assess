@@ -1,13 +1,20 @@
 {
-  "_about": "Plan 019, unit F3 (docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md, \"F3\"): wildfire's glosses, PROPOSED. A gloss is an interface caption beside one anchor, shown the first time in a page visit that the student uses that control or display (plan 018 P3, apps/activity/src/features/glosses.ts). One entry per gloss: the logged student-event that brings it (`when`: the event's name and, for ZoneUpdated and WindUpdated, the data key that says which control was used), the anchor it stands beside, the wording rows it shows (W4-W-*, all draft, in docs/pedagogy/store/authored/scaffold-wording-wildfire.json under `glosses`), and the owner-approved affordance whose `use` names that same event and key and whose targets name that anchor (docs/pedagogy/store/authored/affordances-wildfire.json, APPROVED 2026-12-04): that is the record that wildfire logs the event. Read by scripts/pedagogy-glosses.mjs, which checks every entry against those files and writes apps/activity/src/curricula/wildfire-830/glosses.ts (WILDFIRE_GLOSSES, the wildfire curriculum's `glosses` member, K7) and the owner's review sheet docs/pedagogy/review/glosses-wildfire.md. Nothing here is shown without glosses=1, and no word without drafts=1 (every row is a draft). Status PROPOSED until the owner marks the sheet; the marks are then entered here and in the wording rows, never in the sheet.",
+  "_about": "Plan 019, unit F3 (docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md, \"F3\"): wildfire's glosses, PROPOSED. A gloss is an interface caption beside one anchor, shown the first time in a page visit that the student uses that control or display (plan 018 P3, apps/activity/src/features/glosses.ts). One entry per gloss: the logged student-event that brings it (`when`: the event's name and, for ZoneUpdated and WindUpdated, the data key that says which control was used), the anchor it stands beside, the wording rows it shows (W4-W-*, all draft, in docs/pedagogy/store/authored/scaffold-wording-wildfire.json under `glosses`), and the owner-approved affordance whose `use` names that same event and key and whose targets name that anchor (docs/pedagogy/store/authored/affordances-wildfire.json, APPROVED 2026-12-04): that is the record that wildfire logs the event. Read by scripts/pedagogy-glosses.mjs, which checks every entry against those files and writes apps/activity/src/curricula/wildfire-830/glosses.ts (WILDFIRE_GLOSSES, the wildfire curriculum's `glosses` member, K7) and the owner's review sheet docs/pedagogy/review/glosses-wildfire.md. Nothing here is shown without glosses=1, and no word without drafts=1 (every row is a draft). Status PROPOSED until the owner marks the sheet; the marks are then entered here and in the wording rows, never in the sheet. Amended 2026-12-07 by unit M1 (docs/completion/M1.md): the owner's G2 marks (docs/completion/019-G2-review.md, item 2) are entered: status APPROVED, reviewed_by_owner true, the `review` record, each gloss's `owner`; every row it shows is approved, so with glosses=1 the glosses show without drafts=1, unmarked.",
   "date": "2026-12-07",
   "sim": "wildfire-model",
   "curriculum": "wildfire-830",
-  "status": "PROPOSED",
-  "reviewed_by_owner": false,
+  "status": "APPROVED",
+  "reviewed_by_owner": true,
   "wording": "docs/pedagogy/store/authored/scaffold-wording-wildfire.json",
   "affordances": "docs/pedagogy/store/authored/affordances-wildfire.json",
   "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+  "review": {
+    "date": "2026-12-07",
+    "by": "the owner",
+    "how": "Answered on the G2 review page (https://claude.ai/artifact/R6jx6t2WvrJkt17AMpjDRQ), item 2 of the owner's G2 answers, recorded verbatim in docs/completion/019-G2-review.md, section \"Owner's answers (2026-12-07, verbatim, pasted from the G2 review page ...)\", with what each letter means. Entered by unit M1 (docs/completion/M1.md).",
+    "answer": "2. Wildfire glosses (seven draft lines): drought=A, vegetation=A, terrain=A, wind-speed=A, wind-direction=B, spark=B (changed), graph=B (changed)",
+    "applied": "Every gloss row (W4-W-*, docs/pedagogy/store/authored/scaffold-wording-wildfire.json, `glosses`) is approved with the chosen cell's words exactly: A for drought, vegetation, terrain and wind-speed; B for wind-direction (\"Rotate the arrow in the compass to set the wind direction.\"), spark (\"Each spark you place starts a fire there.\") and graph (\"The graph shows the acres burned in each zone as the hours go by.\"). Spark and graph differ from the best guess (A). Which event, anchor and row each gloss uses is unchanged. With glosses=1 (already in wildfire's defaults profile) the glosses now show without drafts=1, unmarked."
+  },
   "glosses": [
     {
       "id": "drought",
@@ -21,7 +28,8 @@
       "anchor": "terrain-panel-container",
       "affordance": "drought",
       "basis": "The drought slider logs ZoneUpdated {zone, moisture} when released (upstream terrain-panel DroughtSelector onChangeCommitted); the panel is open then, so its anchor is on screen. The slider has no anchor of its own (WILDFIRE_ANCHORS), so the box stands beside the panel that holds it.",
-      "bestGuess": "A: the module's own definition (a2p3's text), short enough for a caption."
+      "bestGuess": "A: the module's own definition (a2p3's text), short enough for a caption.",
+      "owner": "A (2026-12-07): \"Drought is a long period of unusually dry weather.\""
     },
     {
       "id": "vegetation",
@@ -35,7 +43,8 @@
       "anchor": "terrain-panel-container",
       "affordance": "vegetation",
       "basis": "The vegetation slider logs ZoneUpdated {zone, vegetation} when released; a terrain change that forces a vegetation logs both keys, and brings this gloss and the terrain one at once (one box).",
-      "bestGuess": "A: names the three kinds the student sees on the slider; B's \"fuel\" is taught on the cards (W5-W-fire-triangle), not here."
+      "bestGuess": "A: names the three kinds the student sees on the slider; B's \"fuel\" is taught on the cards (W5-W-fire-triangle), not here.",
+      "owner": "A (2026-12-07): \"Vegetation means the plants that grow in a place, such as grass, shrubs and trees.\""
     },
     {
       "id": "terrain",
@@ -49,7 +58,8 @@
       "anchor": "terrain-panel-container",
       "affordance": "terrain",
       "basis": "The terrain choice logs ZoneUpdated {zone, terrain[, vegetation]}. Only pages whose Setup offers terrain (affordance pages a2p3, a2p4 among the curriculum's).",
-      "bestGuess": "A: the three names are Setup's own radio labels on a2p3 (Plains, Hills, Mountains)."
+      "bestGuess": "A: the three names are Setup's own radio labels on a2p3 (Plains, Hills, Mountains).",
+      "owner": "A (2026-12-07): \"Terrain is the shape of the land: plains, hills or mountains.\""
     },
     {
       "id": "wind-speed",
@@ -63,7 +73,8 @@
       "anchor": "terrain-wind",
       "affordance": "wind-speed",
       "basis": "The wind speed slider logs WindUpdated {speed} when released, on Setup's wind step (anchor terrain-wind).",
-      "bestGuess": "A: the unit (mph) is the one the page and the simulation use."
+      "bestGuess": "A: the unit (mph) is the one the page and the simulation use.",
+      "owner": "A (2026-12-07): \"Wind speed is how fast the wind blows, in miles per hour (mph).\""
     },
     {
       "id": "wind-direction",
@@ -77,7 +88,8 @@
       "anchor": "terrain-wind",
       "affordance": "wind-direction",
       "basis": "The compass logs WindUpdated {angle, direction} when let go, on Setup's wind step (anchor terrain-wind).",
-      "bestGuess": "B: a2p4 asks which way fire spreads relative to where the wind blows from (PAGES.md:638-644); A's \"from\" is the simulation's own label but leans on that question. B only says what the arrow does."
+      "bestGuess": "B: a2p4 asks which way fire spreads relative to where the wind blows from (PAGES.md:638-644); A's \"from\" is the simulation's own label but leans on that question. B only says what the arrow does.",
+      "owner": "B (2026-12-07): \"Rotate the arrow in the compass to set the wind direction.\""
     },
     {
       "id": "spark",
@@ -90,7 +102,8 @@
       "anchor": "spark-button",
       "affordance": "spark-position",
       "basis": "SparkPlaced is the student placing a spark (SparkButtonClicked only arms the tool). The box stands beside the Spark button, not the spark: a placed spark has no anchor (it is a region).",
-      "bestGuess": "A: shortest; B is equally good."
+      "bestGuess": "A: shortest; B is equally good.",
+      "owner": "B (changed) (2026-12-07): \"Each spark you place starts a fire there.\""
     },
     {
       "id": "graph",
@@ -103,7 +116,8 @@
       "anchor": "right-panel",
       "affordance": "graph",
       "basis": "ChartTabShown is logged at every showing of the graph; only the student's (actor student) brings a gloss, as every gloss. The box stands beside the open graph panel (anchor right-panel).",
-      "bestGuess": "A: a2p4's own words. B adds the time axis; the axis reads thousands of acres, which neither says."
+      "bestGuess": "A: a2p4's own words. B adds the time axis; the axis reads thousands of acres, which neither says.",
+      "owner": "B (changed) (2026-12-07): \"The graph shows the acres burned in each zone as the hours go by.\""
     }
   ],
   "notBuilt": [

@@ -23,8 +23,11 @@
 // a gloss id is repeated or not lower-case words; a row is not a W4-W row of the wording table's `glosses`, or is used
 // twice; the anchor is not a wildfire anchor; the affordance is not in the approved table, or its `use` is not a
 // student-event with this event and data key (so: an event wildfire does not log, by the owner-approved record, is
-// refused), or its targets do not name the anchor; the affordance is on none of the curriculum's pages.
-// Output bytes depend on the inputs only.
+// refused), or its targets do not name the anchor; the affordance is on none of the curriculum's pages. Unit M1 (the
+// owner's G2 marks, 2026-12-07; docs/completion/M1.md): a gloss's `owner` (the owner's mark, as the sheet's Owner line
+// shows it) is a non-empty string; an APPROVED file has an owner mark on every gloss, a `review` record (date, by, how,
+// the owner's answer verbatim, how it was applied) and no draft row among its glosses' rows; a PROPOSED file has neither
+// mark nor record. Output bytes depend on the inputs only.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -92,6 +95,17 @@ export function checkGlosses({ doc, wording, affordances }, { anchors = ANCHORS,
     if (typeof g.bestGuess !== 'string' || !g.bestGuess) e(`${id}: no best guess`);
   }
   for (const r of rows.keys()) if (!used.has(r)) e(`row ${r} is used by no gloss`);
+  // Unit M1: the owner's marks.
+  for (const g of doc.glosses || []) {
+    if (g.owner !== undefined && (typeof g.owner !== 'string' || !g.owner)) e(`${g.id}: owner is not the owner's mark`);
+    if (approved && g.owner === undefined) e(`${g.id}: APPROVED with no owner mark`);
+    if (proposed && g.owner !== undefined) e(`${g.id}: an owner mark on a PROPOSED file`);
+    if (approved) for (const r of g.rows || []) if (rows.get(r)?.status === 'draft') e(`${g.id}: row ${r} is still a draft in an APPROVED file`);
+  }
+  const rv = doc.review;
+  const isObj = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);
+  if (approved && (!isObj(rv) || ['date', 'by', 'how', 'answer', 'applied'].some((k) => typeof rv[k] !== 'string' || !rv[k]))) e('APPROVED with no review record (date, by, how, answer, applied)');
+  if (proposed && rv !== undefined) e('a review record on a PROPOSED file');
   return errs;
 }
 
@@ -103,7 +117,8 @@ export function renderTs({ doc }) {
     '//',
     `// Plan 019, unit F3: wildfire's glosses (${doc.status}; reviewed by the owner: ${doc.reviewed_by_owner ? 'yes' : 'no'}), the wildfire curriculum's`,
     '// `glosses` member (K7), read by apps/activity/src/features/glosses.ts behind glosses=1. Each line names a wording row',
-    '// (contracts WILDFIRE_GLOSS_WORDS, rows W4-W-*), shown only as that row allows (drafts only with drafts=1, marked).',
+    '// (contracts WILDFIRE_GLOSS_WORDS, rows W4-W-*), shown only as that row allows (approved: shown; drafts only with',
+    '// drafts=1, marked).',
     '// Data only: this file imports a type and nothing else.',
     '',
     'import type { GlossSpec } from "../geo-flood-678/glosses";',
@@ -126,8 +141,17 @@ export function renderSheet({ doc, wording }) {
     `\`${doc.wording}\` (its \`glosses\`). Do not edit by hand: the owner's marks are entered in those files and the sheet is`,
     'generated again.',
     '',
-    `**Status:** ${doc.status}; reviewed by the owner: ${doc.reviewed_by_owner ? 'yes' : 'no'}. Every row is a **draft**: no student sees`,
-    'these words. They show only on a wildfire page with `glosses=1&drafts=1`, each line marked "[draft]".',
+    ...(doc.review
+      ? [
+          `**Status:** ${doc.status}; reviewed by the owner: yes. Every row is **approved**: with \`glosses=1\` its words show on a`,
+          'wildfire page without `drafts=1`, unmarked.',
+          '',
+          `**The owner's review** (${doc.review.date}, ${doc.review.by}): ${doc.review.how} The owner's answer, verbatim: ${doc.review.answer} Applied: ${doc.review.applied}`,
+        ]
+      : [
+          `**Status:** ${doc.status}; reviewed by the owner: ${doc.reviewed_by_owner ? 'yes' : 'no'}. Every row is a **draft**: no student sees`,
+          'these words. They show only on a wildfire page with `glosses=1&drafts=1`, each line marked "[draft]".',
+        ]),
     '',
     '**What a gloss is** (plan 018 P3, `apps/activity/src/features/glosses.ts`): a small caption beside one control or display,',
     'shown the first time in a page visit that the student uses it, never again in that visit, never over a control, and',
@@ -153,7 +177,8 @@ export function renderSheet({ doc, wording }) {
       L.push(`  - **Flag:** ${r.flag}`);
     }
     L.push(`- **Best guess:** ${g.bestGuess}`);
-    L.push('- **Owner:**', '');
+    // Unit M1: the owner's mark on its line (empty while PROPOSED).
+    L.push(g.owner ? `- **Owner:** ${g.owner}` : '- **Owner:**', '');
   }
   L.push('---', '', '## Not built (for the record; nothing to answer unless you want one)', '');
   L.push('| What | Why not |', '|---|---|');
