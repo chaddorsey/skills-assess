@@ -92,6 +92,10 @@ export const WILDFIRE_GLOSS_SECTION = 'W4-W';
 export const WILDFIRE_ID = /^W\d+-W-[a-z0-9-]+$/;
 const APPROVED_FLOOD = 'docs/pedagogy/store/approved-statements-flood.json';
 export const STATUSES = ['draft', 'approved', 'approved-reuse', 'withdrawn'];
+// Plan 019, unit M2 (the owner's G2 mark 5=A, 2026-12-07): the starter, companion and Lab lists, drafted one row at a
+// time and "every one a draft" until then, may now hold rows the owner approved (checkRows then asks for `approvedBy`
+// naming the sheet and the answer). Was: every row of those lists `draft`.
+export const DRAFT_OR_APPROVED = ['draft', 'approved'];
 export const FORBIDDEN = ['correct', 'incorrect', 'wrong', 'failed', 'mistake', 'properly', 'fair', 'confounded'];
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
@@ -129,7 +133,7 @@ export function checkTable(doc, readFile = readRoot) {
     if (!Array.isArray(doc.starters)) e('starters is not a list');
     else {
       checkRows(doc.starters, { idRe: STARTER_ID, idShape: 'W-ST-<name>', sections: new Set([STARTER_SECTION]), seen, statementWords, readFile, e });
-      for (const r of doc.starters) if (r.status !== 'draft') e(`${r.id}: a starter row is ${r.status}; F1 drafts them, and only the owner's marks change a status`);
+      for (const r of doc.starters) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a starter row is ${r.status}; F1 drafts them, and only the owner's marks change a status`);
     }
   }
   // Plan 016, unit L2: the model tabs' rows (W-CO-*), kept under their own key, checked as the starter rows are; every one
@@ -138,7 +142,7 @@ export function checkTable(doc, readFile = readRoot) {
     if (!Array.isArray(doc.companions)) e('companions is not a list');
     else {
       checkRows(doc.companions, { idRe: COMPANION_ID, idShape: 'W-CO-<name>', sections: new Set([COMPANION_SECTION]), seen, statementWords, readFile, e });
-      for (const r of doc.companions) if (r.status !== 'draft') e(`${r.id}: a companion row is ${r.status}; L2 drafts them, and only the owner's marks change a status`);
+      for (const r of doc.companions) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a companion row is ${r.status}; L2 drafts them, and only the owner's marks change a status`);
     }
   }
   // Plan 016, unit L4: the Lab's starter rows (W-ST-lab-*), under their own key, checked as the starter rows are (ids
@@ -147,7 +151,7 @@ export function checkTable(doc, readFile = readRoot) {
     if (!Array.isArray(doc.labStarters)) e('labStarters is not a list');
     else {
       checkRows(doc.labStarters, { idRe: LAB_STARTER_ID, idShape: 'W-ST-lab-<name>', sections: new Set([STARTER_SECTION]), seen, statementWords, readFile, e });
-      for (const r of doc.labStarters) if (r.status !== 'draft') e(`${r.id}: a Lab starter row is ${r.status}; L4 drafts them, and only the owner's marks change a status`);
+      for (const r of doc.labStarters) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a Lab starter row is ${r.status}; L4 drafts them, and only the owner's marks change a status`);
     }
   }
   // Plan 016, unit L6a: the Lab run card's rows (W-RC-lab-*), under their own key, checked as the starter rows are (ids
@@ -156,7 +160,7 @@ export function checkTable(doc, readFile = readRoot) {
     if (!Array.isArray(doc.labRunCard)) e('labRunCard is not a list');
     else {
       checkRows(doc.labRunCard, { idRe: LAB_RUN_CARD_ID, idShape: 'W-RC-lab-<name>', sections: new Set([LAB_RUN_CARD_SECTION]), seen, statementWords, readFile, e });
-      for (const r of doc.labRunCard) if (r.status !== 'draft') e(`${r.id}: a Lab run card row is ${r.status}; L6a drafts them, and only the owner's marks change a status`);
+      for (const r of doc.labRunCard) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a Lab run card row is ${r.status}; L6a drafts them, and only the owner's marks change a status`);
     }
   }
   // Plan 016, unit L6c (b): the Lab run choice label's rows (W-CH-lab-*), under their own key, checked as the starter rows
@@ -165,7 +169,7 @@ export function checkTable(doc, readFile = readRoot) {
     if (!Array.isArray(doc.labChoices)) e('labChoices is not a list');
     else {
       checkRows(doc.labChoices, { idRe: LAB_CHOICE_ID, idShape: 'W-CH-lab-<name>', sections: new Set([LAB_CHOICE_SECTION]), seen, statementWords, readFile, e });
-      for (const r of doc.labChoices) if (r.status !== 'draft') e(`${r.id}: a Lab choice row is ${r.status}; L6c (b) drafts them, and only the owner's marks change a status`);
+      for (const r of doc.labChoices) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a Lab choice row is ${r.status}; L6c (b) drafts them, and only the owner's marks change a status`);
     }
   }
   // Plan 016, unit L8: the ask:link rows (W-LK-*), under their own key, checked as the starter rows are (ids unique
@@ -174,7 +178,7 @@ export function checkTable(doc, readFile = readRoot) {
     if (!Array.isArray(doc.labLink)) e('labLink is not a list');
     else {
       checkRows(doc.labLink, { idRe: LAB_LINK_ID, idShape: 'W-LK-<name>', sections: new Set([LAB_LINK_SECTION]), seen, statementWords, readFile, e });
-      for (const r of doc.labLink) if (r.status !== 'draft') e(`${r.id}: an ask:link row is ${r.status}; L8 drafts them, and only the owner's marks change a status`);
+      for (const r of doc.labLink) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: an ask:link row is ${r.status}; L8 drafts them, and only the owner's marks change a status`);
     }
   }
   for (const s of doc.sections || []) if (!/^W\d+$/.test(s.id)) e(`section id "${s.id}"`);

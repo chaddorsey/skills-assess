@@ -10,5 +10,5 @@
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const LAB_CHOICE_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-CH-lab-run","status":"draft","text":"Water close-up, run {n}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CH-lab-run","status":"approved","text":"Water close-up, run {n}","parts":[],"statement":null,"placeConfirmed":false},
 ];

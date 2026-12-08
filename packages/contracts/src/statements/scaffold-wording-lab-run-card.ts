@@ -9,6 +9,6 @@
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const LAB_RUN_CARD_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-RC-lab-template","status":"draft","text":"Starting Water Level: {level}","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-RC-lab-rain","status":"draft","text":"Rain amount: {value}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-RC-lab-template","status":"approved","text":"Starting Water Level: {level}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-RC-lab-rain","status":"approved","text":"Rain amount: {value}","parts":[],"statement":null,"placeConfirmed":false},
 ];

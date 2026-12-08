@@ -4,6 +4,8 @@
 // `thinking` entry whose `starter` ids are in flood's declared vocabulary and whose text is that sentence. Then free
 // text alone (a hand edit) saves a second version with no `starter`. With starters=1 but no drafts=1 the starter's
 // rows (all draft: the owner's alone) are not shown, and the box is the free-text box.
+// Plan 019, unit M2 (the owner's G2 mark 5=A, 2026-12-07): the starter rows are approved, so the starter is unmarked,
+// and with starters=1 alone it is shown (the second test).
 // Nothing here touches the simulation: the test presses nothing in it.
 //
 // Bounded (plan 019 F1 brief): each test at most 5 minutes; every wait has its own timeout.
@@ -38,8 +40,9 @@ test("starters=1 and drafts=1 on A2P1: a chosen starter fills the sentence and i
 
   const starter = page.getByTestId("flood-words-starter");
   await expect(starter).toBeVisible({ timeout: STEP_MS });
-  await expect(starter).toHaveAttribute("data-wording", "draft", { timeout: STEP_MS });
-  await expect(starter.locator("legend")).toHaveText("Or start from a sentence [draft]", { timeout: STEP_MS });
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: data-wording "draft", legend "Or start from a sentence [draft]"): approved, unmarked.
+  await expect(starter).not.toHaveAttribute("data-wording", /.*/, { timeout: STEP_MS });
+  await expect(starter.locator("legend")).toHaveText("Or start from a sentence", { timeout: STEP_MS });
   // The lists offer exactly the declared ids (after the empty choice).
   for (const [slot, ids] of [["variable", VARIABLES], ["outcome", OUTCOMES], ["direction", DIRECTIONS]] as const) {
     const values = await page.getByTestId(`flood-words-starter-${slot}`).locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
@@ -75,11 +78,14 @@ test("starters=1 and drafts=1 on A2P1: a chosen starter fills the sentence and i
   expect(errors).toEqual([]);
 });
 
-test("starters=1 without drafts=1: the draft rows are not shown, and the box is the free-text box", async ({ page }) => {
+// Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "starters=1 without drafts=1: the draft rows are not shown, and the box is the free-text
+// box", flood-words-starter count 0): the rows are approved, so the starter shows without drafts=1, unmarked.
+test("starters=1 without drafts=1: the starter is shown, unmarked (its rows approved, unit M2)", async ({ page }) => {
   test.setTimeout(TEST_MS);
   await page.goto(`${BASE}&starters=1`, { waitUntil: "commit", timeout: LOAD_MS });
   await ready(page);
   await expect(page.getByTestId("flood-words-text")).toBeVisible({ timeout: STEP_MS });
-  await expect(page.getByTestId("flood-words-starter")).toHaveCount(0, { timeout: STEP_MS });
+  await expect(page.getByTestId("flood-words-starter")).toHaveCount(1, { timeout: STEP_MS });
+  await expect(page.getByTestId("flood-words-starter").locator("legend")).toHaveText("Or start from a sentence", { timeout: STEP_MS });
   await expect(page.getByTestId("flood-words")).not.toContainText("[draft]", { timeout: STEP_MS });
 });

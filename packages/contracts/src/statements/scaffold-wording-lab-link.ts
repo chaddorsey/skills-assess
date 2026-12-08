@@ -8,5 +8,5 @@
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const LAB_LINK_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-LK-ask-link","status":"draft","text":"Which of your saved runs shows why?","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-LK-ask-link","status":"approved","text":"Which of your saved runs shows why?","parts":[],"statement":null,"placeConfirmed":false},
 ];

@@ -24,11 +24,12 @@ describe("companion: the switch and the declaration", () => {
     const c = companionChoice(`${OPEN}&drafts=1&companion=lab:a2p5`, flood, "open", lookup);
     expect(c?.ok).toBe(true);
     if (!c?.ok) return;
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: each label and the reason draft: true): approved, unmarked.
     expect(c.tabs.map((t) => [t.id, t.words.text, t.words.draft])).toEqual([
-      ["host", "Town model", true],
-      ["lab:a2p5", "Water close-up: water table", true],
+      ["host", "Town model", false],
+      ["lab:a2p5", "Water close-up: water table", false],
     ]);
-    expect(c.running).toEqual({ text: "Pause or finish the run to switch models.", draft: true });
+    expect(c.running).toEqual({ text: "Pause or finish the run to switch models.", draft: false });
     expect(c.companions.map((x) => [x.adapter, x.page.id])).toEqual([[lab, "a2p5"]]);
   });
 
@@ -37,10 +38,12 @@ describe("companion: the switch and the declaration", () => {
       ok: false,
       reason: 'the page "a2p6" of the simulation "flooding-model" hosts no companion (its curriculum declares none for it)',
     });
-    expect(companionChoice(`${OPEN}&companion=lab:a2p5`, flood, "open", lookup)).toEqual({
-      ok: false,
-      reason: "the words of W-CO-tab-flooding-model are not approved (a draft shows only with drafts=1)",
-    });
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: without drafts=1 refused, { ok: false, reason: "the words of
+    // W-CO-tab-flooding-model are not approved (a draft shows only with drafts=1)" }): the labels are approved, so the
+    // switch is offered without drafts=1, its words unmarked.
+    const plain = companionChoice(`${OPEN}&companion=lab:a2p5`, flood, "open", lookup);
+    expect(plain?.ok).toBe(true);
+    if (plain?.ok) expect(plain.tabs.map((t) => [t.words.text, t.words.draft])).toEqual([["Town model", false], ["Water close-up: water table", false]]);
     expect(companionChoice(`${OPEN}&drafts=1&companion=lab:a9p9`, flood, "open", lookup)).toMatchObject({ ok: false, reason: expect.stringContaining("does not host lab:a9p9") });
     expect(companionChoice("?sim=lab&page=a2p5&drafts=1&companion=lab:a3p2", lab, "a2p5", lookup)).toMatchObject({ ok: false, reason: expect.stringContaining("hosts no companion") });
     expect(companionChoice(OPEN, flood, "open", lookup)).toBeNull();

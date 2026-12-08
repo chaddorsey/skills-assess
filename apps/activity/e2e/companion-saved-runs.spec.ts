@@ -121,7 +121,8 @@ test("the companion page's shelf: a flood run and a Lab run saved, both cards, t
   expect(await cards.evaluateAll((li) => li.map((x) => x.getAttribute("data-item")))).toEqual([labSaved.item, floodSaved.item]);
   const models = await savedRuns(page, "cards");
   console.log("L6C-CARDS", JSON.stringify(models));
-  expect(models[0].setup).toEqual(["Starting Water Level: Low [draft]", "Rain amount: 0.5 [draft]"]);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: each line ending " [draft]").
+  expect(models[0].setup).toEqual(["Starting Water Level: Low", "Rain amount: 0.5"]);
   expect(models[1].setup.some((l: string) => l.startsWith("Rain amount"))).toBe(false);
   const savedEntries = (await record(page)).filter((e) => e.kind === "saved");
   expect(savedEntries.map((e) => e.frame ?? null)).toEqual([null, "lab"]);
@@ -236,11 +237,12 @@ test("L6c (b): the companion page's card cites a saved, completed Lab run as {ki
   // The choices: flood's (none completed), then the Lab item with its draft label.
   const runs = await page.evaluate(() => (window as any).__hazbot.statement.runs());
   console.log("L6D-STATEMENT-RUNS", JSON.stringify(runs));
-  expect(runs).toEqual([{ run: 1, label: "Water close-up, run 1 [draft]", description: "", item: labSaved.item }]);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "Water close-up, run 1 [draft]").
+  expect(runs).toEqual([{ run: 1, label: "Water close-up, run 1", description: "", item: labSaved.item }]);
   await expect(card.getByTestId("statement-agree")).toBeEnabled({ timeout: STEP_MS });
   await card.getByTestId("statement-agree").click();
   const select = card.getByTestId("statement-run");
-  await expect(select.locator(`option[value="item:${labSaved.item}"]`)).toHaveText("Water close-up, run 1 [draft]");
+  await expect(select.locator(`option[value="item:${labSaved.item}"]`)).toHaveText("Water close-up, run 1"); // Unit M2 (was "Water close-up, run 1 [draft]").
   await select.selectOption(`item:${labSaved.item}`);
   await card.getByTestId("statement-use-run").click();
   await expect.poll(async () => (await record(page)).filter((e) => e.kind === "statement" && e.response !== null).length, { timeout: STEP_MS }).toBe(1);

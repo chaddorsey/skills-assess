@@ -9,8 +9,8 @@
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const FLOOD_COMPANION_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-CO-tab-flooding-model","status":"draft","text":"Town model","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CO-tab-lab-a2p5","status":"draft","text":"Water close-up: water table","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CO-tab-lab-a3p2","status":"draft","text":"Water close-up: farm and pavement","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CO-running","status":"draft","text":"Pause or finish the run to switch models.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CO-tab-flooding-model","status":"approved","text":"Town model","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CO-tab-lab-a2p5","status":"approved","text":"Water close-up: water table","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CO-tab-lab-a3p2","status":"approved","text":"Water close-up: farm and pavement","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CO-running","status":"approved","text":"Pause or finish the run to switch models.","parts":[],"statement":null,"placeConfirmed":false},
 ];

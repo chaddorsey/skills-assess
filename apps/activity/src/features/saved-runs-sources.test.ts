@@ -114,7 +114,8 @@ describe("L6c: one source per frame on a companion page", () => {
     // Both cards; the Lab's by the Lab member (its draft setup lines), the flood run's by flood's.
     const cards = m.debug.savedRuns.cards() as { item: string; setup: string[]; kindLabel: string }[];
     expect(cards.map((c) => c.item)).toEqual([labItem, floodItem]);
-    expect(cards[0]!.setup).toEqual(["Starting Water Level: Low [draft]", "Rain amount: 0.5 [draft]"]);
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: each line ending " [draft]"): approved, unmarked.
+    expect(cards[0]!.setup).toEqual(["Starting Water Level: Low", "Rain amount: 0.5"]);
     expect(cards[0]!.kindLabel).toBe(SAVED_RUNS_WORDS.running);
     expect(cards[1]!.setup.some((l) => l.includes("Rain amount"))).toBe(false);
     expect([...document.querySelectorAll('[data-testid="saved-card"]')].map((li) => li.getAttribute("data-item"))).toEqual([labItem, floodItem]);

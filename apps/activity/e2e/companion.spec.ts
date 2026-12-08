@@ -5,7 +5,8 @@
 // one Lab iframe is visible and the flood iframe has `display: none`; with the flood run `running` the Lab tab is
 // `disabled` and its reason element is visible (owner answer O2b); a point at `lab:rain-slider` while the flood frame
 // is shown is rejected `refused`, "that model is not in view". On page a2p6 the switch is refused
-// (`window.__hazbot.companionRefused` set); without drafts=1 it is refused too (the tab labels are drafts, OL4).
+// (`window.__hazbot.companionRefused` set); without drafts=1 it was refused too (the tab labels were drafts, OL4) until
+// plan 019 unit M2 approved them (the owner's G2 mark 5=A): now offered without drafts=1, unmarked.
 //
 // The spec plays the student only: it presses the flood model's Start/Pause button, the Lab shell's Start/Pause button
 // and our tabs, as a student would. Hazbot's actions are dispatched from the `script` source. Pictures at 1440 x 900 and
@@ -81,11 +82,14 @@ async function labReady(page: Page): Promise<void> {
 test.describe("refusals", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("companion=lab:a2p5 is refused on a2p6 (no companion declared there) and on the open page without drafts=1; nothing of it is created", async ({ page }) => {
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "... is refused on a2p6 (no companion declared there) and on the open page without
+  // drafts=1", the second case `${OPEN}&companion=lab:a2p5` refused with "the words of W-CO-tab-flooding-model are not
+  // approved (a draft shows only with drafts=1)"): the tab labels are approved, so without drafts=1 the switch is offered,
+  // its tabs unmarked (asserted at the end of this test); only the a2p6 refusal remains.
+  test("companion=lab:a2p5 is refused on a2p6 (no companion declared there); on the open page without drafts=1 it is offered, unmarked (unit M2)", async ({ page }) => {
     test.setTimeout(TEST_MS);
     for (const [url, reason] of [
       ["/?sim=flooding-model&page=a2p6&drafts=1&companion=lab:a2p5", 'the page "a2p6" of the simulation "flooding-model" hosts no companion (its curriculum declares none for it)'],
-      [`${OPEN}&companion=lab:a2p5`, "the words of W-CO-tab-flooding-model are not approved (a draft shows only with drafts=1)"],
     ] as const) {
       await page.goto(url, { timeout: LOAD_MS });
       await expect.poll(() => page.evaluate(() => (window as any).__hazbot?.companionRefused ?? null), { timeout: LOAD_MS, intervals: [250] }).toBe(reason);
@@ -94,6 +98,12 @@ test.describe("refusals", () => {
       expect(await labIframes(page)).toBe(0);
       await expect(page.getByTestId("surface")).not.toHaveAttribute("data-companion", /.*/);
     }
+    // Unit M2: without drafts=1 on the open page, the tab row is there, its labels unmarked; no Lab frame before a press.
+    await page.goto(`${OPEN}&companion=lab:a2p5`, { timeout: LOAD_MS });
+    await expect(page.getByTestId("companion-tab")).toHaveText(["Town model", "Water close-up: water table"], { timeout: LOAD_MS });
+    expect(await page.evaluate(() => (window as any).__hazbot.companionRefused ?? null)).toBeNull();
+    await expect(page.locator('[data-testid="companion-tab"][data-wording]')).toHaveCount(0);
+    expect(await labIframes(page)).toBe(0);
   });
 });
 
@@ -109,10 +119,11 @@ test.describe("1440 x 900", () => {
     const flood = page.frameLocator(SIM);
     const floodStart = flood.locator('[data-testid="start-stop-button"]');
 
-    // The tab row: the Town model, then the Lab setup, both drafts (marked); the Town model shown.
-    await expect(page.getByTestId("companion-tab")).toHaveText(["Town model [draft]", "Water close-up: water table [draft]"]);
+    // The tab row: the Town model, then the Lab setup; the Town model shown.
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: both marked "[draft]", the Lab tab data-wording "draft"): approved, unmarked.
+    await expect(page.getByTestId("companion-tab")).toHaveText(["Town model", "Water close-up: water table"]);
     await expect(page.locator(TAB("host"))).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator(TAB("lab:a2p5"))).toHaveAttribute("data-wording", "draft");
+    await expect(page.locator(TAB("lab:a2p5"))).not.toHaveAttribute("data-wording", /.*/);
     await expect(page.getByTestId("companion-reason")).toBeHidden();
     // No Lab iframe before the first tab press.
     expect(await labIframes(page)).toBe(0);
@@ -130,7 +141,8 @@ test.describe("1440 x 900", () => {
     await expect.poll(() => phaseOf(page, "host"), { timeout: STEP_MS, intervals: [250] }).toBe("running");
     await expect(page.locator(TAB("lab:a2p5"))).toBeDisabled({ timeout: STEP_MS });
     await expect(page.getByTestId("companion-reason")).toBeVisible({ timeout: STEP_MS });
-    await expect(page.getByTestId("companion-reason")).toHaveText("Pause or finish the run to switch models. [draft]");
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "... models. [draft]").
+    await expect(page.getByTestId("companion-reason")).toHaveText("Pause or finish the run to switch models.");
     await page.screenshot({ path: new URL("02-town-running-tab-disabled-1440.png", SHOTS).pathname });
     // A press on the disabled tab does nothing.
     await page.locator(TAB("lab:a2p5")).click({ force: true, timeout: STEP_MS });
@@ -211,7 +223,8 @@ test.describe("1280 x 800", () => {
     test.setTimeout(TEST_MS);
     page.setDefaultTimeout(STEP_MS);
     await bootOpen(page, "&drafts=1&companion=lab:a2p5,lab:a3p2");
-    await expect(page.getByTestId("companion-tab")).toHaveText(["Town model [draft]", "Water close-up: water table [draft]", "Water close-up: farm and pavement [draft]"]);
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: each label ending " [draft]").
+    await expect(page.getByTestId("companion-tab")).toHaveText(["Town model", "Water close-up: water table", "Water close-up: farm and pavement"]);
     await page.screenshot({ path: new URL("06-open-tabs-town-1280.png", SHOTS).pathname });
     await page.locator(TAB("lab:a3p2")).click();
     await expect(page.locator(LAB)).toHaveCount(1, { timeout: STEP_MS });

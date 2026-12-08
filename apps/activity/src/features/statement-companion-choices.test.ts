@@ -49,9 +49,11 @@ beforeEach(() => {
 
 describe("L6c (b): the Lab's choices on the companion page", () => {
   it("the draft label row: one draft row, 'Water close-up, run {n}', shown only with drafts=1 and marked", () => {
-    expect(LAB_CHOICE_WORDS.map((r) => [r.id, r.status, r.text])).toEqual([["W-CH-lab-run", "draft", "Water close-up, run {n}"]]);
-    expect(labChoiceLabel(2, "?drafts=1")).toBe("Water close-up, run 2 [draft]");
-    expect(labChoiceLabel(2, "?sim=flooding-model")).toBeNull();
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status "draft", "Water close-up, run 2 [draft]" with drafts=1 and null without): approved,
+    // unmarked, with or without drafts=1.
+    expect(LAB_CHOICE_WORDS.map((r) => [r.id, r.status, r.text])).toEqual([["W-CH-lab-run", "approved", "Water close-up, run {n}"]]);
+    expect(labChoiceLabel(2, "?drafts=1")).toBe("Water close-up, run 2");
+    expect(labChoiceLabel(2, "?sim=flooding-model")).toBe("Water close-up, run 2");
   });
 
   it("flood's choices come first, unchanged; then one per saved, completed Lab run; none for an unsaved or open span", () => {
@@ -63,16 +65,19 @@ describe("L6c (b): the Lab's choices on the companion page", () => {
     const third = labSpan(r, false); // saved, still open
     const choices = withCompanionChoices(floodRunChoices, COMPANIONS)(r.entries());
     expect(choices.slice(0, 1)).toEqual(floodRunChoices(r.entries()));
-    expect(choices.slice(1).map((c) => [c.run, c.label, c.description])).toEqual([[1, "Water close-up, run 1 [draft]", ""]]);
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "Water close-up, run 1 [draft]").
+    expect(choices.slice(1).map((c) => [c.run, c.label, c.description])).toEqual([[1, "Water close-up, run 1", ""]]);
     expect(choices.some((c) => c.item === third.item)).toBe(false);
     expect(withCompanionChoices(floodRunChoices, undefined)).toBe(floodRunChoices);
   });
 
-  it("without drafts=1 no Lab choice is offered", () => {
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "without drafts=1 no Lab choice is offered", toEqual([])): the label is approved, so the
+  // saved, completed Lab run is offered without drafts=1, unmarked.
+  it("without drafts=1 the Lab choice is offered, unmarked (its label approved, unit M2)", () => {
     window.history.replaceState(null, "", "/?sim=flooding-model&page=open&statements=1");
     const r = newRecord();
     labSpan(r, true);
-    expect(companionItemChoices(r.entries(), COMPANIONS)).toEqual([]);
+    expect(companionItemChoices(r.entries(), COMPANIONS).map((c) => [c.run, c.label])).toEqual([[1, "Water close-up, run 1"]]);
   });
 
   it("a choice's value and text; the picks as references", () => {
@@ -103,7 +108,8 @@ describe("L6c (b): the Lab's choices on the companion page", () => {
     const select = q<HTMLSelectElement>("statement-run");
     expect([...select.options].map((o) => [o.value, o.textContent])).toEqual([
       ["", select.options[0]!.textContent],
-      [`item:${saved.item}`, "Water close-up, run 1 [draft]"],
+      // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "Water close-up, run 1 [draft]").
+      [`item:${saved.item}`, "Water close-up, run 1"],
     ]);
     select.value = `item:${saved.item}`;
     q<HTMLButtonElement>("statement-use-run").click();

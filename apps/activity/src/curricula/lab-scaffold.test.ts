@@ -86,7 +86,8 @@ describe("the L8 moves (contracts claim-moves.ts, plan 016 L8)", () => {
   it("the companion's two are on no menu (machinery until plan 019 F5); ask:link's words are the draft row W-LK-ask-link", () => {
     expect([MODEL_TAB_TOUR_MOVE.menu.offered, ASK_LINK_MOVE.menu.offered]).toEqual([false, false]);
     expect(ASK_LINK_MOVE.words).toBe("draft-rows");
-    expect(LAB_LINK_WORDS.map((r) => [r.id, r.status, r.text])).toEqual([["W-LK-ask-link", "draft", "Which of your saved runs shows why?"]]);
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status "draft"): approved.
+    expect(LAB_LINK_WORDS.map((r) => [r.id, r.status, r.text])).toEqual([["W-LK-ask-link", "approved", "Which of your saved runs shows why?"]]);
   });
 
   it("a Lab menu on a2p5 built with the Lab's moves and the rule channel offers the card and the tour for ST-F-034, each with `rule`", () => {
