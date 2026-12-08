@@ -64,7 +64,7 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
   // capability row is on-capable for the Lab (curricula/capabilities.ts; docs/completion/019-DF3.md lists the rows).
   // Left out, as questions for the owner (019-DF3.md): situations=1 (refused on the Lab: its rows have no page mount),
   // triads=1, ask=1, revisit=1 (no row of their own; see the note), starters=1. Not open, open-statements, glosses,
-  // resources, nextpage (their rows are "no" for the Lab).
+  // resources, nextpage (their rows are "no" for the Lab). Unit G2d added ask, revisit, starters and situations (below).
   lab: [
     ["claims", "1"],
     ["statements", "1"],
@@ -73,6 +73,15 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["flood-ladder", "1"],
     ["drafts", "1"],
     ["family", "1"],
+    // Plan 019, unit G2d (the owner's best-guess instruction of 2026-12-07; docs/completion/019-G2d.md), appended after
+    // DF3's switches: DF3's best guesses after a Lab browser check (e2e/lab-switches.spec.ts): ask=1 and revisit=1 (the
+    // card's rules now read the Lab face's claims map, statements and seen-enough moments, not flood's), starters=1; and
+    // situations=1, now that the Lab's rows (plan 016 L8, PROPOSED) have a page mount, shown only with drafts=1 (an
+    // approved-only boot mounts nothing and refuses nothing). Still not triads=1 (the Lab's triads stay drafts, G2a).
+    ["ask", "1"],
+    ["revisit", "1"],
+    ["starters", "1"],
+    ["situations", "1"],
   ],
 };
 

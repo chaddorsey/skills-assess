@@ -11,17 +11,19 @@
 import { LAB_SEEN_ENOUGH_RULES, type SimFacts } from "@hazbot/contracts";
 import { readLabState } from "@hazbot/sim-host/sims/lab";
 import { labTimeCourseDraft } from "../../../evidence/time-course";
-import { deriveLabFacts, labRunOpen } from "./fold";
+import { deriveLabFacts, labRunOpen, labSeenEnoughMoments } from "./fold";
 import { labRulesHolding } from "./seen-enough";
 
 export interface LabFactsMember extends SimFacts<ReturnType<typeof deriveLabFacts>> {
-  readonly seenEnough: { readonly rules: typeof LAB_SEEN_ENOUGH_RULES; readonly holding: typeof labRulesHolding };
+  // Plan 019, unit G2d: `moments(entries, map)`, the record's moments in the common revisit rule's shape (./fold.ts
+  // `labSeenEnoughMoments`), read by the card's revisit=1 on a Lab page (features/flood-statement.ts).
+  readonly seenEnough: { readonly rules: typeof LAB_SEEN_ENOUGH_RULES; readonly holding: typeof labRulesHolding; readonly moments: typeof labSeenEnoughMoments };
   readonly series: { readonly read: typeof readLabState; readonly draft: typeof labTimeCourseDraft };
 }
 
 export const labFacts: LabFactsMember = {
   fold: deriveLabFacts,
   runOpen: labRunOpen,
-  seenEnough: { rules: LAB_SEEN_ENOUGH_RULES, holding: labRulesHolding },
+  seenEnough: { rules: LAB_SEEN_ENOUGH_RULES, holding: labRulesHolding, moments: labSeenEnoughMoments },
   series: { read: readLabState, draft: labTimeCourseDraft },
 };

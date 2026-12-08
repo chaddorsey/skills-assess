@@ -97,7 +97,7 @@
 //    of each companion (`companionItemChoices`), labelled by that simulation's member (`card.choiceLabel`: the Lab's
 //    draft row W-CH-lab-run) and cited as `{kind: "item", item}`. A companion whose label may not be shown (a draft
 //    without drafts=1) offers nothing. Without a companion the picker is flood's, unchanged.
-import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type ClaimMap, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import { setupsOf, setupView } from "../evidence/frames";
 import { shelf } from "../evidence/saved";
@@ -116,7 +116,7 @@ import { draftMembersRefusal } from "./scaffold-words";
 import { certaintyOn, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
 import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
 import { runLabel } from "./thinking";
-import { mountStatementCard, statementCurriculum } from "./statement-mount";
+import { bearsOnRunsIn, mountStatementCard, revisitProblem, revisitsOf, revisitViewOf, statementCurriculum, type RevisitRules } from "./statement-mount";
 import { curriculumOf, resolveSim } from "../curricula/index";
 import { triadBankOf } from "../curricula/hosted-triads";
 import { engineFreeFacts } from "../curricula/parts";
@@ -144,6 +144,13 @@ export function floodBearsOnRuns(statementId: string): boolean {
   if (!rec) return false;
   const reveal = rec.reveal.kind === "see-counterpart" ? byId.get(rec.reveal.counterpart)?.reveal : rec.reveal;
   return reveal !== undefined && reveal.kind !== "cannot-show";
+}
+
+// Plan 019, unit G2d: the card's "can a run bear on it" rule for a curriculum: over its claims map (the common rule,
+// statement-mount.ts `bearsOnRunsIn`); a curriculum with no claims map, flood's map (`floodBearsOnRuns`), as before.
+export function bearsOnRunsOf(curriculum: { readonly claims?: { readonly map: Pick<ClaimMap, "claims"> } | undefined }): (statementId: string) => boolean {
+  const map = curriculum.claims?.map;
+  return map === undefined || map === FLOOD_CLAIM_MAP ? floodBearsOnRuns : bearsOnRunsIn(map);
 }
 
 // The set-up of a run as the picker describes it: the inspector's own lines
@@ -437,7 +444,11 @@ export function mountFloodStatement(
     certainty: certaintyOn(search),
     runChoices,
     // Plan 018, I2: only with ask=1.
-    ...(ask ? { evidenceChoices: { search, bearsOnRuns: floodBearsOnRuns }, askWhy: { search } } : {}),
+    // Plan 019, unit G2d (the common-framework rule): whether a run can bear on the statement is read over the page's
+    // curriculum's claims map (statement-mount.ts `bearsOnRunsIn`), so the Lab face's card reads the Lab's map (where
+    // ST-F-035 is revealed by a Lab run) and not flood's (where it is cannot-show). Flood's curriculum's map is
+    // FLOOD_CLAIM_MAP itself, so flood's card answers exactly as `floodBearsOnRuns` did.
+    ...(ask ? { evidenceChoices: { search, bearsOnRuns: bearsOnRunsOf(curriculum) }, askWhy: { search } } : {}),
     // Plan 018, I4: only with revisit=1.
     ...(floodRevisitOn(search) ? { revisit: { search } } : {}),
     // Plan 018, FS1: only with signs=1 and a family (a sibling's posing shows flood's sign wording on its sign).
@@ -508,6 +519,35 @@ export function mountFloodStatement(
   }
   const sib = { ...(bySibling ? { bySibling } : {}), ...(triadPoser ? { triads: triadPoser } : {}) };
   if (!floodRevisitOn(search)) return { card, pose, whyNot, ...sib };
+  // Plan 019, unit G2d: on a curriculum whose statement table is not flood's (the Lab face; `members`), bringing a claim
+  // back reads that curriculum and simulation (the common rule, statement-mount.ts `revisitProblem`, as wildfire's
+  // card): its statements, its claims map, its facts member's `runOpen` and seen-enough `moments` (the Lab's:
+  // sims/lab/facts/fold.ts `labSeenEnoughMoments`), and the card's own run choices. Before G2d the Lab's card read
+  // flood's rule here (flood's table, flood's map, flood's moments), so every revisit on a Lab page was refused ("not a
+  // statement of this page"). A simulation with no such moments brings nothing back (no debug handle; nothing refused).
+  if (members !== undefined) {
+    const moments = (facts as { readonly seenEnough?: { readonly moments?: unknown } }).seenEnough?.moments;
+    const map = curriculum.claims?.map;
+    if (typeof moments !== "function" || map === undefined) return { card, pose, whyNot, ...sib };
+    const rules: RevisitRules<string, string> = {
+      table: statements.table,
+      map,
+      runOpen: facts.runOpen,
+      moments: (entries) => (moments as (e: readonly EvidenceEntry[], m: typeof map) => ReturnType<RevisitRules<string, string>["moments"]>)(entries, map),
+    };
+    const revisitWhyNot = (id: unknown, runRef: unknown): string | null => revisitProblem(rulesEntries(), id, runRef, rulesPage(), rules);
+    const revisit = (id: unknown, runRef: unknown, supportSeq: number | null = null) => {
+      if (revisitWhyNot(id, runRef) !== null) return null;
+      const shown = revisitViewOf(rulesEntries(), id as string, rulesPage(), rules, runChoices);
+      return shown === null ? null : card.poseRevisit(id as string, shown, supportSeq);
+    };
+    Object.assign(ctx.debug.statement as object, {
+      revisit: (id: unknown, runRef: unknown) => revisit(id, runRef),
+      revisitWhyNot,
+      revisits: () => JSON.parse(JSON.stringify(revisitsOf(record.entries(), rules))) as unknown,
+    });
+    return { card, pose, whyNot, revisit, revisitWhyNot, ...sib };
+  }
   // Plan 018, unit I4: bringing a claim back, behind revisit=1.
   const revisitWhyNot = (id: unknown, runRef: unknown): string | null => floodRevisitProblem(rulesEntries(), id, runRef, rulesPage(), rules);
   const revisit = (id: unknown, runRef: unknown, supportSeq: number | null = null) => {
