@@ -1,4 +1,4 @@
-# Flood activity offers for the other seven pages — PROPOSED, NOT APPROVED
+# Flood activity offers for the other seven pages — APPROVED by the owner 2026-12-08 (C1 (c) built by G7)
 
 Written by plan 019 unit G7 (Claude Opus 5.5; completion note `docs/completion/019-G7.md`), worktree `g7`, branch `g7`,
 base `f7d8f2a` (`flood-engine`). No script reads this file.
@@ -8,9 +8,14 @@ base `f7d8f2a` (`flood-engine`). No script reads this file.
 - The owner asked, verbatim (2026-12-08): "And please draft the entries for the other flood pages"
   (`docs/completion/REVIEW-GUIDE-2026-12-08.md`, last section). The orchestrator read it as: draft flood's activity
   offers for a1p7, a2p6, a3p4, a4p7, a5p2, a5p4 and a5p5, for the owner's review.
-- **Every offer below is PROPOSED, NOT APPROVED.** They are entered in code on branch `g7` only, in commit `c8ccc95`
-  (`apps/activity/src/sims/flooding-model/reporting/offers.ts`, plus tests). That commit is kept separate so it can be
-  merged, changed or dropped on the owner's answers.
+- **APPROVED.** The owner answered on 2026-12-08, verbatim: "1) yes; 2) c; 3) go with your guess". It is recorded in
+  `docs/completion/REVIEW-GUIDE-2026-12-08.md` on `flood-engine` (commit `9651b6e`), section "Owner's answers on the
+  flood offers". The orchestrator read it as: 1 = the seven offers APPROVED as drafted; 2 = C1 (c); 3 = C2 (a), the
+  best guess. Section "Owner's answers" below has the detail.
+- The offers were entered in commit `c8ccc95` (`apps/activity/src/sims/flooding-model/reporting/offers.ts`, plus
+  tests). C1 (c), the `thinking` switch, was built in commit `f32455e`.
+- Until 2026-12-08 this sheet read "PROPOSED, NOT APPROVED". The text below the state is the draft as the owner
+  reviewed it. Only the Owner lines and the last section were filled in afterwards.
 - An offer is reports-only data: what a page could have given evidence for (`packages/reporting/src/opportunity.ts`,
   `ActivityOffer`). It changes nothing a student sees. No student-facing words were added or changed.
 - Measured on `c8ccc95`: replay and H2 are **unchanged** (section "What entering the offers changes").
@@ -66,7 +71,7 @@ These hold for every page. Each page's section below says only what differs.
       `statements` from a statement entry.
   - **Best guess: (c)**, as its own small unit, before these offers are merged where the dashboard is used. Until
     then, (a) as entered.
-  - Owner:
+  - Owner: "1) yes; 2) c; 3) go with your guess" — 2 = **(c)**. Built by G7 in `f32455e`.
 - **C2, time period.** `time-period` is listed on every page, by the convention. Plan 018 unit M0 measured that no
   curriculum page shows the simulation's Time Period buttons (`docs/completion/018-M0.md`, lines 114–117: the
   presets `past`, `present` and `future` all set `timePeriodButtons: false`). So a student cannot change it on these
@@ -76,7 +81,7 @@ These hold for every page. Each page's section below says only what differs.
   - Options: (a) keep it, as a2p1 and a4p5 do (entered); (b) drop it from all nine curriculum pages. (b) changes a2p1's
     and a4p5's offers, but not their opportunities, so the replay output should not move. That is not measured.
   - Best guess: (a), with (b) as a cleanup later.
-  - Owner:
+  - Owner: "1) yes; 2) c; 3) go with your guess" — 3 = "go with your guess": **(a)**, keep it; dropping it is a later cleanup.
 - **C3, the other displays.** Time slider, pause, map click, map layer and permeability layer are "NOT ESTABLISHED"
   per page, and are listed on every page, as before.
 - **C4, companions.** None on the seven. K15 puts the Lab beside the open page only.
@@ -116,7 +121,7 @@ Uncertain:
 
 Best guess: as proposed. Options: as proposed; or wait for C1's answer.
 
-Owner:
+Owner: "1) yes; 2) c; 3) go with your guess" — 1 = **yes**, APPROVED as drafted.
 
 ## a2p6 — Starting Water Level
 
@@ -143,7 +148,7 @@ Uncertain:
 
 Best guess: as proposed.
 
-Owner:
+Owner: "1) yes; 2) c; 3) go with your guess" — 1 = **yes**, APPROVED as drafted.
 
 ## a3p4 — Local effects
 
@@ -177,7 +182,7 @@ Uncertain:
 
 Best guess: as proposed. Options: as proposed; or drop `time-period` (C2).
 
-Owner:
+Owner: "1) yes; 2) c; 3) go with your guess" — 1 = **yes**, APPROVED as drafted.
 
 ## a4p7 — Can you protect everyone?
 
@@ -205,7 +210,7 @@ Uncertain: nothing specific to this page beyond C1–C3.
 
 Best guess: as proposed.
 
-Owner:
+Owner: "1) yes; 2) c; 3) go with your guess" — 1 = **yes**, APPROVED as drafted.
 
 ## a5p2 — Extreme Rainfall
 
@@ -233,7 +238,7 @@ Uncertain:
 
 Best guess: as proposed.
 
-Owner:
+Owner: "1) yes; 2) c; 3) go with your guess" — 1 = **yes**, APPROVED as drafted.
 
 ## a5p4 — Future problems
 
@@ -261,7 +266,7 @@ Uncertain:
 
 Best guess: as proposed.
 
-Owner:
+Owner: "1) yes; 2) c; 3) go with your guess" — 1 = **yes**, APPROVED as drafted.
 
 ## a5p5 — Future floods
 
@@ -285,7 +290,7 @@ Uncertain: nothing specific to this page beyond C1–C3.
 
 Best guess: as proposed.
 
-Owner:
+Owner: "1) yes; 2) c; 3) go with your guess" — 1 = **yes**, APPROVED as drafted.
 
 ## What entering the offers changes (measured on `c8ccc95`)
 
@@ -301,6 +306,8 @@ Owner:
   - With a statement entry on a3p4 or a4p7, S6 has an opportunity there.
   - The one adverse effect is C1. A words entry citing a run, on one of these pages, with no statement entry on that
     page, now stops the flood record from being rated at all. Before G7 that page was left out and the rest was rated.
+  - **Resolved** by C1 (c) in `f32455e`: the dashboard now passes `thinking` for such a page, and the record is
+    rated (see "Owner's answers").
 - **Tests.**
   - 6 new tests in `apps/activity/src/sims/flooding-model/reporting/offers.test.ts`.
   - Named edits in `apps/activity/src/reporting/dashboard/model.test.ts`. Its "page with no offer" cases now use the
@@ -311,6 +318,23 @@ Owner:
   - Activity vitest goes from 3798 to 3805 passed (6 skipped).
 - **No student-facing change.** Offers are reports-only. `sims/reporting-boundary.test.ts` passes unedited.
 
-## Owner's answers
+## Owner's answers (2026-12-08, verbatim)
 
-(Blank until the owner answers.)
+"1) yes; 2) c; 3) go with your guess"
+
+Recorded by the orchestrator in `docs/completion/REVIEW-GUIDE-2026-12-08.md` (branch `flood-engine`, commit `9651b6e`,
+last section). The orchestrator read it as follows:
+
+- **1 = yes:** the seven offers (a1p7, a2p6, a3p4, a4p7, a5p2, a5p4, a5p5) are APPROVED as drafted.
+- **2 = C1 (c):** a `thinking` switch on flood's offers, on all nine curriculum pages, as `statements` has. The
+  dashboard infers it from a `thinking` entry on the page. The replay passes no switch, so its output must not move.
+- **3 = C2 (a):** keep `time-period` on every page. Dropping it from all nine pages is a later cleanup.
+
+**C1 (c) as built (commit `f32455e`, unit G7).**
+- `floodOffer(page, { statements?, thinking? })`: `thinkingBox` is true on a curriculum page only with
+  `thinking: true`. The open page's box is true either way.
+- `offerFor` in `apps/activity/src/reporting/dashboard/pipeline.ts` passes `thinking` when the record holds a
+  `thinking` entry on that page.
+- Measured: the C1 record (one completed run, a words entry citing it, no statement entry) is now rated on a1p7 and on
+  a2p1. `problem` is null, and CT 3.2 on the page is not `no-opportunity`.
+- Replay is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`. Details are in `docs/completion/019-G7.md`.
