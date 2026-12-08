@@ -196,7 +196,7 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
   });
   it("no test switch is in any profile: signs, tour, inspect (plan 018 DF1: signs=1 'TEST SWITCH, never default')", () => {
     for (const sim of Object.keys(DEFAULTS_PROFILE)) {
-      for (const k of ["signs", "tour", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "companion", "sim", "page"]) {
+      for (const k of ["signs", "tour", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "companion", "sim", "page", "dispute"]) {
         expect([sim, k, keys(sim).includes(k)]).toEqual([sim, k, false]);
       }
     }

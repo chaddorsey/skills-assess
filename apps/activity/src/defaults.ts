@@ -13,7 +13,8 @@
 // a build) means on. With the profile off the merged parameters are the URL's own, byte for byte.
 //
 // Not in the profile (unchanged behaviour): `signs=1` (a test switch since FS1 and FT2), `model=`, `script=`,
-// `opening=`, `tour=`, `affordance=`, `inspect=`, `certainty=`, `nextbutton=`, `sim=`, `page=`.
+// `opening=`, `tour=`, `affordance=`, `inspect=`, `certainty=`, `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9)
+// `dispute=`, a testing control (features/dispute-switch.ts).
 
 export const DEFAULTS_PARAM = "defaults";
 // The build-time value's name (Vite exposes `VITE_*` to the page as `import.meta.env.VITE_*`).
