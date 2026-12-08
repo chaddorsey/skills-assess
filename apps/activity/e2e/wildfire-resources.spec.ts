@@ -38,6 +38,8 @@ import { clickAsStudent } from "../../../tools/e2e/pointer";
 const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 180_000;
 const STEP_MS = 30_000;
+// Unit G3c (owner, 2026-12-08, hand-over item 10): the wait for test 4's run to end by itself (docs/completion/019-G3c.md).
+const RUN_MS = 150_000;
 const TEST_MS = 5 * 60_000;
 const SHOTS = new URL("../../../docs/completion/019-R2-shots/", import.meta.url).pathname;
 // Screenshots that show a module picture (licence not established): outside the repository.
@@ -199,6 +201,12 @@ test("wildfire A2P3, resources=1 without drafts=1: a stance on ST-W-033 brings t
   // The stance on ST-W-033, citing that run.
   const posed = await h<{ statementId: string } | null>(page, "statement.pose", "ST-W-033");
   expect(posed?.statementId).toBe("ST-W-033");
+  // Unit G3c (owner, 2026-12-08, hand-over item 10; was `await expect(page.getByTestId("statement-agree")).toBeEnabled({ timeout: STEP_MS });`
+  // alone, straight after the pose): Agree is on only once a run has FINISHED (features/statement.ts, `none`: no
+  // completed run; the card says "No run has finished yet" and offers Wonder), and the run started above ends by itself
+  // 14-30 s after the pose on an idle machine, longer under load, so a 30 s wait for Agree raced the run's end. The spec
+  // now waits for the product's real condition, the run's own end (SimulationEnded), then for Agree as before.
+  await expect.poll(async () => (await h<any[]>(page, "record")).some((e) => e.kind === "student-event" && e.name === "SimulationEnded"), { timeout: RUN_MS, intervals: [1000] }).toBe(true);
   await expect(page.getByTestId("statement-agree")).toBeEnabled({ timeout: STEP_MS });
   await page.getByTestId("statement-agree").click({ timeout: STEP_MS });
   const runSelect = page.getByTestId("statement-run");
