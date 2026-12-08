@@ -12,6 +12,15 @@
 // docs/completion/V3.md "The owner's rulings"), the shelf's own empty line, and the frame's first option "choose…".
 // No new student-facing string. Styling: index.html's V3 classes (`thinking-attached`, `thinking-picker`, ...), shared.
 //
+// Plan 019, unit G5 (the owner, 2026-12-08, verbatim: "Re: the farther-above question collapse until a student opens
+// it, then turn it on by default."; docs/completion/019-G5.md): the control starts collapsed. Closed, the group shows
+// only its open button ("Attach saved runs", wildfire's approved `ATTACH_WORDS.open`), enabled even before an idea is
+// saved, so the student can always open it. The first press opens the group for the rest of this mount (heading, the
+// attached list or "None attached yet.", the hint) and, when the idea on screen is the saved version, the picker too,
+// as before; with no saved idea it shows the hint and the button disables, as before. A group with attachments on the
+// current idea (after a reload, say) is open from the start, so attached items are never hidden. Wildfire's thinking
+// box does not use this module and does not collapse; it is unchanged.
+//
 // Not used by wildfire's thinking box, which keeps its own copy of this DOM (features/thinking.ts is not touched: plan
 // 019 section 7 keeps wildfire's behaviour; moving it onto this module is a later, separate change).
 //
@@ -43,7 +52,7 @@ import {
 
 // ---- Pure ---------------------------------------------------------------------------------------------------------------
 
-// The switch (off by default and in no defaults profile: apps/activity/src/defaults.ts records why).
+// The switch (in flood's defaults profile since unit G5, apps/activity/src/defaults.ts; in no other).
 export const ATTACH_PARAM = "attach";
 export const attachOn = (search: string): boolean => new URLSearchParams(search).get(ATTACH_PARAM) === "1";
 
@@ -98,7 +107,8 @@ export interface AttachControlOptions {
 }
 
 export interface AttachControl {
-  // The attach group (heading, attached list, the open button, the hint, the picker).
+  // The attach group (heading, attached list, the open button, the hint, the picker). Unit G5: collapsed to the open
+  // button until the student presses it (or the idea has attachments); `data-collapsed` says which.
   readonly group: HTMLElement;
   // The ask (amendment 76), hidden until a save would leave attachments behind.
   readonly ask: HTMLElement;
@@ -202,12 +212,20 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
   const pickerRows = new Map<string, { li: HTMLLIElement; box: HTMLInputElement; label: HTMLLabelElement; sel: HTMLSelectElement }>();
   let pickIds = 0;
 
+  // Unit G5: false until the student opens the group (or the idea has attachments); then true for this mount.
+  let opened = false;
+
   const refresh = (): void => {
     const entries = opts.view();
     const onShelf = new Set(shelf(entries).map((s) => s.item));
     const current = currentAttachments(entries);
     const stanceOf = new Map(current.map((a) => [a.item, a.stance]));
-    none.hidden = current.length > 0;
+    if (current.length > 0) opened = true;
+    if (opened) delete group.dataset.collapsed;
+    else group.dataset.collapsed = "";
+    heading.hidden = !opened;
+    attachedList.hidden = !opened;
+    none.hidden = !opened || current.length > 0;
     syncList(
       attachedList,
       attachedRows,
@@ -241,8 +259,8 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
     );
     const target = attachTarget(entries, opts.onScreen());
     if (target === null && !picker.hidden) closePicker();
-    openPicker.disabled = target === null;
-    needIdea.hidden = target !== null;
+    openPicker.disabled = opened && target === null;
+    needIdea.hidden = !opened || target !== null;
     const items = pickable(entries);
     for (const item of [...picks.keys()]) if (!items.some((s) => s.item === item)) picks.delete(item);
     pickerEmpty.hidden = items.length > 0;
@@ -293,6 +311,16 @@ export function createAttachControl(opts: AttachControlOptions): AttachControl {
     picks.clear();
   };
   openPicker.addEventListener("click", () => {
+    if (!opened) {
+      // Unit G5: the first press opens the group; the picker too when there is a saved idea to attach to (else the
+      // hint shows and the button disables, so focus moves on as when a row holding it goes).
+      opened = true;
+      if (attachTarget(opts.view(), opts.onScreen()) === null) {
+        refresh();
+        if (openPicker.disabled) safeFocus();
+        return;
+      }
+    }
     if (picker.hidden) {
       picker.hidden = false;
       openPicker.setAttribute("aria-expanded", "true");
