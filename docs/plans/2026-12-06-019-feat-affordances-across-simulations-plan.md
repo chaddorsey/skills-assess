@@ -851,6 +851,13 @@ draft rows awaiting approval, and every gate's numbers. Nothing further is built
 - **The owner's G2 answers, 2026-12-07, verbatim** in `docs/completion/019-G2-review.md` ("Owner's answers"), with what
   each letter means and the units that enter them (M1, M2, G2a, G2b). Summary: every best guess except spark B, graph
   B (glosses) and 3a B (page tours show only what is new since the page before).
+- **The owner, 2026-12-07 (verbatim):** "if there are questions, make your best guesses and proceed as much as
+  possible; I'll be away and want you to finish so I can review the full product and tweak from there." Read by the
+  orchestrator as: decide every open question on its best guess (recorded with alternatives) and carry the work to a
+  finished, reviewable product; still never: move the replay sha1 or H2 without the owner (bail-outs stand), approve
+  new student-facing words (draft them, marked), push, publish or spend. Remaining sequence: M1, M2 → G2a, G2b → a
+  full browser pass of every spec → handoff → merge `flood-engine` into `main` locally (as at G1-16) → a review guide
+  for the owner.
 ---
 
 ## 6. Owner decisions, each with a best guess
