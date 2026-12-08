@@ -115,3 +115,21 @@ every decision is read as its best guess, confirmed:
 12. A: flood page tours stay without `tour:<page>` moves.
 
 If the owner later pastes changed answers, those win and this section is corrected with them.
+
+## Owner's answers on P1–P3 and the Lab rows (2026-12-08, verbatim)
+
+"P1 - a; P2 - a; P3 - b; you may change these all. Rows yes."
+
+Read by the orchestrator as:
+- **P1 = (a):** enter ST-F-044's Lab reveal entry on a2p5 as drafted, moment `water-table-at-surface`
+  (`docs/pedagogy/review/statements-flood-additions-2026-12-07.md`, G3a's P1).
+- **P2 = (a):** enter ST-F-043's Lab reveal entry on a2p5, after a measuring unit confirms in the browser that water
+  landing on a2p5's banks reaches the river; the measuring unit drafts the new seen-enough moment and its reader. If the
+  measurement shows it does not, bail out and report.
+- **P3 = (b):** pose them on the Lab's a2p5 (after ST-F-010, ST-F-034, in flood's table order) AND on the open flood
+  page with the Lab tab (`companion=lab:…`).
+- **"you may change these all":** the owner allows the claim map, claims and reach fixtures, flood snapshot schemas and
+  named test edits these entries move (as hand-over item 1A did). Replay and H2 must still be measured; a moved pin
+  needs a diff showing only these entries' rows.
+- **"Rows yes":** the plan 016 L8 Lab rows (R-lab-card, R-lab-tour, R-co-model-tab, R-co-link) and the Lab ladder are
+  APPROVED; they run without `drafts=1`. The Lab triads (TR-F-L1/L2) on the Lab pages are NOT covered (item 9A stands).
