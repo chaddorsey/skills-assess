@@ -735,6 +735,16 @@ before this.
   triad rule is off too, so `triads=1` with `situations=1` poses no triads on wildfire; F4c reports whether the table
   should carry triads, without building it.
 
+- **F4c built 2026-12-07 (`docs/completion/019-F4c.md`); orchestrator review:** accepted. Common scheduler option
+  `holdOnQuiet` (+ `holdRecheck`), opt-in; wildfire on, flood off; one card held (the first refused in a delivery, the
+  one the scheduler's order would have posed), offered at its `retryAt`; replay, H2, gate C unchanged; no engine edit
+  (the engine already returned `until`; `carryRule` now passes it on). Named next as **F4d** (general engine edits under
+  the owner's ruling, switch-gated): (1) the `episode-open` refusal carries the open episode's latest end as `until`,
+  so the same hold covers a card due while the engine's prompt is open (browser-measured: ask at spark+20.5 s, episode
+  closed 50.5 s, table fired 50.0 s, ST-W-012..015 lost); (2) triads with `situations=1`: option B of the F4c report,
+  when the engine runs with `statementPosing: "external"` and a triads UI, the public `startStatement` applies FT2's
+  triad rule (`decideTriad`), so the table picks when and which statement and FT2 picks triad or card.
+
 ### F5: the open flood page
 
 - **Depends on:** A7; OD2 (machinery proceeds on the guess behind a new switch `open-statements=1`, off in DF1's
