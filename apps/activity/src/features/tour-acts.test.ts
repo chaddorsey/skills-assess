@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Plan 019, unit M2 (the owner's G2 mark 3c, 2026-12-07: "add flood's acts (a setting or tab change, the Time slider,
 // placing a levee) to the tour stop list"): each simulation declares the events that are its student's acts (adapter
 // member `studentActs`), and a tour (features/tour.ts) stops at the first of its own simulation's. Wildfire's list is
@@ -10,6 +11,7 @@ import { cbioAdapter } from "../sims/connected-bio-spaces/adapter";
 import { floodAdapter } from "../sims/flooding-model/adapter";
 import { labAdapter } from "../sims/lab/adapter";
 import { wildfireAdapter } from "../sims/wildfire-model/adapter";
+import { companionStudentActs } from "./companion";
 import { DEFAULT_STUDENT_ACTS, createTour, isStudentAct } from "./tour";
 
 // tour.ts ACT_EVENTS at e295e39 (the base of unit M2), verbatim, in its order.
@@ -152,5 +154,27 @@ describe("a tour stops at its own simulation's acts", () => {
     expect(t.tour.status().state).toBe("playing");
     t.emit("SparkPlaced");
     expect(t.tour.status().visits[0]).toMatchObject({ end: "stopped", stoppedBy: "SparkPlaced" });
+  });
+});
+
+// Unit M2 (the orchestrator's ruling, 2026-12-07): the model-tab tour on a companion page (features/companion.ts) stops at
+// the host's and the companions' student acts combined; with none declared, the default.
+describe("the model-tab tour's acts: host and companions combined", () => {
+  it("flood hosting the Lab: flood's acts then the Lab's, each once; a tour given them stops at either model's act", async () => {
+    const acts = companionStudentActs(floodAdapter, [{ adapter: labAdapter }])!;
+    expect(acts).toEqual([...FLOOD_STUDENT_ACTS, ...LAB_STUDENT_ACTS]);
+    expect(companionStudentActs(floodAdapter, [{ adapter: labAdapter }, { adapter: labAdapter }])).toEqual(acts);
+    for (const act of ["SidePanelTabChanged", "SliderChanged"]) {
+      const t = playingTour(acts);
+      await flush();
+      t.emit(act);
+      expect(t.tour.status().visits[0], act).toMatchObject({ end: "stopped", stoppedBy: act });
+    }
+  });
+
+  it("undefined when neither the host nor a companion declares any (the tour then takes the default)", () => {
+    expect(companionStudentActs({}, [{ adapter: {} }])).toBeUndefined();
+    expect(companionStudentActs({}, [])).toBeUndefined();
+    expect(companionStudentActs({}, [{ adapter: labAdapter }])).toEqual([...LAB_STUDENT_ACTS]);
   });
 });
