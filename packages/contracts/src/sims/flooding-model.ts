@@ -92,3 +92,42 @@ export const FLOOD_REGION_NAMES = [
 // The Graph tab's one line, "Total Flood Area vs. Time" (FLOOD §5). Its zone
 // is its position here, from 1.
 export const FLOOD_GRAPH_SERIES = ["flood-area"] as const;
+
+// Plan 019, unit M2 (the owner's G2 mark 3c, 2026-12-07, verbatim "3c=A": "add flood's acts (a setting or tab change,
+// the Time slider, placing a levee) to the tour stop list"): flood's student acts (the adapter member `studentActs`).
+// Every event of flood's LOGGED-EVENTS.md (docs/sims/flooding-model/INVENTORY.md, "Every event in LOGGED-EVENTS.md",
+// 31 events) that the student's act logs, except the presses named `…Clicked` (TopBarReloadButtonClicked,
+// SimulationClicked, ZoomInClicked, ZoomOutClicked, CameraResetClicked), which a tour counts without a list. Not acts:
+// SimulationMouseEnter and SimulationMouseLeave (the pointer), SimulationEnded (a run ending by itself, or the end
+// logged before a Reload or Restart, which have their own events).
+//  - Acts before M2 too (the names were in the one common list, wildfire's): SimulationStarted, SimulationStopped,
+//    SimulationRestarted, SimulationReloaded, FullscreenEnabled, FullscreenDisabled, ShareDialogOpened, AboutDialogOpened.
+//  - Added by M2 (3c): the settings (RainIntensityUpdated, StormDurationUpdated, StartingWaterLevelUpdated, and the Maps
+//    tab's settings MapLayerChanged, PlacesLayerShow, PlacesLayerHidden, POILayerShown, POILayerHidden,
+//    TimePeriodChanged), the tab change (SidePanelTabChanged), the Time slider (TimeSliderChanged) and the levee tool
+//    (LeveeAdded, LeveeRemoved, AddRemoveLeveeModeEnabled, AddRemoveLeveeModeDisabled).
+export const FLOOD_STUDENT_ACTS = [
+  "SimulationStarted",
+  "SimulationStopped",
+  "SimulationRestarted",
+  "SimulationReloaded",
+  "RainIntensityUpdated",
+  "StormDurationUpdated",
+  "StartingWaterLevelUpdated",
+  "MapLayerChanged",
+  "PlacesLayerShow",
+  "PlacesLayerHidden",
+  "POILayerShown",
+  "POILayerHidden",
+  "TimePeriodChanged",
+  "SidePanelTabChanged",
+  "TimeSliderChanged",
+  "LeveeAdded",
+  "LeveeRemoved",
+  "AddRemoveLeveeModeEnabled",
+  "AddRemoveLeveeModeDisabled",
+  "FullscreenEnabled",
+  "FullscreenDisabled",
+  "ShareDialogOpened",
+  "AboutDialogOpened",
+] as const;

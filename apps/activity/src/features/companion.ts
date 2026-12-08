@@ -105,6 +105,15 @@ export const MODEL_TAB_PREFIX = "model-tab:";
 export const modelTabAnchor = (tab: string): string => `${MODEL_TAB_PREFIX}${tab}`;
 // `tour=model-tab` plays the model-tab tour at page load (`tour=1` is the page's own tour, features/tour.ts).
 export const MODEL_TAB_TOUR_VALUE = "model-tab";
+
+// Plan 019, unit M2 (the orchestrator's ruling on the model-tab tour, 2026-12-07): the acts that stop the model-tab tour
+// on a companion page are the host's and every companion's student acts combined (each adapter's `studentActs`, host
+// first, each name once), since the page's stream carries both models' events. Undefined when none declares any, so the
+// tour takes features/tour.ts DEFAULT_STUDENT_ACTS (was: always the default, wildfire's list).
+export function companionStudentActs(host: Pick<SimAdapter, "studentActs">, companions: readonly { readonly adapter: Pick<SimAdapter, "studentActs"> }[]): readonly string[] | undefined {
+  const lists = [host.studentActs, ...companions.map((c) => c.adapter.studentActs)].filter((l): l is readonly string[] => l !== undefined);
+  return lists.length === 0 ? undefined : [...new Set(lists.flat())];
+}
 export const modelTabTourOn = (search: string): boolean => new URLSearchParams(search).get(TOUR_PARAM) === MODEL_TAB_TOUR_VALUE;
 
 // The model-tab tour for these companion tabs (ids `<sim>:<page>`, in the tab row's order): the generated steps for
@@ -498,6 +507,8 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
       stream: fctx.host,
       scripts,
       vocabulary: chosen.vocabulary,
+      // Plan 019, unit M2: the host's and the companions' student acts combined (absent: the default list).
+      ...((acts) => (acts ? { studentActs: acts } : {}))(companionStudentActs(fctx.sim, chosen.companions)),
       dispatch: (request) => actions.dispatcher.dispatch(request),
       cancelOwner: (owner) => actions.dispatcher.cancelOwner(owner),
       ready: after ? (name: string): Promise<void> => after.then(() => readyNow(name)) : readyNow,

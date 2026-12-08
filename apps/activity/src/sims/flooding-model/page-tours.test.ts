@@ -3,14 +3,18 @@
 // owner's sheet is docs/pedagogy/review/page-tours-flood.md. Each parses with flood's vocabulary and every action
 // validates against it; each is wordless, of tier indicate, has no `moveTo`, ends clearPulse then goHome, and is exactly
 // the page's affordance tours joined; what each shows is pinned (the sheet's rows 1 to 9).
+// Unit M2 (owner's G2 marks, 2026-12-07; was: one tour per curriculum page, each every control the page has, PROPOSED):
+// 3a B, each page's tour is only what is new against the page before it in FLOOD_PAGE_ORDER, a page with nothing new
+// has no tour; APPROVED.
 import { readFileSync } from "node:fs";
 import { ACTION_SPECS, FLOOD_AFFORDANCES, FLOOD_PAGE_IDS, type Action, type Target } from "@hazbot/contracts";
+import { FLOOD_PAGE_ORDER } from "../../curricula/geo-flood-678/index";
 import { describe, expect, it } from "vitest";
 import { createValidator } from "../../actions/validate";
 import { parseScript, type Script } from "../../sources/script/language";
 import { tourScriptName, wordlessOnly } from "../../features/tour";
 import { floodAdapter } from "./adapter";
-import { FLOOD_PAGE_TOURS, FLOOD_PAGE_TOURS_STATUS, floodPageTourParts, floodScripts } from "./scripts";
+import { FLOOD_PAGE_TOURS, FLOOD_PAGE_TOURS_STATUS, floodPageBefore, floodPageTourParts, floodScripts } from "./scripts";
 
 const vocabulary = floodAdapter.vocabulary;
 const parsed = (name: string, text: string): Script => {
@@ -30,16 +34,29 @@ const GAUGES = ["anchor:gauge-1-tab", "anchor:gauge-2-tab", "anchor:gauge-3-tab"
 const A = [...COMMON_HEAD, "anchor:graph-tab", ...COMMON_TAIL];
 const B = [...COMMON_HEAD, "anchor:graph-tab", ...GAUGES, ...COMMON_TAIL];
 const C = [...COMMON_HEAD, "anchor:levees-button", "anchor:graph-tab", ...GAUGES, ...COMMON_TAIL];
-const PINNED: Readonly<Record<string, readonly string[]>> = { a1p7: A, a2p1: A, a2p6: B, a3p4: B, a4p5: C, a4p7: C, a5p2: B, a5p4: B, a5p5: C };
+// What each page HAS (F6's pins, kept: the controls on each page).
+const HAS: Readonly<Record<string, readonly string[]>> = { a1p7: A, a2p1: A, a2p6: B, a3p4: B, a4p5: C, a4p7: C, a5p2: B, a5p4: B, a5p5: C };
+// Unit M2 (owner's G2 marks, 2026-12-07, 3a B; was PINNED = HAS, a tour on every page): what each page's tour points at,
+// only what is new against the page before; a page absent here has no tour (a2p1, a3p4, a4p7, a5p2, a5p4).
+const PINNED: Readonly<Record<string, readonly string[]>> = { a1p7: A, a2p6: GAUGES, a4p5: ["anchor:levees-button"], a5p5: ["anchor:levees-button"] };
+const TOURED = ["a1p7", "a2p6", "a4p5", "a5p5"];
 
 describe("flood's page tours (plan 019, F6; OD11)", () => {
-  it("one per curriculum page, named tour-<page>, beside flood's two existing scripts (unchanged); none for the open page", () => {
-    expect(Object.keys(FLOOD_PAGE_TOURS)).toEqual(FLOOD_PAGE_IDS.map(tourScriptName));
+  // Unit M2 (owner's G2 marks, 2026-12-07; was: "one per curriculum page", keys FLOOD_PAGE_IDS.map(tourScriptName), and
+  // FLOOD_PAGE_TOURS_STATUS "PROPOSED"): one per page with something new (3a B), APPROVED.
+  it("one per page with something new against the page before (a1p7, a2p6, a4p5, a5p5), named tour-<page>, beside flood's two existing scripts (unchanged); none for the other five pages or the open page", () => {
+    expect(FLOOD_PAGE_ORDER).toEqual(FLOOD_PAGE_IDS);
+    expect(Object.keys(FLOOD_PAGE_TOURS)).toEqual(TOURED.map(tourScriptName));
     expect(floodAdapter.scripts).toBe(floodScripts);
-    expect(Object.keys(floodScripts)).toEqual(["tour", "claims-demo", ...FLOOD_PAGE_IDS.map(tourScriptName)]);
+    expect(Object.keys(floodScripts)).toEqual(["tour", "claims-demo", ...TOURED.map(tourScriptName)]);
     for (const [name, text] of Object.entries(FLOOD_PAGE_TOURS)) expect(floodScripts[name], name).toBe(text);
-    expect(Object.hasOwn(floodScripts, "tour-open")).toBe(false);
-    expect(FLOOD_PAGE_TOURS_STATUS).toBe("PROPOSED");
+    for (const p of ["a2p1", "a3p4", "a4p7", "a5p2", "a5p4", "open"]) expect(Object.hasOwn(floodScripts, tourScriptName(p)), p).toBe(false);
+    expect(FLOOD_PAGE_TOURS_STATUS).toBe("APPROVED");
+  });
+
+  it("the page before each page is the previous one in FLOOD_PAGE_ORDER; a1p7 has none", () => {
+    expect(FLOOD_PAGE_ORDER.map((p) => floodPageBefore(p))).toEqual([null, "a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4"]);
+    expect(floodPageBefore("open")).toBeNull();
   });
 
   it("each parses with flood's vocabulary, every action validates, and each is wordless, tier indicate, no moveTo, ending clearPulse then goHome", () => {
@@ -61,11 +78,19 @@ describe("flood's page tours (plan 019, F6; OD11)", () => {
     }
   });
 
-  it("each is exactly the page's approved affordance tours, in the table's order, joined with one goHome at the end", () => {
+  // Unit M2 (owner's G2 marks, 2026-12-07, 3a B; was: the affordances on the page, on every page): the affordances on the
+  // page and not on the page before.
+  it("each is exactly the approved affordance tours new on its page, in the table's order, joined with one goHome at the end", () => {
     for (const page of FLOOD_PAGE_IDS) {
       const name = tourScriptName(page);
       const parts = floodPageTourParts(page);
-      expect(parts.map((a) => a.id), page).toEqual(FLOOD_AFFORDANCES.filter((a) => a.tour !== null && (a.pages as readonly string[]).includes(page)).map((a) => a.id));
+      const before = floodPageBefore(page);
+      const on = (a: (typeof FLOOD_AFFORDANCES)[number], p: string | null): boolean => p !== null && (a.pages as readonly string[]).includes(p);
+      expect(parts.map((a) => a.id), page).toEqual(FLOOD_AFFORDANCES.filter((a) => a.tour !== null && on(a, page) && !on(a, before)).map((a) => a.id));
+      if (parts.length === 0) {
+        expect(FLOOD_PAGE_TOURS[name], page).toBeUndefined();
+        continue;
+      }
       const joined = parts.flatMap((a) => {
         const steps = parsed(a.id, a.tour!).steps;
         expect(steps.at(-1), a.id).toMatchObject({ kind: "action", action: { type: "goHome" } });
@@ -75,16 +100,28 @@ describe("flood's page tours (plan 019, F6; OD11)", () => {
     }
   });
 
-  it("what each page tour points at is pinned, and every target is on its page (the affordances' pages)", () => {
-    for (const page of FLOOD_PAGE_IDS) expect(stops(tourScriptName(page)), page).toEqual(PINNED[page]);
+  // Unit M2 (owner's G2 marks, 2026-12-07; was: every page's stops equal what the page has, PINNED = HAS).
+  it("what each page tour points at is pinned: what is new against the page before", () => {
+    for (const page of TOURED) expect(stops(tourScriptName(page)), page).toEqual(PINNED[page]);
+    // The rule against F6's per-page sets: each tour's stops are the page's stops not on the page before.
+    for (const [i, page] of FLOOD_PAGE_IDS.entries()) {
+      const before = i === 0 ? [] : HAS[FLOOD_PAGE_IDS[i - 1]!]!;
+      const fresh = HAS[page]!.filter((t) => !before.includes(t));
+      if (fresh.length === 0) expect(Object.hasOwn(FLOOD_PAGE_TOURS, tourScriptName(page)), page).toBe(false);
+      else expect(stops(tourScriptName(page)), page).toEqual(fresh);
+    }
   });
 
-  it("the owner's sheet is PROPOSED, has one row per page tour with an empty owner column, and names each tour's stops", () => {
-    expect(SHEET).toMatch(/\*\*Status: PROPOSED\.\*\*/);
+  // Unit M2 (owner's G2 marks, 2026-12-07; was: the sheet PROPOSED, every owner column empty): APPROVED, every row's
+  // owner column "B" (3a=B) and the four general questions answered A (3b to 3e).
+  it("the owner's sheet is APPROVED, has one row per page with the owner's mark B, and the general questions answered", () => {
+    expect(SHEET).toMatch(/\*\*Status: APPROVED\*\*/);
+    expect(SHEET).not.toMatch(/\*\*Status: PROPOSED\.\*\*/);
     for (const [i, page] of FLOOD_PAGE_IDS.entries()) {
       const row = SHEET.split("\n").find((l) => l.startsWith(`| ${i + 1} | **${page}** (\`tour-${page}\`)`));
       expect(row, page).toBeDefined();
-      expect(row!.trimEnd().endsWith("|  |"), `${page}: owner column empty`).toBe(true);
+      expect(row!.trimEnd().endsWith("| B |"), `${page}: owner column B`).toBe(true);
     }
+    for (const g of ["gen-flood-pt-gate", "gen-flood-pt-stop", "gen-flood-pt-length", "gen-flood-pt-next"]) expect(SHEET, g).toMatch(new RegExp(`\\*\\*${g}\\*\\*[\\s\\S]*?Owner: A\\b`));
   });
 });

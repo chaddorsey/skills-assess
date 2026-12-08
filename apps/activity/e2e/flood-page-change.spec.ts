@@ -230,13 +230,85 @@ test("(c) statements=1, tour=1, nextpage=1: after Next page from a1p7 every feat
   expect(await h<string | null>(page, "statement.whyNot", "ST-F-005")).not.toMatch(/is not a statement of this page/);
   expect(await status(page)).toMatchObject({ page: "a2p1", next: "a2p6", changes: 1 });
   // The next page's tour plays after Next page (F6's sheet, general question 4).
+  // Unit M2 (owner's G2 marks, 2026-12-07, 3a B; was: tour-a2p1 polled to end "finished", visits [["a2p1", "tour-a2p1"]]):
+  // a2p1 has nothing new against a1p7, so it has no tour: the tour feature is mounted (tour=1, flood has page tours) and
+  // stays idle with no visit. The next page's tour after Next page is test (d), a2p1 -> a2p6.
   await simReady(page);
   const tour = (): Promise<any> => h<any>(page, "tour.status");
-  await expect.poll(async () => (await tour()).visits[0]?.end ?? null, { timeout: 200_000, intervals: [500] }).toBe("finished");
+  await page.waitForTimeout(5_000);
   const st = await tour();
-  expect(st.visits.map((x: any) => [x.page, x.script])).toEqual([["a2p1", "tour-a2p1"]]);
+  expect(st.state).toBe("idle");
+  expect(st.visits).toEqual([]);
   const rec = await record(page);
   expect(rec.filter((e) => e.kind === "action-rejected" && e.seq > lastSeq)).toEqual([]);
   expect(rec.filter((e) => e.kind === "statement" && e.seq > lastSeq)).toEqual([]);
   notes.tourAfterNextPage = { visits: st.visits, readiness: st.readiness };
+});
+
+// Unit M2 (owner's G2 marks, 2026-12-07: 3a B, only what is new against the page before; 3e A, the next page's tour
+// plays after "Next page"). From a2p1 (no tour: nothing new against a1p7) "Next page" goes to a2p6, whose tour
+// `tour-a2p6` plays to its end and points at exactly the three Gauge tabs, nothing rejected, wordless.
+test("(d) M2: tour=1, nextpage=1 on a2p1: no tour there; after Next page tour-a2p6 plays, pointing at the three Gauge tabs only", async ({ page }) => {
+  await page.goto("/?sim=flooding-model&page=a2p1&tour=1&nextpage=1", { waitUntil: "commit" });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.pageChange && !!(window as any).__hazbot?.tour, undefined, { timeout: LOAD_MS });
+  await simReady(page);
+  await h(page, "hazbotReady");
+  const tour = (): Promise<any> => h<any>(page, "tour.status");
+  await page.waitForTimeout(3_000);
+  expect(await tour()).toMatchObject({ state: "idle", visits: [] });
+  await expect(nextButton(page)).toBeEnabled({ timeout: 30_000 });
+  const lastSeq = (await record(page)).at(-1)!.seq;
+  await markDocument(page);
+  await nextButton(page).click({ timeout: 10_000 });
+  await newDocument(page);
+  expect(new URL(page.url()).searchParams.get("page")).toBe("a2p6");
+  await page.waitForFunction(() => !!(window as any).__hazbot?.tour, undefined, { timeout: LOAD_MS });
+  await expect.poll(async () => (await tour()).visits[0]?.end ?? null, { timeout: 200_000, intervals: [500] }).toBe("finished");
+  const st = await tour();
+  expect(st.visits.map((x: any) => [x.page, x.script])).toEqual([["a2p6", "tour-a2p6"]]);
+  const v = st.visits[0];
+  await expect
+    .poll(async () => (await record(page)).some((e) => e.kind === "action-dispatched" && e.source === "script" && e.action.type === "goHome" && e.seq > v.startSeq), { timeout: 30_000 })
+    .toBe(true);
+  const rec = await record(page);
+  expect(rec.filter((e) => e.kind === "action-rejected" && e.seq > lastSeq)).toEqual([]);
+  const end = Math.max(v.endSeq, rec.filter((e) => e.kind === "action-dispatched" && e.source === "script").at(-1)!.seq);
+  const dispatched = rec.filter((e) => e.kind === "action-dispatched" && e.seq > v.startSeq && e.seq <= end);
+  for (const e of dispatched) {
+    expect(e.source, `seq ${e.seq}`).toBe("script");
+    expect(WORDS(e.action.type), `seq ${e.seq} ${e.action.type}`).toBe(false);
+  }
+  expect(dispatched.filter((e) => e.action.type === "pointAt").map((e) => targetName(e.action.target))).toEqual(["anchor:gauge-1-tab", "anchor:gauge-2-tab", "anchor:gauge-3-tab"]);
+  expect(dispatched.filter((e) => e.action.type === "goHome")).toHaveLength(1);
+  notes.m2TourA2p6 = { visits: st.visits, readiness: st.readiness, actions: dispatched.length };
+});
+
+// Unit M2 (owner's G2 marks, 2026-12-07: 3c A, flood's acts stop a tour): on a1p7 with tour=1, once the tour plays, the
+// student changes the side panel's tab (SidePanelTabChanged, not a press and not in wildfire's list): the tour stops at
+// it, the ring is cleared and Hazbot goes home.
+test("(e) M2: a tab change stops flood's page tour (stoppedBy SidePanelTabChanged)", async ({ page }) => {
+  await page.goto("/?sim=flooding-model&page=a1p7&tour=1", { waitUntil: "commit" });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.tour && !!(window as any).__hazbot?.record, undefined, { timeout: LOAD_MS });
+  const sim = await simReady(page);
+  const tour = (): Promise<any> => h<any>(page, "tour.status");
+  await expect.poll(async () => (await tour()).state, { timeout: 200_000, intervals: [250] }).toBe("playing");
+  const tabs = sim.locator('[role="tab"]');
+  const names = ["Maps", "Graph"];
+  let target: string | null = null;
+  for (const n of names) {
+    const t = sim.getByRole("tab", { name: n });
+    if ((await t.getAttribute("aria-selected")) !== "true") target = n;
+  }
+  expect(target, `an unselected tab among ${await tabs.count()}`).not.toBeNull();
+  await sim.getByRole("tab", { name: target! }).click();
+  await page.mouse.move(640, 880);
+  await expect.poll(async () => (await tour()).visits[0]?.end ?? null, { timeout: 30_000, intervals: [250] }).toBe("stopped");
+  const st = await tour();
+  expect(st.visits[0]).toMatchObject({ page: "a1p7", script: "tour-a1p7", end: "stopped", stoppedBy: "SidePanelTabChanged" });
+  const rec = await record(page);
+  const act = rec.find((e) => e.kind === "student-event" && e.name === "SidePanelTabChanged")!;
+  await expect
+    .poll(async () => (await record(page)).filter((e) => e.kind === "action-dispatched" && e.source === "script" && e.seq > act.seq).map((e) => e.action.type), { timeout: 10_000 })
+    .toEqual(["clearPulse", "goHome"]);
+  notes.m2StopByTab = { tab: target, visit: st.visits[0] };
 });

@@ -29,7 +29,8 @@ describe("L6b: a card is built by the member of its item's frame", () => {
   it("a Lab span's card has the Lab member's setup lines (draft rows, shown with drafts=1); a flood run's has none of them", () => {
     window.history.replaceState(null, "", "/?sim=flooding-model&page=open&drafts=1");
     const lab = cardModel(entries, saved(3, "lab"), null, ctx);
-    expect(lab.setup).toEqual(["Starting Water Level: High [draft]", "Rain amount: 0.5 [draft]"]);
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: each line ending " [draft]"): approved, unmarked.
+    expect(lab.setup).toEqual(["Starting Water Level: High", "Rain amount: 0.5"]);
     expect([lab.burned, lab.graph]).toEqual(["", null]);
     const flood = cardModel(entries, saved(2), null, ctx);
     expect(flood.setup.some((l) => l.includes("Rain amount"))).toBe(false);

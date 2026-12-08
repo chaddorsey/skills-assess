@@ -23,6 +23,9 @@
 //  - `claims` is approved (rows 1 to 4, 10, 11) and leaves `drafts`, except three fields the sheet did not cover, which
 //    stay proposed as `claims.affordances`, `claims.claimAffordances` (unit L7's tours sheet) and `claims.ruleMoves`
 //    (unit L8): the affordance tour still refuses without drafts=1 (features/affordance-tour.ts).
+//    Plan 019, unit M2: the owner approved unit L7's tours sheet on 2026-12-07 (G2 mark "4=A"), so
+//    `claims.affordances` and `claims.claimAffordances` left `drafts`: the affordance tour plays without drafts=1.
+//    `claims.ruleMoves` stays.
 //  - `triads` stays in `drafts`: TR-F-L1 and TR-F-L2 are approved to be posed only on the open flood page (rows 7 and
 //    8 (a)); posing them on a2p5 or a3p2, which is all this face's triad poser does, was option (b), not chosen.
 //  - `ladder` and `situations` (unit L8, PROPOSED) enter `drafts`: until L5m they were kept from running by the claims
@@ -40,7 +43,8 @@
 //  - K4 `claims`: LAB_CLAIM_MAP and LAB_CLAIM_PATHS (generated from claims-flood.json, reveal-lab.json and the
 //    `labProposals` of dependencies-flood.json and triads-flood.json), read with the "lab-fold" set
 //    (claims/curriculum.ts). Plan 016, unit L7: its affordances and the derived claim -> affordances table are
-//    LAB_AFFORDANCES and LAB_CLAIM_AFFORDANCES (generated from affordances-lab.json, PROPOSED; the owner's sheet is
+//    LAB_AFFORDANCES and LAB_CLAIM_AFFORDANCES (generated from affordances-lab.json, PROPOSED until plan 019 M2, now
+//    APPROVED; the owner's sheet is
 //    docs/pedagogy/review/affordance-tours-lab.md), so their tours are refused without drafts=1 (since L5m by the
 //    draft parts `claims.affordances` and `claims.claimAffordances`; until then with the rest of K4).
 // L8 gives K9 and K10, PROPOSED (plan 016 6b.3 L8; docs/completion/016-L8.md):
@@ -114,7 +118,10 @@ export const labFace: Curriculum<LabFaceParts> = {
   ladder: { targets: LAB_LADDER_TARGET_TABLE, ceiling: LAB_LADDER_CEILING },
   situations: { defaults: FLOOD_SCAFFOLD_DEFAULTS, rows: LAB_SITUATION_ROWS, hosted: COMPANION_SITUATION_ROWS },
   // Plan 016, unit L5m (the owner's approval of 2026-12-07; was ["statements", "triads", "claims"]): see the header.
-  drafts: ["triads", "claims.affordances", "claims.claimAffordances", "claims.ruleMoves", "ladder", "situations"],
+  // Plan 019, unit M2 (the owner's G2 mark 4=A, 2026-12-07: the Lab tours approved; was ["triads", "claims.affordances",
+  // "claims.claimAffordances", "claims.ruleMoves", "ladder", "situations"]): the affordances and the claim -> affordances
+  // table leave `drafts`, so the Lab's affordance tours play without drafts=1.
+  drafts: ["triads", "claims.ruleMoves", "ladder", "situations"],
 };
 
 // Plan 016, unit L5 (section 2.2): what claims/linked.ts `linkedPieces` reads for the open flood page with the Lab as

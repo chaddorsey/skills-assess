@@ -350,12 +350,13 @@ test("L9 milestone: a High-start flood run seen past its peak; Hazbot's model-ta
   expect(runs).toHaveLength(2);
   expect(runs[0]).toMatchObject({ run: 1, label: "Run 1" });
   expect(runs[0].item).toBeUndefined();
-  expect(runs[1]).toEqual({ run: 2, label: "Water close-up, run 2 [draft]", description: "", item: labSaved.item });
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "Water close-up, run 2 [draft]").
+  expect(runs[1]).toEqual({ run: 2, label: "Water close-up, run 2", description: "", item: labSaved.item });
   await expect(card.getByTestId("statement-agree")).toBeEnabled({ timeout: STEP_MS });
   await card.getByTestId("statement-agree").click();
   await card.getByTestId("statement-run").selectOption("1");
   await expect(card.getByTestId("statement-run-2-row")).toBeVisible({ timeout: STEP_MS });
-  await expect(card.getByTestId("statement-run-2").locator(`option[value="item:${labSaved.item}"]`)).toHaveText("Water close-up, run 2 [draft]");
+  await expect(card.getByTestId("statement-run-2").locator(`option[value="item:${labSaved.item}"]`)).toHaveText("Water close-up, run 2"); // Unit M2 (was "Water close-up, run 2 [draft]").
   await card.getByTestId("statement-run-2").selectOption(`item:${labSaved.item}`);
   await shot(page, "09-agree-citing-run-1-and-lab-item");
   await card.getByTestId("statement-use-run").click();

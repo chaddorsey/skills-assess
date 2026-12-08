@@ -26,6 +26,7 @@ import {
   FRAME_OUTCOMES,
   FRAME_VARIABLES,
   WILDFIRE_INTERACTIVE_NAME,
+  WILDFIRE_STUDENT_ACTS,
   WILDFIRE_VOCABULARY,
   type Rung,
   type SimAdapter,
@@ -97,6 +98,9 @@ export const wildfireAdapter: SimAdapter<WildfireParts> = {
   camera: wildfireCamera,
   predicates: PREDICATES,
   scripts: wildfireScripts,
+  // Plan 019, unit M2: wildfire's student acts (contracts WILDFIRE_STUDENT_ACTS, the list features/tour.ts held for every
+  // simulation before M2, unchanged).
+  studentActs: WILDFIRE_STUDENT_ACTS,
   engine: { name: "causal" },
   // Plan 019, unit A1 (section 3.2, S11): the curriculum this simulation's pages belong to.
   curriculum: wildfireCurriculum,

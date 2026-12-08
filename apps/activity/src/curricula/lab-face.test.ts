@@ -69,7 +69,9 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
     expect(labFace.claims!.affordances).toBe(LAB_AFFORDANCES);
     expect(labFace.claims!.claimAffordances).toBe(LAB_CLAIM_AFFORDANCES);
     // Plan 016, unit L5m (owner approval 2026-12-07; was ["statements", "triads", "claims"]).
-    expect(labFace.drafts).toEqual(["triads", "claims.affordances", "claims.claimAffordances", "claims.ruleMoves", "ladder", "situations"]);
+    // Unit M2 (owner's G2 marks, 2026-12-07; was ["triads", "claims.affordances", "claims.claimAffordances",
+    // "claims.ruleMoves", "ladder", "situations"]): 4=A, the Lab tours approved, so the affordances leave `drafts`.
+    expect(labFace.drafts).toEqual(["triads", "claims.ruleMoves", "ladder", "situations"]);
     expect(curriculumOfClaimsSim("lab")).toBe(labFace);
     expect(readingFlags("lab")).toEqual({ zones: false, fixedPerPage: [], facts: null, pageScoped: true });
     expect(LAB_CLAIM_PATHS.edges.every((e) => e.gates === false)).toBe(true);

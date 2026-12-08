@@ -95,3 +95,37 @@ export const WILDFIRE_VOCABULARY = {
   graphSeries: GRAPH_SERIES,
   predicates: PREDICATE_NAMES,
 } as const satisfies SimVocabulary;
+
+// Plan 019, unit M2 (the owner's G2 mark 3c, 2026-12-07): wildfire's student acts (the adapter member `studentActs`),
+// moved unchanged from apps/activity/src/features/tour.ts ACT_EVENTS, where it was the one list for every simulation.
+// The simulation's events that are the student acting on it (wildfire's, from upstream LOGGED-EVENTS.md). Every press
+// is logged as `…Clicked` (a tour counts those without a list); the rest are acts logged under their effect. Not acts:
+// the pointer entering or leaving the model, a run ending by itself, the simulation's own engine and coach-mark notices.
+export const WILDFIRE_STUDENT_ACTS = [
+  "SimulationStarted",
+  "SimulationStopped",
+  "SimulationRestarted",
+  "SimulationReloaded",
+  "SparkPlaced",
+  "ZoneUpdated",
+  "WindUpdated",
+  "ZonesCountChanged",
+  "TerrainPanelZoneChanged",
+  "TerrainPanelSettingsSaved",
+  "TerrainPanelClosed",
+  "ChartTabShown",
+  "ChartTabHidden",
+  "GraphDataRangeToggled",
+  "SpeedChanged",
+  "FireLineAdded",
+  "FireLineFirstEndPlaced",
+  "FireLineUpdated",
+  "FireLineCanceled",
+  "Helitack",
+  "VegetationKeyShown",
+  "VegetationKeyHidden",
+  "FullscreenEnabled",
+  "FullscreenDisabled",
+  "AboutDialogOpened",
+  "ShareDialogOpened",
+] as const;

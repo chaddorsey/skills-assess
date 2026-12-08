@@ -2,7 +2,7 @@
 // name a page asks for. Today only its two page tours, `tour-a2p5` and `tour-a3p2`, played by features/tour.ts when the
 // page is entered with `tour=1` (features/tour-mount.ts).
 //
-// The tours are authored in docs/pedagogy/store/authored/affordances-lab.json (`pageTours`, PROPOSED: the owner's sheet
+// The tours are authored in docs/pedagogy/store/authored/affordances-lab.json (`pageTours`, APPROVED since plan 019 unit M2, the owner's G2 mark 4=A; was PROPOSED: the owner's sheet
 // is docs/pedagogy/review/affordance-tours-lab.md) and generated into contracts `LAB_PAGE_TOURS`
 // (packages/contracts/src/claims/claim-affordances-lab.ts) by scripts/pedagogy-affordances.mjs, which checks that every
 // target is an anchor or region the page draws and that the follow button is pointed at, never ringed (it is disabled

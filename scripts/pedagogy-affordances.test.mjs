@@ -131,20 +131,28 @@ test('Lab: two runs write identical bytes, the committed table and sheet are wha
   assert.doesNotMatch(table, /LAB_/);
 });
 
-test('Lab: the authored file passes, is PROPOSED, and every G3 item of reveal-lab.json has exactly one affordance', () => {
+// Unit M2 (owner's G2 marks, 2026-12-07; was: status 'PROPOSED', reviewed_by_owner false, the sheet "**Status:
+// PROPOSED.**" and every row's owner column empty, '|  |'): 4=A, APPROVED, every row "approve (A)", both general rows
+// answered.
+test('Lab: the authored file passes, is APPROVED, and every G3 item of reveal-lab.json has exactly one affordance', () => {
   const f = inputsOf(LAB.short);
   const file = json(f.affordances);
   const reveal = json(f.reveal);
   assert.deepEqual(checkLab(file, reveal), []);
   assert.deepEqual(new Set(file.affordances.map((a) => a.id)), g3Items(reveal));
-  assert.equal(file.status, 'PROPOSED');
-  assert.equal(file.reviewed_by_owner, false);
+  assert.equal(file.status, 'APPROVED');
+  assert.equal(file.reviewed_by_owner, true);
+  assert.equal(file.review.date, '2026-12-07');
+  assert.match(file.review.how, /"4\. Lab tours: 4=A"/);
+  assert.deepEqual(file.review.general.map((g) => [g.row, g.answer]), [['gen-lab-drafts', 'approve'], ['gen-lab-stop', 'approve']]);
   const sheet = readFileSync(LAB_SHEET_OUT, 'utf8');
-  assert.match(sheet, /\*\*Status: PROPOSED\.\*\*/);
-  // One row per tour (3 affordance tours, 2 page tours, the model tab), each with an empty owner column.
+  assert.match(sheet, /\*\*Status: APPROVED\*\* by the owner on 2026-12-07/);
+  assert.doesNotMatch(sheet, /\*\*Status: PROPOSED\.\*\*/);
+  // One row per tour (3 affordance tours, 2 page tours, the model tab), each with the owner's answer.
   const rows = sheet.split('\n').filter((l) => /^\| \d+ \| \*\*/.test(l));
   assert.equal(rows.length, 6);
-  for (const r of rows) assert.ok(r.endsWith('|  |'), r);
+  for (const r of rows) assert.ok(r.endsWith('| approve (A) |'), r);
+  assert.equal(sheet.split('\n').filter((l) => /^\d\. \*\*gen-lab-.*Owner: approve\.$/.test(l)).length, 2);
 });
 
 test('Lab: the checks are not blind', () => {
@@ -166,5 +174,11 @@ test('Lab: the checks are not blind', () => {
   assert.match(broken((x) => x.pageTours[0].tour.pop()), /does not end clearPulse, goHome/);
   assert.match(broken((x) => (x.affordances[1].bestGuess = 'Z')), /rain: the best guess "Z" is not one of its options/);
   assert.match(broken((x) => x.commonTours[0].tour.splice(0, 0, 'moveTo anchor:model-tab:<tab>')), /model-tab: step "moveTo anchor:model-tab:<tab>" is not a wait/);
-  assert.match(broken((x) => { x.status = 'APPROVED'; x.reviewed_by_owner = true; }), /APPROVED with no review record/);
+  // Unit M2 (owner's G2 marks, 2026-12-07; was: the committed file with status set to 'APPROVED' and reviewed_by_owner
+  // true, when it was PROPOSED): the file is now APPROVED, so the case removes the review record to stay the same case.
+  assert.match(broken((x) => delete x.review), /APPROVED with no review record/);
+  assert.match(broken((x) => delete x.pageTours[0].owner), /APPROVED with no owner answer for tour-a2p5/);
+  assert.match(broken((x) => delete x.affordances[0].owner), /starting-water-level: APPROVED with no owner answer/);
+  assert.match(broken((x) => x.review.general.pop()), /APPROVED with no owner answer for general row gen-lab-stop/);
+  assert.match(broken((x) => { x.reviewed_by_owner = false; }), /want PROPOSED and false, or APPROVED and true/);
 });

@@ -38,6 +38,14 @@ export interface LabPage extends SimPage {
 export const LAB_EVENTS = ["StartedModel", "StoppedModel", "ReloadedModel", "SliderChanged", "PulldownChanged", "ButtonClicked"] as const;
 export type LabEventName = (typeof LAB_EVENTS)[number];
 
+// Plan 019, unit M2 (the owner's G2 mark 3c, 2026-12-07, for flood; the same gap on the Lab's tours sheet,
+// affordance-tours-lab.md general question gen-lab-stop): the Lab's student acts (the adapter member `studentActs`).
+// Every event of LAB_EVENTS but the press ButtonClicked (a tour counts every `…Clicked` without a list): Start
+// (StartedModel), Pause (StoppedModel), Reset or a Starting Water Level change (ReloadedModel; docs/sims/lab/INVENTORY.md:
+// "Reset, or a template change"), the rain slider (SliderChanged) and the menu (PulldownChanged). Before M2 only
+// ButtonClicked stopped a Lab tour (none of these names was in the one common list, wildfire's).
+export const LAB_STUDENT_ACTS = ["StartedModel", "StoppedModel", "ReloadedModel", "SliderChanged", "PulldownChanged"] as const;
+
 // Plan 016, unit L1: the six anchors, each found by CSS in the shell's
 // document (the simulation frame), as Connected Bio's are. Each is an element
 // our shell draws (apps/activity/src/sims/lab/shell/shell.js) inside the

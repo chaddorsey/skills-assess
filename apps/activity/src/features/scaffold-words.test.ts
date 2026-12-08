@@ -27,8 +27,9 @@ describe("the W0 table's statuses (plan 018, owner answer D16, the drafting shee
       "W13-risk-013", "W13-risk-012", "W13-risk-016", "W13-recurrence-037", "W13-recurrence-038", "W13-recurrence-039", "W13-recurrence-041",
     ]);
     // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): 55 approved (was none), 8 draft (was 76).
-    expect(ids("approved")).toHaveLength(55);
-    expect(ids("draft")).toHaveLength(8);
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: 55 approved, 8 draft).
+    expect(ids("approved")).toHaveLength(63);
+    expect(ids("draft")).toHaveLength(0);
   });
 
   it("the reuse rows' words are the approved strings they cite; the sign rows carry no words and name an approved statement", () => {
@@ -85,8 +86,11 @@ describe("scaffoldWords: TD5's guard, over every row id", () => {
     }
     // A draft with words is shown with drafts=1, marked as a draft.
     // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-why-prompt ("Why?") is approved now, so a row still draft is used.
-    expect(scaffoldWording("W14-heading", "?drafts=1")).toEqual({ text: "Time Period", draft: true });
-    expect(scaffoldWording("W14-heading", "")).toBeNull();
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: W14-heading draft: { text: "Time Period", draft: true } with drafts=1, null
+    // without): no row of the table is draft now; W14-heading is shown unmarked with or without drafts=1. A draft shown with
+    // drafts=1 and marked is still checked by the unconfirmed reuse rows below (shownAs "draft").
+    expect(scaffoldWording("W14-heading", "?drafts=1")).toEqual({ text: "Time Period", draft: false });
+    expect(scaffoldWording("W14-heading", "")).toEqual({ text: "Time Period", draft: false });
   });
 
   it("amendment 2026-12-05 (W0): an approved-reuse row whose place is not confirmed is shown only with drafts=1, as a draft; once confirmed, always", () => {

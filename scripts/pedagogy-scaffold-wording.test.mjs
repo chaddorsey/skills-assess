@@ -70,8 +70,9 @@ test('statuses: D16 withdraws the opening\'s two "Why?" rows (kept, with the own
   }
   // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): 9 approved-reuse (was 10; W1-skip-line withdrawn), 55 approved (was none), 8 draft (was 76).
   assert.equal(by('approved-reuse').length, 9);
-  assert.equal(by('approved').length, 55);
-  assert.equal(by('draft').length, 8);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: 55 approved, 8 draft): 63 approved, none draft.
+  assert.equal(by('approved').length, 63);
+  assert.equal(by('draft').length, 0);
   assert.ok(d.rows.every((r) => r.status !== 'approved-reuse' || r.reuses.file), 'each reuse cites its source');
 });
 
@@ -97,7 +98,8 @@ test('the check refuses: a forbidden word, a reuse that is not the cited string,
   mut((d) => { delete d.rows.find((x) => x.id === 'W1-opening-know-why').withdrawn; }, /W1-opening-know-why: withdrawn with no answer and note/);
   // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W1-why-prompt is approved now, so a row still draft (W14-heading) is used (was W1-why-prompt,
   // 'Why do you think so?').
-  mut((d) => { d.rows.find((x) => x.id === 'W14-heading').text = 'Map'; }, /W14-heading: text and parts are not what the draft cell holds/);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: W14-heading still draft, its text changed): no row of rows is draft now, so the mutation makes it draft again first.
+  mut((d) => { const r = d.rows.find((x) => x.id === 'W14-heading'); r.status = 'draft'; delete r.approvedBy; r.text = 'Map'; }, /W14-heading: text and parts are not what the draft cell holds/);
   mut((d) => { d.rows.push({ ...d.rows[0] }); }, /row id W1-why-prompt appears twice/);
   mut((d) => { d.sheet = d.drafting; }, /must be a new file/);
 });
@@ -126,7 +128,8 @@ test('words of a draft cell: one quoted string is text; several are parts; a bol
   const ts = renderTs(doc());
   assert.ok(!ts.includes('"where"') && !ts.includes('"source"') && !ts.includes('"b"'));
   // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md) (was: 76 draft, 0 approved, 10 approved-reuse, 2 withdrawn).
-  assert.match(renderSheet(doc()), /\*\*Counts\.\*\* 88 rows: 8 draft, 55 approved, 9 approved-reuse, 16 withdrawn\./);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: 8 draft, 55 approved).
+  assert.match(renderSheet(doc()), /\*\*Counts\.\*\* 88 rows: 0 draft, 63 approved, 9 approved-reuse, 16 withdrawn\./);
 });
 
 // Plan 019, unit A5 (option (b)): the common table is a list of ids; each of its rows is the flood row, byte for byte.
@@ -162,7 +165,8 @@ test('A5: the common list refuses an id the flood table does not hold, a repeate
 test('F1: the starter rows are 16 drafts W-ST-*, outside rows; their table is rowLine of each, and neither the flood table nor the sheet holds them', () => {
   const d = doc();
   assert.equal(d.starters.length, 16);
-  assert.ok(d.starters.every((r) => r.status === 'draft' && /^W-ST-/.test(r.id) && r.section === 'W-ST'));
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: every row 'draft').
+  assert.ok(d.starters.every((r) => r.status === 'approved' && r.approvedBy.sheet === 'docs/completion/019-G2-review.md' && /^W-ST-/.test(r.id) && r.section === 'W-ST'));
   assert.ok(d.rows.every((r) => !r.id.startsWith('W-ST-')));
   const startersTs = read(STARTERS_TS_OUT);
   assert.deepEqual(startersTs.split('\n').filter((l) => l.startsWith('  {"id":')), d.starters.map(rowLine));
@@ -173,10 +177,14 @@ test('F1: the starter rows are 16 drafts W-ST-*, outside rows; their table is ro
 
 test('F1: the check refuses a starter row that is not a draft, an id not W-ST-<name>, an id repeated across the lists, and words that differ from the draft cell', () => {
   const mut = (fn, re) => { const d = doc(); fn(d); assert.ok(checkTable(d).some((e) => re.test(e)), String(re)); };
-  mut((d) => { const r = d.starters[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-ST-legend: a starter row is approved/);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status 'approved' refused): approved is now allowed (checkRows asks for approvedBy), so withdrawn stands in.
+  mut((d) => { const r = d.starters[0]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-ST-legend: a starter row is withdrawn/);
+  // Unit M2: an approved starter row needs approvedBy naming the sheet and the answer (added).
+  mut((d) => { delete d.starters[0].approvedBy; }, /W-ST-legend: approved with no approvedBy naming the sheet and the answer/);
   mut((d) => { d.starters[0].id = 'W99-legend'; }, /row id "W99-legend" is not W-ST-<name>/);
   mut((d) => { d.starters.push({ ...d.starters[0] }); }, /row id W-ST-legend appears twice/);
-  mut((d) => { d.starters[0].text = 'Start here'; }, /W-ST-legend: text and parts are not what the draft cell holds/);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: the row was draft, only its text changed): the mutation makes it draft again first.
+  mut((d) => { const r = d.starters[0]; r.status = 'draft'; delete r.approvedBy; r.text = 'Start here'; }, /W-ST-legend: text and parts are not what the draft cell holds/);
   mut((d) => { d.starters = {}; }, /starters is not a list/);
   assert.deepEqual(checkTable(doc()), []);
 });
@@ -192,7 +200,8 @@ test('L2: the companion rows are 4 drafts W-CO-*, outside rows; their table is r
     ['W-CO-tab-lab-a3p2', 'Water close-up: farm and pavement'],
     ['W-CO-running', 'Pause or finish the run to switch models.'],
   ]);
-  assert.ok(d.companions.every((r) => r.status === 'draft' && r.section === 'W-CO'));
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: every row 'draft').
+  assert.ok(d.companions.every((r) => r.status === 'approved' && r.approvedBy.sheet === 'docs/completion/019-G2-review.md' && r.section === 'W-CO'));
   assert.ok(d.rows.every((r) => !r.id.startsWith('W-CO-')));
   const companionsTs = read(COMPANIONS_TS_OUT);
   assert.deepEqual(companionsTs.split('\n').filter((l) => l.startsWith('  {"id":')), d.companions.map(rowLine));
@@ -203,10 +212,12 @@ test('L2: the companion rows are 4 drafts W-CO-*, outside rows; their table is r
 
 test('L2: the check refuses a companion row that is not a draft, an id not W-CO-<name>, an id repeated, and words that differ from the draft cell', () => {
   const mut = (fn, re) => { const d = doc(); fn(d); assert.ok(checkTable(d).some((e) => re.test(e)), String(re)); };
-  mut((d) => { const r = d.companions[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-CO-tab-flooding-model: a companion row is approved/);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status 'approved' refused): approved is now allowed (checkRows asks for approvedBy), so withdrawn stands in.
+  mut((d) => { const r = d.companions[0]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-CO-tab-flooding-model: a companion row is withdrawn/);
   mut((d) => { d.companions[0].id = 'W99-tab'; }, /row id "W99-tab" is not W-CO-<name>/);
   mut((d) => { d.companions.push({ ...d.companions[0] }); }, /row id W-CO-tab-flooding-model appears twice/);
-  mut((d) => { d.companions[0].text = 'Town'; }, /W-CO-tab-flooding-model: text and parts are not what the draft cell holds/);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: the row was draft, only its text changed): the mutation makes it draft again first.
+  mut((d) => { const r = d.companions[0]; r.status = 'draft'; delete r.approvedBy; r.text = 'Town'; }, /W-CO-tab-flooding-model: text and parts are not what the draft cell holds/);
   mut((d) => { d.companions = {}; }, /companions is not a list/);
   assert.deepEqual(checkTable(doc()), []);
 });
@@ -272,14 +283,16 @@ import { LAB_STARTERS_TS_OUT } from './pedagogy-scaffold-wording.mjs';
 test('L4: the Lab starter rows are 13 drafts W-ST-lab-*, outside rows and starters; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
   const d = doc();
   assert.equal(d.labStarters.length, 13);
-  assert.ok(d.labStarters.every((r) => r.status === 'draft' && /^W-ST-lab-/.test(r.id) && r.section === 'W-ST'));
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: every row 'draft').
+  assert.ok(d.labStarters.every((r) => r.status === 'approved' && r.approvedBy.sheet === 'docs/completion/019-G2-review.md' && /^W-ST-lab-/.test(r.id) && r.section === 'W-ST'));
   assert.ok(d.rows.every((r) => !r.id.startsWith('W-ST-lab-')) && d.starters.every((r) => !r.id.startsWith('W-ST-lab-')));
   const ts = read(LAB_STARTERS_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.labStarters.map(rowLine));
   assert.ok(!read(TS_OUT).includes('W-ST-lab-') && !read(STARTERS_TS_OUT).includes('W-ST-lab-') && !read(d.sheet).includes('W-ST-lab-'));
   assert.equal(build().labStartersTs, ts);
   const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
-  mut((x) => { const r = x.labStarters[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-ST-lab-legend: a Lab starter row is approved/);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status 'approved' refused): approved is now allowed (checkRows asks for approvedBy), so withdrawn stands in.
+  mut((x) => { const r = x.labStarters[0]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-ST-lab-legend: a Lab starter row is withdrawn/);
   mut((x) => { x.labStarters[0].id = 'W-ST-legend2'; }, /row id "W-ST-legend2" is not W-ST-lab-<name>/);
   mut((x) => { x.labStarters.push({ ...x.labStarters[0] }); }, /row id W-ST-lab-legend appears twice/);
   mut((x) => { x.labStarters = {}; }, /labStarters is not a list/);
@@ -290,9 +303,10 @@ test('L4: the Lab starter rows are 13 drafts W-ST-lab-*, outside rows and starte
 import { LAB_RUN_CARD_TS_OUT } from './pedagogy-scaffold-wording.mjs';
 test('L6a: the Lab run card rows are 2 drafts W-RC-lab-*, outside every other list; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
   const d = doc();
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status 'draft' on both rows).
   assert.deepEqual(d.labRunCard.map((r) => [r.id, r.status, r.section, r.text]), [
-    ['W-RC-lab-template', 'draft', 'W-RC', 'Starting Water Level: {level}'],
-    ['W-RC-lab-rain', 'draft', 'W-RC', 'Rain amount: {value}'],
+    ['W-RC-lab-template', 'approved', 'W-RC', 'Starting Water Level: {level}'],
+    ['W-RC-lab-rain', 'approved', 'W-RC', 'Rain amount: {value}'],
   ]);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters]) assert.ok(list.every((r) => !r.id.startsWith('W-RC-')));
   const ts = read(LAB_RUN_CARD_TS_OUT);
@@ -300,7 +314,8 @@ test('L6a: the Lab run card rows are 2 drafts W-RC-lab-*, outside every other li
   for (const f of [TS_OUT, STARTERS_TS_OUT, LAB_STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-RC-lab-'), f);
   assert.equal(build().labRunCardTs, ts);
   const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
-  mut((x) => { const r = x.labRunCard[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-RC-lab-template: a Lab run card row is approved/);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status 'approved' refused): approved is now allowed (checkRows asks for approvedBy), so withdrawn stands in.
+  mut((x) => { const r = x.labRunCard[0]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-RC-lab-template: a Lab run card row is withdrawn/);
   mut((x) => { x.labRunCard[0].id = 'W-RC-template'; }, /row id "W-RC-template" is not W-RC-lab-<name>/);
   mut((x) => { x.labRunCard.push({ ...x.labRunCard[0] }); }, /row id W-RC-lab-template appears twice/);
   mut((x) => { x.labRunCard = {}; }, /labRunCard is not a list/);
@@ -311,14 +326,16 @@ test('L6a: the Lab run card rows are 2 drafts W-RC-lab-*, outside every other li
 import { LAB_CHOICES_TS_OUT } from './pedagogy-scaffold-wording.mjs';
 test('L6c (b): the Lab choice rows are 1 draft W-CH-lab-run, outside every other list; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
   const d = doc();
-  assert.deepEqual(d.labChoices.map((r) => [r.id, r.status, r.section, r.text]), [['W-CH-lab-run', 'draft', 'W-CH', 'Water close-up, run {n}']]);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status 'draft').
+  assert.deepEqual(d.labChoices.map((r) => [r.id, r.status, r.section, r.text]), [['W-CH-lab-run', 'approved', 'W-CH', 'Water close-up, run {n}']]);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard]) assert.ok(list.every((r) => !r.id.startsWith('W-CH-')));
   const ts = read(LAB_CHOICES_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.labChoices.map(rowLine));
   for (const f of [TS_OUT, STARTERS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-CH-lab-'), f);
   assert.equal(build().labChoicesTs, ts);
   const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
-  mut((x) => { const r = x.labChoices[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-CH-lab-run: a Lab choice row is approved/);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status 'approved' refused): approved is now allowed (checkRows asks for approvedBy), so withdrawn stands in.
+  mut((x) => { const r = x.labChoices[0]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-CH-lab-run: a Lab choice row is withdrawn/);
   mut((x) => { x.labChoices[0].id = 'W-CH-run'; }, /row id "W-CH-run" is not W-CH-lab-<name>/);
   mut((x) => { x.labChoices.push({ ...x.labChoices[0] }); }, /row id W-CH-lab-run appears twice/);
   mut((x) => { x.labChoices = {}; }, /labChoices is not a list/);
@@ -329,14 +346,16 @@ test('L6c (b): the Lab choice rows are 1 draft W-CH-lab-run, outside every other
 import { LAB_LINK_TS_OUT } from './pedagogy-scaffold-wording.mjs';
 test('L8: the ask:link rows are 1 draft W-LK-*, outside every other list; their table is rowLine of each; the check refuses a non-draft, a bad id and a repeated id', () => {
   const d = doc();
-  assert.deepEqual(d.labLink.map((r) => [r.id, r.status, r.section, r.text]), [['W-LK-ask-link', 'draft', 'W-LK', 'Which of your saved runs shows why?']]);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status 'draft').
+  assert.deepEqual(d.labLink.map((r) => [r.id, r.status, r.section, r.text]), [['W-LK-ask-link', 'approved', 'W-LK', 'Which of your saved runs shows why?']]);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard]) assert.ok(list.every((r) => !r.id.startsWith('W-LK-')));
   const ts = read(LAB_LINK_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.labLink.map(rowLine));
   for (const f of [TS_OUT, STARTERS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-LK-'), f);
   assert.equal(build().labLinkTs, ts);
   const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
-  mut((x) => { const r = x.labLink[0]; r.status = 'approved'; r.approvedBy = { sheet: 'x', answer: 'y' }; }, /W-LK-ask-link: an ask:link row is approved/);
+  // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: status 'approved' refused): approved is now allowed (checkRows asks for approvedBy), so withdrawn stands in.
+  mut((x) => { const r = x.labLink[0]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-LK-ask-link: an ask:link row is withdrawn/);
   mut((x) => { x.labLink[0].id = 'W-LK-Ask'; }, /row id "W-LK-Ask" is not W-LK-<name>/);
   mut((x) => { x.labLink.push({ ...x.labLink[0] }); }, /row id W-LK-ask-link appears twice/);
   mut((x) => { x.labLink = {}; }, /labLink is not a list/);

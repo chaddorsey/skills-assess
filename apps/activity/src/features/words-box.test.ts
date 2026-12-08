@@ -39,16 +39,21 @@ describe("the starter's words and ids", () => {
     for (const v of VOCAB.variables) expect(ids.has(`W-ST-variable-${v.id}`), v.id).toBe(true);
     for (const o of VOCAB.outcomes) expect(ids.has(`W-ST-outcome-${o}`), o).toBe(true);
     for (const d of VOCAB.directions) expect(ids.has(`W-ST-direction-${d}`), d).toBe(true);
-    expect(WORDING.rows.every((r) => r.status === "draft" && r.id.startsWith("W-ST-"))).toBe(true);
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: every row status "draft").
+    expect(WORDING.rows.every((r) => r.status === "approved" && r.id.startsWith("W-ST-"))).toBe(true);
   });
 
   it("the offer: null without starters=1, without drafts=1 (every row is a draft), or without a member; with both, OD3's words, marked draft", () => {
-    for (const s of ["?facts=1", "?facts=1&drafts=1", "?facts=1&starters=1", "?starters=true&drafts=1", "?Starters=1&drafts=1"]) expect(starterOffer(VOCAB, WORDING, s), s).toBeNull();
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "?facts=1&starters=1" in the null list, every row a draft): starters=1 alone now offers the
+    // starter, unmarked.
+    for (const s of ["?facts=1", "?facts=1&drafts=1", "?starters=true&drafts=1", "?Starters=1&drafts=1"]) expect(starterOffer(VOCAB, WORDING, s), s).toBeNull();
+    expect(starterOffer(VOCAB, WORDING, "?facts=1&starters=1")?.draft).toBe(false);
     expect(starterOffer(null, WORDING, ON)).toBeNull();
     expect(starterOffer(VOCAB, null, ON)).toBeNull();
     expect(startersOn(ON)).toBe(true);
     const o = starterOffer(VOCAB, WORDING, ON)!;
-    expect(o.draft).toBe(true);
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: o.draft true).
+    expect(o.draft).toBe(false);
     expect(o.variables.map((c) => c.text)).toEqual(["the amount of rain", "how long the storm lasts", "the starting water level", "levees", "the time period"]);
     expect(o.outcomes.map((c) => c.text)).toEqual(["the flooded area", "how high the river gets"]);
     expect(o.directions.map((c) => c.text)).toEqual(["increase", "decrease", "stay the same"]);
@@ -98,11 +103,14 @@ describe("the flood box with and without the starter", () => {
 
   it("without starters=1 (or without drafts=1) the box's DOM is the free-text box's, byte for byte", () => {
     const base = html("?facts=1");
-    for (const s of ["?facts=1&drafts=1", "?facts=1&starters=1", "?facts=1&starters=0&drafts=1"]) expect(html(s), s).toBe(base);
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: "?facts=1&starters=1" also equal to the free-text box): starters=1 alone now shows the starter,
+    // the same DOM as with drafts=1.
+    for (const s of ["?facts=1&drafts=1", "?facts=1&starters=0&drafts=1"]) expect(html(s), s).toBe(base);
     expect(base).not.toContain("starter");
     const box = app.querySelector('[data-testid="flood-words"]')!;
     expect(Array.from(box.children).map((c) => c.tagName.toLowerCase())).toEqual(["legend", "label", "textarea", "label", "select", "button", "span"]);
     expect(html(ON)).not.toBe(base);
+    expect(html("?facts=1&starters=1")).toBe(html(ON));
   });
 
   it("on wildfire, even with starters=1 and drafts=1: nothing mounted", () => {
@@ -118,8 +126,9 @@ describe("the flood box with and without the starter", () => {
     const box = mountFloodWords(ctx, r, PAGE, ON)!;
     const q = <T extends Element>(id: string): T => app.querySelector<T>(`[data-testid="${id}"]`)!;
     const fs = q<HTMLFieldSetElement>("flood-words-starter");
-    expect(fs.dataset.wording).toBe("draft");
-    expect(fs.querySelector("legend")!.textContent).toBe("Or start from a sentence [draft]");
+    // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: data-wording "draft" and the legend "Or start from a sentence [draft]"): unmarked.
+    expect(fs.dataset.wording).toBeUndefined();
+    expect(fs.querySelector("legend")!.textContent).toBe("Or start from a sentence");
     const area = q<HTMLTextAreaElement>("flood-words-text");
     const pick = (slot: string, v: string) => {
       const s = q<HTMLSelectElement>(`flood-words-starter-${slot}`);

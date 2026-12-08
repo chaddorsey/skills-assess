@@ -1,12 +1,14 @@
 // Plan 016, unit L7 (docs/plans/2026-12-05-016-feat-lab-water-model-linked-to-flood-explorer-plan.md, section 6b.3 L7,
 // done-when): every Lab tour played end to end, and no `student-event` with `actor: "hazbot"`.
 //
-// The tours (all PROPOSED; the owner's sheet is docs/pedagogy/review/affordance-tours-lab.md):
+// The tours (all PROPOSED until plan 019 unit M2; APPROVED by the owner's G2 mark 4=A, 2026-12-07; the owner's sheet is
+// docs/pedagogy/review/affordance-tours-lab.md):
 //  - the two page tours, `tour-a2p5` and `tour-a3p2` (contracts LAB_PAGE_TOURS), each played when its page is entered
 //    with `tour=1` (features/tour.ts);
 //  - the three affordance tours (contracts LAB_AFFORDANCES), each chosen at page load with `affordance=<id>` and
 //    `drafts=1` (the Lab's claims member is PROPOSED, unit L5): starting-water-level on a2p5, rain on a3p2, model-view
-//    on a2p5; and the refusal of one without drafts=1;
+//    on a2p5; and the refusal of one without drafts=1 (unit M2: no refusal any more; starting-water-level now plays
+//    without drafts=1);
 //  - the model-tab tour (`tour:model-tab`, features/companion.ts) on the open flood page with the Lab as companion,
 //    chosen with `tour=model-tab` (drafts=1: the tab labels are drafts).
 //
@@ -171,18 +173,19 @@ test.describe("the Lab's tours, 1440 x 900", () => {
     expect(rec.some((e) => e.kind === "action-dispatched" && e.action.type === "pulse" && e.action.anchor === "follow-droplet")).toBe(false);
   });
 
-  test("affordance tours with drafts=1: starting-water-level and model-view on a2p5; refused without drafts=1", async ({ page }) => {
+  // Unit M2 (owner's G2 marks, 2026-12-07, 4=A: the Lab tours approved, `claims.affordances` and
+  // `claims.claimAffordances` out of labFace.drafts; was: "... refused without drafts=1", the page
+  // `page=a2p5&affordance=starting-water-level` polled to affordanceTourRefused /^affordance=starting-water-level is
+  // refused: .*drafts=1/ and no affordanceTour handle, then both tours played with drafts=1): starting-water-level plays
+  // WITHOUT drafts=1 (no refusal); model-view still plays with drafts=1 as before.
+  test("affordance tours on a2p5: starting-water-level without drafts=1 (approved, unit M2), model-view with drafts=1", async ({ page }) => {
     test.setTimeout(TEST_MS);
-    await page.goto("/?sim=lab&page=a2p5&affordance=starting-water-level", { timeout: LOAD_MS });
-    await expect
-      .poll(() => page.evaluate(() => (window as any).__hazbot?.affordanceTourRefused ?? null), { timeout: LOAD_MS, intervals: [250] })
-      .toMatch(/^affordance=starting-water-level is refused: .*drafts=1/);
-    expect(await page.evaluate(() => (window as any).__hazbot.affordanceTour)).toBeUndefined();
-    for (const [id, label] of [
-      ["starting-water-level", "03-affordance-starting-water-level-a2p5"],
-      ["model-view", "04-affordance-model-view-a2p5"],
+    for (const [id, label, drafts] of [
+      ["starting-water-level", "03-affordance-starting-water-level-a2p5", ""],
+      ["model-view", "04-affordance-model-view-a2p5", "drafts=1&"],
     ] as const) {
-      await bootLab(page, `page=a2p5&drafts=1&affordance=${id}`, "affordanceTour");
+      await bootLab(page, `page=a2p5&${drafts}affordance=${id}`, "affordanceTour");
+      expect(await page.evaluate(() => (window as any).__hazbot.affordanceTourRefused ?? null), id).toBeNull();
       await playAndCheck(page, "affordanceTour", label, affordanceTour(id));
     }
   });
