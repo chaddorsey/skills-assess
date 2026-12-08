@@ -725,6 +725,16 @@ before this.
   prompts, hints and questions and yields only its statement posings to the common scheduler, through a general
   engine option (orchestrator's best guess; the owner may still choose another option on the sheet).
 
+- **F4b built 2026-12-07 (`docs/completion/019-F4b.md`); orchestrator review:** accepted. `EngineOptions.statementPosing:
+  "policy" | "external"` (general; names no simulation); with `situations=1` wildfire's engine keeps rows 1 to 8, the
+  ladder, budget and quiet interval and poses statements only through `startStatement`. Replay and H2 unchanged; the
+  one spec edit (the proposer line) keeps its old value. Known gaps, named for F4c: (1) a card due within the engine's
+  20 s quiet interval after the engine's own prompt is refused and never retried (unit-measured: prompt ends 48.3 s,
+  table fires 53 s, ST-W-012..015 refused); F4c holds a quiet-interval refusal until its `until` (as plan 018 SC1
+  holds recorded proposals), opt-in on the common scheduler so flood is unchanged. (2) With "external" the policy's
+  triad rule is off too, so `triads=1` with `situations=1` poses no triads on wildfire; F4c reports whether the table
+  should carry triads, without building it.
+
 ### F5: the open flood page
 
 - **Depends on:** A7; OD2 (machinery proceeds on the guess behind a new switch `open-statements=1`, off in DF1's
