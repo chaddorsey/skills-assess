@@ -1,0 +1,76 @@
+diff --git a/apps/activity/src/claims/reach.test.ts b/apps/activity/src/claims/reach.test.ts
+index 91bff79..2e10a64 100644
+--- a/apps/activity/src/claims/reach.test.ts
++++ b/apps/activity/src/claims/reach.test.ts
+@@ -85,7 +85,10 @@ describe("a claim with an unmet dependency is never within reach (every fixture,
+     for (const p of [WILDFIRE_CLAIM_PATHS, FLOOD_CLAIM_PATHS]) {
+       for (const g of p.anyOf) for (const route of g.routes) if (!p.edges.some((e) => e.gates && e.route?.group === g.id && e.route.route === route)) allNonGating.push(`${g.id}/${route}`);
+     }
+-    expect(allNonGating).toEqual(["ANY-F-028-routes/connections-first"]);
++    // Unit G2a (owner's L5 marks, sheet row 12 (a): ANY-F-034-routes and ANY-F-035-routes entered; was
++    // `["ANY-F-028-routes/connections-first"]`): each new route's edge gates nothing today (DE-F-24 and DE-F-25 await
++    // review, D4; DE-F-L01 and DE-F-L02 are order-only, sheet row 11 (a)), so all four new routes are complete at once.
++    expect(allNonGating).toEqual(["ANY-F-028-routes/connections-first", "ANY-F-034-routes/effect-first", "ANY-F-034-routes/mechanism-first", "ANY-F-035-routes/effect-first", "ANY-F-035-routes/mechanism-first"]);
+     expect(FLOOD_CLAIM_PATHS.edges.filter((e) => e.route?.route === "connections-first").map((e) => [e.id, e.strength, e.gates])).toEqual([["DE-F-06", "order-only", false]]);
+   });
+ });
+diff --git a/docs/pedagogy/store/authored/dependencies-flood.json b/docs/pedagogy/store/authored/dependencies-flood.json
+index bcab4b4..18dd108 100644
+--- a/docs/pedagogy/store/authored/dependencies-flood.json
++++ b/docs/pedagogy/store/authored/dependencies-flood.json
+@@ -1834,6 +1834,7 @@
+   "labProposals": {
+     "status": "APPROVED",
+     "review": {"date": "2026-12-07", "by": "the owner", "how": "The owner read the review page (an Artifact mirroring docs/pedagogy/review/lab-link-2026-12-07.md, best guesses pre-ticked) and answered for the whole sheet; recorded verbatim in docs/completion/016-L5.md, \"Owner's marks (2026-12-07)\". Entered by plan 016 unit L5m (docs/completion/016-L5m.md).", "answer": "lab claims review is good as it stands now", "applied": "Every row of the sheet approved at its best guess. This key holds rows 10 to 12: row 10 (a), all five Lab experiences; row 11 (a), DE-F-L01, DE-F-L02 and DE-F-L03 approved as order-only (they gate nothing); row 12 (a), both route groups ANY-F-034-routes and ANY-F-035-routes approved, to be entered by a later unit named for it, with the gates re-run (entering them changes flood's FLOOD_CLAIM_PATHS); NOT entered by L5m, so no table holds them yet."},
++    "routesEntered": {"by": "plan 019 unit G2a", "date": "2026-12-07", "groups": ["ANY-F-034-routes", "ANY-F-035-routes"], "how": "Row 12 (a) of docs/pedagogy/review/lab-link-2026-12-07.md, approved by the owner on 2026-12-07 (review, above), entered by plan 019 unit G2a (docs/completion/019-G2a.md): scripts/pedagogy-claims-paths-table.mjs adds each listed group of `anyOf` below to flood's FLOOD_CLAIM_PATHS, puts each route's edge on its route (DE-F-24 and DE-F-25 on effect-first, as they are; DE-F-L01 and DE-F-L02 on mechanism-first, from `edges` below, with their Lab experiences as far ends), and changes nothing above this key. Every edge keeps its strength and gate: DE-F-24 and DE-F-25 still await review (gates: false), and the Lab edges are order-only, so no claim becomes harder to reach; once DE-F-24 or DE-F-25 gates, the mechanism-first route alone is enough. LAB_CLAIM_PATHS is unchanged (it copies no route)."},
+     "_about": "Plan 016, unit L5 (section 6b.3; section 2.3): the Lab water model's experiences and edges, and the proposed route groups for ST-F-034 and ST-F-035, for the owner's review on docs/pedagogy/review/lab-link-2026-12-07.md. ADDITIONS ONLY: nothing above this key is changed, and nothing that reads flood's dependency graph reads this key (scripts/pedagogy-claims-map-table.mjs and pedagogy-claims-paths-table.mjs read it only for the Lab's own tables, LAB_CLAIM_MAP and LAB_CLAIM_PATHS). Every item was the owner's to approve (OL13); the owner approved them on 2026-12-07 (review, below), and the Lab face reads the experiences and edges without drafts=1. The route groups in anyOf are approved to be entered by a later unit named for it (a change to flood's FLOOD_CLAIM_PATHS); they are not entered here.",
+     "conventions": [
+       "Experiences are the Lab's (ids EXP-F-lab-*), with the fields of this file's experiences; affordances name anchors of packages/contracts/src/sims/lab.ts; detectable is today only where the record and the Lab's facts (plan 016 L1, L3, L4) already show it.",
+diff --git a/packages/contracts/src/claims/claim-paths.ts b/packages/contracts/src/claims/claim-paths.ts
+index b07e953..e94c960 100644
+--- a/packages/contracts/src/claims/claim-paths.ts
++++ b/packages/contracts/src/claims/claim-paths.ts
+@@ -102,12 +102,16 @@ export const FLOOD_CLAIM_PATHS: ClaimPaths = {
+     {"id":"DE-F-21","from":"ST-F-026","to":"ST-F-023","toKind":"claim","kind":"curricular-order","basis":"implied-by-order","strength":"order-only","pushedDown":false,"route":null,"gates":false,"awaitingReview":null},
+     {"id":"DE-F-22","from":"ST-F-027","to":"ST-F-026","toKind":"claim","kind":"curricular-order","basis":"implied-by-order","strength":"order-only","pushedDown":false,"route":null,"gates":false,"awaitingReview":null},
+     {"id":"DE-F-23","from":"ST-F-030","to":"ST-F-023","toKind":"claim","kind":"curricular-order","basis":"implied-by-order","strength":"order-only","pushedDown":false,"route":null,"gates":false,"awaitingReview":null},
+-    {"id":"DE-F-24","from":"ST-F-034","to":"ST-F-011","toKind":"claim","kind":"conceptual","basis":"inferred","strength":"requires","pushedDown":false,"route":null,"gates":false,"awaitingReview":"dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""},
+-    {"id":"DE-F-25","from":"ST-F-035","to":"ST-F-014","toKind":"claim","kind":"conceptual","basis":"inferred","strength":"requires","pushedDown":false,"route":null,"gates":false,"awaitingReview":"dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""},
++    {"id":"DE-F-24","from":"ST-F-034","to":"ST-F-011","toKind":"claim","kind":"conceptual","basis":"inferred","strength":"requires","pushedDown":false,"route":{"group":"ANY-F-034-routes","route":"effect-first"},"gates":false,"awaitingReview":"dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""},
++    {"id":"DE-F-25","from":"ST-F-035","to":"ST-F-014","toKind":"claim","kind":"conceptual","basis":"inferred","strength":"requires","pushedDown":false,"route":{"group":"ANY-F-035-routes","route":"effect-first"},"gates":false,"awaitingReview":"dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""},
+     {"id":"DE-F-26","from":"ST-F-036","to":"ST-F-019","toKind":"claim","kind":"conceptual","basis":"inferred","strength":"requires","pushedDown":false,"route":null,"gates":false,"awaitingReview":"dependencies-flood.json review.applied: \"Not established: whether the answer covers DE-F-24, DE-F-25 and DE-F-26\""},
++    {"id":"DE-F-L01","from":"ST-F-034","to":"EXP-F-lab-changed-start-level","toKind":"experience","kind":"needs-experience","basis":"inferred","strength":"order-only","pushedDown":false,"route":{"group":"ANY-F-034-routes","route":"mechanism-first"},"gates":false,"awaitingReview":null},
++    {"id":"DE-F-L02","from":"ST-F-035","to":"EXP-F-lab-followed-droplet","toKind":"experience","kind":"needs-experience","basis":"inferred","strength":"order-only","pushedDown":false,"route":{"group":"ANY-F-035-routes","route":"mechanism-first"},"gates":false,"awaitingReview":null},
+   ],
+   "anyOf": [
+     {"id":"ANY-F-028-routes","from":"ST-F-028","routes":["each-factor-first","connections-first"]},
++    {"id":"ANY-F-034-routes","from":"ST-F-034","routes":["effect-first","mechanism-first"]},
++    {"id":"ANY-F-035-routes","from":"ST-F-035","routes":["effect-first","mechanism-first"]},
+   ],
+   "triads": [
+     {"id":"TR-F-01","target":"ST-F-001","serves":["ST-F-001","ST-F-002"],"kind":"opinion","needs":["G15"],"retired":false,"withoutTarget":false,"positions":[{"ref":"ST-F-001","proposed":false,"stance":"target","endsAt":"confirms-target","signWords":"table","wordsInTable":true},{"ref":"ST-F-002","proposed":false,"stance":"against","endsAt":"refutes-rival","signWords":"sign-wording","wordsInTable":true},{"ref":"PROP-F-O1","proposed":true,"stance":"untestable","endsAt":"cannot-be-tested","signWords":"proposal","wordsInTable":false}],"fits":{"interestSettings":["rain-amount"],"interestWonders":["ST-F-001","ST-F-002"],"hasReaderWords":true,"holdsStatements":[],"holdsExperiences":["made-prediction-then-ran"],"notYetStatements":["ST-F-001"],"notYetExperiences":[],"pages":["a1p7","a2p1","a2p6","a3p4","a4p5","a4p7","a5p2","a5p4","a5p5"],"openExplorationOnly":false},"alternativeTo":[]},
+diff --git a/scripts/pedagogy-claims-paths-table.test.mjs b/scripts/pedagogy-claims-paths-table.test.mjs
+index bdbbdf0..796675b 100644
+--- a/scripts/pedagogy-claims-paths-table.test.mjs
++++ b/scripts/pedagogy-claims-paths-table.test.mjs
+@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import path from 'node:path';
+ import { ROOT } from './pedagogy/lib.mjs';
+-import { AWAITING_REVIEW, DEFAULT_OUT, TABLES, build, buildPaths, checkCommitted, edgesOf, inputsOf, render, run, triadsOf } from './pedagogy-claims-paths-table.mjs';
++import { AWAITING_REVIEW, DEFAULT_OUT, TABLES, build, buildPaths, checkCommitted, edgesOf, inputsOf, render, run, triadsOf, withEnteredRoutes } from './pedagogy-claims-paths-table.mjs';
+ 
+ const json = (f) => JSON.parse(readFileSync(path.join(ROOT, f), 'utf8'));
+ 
+@@ -22,7 +22,10 @@ test('two runs write identical bytes, and the committed file is what the generat
+ test('every authored edge, group and triad is carried, in order; only reviewed requires edges gate', () => {
+   for (const { sim, short } of TABLES) {
+     const f = inputsOf(short);
+-    const deps = json(f.deps);
++    // Unit G2a (owner's L5 marks, sheet row 12 (a); was `const deps = json(f.deps);`): the authored edges and groups,
++    // then the route groups `labProposals.routesEntered` lists (flood: DE-F-L01, DE-F-L02 appended after the file's own
++    // edges; ANY-F-034-routes, ANY-F-035-routes after ANY-F-028-routes). Wildfire lists none: exactly its file.
++    const deps = withEnteredRoutes(short, json(f.deps));
+     const triads = json(f.triads);
+     const p = buildPaths(sim, short);
+     assert.deepEqual(p.edges.map((e) => e.id), deps.edges.map((e) => e.id));
