@@ -182,3 +182,5 @@ G7 carries out C1 (c) before the offers are merged.
 "Organize the dashboard so it's more apparent at a glance where the learner is with regard to critical thinking levels and the evidence is displayed more prominently when clicked. Consider card layouts that show the hierarchy and color levels and larger fonts"
 
 Plan 019 unit G8 redesigns the dashboard's view (G6) to match. It is a view-only change: the pipeline and the reporting rules are untouched, and the dashboard stays for teachers and researchers only.
+
+Owner, 2026-12-08, verbatim: "merge yes" (merge G7: the seven flood offers, approved, and the `thinking` switch, C1 (c)).
