@@ -82,3 +82,24 @@ export function scaffoldWording(id: string, search: string, table: WordingTable 
   const as = shownAs(r, search);
   return as === null || r.text === null ? null : { text: r.text, draft: as === "draft" };
 }
+
+// Plan 019, unit G2b: a row's words on a curriculum that may carry its own variant of it (contracts
+// `Curriculum.wordingVariants`): the variant's words when its status allows them here (a draft: drafts=1, marked), and
+// otherwise the row's own, exactly as scaffoldWording gives them. Wildfire's picker labels W15-stopped and
+// W15-ended-early read through this (their variants say "hour {h}" for "day {d}").
+export function scaffoldWordingVariant(
+  id: string,
+  search: string,
+  curriculum: Pick<Curriculum, "wording" | "wordingVariants">,
+): { readonly text: string; readonly draft: boolean; readonly row: string } | null {
+  const v = curriculum.wordingVariants;
+  const variantId = v?.of[id];
+  if (v !== undefined && variantId !== undefined) {
+    const r = v.rows.find((x) => x.id === variantId);
+    if (!r) throw new Error(`scaffoldWords: no wording row ${variantId} (the variant of ${id})`);
+    const as = shownAs(r, search);
+    if (as !== null && r.text !== null) return { text: r.text, draft: as === "draft", row: r.id };
+  }
+  const w = scaffoldWording(id, search, curriculum.wording ?? null);
+  return w === null ? null : { ...w, row: id };
+}

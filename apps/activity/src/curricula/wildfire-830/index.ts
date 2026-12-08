@@ -11,11 +11,13 @@ import {
   WILDFIRE_CLAIM_PATHS,
   WILDFIRE_OPENING,
   WILDFIRE_PAGE_TABLE,
+  WILDFIRE_RUN_LABEL_WORDS,
   WILDFIRE_SCAFFOLD_WORDS,
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENT_IDS,
   WILDFIRE_STATEMENTS,
   WILDFIRE_TRIADS,
+  WILDFIRE_WORDING_VARIANTS,
   type Curriculum,
   type CurriculumParts,
 } from "@hazbot/contracts";
@@ -69,6 +71,11 @@ export const wildfireCurriculum: Curriculum<WildfireCurriculumParts> = {
   // K5 (unit R2): the wildfire resource wording, rows W5-W-* and W6-W-* (contracts' generated WILDFIRE_SCAFFOLD_WORDS,
   // from docs/pedagogy/store/authored/scaffold-wording-wildfire.json; the owner's R1 marks, docs/completion/019-R1.md).
   wording: WILDFIRE_SCAFFOLD_WORDS,
+  // Plan 019, unit G2b: DRAFT variants of the common picker rows W15-stopped and W15-ended-early ("hour {h}" where the
+  // approved rows say "day {d}"), shown only with drafts=1 and marked; otherwise the common rows, unchanged (contracts'
+  // generated WILDFIRE_RUN_LABEL_WORDS, from the wildfire wording table's `runLabels`; the owner's line is
+  // docs/pedagogy/review/wildfire-run-labels.md).
+  wordingVariants: { rows: WILDFIRE_RUN_LABEL_WORDS, of: WILDFIRE_WORDING_VARIANTS },
   // K8 (unit R2): the resource cards and the "About this model" note, read by features/resources.ts behind
   // resources=1 (pictures only with pictures=1, internal testing).
   resources: WILDFIRE_RESOURCES,
