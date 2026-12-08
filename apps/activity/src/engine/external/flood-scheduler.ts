@@ -112,6 +112,24 @@
 //  - a triad goes AHEAD of a plain card when both are due for the visit's one card: in D5's "priority" order a triad
 //    sorts between R-revisit (1) and R-card (2) (FLOOD_TRIAD_ROW keeps its priority 2 as data); in "first-come" a
 //    triad sorts first among the candidates due at the same time.
+//
+// Plan 019, unit F4c (docs/completion/019-F4c.md): the option `holdOnQuiet` (default false; flood's callers do not set
+// it, so flood is unchanged). It names no simulation. With it, a candidate the CARRIER refuses because the page's own
+// quiet interval has not ended, and whose refusal says when that interval ends (the carrier returns
+// `{ ok: false, retryAt }` instead of `false`, FloodCarryRefusal), is HELD and offered again once that time passes:
+//  - the refusal is still decided "refused" (the carrier recorded its one refusal), with `heldUntil` = retryAt;
+//  - ONE candidate is held at a time: a later quiet refusal (a later `deliver` call) replaces the hold; within one
+//    `deliver` call the first held is kept (the candidate the scheduler's order put first, the one it would have
+//    delivered had the interval been over);
+//  - the held candidate is due at the latest of retryAt and its usual due time (the scheduler's quiet interval after
+//    the last student act; a card waits while a run blocks it), and goes through the budget and the carrier again
+//    like any pending candidate; its decision key is unchanged;
+//  - the hold is dropped, with no decision, at a page change (`page-left` or `page-entered`), when a statement is
+//    posed on the page (a `statement` entry without a response: another card was posed, by anyone), when the
+//    student answers the held candidate's claim (`stance-given` naming it), when a card is delivered, and when the
+//    caller's `holdRecheck` says the candidate is no longer eligible at the moment it falls due (checked before it is
+//    carried again). A reload builds a new scheduler, so nothing is held across one.
+// A carrier that never returns a FloodCarryRefusal (every flood caller) sees nothing of this.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
@@ -146,6 +164,9 @@ export interface FloodDecision {
   // The time the decision was taken (an entry's `at`, or a due time).
   readonly at: number;
   readonly decisionKey: string;
+  // Plan 019, unit F4c (option holdOnQuiet): a "refused" candidate held until this time, then offered again. Absent
+  // otherwise (always absent without the option).
+  readonly heldUntil?: number;
 }
 
 export interface FloodScheduler {
@@ -163,7 +184,13 @@ export interface FloodScheduler {
 }
 
 // Plan 018, unit S2: carries a delivered candidate out on the page; true when it was, false when it was refused.
-export type FloodCarry = (candidate: FloodCandidate, decisionKey: string) => boolean;
+// Plan 019, unit F4c: or a FloodCarryRefusal, a refusal because the page's quiet interval runs until `retryAt` (read
+// only with the option holdOnQuiet; without it, it is a refusal like `false`).
+export interface FloodCarryRefusal {
+  readonly ok: false;
+  readonly retryAt: number;
+}
+export type FloodCarry = (candidate: FloodCandidate, decisionKey: string) => boolean | FloodCarryRefusal;
 
 // Plan 018, unit S2: options of the scheduler beyond the owner's decisions.
 export interface FloodSchedulerOptions {
@@ -183,6 +210,12 @@ export interface FloodSchedulerOptions {
   // them, and every row when absent, is read from flood's table, `rowOf`, exactly as before). Wildfire's situations
   // (wildfire-situations.ts) give the wildfire curriculum's rows; flood's callers give none.
   readonly rows?: readonly FloodSituationRow[];
+  // Plan 019, unit F4c: hold a candidate refused on the page's quiet interval and offer it again when the interval
+  // ends (see the header). Default false.
+  readonly holdOnQuiet?: boolean;
+  // Plan 019, unit F4c: with holdOnQuiet, whether the held candidate is still eligible when it falls due again (the
+  // caller's table: not answered, still raised by its rows). Absent: always.
+  readonly holdRecheck?: (candidate: FloodCandidate) => boolean;
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -205,6 +238,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const maxResources = options.maxResources ?? 1;
   const resourcesUseMoves = options.resourcesUseMoves === true;
   const triadWaitsForClose = options.triadWaitsForClose === true;
+  // Plan 019, unit F4c.
+  const holdOnQuiet = options.holdOnQuiet === true;
+  const holdRecheck = options.holdRecheck;
   // Plan 019, unit F4: the row of a candidate (the given rows first; flood's table otherwise, as before).
   const rows = options.rows;
   const rowFor = (id: FloodCandidate["row"]): FloodSituationRow => rows?.find((r) => r.id === id) ?? rowOf(id);
@@ -218,6 +254,8 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   let pend: Pending[] = [];
   let order = 0;
   const held = new Map<string, FloodCandidate[]>();
+  // Plan 019, unit F4c: the one candidate held on the quiet interval, and when that interval ends.
+  let quietHold: { readonly x: Pending; readonly until: number } | null = null;
   // Per page: the open run, whether it is running, whether it was paused past the peak, and the
   // `at` at which cards were last unblocked.
   const run = new Map<string, { open: boolean; running: boolean; pastPeak: boolean; unblockedAt: number; closedAt: number }>();
@@ -245,6 +283,12 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
     return t;
   };
+  // Plan 019, unit F4c: the held candidate's due time.
+  const holdDue = (): number | null => {
+    if (quietHold === null) return null;
+    const t = dueOf(quietHold.x);
+    return t === null ? null : Math.max(t, quietHold.until);
+  };
 
   const add = (cs: readonly FloodCandidate[]) => {
     for (const c of cs) if (page !== null && c.page === page) pend.push({ c, order: order++ });
@@ -253,6 +297,12 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const observe = (e: EvidenceEntry, fired: readonly FloodTriggerFired[], early: readonly FloodCandidate[], candidates: readonly FloodCandidate[]) => {
     const out: FloodDecision[] = [];
     let reoffer: FloodCandidate[] = [];
+    // Plan 019, unit F4c: what drops the hold (see the header).
+    if (quietHold !== null) {
+      const claim = quietHold.x.c.claim;
+      if (e.kind === "statement" && e.response === null) quietHold = null;
+      else if (fired.some((f) => f.trigger === "page-left" || f.trigger === "page-entered" || (f.trigger === "stance-given" && claim !== null && "statementId" in f && f.statementId === claim))) quietHold = null;
+    }
     add(early);
     const p = e.rung ?? page;
     // Drops: the student did the thing first.
@@ -319,11 +369,21 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       const t = dueOf(x);
       if (t !== null && (best === null || t < best)) best = t;
     }
+    const h = holdDue();
+    if (h !== null && (best === null || h < best)) best = h;
     return best;
   };
 
   const deliver = (at: number, carry?: FloodCarry): FloodDecision[] => {
     const due = pend.map((x) => ({ x, t: dueOf(x) })).filter((d): d is { x: Pending; t: number } => d.t !== null && d.t <= at);
+    // Plan 019, unit F4c: the held candidate, when due, re-checked by the caller first (dropped if no longer eligible).
+    const h = holdDue();
+    if (quietHold !== null && h !== null && h <= at) {
+      const x = quietHold.x;
+      quietHold = null;
+      if (holdRecheck === undefined || holdRecheck(x.c)) due.push({ x, t: h });
+    }
+    let heldNow = false;
     if (dec.d5 === "priority") due.sort((a, b) => rank(a.x.c) - rank(b.x.c) || a.t - b.t || a.x.order - b.x.order);
     else due.sort((a, b) => a.t - b.t || Number(isResource(a.x.c)) - Number(isResource(b.x.c)) || Number(!isTriad(a.x.c)) - Number(!isTriad(b.x.c)) || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
     const out: FloodDecision[] = [];
@@ -333,18 +393,28 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       if (usesMoves(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", "budget: two moves already this visit", t));
       else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", "budget: one card already this visit", t));
       else if (isResource(x.c) && resources >= maxResources) out.push(decide(x.c, "suppressed", "budget: one resource offer already this visit", t));
-      else if (carry !== undefined && !carry(x.c, key(x.c))) {
-        if (refusedUsesBudget) {
+      else {
+        const carried = carry === undefined ? true : carry(x.c, key(x.c));
+        if (carried !== true) {
+          if (refusedUsesBudget) {
+            if (usesMoves(x.c)) delivered++;
+            if (x.c.card) cards++;
+            if (isResource(x.c)) resources++;
+          }
+          // Plan 019, unit F4c: a refusal on the quiet interval, with its end, is held (option holdOnQuiet).
+          if (holdOnQuiet && !heldNow && typeof carried === "object" && carried !== null && Number.isFinite(carried.retryAt) && carried.retryAt > t) {
+            heldNow = true;
+            quietHold = { x, until: carried.retryAt };
+            out.push({ ...decide(x.c, "refused", null, t), heldUntil: carried.retryAt });
+          } else out.push(decide(x.c, "refused", null, t));
+        } else {
           if (usesMoves(x.c)) delivered++;
           if (x.c.card) cards++;
           if (isResource(x.c)) resources++;
+          // Plan 019, unit F4c: a card delivered drops the hold.
+          if (x.c.card) quietHold = null;
+          out.push(decide(x.c, "delivered", null, t));
         }
-        out.push(decide(x.c, "refused", null, t));
-      } else {
-        if (usesMoves(x.c)) delivered++;
-        if (x.c.card) cards++;
-        if (isResource(x.c)) resources++;
-        out.push(decide(x.c, "delivered", null, t));
       }
     }
     pend = pend.filter((x) => !taken.has(x));
@@ -384,6 +454,9 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     ...(opts.maxResources === undefined ? {} : { maxResources: opts.maxResources }),
     ...(opts.resourcesUseMoves === undefined ? {} : { resourcesUseMoves: opts.resourcesUseMoves }),
     ...(opts.triadWaitsForClose === undefined ? {} : { triadWaitsForClose: opts.triadWaitsForClose }),
+    // Plan 019, unit F4c (no flood caller sets them).
+    ...(opts.holdOnQuiet === undefined ? {} : { holdOnQuiet: opts.holdOnQuiet }),
+    ...(opts.holdRecheck === undefined ? {} : { holdRecheck: opts.holdRecheck }),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;

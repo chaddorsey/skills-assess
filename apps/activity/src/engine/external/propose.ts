@@ -386,7 +386,10 @@ export interface WildfireRuleMeta {
 }
 export type WildfireRuleResult =
   | { readonly ok: true; readonly form: "intent"; readonly statementId: string; readonly episode: number; readonly supportSeq: number | null; readonly pick: MenuPick }
-  | { readonly ok: false; readonly code: string; readonly reason: string };
+  // Plan 019, unit F4c: `until`, only on a refusal of the engine's start for its quiet interval (`statement-refused`
+  // with engine.startStatement's `until`, plan 018 SC1): when that interval ends. The recorded action-rejected is
+  // unchanged (no new code, no new field in the record).
+  | { readonly ok: false; readonly code: string; readonly reason: string; readonly until?: number };
 
 const RECORDED_LIMIT = 2_000;
 // The proposal as received, reduced to something the record can hold.
@@ -566,7 +569,12 @@ export function createExternal(opts: ExternalOptions): External {
       return refuse("invalid-intent", `${id} is posed with intent {name: rival or compare, target: ${id}, rung: ${IDEA_RUNG}}`);
     }
     const started = engine.startStatement(id, i.name as StatementIntent, { source: "rules" });
-    if (!started.ok) return refuse("statement-refused", `statement-refused: ${started.reason}: ${started.detail}`);
+    if (!started.ok) {
+      const refused = refuse("statement-refused", `statement-refused: ${started.reason}: ${started.detail}`);
+      // Plan 019, unit F4c: a quiet-interval refusal returns its `until` to the caller (the scheduler may hold the card).
+      if (refused.ok || started.reason !== "quiet-interval" || !("until" in started) || typeof started.until !== "number") return refused;
+      return { ...refused, until: started.until };
+    }
     const support = [...record.entries()].reverse().find((e) => e.kind === "support" && e.target === id && e.source === "rules");
     return { ok: true, form: "intent", statementId: id, episode: started.episode, supportSeq: support?.seq ?? null, pick: { claim: id, move: pick.move } };
   }

@@ -19,6 +19,10 @@
 //  Test 3 (situations=1 without claims=1): refused with the stated reason; the policy stays on.
 //  Test 4 (plan 019, unit F4b; docs/completion/019-F4b.md): with situations=1 the engine's policy still prompts (row 1,
 //  a prediction after a spark, before the first run: rungs 1, 2 and the ask at 6, source rules) and poses no statement.
+//  Test 5 (plan 019, unit F4c; docs/completion/019-F4c.md): F4b's known gap, live. A spark (row 1's prompt climbs to
+//  the ask), then the recorded run at once: the table's moment (the run's end + 20 s) falls inside the engine's quiet
+//  interval after the prompt, so the engine refuses the card with the interval's end; the common scheduler (option
+//  holdOnQuiet, set by features/engine.ts) holds it and the engine poses it once that interval has ended, not before.
 import { readFileSync } from "node:fs";
 import type { Frame, Page } from "@playwright/test";
 import { WILDFIRE_STATEMENTS } from "@hazbot/contracts";
@@ -164,5 +168,49 @@ test("situations=1&engine=causal&claims=1 on a2p5 (F4b): the engine's policy sti
   // No statement of the engine's own (none before a completed run in any case; the table has raised nothing).
   expect(rec.filter((e) => e.kind === "statement")).toEqual([]);
   expect(await h<any>(page, "situations.status")).toEqual({ source: "situations", delivered: 0, refused: 0, suppressed: 0, pending: 0 });
+  expect(errors).toEqual([]);
+});
+
+// Plan 019, unit F4c: a card refused on the engine's quiet interval is held and posed when the interval ends.
+test("situations=1&engine=causal&claims=1 on a2p5 (F4c): a card refused on the engine's quiet interval after its prompt is held and posed when the interval ends", async ({ page }) => {
+  test.setTimeout(300_000);
+  page.setDefaultTimeout(STEP_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await boot(page, "&engine=causal&claims=1&situations=1");
+  expect(await page.evaluate(() => (window as any).__hazbot.situationsRefused)).toBeUndefined();
+  const spark = FIXTURE.find((x) => x.kind === "student-event" && x.name === "SparkPlaced")!.data;
+  await logFromFrame(page, "SparkPlaced", spark);
+  // Row 1's prompt reaches the ask (rung 6); then the recorded run at once.
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "support" && e.ladderRung === 6).length, { timeout: STEP_MS, intervals: [500] }).toBe(1);
+  await logFromFrame(page, "SimulationStarted", recorded("SimulationStarted"));
+  const end = await logFromFrame(page, "SimulationEnded", recorded("SimulationEnded"));
+  // The table's moment: one decision is a refusal held until the engine's interval ends.
+  await expect.poll(async () => (await h<any[]>(page, "situations.decisions")).filter((d) => d.heldUntil !== undefined).length, { timeout: QUIET_MS + 25_000, intervals: [1_000] }).toBe(1);
+  const atHold = await h<any[]>(page, "situations.decisions");
+  const held = atHold.find((d) => d.heldUntil !== undefined)!;
+  expect(held).toMatchObject({ row: "R-card", outcome: "refused", result: { ok: false, until: held.heldUntil } });
+  expect(held.result.reason).toMatch(/^statement-refused: quiet-interval: /);
+  expect(held.at - end.at).toBeGreaterThanOrEqual(QUIET_MS);
+  expect(held.heldUntil).toBeGreaterThan(held.at);
+  expect(atHold.filter((d) => d.outcome === "delivered")).toEqual([]);
+  // Nothing is posed before the interval ends; then exactly one card, the held one, through the engine (source rules).
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "support" && e.target.startsWith("ST-")).length, { timeout: 60_000, intervals: [1_000] }).toBe(1);
+  const rec = await record(page);
+  const support = rec.find((e) => e.kind === "support" && e.target.startsWith("ST-"))!;
+  expect(support).toMatchObject({ target: held.claim, source: "rules", ladderRung: 6 });
+  expect(support.at).toBeGreaterThanOrEqual(held.heldUntil);
+  const posings = rec.filter((e) => e.kind === "statement" && e.response === null);
+  expect(posings).toHaveLength(1);
+  expect(posings[0]).toMatchObject({ statementId: held.claim, supportSeq: support.seq });
+  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", held.claim, { timeout: STEP_MS });
+  const decisions = await h<any[]>(page, "situations.decisions");
+  expect(decisions.filter((d) => d.outcome === "delivered")).toMatchObject([{ claim: held.claim, decisionKey: held.decisionKey, result: { ok: true, supportSeq: support.seq } }]);
+  // Every refusal is still one action-rejected, source rules; no new code.
+  const rejected = rec.filter((e) => e.kind === "action-rejected");
+  expect(rejected).toHaveLength(decisions.filter((d) => d.outcome === "refused").length);
+  for (const r of rejected) expect(r).toMatchObject({ source: "rules", code: "refused" });
+  expect(rejected.every((r) => /^statement-refused: /.test(r.reason))).toBe(true);
+  console.log("F4c decisions:", JSON.stringify(decisions.map((d) => [d.claim, d.outcome, d.at - end.at, d.heldUntil === undefined ? null : d.heldUntil - end.at, d.result?.ok === false ? d.result.reason : null])));
   expect(errors).toEqual([]);
 });

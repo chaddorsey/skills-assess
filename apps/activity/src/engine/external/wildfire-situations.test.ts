@@ -282,3 +282,143 @@ describe("the live source on the real engine with its policy on, yielding its st
     source.dispose();
   });
 });
+
+// Plan 019, unit F4c (docs/completion/019-F4c.md): the common scheduler's option `holdOnQuiet`, which
+// features/engine.ts turns on for the live wildfire page. F4b's measured case (the describe above, last test): the
+// policy's prediction prompt ends at 48.3 s, the table fires at 53 s, the engine is quiet until 68.3 s. With the option
+// the card the scheduler's order puts first is held and carried again when the engine's interval ends; without it
+// (the describe above, unedited) every card is refused and none is posed.
+describe("holding a card the engine refuses on its quiet interval (F4c, option holdOnQuiet)", () => {
+  const worldB = (page = "a2p5"): World => load({ page, statements: true, claims: CLAIMS, extra: { statementPosing: "external" } });
+  const mount = (w: World, holdOnQuiet: boolean | undefined) =>
+    createWildfireSituationsSource({
+      ...OPTS,
+      ...(holdOnQuiet === undefined ? {} : { holdOnQuiet }),
+      record: w.record,
+      // As features/engine.ts mountEngineSituations maps carryRule's result (the refusal keeps its `until`).
+      carry: (p, m) => {
+        const r = w.external.carryRule!(p, m);
+        return r.ok ? { ok: true, supportSeq: r.supportSeq } : { ok: false, reason: r.reason, ...(r.until === undefined ? {} : { until: r.until }) };
+      },
+      schedule: w.clock.schedule,
+      now: w.clock.now,
+    });
+  // Measured here: the engine's quiet interval runs to 68.25 s (its prompt's ladder ended at 48.25 s; F4b's note
+  // rounds these to 48.3 s and 68.3 s), and the table's moment is 53 s (the run's end at 33 s plus the 20 s quiet).
+  const QUIET_END = 68_250;
+  // F4b's case: sparks, a 30 s wait (row 1's prompt, rungs 1, 2, 6), a 3 s FAIR run.
+  const story = async (w: World) => {
+    sparks(w);
+    await w.clock.advance(30_000);
+    await runFor(w, FAIR, FLAT_1_RESULT, 3_000);
+  };
+
+  it("carryRule's quiet-interval refusal returns the engine's `until`; the recorded action-rejected has no new code or field", async () => {
+    const w = worldB();
+    const t0 = w.clock.now();
+    const source = mount(w, false);
+    await story(w);
+    await w.clock.advance(QUIET + 1_000);
+    const log = source.decisions();
+    const quiet = log.filter((d) => d.result?.ok === false && /quiet-interval/.test(d.result.reason));
+    expect(quiet).toHaveLength(4);
+    for (const d of quiet) expect(d.result).toMatchObject({ ok: false, until: t0 + QUIET_END });
+    expect(log.every((d) => d.heldUntil === undefined)).toBe(true);
+    for (const r of w.of("action-rejected")) expect(Object.keys(r).sort()).toEqual(["action", "at", "code", "kind", "reason", "rung", "seq", "source"]);
+    source.dispose();
+  });
+
+  it("F4b's measured case: prompt ends 48.25 s (about 48.3), table fires 53 s, refused on the quiet interval to 68.25 s; the held card is posed at 68.25 s and at no other time", async () => {
+    const w = worldB();
+    const t0 = w.clock.now();
+    const source = mount(w, true);
+    await story(w);
+    // The engine's prompt ended at 48.3 s (its ladder's last support is the ask at rung 6, then the timeout).
+    expect(w.supports().map((s) => [s.target, s.ladderRung])).toEqual([
+      ["thinking-box", 1],
+      ["thinking-box", 2],
+      ["thinking-box", 6],
+    ]);
+    // Up to the table's moment (53 s): nothing decided.
+    await w.clock.advance(t0 + 53_000 - 1 - w.clock.now());
+    expect(source.decisions()).toEqual([]);
+    await w.clock.advance(1);
+    const at53 = source.decisions();
+    expect(at53.map((d) => [d.claim, d.outcome, d.at - t0, d.heldUntil === undefined ? null : d.heldUntil - t0])).toEqual([
+      ["ST-W-011", "refused", 53_000, null],
+      ["ST-W-012", "refused", 53_000, QUIET_END],
+      ["ST-W-013", "refused", 53_000, null],
+      ["ST-W-014", "refused", 53_000, null],
+      ["ST-W-015", "refused", 53_000, null],
+    ]);
+    expect(source.status()).toEqual({ delivered: 0, refused: 5, suppressed: 0, pending: 0 });
+    // Nothing posed until the engine's interval ends.
+    await w.clock.advance(t0 + QUIET_END - 1 - w.clock.now());
+    expect(posings(w)).toEqual([]);
+    expect(w.supports().filter((s) => s.target.startsWith("ST-"))).toEqual([]);
+    await w.clock.advance(1);
+    const posed = posings(w);
+    expect(posed).toHaveLength(1);
+    expect(posed[0]).toMatchObject({ statementId: "ST-W-012", at: t0 + QUIET_END });
+    const st = w.supports().filter((s) => s.target.startsWith("ST-"));
+    expect(st).toHaveLength(1);
+    expect(st[0]).toMatchObject({ target: "ST-W-012", source: "rules", ladderRung: 6, at: t0 + QUIET_END });
+    const after = source.decisions().slice(5);
+    expect(after.map((d) => [d.claim, d.outcome, d.at - t0])).toEqual([["ST-W-012", "delivered", QUIET_END]]);
+    expect(after[0]!.decisionKey).toBe(at53[1]!.decisionKey);
+    // And at no other time: ten more minutes, still the one posing.
+    await w.clock.advance(10 * 60_000);
+    expect(posings(w)).toHaveLength(1);
+    expect(w.supports().filter((s) => s.target.startsWith("ST-"))).toHaveLength(1);
+    expect(source.decisions()).toHaveLength(6);
+    expect(source.status()).toEqual({ delivered: 1, refused: 5, suppressed: 0, pending: 0 });
+    source.dispose();
+  });
+
+  it("the same case without the option (absent, and false): F4b's result, refused and never posed", async () => {
+    for (const hold of [undefined, false]) {
+      const w = worldB();
+      const source = mount(w, hold);
+      await story(w);
+      await w.clock.advance(10 * 60_000);
+      expect(posings(w)).toEqual([]);
+      expect(w.supports().filter((s) => s.target.startsWith("ST-"))).toEqual([]);
+      expect(source.decisions().map((d) => [d.claim, d.outcome])).toEqual([
+        ["ST-W-011", "refused"],
+        ["ST-W-012", "refused"],
+        ["ST-W-013", "refused"],
+        ["ST-W-014", "refused"],
+        ["ST-W-015", "refused"],
+      ]);
+      source.dispose();
+    }
+  });
+
+  it("the hold is dropped at a page change before the interval ends: nothing posed", async () => {
+    const w = worldB();
+    const t0 = w.clock.now();
+    const source = mount(w, true);
+    await story(w);
+    await w.clock.advance(t0 + 60_000 - w.clock.now());
+    expect(source.decisions().filter((d) => d.heldUntil !== undefined)).toHaveLength(1);
+    w.record.setRung("a2p4");
+    await w.clock.advance(10 * 60_000);
+    expect(posings(w)).toEqual([]);
+    expect(source.decisions()).toHaveLength(5);
+    source.dispose();
+  });
+
+  it("the hold is dropped when another card is posed on the page before the interval ends: the table poses nothing more", async () => {
+    const w = worldB();
+    const t0 = w.clock.now();
+    const source = mount(w, true);
+    await story(w);
+    await w.clock.advance(t0 + 60_000 - w.clock.now());
+    // Another card posed (here appended as the card records a posing, features/statement.ts posingDraft).
+    w.record.append(posingDraft(WILDFIRE_STATEMENTS.find((x) => x.id === "ST-W-013")!));
+    await w.clock.advance(10 * 60_000);
+    expect(posings(w).map((p) => p.statementId)).toEqual(["ST-W-013"]);
+    expect(source.decisions()).toHaveLength(5);
+    source.dispose();
+  });
+});

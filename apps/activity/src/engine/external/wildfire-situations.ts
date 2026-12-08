@@ -24,10 +24,17 @@
 //    `carryRule`, engine/external/propose.ts), as a pick of the row's move on the claim with the statement's posing
 //    intent (`rival` for a misconception statement, `compare` for a knowledge one, as policy/causal.ts poses them) at
 //    the ask rung (6), no words.
+//
+// Plan 019, unit F4c (docs/completion/019-F4c.md): the option `holdOnQuiet` (WildfireScaffoldOptions; default false
+// here, set by features/engine.ts mountEngineSituations, so the live wildfire page has it): the common scheduler's
+// option of that name (flood-scheduler.ts), with `holdRecheck` = this table's own conditions at that moment (the
+// claim not answered in the record, the row R-card still in the rows, the statement still one of the candidate's
+// page). A carried card the engine refuses on its quiet interval (carryRule's refusal with `until`, plan 018 SC1's
+// `until` of engine.startStatement) is held and carried again when that interval ends.
 import type { ClaimMap, EvidenceEntry, MenuPick } from "@hazbot/contracts";
 import { createRunTracker } from "../../evidence/runs";
 import type { WildfireSeenEnoughMoment } from "../../sims/wildfire-model/facts";
-import { createFloodScheduler, type FloodCarry, type FloodDecision } from "./flood-scheduler";
+import { createFloodScheduler, type FloodCarry, type FloodCarryRefusal, type FloodDecision } from "./flood-scheduler";
 import { isFloodStudentAct, type FloodCandidate, type FloodScaffoldDecisions, type FloodSituationRow } from "./flood-situations";
 import type { FloodTriggerFired } from "./flood-triggers";
 
@@ -48,6 +55,8 @@ export interface WildfireScaffoldOptions {
   readonly statements: readonly { readonly id: string; readonly pages: readonly string[] }[];
   // The simulation's facts member's moments (sims/wildfire-model/facts wildfireFacts.seenEnough.moments).
   readonly moments: (entries: readonly EvidenceEntry[], map: Pick<ClaimMap, "claims">) => readonly WildfireSeenEnoughMoment[];
+  // Plan 019, unit F4c: hold a card refused on the engine's quiet interval until it ends (see the header). Default false.
+  readonly holdOnQuiet?: boolean;
 }
 
 export interface WildfireScaffoldStep {
@@ -95,7 +104,7 @@ export function createWildfireTriggerReader(): { readAll(e: EvidenceEntry): Floo
 }
 
 // The rows' candidates, entry by entry (see the header).
-export function createWildfireSituations(opts: Omit<WildfireScaffoldOptions, "situations"> & { readonly rows: readonly FloodSituationRow[] }): { observe(e: EvidenceEntry): FloodCandidate[] } {
+export function createWildfireSituations(opts: Omit<WildfireScaffoldOptions, "situations"> & { readonly rows: readonly FloodSituationRow[] }): { observe(e: EvidenceEntry): FloodCandidate[]; eligible(c: FloodCandidate): boolean } {
   const card = opts.rows.find((r) => r.id === "R-card" && r.when.includes("seen-enough")) ?? null;
   const pagesOf = new Map(opts.statements.map((s) => [s.id, s.pages]));
   const seen: EvidenceEntry[] = [];
@@ -135,13 +144,21 @@ export function createWildfireSituations(opts: Omit<WildfireScaffoldOptions, "si
       if (e.kind === "statement" && e.response !== null) answered.add(e.statementId);
       return out;
     },
+    // Plan 019, unit F4c: a held candidate is still one this table would raise (its row, its claim unanswered and a
+    // statement of its page).
+    eligible(c) {
+      return card !== null && c.row === card.id && c.claim !== null && !answered.has(c.claim) && (pagesOf.get(c.claim) ?? []).includes(c.page);
+    },
   };
 }
 
 export function createWildfireScaffold(opts: WildfireScaffoldOptions): WildfireScaffold {
   const reader = createWildfireTriggerReader();
   const situations = createWildfireSituations({ map: opts.map, statements: opts.statements, moments: opts.moments, rows: opts.situations.rows });
-  const scheduler = createFloodScheduler(opts.situations.defaults, { rows: opts.situations.rows });
+  const scheduler = createFloodScheduler(opts.situations.defaults, {
+    rows: opts.situations.rows,
+    ...(opts.holdOnQuiet === true ? { holdOnQuiet: true, holdRecheck: (c: FloodCandidate) => situations.eligible(c) } : {}),
+  });
   return {
     observe(e) {
       const fired = reader.readAll(e);
@@ -191,7 +208,9 @@ export function wildfireProposalOf(map: Pick<ClaimMap, "claims">, c: FloodCandid
   return { pick: { claim, move: c.move }, intent: { name: wildfirePosingIntent(map, claim), target: claim, rung: WILDFIRE_POSING_RUNG } };
 }
 
-export type WildfireCarryResult = { readonly ok: true; readonly supportSeq: number | null } | { readonly ok: false; readonly reason: string };
+// Plan 019, unit F4c: a refusal may carry `until`, when the engine's quiet interval ends (carryRule's refusal of a
+// quiet-interval start); with holdOnQuiet the card is held until then.
+export type WildfireCarryResult = { readonly ok: true; readonly supportSeq: number | null } | { readonly ok: false; readonly reason: string; readonly until?: number };
 
 export interface WildfireSituationsSourceOptions extends WildfireScaffoldOptions {
   readonly record: {
@@ -217,6 +236,8 @@ export interface WildfireSourceDecision {
   readonly why: string | null;
   readonly at: number;
   readonly result: WildfireCarryResult | null;
+  // Plan 019, unit F4c: present only on a refusal held until this time (option holdOnQuiet).
+  readonly heldUntil?: number;
 }
 
 export interface WildfireSituationsSource {
@@ -241,7 +262,9 @@ export function createWildfireSituationsSource(opts: WildfireSituationsSourceOpt
   const carry: FloodCarry = (c, decisionKey) => {
     const result = opts.carry(wildfireProposalOf(opts.map, c), { decisionKey, check: c.check, moment: c.moment });
     results.set(`${decisionKey}|${c.claim ?? ""}`, result);
-    return result.ok;
+    if (result.ok) return true;
+    // Plan 019, unit F4c: the refusal's `until` goes to the scheduler (read only with holdOnQuiet).
+    return result.until === undefined ? false : ({ ok: false, retryAt: result.until } satisfies FloodCarryRefusal);
   };
   const logged = (d: FloodDecision, replayed = false): WildfireSourceDecision => ({
     decisionKey: d.decisionKey,
@@ -253,6 +276,7 @@ export function createWildfireSituationsSource(opts: WildfireSituationsSourceOpt
     why: d.why,
     at: d.at,
     result: results.get(`${d.decisionKey}|${d.candidate.claim ?? ""}`) ?? null,
+    ...(d.heldUntil === undefined ? {} : { heldUntil: d.heldUntil }),
   });
   const observe = (e: EvidenceEntry) => {
     for (const d of scaffold.observe(e).decisions) log.push(logged(d));
