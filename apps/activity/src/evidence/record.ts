@@ -21,7 +21,7 @@ import { orderedStatement, statementLinkProblem, statementProblem } from "./stat
 import { orderedTimeCourse, timeCourseLinkProblem, timeCourseProblem } from "./time-course";
 import type { EvidenceStore } from "./store";
 import { upgradeEntry } from "./upgrade";
-import { frameProblem } from "./frames";
+import { frameProblem, setupKey, setupsOf, shownSetup } from "./frames";
 
 type Stamped = "seq" | "at" | "rung" | "assistance" | "supportSeq";
 // (`kept` is part of the subject: the hook may read it.)
@@ -58,6 +58,9 @@ export interface EvidenceRecord {
   // the rebuild finds abandoned by a page load that the record does not yet say was abandoned is appended as
   // `abandoned` now. The page's own tracker sees only entries with no frame. A frame with no tracker is recorded and
   // opens no run. Adding a frame twice does nothing.
+  // Plan 019, unit G2b: one tracker per companion SETUP of the frame (evidence/frames.ts `setupsOf`: the setup shown by
+  // the last `ModelShown` into the frame), so two setups of one simulation on a page (`lab:a2p5`, `lab:a3p2`) never
+  // share a span. With one setup, or none known, there is one tracker per frame, as before.
   addFrame(frame: string, lifecycle: SimRunLifecycle | null): void;
   // The simulation logs what Hazbot does to it exactly as if the student had
   // done it (plan KE4). Whoever causes such an event registers it BEFORE
@@ -146,6 +149,12 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
   // companion's from addFrame), so a statement answer citing a saved item is checked against that item's frame.
   const ownLifecycle: SimRunLifecycle | null = opts.runLifecycle === undefined ? { create: createRunTracker } : opts.runLifecycle;
   const frameLifecycles = new Map<string, SimRunLifecycle | null>();
+  // Plan 019, unit G2b: The setup in view per companion frame (the last `ModelShown` into it), kept as entries are appended.
+  const shownByFrame = new Map<string, string>();
+  for (const e of log) {
+    const s = shownSetup(e);
+    if (s !== null && e.kind === "student-event") shownByFrame.set(e.frame!, s);
+  }
   const lifecycleOf = (frame: string | null): SimRunLifecycle | null | undefined => (frame === null ? ownLifecycle : frameLifecycles.get(frame));
 
   let seq = 0;
@@ -301,6 +310,9 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     const body = complete(draft);
     const entry = { seq: ++seq, at: now(), rung, ...body } as EvidenceEntry;
     log.push(entry);
+    // Plan 019, unit G2b: the setup now in view in a companion frame.
+    const shown = shownSetup(entry);
+    if (shown !== null && entry.kind === "student-event") shownByFrame.set(entry.frame!, shown);
     store.append(entry);
     for (const l of [...listeners]) {
       try {
@@ -312,8 +324,21 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
     return entry;
   };
 
-  // Plan 016, L3: each companion frame's tracker (addFrame), in the order added.
+  // Plan 016, L3: each companion frame's tracker (addFrame), in the order added. Plan 019, unit G2b: keyed by frame
+  // and setup (evidence/frames.ts `setupKey`); a setup first seen after addFrame gets its tracker then, fed the page
+  // loads so far (it has no events yet, so it opens and abandons nothing).
   const frameTrackers = new Map<string, SimRunTracker>();
+  const frameTrackerOf = (frame: string): SimRunTracker | undefined => {
+    if (!frameLifecycles.has(frame)) return undefined;
+    const key = setupKey(frame, shownByFrame.get(frame) ?? null);
+    let t = frameTrackers.get(key);
+    if (t === undefined) {
+      t = trackerOf(frameLifecycles.get(frame)!);
+      for (const e of log) if (e.kind === "session") t.observeSession?.(e.seq);
+      frameTrackers.set(key, t);
+    }
+    return t;
+  };
 
   // Appends one stream event that arrived at `t`, unless it must wait. `frame`: a companion's (absent: the page's own).
   const settleStreamEvent = (e: StreamEvent, t: number, frame: string | undefined): EvidenceEntry | null => {
@@ -327,7 +352,7 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       actor: causeSeq === null ? "student" : "hazbot",
       causeSeq,
     });
-    const own = frame === undefined ? tracker : frameTrackers.get(frame);
+    const own = frame === undefined ? tracker : frameTrackerOf(frame);
     const r = own ? own.observe(e.name, e.data, entry.seq) : null;
     if (r?.kind === "abandoned") append({ kind: "abandoned", startedSeq: r.startedSeq });
     return entry;
@@ -417,18 +442,29 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       self.pendEcho(name, ttlMs).bind(causeSeq);
     },
     addFrame(frame, lifecycle) {
-      if (frameTrackers.has(frame)) return;
+      if (frameLifecycles.has(frame)) return;
       frameLifecycles.set(frame, lifecycle);
-      const t = trackerOf(lifecycle);
-      frameTrackers.set(frame, t);
+      // Plan 019, unit G2b: one tracker per setup of the frame found in the log (in the order first seen), each fed the
+      // page loads and its own setup's events, in log order.
+      const setups = setupsOf(log);
+      const keys: string[] = [];
+      for (const e of log) {
+        if (e.kind !== "student-event" || e.frame !== frame) continue;
+        const k = setupKey(frame, setups.get(e.seq) ?? null);
+        if (!keys.includes(k)) keys.push(k);
+      }
+      if (keys.length === 0) keys.push(setupKey(frame, shownByFrame.get(frame) ?? null));
+      for (const k of keys) frameTrackers.set(k, trackerOf(lifecycle));
       const recorded = new Set<number>();
       for (const e of log) if (e.kind === "abandoned") recorded.add(e.startedSeq);
       const missing: number[] = [];
       for (const e of [...log]) {
         if (e.kind === "session") {
-          const r = t.observeSession?.(e.seq);
-          if (r?.kind === "abandoned" && !recorded.has(r.startedSeq)) missing.push(r.startedSeq);
-        } else if (e.kind === "student-event" && e.frame === frame) t.observe(e.name, e.data, e.seq);
+          for (const k of keys) {
+            const r = frameTrackers.get(k)!.observeSession?.(e.seq);
+            if (r?.kind === "abandoned" && !recorded.has(r.startedSeq)) missing.push(r.startedSeq);
+          }
+        } else if (e.kind === "student-event" && e.frame === frame) frameTrackers.get(setupKey(frame, setups.get(e.seq) ?? null))!.observe(e.name, e.data, e.seq);
       }
       for (const startedSeq of missing) append({ kind: "abandoned", startedSeq });
     },

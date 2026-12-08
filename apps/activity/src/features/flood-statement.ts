@@ -99,7 +99,7 @@
 //    without drafts=1) offers nothing. Without a companion the picker is flood's, unchanged.
 import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
-import { frameView } from "../evidence/frames";
+import { setupsOf, setupView } from "../evidence/frames";
 import { shelf } from "../evidence/saved";
 import { runLifecycleOf, runRecordOf, type RunsSim } from "./run-record";
 import type { EvidenceRecord } from "../evidence/record";
@@ -180,13 +180,25 @@ export function companionItemChoices(entries: readonly EvidenceEntry[], companio
     const label = runRecordOf(c.adapter)?.card.choiceLabel;
     const lifecycle = runLifecycleOf(c.adapter);
     if (!label || !lifecycle) continue;
-    const runs = deriveRunCores(frameView(entries, c.sim), lifecycle);
-    for (const { core } of runs) {
-      const saved = onShelf.find((e) => e.frame === c.sim && e.itemKind === "run" && e.startedSeq === core.startedSeq);
-      if (!saved) continue;
-      const words = label(core.run);
-      if (words === null) continue;
-      out.push({ run: core.run, label: words, description: "", item: saved.item });
+    // Plan 019, unit G2b: each setup of the companion (evidence/frames.ts `setupsOf`) in the order first seen, its runs
+    // over its own view, so two setups never share a span.
+    const setups = setupsOf(entries);
+    const order: (string | null)[] = [];
+    for (const e of entries) {
+      if ((e.kind === "student-event" || e.kind === "saved") && e.frame === c.sim) {
+        const s = setups.get(e.seq) ?? null;
+        if (!order.includes(s)) order.push(s);
+      }
+    }
+    for (const setup of order) {
+      const runs = deriveRunCores(setupView(entries, c.sim, setup), lifecycle);
+      for (const { core } of runs) {
+        const saved = onShelf.find((e) => e.frame === c.sim && e.itemKind === "run" && e.startedSeq === core.startedSeq);
+        if (!saved) continue;
+        const words = label(core.run);
+        if (words === null) continue;
+        out.push({ run: core.run, label: words, description: "", item: saved.item });
+      }
     }
   }
   return out;

@@ -17,6 +17,11 @@
 // Which pair an idea's companion item is for: the pairs whose mechanism the companion reveals IN FULL on the page the
 // item's run happened on (the companion map's `availableOn`, offers all): a2p5 gives ST-F-034 with ST-F-011, a3p2 gives
 // ST-F-035 with ST-F-014. A card answer's pair is the one whose mechanism or effect is its statement.
+// Plan 019, unit G2b: "the page the item's run happened on" is, for a companion item, the page of the companion SETUP
+// it was saved on (evidence/frames.ts `setupsOf`: the `ModelShown` tab `<sim>:<page>` in view) whenever the saved
+// entry's `page` is not a page of the companion (it is the host page the companion sits on, `open`). A `page` that is a
+// companion page, or an item with no known setup (no `ModelShown` into its frame), is read by its `page`, as before. Was (L5 to G2b): `page` only, so a Lab span saved on the open page never
+// paired on the idea path (docs/completion/016-L6d.md, 016-L9.md gap 2).
 //
 // Tiers (section 2.2's table): each side's item was attached or cited by the student, so each side is "attested", and
 // the link is attested only (never inferred from items merely co-occurring in the record). APPROVED with the Lab's
@@ -27,6 +32,7 @@
 import type { ClaimMap, ClaimPaths, EvidenceEntry, SavedEntry } from "@hazbot/contracts";
 import { attachmentsOf, wordingOf } from "../evidence/saved";
 import { upgradeEntry } from "../evidence/upgrade";
+import { setupPage, setupsOf } from "../evidence/frames";
 
 export interface LinkSim {
   readonly sim: string;
@@ -74,6 +80,10 @@ const pagesInFull = (map: ClaimMap, id: string): readonly string[] => {
   return r !== undefined && r.kind === "conditions" ? r.availableOn.filter((a) => a.offers === "all").map((a) => a.page) : [];
 };
 
+// Plan 019, unit G2b: every page the map names in a reveal (the simulation's pages that reveal anything).
+const pagesOf = (map: ClaimMap): ReadonlySet<string> =>
+  new Set(map.claims.flatMap((c) => (c.reveal.kind === "conditions" ? c.reveal.availableOn.map((a) => a.page) : [])));
+
 // The claim pairs that link a companion and the host: an edge of the host's paths from a mechanism the companion reveals
 // to a claim the host reveals and the companion has no record of (the owner's O3 (ii): a companion observation never
 // reveals the host's effect claim).
@@ -101,6 +111,14 @@ export function linkedPieces(entries0: readonly EvidenceEntry[], options: LinkOp
     const frame = s.frame ?? null;
     return { sim: frame === null ? options.host.sim : (simOfFrame.get(frame)?.sim ?? frame), frame, kind: "saved", ref: s.item, page: s.page };
   };
+  // G2b: the companion page an item's run happened on: its `page` when that is a page of the companion (a guided
+  // page's own record), else its setup's page, else its `page`.
+  const setups = setupsOf(entries);
+  const runPage = (i: LinkedItem, companion: LinkSim): string | null => {
+    if (i.page !== null && pagesOf(companion.map).has(i.page)) return i.page;
+    const s = i.kind === "saved" ? saved.get(String(i.ref)) : undefined;
+    return (s !== undefined ? setupPage(setups.get(s.seq) ?? null, companion.sim) : null) ?? i.page;
+  };
   const out: LinkedPiece[] = [];
 
   // Ideas: one piece per wording and pair.
@@ -119,7 +137,10 @@ export function linkedPieces(entries0: readonly EvidenceEntry[], options: LinkOp
     if (host.length === 0) continue;
     for (const pair of pairs) {
       const companion = options.companions.find((c) => c.sim === pair.mechanismSim)!;
-      const mech = items.filter((i) => i.frame === companion.frame && i.page !== null && pagesInFull(companion.map, pair.mechanism).includes(i.page));
+      const mech = items.filter((i) => {
+        const page = i.frame === companion.frame ? runPage(i, companion) : null;
+        return page !== null && pagesInFull(companion.map, pair.mechanism).includes(page);
+      });
       if (mech.length === 0) continue;
       out.push({ source: "idea", seq: w, statementId: null, pair, mechanismItems: mech, effectItems: host, tiers: ATTESTED });
     }

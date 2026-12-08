@@ -13,7 +13,7 @@ import {
   type EvidenceEntry,
   type SimRunLifecycle,
 } from "@hazbot/contracts";
-import { frameView } from "./frames";
+import { itemView } from "./frames";
 import { deriveRunCores } from "./runs";
 import { shelf } from "./saved";
 
@@ -115,7 +115,8 @@ export function statementItemProblem(x: Record<string, unknown>, earlier: readon
     if (lifecycles === undefined) continue;
     const frame = saved.frame ?? null;
     const lifecycle = lifecycles(frame);
-    const done = deriveRunCores(frameView(earlier, frame), lifecycle).some((c) => c.core.startedSeq === saved.startedSeq);
+    // Plan 019, unit G2b: over the item's setup's view (two setups of one companion never share a span).
+    const done = deriveRunCores(itemView(earlier, saved), lifecycle).some((c) => c.core.startedSeq === saved.startedSeq);
     if (!done) return `evidence[${i}] names item ${saved.item}, whose run is not completed`;
   }
   return null;
