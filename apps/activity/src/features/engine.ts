@@ -260,8 +260,9 @@ export function triadsEngineUi(statements: StatementPoser | null): Pick<EngineUi
 export function mountEngine(ctx: FeatureContext, actions: Actions, statements: StatementPoser | null = null, busy?: () => boolean): Engine {
   const model = modelParam(pageSearch());
   // Plan 019, unit F4: with situations=1 and what it needs (engineSituationsRefusal), the situations table is this page's
-  // chooser and the built-in policy is off, as with model= (unit E8). Without situations=1 this is false and nothing
-  // below changes.
+  // statement chooser. Plan 019, unit F4b (the owner's engine ruling of 2026-12-07; coexistence option B; was: the
+  // built-in policy is off, as with model=): the policy stays on and yields only its statement posings
+  // (`statementPosing: "external"`). Without situations=1 this is false and nothing below changes.
   const situationsHere = engineSituationsRefusal(ctx.sim, pageSearch(), true) === null;
   let engine: Engine | null = null;
   const card = createCard(ctx.surface.thinking, (questionId, choice, text) => {
@@ -295,8 +296,10 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     places: { thinkingBox: THINKING_BOX },
     statements: WILDFIRE_STATEMENT_POLICY,
     // Unit E8: with `model=` in the URL only proposals act; the policy is off.
-    // Plan 019, unit F4: and with the situations table on this page (situations=1), only the table's cards act.
-    policy: model.kind === "none" && !situationsHere,
+    // Plan 019, unit F4b (was F4's `&& !situationsHere`, the policy off): with the situations table on this page
+    // (situations=1) the policy keeps its prompts, hints and questions and only the table's cards pose statements.
+    policy: model.kind === "none",
+    ...(situationsHere ? { statementPosing: "external" as const } : {}),
     // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.
     busy: () => paused.open() || busy?.() === true,
   });
@@ -321,7 +324,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
   });
   // `model=recorded:<name>`: the bundled file's proposals, replayed on their triggers. No network.
   let proposer: RecordedProposer | null = null;
-  let proposerNote = model.kind === "none" ? (situationsHere ? "the situations table chooses (situations=1); the built-in policy is off" : "no external proposer (the built-in policy acts)") : "";
+  let proposerNote = model.kind === "none" ? (situationsHere ? "the situations table poses statements (situations=1); the built-in policy acts for everything else" : "no external proposer (the built-in policy acts)") : "";
   if (model.kind === "recorded") {
     const file = parseRecordedFile(RECORDED_PROPOSALS[model.name]);
     if (!(model.name in RECORDED_PROPOSALS)) proposerNote = `no recorded proposals named ${model.name} (known: ${Object.keys(RECORDED_PROPOSALS).join(", ")})`;
@@ -357,7 +360,7 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // Unit E8: what an outside model reads, how it answers, and the recorded stand-in.
     snapshot: () => external.snapshot(),
     propose: async (input: unknown) => plain(await external.propose(input)),
-    proposer: () => plain({ policy: model.kind === "none" && !situationsHere ? "on" : "off", note: proposerNote, ...(proposer?.status() ?? {}) }),
+    proposer: () => plain({ policy: model.kind === "none" ? "on" : "off", ...(situationsHere ? { statementPosing: "external" } : {}), note: proposerNote, ...(proposer?.status() ?? {}) }),
   };
   // Plan 019, unit F4: the situations table's ports, for mountSituations (only with situations=1 and what it needs).
   if (situationsHere) ENGINE_SITUATION_PORTS.set(ctx.debug, { external });
@@ -371,7 +374,9 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
 // docs/pedagogy/review/situations-wildfire.md, "The causal engine and the table"): with situations=1, and what it needs
 // (engine=causal: the engine's card poses the table's cards; claims=1: every pick is held to the claims menu; the
 // curriculum's `situations` member; a facts member with seen-enough moments; no model=, since the page takes one source),
-// the table is the page's ONLY chooser: the engine is created with its built-in policy OFF (as with model=, unit E8), and
+// the table is the page's ONLY statement chooser. Plan 019, unit F4b (coexistence option B; was F4's option A, the
+// engine created with its built-in policy OFF as with model=): the engine is created with its policy ON and
+// `statementPosing: "external"`, so its prompts, hints and questions act as before but its statement row poses nothing;
 // each card the table delivers is started through the engine's own statement start (engine/external/propose.ts
 // `carryRule`), so the engine's statement rules, budget and quiet interval still decide whether it is posed. Without
 // situations=1 none of this exists: the policy acts as before. With situations=1 but something missing, nothing of the

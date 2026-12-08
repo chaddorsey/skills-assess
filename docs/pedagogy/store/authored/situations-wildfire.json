@@ -7,14 +7,14 @@
   "reviewed_by_owner": false,
   "sheet": "docs/pedagogy/review/situations-wildfire.md",
   "coexistence": {
-    "rule": "With situations=1 (and engine=causal and claims=1, which it needs), the situations table is the page's only chooser: the causal engine is created with its built-in policy OFF, exactly as it is with model= (plan 004 unit E8: \"with model= only proposals act; the policy is off\"), and the table's cards are started through the engine's own statement start (engine.startStatement, source rules), so the engine's statement rules (its page, its test, not posed before, a knowledge statement only beside a rival already posed, after a completed run, no run open, one posing a visit), its budget and its quiet interval still decide whether a card is posed. Without situations=1 nothing changes: the policy acts as before and no table exists.",
+    "rule": "Option B, built (orchestrator's best guess after the owner's engine ruling, 2026-12-07; plan 019 unit F4b, docs/completion/019-F4b.md). With situations=1 (and engine=causal and claims=1, which it needs), the situations table is the page's only STATEMENT chooser: the causal engine is created with its built-in policy ON and the general engine option statementPosing \"external\" (engine/index.ts), so its prompts, hints and questions (its causal rows 1 to 8 and the ladder) act exactly as without the table, and its statement row poses nothing; the table's cards are started through the engine's own statement start (engine.startStatement, source rules), so the engine's statement rules (its page, its test, not posed before, a knowledge statement only beside a rival already posed, after a completed run, no run open, one posing a visit), its budget and its quiet interval still decide whether a card is posed. Without situations=1 nothing changes: the policy acts as before and no table exists. Measured consequence: an engine prompt that ended less than 20 s before a card is due makes the engine refuse that card (its quiet interval), and the scheduler does not retry it, so no card is posed on that visit (engine/external/wildfire-situations.test.ts, F4b).",
     "options": [
-      "A: the table is the only chooser; the engine's policy is off (all its rows: its prompts and hints as well as its posings), as with model=. Built.",
-      "B: the table poses cards and the engine's policy keeps its other rows (prompts, hints, questions) but not its statement row. Needs a new option in the causal engine (engine/index.ts) to turn off only its statement row: a change to wildfire's engine, which plan 019 section 7 forbids without the owner.",
+      "A: the table is the only chooser; the engine's policy is off (all its rows: its prompts and hints as well as its posings), as with model=. Built at unit F4; replaced by B at unit F4b.",
+      "B: the table poses cards and the engine's policy keeps its other rows (prompts, hints, questions) but not its statement row. Built (orchestrator's best guess after the owner's engine ruling, 2026-12-07): the general engine option statementPosing \"external\" (engine/index.ts), behind situations=1; without it the engine is unchanged.",
       "C: both choose; whichever is due first poses (no suppression). Two posers for one card: the engine's once-a-visit rule would then decide which, by timing alone.",
       "D: the table only advises (its decisions on the debug handle), the engine's policy acts as before."
     ],
-    "bestGuess": "A: one chooser per page, as flood's chooser takes one source (situations=1 is refused with model= there) and as wildfire already runs with model=. B is the closer reading of \"only the engine's posing is suppressed\" but needs an engine change; ask before building it."
+    "bestGuess": "B: the closer reading of \"only the engine's posing is suppressed\"; the owner's ruling of 2026-12-07 allows an engine change that adds inquiry scaffolding and is general, so the student keeps the engine's prompts and hints and the table still poses the one card. A (one chooser, all of the policy off) remains the choice if the owner prefers one source per page."
   },
   "defaults": {
     "d3": "moment",
@@ -60,9 +60,9 @@
   ],
   "notBuilt": [
     { "what": "R-revisit (S9b), bringing a claim back beside a later run", "why": "Wildfire's revisit (features/statement.ts, revisit=1) is a debug-handle path with no support; carrying it as a move needs a support the engine does not write for it (an engine change), and its words (W3-*) are drafts." },
-    { "what": "R-suggest (S2), suggest-comparison", "why": "A flood rule move (FLOOD_RULE_MOVES) with no wildfire menu entry; wildfire's own policy row 3 compares, and is off with the table (coexistence A)." },
+    { "what": "R-suggest (S2), suggest-comparison", "why": "A flood rule move (FLOOD_RULE_MOVES) with no wildfire menu entry; wildfire's own policy row 3 compares, and acts with the table (coexistence B, F4b; was off with the table under coexistence A)." },
     { "what": "R-display (S4) and R-slider (S1), wordless points", "why": "They point at flood displays and the time slider; wildfire's wordless help is its engine's ladder, which the table does not start: the engine's public start (engine.startIntent) takes no ceiling, so a table's point could climb to the ladder's ask and tell rungs, which carry words." },
-    { "what": "R-first-run (P0), offer-first-run", "why": "A flood rule move; wildfire's policy row 1 (a prediction before the first run) is the engine's, off with the table (coexistence A)." },
+    { "what": "R-first-run (P0), offer-first-run", "why": "A flood rule move; wildfire's policy row 1 (a prediction before the first run) is the engine's, and acts with the table (coexistence B, F4b; was off with the table under coexistence A)." },
     { "what": "A decision key on the card's support", "why": "engine.startStatement writes the support without one (its public start takes only a source); the decision key is on the debug handle (__hazbot.situations.decisions()). Adding it needs an engine change." }
   ]
 }

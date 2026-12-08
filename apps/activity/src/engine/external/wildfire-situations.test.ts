@@ -1,7 +1,7 @@
 // Plan 019, unit F4: the situations table on wildfire (engine/external/wildfire-situations.ts), its generated member
 // (curricula/wildfire-830/situations.ts, from docs/pedagogy/store/authored/situations-wildfire.json), and the wildfire
-// external's rule path (propose.ts `carryRule`). The REAL record, engine (policy OFF, as features/engine.ts creates it
-// with situations=1), facts member, claims map and statement table; a fake dispatcher and clock (world.testkit.ts).
+// external's rule path (propose.ts `carryRule`). The REAL record, engine (policy OFF, as features/engine.ts created it
+// with situations=1 at unit F4; unit F4b's policy-on cases, as it creates it now, are the last describe), facts member, claims map and statement table; a fake dispatcher and clock (world.testkit.ts).
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -215,5 +215,70 @@ describe("the live source on the real engine with its policy off (propose.ts car
     const r = w.external.carryRule!({ pick: { claim: "ST-W-013", move: "pose:card" }, intent: { name: "rival", target: "ST-W-013", rung: 6 } }, { decisionKey: "R-card:1", check: "moment", moment: { claim: "ST-W-013" } });
     expect(r).toMatchObject({ ok: false, code: "invalid-pick" });
     expect(w.of("action-rejected")).toHaveLength(1);
+  });
+});
+
+// Plan 019, unit F4b (docs/completion/019-F4b.md; coexistence option B after the owner's engine ruling of 2026-12-07):
+// features/engine.ts now creates the engine with its policy ON and `statementPosing: "external"` when situations=1 is
+// on. The policy keeps its prompts, hints and questions; only the table's cards pose statements.
+describe("the live source on the real engine with its policy on, yielding its statement posings (F4b)", () => {
+  const worldB = (page = "a2p5"): World => load({ page, statements: true, claims: CLAIMS, extra: { statementPosing: "external" } });
+  const mount = (w: World) =>
+    createWildfireSituationsSource({
+      ...OPTS,
+      record: w.record,
+      carry: (p, m) => {
+        const r = w.external.carryRule!(p, m);
+        return r.ok ? { ok: true, supportSeq: r.supportSeq } : { ok: false, reason: r.reason };
+      },
+      schedule: w.clock.schedule,
+      now: w.clock.now,
+    });
+
+  it("on F4's record (FAIR at once on a2p5) the policy has nothing to do and the table's decisions are F4's", async () => {
+    const w = worldB();
+    const source = mount(w);
+    sparks(w);
+    await runFor(w, FAIR, FLAT_1_RESULT);
+    await w.clock.advance(QUIET + 1_000);
+    expect(source.decisions().map((d) => [d.claim, d.outcome])).toEqual([
+      ["ST-W-011", "refused"],
+      ["ST-W-012", "delivered"],
+      ["ST-W-013", "suppressed"],
+      ["ST-W-014", "suppressed"],
+      ["ST-W-015", "suppressed"],
+    ]);
+    expect(w.supports()).toHaveLength(1);
+    expect(w.supports()[0]).toMatchObject({ target: "ST-W-012", source: "rules", ladderRung: 6 });
+    source.dispose();
+  });
+
+  it("sparks placed and a wait before the run: the policy's prediction prompt (row 1) climbs its ladder as before; the policy poses no statement", async () => {
+    const w = worldB();
+    const source = mount(w);
+    sparks(w);
+    await w.clock.advance(30_000);
+    // Row 1 (a prediction before the first run), source rules, rungs 1, 2 and 6 (the ask), as with the policy fully on.
+    expect(w.supports().map((s) => [s.intent, s.target, s.ladderRung, s.source])).toEqual([
+      ["predict", "thinking-box", 1, "rules"],
+      ["predict", "thinking-box", 2, "rules"],
+      ["predict", "thinking-box", 6, "rules"],
+    ]);
+    await runFor(w, FAIR, FLAT_1_RESULT, 3_000);
+    await w.clock.advance(10 * 60_000);
+    // No statement support or posing other than a table's: here none, since every card met the engine's quiet interval
+    // after the prompt (measured at F4b; the scheduler does not retry a quiet-interval refusal: docs/completion/019-F4b.md).
+    expect(w.supports().filter((s) => s.target.startsWith("ST-"))).toEqual([]);
+    expect(posings(w)).toEqual([]);
+    const log = source.decisions();
+    expect(log.map((d) => [d.claim, d.outcome])).toEqual([
+      ["ST-W-011", "refused"],
+      ["ST-W-012", "refused"],
+      ["ST-W-013", "refused"],
+      ["ST-W-014", "refused"],
+      ["ST-W-015", "refused"],
+    ]);
+    expect(log.slice(1).every((d) => d.result?.ok === false && /quiet-interval/.test(d.result.reason))).toBe(true);
+    source.dispose();
   });
 });
