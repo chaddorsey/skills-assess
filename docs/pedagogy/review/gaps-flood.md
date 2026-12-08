@@ -246,7 +246,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 ### GAP-F-13 · about-group
 
-- **Missing:** Not a gap in itself: 15 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05.)
+- **Missing:** Not a gap in itself: 17 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07.)
 - **Evidence:**
   - ST-F-003 (K-LP-F-P3, knowledge; pages a1p7): "The highest point on the flood line is the most acres that flooded."
   - ST-F-007 (K-LP-F-R3, knowledge; pages a2p1, a2p6): "To see what the rain does, I should change only one setting at a time."
@@ -263,6 +263,8 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
   - ST-F-038 (MC-F-100yr-schedule, misconception; pages none): "A 500-year flood comes once every 500 years, so another one cannot come soon."
   - ST-F-039 (MC-R-event-due, misconception; pages none): "If there has not been a big flood for a long time, one is due soon."
   - ST-F-041 (K-LP-F-C5, knowledge; pages none): "The bigger a flood is, the less often a flood that big happens."
+  - ST-F-043 (MC-F-rain-only-in-river, misconception; pages none): "Rain makes a river rise only when it falls straight into the river."
+  - ST-F-044 (MC-F-groundwater-lake, misconception; pages none): "Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock."
 - **Authoring it would involve:** No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.
 - **New statements if authored:** 0
 - **Recommendation: leave out.** G1's review kept them apart (decision D1). The nearest to claims are the risk statements (ST-F-012, ST-F-013, ST-F-016), which are about judging risk rather than how the model behaves.
@@ -314,7 +316,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Saturation, the mechanism under ST-F-011, is not an approved statement: when the ground already holds all the water it can, new rain cannot soak in, so it stays on the land and floods it.
 - **Evidence:**
   - LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
-    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
+    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-043, ST-F-044.
   - ST-F-011 (K-LP-F-C4, knowledge; pages a2p6): "When the water table starts high, even a smaller storm can flood the land."
   - ST-F-010 (MC-F-start-water-irrelevant, misconception; pages a2p6): "How wet the ground already is does not matter; only the size of the storm does."
   - Node K-LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
@@ -340,7 +342,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Missing:** Runoff, the mechanism under ST-F-014, is not an approved statement: rain soaks into farmland but cannot soak into pavement, so there it stays on the surface and runs off.
 - **Evidence:**
   - LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
-    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
+    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-043, ST-F-044.
   - LP-F-C7: "Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not building near flood-prone areas) decrease flooding risks."
     - Pages that list it: a3p4, a4p5, a4p7, a5p4, a5p5. Statements on its node: ST-F-014, ST-F-019, ST-F-036. Misconception statements that compete with its node: ST-F-015, ST-F-020, ST-F-029.
   - ST-F-014 (K-LP-F-C7, knowledge; pages a3p4): "Building on farmland and paving it can make floods bigger."

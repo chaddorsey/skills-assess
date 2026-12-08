@@ -217,6 +217,30 @@ export const FLOOD_IDEA_NODES = [
     ],
   },
   {
+    nodeId: "MC-F-groundwater-lake",
+    nodeKind: "misconception",
+    test: "needs",
+    testedBy: [
+      {
+        experiment: "Student raises the starting water level and watches the water table line rise through the ground at a gauge; to tell \"pool\" from \"saturated ground\" they would need to see the pores filling, which the flood simulation does not show",
+        needs: "a model of water held in soil pore space and a water table seen in the ground (flood simulation shows the water table only as a line in a gauge cross-section)",
+        nonePossible: null,
+        actions: [],
+        targets: [],
+      },
+    ],
+    competesWith: ["K-LP-F-C4"],
+    procedure: false,
+    shownBy: [
+      {
+        page: "a2p6",
+        observable: "explanation phrase in the open response ev:F:a2p6:22295 about the blue underground area and the water table: 'underground lake', 'pool of water', 'river under the ground'",
+        predicate: null,
+        skipped: "no flood predicate is written yet: the observable is carried as text and is not evaluable from the record",
+      },
+    ],
+  },
+  {
     nodeId: "MC-F-heavy-rain-always-floods",
     nodeKind: "misconception",
     test: "usable",
@@ -355,6 +379,30 @@ export const FLOOD_IDEA_NODES = [
       {
         page: "a5p2",
         observable: "explanation phrase in ev:F:a3p4:22326 or ev:F:a5p2:22376: 'it would not affect them because their building is dry'",
+        predicate: null,
+        skipped: "no flood predicate is written yet: the observable is carried as text and is not evaluable from the record",
+      },
+    ],
+  },
+  {
+    nodeId: "MC-F-rain-only-in-river",
+    nodeKind: "misconception",
+    test: "needs",
+    testedBy: [
+      {
+        experiment: "Run the same storm on the past Silverton map and the present Silver City map and compare the flooded acres on the graph. In this simulation the difference does not come from rain falling on the land: the storm raises every cell's saturation by one amount, wherever the cell is, and only river cells overflow onto the land (upstream flooding-model src/models/engine/flooding-engine.ts addWater; calc-water-depth-shader.glsl does the same on the GPU). The two maps load their own elevation, river and permeability pictures (src/presets.ts getSilverCityPreset), and a cell's permeability drains the floodwater standing on it (flooding-engine.ts removeWater), so the difference comes from the land's shape and permeability acting on water from the river. No run can show whether rain on the land raises the river. (Corrected 2026-12-05, plan 015 unit 015-F1, the owner's answer f7-stored-test; before, this test said the difference came only from rain on the land, which the code contradicts.)",
+        needs: "a model in which rain lands on the ground and can run off it into the river (the flood simulation adds no rain to any land cell's surface)",
+        nonePossible: null,
+        actions: ["pointAt", "pulse"],
+        targets: ["maps-tab", "graph-tab", "start-stop-button"],
+      },
+    ],
+    competesWith: ["K-LP-F-C4"],
+    procedure: false,
+    shownBy: [
+      {
+        page: "a3p4",
+        observable: "explanation phrase in ev:F:a3p4:22327 or ev:F:a2p1:22268: 'the rain has to land in the river', 'rain on the ground doesn't matter'",
         predicate: null,
         skipped: "no flood predicate is written yet: the observable is carried as text and is not evaluable from the record",
       },
