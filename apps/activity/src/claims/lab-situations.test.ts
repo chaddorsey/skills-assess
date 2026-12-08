@@ -70,11 +70,12 @@ const A3P2 = (): EvidenceEntry[] =>
 const brief = (c: LabCandidate) => [c.row, c.triggerSeq, c.page, c.claim, c.move, c.points];
 
 describe("the Lab face's situations rows (plan 016, unit L8)", () => {
-  it("the Lab face names the rows, flood's parameters and the companion rows; every row is PROPOSED; ruleMoves are the Lab's widened moves", () => {
+  // Unit G4 (owner, 2026-12-08, "Rows yes"; docs/completion/019-G4.md; was: "…every row is PROPOSED…" and both rows "PROPOSED").
+  it("the Lab face names the rows, flood's parameters and the companion rows; every row is APPROVED; ruleMoves are the Lab's widened moves", () => {
     expect(labFace.situations!.rows).toBe(LAB_SITUATION_ROWS);
     expect(LAB_SITUATION_ROWS.map((r) => [r.id, r.move, r.status])).toEqual([
-      ["R-lab-card", "pose:flood-card", "PROPOSED"],
-      ["R-lab-tour", "tour:affordance", "PROPOSED"],
+      ["R-lab-card", "pose:flood-card", "APPROVED"],
+      ["R-lab-tour", "tour:affordance", "APPROVED"],
     ]);
     expect(labFace.claims!.ruleMoves).toBe(LAB_RULE_MOVES);
     // The widened moves are kept out of MOVES (every menu and snapshot schema keeps its bytes).

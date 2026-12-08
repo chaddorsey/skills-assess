@@ -85,8 +85,10 @@ export const FLOOD_SITUATION_ROWS: readonly FloodSituationRow[] = [
 ];
 
 // ---- Plan 016, unit L8 (section 6b.3 L8; section 4.4): the scaffolding rows for the Lab water model and the companion.
-// EVERY ROW IS PROPOSED (the Lab's claims content and tours stay PROPOSED, built on in draft: the owner's answers of
-// 2026-12-07, plan 016 6b.3 L7). Flood's rows above, FLOOD_SITUATION_ROWS, and the flood curriculum's members are
+// EVERY ROW WAS PROPOSED (the Lab's claims content and tours stay PROPOSED, built on in draft: the owner's answers of
+// 2026-12-07, plan 016 6b.3 L7). Plan 019, unit G4: the owner APPROVED the four rows on 2026-12-08, verbatim "Rows yes"
+// (docs/completion/REVIEW-GUIDE-2026-12-08.md, last section); `status` says so. The draft words a row can reach
+// (ask:link's W-LK-*, the tab row's W-CO-*) are not approved by it and stay drafts. Flood's rows above, FLOOD_SITUATION_ROWS, and the flood curriculum's members are
 // unchanged: these rows are the Lab face's `situations` member (curricula/geo-flood-678/lab.ts), read by
 // claims/lab-situations.ts (the guided Lab pages a2p5 and a3p2) and claims/companion-situations.ts
 // (a host page with the Lab as its companion: rows that read both frames). Data only.
@@ -116,7 +118,8 @@ export interface LabSituationRow {
   readonly check: "moment" | "reach" | "row";
   // What the student doing first drops it: "used" (the affordance's use), "model-shown" (the student opened the tab).
   readonly dropWhen: "used" | "model-shown" | null;
-  readonly status: "PROPOSED";
+  // Plan 019, unit G4: "APPROVED" since the owner's "Rows yes" (2026-12-08); was "PROPOSED".
+  readonly status: "PROPOSED" | "APPROVED";
 }
 
 // The guided Lab pages' rows (labFace.situations.rows).
@@ -128,8 +131,8 @@ export interface LabSituationRow {
 //    wordless tour (tour:affordance widened to the Lab, LAB_TOUR_MOVE). On a2p5 that is starting-water-level (the
 //    Starting Water Level menu); a3p2's only claim needs model-view, whose use is not observable, so nothing there.
 export const LAB_SITUATION_ROWS: readonly LabSituationRow[] = [
-  { id: "R-lab-card", situation: "S7", when: ["lab-seen-enough"], move: "pose:flood-card", card: true, priority: 2, check: "moment", dropWhen: null, status: "PROPOSED" },
-  { id: "R-lab-tour", situation: "L-affordance", when: ["lab-span-closed"], move: "tour:affordance", card: false, priority: 4, check: "reach", dropWhen: "used", status: "PROPOSED" },
+  { id: "R-lab-card", situation: "S7", when: ["lab-seen-enough"], move: "pose:flood-card", card: true, priority: 2, check: "moment", dropWhen: null, status: "APPROVED" },
+  { id: "R-lab-tour", situation: "L-affordance", when: ["lab-span-closed"], move: "tour:affordance", card: false, priority: 4, check: "reach", dropWhen: "used", status: "APPROVED" },
 ];
 
 // The rows the Lab brings to a page that hosts it (labFace.situations.hosted), reading both frames. Machinery only: no
@@ -142,6 +145,6 @@ export const LAB_SITUATION_ROWS: readonly LabSituationRow[] = [
 //    companion, and no linked piece exists for the pair: the page asks which saved run shows why (ask:link, words W-LK-*,
 //    draft).
 export const COMPANION_SITUATION_ROWS: readonly LabSituationRow[] = [
-  { id: "R-co-model-tab", situation: "C-switch", when: ["host-state"], move: "tour:model-tab", card: false, priority: 4, check: "row", dropWhen: "model-shown", status: "PROPOSED" },
-  { id: "R-co-link", situation: "C-link", when: ["host-state"], move: "ask:link", card: true, priority: 3, check: "row", dropWhen: null, status: "PROPOSED" },
+  { id: "R-co-model-tab", situation: "C-switch", when: ["host-state"], move: "tour:model-tab", card: false, priority: 4, check: "row", dropWhen: "model-shown", status: "APPROVED" },
+  { id: "R-co-link", situation: "C-link", when: ["host-state"], move: "ask:link", card: true, priority: 3, check: "row", dropWhen: null, status: "APPROVED" },
 ];

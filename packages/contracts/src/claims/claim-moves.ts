@@ -1386,8 +1386,9 @@ export const CONCORD_MOVES: readonly ConcordMoveMapping[] = [
 ];
 
 // ---- Plan 016, unit L8 (section 6b.3 L8; section 4.4's table): the scaffolding moves for the Lab water model and the
-// companion. EVERY ONE IS PROPOSED (the Lab's claims content and tours are the owner's alone, OL13, and stay PROPOSED,
-// built on in draft: the owner's answers of 2026-12-07 in plan 016 6b.3 L7). Kept OUT of MOVES, FLOOD_RULE_MOVES and
+// companion. EVERY ONE WAS PROPOSED (the Lab's claims content and tours are the owner's alone, OL13, and stay PROPOSED,
+// built on in draft: the owner's answers of 2026-12-07 in plan 016 6b.3 L7); APPROVED by the owner on 2026-12-08 ("Rows
+// yes", plan 019 unit G4; PROPOSED_L8 below says so in each move's limits). Kept OUT of MOVES, FLOOD_RULE_MOVES and
 // FLOOD_LADDER_MOVES on purpose, as FLOOD_SIGN_MOVE is: every menu, menu fixture and snapshot schema keeps its bytes. A
 // Lab menu carries the first two only when its caller passes them (the Lab face's `claims.ruleMoves`, read with the menu
 // option `floodRules`, or a `moves` table given to the claims part); nothing on a page does so yet (no page mounts the
@@ -1410,7 +1411,10 @@ const moveOf = (id: string): MoveEntry => {
   if (m === undefined) throw new Error(`claim-moves: no move ${id} in MOVES`);
   return m;
 };
-const PROPOSED_L8 = "PROPOSED (plan 016 L8): runs only where the Lab's claims member runs, which is refused without drafts=1 (features/scaffold-words.ts draftMembersRefusal; the Lab face's drafts).";
+// Plan 019, unit G4 (the owner, 2026-12-08, "Rows yes": the L8 rows and the Lab ladder approved): was "PROPOSED (plan
+// 016 L8): runs only where the Lab's claims member runs, which is refused without drafts=1 (features/scaffold-words.ts
+// draftMembersRefusal; the Lab face's drafts)." The draft WORDS a move can reach are not approved by it.
+const PROPOSED_L8 = "APPROVED (plan 016 L8; the owner's \"Rows yes\", 2026-12-08, plan 019 G4): runs without drafts=1 where the Lab's situations or ladder run; any draft words it reaches (W-LK-*, W-CO-*) still show only with drafts=1.";
 
 // `pose:flood-card` widened to the Lab's two guided pages (section 4.4: "pose:flood-card with ST-F-034 or ST-F-035 ... a
 // Lab seen-enough moment for that claim, the Lab model in view and not running"). The same move as MOVES' row (the

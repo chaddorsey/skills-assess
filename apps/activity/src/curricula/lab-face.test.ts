@@ -60,7 +60,7 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
     expect(labFace.statements!.signWordings).toBe(FLOOD_SIGN_WORDINGS);
   });
 
-  it("K3, K4: the generated Lab tables, the lab-fold set, and the three members marked proposed", () => {
+  it("K3, K4: the generated Lab tables, the lab-fold set, and the member marked proposed", () => {
     expect(labFace.triads).toBe(LAB_TRIADS);
     expect(LAB_TRIADS.map((t) => t.id)).toEqual(["TR-F-L1", "TR-F-L2"]);
     for (const t of LAB_TRIADS) expect(FLOOD_TRIADS.some((f) => f.id === t.id)).toBe(false);
@@ -74,7 +74,9 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
     // Plan 016, unit L5m (owner approval 2026-12-07; was ["statements", "triads", "claims"]).
     // Unit M2 (owner's G2 marks, 2026-12-07; was ["triads", "claims.affordances", "claims.claimAffordances",
     // "claims.ruleMoves", "ladder", "situations"]): 4=A, the Lab tours approved, so the affordances leave `drafts`.
-    expect(labFace.drafts).toEqual(["triads", "claims.ruleMoves", "ladder", "situations"]);
+    // Unit G4 (owner, 2026-12-08, "Rows yes"; docs/completion/019-G4.md; was ["triads", "claims.ruleMoves", "ladder", "situations"],
+    // and the test name "…the three members marked proposed"): the Lab rows and ladder approved; triads stay (ruling 9A).
+    expect(labFace.drafts).toEqual(["triads"]);
     expect(curriculumOfClaimsSim("lab")).toBe(labFace);
     expect(readingFlags("lab")).toEqual({ zones: false, fixedPerPage: [], facts: null, pageScoped: true });
     expect(LAB_CLAIM_PATHS.edges.every((e) => e.gates === false)).toBe(true);

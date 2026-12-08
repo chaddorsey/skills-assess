@@ -213,18 +213,25 @@ describe("the page's mount of the Lab's rows (features/engine.ts mountSituations
   };
   const ALL = "?sim=lab&page=a2p5&claims=1&statements=1&facts=1&tiers=1&situations=1";
 
-  it("without drafts=1 (an approved-only boot): nothing mounted, no *Refused key; the reason on situationsDraftsOnly", () => {
+  // Unit G4 (owner, 2026-12-08, "Rows yes"; docs/completion/019-G4.md): the Lab's rows are approved, so an approved-only boot mounts them.
+  // Was: "without drafts=1 (an approved-only boot): nothing mounted, no *Refused key; the reason on situationsDraftsOnly",
+  // with out null, debug.situationsDraftsOnly 'situations=1 does nothing here: the curriculum "geo-flood-678" has its
+  // situations proposed, not approved (shown only with drafts=1)' and debug.floodChooser undefined.
+  it("without drafts=1 (an approved-only boot): the Lab's reader, not marked drafts; no *Refused key, no situationsDraftsOnly", () => {
     const { out, debug } = mount(ALL);
-    expect(out).toBeNull();
+    expect(out?.name).toBe("situations");
     expect(Object.keys(debug).filter((k) => k.endsWith("Refused"))).toEqual([]);
-    expect(debug.situationsDraftsOnly).toBe('situations=1 does nothing here: the curriculum "geo-flood-678" has its situations proposed, not approved (shown only with drafts=1)');
-    expect(debug.floodChooser).toBeUndefined();
+    expect(debug.situationsDraftsOnly).toBeUndefined();
+    expect([(debug.floodChooser as { reader: string }).reader, (debug.floodChooser as { drafts: boolean }).drafts]).toEqual(["lab", false]);
+    out!.dispose();
   });
 
-  it("with drafts=1: the Lab's reader, marked drafts; a missing switch or model= is refused as flood's are", () => {
+  // Unit G4 (owner, 2026-12-08, "Rows yes"; docs/completion/019-G4.md; was: "with drafts=1: the Lab's reader, marked drafts; …" and ["lab", true]): the rows are no longer
+  // drafts, so drafts=1 does not mark them.
+  it("with drafts=1: the Lab's reader, not marked drafts (the rows are approved); a missing switch or model= is refused as flood's are", () => {
     const { out, debug } = mount(`${ALL}&drafts=1`);
     expect(out?.name).toBe("situations");
-    expect([(debug.floodChooser as { reader: string }).reader, (debug.floodChooser as { drafts: boolean }).drafts]).toEqual(["lab", true]);
+    expect([(debug.floodChooser as { reader: string }).reader, (debug.floodChooser as { drafts: boolean }).drafts]).toEqual(["lab", false]);
     out!.dispose();
     expect(mount(`${ALL.replace("&tiers=1", "")}&drafts=1`).debug.floodChooserRefused).toBe("situations=1 is refused: it needs tiers=1 as well");
     expect(mount(`${ALL}&drafts=1&model=recorded:x`).debug.floodChooserRefused).toBe("situations=1 is refused with model=: the page takes one source, the situations table or a recorded file");
