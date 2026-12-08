@@ -1,8 +1,9 @@
 // Plan 016, unit L8 (section 6b.3 L8; section 4.4): the Lab situations rows on the guided Lab pages (a2p5, a3p2), read
 // from a Lab record. Pure: entries in, candidates out; no DOM, no clock, no timer. Nothing here writes words: a candidate
 // carries ids, closed names and numbers only. PROPOSED (the Lab face's rows, curricula/geo-flood-678/situations.ts
-// LAB_SITUATION_ROWS). Mounted nowhere: no page runs the Lab's situations yet (features/engine.ts refuses them with a
-// stated reason; docs/completion/016-L8.md says why and what a mount needs).
+// LAB_SITUATION_ROWS). Plan 019, unit G2d: mounted on the guided Lab pages with situations=1 (and drafts=1, the rows
+// being PROPOSED) through engine/external/lab-situations-reader.ts and the common source
+// engine/external/rows-situations.ts (docs/completion/019-G2d.md); until G2d no page ran them (016-L8.md).
 //
 // What each row raises, exactly (the record is the Lab's own: a guided Lab page's record, or a companion's frame view):
 //  - R-lab-card (S7): at the `time-course` entry (`sim: "lab"`) that is a Lab seen-enough moment of its page (the Lab

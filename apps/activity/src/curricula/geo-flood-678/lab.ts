@@ -51,8 +51,9 @@
 //  - K10 `situations`: flood's parameters (the owner's D3 to D10, the same object), the guided Lab pages' rows
 //    LAB_SITUATION_ROWS, and `hosted`, the rows the Lab brings to a page that hosts it as a companion,
 //    COMPANION_SITUATION_ROWS (read both frames; machinery until plan 019 F5). Read by claims/lab-situations.ts
-//    and claims/companion-situations.ts; no page mounts them yet (features/engine.ts mounts flood's scaffold
-//    only for flood's rows, and refuses the Lab's with a stated reason).
+//    and claims/companion-situations.ts. Plan 019, unit G2d: the guided pages' rows are mounted with situations=1
+//    and drafts=1 (features/engine.ts mountSituations -> engine/external/rows-situations.ts); the companion rows
+//    (`hosted`) are still machinery only.
 //  - K9 `ladder`: the Lab's wordless targets (engine/ladder/lab-targets.ts, from unit L7's LAB_AFFORDANCES).
 //  - K4 gains `ruleMoves` (contracts LAB_RULE_MOVES: pose:flood-card and tour:affordance widened to the Lab's pages), so a
 //    Lab menu built with the menu option `floodRules` keeps the `rule` channel for them.

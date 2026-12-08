@@ -157,7 +157,8 @@ test("the URL's family wins over the profile's, and the family is mounted once",
 // OD13's best guess and its amendment (plan 019 sections 6 and 6a) and plan 016 OL10. The new switches are appended to
 // each profile after the old ones. Pictures to docs/completion/019-DF3-shots/.
 const DF3_SHOTS = new URL("../../../docs/completion/019-DF3-shots/", import.meta.url);
-const LAB_ADDED = ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"];
+// Unit G2d (owner's best-guess instruction 2026-12-07; was ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]).
+const LAB_ADDED = ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1"];
 
 // Save in the words box is visible at 1440x900 without scrolling: neither the thinking region nor the window is
 // scrolled, Save lies inside the region's box and the window, and the point at Save's centre is Save.

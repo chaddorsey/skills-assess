@@ -112,3 +112,30 @@ export function labRunOpen(entries: readonly EvidenceEntry[]): boolean {
   }
   return tracker.openSeq !== null;
 }
+
+// Plan 019, unit G2d: the Lab's seen-enough moments over the whole record, in the shape the common revisit rule reads
+// (features/statement-mount.ts `RevisitRules.moments`; claims/stances.ts `RevisitMoment`): for every page the record
+// visits, that page's moments (`deriveLabFacts`), each with its page and, as its `seq`, the seq of the read that met it
+// (the `time-course` entry, which is also its `courseSeq`). Only claims of `map` are kept. A Lab moment is the FIRST
+// read at which its rule holds on the page (above), so a page has at most one moment per rule: a stance given after
+// that read is never brought back by it (stated in docs/completion/019-G2d.md, "Not verified").
+export interface LabRevisitMoment {
+  readonly claim: string;
+  readonly page: string;
+  readonly startedSeq: number;
+  readonly run: number | null;
+  readonly seq: number;
+  readonly courseSeq: number;
+  readonly condition: LabSeenEnoughMoment["condition"];
+  readonly how: LabSeenEnoughMoment["how"];
+}
+
+export function labSeenEnoughMoments(entries: readonly EvidenceEntry[], map: { readonly claims: readonly { readonly id: string }[] }): LabRevisitMoment[] {
+  const pages = [...new Set(entries.flatMap((e) => (e.rung !== null && e.rung !== undefined ? [e.rung] : [])))];
+  const ids = new Set(map.claims.map((c) => c.id));
+  return pages
+    .flatMap((page) => deriveLabFacts(entries, page).moments.map((m) => ({ m, page })))
+    .filter(({ m }) => ids.has(m.claim))
+    .map(({ m, page }) => ({ claim: m.claim, page, startedSeq: m.startedSeq, run: m.run, seq: m.courseSeq, courseSeq: m.courseSeq, condition: m.condition, how: m.how }))
+    .sort((a, b) => a.courseSeq - b.courseSeq);
+}

@@ -178,9 +178,11 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     for (const k of ["open-statements", "nextpage", "situations", "open"]) expect(keys("wildfire-model")).not.toContain(k);
   });
   it("the Lab (OL10): family=1 and the switches whose capability row is on-capable for the Lab, each in flood's profile", () => {
-    expect(all("lab")).toEqual(["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]);
+    // Unit G2d (owner's best-guess instruction 2026-12-07; was ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]).
+    expect(all("lab")).toEqual(["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1"]);
     for (const k of keys("lab")) expect(keys("flooding-model")).toContain(k);
-    for (const k of ["situations", "triads", "ask", "revisit", "starters", "open", "open-statements", "nextpage", "glosses", "resources"]) {
+    // Unit G2d (owner's best-guess instruction 2026-12-07; was ["situations", "triads", "ask", "revisit", "starters", "open", "open-statements", "nextpage", "glosses", "resources"]).
+    for (const k of ["triads", "open", "open-statements", "nextpage", "glosses", "resources"]) {
       expect(keys("lab")).not.toContain(k);
     }
   });
@@ -221,7 +223,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
   });
   it("the Lab: its switches read as on from the merged parameters; the rest stay off", () => {
     const s = mergeDefaults("?sim=lab&page=a2p5", "lab", ON).search;
-    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&facts=1&tiers=1&flood-ladder=1&drafts=1&family=1");
+    // Unit G2d (owner's best-guess instruction 2026-12-07; was "?sim=lab&page=a2p5&claims=1&statements=1&facts=1&tiers=1&flood-ladder=1&drafts=1&family=1").
+    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&facts=1&tiers=1&flood-ladder=1&drafts=1&family=1&ask=1&revisit=1&starters=1&situations=1");
     expect(claimsOn(s)).toBe(true);
     expect(floodStatementsOn(s)).toBe(true);
     expect(floodFactsOn(s)).toBe(true);
@@ -229,11 +232,12 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     expect(floodLadderOn(s)).toBe(true);
     expect(draftsOn(s)).toBe(true);
     expect(parseFamily(q(s).get("family")!)).toEqual(parseFamily("1"));
-    expect(floodSituationsOn(s)).toBe(false);
+    // Unit G2d (owner's best-guess instruction 2026-12-07; was false for each of floodSituationsOn, floodAskOn, floodRevisitOn, startersOn).
+    expect(floodSituationsOn(s)).toBe(true);
     expect(triadsOn(s)).toBe(false);
-    expect(floodAskOn(s)).toBe(false);
-    expect(floodRevisitOn(s)).toBe(false);
-    expect(startersOn(s)).toBe(false);
+    expect(floodAskOn(s)).toBe(true);
+    expect(floodRevisitOn(s)).toBe(true);
+    expect(startersOn(s)).toBe(true);
     expect(signsOn(s)).toBe(false);
     expect(tourOn(s)).toBe(false);
     // Off is still byte-identical for the Lab.

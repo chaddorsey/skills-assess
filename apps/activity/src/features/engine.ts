@@ -30,7 +30,7 @@
 // shown is also announced through a polite live region.
 import type { OpenView } from "./open-statements";
 import { draftMembersRefusal } from "./scaffold-words";
-import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
+import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
 import { createExternal, type External } from "../engine/external/propose";
@@ -44,6 +44,8 @@ import { FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
 import { FLOOD_RECORDED_PROPOSALS } from "../engine/external/flood-library";
 import { createFloodTriggerReader } from "../engine/external/flood-triggers";
+import { createRowsSituationsSource, type SituationsReader } from "../engine/external/rows-situations";
+import { situationsReaderFor } from "../engine/external/situation-readers";
 import { SOMETHING_ELSE, CARD_WORDS, type QuestionOption } from "../engine/policy/words";
 import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
@@ -591,11 +593,17 @@ export function mountSituations(
   // Lab face's, PROPOSED: claims/lab-situations.ts, engine/ladder/lab-targets.ts) has no page mount yet: its situations=1
   // is refused with a stated reason, and flood-ladder=1 starts no ladder for it. Decided by the members, never by the key.
   const ladder = floodLadderOn(search) && (curriculum?.ladder as { readonly targets?: unknown } | undefined)?.targets === FLOOD_LADDER_TARGET_TABLE;
+  // Plan 019, unit G2d: rows that are not flood's mount through the common source (engine/external/rows-situations.ts)
+  // with the reader their rows name (engine/external/situation-readers.ts); rows with no reader keep L8's refusal.
   if (situations !== undefined && floodSituationsOn(search) && situations.rows !== FLOOD_SITUATION_ROWS) {
-    const reason = "situations=1 is refused: this simulation's situations rows (plan 016 L8, proposed) have no page mount yet";
-    ctx.debug.floodChooserRefused = reason;
-    console.warn(reason);
-    return null;
+    const reader = situationsReaderFor(situations.rows);
+    if (reader === null) {
+      const reason = "situations=1 is refused: this simulation's situations rows (plan 016 L8, proposed) have no page mount yet";
+      ctx.debug.floodChooserRefused = reason;
+      console.warn(reason);
+      return null;
+    }
+    return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader);
   }
   if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView);
   if (!claimsOn(search)) return null;
@@ -668,6 +676,70 @@ export function mountSituations(
       proposer.dispose();
       external.dispose();
     },
+  };
+}
+
+// ---- Plan 019, unit G2d: a face's own situations rows (not flood's, not an engine's) on its page ----
+//
+// With situations=1 on a page whose curriculum face's rows have a reader (engine/external/situation-readers.ts: today
+// the Lab face's rows, plan 016 L8), the common source (engine/external/rows-situations.ts) drives the common scheduler
+// with the face's parameters and rows, and carries each delivered candidate out through the page's card (a card) or the
+// single gate, source `rules` (a wordless tour). It needs what flood's table needs (claims=1, statements=1, facts=1,
+// tiers=1, no model=), refused with a stated reason as flood's.
+// DRAFTS (best guess, docs/completion/019-G2d.md): a face whose `drafts` names "situations" runs its rows only with
+// drafts=1. Without it nothing is mounted and nothing is refused aloud: the reason is on
+// `window.__hazbot.situationsDraftsOnly` (no `*Refused` key, no console warning), as a draft wording row is simply not
+// shown without drafts=1. The rows put up no words of their own: a card poses an approved statement in its approved
+// words, a tour is wordless. Debug: `window.__hazbot.floodChooser` = { decisions(), status(), reader, drafts }.
+function mountRowsSituations(
+  ctx: Pick<FeatureContext, "sim" | "debug">,
+  actions: Pick<Actions, "record" | "dispatcher">,
+  search: string,
+  floodStatement: Pick<FloodStatement, "pose" | "whyNot"> | null,
+  curriculum: Curriculum,
+  decisions: FloodScaffoldDecisions,
+  reader: SituationsReader,
+): FloodChooser | null {
+  const refuse = (reason: string): null => {
+    ctx.debug.floodChooserRefused = reason;
+    console.warn(reason);
+    return null;
+  };
+  const drafts = (curriculum.drafts ?? []).includes("situations");
+  if (drafts) {
+    const held = draftMembersRefusal(curriculum, ["situations"], search, "situations=1");
+    if (held !== null) {
+      ctx.debug.situationsDraftsOnly = held.replace("situations=1 is refused: ", "situations=1 does nothing here: ");
+      return null;
+    }
+  }
+  const missing = floodSituationsMissing(search);
+  if (missing.length > 0) return refuse(`situations=1 is refused: it needs ${missing.join(", ")} as well`);
+  if (modelParam(search).kind !== "none") return refuse("situations=1 is refused with model=: the page takes one source, the situations table or a recorded file");
+  if (floodStatement === null) return refuse("situations=1 is refused: the page has no statement card");
+  const fs = floodStatement;
+  const source = createRowsSituationsSource({
+    record: actions.record,
+    reader,
+    defaults: decisions,
+    poser: { whyNot: (id) => fs.whyNot(id), pose: (id, supportSeq) => fs.pose(id, supportSeq) },
+    dispatch: (request) => actions.dispatcher.dispatch(request),
+    schedule: (fn, ms) => {
+      const t = window.setTimeout(fn, ms);
+      return () => window.clearTimeout(t);
+    },
+    now: Date.now,
+  });
+  ctx.debug.floodChooser = {
+    reader: reader.name,
+    drafts,
+    decisions: () => source.decisions(),
+    status: () => plain({ source: "situations", ...source.status() }),
+  };
+  return {
+    name: "situations",
+    status: () => ({ source: "situations", ...source.status() }),
+    dispose: () => source.dispose(),
   };
 }
 

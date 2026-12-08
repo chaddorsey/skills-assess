@@ -110,13 +110,18 @@ describe("the page: no mount reads the Lab's situations yet", () => {
     expect([c.situations.status, c["wordless-ladder"].status]).toEqual(["on-capable", "on-capable"]);
   });
 
-  it("situations=1 on a Lab page is refused with a stated reason; the flood scaffold is not mounted on a Lab record", () => {
+  // Unit G2d (owner's best-guess instruction 2026-12-07; was: out null, and floodChooserRefused "situations=1 is refused:
+  // this simulation's situations rows (plan 016 L8, proposed) have no page mount yet"): the Lab's rows now mount
+  // through the common source (engine/external/rows-situations.ts) with drafts=1; still never flood's scaffold.
+  it("situations=1 on a Lab page with drafts=1 mounts the Lab's own rows (unit G2d), not the flood scaffold", () => {
     const app = document.createElement("div");
     document.body.append(app);
     const ctx = { sim: labAdapter, surface: createSurface(app), debug: {} as Record<string, unknown> };
     const actions = { record: { entries: () => [], subscribe: () => () => {}, append: () => null }, dispatcher: { dispatch: () => null } } as never;
     const out = mountSituations(ctx as never, actions, "a2p5", "?sim=lab&page=a2p5&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1", { pose: () => null, whyNot: () => null } as never);
-    expect(out).toBeNull();
-    expect(ctx.debug.floodChooserRefused).toBe("situations=1 is refused: this simulation's situations rows (plan 016 L8, proposed) have no page mount yet");
+    expect(out).not.toBeNull();
+    expect(ctx.debug.floodChooserRefused).toBeUndefined();
+    expect((ctx.debug.floodChooser as { reader: string }).reader).toBe("lab");
+    out!.dispose();
   });
 });
