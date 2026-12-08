@@ -52,7 +52,8 @@ import {
   type RecordRead,
   type RunView,
 } from "@hazbot/reporting";
-import { FLOOD_CLAIM_MAP } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, LAB_CLAIM_MAP } from "@hazbot/contracts";
+import { linkedPieces } from "../../../claims/linked";
 import { deriveRevisits } from "../../../claims/stances";
 import { deriveRunCores } from "../../../evidence/runs";
 import { upgradeEntry } from "../../../evidence/upgrade";
@@ -390,4 +391,15 @@ export function createFloodExtractor(o: { readonly revisits?: RevisitSource; rea
 // Plan 018, R1 merge (the owner allowed this module to import claims/stances,
 // 2026-12-05): the extractor reports use takes unit I4's linked stance pairs, so
 // E6 reaches reports. Tests may still pass their own source.
-export const floodExtractor: Extractor = createFloodExtractor({ revisits: (e) => deriveRevisits(e, FLOOD_CLAIM_MAP) });
+// Plan 019, unit G2c (docs/completion/019-G2c-wiring.patch, applied by unit G2e on the owner's "build it now",
+// 2026-12-07, item 1, with its line in claims/unchanged.test.ts): plan 016's linked pieces for the flood page with the Lab beside it,
+// built from the contracts' generated tables (equal to curricula/geo-flood-678/lab.ts FLOOD_LAB_LINKS, which this
+// module does not import: it reaches the curriculum).
+const FLOOD_LAB_LINK_OPTIONS = {
+  host: { sim: FLOOD_CLAIM_MAP.sim, map: FLOOD_CLAIM_MAP, paths: FLOOD_CLAIM_PATHS },
+  companions: [{ sim: LAB_CLAIM_MAP.sim, frame: LAB_CLAIM_MAP.sim, map: LAB_CLAIM_MAP }],
+};
+export const floodExtractor: Extractor = createFloodExtractor({
+  revisits: (e) => deriveRevisits(e, FLOOD_CLAIM_MAP),
+  linked: (e) => linkedPieceRows(e, linkedPieces(e, FLOOD_LAB_LINK_OPTIONS)),
+});
