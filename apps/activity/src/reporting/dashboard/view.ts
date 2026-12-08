@@ -449,14 +449,17 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
     h(
       "section",
       { class: "grid", "data-testid": "dashboard-header", "aria-label": "Record" },
+      // Orchestrator fix (2026-12-08, the owner: "The sessions section is munged"): short figures first, in even
+      // grid cells; the long texts in wide cells. The one-row (nowrap) rule is gone: it crushed the cells when the
+      // drawer narrowed the page.
+      cell("Completed runs", hd.completedRuns, "dash-completed-runs", "fig"),
+      cell("Run open now", hd.runOpen === null ? "no" : `yes, started at #${hd.runOpen}`, "dash-run-open", "fig"),
+      cell("Runs cut short", hd.runsCutShort, "dash-cut", "fig"),
+      cell("Pages seen", hd.pages.length ? hd.pages.join(", ") : "none", "dash-pages", "fig"),
+      cell("Entries", `${hd.entries} (first ${clock(hd.firstAt)}, last ${clock(hd.lastAt)})`, "dash-entries", "wide"),
       cell("Session(s)", hd.sessions.length ? hd.sessions.map((s) => s.slice(0, 8)).join(", ") : "none", "dash-sessions", "mono"),
-      cell("Learner", `${hd.learner} (one record, no learner id: K5)`, "dash-learner"),
-      cell("Pages seen", hd.pages.length ? hd.pages.join(", ") : "none", "dash-pages"),
-      cell("Entries", `${hd.entries} (first ${clock(hd.firstAt)}, last ${clock(hd.lastAt)})`, "dash-entries"),
-      cell("Completed runs", hd.completedRuns, "dash-completed-runs"),
-      cell("Run open now", hd.runOpen === null ? "no" : `yes, started at #${hd.runOpen}`, "dash-run-open"),
-      cell("Runs cut short", hd.runsCutShort, "dash-cut"),
-      cell("Rule set", `${hd.ruleSet.id} version ${hd.ruleSet.version}: ${hd.ruleSet.words}`, "dash-rules", "rules"),
+      cell("Learner", `${hd.learner} (one record, no learner id: K5)`, "dash-learner", "wide"),
+      cell("Rule set", `${hd.ruleSet.id} version ${hd.ruleSet.version}: ${hd.ruleSet.words}`, "dash-rules", "rules wide"),
     ),
   );
   const finish = (): void => {

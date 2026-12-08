@@ -48,12 +48,14 @@ a { color: var(--accent); }
 .live { font-size: 13px; color: var(--muted); }
 
 /* The session header: one compact row of key figures (wraps on narrow screens). */
-.grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.cell { flex: 1 1 auto; min-width: 110px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
-.cell .k { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.cell .v { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
-@media (min-width: 1100px) { .grid { flex-wrap: nowrap; } .cell { min-width: 0; } }
-.cell.mono { flex: 0 0 auto; } .cell.mono .v { white-space: nowrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+.cell { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.cell .k { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell .v { display: block; font-weight: 600; font-size: 15px; line-height: 1.35; overflow-wrap: break-word; }
+.cell.fig .v { font-size: 20px; }
+.cell.wide { grid-column: span 2; }
+.cell.mono .v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) { .cell.wide { grid-column: 1 / -1; } }
 .rules .v { color: var(--warn); }
 .problems { background: var(--warn-wash); border: 1px solid var(--warn); border-radius: 8px; padding: 8px 12px; margin: 12px 0; }
 .note { color: var(--muted); font-size: 14px; margin: 4px 0 10px; max-width: 980px; }
