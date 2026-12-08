@@ -9,6 +9,10 @@
 #
 # Writes to $HAZBOT_E2E_OUT (default /tmp/hazbot-e2e):
 #   e2e-<label>-summary.txt   one line per spec (exit code, duration, commit, counts), then DONE
+#   e2e-<label>-status.txt    (plan 019 unit G2b) what the queue is doing now, rewritten: while it waits, why
+#                             (the load average above 20, another Playwright run, or the lock held by another
+#                             runner), when it started waiting and for which spec, written when the wait starts and
+#                             about once a minute after; then "running <spec>", then "DONE". The lock is unchanged.
 #   log-<label>-<spec>.txt    Playwright's list output for that spec
 #   out-<label>-<spec>/       Playwright's output directory (attachments)
 #
@@ -37,12 +41,14 @@ OUT=$OUTDIR/e2e-$LABEL-summary.txt; : > "$OUT"
 cd "$REPO/apps/activity" || { echo "DONE no apps/activity in $REPO" >> "$OUT"; exit 1; }
 [ "${WARM:-0}" = "1" ] && export HAZBOT_REUSE_SERVER=1
 load(){ sysctl -n vm.loadavg 2>/dev/null | awk '{print $2}' || echo 0; }
+STATUS=$OUTDIR/e2e-$LABEL-status.txt
+status(){ echo "$(date +%Y-%m-%dT%H:%M:%S) $*" > "$STATUS"; }
 if [ "${GROUP:-0}" = "1" ]; then
   NAME="group:$(IFS=+; echo "$*")"; FILES=(); for s in "$@"; do FILES+=("e2e/$s.spec.ts"); done
   set -- "$NAME"
 fi
 for spec in "$@"; do
-  waited=0; ok=0
+  waited=0; ok=0; SINCE=$(date +%H:%M:%S)
   while [ $waited -lt 14400 ]; do
     L=$(load); others=$(pgrep -f "node .*bin/playwright test" | wc -l | tr -d ' ')
     if [ "$others" = "0" ] && awk "BEGIN{exit !($L<=20)}"; then
@@ -50,10 +56,17 @@ for spec in "$@"; do
       if mkdir "$LOCK" 2>/dev/null; then echo $$ > "$LOCK/pid"; ok=1; break; fi
       # A lock whose runner is gone is stale.
       LP=$(cat "$LOCK/pid" 2>/dev/null); if [ -n "$LP" ] && ! kill -0 "$LP" 2>/dev/null; then rm -rf "$LOCK"; fi
+      WHY="the lock $LOCK is held by pid ${LP:-unknown}"
+    elif [ "$others" != "0" ]; then WHY="another Playwright run is in progress ($others process(es))"
+    else WHY="the 1-minute load average is $L (above 20)"
     fi
+    # Plan 019, unit G2b: why the queue waits, when the wait starts and about once a minute after (the loop looks
+    # every 4 s, so every 15th look).
+    [ $((waited % 60)) -eq 0 ] && status "waiting to run $spec since $SINCE (${waited}s): $WHY"
     sleep 4; waited=$((waited+4))
   done
-  if [ $ok = 0 ]; then echo "$spec NOT RUN: waited 4 h (load $(load))" >> "$OUT"; continue; fi
+  if [ $ok = 0 ]; then echo "$spec NOT RUN: waited 4 h (load $(load))" >> "$OUT"; status "gave up on $spec after 4 h: $WHY"; continue; fi
+  status "running $spec (waited ${waited}s)"
   L0=$(load); T0=$(date +%s); START=$(date +%H:%M)
   if [ "${GROUP:-0}" = "1" ]; then TARGETS=("${FILES[@]}"); TAG=group; else TARGETS=("e2e/$spec.spec.ts"); TAG=$spec; fi
   # shellcheck disable=SC2086
@@ -65,3 +78,4 @@ for spec in "$@"; do
   [ "$spec" != "${*: -1}" ] && sleep 6
 done
 echo "DONE" >> "$OUT"
+status "DONE"
