@@ -117,7 +117,8 @@ import { certaintyOn, type CardView, type RevisitView, type RunChoice, type Stat
 import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
 import { runLabel } from "./thinking";
 import { mountStatementCard, statementCurriculum } from "./statement-mount";
-import { resolveSim } from "../curricula/index";
+import { curriculumOf, resolveSim } from "../curricula/index";
+import { triadBankOf } from "../curricula/hosted-triads";
 import { engineFreeFacts } from "../curricula/parts";
 import { onPage } from "../curricula/open-pages";
 import type { OpenView } from "./open-statements";
@@ -411,7 +412,10 @@ export function mountFloodStatement(
   // Unit F2b: read through the same predicate statementCurriculum asked (curricula/parts.ts `engineFreeFacts`).
   const adapter = resolveSim(ctx.sim)!;
   const facts = engineFreeFacts(adapter).facts!;
-  const triadBank = curriculum.triads ?? [];
+  // Plan 019, unit G2a: the page's triad bank: the curriculum's own (K3), plus, on a page that hosts a companion (the
+  // open flood page), the companion curricula's triads whose authored pages name that host page (TR-F-L1, TR-F-L2:
+  // curricula/hosted-triads.ts). Every other page: exactly `curriculum.triads`, as before.
+  const triadBank = triadBankOf(curriculum, page, curriculumOf);
   // Plan 016, unit L5: on a curriculum whose statement table is not flood's (the Lab face), the posing rules and the
   // run choices read that simulation's members (PoseMembers); flood's table keeps flood's rules, unchanged.
   const members: PoseMembers | undefined =
