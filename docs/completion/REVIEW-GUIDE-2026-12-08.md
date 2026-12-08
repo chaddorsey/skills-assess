@@ -184,3 +184,26 @@ G7 carries out C1 (c) before the offers are merged.
 Plan 019 unit G8 redesigns the dashboard's view (G6) to match. It is a view-only change: the pipeline and the reporting rules are untouched, and the dashboard stays for teachers and researchers only.
 
 Owner, 2026-12-08, verbatim: "merge yes" (merge G7: the seven flood offers, approved, and the `thinking` switch, C1 (c)).
+
+## Owner's answer on the dashboard redesign (2026-12-08, verbatim)
+
+"Great -- proceed in this direction and follow your best guesses"
+
+Read by the orchestrator as: merge G8 as built, and keep its two best guesses.
+- In dark mode the shade order is reversed, so the highest level is the brightest.
+- "Seen, no level yet" stays an outlined, empty ladder.
+
+## Owner's request: a button to trigger a family dispute (2026-12-08, verbatim)
+
+"Can you give me a switch to display a subtle button at lower left to trigger a family dispute at any given time?"
+
+Read by the orchestrator as: a URL switch, `dispute=1`. It is a testing control in no defaults profile. It shows a small, subtle button at the lower left of the activity page. Pressing it poses a triad, meaning the family dispute in which three siblings each hold one sign, through the page's existing triad poser and dispatcher (source `debug`). It works on flood, wildfire and the Lab, on whatever page is open, and the family loads with it.
+
+Best guesses:
+- Each press poses the next triad that can pose on the page.
+- The existing rules still apply. A triad never comes up during a run. If a press is refused, the button shows the reason briefly.
+- No student-facing words: the button has an icon and a tooltip for the tester.
+
+Plan 019 unit G9 builds it.
+
+The owner corrected the placement, verbatim: "actually lower right". The button sits at the **lower right**.
