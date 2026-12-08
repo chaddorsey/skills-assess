@@ -157,3 +157,9 @@ spend; text-only indicators are listed as needing a model, never guessed. Plan 0
 "And please draft the entries for the other flood pages"
 
 Context: the researcher dashboard (G6) rates a flood page only where a written offer exists; today that is a2p1, a4p5 and open. Read by the orchestrator as: DRAFT the offers for flood a1p7, a2p6, a3p4, a4p7, a5p2, a5p4 and a5p5, for the owner's review. Drafted, not approved. They enter no report until the owner approves them, because entering them may move replay or H2. Plan 019 unit G7 carries it out.
+
+## Owner's answer on the H2 re-pin and merging G4 and G5 (2026-12-08, verbatim)
+
+"go on both"
+
+This answered two questions. The first asked to re-pin H2 from `49b21b124590002e4793c5cac5ae95dcadf5c4a8` to `ac95fd063faefaf04e6456dfffd4b0aea37753b7`. The only difference is two added `claimKinds` entries, `ST-F-043` and `ST-F-044`, both "mechanism". The orchestrator verified this: removing those two keys and writing the file back as 2-space JSON gives exactly `49b21b12…`. The second asked to merge G4 and G5 now. Both are approved.
