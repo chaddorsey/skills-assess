@@ -207,3 +207,5 @@ Best guesses:
 Plan 019 unit G9 builds it.
 
 The owner corrected the placement, verbatim: "actually lower right". The button sits at the **lower right**.
+
+Owner, 2026-12-08, verbatim: "go for it -- merge" (merge G9, the `dispute=1` testing button).

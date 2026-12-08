@@ -235,6 +235,9 @@ export function triadsDebug(poser: TriadPoser, triads: readonly TriadLike[]): Re
   return {
     pose: async (id: unknown) => JSON.parse(JSON.stringify(await poser.pose(id))) as TriadPoseResult,
     whyNot: (id: unknown) => poser.whyNot(id),
+    // Plan 019, unit G9: the lasting checks (`fits`), read by the dispute button (features/dispute.ts) to tell "no
+    // triad fits this page" from "not now". Read-only; nothing else reads it.
+    fits: (id: unknown) => poser.fits(id),
     showing: () => poser.showing(),
     list: () => triads.map((t) => t.id),
   };

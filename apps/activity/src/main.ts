@@ -36,6 +36,7 @@ import { mountMarks } from "./features/marks";
 import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
+import { loadDispute, withDisputeFamily } from "./features/dispute-switch";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { mountOpenView } from "./features/open-statements";
@@ -79,8 +80,10 @@ const defaults = mergeDefaults(
   addressSim.ok ? addressSim.key : null,
   defaultsChoice(addressSearch, import.meta.env.VITE_HAZBOT_DEFAULTS),
 );
-setPageSearch(defaults.search);
-const search = defaults.search;
+// Plan 019, unit G9: with `dispute=1` (a testing control, in no profile), `family=1` when the parameters name no
+// family (features/dispute-switch.ts); without the switch the merged parameters are unchanged, byte for byte.
+const search = withDisputeFamily(defaults.search);
+setPageSearch(search);
 bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   const checked = surfaceTables(adapter);
   if (!checked.ok) {
@@ -350,5 +353,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
       m.mountInspector({ record: actions.record, engine, debug, sim: key, ...(floodChooser ? { floodChooser: () => floodChooser.status() } : {}) }),
     );
   }
+  // Plan 019, unit G9 (the owner, 2026-12-08: a subtle button "to trigger a family dispute at any given time", "actually
+  // lower right"): the dispute button, only when the URL carries dispute=1; loaded on demand, so without the switch
+  // none of it exists (features/dispute-switch.ts, features/dispute.ts). Debug: __hazbot.dispute.
+  void loadDispute(search, () => import("./features/dispute"))?.then((m) => m.mountDispute({ debug }));
   opening?.attach();
 });
