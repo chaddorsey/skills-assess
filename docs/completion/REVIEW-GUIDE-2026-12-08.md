@@ -176,3 +176,9 @@ The sheet is `docs/pedagogy/review/flood-offers-2026-12-08.md` (plan 019 unit G7
 - **C2 = (a):** keep `time-period` on every page for now. Dropping it from all nine pages is a later cleanup.
 
 G7 carries out C1 (c) before the offers are merged.
+
+## Owner's request on the dashboard's layout (2026-12-08, verbatim)
+
+"Organize the dashboard so it's more apparent at a glance where the learner is with regard to critical thinking levels and the evidence is displayed more prominently when clicked. Consider card layouts that show the hierarchy and color levels and larger fonts"
+
+Plan 019 unit G8 redesigns the dashboard's view (G6) to match. It is a view-only change: the pipeline and the reporting rules are untouched, and the dashboard stays for teachers and researchers only.
