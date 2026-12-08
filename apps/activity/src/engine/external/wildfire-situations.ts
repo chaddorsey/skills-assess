@@ -209,7 +209,8 @@ export function wildfireProposalOf(map: Pick<ClaimMap, "claims">, c: FloodCandid
 }
 
 // Plan 019, unit F4c: a refusal may carry `until`, when the engine's quiet interval ends (carryRule's refusal of a
-// quiet-interval start); with holdOnQuiet the card is held until then.
+// quiet-interval start; unit F4d: or of an episode-open start, until the episode's latest end plus the quiet interval);
+// with holdOnQuiet the card is held until then.
 export type WildfireCarryResult = { readonly ok: true; readonly supportSeq: number | null } | { readonly ok: false; readonly reason: string; readonly until?: number };
 
 export interface WildfireSituationsSourceOptions extends WildfireScaffoldOptions {

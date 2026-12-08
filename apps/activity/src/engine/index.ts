@@ -329,6 +329,23 @@ export function createEngine(opts: EngineOptions): Engine {
     return until > opts.now() ? until : null;
   };
 
+  // Plan 019, unit F4d: when a start refused `episode-open` may next be made. The open episode's latest end (the ladder's
+  // `openEndsBy`, episode.ts `latestEnd`: exact while it waits on its last rung, else a bound) and the open question's
+  // (asked + the elicitation timeout), each plus the quiet interval that binds after it, and whatever quietUntil
+  // already says: the `until` quietUntil would give once the episode has ended. Null when neither is open (a tour:
+  // its end is not known).
+  const openUntil = (intent: Decision["intent"]): number | null => {
+    const ends: number[] = [];
+    const episodeEnd = ladder.openEndsBy();
+    if (episodeEnd !== null) ends.push(episodeEnd + quietMs);
+    if (openQuestion !== null) ends.push(openQuestion.askedAt + timing.elicitTimeoutMs + quietMs);
+    if (ends.length === 0) return null;
+    const quiet = quietUntil({ intent, continues: false });
+    if (quiet !== null) ends.push(quiet);
+    return Math.max(...ends);
+  };
+  const untilOf = (until: number | null): { until?: number } => (until === null ? {} : { until });
+
   // One step: true when another decision should be considered at once.
   const step = (): boolean => {
     const r = read();
@@ -602,16 +619,27 @@ export function createEngine(opts: EngineOptions): Engine {
         if (!active()) return { ok: false, reason: "not-poseable", detail: `the causal engine does not act on this page (${page ?? "no page"})` };
         if (busy()) return BUSY;
         // A start while an episode or a question is open is refused as for any proposal.
-        if (openQuestion !== null) return { ok: false, reason: "episode-open", detail: "a question card is open" };
+        // Plan 019, F4d: the refusal carries `until` (openUntil), read only by a caller that holds on it.
+        if (openQuestion !== null) return { ok: false, reason: "episode-open", detail: "a question card is open", ...untilOf(openUntil(intent)) };
         const r = read();
         const d = decideStatementFor(r.facts, r.state, { table, signals: statementSignals(r.entries, page), fired }, statementId);
         if (!d.ok) return { ok: false, reason: "not-poseable", detail: d.why };
         if (d.decision.intent !== intent) {
           return { ok: false, reason: "not-poseable", detail: `${statementId} is posed with intent ${d.decision.intent}, not ${intent}` };
         }
-        const started = startStatement(d.decision, o.source);
+        // Plan 019, F4d: with statementPosing "external" (and the policy on), FT2's triad rule applies to an outside
+        // rule's start as it does to the row's: the chooser decides when and which statement, decideTriad decides a
+        // triad or the card. Only for source `rules` (a model's proposal is posed on the card, as before: plan 008 1A).
+        // Otherwise no triad, exactly as before.
+        const triad =
+          policyOn && statementsYielded && ui.triads && o.source === "rules"
+            ? decideTriad(d.decision, ui.triads.table, { fits: (t) => ui.triads!.fits(t), shown: ui.triads.shown() })
+            : null;
+        const started = startStatement(d.decision, o.source, undefined, triad);
         if (started.ok) return started;
         // Plan 018 SC1 (G1-13): a quiet-interval refusal keeps its `until` (when the interval ends).
+        // Plan 019, F4d: so does an episode-open refusal (openUntil); same reason and detail as before.
+        if (started.reason === "episode-open") return { ok: false, reason: started.reason, detail: started.detail, ...untilOf(openUntil(intent)) };
         return { ok: false, reason: started.reason, detail: started.detail, ...(started.reason === "quiet-interval" && started.until !== undefined ? { until: started.until } : {}) };
       } catch (e) {
         return { ok: false, reason: "invalid-request", detail: e instanceof Error ? e.message : "could not start" };
