@@ -681,3 +681,52 @@ describe("plan 018 FT2: the wildfire triad rule (engine/policy/causal.ts decideT
     expect(b.requests.filter((r) => isFamilyAction(r.action))).toEqual([]);
   });
 });
+
+// Plan 019, unit F4c, task 2 (a measurement, not a change; docs/completion/019-F4c.md "Triads with the table"): with
+// `statementPosing: "external"` (what features/engine.ts sets with situations=1) the statement row, and with it FT2's
+// triad rule (decideTriad is called only inside the row), is not consulted; and the outside chooser's path,
+// `engine.startStatement` (propose.ts carryRule), takes no triad. So triads=1 with the table poses no triad.
+describe("plan 019 F4c: triads=1 with statementPosing external (the situations table's coexistence)", () => {
+  const TRIADS = "?engine=causal&family=1&triads=1";
+  const EXTERNAL = { statementPosing: "external" } as const;
+
+  it("the policy's row poses nothing in two visits (where FT2's case posts ST-W-012 on the card, then TR-W-04's three signs)", async () => {
+    const a = load("a2p5", { search: TRIADS, extra: EXTERNAL });
+    sparks(a);
+    await a.clock.advance(1_000);
+    await run(a);
+    await a.clock.advance(10 * 60_000);
+    a.engine.dispose();
+    const b = load("a2p5", { shared: { store: a.store, clock: a.clock }, search: TRIADS, extra: EXTERNAL });
+    await b.clock.advance(10 * 60_000);
+    expect(b.posings()).toEqual([]);
+    expect(b.ideaSupports()).toEqual([]);
+    expect(b.requests.filter((r) => r.action.type === "showSigns")).toEqual([]);
+  });
+
+  // The policy is off here (as with model=), so that no prompt or question of its own holds the start; the path
+  // measured (engine.startStatement passes no triad to the start) is the same with the policy on.
+  it("the outside chooser's path (engine.startStatement, as the table's carryRule calls it): ST-W-011 on visit 2 goes on the card, presenter activity, though TR-W-04 fits", async () => {
+    const OFF = { policy: false } as const;
+    const a = load("a2p5", { search: TRIADS, extra: OFF });
+    sparks(a);
+    await a.clock.advance(1_000);
+    await run(a);
+    await a.clock.advance(QUIET + 1_000);
+    expect(a.engine.startStatement("ST-W-012", "rival", { source: "rules" })).toMatchObject({ ok: true });
+    await a.clock.advance(5 * 60_000);
+    a.engine.dispose();
+    const b = load("a2p5", { shared: { store: a.store, clock: a.clock }, search: TRIADS, extra: OFF });
+    await b.clock.advance(QUIET + 1_000);
+    // FT2's rule would choose TR-W-04 for ST-W-011 with this family (the case above with the policy posing).
+    expect(decideTriad({ statementId: "ST-W-011" }, WILDFIRE_TRIADS, { fits: () => true, shown: new Set() })).toBe("TR-W-04");
+    expect(b.engine.startStatement("ST-W-011", "compare", { source: "rules" })).toMatchObject({ ok: true });
+    await flush();
+    expect(b.ideaSupports().at(-1)).toMatchObject({ target: "ST-W-011", presenter: "activity", source: "rules", ladderRung: 6 });
+    expect(b.posings().map((p) => [p.statementId, (p as { presenter?: string }).presenter])).toEqual([
+      ["ST-W-012", "activity"],
+      ["ST-W-011", "activity"],
+    ]);
+    expect(b.requests.filter((r) => r.action.type === "showSigns")).toEqual([]);
+  });
+});

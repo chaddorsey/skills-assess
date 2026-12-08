@@ -425,8 +425,11 @@ function mountEngineSituations(ctx: Pick<FeatureContext, "sim" | "debug">, actio
     moments: (entries, m) => moments(entries, m),
     carry: (proposal, meta) => {
       const r = carryRule(proposal, meta);
-      return r.ok ? { ok: true, supportSeq: r.supportSeq } : { ok: false, reason: r.reason };
+      return r.ok ? { ok: true, supportSeq: r.supportSeq } : { ok: false, reason: r.reason, ...(r.until === undefined ? {} : { until: r.until }) };
     },
+    // Plan 019, unit F4c: a card the engine refuses on its quiet interval is held until it ends (the common scheduler's
+    // option; docs/completion/019-F4c.md).
+    holdOnQuiet: true,
     schedule: (fn, ms) => {
       const t = window.setTimeout(fn, ms);
       return () => window.clearTimeout(t);
