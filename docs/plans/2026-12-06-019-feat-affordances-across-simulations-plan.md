@@ -839,6 +839,15 @@ before this.
 Pictures of each mirrored affordance on wildfire and flood, the capability table for all four simulations, the list of
 draft rows awaiting approval, and every gate's numbers. Nothing further is built until the owner rules.
 
+
+- **G2 reached 2026-12-07 (`docs/completion/019-G2-review.md`). The owner, after reading that G2 was reached
+  (verbatim): "continue".** Read by the orchestrator as: continue with work that needs no new owner ruling; the ten
+  G2 items stay open and nothing is approved by building. Scope taken: (1) unit **G2a**, entering approved but unbuilt
+  Lab claims rows (plan 016 L5 sheet rows 7, 8: TR-F-L1/L2 posed on the open flood page; row 12: route groups
+  ANY-F-034/035), bailing out if H2 or the replay moves; (2) unit **G2b**, the open faults in the G2 review (wildfire's
+  thinking region at 1440x900, the "warming" trigger key, the queue's silent wait, the `claims/linked.ts` idea path for
+  a Lab span saved on page `open`, two Lab setups sharing frame key `lab`). Not taken: the linked-piece descriptor
+  (moves the replay: a re-pin is the owner's), any draft wording, any default switch not already in the profile.
 ---
 
 ## 6. Owner decisions, each with a best guess
