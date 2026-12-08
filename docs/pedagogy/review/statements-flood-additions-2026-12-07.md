@@ -1,4 +1,4 @@
-# Flood statement additions of 2026-12-07: two misconception statements (APPROVED by the owner; ENTERED 2026-12-08 by unit G3a)
+# Flood statement additions of 2026-12-07: two misconception statements (APPROVED by the owner; ENTERED 2026-12-08 by unit G3a; P1 to P3 APPROVED and ENTERED 2026-12-08 by unit G4)
 
 Written by plan 019 unit G2a (Claude Opus 5.5; `docs/completion/019-G2a.md`), following the way plan 015 A2b drafted
 additions and A2c entered them. No script reads this file. It is named `statements-flood-additions-2026-12-07.md`, as
@@ -12,6 +12,24 @@ the count edits. **ST-F-043 and ST-F-044 are in the statement store** (`docs/ped
 `approved-statements-flood.json`, `packages/contracts/src/statements/flood.ts`), still on no page and still `about:
 outside-the-model`. G3a also redrafted P1 to P3 below with concrete entries (hand-over item 2, A); P2 changed page after
 a measurement. G2a's text is kept below it.
+
+**Correction, 2026-12-08 (plan 019 unit G4, `docs/completion/019-G4.md`).** The owner answered P1 to P3 on
+2026-12-08, verbatim: "P1 - a; P2 - a; P3 - b; you may change these all. Rows yes."
+(`docs/completion/REVIEW-GUIDE-2026-12-08.md`, last section). Unit G4 entered all three:
+
+- **P1 (a):** ST-F-044 is a claim record (kind `mechanism`) with a `cannotShow` entry in `reveal-flood.json` and a Lab
+  reveal entry on a2p5 in `reveal-lab.json`, seen-enough moment `water-table-at-surface` (contracts
+  `LAB_SEEN_ENOUGH_RULES`).
+- **P2 (a):** measured first in the browser (rain that lands on a2p5's banks does reach the river, at every starting
+  level, by model month 2 to 5; `docs/completion/019-G4-measure/lab-bank-rain.log`). Then ST-F-043 is a claim record
+  (kind `mechanism`) with a `cannotShow` entry and a Lab reveal entry on a2p5, under a NEW seen-enough moment
+  `bank-rain-in-river` and a new Lab read `bankRainInRiver` (sim-host `readLabWorld`). New gap record GAP-F-20.
+- **P3 (b):** the Lab poses ST-F-010, ST-F-034, ST-F-043, ST-F-044 on a2p5 (flood's table order); the open flood page
+  with the Lab tab (`companion=lab:a2p5`) poses ST-F-043 and ST-F-044 under the Lab tab's runs (apps/activity
+  `features/flood-statement.ts` `hostedStatementSims`).
+
+The section "PROPOSED, NOT APPROVED: P1 to P3" below is kept as drafted, with the owner's answers on its Owner lines.
+Where it and `docs/completion/019-G4.md` differ, the completion note says what was entered.
 
 **State (read this first).**
 
@@ -72,7 +90,7 @@ Date: 2026-12-07
 | ST-F-043 | Rain makes a river rise only when it falls straight into the river. | MC-F-rain-only-in-river |  | agree and support, disagree and refute, wonder and test | none | about: outside-the-model | approve |  | Chad Dorsey (the owner's "all recommendations", 2026-12-07, item 2: approved as drafted; docs/completion/019-G2-review.md, "Owner's later answers", flood-engine c89552c) |
 | ST-F-044 | Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock. | MC-F-groundwater-lake |  | agree and support, disagree and refute, wonder and test | none | about: outside-the-model | approve |  | Chad Dorsey (the owner's "all recommendations", 2026-12-07, item 2: approved as drafted; docs/completion/019-G2-review.md, "Owner's later answers", flood-engine c89552c) |
 
-## PROPOSED, NOT APPROVED: P1 to P3, drafted by unit G3a on 2026-12-08 (for the owner)
+## P1 to P3, drafted by unit G3a on 2026-12-08: APPROVED by the owner 2026-12-08 (P1 (a), P2 (a), P3 (b)); entered by unit G4
 
 Drafted by plan 019 unit G3a (Claude Opus 5.5; `docs/completion/019-G3a.md`) under the owner's hand-over item 2, A:
 "draft P1–P3 (reveal and placement for ST-F-043/044) for the owner's approval"
