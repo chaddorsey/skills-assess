@@ -13,8 +13,10 @@
 //    keep to `record.activity.page`), all as the same learner. `assembleReport` is NOT called: it refuses two records
 //    with one session id, which is exactly this shape. The dashboard shows `rate`'s ratings and profile and the
 //    extractors' items directly; the report's sections are only a regrouping of those.
-//  - A page with no activity offer written (`floodOffer` throws for every flood page but a2p1, a4p5 and open) has its
-//    items extracted and shown, but is left out of `rate`: no opportunity and no level is claimed for it.
+//  - A page with no activity offer written has its items extracted and shown, but is left out of `rate`: no opportunity
+//    and no level is claimed for it. (`floodOffer` threw for every flood page but a2p1, a4p5 and open until unit G7,
+//    which drafts the other seven curriculum pages' offers, docs/completion/019-G7.md; it now throws only for a page
+//    that is neither a curriculum page nor open.)
 //
 // Pure: no DOM, no clock, no storage. Its output is a function of the entries and the rule set.
 

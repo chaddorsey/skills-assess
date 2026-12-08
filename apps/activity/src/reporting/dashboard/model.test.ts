@@ -28,20 +28,26 @@ function floodRecord(pages: readonly (readonly [string, readonly StreamEvent[]])
 }
 const ev = (name: string, data: unknown = {}): StreamEvent => ({ name, data, at: 0 });
 const runWithPause = [ev("SimulationStarted", START), ev("SimulationStopped", {}), ev("SimulationStarted", START), ev("SimulationEnded", { reason: "ByItself" })];
+// Plan 019, unit G7: a page with no flood offer written. Was "a1p7" in the two tests below; G7 drafts a1p7's offer
+// (with a2p6, a3p4, a4p7, a5p2, a5p4 and a5p5: offers.ts), so a made-up page stands in, as "rung-1" does in the C8
+// replay (docs/completion/C8.md).
+const NO_OFFER = "rung-1";
 
 describe("the live pipeline over one flood record, all pages, one learner", () => {
   it("reads every page the record has entries on; a page with no offer has items but is not rated", () => {
+    // Unit G7: NO_OFFER in place of "a1p7" (above).
     const entries = floodRecord([
-      ["a1p7", runWithPause],
+      [NO_OFFER, runWithPause],
       ["a2p1", [ev("SidePanelTabChanged", { value: "graph" }), ...runWithPause]],
     ]);
-    expect(pagesOf(entries)).toEqual(["a1p7", "a2p1"]);
+    expect(pagesOf(entries)).toEqual([NO_OFFER, "a2p1"]);
     const live = runLive(entries, "flooding-model", RULES);
     expect(live.problem).toBeNull();
-    const a1p7 = live.pages.find((p) => p.page === "a1p7")!;
-    expect(a1p7.offer).toBeNull();
-    expect(a1p7.offerProblem).toMatch(/no flood offer is written for page "a1p7"/);
-    expect(a1p7.items.map((i) => i.descriptor)).toContain("paused-a-run-midway");
+    const unoffered = live.pages.find((p) => p.page === NO_OFFER)!;
+    expect(unoffered.offer).toBeNull();
+    // Was: toMatch(/no flood offer is written for page "a1p7"/)
+    expect(unoffered.offerProblem).toMatch(/no flood offer is written for page "rung-1"/);
+    expect(unoffered.items.map((i) => i.descriptor)).toContain("paused-a-run-midway");
     expect(live.pages.find((p) => p.page === "a2p1")!.offer).not.toBeNull();
     // Rated: a2p1 only (activity scope) and the simulation.
     expect(new Set(live.ratings.map((r) => (r.scope.kind === "activity" ? r.scope.activity.page : r.scope.kind)))).toEqual(new Set(["a2p1", "simulation"]));
@@ -73,12 +79,20 @@ describe("the dashboard's view of a flood record", () => {
   });
 
   it("on a page with no offer, an indicator with items is seen and one without is 'chance not known', never 'not yet seen'", () => {
-    const all = view.frameworks.flatMap((f) => f.indicators);
+    // Unit G7: its own view on NO_OFFER. Was the shared `view` on "a1p7", which G7 gives an offer.
+    const unoffered = buildDashboard(floodRecord([[NO_OFFER, runWithPause]]), "flooding-model", RULES, NOW);
+    const all = unoffered.frameworks.flatMap((f) => f.indicators);
     const seen = all.filter((i) => i.status === "seen");
     expect(seen.length).toBeGreaterThan(0);
     expect(all.filter((i) => i.status !== "seen").every((i) => i.status === "opportunity-unknown")).toBe(true);
     expect(all.every((i) => i.level === null)).toBe(true);
-    expect(view.pages).toEqual([{ page: "a1p7", offered: false, note: expect.stringMatching(/not rated/), items: expect.any(Number) }]);
+    // Was: page "a1p7"
+    expect(unoffered.pages).toEqual([{ page: NO_OFFER, offered: false, note: expect.stringMatching(/not rated/), items: expect.any(Number) }]);
+  });
+
+  it("unit G7: a1p7 now has a drafted offer, so its record is rated on its page", () => {
+    expect(view.pages).toEqual([{ page: "a1p7", offered: true, note: null, items: expect.any(Number) }]);
+    expect(view.problems).toEqual([]);
   });
 
   it("on a rated page, 'no chance yet' and 'not yet seen' are different states", () => {
