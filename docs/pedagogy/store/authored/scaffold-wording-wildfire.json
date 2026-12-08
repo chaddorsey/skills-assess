@@ -562,34 +562,44 @@
       "reading": "The owner's mark B (changed from the best guess A; the owner wrote \"(changed)\"): the row's text is its B cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07, when its text was A's words, \"The graph shows the number of acres burned in each zone.\""
     }
   ],
-  "_aboutRunLabels": "Plan 019, unit G2b (docs/completion/019-G2b.md, fault 6): wildfire's DRAFT variants of the common picker rows W15-stopped and W15-ended-early, whose approved words count days (\"day {d} of {length}\"; docs/completion/019-A5.md) while a wildfire run counts hours. Each row names the common row it stands in for (`variantOf`); the wildfire curriculum's `wordingVariants` (apps/activity/src/curricula/wildfire-830/index.ts) shows a variant only when its status allows (a draft: drafts=1, marked [draft]) and otherwise the common row unchanged (apps/activity/src/features/scaffold-words.ts `scaffoldWordingVariant`). Drafted by G2b; never approved by building: only the owner's mark changes a status. The owner's line: docs/pedagogy/review/wildfire-run-labels.md (generated).",
+  "_aboutRunLabels": "Plan 019, unit G2b (docs/completion/019-G2b.md, fault 6): wildfire's variants of the common picker rows W15-stopped and W15-ended-early, whose approved words count days (\"day {d} of {length}\"; docs/completion/019-A5.md) while a wildfire run counts hours. Each row names the common row it stands in for (`variantOf`); the wildfire curriculum's `wordingVariants` (apps/activity/src/curricula/wildfire-830/index.ts) shows a variant when its status allows, and otherwise the common row unchanged (apps/activity/src/features/scaffold-words.ts `scaffoldWordingVariant`). Drafted by G2b; APPROVED by the owner 2026-12-07 (docs/completion/019-G2-review.md, \"Owner's later answers\", item 3, verbatim \"all recommendations\"; was status draft). The review line: docs/pedagogy/review/wildfire-run-labels.md (generated).",
   "runLabelsSheet": "docs/pedagogy/review/wildfire-run-labels.md",
   "runLabels": [
     {
       "id": "W15-W-stopped",
       "section": "W15-W",
       "variantOf": "W15-stopped",
-      "where": "Wildfire's evidence picker: an entry for a run the student stopped (paused, not restarted) after a seen-enough moment for the card's claim. Stands in for the common row W15-stopped on wildfire pages, with drafts=1 only. The picker for unfinished runs (plan 018 D2) is not built yet on any simulation.",
+      "where": "Wildfire's evidence picker: an entry for a run the student stopped (paused, not restarted) after a seen-enough moment for the card's claim. Stands in for the common row W15-stopped on wildfire pages, (approved: shown without drafts=1). The picker for unfinished runs (plan 018 D2) is not built yet on any simulation.",
       "a": "\"Run {n}, stopped at hour {h} of {length}: {setup}\"",
       "b": "Keep the common row W15-stopped (approved): \"Run {n}, stopped at day {d} of {length}: {setup}\"",
       "source": "A wildfire run's time is in hours (docs/completion/019-A5.md, W15: \"day {d} of {length}\" fits a run counted in days); wording is W15-stopped's (approved, docs/completion/018-W1-marks.md) with \"day {d}\" read as \"hour {h}\"",
       "flag": "label",
       "text": "Run {n}, stopped at hour {h} of {length}: {setup}",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "Owner's later answers (2026-12-07, verbatim): \"all recommendations\"; item 3, W15, hours on wildfire, approved"
+      },
+      "reading": "The owner's approval of the A cell's words exactly, nothing added (unit G2b). A draft (unit G2b) until the owner's later answers, 2026-12-07."
     },
     {
       "id": "W15-W-ended-early",
       "section": "W15-W",
       "variantOf": "W15-ended-early",
-      "where": "Wildfire's evidence picker: an entry for a run ended (Reload or Restart) before its end, after a seen-enough moment. Stands in for the common row W15-ended-early on wildfire pages, with drafts=1 only. The picker for unfinished runs (plan 018 D2) is not built yet on any simulation.",
+      "where": "Wildfire's evidence picker: an entry for a run ended (Reload or Restart) before its end, after a seen-enough moment. Stands in for the common row W15-ended-early on wildfire pages, (approved: shown without drafts=1). The picker for unfinished runs (plan 018 D2) is not built yet on any simulation.",
       "a": "\"Run {n}, ended at hour {h} of {length}: {setup}\"",
       "b": "Keep the common row W15-ended-early (approved): \"Run {n}, ended at day {d} of {length}: {setup}\"",
       "source": "As W15-W-stopped; wording is W15-ended-early's (approved, docs/completion/018-W1-marks.md) with \"day {d}\" read as \"hour {h}\"",
       "flag": "label",
       "text": "Run {n}, ended at hour {h} of {length}: {setup}",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "Owner's later answers (2026-12-07, verbatim): \"all recommendations\"; item 3, W15, hours on wildfire, approved"
+      },
+      "reading": "The owner's approval of the A cell's words exactly, nothing added (unit G2b). A draft (unit G2b) until the owner's later answers, 2026-12-07."
     }
   ]
 }

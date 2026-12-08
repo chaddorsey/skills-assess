@@ -4,15 +4,16 @@
 # Wildfire run labels in the evidence picker (W15-W): review sheet
 
 Plan 019, unit G2b (`docs/completion/019-G2b.md`, fault 6). The common picker rows W15-stopped and W15-ended-early are
-approved with "day {d} of {length}" (flood counts days); a wildfire run counts hours. These rows are DRAFTS of
-wildfire variants: shown on wildfire pages only with `drafts=1`, marked [draft]; without it the approved common rows
-are shown unchanged. The picker entry for an unfinished run (plan 018 D2) is not built on any simulation yet, so
-neither row reaches a page today.
+approved with "day {d} of {length}" (flood counts days); a wildfire run counts hours. These rows are wildfire's
+variants, read on wildfire pages in place of the common rows (flood keeps the common rows). Their status is in the
+table below; the owner approved both on 2026-12-07 (`docs/completion/019-G2-review.md`, "Owner's later answers",
+item 3). The picker entry for an unfinished run (plan 018 D2) is not built on any simulation yet, so neither the
+common rows nor these reach a page today.
 
 **How to answer.** In the last column write **approve A**, **approve B** (keep the common row), **edit:** with the
 exact words, or **drop**. The marks are entered in the authored table, not here.
 
 | Id | Stands in for | Where and when | Draft (A) | Alternative (B) | Status | Owner's answer |
 |---|---|---|---|---|---|---|
-| W15-W-stopped | W15-stopped | Wildfire's evidence picker: an entry for a run the student stopped (paused, not restarted) after a seen-enough moment for the card's claim. Stands in for the common row W15-stopped on wildfire pages, with drafts=1 only. The picker for unfinished runs (plan 018 D2) is not built yet on any simulation. | "Run {n}, stopped at hour {h} of {length}: {setup}" | Keep the common row W15-stopped (approved): "Run {n}, stopped at day {d} of {length}: {setup}" | draft | |
-| W15-W-ended-early | W15-ended-early | Wildfire's evidence picker: an entry for a run ended (Reload or Restart) before its end, after a seen-enough moment. Stands in for the common row W15-ended-early on wildfire pages, with drafts=1 only. The picker for unfinished runs (plan 018 D2) is not built yet on any simulation. | "Run {n}, ended at hour {h} of {length}: {setup}" | Keep the common row W15-ended-early (approved): "Run {n}, ended at day {d} of {length}: {setup}" | draft | |
+| W15-W-stopped | W15-stopped | Wildfire's evidence picker: an entry for a run the student stopped (paused, not restarted) after a seen-enough moment for the card's claim. Stands in for the common row W15-stopped on wildfire pages, (approved: shown without drafts=1). The picker for unfinished runs (plan 018 D2) is not built yet on any simulation. | "Run {n}, stopped at hour {h} of {length}: {setup}" | Keep the common row W15-stopped (approved): "Run {n}, stopped at day {d} of {length}: {setup}" | approved | docs/completion/019-G2-review.md: Owner's later answers (2026-12-07, verbatim): "all recommendations"; item 3, W15, hours on wildfire, approved |
+| W15-W-ended-early | W15-ended-early | Wildfire's evidence picker: an entry for a run ended (Reload or Restart) before its end, after a seen-enough moment. Stands in for the common row W15-ended-early on wildfire pages, (approved: shown without drafts=1). The picker for unfinished runs (plan 018 D2) is not built yet on any simulation. | "Run {n}, ended at hour {h} of {length}: {setup}" | Keep the common row W15-ended-early (approved): "Run {n}, ended at day {d} of {length}: {setup}" | approved | docs/completion/019-G2-review.md: Owner's later answers (2026-12-07, verbatim): "all recommendations"; item 3, W15, hours on wildfire, approved |

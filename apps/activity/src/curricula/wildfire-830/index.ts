@@ -71,10 +71,11 @@ export const wildfireCurriculum: Curriculum<WildfireCurriculumParts> = {
   // K5 (unit R2): the wildfire resource wording, rows W5-W-* and W6-W-* (contracts' generated WILDFIRE_SCAFFOLD_WORDS,
   // from docs/pedagogy/store/authored/scaffold-wording-wildfire.json; the owner's R1 marks, docs/completion/019-R1.md).
   wording: WILDFIRE_SCAFFOLD_WORDS,
-  // Plan 019, unit G2b: DRAFT variants of the common picker rows W15-stopped and W15-ended-early ("hour {h}" where the
-  // approved rows say "day {d}"), shown only with drafts=1 and marked; otherwise the common rows, unchanged (contracts'
-  // generated WILDFIRE_RUN_LABEL_WORDS, from the wildfire wording table's `runLabels`; the owner's line is
-  // docs/pedagogy/review/wildfire-run-labels.md).
+  // Plan 019, unit G2b: wildfire's variants of the common picker rows W15-stopped and W15-ended-early ("hour {h}" where
+  // the common rows say "day {d}"), APPROVED by the owner 2026-12-07 (docs/completion/019-G2-review.md, "Owner's later
+  // answers", item 3), read by features/scaffold-words.ts `unfinishedRunLabel` (contracts' generated
+  // WILDFIRE_RUN_LABEL_WORDS, from the wildfire wording table's `runLabels`; review line
+  // docs/pedagogy/review/wildfire-run-labels.md). Flood has none and keeps the common rows.
   wordingVariants: { rows: WILDFIRE_RUN_LABEL_WORDS, of: WILDFIRE_WORDING_VARIANTS },
   // K8 (unit R2): the resource cards and the "About this model" note, read by features/resources.ts behind
   // resources=1 (pictures only with pictures=1, internal testing).
