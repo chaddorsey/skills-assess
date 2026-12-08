@@ -165,3 +165,14 @@ Context: the researcher dashboard (G6) rates a flood page only where a written o
 This answered two questions. The first asked to re-pin H2 from `49b21b124590002e4793c5cac5ae95dcadf5c4a8` to `ac95fd063faefaf04e6456dfffd4b0aea37753b7`. The only difference is two added `claimKinds` entries, `ST-F-043` and `ST-F-044`, both "mechanism". The orchestrator verified this: removing those two keys and writing the file back as 2-space JSON gives exactly `49b21b12…`. The second asked to merge G4 and G5 now. Both are approved.
 
 The owner confirmed it separately, verbatim: "approve the pin". **H2 is now pinned at `ac95fd063faefaf04e6456dfffd4b0aea37753b7`** (from `49b21b124590002e4793c5cac5ae95dcadf5c4a8`). The replay pin is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
+
+## Owner's answers on the flood offers (2026-12-08, verbatim)
+
+"1) yes; 2) c; 3) go with your guess"
+
+The sheet is `docs/pedagogy/review/flood-offers-2026-12-08.md` (plan 019 unit G7). The orchestrator reads the answers as follows:
+- **1 = yes:** the seven offers (a1p7, a2p6, a3p4, a4p7, a5p2, a5p4, a5p5) are APPROVED as drafted.
+- **C1 = (c):** add a `thinking` switch to flood's offers on all nine curriculum pages, as `statements` has. The dashboard infers it from a words (thinking) entry on the page. The replay passes no switch, so its output must not move.
+- **C2 = (a):** keep `time-period` on every page for now. Dropping it from all nine pages is a later cleanup.
+
+G7 carries out C1 (c) before the offers are merged.
