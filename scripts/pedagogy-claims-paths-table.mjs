@@ -157,10 +157,55 @@ export function experienceMappingOf(short, triads, deps) {
   });
 }
 
+// Plan 019, unit G2a (plan 016 L5 sheet row 12 (a), approved by the owner on 2026-12-07): the route groups the
+// authored file lists in `labProposals.routesEntered.groups`, entered into the simulation's own graph. Each group of
+// `labProposals.anyOf` named there joins `anyOf` (after the file's own groups); each of its routes puts its `edge` on
+// the route: an edge of the file's own `edges` (DE-F-24, DE-F-25) keeps everything else, and a Lab edge
+// (`labProposals.edges`, DE-F-L01, DE-F-L02) is appended after the file's own edges with its far end, a Lab experience
+// (`labProposals.experiences`), appended to the experiences. Only with `labProposals.status` APPROVED. Fails, naming the
+// item, if a listed group is not in `labProposals.anyOf`, a route names no edge, or an edge is on two routes. Returns
+// the file unchanged when nothing is listed (so wildfire's, and flood's before G2a, read exactly as before).
+export function withEnteredRoutes(short, deps) {
+  const lab = deps.labProposals;
+  const listed = lab?.routesEntered?.groups;
+  if (!Array.isArray(listed) || listed.length === 0) return deps;
+  if (lab.status !== 'APPROVED') throw new Error(`${short} labProposals.routesEntered: labProposals is not APPROVED`);
+  const edges = [...(deps.edges || [])];
+  const experiences = [...(deps.experiences || [])];
+  const anyOf = [...(deps.anyOf || [])];
+  const routed = new Set();
+  for (const id of listed) {
+    const g = (lab.anyOf || []).find((x) => x.id === id);
+    if (!g) throw new Error(`${short} labProposals.routesEntered: ${id} is not in labProposals.anyOf`);
+    anyOf.push(g);
+    for (const r of g.routes) {
+      if (typeof r.edge !== 'string') throw new Error(`${short} ${id} route ${r.id}: names no edge`);
+      if (routed.has(r.edge)) throw new Error(`${short} ${id} route ${r.id}: ${r.edge} is already on a route`);
+      routed.add(r.edge);
+      const route = { group: id, route: r.id };
+      const i = edges.findIndex((e) => e.id === r.edge);
+      if (i >= 0) {
+        if (edges[i].route) throw new Error(`${short} ${id} route ${r.id}: ${r.edge} is already on route ${edges[i].route.group}/${edges[i].route.route}`);
+        edges[i] = { ...edges[i], route };
+        continue;
+      }
+      const le = (lab.edges || []).find((e) => e.id === r.edge);
+      if (!le) throw new Error(`${short} ${id} route ${r.id}: ${r.edge} is neither an edge of the file nor of labProposals.edges`);
+      const { proposedRoute, ...e } = le;
+      edges.push({ ...e, route });
+      if (!experiences.some((x) => x.id === e.to)) {
+        const x = (lab.experiences || []).find((y) => y.id === e.to);
+        if (x) experiences.push(x);
+      }
+    }
+  }
+  return { ...deps, edges, experiences, anyOf };
+}
+
 export function buildPaths(sim, short, readFile = readRoot) {
   const files = inputsOf(short);
   const claims = JSON.parse(readFile(files.claims));
-  const deps = JSON.parse(readFile(files.deps));
+  const deps = withEnteredRoutes(short, JSON.parse(readFile(files.deps)));
   const triads = JSON.parse(readFile(files.triads));
   const claimIds = new Set(claims.claims.map((c) => c.id));
   const { edges, anyOf } = edgesOf(short, deps, claimIds);

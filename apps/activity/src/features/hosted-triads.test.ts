@@ -112,12 +112,12 @@ describe("on the open page with triads=1 and a family: FT2's rules", () => {
     expect(out.ok).toBe(true);
     const shown = g.requests.find((q) => q.action.type === "showSigns")!;
     expect(shown.source).toBe("rules");
-    expect((shown.action as { signs: { idea: string }[] }).signs.map((s) => s.idea)).toEqual(["ST-F-034", "ST-F-010", "ST-F-011"]);
+    expect((shown.action as unknown as { signs: { idea: string }[] }).signs.map((s) => s.idea)).toEqual(["ST-F-034", "ST-F-010", "ST-F-011"]);
     const two = openPage(ON, "present");
     const out2 = await two.triads!.pose("TR-F-L2");
     expect(out2.ok).toBe(true);
     const shown2 = two.g.requests.find((q) => q.action.type === "showSigns")!;
-    expect((shown2.action as { signs: { idea: string }[] }).signs.map((s) => s.idea)).toEqual(["ST-F-035", "ST-F-015", "ST-F-014"]);
+    expect((shown2.action as unknown as { signs: { idea: string }[] }).signs.map((s) => s.idea)).toEqual(["ST-F-035", "ST-F-015", "ST-F-014"]);
   });
 
   it("a run in progress refuses (no pose while a run is open)", async () => {
