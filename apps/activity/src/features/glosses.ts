@@ -33,9 +33,10 @@
 //    W4-extreme (one box when both fall due at once);
 //  - StormDurationUpdated → W4-storm-duration; StartingWaterLevelUpdated → W4-starting-water-level;
 //  - AddRemoveLeveeModeEnabled (the Levee button pressed) → W4-levee-word and W4-levee-tool;
-//  - SimulationStarted ("the first time a run draws a line" on the graph) → W4-read-graph and W4-flood-size beside
-//    the Graph tab; SimulationEnded with reason ByItself (the first natural end) → W4-graph-hover. A cut empties the
-//    graph (docs/completion/018-M0.md), so a cut does not bring a gloss about pointing at the line;
+//  - SimulationStarted ("the first time a run draws a line" on the graph) → W4-flood-size beside the Graph tab (plan
+//    019 W1m: W4-read-graph is the key under the graph, features/marks.ts; it was in this gloss until then);
+//    SimulationEnded with reason ByItself (the first natural end) → W4-graph-hover. A cut empties the graph
+//    (docs/completion/018-M0.md), so a cut does not bring a gloss about pointing at the line;
 //  - SidePanelTabChanged to gauge1, gauge2 or gauge3 → W4-river-stage and the three-item key W4-cross-section beside
 //    that gauge's tab (once for all three gauges);
 //  - MapLayerChanged to topo → W4-topographic; to permeability → W12-permeability (answer d4: "permeability" as the

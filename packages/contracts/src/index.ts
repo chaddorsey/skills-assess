@@ -7,6 +7,8 @@ export * from "./bridge";
 export * from "./shield";
 export * from "./rung";
 export * from "./sim";
+// Plan 019, unit W1m: display marks (a simulation member).
+export * from "./marks";
 export * from "./curriculum";
 export * from "./sims/flooding-model";
 export * from "./sims/flood-page-table";

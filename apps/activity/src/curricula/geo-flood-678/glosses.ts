@@ -33,7 +33,10 @@ export const FLOOD_GLOSSES: readonly GlossSpec[] = [
   { id: "storm-duration", lines: [{ row: "W4-storm-duration" }], anchor: "rain-duration", when: { event: "StormDurationUpdated" } },
   { id: "starting-water-level", lines: [{ row: "W4-starting-water-level" }], anchor: "starting-water-level", when: { event: "StartingWaterLevelUpdated" } },
   { id: "levee", lines: [{ row: "W4-levee-word" }, { row: "W4-levee-tool" }], anchor: "levees-button", when: { event: "AddRemoveLeveeModeEnabled" } },
-  { id: "graph", lines: [{ row: "W4-read-graph" }, { row: "W4-flood-size" }], anchor: "graph-tab", when: { event: "SimulationStarted" } },
+  // Plan 019, unit W1m: W4-read-graph's words now show in their own place, the key under the graph (the owner's choice
+  // b; flood's display mark, sims/flooding-model/marks.ts), so this gloss no longer carries them (was: lines
+  // [{ row: "W4-read-graph" }, { row: "W4-flood-size" }], the place 018-W1 used while the key was not built).
+  { id: "graph", lines: [{ row: "W4-flood-size" }], anchor: "graph-tab", when: { event: "SimulationStarted" } },
   { id: "graph-end", lines: [{ row: "W4-graph-hover" }], anchor: "graph-tab", when: { event: "SimulationEnded", reason: "ByItself" } },
   {
     id: "gauge",

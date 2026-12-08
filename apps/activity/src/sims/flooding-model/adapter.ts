@@ -39,6 +39,7 @@ import { floodRunHook } from "@hazbot/sim-host/sims/flooding-model";
 import { floodRunRecord } from "./run-record";
 import { floodCurriculum } from "../../curricula/geo-flood-678/index";
 import { floodFacts } from "./facts/index";
+import { FLOOD_MARKS } from "./marks";
 
 export { FLOOD_KEY };
 
@@ -107,6 +108,10 @@ export const floodAdapter: SimAdapter<FloodParts> = {
   // Plan 019, unit M2 (the owner's G2 mark 3c): flood's student acts (contracts FLOOD_STUDENT_ACTS): a setting or tab
   // change, the Time slider and the levee tool now stop a tour, as Start, Pause and every press did.
   studentActs: FLOOD_STUDENT_ACTS,
+  // Plan 019, unit W1m (the owner's "all recommendations", 2026-12-07, item 4): flood's display marks (marks.ts), the
+  // wordless points at the graph's peak and at the Maps tab, the permeability key kept visible, and the key under the
+  // graph; drawn by features/marks.ts behind glosses=1.
+  marks: FLOOD_MARKS,
   // Plan 019, unit F1 (section 3.2, S9; OD3, OD4): the ids a sentence starter can name, in OD3's order. Each variable's
   // setting is its own id: they are the setting ids flood's facts read (facts/settings.ts, contracts
   // FLOOD_PAGE_SETTING_IDS). The outcomes are the run's flooded area and river stage; the directions are wildfire's

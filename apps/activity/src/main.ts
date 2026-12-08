@@ -32,6 +32,7 @@ import { mountFloodFacts } from "./features/flood-facts";
 import { mountLabFacts } from "./features/lab-facts";
 import { mountFloodWords } from "./features/flood-words";
 import { mountGlosses } from "./features/glosses";
+import { mountMarks } from "./features/marks";
 import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
@@ -297,6 +298,12 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // the wording table (none without drafts=1 while every row is a draft). It
   // writes nothing and dispatches nothing. Debug: __hazbot.glosses.
   mountGlosses(ctx, bridge, actions.record, page.id, search);
+  // Plan 019, unit W1m (the owner's "all recommendations", 2026-12-07, item 4): under the same switch, the simulation's
+  // display marks (its adapter member `marks`; flood's: a wordless point at the graph's peak, one at the Maps tab the
+  // first time the map shows, the simulation's own permeability key kept visible while that layer is on, and the key
+  // under the graph). Interface elements only: nothing written, nothing dispatched (features/marks.ts). Debug:
+  // __hazbot.marks.
+  mountMarks(ctx, bridge, actions.record, page, search, { ...(opening ? { after: opening.whenDismissed } : {}), busy });
   // Plan 018, unit RR1: saved runs, the shelf and the replay viewer on a simulation with no engine whose adapter
   // declares them (`runPhase` and the `runRecord` member; flood since RR1), only once our column is there (flood:
   // statements=1 or the free-text box, facts=1; both are in the defaults profile). Unit RR1b (the owner's placement,

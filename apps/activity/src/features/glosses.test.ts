@@ -175,7 +175,9 @@ describe("what: words only through the wording table (TD5)", () => {
   it("every row used is approved; with drafts=1 each line is the row's own words, not marked", () => {
     const byId = new Map(FLOOD_SCAFFOLD_WORDS.map((r) => [r.id, r]));
     const rows = [...new Set(FLOOD_GLOSSES.flatMap((g) => g.lines.map((l) => l.row)))];
-    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-read-graph", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain"]);
+    // Unit W1m (owner's W1 marks; was … "W4-levee-tool", "W4-read-graph", "W4-flood-size", …): W4-read-graph is the key
+    // under the graph now (features/marks.ts), not a line of the graph gloss.
+    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain"]);
     for (const id of rows) expect(byId.get(id)!.status).toBe("approved");
     for (const g of FLOOD_GLOSSES) {
       const lines = glossLines(g, g.id === "map-title" ? "future" : null, "?glosses=1&drafts=1");
@@ -354,7 +356,9 @@ describe("the page: mountGlosses", () => {
     expect(boxes().map((b) => b.dataset.gloss)).toEqual(["storm-duration"]);
     r.ev("SimulationStarted", { rainIntensity: "heavy", stormDuration: 3, startingWaterLevel: "medium", simulationLength: 14, presetName: "past", activeTimePeriod: "past", levees: [] });
     expect(boxes().map((b) => b.dataset.gloss)).toEqual(["graph"]);
-    expect(boxes()[0]!.querySelectorAll("p:not([data-wording])")).toHaveLength(2);
+    // Unit W1m (owner's W1 marks; was toHaveLength(2)): the graph gloss's one line is W4-flood-size; W4-read-graph is
+    // the key under the graph (features/marks.ts).
+    expect(boxes()[0]!.querySelectorAll("p:not([data-wording])")).toHaveLength(1);
     r.ev("SimulationStopped", { outcome: {} });
     expect(boxes()).toHaveLength(0);
     // Never again in the visit.
