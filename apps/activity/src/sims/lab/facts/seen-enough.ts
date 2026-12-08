@@ -10,6 +10,9 @@ export function labConditionHolds(condition: LabSeenEnoughCondition, read: LabSt
       return read.template === LAB_TEMPLATE_HIGH && (read.standingBankColumns ?? 0) > 0;
     case "pavement-standing-over-farm":
       return read.pavementStanding !== null && read.farmStanding !== null && read.pavementStanding > read.farmStanding;
+    // Plan 019 unit G4 (ST-F-043): rain that landed on the banks is in the river, at any starting level.
+    case "bank-rain-in-river":
+      return read.bankRainInRiver !== null && read.bankRainInRiver > 0;
   }
 }
 

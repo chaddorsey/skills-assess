@@ -1143,6 +1143,58 @@
             ]
           }
         ]
+      },
+      {
+        "id": "ST-F-043",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a4p5",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-044",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a4p5",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
       }
     ]
   },

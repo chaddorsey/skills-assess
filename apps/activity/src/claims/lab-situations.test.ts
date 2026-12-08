@@ -70,11 +70,12 @@ const A3P2 = (): EvidenceEntry[] =>
 const brief = (c: LabCandidate) => [c.row, c.triggerSeq, c.page, c.claim, c.move, c.points];
 
 describe("the Lab face's situations rows (plan 016, unit L8)", () => {
-  it("the Lab face names the rows, flood's parameters and the companion rows; every row is PROPOSED; ruleMoves are the Lab's widened moves", () => {
+  // Unit G4 (owner, 2026-12-08, "Rows yes"; docs/completion/019-G4.md; was: "…every row is PROPOSED…" and both rows "PROPOSED").
+  it("the Lab face names the rows, flood's parameters and the companion rows; every row is APPROVED; ruleMoves are the Lab's widened moves", () => {
     expect(labFace.situations!.rows).toBe(LAB_SITUATION_ROWS);
     expect(LAB_SITUATION_ROWS.map((r) => [r.id, r.move, r.status])).toEqual([
-      ["R-lab-card", "pose:flood-card", "PROPOSED"],
-      ["R-lab-tour", "tour:affordance", "PROPOSED"],
+      ["R-lab-card", "pose:flood-card", "APPROVED"],
+      ["R-lab-tour", "tour:affordance", "APPROVED"],
     ]);
     expect(labFace.claims!.ruleMoves).toBe(LAB_RULE_MOVES);
     // The widened moves are kept out of MOVES (every menu and snapshot schema keeps its bytes).
@@ -85,6 +86,9 @@ describe("the Lab face's situations rows (plan 016, unit L8)", () => {
     expect(deriveLabCandidates(A2P5()).map(brief)).toEqual([
       ["R-lab-tour", 6, "a2p5", "ST-F-010", "tour:affordance", ["starting-water-level"]],
       ["R-lab-card", 10, "a2p5", "ST-F-034", "pose:flood-card", []],
+      // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was ST-F-034's card only): ST-F-044 shares ST-F-034's moment (water-table-at-surface), so its card is
+      // raised at the same read.
+      ["R-lab-card", 10, "a2p5", "ST-F-044", "pose:flood-card", []],
     ]);
   });
 
@@ -127,7 +131,8 @@ describe("the recorded picks of the Lab rows (fixtures/claims-map/proposals/lab-
   });
 
   it("each pick passes its check against the Lab's claims part at its trigger (channel rule), and every action validates against the Lab's vocabulary", () => {
-    const records = [A2P5(), A2P5(), A3P2()];
+    // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was [A2P5(), A2P5(), A3P2()]): + one A2P5 for ST-F-044's card.
+    const records = [A2P5(), A2P5(), A2P5(), A3P2()];
     const validator = createValidator(labAdapter.vocabulary);
     candidates.forEach((c, i) => {
       expect([c.row, c.claim, checkLabCandidate(records[i]!, c)]).toEqual([c.row, c.claim, { ok: true, pick: labProposalOf(c).pick }]);

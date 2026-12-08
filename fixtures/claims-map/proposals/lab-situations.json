@@ -25,6 +25,14 @@
     "when": "lab-seen-enough",
     "index": 1,
     "proposal": {
+      "pick": { "claim": "ST-F-044", "move": "pose:flood-card" },
+      "intent": { "name": "rival", "target": "ST-F-044", "rung": 6 }
+    }
+  },
+  {
+    "when": "lab-seen-enough",
+    "index": 1,
+    "proposal": {
       "pick": { "claim": "ST-F-035", "move": "pose:flood-card" },
       "intent": { "name": "compare", "target": "ST-F-035", "rung": 6 }
     }

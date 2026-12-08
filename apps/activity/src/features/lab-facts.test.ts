@@ -24,6 +24,8 @@ const perm = (ticks: number, farm: number, pavement: number): LabStateRead => ({
   riverTopY: null,
   farmStanding: farm,
   pavementStanding: pavement,
+  // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md): + bankRainInRiver.
+  bankRainInRiver: null,
 });
 
 function setup(search = "?sim=lab&page=a3p2&facts=1", key = "lab") {

@@ -53,7 +53,8 @@ test('every G1 gap record appears exactly once', () => {
   // records again (GAP-W-10, reopened).
   // Plan 012 G5c (2026-12-03): 10 -> 8. The owner retired ST-W-023 and ST-W-029, so their claim records and gap records
   // are gone (GAP-W-13, which carried them, removed); the mutation below uses ST-W-038 in place of ST-W-023.
-  for (const [sim, ctx, n] of [[W, ctxW, 8], [F, ctxF, 0]]) {
+  // Unit G4 (owner, 2026-12-08, P2 (a): ST-F-043 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was flood 0): 0 -> 1, ST-F-043's gap record (GAP-F-20, open).
+  for (const [sim, ctx, n] of [[W, ctxW, 8], [F, ctxF, 1]]) {
     const g1 = ctx.claims.claims.filter((r) => r.counterpart?.gap).map((r) => r.id);
     assert.equal(g1.length, n);
     const carried = docOf(sim).gaps.filter((g) => !g.closed).flatMap((g) => g.evidence.g1Gaps || []);

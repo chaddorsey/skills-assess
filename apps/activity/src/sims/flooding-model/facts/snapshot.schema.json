@@ -1945,7 +1945,9 @@
         "ST-F-034",
         "ST-F-035",
         "ST-F-036",
-        "ST-F-042"
+        "ST-F-042",
+        "ST-F-043",
+        "ST-F-044"
       ]
     },
     "claims-statement-id": {
@@ -2163,6 +2165,8 @@
         "ST-F-035",
         "ST-F-036",
         "ST-F-042",
+        "ST-F-043",
+        "ST-F-044",
         "drought",
         "fireline-button",
         "gauge1",
@@ -3334,7 +3338,9 @@
                       "ST-F-034",
                       "ST-F-035",
                       "ST-F-036",
-                      "ST-F-042"
+                      "ST-F-042",
+                      "ST-F-043",
+                      "ST-F-044"
                     ]
                   },
                   "status": {

@@ -25,6 +25,9 @@ export interface LabWorldPatch {
 export interface LabWorldAgent {
   readonly x: number;
   readonly y: number;
+  // Plan 019 unit G4: the x at which the reader first saw this agent, when that was after its first read of the model
+  // (rain that fell since); null for an agent present at that first read. Absent when the world is read without memory.
+  readonly firstSeenX?: number | null;
 }
 
 // What one read needs: the patch grid (every patch with its type), the water agents, the clock and the template.
@@ -33,6 +36,9 @@ export interface LabWorldState {
   readonly template: string | null;
   readonly patches: readonly LabWorldPatch[];
   readonly rain: readonly LabWorldAgent[];
+  // Plan 019 unit G4: whether the agents carry `firstSeenX` (the live reader's memory of earlier reads). Without it,
+  // `bankRainInRiver` is null.
+  readonly tracked?: boolean;
 }
 
 const F = LAB_TIME_COURSE_FORMAT;
@@ -49,6 +55,7 @@ export function readLabWorld(w: LabWorldState): LabStateRead {
     riverTopY: null,
     farmStanding: null,
     pavementStanding: null,
+    bankRainInRiver: null,
   };
   if (which === null || w.patches.length === 0) return none;
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -99,12 +106,31 @@ export function readLabWorld(w: LabWorldState): LabStateRead {
       }
     }
     river.sort((p, q) => p - q);
+    const riverTopY = river.length > 0 ? river[Math.floor(river.length / 2)]! : null;
+    // Plan 019 unit G4: bank rain in the river (LAB_TIME_COURSE_FORMAT): first seen in a bank column, now in a sky
+    // patch of a valley column at or below the river's top.
+    let bankRainInRiver: number | null = null;
+    if (w.tracked === true) {
+      bankRainInRiver = 0;
+      if (riverTopY !== null) {
+        for (const a of w.rain) {
+          if (a.firstSeenX === null || a.firstSeenX === undefined) continue;
+          const fx = Math.round(a.firstSeenX) - minX;
+          const x = Math.round(a.x) - minX;
+          const y = Math.round(a.y);
+          if (fx < 0 || fx >= W || x < 0 || x >= W || y - minY < 0 || y - minY >= H) continue;
+          if (surface[fx]! < F.bankSurfaceAtOrAbove || surface[x]! >= F.bankSurfaceAtOrAbove) continue;
+          if (type[(y - minY) * W + x] === "sky" && y <= riverTopY) bankRainInRiver++;
+        }
+      }
+    }
     return {
       ...none,
       bankColumns: banks,
       saturatedBankColumns: saturated,
       standingBankColumns: standing,
-      riverTopY: river.length > 0 ? river[Math.floor(river.length / 2)]! : null,
+      riverTopY,
+      bankRainInRiver,
     };
   }
   // The permeability template: water agents standing in a sky patch no more than `standingAbove` above the surface.
@@ -124,6 +150,11 @@ export function readLabWorld(w: LabWorldState): LabStateRead {
 
 export type LabStateReadResult = { readonly ok: true; readonly read: LabStateRead } | { readonly ok: false; readonly reason: string };
 
+// Plan 019 unit G4: the live reader's memory, per model (the water page's `APP`; a Reset or a template change loads a
+// new one): for each water agent, the x at which it was first seen, or null when it was present at the first read of
+// that model. Held weakly: nothing is kept for a model or an agent that is gone, and nothing is written into the frame.
+const FIRST_SEEN = new WeakMap<object, WeakMap<object, number | null>>();
+
 // The live read: the water page inside the shell, its model's world gathered into plain data, then `readLabWorld`.
 export function readLabState(reach: ReachIn): LabStateReadResult {
   const found = reach.find({ by: "css", selector: "#iframe-model" });
@@ -139,8 +170,23 @@ export function readLabState(reach: ReachIn): LabStateReadResult {
   if (!Number.isInteger(ticks) || ticks < 0) return { ok: false, reason: "the model's ticks are not a whole number" };
   const patches: LabWorldPatch[] = [];
   for (const p of app.patches) patches.push({ x: Number(p.x), y: Number(p.y), type: String(p.type) });
+  let seen = FIRST_SEEN.get(app);
+  const first = seen === undefined;
+  if (seen === undefined) {
+    seen = new WeakMap();
+    FIRST_SEEN.set(app, seen);
+  }
   const rain: LabWorldAgent[] = [];
-  for (const a of app.rain) rain.push({ x: Number(a.x), y: Number(a.y) });
+  for (const a of app.rain) {
+    const x = Number(a.x);
+    const keyable = typeof a === "object" && a !== null;
+    let firstSeenX: number | null | undefined = keyable ? seen.get(a) : null;
+    if (firstSeenX === undefined) {
+      firstSeenX = first ? null : x;
+      seen.set(a, firstSeenX);
+    }
+    rain.push({ x, y: Number(a.y), firstSeenX });
+  }
   const template = typeof app.template === "string" ? app.template : null;
-  return { ok: true, read: readLabWorld({ ticks, template, patches, rain }) };
+  return { ok: true, read: readLabWorld({ ticks, template, patches, rain, tracked: true }) };
 }

@@ -115,14 +115,18 @@ export const labFace: Curriculum<LabFaceParts> = {
   // Plan 016, unit L7: affordances and claimAffordances (were empty lists until L7).
   // Plan 016, unit L8: ruleMoves (LAB_RULE_MOVES, PROPOSED).
   claims: { map: LAB_CLAIM_MAP, paths: LAB_CLAIM_PATHS, affordances: LAB_AFFORDANCES, claimAffordances: LAB_CLAIM_AFFORDANCES, reading: "lab-fold", ruleMoves: LAB_RULE_MOVES },
-  // Plan 016, unit L8 (K9, K10), PROPOSED: see the header.
+  // Plan 016, unit L8 (K9, K10), PROPOSED until the owner's "Rows yes" of 2026-12-08 (plan 019 unit G4): approved.
   ladder: { targets: LAB_LADDER_TARGET_TABLE, ceiling: LAB_LADDER_CEILING },
   situations: { defaults: FLOOD_SCAFFOLD_DEFAULTS, rows: LAB_SITUATION_ROWS, hosted: COMPANION_SITUATION_ROWS },
   // Plan 016, unit L5m (the owner's approval of 2026-12-07; was ["statements", "triads", "claims"]): see the header.
   // Plan 019, unit M2 (the owner's G2 mark 4=A, 2026-12-07: the Lab tours approved; was ["triads", "claims.affordances",
   // "claims.claimAffordances", "claims.ruleMoves", "ladder", "situations"]): the affordances and the claim -> affordances
   // table leave `drafts`, so the Lab's affordance tours play without drafts=1.
-  drafts: ["triads", "claims.ruleMoves", "ladder", "situations"],
+  // Plan 019, unit G4 (the owner, 2026-12-08: "Rows yes": the L8 rows and the Lab ladder approved; was ["triads",
+  // "claims.ruleMoves", "ladder", "situations"]): the ladder, the situations rows and their rule moves leave `drafts`, so
+  // they run without drafts=1. `triads` stays (the owner's hand-over item 9A: the Lab triads stay drafts on the Lab
+  // pages). The draft WORDS the rows can reach stay drafts (W-LK-* of ask:link, W-CO-* of the tab row: OL4, OL9).
+  drafts: ["triads"],
 };
 
 // Plan 016, unit L5 (section 2.2): what claims/linked.ts `linkedPieces` reads for the open flood page with the Lab as

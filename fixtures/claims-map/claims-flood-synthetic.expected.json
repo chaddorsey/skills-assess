@@ -2176,6 +2176,88 @@
           "pieces": [],
           "limits": []
         }
+      },
+      {
+        "id": "ST-F-043",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "free text",
+              "reason": "Thinking-box versions written without the fill-in frame are stored, never interpreted, so no claim is read from them.",
+              "seqs": [
+                30
+              ]
+            }
+          ]
+        },
+        "produced": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The model cannot show it (G3 cannotShow): The Flood Explorer adds no rain to any land cell's surface: the storm raises every cell's saturation by one amount and only river cells overflow, so no run can show whether rain landing on the land reaches the river (misconceptions-flood.json MC-F-rain-only-in-river tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-043).",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The claim has no reveal conditions: The Flood Explorer adds no rain to any land cell's surface: the storm raises every cell's saturation by one amount and only river cells overflow, so no run can show whether rain landing on the land reaches the river (misconceptions-flood.json MC-F-rain-only-in-river tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-043).",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-F-044",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "free text",
+              "reason": "Thinking-box versions written without the fill-in frame are stored, never interpreted, so no claim is read from them.",
+              "seqs": [
+                30
+              ]
+            }
+          ]
+        },
+        "produced": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The model cannot show it (G3 cannotShow): The Flood Explorer shows the water under the ground only as a water-table line in a gauge's cross-section; no display shows the ground or the spaces in it, so no run can tell water held in soil and rock from water in an open pool (misconceptions-flood.json MC-F-groundwater-lake tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-044).",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": false,
+          "reasons": [
+            {
+              "what": "reveal",
+              "reason": "The claim has no reveal conditions: The Flood Explorer shows the water under the ground only as a water-table line in a gauge's cross-section; no display shows the ground or the spaces in it, so no run can tell water held in soil and rock from water in an open pool (misconceptions-flood.json MC-F-groundwater-lake tested_by needs). The Lab water model shows it on a2p5 (reveal-lab.json ST-F-044).",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
       }
     ]
   },

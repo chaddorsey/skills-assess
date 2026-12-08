@@ -13,8 +13,9 @@
 //  2. a2p5 with situations=1: Start, Pause, Reset; the rules (R-lab-tour) play the Starting Water Level tour through the
 //     single gate, source `rules`: look, point, ring the template pulldown, then clear and go home.
 //  3. a2p5 with the profile on (`defaults=on`): situations=1, ask=1, revisit=1, starters=1 are added, the Lab's rows are
-//     mounted, nothing refused; and an approved-only boot (`defaults=on&drafts=0`): the rows are not mounted, no
-//     `*Refused` key, the reason on `situationsDraftsOnly`.
+//     mounted, nothing refused; and an approved-only boot (`defaults=on&drafts=0`): since plan 019 G4 ("Rows yes",
+//     2026-12-08) the rows are approved and still mounted, not marked drafts, no `*Refused` key (was: not mounted, the
+//     reason on `situationsDraftsOnly`).
 //
 // The model never ends on its own (016-L0.md). Every wait is bounded; each test's timeout is at most 5 minutes.
 import type { Frame, Page } from "@playwright/test";
@@ -135,7 +136,10 @@ test("a2p5: at the span's close the rules play the Starting Water Level tour thr
   expect(errors).toEqual([]);
 });
 
-test("a2p5 with the profile on: the four switches added, the Lab's rows mounted, nothing refused; drafts=0: not mounted, nothing refused", async ({ page }) => {
+// Unit G4 (owner, 2026-12-08, "Rows yes"; docs/completion/019-G4.md; was the test name "…; drafts=0: not mounted, nothing refused", with floodChooser null and
+// situationsDraftsOnly 'situations=1 does nothing here: the curriculum "geo-flood-678" has its situations proposed, not
+// approved (shown only with drafts=1)'): the Lab's rows are approved, so an approved-only boot mounts them unmarked.
+test("a2p5 with the profile on: the four switches added, the Lab's rows mounted, nothing refused; drafts=0: still mounted, not marked drafts, nothing refused", async ({ page }) => {
   test.setTimeout(TEST_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -146,10 +150,8 @@ test("a2p5 with the profile on: the four switches added, the Lab's rows mounted,
   expect(await page.evaluate(() => (window as any).__hazbot.floodChooser?.reader ?? null)).toBe("lab");
   expect(await refusals(page)).toEqual({});
   await boot(page, "sim=lab&page=a2p5&defaults=on&drafts=0");
-  expect(await page.evaluate(() => (window as any).__hazbot.floodChooser ?? null)).toBeNull();
-  expect(await page.evaluate(() => (window as any).__hazbot.situationsDraftsOnly)).toBe(
-    'situations=1 does nothing here: the curriculum "geo-flood-678" has its situations proposed, not approved (shown only with drafts=1)',
-  );
+  expect(await page.evaluate(() => { const c = (window as any).__hazbot.floodChooser; return c ? [c.reader, c.drafts] : null; })).toEqual(["lab", false]);
+  expect(await page.evaluate(() => (window as any).__hazbot.situationsDraftsOnly ?? null)).toBeNull();
   expect(await refusals(page)).toEqual({});
   expect(errors).toEqual([]);
 });

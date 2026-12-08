@@ -44,7 +44,9 @@ const positions = (part: FloodClaimTiers): Record<string, string> =>
 const positionOf = (entries: readonly EvidenceEntry[], page: string, id: string) => buildClaimTiersPart(entries, page).claims.find((c) => c.id === id)!.position;
 
 // The claims a2p1 cannot reveal: their reveal (or their counterpart's) does not list a2p1.
-const NOT_ON_A2P1 = ["ST-F-010", "ST-F-020", "ST-F-028", "ST-F-029", "ST-F-031", "ST-F-034", "ST-F-035", "ST-F-036"];
+// Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was without ST-F-044): + ST-F-044 (cannotShow).
+// Unit G4 (owner, 2026-12-08, P2 (a); was without ST-F-043): + ST-F-043 (cannotShow).
+const NOT_ON_A2P1 = ["ST-F-010", "ST-F-020", "ST-F-028", "ST-F-029", "ST-F-031", "ST-F-034", "ST-F-035", "ST-F-036", "ST-F-043", "ST-F-044"];
 
 describe("the claim tiers part of the tiers fixture (synthetic)", () => {
   it("equals the committed expected file exactly; identical on two derivations", () => {
@@ -89,13 +91,20 @@ describe("the claim tiers part of the tiers fixture (synthetic)", () => {
       "ST-F-036": "null",
       // A mechanism: agreed citing run 1, whose pieces were not attended; run 2's were. P5, not P6.
       "ST-F-042": "P5",
+      // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was absent): ST-F-044, a claim record the Flood
+      // Explorer cannot show (cannotShow), so no position, as ST-F-035.
+      // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was absent): ST-F-043, cannotShow, as ST-F-044.
+      "ST-F-043": "null",
+      "ST-F-044": "null",
     });
     for (const c of buildClaimTiersPart(load(), "a2p1").claims) expect(c.position.pageCanReveal).toBe(!NOT_ON_A2P1.includes(c.id));
   });
 
   it("the literal position of every claim on a2p6 (visited, no run): P0 where a2p6 can reveal it", () => {
     const p = positions(buildClaimTiersPart(load(), "a2p6"));
-    const off = ["ST-F-028", "ST-F-029", "ST-F-031", "ST-F-035", "ST-F-036"];
+    // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was without ST-F-044): + ST-F-044 (cannotShow).
+    // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without ST-F-043): + ST-F-043 (cannotShow).
+    const off = ["ST-F-028", "ST-F-029", "ST-F-031", "ST-F-035", "ST-F-036", "ST-F-043", "ST-F-044"];
     const stated = ["ST-F-009", "ST-F-032"];
     for (const c of FLOOD_CLAIM_MAP.claims) {
       expect(p[c.id], c.id).toBe(off.includes(c.id) ? "null" : stated.includes(c.id) ? "stated-nothing-behind (path P0)" : "P0");

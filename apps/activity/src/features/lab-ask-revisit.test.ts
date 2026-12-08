@@ -86,7 +86,8 @@ describe("revisit=1 on the Lab face's card (plan 019, unit G2d)", () => {
     const { high } = a2p5(r, card);
     expect(labFacts.seenEnough.moments).toBe(labSeenEnoughMoments);
     const m = labSeenEnoughMoments(r.entries(), LAB_CLAIM_MAP);
-    expect(m.map((x) => [x.claim, x.page, x.startedSeq, x.run, x.seq === x.courseSeq])).toEqual([["ST-F-034", "a2p5", high, 2, true]]);
+    // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was ST-F-034's only): ST-F-044 shares the moment.
+    expect(m.map((x) => [x.claim, x.page, x.startedSeq, x.run, x.seq === x.courseSeq])).toEqual([["ST-F-034", "a2p5", high, 2, true], ["ST-F-044", "a2p5", high, 2, true]]);
     expect(labSeenEnoughMoments(r.entries(), { claims: [] })).toEqual([]);
   });
 

@@ -103,9 +103,14 @@ describe("what is derivable, per claim", () => {
   // gives each levee position's bank (packages/contracts/src/sims/flood-levee-banks.ts); until then they led this list
   // with the reason "levees placed on one bank".
   it("flood: the two claims not posed as testable (ST-F-020 and ST-F-023 derivable since 015-F1)", () => {
+    // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was ST-F-035 and ST-F-036 only): + ST-F-044, cannotShow
+    // in the Flood Explorer (its reveal is the Lab's).
     expect(notDerivable("flooding-model")).toEqual([
       ["ST-F-035", ["reveal"]],
       ["ST-F-036", ["reveal"]],
+      // Unit G4 (owner, 2026-12-08, P2 (a); docs/completion/019-G4.md; was without it): + ST-F-043, cannotShow in the Flood Explorer.
+      ["ST-F-043", ["reveal"]],
+      ["ST-F-044", ["reveal"]],
     ]);
   });
   it("every misconception that points at its counterpart is evaluated with the counterpart's conditions, `via` naming it", () => {

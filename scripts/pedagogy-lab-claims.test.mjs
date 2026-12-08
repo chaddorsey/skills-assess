@@ -28,7 +28,9 @@ test('reveal-lab.json passes G3 for the Lab, APPROVED, with ST-F-010, ST-F-034 a
   assert.deepEqual(checkLabReveal(d, ctx), []);
   assert.equal(d.status, 'APPROVED');
   assert.equal(d.reviewed_by_owner, true);
-  assert.deepEqual(d.entries.map((x) => x.id), ['ST-F-010', 'ST-F-034', 'ST-F-035']);
+  // Unit G4 (owner, 2026-12-08, P1 (a): ST-F-044 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was ['ST-F-010', 'ST-F-034', 'ST-F-035']): + ST-F-044.
+  // Unit G4 (owner, 2026-12-08, P2 (a): ST-F-043 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was ['ST-F-010', 'ST-F-034', 'ST-F-035', 'ST-F-044']): + ST-F-043, in flood's table order.
+  assert.deepEqual(d.entries.map((x) => x.id), ['ST-F-010', 'ST-F-034', 'ST-F-035', 'ST-F-043', 'ST-F-044']);
 });
 
 test('a read naming no anchor, a place naming no region, a wrong seenEnough, a foreign setting, a hand-edited availableOn are caught', () => {
@@ -80,6 +82,8 @@ test('the Lab tables carry the labProposals only: TR-F-L1, TR-F-L2, DE-F-L01 to 
   assert.ok(!/"gates": true|gates: true/.test(paths), 'a Lab edge gates');
   assert.match(paths, /"anyOf": \[\n {2}\],/);
   const map = readFileSync(mapT.LAB_OUT, 'utf8');
-  assert.deepEqual([...map.matchAll(/\{"id":"(ST-F-\d+)"/g)].map((m) => m[1]), ['ST-F-010', 'ST-F-034', 'ST-F-035']);
+  // Unit G4 (owner, 2026-12-08, P1 (a): ST-F-044 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was ['ST-F-010', 'ST-F-034', 'ST-F-035']): + ST-F-044.
+  assert.deepEqual([...map.matchAll(/\{"id":"(ST-F-\d+)"/g)].map((m) => m[1]), ['ST-F-010', 'ST-F-034', 'ST-F-035', 'ST-F-043', 'ST-F-044']);
+  // (the line above: Unit G4 (owner, 2026-12-08, P2 (a): ST-F-043 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was without ST-F-043.)
   assert.ok(!map.includes('seenEnough'), 'seenEnough is flood-typed; the Lab rule is in reveal-lab.json and LAB_SEEN_ENOUGH_RULES');
 });
