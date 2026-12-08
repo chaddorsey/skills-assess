@@ -19,6 +19,7 @@ export const LAB_CLAIM_AFFORDANCES: readonly ClaimAffordances[] = [
   {"claim":"ST-F-010","from":null,"needs":[{"affordance":"starting-water-level","via":["vary"]},{"affordance":"model-view","via":["read"]}]},
   {"claim":"ST-F-034","from":null,"needs":[{"affordance":"starting-water-level","via":["vary"]},{"affordance":"model-view","via":["read"]}]},
   {"claim":"ST-F-035","from":null,"needs":[{"affordance":"model-view","via":["read"]}]},
+  {"claim":"ST-F-044","from":null,"needs":[{"affordance":"model-view","via":["read"]}]},
 ];
 
 export const LAB_PAGE_TOURS: { readonly [script: string]: string } = {

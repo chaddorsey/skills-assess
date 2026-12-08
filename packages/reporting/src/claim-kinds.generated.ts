@@ -104,7 +104,7 @@ export const STATEMENT_KINDS: Readonly<Record<string, StatementKindRow>> = {
   "ST-F-041": { about: "variation" },
   "ST-F-042": { claim: "mechanism" },
   "ST-F-043": { about: "outside-the-model" },
-  "ST-F-044": { about: "outside-the-model" },
+  "ST-F-044": { claim: "mechanism" },
   "ST-W-001": { claim: "effect" },
   "ST-W-002": { about: "procedure" },
   "ST-W-003": { claim: "effect" },

@@ -246,7 +246,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 ### GAP-F-13 · about-group
 
-- **Missing:** Not a gap in itself: 17 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07.)
+- **Missing:** Not a gap in itself: 16 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07; 17 until plan 019 G4 made ST-F-044 a claim record under the owner's P1 (a) on 2026-12-08.)
 - **Evidence:**
   - ST-F-003 (K-LP-F-P3, knowledge; pages a1p7): "The highest point on the flood line is the most acres that flooded."
   - ST-F-007 (K-LP-F-R3, knowledge; pages a2p1, a2p6): "To see what the rain does, I should change only one setting at a time."
@@ -264,7 +264,6 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
   - ST-F-039 (MC-R-event-due, misconception; pages none): "If there has not been a big flood for a long time, one is due soon."
   - ST-F-041 (K-LP-F-C5, knowledge; pages none): "The bigger a flood is, the less often a flood that big happens."
   - ST-F-043 (MC-F-rain-only-in-river, misconception; pages none): "Rain makes a river rise only when it falls straight into the river."
-  - ST-F-044 (MC-F-groundwater-lake, misconception; pages none): "Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock."
 - **Authoring it would involve:** No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.
 - **New statements if authored:** 0
 - **Recommendation: leave out.** G1's review kept them apart (decision D1). The nearest to claims are the risk statements (ST-F-012, ST-F-013, ST-F-016), which are about judging risk rather than how the model behaves.

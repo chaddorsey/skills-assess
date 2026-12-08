@@ -1201,6 +1201,32 @@
             ]
           }
         ]
+      },
+      {
+        "id": "ST-F-044",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "not-derivable",
+          "consulted": "not-derivable",
+          "stated": "empty"
+        },
+        "requires": [],
+        "anyOf": [],
+        "notGating": [],
+        "page": {
+          "page": "a1p7",
+          "reveals": "cannot-show",
+          "via": null,
+          "missing": [],
+          "inFullOn": []
+        },
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "cannot-show"
+          }
+        ]
       }
     ]
   },

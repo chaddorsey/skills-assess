@@ -28,7 +28,8 @@ test('every approved statement is in exactly one of the two lists, and the count
   // Plan 018 unit 015-F2 (2026-12-05): flood 25 -> 26 claims, + ST-F-042 (ST-F-032's reason, the owner's Draft A).
   // Unit G3a (owner, 2026-12-08, hand-over item 1; was flood about 15): flood 15 -> 17 about, + ST-F-043 and ST-F-044
   // (the two misconception statements approved 2026-12-07, classified outside-the-model; docs/completion/019-G2a.md).
-  for (const [sim, ctx, claims, about] of [[W, ctxW, 28, 25], [F, ctxF, 26, 17]]) {
+  // Unit G4 (owner, 2026-12-08, P1 (a): ST-F-044 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was flood claims 26, about 17): 26 -> 27 claims, 17 -> 16 about (ST-F-044 moved from about to claims).
+  for (const [sim, ctx, claims, about] of [[W, ctxW, 28, 25], [F, ctxF, 27, 16]]) {
     const d = docOf(sim);
     const ids = [...d.claims, ...d.about].map((r) => r.id);
     assert.equal(new Set(ids).size, ids.length);

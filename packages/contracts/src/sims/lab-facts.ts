@@ -73,6 +73,7 @@ export const LAB_READ_KEYS = ["ticks", "template", "bankColumns", "saturatedBank
 //  - "water-table-at-surface" (ST-F-034, the condition the flood claim map already names for it): on page a2p5, at the
 //    High starting water level (`LAB_TEMPLATE_HIGH`), the read has standing water on at least one bank column. L0 run
 //    `lab5` at High, rain 0.5: first at ticks 1,037 to 1,098 (model months 17 to 18).
+//    ST-F-044 (plan 019 G4, the owner's P1 (a)) reuses it on a2p5.
 //  - "pavement-standing-over-farm" (ST-F-035): on page a3p2, the read has more water standing on the pavement than on the
 //    farm. L0 run `lab3`: pavement 170 against farm 33 at tick 295 (rain 0.5, in the first rain season).
 export type LabSeenEnoughCondition = "water-table-at-surface" | "pavement-standing-over-farm";
@@ -86,6 +87,9 @@ export interface LabSeenEnoughRule {
 export const LAB_SEEN_ENOUGH_RULES: readonly LabSeenEnoughRule[] = [
   { claim: "ST-F-034", condition: "water-table-at-surface", page: "a2p5" },
   { claim: "ST-F-035", condition: "pavement-standing-over-farm", page: "a3p2" },
+  // Plan 019 unit G4 (the owner's P1 (a), 2026-12-08; docs/completion/019-G4.md): ST-F-044 reuses ST-F-034's moment,
+  // the ground full to its top beside the river; no new reader.
+  { claim: "ST-F-044", condition: "water-table-at-surface", page: "a2p5" },
 ];
 
 // How a moment was found (plan 018 F2's shape, `how`): from a read of the model's state.

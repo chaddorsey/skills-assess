@@ -102,8 +102,10 @@ describe("the Lab's facts member (plan 016, unit L4)", () => {
       ["moment", moment.seq, 1037],
       ["cut", cut.seq, 1098],
     ]);
+    // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was ST-F-034's moment only): ST-F-044 reuses the condition, so the same read is its moment too.
     expect(f.moments).toEqual([
       { claim: "ST-F-034", condition: "water-table-at-surface", run: 1, at: 1037, how: "state-read", startedSeq: start, courseSeq: moment.seq, readAt: "moment" },
+      { claim: "ST-F-044", condition: "water-table-at-surface", run: 1, at: 1037, how: "state-read", startedSeq: start, courseSeq: moment.seq, readAt: "moment" },
     ]);
   });
 
@@ -127,7 +129,8 @@ describe("the Lab's facts member (plan 016, unit L4)", () => {
     expect(labConditionHolds("pavement-standing-over-farm", perm(295, 33, 170))).toBe(true);
     expect(labConditionHolds("pavement-standing-over-farm", perm(600, 0, 0))).toBe(false);
     expect(labConditionHolds("pavement-standing-over-farm", wt(10, 3))).toBe(false);
-    expect(labRulesHolding(wt(1037, 1), "a2p5").map((x) => x.claim)).toEqual(["ST-F-034"]);
+    // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was ["ST-F-034"]).
+    expect(labRulesHolding(wt(1037, 1), "a2p5").map((x) => x.claim)).toEqual(["ST-F-034", "ST-F-044"]);
     expect(labRulesHolding(wt(1037, 1), "a3p2")).toEqual([]);
   });
 });

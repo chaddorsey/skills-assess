@@ -85,6 +85,9 @@ describe("the Lab face's situations rows (plan 016, unit L8)", () => {
     expect(deriveLabCandidates(A2P5()).map(brief)).toEqual([
       ["R-lab-tour", 6, "a2p5", "ST-F-010", "tour:affordance", ["starting-water-level"]],
       ["R-lab-card", 10, "a2p5", "ST-F-034", "pose:flood-card", []],
+      // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was ST-F-034's card only): ST-F-044 shares ST-F-034's moment (water-table-at-surface), so its card is
+      // raised at the same read.
+      ["R-lab-card", 10, "a2p5", "ST-F-044", "pose:flood-card", []],
     ]);
   });
 
@@ -127,7 +130,8 @@ describe("the recorded picks of the Lab rows (fixtures/claims-map/proposals/lab-
   });
 
   it("each pick passes its check against the Lab's claims part at its trigger (channel rule), and every action validates against the Lab's vocabulary", () => {
-    const records = [A2P5(), A2P5(), A3P2()];
+    // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was [A2P5(), A2P5(), A3P2()]): + one A2P5 for ST-F-044's card.
+    const records = [A2P5(), A2P5(), A2P5(), A3P2()];
     const validator = createValidator(labAdapter.vocabulary);
     candidates.forEach((c, i) => {
       expect([c.row, c.claim, checkLabCandidate(records[i]!, c)]).toEqual([c.row, c.claim, { ok: true, pick: labProposalOf(c).pick }]);

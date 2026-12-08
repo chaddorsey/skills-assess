@@ -403,7 +403,7 @@ export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>> 
   "ST-F-041": { about: "variation" },
   "ST-F-042": { claim: "mechanism" },
   "ST-F-043": { about: "outside-the-model" },
-  "ST-F-044": { about: "outside-the-model" },
+  "ST-F-044": { claim: "mechanism" },
 };
 
 // Plan 018, unit FT2: the triad bank's approved flood proposals (docs/pedagogy/store/authored/triads-flood.json

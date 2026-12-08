@@ -41,9 +41,10 @@ test('one record per claim record, in the claims file order, each with its revea
   assert.equal(w.claims.length, 28);
   // Plan 015 A2d (2026-12-05): 26 -> 25, ST-F-040 held by the owner and taken out; two cannot show.
   // Plan 018 unit 015-F2 (2026-12-05): 25 -> 26, ST-F-042 (ST-F-032's reason, the owner's Draft A) entered with reveal conditions; still two cannot show.
-  assert.equal(f.claims.length, 26);
+  // Unit G4 (owner, 2026-12-08, P1 (a): ST-F-044 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was 26 and cannot-show ['ST-F-035', 'ST-F-036']): 26 -> 27, ST-F-044 cannotShow in the Flood Explorer.
+  assert.equal(f.claims.length, 27);
   assert.deepEqual(w.claims.filter((c) => c.reveal.kind === 'cannot-show').map((c) => c.id), ['ST-W-007', 'ST-W-038']);
-  assert.deepEqual(f.claims.filter((c) => c.reveal.kind === 'cannot-show').map((c) => c.id), ['ST-F-035', 'ST-F-036']);
+  assert.deepEqual(f.claims.filter((c) => c.reveal.kind === 'cannot-show').map((c) => c.id), ['ST-F-035', 'ST-F-036', 'ST-F-044']);
 });
 
 test('the experiences and skills are G4\'s, with their detectability; no plain words are copied', () => {

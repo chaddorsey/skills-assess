@@ -23,20 +23,20 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 | | Count |
 |---|---|
 | Approved statements | 43 |
-| Claims (this sheet) | 26 |
-| "About" statements (not claims; listed at the end) | 17 |
+| Claims (this sheet) | 27 |
+| "About" statements (not claims; listed at the end) | 16 |
 | Claims of kind effect | 10 |
 | Claims of kind condition | 6 |
 | Claims of kind interaction | 3 |
-| Claims of kind mechanism | 6 |
+| Claims of kind mechanism | 7 |
 | Claims of kind whole | 1 |
-| Knowledge / misconception statements | 18 / 8 |
-| True in the model / false / unknown | 10 / 8 / 8 |
+| Knowledge / misconception statements | 18 / 9 |
+| True in the model / false / unknown | 10 / 8 / 9 |
 | Misconception statements whose true claim is stated nowhere (counterpart: none) | 0 |
 | Misconception statements whose counterpart is on a node they do not compete with | 0 |
 | Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 0 |
-| Claims with a cause, outcome or direction left empty | 13 |
-| Claims with at least one flag | 14 |
+| Claims with a cause, outcome or direction left empty | 14 |
+| Claims with at least one flag | 15 |
 
 **The vocabulary** a relation may name (read from the code by the script):
 
@@ -250,7 +250,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - teacher edition tg:F:17902:1 (a2p5), settles science: "the ground is already saturated with all the water it can hold, and the water table rises above the ground level" (On A2P5, a Lab water model page, not the Flood Explorer: states the mechanism and reports no Flood Explorer run.)
   - teacher edition tg:F:17903:1 (a2p5), settles science: "the ground will be able to absorb less of the water before it becomes saturated" (On A2P5, as above.)
   - tested_by of MC-F-groundwater-lake, settles model-cannot-show: "flood simulation shows the water table only as a line in a gauge cross-section" (The simulation shows the water table as a line, not the ground filling: what the owner accepted as the proxy.)
-- **Misconception statements that name it as their counterpart:** none
+- **Misconception statements that name it as their counterpart:** ST-F-044
 - **Dimensions:** materials (starting-water-level; data: FLOOD_SETTING_DIMENSION); materials (rain-amount; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** Read from the model's code, not counted as G1 evidence (upstream flooding-model src/models/engine/flooding-engine.ts addWater and removeWater, calc-water-depth-shader.glsl, src/models/cell.ts; read in plan 015 A2c, not run): every cell's water saturation starts at the starting level (low 0, medium 1/3, high 2/3) and rises with the rain; river water rises above the bank only once saturation passes 1, and only river cells overflow. So in the model the water table reaches the top of the ground before any land floods. G1's rule counts tested_by and teacher-edition evidence only, so this reading does not set trueInModel.
@@ -298,6 +298,26 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Flag:** No source of the store states this reason: the Teacher Edition's reason for a flood going on after the rain (tg:F:17959:1, water from upstream) is one the Flood Explorer does not have, so it is not listed as evidence here.
 - **Flag:** The owner, approving Draft A on 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md, second round, j1-032-reason), verbatim: "This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think". Entered as a mechanism, as the review sheet proposed; whether the kind should follow the owner's "the observation" is open for the owner.
 - **Flag:** Plan 018 unit 015-F2, 2026-12-05 (docs/completion/018-015-F2.md): entered from the owner-approved wording. Id ST-F-042: ST-F-040 stays reserved for the held draft. No dependency edge and no triad were drafted for it.
+- Owner: approve | change:
+
+### ST-F-044 · mechanism · misconception statement
+
+> Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock.
+
+- **Node:** MC-F-groundwater-lake: Water under the ground sits in big pools, rivers or caves, not in the soil and rock itself (our wording; MF-02 is the caveat that this is right only for karst)
+- **Pages:** none
+- **Relation:** Water under the ground sits in big open pools and rivers, not in the small spaces in soil and rock (as the statement says).
+  - (none: see notes) → (none: see notes): (none: see notes); mechanism named: water under the ground sits in open underground lakes and rivers, not in the spaces in soil and rock
+  - Note: Names no setting or outcome of the Flood Explorer: it is about where the water under the ground sits, which the Flood Explorer shows only as a water-table line in a gauge's cross-section (misconceptions-flood.json MC-F-groundwater-lake tested_by needs). So causes is empty and outcome and direction are null.
+  - Note: Its reveal is the Lab water model's alone (reveal-lab.json ST-F-044, on a2p5); reveal-flood.json says cannotShow.
+- **In the model: unknown** (misconception-statement, tested_by)
+  - tested_by of MC-F-groundwater-lake, settles model-cannot-show: "a model of water held in soil pore space and a water table seen in the ground"
+- **Competes with (data):** K-LP-F-C4 (ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042)
+- **Counterpart (reading):** ST-F-034: The ground itself holds the water, and can be full of it (the saturation statement that closed GAP-F-16, whose evidence names MC-F-groundwater-lake). It does not itself say the water sits in the spaces in soil and rock.
+- **Dimensions:** none
+- **Systems:** none
+- **Flag:** Unknown in the Flood Explorer, which cannot show it (the tested_by needs above). The Lab water model shows it: in all three a2p5 templates no sky patch lies under any column's top ground patch, so the water in the ground is only water agents in sand (plan 019 unit G3a measured it from the Lab's state files, docs/completion/019-G3a.md). Per the owner's row 15 (a) of 2026-12-07 the shared claim record is not given a per-model truth; the Lab's measurement is in reveal-lab.json's settles.
+- **Flag:** Plan 019 unit G4, 2026-12-08: moved from about (outside-the-model, plan 019 G2a) to a claim record (mechanism) under the owner's answer P1 (a) (docs/pedagogy/review/statements-flood-additions-2026-12-07.md, G3a's P1; docs/completion/019-G4.md).
 - Owner: approve | change:
 
 ## LP-F-C7
@@ -575,4 +595,3 @@ model's limits and so on, and are kept apart from the claims (decision D1). List
 | ST-F-039 | variation | MC-R-event-due | If there has not been a big flood for a long time, one is due soon. | |
 | ST-F-041 | variation | K-LP-F-C5 | The bigger a flood is, the less often a flood that big happens. | |
 | ST-F-043 | outside-the-model | MC-F-rain-only-in-river | Rain makes a river rise only when it falls straight into the river. | |
-| ST-F-044 | outside-the-model | MC-F-groundwater-lake | Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock. | |

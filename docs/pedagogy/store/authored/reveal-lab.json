@@ -280,6 +280,79 @@
       "notes": [
         "The Flood Explorer cannot show it (reveal-flood.json ST-F-035 cannotShow, unchanged: the owner's 2026-12-05 ruling keeps it stateable and askable there). The Lab shows the mechanism itself (O3 (i)); the effect stays ST-F-014's Flood Explorer comparison."
       ]
+    },
+    {
+      "id": "ST-F-044",
+      "seenEnough": "water-table-at-surface",
+      "comparison": "within-run",
+      "vary": [],
+      "hold": [],
+      "read": [
+        {
+          "display": "model-view",
+          "at": [
+            "left-bank",
+            "right-bank"
+          ],
+          "what": "water under the grass held in the spaces between the grains of sand, the ground filling from below, with no open pool or tunnel under the ground"
+        },
+        {
+          "display": "model-view",
+          "at": [
+            "river"
+          ],
+          "what": "the water in the river at the same height as the water in the ground beside it"
+        }
+      ],
+      "minimumRuns": 1,
+      "minimumRunsReason": "The ground holds water from the start of any run; one span at the High starting level also shows it fill to the top.",
+      "availableOn": [
+        {
+          "page": "a2p5",
+          "offers": "all"
+        }
+      ],
+      "settles": {
+        "measure": "Load the Lab water model on a2p5 at each starting level; count the sky patches under each column's top ground patch (G3a, 2026-12-08: 0 in all three templates) and the water agents in sand patches below the bank columns at a read in a rain season."
+      },
+      "basis": {
+        "read": [
+          {
+            "kind": "data",
+            "file": "docs/completion/019-G3a.md",
+            "key": "section 7, the measurement behind P2",
+            "quote": "a2p5 has no underground cavity"
+          },
+          {
+            "kind": "data",
+            "file": "docs/completion/016-L0.md",
+            "key": "High template, default rain (0.5)",
+            "quote": "model time at which the water table first reaches the surface"
+          }
+        ],
+        "minimumRuns": [
+          {
+            "kind": "reading",
+            "reason": "A within-run read of the ground and the river in one span."
+          }
+        ],
+        "availableOn": [
+          {
+            "kind": "derived",
+            "from": "the Lab's page table (LAB_PAGES in scripts/pedagogy-reveal.mjs, from apps/activity/src/sims/lab/pages.json and the controls in docs/sims/lab/INVENTORY.md section 3) and the regions of packages/contracts/src/sims/lab.ts, by deriveLabAvailability in scripts/pedagogy-reveal.mjs"
+          }
+        ],
+        "settles": [
+          {
+            "kind": "reading",
+            "reason": "The measurement unit G3a took from the Lab's state files; it states no result for a student's run."
+          }
+        ]
+      },
+      "notes": [
+        "A misconception the Lab refutes: in this model the water under the ground is only ever water in sand. The Flood Explorer cannot show it (misconceptions-flood.json tested_by: it shows the water table only as a line).",
+        "Entered by plan 019 unit G4 on 2026-12-08 under the owner's answer P1 (a) (docs/pedagogy/review/statements-flood-additions-2026-12-07.md, G3a's P1; docs/completion/019-G4.md), as drafted; the basis block, which the draft left out, follows the pattern of the entries above."
+      ]
     }
   ]
 }

@@ -2653,6 +2653,11 @@
       "claim": "ST-F-042",
       "reason": "A mechanism entered in plan 018 unit 015-F2 (2026-12-05) from the owner-approved Draft A of docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md, the reason for ST-F-032; the earlier ruling on TR-F-05 stands (the owner, 2026-12-03: \"Take out mechanism that can't be proven correct.\"), and the unit adds it to no triad. Its reveal reads the graph's flooded-acres line after the rain ends.",
       "needs": "an owner decision to pose it on a sign, beside ST-F-032 (TR-F-05's target)."
+    },
+    {
+      "claim": "ST-F-044",
+      "reason": "A misconception claim record (mechanism) entered by plan 019 unit G4 (2026-12-08) under the owner's answer P1 (a); the Flood Explorer cannot show it (G3 cannotShow), and the Lab water model reveals it on a2p5 (reveal-lab.json). The owner approved no triad for it: the answer covered its Lab reveal entry and its posing as a statement (P3 (b)), not a sign.",
+      "needs": "a triad drafted with it as a rival on the Lab's saturation triad TR-F-L1, and an owner decision."
     }
   ],
   "labProposals": {

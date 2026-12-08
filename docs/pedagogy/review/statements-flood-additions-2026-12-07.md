@@ -155,7 +155,7 @@ Read from the table:
   - (c) Leave ST-F-044 stateable only, with no reveal (today's state).
 - **Best guess:** (a). The words read only what the model draws, and the measurement above shows the model has no
   cavity to draw.
-- **Owner:**
+- **Owner:** (a). From the owner, 2026-12-08, verbatim, for all three rows and the Lab rows: "P1 - a; P2 - a; P3 - b; you may change these all. Rows yes." (docs/completion/REVIEW-GUIDE-2026-12-08.md, last section).
 
 **P2. A Lab reveal entry for ST-F-043 (`MC-F-rain-only-in-river`), moved from a3p2 to a2p5.**
 
@@ -190,7 +190,7 @@ Read from the table:
   - (b) Keep G2a's a3p2 draft. Not recommended: the measurement above shows a3p2 has no river.
   - (c) Leave ST-F-043 stateable only (today's state).
 - **Best guess:** (a).
-- **Owner:**
+- **Owner:** (a). From the owner, 2026-12-08, verbatim, for all three rows and the Lab rows: "P1 - a; P2 - a; P3 - b; you may change these all. Rows yes." (docs/completion/REVIEW-GUIDE-2026-12-08.md, last section).
 
 **P3. Where the statement card asks them.**
 
@@ -210,7 +210,7 @@ Read from the table:
   - (b) Also on the open flood page with the Lab tab (`companion=lab:…`).
   - (c) Nowhere, whatever P1 and P2 say.
 - **Best guess:** (a).
-- **Owner:**
+- **Owner:** (b). From the owner, 2026-12-08, verbatim, for all three rows and the Lab rows: "P1 - a; P2 - a; P3 - b; you may change these all. Rows yes." (docs/completion/REVIEW-GUIDE-2026-12-08.md, last section).
 
 ## G2a's first drafts of P1 to P3 (2026-12-07; superseded by G3a's section above, kept for the record)
 

@@ -45,7 +45,8 @@ function labRecord(page: string): EvidenceRecord {
 
 describe("the Lab face's claims content (plan 016, unit L5)", () => {
   it("K2: ST-F-010, ST-F-034, ST-F-035 in flood's order, flood's words byte-equal, pages remapped to the Lab's", () => {
-    expect(labFace.statements!.ids).toEqual(["ST-F-010", "ST-F-034", "ST-F-035"]);
+    // Unit G4 (owner, 2026-12-08, P1 (a) and P3 (b); docs/completion/019-G4.md; was ["ST-F-010", "ST-F-034", "ST-F-035"]): + ST-F-044 on a2p5.
+    expect(labFace.statements!.ids).toEqual(["ST-F-010", "ST-F-034", "ST-F-035", "ST-F-044"]);
     expect(labFace.statements!.table).toBe(LAB_STATEMENTS);
     for (const s of LAB_STATEMENTS) {
       const f = FLOOD_STATEMENTS.find((x) => x.id === s.id)!;
@@ -53,7 +54,8 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
       expect(Buffer.from(s.words, "utf8").equals(Buffer.from(f.words, "utf8"))).toBe(true);
       expect({ ...s, pages: f.pages }).toEqual(f);
     }
-    expect(Object.fromEntries(LAB_STATEMENTS.map((s) => [s.id, s.pages]))).toEqual({ "ST-F-010": ["a2p5"], "ST-F-034": ["a2p5"], "ST-F-035": ["a3p2"] });
+    // Unit G4 (owner, 2026-12-08, P1 (a) and P3 (b); docs/completion/019-G4.md; was without ST-F-044).
+    expect(Object.fromEntries(LAB_STATEMENTS.map((s) => [s.id, s.pages]))).toEqual({ "ST-F-010": ["a2p5"], "ST-F-034": ["a2p5"], "ST-F-035": ["a3p2"], "ST-F-044": ["a2p5"] });
     expect(labFace.statements!.signWordings).toBe(FLOOD_SIGN_WORDINGS);
   });
 
@@ -79,7 +81,8 @@ describe("the Lab face's claims content (plan 016, unit L5)", () => {
 
   it("every Lab read names an anchor or a region of contracts/sims/lab.ts", () => {
     const reads = LAB_CLAIM_MAP.claims.flatMap((c) => (c.reveal.kind === "conditions" ? c.reveal.read : []));
-    expect(reads.length).toBe(5);
+    // Unit G4 (owner, 2026-12-08, P1 (a) and P3 (b); docs/completion/019-G4.md; was 5): + ST-F-044's two reads.
+    expect(reads.length).toBe(7);
     for (const r of reads) {
       expect(Object.keys(LAB_ANCHORS)).toContain(r.display);
       for (const a of r.at) expect(LAB_REGION_NAMES as readonly string[]).toContain(a);

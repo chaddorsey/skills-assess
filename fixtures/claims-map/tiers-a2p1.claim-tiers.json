@@ -1318,6 +1318,24 @@
         "path": "P5",
         "position": "P5"
       }
+    },
+    {
+      "id": "ST-F-044",
+      "kind": {
+        "claim": "mechanism"
+      },
+      "stances": [],
+      "exposedDerivable": false,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": [],
+      "position": {
+        "pageCanReveal": false,
+        "path": null,
+        "position": null
+      }
     }
   ]
 }
