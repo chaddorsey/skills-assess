@@ -111,3 +111,41 @@ Counts: wildfire 21 ON, 6 no; flood 22 ON, 1 part, 4 no; Lab 16 ON, 1 part, 10 n
 ## Last browser check (`eng-f4dmerge`, at `5d37e73`)
 
 wildfire-situations 7 passed, ft2-triads 2, statement-family 1, thinking 2, flood-situations 1, defaults-on 6: all exit 0.
+
+## Owner's answers (2026-12-07, verbatim, pasted from the G2 review page https://claude.ai/artifact/R6jx6t2WvrJkt17AMpjDRQ)
+
+```
+G2 answers (owner):
+1. Wildfire situations: 1a=B, 1b=A, 1c=A
+2. Wildfire glosses (seven draft lines): drought=A, vegetation=A, terrain=A, wind-speed=A, wind-direction=B, spark=B (changed), graph=B (changed)
+3. Flood page tours (wordless, nine pages): 3a=B (changed), 3b=A, 3c=A, 3d=A, 3e=A
+4. Lab tours: 4=A
+5. 46 draft word rows (flood and the Lab): 5=A
+6. The defaults profile (internal testing): 6=A
+7. Save button position on flood (1440×900): 7=A
+8. Lab follow-ups: 8a=A, 8b=A
+9. Connected Bio: what a 'run' is: 9=A
+10. Older items: 10a=A, 10b=A
+```
+
+**What the letters mean** (the options as the page stated them):
+- 1a B: the table chooses wildfire's cards; the engine keeps its prompts, hints and questions (as built, F4b). 1b A:
+  R-card may pose every approved unanswered statement of the page. 1c A: flood's numbers with the two exceptions.
+- 2: glosses drought, vegetation, terrain, wind-speed at A; wind-direction B ("Rotate the arrow in the compass to set
+  the wind direction."); **spark B** ("Each spark you place starts a fire there."); **graph B** ("The graph shows the
+  acres burned in each zone as the hours go by.").
+- 3a **B**: each flood page tour shows only what is new compared with the page before (so a page with nothing new has
+  no tour). 3b A: `tour=1` alone. 3c A: add flood's acts (a setting or tab change, the Time slider, placing a levee)
+  to the tour stop list. 3d A: 3 s a control. 3e A: the next page's tour plays after "Next page".
+- 4 A: Lab tours approved as the sheet proposes. 5 A: the 46 draft word rows approved as drafted (flood rows 8,
+  starters 16, labStarters 13, companions 4, labRunCard 2, labChoices 1, labLink 1).
+- 6 A: defaults profile kept as built. 7 A: Save position kept.
+- 8a A: the linked-piece item not yet (no replay re-pin). 8b A: draft wordings for the two misconceptions for the
+  owner's review.
+- 9 A: Connected Bio's run left until its statements are approved.
+- 10a A: the three wildfire risk cards' tray labels become "Hazard", "Impact", "Risk". 10b A: the Lab card's look, W15
+  day wording and the four W1 behaviour marks still wait.
+
+**Units to enter them** (orchestrator): **M1** wildfire marks (1, 2, 10a); **M2** flood and Lab marks (3, 4, 5);
+**G2a** approved Lab claims rows 7, 8, 12 plus 8b's draft wordings; **G2b** the open faults. 6, 7, 9, 10b, 8a need no
+build.

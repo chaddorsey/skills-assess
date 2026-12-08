@@ -848,6 +848,9 @@ draft rows awaiting approval, and every gate's numbers. Nothing further is built
   thinking region at 1440x900, the "warming" trigger key, the queue's silent wait, the `claims/linked.ts` idea path for
   a Lab span saved on page `open`, two Lab setups sharing frame key `lab`). Not taken: the linked-piece descriptor
   (moves the replay: a re-pin is the owner's), any draft wording, any default switch not already in the profile.
+- **The owner's G2 answers, 2026-12-07, verbatim** in `docs/completion/019-G2-review.md` ("Owner's answers"), with what
+  each letter means and the units that enter them (M1, M2, G2a, G2b). Summary: every best guess except spark B, graph
+  B (glosses) and 3a B (page tours show only what is new since the page before).
 ---
 
 ## 6. Owner decisions, each with a best guess
