@@ -44,9 +44,11 @@ test('the flood generator is byte-identical on two runs, also through the comman
 // Plan 015 A2c (2026-12-05): 32 -> 41, ST-F-033 to ST-F-041 approved by the owner (flood-statements-additions-2026-12-05.md).
 // Plan 015 A2d (2026-12-05): 41 -> 40, ST-F-040 held by the owner and taken out of the store (kept under "Held" there).
 // Plan 018 unit 015-F2 (2026-12-05): 40 -> 41, ST-F-042 (ST-F-032's reason, Draft A) approved by the owner (row in flood-statements-additions-2026-12-05.md).
-test('the flood sheet has 41 statement rows and the ask rows, all decisions empty, each statement with a claim kind or about label', () => {
+// Unit G3a (owner, 2026-12-08, hand-over item 1; was 41 in the title and the three counts): 41 -> 43, ST-F-043 and
+// ST-F-044 approved by the owner (rows in flood-statements-additions-2026-12-07.md).
+test('the flood sheet has 43 statement rows and the ask rows, all decisions empty, each statement with a claim kind or about label', () => {
   const { statements, asks } = buildRows('flood');
-  assert.equal(statements.length, 41);
+  assert.equal(statements.length, 43);
   assert.ok(statements.every((s) => s.id.startsWith('ST-F-')));
   assert.ok(statements.every((s) => /^(claim|about): [a-z-]+$/.test(s.claim)), 'every statement has claim: <kind> or about: <label>');
   assert.ok(asks.length >= 9);
@@ -54,9 +56,9 @@ test('the flood sheet has 41 statement rows and the ask rows, all decisions empt
   const wild = buildRows().asks.map((a) => a.id);
   assert.ok(asks.every((a) => !wild.includes(a.id)), 'flood ask ids never collide with wildfire ask ids');
   const { rows } = parseSheet(flood());
-  assert.equal(rows.length, 41 + asks.length);
+  assert.equal(rows.length, 43 + asks.length);
   assert.ok(rows.every((r) => r.decision === '' && r.newWording === '' && r.reviewer === ''));
-  assert.equal(rows.filter((r) => r.id.startsWith('ST-F-')).length, 41);
+  assert.equal(rows.filter((r) => r.id.startsWith('ST-F-')).length, 43);
 });
 
 test('the flood reader rejects the blank sheet naming the first blank row, and writes nothing', () => {

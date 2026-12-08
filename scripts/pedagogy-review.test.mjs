@@ -158,7 +158,10 @@ test('addenda: the repository sheet and its addenda give the committed approved-
   // rows of the filled sheet itself).
   assert.deepEqual(defaultAddenda('wildfire').map((f) => path.basename(f)), ['wildfire-statements-additions-2026-12-03.md', 'wildfire-statements-revisions-2026-12-03.md', 'wildfire-statements-revisions-2026-12-03b.md']);
   // Plan 015 A2c (2026-12-05): + flood-statements-additions-2026-12-05.md (ST-F-033 to ST-F-041), read before the revisions.
-  assert.deepEqual(defaultAddenda('flood').map((f) => path.basename(f)), ['flood-statements-additions-2026-12-03.md', 'flood-statements-additions-2026-12-05.md', 'flood-statements-revisions-2026-12-03.md']);
+  // Unit G3a (owner, 2026-12-08, hand-over item 1; was ['flood-statements-additions-2026-12-03.md',
+  // 'flood-statements-additions-2026-12-05.md', 'flood-statements-revisions-2026-12-03.md']): + flood-statements-additions-2026-12-07.md
+  // (ST-F-043, ST-F-044), read before the revisions.
+  assert.deepEqual(defaultAddenda('flood').map((f) => path.basename(f)), ['flood-statements-additions-2026-12-03.md', 'flood-statements-additions-2026-12-05.md', 'flood-statements-additions-2026-12-07.md', 'flood-statements-revisions-2026-12-03.md']);
   const review = path.join(DIR, '..', 'docs', 'pedagogy', 'review'), store = path.join(DIR, '..', 'docs', 'pedagogy', 'store');
   for (const [mod, sheet, file] of [['wildfire', 'wildfire-statements.md', 'approved-statements.json'], ['flood', 'flood-statements.md', 'approved-statements-flood.json']]) {
     const d = tmp(), out = path.join(d, 'o.json');

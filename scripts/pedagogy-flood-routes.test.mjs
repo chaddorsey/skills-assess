@@ -2,9 +2,10 @@
 // sheet row 12 (a), approved by the owner on 2026-12-07, docs/pedagogy/review/lab-link-2026-12-07.md) entered into
 // flood's FLOOD_CLAIM_PATHS through the authored file (dependencies-flood.json `labProposals.routesEntered`) and the
 // generator (scripts/pedagogy-claims-paths-table.mjs `withEnteredRoutes`).
-// NOT ENTERED by G2a (a bail-out: entering them moves the committed reach fixtures and the flood snapshot schemas;
-// docs/completion/019-G2a.md). The committed file lists no group, so the table is unchanged; these tests read the
-// authored file with `routesEntered` added in memory, as the patch in the completion note adds it.
+// G2a held them back (a bail-out: entering them moves the committed reach fixtures and the flood snapshot schemas;
+// docs/completion/019-G2a.md). ENTERED by unit G3a (owner, 2026-12-08, hand-over item 1; docs/completion/019-G3a.md),
+// which applied docs/completion/019-G2a-routes.patch: the committed file now lists both groups. The later tests read the
+// authored file with `routesEntered` set in memory (the same key as committed).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -22,9 +23,11 @@ const entered = (f) => {
   return JSON.stringify({ ...d, labProposals: { ...d.labProposals, routesEntered: { groups: ['ANY-F-034-routes', 'ANY-F-035-routes'] } } });
 };
 
-test('as committed: nothing listed, so flood\'s table holds ANY-F-028-routes only (not entered)', () => {
-  assert.equal(deps().labProposals.routesEntered, undefined);
-  assert.deepEqual(buildPaths('flooding-model', 'flood').anyOf.map((g) => g.id), ['ANY-F-028-routes']);
+// Unit G3a (owner, 2026-12-08, hand-over item 1; was "as committed: nothing listed, so flood's table holds
+// ANY-F-028-routes only (not entered)", asserting `routesEntered` undefined and anyOf ['ANY-F-028-routes']).
+test('as committed: both groups listed, so flood\'s table holds ANY-F-028-routes, ANY-F-034-routes and ANY-F-035-routes (entered)', () => {
+  assert.deepEqual(deps().labProposals.routesEntered.groups, ['ANY-F-034-routes', 'ANY-F-035-routes']);
+  assert.deepEqual(buildPaths('flooding-model', 'flood').anyOf.map((g) => g.id), ['ANY-F-028-routes', 'ANY-F-034-routes', 'ANY-F-035-routes']);
 });
 
 test('entered: both groups, each route on its edge; every edge keeps its strength and gate', () => {
