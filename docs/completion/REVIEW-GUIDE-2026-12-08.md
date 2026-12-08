@@ -141,3 +141,13 @@ Read by the orchestrator as:
 Read by the orchestrator as: the attach control on flood's words box (G3b, `attach=1`) is collapsed until the student
 opens it, so it no longer pushes the saved-runs shelf past its limit; then `attach=1` joins flood's defaults profile.
 Plan 019 unit G5 carries it out.
+
+## Owner's answer on a live dashboard (2026-12-08, verbatim)
+
+"yes, build the researcher dashboard; teachers and researchers only"
+
+Read by the orchestrator as: build a live researcher dashboard as a SEPARATE page (`/dashboard.html`) in the
+activity app, opened in a second tab on the same origin. It reads the same browser's record live and runs the
+reporting layer over it. Plan 010's boundary is unchanged: the activity page never imports `@hazbot/reporting`, and
+no level, rating or dashboard is ever shown to a student. Teachers and researchers only. No model, no network, no
+spend; text-only indicators are listed as needing a model, never guessed. Plan 019 unit G6 carries it out.
