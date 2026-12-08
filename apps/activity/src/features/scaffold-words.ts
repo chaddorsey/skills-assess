@@ -82,3 +82,53 @@ export function scaffoldWording(id: string, search: string, table: WordingTable 
   const as = shownAs(r, search);
   return as === null || r.text === null ? null : { text: r.text, draft: as === "draft" };
 }
+
+// Plan 019, unit G2b: a row's words on a curriculum that may carry its own variant of it (contracts
+// `Curriculum.wordingVariants`): the variant's words when its status allows them here (a draft: drafts=1, marked), and
+// otherwise the row's own, exactly as scaffoldWording gives them. Wildfire's picker labels W15-stopped and
+// W15-ended-early read through this (their variants say "hour {h}" for "day {d}"; approved by the owner 2026-12-07,
+// docs/completion/019-G2-review.md "Owner's later answers", item 3).
+export function scaffoldWordingVariant(
+  id: string,
+  search: string,
+  curriculum: Pick<Curriculum, "wording" | "wordingVariants">,
+): { readonly text: string; readonly draft: boolean; readonly row: string } | null {
+  const v = curriculum.wordingVariants;
+  const variantId = v?.of[id];
+  if (v !== undefined && variantId !== undefined) {
+    const r = v.rows.find((x) => x.id === variantId);
+    if (!r) throw new Error(`scaffoldWords: no wording row ${variantId} (the variant of ${id})`);
+    const as = shownAs(r, search);
+    if (as !== null && r.text !== null) return { text: r.text, draft: as === "draft", row: r.id };
+  }
+  const w = scaffoldWording(id, search, curriculum.wording ?? null);
+  return w === null ? null : { ...w, row: id };
+}
+
+// Plan 019, unit G2b: the picker's label for an unfinished run (plan 018 D2: a run stopped, or ended early, after a
+// seen-enough moment), in the words of the page's curriculum: the common rows W15-stopped and W15-ended-early, or the
+// curriculum's own variant of them (contracts `Curriculum.wordingVariants`). Flood's curriculum has none, so its runs
+// read "day {d} of {length}"; wildfire's names W15-W-stopped and W15-W-ended-early, so its runs read "hour {h} of
+// {length}". Nothing here names a simulation: the unit is in the row's words, and `at` and `length` are the run's time
+// and length in the simulation's own unit (flood's run data: days; wildfire's: hours), filling {d} or {h} alike. Null
+// when the words may not be shown. NOT YET ON A PAGE: the picker's unfinished-run entries (statement.ts
+// `EvidenceChoicesOptions.unfinishedRuns`, typed `never`) need seen-enough moments and are not built on any simulation.
+export type UnfinishedRunKind = "stopped" | "ended-early";
+export const UNFINISHED_RUN_ROWS: Readonly<Record<UnfinishedRunKind, string>> = { stopped: "W15-stopped", "ended-early": "W15-ended-early" };
+export interface UnfinishedRun {
+  readonly n: number;
+  readonly at: number;
+  readonly length: number;
+  readonly setup: string;
+}
+export function unfinishedRunLabel(
+  kind: UnfinishedRunKind,
+  run: UnfinishedRun,
+  search: string,
+  curriculum: Pick<Curriculum, "wording" | "wordingVariants">,
+): { readonly text: string; readonly draft: boolean; readonly row: string } | null {
+  const w = scaffoldWordingVariant(UNFINISHED_RUN_ROWS[kind], search, curriculum);
+  if (w === null) return null;
+  const fill: Readonly<Record<string, string>> = { n: String(run.n), d: String(run.at), h: String(run.at), length: String(run.length), setup: run.setup };
+  return { ...w, text: w.text.replace(/\{(n|d|h|length|setup)\}/g, (_, k: string) => fill[k]!) };
+}

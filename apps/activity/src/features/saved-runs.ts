@@ -96,7 +96,7 @@ import {
   type StatePosition,
 } from "../evidence/saved";
 import { noteOf, noteText } from "../evidence/note";
-import { frameView } from "../evidence/frames";
+import { itemView, setupsOf } from "../evidence/frames";
 import { pageSearch } from "../defaults";
 import { simUrl } from "../sim-frame";
 import { draftsOn } from "./scaffold-words";
@@ -274,7 +274,8 @@ export function cardSimOf(saved: SavedEntry, host: RunsSim | undefined): RunsSim
 
 export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, state: unknown, c: CardContext): CardModel {
   const sim = cardSimOf(saved, c.sim);
-  const entries = saved.frame ? frameView(all, saved.frame) : all;
+  // Plan 019, unit G2b: a companion item over its setup's view (evidence/frames.ts `itemView`).
+  const entries = saved.frame ? itemView(all, saved) : all;
   const member = runRecordOf(sim);
   const lifecycle = runLifecycleOf(sim);
   const start = entries.find((e) => e.seq === saved.startedSeq);
@@ -499,12 +500,27 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     viewer: ReplayViewer | null;
     unsubscribeHello: () => void;
   }
+  // Plan 019, unit G2b: the companion setup of each framed entry (evidence/frames.ts `setupsOf`), recomputed when the
+  // record has grown. A companion source's id is its tab id, the setup its `ModelShown` names.
+  let setupCache: { n: number; map: Map<number, string | null> } = { n: -1, map: new Map() };
+  const setupOfEntry = (seq: number): string | null => {
+    const all = record.entries();
+    if (setupCache.n !== all.length) setupCache = { n: all.length, map: setupsOf(all) };
+    return setupCache.map.get(seq) ?? null;
+  };
+  // Whether a framed entry is of this source's setup (an entry whose setup is not known is of every source of its
+  // frame, as before G2b).
+  const ofSetup = (s: { readonly id: string | null; readonly frame: string | null }, e: EvidenceEntry): boolean => {
+    if (s.frame === null) return true;
+    const setup = setupOfEntry(e.seq);
+    return setup === null || setup === s.id;
+  };
   // The phase, fed every entry in order, then each new one and each hello: the page's shared entries, and of the
   // stream events only its own frame's (the page's own carry no `frame`).
   const feedOf = (s: Source, e: EvidenceEntry): SimRunPhase | null => {
     if (e.kind === "session") return s.phase.newSession();
     if (e.kind === "rung") return s.phase.pageChanged();
-    if (e.kind === "student-event" && (e.frame ?? null) === s.frame) return s.phase.observe(e.name, e.data, e.seq);
+    if (e.kind === "student-event" && (e.frame ?? null) === s.frame && ofSetup(s, e)) return s.phase.observe(e.name, e.data, e.seq);
     return null;
   };
   const own: Source = {
@@ -530,6 +546,13 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const shownSource = (): Source => (shownId !== null ? companions.get(shownId) : undefined) ?? own;
   // The source whose member reads an item of `frame`: the page's own for none; else the first source of that frame.
   const sourceOfFrame = (frame: string | undefined): Source | null => (frame === undefined ? own : ([...companions.values()].find((s) => s.frame === frame) ?? null));
+  // Plan 019, unit G2b: the source of a saved item: of its frame, and of the setup it was saved on when that source
+  // exists (two setups of one simulation share a frame key); else as sourceOfFrame.
+  const sourceOfItem = (saved: SavedEntry): Source | null => {
+    if (saved.frame === undefined) return own;
+    const setup = setupOfEntry(saved.seq);
+    return (setup !== null ? companions.get(setup) : undefined) ?? sourceOfFrame(saved.frame);
+  };
   // Amendment 75 with two live models: Replay waits while either runs.
   const anyRunning = (): boolean => sources().some((s) => s.phase.current.phase === "running");
   for (const e of record.entries()) feedOf(own, e);
@@ -561,7 +584,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const timeOf = (at: number): string => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const liveStartedSeq = (s: Source | null = own): number | null => (s && (s.phase.current.phase === "running" || s.phase.current.phase === "paused") ? s.phase.current.startedSeq : null);
   // L6c: an item's card reads "still running" by its own frame's source.
-  const cardContext = (saved?: SavedEntry): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(saved ? sourceOfFrame(saved.frame) : own), pageLabel, timeOf, sim: ctx.sim });
+  const cardContext = (saved?: SavedEntry): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(saved ? sourceOfItem(saved) : own), pageLabel, timeOf, sim: ctx.sim });
 
   // ---- cards, keyed by item; an open card stays open across renders
   const shown = new Map<string, { li: HTMLLIElement; key: string }>();
@@ -598,7 +621,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   // yet (its tab not pressed since the page loaded) is not offered one (no words: the offer is not shown): no run hook
   // can replay it until the frame exists.
   const cardReplay = (entries: readonly EvidenceEntry[], saved: SavedEntry, piece: unknown): CardReplay => {
-    const s = sourceOfFrame(saved.frame);
+    const s = sourceOfItem(saved);
     return {
       offer: s?.viewer ? replayOffer({ saved, piece, build: s.run?.build() ?? null, running: anyRunning(), member: s.member }) : { shown: false, why: null },
       label: replayLabel(entries, saved.item),
@@ -649,7 +672,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       if (replay.offer.why) button.setAttribute("aria-describedby", `saved-card-replay-why-${saved.seq}`);
       button.addEventListener("click", () => {
         // L6c: the viewer of the item's frame's source.
-        const v = sourceOfFrame(saved.frame)?.viewer ?? null;
+        const v = sourceOfItem(saved)?.viewer ?? null;
         if (!v) return;
         void v.open(saved, model.title).then(() => later());
       });

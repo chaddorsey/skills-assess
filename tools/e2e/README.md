@@ -17,6 +17,8 @@ One browser run at a time on the machine. Use the runner, which holds a machine-
 ```sh
 tools/e2e/run-queue.sh <label> <spec> [<spec>...]      # spec = file name without .spec.ts
 # results: /tmp/hazbot-e2e/e2e-<label>-summary.txt (ends in DONE) and log-<label>-<spec>.txt
+# now:     /tmp/hazbot-e2e/e2e-<label>-status.txt (why it waits: load above 20, another Playwright
+#          run, or the lock held; rewritten about once a minute; then "running <spec>", then DONE)
 ```
 
 Each worktree calls its own copy (`<worktree>/tools/e2e/run-queue.sh`); the lock

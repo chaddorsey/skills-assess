@@ -392,3 +392,34 @@ test('F3: the gloss rows are 7 approved W4-W-* (M1), outside the resource rows; 
   // Unit M1: a draft gloss row is still held to its draft cell (shown on a copy set back to draft).
   mut((x) => { const r = x.glosses[0]; r.status = 'draft'; delete r.approvedBy; r.text = 'Drought is dry weather.'; }, /W4-W-drought: text and parts are not what the draft cell holds/);
 });
+
+// Plan 019, unit G2b (docs/completion/019-G2b.md, fault 6): wildfire's variants of the common picker rows W15-stopped
+// and W15-ended-early, under the wildfire document's own key `runLabels`, APPROVED by the owner 2026-12-07
+// (docs/completion/019-G2-review.md, "Owner's later answers", item 3); their table and review line are generated; no
+// common row's words or status change. (Written first for two drafts in this unit; rewritten on the owner's approval.)
+import { WILDFIRE_RUN_LABELS_TS_OUT, renderWildfireRunLabelsSheet, renderWildfireRunLabelsTs } from './pedagogy-scaffold-wording.mjs';
+test('G2b: the run-label rows are 2 approved W15-W-* variants of the common W15 rows, with hour wording; table and sheet are generated; the check refuses a withdrawn row, text not its A cell, an unknown variantOf, a second variant and a bad id', () => {
+  const d = wdoc();
+  assert.deepEqual(d.runLabels.map((r) => [r.id, r.status, r.section, r.variantOf, r.text]), [
+    ['W15-W-stopped', 'approved', 'W15-W', 'W15-stopped', 'Run {n}, stopped at hour {h} of {length}: {setup}'],
+    ['W15-W-ended-early', 'approved', 'W15-W', 'W15-ended-early', 'Run {n}, ended at hour {h} of {length}: {setup}'],
+  ]);
+  for (const r of d.runLabels) assert.deepEqual([r.approvedBy.sheet, /Owner's later answers/.test(r.approvedBy.answer)], ['docs/completion/019-G2-review.md', true]);
+  const flood = JSON.parse(read(AUTHORED));
+  assert.deepEqual(flood.rows.filter((r) => r.id.startsWith('W15-')).map((r) => [r.id, r.status, r.text]), [
+    ['W15-stopped', 'approved', 'Run {n}, stopped at day {d} of {length}: {setup}'],
+    ['W15-ended-early', 'approved', 'Run {n}, ended at day {d} of {length}: {setup}'],
+  ]);
+  assert.equal(renderWildfireRunLabelsTs(d), read(WILDFIRE_RUN_LABELS_TS_OUT));
+  assert.equal(renderWildfireRunLabelsSheet(d), read(d.runLabelsSheet));
+  assert.equal(read(d.runLabelsSheet).split('\n').filter((l) => l.startsWith('| W15-W-')).length, 2);
+  assert.ok(!read(WILDFIRE_TS_OUT).includes('W15-W-'));
+  const mut = (fn, re) => { const x = wdoc(); fn(x); assert.ok(checkWildfireTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.runLabels[0]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W15-W-stopped: a run-label row is withdrawn/);
+  mut((x) => { x.runLabels[0].text = 'Run {n}, hour {h}: {setup}'; }, /W15-W-stopped: an approved run-label row's text is not its A cell's words/);
+  mut((x) => { delete x.runLabels[0].approvedBy; }, /W15-W-stopped: approved with no approvedBy/);
+  mut((x) => { x.runLabels[0].variantOf = 'W15-nothing'; }, /W15-W-stopped: variantOf "W15-nothing" is not a common row/);
+  mut((x) => { x.runLabels[1].variantOf = 'W15-stopped'; }, /W15-W-ended-early: a second variant of W15-stopped/);
+  mut((x) => { x.runLabels[0].id = 'W15-W-Stopped'; }, /row id "W15-W-Stopped" is not W15-W-<name>/);
+  mut((x) => { x.runLabels = {}; }, /runLabels is not a list/);
+});

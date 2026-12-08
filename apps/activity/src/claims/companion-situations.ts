@@ -120,7 +120,9 @@ export function deriveCompanionCandidates(entries: readonly EvidenceEntry[], opt
       const view = companionSetupView(prefix, frame, sim);
       const lab = deriveLabFacts(view, setup);
       const moment = lab.moments.some((m) => m.claim === pair.mechanism);
-      const saved = view.some((x) => x.kind === "saved" && x.frame === frame && x.page === setup);
+      // Plan 019, unit G2b: a saved item of the companion placed on this setup by the view (its `rung`), or saved on
+      // that page; was `x.page === setup` only, which a Lab item saved on the host page (`page: "open"`) never met.
+      const saved = view.some((x) => x.kind === "saved" && x.frame === frame && (x.page === setup || x.rung === setup));
       const nothing = !hasPiece(mechRow) && (mechRow?.stances.length ?? 0) === 0 && lab.spans.length === 0 && !moment && !saved;
       const base = { claim: pair.mechanism, effect: pair.effect, edge: pair.edge, page, setup: `${sim}:${setup}`, triggerSeq: e.seq, at: e.at };
       if (tabRow !== undefined && nothing && hostShown && !once.has(`R-co-model-tab|${pair.edge}`)) {

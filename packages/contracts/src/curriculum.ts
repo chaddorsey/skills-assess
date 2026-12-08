@@ -145,6 +145,12 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   // has approved the member but not that field (the Lab face: its map and paths approved 2026-12-07; its affordances,
   // claimAffordances (unit L7's tours sheet) and ruleMoves (unit L8) still proposed).
   readonly drafts?: readonly CurriculumDraft[];
+  // Plan 019, unit G2b: the curriculum's own variants of COMMON wording rows (common row id -> a row of `rows`), for a
+  // common row whose words do not fit this curriculum (wildfire: W15's "day {d}" where a run counts hours). A variant
+  // is shown only when its status allows (apps/activity/src/features/scaffold-words.ts `scaffoldWordingVariant`), and
+  // otherwise the common row is, unchanged. Not a member (not in CURRICULUM_MEMBERS): it refines K5 `wording`, so the
+  // capability table is unchanged by it. Absent: the common rows only.
+  readonly wordingVariants?: { readonly rows: readonly ScaffoldWordRow[]; readonly of: Readonly<Record<string, string>> };
 }
 
 // Plan 016, unit L5m: the fields of the claims member that may be proposed while the member itself is approved.

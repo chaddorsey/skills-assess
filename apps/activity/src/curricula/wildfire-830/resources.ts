@@ -184,7 +184,18 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     pictures: [note("CI-a5p1-369502"), note("CI-a5p1-369503"), note("CI-a5p2-369513")],
     textOnlyBecause: TEXT_ONLY_WITHOUT_PICTURES,
     // "Offered the first time a zone is set to Severe Drought (a5p5), or on a stance on ST-W-044."
-    triggers: [{ event: "ZoneUpdated", field: "droughtLevel", values: ["Severe Drought"] }, { answer: { statements: ["ST-W-044"], responses: STANCE } }],
+    // Plan 019, unit G2b (docs/completion/019-G2b.md, fault 2), measured: the current build
+    // (apps/activity/public/sim/wildfire-model) logs a drought change as ZoneUpdated {zone, moisture: <label>} (its
+    // DroughtSelector's onChangeCommitted; spec e2e/g2b-drought-key.spec.ts records `moisture` and no `droughtLevel`),
+    // and `droughtLevel` occurs only inside SimulationStarted's zones (fixtures/wildfire-model/*.jsonl). Both keys are
+    // read, so an older capture that logged `droughtLevel` still triggers. Was: `field: "droughtLevel"` only, which the
+    // current build never logs on ZoneUpdated. (Our pages a2p3 to a2p5 set severeDroughtAvailable=false, so this half
+    // fires only on a page that offers Severe Drought; the stance half is unchanged.)
+    triggers: [
+      { event: "ZoneUpdated", field: "moisture", values: ["Severe Drought"] },
+      { event: "ZoneUpdated", field: "droughtLevel", values: ["Severe Drought"] },
+      { answer: { statements: ["ST-W-044"], responses: STANCE } },
+    ],
     contradicts: [],
     media: [
       media("CI-a5p1-369502", "2021SummerPackage_Map_en_notitle_lg.png"),

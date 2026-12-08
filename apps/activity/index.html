@@ -429,6 +429,22 @@
         font: 600 13px/1.2 system-ui, sans-serif;
         cursor: pointer;
       }
+      /* Plan 019, unit G2b (docs/completion/019-G2b.md, fault 1): wildfire's
+         thinking region at 1440x900 with its defaults profile on is taller
+         than its box (DF3 measured scrollHeight 724 against clientHeight 584)
+         and scrolls inside itself. Its primary row ("That's what I think",
+         "I still think this", the status) stays in the region's view while
+         the region scrolls: it sticks to the region's bottom edge whenever it
+         would fall below it (for example once saved runs are attached).
+         Layout only: no word, order of controls or behaviour changes; the
+         row's size and place are unchanged whenever it is already in view.
+         Only thinking.ts's think box has this row (wildfire, engine=causal). */
+      .surface-thinking > .thinking-box[data-box="think"] > div:last-child {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        background: #faf8f4;
+      }
       /* Plan 005, unit V3: the saved items attached to the idea, inside the
          think box. Design pass (docs/completion/DESIGN-saved-runs.md): the
          thinking box's own tokens; rows are small white cards like the
