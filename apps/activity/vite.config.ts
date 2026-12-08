@@ -12,6 +12,16 @@ export default defineConfig({
   // iframe-phone is CommonJS. Pre-bundle it up front so the dev server never
   // re-optimises and reloads the page while a test is mid-run.
   optimizeDeps: { include: ["iframe-phone"] },
+  // Plan 019, unit G6: the researcher dashboard is a second, separate entry (dashboard.html). The activity page
+  // (index.html) neither imports nor links to it; only the dashboard reaches the reporting layer.
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        dashboard: fileURLToPath(new URL("./dashboard.html", import.meta.url)),
+      },
+    },
+  },
   // Plan 019, unit R2: public/resource-media/ holds the module pictures copied for INTERNAL TESTING ONLY
   // (scripts/copy-resource-media.mjs; gitignored; their licences are not established). The dev server serves them; a
   // production build never carries them.
