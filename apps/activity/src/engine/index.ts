@@ -132,6 +132,14 @@ export interface EngineOptions {
   // statement per page visit. Absent (every existing caller and test), the
   // engine is exactly what it was.
   readonly statements?: StatementPolicyTable;
+  // Plan 019, unit F4b (the owner's engine ruling of 2026-12-07, plan 019 section 7): who poses statements while the
+  // policy is on. "policy" (the default; every existing caller): the policy's statement row poses, exactly as before.
+  // "external": the policy yields its statement posings and keeps every other move (its rows' prompts, hints and
+  // questions, the ladder, going home); the statement row is never consulted, so a statement (and a triad, which the
+  // row chooses) is posed only through `startStatement` by an outside chooser (a situations table, a proposer). The
+  // statement table still feeds the learner state and `startStatement`'s checks. With `policy: false` it changes
+  // nothing (the policy, statement row included, is already off).
+  readonly statementPosing?: "policy" | "external";
   // Plan 009, unit M2: true while the page is busy with a wordless tour
   // (features/tour.ts). While it is, the engine starts nothing, asks nothing
   // and poses nothing (evaluate does nothing), and refuses an external start
@@ -236,6 +244,8 @@ export function createEngine(opts: EngineOptions): Engine {
   const active = (): boolean => inquiryOf(page) === "causal";
 
   const fired = new Set<string>();
+  // Plan 019, F4b: the policy's statement row yields to an outside chooser (EngineOptions.statementPosing).
+  const statementsYielded = opts.statementPosing === "external";
   let openQuestion: { id: string; askedAt: number; options: readonly QuestionOption[] } | null = null;
   let questionsAsked = 0;
   let questionClosedAt: number | null = null;
@@ -329,7 +339,8 @@ export function createEngine(opts: EngineOptions): Engine {
     if (ls.open !== null || openQuestion !== null) return false;
 
     const d = decide(r.facts, r.state, context(r.signals))[0];
-    if (!d) return poseStatement(r);
+    // Plan 019, F4b: with statementPosing "external" the statement row yields to an outside chooser.
+    if (!d) return statementsYielded ? false : poseStatement(r);
 
     if (d.intent === "holdBack") {
       fired.add(d.key);

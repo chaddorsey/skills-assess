@@ -17,6 +17,8 @@
 //  source `rules`.
 //  Test 2 (situations off, the control): no table, no refusal, the policy on, as before F4.
 //  Test 3 (situations=1 without claims=1): refused with the stated reason; the policy stays on.
+//  Test 4 (plan 019, unit F4b; docs/completion/019-F4b.md): with situations=1 the engine's policy still prompts (row 1,
+//  a prediction after a spark, before the first run: rungs 1, 2 and the ask at 6, source rules) and poses no statement.
 import { readFileSync } from "node:fs";
 import type { Frame, Page } from "@playwright/test";
 import { WILDFIRE_STATEMENTS } from "@hazbot/contracts";
@@ -80,7 +82,9 @@ test("situations=1&engine=causal&claims=1 on a2p5: the policy is off; after a re
   await boot(page, "&engine=causal&claims=1&situations=1");
   expect(await page.evaluate(() => (window as any).__hazbot.situationsRefused)).toBeUndefined();
   expect(await h<any>(page, "situations.status")).toEqual({ source: "situations", delivered: 0, refused: 0, suppressed: 0, pending: 0 });
-  expect(await h<any>(page, "engine.proposer")).toMatchObject({ policy: "off", note: "the situations table chooses (situations=1); the built-in policy is off" });
+  // Plan 019, unit F4b (owner's engine ruling; was `{ policy: "off", note: "the situations table chooses (situations=1); the
+  // built-in policy is off" }`): the policy stays on and yields only its statement posings to the table.
+  expect(await h<any>(page, "engine.proposer")).toMatchObject({ policy: "on", statementPosing: "external", note: "the situations table poses statements (situations=1); the built-in policy acts for everything else" });
 
   await logFromFrame(page, "SimulationStarted", recorded("SimulationStarted"));
   const end = await logFromFrame(page, "SimulationEnded", recorded("SimulationEnded"));
@@ -132,4 +136,33 @@ test("situations=1 without claims=1: refused with the stated reason; the policy 
   expect(await page.evaluate(() => (window as any).__hazbot.situationsRefused)).toBe("situations=1 is refused: it needs claims=1 as well");
   expect(await page.evaluate(() => (window as any).__hazbot.situations)).toBeUndefined();
   expect(await h<any>(page, "engine.proposer")).toMatchObject({ policy: "on" });
+});
+
+// Plan 019, unit F4b (coexistence option B, after the owner's engine ruling of 2026-12-07).
+test("situations=1&engine=causal&claims=1 on a2p5 (F4b): the engine's policy still prompts; it poses no statement itself", async ({ page }) => {
+  test.setTimeout(300_000);
+  page.setDefaultTimeout(STEP_MS);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await boot(page, "&engine=causal&claims=1&situations=1");
+  expect(await page.evaluate(() => (window as any).__hazbot.situationsRefused)).toBeUndefined();
+  expect(await h<any>(page, "engine.proposer")).toMatchObject({ policy: "on", statementPosing: "external" });
+  const spark = FIXTURE.find((x) => x.kind === "student-event" && x.name === "SparkPlaced")!.data;
+  const placed = await logFromFrame(page, "SparkPlaced", spark);
+  // Row 1: the prediction prompt climbs its ladder to the ask (rung 6), source rules, as with the policy fully on.
+  await expect
+    .poll(async () => (await record(page)).filter((e) => e.kind === "support").map((e) => [e.intent, e.target, e.ladderRung, e.source]), { timeout: STEP_MS, intervals: [1_000] })
+    .toEqual([
+      ["predict", "thinking-box", 1, "rules"],
+      ["predict", "thinking-box", 2, "rules"],
+      ["predict", "thinking-box", 6, "rules"],
+    ]);
+  const rec = await record(page);
+  expect(rec.find((e) => e.kind === "support")!.seq).toBeGreaterThan(placed.seq);
+  expect(await h<string[]>(page, "engine.fired")).toEqual([`1:${placed.seq}`]);
+  expect(rec.some((e) => e.kind === "action-dispatched" && e.action.type === "lookAt")).toBe(true);
+  // No statement of the engine's own (none before a completed run in any case; the table has raised nothing).
+  expect(rec.filter((e) => e.kind === "statement")).toEqual([]);
+  expect(await h<any>(page, "situations.status")).toEqual({ source: "situations", delivered: 0, refused: 0, suppressed: 0, pending: 0 });
+  expect(errors).toEqual([]);
 });
