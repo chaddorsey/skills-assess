@@ -163,3 +163,5 @@ Context: the researcher dashboard (G6) rates a flood page only where a written o
 "go on both"
 
 This answered two questions. The first asked to re-pin H2 from `49b21b124590002e4793c5cac5ae95dcadf5c4a8` to `ac95fd063faefaf04e6456dfffd4b0aea37753b7`. The only difference is two added `claimKinds` entries, `ST-F-043` and `ST-F-044`, both "mechanism". The orchestrator verified this: removing those two keys and writing the file back as 2-space JSON gives exactly `49b21b12…`. The second asked to merge G4 and G5 now. Both are approved.
+
+The owner confirmed it separately, verbatim: "approve the pin". **H2 is now pinned at `ac95fd063faefaf04e6456dfffd4b0aea37753b7`** (from `49b21b124590002e4793c5cac5ae95dcadf5c4a8`). The replay pin is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
