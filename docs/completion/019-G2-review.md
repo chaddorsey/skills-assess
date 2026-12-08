@@ -149,3 +149,8 @@ G2 answers (owner):
 **Units to enter them** (orchestrator): **M1** wildfire marks (1, 2, 10a); **M2** flood and Lab marks (3, 4, 5);
 **G2a** approved Lab claims rows 7, 8, 12 plus 8b's draft wordings; **G2b** the open faults. 6, 7, 9, 10b, 8a need no
 build.
+
+**Correction (orchestrator, 2026-12-07):** item 5 said "46 draft word rows"; its own breakdown (8 + 16 + 13 + 4 + 2 + 1
++ 1) is 45, and `scaffold-wording-flood.json` holds exactly 45 draft rows (M2 counted them). The owner's 5=A approves
+the rows listed; the heading's number was the orchestrator's miscount. "As drafted" for the 8 `rows` drafts that carry
+options a/b is read as their current text (option a).
