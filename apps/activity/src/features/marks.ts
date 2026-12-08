@@ -3,7 +3,7 @@
 // W4-read-graph b): display marks, the common feature. It reads only the simulation's `marks` member (contracts
 // marks.ts; flood's is sims/flooding-model/marks.ts) and mounts behind the EXISTING switch `glosses=1`, the switch of the
 // W4 "glosses and keys" rows (plan 018 P3). Without glosses=1 nothing of it is created; on a simulation that declares no
-// marks it creates nothing and says so on window.__hazbot.marksRefused; a malformed member is a stated start-up error
+// marks it creates nothing and says so on window.__hazbot.marksAbsent (not a refusal); a malformed member is a stated start-up error
 // naming the simulation and the member (`checkMarks`, written as sim-host's `bridgeParts` is).
 //
 // What a mark is, as a gloss is (features/glosses.ts): an interface element, not Hazbot. It calls no `say` or
@@ -201,7 +201,9 @@ export function mountMarks(
   if (!glossesOn(search)) return null;
   const marks = checkMarks(ctx.sim as { key?: string; marks?: unknown });
   if (marks === null) {
-    ctx.debug.marksRefused = `glosses=1: the simulation "${ctx.sim.key}" declares no display marks (adapter member \`marks\`)`;
+    // Not a refusal (no "…Refused" key): an absent member means the feature is off there (RR1's pattern), and
+    // glosses=1 is on by default on wildfire, whose page would then report a refusal at boot (defaults-on.spec.ts).
+    ctx.debug.marksAbsent = `glosses=1: the simulation "${ctx.sim.key}" declares no display marks (adapter member \`marks\`)`;
     return null;
   }
   const host = opts.host ?? document.body;

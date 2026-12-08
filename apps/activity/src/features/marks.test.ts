@@ -149,7 +149,8 @@ describe("the page: mountMarks", () => {
     const r = new LiveRecord("a2p3", "w1m-wildfire");
     const h = mountMarks({ sim: { key: "wildfire-model", vocabulary: { anchors: {}, regions: [], graphSeries: [] } } as never, debug: debug as never, frame }, bridge, r.record, { id: "a2p3", params: {} }, "?glosses=1");
     expect(h).toBeNull();
-    expect(debug.marksRefused).toMatch(/declares no display marks/);
+    expect(debug.marksAbsent).toMatch(/declares no display marks/);
+    expect(Object.keys(debug).filter((k) => k.endsWith("Refused"))).toEqual([]);
     tick();
     expect(document.body.innerHTML).toBe("");
   });
