@@ -94,3 +94,24 @@ Pictures for each unit are in `docs/completion/019-<unit>-shots/` (M1, M2, G2b, 
 - W1m marks with the opening on, at other viewport sizes, during tours, with reduced motion.
 - Two Lab setups in one browser session (G2b, unit-tested only).
 - The linked item on the class view and the systems page (only the learner card was checked).
+
+## Owner's answers on the hand-over page (2026-12-08, verbatim)
+
+"I just reviewed that page -- take all untouched as confirmed." The page (https://claude.ai/artifact/KjqhBDAejzjAoMdX4tnrsT)
+keeps its choices in the owner's browser only; no pasted answers and no comment threads reached the orchestrator, so
+every decision is read as its best guess, confirmed:
+
+1. A: apply both held G2a patches; the owner allows the fixture and schema rewrite.
+2. A: draft P1–P3 (reveal and placement for ST-F-043/044) for the owner's approval.
+3. A: Lab runs per setup: leave until the owner names the setups.
+4. B: hide the dash in the Lab picker's "Run 1 —" until the set-up words exist.
+5. A: permeability key shown twice: accept for now.
+6. A: add an attach control on flood's words box, mirroring wildfire's thinking box.
+7. A: linked pieces stay ideas only.
+8. A: `situations=1` stays in the Lab's defaults.
+9. A: Lab triads stay drafts on the Lab pages.
+10. A: diagnose the intermittent `wildfire-resources` test 4 next.
+11. A: reading "build it now" as covering the pinned-test line is fine.
+12. A: flood page tours stay without `tour:<page>` moves.
+
+If the owner later pastes changed answers, those win and this section is corrected with them.
