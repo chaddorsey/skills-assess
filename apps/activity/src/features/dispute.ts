@@ -50,8 +50,15 @@ export function chooseDispute(handle: TriadHandle | null, cursor: number, refuse
     const fits = handle.fits ? handle.fits(id) === null : no.code === "run-open" || no.code === "statement-refused";
     if (fits && firstFitting === null) firstFitting = no;
   }
-  if (firstFitting !== null) return { kind: "refused", code: firstFitting.code, reason: firstFitting.code === "run-open" ? "A run is in progress: no dispute until it ends." : firstFitting.reason };
+  if (firstFitting !== null) return runRefusal(firstFitting) ?? { kind: "refused", code: firstFitting.code, reason: firstFitting.reason };
   return { kind: "refused", code: "no-triad", reason: `No triad fits this page (${firstAny!.reason}).` };
+}
+
+export const RUN_REFUSAL = "A run is in progress: no dispute until it ends.";
+// A run in progress, whether the poser's own check said so (`run-open`) or the page's statement rule did first (flood's
+// `floodPoseProblem` refuses the target with "a run is in progress", code `statement-refused`): one note, code run-open.
+function runRefusal(no: { readonly code: string; readonly reason: string }): DisputeChoice | null {
+  return no.code === "run-open" || /\ba run is in progress\b/i.test(no.reason) ? { kind: "refused", code: "run-open", reason: RUN_REFUSAL } : null;
 }
 
 export interface DisputeOutcome {
@@ -159,8 +166,9 @@ export function mountDispute(o: {
         last = { ok: true, triad: res.showing.triad };
         show(res.showing.triad, "posed");
       } else {
-        last = { ok: false, code: res.code, reason: res.code === "run-open" ? "A run is in progress: no dispute until it ends." : res.reason };
-        show(last.reason!, res.code);
+        const run = runRefusal(res);
+        last = run && run.kind === "refused" ? { ok: false, code: run.code, reason: run.reason } : { ok: false, code: res.code, reason: res.reason };
+        show(last.reason!, last.code!);
       }
       return last;
     } finally {

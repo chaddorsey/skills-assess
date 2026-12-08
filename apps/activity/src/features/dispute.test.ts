@@ -102,6 +102,10 @@ describe("chooseDispute: cycling in bank order", () => {
     const { handle } = fake(["A", "B"], { runOpen: true });
     expect(chooseDispute(handle, 0)).toEqual({ kind: "refused", code: "run-open", reason: "A run is in progress: no dispute until it ends." });
   });
+  it("the page's statement rule saying a run is in progress (flood) reads as the same run refusal", () => {
+    const handle: TriadHandle = { list: () => ["A"], fits: () => null, whyNot: () => ({ code: "statement-refused", reason: "A: a run is in progress" }), pose: async () => ({ ok: true, showing: { triad: "A" } }) };
+    expect(chooseDispute(handle, 0)).toEqual({ kind: "refused", code: "run-open", reason: "A run is in progress: no dispute until it ends." });
+  });
   it("names the first fitting triad's refusal, not a triad of another page", () => {
     const { handle } = fake(["A", "B"], { allowed: [], notFitting: ["A"] });
     expect(chooseDispute(handle, 0)).toEqual({ kind: "refused", code: "statement-refused", reason: "B: a card is waiting" });
