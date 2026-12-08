@@ -175,6 +175,85 @@ export function floodRunChoices(entries: readonly EvidenceEntry[]): RunChoice[] 
 export interface CompanionSim {
   readonly sim: string;
   readonly adapter: RunsSim;
+  // Plan 019, unit G4: the companion's pages the host page shows (the setups of `companion=<sim>:<page>`), when known.
+  readonly pages?: readonly string[];
+}
+
+// ---- Plan 019, unit G4 (the owner's P3 (b), 2026-12-08: "P3 - b") --------------------------------------------------
+// Hosted statements: on a page that hosts companions (the open flood page with companion=lab:…), the statements the
+// card may pose through a companion. The rule, read from data only:
+//  - for each companion simulation the page shows, its curriculum's statements (K2; the Lab face's, whose `pages` are
+//    the Lab pages its reveal entry offers in full);
+//  - each row on one of the companion pages the host shows (companion=lab:a2p5 -> a2p5);
+//  - and placed on NO page by the host's own table (flood's `pages` empty: the Flood Explorer cannot test it).
+// So with companion=lab:a2p5 the open page may pose ST-F-043 and ST-F-044 (the two statements P3 is about), and with
+// lab:a3p2 nothing (ST-F-035 is a flood statement of a3p4, whose placement on the open page stays the host's rule:
+// open-statements=1, unchanged). Rejected: giving ST-F-043/044 the flood page "open" (it would pose them without the
+// Lab tab, and change flood's statement table); every companion statement (it would widen ST-F-010/034/035's posing
+// on the open page beyond P3).
+// The posing rules for a hosted statement are the card's, read over the companion's runs on the statement's pages:
+// refused while a run of the host, or of that companion's setup of one of those pages, is open; by amendment 11,
+// refused until a run of such a setup has completed (a Lab span closes completed at Reset, run-lifecycle.ts). A
+// companion entry with no known setup (a record written without the tab row) counts for every page.
+export interface HostedStatement {
+  readonly companion: CompanionSim;
+  // The companion pages the statement is on that the host shows.
+  readonly pages: readonly string[];
+}
+export function hostedStatementSims(
+  hostTable: readonly { readonly id: string; readonly pages: readonly string[] }[],
+  companions: readonly CompanionSim[] | undefined,
+  curriculumOfSim: (sim: string) => { readonly statements?: { readonly table: readonly { readonly id: string; readonly pages: readonly string[] }[] } } | null,
+): ReadonlyMap<string, HostedStatement> {
+  const out = new Map<string, HostedStatement>();
+  for (const c of companions ?? []) {
+    const shown = c.pages ?? [];
+    const table = curriculumOfSim(c.sim)?.statements?.table ?? [];
+    for (const row of table) {
+      const pages = row.pages.filter((p) => shown.includes(p));
+      if (out.has(row.id) || pages.length === 0) continue;
+      const host = hostTable.find((s) => s.id === row.id);
+      if (host !== undefined && host.pages.length === 0) out.set(row.id, { companion: c, pages });
+    }
+  }
+  return out;
+}
+
+// Plan 019, unit G4: a companion's runs in the record, over each of its setups' own views (as companionItemChoices
+// reads them): whether one is open now, and how many have completed.
+export function companionRunState(entries: readonly EvidenceEntry[], c: CompanionSim, pages?: readonly string[]): { readonly open: boolean; readonly completed: number } {
+  const lifecycle = runLifecycleOf(c.adapter);
+  if (!lifecycle) return { open: false, completed: 0 };
+  const setups = setupsOf(entries);
+  const order: (string | null)[] = [];
+  for (const e of entries) {
+    if (e.kind === "student-event" && e.frame === c.sim) {
+      const s = setups.get(e.seq) ?? null;
+      if (!order.includes(s)) order.push(s);
+    }
+  }
+  let open = false;
+  let completed = 0;
+  for (const setup of order) {
+    // A setup is the tab id `<sim>:<page>` (evidence/frames.ts); null when the record names none.
+    if (pages !== undefined && setup !== null && !pages.some((p) => setup === `${c.sim}:${p}`)) continue;
+    const view = setupView(entries, c.sim, setup);
+    completed += deriveRunCores(view, lifecycle).length;
+    const tracker = lifecycle.create();
+    for (const e of view) {
+      if (e.kind === "session") tracker.observeSession?.(e.seq);
+      if (e.kind === "student-event") tracker.observe(e.name, e.data, e.seq);
+    }
+    if (tracker.openSeq !== null) open = true;
+  }
+  return { open, completed };
+}
+
+// What `floodPoseProblem` needs to pose a hosted statement: the ids and their companion, and the record as it is
+// (companion entries carry their frame).
+export interface HostedRules {
+  readonly sims: ReadonlyMap<string, HostedStatement>;
+  readonly raw: () => readonly EvidenceEntry[];
 }
 
 // Plan 016, unit L6c (b): one choice per saved item of a companion that is a run completed in that companion's view of
@@ -271,7 +350,7 @@ function firstRunRefusesBy(entries: readonly EvidenceEntry[], rules: FloodPoseRu
 
 // Why statement `id` may not be posed on flood page `page` now, or null when
 // it may.
-export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown, page: string, rules: FloodPoseRules, members?: PoseMembers): string | null {
+export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown, page: string, rules: FloodPoseRules, members?: PoseMembers, hosted?: HostedRules): string | null {
   if (members !== undefined) {
     const row = typeof id === "string" ? members.table.find((s) => s.id === id) : undefined;
     if (row === undefined) return `${String(id)} is not an approved statement of this page's curriculum`;
@@ -283,7 +362,15 @@ export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown,
   const row = typeof id === "string" ? FLOOD_STATEMENTS.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement`;
   // Plan 019, unit F5: on a view page of the open page, a statement of any page of its map (curricula/open-pages.ts).
-  if (!onPage(row.pages, page)) return `${row.id} is not a statement of this page (${page})`;
+  if (!onPage(row.pages, page)) {
+    // Plan 019, unit G4 (P3 (b)): a statement the page hosts through a companion, under that companion's runs.
+    const h = hosted?.sims.get(row.id);
+    if (h === undefined) return `${row.id} is not a statement of this page (${page})`;
+    const state = companionRunState(hosted!.raw(), h.companion, h.pages);
+    if (floodRunOpen(entries) || state.open) return "a run is in progress";
+    if (!rules.beforeFirstRun && state.completed === 0) return "no run has been completed yet (plan 007 amendment 11)";
+    return null;
+  }
   if (floodRunOpen(entries) && !(rules.pausedPastPeak === true && floodPausedPastPeak(entries))) return "a run is in progress";
   if (firstRunRefuses(entries, rules)) return "no run has been completed yet (plan 007 amendment 11)";
   return null;
@@ -461,8 +548,11 @@ export function mountFloodStatement(
   const view = openView ?? null;
   const rulesEntries = (): readonly EvidenceEntry[] => (view === null ? record.entries() : view.entries(record.entries()));
   const rulesPage = (): string => (view === null ? page : view.page(record.entries()));
+  // Plan 019, unit G4 (P3 (b)): the statements this page hosts through its companions (none without companion=).
+  const hostedSims = members === undefined ? hostedStatementSims(statements.table, companions, curriculumOf) : new Map<string, HostedStatement>();
+  const hosted: HostedRules | undefined = hostedSims.size > 0 ? { sims: hostedSims, raw: () => record.entries() } : undefined;
   const whyNot = (id: unknown, extra?: FloodPoseExtra): string | null =>
-    floodPoseProblem(rulesEntries(), id, rulesPage(), extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members);
+    floodPoseProblem(rulesEntries(), id, rulesPage(), extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members, hosted);
   const pose = (id: unknown, supportSeq: number | null = null, extra?: FloodPoseExtra) => (whyNot(id, extra) === null ? card.pose(id as string, supportSeq) : null);
   // Plan 018, FS1: the sibling path (only with signs=1 and a family).
   const poser = signs

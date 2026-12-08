@@ -286,7 +286,8 @@ export interface Companion {
   attachShelf(shelf: CompanionShelf): void;
   // Plan 016, unit L6c (b): each companion simulation once, in the tabs' order: its key (the `frame` its entries carry)
   // and its adapter. The statement card's picker reads their saved runs (features/flood-statement.ts).
-  readonly sims: readonly { readonly sim: string; readonly adapter: SimAdapter }[];
+  // Plan 019, unit G4: + `pages`, the companion's pages the tabs show (hosted statements, features/flood-statement.ts).
+  readonly sims: readonly { readonly sim: string; readonly adapter: SimAdapter; readonly pages: readonly string[] }[];
 }
 
 // Plan 016, unit L6c: what the companion needs of the shelf (saved-runs.ts `SavedRuns`).
@@ -519,6 +520,7 @@ export function prepareCompanion(ctx: CompanionContext, pageId: string, search: 
   };
 
   // Plan 016, unit L6c (b): each companion simulation once (two setups of the Lab share one frame key, L3).
-  const sims = companionSims.map((sim) => ({ sim, adapter: chosen.companions.find((c) => c.sim === sim)!.adapter }));
+  // Plan 019, unit G4: with the pages each simulation's tabs show.
+  const sims = companionSims.map((sim) => ({ sim, adapter: chosen.companions.find((c) => c.sim === sim)!.adapter, pages: chosen.companions.filter((c) => c.sim === sim).map((c) => c.page.id) }));
   return { targets, mount, attachShelf, mountTour, sims };
 }
