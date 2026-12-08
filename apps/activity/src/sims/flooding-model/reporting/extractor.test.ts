@@ -5,9 +5,10 @@
 import { describe, expect, it } from "vitest";
 import type { EvidenceEntry, StreamEvent } from "@hazbot/contracts";
 import { DESCRIPTORS, itemProblem, type EvidenceItem } from "@hazbot/reporting";
-import { createFloodExtractor, floodExtractor, type RevisitSource } from "./extractor";
+import { createFloodExtractor, floodExtractor, type LinkedSource, type RevisitSource } from "./extractor";
 import { floodEntries, floodRecord } from "./fixtures.testkit";
 import { stanceRecord } from "./stances.testkit";
+import { LINKED, both, labOnly } from "./linked.testkit";
 
 interface Setup {
   rain?: string;
@@ -64,7 +65,7 @@ const synthetic: RevisitSource = (entries) => {
   const [a, z] = [answers[0]!, answers[1]!];
   return [{ claim: "ST-F-005", earlierSeq: a.seq, seq: z.seq, posedSeq: (z as { posedSeq: number }).posedSeq, startedSeq: starts[1]!.seq, momentSeq: ends[1]!.seq }];
 };
-const ENTRY_CASES: Record<string, { page: string; yes: () => EvidenceEntry[]; no: () => EvidenceEntry[]; revisits?: RevisitSource }> = {
+const ENTRY_CASES: Record<string, { page: string; yes: () => EvidenceEntry[]; no: () => EvidenceEntry[]; revisits?: RevisitSource; linked?: LinkedSource; sid?: string }> = {
   "gave-a-reason-for-a-stance": {
     page: "a2p1",
     yes: () => { const b = stanceRecord("a2p1"); b.why(b.answer(b.pose("ST-F-001"), "wonder"), "invented"); return b.entries(); },
@@ -86,9 +87,12 @@ const ENTRY_CASES: Record<string, { page: string; yes: () => EvidenceEntry[]; no
     yes: () => { const b = stanceRecord("a4p5"); b.answer(b.pose("ST-F-036"), "agree", { noEvidence: "not-seen-yet" }); return b.entries(); },
     no: () => { const b = stanceRecord("a4p5"); b.answer(b.pose("ST-F-036"), "agree", { noEvidence: "cannot-show" }); return b.entries(); },
   },
+  // Plan 019, unit G2c: an idea on the open page carrying a Lab item and a flood run; the source is plan 016's fold
+  // (linked.testkit.ts). Literal items and the other cases are in extractor-linked.test.ts.
+  "linked-mechanism-and-effect-with-evidence": { page: "open", sid: "companion-synthetic-1", linked: LINKED, yes: both, no: labOnly },
 };
-const firedIn = (entries: readonly EvidenceEntry[], page: string, d: string, revisits?: RevisitSource) =>
-  createFloodExtractor({ revisits }).extract(floodRecord(entries, "synthetic-flood-r1", page)).filter((i) => i.descriptor === d);
+const firedIn = (entries: readonly EvidenceEntry[], page: string, d: string, revisits?: RevisitSource, linked?: LinkedSource, sid = "synthetic-flood-r1") =>
+  createFloodExtractor({ revisits, linked }).extract(floodRecord(entries, sid, page)).filter((i) => i.descriptor === d);
 
 describe("flood: each descriptor only flood emits fires on one record and not on another", () => {
   it("every flood-only descriptor has a case", () => {
@@ -97,10 +101,10 @@ describe("flood: each descriptor only flood emits fires on one record and not on
   });
   for (const [id, c] of Object.entries(ENTRY_CASES)) {
     it(id, () => {
-      const yes = firedIn(c.yes(), c.page, id, c.revisits);
+      const yes = firedIn(c.yes(), c.page, id, c.revisits, c.linked, c.sid);
       expect(yes.length).toBeGreaterThan(0);
       for (const i of yes) expect(itemProblem(i)).toBeNull();
-      expect(firedIn(c.no(), c.page, id, c.revisits)).toEqual([]);
+      expect(firedIn(c.no(), c.page, id, c.revisits, c.linked, c.sid)).toEqual([]);
     });
   }
   for (const [id, c] of Object.entries(CASES)) {
