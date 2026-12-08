@@ -180,9 +180,9 @@
     {
       "id": "GAP-F-13",
       "kind": "about-group",
-      "missing": "Not a gap in itself: 15 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05.)",
+      "missing": "Not a gap in itself: 17 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07.)",
       "evidence": {
-        "statements": ["ST-F-003", "ST-F-007", "ST-F-012", "ST-F-013", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-022", "ST-F-024", "ST-F-025", "ST-F-033", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041"]
+        "statements": ["ST-F-003", "ST-F-007", "ST-F-012", "ST-F-013", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-022", "ST-F-024", "ST-F-025", "ST-F-033", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041", "ST-F-043", "ST-F-044"]
       },
       "authoring": "No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.",
       "wouldNeed": 0,

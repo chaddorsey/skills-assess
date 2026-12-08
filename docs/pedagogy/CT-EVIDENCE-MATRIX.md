@@ -28,9 +28,9 @@ Statements by claim kind, per simulation. A statement is counted under every sim
 | Wildfire | 12 | 6 | 2 | 11 | 0 | 23 | 54 |
 | Flood | 10 | 6 | 3 | 6 | 1 | 16 | 42 |
 | Connected Bio | 9 | 5 | 0 | 22 | 2 | 17 | 55 |
-| All statements (each once) | 31 | 17 | 5 | 39 | 3 | 53 | 148 |
+| All statements (each once) | 31 | 17 | 5 | 39 | 3 | 55 | 150 |
 
-**Unclassified: 53 statement(s) fit none of the five kinds.** They are not forced into one. This is a bail-out of goal one, for the owner to rule on.
+**Unclassified: 55 statement(s) fit none of the five kinds.** They are not forced into one. This is a bail-out of goal one, for the owner to rule on.
 
 | About | Count | Statements | What that means |
 |---|---:|---|---|
@@ -41,7 +41,7 @@ Statements by claim kind, per simulation. A statement is counted under every sim
 | risk-and-consequence | 7 | ST-F-012, ST-F-013, ST-F-016, ST-F-017, ST-F-022, ST-F-033, ST-W-033 | What risk is made of (likelihood and what there is to lose) and who a hazard harms; the models compute water or fire, not harm. Could be read as interaction claims (two factors decide risk together) if the owner prefers. |
 | certainty-and-decision | 2 | ST-F-018, ST-F-024 | Stating how sure one is, or deciding what to do under uncertainty. |
 | definition-or-structure | 7 | ST-C-013, ST-C-025, ST-C-030, ST-C-032, ST-C-044, ST-W-025, ST-W-026 | What a word or a measure means, or a fact about parts (what DNA a cell holds, how many copies), with no cause or effect named. |
-| outside-the-model | 1 | ST-W-046 | How things start or what they are worth in the world, which the model does not represent. |
+| outside-the-model | 3 | ST-F-043, ST-F-044, ST-W-046 | How things start or what they are worth in the world, which the model does not represent. |
 
 ## 2. Evidence kinds, per simulation
 

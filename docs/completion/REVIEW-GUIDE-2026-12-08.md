@@ -94,3 +94,42 @@ Pictures for each unit are in `docs/completion/019-<unit>-shots/` (M1, M2, G2b, 
 - W1m marks with the opening on, at other viewport sizes, during tours, with reduced motion.
 - Two Lab setups in one browser session (G2b, unit-tested only).
 - The linked item on the class view and the systems page (only the learner card was checked).
+
+## Owner's answers on the hand-over page (2026-12-08, verbatim)
+
+"I just reviewed that page -- take all untouched as confirmed." The page (https://claude.ai/artifact/KjqhBDAejzjAoMdX4tnrsT)
+keeps its choices in the owner's browser only; no pasted answers and no comment threads reached the orchestrator, so
+every decision is read as its best guess, confirmed:
+
+1. A: apply both held G2a patches; the owner allows the fixture and schema rewrite.
+2. A: draft P1–P3 (reveal and placement for ST-F-043/044) for the owner's approval.
+3. A: Lab runs per setup: leave until the owner names the setups.
+4. B: hide the dash in the Lab picker's "Run 1 —" until the set-up words exist.
+5. A: permeability key shown twice: accept for now.
+6. A: add an attach control on flood's words box, mirroring wildfire's thinking box.
+7. A: linked pieces stay ideas only.
+8. A: `situations=1` stays in the Lab's defaults.
+9. A: Lab triads stay drafts on the Lab pages.
+10. A: diagnose the intermittent `wildfire-resources` test 4 next.
+11. A: reading "build it now" as covering the pinned-test line is fine.
+12. A: flood page tours stay without `tour:<page>` moves.
+
+If the owner later pastes changed answers, those win and this section is corrected with them.
+
+## Owner's answers on P1–P3 and the Lab rows (2026-12-08, verbatim)
+
+"P1 - a; P2 - a; P3 - b; you may change these all. Rows yes."
+
+Read by the orchestrator as:
+- **P1 = (a):** enter ST-F-044's Lab reveal entry on a2p5 as drafted, moment `water-table-at-surface`
+  (`docs/pedagogy/review/statements-flood-additions-2026-12-07.md`, G3a's P1).
+- **P2 = (a):** enter ST-F-043's Lab reveal entry on a2p5, after a measuring unit confirms in the browser that water
+  landing on a2p5's banks reaches the river; the measuring unit drafts the new seen-enough moment and its reader. If the
+  measurement shows it does not, bail out and report.
+- **P3 = (b):** pose them on the Lab's a2p5 (after ST-F-010, ST-F-034, in flood's table order) AND on the open flood
+  page with the Lab tab (`companion=lab:…`).
+- **"you may change these all":** the owner allows the claim map, claims and reach fixtures, flood snapshot schemas and
+  named test edits these entries move (as hand-over item 1A did). Replay and H2 must still be measured; a moved pin
+  needs a diff showing only these entries' rows.
+- **"Rows yes":** the plan 016 L8 Lab rows (R-lab-card, R-lab-tour, R-co-model-tab, R-co-link) and the Lab ladder are
+  APPROVED; they run without `drafts=1`. The Lab triads (TR-F-L1/L2) on the Lab pages are NOT covered (item 9A stands).

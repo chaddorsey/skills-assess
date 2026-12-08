@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
-import { AWAITING_REVIEW, DEFAULT_OUT, TABLES, build, buildPaths, checkCommitted, edgesOf, inputsOf, render, run, triadsOf } from './pedagogy-claims-paths-table.mjs';
+import { AWAITING_REVIEW, DEFAULT_OUT, TABLES, build, buildPaths, checkCommitted, edgesOf, inputsOf, render, run, triadsOf, withEnteredRoutes } from './pedagogy-claims-paths-table.mjs';
 
 const json = (f) => JSON.parse(readFileSync(path.join(ROOT, f), 'utf8'));
 
@@ -22,7 +22,10 @@ test('two runs write identical bytes, and the committed file is what the generat
 test('every authored edge, group and triad is carried, in order; only reviewed requires edges gate', () => {
   for (const { sim, short } of TABLES) {
     const f = inputsOf(short);
-    const deps = json(f.deps);
+    // Unit G2a (owner's L5 marks, sheet row 12 (a); was `const deps = json(f.deps);`): the authored edges and groups,
+    // then the route groups `labProposals.routesEntered` lists (flood: DE-F-L01, DE-F-L02 appended after the file's own
+    // edges; ANY-F-034-routes, ANY-F-035-routes after ANY-F-028-routes). Wildfire lists none: exactly its file.
+    const deps = withEnteredRoutes(short, json(f.deps));
     const triads = json(f.triads);
     const p = buildPaths(sim, short);
     assert.deepEqual(p.edges.map((e) => e.id), deps.edges.map((e) => e.id));

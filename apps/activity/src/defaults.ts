@@ -43,6 +43,9 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["starters", "1"],
     ["open-statements", "1"],
     ["nextpage", "1"],
+    // Plan 019, unit G3b: NOT `attach=1` (features/attach-control.ts). Tried appended here; with the whole profile the
+    // attach group's height pushed e2e/flood-saved-runs.spec.ts's first shelf card 11 px out of the shelf at 1440x900
+    // (608.17 > 597), so it stays off by default until the owner decides placement (docs/completion/019-G3b.md).
   ],
   "wildfire-model": [
     ["engine", "causal"],

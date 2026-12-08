@@ -22,9 +22,9 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 
 | | Count |
 |---|---|
-| Approved statements | 41 |
+| Approved statements | 43 |
 | Claims (this sheet) | 26 |
-| "About" statements (not claims; listed at the end) | 15 |
+| "About" statements (not claims; listed at the end) | 17 |
 | Claims of kind effect | 10 |
 | Claims of kind condition | 6 |
 | Claims of kind interaction | 3 |
@@ -42,7 +42,7 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 
 - FLOOD_SETTINGS (apps/activity/src/sims/flooding-model/reporting/dimensions.ts): `rain-amount`, `storm-length`, `starting-water-level`, `time-period`, `levees`
 - FLOOD_GRAPH_SERIES (packages/contracts/src/sims/flooding-model.ts): `flood-area`
-- FLOOD_REGION_NAMES (packages/contracts/src/sims/flooding-model.ts): `gauge-1`, `gauge-2`, `gauge-3`
+- FLOOD_REGION_NAMES (packages/contracts/src/sims/flooding-model.ts): `gauge-1`, `gauge-2`, `gauge-3`, `river-at-gauge-1`, `river-at-gauge-2`, `river-at-gauge-3`, `poi-general-store`, `poi-brookside-university`, `poi-retirement-village`, `poi-bend-elementary`, `poi-grocery-store`, `poi-hospital`, `poi-airport`, `poi-3d-movie-theater`, `poi-silver-high-school`, `poi-riverdale-mall`, `poi-amusement-park`
 - FloodOutcome fields (apps/activity/src/sims/flooding-model/run-data.ts): `timeInDays`, `timeInHours`, `floodAreaAcresAtEnd`, `baselineGaugeReadings`, `finalGaugeReadings`, `leveeWaterLevels`
 
 **When evidence settles the model.** A tested_by entry for this simulation with no `needs` (an experiment in this
@@ -574,3 +574,5 @@ model's limits and so on, and are kept apart from the claims (decision D1). List
 | ST-F-038 | variation | MC-F-100yr-schedule | A 500-year flood comes once every 500 years, so another one cannot come soon. | |
 | ST-F-039 | variation | MC-R-event-due | If there has not been a big flood for a long time, one is due soon. | |
 | ST-F-041 | variation | K-LP-F-C5 | The bigger a flood is, the less often a flood that big happens. | |
+| ST-F-043 | outside-the-model | MC-F-rain-only-in-river | Rain makes a river rise only when it falls straight into the river. | |
+| ST-F-044 | outside-the-model | MC-F-groundwater-lake | Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock. | |
