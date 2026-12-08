@@ -3,8 +3,10 @@
 **Generated** by `node scripts/pedagogy-situations.mjs` from `docs/pedagogy/store/authored/situations-wildfire.json`. Do not edit by hand: the owner's marks
 are entered in that file and the sheet is generated again.
 
-**Status:** PROPOSED; reviewed by the owner: no. Nothing here runs without `situations=1` on a
+**Status:** APPROVED; reviewed by the owner: yes. Nothing here runs without `situations=1` on a
 wildfire page (with `engine=causal` and `claims=1`), and `situations=1` is in no defaults profile for wildfire.
+
+**The owner's review** (2026-12-07, the owner): Answered on the G2 review page (https://claude.ai/artifact/R6jx6t2WvrJkt17AMpjDRQ), item 1 of the owner's G2 answers, recorded verbatim in docs/completion/019-G2-review.md, section "Owner's answers (2026-12-07, verbatim, pasted from the G2 review page ...)", with what each letter means. Entered by unit M1 (docs/completion/019-M1.md). The owner's answer, verbatim: 1. Wildfire situations: 1a=B, 1b=A, 1c=A Applied: 1a=B: the coexistence rule is option B, as built at F4b (the table chooses wildfire's cards; the engine keeps its prompts, hints and questions, statementPosing "external"). 1b=A: row R-card as described (it may pose every approved unanswered statement of the page). 1c=A: the parameters are flood's numbers with the two exceptions (d7.signs "never" where flood's is "preferred"; d8.pausedPastPeak false where flood's is true), as built. Each is the option already built, so nothing that runs changed; situations=1 stays out of every defaults profile.
 
 **What the table is** (plan 019, section 6a: OD6 reversed, "wildfire moves onto the common situations framework"):
 flood's situations scheduler (plan 018 S1, S2) run over wildfire's facts. Rows raise candidates at moments; the
@@ -25,7 +27,7 @@ or a question. A line left blank stays as proposed.
   - C: both choose; whichever is due first poses (no suppression). Two posers for one card: the engine's once-a-visit rule would then decide which, by timing alone.
   - D: the table only advises (its decisions on the debug handle), the engine's policy acts as before.
 - **Best guess:** B: the closer reading of "only the engine's posing is suppressed"; the owner's ruling of 2026-12-07 allows an engine change that adds inquiry scaffolding and is general, so the student keeps the engine's prompts and hints and the table still poses the one card. A (one chooser, all of the policy off) remains the choice if the owner prefers one source per page.
-- **Owner:**
+- **Owner:** B (1a=B, 2026-12-07): the table chooses wildfire's cards; the engine keeps its prompts, hints and questions (as built, F4b).
 
 ---
 
@@ -39,7 +41,7 @@ or a question. A line left blank stays as proposed.
   - B: as A, but only misconception (rival) statements, since the engine's rules pose a knowledge statement only beside a rival already posed.
   - C: drop the row (no situations on wildfire).
 - **Best guess:** A: the engine's own rules already order rival before knowledge; B would duplicate them in the table.
-- **Owner:**
+- **Owner:** A (1b=A, 2026-12-07): R-card may pose every approved unanswered statement of the page.
 
 ---
 
@@ -52,7 +54,7 @@ or a question. A line left blank stays as proposed.
   - moment (flood's answer)
   - reach: checkPick, which refuses a claim already evidenced
 - **Best guess:** moment, flood's answer.
-- **Owner:**
+- **Owner:** A (1c=A, 2026-12-07): flood's numbers with the two exceptions; as built, moment.
 
 ### D4: {"maxMoves":2,"maxCards":1,"quietMs":20000,"promptsCount":false}
 
@@ -61,7 +63,7 @@ or a question. A line left blank stays as proposed.
   - flood's numbers
   - other numbers
 - **Best guess:** flood's numbers.
-- **Owner:**
+- **Owner:** A (1c=A, 2026-12-07): flood's numbers with the two exceptions; as built, {"maxMoves":2,"maxCards":1,"quietMs":20000,"promptsCount":false}.
 
 ### D5: priority
 
@@ -70,7 +72,7 @@ or a question. A line left blank stays as proposed.
   - priority
   - first-come
 - **Best guess:** priority.
-- **Owner:**
+- **Owner:** A (1c=A, 2026-12-07): flood's numbers with the two exceptions; as built, priority.
 
 ### D6: run-can-bear
 
@@ -79,7 +81,7 @@ or a question. A line left blank stays as proposed.
   - run-can-bear
   - always
 - **Best guess:** run-can-bear (unread).
-- **Owner:**
+- **Owner:** A (1c=A, 2026-12-07): flood's numbers with the two exceptions; as built, run-can-bear.
 
 ### D7: {"side":"knowledge","signs":"never"}
 
@@ -88,7 +90,7 @@ or a question. A line left blank stays as proposed.
   - knowledge / never
   - knowledge / preferred (a single sign: retired)
 - **Best guess:** knowledge / never.
-- **Owner:**
+- **Owner:** A (1c=A, 2026-12-07): flood's numbers with the two exceptions; as built, {"side":"knowledge","signs":"never"}. This is one of the two exceptions: signs "never" where flood's is "preferred".
 
 ### D8: {"pausedPastPeak":false,"heldToNextEntry":true}
 
@@ -97,7 +99,7 @@ or a question. A line left blank stays as proposed.
   - false / true
   - false / false
 - **Best guess:** false / true.
-- **Owner:**
+- **Owner:** A (1c=A, 2026-12-07): flood's numbers with the two exceptions; as built, {"pausedPastPeak":false,"heldToNextEntry":true}. This is one of the two exceptions: pausedPastPeak false where flood's is true.
 
 ### D9: first-act
 
@@ -106,7 +108,7 @@ or a question. A line left blank stays as proposed.
   - first-act
   - returned-only
 - **Best guess:** first-act (unread).
-- **Owner:**
+- **Owner:** A (1c=A, 2026-12-07): flood's numbers with the two exceptions; as built, first-act.
 
 ### D10: approved
 
@@ -115,7 +117,7 @@ or a question. A line left blank stays as proposed.
   - approved
   - withheld
 - **Best guess:** approved (unread).
-- **Owner:**
+- **Owner:** A (1c=A, 2026-12-07): flood's numbers with the two exceptions; as built, approved.
 
 ---
 

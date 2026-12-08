@@ -24,8 +24,11 @@
 // wildfire's reader does not fire (WILDFIRE_TRIGGERS), or names a move wildfire's carrier cannot carry
 // (WILDFIRE_ROW_MOVES: the engine card's existing pose:card; apps/activity's test checks it is a move of contracts'
 // MOVES with the `rule` channel and approved-table words); a row has a point to drop (wildfire raises no point), a new
-// move, or no options or best guess; the coexistence rule has no options or best guess. Output bytes depend on the
-// input only.
+// move, or no options or best guess; the coexistence rule has no options or best guess. Unit M1 (the owner's G2 marks,
+// 2026-12-07; docs/completion/019-M1.md): an `owner` (the owner's mark, as the sheet's Owner line shows it) on the
+// coexistence rule, a row or a parameter is a non-empty string; an APPROVED file has an owner mark on every one of them
+// and a `review` record (date, by, how, the owner's answer verbatim, how it was applied); a PROPOSED file has neither.
+// Output bytes depend on the input only.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -111,6 +114,17 @@ export function checkSituations({ doc }) {
     if (!hasChoices(r)) e(`${id}: no options or best guess`);
   }
   if (!Array.isArray(doc.notBuilt)) e('notBuilt is not a list');
+  // Unit M1: the owner's marks. Each answerable entry (coexistence, every row, every parameter) carries its mark when
+  // the file is APPROVED, and none while it is PROPOSED.
+  const answerable = [['coexistence', c ?? {}], ...(doc.rows || []).map((r) => [r.id, r]), ...basis.map((b) => [b.decision, b])];
+  for (const [name, x] of answerable) {
+    if (x.owner !== undefined && (typeof x.owner !== 'string' || !x.owner)) e(`${name}: owner is not the owner's mark`);
+    if (approved && x.owner === undefined) e(`${name}: APPROVED with no owner mark`);
+    if (proposed && x.owner !== undefined) e(`${name}: an owner mark on a PROPOSED file`);
+  }
+  const rv = doc.review;
+  if (approved && (!isObj(rv) || ['date', 'by', 'how', 'answer', 'applied'].some((k) => typeof rv[k] !== 'string' || !rv[k]))) e('APPROVED with no review record (date, by, how, answer, applied)');
+  if (proposed && rv !== undefined) e('a review record on a PROPOSED file');
   return errs;
 }
 
@@ -160,6 +174,8 @@ const letters = (options, L) => {
   for (const o of options) L.push(`  - ${o}`);
 };
 const show = (v) => (typeof v === 'object' ? JSON.stringify(v) : String(v));
+// Unit M1: the owner's mark on its line (empty while PROPOSED).
+const ownerLine = (x) => (x.owner ? `- **Owner:** ${x.owner}` : '- **Owner:**');
 
 export function renderSheet({ doc }) {
   const L = [
@@ -171,6 +187,7 @@ export function renderSheet({ doc }) {
     `**Status:** ${doc.status}; reviewed by the owner: ${doc.reviewed_by_owner ? 'yes' : 'no'}. Nothing here runs without \`situations=1\` on a`,
     'wildfire page (with `engine=causal` and `claims=1`), and `situations=1` is in no defaults profile for wildfire.',
     '',
+    ...(doc.review ? [`**The owner's review** (${doc.review.date}, ${doc.review.by}): ${doc.review.how} The owner's answer, verbatim: ${doc.review.answer} Applied: ${doc.review.applied}`, ''] : []),
     "**What the table is** (plan 019, section 6a: OD6 reversed, \"wildfire moves onto the common situations framework\"):",
     "flood's situations scheduler (plan 018 S1, S2) run over wildfire's facts. Rows raise candidates at moments; the",
     'scheduler decides which are delivered under the budget. No row has words of its own: a card poses an owner-approved',
@@ -187,7 +204,7 @@ export function renderSheet({ doc }) {
     '- **Options:**',
   ];
   letters(doc.coexistence.options, L);
-  L.push(`- **Best guess:** ${doc.coexistence.bestGuess}`, '- **Owner:**', '');
+  L.push(`- **Best guess:** ${doc.coexistence.bestGuess}`, ownerLine(doc.coexistence), '');
   for (const r of doc.rows) {
     L.push('---', '', `## Row ${r.id} (${r.situation})`, '');
     L.push(`- **Raised at:** ${r.when.join(', ')}; **move:** \`${r.move}\`; **card:** ${r.card ? 'yes' : 'no'}; **priority:** ${r.priority}; **check:** ${r.check}.`);
@@ -195,7 +212,7 @@ export function renderSheet({ doc }) {
     L.push(`- **Why:** ${r.basis}`);
     L.push('- **Options:**');
     letters(r.options, L);
-    L.push(`- **Best guess:** ${r.bestGuess}`, '- **Owner:**', '');
+    L.push(`- **Best guess:** ${r.bestGuess}`, ownerLine(r), '');
   }
   L.push('---', '', "## The parameters (flood's decisions D3 to D10, read for wildfire)", '');
   for (const b of doc.defaultsBasis) {
@@ -203,7 +220,7 @@ export function renderSheet({ doc }) {
     L.push(`- **Why:** ${b.basis}`);
     L.push('- **Options:**');
     letters(b.options, L);
-    L.push(`- **Best guess:** ${b.bestGuess}`, '- **Owner:**', '');
+    L.push(`- **Best guess:** ${b.bestGuess}`, ownerLine(b), '');
   }
   L.push('---', '', '## Not built (for the record; nothing to answer unless you want one)', '');
   L.push('| What | Why not |', '|---|---|');

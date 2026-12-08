@@ -34,10 +34,11 @@ const world = (page = "a2p5"): World => load({ page, policy: false, statements: 
 const posings = (w: World) => w.of("statement").filter((e): e is StatementPosedEntry => e.response === null);
 
 describe("the generated member (scripts/pedagogy-situations.mjs)", () => {
-  it("is the wildfire curriculum's situations member, PROPOSED, with the authored parameters and rows", () => {
+  // Unit M1 (owner's G2 marks, 2026-12-07; was "PROPOSED", status "PROPOSED", reviewed_by_owner false).
+  it("is the wildfire curriculum's situations member, APPROVED (M1), with the authored parameters and rows", () => {
     expect(wildfireCurriculum.situations).toBe(WILDFIRE_SITUATIONS);
-    expect(WILDFIRE_SITUATIONS.status).toBe("PROPOSED");
-    expect(AUTHORED.reviewed_by_owner).toBe(false);
+    expect(WILDFIRE_SITUATIONS.status).toBe("APPROVED");
+    expect(AUTHORED.reviewed_by_owner).toBe(true);
     expect(WILDFIRE_SCAFFOLD_DEFAULTS).toEqual(AUTHORED.defaults);
     const fields = ["id", "situation", "folds", "when", "move", "card", "priority", "check", "dropWhen", "newMove"];
     expect(WILDFIRE_SITUATION_ROWS).toEqual(AUTHORED.rows.map((r: Record<string, unknown>) => Object.fromEntries(fields.map((k) => [k, r[k]]))));

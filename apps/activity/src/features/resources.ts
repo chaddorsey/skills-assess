@@ -378,7 +378,21 @@ const line = (r: ScaffoldWordRow, text: string | undefined | null, search: strin
 // A card's title and text lines, or null when its title or any line may not be shown (a card is shown whole or not
 // at all, TD5: "a feature whose wording is not approved is invisible, not half-shown").
 // R2: a title row with no parts (W9-hazard, W9-impact: one string each) is its one string.
-export function cardLines(c: ResourceCard, search: string, table: WordingTable = FLOOD_SCAFFOLD_WORDS): { readonly title: ResourceLine; readonly lines: readonly ResourceLine[] } | null {
+// Unit M1 (the owner's G2 mark 10a, 2026-12-07): `tray`, present only when the offer names a `trayRow`, is that row's
+// one string, the tray item's short label (the larger view keeps the title); when it may not be shown, neither may the
+// card.
+export interface ResourceWords {
+  readonly title: ResourceLine;
+  readonly lines: readonly ResourceLine[];
+  readonly tray?: ResourceLine;
+}
+const withTray = (o: { readonly trayRow?: string }, w: Omit<ResourceWords, "tray">, search: string, table: WordingTable): ResourceWords | null => {
+  if (o.trayRow === undefined) return w;
+  const r = rowOf(o.trayRow, table);
+  const tray = line(r, r.text, search);
+  return tray === null ? null : { ...w, tray };
+};
+export function cardLines(c: ResourceCard, search: string, table: WordingTable = FLOOD_SCAFFOLD_WORDS): ResourceWords | null {
   const t = rowOf(c.titleRow, table);
   const title = line(t, t.parts[0] ?? t.text, search);
   if (title === null) return null;
@@ -388,16 +402,16 @@ export function cardLines(c: ResourceCard, search: string, table: WordingTable =
     const l = i === 0 && id === c.titleRow ? line(r, r.parts[1], search) : line(r, r.text, search);
     if (l !== null) lines.push(l);
   });
-  return lines.length === c.textRows.length ? { title, lines } : null;
+  return lines.length === c.textRows.length ? withTray(c, { title, lines }, search, table) : null;
 }
 
 // The note's title and lines, or null when any may not be shown.
-export function noteLines(n: ResourceNoteSpec, search: string, table: WordingTable = FLOOD_SCAFFOLD_WORDS): { readonly title: ResourceLine; readonly lines: readonly ResourceLine[] } | null {
+export function noteLines(n: ResourceNoteSpec, search: string, table: WordingTable = FLOOD_SCAFFOLD_WORDS): ResourceWords | null {
   const t = rowOf(n.titleRow, table);
   const title = line(t, t.text, search);
   if (title === null) return null;
   const lines = n.lineRows.map((id) => line(rowOf(id, table), rowOf(id, table).text, search));
-  return lines.every((l) => l !== null) ? { title, lines: lines as ResourceLine[] } : null;
+  return lines.every((l) => l !== null) ? withTray(n, { title, lines: lines as ResourceLine[] }, search, table) : null;
 }
 
 // A dispute's signs on `page` for these siblings: each sign's statement words (an approved statement, never copied
@@ -603,6 +617,7 @@ export function mountResources(
     ctx.surface.root.appendChild(tray);
     return tray;
   };
+  // Unit M1: `title` is the tray item's words: the offer's short label (`words.tray`) when it names one, else its title.
   const trayItem = (testId: "resource-card" | "resource-note", o: ResourceCard | ResourceNoteSpec, title: ResourceLine): HTMLButtonElement => {
     const b = document.createElement("button");
     b.type = "button";
@@ -700,7 +715,7 @@ export function mountResources(
   const noteWords = noteLines(noteSpec, search, wording);
   let note: HTMLElement | null = null;
   if (noteWords !== null) {
-    note = trayItem("resource-note", noteSpec, noteWords.title);
+    note = trayItem("resource-note", noteSpec, noteWords.tray ?? noteWords.title);
     ensureTray().appendChild(note);
   }
   const cards = new Map<string, HTMLElement>();
@@ -720,7 +735,7 @@ export function mountResources(
     if (o === undefined || o.kind !== "card") continue;
     const words = cardLines(o, search, wording);
     if (words === null) continue;
-    const el = trayItem("resource-card", o, words.title);
+    const el = trayItem("resource-card", o, words.tray ?? words.title);
     placeCard(el);
     cards.set(id, el);
   }
@@ -774,11 +789,12 @@ export function mountResources(
     if (o.kind === "card") {
       const words = cardLines(o, search, wording);
       if (words === null || cards.has(id)) return false;
-      el = trayItem("resource-card", o, words.title);
+      el = trayItem("resource-card", o, words.tray ?? words.title);
       // Newest first, under the note.
       placeCard(el);
       cards.set(id, el);
-      rows = [words.title.row, ...words.lines.map((l) => l.row)];
+      // Unit M1: a short tray label's row is listed last (absent for every offer without one, so their logs are as before).
+      rows = [words.title.row, ...words.lines.map((l) => l.row), ...(words.tray ? [words.tray.row] : [])];
     } else {
       if (note === null) return false;
       el = note;

@@ -73,7 +73,8 @@ describe("R2: wildfire's cards and note in the tray", () => {
     expect(wildfireCurriculum.wording).toBe(WILDFIRE_SCAFFOLD_WORDS);
     const ids = new Set(WILDFIRE_SCAFFOLD_WORDS.map((r) => r.id));
     for (const o of WILDFIRE_RESOURCES) {
-      const named = o.kind === "card" ? [o.titleRow, ...o.textRows] : o.kind === "note" ? [o.titleRow, ...o.lineRows] : [];
+      // Unit M1: with each offer's trayRow (the tray's short label), when it names one.
+      const named = o.kind === "card" ? [o.titleRow, ...o.textRows, ...(o.trayRow ? [o.trayRow] : [])] : o.kind === "note" ? [o.titleRow, ...o.lineRows, ...(o.trayRow ? [o.trayRow] : [])] : [];
       for (const id of named) expect(ids.has(id), id).toBe(true);
     }
     // Changed: owner 2026-12-07, plan 019 6e (W5-W-risk-words as three cards). Was: [..., "suppression", "risk-words", "smoke", ...].
@@ -102,6 +103,41 @@ describe("R2: wildfire's cards and note in the tray", () => {
       "It shows the land from above. It does not show what happens on the forest floor.",
       "The wind here stays the same for the whole run. Real winds can change.",
     ]);
+  });
+
+  // Unit M1 (the owner's G2 answer 10a=A, 2026-12-07): the three risk-word cards' tray labels are "Hazard", "Impact" and
+  // "Risk" (rows W5-W-<word>-label, approved); the larger view keeps each card's approved string as its title. No other
+  // offer names a tray row.
+  it("M1: the three risk-word cards' tray labels are Hazard, Impact and Risk; each view keeps the card's own approved words", async () => {
+    expect(WILDFIRE_RESOURCES.filter((o) => o.kind !== "dispute" && o.trayRow !== undefined).map((o) => [o.id, (o as ResourceCard).trayRow])).toEqual([
+      ["hazard-word", "W5-W-hazard-label"],
+      ["impact-word", "W5-W-impact-label"],
+      ["risk-word", "W5-W-risk-label"],
+    ]);
+    const words = ["hazard-word", "impact-word", "risk-word"].map((id) => cardLines(cards(WILDFIRE_RESOURCES).find((c) => c.id === id)!, "?resources=1", WILDFIRE_SCAFFOLD_WORDS)!);
+    expect(words.map((w) => [w.tray?.row, w.tray?.text, w.tray?.draft])).toEqual([
+      ["W5-W-hazard-label", "Hazard", false],
+      ["W5-W-impact-label", "Impact", false],
+      ["W5-W-risk-label", "Risk", false],
+    ]);
+    expect(FLOOD_RESOURCES.some((o) => o.kind !== "dispute" && o.trayRow !== undefined)).toBe(false);
+    const m = mountWildfire("a2p3", "?resources=1");
+    m.answer("ST-W-033", "agree");
+    await m.h.idle();
+    // ST-W-033 also brings the impacts card (its own trigger), whose tray item keeps its title.
+    expect(trayTitles().sort()).toEqual(["Hazard", "Impact", "Risk", "What wildfires can do"]);
+    const full: Record<string, string> = {
+      "hazard-word": "Hazard: anything that can harm people or the environment; for wildfires, fire and smoke.",
+      "impact-word": "Impact: what a hazard does, such as homes burning.",
+      "risk-word": "Risk: how likely a hazard is to cause an impact.",
+    };
+    for (const [id, title] of Object.entries(full)) {
+      (app.querySelector(`[data-card="${id}"]`) as HTMLButtonElement).click();
+      const view = app.querySelector('[data-testid="resource-view"]')!;
+      expect(view.querySelector('[data-testid="resource-view-title"]')!.textContent).toBe(title);
+      expect(view.querySelectorAll("p")).toHaveLength(0);
+    }
+    expect(app.querySelector("[data-wording]")).toBeNull();
   });
 
   it("mounts on a wildfire page: the tray is wildfire's, the note is in it from the start, unmarked, and nobody is ushered", async () => {

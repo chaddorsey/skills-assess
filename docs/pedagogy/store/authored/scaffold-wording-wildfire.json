@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 019, unit R2: the wildfire resource wording (rows W5-W-* cards and W6-W-* the \"About this model\" note), from R0's proposals (tools/wildfire-data/concept-map.json `proposals`, cells where, a, b, source, flag copied unchanged except W5-W-uphill-why, whose cells are the orchestrator's draft in docs/completion/019-R1.md) and the owner's marks recorded verbatim in docs/completion/019-R1.md. An approved row's words are the owner's choice applied as 019-R1.md reads it (`reading`); every sentence of an approved string is in the row's A or B cell (checked by scripts/pedagogy-scaffold-wording.mjs). Amended 2026-12-07 (owner, plan 019 section 6e): the draft row W5-W-risk-words is replaced by three approved rows W5-W-hazard, W5-W-impact and W5-W-risk, each carrying W5-W-risk-words' cells unchanged; their strings are in flood's W9 form (\"Hazard: ...\"), checked against B's label and quoted words. The filled review sheet docs/pedagogy/review/wildfire-resources.md is never regenerated. Generated: packages/contracts/src/statements/scaffold-wording-wildfire.ts (WILDFIRE_SCAFFOLD_WORDS).",
+  "_about": "Plan 019, unit R2: the wildfire resource wording (rows W5-W-* cards and W6-W-* the \"About this model\" note), from R0's proposals (tools/wildfire-data/concept-map.json `proposals`, cells where, a, b, source, flag copied unchanged except W5-W-uphill-why, whose cells are the orchestrator's draft in docs/completion/019-R1.md) and the owner's marks recorded verbatim in docs/completion/019-R1.md. An approved row's words are the owner's choice applied as 019-R1.md reads it (`reading`); every sentence of an approved string is in the row's A or B cell (checked by scripts/pedagogy-scaffold-wording.mjs). Amended 2026-12-07 (owner, plan 019 section 6e): the draft row W5-W-risk-words is replaced by three approved rows W5-W-hazard, W5-W-impact and W5-W-risk, each carrying W5-W-risk-words' cells unchanged; their strings are in flood's W9 form (\"Hazard: ...\"), checked against B's label and quoted words. The filled review sheet docs/pedagogy/review/wildfire-resources.md is never regenerated. Generated: packages/contracts/src/statements/scaffold-wording-wildfire.ts (WILDFIRE_SCAFFOLD_WORDS). Amended 2026-12-07 by unit M1 (docs/completion/019-M1.md; the owner's G2 answer 10a=A, docs/completion/019-G2-review.md): three approved rows W5-W-hazard-label, W5-W-impact-label and W5-W-risk-label hold the tray labels \"Hazard\", \"Impact\" and \"Risk\" of the three risk-word cards (the cards' trayRow); the cards' own rows W5-W-hazard, W5-W-impact and W5-W-risk are unchanged.",
   "date": "2026-12-07",
   "sim": "wildfire-model",
   "reviewSheet": "docs/pedagogy/review/wildfire-resources.md",
@@ -152,6 +152,60 @@
         "answer": "docs/completion/019-R1.md, row W5-W-risk-words: choice b; plan 019 section 6e (2026-12-07): three cards"
       },
       "reading": "B's first form, three cards, one per word (the owner, plan 019 section 6e, 2026-12-07: \"go with three cards and we'll see how that looks\"), each one string in flood's W9 form (\"Hazard: ...\", as W9-hazard, W9-impact, W9-risk), with B's quoted words for its word and nothing added; the wildland-fire line (B's second form) is not used; no pictures. One of three rows that replace the draft row W5-W-risk-words (A's words, draft until 2026-12-07); the where, a, b, source and flag cells are W5-W-risk-words' cells, copied unchanged."
+    },
+    {
+      "id": "W5-W-hazard-label",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "The tray item's short label of the card hazard-word (row W5-W-hazard), in place of the card's whole string; the larger view keeps W5-W-hazard's words as its title (apps/activity/src/curricula/wildfire-830/resources.ts, the card's trayRow).",
+      "a": "\"Hazard\"",
+      "b": "(none: without a label the tray item shows W5-W-hazard's whole string, as before 2026-12-07)",
+      "source": "The owner's G2 answer 10a=A (docs/completion/019-G2-review.md, \"Owner's answers (2026-12-07, verbatim ...)\": \"10a A: the three wildfire risk cards' tray labels become \\\"Hazard\\\", \\\"Impact\\\", \\\"Risk\\\".\"); the word is the label of W5-W-hazard's approved string in flood's W9 form.",
+      "flag": "label",
+      "text": "Hazard",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 10a: A"
+      },
+      "reading": "A, the owner's mark 10a=A: the tray label is \"Hazard\", exactly as the owner's answer gives it. Only the tray item's words change; the card's own approved row W5-W-hazard is unchanged (unit M1, docs/completion/019-M1.md)."
+    },
+    {
+      "id": "W5-W-impact-label",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "The tray item's short label of the card impact-word (row W5-W-impact), in place of the card's whole string; the larger view keeps W5-W-impact's words as its title (apps/activity/src/curricula/wildfire-830/resources.ts, the card's trayRow).",
+      "a": "\"Impact\"",
+      "b": "(none: without a label the tray item shows W5-W-impact's whole string, as before 2026-12-07)",
+      "source": "The owner's G2 answer 10a=A (docs/completion/019-G2-review.md, \"Owner's answers (2026-12-07, verbatim ...)\": \"10a A: the three wildfire risk cards' tray labels become \\\"Hazard\\\", \\\"Impact\\\", \\\"Risk\\\".\"); the word is the label of W5-W-impact's approved string in flood's W9 form.",
+      "flag": "label",
+      "text": "Impact",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 10a: A"
+      },
+      "reading": "A, the owner's mark 10a=A: the tray label is \"Impact\", exactly as the owner's answer gives it. Only the tray item's words change; the card's own approved row W5-W-impact is unchanged (unit M1, docs/completion/019-M1.md)."
+    },
+    {
+      "id": "W5-W-risk-label",
+      "section": "W5-W",
+      "concept": "CN-W-hazard-impact-risk",
+      "where": "The tray item's short label of the card risk-word (row W5-W-risk), in place of the card's whole string; the larger view keeps W5-W-risk's words as its title (apps/activity/src/curricula/wildfire-830/resources.ts, the card's trayRow).",
+      "a": "\"Risk\"",
+      "b": "(none: without a label the tray item shows W5-W-risk's whole string, as before 2026-12-07)",
+      "source": "The owner's G2 answer 10a=A (docs/completion/019-G2-review.md, \"Owner's answers (2026-12-07, verbatim ...)\": \"10a A: the three wildfire risk cards' tray labels become \\\"Hazard\\\", \\\"Impact\\\", \\\"Risk\\\".\"); the word is the label of W5-W-risk's approved string in flood's W9 form.",
+      "flag": "label",
+      "text": "Risk",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/completion/019-G2-review.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 10a: A"
+      },
+      "reading": "A, the owner's mark 10a=A: the tray label is \"Risk\", exactly as the owner's answer gives it. Only the tray item's words change; the card's own approved row W5-W-risk is unchanged (unit M1, docs/completion/019-M1.md)."
     },
     {
       "id": "W5-W-smoke",
@@ -386,7 +440,7 @@
       "reading": "A as drafted."
     }
   ],
-  "_aboutGlosses": "Plan 019, unit F3 (docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md, \"F3\"): the words of wildfire's glosses, rows W4-W-* (section W4-W, after flood's W4 gloss rows), all draft: student-facing words are the owner's alone. Which gloss shows which rows, at which logged event and beside which anchor, is docs/pedagogy/store/authored/glosses-wildfire.json (PROPOSED). Shown only with glosses=1 and drafts=1, marked [draft]. Kept under their own key, not in rows, so the 19 resource rows, WILDFIRE_SCAFFOLD_WORDS and the owner's filled sheet docs/pedagogy/review/wildfire-resources.md stay as they are (the pattern of flood's labLink). Generated by node scripts/pedagogy-scaffold-wording.mjs into packages/contracts/src/statements/scaffold-wording-wildfire-glosses.ts (WILDFIRE_GLOSS_WORDS). The owner's review sheet is docs/pedagogy/review/glosses-wildfire.md (generated by node scripts/pedagogy-glosses.mjs).",
+  "_aboutGlosses": "Plan 019, unit F3 (docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md, \"F3\"): the words of wildfire's glosses, rows W4-W-* (section W4-W, after flood's W4 gloss rows), all draft: student-facing words are the owner's alone. Which gloss shows which rows, at which logged event and beside which anchor, is docs/pedagogy/store/authored/glosses-wildfire.json (PROPOSED). Shown only with glosses=1 and drafts=1, marked [draft]. Kept under their own key, not in rows, so the 19 resource rows, WILDFIRE_SCAFFOLD_WORDS and the owner's filled sheet docs/pedagogy/review/wildfire-resources.md stay as they are (the pattern of flood's labLink). Generated by node scripts/pedagogy-scaffold-wording.mjs into packages/contracts/src/statements/scaffold-wording-wildfire-glosses.ts (WILDFIRE_GLOSS_WORDS). The owner's review sheet is docs/pedagogy/review/glosses-wildfire.md (generated by node scripts/pedagogy-glosses.mjs). Amended 2026-12-07 by unit M1 (docs/completion/019-M1.md): the owner's G2 marks (docs/completion/019-G2-review.md, item 2: drought=A, vegetation=A, terrain=A, wind-speed=A, wind-direction=B, spark=B (changed), graph=B (changed)) are entered: every W4-W row is approved, its text the chosen cell's words exactly, so with glosses=1 the glosses show without drafts=1, unmarked; glosses-wildfire.json is APPROVED.",
   "glosses": [
     {
       "id": "W4-W-drought",
@@ -398,7 +452,12 @@
       "flag": "fact",
       "text": "Drought is a long period of unusually dry weather.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: drought=A"
+      },
+      "reading": "The owner's mark A: the row's text is its A cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07."
     },
     {
       "id": "W4-W-vegetation",
@@ -410,7 +469,12 @@
       "flag": "fact",
       "text": "Vegetation means the plants that grow in a place, such as grass, shrubs and trees.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: vegetation=A"
+      },
+      "reading": "The owner's mark A: the row's text is its A cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07."
     },
     {
       "id": "W4-W-terrain",
@@ -422,7 +486,12 @@
       "flag": "fact; the panel says \"Hills\" where the log and the zone labels say \"Foothills\"",
       "text": "Terrain is the shape of the land: plains, hills or mountains.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: terrain=A"
+      },
+      "reading": "The owner's mark A: the row's text is its A cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07."
     },
     {
       "id": "W4-W-wind-speed",
@@ -434,7 +503,12 @@
       "flag": "fact",
       "text": "Wind speed is how fast the wind blows, in miles per hour (mph).",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: wind-speed=A"
+      },
+      "reading": "The owner's mark A: the row's text is its A cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07."
     },
     {
       "id": "W4-W-wind-direction",
@@ -444,9 +518,14 @@
       "b": "\"Rotate the arrow in the compass to set the wind direction.\"",
       "source": "A: the wind label of the simulation's own labels (wildfire-model at the pin, apps/activity/public/sim/wildfire-model/assets/index.*.js) reads \"<n> MPH from the <direction>\" (the compass names where the wind comes FROM). B: docs/pedagogy/wildfire-model/PAGES.md:584, verbatim.",
       "flag": "fact; **decision**: whether to name \"from\" at all (the module asks about it on a2p4, docs/pedagogy/wildfire-model/PAGES.md:638-644, so the gloss could give away that answer); B gives nothing away",
-      "text": "The compass shows the direction the wind blows from.",
+      "text": "Rotate the arrow in the compass to set the wind direction.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: wind-direction=B"
+      },
+      "reading": "The owner's mark B: the row's text is its B cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07, when its text was A's words, \"The compass shows the direction the wind blows from.\""
     },
     {
       "id": "W4-W-spark",
@@ -456,9 +535,14 @@
       "b": "\"Each spark you place starts a fire there.\"",
       "source": "docs/pedagogy/wildfire-model/PAGES.md:279 (\"Faulty electrical wires, campfires, and cigarettes often provide the spark that starts a wildfire\"); docs/pedagogy/wildfire-model/PAGES.md:515 (\"Place one Spark in each zone.\").",
       "flag": "fact",
-      "text": "A spark is where a fire starts.",
+      "text": "Each spark you place starts a fire there.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: spark=B"
+      },
+      "reading": "The owner's mark B (changed from the best guess A; the owner wrote \"(changed)\"): the row's text is its B cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07, when its text was A's words, \"A spark is where a fire starts.\""
     },
     {
       "id": "W4-W-graph",
@@ -468,9 +552,14 @@
       "b": "\"The graph shows the acres burned in each zone as the hours go by.\"",
       "source": "docs/pedagogy/wildfire-model/PAGES.md:608 (\"It shows you the number of acres burned in each zone.\"); B: the graph's own title and axes in the simulation's own labels (wildfire-model at the pin, apps/activity/public/sim/wildfire-model/assets/index.*.js): \"Acres Burned vs. Time\", \"Time (hours)\", \"Acres Burned (thousands)\".",
       "flag": "fact; B: the axis reads thousands of acres, which neither draft says",
-      "text": "The graph shows the number of acres burned in each zone.",
+      "text": "The graph shows the acres burned in each zone as the hours go by.",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/glosses-wildfire.md",
+        "answer": "docs/completion/019-G2-review.md, the owner's answers 2026-12-07, item 2: graph=B"
+      },
+      "reading": "The owner's mark B (changed from the best guess A; the owner wrote \"(changed)\"): the row's text is its B cell's words exactly, nothing added (unit M1, docs/completion/019-M1.md). A draft (unit F3) until 2026-12-07, when its text was A's words, \"The graph shows the number of acres burned in each zone.\""
     }
   ]
 }

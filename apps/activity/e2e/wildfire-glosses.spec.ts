@@ -8,15 +8,23 @@
 //
 //  1. a2p3 with glosses=1 and no drafts=1: the feature is mounted (not refused), the drought change is in the record
 //     (ZoneUpdated with a `moisture` key), and no gloss element exists, then or after (every row is a draft).
+//     Unit M1 (owner's G2 marks, 2026-12-07; was "no gloss element exists" and the log's "no words of its rows may be
+//     shown (TD5)"): every row is approved, so the drought gloss shows, unmarked, beside the Setup panel.
 //  2. a2p3 with glosses=1&drafts=1: the first drought change shows exactly one box, the drought gloss, every line
 //     marked "[draft]", beside the Setup panel (anchor terrain-panel-container), at least GLOSS_GAP_PX and at most
 //     GLOSS_MAX_DISTANCE_PX from it, and overlapping NO anchor's rectangle (every WILDFIRE_ANCHORS id the bridge finds
 //     at that moment, measured here: placeGloss's promise). A second drought change brings nothing new.
+//     Unit M1 (owner's G2 marks, 2026-12-07; was "every line marked [draft]"): an approved row is unmarked with
+//     drafts=1 too.
+//  3. (Added by unit M1, owner's G2 marks, 2026-12-07.) a2p3 with glosses=1 and no drafts=1: the student places a
+//     spark through the simulation's own controls; the spark gloss shows the owner's B words, unmarked, beside the Spark
+//     button, over no anchor. Picture: docs/completion/019-M1-shots/spark.png.
 //
 // A picture of the box is written to docs/completion/019-F3-shots/drought.png.
 import type { FrameLocator, Page } from "@playwright/test";
 import { WILDFIRE_ANCHORS } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
+import { clickAsStudent } from "../../../tools/e2e/pointer";
 
 const SIM = '[data-testid="sim-frame"]';
 const LOAD_MS = 300_000;
@@ -26,6 +34,7 @@ const ANCHOR_IDS = Object.keys(WILDFIRE_ANCHORS);
 const GAP_PX = 8;
 const MAX_DISTANCE_PX = 200;
 const SHOTS = new URL("../../../docs/completion/019-F3-shots/", import.meta.url);
+const M1_SHOTS = new URL("../../../docs/completion/019-M1-shots/", import.meta.url);
 
 const h = <T>(page: Page, expr: string): Promise<T> => page.evaluate((e) => (0, eval)(e), expr) as Promise<T>;
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
@@ -89,7 +98,11 @@ async function measure(page: Page) {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("a2p3, glosses=1 without drafts=1: mounted, and no gloss element exists after the first drought change", async ({ page }) => {
+// Unit M1 (owner's G2 marks, 2026-12-07). Was: "a2p3, glosses=1 without drafts=1: mounted, and no gloss element exists
+// after the first drought change", asserting no [data-testid="gloss"] and no .gloss after the change, and the log
+// [[["drought"], false, "no words of its rows may be shown (TD5)"]]. The rows are approved now, so the drought gloss shows
+// without drafts=1, unmarked.
+test("a2p3, glosses=1 without drafts=1: mounted, and the first drought change shows the drought gloss, unmarked (M1)", async ({ page }) => {
   test.setTimeout(LOAD_MS + 4 * STEP_MS);
   const sim = await boot(page, "/?page=a2p3&glosses=1");
   expect(await h<boolean>(page, "!!window.__hazbot.glosses")).toBe(true);
@@ -97,14 +110,23 @@ test("a2p3, glosses=1 without drafts=1: mounted, and no gloss element exists aft
   await expect(page.locator('[data-testid="gloss"]')).toHaveCount(0);
   await openSetupZone2(sim);
   await setDrought(page, sim, "Medium Drought");
-  await page.waitForTimeout(1000);
-  await expect(page.locator('[data-testid="gloss"]')).toHaveCount(0);
-  await expect(page.locator(".gloss")).toHaveCount(0);
+  await expect(page.locator('[data-testid="gloss"][data-gloss="drought"]')).toBeVisible({ timeout: STEP_MS });
+  await page.waitForTimeout(250);
+  const m = await measure(page);
+  expect(m.count).toBe(1);
+  const b = m.boxes[0]!;
+  expect(b.anchor).toBe("terrain-panel-container");
+  expect(b.text).toBe("Drought is a long period of unusually dry weather.");
+  expect(b.draftLines).toBe(0);
+  expect(b.overlapping).toEqual([]);
+  await expect(page.getByText("[draft]")).toHaveCount(0);
   const log = await h<any[]>(page, "window.__hazbot.glosses.log()");
-  expect(log.map((l) => [l.glosses, l.shown, l.why])).toEqual([[["drought"], false, "no words of its rows may be shown (TD5)"]]);
+  expect(log.filter((l) => "shown" in l).map((l) => [l.glosses, l.shown, l.rows])).toEqual([[["drought"], true, ["W4-W-drought"]]]);
 });
 
-test("a2p3, glosses=1&drafts=1: the first drought change shows exactly one [draft] box beside the Setup panel, over no anchor", async ({ page }) => {
+// Unit M1 (owner's G2 marks, 2026-12-07; was "exactly one [draft] box", text "Drought is a long period of unusually dry
+// weather. [draft]", draftLines 1): approved rows are unmarked with drafts=1 too.
+test("a2p3, glosses=1&drafts=1: the first drought change shows exactly one unmarked box (M1) beside the Setup panel, over no anchor", async ({ page }) => {
   test.setTimeout(LOAD_MS + 4 * STEP_MS);
   const sim = await boot(page, "/?page=a2p3&glosses=1&drafts=1");
   await expect(page.locator('[data-testid="gloss"]')).toHaveCount(0);
@@ -119,9 +141,9 @@ test("a2p3, glosses=1&drafts=1: the first drought change shows exactly one [draf
   expect(b.gloss).toBe("drought");
   expect(b.anchor).toBe("terrain-panel-container");
   expect(b.anchorsFound).toContain("terrain-panel-container");
-  expect(b.text).toBe("Drought is a long period of unusually dry weather. [draft]");
+  expect(b.text).toBe("Drought is a long period of unusually dry weather.");
   expect(b.lines).toBe(1);
-  expect(b.draftLines).toBe(1);
+  expect(b.draftLines).toBe(0);
   expect(b.pointerEvents).toBe("none");
   expect(b.overlapping).toEqual([]);
   expect(b.gapToOwnAnchor).toBeGreaterThanOrEqual(GAP_PX);
@@ -138,4 +160,29 @@ test("a2p3, glosses=1&drafts=1: the first drought change shows exactly one [draf
   expect(again.boxes[0]!.gloss).toBe("drought");
   expect(again.boxes[0]!.overlapping).toEqual([]);
   expect((await h<any[]>(page, "window.__hazbot.glosses.log()")).filter((l) => l.shown === true)).toHaveLength(1);
+});
+
+// Added by unit M1 (owner's G2 marks, 2026-12-07: spark=B (changed)): the spark gloss with the owner's B words, without
+// drafts=1, as the student places a spark through the simulation's own controls (wildfire-resources.spec.ts's steps).
+test("a2p3, glosses=1 without drafts=1: placing a spark shows the spark gloss with the owner's B words, unmarked (M1)", async ({ page }) => {
+  test.setTimeout(5 * 60_000);
+  const sim = await boot(page, "/?page=a2p3&glosses=1");
+  await sim.locator('[data-testid="spark-button"]').click({ timeout: STEP_MS });
+  await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled({ timeout: STEP_MS });
+  const at = await h<{ x: number; y: number }>(page, "window.__hazbot.bridge.projectCell({ x: 60, y: 80 })");
+  await clickAsStudent(page, at.x, at.y);
+  await expect.poll(async () => (await record(page)).some((e) => e.kind === "student-event" && e.name === "SparkPlaced"), { timeout: STEP_MS }).toBe(true);
+  await expect(page.locator('[data-testid="gloss"][data-gloss="spark"]')).toBeVisible({ timeout: STEP_MS });
+  await page.waitForTimeout(250);
+  const m = await measure(page);
+  expect(m.count).toBe(1);
+  const b = m.boxes[0]!;
+  expect(b.gloss).toBe("spark");
+  expect(b.anchor).toBe("spark-button");
+  expect(b.text).toBe("Each spark you place starts a fire there.");
+  expect(b.draftLines).toBe(0);
+  expect(b.pointerEvents).toBe("none");
+  expect(b.overlapping).toEqual([]);
+  await page.screenshot({ path: new URL("spark.png", M1_SHOTS).pathname });
+  test.info().annotations.push({ type: "measured", description: JSON.stringify(b) });
 });

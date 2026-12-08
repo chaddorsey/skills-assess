@@ -72,6 +72,10 @@ export interface ResourceCard {
   // R2: a card whose rows are defined by their pictures (answer d1's "with a picture each", E1b's "a small openable
   // gallery", a card whose words point at its video) is offered only with `pictures=1`; without it, never due.
   readonly onlyWithPictures?: boolean;
+  // Unit M1 (the owner's G2 mark 10a, 2026-12-07: the wildfire risk cards' tray labels "Hazard", "Impact", "Risk"): a
+  // wording row whose one string is the tray item's short label. Absent: the tray item shows the title, as before. The
+  // larger view always shows the title and lines; the label changes nothing of the card's own words.
+  readonly trayRow?: string;
 }
 
 export interface ResourceNoteSpec {
@@ -85,6 +89,8 @@ export interface ResourceNoteSpec {
   // R2: the tray's name on the page (the surface's `data-tray`, which index.html lays out); absent: "flood", the only
   // tray before R2.
   readonly tray?: string;
+  // Unit M1: as a card's `trayRow` (the tray item's short label; absent: the title).
+  readonly trayRow?: string;
 }
 
 export interface ResourceDispute {

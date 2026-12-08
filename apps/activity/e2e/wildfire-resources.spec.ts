@@ -26,6 +26,8 @@
 //     run, as a student would. The stance is the cards' trigger ("or on a stance on ST-W-033"): the three risk words
 //     arrive, unmarked; each opens by a click and its view's title is its approved words (flood's W9 form: one string,
 //     no further lines), with no picture. Screenshot (no module picture) to docs/completion/019-R2-shots/.
+//     Unit M1 (the owner's G2 answer 10a=A, 2026-12-07): the three tray items are labelled "Hazard", "Impact" and
+//     "Risk" (rows W5-W-<word>-label); each view's title is still the card's own approved words.
 //
 // Every test is at most 5 minutes; every wait has its own timeout.
 import { mkdirSync } from "node:fs";
@@ -173,6 +175,8 @@ const RISK_WORDS: readonly (readonly [string, string])[] = [
   ["impact-word", "Impact: what a hazard does, such as homes burning."],
   ["risk-word", "Risk: how likely a hazard is to cause an impact."],
 ];
+// Unit M1 (the owner's G2 answer 10a=A, 2026-12-07): the tray items' short labels.
+const TRAY_LABELS: Readonly<Record<string, string>> = { "hazard-word": "Hazard", "impact-word": "Impact", "risk-word": "Risk" };
 
 test("wildfire A2P3, resources=1 without drafts=1: a stance on ST-W-033 brings the three risk-word cards; each opens with its approved words", async ({ page }) => {
   test.setTimeout(TEST_MS);
@@ -206,7 +210,9 @@ test("wildfire A2P3, resources=1 without drafts=1: a stance on ST-W-033 brings t
   await expect.poll(async () => (await h<any[]>(page, "record")).some((e) => e.kind === "statement" && e.statementId === "ST-W-033" && e.response === "agree"), { timeout: STEP_MS }).toBe(true);
 
   // The three cards arrive, unmarked, with no picture.
-  for (const [id, words] of RISK_WORDS) await expect(page.locator(`[data-testid="resource-card"][data-card="${id}"]`)).toHaveText(words, { timeout: STEP_MS });
+  // Unit M1 (the owner's G2 answer 10a=A, 2026-12-07; was: each tray item's text was the card's whole string, `words`):
+  // each tray item shows its short label.
+  for (const [id] of RISK_WORDS) await expect(page.locator(`[data-testid="resource-card"][data-card="${id}"]`)).toHaveText(TRAY_LABELS[id]!, { timeout: STEP_MS });
   await expect(page.getByText("[draft]")).toHaveCount(0);
   await expect(page.locator(".surface-tray img, .surface-tray video")).toHaveCount(0);
 

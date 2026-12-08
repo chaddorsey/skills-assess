@@ -98,6 +98,7 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     kind: "card",
     id: "hazard-word",
     titleRow: "W5-W-hazard",
+    trayRow: "W5-W-hazard-label",
     textRows: [],
     pictures: [],
     textOnlyBecause: "the row has no picture",
@@ -106,6 +107,9 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     // W9 form (hazard-word, impact-word, risk-word in FLOOD_RESOURCES: one string, its own title, textRows []). Not
     // onlyWithPictures: they have no picture (flood's do, answer d1). The trigger is W5-W-risk-words' own, unchanged:
     // "Offered after the first run that ends on a4p1 (Estimating risk), or on a stance on ST-W-033."
+    // Unit M1 (the owner's G2 answer 10a=A, 2026-12-07: the tray labels become "Hazard", "Impact", "Risk"): each of the
+    // three cards names a trayRow (W5-W-<word>-label), so its tray item shows the one word; the larger view keeps the
+    // card's own approved string as its title (was: the tray item showed that whole string).
     triggers: RISK_WORDS_TRIGGERS,
     contradicts: [],
   },
@@ -113,6 +117,7 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     kind: "card",
     id: "impact-word",
     titleRow: "W5-W-impact",
+    trayRow: "W5-W-impact-label",
     textRows: [],
     pictures: [],
     textOnlyBecause: "the row has no picture",
@@ -123,6 +128,7 @@ export const WILDFIRE_RESOURCES: readonly ResourceOffer[] = [
     kind: "card",
     id: "risk-word",
     titleRow: "W5-W-risk",
+    trayRow: "W5-W-risk-label",
     textRows: [],
     pictures: [],
     textOnlyBecause: "the row has no picture",
