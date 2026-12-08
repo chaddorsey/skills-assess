@@ -151,3 +151,9 @@ activity app, opened in a second tab on the same origin. It reads the same brows
 reporting layer over it. Plan 010's boundary is unchanged: the activity page never imports `@hazbot/reporting`, and
 no level, rating or dashboard is ever shown to a student. Teachers and researchers only. No model, no network, no
 spend; text-only indicators are listed as needing a model, never guessed. Plan 019 unit G6 carries it out.
+
+## Owner's request on flood offers (2026-12-08, verbatim)
+
+"And please draft the entries for the other flood pages"
+
+Context: the researcher dashboard (G6) rates a flood page only where a written offer exists; today that is a2p1, a4p5 and open. Read by the orchestrator as: DRAFT the offers for flood a1p7, a2p6, a3p4, a4p7, a5p2, a5p4 and a5p5, for the owner's review. Drafted, not approved. They enter no report until the owner approves them, because entering them may move replay or H2. Plan 019 unit G7 carries it out.
