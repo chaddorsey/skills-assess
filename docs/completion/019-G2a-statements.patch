@@ -1,0 +1,527 @@
+diff --git a/docs/pedagogy/CT-EVIDENCE-MATRIX.md b/docs/pedagogy/CT-EVIDENCE-MATRIX.md
+index 1329c83..8287ebc 100644
+--- a/docs/pedagogy/CT-EVIDENCE-MATRIX.md
++++ b/docs/pedagogy/CT-EVIDENCE-MATRIX.md
+@@ -28,9 +28,9 @@ Statements by claim kind, per simulation. A statement is counted under every sim
+ | Wildfire | 12 | 6 | 2 | 11 | 0 | 23 | 54 |
+ | Flood | 10 | 6 | 3 | 6 | 1 | 16 | 42 |
+ | Connected Bio | 9 | 5 | 0 | 22 | 2 | 17 | 55 |
+-| All statements (each once) | 31 | 17 | 5 | 39 | 3 | 53 | 148 |
++| All statements (each once) | 31 | 17 | 5 | 39 | 3 | 55 | 150 |
+ 
+-**Unclassified: 53 statement(s) fit none of the five kinds.** They are not forced into one. This is a bail-out of goal one, for the owner to rule on.
++**Unclassified: 55 statement(s) fit none of the five kinds.** They are not forced into one. This is a bail-out of goal one, for the owner to rule on.
+ 
+ | About | Count | Statements | What that means |
+ |---|---:|---|---|
+@@ -41,7 +41,7 @@ Statements by claim kind, per simulation. A statement is counted under every sim
+ | risk-and-consequence | 7 | ST-F-012, ST-F-013, ST-F-016, ST-F-017, ST-F-022, ST-F-033, ST-W-033 | What risk is made of (likelihood and what there is to lose) and who a hazard harms; the models compute water or fire, not harm. Could be read as interaction claims (two factors decide risk together) if the owner prefers. |
+ | certainty-and-decision | 2 | ST-F-018, ST-F-024 | Stating how sure one is, or deciding what to do under uncertainty. |
+ | definition-or-structure | 7 | ST-C-013, ST-C-025, ST-C-030, ST-C-032, ST-C-044, ST-W-025, ST-W-026 | What a word or a measure means, or a fact about parts (what DNA a cell holds, how many copies), with no cause or effect named. |
+-| outside-the-model | 1 | ST-W-046 | How things start or what they are worth in the world, which the model does not represent. |
++| outside-the-model | 3 | ST-F-043, ST-F-044, ST-W-046 | How things start or what they are worth in the world, which the model does not represent. |
+ 
+ ## 2. Evidence kinds, per simulation
+ 
+diff --git a/docs/pedagogy/review/claims-flood.md b/docs/pedagogy/review/claims-flood.md
+index 3f2702c..950b9f1 100644
+--- a/docs/pedagogy/review/claims-flood.md
++++ b/docs/pedagogy/review/claims-flood.md
+@@ -22,9 +22,9 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
+ 
+ | | Count |
+ |---|---|
+-| Approved statements | 41 |
++| Approved statements | 43 |
+ | Claims (this sheet) | 26 |
+-| "About" statements (not claims; listed at the end) | 15 |
++| "About" statements (not claims; listed at the end) | 17 |
+ | Claims of kind effect | 10 |
+ | Claims of kind condition | 6 |
+ | Claims of kind interaction | 3 |
+@@ -42,7 +42,7 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
+ 
+ - FLOOD_SETTINGS (apps/activity/src/sims/flooding-model/reporting/dimensions.ts): `rain-amount`, `storm-length`, `starting-water-level`, `time-period`, `levees`
+ - FLOOD_GRAPH_SERIES (packages/contracts/src/sims/flooding-model.ts): `flood-area`
+-- FLOOD_REGION_NAMES (packages/contracts/src/sims/flooding-model.ts): `gauge-1`, `gauge-2`, `gauge-3`
++- FLOOD_REGION_NAMES (packages/contracts/src/sims/flooding-model.ts): `gauge-1`, `gauge-2`, `gauge-3`, `river-at-gauge-1`, `river-at-gauge-2`, `river-at-gauge-3`, `poi-general-store`, `poi-brookside-university`, `poi-retirement-village`, `poi-bend-elementary`, `poi-grocery-store`, `poi-hospital`, `poi-airport`, `poi-3d-movie-theater`, `poi-silver-high-school`, `poi-riverdale-mall`, `poi-amusement-park`
+ - FloodOutcome fields (apps/activity/src/sims/flooding-model/run-data.ts): `timeInDays`, `timeInHours`, `floodAreaAcresAtEnd`, `baselineGaugeReadings`, `finalGaugeReadings`, `leveeWaterLevels`
+ 
+ **When evidence settles the model.** A tested_by entry for this simulation with no `needs` (an experiment in this
+@@ -574,3 +574,5 @@ model's limits and so on, and are kept apart from the claims (decision D1). List
+ | ST-F-038 | variation | MC-F-100yr-schedule | A 500-year flood comes once every 500 years, so another one cannot come soon. | |
+ | ST-F-039 | variation | MC-R-event-due | If there has not been a big flood for a long time, one is due soon. | |
+ | ST-F-041 | variation | K-LP-F-C5 | The bigger a flood is, the less often a flood that big happens. | |
++| ST-F-043 | outside-the-model | MC-F-rain-only-in-river | Rain makes a river rise only when it falls straight into the river. | |
++| ST-F-044 | outside-the-model | MC-F-groundwater-lake | Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock. | |
+diff --git a/docs/pedagogy/review/flood-statements-additions-2026-12-07.md b/docs/pedagogy/review/flood-statements-additions-2026-12-07.md
+new file mode 100644
+index 0000000..35bea91
+--- /dev/null
++++ b/docs/pedagogy/review/flood-statements-additions-2026-12-07.md
+@@ -0,0 +1,110 @@
++# Flood statement review: additions approved on 2026-12-07
++
++An addendum to the filled sheet `docs/pedagogy/review/flood-statements.md` (plan 010, C12; filled 2026-12-01), in the
++form plan 012's unit G2b set up for `flood-statements-additions-2026-12-03.md` and plan 015's unit A2c used for
++`flood-statements-additions-2026-12-05.md`. That sheet and the earlier addenda are not regenerated or edited. This file
++holds only the two statements approved on 2026-12-07, in the same columns. `node scripts/pedagogy-review-read.mjs
++--module flood` reads it with the sheet and the other addenda (name order). Each row takes this file's date line.
++
++Written by plan 019 unit G2a (Claude Opus 5.5; `docs/completion/019-G2a.md`). **File name:** the G2a brief named this
++sheet `statements-flood-additions-2026-12-07.md`. It is named `flood-statements-additions-2026-12-07.md` because that
++is the pattern the reader reads (`<module>-statements-additions-*.md`). The owner approved the two wordings before
++G2a finished, so they had to be readable as approved rows.
++
++**Where this comes from.**
++
++- Plan 016 L5 sheet `docs/pedagogy/review/lab-link-2026-12-07.md`, row 6, "The two misconceptions with no statement":
++  `MC-F-rain-only-in-river` and `MC-F-groundwater-lake`. Option (b) was "Ask for statement wordings, drafted on a flood
++  statements additions sheet as plan 015 A2b did. Reveal entries would follow once the wordings are approved." The
++  owner approved the whole sheet at its best guesses on 2026-12-07 ("lab claims review is good as it stands now";
++  `docs/completion/016-L5.md`, "Owner's marks"). Row 6 was (b).
++- G2 review item 8b, answered A (`docs/completion/019-G2-review.md`, "Owner's answers"): draft the misconception
++  wordings for the owner's review. The orchestrator drafted the two sentences below.
++- **The owner's later answer, 2026-12-07, verbatim: "all recommendations".** It is recorded in
++  `docs/completion/019-G2-review.md`, section "Owner's later answers (2026-12-07, verbatim)", on branch `flood-engine`
++  at commit `c89552c`. That commit came after this unit's base, `c959fd5`, so the section is not in this branch's copy
++  of the file. Read it with `git show c89552c`. Item 2 reads: "**8b, misconception statements, approved as drafted:**
++  'Rain makes a river rise only when it falls straight into the river.' 'Water under the ground sits in big
++  underground lakes and rivers, not in the tiny spaces in soil and rock.'"
++- The words below match those two sentences character for character. Each decision cell says `approve`, and each
++  reviewer cell names the owner's answer, as A2c wrote the 2026-12-05 rows.
++
++**What was decided in G2a, and is not the owner's review** (best guesses, as in `docs/completion/019-G2a.md`):
++
++- **Ids.** ST-F-043 and ST-F-044 are the next free ids. ST-F-040 stays reserved for the held draft.
++- **Node.** Each statement is on its misconception node.
++- **Pages: none.** Neither is posed on any Flood Explorer page. Each node's `tested_by` says no run of the Flood
++  Explorer can show it. Posing them on a page would also change which statements that page poses.
++- **Responses.** The three that every flood row has, as for ST-F-038.
++- **Claim column: about: outside-the-model.** The Flood Explorer has neither mechanism. It adds no rain to a land
++  cell's surface, and it shows the water table only as a line. By `claim-kinds.json`'s fifth convention, each is then a
++  statement about how things happen outside the model. This keeps both out of the Flood Explorer's claim map, so it
++  needs no reveal entry and no claim record. If the Lab reveal entries below are approved, each becomes a claim
++  (mechanism) record that the Lab reveals.
++- **Alternatives not taken:**
++  - Claim records (mechanism) with a `cannotShow` reveal, as ST-F-035 got in A2c. This needs a drafted relation, and
++    it changes the claim map, the reach fixtures and the flood snapshot schemas.
++  - Pages a2p1 and a3p4 (MC-F-rain-only-in-river's lesson pages), or a2p6 (MC-F-groundwater-lake's). This changes what
++    those pages pose, and the Flood Explorer cannot test either statement.
++
++Every line of this file that begins with a pipe is read as a row, so the table below is the only table here. The
++PROPOSED rows after it are bullet lists, not table rows.
++
++Date: 2026-12-07
++
++## Statements (2)
++
++| id | words | node | pages | responses | leads-to | claim | decision | new wording | reviewer |
++|---|---|---|---|---|---|---|---|---|---|
++| ST-F-043 | Rain makes a river rise only when it falls straight into the river. | MC-F-rain-only-in-river |  | agree and support, disagree and refute, wonder and test | none | about: outside-the-model | approve |  | Chad Dorsey (the owner's "all recommendations", 2026-12-07, item 2: approved as drafted; docs/completion/019-G2-review.md, "Owner's later answers", flood-engine c89552c) |
++| ST-F-044 | Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock. | MC-F-groundwater-lake |  | agree and support, disagree and refute, wonder and test | none | about: outside-the-model | approve |  | Chad Dorsey (the owner's "all recommendations", 2026-12-07, item 2: approved as drafted; docs/completion/019-G2-review.md, "Owner's later answers", flood-engine c89552c) |
++
++## PROPOSED, NOT APPROVED: what row 6 (b) says follows the wordings (for the owner)
++
++None of these is in any store or table. Each needs the owner's answer before a unit enters it.
++
++**P1. A Lab reveal entry for ST-F-044 (`MC-F-groundwater-lake`).**
++
++- **Proposed:** add ST-F-044 to `docs/pedagogy/store/authored/reveal-lab.json` as a misconception the Lab refutes. The
++  setup is one run on a2p5, the water-table page, at any starting level. The student reads the model view: water fills
++  the spaces between the grains of sand and soil, and no separate underground pool forms. This is the reason the L5
++  sheet gave for (b): "The water-table page shows water filling the spaces in sand".
++- **"Seen enough" moment:** none of the Lab's moments today (`water-table-at-surface`, `pavement-standing-over-farm`)
++  is this one. A new moment rule would be needed, or reuse `water-table-at-surface`, where the ground is full to the
++  top.
++- **What entering it changes:**
++  - ST-F-044 becomes a claim record (mechanism) in the Lab's map;
++  - the Lab face poses it on a2p5;
++  - LAB_CLAIM_MAP and the Lab's statement list change (a named edit in `scripts/pedagogy-lab-claims.test.mjs`).
++- **Options:**
++  - (a) Approve, with `water-table-at-surface` as the moment.
++  - (b) Approve, and draft a new moment.
++  - (c) Leave it stateable only, with no reveal.
++- **Best guess:** (a).
++- **Owner:**
++
++**P2. A Lab reveal entry for ST-F-043 (`MC-F-rain-only-in-river`).**
++
++- **Proposed:** add ST-F-043 to `reveal-lab.json` as a misconception the Lab refutes. The setup is one run on a3p2:
++  rain falls on the farm and on the pavement, away from the river, and water reaches the river through the ground
++  (farm) and over the surface (pavement).
++- **Not measured.** Unit L0 (`docs/completion/016-L0.md`) measured water standing on and below each surface, but not
++  water reaching the river from rain on the land. A unit would have to measure that before any reveal rule is
++  written.
++- **Options:**
++  - (a) Approve, after a measuring unit confirms the Lab shows it.
++  - (b) Leave it stateable only.
++- **Best guess:** (a).
++- **Owner:**
++
++**P3. Where the card may pose them.**
++
++- **Proposed:** pose ST-F-044 on the Lab page a2p5 and ST-F-043 on a3p2, once P1 and P2 are approved. Until then,
++  pose them nowhere. That is their state now (pages: none).
++- **Words:** none new. The card shows the approved statement and the standard responses.
++- **Options:**
++  - (a) As proposed.
++  - (b) Also pose them on the open flood page with the Lab tab.
++  - (c) Pose them nowhere.
++- **Best guess:** (a).
++- **Owner:**
+diff --git a/docs/pedagogy/review/gaps-flood.md b/docs/pedagogy/review/gaps-flood.md
+index 4da0d97..b54be90 100644
+--- a/docs/pedagogy/review/gaps-flood.md
++++ b/docs/pedagogy/review/gaps-flood.md
+@@ -246,7 +246,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
+ 
+ ### GAP-F-13 · about-group
+ 
+-- **Missing:** Not a gap in itself: 15 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05.)
++- **Missing:** Not a gap in itself: 17 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07.)
+ - **Evidence:**
+   - ST-F-003 (K-LP-F-P3, knowledge; pages a1p7): "The highest point on the flood line is the most acres that flooded."
+   - ST-F-007 (K-LP-F-R3, knowledge; pages a2p1, a2p6): "To see what the rain does, I should change only one setting at a time."
+@@ -263,6 +263,8 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
+   - ST-F-038 (MC-F-100yr-schedule, misconception; pages none): "A 500-year flood comes once every 500 years, so another one cannot come soon."
+   - ST-F-039 (MC-R-event-due, misconception; pages none): "If there has not been a big flood for a long time, one is due soon."
+   - ST-F-041 (K-LP-F-C5, knowledge; pages none): "The bigger a flood is, the less often a flood that big happens."
++  - ST-F-043 (MC-F-rain-only-in-river, misconception; pages none): "Rain makes a river rise only when it falls straight into the river."
++  - ST-F-044 (MC-F-groundwater-lake, misconception; pages none): "Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock."
+ - **Authoring it would involve:** No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.
+ - **New statements if authored:** 0
+ - **Recommendation: leave out.** G1's review kept them apart (decision D1). The nearest to claims are the risk statements (ST-F-012, ST-F-013, ST-F-016), which are about judging risk rather than how the model behaves.
+@@ -314,7 +316,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
+ - **Missing:** Saturation, the mechanism under ST-F-011, is not an approved statement: when the ground already holds all the water it can, new rain cannot soak in, so it stays on the land and floods it.
+ - **Evidence:**
+   - LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
+-    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
++    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-043, ST-F-044.
+   - ST-F-011 (K-LP-F-C4, knowledge; pages a2p6): "When the water table starts high, even a smaller storm can flood the land."
+   - ST-F-010 (MC-F-start-water-irrelevant, misconception; pages a2p6): "How wet the ground already is does not matter; only the size of the storm does."
+   - Node K-LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
+@@ -340,7 +342,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
+ - **Missing:** Runoff, the mechanism under ST-F-014, is not an approved statement: rain soaks into farmland but cannot soak into pavement, so there it stays on the surface and runs off.
+ - **Evidence:**
+   - LP-F-C4: "Factors influencing flooding are the amount, intensity, and duration of precipitation, topography (location), proximity to river, vegetation, permeability of the land, and the amount of water in the nearby river."
+-    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015.
++    - Pages that list it: a1p7, a2p1, a2p6, a3p4, a5p2, a5p4. Statements on its node: ST-F-004, ST-F-008, ST-F-011, ST-F-032, ST-F-034, ST-F-035, ST-F-042. Misconception statements that compete with its node: ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-043, ST-F-044.
+   - LP-F-C7: "Human actions (building cities, eliminating permeable surfaces) can increase or (building levees or not building near flood-prone areas) decrease flooding risks."
+     - Pages that list it: a3p4, a4p5, a4p7, a5p4, a5p5. Statements on its node: ST-F-014, ST-F-019, ST-F-036. Misconception statements that compete with its node: ST-F-015, ST-F-020, ST-F-029.
+   - ST-F-014 (K-LP-F-C7, knowledge; pages a3p4): "Building on farmland and paving it can make floods bigger."
+diff --git a/docs/pedagogy/store/approved-statements-flood.json b/docs/pedagogy/store/approved-statements-flood.json
+index 5f6ca86..a19d290 100644
+--- a/docs/pedagogy/store/approved-statements-flood.json
++++ b/docs/pedagogy/store/approved-statements-flood.json
+@@ -520,6 +520,24 @@
+    "reviewer": "Chad Dorsey (Draft A of flood-st-f-032-rewording-2026-12-05.md; OWNER-ANSWERS-2026-12-05.md, j1-032-reason: Approve (Draft A))",
+    "date": "2026-12-05",
+    "claim": "mechanism"
++  },
++  {
++   "id": "ST-F-043",
++   "decision": "approve",
++   "original": "Rain makes a river rise only when it falls straight into the river.",
++   "new_wording": null,
++   "reviewer": "Chad Dorsey (the owner's \"all recommendations\", 2026-12-07, item 2: approved as drafted; docs/completion/019-G2-review.md, \"Owner's later answers\", flood-engine c89552c)",
++   "date": "2026-12-07",
++   "about": "outside-the-model"
++  },
++  {
++   "id": "ST-F-044",
++   "decision": "approve",
++   "original": "Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock.",
++   "new_wording": null,
++   "reviewer": "Chad Dorsey (the owner's \"all recommendations\", 2026-12-07, item 2: approved as drafted; docs/completion/019-G2-review.md, \"Owner's later answers\", flood-engine c89552c)",
++   "date": "2026-12-07",
++   "about": "outside-the-model"
+   }
+  ]
+ }
+diff --git a/docs/pedagogy/store/authored/claim-kinds.json b/docs/pedagogy/store/authored/claim-kinds.json
+index 05e84c7..e477682 100644
+--- a/docs/pedagogy/store/authored/claim-kinds.json
++++ b/docs/pedagogy/store/authored/claim-kinds.json
+@@ -156,6 +156,8 @@
+     "ST-F-038": { "about": "variation", "reason": "Reads a return period as a schedule (MC-F-100yr-schedule); a rival of ST-F-037. (plan 015 A2c, 2026-12-05; not reviewed)" },
+     "ST-F-039": { "about": "variation", "reason": "Reads a long gap as making a flood due (MC-R-event-due); a rival of ST-F-037. (plan 015 A2c, 2026-12-05; not reviewed)" },
+     "ST-F-041": { "about": "variation", "reason": "How often floods of a size happen (bigger is rarer); one storm in the model cannot sample it. (plan 015 A2c, 2026-12-05; not reviewed)" },
++    "ST-F-043": { "about": "outside-the-model", "reason": "Where a river's water comes from when rain falls on the land: the Flood Explorer adds no rain to a land cell's surface (misconceptions-flood.json MC-F-rain-only-in-river tested_by), so it is a claim about how things happen outside that model; the Lab water model shows rain on the land (plan 016). (plan 019 G2a, 2026-12-07; not reviewed)" },
++    "ST-F-044": { "about": "outside-the-model", "reason": "Where water under the ground sits: the Flood Explorer shows the water table only as a line in a gauge cross-section, not the ground or its spaces (MC-F-groundwater-lake tested_by), so it is a claim about how things happen outside that model; the Lab water model shows water filling the spaces in the ground (plan 016). (plan 019 G2a, 2026-12-07; not reviewed)" },
+     "ST-W-002": { "about": "procedure", "reason": "How to set up a comparison of two zones." },
+     "ST-W-004": { "about": "procedure", "reason": "That an answer must rest on the runs done and say why: a rule of argument." },
+     "ST-W-005": { "about": "procedure", "reason": "What can be told from runs that differ in two settings." },
+diff --git a/docs/pedagogy/store/authored/claims-flood.json b/docs/pedagogy/store/authored/claims-flood.json
+index 4868062..7017b0c 100644
+--- a/docs/pedagogy/store/authored/claims-flood.json
++++ b/docs/pedagogy/store/authored/claims-flood.json
+@@ -2421,6 +2421,20 @@
+       "nodeKind": "knowledge",
+       "about": "variation",
+       "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-041].about"
++    },
++    {
++      "id": "ST-F-043",
++      "node": "MC-F-rain-only-in-river",
++      "nodeKind": "misconception",
++      "about": "outside-the-model",
++      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-043].about"
++    },
++    {
++      "id": "ST-F-044",
++      "node": "MC-F-groundwater-lake",
++      "nodeKind": "misconception",
++      "about": "outside-the-model",
++      "basis": "data: docs/pedagogy/store/authored/claim-kinds.json unclassified[ST-F-044].about"
+     }
+   ]
+ }
+diff --git a/docs/pedagogy/store/authored/gaps-flood.json b/docs/pedagogy/store/authored/gaps-flood.json
+index a36a665..b63f08a 100644
+--- a/docs/pedagogy/store/authored/gaps-flood.json
++++ b/docs/pedagogy/store/authored/gaps-flood.json
+@@ -180,9 +180,9 @@
+     {
+       "id": "GAP-F-13",
+       "kind": "about-group",
+-      "missing": "Not a gap in itself: 15 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05.)",
++      "missing": "Not a gap in itself: 17 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07.)",
+       "evidence": {
+-        "statements": ["ST-F-003", "ST-F-007", "ST-F-012", "ST-F-013", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-022", "ST-F-024", "ST-F-025", "ST-F-033", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041"]
++        "statements": ["ST-F-003", "ST-F-007", "ST-F-012", "ST-F-013", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-022", "ST-F-024", "ST-F-025", "ST-F-033", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041", "ST-F-043", "ST-F-044"]
+       },
+       "authoring": "No new statement: a claim kind given in authored/claim-kinds.json and a claim record added in authored/claims-flood.json for any the owner names.",
+       "wouldNeed": 0,
+diff --git a/docs/pedagogy/store/authored/misconceptions-flood.json b/docs/pedagogy/store/authored/misconceptions-flood.json
+index cfc954d..913d54e 100644
+--- a/docs/pedagogy/store/authored/misconceptions-flood.json
++++ b/docs/pedagogy/store/authored/misconceptions-flood.json
+@@ -1070,7 +1070,8 @@
+   "No literature entry covers risk = likelihood x impact (the P7 file searched and found none), so MC-R-risk-is-flood-size-only and MC-R-risk-is-people-only are lesson-specific, from te:F:17910, te:F:17934 and the 'Consider both' wording.",
+   "Lesson-specific misconceptions the literature does not cover: MC-F-floods-stop-with-rain (TEACHER-RESOURCES.md names it), MC-F-one-place-floods, MC-F-heavy-rain-always-floods, MC-F-long-storm-always-floods, MC-F-start-water-irrelevant, MC-F-flood-size-fixed-by-storm, MC-F-levee-no-side-effect, MC-F-levees-stop-all, MC-F-only-flooded-places-affected. The Teacher Edition has no distractorsExplanation naming what students think on the flood simulation pages; these are inferred from exemplars and correct explanations that state what students should find, so each is basis inferred and needs a teacher's eye.",
+   "Not given a statement: MC-F-groundwater-lake, MC-F-sand-more-pore-space and the 100-year, format and climate-cause nodes, because the flood simulation cannot support agree/refute/test on them. No statement offers a response the simulation cannot support.",
+-  "Plan 012, unit G2 (2026-12-03): one competes-with edge added, MC-F-flood-size-fixed-by-storm -> K-LP-F-C7. Basis: unit G1 found that ST-F-015 on this node is answered in part by ST-F-014 on K-LP-F-C7, a node it did not compete with; the owner agreed to add the edge in G1's review, item 5 (docs/completion/012-G1.md, \"The owner's review\")."
++  "Plan 012, unit G2 (2026-12-03): one competes-with edge added, MC-F-flood-size-fixed-by-storm -> K-LP-F-C7. Basis: unit G1 found that ST-F-015 on this node is answered in part by ST-F-014 on K-LP-F-C7, a node it did not compete with; the owner agreed to add the edge in G1's review, item 5 (docs/completion/012-G1.md, \"The owner's review\").",
++  "Plan 019, unit G2a (2026-12-07): MC-F-rain-only-in-river and MC-F-groundwater-lake now each have a statement, ST-F-043 and ST-F-044, approved by the owner on 2026-12-07 (\"all recommendations\", item 2; docs/pedagogy/review/flood-statements-additions-2026-12-07.md), on no Flood Explorer page (each node's tested_by stands: the flood simulation cannot test either) and classified about: outside-the-model; the Lab water model bears on both (plan 016 section 2.3), and their Lab reveal entries are PROPOSED on that sheet. The note above (\"Not given a statement: MC-F-groundwater-lake, ...\") records the earlier state."
+  ],
+  "disagreements": [
+   {
+diff --git a/docs/pedagogy/store/authored/statements-flood.json b/docs/pedagogy/store/authored/statements-flood.json
+index a10a001..8c4c21f 100644
+--- a/docs/pedagogy/store/authored/statements-flood.json
++++ b/docs/pedagogy/store/authored/statements-flood.json
+@@ -710,6 +710,38 @@
+    "source": "docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md",
+    "locator": "section 3, Draft A (drain time); section 5, the owner's answer",
+    "inferred_from": "The reason for ST-F-032 (a flood can keep going after the rain stops), raised as a separate claim at the owner's answer c9-032 of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md); the reason as the Flood Explorer has it, read from its code (the review sheet's section 4: no upstream inflow; standing water drains at the place's permeability rate once the rain stops), not the Teacher Edition's water from upstream (tg:F:17959:1), which the model lacks; Draft A approved by the owner on 2026-12-05 (OWNER-ANSWERS-2026-12-05.md, second round, j1-032-reason: Approve (Draft A), with the note \"This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think\"); Draft B waits for the Lab water model (plan 016); ST-F-040 stays reserved for the held draft, so this takes the next free id (plan 018 unit 015-F2, docs/completion/018-015-F2.md)"
++  },
++  {
++   "id": "ST-F-043",
++   "text": "Rain makes a river rise only when it falls straight into the river.",
++   "misconception": "MC-F-rain-only-in-river",
++   "pages": [],
++   "responses": [
++    "agree and support",
++    "disagree and refute",
++    "wonder and test"
++   ],
++   "poser": "family",
++   "basis": "inferred",
++   "source": "docs/pedagogy/review/flood-statements-additions-2026-12-07.md",
++   "locator": "Statements table, row ST-F-043; docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\", item 2",
++   "inferred_from": "MC-F-rain-only-in-river (MF-04), which had no statement (misconceptions-flood.json mapping note: \"Not given a statement\"); plan 016 L5 sheet row 6 (b) (docs/pedagogy/review/lab-link-2026-12-07.md: draft wordings on a flood statement additions sheet, as plan 015 A2b did), approved by the owner 2026-12-07 at the best guess; the wording drafted by the orchestrator and approved by the owner on 2026-12-07 (\"all recommendations\", item 2, recorded verbatim in docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\"; flood-engine commit c89552c); written on docs/pedagogy/review/flood-statements-additions-2026-12-07.md by plan 019 unit G2a (docs/completion/019-G2a.md). No Flood Explorer page: no run of the Flood Explorer can show it (the node's tested_by); the Lab water model bears on it (plan 016 section 2.3), and its Lab reveal entry is a PROPOSED row on the additions sheet, not entered. Next free ids after ST-F-042 (ST-F-040 stays reserved for the held draft)."
++  },
++  {
++   "id": "ST-F-044",
++   "text": "Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock.",
++   "misconception": "MC-F-groundwater-lake",
++   "pages": [],
++   "responses": [
++    "agree and support",
++    "disagree and refute",
++    "wonder and test"
++   ],
++   "poser": "family",
++   "basis": "inferred",
++   "source": "docs/pedagogy/review/flood-statements-additions-2026-12-07.md",
++   "locator": "Statements table, row ST-F-044; docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\", item 2",
++   "inferred_from": "MC-F-groundwater-lake (MF-01, MF-02), which had no statement (misconceptions-flood.json mapping note: \"Not given a statement\"); plan 016 L5 sheet row 6 (b) (docs/pedagogy/review/lab-link-2026-12-07.md: draft wordings on a flood statement additions sheet, as plan 015 A2b did), approved by the owner 2026-12-07 at the best guess; the wording drafted by the orchestrator and approved by the owner on 2026-12-07 (\"all recommendations\", item 2, recorded verbatim in docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\"; flood-engine commit c89552c); written on docs/pedagogy/review/flood-statements-additions-2026-12-07.md by plan 019 unit G2a (docs/completion/019-G2a.md). No Flood Explorer page: no run of the Flood Explorer can show it (the node's tested_by); the Lab water model bears on it (plan 016 section 2.3), and its Lab reveal entry is a PROPOSED row on the additions sheet, not entered. Next free ids after ST-F-042 (ST-F-040 stays reserved for the held draft)."
+   }
+  ]
+ }
+diff --git a/docs/pedagogy/store/statements.json b/docs/pedagogy/store/statements.json
+index e24e931..adfd272 100644
+--- a/docs/pedagogy/store/statements.json
++++ b/docs/pedagogy/store/statements.json
+@@ -1550,6 +1550,38 @@
+    "locator": "section 3, Draft A (drain time); section 5, the owner's answer",
+    "inferred_from": "The reason for ST-F-032 (a flood can keep going after the rain stops), raised as a separate claim at the owner's answer c9-032 of 2026-12-05 (docs/completion/OWNER-ANSWERS-2026-12-05.md); the reason as the Flood Explorer has it, read from its code (the review sheet's section 4: no upstream inflow; standing water drains at the place's permeability rate once the rain stops), not the Teacher Edition's water from upstream (tg:F:17959:1), which the model lacks; Draft A approved by the owner on 2026-12-05 (OWNER-ANSWERS-2026-12-05.md, second round, j1-032-reason: Approve (Draft A), with the note \"This is the observation -- working with the Lab model would provide room for the B version or a bare mechanism, I'd think\"); Draft B waits for the Lab water model (plan 016); ST-F-040 stays reserved for the held draft, so this takes the next free id (plan 018 unit 015-F2, docs/completion/018-015-F2.md)"
+   },
++  {
++   "id": "ST-F-043",
++   "text": "Rain makes a river rise only when it falls straight into the river.",
++   "misconception": "MC-F-rain-only-in-river",
++   "pages": [],
++   "responses": [
++    "agree and support",
++    "disagree and refute",
++    "wonder and test"
++   ],
++   "poser": "family",
++   "basis": "inferred",
++   "source": "docs/pedagogy/review/flood-statements-additions-2026-12-07.md",
++   "locator": "Statements table, row ST-F-043; docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\", item 2",
++   "inferred_from": "MC-F-rain-only-in-river (MF-04), which had no statement (misconceptions-flood.json mapping note: \"Not given a statement\"); plan 016 L5 sheet row 6 (b) (docs/pedagogy/review/lab-link-2026-12-07.md: draft wordings on a flood statement additions sheet, as plan 015 A2b did), approved by the owner 2026-12-07 at the best guess; the wording drafted by the orchestrator and approved by the owner on 2026-12-07 (\"all recommendations\", item 2, recorded verbatim in docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\"; flood-engine commit c89552c); written on docs/pedagogy/review/flood-statements-additions-2026-12-07.md by plan 019 unit G2a (docs/completion/019-G2a.md). No Flood Explorer page: no run of the Flood Explorer can show it (the node's tested_by); the Lab water model bears on it (plan 016 section 2.3), and its Lab reveal entry is a PROPOSED row on the additions sheet, not entered. Next free ids after ST-F-042 (ST-F-040 stays reserved for the held draft)."
++  },
++  {
++   "id": "ST-F-044",
++   "text": "Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock.",
++   "misconception": "MC-F-groundwater-lake",
++   "pages": [],
++   "responses": [
++    "agree and support",
++    "disagree and refute",
++    "wonder and test"
++   ],
++   "poser": "family",
++   "basis": "inferred",
++   "source": "docs/pedagogy/review/flood-statements-additions-2026-12-07.md",
++   "locator": "Statements table, row ST-F-044; docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\", item 2",
++   "inferred_from": "MC-F-groundwater-lake (MF-01, MF-02), which had no statement (misconceptions-flood.json mapping note: \"Not given a statement\"); plan 016 L5 sheet row 6 (b) (docs/pedagogy/review/lab-link-2026-12-07.md: draft wordings on a flood statement additions sheet, as plan 015 A2b did), approved by the owner 2026-12-07 at the best guess; the wording drafted by the orchestrator and approved by the owner on 2026-12-07 (\"all recommendations\", item 2, recorded verbatim in docs/completion/019-G2-review.md, \"Owner's later answers (2026-12-07, verbatim)\"; flood-engine commit c89552c); written on docs/pedagogy/review/flood-statements-additions-2026-12-07.md by plan 019 unit G2a (docs/completion/019-G2a.md). No Flood Explorer page: no run of the Flood Explorer can show it (the node's tested_by); the Lab water model bears on it (plan 016 section 2.3), and its Lab reveal entry is a PROPOSED row on the additions sheet, not entered. Next free ids after ST-F-042 (ST-F-040 stays reserved for the held draft)."
++  },
+   {
+    "id": "ST-W-001",
+    "text": "A fire spreads faster through dry vegetation from a drought than through the same vegetation when it is moist.",
+diff --git a/packages/contracts/src/claims/claim-kinds.ts b/packages/contracts/src/claims/claim-kinds.ts
+index 73b885e..8037c72 100644
+--- a/packages/contracts/src/claims/claim-kinds.ts
++++ b/packages/contracts/src/claims/claim-kinds.ts
+@@ -109,6 +109,8 @@ export const STATEMENT_CLAIM_KINDS: Readonly<Record<string, StatementClaimKind>>
+   "ST-F-039": { about: "variation" },
+   "ST-F-041": { about: "variation" },
+   "ST-F-042": { claim: "mechanism" },
++  "ST-F-043": { about: "outside-the-model" },
++  "ST-F-044": { about: "outside-the-model" },
+   "ST-W-001": { claim: "effect" },
+   "ST-W-002": { about: "procedure" },
+   "ST-W-003": { claim: "effect" },
+diff --git a/packages/contracts/src/statements/flood-nodes.ts b/packages/contracts/src/statements/flood-nodes.ts
+index 9214992..88a57be 100644
+--- a/packages/contracts/src/statements/flood-nodes.ts
++++ b/packages/contracts/src/statements/flood-nodes.ts
+@@ -216,6 +216,30 @@ export const FLOOD_IDEA_NODES = [
+       },
+     ],
+   },
++  {
++    nodeId: "MC-F-groundwater-lake",
++    nodeKind: "misconception",
++    test: "needs",
++    testedBy: [
++      {
++        experiment: "Student raises the starting water level and watches the water table line rise through the ground at a gauge; to tell \"pool\" from \"saturated ground\" they would need to see the pores filling, which the flood simulation does not show",
++        needs: "a model of water held in soil pore space and a water table seen in the ground (flood simulation shows the water table only as a line in a gauge cross-section)",
++        nonePossible: null,
++        actions: [],
++        targets: [],
++      },
++    ],
++    competesWith: ["K-LP-F-C4"],
++    procedure: false,
++    shownBy: [
++      {
++        page: "a2p6",
++        observable: "explanation phrase in the open response ev:F:a2p6:22295 about the blue underground area and the water table: 'underground lake', 'pool of water', 'river under the ground'",
++        predicate: null,
++        skipped: "no flood predicate is written yet: the observable is carried as text and is not evaluable from the record",
++      },
++    ],
++  },
+   {
+     nodeId: "MC-F-heavy-rain-always-floods",
+     nodeKind: "misconception",
+@@ -360,6 +384,30 @@ export const FLOOD_IDEA_NODES = [
+       },
+     ],
+   },
++  {
++    nodeId: "MC-F-rain-only-in-river",
++    nodeKind: "misconception",
++    test: "needs",
++    testedBy: [
++      {
++        experiment: "Run the same storm on the past Silverton map and the present Silver City map and compare the flooded acres on the graph. In this simulation the difference does not come from rain falling on the land: the storm raises every cell's saturation by one amount, wherever the cell is, and only river cells overflow onto the land (upstream flooding-model src/models/engine/flooding-engine.ts addWater; calc-water-depth-shader.glsl does the same on the GPU). The two maps load their own elevation, river and permeability pictures (src/presets.ts getSilverCityPreset), and a cell's permeability drains the floodwater standing on it (flooding-engine.ts removeWater), so the difference comes from the land's shape and permeability acting on water from the river. No run can show whether rain on the land raises the river. (Corrected 2026-12-05, plan 015 unit 015-F1, the owner's answer f7-stored-test; before, this test said the difference came only from rain on the land, which the code contradicts.)",
++        needs: "a model in which rain lands on the ground and can run off it into the river (the flood simulation adds no rain to any land cell's surface)",
++        nonePossible: null,
++        actions: ["pointAt", "pulse"],
++        targets: ["maps-tab", "graph-tab", "start-stop-button"],
++      },
++    ],
++    competesWith: ["K-LP-F-C4"],
++    procedure: false,
++    shownBy: [
++      {
++        page: "a3p4",
++        observable: "explanation phrase in ev:F:a3p4:22327 or ev:F:a2p1:22268: 'the rain has to land in the river', 'rain on the ground doesn't matter'",
++        predicate: null,
++        skipped: "no flood predicate is written yet: the observable is carried as text and is not evaluable from the record",
++      },
++    ],
++  },
+   {
+     nodeId: "MC-F-start-water-irrelevant",
+     nodeKind: "misconception",
+diff --git a/packages/contracts/src/statements/flood.ts b/packages/contracts/src/statements/flood.ts
+index 4acd63c..eb65867 100644
+--- a/packages/contracts/src/statements/flood.ts
++++ b/packages/contracts/src/statements/flood.ts
+@@ -340,9 +340,25 @@ export const FLOOD_STATEMENTS = [
+     pages: ["a1p7", "a2p1", "a5p2"],
+     responses: ["agree", "disagree", "wonder"],
+   },
++  {
++    id: "ST-F-043",
++    words: "Rain makes a river rise only when it falls straight into the river.",
++    nodeId: "MC-F-rain-only-in-river",
++    nodeKind: "misconception",
++    pages: [],
++    responses: ["agree", "disagree", "wonder"],
++  },
++  {
++    id: "ST-F-044",
++    words: "Water under the ground sits in big underground lakes and rivers, not in the tiny spaces in soil and rock.",
++    nodeId: "MC-F-groundwater-lake",
++    nodeKind: "misconception",
++    pages: [],
++    responses: ["agree", "disagree", "wonder"],
++  },
+ ] as const satisfies readonly StatementRow[];
+ 
+-export const FLOOD_STATEMENT_IDS = ["ST-F-001", "ST-F-002", "ST-F-003", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-007", "ST-F-008", "ST-F-009", "ST-F-010", "ST-F-011", "ST-F-012", "ST-F-013", "ST-F-014", "ST-F-015", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022", "ST-F-023", "ST-F-024", "ST-F-025", "ST-F-026", "ST-F-027", "ST-F-028", "ST-F-029", "ST-F-030", "ST-F-031", "ST-F-032", "ST-F-033", "ST-F-034", "ST-F-035", "ST-F-036", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041", "ST-F-042"] as const;
++export const FLOOD_STATEMENT_IDS = ["ST-F-001", "ST-F-002", "ST-F-003", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-007", "ST-F-008", "ST-F-009", "ST-F-010", "ST-F-011", "ST-F-012", "ST-F-013", "ST-F-014", "ST-F-015", "ST-F-016", "ST-F-017", "ST-F-018", "ST-F-019", "ST-F-020", "ST-F-021", "ST-F-022", "ST-F-023", "ST-F-024", "ST-F-025", "ST-F-026", "ST-F-027", "ST-F-028", "ST-F-029", "ST-F-030", "ST-F-031", "ST-F-032", "ST-F-033", "ST-F-034", "ST-F-035", "ST-F-036", "ST-F-037", "ST-F-038", "ST-F-039", "ST-F-041", "ST-F-042", "ST-F-043", "ST-F-044"] as const;
+ 
+ export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>> = {
+   "ST-F-001": { claim: "effect" },
+@@ -386,6 +402,8 @@ export const FLOOD_STATEMENT_KIND: Readonly<Record<string, FloodStatementKind>>
+   "ST-F-039": { about: "variation" },
+   "ST-F-041": { about: "variation" },
+   "ST-F-042": { claim: "mechanism" },
++  "ST-F-043": { about: "outside-the-model" },
++  "ST-F-044": { about: "outside-the-model" },
+ };
+ 
+ // Plan 018, unit FT2: the triad bank's approved flood proposals (docs/pedagogy/store/authored/triads-flood.json
+diff --git a/packages/reporting/src/claim-kinds.generated.ts b/packages/reporting/src/claim-kinds.generated.ts
+index 7cfda9b..6eba1a4 100644
+--- a/packages/reporting/src/claim-kinds.generated.ts
++++ b/packages/reporting/src/claim-kinds.generated.ts
+@@ -103,6 +103,8 @@ export const STATEMENT_KINDS: Readonly<Record<string, StatementKindRow>> = {
+   "ST-F-039": { about: "variation" },
+   "ST-F-041": { about: "variation" },
+   "ST-F-042": { claim: "mechanism" },
++  "ST-F-043": { about: "outside-the-model" },
++  "ST-F-044": { about: "outside-the-model" },
+   "ST-W-001": { claim: "effect" },
+   "ST-W-002": { about: "procedure" },
+   "ST-W-003": { claim: "effect" },
