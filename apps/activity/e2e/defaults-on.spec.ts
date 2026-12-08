@@ -24,8 +24,11 @@ const SHOTS = new URL("../../../docs/completion/018-DF1-shots/", import.meta.url
 const FLOOD_ADDED = [
   "claims=1", "statements=1", "facts=1", "tiers=1", "situations=1", "ask=1", "revisit=1", "glosses=1", "resources=1",
   "flood-ladder=1", "triads=1", "drafts=1", "open=1", "family=1",
+  // Plan 019, unit DF3 (proposed named edit; was: the list ending at "family=1").
+  "starters=1", "open-statements=1", "nextpage=1",
 ];
-const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1"];
+// Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
+const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"];
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
   page.evaluate(([f, a]) => {
@@ -102,7 +105,9 @@ test("flood A2P1 with the profile on: family, tray, column; no error, no refusal
   const rec = await record(page);
   const rejected = rec.filter((e) => e.kind === "action-rejected");
   expect(rejected, JSON.stringify(rejected)).toEqual([]);
-  expect(await refusals(page)).toEqual({});
+  // Plan 019, unit DF3 (proposed named edit, option (a); was toEqual({})): open-statements=1 (OD13 amended) mounts only
+  // on the open page and says so on every other page.
+  expect(await refusals(page)).toEqual({ openStatementsRefused: "open-statements=1 is refused: page a2p1 is not an open page of this simulation's curriculum" });
   expect(seen.errors).toEqual([]);
   test.info().annotations.push({ type: "console-errors", description: JSON.stringify(seen.consoleErrors) });
   test.info().annotations.push({ type: "record-kinds", description: JSON.stringify(rec.map((e) => e.kind)) });
@@ -119,7 +124,9 @@ test("wildfire A2P5 with the profile on: engine, family, triads; column, no tray
   expect(defaults).toMatchObject({ on: true, source: "url", added: WILDFIRE_ADDED });
   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "crocodile", "rabbit"]);
   expect(await familyMounts(page)).toBe(1);
-  await expect(page.getByTestId("resource-tray")).toHaveCount(0);
+  // Plan 019, unit DF3 (proposed named edit; was toHaveCount(0), "no tray (resources are flood's)"): resources=1 is in
+  // wildfire's profile (OD13), and wildfire has its own cards since R2.
+  await expect(page.getByTestId("resource-tray")).toBeVisible();
   const col = await column(page);
   expect(col.children, "the thinking box in our column").toBeGreaterThan(0);
 
@@ -139,7 +146,7 @@ test("the URL's family wins over the profile's, and the family is mounted once",
   await bootWildfire(page, "/?page=a2p5&defaults=on&family=chick,rabbit");
   await page.waitForTimeout(SETTLE_MS);
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
-  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1"] });
+  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"] });
   expect(new URLSearchParams(defaults.search).getAll("family")).toEqual(["chick,rabbit"]);
   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "rabbit"]);
   expect(await familyMounts(page)).toBe(1);

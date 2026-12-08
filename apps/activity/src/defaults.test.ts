@@ -84,14 +84,20 @@ describe("mergeDefaults: precedence", () => {
     expect(f.added).toEqual(DEFAULTS_PROFILE["flooding-model"]!.map(([k, v]) => `${k}=${v}`));
     for (const [k] of DEFAULTS_PROFILE["flooding-model"]!) expect(q(f.search).getAll(k)).toHaveLength(1);
     const w = mergeDefaults("", "wildfire-model", ON);
-    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1");
+    // Plan 019, unit DF3 (proposed named edit; was "?engine=causal&claims=1&triads=1&family=1").
+    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1&drafts=1");
   });
   it("the profile's contents, as plan 018's amendment (unit DF1) lists them", () => {
     expect(Object.fromEntries(DEFAULTS_PROFILE["flooding-model"]!)).toEqual({
       claims: "1", statements: "1", facts: "1", tiers: "1", situations: "1", ask: "1", revisit: "1", glosses: "1",
       resources: "1", "flood-ladder": "1", triads: "1", drafts: "1", open: "1", family: "1",
+      // Plan 019, unit DF3 (proposed named edit; was: the list ending at family).
+      starters: "1", "open-statements": "1", nextpage: "1",
     });
-    expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({ engine: "causal", claims: "1", triads: "1", family: "1" });
+    // Plan 019, unit DF3 (proposed named edit; was { engine: "causal", claims: "1", triads: "1", family: "1" }).
+    expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({
+      engine: "causal", claims: "1", triads: "1", family: "1", ask: "1", revisit: "1", glosses: "1", resources: "1", starters: "1", drafts: "1",
+    });
     // Off: signs=1, model=, script=, opening= (and everything else not listed).
     for (const rows of Object.values(DEFAULTS_PROFILE)) {
       for (const [k] of rows) expect(["signs", "model", "script", "opening", "tour", "affordance", "inspect", "sim", "page"]).not.toContain(k);
@@ -136,7 +142,8 @@ describe("every switch in the profile reads the merged value", () => {
     expect(triadsOn(s)).toBe(true);
     expect(parseFamily(q(s).get("family")!)).toEqual(parseFamily("1"));
     expect(claimsOn(s)).toBe(true);
-    expect(draftsOn(s)).toBe(false);
+    // Plan 019, unit DF3 (proposed named edit; was false): drafts=1 is OD13's.
+    expect(draftsOn(s)).toBe(true);
     expect(signsOn(s)).toBe(false);
   });
   it("pageSearch() is the merged value once set, the address's before; a feature's default reads it", () => {
