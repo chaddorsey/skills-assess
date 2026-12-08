@@ -119,4 +119,23 @@ describe("flood's offers for the seven other curriculum pages (unit G7)", () => 
       expect(onPage.find((r) => r.indicator === "1.2")!.state, page).not.toBe("no-opportunity");
     }
   });
+
+  // The owner's answers of 2026-12-08, verbatim: "1) yes; 2) c; 3) go with your guess". C1 (c): a `thinking` switch.
+  it("the thinking switch (C1 (c)): on every curriculum page it turns on the thinking box and nothing else; open keeps its box either way", () => {
+    for (const p of pages) {
+      for (const statements of [false, true]) {
+        const off = floodOffer(p.id, { statements });
+        const on = floodOffer(p.id, { statements, thinking: true });
+        expect(off.thinkingBox, p.id).toBe(false);
+        expect(on.thinkingBox, p.id).toBe(true);
+        expect({ ...on, thinkingBox: false }, p.id).toEqual(off);
+        expect(floodOffer(p.id, { statements, thinking: false }), p.id).toEqual(off);
+        expect(DESCRIPTOR_NEEDS["cited-a-run-in-the-thinking-box"](off), p.id).toBe(false);
+        expect(DESCRIPTOR_NEEDS["cited-a-run-in-the-thinking-box"](on), p.id).toBe(true);
+      }
+    }
+    expect(floodOffer("open").thinkingBox).toBe(true);
+    expect(floodOffer("open", { thinking: false }).thinkingBox).toBe(true);
+    expect(floodOffer("open", { thinking: true })).toEqual(floodOffer("open"));
+  });
 });

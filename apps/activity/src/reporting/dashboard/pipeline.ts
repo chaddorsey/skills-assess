@@ -40,9 +40,14 @@ const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: 
 
 // The page's offer. Flood's depends on the page switch `statements=1`, which the record does not name; best guess
 // (docs/completion/019-G6.md): the card was on the page when the record holds a `statement` entry on that page.
+// Plan 019, unit G7 (the owner's C1 (c), 2026-12-08; docs/completion/019-G7.md): likewise the words box (`facts=1`):
+// on when the record holds a `thinking` entry on that page.
 // Wildfire's offer is the replay's (the page as recorded with `engine=causal`).
 export function offerFor(sim: DashboardSim, page: string, entries: readonly EvidenceEntry[]): ActivityOffer {
-  if (sim === FLOOD_SIM) return floodOffer(page, { statements: entries.some((e) => e.kind === "statement" && e.rung === page) });
+  if (sim === FLOOD_SIM) {
+    const on = (kind: EvidenceEntry["kind"]) => entries.some((e) => e.kind === kind && e.rung === page);
+    return floodOffer(page, { statements: on("statement"), thinking: on("thinking") });
+  }
   return wildfireOffer(page);
 }
 

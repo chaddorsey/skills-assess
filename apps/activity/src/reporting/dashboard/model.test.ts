@@ -55,6 +55,43 @@ describe("the live pipeline over one flood record, all pages, one learner", () =
   });
 });
 
+// Plan 019, unit G7 (the owner's C1 (c), 2026-12-08): the record G7 measured (docs/completion/019-G7.md): one completed
+// run, then the words box citing it, and no statement entry. Before C1 (c) the dashboard said "the rules could not be
+// applied" (indicator 3.2 had no opportunity, yet the run-citing item bore on it); now the page's offer has the
+// thinking box because the record holds a `thinking` entry there.
+describe("the live pipeline over a words entry citing a run, with no statement (unit G7, C1 (c))", () => {
+  const withWords = (page: string, words: boolean): EvidenceEntry[] => {
+    let t = 1796084130000;
+    const r = createRecord({ store: createMemoryStore([], "flooding-model"), now: () => (t += 1000), sessionId: "synthetic-g7", runLifecycle: floodRunLifecycle });
+    r.setRung(page);
+    for (const e of [ev("SimulationStarted", START), ev("SimulationEnded", { reason: "ByItself" }), ev("SimulationRestarted")]) r.appendStreamEvent(e);
+    if (words) r.append({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "More rain, bigger flood.", because: "", frame: null, evidence: [{ kind: "run", run: 1 }], ideaSource: "student", kept: false } as never);
+    return [...r.entries()];
+  };
+
+  for (const page of ["a1p7", "a2p1"]) {
+    it(`${page}: rated, the offer has the thinking box, CT 3.2 is not no-opportunity on the page`, () => {
+      const live = runLive(withWords(page, true), "flooding-model", RULES);
+      expect(live.problem).toBeNull();
+      expect(live.items.map((i) => i.descriptor)).toContain("cited-a-run-in-the-thinking-box");
+      const p = live.pages.find((x) => x.page === page)!;
+      expect(p.offer!.thinkingBox).toBe(true);
+      expect(p.offer!.statements).toEqual([]);
+      const r32 = live.ratings.find((r) => r.indicator === "3.2" && r.scope.kind === "activity" && r.scope.activity.page === page)!;
+      expect(r32.state).not.toBe("no-opportunity");
+      expect(live.ratings.length).toBeGreaterThan(0);
+    });
+  }
+
+  it("with no thinking entry on the page, the offer has no thinking box (the switch is read from the record, per page)", () => {
+    const live = runLive(withWords("a1p7", false), "flooding-model", RULES);
+    expect(live.problem).toBeNull();
+    expect(live.pages.find((x) => x.page === "a1p7")!.offer!.thinkingBox).toBe(false);
+    const two = runLive([...floodRecord([["a2p1", runWithPause]])], "flooding-model", RULES);
+    expect(two.pages[0]!.offer!.thinkingBox).toBe(false);
+  });
+});
+
 describe("the dashboard's view of a flood record", () => {
   const entries = floodRecord([["a1p7", runWithPause]]);
   const view = buildDashboard(entries, "flooding-model", RULES, NOW);
