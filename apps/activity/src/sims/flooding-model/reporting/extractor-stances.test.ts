@@ -32,8 +32,11 @@ const line = (i: EvidenceItem): string =>
 const r1Lines = (items: readonly EvidenceItem[]): string[] => items.filter((i) => isR1(i.descriptor)).map(line);
 
 describe("the four descriptors", () => {
-  it("are the last four rows of DESCRIPTORS, flood's alone, with these kinds and indicators", () => {
-    expect(DESCRIPTORS.slice(-4).map((d) => `${d.id} ${d.kind} ${d.bearsOn.map((b) => `${b.framework}/${b.indicator}`).join(",")} ${d.sims.join(",")}`)).toEqual([
+  // Plan 019, unit G2c: the selector only; the four expected lines are unchanged. The owner's approved proposal adds
+  // `linked-mechanism-and-effect-with-evidence` last (Lab sheet row 14), so R1's four are now the four before it.
+  // Was: title "are the last four rows of DESCRIPTORS, ...", `DESCRIPTORS.slice(-4)`.
+  it("are the four rows of DESCRIPTORS before G2c's last row, flood's alone, with these kinds and indicators", () => {
+    expect(DESCRIPTORS.slice(-5, -1).map((d) => `${d.id} ${d.kind} ${d.bearsOn.map((b) => `${b.framework}/${b.indicator}`).join(",")} ${d.sims.join(",")}`)).toEqual([
       "gave-a-reason-for-a-stance E5 critical-thinking/3.2 flooding-model",
       "ran-after-saying-not-seen-yet E4 critical-thinking/1.1,critical-thinking/1.3 flooding-model",
       "revised-a-stance-after-a-run E6 critical-thinking/1.3 flooding-model",

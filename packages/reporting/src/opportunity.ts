@@ -66,6 +66,10 @@ export interface ActivityOffer {
   readonly statements: readonly OfferedStatement[];
   // Pairs of statement ids, both posable here, whose ideas compete.
   readonly competing: readonly (readonly [string, string])[];
+  // Plan 019, unit G2c: the companion simulations shown beside the page's own
+  // (plan 016: the Lab water model beside the Flood Explorer on the open flood
+  // page), whose saved items an idea can carry. Absent or empty: none.
+  readonly companions?: readonly string[];
 }
 
 const settingsAtLeast = (o: ActivityOffer, n: number): boolean => o.runs && o.settings.length >= n;
@@ -146,6 +150,10 @@ export const DESCRIPTOR_NEEDS: Readonly<Record<DescriptorId, (o: ActivityOffer) 
   "ran-after-saying-not-seen-yet": (o) => posable(o) && o.runs,
   "revised-a-stance-after-a-run": (o) => posable(o) && o.runs,
   "said-not-seen-yet-on-a-claim-no-run-can-show": (o) => withClaimNoRunCanShow(o),
+  // Plan 019, G2c: an idea that can carry a run of the page's own model and an
+  // item of a companion. A narrowing of `cited-a-run-in-the-thinking-box`'s need
+  // (same indicator), so it gives 3.2 an opportunity nowhere that it lacked.
+  "linked-mechanism-and-effect-with-evidence": (o) => o.thinkingBox && o.runs && (o.companions ?? []).length > 0,
 };
 
 // The descriptors that could fire on this activity.
