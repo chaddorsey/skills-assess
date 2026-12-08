@@ -24,7 +24,7 @@
 // twice; the anchor is not a wildfire anchor; the affordance is not in the approved table, or its `use` is not a
 // student-event with this event and data key (so: an event wildfire does not log, by the owner-approved record, is
 // refused), or its targets do not name the anchor; the affordance is on none of the curriculum's pages. Unit M1 (the
-// owner's G2 marks, 2026-12-07; docs/completion/M1.md): a gloss's `owner` (the owner's mark, as the sheet's Owner line
+// owner's G2 marks, 2026-12-07; docs/completion/019-M1.md): a gloss's `owner` (the owner's mark, as the sheet's Owner line
 // shows it) is a non-empty string; an APPROVED file has an owner mark on every gloss, a `review` record (date, by, how,
 // the owner's answer verbatim, how it was applied) and no draft row among its glosses' rows; a PROPOSED file has neither
 // mark nor record. Output bytes depend on the inputs only.

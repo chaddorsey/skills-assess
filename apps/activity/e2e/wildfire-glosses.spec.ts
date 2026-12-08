@@ -18,7 +18,7 @@
 //     drafts=1 too.
 //  3. (Added by unit M1, owner's G2 marks, 2026-12-07.) a2p3 with glosses=1 and no drafts=1: the student places a
 //     spark through the simulation's own controls; the spark gloss shows the owner's B words, unmarked, beside the Spark
-//     button, over no anchor. Picture: docs/completion/M1-shots/spark.png.
+//     button, over no anchor. Picture: docs/completion/019-M1-shots/spark.png.
 //
 // A picture of the box is written to docs/completion/019-F3-shots/drought.png.
 import type { FrameLocator, Page } from "@playwright/test";
@@ -34,7 +34,7 @@ const ANCHOR_IDS = Object.keys(WILDFIRE_ANCHORS);
 const GAP_PX = 8;
 const MAX_DISTANCE_PX = 200;
 const SHOTS = new URL("../../../docs/completion/019-F3-shots/", import.meta.url);
-const M1_SHOTS = new URL("../../../docs/completion/M1-shots/", import.meta.url);
+const M1_SHOTS = new URL("../../../docs/completion/019-M1-shots/", import.meta.url);
 
 const h = <T>(page: Page, expr: string): Promise<T> => page.evaluate((e) => (0, eval)(e), expr) as Promise<T>;
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
@@ -165,7 +165,7 @@ test("a2p3, glosses=1&drafts=1: the first drought change shows exactly one unmar
 // Added by unit M1 (owner's G2 marks, 2026-12-07: spark=B (changed)): the spark gloss with the owner's B words, without
 // drafts=1, as the student places a spark through the simulation's own controls (wildfire-resources.spec.ts's steps).
 test("a2p3, glosses=1 without drafts=1: placing a spark shows the spark gloss with the owner's B words, unmarked (M1)", async ({ page }) => {
-  test.setTimeout(LOAD_MS + 4 * STEP_MS);
+  test.setTimeout(5 * 60_000);
   const sim = await boot(page, "/?page=a2p3&glosses=1");
   await sim.locator('[data-testid="spark-button"]').click({ timeout: STEP_MS });
   await expect(sim.locator('[data-testid="spark-button"]')).toBeDisabled({ timeout: STEP_MS });

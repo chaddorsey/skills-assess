@@ -474,7 +474,7 @@ export function checkWildfireTable(doc, readFile = readRoot) {
   checkRows(doc.rows || [], { idRe: WILDFIRE_ID, idShape: 'W<n>-W-<name>', sections, seen, statementWords: () => new Map(), readFile, e });
   // Plan 019, unit F3: the gloss rows (W4-W-*), under their own key, checked by W0's rules (ids unique across both
   // lists); every one a draft (the owner's alone; a later status comes only from the owner's marks).
-  // Unit M1 (the owner's G2 marks, 2026-12-07, docs/completion/M1.md): a gloss row is a draft or approved; an approved
+  // Unit M1 (the owner's G2 marks, 2026-12-07, docs/completion/019-M1.md): a gloss row is a draft or approved; an approved
   // one has approvedBy (W0's rule) and its text is exactly the words of its A cell or of its B cell (the owner chose A
   // or B; M1 only applies the choice), with no parts.
   if (doc.glosses !== undefined) {

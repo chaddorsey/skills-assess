@@ -3,7 +3,7 @@
 // member (curricula/wildfire-830/glosses.ts, generated from docs/pedagogy/store/authored/glosses-wildfire.json,
 // PROPOSED); features/glosses.ts mounts wherever the member is declared; every row it shows is a draft (contracts
 // WILDFIRE_GLOSS_WORDS), so nothing is shown without drafts=1.
-// Unit M1 (owner's G2 marks, 2026-12-07; docs/completion/M1.md): the table is APPROVED and every row approved, so with
+// Unit M1 (owner's G2 marks, 2026-12-07; docs/completion/019-M1.md): the table is APPROVED and every row approved, so with
 // glosses=1 the glosses show without drafts=1, unmarked. The cases below that pinned "draft" keep the old value in a
 // comment.
 import { WILDFIRE_ANCHORS, WILDFIRE_GLOSS_WORDS, type AnchorLookup, type EvidenceEntry, type Rect, type StreamEvent } from "@hazbot/contracts";

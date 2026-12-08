@@ -25,7 +25,7 @@
 // (WILDFIRE_ROW_MOVES: the engine card's existing pose:card; apps/activity's test checks it is a move of contracts'
 // MOVES with the `rule` channel and approved-table words); a row has a point to drop (wildfire raises no point), a new
 // move, or no options or best guess; the coexistence rule has no options or best guess. Unit M1 (the owner's G2 marks,
-// 2026-12-07; docs/completion/M1.md): an `owner` (the owner's mark, as the sheet's Owner line shows it) on the
+// 2026-12-07; docs/completion/019-M1.md): an `owner` (the owner's mark, as the sheet's Owner line shows it) on the
 // coexistence rule, a row or a parameter is a non-empty string; an APPROVED file has an owner mark on every one of them
 // and a `review` record (date, by, how, the owner's answer verbatim, how it was applied); a PROPOSED file has neither.
 // Output bytes depend on the input only.
