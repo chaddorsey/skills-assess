@@ -515,7 +515,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     `env`, `interactive`, `rabbitSpecies`, `hawkSpecies`, `plantSpecies`; `iframePhone.getIFrameEndpoint`
     is a function.
 
-### [ ] ER2 — adapter, vocabulary, the event stream (Opus 5.5; one browser run)
+### [x] ER2 — adapter, vocabulary, the event stream (Opus 5.5; one browser run)
 
 - **Files:** `packages/contracts/src/sims/evolution-readiness.ts`, `packages/contracts/src/index.ts`,
   `packages/contracts/src/actions.ts` (the three unions); `apps/activity/src/sims/evolution-readiness/
@@ -831,3 +831,14 @@ on it. An honest failure is a written reason with evidence, never a loosened met
   blue-grey that passes it; the value and the validator's output go in `022-ER8.md`. The draft also
   added `scripts/er-chart-options.mjs` (the recorder of `chart-options.json`, with `--check`), which
   ER8's file list does not name; it is kept, because without it the fixture cannot be regenerated.
+- **2026-12-09, after ER3 (orchestrator).** ER2 is ticked at `ab23756` (gate A re-run clean at
+  `0d1f913`: activity 4210 passed, 0 failed). ER3's honest failure, as its Done-when allows: seven
+  incarnations are `reproducible: false` in `incarnations.json` (`rabbit-controllable`,
+  `rabbit-controllable-multi`, `hawk-controllable`, `grass-rabbits-variation`,
+  `dam-plants-rabbits-reverse`, `hawk-rabbit-snow`, `hawk-rabbit-brown`): each model's
+  `window.onload` → `model.run()` places its starting agents with draws K9 leaves to the browser's
+  own `Math.random` (measured in jsdom: positions differ at tick 0 on two seed-7 loads). **Not done,
+  left for the owner:** drawing from the model's generator while `window.onload` runs would very
+  likely make them reproducible with no patch and no model change, but it is a fourth case added to
+  K9's three, and K9 is a decision. Also: the `build` string still ends `022-ER2` (it lives in
+  `log.js`); ER5, which edits the shell, bumps it.
