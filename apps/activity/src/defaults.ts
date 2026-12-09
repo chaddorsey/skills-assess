@@ -14,7 +14,8 @@
 //
 // Not in the profile (unchanged behaviour): `signs=1` (a test switch since FS1 and FT2), `model=`, `script=`,
 // `opening=`, `tour=`, `affordance=`, `inspect=`, `certainty=`, `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9)
-// `dispute=`, a testing control (features/dispute-switch.ts).
+// `dispute=`, a testing control (features/dispute-switch.ts); and (plan 020, unit PW1) `prove=`, the "Prove me wrong"
+// card (features/prove-switch.ts), in no profile for now.
 
 export const DEFAULTS_PARAM = "defaults";
 // The build-time value's name (Vite exposes `VITE_*` to the page as `import.meta.env.VITE_*`).

@@ -37,6 +37,7 @@ import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
 import { loadDispute, withDisputeFamily } from "./features/dispute-switch";
+import { mountProve } from "./features/prove";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { mountOpenView } from "./features/open-statements";
@@ -277,7 +278,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // `recurrence-claims` dispute and the `recurrence` card; the owner, 2026-12-06). Mounted before the chooser, which
   // schedules its offers when situations=1 mounts. Debug: __hazbot.resources.
   const resources = mountResources(ctx, actions.record, page.id, search, { ...(family ? { siblings: family.ids } : {}), dispatch: (request) => actions.dispatcher.dispatch(request) });
-  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView);
+  // Plan 020, unit PW1: the "Prove me wrong" card at the bottom right, only when the URL carries prove=1 (with
+  // statements=1) on a flood page (features/prove.ts); the situations table's chooser poses counterclaims in it (row
+  // R-prove) when situations=1 mounts. Without the switch nothing of it exists. Debug: __hazbot.prove.
+  const prove = mountProve(ctx, actions.record, page.id, search);
+  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView, prove);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
   // it to act. Unit F7: under the same switch, each run's time course is read
