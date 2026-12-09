@@ -392,6 +392,10 @@ export interface StatementCard {
   // Plan 018, unit I4: poses `id` as `pose` does and shows the earlier stance beside the new run (`view`), each line
   // only when its W3 words may be shown (option `revisit`). Null, appending nothing, for an id the table does not hold.
   poseRevisit(id: string, view: RevisitView, supportSeq?: number | null): { readonly statementId: string; readonly posedSeq: number } | null;
+  // Plan 020, unit CC1 (docs/completion/020-CC1.md): puts the card, now and from now on, in `region` instead of the one
+  // it was made with (the shown card, if any, is moved: the same element, its listeners and state kept). Called only by
+  // features/claim-dock.ts, with notebook=1. Optional so that a test's stand-in card need not have it.
+  moveTo?(region: HTMLElement): void;
 }
 
 // Plan 018, unit I4: what a brought-back card shows beside the statement. The caller (features/flood-statement.ts)
@@ -608,6 +612,8 @@ export function createStatementCard(
   options: StatementCardOptions = {},
 ): StatementCard {
   let live: Live | null = null;
+  // Plan 020, unit CC1: where the card is put (`moveTo` changes it; docs/completion/020-CC1.md). Until then, `region`.
+  let host: HTMLElement = region;
   // Plan 019, unit F2: the W rows from the option's table (absent: the default, as before).
   const wordsOf = (id: string, search: string) => wordsIn(id, search, options.wording);
   const completedChoices: (entries: readonly EvidenceEntry[]) => readonly RunChoice[] = options.runChoices ?? wildfireRunChoices;
@@ -777,7 +783,7 @@ export function createStatementCard(
     // Plan 018, I4: the brought-back card's lines, each only when its W3 words may be shown (TD5).
     const rv = revisit && options.revisit ? revisitLines(revisit, options.revisit.search, options.wording) : null;
     root.append(...(rv?.before ?? []), text, ...(rv?.after ?? []), buttons, noRun, cite, frame, ...(why ? [why.box] : []), status, close);
-    region.prepend(root);
+    host.prepend(root);
 
     const clearBlanks = (): void => {
       for (const input of Object.values(blanks)) input.value = "";
@@ -1070,6 +1076,10 @@ export function createStatementCard(
       };
     },
     close: remove,
+    moveTo(next) {
+      host = next;
+      if (live) next.prepend(live.root);
+    },
   };
 }
 

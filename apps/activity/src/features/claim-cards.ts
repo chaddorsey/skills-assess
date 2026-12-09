@@ -210,6 +210,15 @@ export interface EarlierQuestionStatus {
 
 export const CLAIM_CARDS_STYLE_ID = "claim-cards-style";
 
+// Plan 020, unit CC1: the pinned strip's floor (the pin, "I think" and about two lines of the first card show).
+export const PINNED_MIN_PX = 72;
+// The strip's max height: the room the tab has above the words box's bottom once the strip is taken out (all in the
+// tab's content pixels: `boxBottom` is the box's bottom measured from the top of the tab's content, with the strip at
+// `pinnedHeight`), floored at PINNED_MIN_PX.
+export function pinnedMaxHeight(m: { readonly regionHeight: number; readonly boxBottom: number; readonly pinnedHeight: number }): number {
+  return Math.max(PINNED_MIN_PX, Math.floor(m.regionHeight - (m.boxBottom - m.pinnedHeight)));
+}
+
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] => {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) node.setAttribute(k, v);
@@ -512,6 +521,30 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     if (now.length !== items.length || now.some((x, i) => x !== items[i])) target.replaceChildren(...items);
   };
 
+  // Plan 020, unit CC1 (CL1's open item 5): the pinned "I think" strip gets at most the height that leaves the words
+  // box whole in the tab (so its Save is in view without scrolling), never less than PINNED_MIN_PX; beyond it the strip
+  // scrolls by itself. Measured on each redraw and whenever the tab or the window changes size. Not laid out (a test's
+  // DOM, or the Runs tab open): nothing is set.
+  const fitPinned = (): void => {
+    const region = o.region;
+    if (pinned.hidden || region.clientHeight === 0 || !pinned.isConnected) {
+      pinned.style.removeProperty("max-height");
+      if (pinned.getAttribute("style") === "") pinned.removeAttribute("style");
+      return;
+    }
+    const r = region.getBoundingClientRect();
+    const padBottom = parseFloat(getComputedStyle(region).paddingBottom) || 0;
+    const max = pinnedMaxHeight({
+      regionHeight: region.clientHeight - padBottom,
+      boxBottom: o.box.getBoundingClientRect().bottom - r.top + region.scrollTop - region.clientTop,
+      pinnedHeight: pinned.getBoundingClientRect().height,
+    });
+    pinned.style.maxHeight = `${max}px`;
+  };
+  const View = document.defaultView;
+  if (View && "ResizeObserver" in View) new View.ResizeObserver(() => fitPinned()).observe(o.region);
+  View?.addEventListener("resize", () => fitPinned());
+
   const refresh = (): void => {
     const entries = record.entries();
     const m = tabModel(entries, o.page, o.activityOf);
@@ -526,6 +559,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     sync(pinned, m.pinned.map((c) => views.get(c.claim)!.li));
     sync(list, m.claims.map((c) => views.get(c.claim)!.li));
     pinned.hidden = m.pinned.length === 0;
+    fitPinned();
     list.hidden = m.claims.length === 0;
 
     // Sub-questions of this activity, each with the claims attached to it.
@@ -696,6 +730,10 @@ export const CLAIM_CARDS_CSS = `
 /* "I think": pinned to a strip of cork at the top of the tab, each card tilted, with a drawn pin. */
 .claim-pinned {
   display: grid;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: 14px;
   margin: 0 0 10px;
   padding: 14px 10px 12px;
