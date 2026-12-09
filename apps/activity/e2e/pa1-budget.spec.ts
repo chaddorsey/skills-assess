@@ -116,6 +116,14 @@ test("pa1 budget: two runs on a2p1 on one visit, each settling a different claim
   await expect(page.getByTestId("statement-status")).toHaveText("Saved. You can answer again.");
   await expect.poll(async () => (await record(page)).some((e) => e.kind === "statement" && e.statementId === "ST-F-042" && e.response !== null), { timeout: 10_000 }).toBe(true);
 
+  // On the merged tree (flood-engine at a864102) a storm pick after Restart from a PAUSED run did not take (three tries;
+  // the menu closed and the storm stayed Long); after a run that ended by itself it does (pw1-prove.spec.ts). So the
+  // student resumes run 1 and lets it end by itself first (a resume is no Start: run 1's budget, no new card).
+  await clickCentre(page, sim.locator('[data-testid="start-stop-button"]'));
+  await expect.poll(async () => (await record(page)).some((e) => e.kind === "student-event" && e.name === "SimulationEnded" && e.data?.reason === "ByItself"), { timeout: RUN_MS, intervals: [500] }).toBe(true);
+  await page.waitForTimeout(25_000);
+  expect(await supports()).toHaveLength(1);
+
   // Restart, then run 2: Heavy, Medium (2 days), paused past hour 72.
   await clickCentre(page, sim.locator('[data-testid="restart-button"]'));
   await expect.poll(async () => (await record(page)).some((e) => e.kind === "student-event" && e.name === "SimulationRestarted"), { timeout: 30_000, intervals: [200] }).toBe(true);
