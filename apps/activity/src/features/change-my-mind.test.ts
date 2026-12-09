@@ -14,13 +14,14 @@ import { parseJsonl } from "../evidence/export";
 import { SIMS } from "../sims/index";
 import { DEFAULTS_PROFILE } from "../defaults";
 import { HEAVY_LONG, LiveRecord, curveSeries } from "../engine/external/flood-situations.testkit";
-import { CMM_RULE_RESPONDER, recordedCmmResponder } from "./engine";
+import { CMM_RULE_RESPONDER, recordedCmmResponder, type CmmResponder, type CmmSnapshot } from "./engine";
 import {
   CMM_PARAM,
   CMM_WORD_IDS,
   cmmHeldThisVisit,
   cmmMoveWordId,
   cmmOn,
+  cmmRestorable,
   cmmSiblingFor,
   cmmSignWords,
   cmmSnapshot,
@@ -318,5 +319,260 @@ describe("a session", () => {
     expect(kinds(r.record, "support")[0]).toMatchObject({ decisionKey: "R-prove:debug:ST-F-006" });
     expect(h.status()).toMatchObject({ statementId: "ST-F-006", posedSeq: seq, phase: "setting-up" });
     expect(h.pose("ST-F-005")).toBeNull();
+  });
+});
+
+// ---- Plan 024, unit CM2 (round 4; docs/completion/024-CM2.md) ------------------------------------------------------------
+
+// A family whose loaded form offers restoreTable (features/family.ts), recording each call.
+function restoringFamily() {
+  const calls: { sign: unknown; origin: unknown }[] = [];
+  const loaded = {
+    restoreTable: (sign: unknown, origin: unknown) => {
+      calls.push({ sign: JSON.parse(JSON.stringify(sign)), origin: JSON.parse(JSON.stringify(origin)) });
+      return { done: Promise.resolve(true), cancel: () => undefined };
+    },
+  };
+  return { calls, family: { ids: ["chick", "crocodile", "rabbit"] as const, loading: Promise.resolve(loaded) } };
+}
+// A reload: a fresh document, and the load's own `rung` entry for the same page (record.ts setRung, as main's load writes).
+function reload(r: { rung(page: string): unknown }): void {
+  document.head.querySelectorAll("style").forEach((s) => s.remove());
+  document.body.replaceChildren();
+  app = document.createElement("div");
+  document.body.append(app);
+  r.rung(PAGE);
+}
+const send = (): void => q<HTMLButtonElement>("cmm-send").click();
+
+describe("plan 024 CM2, round 4, CM-reload: a reload during a session brings the table and the chat back", () => {
+  // A session posed, then two student turns (a run that does not show; words alone).
+  async function twoTurns() {
+    const { r, items } = twoSavedRuns();
+    const { cmm } = await mount(r.record);
+    cmm.present("ST-F-009", "R-prove:40:ST-F-009");
+    await cmm.settled();
+    attach(items[0]!);
+    send();
+    write("It still floods.");
+    send();
+    return { r, items, shown: turnsShown() };
+  }
+
+  it("cmmRestorable: the latest counterclaim posing of this visit held at a table, with no concession, Close or leave", async () => {
+    const { r } = await twoTurns();
+    const posing = kinds(r.record, "statement")[0] as StatementPosedEntry;
+    const table = r.entries().find((e) => e.kind === "action-dispatched" && e.action.type === "changeMyMind")!;
+    expect(cmmRestorable(r.entries(), PAGE)).toEqual({ posing, sibling: "chick", tableSeq: table.seq });
+    // A reload's own rung re-enters the same page: still this visit.
+    r.rung(PAGE).rung(PAGE);
+    expect(cmmRestorable(r.entries(), PAGE)?.posing.seq).toBe(posing.seq);
+    // Another page entered since: the visit has ended (and coming back is a new visit), as restorableProve reads it.
+    expect(cmmRestorable(r.entries(), "a2p6")).toBeNull();
+    r.rung("a2p6");
+    expect(cmmRestorable(r.entries(), "a2p6")).toBeNull();
+    r.rung(PAGE);
+    expect(cmmRestorable(r.entries(), PAGE)).toBeNull();
+  });
+
+  it("cmmRestorable: not after a concession, a Close, a leave or an answer; not a posing with no table (the PW1 card's)", async () => {
+    const at = (extra: (r: EvidenceRecord, p: StatementPosedEntry) => void) => {
+      const { r } = twoSavedRuns();
+      const support = r.record.append({ kind: "support", intent: "rival", target: "ST-F-009" as never, ladderRung: 6, source: "rules", presenter: "activity", decisionKey: "R-prove:9:ST-F-009" });
+      const p = r.record.append({ kind: "statement", statementId: "ST-F-009", presenter: "activity", words: FLOOD_STATEMENTS.find((s) => s.id === "ST-F-009")!.words, response: null, supportSeq: support.seq } as never) as StatementPosedEntry;
+      extra(r.record, p);
+      return cmmRestorable(r.entries(), PAGE);
+    };
+    const table = (r: EvidenceRecord) => r.append({ kind: "action-dispatched", source: "rules", action: { type: "changeMyMind", presenter: "sibling", sibling: "crocodile", idea: "ST-F-009", text: cmmSignWords("ST-F-009")!, entrance: "walkOn" } });
+    const turn = (r: EvidenceRecord, p: StatementPosedEntry, who: CmmTurnEntry["who"], move: CmmTurnEntry["move"]) => r.append({ kind: "cmm-turn", posedSeq: p.seq, statementId: "ST-F-009", who, move, text: null, cited: [] });
+    expect(at(() => undefined)).toBeNull();
+    expect(at((r) => table(r))).toMatchObject({ sibling: "crocodile" });
+    expect(at((r, p) => (table(r), turn(r, p, "crocodile", "ask-for-run")))).toMatchObject({ sibling: "crocodile" });
+    expect(at((r, p) => (table(r), turn(r, p, "crocodile", "concede")))).toBeNull();
+    expect(at((r, p) => (table(r), turn(r, p, "student", "close")))).toBeNull();
+    expect(at((r) => (table(r), r.append({ kind: "action-dispatched", source: "rules", action: { type: "familyLeave", siblings: ["crocodile"] } })))).toBeNull();
+    expect(at((r) => (table(r), r.append({ kind: "action-dispatched", source: "rules", action: { type: "familyLeave", siblings: ["rabbit"] } })))).toMatchObject({ sibling: "crocodile" });
+  });
+
+  it("the table set up in place (restoreTable, not the gate), the panel with both turns, and the record byte-identical after a reload with no act", async () => {
+    const { r, shown } = await twoTurns();
+    expect(shown).toEqual([
+      `chick: ${word("W-CM-move-ask-for-run")}`,
+      "student:  [1 run]",
+      `chick: ${word("W-CM-move-not-yet")}`,
+      `chick: ${word("W-CM-move-ask-for-run")}`,
+      "student: It still floods.",
+      `chick: ${word("W-CM-move-ask-for-run")}`,
+    ]);
+    reload(r);
+    const before = JSON.stringify(r.entries());
+    const fam = restoringFamily();
+    const d: Record<string, unknown> = {};
+    const { cmm, gate } = await mount(r.record, ON, d, { family: fam.family });
+    await cmm.settled();
+    const table = r.entries().find((e) => e.kind === "action-dispatched" && e.action.type === "changeMyMind")!;
+    expect(fam.calls).toEqual([{ sign: { sibling: "chick", idea: "ST-F-009", text: cmmSignWords("ST-F-009") }, origin: { seq: table.seq } }]);
+    expect(gate.requests).toEqual([]);
+    expect(q("cmm-panel").dataset.sibling).toBe("chick");
+    expect(q("cmm-claim").textContent).toBe(cmmSignWords("ST-F-009"));
+    expect(turnsShown()).toEqual(shown);
+    expect(cmm.status()).toMatchObject({ statementId: "ST-F-009", sibling: "chick", phase: "open", restored: true });
+    expect(cmm.whyNot("ST-F-005")).toBe("a Change my mind session is already up on this page");
+    expect(JSON.stringify(r.entries())).toBe(before);
+  });
+
+  it("finished after the reload: the next turn is answered, the stance cites runs from both sides of the reload, the sibling reacts and leaves", async () => {
+    const { r, items } = await twoTurns();
+    reload(r);
+    const fam = restoringFamily();
+    const { cmm, gate } = await mount(r.record, ON, {}, { family: fam.family });
+    await cmm.settled();
+    attach(items[1]!);
+    write("The short storm stopped and so did the flood.");
+    send();
+    expect(turnsShown().slice(-3)).toEqual(["student: The short storm stopped and so did the flood. [1 run]", `chick: ${word("W-CM-move-reconsider")}`, `chick: ${word("W-CM-move-concede")}`]);
+    await cmm.settled();
+    const answer = kinds(r.record, "statement").find((e) => e.kind === "statement" && e.response !== null)!;
+    expect(answer).toMatchObject({ response: "disagree", evidence: [{ kind: "run", run: 1 }, { kind: "run", run: 2 }] });
+    expect(kinds(r.record, "rationale")[0]).toMatchObject({ text: "It still floods.\n\nThe short storm stopped and so did the flood." });
+    expect(gate.requests.map((x) => x.action)).toEqual([
+      { type: "siblingReact", sibling: "chick", emote: "react-positive" },
+      { type: "familyLeave", siblings: ["chick"] },
+    ]);
+    expect(cmm.status()).toBeNull();
+    // A second reload brings nothing back.
+    reload(r);
+    const again = await mount(r.record, ON, {}, { family: restoringFamily().family });
+    await again.cmm.settled();
+    expect(again.cmm.status()).toBeNull();
+    expect(app.querySelector('[data-testid="cmm-panel"]')).toBeNull();
+  });
+
+  it("Close after the reload ends it as before (the close turn, the leave); a reload during the set-up opens the panel with no turn and asks nothing", async () => {
+    const { r } = await twoTurns();
+    reload(r);
+    const { cmm, gate } = await mount(r.record, ON, {}, { family: restoringFamily().family });
+    await cmm.settled();
+    q<HTMLButtonElement>("cmm-close").click();
+    await cmm.settled();
+    expect((kinds(r.record, "cmm-turn") as CmmTurnEntry[]).at(-1)).toMatchObject({ who: "student", move: "close" });
+    expect(gate.requests.map((x) => x.action)).toEqual([{ type: "familyLeave", siblings: ["chick"] }]);
+
+    const fresh = twoSavedRuns();
+    // The first page's table never finishes setting up: the reload lands first.
+    const hanging = (req: ActionRequest) => {
+      const e = fresh.r.record.append({ kind: "action-dispatched", source: req.source, action: req.action });
+      return { accepted: Promise.resolve({ ok: true, seq: e.seq }), completed: new Promise<unknown>(() => undefined) };
+    };
+    const first = await mount(fresh.r.record, ON, {}, { dispatch: hanging });
+    first.cmm.present("ST-F-009", "R-prove:40:ST-F-009");
+    reload(fresh.r);
+    const before = JSON.stringify(fresh.r.entries());
+    const second = await mount(fresh.r.record, ON, {}, { family: restoringFamily().family });
+    await second.cmm.settled();
+    expect(second.cmm.status()).toMatchObject({ phase: "open", restored: true });
+    expect(turnsShown()).toEqual([]);
+    expect(JSON.stringify(fresh.r.entries())).toBe(before);
+  });
+
+  it("a family without restoreTable (a test's fake): the panel still comes back, nothing is written", async () => {
+    const { r, shown } = await twoTurns();
+    reload(r);
+    const before = JSON.stringify(r.entries());
+    const { cmm } = await mount(r.record);
+    await cmm.settled();
+    expect(turnsShown()).toEqual(shown);
+    expect(JSON.stringify(r.entries())).toBe(before);
+  });
+});
+
+describe("plan 024 CM2, round 4, CM-Q3: a responder may write the sibling's chat words (no review, no gating in our code)", () => {
+  const OWN = "Hmm... I'm still not sure.\nRain stops, but rivers keep rising — don't they? <b>not markup</b> " + "word ".repeat(300).trim();
+
+  it("its own words: shown as the sibling's bubble as given (wrapping, never cut), kept verbatim in said; the move still checked; the sign unchanged", async () => {
+    const { r, items } = twoSavedRuns();
+    const d: Record<string, unknown> = {};
+    const { cmm } = await mount(r.record, ON, d);
+    const seen: unknown[] = [];
+    cmm.responder = {
+      id: "model-stand-in",
+      respond: (s) => {
+        seen.push(JSON.parse(JSON.stringify(s)));
+        if (s.turns.length === 0) return { move: "ask-for-run", text: OWN };
+        if (s.turns.at(-1)!.who === "sibling") return null;
+        return { move: "not-yet" };
+      },
+    };
+    cmm.present("ST-F-009", "R-prove:40:ST-F-009");
+    await cmm.settled();
+    const li = app.querySelector<HTMLElement>('[data-testid="cmm-turn"]')!;
+    expect(li.dataset.move).toBe("ask-for-run");
+    const p = li.querySelector<HTMLElement>('[data-testid="cmm-words"]')!;
+    expect(p.textContent).toBe(OWN);
+    expect(p.hasAttribute("data-said")).toBe(true);
+    expect(p.dataset.wording).toBeUndefined();
+    expect(p.querySelector("b")).toBeNull();
+    expect(document.getElementById("hazbot-cmm-style")!.textContent).toContain(".cmm-words{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}");
+    expect(q("cmm-claim").textContent).toBe(cmmSignWords("ST-F-009"));
+    // A reply with no text ({move}) shows the move's row.
+    attach(items[0]!);
+    send();
+    expect(turnsShown().at(-1)).toBe(`chick: ${word("W-CM-move-not-yet")}`);
+    const turns = kinds(r.record, "cmm-turn") as CmmTurnEntry[];
+    expect(turns[0]).toMatchObject({ who: "chick", move: "ask-for-run", text: null, cited: [], said: OWN });
+    expect(Object.keys(turns[0]!)).toEqual(["seq", "at", "rung", "kind", "posedSeq", "statementId", "who", "move", "text", "cited", "said"]);
+    expect("said" in turns[2]!).toBe(false);
+    // The next snapshot carries what the sibling said.
+    expect((seen[1] as { turns: { who: string; text: string | null }[] }).turns[0]).toMatchObject({ who: "sibling", text: OWN });
+    // Read back through the import's checks, byte for byte.
+    expect(parseJsonl(r.entries().map((e) => JSON.stringify(e)).join("\n"))).toEqual(r.entries());
+    // The move is still checked; its words do not get a move off the menu through, and are not shown.
+    cmm.responder = { id: "model-stand-in", respond: () => ({ move: "hug" as never, text: "Let me hug you!" }) };
+    write("x");
+    send();
+    expect(d.cmmMoveRefused).toBe('"hug" is not a move of the menu (ask-for-run, ask-which, not-yet, reconsider, concede, close)');
+    cmm.responder = { id: "model-stand-in", respond: () => ({ move: "not-yet", text: 5 as never }) };
+    write("y");
+    send();
+    expect(d.cmmMoveRefused).toBe("a reply's text is a string when present");
+    expect(app.textContent).not.toContain("Let me hug you!");
+    expect((kinds(r.record, "cmm-turn") as CmmTurnEntry[]).filter((t) => t.who !== "student")).toHaveLength(2);
+  });
+
+  it("a recorded stand-in with words, end to end: recorded once, replayed on a fresh record, the same turns and the same words", async () => {
+    const SAY: Partial<Record<string, string>> = { "ask-for-run": "Got a run for me?", reconsider: "Oh! That run surprises me.", concede: "Fine, you win this one." };
+    const play = async (responder: CmmResponder) => {
+      const { r, items } = twoSavedRuns();
+      const { cmm } = await mount(r.record);
+      cmm.responder = responder;
+      cmm.present("ST-F-009", "R-prove:40:ST-F-009");
+      await cmm.settled();
+      attach(items[1]!);
+      send();
+      write("It stopped with the rain.");
+      send();
+      const shown = turnsShown();
+      await cmm.settled();
+      return { turns: (kinds(r.record, "cmm-turn") as CmmTurnEntry[]).map(({ seq: _s, at: _a, ...t }) => t), shown };
+    };
+    const recording: { snapshot: CmmSnapshot; move: CmmTurnEntry["move"]; text?: string }[] = [];
+    const recorder = {
+      id: "recorder",
+      respond: (s: CmmSnapshot) => {
+        const m = CMM_RULE_RESPONDER.respond(s);
+        const text = m !== null ? SAY[m] : undefined;
+        recording.push({ snapshot: JSON.parse(JSON.stringify(s)), move: m, ...(text !== undefined ? { text } : {}) });
+        return m === null ? null : text !== undefined ? { move: m, text } : m;
+      },
+    };
+    const live = await play(recorder);
+    expect(live.turns.filter((t) => t.who !== "student").map((t) => [t.move, t.said])).toEqual([
+      ["ask-for-run", "Got a run for me?"],
+      ["reconsider", "Oh! That run surprises me."],
+      ["concede", "Fine, you win this one."],
+    ]);
+    const replayed = await play(recordedCmmResponder(recording, "model-recording"));
+    expect(replayed).toEqual(live);
+    expect(replayed.shown).toContain("chick: Fine, you win this one.");
   });
 });

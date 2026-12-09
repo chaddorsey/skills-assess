@@ -9,7 +9,11 @@
 //    characters; `cited` a list of at most CMM_MAX_CITED references, each `{kind: "run", run}` (a whole number from 1)
 //    or `{kind: "item", item}` (a non-blank string), no two alike; and the turn says something (text, a cited run, or
 //    the close);
-//  - a sibling turn: `move` one of CMM_MOVES, `text` null, `cited` empty (the sibling's words are never recorded);
+//  - a sibling turn: `move` one of CMM_MOVES, `text` null, `cited` empty;
+//  - plan 024, unit CM2 (round 4, CM-Q3): the optional `said`, a sibling turn's own words as its responder wrote them.
+//    Its TYPE only is checked: a string, on a sibling turn (a student's words are its `text`). Its content is never
+//    checked, filtered or cut (the owner: "no gating in our code"). Kept after `cited`; absent when the responder gave
+//    only a move, so such a turn's bytes are CM1's;
 //  - in the record: `posedSeq` names an earlier posing (a statement entry with response null) of the same statement
 //    that was a counterclaim's (its support's decision key starts "R-prove:", evidence/prove.ts isProvePosing).
 // Only `cmm-turn` entries are looked at; every other kind passes untouched.
@@ -19,6 +23,8 @@ import { isProvePosing } from "./prove";
 type CmmTurnDraft = Extract<EvidenceDraft, { kind: "cmm-turn" }>;
 
 const KEYS = ["kind", "posedSeq", "statementId", "who", "move", "text", "cited"] as const;
+// Plan 024, CM2: may be absent.
+const OPTIONAL = ["said"];
 const STAMPS = ["seq", "at", "rung"];
 
 const isRecord = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === "object" && !Array.isArray(x);
@@ -45,13 +51,14 @@ function citedProblem(cited: unknown): string | null {
 
 export function cmmTurnProblem(x: unknown): string | null {
   if (!isRecord(x) || x.kind !== "cmm-turn") return null;
-  const extra = Object.keys(x).find((k) => !(KEYS as readonly string[]).includes(k) && !STAMPS.includes(k));
+  const extra = Object.keys(x).find((k) => !(KEYS as readonly string[]).includes(k) && !OPTIONAL.includes(k) && !STAMPS.includes(k));
   if (extra !== undefined) return `field "${extra}" is not part of a cmm-turn`;
   const missing = KEYS.find((k) => !(k in x));
   if (missing !== undefined) return `field "${missing}" is missing`;
   if (!isSeq(x.posedSeq)) return "posedSeq is not a seq";
   if (typeof x.statementId !== "string" || x.statementId.trim() === "") return "statementId is missing or empty";
   if (x.who === "student") {
+    if ("said" in x) return "a student turn has no said (the student's words are its text)";
     if (x.move !== null && x.move !== "close") return "a student turn's move is null or close";
     if (x.text !== null) {
       if (typeof x.text !== "string" || x.text.trim() === "") return "a student turn's text is null or words";
@@ -67,6 +74,7 @@ export function cmmTurnProblem(x: unknown): string | null {
   if (!oneOf(CMM_MOVES, x.move)) return "a sibling turn's move is not one of the menu's moves";
   if (x.text !== null) return "a sibling turn records no text (its words are the move's word row)";
   if (!Array.isArray(x.cited) || x.cited.length !== 0) return "a sibling turn cites nothing";
+  if ("said" in x && typeof x.said !== "string") return "a sibling turn's said is a string when present";
   return null;
 }
 
@@ -90,5 +98,7 @@ export function orderedCmmTurn(x: CmmTurnDraft): object {
     move: x.move,
     text: x.text,
     cited: x.cited.map((r) => (r.kind === "run" ? { kind: r.kind, run: r.run } : r.kind === "item" ? { kind: r.kind, item: r.item } : r)),
+    // Plan 024, CM2: verbatim, last, only when present.
+    ...(x.said !== undefined ? { said: x.said } : {}),
   };
 }

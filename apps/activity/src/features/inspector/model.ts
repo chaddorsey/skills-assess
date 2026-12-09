@@ -304,11 +304,12 @@ export function summaryOf(e: EvidenceEntry): string {
       return `${e.claim} ${e.kind === "claim-attached" ? "attached to" : "detached from"} ${e.target} (#${e.thinkingSeq}; ${e.runs.length} runs, ${e.items.length} items)`;
     case "sub-question":
       return `${e.subQuestion}: "${clip(e.text, 50)}"`;
-    // Plan 024, CM1: a "Change my mind" turn: the sibling's move (never its words), or the student's text and runs.
+    // Plan 024, CM1: a "Change my mind" turn: the sibling's move, or the student's text and runs. CM2 (round 4, CM-Q3):
+    // a sibling turn whose responder wrote its own words shows them too, clipped as the student's are.
     case "cmm-turn":
       return e.who === "student"
         ? `change my mind ${e.statementId} (#${e.posedSeq}) student${e.move !== null ? ` ${e.move}` : ""}${e.text !== null ? `: "${clip(e.text, 50)}"` : ""}${e.cited.length > 0 ? ` (${e.cited.length} cited)` : ""}`
-        : `change my mind ${e.statementId} (#${e.posedSeq}) ${e.who}: ${e.move}`;
+        : `change my mind ${e.statementId} (#${e.posedSeq}) ${e.who}: ${e.move}${e.said !== undefined ? ` (own words): "${clip(e.said, 50)}"` : ""}`;
     // Plan 019, N1: a note on a saved item, as written (as a reply to "Why?" is shown), or its removal.
     case "note":
       return e.text === null ? `note on ${e.item} removed` : `note on ${e.item}: "${clip(e.text, 50)}"`;

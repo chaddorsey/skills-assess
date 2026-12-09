@@ -78,3 +78,28 @@ describe("the cmm-turn entry", () => {
     }
   });
 });
+
+// Plan 024, unit CM2 (round 4, CM-Q3: "yes fully without review - standards will be policed separately; no gating in our
+// code"): a sibling turn's own words, `said`, kept verbatim; only its type is checked.
+describe("plan 024 CM2, round 4, CM-Q3: the optional said", () => {
+  it("kept verbatim, last, on a sibling turn: any string (long, blank, untrimmed, any characters); absent keeps CM1's bytes", () => {
+    const { r, p } = posed();
+    const says = ["x".repeat(5000), "", "  spaced out  ", "Line one\nLine two — \"quoted\" <b>tag</b> 🌧️"];
+    for (const said of says) r.append({ said, cited: [], text: null, move: "not-yet", who: "chick", statementId: ST, posedSeq: p.seq, kind: "cmm-turn" } as never);
+    r.append({ ...base(p.seq), who: "rabbit", move: "ask-which", text: null, cited: [] });
+    const turns = r.entries().filter((e) => e.kind === "cmm-turn");
+    expect(turns.slice(0, 4).map((e) => (e as { said?: string }).said)).toEqual(says);
+    expect(Object.keys(turns[0]!)).toEqual(["seq", "at", "rung", "kind", "posedSeq", "statementId", "who", "move", "text", "cited", "said"]);
+    expect(Object.keys(turns[4]!)).toEqual(["seq", "at", "rung", "kind", "posedSeq", "statementId", "who", "move", "text", "cited"]);
+    expect(parseJsonl(r.entries().map((e) => JSON.stringify(e)).join("\n"))).toEqual(r.entries());
+  });
+
+  it("refused: not a string; on a student turn (on append and on import)", () => {
+    const { r, p } = posed();
+    expect(() => r.append({ ...base(p.seq), who: "chick", move: "not-yet", text: null, cited: [], said: 7 } as never)).toThrow(/a sibling turn's said is a string when present/);
+    expect(() => r.append({ ...base(p.seq), who: "chick", move: "not-yet", text: null, cited: [], said: null } as never)).toThrow(/said is a string/);
+    expect(() => r.append({ ...base(p.seq), who: "student", move: null, text: "hi", cited: [], said: "hi" } as never)).toThrow(/a student turn has no said/);
+    const line = JSON.stringify({ seq: 99, at: 1, rung: "a2p1", ...base(p.seq), who: "chick", move: "not-yet", text: null, cited: [], said: ["no"] });
+    expect(() => parseJsonl([...r.entries().map((e) => JSON.stringify(e)), line].join("\n"))).toThrow(/cmm-turn entry refused: a sibling turn's said is a string/);
+  });
+});
