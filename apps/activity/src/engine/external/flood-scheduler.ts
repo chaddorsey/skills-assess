@@ -198,8 +198,21 @@
 // suppresses: no candidate is raised, and nothing else is reordered. Kept (best guesses, recorded in the note):
 // R-revisit (it brings the run's evidence back to a stance the student already took), R-triad, R-prove (option (a)
 // above is decided first: a counterclaim may still take the card's place), points, suggestions, resources.
-import { FLOOD_TRIADS, type EvidenceEntry, type ThinkingStarter } from "@hazbot/contracts";
+//
+// Plan 021, unit OX4 (Hazbot on the open page; docs/completion/021-OX4.md). Every rule below acts only on the open
+// page's view pages (`open:<map>`) or with an option only the open page's view gives; every other page is unchanged:
+//  - OX-D5 (a): `createFloodScaffold`'s claimOrder on a view page is the question's relevance (open-hazbot.ts
+//    floodOpenClaimOrder over OX3's openRelevance, read at delivery): relevant cards first, every card when nothing is
+//    relevant; floodClaimOrder elsewhere.
+//  - OX-D6 (c): option `continuesVisit` (a map switch continues the host visit's cap; a new question restarts it).
+//  - OX-D2 (b): row R-question (flood-situations.ts FLOOD_QUESTION_ROW), a point, dropped by a question set first.
+//  - OX5's Lab span: option `companionSpans` (a companion span read as a run).
+import { FLOOD_TRIADS, type EvidenceEntry, type QuestionSetEntry, type ThinkingStarter } from "@hazbot/contracts";
 import { heldKey } from "./flood-fade";
+// Plan 021, unit OX4.
+import { parseViewPage } from "../../curricula/open-pages";
+import { sameQuestion } from "../../evidence/question";
+import { floodOpenClaimOrder, openRelevanceOn } from "./open-hazbot";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
   createFloodSituations,
@@ -238,7 +251,9 @@ export type FloodSuppression =
   // guesses to proceed"): the R-card's place was taken by the counterclaim for the same claim.
   | "replaced by the counterclaim"
   // Plan 020, unit FD1 (option `fade`): the R-card's claim is covered by a claim of the student's own.
-  | "the student's own claim covers it";
+  | "the student's own claim covers it"
+  // Plan 021, unit OX4 (OX-D2 (b)): the open page's question point, when the student sets a question first.
+  | "did it unaided first (a question set)";
 
 export interface FloodDecision {
   readonly candidate: FloodCandidate;
@@ -308,6 +323,27 @@ export interface FloodSchedulerOptions {
   // Plan 020, unit FD1: the claims a starter the student holds covers (flood-fade.ts floodFadeCovers); an R-card for a
   // covered claim is suppressed "the student's own claim covers it" (see the header). Absent: no fading.
   readonly fade?: (starter: ThinkingStarter) => readonly string[];
+  // Plan 021, unit OX4 (OX-D6 (c), the plan's best guess, taken by the owner on 2026-12-09): the visit cap
+  // (D4 maxVisitMoves) on the open page counts per QUESTION IN FORCE within a visit of the host page. With this option
+  // (given only on the open page's view, features/engine.ts; open-hazbot.ts floodOpenMapSwitch):
+  //  - a page-entered at an entry for which it says true (a map switch) does NOT reset the visit's cap (every other
+  //    count of the visit still starts again: the run's moves and card, the counterclaim, the resource offer);
+  //  - a `question-set` on a view page (`open:<map>`) that is not the same question (evidence/question.ts sameQuestion:
+  //    a chips confirmation is the same question) as the last one seen on a view page resets the cap: a new question is
+  //    the student's new agenda.
+  // Absent (every other page): the cap is reset only at page-entered, as PA1 built it.
+  readonly continuesVisit?: (e: EvidenceEntry) => boolean;
+  // Plan 021, unit OX4, with unit OX5's measurement (docs/completion/021-OX5.md: a Lab span is no flood run; flood's run
+  // tracker sees no run-started/ended/cut from a companion frame's events, so a card could be delivered while a Lab span
+  // is open). With this option (given only on the open page's view, where the Lab companion is read), a COMPANION SPAN
+  // (an entry with a `frame`: its `StartedModel` opens a span when none is open, its `ReloadedModel` closes it; a load of
+  // the page, a page-entered that is not a map switch, abandons it; sims/lab/run-lifecycle.ts's rule) is read as a run:
+  //  - (1) its opening starts a new budget of the run's moves and card (D4 per "run"), as a flood run's Start does;
+  //  - (2) while it is open, nothing that waits for a run is due (cards, triads, counterclaims, resource offers; no D8
+  //    pause allowance: a Lab pause is no peak), and they are due no earlier than its close;
+  //  - (3) a companion's acts stay student acts (isFloodStudentAct, unchanged: they move the quiet interval).
+  // Absent (every other page): nothing of a companion's entries is read here, as before.
+  readonly companionSpans?: boolean;
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -363,6 +399,13 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   };
   let lastCardAt: number | null = null;
   let cardClaims = new Set<string>();
+  // Plan 021, unit OX4: the cap per question in force on the open page (option continuesVisit).
+  const continuesVisit = options.continuesVisit;
+  let capQuestion: QuestionSetEntry | null = null;
+  // Plan 021, unit OX4: the companion span (option companionSpans), whether one is open and when the last one closed.
+  const companionSpans = options.companionSpans === true;
+  let spanOpen = false;
+  let spanClosedAt = 0;
   let page: string | null = null;
   let lastAct = 0;
   let delivered = 0;
@@ -388,7 +431,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   // Plan 018 FT2: a triad is blocked by any open run. SC1: only with `triadWaitsForClose`; otherwise as a card (D8).
   const isTriad = (c: FloodCandidate): boolean => c.row === "R-triad";
   const strictTriad = (c: FloodCandidate): boolean => triadWaitsForClose && isTriad(c);
-  const blockedFor = (c: FloodCandidate): boolean => (strictTriad(c) || isProve(c) ? runOf(c.page).open : blockedPage(c.page));
+  const blockedFor = (c: FloodCandidate): boolean => (companionSpans && spanOpen) || (strictTriad(c) || isProve(c) ? runOf(c.page).open : blockedPage(c.page));
   // Plan 018 SC1: the order among candidates due together; a triad ahead of a plain card (between R-revisit and R-card).
   const rank = (c: FloodCandidate): number => (isTriad(c) ? 1.5 : rowFor(c.row).priority);
   const key = (c: FloodCandidate) =>
@@ -407,6 +450,8 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     if (waitsForRun(x.c) && blockedFor(x.c)) return null;
     let t = Math.max(x.c.at, lastAct + dec.d4.quietMs);
     if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) || isProve(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
+    // Plan 021, unit OX4 (companionSpans): no earlier than the last companion span's close.
+    if (waitsForRun(x.c) && companionSpans) t = Math.max(t, spanClosedAt);
     // Plan 020 PW1: never before the page's first run's close, and the next quiet gap after the visit's last card.
     if (isProve(x.c)) {
       if (runOf(x.c.page).closedAt === 0) return null;
@@ -454,6 +499,18 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
           return true;
         });
     }
+    // Plan 021, unit OX4: a question set on the open page drops the pending question point (OX-D2), and a new question
+    // restarts the visit's cap (OX-D6 (c), only with continuesVisit).
+    if (e.kind === "question-set") {
+      pend = pend.filter((x) => {
+        if (rowFor(x.c.row).dropWhen === "question-set") return out.push(decide(x.c, "suppressed", "did it unaided first (a question set)", e.at)), false;
+        return true;
+      });
+      if (continuesVisit !== undefined && parseViewPage(e.rung ?? "") !== null) {
+        if (!sameQuestion(capQuestion, e)) visitMoves = 0;
+        capQuestion = e;
+      }
+    }
     // Drops: the student did the thing first.
     if (p !== null && e.kind === "student-event" && e.actor === "student") {
       const started = fired.some((f) => f.trigger === "run-started");
@@ -484,7 +541,12 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         page = f.page;
         lastAct = e.at;
         delivered = 0;
-        visitMoves = 0;
+        // Plan 021, unit OX4: a map switch on the open page continues the host's visit (its cap); a load abandons an
+        // open companion span (companionSpans).
+        if (continuesVisit === undefined || !continuesVisit(e)) {
+          visitMoves = 0;
+          spanOpen = false;
+        }
         cards = 0;
         resources = 0;
         inRun = false;
@@ -518,6 +580,21 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         else if (e.name === "SimulationStarted") r.running = true;
       }
       if (wasBlocked && !blockedPage(p)) r.unblockedAt = e.at;
+      // Plan 021, unit OX4 (companionSpans): a companion's span read as a run (see the option).
+      const frame = (e as { frame?: unknown }).frame;
+      if (companionSpans && e.kind === "student-event" && typeof frame === "string" && frame !== "") {
+        if (e.name === "StartedModel" && !spanOpen) {
+          spanOpen = true;
+          if (perRun && p === page) {
+            delivered = 0;
+            cards = 0;
+            inRun = true;
+          }
+        } else if (e.name === "ReloadedModel" && spanOpen) {
+          spanOpen = false;
+          spanClosedAt = e.at;
+        }
+      }
       // D4's alternative: an interface prompt uses one of the visit's moves.
       if (dec.d4.promptsCount) {
         const n = fired.filter((f) => f.trigger === "stance-given").length;
@@ -690,6 +767,13 @@ export interface FloodScaffoldDriverOptions extends FloodSituationsOptions, Floo
 
 export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): FloodScaffold {
   const reader = createFloodTriggerReader({ scaffold: true, ...(opts.seenEnough ? { seenEnough: opts.seenEnough } : {}) });
+  // Plan 021, unit OX4: the record so far, for the open page's relevance (read only on a view page, cached per length).
+  const seen: EvidenceEntry[] = [];
+  let relMemo: { n: number; page: string; rel: readonly string[] | null } | null = null;
+  const relevanceNow = (p: string): readonly string[] | null => {
+    if (relMemo === null || relMemo.n !== seen.length || relMemo.page !== p) relMemo = { n: seen.length, page: p, rel: openRelevanceOn(seen, p) };
+    return relMemo.rel;
+  };
   const situations = createFloodSituations(opts);
   const scheduler = createFloodScheduler(opts.decisions, {
     ...(opts.refusedUsesBudget === undefined ? {} : { refusedUsesBudget: opts.refusedUsesBudget }),
@@ -699,12 +783,17 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     // Plan 019, unit F4c (no flood caller sets them).
     ...(opts.holdOnQuiet === undefined ? {} : { holdOnQuiet: opts.holdOnQuiet }),
     ...(opts.holdRecheck === undefined ? {} : { holdRecheck: opts.holdRecheck }),
-    // Plan 020, unit PA1, fix 4.
-    ...(opts.ownClaimsFirst === false ? {} : { claimOrder: floodClaimOrder }),
+    // Plan 020, unit PA1, fix 4. Plan 021, unit OX4 (OX-D5 (a)): on the open page's view pages the order is the
+    // question's relevance instead (open-hazbot.ts floodOpenClaimOrder: relevant claims first; every claim when nothing
+    // is relevant), read from the record so far at the moment of delivery; every other page exactly as before.
+    ...(opts.ownClaimsFirst === false ? {} : { claimOrder: floodOpenClaimOrder(relevanceNow, floodClaimOrder) }),
     // Plan 020 PW1 (no flood caller sets it; default 1).
     ...(opts.maxProves === undefined ? {} : { maxProves: opts.maxProves }),
     // Plan 020, unit FD1 (only with fade=1).
     ...(opts.fade === undefined ? {} : { fade: opts.fade }),
+    // Plan 021, unit OX4 (only on the open page's view).
+    ...(opts.continuesVisit === undefined ? {} : { continuesVisit: opts.continuesVisit }),
+    ...(opts.companionSpans === true ? { companionSpans: true } : {}),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;
@@ -730,6 +819,7 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
   };
   return {
     observe(e) {
+      seen.push(e);
       const fired = reader.readAll(e);
       for (const f of fired) if (f.trigger === "page-entered") page = f.page;
       const { early, candidates, facts } = situations.observe(e, fired);
