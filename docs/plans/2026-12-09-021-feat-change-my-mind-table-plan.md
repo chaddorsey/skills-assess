@@ -243,6 +243,16 @@ and no test outside those two files is edited.
   4. The view's numbers above, and whether the 40 px cloth metric is restated as the drop.
 - Still not built: the table's sign cannot be picked. The walk slides (the house `travel` walk).
 
+## Final re-run by the orchestrator (2026-12-09, on `53deaef`; only documents changed after `0e492e2`)
+
+- `apps/activity`: `npx vitest run` on `table-sign-length`, `dispatcher-change-my-mind`,
+  `language-change-my-mind`: 23 passed (every approved wildfire and flood statement fits every
+  sibling's table sign at 14 px or more, `overflow` false; the four refusals; the recorded action).
+- `tools/e2e/run-queue.sh cmm-final`: change-my-mind-demo 2 passed, family 3, family-actions 2,
+  family-demo 1, family-c4 1, family-huddle 2, inspector-family 1; summary ends `DONE`.
+- On `0e492e2`: `tsc` exit 0 in the four packages and the app; vitest contracts 54, stage 357,
+  activity 4054; fixtures diff exit 0; `table.spec.ts` 45 passed.
+
 ## Browser runs (the owner, 2026-12-09: "browser queues have been a big slowdown")
 
 Rules in `tools/e2e/README.md`; only one Playwright run may happen on the machine at a time.
