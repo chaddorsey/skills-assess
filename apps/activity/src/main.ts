@@ -42,6 +42,7 @@ import { loadQuestion, questionOn, questionPlace, reserveQuestionBand } from "./
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { mountOpenView } from "./features/open-statements";
+import { mountNotebook } from "./features/notebook";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -339,6 +340,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     // and frame) is supplied by features/companion.ts once the frame exists (docs/completion/016-L6c.md).
     if (shelf) companion?.attachShelf(shelf);
     floodShelf = shelf;
+    // Plan 020, unit NB1: the notebook shell, only when the URL carries notebook=1 (in no defaults profile; its words are
+    // drafts, so it also needs drafts=1): the column's thinking region and shelf, moved (not re-created) into a lined
+    // notebook with Claims and Runs tabs and an expand drawer (features/notebook.ts). Without the switch it returns at
+    // once and nothing on the page changes. Debug: __hazbot.notebook, __hazbot.notebookRefused.
+    mountNotebook({ column: left, claims: surface.thinking, shelf: left.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug });
   }
   // Plan 019, unit F6 (OD10): the student's "Next page" control on a simulation with no engine whose curriculum has a
   // page order (flood: Concord's order, curricula/geo-flood-678), only when the URL carries nextpage=1

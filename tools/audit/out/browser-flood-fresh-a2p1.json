@@ -1,0 +1,931 @@
+{
+ "test": "flood-fresh-a2p1",
+ "steps": [
+  {
+   "label": "boot a2p1 (refusals: {\"openStatementsRefused\":\"open-statements=1 is refused: page a2p1 is not an open page of this simulation's curriculum\"})",
+   "page": "a2p1",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "session",
+     1
+    ],
+    [
+     "rung",
+     1
+    ],
+    [
+     "question-set",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 0,
+    "refused": 0,
+    "suppressed": 0,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What causes floods to be different sizes?",
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "progress: hour 1 after 0 s"
+  },
+  {
+   "label": "progress: hour 101 after 13 s"
+  },
+  {
+   "label": "progress: hour 113 after 15 s"
+  },
+  {
+   "label": "progress: hour 115 after 15 s"
+  },
+  {
+   "label": "run Heavy/Long/Medium: paused at hour >= 114 (18 s wall), +25 s",
+   "page": "a2p1",
+   "supports": [
+    {
+     "intent": "compare",
+     "target": "ST-F-042",
+     "rung": 6,
+     "source": "rules",
+     "presenter": "activity",
+     "key": "R-card:11"
+    }
+   ],
+   "posed": [
+    "ST-F-042"
+   ],
+   "answered": [],
+   "dispatched": [
+    "lookAt@tray-card",
+    "moveTo@tray-card"
+   ],
+   "rejected": [
+    "pick-not-available: pose:flood-card for ST-F-001 cannot be used now: statement-not-on-page"
+   ],
+   "kinds": [
+    [
+     "ev:SimulationMouseEnter",
+     2
+    ],
+    [
+     "ev:RainIntensityUpdated",
+     1
+    ],
+    [
+     "ev:StormDurationUpdated",
+     1
+    ],
+    [
+     "ev:StartingWaterLevelUpdated",
+     1
+    ],
+    [
+     "ev:SimulationStarted",
+     1
+    ],
+    [
+     "ev:SimulationStopped",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "action-rejected",
+     1
+    ],
+    [
+     "support",
+     1
+    ],
+    [
+     "statement",
+     1
+    ],
+    [
+     "action-dispatched",
+     2
+    ]
+   ],
+   "decisions": [
+    {
+     "row": "R-first-run",
+     "claim": null,
+     "move": "offer-first-run",
+     "outcome": "suppressed",
+     "why": "did it unaided first (a run started)",
+     "result": null
+    },
+    {
+     "row": "R-card",
+     "claim": "ST-F-001",
+     "move": "pose:flood-card",
+     "outcome": "refused",
+     "why": null,
+     "result": "pick-not-available: pose:flood-card for ST-F-001 cannot be used now: statement-not-on-page"
+    },
+    {
+     "row": "R-card",
+     "claim": "ST-F-042",
+     "move": "pose:flood-card",
+     "outcome": "delivered",
+     "why": null,
+     "result": true
+    },
+    {
+     "row": "R-resource",
+     "claim": null,
+     "move": "usher:resource",
+     "outcome": "delivered",
+     "why": null,
+     "result": null
+    }
+   ],
+   "status": {
+    "source": "situations",
+    "delivered": 2,
+    "refused": 1,
+    "suppressed": 1,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": true,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What causes floods to be different sizes?",
+    "card": "ST-F-042",
+    "tray": null,
+    "glossCount": 1
+   }
+  },
+  {
+   "label": "run Heavy/Long/Medium: Restart (cut), +25 s",
+   "page": "a2p1",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [
+    "pointAt@tray-card",
+    "goHome"
+   ],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationMouseLeave",
+     1
+    ],
+    [
+     "action-dispatched",
+     2
+    ],
+    [
+     "ev:SimulationMouseEnter",
+     1
+    ],
+    [
+     "ev:SimulationEnded",
+     1
+    ],
+    [
+     "abandoned",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "ev:SimulationRestarted",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 2,
+    "refused": 1,
+    "suppressed": 1,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What causes floods to be different sizes?",
+    "card": "ST-F-042",
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "could not answer ST-F-042: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('statement-agree')\u001b[22m\n\u001b[2m    - locator resolved to <button ty"
+  },
+  {
+   "label": "progress: hour 1 after 0 s"
+  },
+  {
+   "label": "progress: hour 44 after 7 s"
+  },
+  {
+   "label": "progress: hour 71 after 10 s"
+  },
+  {
+   "label": "run Heavy/Short/Medium: paused at hour >= 66 (13 s wall), +25 s",
+   "page": "a2p1",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:RainIntensityUpdated",
+     1
+    ],
+    [
+     "ev:StormDurationUpdated",
+     1
+    ],
+    [
+     "ev:SimulationMouseEnter",
+     1
+    ],
+    [
+     "ev:StartingWaterLevelUpdated",
+     1
+    ],
+    [
+     "ev:SimulationStarted",
+     1
+    ],
+    [
+     "ev:SimulationStopped",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 2,
+    "refused": 1,
+    "suppressed": 1,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": true,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What causes floods to be different sizes?",
+    "card": "ST-F-042",
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "could not answer ST-F-042: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('statement-agree')\u001b[22m\n\u001b[2m    - locator resolved to <button ty"
+  },
+  {
+   "label": "run Heavy/Short/Medium: Restart (cut), +25 s",
+   "page": "a2p1",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationEnded",
+     1
+    ],
+    [
+     "abandoned",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "ev:SimulationRestarted",
+     1
+    ],
+    [
+     "session",
+     1
+    ],
+    [
+     "rung",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 0,
+    "refused": 0,
+    "suppressed": 3,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What causes floods to be different sizes?",
+    "card": "ST-F-042",
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "progress: hour 1 after 0 s"
+  },
+  {
+   "label": "progress: hour 36 after 3 s"
+  },
+  {
+   "label": "progress: hour 65 after 7 s"
+  },
+  {
+   "label": "progress: hour 81 after 10 s"
+  },
+  {
+   "label": "progress: hour 88 after 11 s"
+  },
+  {
+   "label": "progress: hour 90 after 11 s"
+  },
+  {
+   "label": "run Heavy/Medium/Medium: paused at hour >= 90 (15 s wall), +25 s",
+   "page": "a2p1",
+   "supports": [
+    {
+     "intent": "rival",
+     "target": "ST-F-005",
+     "rung": 6,
+     "source": "rules",
+     "presenter": "activity",
+     "key": "R-card:44"
+    }
+   ],
+   "posed": [
+    "ST-F-005"
+   ],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationMouseEnter",
+     2
+    ],
+    [
+     "ev:RainIntensityUpdated",
+     1
+    ],
+    [
+     "ev:StartingWaterLevelUpdated",
+     1
+    ],
+    [
+     "ev:SimulationStarted",
+     1
+    ],
+    [
+     "ev:SimulationStopped",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "support",
+     1
+    ],
+    [
+     "statement",
+     1
+    ]
+   ],
+   "decisions": [
+    {
+     "row": "R-card",
+     "claim": "ST-F-005",
+     "move": "pose:flood-card",
+     "outcome": "delivered",
+     "why": null,
+     "result": true
+    },
+    {
+     "row": "R-card",
+     "claim": "ST-F-042",
+     "move": "pose:flood-card",
+     "outcome": "suppressed",
+     "why": "budget: one card already this visit",
+     "result": null
+    }
+   ],
+   "status": {
+    "source": "situations",
+    "delivered": 1,
+    "refused": 0,
+    "suppressed": 4,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": true,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What causes floods to be different sizes?",
+    "card": "ST-F-005",
+    "tray": null,
+    "glossCount": 1
+   }
+  },
+  {
+   "label": "run Heavy/Medium/Medium: Restart (cut), +25 s",
+   "page": "a2p1",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationMouseLeave",
+     1
+    ],
+    [
+     "ev:SimulationMouseEnter",
+     1
+    ],
+    [
+     "ev:SimulationEnded",
+     1
+    ],
+    [
+     "abandoned",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "ev:SimulationRestarted",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 1,
+    "refused": 0,
+    "suppressed": 4,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What causes floods to be different sizes?",
+    "card": "ST-F-005",
+    "tray": null,
+    "glossCount": 0
+   }
+  }
+ ]
+}
