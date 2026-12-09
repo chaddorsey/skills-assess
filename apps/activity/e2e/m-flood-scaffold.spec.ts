@@ -155,7 +155,12 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   expect(posing1).toMatchObject({ supportSeq: cardSupport.seq });
   await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-F-042");
   // The paused run is open, so the card has no run to cite yet (what the product does; see the note).
-  expect(await h<any>(page, "statement.card")).toMatchObject({ statementId: "ST-F-042", mode: "ask", noRun: true, runs: [] });
+  // Plan 020 PA4 (merged into flood-engine; met here by PA1's merge): the picker now offers the paused run that raised
+  // the card, labelled unfinished, so the card has a run to point to (was `noRun: true, runs: []`). The student still
+  // resumes and lets run 1 end, as before.
+  const card1 = await h<any>(page, "statement.card");
+  console.log(`X1 card at the pause: ${JSON.stringify(card1)}`);
+  expect(card1).toMatchObject({ statementId: "ST-F-042", mode: "ask", noRun: false });
   await shot(page, "03-card-posed-at-the-pause");
 
   // The student resumes and run 1 ends by itself, so there is a run to cite.
@@ -321,7 +326,9 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("You said this earlier: Agree");
   // Plan 020, unit PA1: the earlier answer is now V1's, which cited run 1 (was toHaveCount(0): V2's not-seen answer).
   await expect(page.getByTestId("statement-revisit-earlier-run")).toHaveText(/Run 1/);
-  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 3: rain heavy, storm 3 days, .*levees at start \d+$/);
+  // Plan 020 PA4 (merged): a run's label shows its STARTED number; V1's cut run is Run 2, V2's run Run 3, so this run
+  // is Run 4 (was "Run 3"; the record's run reference, and the picker's value below, keep the completed number 3).
+  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 4: rain heavy, storm 3 days, .*levees at start \d+$/);
   // Plan 020, unit PA1: ST-F-005's revisit is held by the spacing (no run finished between its V2 answer and run 3).
   expect((await h<any[]>(page, "floodChooser.decisions")).filter((d) => d.row === "R-revisit" && d.claim === "ST-F-005")).toEqual([]);
   await shot(page, "09-claim-brought-back-beside-run-3");
