@@ -403,3 +403,27 @@ How the orchestrator reads it:
   - PA2 takes `drafts` and `open-statements` (switches).
   - A new unit PA4 takes the evidence picker, ST-F-015 and the `rainStrength` check.
   - A difference in H2 from PA4 is outside the condition above, so it goes back to the owner.
+
+## Owner's answers on PA4 and PW1 (2026-12-08, verbatim)
+
+> 1) yes; 2) agree - count and unfinished; 3) number every started; 4) proceed.
+>
+> also
+> 1) accept; 2) approve all; 3) fine; 4) keep
+
+The first set answers the PA4 questions:
+1. **ST-F-015.** Its cross-page "same" check is accepted. It joins the H2 re-pin condition as source (c), alongside
+   PA1's budget and PA2's part entries.
+2. **Paused or cut runs as evidence.** An answer citing a paused or cut run (`runPoint`) COUNTS as cited-run evidence
+   in reporting, and is marked unfinished.
+3. **Run numbers.** Every started run gets its own number, so a cut run keeps its number.
+4. **Long run labels.** The long run labels in the narrow picker are restyled ("proceed").
+
+The second set answers the PW1 questions:
+1. **The heading's wording rule.** The narrow design-rule-4 exception for the owner's heading "Prove me wrong:" is
+   accepted.
+2. **Reused strings and "Your evidence".** The reused approved strings in their new places are confirmed, and the
+   draft "Your evidence" is approved.
+3. **Corner overlap.** The 300 px card covering the simulation's corner is fine.
+4. **Rules.** The rules as built are kept: always a disagree; Save needs a run; Close collapses; once per student;
+   never during an open run.
