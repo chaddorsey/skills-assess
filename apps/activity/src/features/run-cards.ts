@@ -475,10 +475,12 @@ export const RUN_CARDS_CSS = `
   right: 6px;
 }
 .notebook .saved-card[data-face="rich"] .saved-card-words {
+  display: flex;
+  flex-wrap: wrap;
   margin: 0 22px 4px 0;
-  grid-template-columns: auto auto 1fr;
   gap: 0 6px;
   align-items: baseline;
+  overflow-wrap: normal;
 }
 .notebook .saved-card[data-face="rich"] .saved-card-details[open] {
   outline: 2px solid #c48a16;
