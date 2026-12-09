@@ -42,6 +42,7 @@ export type {
   SignOrigin,
   SignPick,
   SurfacePort,
+  TableHandle,
 } from "../realisers/types";
 export type { ActiveHold, EventStreamPort, RecordPort, Timers } from "./holds";
 
@@ -165,6 +166,8 @@ export const FAMILY_ACTION_TYPES = [
   "siblingReact",
   "siblingLookAt",
   "siblingPointAt",
+  // Plan 021, unit T2: the table set-up joins the family queue.
+  "changeMyMind",
 ] as const satisfies readonly Action["type"][];
 export function isFamilyAction(action: Action): boolean {
   return (FAMILY_ACTION_TYPES as readonly string[]).includes(action.type);

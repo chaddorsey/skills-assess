@@ -1,0 +1,11 @@
+# Plan 021, unit T2 (amendment 1, the owner, 2026-12-09): the table set-up from
+# on the stage, with no walk on. Load it on wildfire with
+#   ?family=1&script=change-my-mind-in-place
+# The rabbit enters onto its slot; then, where it stands, it produces and
+# unfolds the table, throws the CHANGE MY MIND cloth over it, sets a sign with
+# an approved statement's sign words (ST-W-018) on it and perches behind it
+# (about four seconds). An inPlace set-up for a sibling not on the stage is
+# refused ("rabbit is not on the stage").
+
+familyEnter ["rabbit"]
+changeMyMind sibling rabbit ST-W-018 "Some kinds of vegetation cannot burn at all." inPlace

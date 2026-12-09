@@ -398,7 +398,8 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     pageChangeControl = pageChange;
   }
   if (familyParam) {
-    familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam)));
+    // Plan 021, unit T2: the gate, for the debug handle's changeMyMind (dispatched as source script).
+    familyLoaded(import("./features/family").then((m) => m.mountFamily(ctx, hazbot, familyParam, (request) => actions.dispatcher.dispatch(request))));
   }
   // The inspector (docs/completion/inspector.md), only when the URL carries
   // inspect=1; loaded on demand, so without the switch none of it exists.

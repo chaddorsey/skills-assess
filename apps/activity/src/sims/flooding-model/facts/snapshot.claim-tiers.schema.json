@@ -2156,6 +2156,8 @@
         "script:first-run-reward",
         "script:fixture-cross",
         "script:family-demo",
+        "script:change-my-mind-demo",
+        "script:change-my-mind-in-place",
         "script:next-page",
         "script:flood-tour",
         "script:cbio-population-tour",
@@ -2195,7 +2197,8 @@
         "action:raiseSign",
         "action:siblingReact",
         "action:siblingLookAt",
-        "action:siblingPointAt"
+        "action:siblingPointAt",
+        "action:changeMyMind"
       ]
     },
     "claims-item-id": {

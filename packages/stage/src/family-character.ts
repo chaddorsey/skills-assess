@@ -217,6 +217,14 @@ interface Snapshot {
 
 const getProp = (node: THREE.Object3D, prop: OverlayTrack["prop"]): THREE.Quaternion | THREE.Vector3 => node[prop];
 
+/** A routine that owns a family character for a while (plan 021; table-routine.ts). */
+export interface CharacterRoutine {
+  /** Put everything away with motion, then end. Resolves true when packed, false if cancelled meanwhile. */
+  pack(): Promise<boolean>;
+  /** End at once: props gone, the bones and root handed back. */
+  cancel(): void;
+}
+
 export class FamilyCharacter extends Character implements SignHost {
   /**
    * Fetch the sidecar (`manifest.json`), the GLB, `clips.json` and the family
@@ -773,6 +781,7 @@ export class FamilyCharacter extends Character implements SignHost {
    * Under reduced motion, or with no entrance clip, it is placed at once.
    */
   async enter(px: number, py: number, opts: { clip?: string; from?: ScreenPoint; then?: string | null } = {}): Promise<boolean> {
+    this.cancelRoutine();
     this.endPath(false);
     this.endLeaveFade(false);
     this.setFamilyOpacity(1);
@@ -822,6 +831,16 @@ export class FamilyCharacter extends Character implements SignHost {
    * if superseded (stop, moveTo, enter, another leave).
    */
   async leave(opts: { to?: "left" | "right"; instant?: boolean } = {}): Promise<boolean> {
+    // plan 021: a routine (the table) is packed up first, then the character leaves as before
+    const routine = this.routine;
+    if (routine) {
+      if (opts.instant || this.reducedMotion) this.cancelRoutine();
+      else {
+        const token = ++this.moveToken;
+        await routine.pack();
+        if (token !== this.moveToken) return false;
+      }
+    }
     this.endPath(false);
     this.endLeaveFade(false);
     const token = ++this.moveToken;
@@ -973,8 +992,69 @@ export class FamilyCharacter extends Character implements SignHost {
     this.bobUpperBodyOnly();
     this.stepCompanions(body);
     this.stepAccents(body);
+    for (const hook of [...this.poseHooks]) hook(body);
     this.sign?.update(dt);
     this.card.enforce();
+  }
+
+  // ------------------------------------------------------------ routines (plan 021)
+  // A routine (the table set-up, table-routine.ts) owns the character's root
+  // while it runs: it walks, places and seats the character itself, and poses
+  // bones over the clips through a pose hook. Anything else that moves the
+  // character (moveTo, enter, stop) cancels it at once; leave() packs it up
+  // first, then leaves as before.
+  private readonly poseHooks = new Set<(dt: number) => void>();
+  private routine: CharacterRoutine | null = null;
+
+  /**
+   * Run `fn(dt)` every frame after the clips, overlays, companions and accents
+   * have posed the bones, before the sign and the card (dt is 0 while the
+   * character holds still). Returns the remover.
+   */
+  addPoseHook(fn: (dt: number) => void): () => void {
+    this.poseHooks.add(fn);
+    return () => void this.poseHooks.delete(fn);
+  }
+
+  /**
+   * Hand the character to a routine: any path, leave fade, move or earlier
+   * routine is superseded, any held sign is put away, and the character is
+   * shown at full opacity.
+   */
+  beginRoutine(routine: CharacterRoutine): void {
+    this.cancelRoutine();
+    this.endPath(false);
+    this.endLeaveFade(false);
+    this.moveToken++;
+    this.moving = false;
+    super.stop(0.2);
+    if (this.sign) {
+      this.sign.dispose();
+      this.sign = null;
+    }
+    this.setFamilyOpacity(1);
+    this.routine = routine;
+  }
+
+  /** Called by a routine when it has ended (finished packing, or cancelled). */
+  endRoutine(routine: CharacterRoutine): void {
+    if (this.routine === routine) this.routine = null;
+  }
+
+  /** The routine in charge of the character, or null. */
+  get activeRoutine(): CharacterRoutine | null {
+    return this.routine;
+  }
+
+  /** While a routine walks the character, the bob stays on the whole model, as in moveTo (FR-2). */
+  setRoutineMoving(on: boolean): void {
+    this.moving = on;
+  }
+
+  private cancelRoutine(): void {
+    const r = this.routine;
+    this.routine = null;
+    r?.cancel();
   }
 
   // ------------------------------------------------------------ hold still (task C4)
@@ -1108,6 +1188,7 @@ export class FamilyCharacter extends Character implements SignHost {
 
   /** As Character.moveTo; while it runs the bob stays on the whole model (FR-2). */
   override moveTo(px: number, py: number, opts?: Parameters<Character["moveTo"]>[2]): Promise<boolean> {
+    this.cancelRoutine();
     this.endPath(false);
     const token = ++this.moveToken;
     this.moving = true;
@@ -1118,6 +1199,7 @@ export class FamilyCharacter extends Character implements SignHost {
 
   /** Stop everything, as Character.stop; a sign mid-op goes back to the hold (a thrust's telescope back to rest). */
   override stop(fade?: number): void {
+    this.cancelRoutine();
     this.endPath(false);
     this.endLeaveFade(false);
     this.moveToken++; // an enter() waiting on its follow-up resolves false
@@ -1132,6 +1214,7 @@ export class FamilyCharacter extends Character implements SignHost {
   }
 
   override dispose(): void {
+    this.cancelRoutine();
     this.sign?.dispose();
     this.card.dispose();
     super.dispose();

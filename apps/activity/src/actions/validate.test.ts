@@ -82,6 +82,8 @@ const GOOD: Record<string, unknown> = {
   siblingPointAt: { type: "siblingPointAt", sibling: "rabbit", target: { kind: "graph", series: "zone1", stretch: "whole" } },
   // Plan 009, unit M5: the page change (no parameters).
   nextPage: { type: "nextPage" },
+  // Plan 021, unit T2: the table set-up (added to the table of every action type).
+  changeMyMind: { type: "changeMyMind", presenter: "sibling", sibling: "chick", idea: "ST-W-026", text: "A bigger fire is always a hotter fire.", entrance: "walkOn" },
 };
 
 const rejected = (input: unknown) => {

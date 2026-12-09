@@ -62,6 +62,8 @@ export const ACTOR_LABEL: { readonly [A in RowActor]: string } = { student: "stu
 // The family's actions (plan 008, A1): done by the siblings, not Hazbot.
 const FAMILY_ACTIONS = new Set([
   "familyEnter", "familyLeave", "familyDeliberate", "showSigns", "changeSign", "lowerSigns", "raiseSign", "siblingReact", "siblingLookAt", "siblingPointAt",
+  // Plan 021, unit T2: the table set-up.
+  "changeMyMind",
 ]);
 
 // Actions the activity (our page) performs in its own name; every other
