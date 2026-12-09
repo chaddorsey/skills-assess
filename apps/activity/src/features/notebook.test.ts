@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Plan 020, unit NB1 (docs/completion/020-NB1.md): the notebook shell (features/notebook.ts). Without notebook=1 the
-// page is byte-identical (no element, no style, no font, no debug entry); refused with a stated reason while its draft
-// words may not be shown; with it, the column's thinking region and shelf are MOVED (the same elements, test ids kept)
+// page is byte-identical (no element, no style, no font, no debug entry); refused with a stated reason were its
+// words drafts again (synthetic draft rows; the owner approved them 2026-12-08); with it, the column's thinking region and shelf are MOVED (the same elements, test ids kept)
 // into Claims and Runs tabs, the shelf's save row into the footer; tabs, keys, the drawer and Esc.
 import { NOTEBOOK_WORDS } from "@hazbot/contracts";
 import { afterEach, describe, expect, it } from "vitest";
@@ -22,7 +22,11 @@ function page(): { column: HTMLElement; claims: HTMLElement; shelf: HTMLElement;
   const debug = { events: () => [], messages: () => [], state: () => null, rectOf: () => ({ x: 0, y: 0, width: 0, height: 0 }) } as DebugHandle;
   return { column, claims: column.querySelector<HTMLElement>(".surface-thinking")!, shelf: column.querySelector<HTMLElement>(".saved-runs")!, debug };
 }
-const ON = "?sim=flooding-model&page=a2p1&notebook=1&drafts=1";
+// The owner approved the words (2026-12-08): notebook=1 alone mounts it (was "?sim=flooding-model&page=a2p1&notebook=1&drafts=1").
+const ON = "?sim=flooding-model&page=a2p1&notebook=1";
+// A synthetic draft table: the refusal a draft row still brings.
+const DRAFT_ROWS = NOTEBOOK_WORDS.map((r) => ({ ...r, status: "draft" as const }));
+
 const key = (target: Element, k: string): KeyboardEvent => {
   const ev = new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true });
   target.dispatchEvent(ev);
@@ -58,20 +62,31 @@ describe("without the switch: the page is byte-identical", () => {
   }
 });
 
-describe("refused while its words may not be shown", () => {
-  it("every row is a draft (NB1): without drafts=1 the words are refused with the row ids", () => {
-    expect(NOTEBOOK_WORDS.map((r) => [r.id, r.status])).toEqual([
-      ["W-NB-tab-claims", "draft"],
-      ["W-NB-tab-runs", "draft"],
-      ["W-NB-expand", "draft"],
-      ["W-NB-collapse", "draft"],
+describe("the words: approved; a draft row would still be refused", () => {
+  it("every row is approved (the owner, 2026-12-08): shown with notebook=1 alone, unmarked", () => {
+    // was: every row "draft", the tabs "Claims" and "Runs".
+    expect(NOTEBOOK_WORDS.map((r) => [r.id, r.status, r.text])).toEqual([
+      ["W-NB-tab-claims", "approved", "My claims"],
+      ["W-NB-tab-runs", "approved", "My runs"],
+      ["W-NB-expand", "approved", "Open the notebook wide"],
+      ["W-NB-collapse", "approved", "Put the notebook back at the side"],
     ]);
-    const w = notebookWords("?notebook=1");
-    expect(w).toEqual({ refused: "notebook=1 is refused: its words (W-NB-tab-claims, W-NB-tab-runs, W-NB-expand, W-NB-collapse) are proposed, not approved (shown only with drafts=1)" });
-    expect(notebookWords("?notebook=1&drafts=1")).toEqual({
+    expect(notebookWords("?notebook=1")).toEqual({
       words: {
-        "W-NB-tab-claims": { text: "Claims", draft: true },
-        "W-NB-tab-runs": { text: "Runs", draft: true },
+        "W-NB-tab-claims": { text: "My claims", draft: false },
+        "W-NB-tab-runs": { text: "My runs", draft: false },
+        "W-NB-expand": { text: "Open the notebook wide", draft: false },
+        "W-NB-collapse": { text: "Put the notebook back at the side", draft: false },
+      },
+    });
+  });
+  it("draft rows (synthetic): without drafts=1 the words are refused with the row ids; with it, marked", () => {
+    const w = notebookWords("?notebook=1", DRAFT_ROWS);
+    expect(w).toEqual({ refused: "notebook=1 is refused: its words (W-NB-tab-claims, W-NB-tab-runs, W-NB-expand, W-NB-collapse) are proposed, not approved (shown only with drafts=1)" });
+    expect(notebookWords("?notebook=1&drafts=1", DRAFT_ROWS)).toEqual({
+      words: {
+        "W-NB-tab-claims": { text: "My claims", draft: true },
+        "W-NB-tab-runs": { text: "My runs", draft: true },
         "W-NB-expand": { text: "Open the notebook wide", draft: true },
         "W-NB-collapse": { text: "Put the notebook back at the side", draft: true },
       },
@@ -80,14 +95,21 @@ describe("refused while its words may not be shown", () => {
   it("an approved row is shown without drafts=1, unmarked", () => {
     const rows = NOTEBOOK_WORDS.map((r) => ({ ...r, status: "approved" as const }));
     const w = notebookWords("?notebook=1", rows);
-    expect("words" in w && w.words["W-NB-tab-runs"]).toEqual({ text: "Runs", draft: false });
+    expect("words" in w && w.words["W-NB-tab-runs"]).toEqual({ text: "My runs", draft: false });
   });
-  it("notebook=1 without drafts=1: null, the reason on the debug handle, the page's bytes unchanged", () => {
+  it("draft rows (synthetic), notebook=1 without drafts=1: null, the reason on the debug handle, the page's bytes unchanged", () => {
     const p = page();
     const before = document.documentElement.outerHTML;
-    expect(mountNotebook({ column: p.column, claims: p.claims, shelf: p.shelf, search: "?notebook=1", debug: p.debug })).toBeNull();
+    expect(mountNotebook({ column: p.column, claims: p.claims, shelf: p.shelf, search: "?notebook=1", debug: p.debug, rows: DRAFT_ROWS })).toBeNull();
     expect(document.documentElement.outerHTML).toBe(before);
     expect(p.debug.notebookRefused).toMatch(/^notebook=1 is refused: its words/);
+  });
+  it("draft rows (synthetic) with drafts=1: mounted, the tab names and the label marked [draft]", () => {
+    const p = page();
+    mountNotebook({ column: p.column, claims: p.claims, shelf: p.shelf, search: `${ON}&drafts=1`, rows: DRAFT_ROWS });
+    const claimsTab = document.querySelector<HTMLButtonElement>('[data-testid="notebook-tab-claims"]')!;
+    expect([claimsTab.textContent, claimsTab.dataset.wording]).toEqual(["My claims [draft]", "draft"]);
+    expect(document.querySelector('[data-testid="notebook-expand"]')!.getAttribute("aria-label")).toBe("Open the notebook wide [draft]");
   });
   it("no shelf: refused, nothing moved", () => {
     const p = page();
@@ -117,14 +139,15 @@ describe("with the switch: the column re-homed", () => {
     expect(saveRow.parentElement!.dataset.testid).toBe("notebook-footer");
     expect(document.querySelector('[data-testid="notebook-footer"] > [data-testid="saved-runs-status"]')).not.toBeNull();
     expect([...p.column.children].map((c) => c.getAttribute("data-testid"))).toEqual(["notebook"]);
-    // The tab names and the control's label, marked as drafts.
+    // The tab names and the control's label, approved: unmarked (was "Claims [draft]", "Runs [draft]", data-wording="draft").
     const claimsTab = document.querySelector<HTMLButtonElement>('[data-testid="notebook-tab-claims"]')!;
-    expect(claimsTab.textContent).toBe("Claims [draft]");
-    expect(claimsTab.dataset.wording).toBe("draft");
-    expect(document.querySelector('[data-testid="notebook-tab-runs"]')!.textContent).toBe("Runs [draft]");
+    expect(claimsTab.textContent).toBe("My claims");
+    expect(claimsTab.dataset.wording).toBeUndefined();
+    expect(document.querySelector('[data-testid="notebook-tab-runs"]')!.textContent).toBe("My runs");
     const expand = document.querySelector<HTMLButtonElement>('[data-testid="notebook-expand"]')!;
     expect(expand.textContent).toBe("");
-    expect(expand.getAttribute("aria-label")).toBe("Open the notebook wide [draft]");
+    expect(expand.getAttribute("aria-label")).toBe("Open the notebook wide"); // was "Open the notebook wide [draft]"
+    expect(expand.dataset.wording).toBeUndefined();
     // The style and the font, injected once.
     const style = document.getElementById(NOTEBOOK_STYLE_ID)!;
     expect(style.textContent).toContain(`url("${NOTEBOOK_FONT_URL}")`);
@@ -164,7 +187,7 @@ describe("with the switch: the column re-homed", () => {
     const frame = document.querySelector("iframe")!;
     expect([p.column.dataset.notebook, expand.getAttribute("aria-expanded"), tools.hidden]).toEqual(["side", "false", true]);
     expand.click();
-    expect([nb.wide(), p.column.dataset.notebook, expand.getAttribute("aria-expanded"), expand.getAttribute("aria-label"), tools.hidden]).toEqual([true, "wide", "true", "Put the notebook back at the side [draft]", false]);
+    expect([nb.wide(), p.column.dataset.notebook, expand.getAttribute("aria-expanded"), expand.getAttribute("aria-label"), tools.hidden]).toEqual([true, "wide", "true", "Put the notebook back at the side", false]); // was "... [draft]"
     // The simulation's frame is the same element, in its slot.
     expect(document.querySelector("iframe")).toBe(frame);
     expect(frame.parentElement!.dataset.testid).toBe("sim-slot");

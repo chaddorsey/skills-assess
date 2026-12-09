@@ -31,9 +31,10 @@
 //
 // Behind `notebook=1`, in NO defaults profile. Without the switch `mountNotebook` returns null at once and touches
 // nothing (no element, no style, no font, no debug entry): the page is byte-identical (notebook.test.ts).
-// Its words are draft rows W-NB-* (contracts NOTEBOOK_WORDS, generated from the authored scaffold wording); while any is
-// a draft the notebook mounts only with drafts=1 (each shown marked [draft]); otherwise it is refused, with the reason on
-// `__hazbot.notebookRefused`, and the column is left exactly as it is.
+// Its words are rows W-NB-* (contracts NOTEBOOK_WORDS, generated from the authored scaffold wording), approved by the
+// owner on 2026-12-08 ("go with my claims and runs and the draft for the other two and merge now"), so `notebook=1`
+// alone mounts it. Were a row a draft again, the notebook would mount only with drafts=1 (each shown marked [draft]),
+// and otherwise be refused, with the reason on `__hazbot.notebookRefused`, the column left exactly as it is.
 //
 // Wildfire (the owner's answer 6, "Yes -- same component"; after flood): wildfire's thinking region and its shelf are
 // not in a `.surface-left` column today (index.html; main.ts mounts plan 005's shelf at grid column 1). To mount the
@@ -101,11 +102,13 @@ export interface NotebookOptions {
   readonly search: string;
   readonly debug?: DebugHandle;
   readonly doc?: Document;
+  // The wording rows (default: contracts NOTEBOOK_WORDS); a test passes draft rows to see the refusal.
+  readonly rows?: readonly ScaffoldWordRow[];
 }
 
 export function mountNotebook(o: NotebookOptions): Notebook | null {
   if (!notebookOn(o.search)) return null;
-  const words = notebookWords(o.search);
+  const words = notebookWords(o.search, o.rows);
   if ("refused" in words) {
     if (o.debug) o.debug.notebookRefused = words.refused;
     return null;

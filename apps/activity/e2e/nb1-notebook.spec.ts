@@ -10,10 +10,12 @@
 //     drawer is opened across the screen and put back (by the control, then Esc): the simulation's frame is the same
 //     document throughout and the run's ticks keep rising. Pictures 01-06.
 //  2. Flood A2P1 at 1280x800: the same, shorter (a run saved; Claims, Runs, wide). Pictures 07-10.
-//  3. The Lab A2P5 (`statements=1&facts=1&drafts=1&notebook=1`): the notebook mounts on the Lab (the same component).
-//     Picture 11.
-//  4. Without the switch: no notebook, no style, the font never requested, the column's children as before; and with
-//     notebook=1 but no drafts=1: refused with the stated reason, the column as before.
+//  3. The Lab A2P5 (`statements=1&facts=1&notebook=1`, no drafts=1): the notebook mounts on the Lab (the same
+//     component). Picture 11.
+//  4. Without the switch: no notebook, no style, the font never requested, the column's children as before; and
+//     notebook=1 with no drafts=1 mounts it (the owner approved its words, 2026-12-08: "go with my claims and runs and
+//     the draft for the other two and merge now"; was: refused without drafts=1), its tab names unmarked.
+// drafts=1 stays in the flood URLs only for flood's sentence starter (draft rows W-ST-*), so the pictures show it.
 //
 // Pictures to docs/completion/020-NB1-shots/ (synthetic runs only).
 import { mkdirSync } from "node:fs";
@@ -26,7 +28,8 @@ const SHOTS = new URL("../../../docs/completion/020-NB1-shots/", import.meta.url
 const COLUMN = "statements=1&facts=1&starters=1&attach=1&drafts=1";
 const FLOOD = `/?sim=flooding-model&page=a2p1&${COLUMN}&notebook=1`;
 const FLOOD_OFF = `/?sim=flooding-model&page=a2p1&${COLUMN}`;
-const LAB = "/?sim=lab&page=a2p5&statements=1&facts=1&drafts=1&notebook=1";
+// was "/?sim=lab&page=a2p5&statements=1&facts=1&drafts=1&notebook=1" (the words were drafts).
+const LAB = "/?sim=lab&page=a2p5&statements=1&facts=1&notebook=1";
 const FONT = "/fonts/patrick-hand/PatrickHand-Regular.ttf";
 
 const shot = async (page: Page, name: string): Promise<void> => {
@@ -115,8 +118,10 @@ test.describe("1440x900", () => {
     await expect(page.locator('[data-testid="notebook-claims"] > [data-testid="thinking-region"]')).toBeVisible();
     await expect(page.locator('[data-testid="notebook-runs"] > [data-testid="saved-runs"]')).toBeHidden();
     await expect(page.getByTestId("flood-words-text")).toBeVisible();
-    await expect(page.getByTestId("notebook-tab-claims")).toHaveText("Claims [draft]");
-    await expect(page.getByTestId("notebook-tab-runs")).toHaveText("Runs [draft]");
+    // Approved words (was "Claims [draft]" and "Runs [draft]").
+    await expect(page.getByTestId("notebook-tab-claims")).toHaveText("My claims");
+    await expect(page.getByTestId("notebook-tab-runs")).toHaveText("My runs");
+    await expect(page.getByTestId("notebook-expand")).toHaveAttribute("aria-label", "Open the notebook wide");
     await expect(page.getByTestId("notebook-tab-claims")).toHaveAttribute("aria-selected", "true");
     expect(await status(page)).toEqual({ tab: "claims", wide: false });
     // The hand: the tab names and the student's own words; the run choice stays plain.
@@ -225,29 +230,32 @@ test.describe("1440x900", () => {
     expect(errors).toEqual([]);
   });
 
-  test("4. without notebook=1 nothing of it exists; with it but no drafts=1 it is refused and the column is as before", async ({ page }) => {
+  test("4. without notebook=1 nothing of it exists; notebook=1 without drafts=1 mounts it, its words unmarked", async ({ page }) => {
     test.setTimeout(LOAD_MS * 2);
     const fontRequests: string[] = [];
     page.on("request", (r) => {
       if (r.url().includes(FONT)) fontRequests.push(r.url());
     });
-    for (const [url, refused] of [[FLOOD_OFF, false], [FLOOD.replace("&drafts=1", ""), true]] as const) {
-      await page.goto(url, { waitUntil: "commit" });
-      await page.waitForFunction(() => !!(window as any).__hazbot?.savedRuns, undefined, { timeout: LOAD_MS });
-      await page.waitForTimeout(1_000);
-      const seen = await page.evaluate(() => ({
-        notebook: document.querySelectorAll('[data-testid="notebook"], .notebook').length,
-        style: document.getElementById("notebook-style") !== null,
-        column: [...document.querySelector('[data-testid="left-column"]')!.children].map((c) => c.getAttribute("data-testid")),
-        handle: "notebook" in (window as any).__hazbot,
-        refused: (window as any).__hazbot.notebookRefused ?? null,
-        dataNotebook: document.querySelector('[data-testid="left-column"]')!.hasAttribute("data-notebook"),
-      }));
-      expect(seen, url).toMatchObject({ notebook: 0, style: false, column: ["thinking-region", "saved-runs"], handle: false, dataNotebook: false });
-      if (refused) expect(seen.refused).toMatch(/^notebook=1 is refused: its words \(W-NB-tab-claims, W-NB-tab-runs, W-NB-expand, W-NB-collapse\)/);
-      else expect(seen.refused).toBeNull();
-    }
+    await page.goto(FLOOD_OFF, { waitUntil: "commit" });
+    await page.waitForFunction(() => !!(window as any).__hazbot?.savedRuns, undefined, { timeout: LOAD_MS });
+    await page.waitForTimeout(1_000);
+    const seen = await page.evaluate(() => ({
+      notebook: document.querySelectorAll('[data-testid="notebook"], .notebook').length,
+      style: document.getElementById("notebook-style") !== null,
+      column: [...document.querySelector('[data-testid="left-column"]')!.children].map((c) => c.getAttribute("data-testid")),
+      handle: "notebook" in (window as any).__hazbot,
+      refused: (window as any).__hazbot.notebookRefused ?? null,
+      dataNotebook: document.querySelector('[data-testid="left-column"]')!.hasAttribute("data-notebook"),
+    }));
+    expect(seen).toEqual({ notebook: 0, style: false, column: ["thinking-region", "saved-runs"], handle: false, refused: null, dataNotebook: false });
     expect(fontRequests).toEqual([]);
+    // was: refused without drafts=1 ("notebook=1 is refused: its words (W-NB-tab-claims, ...)"), the column as before.
+    await page.goto(FLOOD.replace("&drafts=1", ""), { waitUntil: "commit" });
+    await page.waitForFunction(() => !!(window as any).__hazbot?.notebook, undefined, { timeout: LOAD_MS });
+    expect(await page.evaluate(() => (window as any).__hazbot.notebookRefused ?? null)).toBeNull();
+    await expect(page.getByTestId("notebook-tab-claims")).toHaveText("My claims");
+    await expect(page.getByTestId("notebook-tab-runs")).toHaveText("My runs");
+    await expect(page.locator('[data-testid="notebook"] [data-wording="draft"]')).toHaveCount(0);
   });
 });
 
