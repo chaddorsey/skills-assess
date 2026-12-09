@@ -516,11 +516,16 @@ test('G2b: the run-label rows are 2 approved W15-W-* variants of the common W15 
 // title, sentence and control a draft; the central questions are CQ1's (the merge retired W-CX-q-a1 to a5); written to
 // their own table; every other table and the review sheet unchanged.
 import { CONTEXT_TS_OUT } from './pedagogy-scaffold-wording.mjs';
-test('CX1: the context rows are 74 drafts (52 slide and control rows, 22 alt texts) and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
+test('CX1: the context rows are 74 (52 slide and control rows, 22 alt texts; CX2: all approved but one draft and one withdrawn) and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
   const d = doc();
   assert.equal(d.context.length, 74);
   assert.equal(d.context.filter((r) => r.id.endsWith('-alt')).length, 22);
-  assert.ok(d.context.every((r) => r.status === 'draft'));
+  // Named edit (plan 020 unit CX2, the owner's review of 2026-12-09): was assert.ok(d.context.every((r) => r.status === 'draft')).
+  assert.deepEqual(d.context.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-CX-open-3-title', 'withdrawn'], ['W-CX-a2p1-4-alt', 'draft']]);
+  for (const r of d.context.filter((x) => x.status === 'approved')) assert.equal(r.approvedBy.sheet, 'docs/pedagogy/review/activity-context-flood-2026-12-08.md', r.id);
+  for (const r of d.context.filter((x) => x.status === 'approved')) assert.match(r.approvedBy.answer, /Context slides review: changes \(everything not listed is approved as written\)/, r.id);
+  assert.equal(d.context.find((r) => r.id === 'W-CX-a2p1-2-alt').text, d.context.find((r) => r.id === 'W-CX-a2p1-1-alt').text);
+  assert.deepEqual(checkTable(d), []);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.questionWords]) assert.ok(list.every((r) => !r.id.startsWith('W-CX-')));
   const ts = read(CONTEXT_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.context.map(rowLine));
@@ -530,8 +535,12 @@ test('CX1: the context rows are 74 drafts (52 slide and control rows, 22 alt tex
   mut((x) => { x.context.push({ ...x.context[0], id: 'W-CX-q-a1', a: '"Why?"', text: 'Why?' }); }, /W-CX-q-a1: a central question is read from the curriculum's questions member/);
   mut((x) => { x.context[0].id = 'W-CX-Back'; }, /row id "W-CX-Back" is not W-CX-<name>/);
   mut((x) => { x.context.push({ ...x.context[0] }); }, /row id W-CX-back appears twice/);
-  mut((x) => { x.context[5].text = 'Rivers, people'; }, /text and parts are not what the draft cell holds/);
+  // Named edit (CX2): was x.context[5] (now approved, whose text is the owner's); the check is on the one draft row.
+  mut((x) => { x.context.find((r) => r.id === 'W-CX-a2p1-4-alt').text = 'Rivers, people'; }, /text and parts are not what the draft cell holds/);
   mut((x) => { x.context = {}; }, /context is not a list/);
+  // CX2: a withdrawn context row is allowed (with its reason); approved-reuse is not.
+  mut((x) => { delete x.context.find((r) => r.id === 'W-CX-open-3-title').withdrawn; }, /W-CX-open-3-title: withdrawn with no answer and note/);
+  mut((x) => { x.context[0].status = 'approved-reuse'; delete x.context[0].approvedBy; }, /W-CX-back: a context row is approved-reuse/);
 });
 
 // Plan 020, unit RN1 (docs/completion/020-RN1.md): the run cards' and the wide Runs tab's words, rows W-NB-rc-*, under
