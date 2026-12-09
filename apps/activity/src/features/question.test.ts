@@ -127,6 +127,8 @@ describe("the display on activity pages", () => {
     expect(q("central-question")!.dataset.kind).toBe("activity");
     expect(root.dataset.question).toBe("on");
     expect(document.getElementById(QUESTION_STYLE_ID)).not.toBeNull();
+    // Plan 020, unit PA2 (added): with the band, the saved-runs shelf's floor drops so the words box's Save stays in view.
+    expect(document.getElementById(QUESTION_STYLE_ID)!.textContent).toContain(".surface[data-question] .surface-left { --saved-min-height: 212px; }");
     expect(q("cq-attached")!.children).toHaveLength(0);
     // No editing on an activity page (the owner's Q-A2): no field, no list, no change control.
     for (const id of ["cq-input", "cq-choose-link", "cq-choices", "cq-change"]) expect(q(id)).toBeNull();
