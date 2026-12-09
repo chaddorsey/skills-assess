@@ -336,3 +336,20 @@ becomes unit CL1, "claims as cards", built on NB1 and folded together with Q2 (a
 - **Record.** `thinking` entries gain an optional `claim` id (`claim-<n>`). An entry without one reads as the page's
   single claim, as today, so replay and H2 are unchanged.
 - **Claims from past activities** go in a collapsed section, per the owner's earlier ruling.
+
+**Owner, 2026-12-08, verbatim (CL1):** "Yes -- edit in place. And I should be able to say "Still investigating" on a claim I don't have a run for yet and have it turn into an "I think" statement -- claims should be "I claim" statements. When I'm investigating something, it should be pinned at the top as an I think statement--literally with a visible pin as if on a cork board, and tilted at a slight angle to indicate that it's in process."
+
+How the orchestrator reads it for CL1:
+
+- **Editing.** A claim card is edited in place. Each edit adds a new version of the same claim.
+- **"I claim" and "I think".** A student's statement takes one of two forms.
+  - **"I claim …"** is a claim. It is the form that can carry evidence and be attached to the question or a
+    sub-question.
+  - **"Still investigating"** is a control on a statement that has no run yet. Using it turns the statement into an
+    **"I think …"** statement.
+- **Where "I think" sits.** It is pinned at the TOP of the Claims tab, with a visible pin, as if on a cork board, and
+  tilted slightly to show it is in process. Best guess: it becomes "I claim" when the student attaches a run to it
+  and chooses to claim it, and the "I think" history is kept as earlier versions.
+- **Approved words.** "Still investigating", "I think" and "I claim" are the owner's own words, so they are APPROVED.
+- **Record.** The stance form (think or claim) is added to the claim's version entry as an optional field. Records
+  without it read as today's.
