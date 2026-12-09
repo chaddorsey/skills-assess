@@ -601,5 +601,51 @@
       },
       "reading": "The owner's approval of the A cell's words exactly, nothing added (unit G2b). A draft (unit G2b) until the owner's later answers, 2026-12-07."
     }
+  ],
+  "_aboutEngineDrafts": "Plan 020, unit WF2 (docs/completion/020-WF2.md; drafts D1-D3 of docs/completion/020-WF1.md): words for the causal engine's rows 2, 3 and 4 on the wind page (a2p4), whose target, wind speed, is compared between RUNS, where the approved words of apps/activity/src/engine/policy/words.ts speak of zones. Every row a DRAFT (student-facing words are the owner's alone). NOT WIRED: the causal engine has no drafts switch, so no page shows them; on a2p4 rows 2 and 3 stay silent and row 4 stops at rung 5 (WF1). Checked by W0's row rules plus the engine's own (policy/words.ts: at most 140 characters; a row-2 sentence free of test, compare, experiment, control and variable, amendment 47). The review line: docs/pedagogy/review/wildfire-engine-words.md (generated).",
+  "engineDraftsSheet": "docs/pedagogy/review/wildfire-engine-words.md",
+  "engineDrafts": [
+    {
+      "id": "W-EN-W-row2-tell-a2p4",
+      "section": "W-EN-W",
+      "row": 2,
+      "stands": "WORDS.row2.nameGapTell.a2p4",
+      "where": "Row 2's tell (rung 7) on the wind page (a2p4), after the student answers \"Find out what changes how a fire spreads\": WORDS.row2.nameGapTell has no a2p4 entry (it falls back to a2p3's zone sentence). Fits only a run whose wind did not change from the run before; a run back at 0 mph with the sparks moved would need its own sentence, or row 2 gated to unchanged wind.",
+      "a": "\"Both runs had the same wind, so nothing about the wind could make the fires differ.\"",
+      "b": "Keep row 2 silent on a2p4 (WF1's state; no words shown).",
+      "source": "docs/completion/020-WF1.md, \"Drafts (not wired; for the owner)\", D1; modelled on the approved a2p3 sentence \"Both zones are set up exactly the same right now, so nothing between them could make the fires differ.\" (apps/activity/src/engine/policy/words.ts)",
+      "flag": "reading: names no effect of wind, only that it did not change",
+      "text": "Both runs had the same wind, so nothing about the wind could make the fires differ.",
+      "parts": [],
+      "status": "draft"
+    },
+    {
+      "id": "W-EN-W-row3-ask-runs",
+      "section": "W-EN-W",
+      "row": 3,
+      "stands": "WORDS.row3.compareAsk",
+      "where": "Row 3's ask (rung 6) on a page whose target is compared between runs (a2p4): a run that changed the wind and something else since the run before. The approved ask reads \"Your two zones differ in more than one way…\". Row 3's rung-7 tell (\"When only one thing differs between the zones…\") also speaks of zones and has no draft: wired, the row would stop at rung 6.",
+      "a": "\"These two runs differ in more than one way. Which difference do you think changed the fire?\"",
+      "b": "Keep row 3 silent on a2p4 (WF1's state).",
+      "source": "docs/completion/020-WF1.md, \"Drafts (not wired; for the owner)\", D2; the approved WORDS.row3.compareAsk with \"your two zones\" read as \"these two runs\"",
+      "flag": "reading",
+      "text": "These two runs differ in more than one way. Which difference do you think changed the fire?",
+      "parts": [],
+      "status": "draft"
+    },
+    {
+      "id": "W-EN-W-row4-ask-runs",
+      "section": "W-EN-W",
+      "row": 4,
+      "stands": "WORDS.row4.ask",
+      "where": "Row 4's rung 6 (ask) on a page whose target is compared between runs (a2p4), after a fair run the student has not looked at on the graph. The approved ask reads \"…What does that tell you about the two zones?\"; on a2p4 the episode stops at rung 5 (wordless).",
+      "a": "\"How does this graph differ from your last run's? What does that tell you about the wind?\"",
+      "b": "Keep row 4 wordless on a2p4 (stops at rung 5, WF1's state).",
+      "source": "docs/completion/020-WF1.md, \"Drafts (not wired; for the owner)\", D3; the approved WORDS.row4.ask with the two zones read as this run and the last",
+      "flag": "reading: the graph shows one run at a time, so \"your last run's\" graph is the one before",
+      "text": "How does this graph differ from your last run's? What does that tell you about the wind?",
+      "parts": [],
+      "status": "draft"
+    }
   ]
 }

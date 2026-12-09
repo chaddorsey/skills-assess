@@ -241,6 +241,10 @@ describe("the statement row in the engine (plan 007, T5)", () => {
 
     // The page entered again (a reload): a new visit over the same record.
     const b = load("a2p5", { store: a.store, clock: a.clock });
+    // Plan 020, WF2: nothing at the entry; the row waits for a run completed on this visit.
+    await b.clock.advance(10 * 60_000);
+    expect(b.posings().map((p) => p.statementId)).toEqual(["ST-W-012"]);
+    await run(b);
     await untilPosed({ ...b, posings: () => b.posings().slice(1) });
     expect(b.posings().map((p) => p.statementId)).toEqual(["ST-W-012", "ST-W-011"]);
     expect(b.ideaSupports().map((s) => [s.intent, s.target])).toEqual([

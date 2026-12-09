@@ -36,10 +36,11 @@
 // alone mounts it. Were a row a draft again, the notebook would mount only with drafts=1 (each shown marked [draft]),
 // and otherwise be refused, with the reason on `__hazbot.notebookRefused`, the column left exactly as it is.
 //
-// Wildfire (the owner's answer 6, "Yes -- same component"; after flood): wildfire's thinking region and its shelf are
-// not in a `.surface-left` column today (index.html; main.ts mounts plan 005's shelf at grid column 1). To mount the
-// notebook there, main.ts would build the same column for wildfire (the thinking region, then the shelf with
-// `host: left`) and call `mountNotebook` with it, as it does for flood; nothing in this file names a simulation.
+// Wildfire (the owner's answer 6, "Yes -- same component"; after flood). Plan 020, unit WF2 (docs/completion/020-WF2.md):
+// wildfire's thinking region and its plan-005 shelf are not in a `.surface-left` column (index.html; main.ts mounts the
+// shelf at grid column 1). With notebook=1, `notebookColumn` builds the same column flood's page builds (the thinking
+// region moved into it), main.ts mounts the shelf in it (`host`), and `mountNotebook` is called as for flood. Without
+// the switch `notebookColumn` returns null and touches nothing. Nothing in this file names a simulation.
 //
 // Debug: __hazbot.notebook (tab(), wide(), show(tab), setWide(on), status()).
 import { NOTEBOOK_WORDS, type ScaffoldWordRow } from "@hazbot/contracts";
@@ -252,6 +253,32 @@ export function mountNotebook(o: NotebookOptions): Notebook | null {
     };
   }
   return notebook;
+}
+
+export interface NotebookColumnOptions {
+  // The surface's root (`.surface`), which the column joins, as flood's does.
+  readonly root: HTMLElement;
+  // The thinking region (`surface.thinking`), moved (never re-created) into the column.
+  readonly claims: HTMLElement;
+  readonly search: string;
+  readonly doc?: Document;
+  readonly rows?: readonly ScaffoldWordRow[];
+}
+
+// Plan 020, unit WF2: the left column (`div.surface-left`, test id `left-column`) for a page that has none of its own
+// (wildfire, engine=causal), built exactly as main.ts builds flood's, holding the thinking region; or null, with nothing
+// touched, unless `notebook=1` and the notebook's words may be shown here (so a refused notebook leaves the page as it
+// was without the switch). The caller mounts the shelf in it (`host`) and then calls `mountNotebook`.
+export function notebookColumn(o: NotebookColumnOptions): HTMLElement | null {
+  if (!notebookOn(o.search)) return null;
+  if ("refused" in notebookWords(o.search, o.rows)) return null;
+  const doc = o.doc ?? document;
+  const left = doc.createElement("div");
+  left.className = "surface-left";
+  left.dataset.testid = "left-column";
+  o.root.append(left);
+  left.append(o.claims);
+  return left;
 }
 
 function injectStyle(doc: Document): void {

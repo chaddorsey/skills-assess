@@ -6,8 +6,11 @@
 // (fixtures/wildfire-model/evidence-statement.jsonl). Everything after that is the page's own: the bridge, the record,
 // the facts, the policy, the ladder, the statement card.
 //
+//  Plan 020, unit WF2 (docs/completion/020-WF2.md) changed tests 1 and 3: a2p4 poses ST-W-010 first (was ST-W-008; the
+//   page's order, policy/causal.ts STATEMENT_PAGE_ORDER), and nothing is posed at a page's entry (the row waits for a
+//   run completed on the page's current visit; was: ST-W-012 posed at a2p5's entry).
 //  Test 1 (finding 1): a2p4 is active; wind 0, then 20 mph with the sparks in the same place. After run 1 the statement
-//   row poses ST-W-008 (a support of source rules at rung 6, its posing, the card). After run 2 (a fair test of wind,
+//   row poses ST-W-010 (a support of source rules at rung 6, its posing, the card). After run 2 (a fair test of wind,
 //   a fire above 6,000 acres, the graph never opened) row 4 points at the graph, wordless, up to rung 5. Rows 2 and 3
 //   never act. The page was silent here before WF1 (PA0 section 5).
 //  Test 2 (finding 2): a2p5, the page's intended first run (one spark in each zone, the preset zones, the PA0 spec's
@@ -84,7 +87,7 @@ const MOUNTAINS = { vegetation: "Shrub", terrainType: "Mountains", droughtLevel:
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("finding 1: a2p4 (wind 0, then 20 mph) is no longer silent: ST-W-008 after run 1, the graph after run 2", async ({ page }) => {
+test("finding 1: a2p4 (wind 0, then 20 mph) is no longer silent: ST-W-010 after run 1 (WF2: was ST-W-008), the graph after run 2", async ({ page }) => {
   test.setTimeout(400_000);
   page.setDefaultTimeout(STEP_MS);
   const errors: string[] = [];
@@ -93,12 +96,12 @@ test("finding 1: a2p4 (wind 0, then 20 mph) is no longer silent: ST-W-008 after 
   expect((await h<any>(page, "engine.status")).note).toBe("the causal policy is active on this page");
 
   await post(page, { preset: "plainsTwoZone", zones: [PLAINS, PLAINS], mph: 0, sparks: SPARKS, acres: [9000, 9000] });
-  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "statement" && e.response === null).map((e) => e.statementId), { timeout: STEP_MS }).toEqual(["ST-W-008"]);
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "statement" && e.response === null).map((e) => e.statementId), { timeout: STEP_MS }).toEqual(["ST-W-010"]);
   let rec = await record(page);
   const visit = rec.filter((e) => e.kind === "rung").at(-1)!;
-  const support = rec.find((e) => e.kind === "support" && e.target === "ST-W-008");
+  const support = rec.find((e) => e.kind === "support" && e.target === "ST-W-010");
   expect(support).toMatchObject({ intent: "rival", ladderRung: 6, source: "rules", decisionKey: `statement:${visit.seq}` });
-  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-W-008", { timeout: STEP_MS });
+  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-W-010", { timeout: STEP_MS });
 
   const end2 = await post(page, { preset: "plainsTwoZone", zones: [PLAINS, PLAINS], mph: 20, sparks: SPARKS, acres: [22000, 22000] });
   expect((await h<any>(page, "engine.facts")).runs[1].fairTest).toMatchObject({ target: "wind-speed", targetVaried: true, fair: true });
@@ -131,7 +134,7 @@ test("finding 2: a2p5's intended first run (one spark in each zone, the preset z
   expect((await h<any[]>(page, "engine.decisions")).some((d) => d.row === 2)).toBe(false);
 });
 
-test("finding 3: a continuing student's statement at a2p5's entry is traced (statement row, key = the a2p5 rung entry)", async ({ page }) => {
+test("finding 3 (WF2): a continuing student: nothing at a2p5's entry; after a run there the statement is traced (key = the a2p5 rung entry)", async ({ page }) => {
   test.setTimeout(400_000);
   page.setDefaultTimeout(STEP_MS);
   await boot(page, "a2p3");
@@ -139,15 +142,20 @@ test("finding 3: a continuing student's statement at a2p5's entry is traced (sta
   expect(end.rung).toBe("a2p3");
   // The next page, the same browser context: the record is carried.
   await boot(page, "a2p5");
+  // WF2: nothing at the entry (was: ST-W-012 posed here). Past the debounce and the quiet interval: still nothing.
+  await page.waitForTimeout(25_000);
+  expect((await record(page)).filter((e) => e.kind === "statement" && e.rung === "a2p5")).toEqual([]);
+  expect((await h<any[]>(page, "engine.trace")).some((x) => x.row === "statement")).toBe(false);
+  const here = await post(page, { preset: "mountainTwoZoneFixedTerrain", zones: [MOUNTAINS, MOUNTAINS], mph: 0, sparks: SPARKS, acres: [14000, 6000] });
   await expect
     .poll(async () => (await record(page)).filter((e) => e.kind === "statement" && e.response === null && e.rung === "a2p5").map((e) => e.statementId), { timeout: STEP_MS, intervals: [1_000] })
     .toEqual(["ST-W-012"]);
   const rec = await record(page);
   const entry = rec.filter((e) => e.kind === "rung" && e.enteredRung === "a2p5").at(-1)!;
-  expect(rec.filter((e) => e.kind === "student-event" && e.name === "SimulationEnded" && e.rung === "a2p5")).toEqual([]);
   const t = (await h<any[]>(page, "engine.trace")).find((x) => x.row === "statement")!;
   expect(t).toMatchObject({ page: "a2p5", key: `statement:${entry.seq}`, target: "ST-W-012", intent: "rival", result: "started" });
   expect(t.why).toContain(`first completed run ended at seq ${end.seq} on a2p3`);
+  expect(t.why).toContain(`a run was completed on this page during this visit (seq ${here.seq}`);
   const support = rec.find((e) => e.kind === "support" && e.target === "ST-W-012" && e.rung === "a2p5");
   expect(support.decisionKey).toBe(t.key);
 });

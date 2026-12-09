@@ -48,6 +48,8 @@ export * from "./statements/scaffold-wording-wildfire";
 // Plan 019, unit F3: the words of wildfire's glosses (rows W4-W-*, all draft).
 export * from "./statements/scaffold-wording-wildfire-glosses";
 export * from "./statements/scaffold-wording-wildfire-run-labels";
+// Plan 020, unit WF2: draft words for the causal engine on the wind page (not wired).
+export * from "./statements/scaffold-wording-wildfire-engine";
 export * from "./statements/sign-wordings";
 export * from "./statements/triads";
 // Plan 016, unit L5: the Lab face's proposed triads (generated).

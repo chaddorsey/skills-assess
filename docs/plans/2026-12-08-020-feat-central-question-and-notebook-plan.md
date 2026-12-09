@@ -496,3 +496,18 @@ This approves the following, as listed in the orchestrator's message of 2026-12-
 - Unit and jsdom tests are the gate while building.
 - Browser specs run once, at the end, and only the ones the unit touched.
 - No more than 2 units use the browser queue at the same time.
+
+**Owner, 2026-12-09, verbatim:** "Yes -- put anything you need my review or comment on into a single HTML page so I can ensure you don't get hung up waiting for me."
+
+**Standing practice from here on.**
+- Every open decision goes on one review page, https://claude.ai/artifact/CSfosFWixx7WLhLvFsztwh (scratchpad `review/index.html`), with the best guess pre-selected.
+- Work proceeds on the best guess. The owner's later answers win, and any unit built on a guess the owner changes is revised.
+- Two units start now on best guesses:
+  - **OX2**, the question in force (OX-D3 a);
+  - **CG2**, entering the claim-gap records CG-01, 02, 04 and 11/12, plus CG-F1, under the best guess of CG-H2: H2 is re-pinned once if every difference traces to those records.
+
+**Owner's decisions review, 2026-12-09.** Verbatim, recorded in plan 021's last section: every CG item and every "other" item takes its best guess.
+- CG-01, 02, 04, 11/12 and F1 are entered by CG2, with H2 re-pinned on the merged tree if every difference traces to those records.
+- CX-on: `context=1` goes into flood's profile.
+- SPEED stays paused.
+- CX-open3 stands as applied.

@@ -564,3 +564,31 @@ test('RN1: the run-card rows are 37 W-NB-rc-* (approved 2026-12-09), after the f
   for (const f of [TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-NB-rc-'), f);
   assert.deepEqual(checkTable(d), []);
 });
+
+// Plan 020, unit WF2 (docs/completion/020-WF2.md): WF1's drafts D1-D3, the causal engine's words for rows 2, 3 and 4 on
+// the wind page (a2p4), under the wildfire document's own key `engineDrafts`: three drafts, their table and review line
+// generated, no other table changed, and the engine's own word rules checked (140 characters; amendment 47 on row 2).
+import { WILDFIRE_ENGINE_DRAFTS_TS_OUT, renderWildfireEngineDraftsSheet, renderWildfireEngineDraftsTs } from './pedagogy-scaffold-wording.mjs';
+test('WF2: the engine draft rows are 3 W-EN-W-* drafts (D1-D3), outside every other list; table and sheet generated; the check refuses an approved row, a long sentence, amendment 47 words on row 2, an unknown row and a bad id', () => {
+  const d = wdoc();
+  assert.deepEqual(d.engineDrafts.map((r) => [r.id, r.status, r.section, r.row, r.stands, r.text]), [
+    ['W-EN-W-row2-tell-a2p4', 'draft', 'W-EN-W', 2, 'WORDS.row2.nameGapTell.a2p4', 'Both runs had the same wind, so nothing about the wind could make the fires differ.'],
+    ['W-EN-W-row3-ask-runs', 'draft', 'W-EN-W', 3, 'WORDS.row3.compareAsk', 'These two runs differ in more than one way. Which difference do you think changed the fire?'],
+    ['W-EN-W-row4-ask-runs', 'draft', 'W-EN-W', 4, 'WORDS.row4.ask', "How does this graph differ from your last run's? What does that tell you about the wind?"],
+  ]);
+  assert.equal(renderWildfireEngineDraftsTs(d), read(WILDFIRE_ENGINE_DRAFTS_TS_OUT));
+  assert.equal(renderWildfireEngineDraftsSheet(d), read(d.engineDraftsSheet));
+  assert.equal(read(d.engineDraftsSheet).split('\n').filter((l) => l.startsWith('| W-EN-W-')).length, 3);
+  for (const f of [WILDFIRE_TS_OUT, WILDFIRE_RUN_LABELS_TS_OUT]) assert.ok(!read(f).includes('W-EN-W-'));
+  for (const list of [d.rows, d.glosses, d.runLabels]) assert.ok(list.every((r) => !r.id.startsWith('W-EN-W-')));
+  assert.deepEqual(checkWildfireTable(d), []);
+  const mut = (fn, re) => { const x = wdoc(); fn(x); assert.ok(checkWildfireTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { x.engineDrafts[0].status = 'approved'; x.engineDrafts[0].approvedBy = { sheet: 's.md', answer: 'a' }; }, /W-EN-W-row2-tell-a2p4: an engine draft row is approved/);
+  mut((x) => { const r = x.engineDrafts[1]; r.text = 'x'.repeat(141); r.a = `"${r.text}"`; }, /W-EN-W-row3-ask-runs: 141 characters/);
+  mut((x) => { const r = x.engineDrafts[0]; r.text = 'Both runs had the same wind, so you can compare the sparks.'; r.a = `"${r.text}"`; }, /"compare" in a row-2 sentence/);
+  mut((x) => { x.engineDrafts[2].row = 5; }, /W-EN-W-row4-ask-runs: row 5 is not 2, 3 or 4/);
+  mut((x) => { x.engineDrafts[2].stands = 'row4'; }, /W-EN-W-row4-ask-runs: stands does not name/);
+  mut((x) => { x.engineDrafts[0].id = 'W-EN-W-Row2'; }, /row id "W-EN-W-Row2" is not W-EN-W-<name>/);
+  mut((x) => { x.engineDrafts[0].text = 'other words'; }, /W-EN-W-row2-tell-a2p4: text and parts are not what the draft cell holds/);
+  mut((x) => { x.engineDrafts = {}; }, /engineDrafts is not a list/);
+});

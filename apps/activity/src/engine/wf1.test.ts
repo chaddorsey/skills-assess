@@ -92,11 +92,12 @@ describe("finding 1: the wind page (a2p4) is causal, its target compared between
     expect(whyNot(3, c.facts, c.state, c.ctx)).toMatch(/compared between runs/);
   });
 
-  it("the statement row poses on a2p4 after a completed run: ST-W-008 first (a rival, lowest id among the paired)", () => {
+  // Plan 020, WF2: ST-W-010 first now (the page's order, STATEMENT_PAGE_ORDER); was ST-W-008 (lowest id).
+  it("the statement row poses on a2p4 after a completed run: ST-W-010 first (a paired rival, the page's order before the id)", () => {
     const s = new Session("wind-st", WIND).run({ sparks: [SPARK_A, SPARK_B] }, [FLAT_1, FLAT_2]);
     const { facts, state } = ctxOf(s.entries(), WIND);
     const d = decideStatement(facts, state, { table: WILDFIRE_STATEMENT_POLICY, signals: statementSignals(s.entries(), WIND) });
-    expect([d?.statementId, d?.intent]).toEqual(["ST-W-008", "rival"]);
+    expect([d?.statementId, d?.intent]).toEqual(["ST-W-010", "rival"]);
     // ST-W-007 (its node's test is `needs`: cannot be shown) is never poseable here.
     const posedAll = new Session("wind-st2", WIND).run({ sparks: [SPARK_A, SPARK_B] }, [FLAT_1, FLAT_2]);
     const sig = { ...statementSignals(posedAll.entries(), WIND), posed: ["ST-W-008", "ST-W-010", "ST-W-006"] };
@@ -141,19 +142,27 @@ describe("finding 2: a2p5's row 2 and the page's intended first run", () => {
 });
 
 describe("finding 3: the statement posed at a2p5's entry for a continuing student has a reason", () => {
-  it("poses at the entry because a run was completed on an earlier page (amendment 11), keyed by the visit's rung entry", () => {
+  // Plan 020, WF2: changed. Was: "poses at the entry because a run was completed on an earlier page (amendment 11)". The
+  // row now waits for a run completed on the page during this visit, so nothing is posed at the entry.
+  it("waits at the entry though a run was completed on an earlier page (amendment 11 met); poses after a run on this visit, keyed by the visit's rung entry (plan 020 WF2)", () => {
     const s = new Session("cont", "a2p3").run({ zones: [DEFAULT_ZONE, MEDIUM_ZONE_FOR_TESTS], sparks: [SPARK_A, SPARK_B] }, [FLAT_1, MEDIUM]);
     const firstEnd = s.entries().filter((e) => e.kind === "student-event" && e.name === "SimulationEnded")[0]!;
     s.record.setRung(TERRAIN);
     const entry = s.entries().at(-1)!;
     expect(entry.kind).toBe("rung");
+    const atEntry = ctxOf(s.entries(), TERRAIN);
+    expect(decideStatement(atEntry.facts, atEntry.state, { table: WILDFIRE_STATEMENT_POLICY, signals: statementSignals(s.entries(), TERRAIN) })).toBeNull();
+    expect(statementSignals(s.entries(), TERRAIN)).toMatchObject({ firstCompletedRunSeq: firstEnd.seq, visitSeq: entry.seq, completedThisVisitSeq: null });
+    s.run({ zones: [MOUNTAIN_ZONE, MOUNTAIN_ZONE], sparks: [SPARK_A, SPARK_B] }, [FLAT_1, FLAT_2]);
+    const runEnd = s.entries().filter((e) => e.kind === "student-event" && e.name === "SimulationEnded").at(-1)!;
     const { facts, state } = ctxOf(s.entries(), TERRAIN);
     const signals = statementSignals(s.entries(), TERRAIN);
+    expect(signals.completedThisVisitSeq).toBe(runEnd.seq);
     const d = decideStatement(facts, state, { table: WILDFIRE_STATEMENT_POLICY, signals })!;
     expect([d.statementId, d.key]).toEqual(["ST-W-012", `statement:${entry.seq}`]);
-    expect(facts.runs).toEqual([]);
-    const why = describeStatementDecision(d, signals, "a2p3");
+    const why = describeStatementDecision(d, signals, "a2p3", TERRAIN);
     expect(why).toContain(`first completed run ended at seq ${firstEnd.seq} on a2p3`);
+    expect(why).toContain(`a run was completed on this page during this visit (seq ${runEnd.seq}`);
     expect(why).toContain(`rung entry, seq ${entry.seq}`);
   });
 });
