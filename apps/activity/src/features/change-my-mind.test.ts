@@ -97,11 +97,14 @@ const kinds = (r: EvidenceRecord, kind: string): EvidenceEntry[] => r.entries().
 const word = (id: string): string => CHANGE_MY_MIND_WORDS.find((r) => r.id === id)!.text!;
 
 describe("the switch", () => {
-  it("cmm=1 only; in no defaults profile (CM2 swaps it in); cmm=1 wins over prove=1; prove=1 alone is the PW1 card", () => {
+  // Plan 024, round 4, CM-Q2 (unit AP4, named edit; was "in no defaults profile (CM2 swaps it in)" and "cmm" in no
+  // profile): the swap is made: cmm=1 is in flood's profile in prove's place, and in no other.
+  it("cmm=1 only; in flood's defaults profile alone, in place of prove=1 (plan 024 AP4); cmm=1 wins over prove=1; prove=1 alone is the PW1 card", () => {
     expect(CMM_PARAM).toBe("cmm");
     expect(cmmOn("?cmm=1")).toBe(true);
     for (const s of ["", "?cmm=0", "?cmm=true", "?Cmm=1"]) expect(cmmOn(s), s).toBe(false);
-    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k), sim).not.toContain("cmm");
+    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k).includes("cmm"), sim).toBe(sim === "flooding-model");
+    expect(DEFAULTS_PROFILE["flooding-model"]!.map(([k]) => k)).not.toContain("prove");
     expect(counterclaimFrame("?prove=1&cmm=1")).toBe("cmm");
     expect(counterclaimFrame("?cmm=1")).toBe("cmm");
     expect(counterclaimFrame("?prove=1")).toBe("card");
@@ -127,14 +130,19 @@ describe("the switch", () => {
     expect(d).toEqual({});
   });
 
-  it("refused, with a stated reason in cmmRefused: without drafts=1, without a family, without statements=1, and off flood", () => {
+  // Plan 024, round 4, CM-Q1 (unit AP4, named edit; was "without drafts=1" with the generated table): every W-CM row is
+  // approved, so drafts=1 is no longer needed; the words refusal is now shown with a row returned to draft (cmmWords).
+  it("refused, with a stated reason in cmmRefused: with a W-CM row not approved and no drafts=1, without a family, without statements=1, and off flood", () => {
     const r = twoSavedRuns().r.record;
     const go = (search: string, o: Partial<Parameters<typeof mountChangeMyMind>[4]> = {}, sim: unknown = FLOOD) => {
       const d: Record<string, unknown> = {};
       expect(mountChangeMyMind({ sim: sim as never, debug: d as never }, r, PAGE, search, { family, dispatch: fakeGate(r).dispatch, root: app, ...o })).toBeNull();
       return String(d.cmmRefused);
     };
-    expect(go("?statements=1&family=1&cmm=1")).toBe(`cmm=1 is refused: the Change my mind words (${CMM_WORD_IDS.join(", ")}) are proposed, not approved (shown only with drafts=1)`);
+    // Plan 024, round 4, CM-Q1 (unit AP4, named edit; was go("?statements=1&family=1&cmm=1") refused for every row).
+    expect(cmmWords("?statements=1&family=1&cmm=1")).toHaveProperty("words");
+    const oneDraft = CHANGE_MY_MIND_WORDS.map((r) => (r.id === "W-CM-send" ? { ...r, status: "draft" as const } : r));
+    expect(cmmWords("?statements=1&family=1&cmm=1", oneDraft)).toEqual({ refused: "cmm=1 is refused: the Change my mind words (W-CM-send) are proposed, not approved (shown only with drafts=1)" });
     expect(go(ON, { family: undefined })).toBe("cmm=1 is refused: it needs a family on the page (family=)");
     expect(go("?family=1&cmm=1&drafts=1")).toBe("cmm=1 is refused: it needs statements=1 as well (the session's posing rules are the statement card's)");
     expect(go(ON, {}, SIMS["wildfire-model"])).toMatch(/^cmm=1 is refused: a Change my mind session reads flood's statements/);
@@ -144,13 +152,17 @@ describe("the switch", () => {
 });
 
 describe("words, sibling, sign", () => {
-  it("every row is a draft; every move of the menu but close has its row; no word says which side a claim is", () => {
+  // Plan 024, round 4, CM-Q1 (unit AP4, named edit; was "every row is a draft", status "draft" and every word marked
+  // draft with drafts=1): every row is approved as drafted, so none is marked, with or without drafts=1.
+  it("every row is approved (plan 024 AP4); every move of the menu but close has its row; no word says which side a claim is", () => {
     expect(CHANGE_MY_MIND_WORDS.map((r) => r.id)).toEqual([...CMM_WORD_IDS]);
-    for (const r of CHANGE_MY_MIND_WORDS) expect(r.status, r.id).toBe("draft");
+    for (const r of CHANGE_MY_MIND_WORDS) expect(r.status, r.id).toBe("approved");
     expect(CMM_MOVES.filter((m) => cmmMoveWordId(m) !== null).map((m) => cmmMoveWordId(m))).toEqual(CHANGE_MY_MIND_WORDS.filter((r) => r.id.startsWith("W-CM-move-")).map((r) => r.id));
     expect(cmmMoveWordId("close")).toBeNull();
-    const got = cmmWords("?drafts=1");
-    expect("words" in got && Object.values(got.words).every((w) => w.draft)).toBe(true);
+    for (const search of ["?drafts=1", ""]) {
+      const got = cmmWords(search);
+      expect("words" in got && Object.values(got.words).every((w) => !w.draft), search).toBe(true);
+    }
     for (const r of CHANGE_MY_MIND_WORDS) expect(r.text!.toLowerCase(), r.id).not.toMatch(/misconception|knowledge|rival|correct|wrong|right answer/);
   });
 
@@ -189,7 +201,7 @@ describe("a session", () => {
     await cmm.settled();
     expect(q("cmm-panel").dataset.sibling).toBe("chick");
     expect(q("cmm-heading").textContent).toBe("Change my mind");
-    expect(q("cmm-heading").dataset.wording).toBe("draft");
+    expect(q("cmm-heading").dataset.wording).toBeUndefined(); // Plan 024, round 4, CM-Q1 (unit AP4, named edit; was "draft"): approved, unmarked
     expect(q("cmm-claim").textContent).toBe(cmmSignWords("ST-F-009"));
     expect(turnsShown()).toEqual([`chick: ${word("W-CM-move-ask-for-run")}`]);
     expect(app.querySelector("label[for=cmm-reason]")!.textContent).toBe("Your reason");

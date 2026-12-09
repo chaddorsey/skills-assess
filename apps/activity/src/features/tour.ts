@@ -88,7 +88,8 @@ export function wordlessOnly(script: Script, captionRows: ReadonlySet<string> = 
 export interface TourCaptions {
   // The rows a caption on `page`'s tour may name (its approved caption rows).
   rows(page: string): ReadonlySet<string>;
-  // Draws the row's words beside the anchor (replacing any caption showing).
+  // Draws the row's words beside the anchor (replacing any caption showing; plan 024 round 4 FR-a4p7, unit AP4: or, for
+  // the anchor already captioned, adding them to its box).
   show(anchor: string, row: string): void;
   clear(why: string): void;
 }

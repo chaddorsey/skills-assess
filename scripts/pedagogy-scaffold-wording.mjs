@@ -339,6 +339,15 @@ export function checkTable(doc, readFile = readRoot) {
     else {
       checkRows(doc.changeMyMind, { idRe: CHANGE_MY_MIND_ID, idShape: 'W-CM-<name>', sections: new Set([CHANGE_MY_MIND_SECTION]), seen, statementWords, readFile, e });
       for (const r of doc.changeMyMind) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a Change my mind row is ${r.status}; CM1 drafts them, and only the owner's marks change a status`);
+      // Plan 024, unit AP4 (the owner's round 4 approved every W-CM row as drafted): an approved row's words are its A or
+      // B cell's, or words its approvedBy answer quotes exactly (the framing rows' rule), so no word is shown that no one
+      // approved. Was: no check of an approved row's text (every row was a draft, held to its draft cell by checkRows).
+      for (const r of doc.changeMyMind) {
+        if (r.status !== 'approved' || typeof r.text !== 'string') continue;
+        const cells = [wordsOfCell(r.a || '').text, wordsOfCell(r.b || '').text];
+        const quoted = typeof r.approvedBy?.answer === 'string' && r.approvedBy.answer.includes(`"${r.text}"`);
+        if (!cells.includes(r.text) && !quoted) e(`${r.id}: approved text is neither its A or B cell's words nor words its approvedBy answer quotes`);
+      }
       const moves = doc.changeMyMind.filter((r) => r.id.startsWith('W-CM-move-')).map((r) => r.id.slice('W-CM-move-'.length));
       for (const m of CHANGE_MY_MIND_WORDED_MOVES) if (!moves.includes(m)) e(`W-CM-move-${m}: the move ${m} has no word row`);
       for (const m of moves) if (!CHANGE_MY_MIND_WORDED_MOVES.includes(m)) e(`W-CM-move-${m}: ${m} is not a worded move of the menu (${CHANGE_MY_MIND_WORDED_MOVES.join(', ')})`);
@@ -807,8 +816,8 @@ export function renderChangeMyMindTs(doc) {
     `// \`${AUTHORED}\` (its \`changeMyMind\`). Do not edit by hand: change the authored table and rerun the script.`,
     '//',
     '// Plan 024, unit CM1: the words of the "Change my mind" panel (apps/activity/src/features/change-my-mind.ts) and of',
-    '// the sibling\'s moves (one row W-CM-move-<move> per worded move of the closed menu), rows W-CM-*, all draft (shown',
-    '// only with drafts=1 and marked). The panel reads them all or nothing.',
+    '// the sibling\'s moves (one row W-CM-move-<move> per worded move of the closed menu), rows W-CM-*, draft or approved (a',
+    '// draft is shown only with drafts=1 and marked; plan 024 unit AP4 approved every row). The panel reads them all or nothing.',
     '',
     'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
     '',

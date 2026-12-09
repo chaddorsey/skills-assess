@@ -487,11 +487,12 @@ test('OX9: the Test this rows are five approved W-CT-* under claimTest (plan 020
 // key `changeMyMind`; all draft; one row W-CM-move-<move> per worded move of the closed menu, and none for another move;
 // written to their own table; every other table and the review sheet unchanged.
 import { CHANGE_MY_MIND_TS_OUT, CHANGE_MY_MIND_WORDED_MOVES } from './pedagogy-scaffold-wording.mjs';
-test('CM1: the Change my mind rows are draft W-CM-* under changeMyMind, one per worded move; their table is rowLine of each', () => {
+// Plan 024, round 4, CM-Q1 (unit AP4, named edit; was "are draft W-CM-*"): every row is approved as drafted.
+test('CM1: the Change my mind rows are W-CM-* under changeMyMind (plan 024 AP4: approved), one per worded move; their table is rowLine of each', () => {
   const d = doc();
   assert.deepEqual(CHANGE_MY_MIND_WORDED_MOVES, ['ask-for-run', 'ask-which', 'not-yet', 'reconsider', 'concede']);
   assert.deepEqual(d.changeMyMind.filter((r) => r.id.startsWith('W-CM-move-')).map((r) => r.id), CHANGE_MY_MIND_WORDED_MOVES.map((m) => `W-CM-move-${m}`));
-  for (const r of d.changeMyMind) assert.equal(r.status, 'draft', r.id);
+  for (const r of d.changeMyMind) assert.equal(r.status, 'approved', r.id); // Plan 024, round 4, CM-Q1 (unit AP4, named edit; was 'draft')
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook, d.claimCards, d.claimTest, d.questionWords, d.prove, d.context]) assert.ok(list.every((r) => !r.id.startsWith('W-CM-')));
   const ts = read(CHANGE_MY_MIND_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.changeMyMind.map(rowLine));
@@ -502,7 +503,10 @@ test('CM1: the Change my mind rows are draft W-CM-* under changeMyMind, one per 
   mut((x) => { x.changeMyMind = {}; }, /changeMyMind is not a list/);
   mut((x) => { x.changeMyMind[0].id = 'W-CM-Heading'; }, /row id "W-CM-Heading" is not W-CM-<name>/);
   mut((x) => { const r = x.changeMyMind[0]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-CM-heading: a Change my mind row is withdrawn/);
-  mut((x) => { x.changeMyMind[1].text = 'Show me.'; }, /W-CM-move-ask-for-run: text and parts are not what the draft cell holds/);
+  // Plan 024, round 4, CM-Q1 (unit AP4, named edit; was the text changed on the row as it stood, a draft): the draft-cell
+  // check is made on the row returned to draft; on the approved row the same change is refused as an unquoted text.
+  mut((x) => { const r = x.changeMyMind[1]; r.status = 'draft'; delete r.approvedBy; r.text = 'Show me.'; }, /W-CM-move-ask-for-run: text and parts are not what the draft cell holds/);
+  mut((x) => { x.changeMyMind[1].text = 'Show me.'; }, /W-CM-move-ask-for-run: approved text is neither its A or B cell's words nor words its approvedBy answer quotes/);
   mut((x) => { x.changeMyMind = x.changeMyMind.filter((r) => r.id !== 'W-CM-move-concede'); }, /W-CM-move-concede: the move concede has no word row/);
   mut((x) => { x.changeMyMind.push({ ...x.changeMyMind[1], id: 'W-CM-move-close' }); }, /W-CM-move-close: close is not a worded move/);
   mut((x) => { const r = x.changeMyMind[4]; r.a = '"That is wrong."'; r.text = 'That is wrong.'; }, /forbidden word "wrong"/);
@@ -649,11 +653,16 @@ test('WF2: the engine draft rows are 3 W-EN-W-* rows (D1-D3; AP2: approved), out
     ['W-EN-W-row4-ask-runs', 'approved', 'W-EN-W', 4, 'WORDS.row4.ask', "How does this graph differ from your last run's? What does that tell you about the wind?"],
     // Plan 020, round 3, WF-a2p4 (named edit; docs/completion/020-SM1.md; was the three rows above only): unit SM1's
     // run-worded row-2 ask, a draft for the owner; the approvedBy and sheet-count checks below read the approved rows.
-    ['W-EN-W-row2-ask-a2p4', 'draft', 'W-EN-W', 2, 'WORDS.row2.nameGapAsk', 'Take a look at how each run was set up. What do you notice?'],
+    // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was 'draft'): approved, draft A as drafted.
+    ['W-EN-W-row2-ask-a2p4', 'approved', 'W-EN-W', 2, 'WORDS.row2.nameGapAsk', 'Take a look at how each run was set up. What do you notice?'],
   ]);
-  assert.equal(d.engineDrafts[3].approvedBy, undefined);
+  // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was assert.equal(d.engineDrafts[3].approvedBy, undefined)): its
+  // approvedBy names plan 024 and quotes the round-4 answer (the plan 020 sheet check below is for the first three).
+  assert.equal(d.engineDrafts[3].approvedBy.sheet, 'docs/plans/2026-12-09-024-feat-change-my-mind-replaces-prove-plan.md');
+  assert.match(d.engineDrafts[3].approvedBy.answer, /"Decisions review: answers \(untouched items = best guess\)"/);
   // Plan 020, round 3, WF-a2p4 (named edit; was "for (const r of d.engineDrafts)"): the approved rows.
-  for (const r of d.engineDrafts.filter((x) => x.status === 'approved')) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md', r.id);
+  // Plan 024, round 4, WF-a2p4 (unit AP4, named edit; was every approved row): the first three, approved under plan 020.
+  for (const r of d.engineDrafts.filter((x) => x.status === 'approved').slice(0, 3)) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md', r.id);
   assert.ok(d.engineDrafts[1].approvedBy.answer.includes('W-wf-D2: CHANGED to "Change"'));
   assert.equal(renderWildfireEngineDraftsTs(d), read(WILDFIRE_ENGINE_DRAFTS_TS_OUT));
   assert.equal(renderWildfireEngineDraftsSheet(d), read(d.engineDraftsSheet));
@@ -736,4 +745,34 @@ test('FR2: the framing rows are 29 W-FR-* under framing (27 approved, 2 withdraw
   mut((x) => { const r = x.framing[0]; r.status = 'approved-reuse'; delete r.approvedBy; }, /W-FR-a1p7-frame: a framing row is approved-reuse/);
   mut((x) => { delete x.framing[0].approvedBy; }, /W-FR-a1p7-frame: approved with no approvedBy/);
   mut((x) => { x.framing[1].parts = ['a', 'b']; }, /W-FR-a1p7-aff-1: a framing row is one line/);
+});
+
+// Plan 024, unit AP4 (docs/completion/024-AP4.md): the owner's decisions review, round 4 (2026-12-09, verbatim, plan 024
+// "Owner's decisions review, round 4"). Every W-CM row approved as drafted (CM-Q1 untouched, best guess) and the wildfire
+// row W-EN-W-row2-ask-a2p4 approved as drafted (WF-a2p4 untouched, best guess: draft A); each approvedBy names plan 024
+// and quotes the opening line; the words are unchanged; the check refuses an approved row without approvedBy.
+const PLAN_024 = 'docs/plans/2026-12-09-024-feat-change-my-mind-replaces-prove-plan.md';
+test('AP4: the W-CM rows and W-EN-W-row2-ask-a2p4 approved as drafted, approvedBy naming plan 024 round 4; the check refuses a missing approvedBy', () => {
+  const d = doc();
+  const w = wdoc();
+  const rows = [...d.changeMyMind, w.engineDrafts.find((r) => r.id === 'W-EN-W-row2-ask-a2p4')];
+  assert.equal(rows.length, 12);
+  for (const r of rows) {
+    assert.equal(r.status, 'approved', r.id);
+    assert.equal(r.approvedBy.sheet, PLAN_024, r.id);
+    assert.ok(r.approvedBy.answer.includes('"done with decisions review:" / "Decisions review: answers (untouched items = best guess)"'), r.id);
+    assert.match(r.approvedBy.answer, /round 4 \(2026-12-09, verbatim\)/, r.id);
+    assert.match(r.approvedBy.answer, /as drafted \(plan 024 unit AP4\)/, r.id);
+    // The words are the drafted A cell's, unchanged.
+    assert.equal(`"${r.text}"`, r.a, r.id);
+  }
+  assert.deepEqual(d.changeMyMind.map((r) => r.text), ['Change my mind', 'Show me a run that changes my mind.', 'Which part of that run shows it?', "I'm not convinced yet.", 'Hmm. That run makes me think again.', 'OK, you changed my mind!', 'You', 'Chick', 'Crocodile', 'Rabbit', 'Send']);
+  assert.ok(read(CHANGE_MY_MIND_TS_OUT).includes('"status":"approved"'));
+  assert.ok(!read(CHANGE_MY_MIND_TS_OUT).includes('"status":"draft"'));
+  assert.deepEqual(checkTable(d), []);
+  assert.deepEqual(checkWildfireTable(w), []);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { delete x.changeMyMind[0].approvedBy; }, /W-CM-heading: approved with no approvedBy naming the sheet and the answer/);
+  const wmut = (fn, re) => { const x = wdoc(); fn(x); assert.ok(checkWildfireTable(x).some((e) => re.test(e)), String(re)); };
+  wmut((x) => { x.engineDrafts[3].text = 'Look at the runs.'; }, /W-EN-W-row2-ask-a2p4: approved text is neither its A cell's words nor words its approvedBy answer quotes/);
 });
