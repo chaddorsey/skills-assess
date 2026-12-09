@@ -42,7 +42,10 @@ import { loadQuestion, questionOn, questionPlace, reserveQuestionBand } from "./
 import { mountProve } from "./features/prove";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
-import { mountOpenView } from "./features/open-statements";
+import { mountOpenView, openStatementsOn } from "./features/open-statements";
+// Plan 021, unit OX4.
+import { withPageAnchor } from "./features/question-point";
+import { openPagesEntry } from "./curricula/open-pages";
 import { mountNotebook, notebookColumn } from "./features/notebook";
 
 export interface FeatureContext {
@@ -161,7 +164,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // model not in view is refused; so it is prepared before the actions and put on the page after them. Without the
   // switch nothing of it exists and the actions are as before. Debug: __hazbot.companion, __hazbot.companionRefused.
   const companion = prepareCompanion(ctx, page.id, search, (k) => simByKey(k));
-  const actions = mountActions(ctx, bridge, hazbot, page.id, family, companion?.targets);
+  // Plan 021, unit OX4 (OX-D2 (b)): on an open page with question=1 and open-statements=1, the central question's band
+  // joins the actions' vocabulary as the anchor `page:question` (features/question-point.ts), so Hazbot's wordless point
+  // at it (the situations' R-question) can be located on our page. Everywhere else the targets are as before.
+  const pageTargets = questionOn(search) && openStatementsOn(search) && openPagesEntry(page.id) !== null ? withPageAnchor(document, adapter.vocabulary, companion?.targets) : companion?.targets;
+  const actions = mountActions(ctx, bridge, hazbot, page.id, family, pageTargets);
   companion?.mount(actions.record);
   // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross),
   // from the simulation's own scripts. Plan 008, unit A5: and the page's family,
@@ -298,7 +305,8 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // Plan 020, unit PW1: the "Prove me wrong" card at the bottom right, only when the URL carries prove=1 (with
   // statements=1) on a flood page (features/prove.ts); the situations table's chooser poses counterclaims in it (row
   // R-prove) when situations=1 mounts. Without the switch nothing of it exists. Debug: __hazbot.prove.
-  const prove = mountProve(ctx, actions.record, page.id, search);
+  // Plan 021, unit OX4 (gap G9): on the open page, with the open view, the card reads each map as its own page.
+  const prove = mountProve(ctx, actions.record, page.id, search, openView !== null ? { view: openView } : {});
   const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView, prove);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads

@@ -241,6 +241,12 @@ function titlesOf(sim: FeatureContext["sim"]): TitleContext {
 }
 
 export interface ProveOptions {
+  // Plan 021, unit OX4 (gap G9, OX-D7; docs/completion/021-OX4.md): on the open page with open-statements=1, the open
+  // view (features/open-statements.ts): the card's rules read the record with each map as its own VIEW PAGE
+  // (`open:<map>`), so its counterclaims are the map's (flood-situations.ts floodCounterable on the view page, the union
+  // of the map's pages' counterclaims) and the situations' R-prove on the view page is poseable here. Absent (every
+  // other page): exactly as before (the host page and the record itself).
+  readonly view?: { entries(raw: readonly EvidenceEntry[]): readonly EvidenceEntry[]; page(raw: readonly EvidenceEntry[]): string } | null;
   readonly root?: HTMLElement;
   readonly setTimer?: (fn: () => void, ms: number) => unknown;
   readonly clearTimer?: (t: unknown) => void;
@@ -494,9 +500,13 @@ export function mountProve(ctx: Pick<FeatureContext, "sim" | "debug">, record: E
   };
 
   const shownNow = (): boolean => posing !== null && card !== null;
+  // Plan 021, unit OX4: the rules' entries and page (the open view's, on the open page).
+  const view = o.view ?? null;
+  const rulesEntries = (): readonly EvidenceEntry[] => (view === null ? record.entries() : view.entries(record.entries()));
+  const rulesPage = (): string => (view === null ? page : view.page(record.entries()));
   const whyNot = (id: unknown): string | null => {
     if (shownNow()) return "a Prove me wrong card is already up on this page";
-    return proveProblem(record.entries(), id, page);
+    return proveProblem(rulesEntries(), id, rulesPage());
   };
   const put = (claim: string, decisionKey: string): StatementPosedEntry | null => {
     if (whyNot(claim) !== null) return null;
@@ -509,7 +519,7 @@ export function mountProve(ctx: Pick<FeatureContext, "sim" | "debug">, record: E
   };
 
   // A reload brings an unanswered card back, collapsed to its tab (no pulse).
-  const restored = restorableProve(record.entries(), page);
+  const restored = restorableProve(rulesEntries(), rulesPage());
   if (restored) {
     const row = FLOOD_STATEMENTS.find((s) => s.id === restored.statementId);
     if (row) build(restored, row.words, false, true);
@@ -519,23 +529,23 @@ export function mountProve(ctx: Pick<FeatureContext, "sim" | "debug">, record: E
     if (e.kind === "saved" || e.kind === "unsaved" || (e.kind === "student-event" && e.name === "SimulationEnded")) refresh();
   });
 
-  const view = (): ProveView | null =>
+  const shownView = (): ProveView | null =>
     posing === null || card === null
       ? null
       : { statementId: posing.statementId, posedSeq: posing.seq, collapsed: card.hidden !== false, arriving: card.classList.contains("prove-card--arriving"), attached: [...attached], frame: PROVE_FRAME };
 
   const api: ProveCard = {
-    poseable: (p, claim) => p === page && floodCounterable(page).includes(claim),
+    poseable: (p, claim) => p === rulesPage() && floodCounterable(p).includes(claim),
     present: (claim, decisionKey) => put(claim, decisionKey) !== null,
     whyNot,
     pose: (id) => (typeof id === "string" ? (put(id, `${PROVE_KEY_PREFIX}debug:${id}`)?.seq ?? null) : null),
-    shown: view,
+    shown: shownView,
   };
   ctx.debug.prove = {
     pose: (id: unknown) => api.pose(id),
     whyNot: (id: unknown) => api.whyNot(id),
-    shown: () => JSON.parse(JSON.stringify(view())) as ProveView | null,
-    counterable: () => floodCounterable(page),
+    shown: () => JSON.parse(JSON.stringify(shownView())) as ProveView | null,
+    counterable: () => floodCounterable(rulesPage()),
     frame: PROVE_FRAME,
   };
   return api;
