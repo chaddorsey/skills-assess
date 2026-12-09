@@ -48,12 +48,16 @@ describe("the counterable set", () => {
     expect(Object.fromEntries(PAGES.map((p) => [p, floodCounterable(p)]))).toEqual({
       a1p7: ["ST-F-002", "ST-F-009"],
       a2p1: ["ST-F-005", "ST-F-006", "ST-F-009"],
-      a2p6: ["ST-F-010"],
-      a3p4: ["ST-F-015"],
+      // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-02/04/12; docs/completion/020-CG2.md; was a2p6
+      // ["ST-F-010"], a3p4 ["ST-F-015"], a5p2 ["ST-F-009"], a5p4 ["ST-F-015"]): the three new misconception claim
+      // records with a counterpart join the pages that pose them: ST-F-012 (a2p6), ST-F-016 (a3p4, a5p4), ST-F-017
+      // (a3p4, a5p2).
+      a2p6: ["ST-F-010", "ST-F-012"],
+      a3p4: ["ST-F-015", "ST-F-016", "ST-F-017"],
       a4p5: ["ST-F-020"],
       a4p7: ["ST-F-020"],
-      a5p2: ["ST-F-009"],
-      a5p4: ["ST-F-015"],
+      a5p2: ["ST-F-009", "ST-F-017"],
+      a5p4: ["ST-F-015", "ST-F-016"],
       a5p5: ["ST-F-029"],
     });
     expect(floodCounterpart("ST-F-002")).toBe("ST-F-001");

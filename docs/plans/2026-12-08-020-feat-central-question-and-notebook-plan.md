@@ -511,3 +511,19 @@ This approves the following, as listed in the orchestrator's message of 2026-12-
 - CX-on: `context=1` goes into flood's profile.
 - SPEED stays paused.
 - CX-open3 stands as applied.
+
+## H2 re-pinned on the merged tree (2026-12-09, second)
+
+H2 moves from `2e0a44345d75a0e30c66e09d50363f484d166b5e` to **`646a7c5f983f7121fccd4192191aeafa0ca887f2`**, measured into `final-root` on flood-engine after the CG2 merge and the fade-table fix.
+
+**Why the re-pin is covered.** The owner's decisions review answered CG-H2 at its best guess: "Enter all approved records in one unit; re-pin H2 if every difference traces to those records". The new value is byte-equal to CG2's own measurement (`cg2-out`). CG2's decomposition (`docs/completion/020-CG2.md`, `020-CG2-data/`) traces all 115 differences to the five records:
+- **CG-01 and CG-02:** 88 differences.
+- **CG-04:** 6.
+- **CG-11 and CG-12:** the rest.
+- **CG-F1:** none.
+
+**Other units merged since the last pin.** Each measured H2 equal to its base: FD1, WF2, CX2, OX2, OX3 and RP1.
+
+**Replay** is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
+
+**Open, the owner's call.** The E2 harness's hand-written `CLAIM_SEEN` table does not list the five new claims, so H2 counts stances on them as "no run here can show". Whether to add them is left to the owner.

@@ -22,9 +22,10 @@ const EXPECTED: Record<string, string> = {
   "starting-water-level/flooded-area/increase": "ST-F-010 opposite, ST-F-011 same",
   "starting-water-level/flooded-area/decrease": "ST-F-010 opposite, ST-F-011 opposite",
   "starting-water-level/flooded-area/stay-the-same": "ST-F-010 same, ST-F-011 opposite",
-  "time-period/flooded-area/increase": "ST-F-014 same, ST-F-015 opposite, ST-F-027 same",
-  "time-period/flooded-area/decrease": "ST-F-014 opposite, ST-F-015 opposite, ST-F-027 opposite",
-  "time-period/flooded-area/stay-the-same": "ST-F-014 opposite, ST-F-015 same, ST-F-027 opposite",
+  // Named edit (plan 020 CG2, 2026-12-09: ST-F-016 entered as an effect record): each time-period row gains ST-F-016.
+  "time-period/flooded-area/increase": "ST-F-014 same, ST-F-015 opposite, ST-F-016 opposite, ST-F-027 same",
+  "time-period/flooded-area/decrease": "ST-F-014 opposite, ST-F-015 opposite, ST-F-016 opposite, ST-F-027 opposite",
+  "time-period/flooded-area/stay-the-same": "ST-F-014 opposite, ST-F-015 same, ST-F-016 same, ST-F-027 opposite",
 };
 
 const all = (): ThinkingStarter[] => vocab.variables.flatMap((v) => vocab.outcomes.flatMap((outcome) => vocab.directions.map((direction) => ({ variable: v.id, outcome, direction }))));
@@ -80,7 +81,8 @@ describe("FD1 holdings: the starters the student holds now", () => {
   it("the latest version of each statement, 'I think' and 'I claim' alike", () => {
     const es = [think("a2p1", RAIN_UP, "claim-1", "think"), think("a2p1", TIME_SAME, "claim-2")];
     expect(heldStarters(es)).toEqual([RAIN_UP, TIME_SAME]);
-    expect([...coveredClaims(es)]).toEqual(["ST-F-026", "ST-F-015"]);
+    // Named edit (plan 020 CG2): was ["ST-F-026", "ST-F-015"]; ST-F-016 now shares ST-F-015's starter.
+    expect([...coveredClaims(es)]).toEqual(["ST-F-026", "ST-F-015", "ST-F-016"]);
   });
   it("a later version with no starter (a hand edit dropped it) holds none", () => {
     expect(heldStarters([think("a2p1", RAIN_UP, "claim-1"), think("a2p1", null, "claim-1")])).toEqual([]);

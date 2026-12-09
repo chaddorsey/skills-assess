@@ -1,0 +1,6 @@
+/claimKinds/ST-F-016 | ADDED | "effect"
+/situations/a3p4/S7/fires | CHANGED | 5 -> 4
+/situations/a4p5/S7/fires | CHANGED | 112 -> 111
+/situations/a4p7/S7/fires | CHANGED | 111 -> 110
+/situations/all/S7/fires | CHANGED | 1537 -> 1534
+/perStudent/situations/sum | CHANGED | 9303 -> 9300

@@ -626,8 +626,8 @@
       "id": "ST-F-017",
       "nodeId": "MC-F-only-flooded-places-affected",
       "nodeKind": "misconception",
-      "claim": null,
-      "about": "risk-and-consequence",
+      "claim": "mechanism",
+      "about": null,
       "responses": [
         "agree",
         "disagree",
@@ -689,8 +689,8 @@
       "id": "ST-F-033",
       "nodeId": "K-LP-F-C3",
       "nodeKind": "knowledge",
-      "claim": null,
-      "about": "risk-and-consequence",
+      "claim": "mechanism",
+      "about": null,
       "responses": [
         "agree",
         "disagree",

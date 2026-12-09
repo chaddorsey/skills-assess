@@ -9,7 +9,7 @@ import { append, h, type Child } from "../../features/inspector/dom";
 import { elapsed } from "../../features/inspector/model";
 import { DASHBOARD_SIMS, type DashboardSim } from "./pipeline";
 import { CRITICAL_THINKING_RUBRIC } from "@hazbot/contracts";
-import { NEEDS_MODEL, STATUS_WORDS, type DashboardView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
+import { DRAFT_NOTE, NEEDS_MODEL, STATUS_WORDS, type DashboardView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
 import {
   buildGlance,
   evidenceLog,
@@ -38,7 +38,7 @@ function cell(k: string, v: Child, testid: string, cls = ""): HTMLElement {
   return h("div", { class: `cell ${cls}` }, h("span", { class: "k" }, k), h("span", { class: "v", "data-testid": testid }, v));
 }
 
-function itemList(items: readonly ItemView[], firstAt: number | null, on?: ReadonlyMap<string, readonly string[]>): HTMLElement {
+function itemList(items: readonly ItemView[], firstAt: number | null, on?: ReadonlyMap<string, readonly string[]>, onWords = "bears on"): HTMLElement {
   const ul = h("ul", { class: "items" });
   for (const i of items) {
     const seqs = h("ul", { class: "seqs" });
@@ -58,7 +58,7 @@ function itemList(items: readonly ItemView[], firstAt: number | null, on?: Reado
         { "data-testid": "dash-item", "data-item-id": i.id, "data-descriptor": i.descriptor, "data-seqs": i.seqs.map((s) => s.seq).join(","), "data-page": i.page },
         h("span", { class: "desc" }, i.descriptor),
         ` · page ${i.page} · ${i.assistance}`,
-        on?.get(i.id)?.length ? h("span", { class: "on" }, ` · bears on ${on.get(i.id)!.join(", ")}`) : "",
+        on?.get(i.id)?.length ? h("span", { class: "on" }, ` · ${onWords} ${on.get(i.id)!.join(", ")}`) : "",
         i.statement ? ` · ${i.statement}` : "",
         i.facets.length ? h("span", { class: "muted" }, ` · ${i.facets.join("; ")}`) : "",
         h("div", { class: "muted" }, i.description),
@@ -589,6 +589,24 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
 
   out.push(collapsible("sec:linked", `Linked pieces (mechanism and effect, with evidence) · ${v.linked.length}`, open, "dash-linked", v.linked.length === 0 ? h("p", { class: "muted", "data-testid": "dash-linked-none" }, "None in the record.") : itemList(v.linked, v.header.firstAt)));
   out.push(collapsible("sec:recorded", `Recorded, read by no rule · ${v.recorded.length}`, open, "dash-recorded", v.recorded.length === 0 ? h("p", { class: "muted" }, "None in the record.") : itemList(v.recorded, v.header.firstAt)));
+  // Plan 020, unit RP1: items of the draft descriptors, listed with what the review sheet proposes. No rating reads them.
+  out.push(
+    collapsible(
+      "sec:draft",
+      `Draft descriptors, proposed and not approved · ${v.draft.length}`,
+      open,
+      "dash-draft",
+      h("p", { class: "note", "data-testid": "dash-draft-note" }, DRAFT_NOTE),
+      v.draft.length === 0
+        ? h("p", { class: "muted", "data-testid": "dash-draft-none" }, "None in the record.")
+        : itemList(
+            v.draft.map((d) => d.item),
+            v.header.firstAt,
+            new Map(v.draft.map((d) => [d.item.id, d.proposed.length > 0 ? d.proposed : ["no indicator (recorded only)"]])),
+            "proposed for",
+          ),
+    ),
+  );
 
   out.push(
     h(

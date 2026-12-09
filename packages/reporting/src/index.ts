@@ -23,3 +23,4 @@ export * from "./report-file";
 export * from "./name-redaction";
 export * from "./claim-reading";
 export * from "./linked";
+export * from "./notebook";

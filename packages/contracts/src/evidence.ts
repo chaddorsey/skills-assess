@@ -760,11 +760,19 @@ export interface NoteEntry extends EntryBase {
 export const QUESTION_SOURCES = ["activity", "chosen", "written"] as const;
 export type QuestionSource = (typeof QUESTION_SOURCES)[number];
 export const QUESTION_MAX_CHARS = 140;
+// Plan 021, unit OX3 (OX-D4 (b)): an optional `variables` on a "written"
+// entry only: the variable ids the student confirmed in the chips under the
+// question (ids of the simulation's starter vocabulary, unique, at most
+// QUESTION_MAX_VARIABLES). Present only after the student confirms; an entry
+// without it reads exactly as before. A confirmation appends a new entry with
+// the same `source` and `text` and the field (nothing is rewritten).
+export const QUESTION_MAX_VARIABLES = 16;
 export interface QuestionSetEntry extends EntryBase {
   readonly kind: "question-set";
   readonly source: QuestionSource;
   readonly activity: string | null;
   readonly text: string | null;
+  readonly variables?: readonly string[];
 }
 
 // ---- Claims attached to the question; sub-questions (plan 020, unit CL1) ---

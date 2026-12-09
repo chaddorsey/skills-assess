@@ -2405,6 +2405,120 @@
       "status": "draft"
     },
     {
+      "id": "W-CQ-vars-prompt",
+      "section": "W-CQ",
+      "where": "The central question band on the open flood page (features/question.ts), only with question=1, once the student has written a question and before they confirm its variables (plan 021, unit OX3; OX-D4 (b)): the prompt above the row of variable chips (a small panel under the question). The chips start pressed where the keyword table (docs/pedagogy/store/authored/question-variables-flood.json, PROPOSED) names the variable in the question.",
+      "a": "\"What will you change to find out?\"",
+      "b": "\"Which of these does your question ask about?\"",
+      "source": "Drafted by plan 021 unit OX3 (plan 021 section 4.3 item 2 (b): \"a one-line row of chips ... under a new draft prompt row\"). Choice a asks the student to name what they will vary (the OX-D4 reason: \"the chips make the student name what they will vary, which is itself the inquiry move\"); b is the plainer reading.",
+      "flag": "prompt",
+      "text": "What will you change to find out?",
+      "parts": [],
+      "status": "draft"
+    },
+    {
+      "id": "W-CQ-vars-rain-amount",
+      "section": "W-CQ",
+      "where": "The central question band on the open flood page (features/question.ts), only with question=1, once the student has written a question and before they confirm its variables (plan 021, unit OX3; OX-D4 (b)): one chip (a toggle button) for the setting rain-amount.",
+      "a": "\"the amount of rain\"",
+      "b": "",
+      "source": "Reuses W-ST-variable-rain-amount (the sentence starter's first list, approved). Its place here is new, so until the owner confirms the place it is shown only with drafts=1, marked [draft].",
+      "flag": "label",
+      "text": "the amount of rain",
+      "parts": [],
+      "status": "approved-reuse",
+      "reuses": {
+        "file": "packages/contracts/src/statements/scaffold-wording-flood-starters.ts",
+        "symbol": "FLOOD_STARTER_WORDS W-ST-variable-rain-amount",
+        "approved": "approved for the sentence starter (docs/completion/019-G2-review.md, 5=A)"
+      }
+    },
+    {
+      "id": "W-CQ-vars-storm-length",
+      "section": "W-CQ",
+      "where": "The central question band on the open flood page (features/question.ts), only with question=1, once the student has written a question and before they confirm its variables (plan 021, unit OX3; OX-D4 (b)): one chip (a toggle button) for the setting storm-length.",
+      "a": "\"how long the storm lasts\"",
+      "b": "",
+      "source": "Reuses W-ST-variable-storm-length (the sentence starter's first list, approved). Its place here is new, so until the owner confirms the place it is shown only with drafts=1, marked [draft].",
+      "flag": "label",
+      "text": "how long the storm lasts",
+      "parts": [],
+      "status": "approved-reuse",
+      "reuses": {
+        "file": "packages/contracts/src/statements/scaffold-wording-flood-starters.ts",
+        "symbol": "FLOOD_STARTER_WORDS W-ST-variable-storm-length",
+        "approved": "approved for the sentence starter (docs/completion/019-G2-review.md, 5=A)"
+      }
+    },
+    {
+      "id": "W-CQ-vars-starting-water-level",
+      "section": "W-CQ",
+      "where": "The central question band on the open flood page (features/question.ts), only with question=1, once the student has written a question and before they confirm its variables (plan 021, unit OX3; OX-D4 (b)): one chip (a toggle button) for the setting starting-water-level.",
+      "a": "\"the starting water level\"",
+      "b": "",
+      "source": "Reuses W-ST-variable-starting-water-level (the sentence starter's first list, approved). Its place here is new, so until the owner confirms the place it is shown only with drafts=1, marked [draft].",
+      "flag": "label",
+      "text": "the starting water level",
+      "parts": [],
+      "status": "approved-reuse",
+      "reuses": {
+        "file": "packages/contracts/src/statements/scaffold-wording-flood-starters.ts",
+        "symbol": "FLOOD_STARTER_WORDS W-ST-variable-starting-water-level",
+        "approved": "approved for the sentence starter (docs/completion/019-G2-review.md, 5=A)"
+      }
+    },
+    {
+      "id": "W-CQ-vars-levees",
+      "section": "W-CQ",
+      "where": "The central question band on the open flood page (features/question.ts), only with question=1, once the student has written a question and before they confirm its variables (plan 021, unit OX3; OX-D4 (b)): one chip (a toggle button) for the setting levees.",
+      "a": "\"levees\"",
+      "b": "",
+      "source": "Reuses W-ST-variable-levees (the sentence starter's first list, approved). Its place here is new, so until the owner confirms the place it is shown only with drafts=1, marked [draft].",
+      "flag": "label",
+      "text": "levees",
+      "parts": [],
+      "status": "approved-reuse",
+      "reuses": {
+        "file": "packages/contracts/src/statements/scaffold-wording-flood-starters.ts",
+        "symbol": "FLOOD_STARTER_WORDS W-ST-variable-levees",
+        "approved": "approved for the sentence starter (docs/completion/019-G2-review.md, 5=A)"
+      }
+    },
+    {
+      "id": "W-CQ-vars-time-period",
+      "section": "W-CQ",
+      "where": "The central question band on the open flood page (features/question.ts), only with question=1, once the student has written a question and before they confirm its variables (plan 021, unit OX3; OX-D4 (b)): one chip (a toggle button) for the setting time-period.",
+      "a": "\"the time period\"",
+      "b": "",
+      "source": "Reuses W-ST-variable-time-period (the sentence starter's first list, approved). Its place here is new, so until the owner confirms the place it is shown only with drafts=1, marked [draft].",
+      "flag": "label",
+      "text": "the time period",
+      "parts": [],
+      "status": "approved-reuse",
+      "reuses": {
+        "file": "packages/contracts/src/statements/scaffold-wording-flood-starters.ts",
+        "symbol": "FLOOD_STARTER_WORDS W-ST-variable-time-period",
+        "approved": "approved for the sentence starter (docs/completion/019-G2-review.md, 5=A)"
+      }
+    },
+    {
+      "id": "W-CQ-vars-save",
+      "section": "W-CQ",
+      "where": "The central question band on the open flood page (features/question.ts), only with question=1, once the student has written a question and before they confirm its variables (plan 021, unit OX3; OX-D4 (b)): the button after the chips that confirms them (records the chips pressed on a new question-set entry, field variables).",
+      "a": "\"Save\"",
+      "b": "",
+      "source": "Reuses W1-save-button (\"Save\", approved; already confirmed in the band beside the question field as W-CQ-save). Its place here is new, so until the owner confirms the place it is shown only with drafts=1, marked [draft].",
+      "flag": "label",
+      "text": "Save",
+      "parts": [],
+      "status": "approved-reuse",
+      "reuses": {
+        "file": "packages/contracts/src/statements/scaffold-wording-flood.ts",
+        "symbol": "FLOOD_SCAFFOLD_WORDS W1-save-button",
+        "approved": "approved for the words box (plan 018 W1)"
+      }
+    },
+    {
       "id": "W-CQ-bring-here",
       "section": "W-CQ",
       "where": "The notebook's \"My claims\" tab (features/claim-cards.ts), only with notebook=1 and only on the open flood page: a button on each card in the collapsed \"Past activities\" section. Pressed, it copies that past claim's words onto the open page as a new \"I think\" card with no evidence; the past card is unchanged. Plan 021, unit OX6 (OX-D8 best guess (b)).",

@@ -254,6 +254,9 @@ describe("the synthetic expectation for e2e/flood-open-statements.spec.ts", () =
     expect(dbg(ctx).floodChooser.decisions().map((d: any) => `${d.decisionKey} ${d.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`)).toEqual([
       `R-card:${pauses[0]} ST-F-042 delivered`,
       `R-card:${pauses[1]} ST-F-014 delivered`,
+      // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-01; docs/completion/020-CG2.md; was absent): the present run
+      // (heavy, long, high, no levees) meets ST-F-033's within-run hold; ST-F-014 takes the run's one card.
+      `R-card:${pauses[1]} ST-F-033 suppressed: budget: one card already this run`,
       `R-card:${pauses[1]} ST-F-042 suppressed: budget: one card already this run`, // Plan 020, unit PA1 (per run): was "... already this visit"
       `R-card:${pauses[2]} ST-F-027 delivered`,
       `R-card:${pauses[2]} ST-F-028 suppressed: budget: one card already this run`, // Plan 020, unit PA1 (per run): was "... already this visit"

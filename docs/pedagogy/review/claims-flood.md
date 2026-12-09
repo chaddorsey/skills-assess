@@ -23,20 +23,20 @@ is the sixth of plan 010's owner rulings; it is not the profile entry S6 ("a nam
 | | Count |
 |---|---|
 | Approved statements | 43 |
-| Claims (this sheet) | 28 |
-| "About" statements (not claims; listed at the end) | 15 |
-| Claims of kind effect | 10 |
+| Claims (this sheet) | 33 |
+| "About" statements (not claims; listed at the end) | 10 |
+| Claims of kind effect | 11 |
 | Claims of kind condition | 6 |
-| Claims of kind interaction | 3 |
-| Claims of kind mechanism | 8 |
+| Claims of kind interaction | 5 |
+| Claims of kind mechanism | 10 |
 | Claims of kind whole | 1 |
-| Knowledge / misconception statements | 18 / 10 |
-| True in the model / false / unknown | 10 / 8 / 10 |
+| Knowledge / misconception statements | 20 / 13 |
+| True in the model / false / unknown | 12 / 11 / 10 |
 | Misconception statements whose true claim is stated nowhere (counterpart: none) | 1: ST-F-043 |
-| Misconception statements whose counterpart is on a node they do not compete with | 0 |
+| Misconception statements whose counterpart is on a node they do not compete with | 1: ST-F-016 |
 | Misconception statements with a gap for unit G2 (a true claim or mechanism stated nowhere) | 1: ST-F-043 |
-| Claims with a cause, outcome or direction left empty | 15 |
-| Claims with at least one flag | 16 |
+| Claims with a cause, outcome or direction left empty | 19 |
+| Claims with at least one flag | 21 |
 
 **The vocabulary** a relation may name (read from the code by the script):
 
@@ -88,6 +88,48 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Counterpart (reading):** ST-F-001: Places next to and lower than the river flood.
 - **Dimensions:** space (which places flood; reading: Where the water reaches.)
 - **Systems:** S1 (reading: It touches a dimension (above).)
+- Owner: approve | change:
+
+## LP-F-C3
+
+> Flood hazards can cause damages and losses (negative impacts) to (man-made and environmental) resources important to humans.
+
+### ST-F-017 · mechanism · misconception statement
+
+> A flood only affects people whose buildings are under water.
+
+- **Node:** MC-F-only-flooded-places-affected: A flood only affects people whose homes or workplaces are under water (our wording)
+- **Pages:** a3p4, a5p2
+- **Relation:** A flood only affects people whose buildings are under water (as the statement says).
+  - (none: see notes) → (none: see notes): (none: see notes); mechanism named: a flood reaches people only through water in their own building
+  - Note: As ST-F-033: no setting or outcome id names a road or a building.
+- **In the model: false** (misconception-statement, tested_by)
+  - tested_by of MC-F-only-flooded-places-affected, settles model: "note the places that stay dry but are cut off"
+- **Competes with (data):** K-LP-F-C3 (ST-F-022, ST-F-033)
+- **Counterpart (reading):** ST-F-033: Roads under water cut off people whose buildings stay dry.
+- **Dimensions:** space (which places a flood affects; reading: Where the water reaches and what it cuts off.)
+- **Systems:** S1 (reading: It touches a dimension (above).)
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (mechanism) on CG1's best guess CG-02 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-02, and a later answer wins (docs/completion/020-CG2.md).
+- Owner: approve | change:
+
+### ST-F-033 · mechanism · knowledge statement
+
+> A flood can affect people whose buildings stay dry, by cutting off the roads they need.
+
+- **Node:** K-LP-F-C3 (the learning point above)
+- **Pages:** a3p4, a5p2
+- **Relation:** A flood can cut off people whose buildings stay dry, by covering the roads they need.
+  - (none: see notes) → (none: see notes): (none: see notes); mechanism named: floodwater covers the roads, so places that stay dry are cut off from the places people need to reach
+  - Note: A road is not a setting and no outcome id names a place other than the three gauges and placed levees (INV 196-204: the run's outcome records flood acres, gauge readings, cross-sections and levee water levels): causes empty, outcome null.
+  - Note: Who is affected, and how, is not in the model (W6-no-damage, approved: "It does not show damage to homes, roads or people."); the reading is the road under water while places it links stay dry.
+- **In the model: true** (knowledge-statement, teacher-edition, tested_by)
+  - teacher edition tg:F:17935:1 (a3p4), settles model: "Route 8 becomes completely blocked by water during the flood." (Names a road on the simulation's Silver City map, on the page's own run.)
+  - tested_by of MC-F-only-flooded-places-affected, settles model: "Run the storm on Silver City and watch Route 8 and the other roads go under water; note the places that stay dry but are cut off."
+- **Misconception statements that name it as their counterpart:** ST-F-017
+- **Dimensions:** space (a road under water and the dry places it links; reading: Where the water reaches and what it cuts off.)
+- **Systems:** S1 (reading: It touches a dimension (above).)
+- **Flag:** True here for the road under water; the people affected are outside the model (as ST-F-026's warmer climate).
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (mechanism) on CG1's best guess CG-01 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-01, and a later answer wins (docs/completion/020-CG2.md).
 - Owner: approve | change:
 
 ## LP-F-C4
@@ -356,7 +398,7 @@ idea without tying it to the simulation settles the science only, and the claim 
   - Note: Building and paving are not settings of their own: they come with the map (time period); the permeability layer shows them.
 - **In the model: true** (knowledge-statement, teacher-edition)
   - teacher edition tg:F:17933:1 (a3p4), settles model: "The flood covers more acres in the present." (Names the Present map.)
-- **Misconception statements that name it as their counterpart:** ST-F-015
+- **Misconception statements that name it as their counterpart:** ST-F-015, ST-F-016
 - **Dimensions:** materials (time-period; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - Owner: approve | change:
@@ -475,6 +517,67 @@ idea without tying it to the simulation settles the science only, and the claim 
 - **Dimensions:** space (levees; data: FLOOD_SETTING_DIMENSION); space (levee placement; reading: Where.)
 - **Systems:** S1 (reading: It touches a dimension (above).)
 - **Flag:** Its node K-LP-F-P5 is a practice (design under constraint), not this content.
+- Owner: approve | change:
+
+## LP-F-R1
+
+> Judge risk by combining the likelihood of flooding with the damage it would cause at a place (risk = uncertainty and impact, as in F5-F6 and the wildfire module).
+
+### ST-F-012 · interaction · misconception statement
+
+> The place that floods the most is the place at the highest risk.
+
+- **Node:** MC-R-risk-is-flood-size-only: The place that floods the most (or first) is the place at the highest risk of flood damage, whoever is there (our wording)
+- **Pages:** a2p6
+- **Relation:** The place that floods the most is the place at the highest risk (as the statement says).
+  - (none: see notes) → (none: see notes): (none: see notes)
+  - Note: Risk has no outcome id and how much a place floods is read at the gauges: causes empty, outcome null.
+- **In the model: false** (misconception-statement, tested_by)
+  - tested_by of MC-R-risk-is-flood-size-only, settles model: "compare water height at gauges 1, 2 and 3 with what each gauge sits beside"
+- **Competes with (data):** K-LP-F-R1 (ST-F-013); K-LP-F-C6 (no statement here)
+- **Counterpart (reading):** ST-F-013: Risk is likelihood and what there is to lose together, not the size of the flood alone.
+- **Dimensions:** space (the three gauge sites; reading: Where each gauge sits and what is beside it.)
+- **Systems:** S1 (reading: It touches a dimension (above).)
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (interaction) on CG1's best guess CG-12 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-12, and a later answer wins (docs/completion/020-CG2.md).
+- Owner: approve | change:
+
+### ST-F-013 · interaction · knowledge statement
+
+> Risk is higher where a flood is likely and there is more to lose.
+
+- **Node:** K-LP-F-R1 (the learning point above)
+- **Pages:** a2p6
+- **Relation:** Risk at a place depends on how likely it is to flood and on what is there to lose, together.
+  - `starting-water-level` → (none: see notes): depends
+  - Note: Likelihood is read at the three gauges (whether the river stage passes the flood-stage line); what is there to lose is read from the page's description of each gauge site, not from the model; risk has no outcome id: outcome null.
+- **In the model: true** (knowledge-statement, teacher-edition, tested_by)
+  - teacher edition tg:F:17910:1 (a2p6), settles model: "the area around gauge 3 is at the highest risk" (Names a gauge.)
+  - tested_by of MC-R-risk-is-flood-size-only, settles model: "compare water height at gauges 1, 2 and 3 with what each gauge sits beside"
+- **Misconception statements that name it as their counterpart:** ST-F-012, ST-F-016
+- **Dimensions:** materials (starting-water-level; data: FLOOD_SETTING_DIMENSION); space (the three gauge sites; reading: Where each gauge sits and what is beside it.)
+- **Systems:** S1 (reading: It touches a dimension (above).)
+- **Flag:** What there is to lose is outside the model (W6-no-damage); true here for where water reaches, set beside the page's description of each site.
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (interaction) on CG1's best guess CG-11 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-11, and a later answer wins (docs/completion/020-CG2.md).
+- Owner: approve | change:
+
+### ST-F-016 · effect · misconception statement
+
+> Silver City is at more risk only because more people live there.
+
+- **Node:** MC-R-risk-is-people-only: The place with the most people or the most important buildings is the highest risk, whether or not it floods (our wording)
+- **Pages:** a3p4, a5p4
+- **Relation:** Silver City's greater risk comes only from its people, not from more flooding (as the statement says).
+  - `time-period` → `flood-area`: no effect
+  - Note: Read as denying that the map changes the flood: people are not a setting.
+- **In the model: false** (misconception-statement, tested_by, teacher-edition)
+  - tested_by of MC-R-risk-is-people-only, settles model: "the risk difference includes more flooding, not only more people"
+  - teacher edition tg:F:17933:1 (a3p4), settles model: "The flood covers more acres in the present."
+- **Competes with (data):** K-LP-F-R1 (ST-F-013); K-LP-F-C6 (no statement here)
+- **Counterpart (reading):** ST-F-013: Risk is likelihood and what there is to lose together.; ST-F-014 (not on a competing node): The same storm floods more acres on the more built-up map.
+- **Dimensions:** materials (time-period; data: FLOOD_SETTING_DIMENSION); space (flood-area; reading: Flooded acres are an extent, as wildfire's burned-area is space in FRAME_OUTCOME_DIMENSION.); time (flood-area; reading: The flood-area line is read over time; the flood extractor gives opening the Graph tab the dimension time (extractor.ts, "opened-the-graph").)
+- **Systems:** S1 (reading: It touches a dimension (above).)
+- **Flag:** The people half is outside the model (W6-no-damage).
+- **Flag:** Plan 020 unit CG2, 2026-12-09: moved from about (risk-and-consequence) to a claim record (effect) on CG1's best guess CG-04 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md), entered under the owner's standing instruction to proceed on best guesses (plan 020, 'Waves for 2026-12-09'); the owner has not answered CG-04, and a later answer wins (docs/completion/020-CG2.md).
 - Owner: approve | change:
 
 ## LP-F-R4
@@ -602,15 +705,10 @@ model's limits and so on, and are kept apart from the claims (decision D1). List
 |---|---|---|---|---|
 | ST-F-003 | representation | K-LP-F-P3 | The highest point on the flood line is the most acres that flooded. | |
 | ST-F-007 | procedure | K-LP-F-R3 | To see what the rain does, I should change only one setting at a time. | |
-| ST-F-012 | risk-and-consequence | MC-R-risk-is-flood-size-only | The place that floods the most is the place at the highest risk. | |
-| ST-F-013 | risk-and-consequence | K-LP-F-R1 | Risk is higher where a flood is likely and there is more to lose. | |
-| ST-F-016 | risk-and-consequence | MC-R-risk-is-people-only | Silver City is at more risk only because more people live there. | |
-| ST-F-017 | risk-and-consequence | MC-F-only-flooded-places-affected | A flood only affects people whose buildings are under water. | |
 | ST-F-018 | certainty-and-decision | K-LP-F-R2 | I can say how sure I am and then explain why using what the model showed. | |
 | ST-F-022 | risk-and-consequence | K-LP-F-C3 | A flood at the hospital would hurt more people than a flood in an empty field. | |
 | ST-F-024 | certainty-and-decision | MC-R-wait-for-certainty | If I cannot be completely sure the levees work, it is better to wait than to build them. | |
 | ST-F-025 | model-limits | K-LP-F-C5 | I can be fairly sure about what the model shows and still not sure about a real flood. | |
-| ST-F-033 | risk-and-consequence | K-LP-F-C3 | A flood can affect people whose buildings stay dry, by cutting off the roads they need. | |
 | ST-F-037 | variation | K-LP-F-C5 | A 500-year flood has a small chance of happening every year, so two can come close together. | |
 | ST-F-038 | variation | MC-F-100yr-schedule | A 500-year flood comes once every 500 years, so another one cannot come soon. | |
 | ST-F-039 | variation | MC-R-event-due | If there has not been a big flood for a long time, one is due soon. | |

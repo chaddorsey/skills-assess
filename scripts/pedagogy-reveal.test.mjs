@@ -181,7 +181,9 @@ test('summary counts and the claims no page can reveal', () => {
   // Plan 020, unit PA2 (named edit; was [24, 4, 10, 5] and nowhere ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028',
   // 'ST-F-031']): nowhere 5 -> 1, since a3p4 and a5p4 show the Time Period buttons and reveal ST-F-014, 015, 027 (and
   // a5p4 ST-F-028) in full.
-  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [24, 4, 10, 1]);
+  // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-01, 02, 04, 11, 12, entered on the owner's standing instruction; docs/completion/020-CG2.md; was [24, 4, 10, 1]): revealable 24 -> 29, ST-F-012, 013, 016, 017 and 033 (two within-run conditions, three
+  // see-counterpart; none unknown).
+  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [29, 4, 10, 1]);
   assert.deepEqual(sf.cannot, ['ST-F-035', 'ST-F-036', 'ST-F-043', 'ST-F-044']);
   assert.deepEqual(sf.nowhere, ['ST-F-031']);
 });
@@ -351,7 +353,9 @@ test('the owner\'s rulings of 2026-12-03 (plan 012 G10b): either tool, tools hel
 // claim; do not loosen the condition.").
 test('f4: ST-F-026 records a5p2 as a page whose instruction cannot reveal it, and its condition still holds storm length', () => {
   const x = entry(docOf(F), 'ST-F-026');
-  assert.deepEqual(x.instructionCannotReveal.map((c) => c.page), ['a5p2']);
+  // Unit CG2 (plan 020, 2026-12-09, CG1's finding 4.1, a best guess; docs/completion/020-CG2.md; was ['a5p2']): + a5p4 and
+  // a5p5, whose rainStrength makes extreme (0.01) weaker than heavy (0.0125).
+  assert.deepEqual(x.instructionCannotReveal.map((c) => c.page), ['a5p2', 'a5p4', 'a5p5']);
   assert.ok(x.hold.some((h) => h.setting === 'storm-length' && h.same === true));
   assert.deepEqual(x.vary.map((v) => [v.setting, v.compare, !!v.together]), [['rain-amount', [['heavy'], ['extreme']], false]]);
   assert.ok(fullOn(docOf(F), 'ST-F-026').includes('a5p2'));

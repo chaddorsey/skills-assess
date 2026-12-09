@@ -82,6 +82,9 @@ export const FLOOD_FADE_RELATIONS: readonly FadeRelation[] = [
   { claim: "ST-F-011", variable: "starting-water-level", outcome: "flooded-area", direction: "increase" },
   { claim: "ST-F-014", variable: "time-period", outcome: "flooded-area", direction: "increase" },
   { claim: "ST-F-015", variable: "time-period", outcome: "flooded-area", direction: "stay-the-same" },
+  // Plan 020 unit CG2 (2026-12-09): ST-F-016 became an effect record (the owner's decisions review, CG-04), so the
+  // rule now derives it. Named addition; the table had six rows before.
+  { claim: "ST-F-016", variable: "time-period", outcome: "flooded-area", direction: "stay-the-same" },
   { claim: "ST-F-026", variable: "rain-amount", outcome: "flooded-area", direction: "increase" },
   { claim: "ST-F-027", variable: "time-period", outcome: "flooded-area", direction: "increase" },
 ];
