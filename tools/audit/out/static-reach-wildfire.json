@@ -1,0 +1,496 @@
+[
+ {
+  "page": "a2p3",
+  "statement": "ST-W-001",
+  "words": "A fire spreads faster in drought than in the same vegetation if it's moist",
+  "nodeKind": "knowledge",
+  "reveal": "conditions",
+  "via": null,
+  "comparison": "zones-or-runs",
+  "vary": [
+   "drought:No Drought|Mild Drought|Medium Drought|Severe Drought"
+  ],
+  "hold": [
+   "vegetation=same",
+   "terrain=same",
+   "wind-speed=same",
+   "wind-direction=same",
+   "spark-position=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:all",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:all",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p3",
+  "statement": "ST-W-002",
+  "words": "To compare two zones fairly I should change only the drought level and keep the terrain and vegetation the same.",
+  "nodeKind": "knowledge",
+  "reveal": null,
+  "via": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offers": [],
+  "availableOn": [],
+  "cannot": null,
+  "verdict": "no-claim-record"
+ },
+ {
+  "page": "a2p3",
+  "statement": "ST-W-003",
+  "words": "Where I put the spark in a zone does not change how the fire spreads.",
+  "nodeKind": "misconception",
+  "reveal": "see-counterpart",
+  "via": "ST-W-011",
+  "comparison": "zones-or-runs",
+  "vary": [
+   "spark-position:top|bottom"
+  ],
+  "hold": [
+   "terrain∈Mountains",
+   "vegetation=same",
+   "drought=same",
+   "wind-speed=same",
+   "wind-direction=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:part",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:part",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p3",
+  "statement": "ST-W-004",
+  "words": "My answer about which zone spread faster has to match the runs I actually did, and say why.",
+  "nodeKind": "knowledge",
+  "reveal": null,
+  "via": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offers": [],
+  "availableOn": [],
+  "cannot": null,
+  "verdict": "no-claim-record"
+ },
+ {
+  "page": "a2p3",
+  "statement": "ST-W-005",
+  "words": "If I change the terrain and the drought together, I can still tell which one made the difference.",
+  "nodeKind": "misconception",
+  "reveal": null,
+  "via": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offers": [],
+  "availableOn": [],
+  "cannot": null,
+  "verdict": "no-claim-record"
+ },
+ {
+  "page": "a2p3",
+  "statement": "ST-X-001",
+  "words": "I can change several settings at once and still tell which one caused the difference.",
+  "nodeKind": "misconception",
+  "reveal": null,
+  "via": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offers": [],
+  "availableOn": [],
+  "cannot": null,
+  "verdict": "no-claim-record"
+ },
+ {
+  "page": "a2p4",
+  "statement": "ST-W-006",
+  "words": "A stronger wind makes a fire burn more acres in the same amount of time.",
+  "nodeKind": "knowledge",
+  "reveal": "conditions",
+  "via": null,
+  "comparison": "runs",
+  "vary": [
+   "wind-speed:0|20"
+  ],
+  "hold": [
+   "drought=same",
+   "vegetation=same",
+   "terrain=same",
+   "wind-direction=same",
+   "spark-position=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:all",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:all",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p4",
+  "statement": "ST-W-007",
+  "words": "A fire only needs air to be there; how much air blows past it does not change how it burns.",
+  "nodeKind": "misconception",
+  "reveal": "cannot-show",
+  "via": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offers": [],
+  "availableOn": [],
+  "cannot": "The model has no oxygen setting separate from wind. Read as its node's idea (oxygen), as the owner ruled on G1's question 3.",
+  "verdict": "cannot-show"
+ },
+ {
+  "page": "a2p4",
+  "statement": "ST-W-008",
+  "words": "The fire on a mountain behaves differently only because of the wind, not because of the slope.",
+  "nodeKind": "misconception",
+  "reveal": "conditions",
+  "via": null,
+  "comparison": "zones-or-runs",
+  "vary": [
+   "spark-position:bottom|top"
+  ],
+  "hold": [
+   "wind-speed∈0",
+   "terrain∈Mountains",
+   "vegetation=same",
+   "drought=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:part",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:part",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p4",
+  "statement": "ST-W-009",
+  "words": "When I change only the wind speed I should keep the spark in the same spot.",
+  "nodeKind": "knowledge",
+  "reveal": null,
+  "via": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offers": [],
+  "availableOn": [],
+  "cannot": null,
+  "verdict": "no-claim-record"
+ },
+ {
+  "page": "a2p4",
+  "statement": "ST-W-010",
+  "words": "Wind helps a fire sometimes and not other times, so I cannot say wind makes it spread faster.",
+  "nodeKind": "misconception",
+  "reveal": "conditions",
+  "via": null,
+  "comparison": "runs",
+  "vary": [
+   "wind-speed:0|20",
+   "drought:No Drought|Mild Drought/Medium Drought/Severe Drought"
+  ],
+  "hold": [
+   "terrain=same",
+   "vegetation=same",
+   "wind-direction=same",
+   "spark-position=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:all",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:all",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p5",
+  "statement": "ST-W-011",
+  "words": "A fire that starts at the bottom of a hill reaches the top faster than one that starts at the top reaches the bottom.",
+  "nodeKind": "knowledge",
+  "reveal": "conditions",
+  "via": null,
+  "comparison": "zones-or-runs",
+  "vary": [
+   "spark-position:top|bottom"
+  ],
+  "hold": [
+   "terrain∈Mountains",
+   "vegetation=same",
+   "drought=same",
+   "wind-speed=same",
+   "wind-direction=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:part",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:part",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p5",
+  "statement": "ST-W-012",
+  "words": "Fire runs faster downhill because gravity pulls it down.",
+  "nodeKind": "misconception",
+  "reveal": "see-counterpart",
+  "via": "ST-W-011",
+  "comparison": "zones-or-runs",
+  "vary": [
+   "spark-position:top|bottom"
+  ],
+  "hold": [
+   "terrain∈Mountains",
+   "vegetation=same",
+   "drought=same",
+   "wind-speed=same",
+   "wind-direction=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:part",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:part",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p5",
+  "statement": "ST-W-013",
+  "words": "A fire is like a ball: it goes downhill faster than uphill.",
+  "nodeKind": "misconception",
+  "reveal": "see-counterpart",
+  "via": "ST-W-011",
+  "comparison": "zones-or-runs",
+  "vary": [
+   "spark-position:top|bottom"
+  ],
+  "hold": [
+   "terrain∈Mountains",
+   "vegetation=same",
+   "drought=same",
+   "wind-speed=same",
+   "wind-direction=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:part",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:part",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p5",
+  "statement": "ST-W-014",
+  "words": "There is more oxygen at the top of a mountain, so a fire that starts there burns faster.",
+  "nodeKind": "misconception",
+  "reveal": "see-counterpart",
+  "via": "ST-W-011",
+  "comparison": "zones-or-runs",
+  "vary": [
+   "spark-position:top|bottom"
+  ],
+  "hold": [
+   "terrain∈Mountains",
+   "vegetation=same",
+   "drought=same",
+   "wind-speed=same",
+   "wind-direction=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:part",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:part",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p5",
+  "statement": "ST-W-015",
+  "words": "It is hotter at the top of the mountain, so a fire that starts there spreads faster.",
+  "nodeKind": "misconception",
+  "reveal": "see-counterpart",
+  "via": "ST-W-011",
+  "comparison": "zones-or-runs",
+  "vary": [
+   "spark-position:top|bottom"
+  ],
+  "hold": [
+   "terrain∈Mountains",
+   "vegetation=same",
+   "drought=same",
+   "wind-speed=same",
+   "wind-direction=same",
+   "fireline-button=same",
+   "helitack-button=same"
+  ],
+  "offers": [
+   "all"
+  ],
+  "availableOn": [
+   "a2p3:all",
+   "a2p4:all",
+   "a2p5:all",
+   "a3p2:part",
+   "a3p3:all",
+   "a3p4:all",
+   "a3p5:all",
+   "a4p1:part",
+   "a4p4:all",
+   "a4p6:all",
+   "a5p5:all"
+  ],
+  "cannot": null,
+  "verdict": "reachable"
+ },
+ {
+  "page": "a2p5",
+  "statement": "ST-X-003",
+  "words": "The line on the graph is a picture of what happened. If the line goes up, it means the fire went uphill.",
+  "nodeKind": "misconception",
+  "reveal": null,
+  "via": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offers": [],
+  "availableOn": [],
+  "cannot": null,
+  "verdict": "no-claim-record"
+ }
+]

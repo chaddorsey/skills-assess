@@ -37,6 +37,7 @@ import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
 import { loadDispute, withDisputeFamily } from "./features/dispute-switch";
+import { loadQuestion, questionOn, questionPlace, reserveQuestionBand } from "./features/question-switch";
 import { mountProve } from "./features/prove";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
@@ -102,6 +103,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   }
   document.title = adapter.interactiveName;
   const surface = createSurface(app);
+  // Plan 020, unit CQ1: with question=1 on a page that shows a central question, the band at the top of the page is
+  // reserved now, before the simulation's frame lays out (features/question-switch.ts); without the switch, nothing.
+  if (questionOn(search) && questionPlace(adapter.curriculum?.questions, adapter.curriculum?.id ?? null, page.id).kind !== "none") reserveQuestionBand(surface.root);
   // The surface opens on the URL's page, by default the adapter's first (for
   // wildfire, rung 1: Concord's Activity 2 page 3; plan K5, OD1).
   const frame = createSimFrame(surface.simSlot, params, key, adapter.title);
@@ -362,5 +366,12 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // lower right"): the dispute button, only when the URL carries dispute=1; loaded on demand, so without the switch
   // none of it exists (features/dispute-switch.ts, features/dispute.ts). Debug: __hazbot.dispute.
   void loadDispute(search, () => import("./features/dispute"))?.then((m) => m.mountDispute({ debug }));
+  // Plan 020, unit CQ1 (the owner: "The question should stay at the top center of the screen."): the central question,
+  // only when the URL carries question=1; loaded on demand, so without the switch none of it exists (features/
+  // question-switch.ts, features/question.ts). Read from the curriculum's K16 member; a curriculum without it shows
+  // nothing (__hazbot.questionRefused). Debug: __hazbot.question.
+  void loadQuestion(search, () => import("./features/question"))?.then((m) =>
+    m.mountQuestion({ root: surface.root, curriculum: adapter.curriculum, record: actions.record, page: page.id, search, debug }),
+  );
   opening?.attach();
 });
