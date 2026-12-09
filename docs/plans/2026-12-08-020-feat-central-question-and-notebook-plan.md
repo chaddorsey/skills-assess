@@ -318,3 +318,125 @@ reads them as follows:
   - PA3: the combines, after PA2.
 - **Pins.** Replay and H2 are measured. A moved pin is reported with its diff for the owner. Nothing is re-pinned
   without the owner.
+
+## Owner: a saved claim becomes a card (2026-12-08, verbatim)
+
+> Will the fixes running now address the fact that a claim made currently just sits on the page? When saved, it should
+> become a card and make way for a new claim to be created.
+
+The orchestrator's answer: none of the running units does this. NB1 re-homes the words box without changing its
+behaviour. Today the box holds ONE idea per page as a chain of versions; a `thinking` entry has no claim id. This
+becomes unit CL1, "claims as cards", built on NB1 and folded together with Q2 (attaching claims to the question):
+
+- **Save makes a card.** Saving turns the text into a claim card in the notebook's Claims tab, under the current
+  activity, and the box clears for a new claim.
+- **Editing a card is a new version of that claim.**
+- **The card carries:** its text in the handwriting font; its evidence (runs attached, including the "run that shows
+  it" slot); and attach to the question or a sub-question, allowed only with at least one piece of evidence.
+- **Record.** `thinking` entries gain an optional `claim` id (`claim-<n>`). An entry without one reads as the page's
+  single claim, as today, so replay and H2 are unchanged.
+- **Claims from past activities** go in a collapsed section, per the owner's earlier ruling.
+
+**Owner, 2026-12-08, verbatim (CL1):** "Yes -- edit in place. And I should be able to say "Still investigating" on a claim I don't have a run for yet and have it turn into an "I think" statement -- claims should be "I claim" statements. When I'm investigating something, it should be pinned at the top as an I think statement--literally with a visible pin as if on a cork board, and tilted at a slight angle to indicate that it's in process."
+
+How the orchestrator reads it for CL1:
+
+- **Editing.** A claim card is edited in place. Each edit adds a new version of the same claim.
+- **"I claim" and "I think".** A student's statement takes one of two forms.
+  - **"I claim …"** is a claim. It is the form that can carry evidence and be attached to the question or a
+    sub-question.
+  - **"Still investigating"** is a control on a statement that has no run yet. Using it turns the statement into an
+    **"I think …"** statement.
+- **Where "I think" sits.** It is pinned at the TOP of the Claims tab, with a visible pin, as if on a cork board, and
+  tilted slightly to show it is in process. Best guess: it becomes "I claim" when the student attaches a run to it
+  and chooses to claim it, and the "I think" history is kept as earlier versions.
+- **Approved words.** "Still investigating", "I think" and "I claim" are the owner's own words, so they are APPROVED.
+- **Record.** The stance form (think or claim) is added to the claim's version entry as an optional field. Records
+  without it read as today's.
+
+**Owner, 2026-12-08, verbatim (CL1):** "There should be a Make this a Claim button as soon as evidence is attached, so it's a conscious act."
+
+For CL1:
+- An "I think" statement becomes a claim only through a **"Make this a Claim"** button. That button appears as soon as evidence is attached.
+- Attaching evidence alone never converts the statement.
+- "Make this a Claim" is the owner's own wording, so it is APPROVED.
+
+**S1 paused (2026-12-08).** The owner, verbatim: "What if we pause the double run speed to give the others a chance to clear?"
+
+The orchestrator stopped the S1 agent. Its uncommitted work, 12 files, is left as it stands in worktree `s1`.
+
+At the stop, S1 had measured replay as matching the pin and was about to run H2 into `s1-root`. That last line of its output is unreviewed.
+
+To resume, continue the S1 agent with a message, or start a new S1 from the worktree's state.
+
+**Owner, 2026-12-08, verbatim (NB1 words and merge):** "go with my claims and runs and the draft for the other two and merge now"
+
+Approved wording:
+- **Tabs:** "My claims" and "My runs".
+- **Wide-view controls:** "Open the notebook wide" and "Put the notebook back at the side".
+
+NB1 merges once its tests reflect the approval.
+
+## Owner's answers after PA1, PA2 and PA0 (2026-12-08, verbatim)
+
+> 1) yes; 2) agree; 3) yes -- per run and four. And approve the second H2 repin.
+>
+> Others:
+> 1) agree; 2) Can be off, actually; 3) fix as small after flood; 4) check; 5) if they are truly such in the original,
+> leave it; 6) agree -- only on open page.
+
+How the orchestrator reads it:
+- **H2 re-pin (conditional).** APPROVED on the merged tree, if every difference from `ac95fd06…` traces to two
+  sources: (a) PA1's per-run budget and its rule that the page's own claims go first; (b) PA2's new partly-revealed
+  claims from the time-period buttons. "approve the second H2 repin" covers PA2's change. Any difference from another
+  cause is a bail-out to the owner.
+- **Revisit spacing.** A claim is not revisited until at least one other run has followed the student's answer.
+- **Budget.** One card per run, and at most **4 moves per page visit** in all.
+- **Evidence picker.** It offers the paused or cut run that raised the card, labelled unfinished.
+- **`drafts=1`.** Comes OUT of every defaults profile. The owner adds it to the URL to see drafts.
+- **Wildfire.** a2p4's silence, a2p5's row 2 and the untraced ST-W-012: a small unit after flood.
+- **ST-F-015.** Its "same" holds are checked across pages.
+- **Future pages' `rainStrength`.** Check the original module. If the values truly are so there, leave them.
+- **`open-statements`.** Read only on the open page, so there is no refusal on curriculum pages.
+- **Where each goes.**
+  - PA1 takes the spacing and the 4-per-visit cap.
+  - PA2 takes `drafts` and `open-statements` (switches).
+  - A new unit PA4 takes the evidence picker, ST-F-015 and the `rainStrength` check.
+  - A difference in H2 from PA4 is outside the condition above, so it goes back to the owner.
+
+## Owner's answers on PA4 and PW1 (2026-12-08, verbatim)
+
+> 1) yes; 2) agree - count and unfinished; 3) number every started; 4) proceed.
+>
+> also
+> 1) accept; 2) approve all; 3) fine; 4) keep
+
+The first set answers the PA4 questions:
+1. **ST-F-015.** Its cross-page "same" check is accepted. It joins the H2 re-pin condition as source (c), alongside
+   PA1's budget and PA2's part entries.
+2. **Paused or cut runs as evidence.** An answer citing a paused or cut run (`runPoint`) COUNTS as cited-run evidence
+   in reporting, and is marked unfinished.
+3. **Run numbers.** Every started run gets its own number, so a cut run keeps its number.
+4. **Long run labels.** The long run labels in the narrow picker are restyled ("proceed").
+
+The second set answers the PW1 questions:
+1. **The heading's wording rule.** The narrow design-rule-4 exception for the owner's heading "Prove me wrong:" is
+   accepted.
+2. **Reused strings and "Your evidence".** The reused approved strings in their new places are confirmed, and the
+   draft "Your evidence" is approved.
+3. **Corner overlap.** The 300 px card covering the simulation's corner is fine.
+4. **Rules.** The rules as built are kept: always a disagree; Save needs a run; Close collapses; once per student;
+   never during an open run.
+
+**Owner, 2026-12-08, verbatim (standing permission):** "merge each as it finishes"
+
+From now on, each unit is merged into `flood-engine` as soon as it is green and merges cleanly. No separate go-ahead is needed, even though a merge reloads the demo server. The pins rule stands: replay and H2 must match their pins, or the change must fall inside the owner's re-pin condition.
+
+**Owner, 2026-12-08, verbatim:** "wait on speed -- the rest can continue; use your best guesses to proceed."
+
+S1 (speed) stays paused. All other planned units go ahead on best guesses:
+- **RN1, now:** run cards and the wide Runs tab's sort and filter, together, since both are in the Runs tab.
+- **WF1, now:** the wildfire fixes.
+- **CC1:** card placement and sparkles, after CL1.
+- **PA3:** page combines, after PA1 and PA2 merge.
+- **F1:** the framing pass, which waits for the owner's notes.

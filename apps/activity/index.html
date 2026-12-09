@@ -1661,6 +1661,117 @@
         outline: 3px solid #1a5fb4;
         outline-offset: 2px;
       }
+      /* Plan 020, unit CX1: the context slides (features/context.ts), only with context=1: in the opening's modal (or
+         beside form), one step at a time, with Back, a dot per step and Next; and a small control that re-opens the
+         activity's deck, on the simulation's own header strip (top left, after its reload icon; plan 020 unit CQ1 is
+         to move it beside the central question). */
+      .context-deck {
+        margin-top: 4px;
+      }
+      .context-slide {
+        min-height: 180px;
+      }
+      .context-title {
+        margin: 2px 0 8px;
+        font: 700 19px/1.25 system-ui, sans-serif;
+      }
+      .context-question .context-words p {
+        font: 600 19px/1.35 system-ui, sans-serif;
+      }
+      .context-picture {
+        display: flex;
+        gap: 8px;
+        margin: 0 0 10px;
+        justify-content: center;
+      }
+      .context-picture img {
+        display: block;
+        min-width: 0;
+        flex: 1 1 0;
+        max-height: min(44vh, 360px);
+        object-fit: contain;
+        border-radius: 8px;
+        background: #efe9df;
+      }
+      .context-picture[data-images="1"] img {
+        flex: 0 1 auto;
+        max-width: 100%;
+      }
+      .context-credit {
+        margin: -6px 0 8px;
+        color: #5a5147;
+        font: 400 11px/1.3 system-ui, sans-serif;
+        text-align: right;
+      }
+      .context-needs-picture {
+        box-sizing: border-box;
+        align-items: center;
+        height: 120px;
+        border: 2px dashed rgba(52, 44, 34, 0.35);
+        border-radius: 8px;
+        color: #5a5147;
+        font: 600 13px/1.2 system-ui, sans-serif;
+      }
+      .context-words p {
+        margin: 0 0 6px;
+        font: 400 15.5px/1.45 system-ui, sans-serif;
+      }
+      .context-nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .context-back,
+      .context-next {
+        padding: 6px 14px;
+        border: 1px solid rgba(52, 44, 34, 0.45);
+        border-radius: 999px;
+        background: #fff;
+        color: #2f2a24;
+        font: 600 14px/1.2 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .context-next {
+        margin-left: auto;
+      }
+      .context-dots {
+        display: flex;
+        gap: 6px;
+        margin: 0 auto;
+      }
+      .context-back[hidden] + .context-dots {
+        margin-left: 0;
+      }
+      .context-dot {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        border: 1px solid rgba(52, 44, 34, 0.55);
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+      }
+      .context-dot[aria-current="step"] {
+        background: #2f2a24;
+      }
+      .context-reopen {
+        position: absolute;
+        top: 2px;
+        left: 44px;
+        z-index: 15;
+        padding: 1px 9px;
+        border: 1px solid rgba(52, 44, 34, 0.35);
+        border-radius: 999px;
+        background: #fff;
+        color: #2f2a24;
+        font: 600 11.5px/1.2 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .context-reopen:focus-visible {
+        outline: 3px solid #1a5fb4;
+        outline-offset: 2px;
+      }
       /* Assistive text: read by screen readers, not shown. */
       .visually-hidden {
         position: absolute;
