@@ -76,6 +76,12 @@ test("(a) a1p7 with the opening: clip, then every slide, then know/wonder, then 
       await page.getByTestId("context-next").click();
     }
     expect(order).toEqual(["a1p7-2", "a1p7-3", "a1p7-4", "opening-questions", "flood-a1-question"]);
+    // The first slide's picture is the openly licensed Landsat pair, with its CC BY credit and a draft alt text.
+    await page.getByTestId("context-dot").first().click();
+    await expect(page.locator('[data-slide="a1p7-2"] img')).toHaveAttribute("src", "/context/flood/missouri-2018-2019.jpg");
+    await expect(page.locator('[data-slide="a1p7-2"] img')).toHaveAttribute("alt", /Missouri River.*\[draft\]$/);
+    await expect(page.locator('[data-slide="a1p7-2"] [data-testid="context-credit"]')).toHaveText("Image: NASA Goddard Space Flight Center (Landsat 8), CC BY 2.0");
+    await page.getByTestId("context-dot").last().click();
     await expect(page.getByTestId("context-question")).toContainText("Why do some places along a river flood while others stay dry?");
     await start.click();
     await expect(opening).toHaveCount(0);
@@ -180,5 +186,25 @@ test("(d) the other decks' slides, for review (1440x900)", async ({ page }) => {
     }
     await page.getByTestId("context-start").click();
     await expect(page.getByTestId("context")).toHaveCount(0);
+  }
+});
+
+test("(e) with question=1, the re-open control sits beside the central question (a2p1)", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 120_000);
+  for (const [size, vp] of Object.entries(SIZES)) {
+    await page.setViewportSize(vp);
+    await page.goto("/?sim=flooding-model&page=a2p1", { waitUntil: "commit" });
+    await page.evaluate(() => localStorage.clear());
+    await bootTo(page, "/?sim=flooding-model&page=a2p1&context=1&drafts=1&question=1");
+    await expect(page.getByTestId("context")).toBeVisible({ timeout: LOAD_MS });
+    await page.getByTestId("context-start").click();
+    const band = page.getByTestId("central-question");
+    await expect(band).toBeVisible();
+    await expect(band.getByTestId("context-reopen")).toBeVisible();
+    await expect(page.locator(`${SIM} ~ [data-testid="context-reopen"]`)).toHaveCount(0);
+    await shot(page, `a2p1-reopen-beside-question-${size}`);
+    await band.getByTestId("context-reopen").click();
+    await expect(page.getByTestId("context")).toBeVisible();
+    await page.getByTestId("context-start").click();
   }
 });

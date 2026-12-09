@@ -17,8 +17,8 @@
 // Once per deck per record: a deck is put up on entering its page unless the record holds a `dismissed` entry for it
 // (contracts evidence.ts ContextEntry). The open page's deck shows only when no activity deck was dismissed. A small
 // re-open control (`prepareContextReopen`) on the page's top strip, over the simulation's own header, re-opens the
-// activity's deck from slide 1 with no clip and no questions; plan 020 unit CQ1 is to move it beside the central
-// question.
+// activity's deck from slide 1 with no clip and no questions; with question=1 it moves beside the central question
+// (plan 020 unit CQ1's band, `QuestionView.aside`; main.ts).
 //
 // Words: every title and sentence is a wording row (W-CX-*, all draft; or an approved row reused by id), shown only as
 // features/scaffold-words.ts allows: approved always; a draft only with drafts=1, marked "[draft]" and
