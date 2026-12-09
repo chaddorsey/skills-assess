@@ -2284,6 +2284,70 @@
       }
     }
   ],
+  "_aboutQuestionWords": "Plan 020, unit CQ1: the words of the central question's controls on the open flood page (rows W-CQ-*), under their own key, checked by W0's rules (ids unique across every list). W-CQ-write and W-CQ-choose-link are the owner's own words (approved, 2026-12-08); W-CQ-save reuses W1-save-button (place not yet confirmed); W-CQ-change is a draft. The questions themselves are not here: docs/pedagogy/store/authored/questions-flood.json. Generated into packages/contracts/src/statements/scaffold-wording-flood-questions.ts (FLOOD_QUESTION_WORDS).",
+  "questionWords": [
+    {
+      "id": "W-CQ-write",
+      "section": "W-CQ",
+      "where": "The central question band at the top centre of the open flood page (features/question.ts), only with question=1: the text field's prompt (its placeholder and accessible name), the default way to set the page's question.",
+      "a": "\"What question are you exploring?\"",
+      "b": "",
+      "source": "Plan 020, unit CQ1; the owner's ruling on the open page, 2026-12-08 (docs/pedagogy/review/central-questions-flood-2026-12-08.md, last paragraph; flood-engine commit cc0fe8e).",
+      "flag": "prompt",
+      "text": "What question are you exploring?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/central-questions-flood-2026-12-08.md",
+        "answer": "Owner, 2026-12-08, verbatim, on the open page: \"They should also be able to write their own -- that should be the default we urge them to \"What question are you exploring?\" with a link to \"Not sure? Choose a question to investigate\" that expands a list of question buttons to click.\" (the owner's own words, approved as given)"
+      }
+    },
+    {
+      "id": "W-CQ-choose-link",
+      "section": "W-CQ",
+      "where": "The central question band at the top centre of the open flood page (features/question.ts), only with question=1: the link-styled button under the field that expands the list of the five activity questions (each a button, in their approved words).",
+      "a": "\"Not sure? Choose a question to investigate\"",
+      "b": "",
+      "source": "Plan 020, unit CQ1; the owner's ruling on the open page, 2026-12-08 (docs/pedagogy/review/central-questions-flood-2026-12-08.md, last paragraph; flood-engine commit cc0fe8e).",
+      "flag": "link",
+      "text": "Not sure? Choose a question to investigate",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/central-questions-flood-2026-12-08.md",
+        "answer": "Owner, 2026-12-08, verbatim, on the open page: \"They should also be able to write their own -- that should be the default we urge them to \"What question are you exploring?\" with a link to \"Not sure? Choose a question to investigate\" that expands a list of question buttons to click.\" (the owner's own words, approved as given)"
+      }
+    },
+    {
+      "id": "W-CQ-save",
+      "section": "W-CQ",
+      "where": "The central question band at the top centre of the open flood page (features/question.ts), only with question=1: the small button beside the field that sets the written question (Enter does the same).",
+      "a": "\"Save\"",
+      "b": "",
+      "source": "Reuses W1-save-button (\"Save\", the words box's own Save, approved). Its place here is new, so until the owner confirms the place it is shown only with drafts=1, marked [draft].",
+      "flag": "label",
+      "text": "Save",
+      "parts": [],
+      "status": "approved-reuse",
+      "reuses": {
+        "file": "packages/contracts/src/statements/scaffold-wording-flood.ts",
+        "symbol": "FLOOD_SCAFFOLD_WORDS W1-save-button",
+        "approved": "approved for the words box (plan 018 W1)"
+      }
+    },
+    {
+      "id": "W-CQ-change",
+      "section": "W-CQ",
+      "where": "The central question band at the top centre of the open flood page (features/question.ts), only with question=1: the small button after the question, once set on the open page, that opens the field (and the link) again. Not on activity pages (the student cannot edit the activity's question: the owner's Q-A2).",
+      "a": "\"Change question\"",
+      "b": "",
+      "source": "Drafted by plan 020 unit CQ1 (the coordinator: \"with a small way to change it\").",
+      "flag": "label",
+      "text": "Change question",
+      "parts": [],
+      "status": "draft"
+    }
+  ],
   "_aboutNotebook": "Plan 020, unit NB1 (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, section B; docs/completion/020-NB1.md): the notebook's own words, rows W-NB-*: its two tab names and its expand control's label (in two states: to open it wide and to put it back at the side). The expand control shows a drawn chevron, not words; its label is its accessible name and tooltip. Approved by the owner, 2026-12-08, verbatim: \"go with my claims and runs and the draft for the other two and merge now\" (the tabs take choice b, \"My claims\" and \"My runs\"; the control's two labels choice a), so the notebook mounts with notebook=1 alone, unmarked (was: all draft, mounted only with drafts=1). A row that is a draft again would refuse the notebook without drafts=1 (features/notebook.ts). Common to every simulation that mounts the notebook (flood and the Lab now; wildfire later). Kept under their own key, not in rows, so the 88 rows, their counts and the review sheet stay as they are (the pattern of plan 019 unit F1's starters and plan 016's labLink). Generated by node scripts/pedagogy-scaffold-wording.mjs into packages/contracts/src/statements/scaffold-wording-notebook.ts (NOTEBOOK_WORDS).",
   "notebook": [
     {

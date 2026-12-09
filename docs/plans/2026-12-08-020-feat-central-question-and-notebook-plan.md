@@ -203,3 +203,203 @@ Read by the orchestrator as (these supersede the best guesses above where they d
 - **Order:** S1 (speed) first, then the rest. The orchestrator runs S1, N1 (notebook shell) and the drafting of the
   five activity questions (a review sheet only) in parallel worktrees; R1 (run cards) follows N1 because both change
   the left column. Merges wait for the owner's go-ahead, since each reloads the demo server.
+
+## Owner's request: context before each activity (2026-12-08, verbatim)
+
+> Let's also check the inventory -- what additional context might students need for each activity that we're not
+> providing yet? This is context that goes beyond (and would be presented before) the tour of new affordances. It
+> would likely be in the same modal as the initial video and captions, but might take the form of pictures and words
+> or a brief set of slides the user clicks through that sets the stage / context for the activity.
+
+How the orchestrator reads it: unit CX0 does a gap analysis and drafts, per activity, a short set of context slides
+(pictures and words) shown before the affordance tour, in the opening modal. It is a review sheet only. Every word on
+it is a draft for the owner's approval. Pictures are named by source; the module's own pictures stay internal-testing
+only and are never committed, under the standing rule.
+
+## Owner's direction on posing claims and "Prove me wrong" (2026-12-08, verbatim)
+
+> We should continue to push cards -- providing a list of claims to sort through becomes either overwhelming or an
+> invitation to cherry-pick. Ideally we will encourage the student to begin to make claims themselves in ways that
+> obviate the pushes increasingly. The claims the student makes and supports should focus on the current relevant
+> question (which may span multiple pages, but changes per activity for sure). Past claims should be available in a
+> collapsed expandable section (or a different tab if needed). The student should not see which claims are
+> misconceptions -- they should be engaged in both proving and disproving claims.
+>
+> We should also be in the practice of identifying counterclaims that can be posed at a point where the student has
+> sufficient evidence or experience to point to or generate evidence to disprove them. We want to start by posing
+> these in a separate card at the bottom right of the screen that we will eventually turn into a family-supported
+> feature. These counterable claims should be headed with "Prove me wrong:" and have an open-response and
+> evidence-attachment affordance pair.
+
+How the orchestrator reads it:
+- **No claim bank.** Pushed cards stay; the earlier idea of a claim bank to sort through is REJECTED (the owner:
+  overwhelming, or an invitation to cherry-pick).
+- **Fade the pushes.** Later work should let the student's own claims make pushes unnecessary. One route: a claim
+  the student writes with the sentence starter names a variable and a direction, so it can be matched to a claim on
+  the map without a model, and the push for that claim is suppressed.
+- **Claims follow the activity's question.** The notebook's current claims are the current activity's. Claims from
+  past activities sit in a collapsed section, or a separate tab if needed (NB and Q2 units).
+- **Misconceptions are never labelled to the student.** Students prove and disprove claims alike.
+- **New unit PW1, "Prove me wrong".**
+  - Counterclaims are posed in a separate card at the bottom right, headed with the owner's words "Prove me wrong:".
+  - The card pairs an open response with evidence attachment.
+  - A counterclaim is posed when the student has enough evidence or experience to point to, or to generate, evidence
+    against it.
+  - It is later to become a family feature.
+
+## Owner's direction on card motion and placement (2026-12-08, verbatim)
+
+> Prove me wrong cards should show up with a slight pulsing effect that degrades after about 7 seconds. Claim cards in
+> general should show up to the right of the notebook at upper-right of the screen (they may appear above the
+> simulation) and should appear with animated sparkle adornments, initially several in number and then fading to
+> alternating pulse-sparkles that continue until the card is taken up or dismissed.
+
+How the orchestrator reads it:
+- **"Prove me wrong" (PW1):** the card arrives with a slight pulse that fades away over about 7 s.
+- **Claim cards in general** (the pushed statement card, revisit and suggest; new unit CC1):
+  - **Placement:** the card appears to the right of the notebook, in the upper right of the screen, and may overlay the
+    simulation. It must not cover the central question at top centre.
+  - **Arrival:** several animated sparkles at first. These then fade to a few sparkles that pulse in turn, and keep
+    going until the student takes up or dismisses the card.
+  - **Reduced motion:** honour the reduced-motion setting with a static marker. This is a best guess.
+- **Order:** CC1 follows NB1, because both move the card out of or within the left column.
+- **Open reading:** "to the right of the notebook" and "upper-right of the screen" could mean two different places.
+  The best guess is the upper right of the screen, beside the notebook when it is wide. The owner is asked to confirm.
+
+**The owner's answer on placement (2026-12-08, verbatim):** "b -- the notebook stays where it is; the cards appear to the right of the notebook sidebar, at the top of that space but under the main question, yes."
+
+So in CC1 the claim cards sit just right of the notebook sidebar, at the top of that space (the top-left of the simulation area), beneath the central question. The notebook does not move.
+
+Owner, 2026-12-08, verbatim: "and merge yes" (merge CQ1 and CX1).
+
+## Path audit (unit PA0): the owner's go-ahead (2026-12-08, verbatim)
+
+> Go
+
+This answers the orchestrator's proposal, which followed the owner's report on a3p4: "I've run a number of things but don't see much interaction or posed suggestions … There are a lot of settings and options -- we need to start moving through, weeding out, and finding paths."
+
+PA0 produces a report and no code. For each flood page and each wildfire page it covers:
+- the intended path;
+- an automated play-through as a fresh student and as a continuing student;
+- what fires on that path, and what is held back and why;
+- dead spots, gaps against the page's central question, and noise.
+
+It also inventories every switch, sorted into product, testing and retire, and lists the drafts still waiting on the owner.
+
+**Owner, 2026-12-08, verbatim (added to PA0's scope):** "It may be that activities don't need all their pages -- in the review, look for places where pages might be combined and mechanisms we could leverage to allow that if such opportunities exist. (If not, say so.)"
+
+## Owner's answers on the path audit's fixes (2026-12-08, verbatim)
+
+> one card per run yes. Turn on the past/present for 2. Add a Present for 3. Let page claims go before repeats for 4.
+> And do 5's suggestions. Also agree on the combines and keep separates.
+
+These answer the preliminary PA0 fixes (branch `pa0`, `docs/completion/020-PA0-path-audit-table.md`). The orchestrator
+reads them as follows:
+
+- **Fix 1 (budget).** D4 becomes one card per RUN, no longer one per page visit. The two-moves rule and the quiet gap
+  still apply within each run.
+- **Fix 2 (a3p4).** Turn on the Past/Present time-period buttons, so the page can make the past-map comparison for
+  ST-F-014 and ST-F-015.
+- **Fix 3 (a5p4).** Add a Present button beside Future.
+- **Fix 4 (priority).** The page's own claims go before repeated claims from other pages, e.g. ST-F-042 on a2p1 and
+  a5p2.
+- **Fix 5 (switches).**
+  - Put `question=1` in flood's profile.
+  - Fold `facts` and `tiers` into `situations`, so they are implied.
+  - Retire `signs` and `certainty`.
+- **Combines.**
+  - Combine a4p5 with a4p7, and a5p4 with a5p5.
+  - Keep a2p1/a2p6, a1p7 and a3p4 separate.
+  - a5p2 + a5p4 was a conditional combine. Fix 3 instead gives a5p4 a Present button, so the best guess is that a5p2
+    stays separate. The owner is asked to confirm.
+- **Units.**
+  - PA1: budget and priority, in the engine.
+  - PA2: the page shapes for a3p4 and a5p4, and the switch cleanup.
+  - PA3: the combines, after PA2.
+- **Pins.** Replay and H2 are measured. A moved pin is reported with its diff for the owner. Nothing is re-pinned
+  without the owner.
+
+## Owner: a saved claim becomes a card (2026-12-08, verbatim)
+
+> Will the fixes running now address the fact that a claim made currently just sits on the page? When saved, it should
+> become a card and make way for a new claim to be created.
+
+The orchestrator's answer: none of the running units does this. NB1 re-homes the words box without changing its
+behaviour. Today the box holds ONE idea per page as a chain of versions; a `thinking` entry has no claim id. This
+becomes unit CL1, "claims as cards", built on NB1 and folded together with Q2 (attaching claims to the question):
+
+- **Save makes a card.** Saving turns the text into a claim card in the notebook's Claims tab, under the current
+  activity, and the box clears for a new claim.
+- **Editing a card is a new version of that claim.**
+- **The card carries:** its text in the handwriting font; its evidence (runs attached, including the "run that shows
+  it" slot); and attach to the question or a sub-question, allowed only with at least one piece of evidence.
+- **Record.** `thinking` entries gain an optional `claim` id (`claim-<n>`). An entry without one reads as the page's
+  single claim, as today, so replay and H2 are unchanged.
+- **Claims from past activities** go in a collapsed section, per the owner's earlier ruling.
+
+**Owner, 2026-12-08, verbatim (CL1):** "Yes -- edit in place. And I should be able to say "Still investigating" on a claim I don't have a run for yet and have it turn into an "I think" statement -- claims should be "I claim" statements. When I'm investigating something, it should be pinned at the top as an I think statement--literally with a visible pin as if on a cork board, and tilted at a slight angle to indicate that it's in process."
+
+How the orchestrator reads it for CL1:
+
+- **Editing.** A claim card is edited in place. Each edit adds a new version of the same claim.
+- **"I claim" and "I think".** A student's statement takes one of two forms.
+  - **"I claim …"** is a claim. It is the form that can carry evidence and be attached to the question or a
+    sub-question.
+  - **"Still investigating"** is a control on a statement that has no run yet. Using it turns the statement into an
+    **"I think …"** statement.
+- **Where "I think" sits.** It is pinned at the TOP of the Claims tab, with a visible pin, as if on a cork board, and
+  tilted slightly to show it is in process. Best guess: it becomes "I claim" when the student attaches a run to it
+  and chooses to claim it, and the "I think" history is kept as earlier versions.
+- **Approved words.** "Still investigating", "I think" and "I claim" are the owner's own words, so they are APPROVED.
+- **Record.** The stance form (think or claim) is added to the claim's version entry as an optional field. Records
+  without it read as today's.
+
+**Owner, 2026-12-08, verbatim (CL1):** "There should be a Make this a Claim button as soon as evidence is attached, so it's a conscious act."
+
+For CL1:
+- An "I think" statement becomes a claim only through a **"Make this a Claim"** button. That button appears as soon as evidence is attached.
+- Attaching evidence alone never converts the statement.
+- "Make this a Claim" is the owner's own wording, so it is APPROVED.
+
+**S1 paused (2026-12-08).** The owner, verbatim: "What if we pause the double run speed to give the others a chance to clear?"
+
+The orchestrator stopped the S1 agent. Its uncommitted work, 12 files, is left as it stands in worktree `s1`.
+
+At the stop, S1 had measured replay as matching the pin and was about to run H2 into `s1-root`. That last line of its output is unreviewed.
+
+To resume, continue the S1 agent with a message, or start a new S1 from the worktree's state.
+
+**Owner, 2026-12-08, verbatim (NB1 words and merge):** "go with my claims and runs and the draft for the other two and merge now"
+
+Approved wording:
+- **Tabs:** "My claims" and "My runs".
+- **Wide-view controls:** "Open the notebook wide" and "Put the notebook back at the side".
+
+NB1 merges once its tests reflect the approval.
+
+## Owner's answers after PA1, PA2 and PA0 (2026-12-08, verbatim)
+
+> 1) yes; 2) agree; 3) yes -- per run and four. And approve the second H2 repin.
+>
+> Others:
+> 1) agree; 2) Can be off, actually; 3) fix as small after flood; 4) check; 5) if they are truly such in the original,
+> leave it; 6) agree -- only on open page.
+
+How the orchestrator reads it:
+- **H2 re-pin (conditional).** APPROVED on the merged tree, if every difference from `ac95fd06…` traces to two
+  sources: (a) PA1's per-run budget and its rule that the page's own claims go first; (b) PA2's new partly-revealed
+  claims from the time-period buttons. "approve the second H2 repin" covers PA2's change. Any difference from another
+  cause is a bail-out to the owner.
+- **Revisit spacing.** A claim is not revisited until at least one other run has followed the student's answer.
+- **Budget.** One card per run, and at most **4 moves per page visit** in all.
+- **Evidence picker.** It offers the paused or cut run that raised the card, labelled unfinished.
+- **`drafts=1`.** Comes OUT of every defaults profile. The owner adds it to the URL to see drafts.
+- **Wildfire.** a2p4's silence, a2p5's row 2 and the untraced ST-W-012: a small unit after flood.
+- **ST-F-015.** Its "same" holds are checked across pages.
+- **Future pages' `rainStrength`.** Check the original module. If the values truly are so there, leave them.
+- **`open-statements`.** Read only on the open page, so there is no refusal on curriculum pages.
+- **Where each goes.**
+  - PA1 takes the spacing and the 4-per-visit cap.
+  - PA2 takes `drafts` and `open-statements` (switches).
+  - A new unit PA4 takes the evidence picker, ST-F-015 and the `rainStrength` check.
+  - A difference in H2 from PA4 is outside the condition above, so it goes back to the owner.

@@ -34,6 +34,10 @@ export * from "./statements/scaffold-wording-lab-starters";
 export * from "./statements/scaffold-wording-lab-run-card";
 export * from "./statements/scaffold-wording-lab-choices";
 export * from "./statements/scaffold-wording-lab-link";
+// Plan 020, unit CQ1: the central question's control words (rows W-CQ-*) and flood's five questions (generated).
+export * from "./statements/scaffold-wording-flood-questions";
+export * from "./statements/questions-flood";
+// Plan 020, unit NB1: the notebook's words (rows W-NB-*, generated).
 export * from "./statements/scaffold-wording-notebook";
 export * from "./statements/scaffold-wording-wildfire";
 // Plan 019, unit F3: the words of wildfire's glosses (rows W4-W-*, all draft).

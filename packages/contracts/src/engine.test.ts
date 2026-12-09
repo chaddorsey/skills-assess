@@ -207,9 +207,11 @@ describe("the other closed lists", () => {
     // `replay` no longer last. Every index above is unchanged.
     // Plan 019 unit N1 (2026-12-06): + `note` (a note on a saved item), before `rationale`, which stays last: 23 -> 24
     // kinds. Every index above is unchanged.
-    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "replay", "note", "rationale"]);
+    // Plan 020 unit CQ1 (2026-12-08): + `question-set` (the central question), before `note`: 24 -> 25 kinds. Every index
+    // above is unchanged; `note` stays just before `rationale`, which stays last.
+    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "replay", "question-set", "note", "rationale"]);
     expect(EVIDENCE_KINDS.at(-1)).toBe("rationale");
-    expect(EVIDENCE_KINDS).toHaveLength(24);
+    expect(EVIDENCE_KINDS).toHaveLength(25);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

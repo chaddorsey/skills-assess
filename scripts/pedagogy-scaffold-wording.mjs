@@ -40,9 +40,13 @@
 //  - packages/contracts/src/statements/scaffold-wording-lab-link.ts (plan 016, unit L8): LAB_LINK_WORDS, the authored
 //    document's `labLink` (rows W-LK-*, the words of the move ask:link, all draft: OL9, the owner's alone), each row
 //    written by rowLine. Neither the flood table, the other tables nor the sheet changes.
+//  - packages/contracts/src/statements/scaffold-wording-flood-questions.ts (plan 020, unit CQ1): FLOOD_QUESTION_WORDS, the
+//    authored document's `questionWords` (rows W-CQ-*, the words of the central question's controls on the open flood
+//    page: two approved in the owner's own words, one approved-reuse, one draft), each row written by rowLine. Neither
+//    the flood table, the other tables nor the sheet changes. The questions themselves are scripts/pedagogy-questions.mjs's.
 //  - packages/contracts/src/statements/scaffold-wording-notebook.ts (plan 020, unit NB1): NOTEBOOK_WORDS, the authored
 //    document's `notebook` (rows W-NB-*, the notebook's tab names and its expand control's label, common to every
-//    simulation that mounts the notebook; all draft: the owner's alone), each row written by rowLine. Neither the flood
+//    simulation that mounts the notebook; approved by the owner 2026-12-08), each row written by rowLine. Neither the flood
 //    table, the other tables nor the sheet changes.
 //  - packages/contracts/src/statements/scaffold-wording-wildfire.ts (plan 019, unit R2): WILDFIRE_SCAFFOLD_WORDS, the rows
 //    of docs/pedagogy/store/authored/scaffold-wording-wildfire.json (W5-W-* resource cards, W6-W-* the "About this
@@ -86,6 +90,8 @@ export const LAB_RUN_CARD_TS_OUT = 'packages/contracts/src/statements/scaffold-w
 export const LAB_CHOICES_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-lab-choices.ts';
 // Plan 016, unit L8: the ask:link rows' table.
 export const LAB_LINK_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-lab-link.ts';
+// Plan 020, unit CQ1: the central question's control rows' table.
+export const QUESTION_WORDS_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-flood-questions.ts';
 // Plan 020, unit NB1: the notebook's rows' table.
 export const NOTEBOOK_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-notebook.ts';
 // Plan 019, unit R2: the wildfire resource wording.
@@ -192,6 +198,16 @@ export function checkTable(doc, readFile = readRoot) {
       for (const r of doc.labLink) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: an ask:link row is ${r.status}; L8 drafts them, and only the owner's marks change a status`);
     }
   }
+  // Plan 020, unit CQ1: the central question's control rows (W-CQ-*), under their own key, checked by W0's rules (ids
+  // unique across every list). A row is a draft, approved (the owner's own words: approvedBy, W0's rule) or
+  // approved-reuse (W0's rule: the reused words are found in the file it cites; shown only once the place is confirmed).
+  if (doc.questionWords !== undefined) {
+    if (!Array.isArray(doc.questionWords)) e('questionWords is not a list');
+    else {
+      checkRows(doc.questionWords, { idRe: QUESTION_WORD_ID, idShape: 'W-CQ-<name>', sections: new Set([QUESTION_WORD_SECTION]), seen, statementWords, readFile, e });
+      for (const r of doc.questionWords) if (r.statement !== undefined) e(`${r.id}: a question control row names no statement`);
+    }
+  }
   // Plan 020, unit NB1: the notebook's rows (W-NB-*), under their own key, checked as the starter rows are (ids unique
   // across every list); every one a draft (the owner's alone; a later status comes only from the owner's marks).
   if (doc.notebook !== undefined) {
@@ -220,12 +236,15 @@ export const LAB_RUN_CARD_SECTION = 'W-RC';
 // Plan 016, unit L6c (b): the Lab run choice label's rows' id form and section.
 export const LAB_CHOICE_ID = /^W-CH-lab-[a-z0-9-]+$/;
 export const LAB_CHOICE_SECTION = 'W-CH';
-// Plan 016, unit L8: the ask:link rows' id form and section.
-export const LAB_LINK_ID = /^W-LK-[a-z0-9-]+$/;
-export const LAB_LINK_SECTION = 'W-LK';
+// Plan 020, unit CQ1: the central question's control rows' id form and section.
+export const QUESTION_WORD_ID = /^W-CQ-[a-z0-9-]+$/;
+export const QUESTION_WORD_SECTION = 'W-CQ';
 // Plan 020, unit NB1: the notebook's rows' id form and section.
 export const NOTEBOOK_ID = /^W-NB-[a-z0-9-]+$/;
 export const NOTEBOOK_SECTION = 'W-NB';
+// Plan 016, unit L8: the ask:link rows' id form and section.
+export const LAB_LINK_ID = /^W-LK-[a-z0-9-]+$/;
+export const LAB_LINK_SECTION = 'W-LK';
 
 // One list of rows, checked by W0's rules (moved here unchanged from checkTable so the starter rows share them).
 function checkRows(rows, { idRe, idShape, sections, seen, statementWords, readFile, e }) {
@@ -481,6 +500,29 @@ export function renderLabLinkTs(doc) {
   return L.join('\n');
 }
 
+// Plan 020, unit CQ1: FLOOD_QUESTION_WORDS, the central question's control rows (the authored document's
+// `questionWords`), each written by rowLine.
+export function renderQuestionWordsTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\` (its \`questionWords\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 020, unit CQ1: the words of the central question\'s controls on the open flood page, rows W-CQ-*, each with its',
+    '// status (scaffold-words\' rules: a draft, or an approved-reuse whose place is not confirmed, shows only with drafts=1,',
+    '// marked). W-CQ-write and W-CQ-choose-link are the owner\'s own words (2026-12-08). The flood curriculum\'s questions',
+    '// member names this table; apps/activity/src/features/question.ts reads W-CQ-write, W-CQ-choose-link, W-CQ-save and',
+    '// W-CQ-change.',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const FLOOD_QUESTION_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.questionWords ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
 // Plan 020, unit NB1: NOTEBOOK_WORDS, the notebook's tab names and its expand control's label (the authored document's
 // `notebook`), each written by rowLine.
 export function renderNotebookTs(doc) {
@@ -718,17 +760,17 @@ export function build(readFile = readRoot) {
   const wildfire = JSON.parse(readFile(WILDFIRE_AUTHORED));
   const errs = [...checkTable(doc, readFile), ...checkCommon(common, doc), ...checkWildfireTable(wildfire, readFile)];
   if (errs.length) throw new Error(errs.join('\n'));
-  return { doc, ts: renderTs(doc), sheet: renderSheet(doc), common, commonTs: renderCommonTs(common, doc), startersTs: renderStartersTs(doc), companionsTs: renderCompanionsTs(doc), labStartersTs: renderLabStartersTs(doc), labRunCardTs: renderLabRunCardTs(doc), labChoicesTs: renderLabChoicesTs(doc), labLinkTs: renderLabLinkTs(doc), notebookTs: renderNotebookTs(doc), wildfireTs: renderWildfireTs(wildfire), wildfireGlossTs: renderWildfireGlossTs(wildfire), wildfire, wildfireRunLabelsTs: renderWildfireRunLabelsTs(wildfire), wildfireRunLabelsSheet: renderWildfireRunLabelsSheet(wildfire) };
+  return { doc, ts: renderTs(doc), sheet: renderSheet(doc), common, commonTs: renderCommonTs(common, doc), startersTs: renderStartersTs(doc), companionsTs: renderCompanionsTs(doc), labStartersTs: renderLabStartersTs(doc), labRunCardTs: renderLabRunCardTs(doc), labChoicesTs: renderLabChoicesTs(doc), labLinkTs: renderLabLinkTs(doc), questionWordsTs: renderQuestionWordsTs(doc), notebookTs: renderNotebookTs(doc), wildfireTs: renderWildfireTs(wildfire), wildfireGlossTs: renderWildfireGlossTs(wildfire), wildfire, wildfireRunLabelsTs: renderWildfireRunLabelsTs(wildfire), wildfireRunLabelsSheet: renderWildfireRunLabelsSheet(wildfire) };
 }
 
 export function run(readFile = readRoot, root = ROOT) {
-  const { doc, ts, sheet, commonTs, startersTs, companionsTs, labStartersTs, labRunCardTs, labChoicesTs, labLinkTs, notebookTs, wildfireTs, wildfireGlossTs, wildfire, wildfireRunLabelsTs, wildfireRunLabelsSheet } = build(readFile);
+  const { doc, ts, sheet, commonTs, startersTs, companionsTs, labStartersTs, labRunCardTs, labChoicesTs, labLinkTs, questionWordsTs, notebookTs, wildfireTs, wildfireGlossTs, wildfire, wildfireRunLabelsTs, wildfireRunLabelsSheet } = build(readFile);
   const runLabelOut = wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, wildfireRunLabelsTs], [wildfire.runLabelsSheet, wildfireRunLabelsSheet]] : [];
-  for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet], [COMMON_TS_OUT, commonTs], [STARTERS_TS_OUT, startersTs], [COMPANIONS_TS_OUT, companionsTs], [LAB_STARTERS_TS_OUT, labStartersTs], [LAB_RUN_CARD_TS_OUT, labRunCardTs], [LAB_CHOICES_TS_OUT, labChoicesTs], [LAB_LINK_TS_OUT, labLinkTs], [NOTEBOOK_TS_OUT, notebookTs], [WILDFIRE_TS_OUT, wildfireTs], [WILDFIRE_GLOSS_TS_OUT, wildfireGlossTs], ...runLabelOut]) {
+  for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet], [COMMON_TS_OUT, commonTs], [STARTERS_TS_OUT, startersTs], [COMPANIONS_TS_OUT, companionsTs], [LAB_STARTERS_TS_OUT, labStartersTs], [LAB_RUN_CARD_TS_OUT, labRunCardTs], [LAB_CHOICES_TS_OUT, labChoicesTs], [LAB_LINK_TS_OUT, labLinkTs], [QUESTION_WORDS_TS_OUT, questionWordsTs], [NOTEBOOK_TS_OUT, notebookTs], [WILDFIRE_TS_OUT, wildfireTs], [WILDFIRE_GLOSS_TS_OUT, wildfireGlossTs], ...runLabelOut]) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
   }
-  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, NOTEBOOK_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f)];
+  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, QUESTION_WORDS_TS_OUT, NOTEBOOK_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f)];
 }
 
 export function checkCommitted(readFile = readRoot) {
@@ -739,7 +781,7 @@ export function checkCommitted(readFile = readRoot) {
     return String(err.message).split('\n');
   }
   const errs = [];
-  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet], [COMMON_TS_OUT, out.commonTs], [STARTERS_TS_OUT, out.startersTs], [COMPANIONS_TS_OUT, out.companionsTs], [LAB_STARTERS_TS_OUT, out.labStartersTs], [LAB_RUN_CARD_TS_OUT, out.labRunCardTs], [LAB_CHOICES_TS_OUT, out.labChoicesTs], [LAB_LINK_TS_OUT, out.labLinkTs], [NOTEBOOK_TS_OUT, out.notebookTs], [WILDFIRE_TS_OUT, out.wildfireTs], [WILDFIRE_GLOSS_TS_OUT, out.wildfireGlossTs], ...(out.wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, out.wildfireRunLabelsTs], [out.wildfire.runLabelsSheet, out.wildfireRunLabelsSheet]] : [])]) {
+  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet], [COMMON_TS_OUT, out.commonTs], [STARTERS_TS_OUT, out.startersTs], [COMPANIONS_TS_OUT, out.companionsTs], [LAB_STARTERS_TS_OUT, out.labStartersTs], [LAB_RUN_CARD_TS_OUT, out.labRunCardTs], [LAB_CHOICES_TS_OUT, out.labChoicesTs], [LAB_LINK_TS_OUT, out.labLinkTs], [QUESTION_WORDS_TS_OUT, out.questionWordsTs], [NOTEBOOK_TS_OUT, out.notebookTs], [WILDFIRE_TS_OUT, out.wildfireTs], [WILDFIRE_GLOSS_TS_OUT, out.wildfireGlossTs], ...(out.wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, out.wildfireRunLabelsTs], [out.wildfire.runLabelsSheet, out.wildfireRunLabelsSheet]] : [])]) {
     let have = null;
     try { have = readFile(f); } catch { /* missing */ }
     if (have !== t) errs.push(`W0: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
