@@ -552,11 +552,16 @@ test('CX1: the context rows are 74 (52 slide and control rows, 22 alt texts; CX2
   // Named edit (plan 020 unit AP2, the owner's round 2, 2026-12-09): was [['W-CX-open-3-title', 'withdrawn'], ['W-CX-a2p1-4-alt', 'draft']].
   assert.deepEqual(d.context.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-CX-open-3-title', 'withdrawn']]);
   // Named edit (AP2): W-CX-a2p1-4-alt is approved by plan 020's round 2, not by the context review sheet; the two loops skip it.
-  const byRound2 = (r) => r.id === 'W-CX-a2p1-4-alt';
+  // Named edit (plan 020 unit FR2, the owner's round 3, 2026-12-09): W-CX-open-2-body's words changed to the F1 sheet's
+  // "To explore your question, ..." form, approved by round 3; the two loops skip it too, and it is checked after them.
+  // Was: const byRound2 = (r) => r.id === 'W-CX-a2p1-4-alt';
+  const byRound2 = (r) => r.id === 'W-CX-a2p1-4-alt' || r.id === 'W-CX-open-2-body';
   for (const r of d.context.filter((x) => x.status === 'approved' && !byRound2(x))) assert.equal(r.approvedBy.sheet, 'docs/pedagogy/review/activity-context-flood-2026-12-08.md', r.id);
   for (const r of d.context.filter((x) => x.status === 'approved' && !byRound2(x))) assert.match(r.approvedBy.answer, /Context slides review: changes \(everything not listed is approved as written\)/, r.id);
-  assert.equal(d.context.find(byRound2).approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md');
-  assert.match(d.context.find(byRound2).approvedBy.answer, /untouched items = best guess/);
+  // Named edit (FR2): every row byRound2 picks (was: the one, d.context.find(byRound2)).
+  for (const r of d.context.filter(byRound2)) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md', r.id);
+  for (const r of d.context.filter(byRound2)) assert.match(r.approvedBy.answer, /untouched items = best guess/, r.id);
+  assert.equal(d.context.find((r) => r.id === 'W-CX-open-2-body').text, 'To explore your question, you can change the storm, how wet the ground is at the start, the map, and where levees go.');
   assert.equal(d.context.find((r) => r.id === 'W-CX-a2p1-2-alt').text, d.context.find((r) => r.id === 'W-CX-a2p1-1-alt').text);
   assert.deepEqual(checkTable(d), []);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.questionWords]) assert.ok(list.every((r) => !r.id.startsWith('W-CX-')));
@@ -655,4 +660,43 @@ test('AP2: W-CQ-earlier approved and W-CL-on carries its confirmed place "On: <q
   mut((x) => { delete x.claimCards.find((r) => r.id === 'W-CL-on').placesConfirmed[0].source; }, /W-CL-on: a confirmed place with no source/);
   mut((x) => { x.claimCards.find((r) => r.id === 'W-CL-on').placesConfirmed = []; }, /W-CL-on: placesConfirmed is not a non-empty list/);
   mut((x) => { const r = x.questionWords.find((y) => y.id === 'W-CQ-save'); r.placesConfirmed = on.placesConfirmed; }, /W-CQ-save: placesConfirmed on a row that is approved-reuse/);
+});
+
+// Plan 020, unit FR2: the framing lines (W-FR-*), under the document's own key `framing` (round 3, the F1 sheet
+// docs/pedagogy/review/framing-flood-2026-12-09.md): 29 rows, 27 approved and the two the best guess drops withdrawn;
+// every approved row's text is its A or B cell's words, but a2p1's frame, which is the owner's combined text quoted in
+// its approvedBy answer; written to their own table; every other table and the review sheet unchanged.
+import { FRAMING_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('FR2: the framing rows are 29 W-FR-* under framing (27 approved, 2 withdrawn); a2p1\'s frame is the owner\'s text; their table is rowLine of each; the check refuses unapproved words', () => {
+  const d = doc();
+  assert.equal(d.framing.length, 29);
+  assert.deepEqual(d.framing.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-FR-a1p7-aff-4', 'withdrawn'], ['W-FR-a3p4-aff-2', 'withdrawn']]);
+  const PLAN = 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md';
+  for (const r of d.framing.filter((x) => x.status === 'approved')) {
+    assert.equal(r.approvedBy.sheet, PLAN, r.id);
+    assert.match(r.approvedBy.answer, /untouched items = best guess/, r.id);
+  }
+  const text = (id) => d.framing.find((r) => r.id === id).text;
+  assert.equal(text('W-FR-a2p1-frame'), 'Every storm is different. What changes how big the flood gets?');
+  assert.ok(d.framing.find((r) => r.id === 'W-FR-a2p1-frame').approvedBy.answer.includes('"Every storm is different. What changes how big the flood gets?"'));
+  assert.equal(text('W-FR-a1p7-frame'), 'Look closely at the places that flood and the places that stay dry. How are they different?');
+  assert.equal(text('W-FR-a2p6-aff-1'), 'To find out, you can change how full of water the ground and river are before the storm.');
+  // Every line's words are in the F1 sheet, quoted (whitespace folded: the sheet wraps), but the owner's combined text.
+  const sheet = read('docs/pedagogy/review/framing-flood-2026-12-09.md').replace(/\s+/g, ' ');
+  for (const r of d.framing.filter((x) => x.id !== 'W-FR-a2p1-frame')) assert.ok(sheet.includes(`"${r.text}"`), r.id);
+  assert.deepEqual(checkTable(d), []);
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook, d.claimCards, d.questionWords, d.prove, d.context, d.claimTest]) assert.ok(list.every((r) => !r.id.startsWith('W-FR-')));
+  const ts = read(FRAMING_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.framing.map(rowLine));
+  for (const f of [TS_OUT, COMMON_TS_OUT, STARTERS_TS_OUT, CONTEXT_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-FR-'), f);
+  assert.equal(build().framingTs, ts);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { x.framing[0].text = 'Where does the water go?'; }, /W-FR-a1p7-frame: approved text is neither its A or B cell's words nor words its approvedBy answer quotes/);
+  mut((x) => { const r = x.framing.find((y) => y.id === 'W-FR-a2p1-frame'); r.approvedBy.answer = 'untouched items = best guess'; }, /W-FR-a2p1-frame: approved text is neither/);
+  mut((x) => { x.framing[0].id = 'W-FR-A1p7'; }, /row id "W-FR-A1p7" is not W-FR-<name>/);
+  mut((x) => { x.framing = {}; }, /framing is not a list/);
+  mut((x) => { x.framing.push({ ...x.framing[0] }); }, /row id W-FR-a1p7-frame appears twice/);
+  mut((x) => { const r = x.framing[0]; r.status = 'approved-reuse'; delete r.approvedBy; }, /W-FR-a1p7-frame: a framing row is approved-reuse/);
+  mut((x) => { delete x.framing[0].approvedBy; }, /W-FR-a1p7-frame: approved with no approvedBy/);
+  mut((x) => { x.framing[1].parts = ['a', 'b']; }, /W-FR-a1p7-aff-1: a framing row is one line/);
 });

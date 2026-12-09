@@ -60,7 +60,7 @@ export const FLOOD_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CX-open-1-title","status":"approved","text":"One place, three times","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-1-body","status":"approved","text":"The three maps show the same place at three times: Silverton in the 1800s, Silver City today, and Silver Metropolis 100 years from now.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-2-title","status":"approved","text":"What you can change","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-open-2-body","status":"approved","text":"You can change the storm, how wet the ground is at the start, the map, and where levees go.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-open-2-body","status":"approved","text":"To explore your question, you can change the storm, how wet the ground is at the start, the map, and where levees go.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-3-title","status":"withdrawn","text":"What this model leaves out","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-3-body","status":"approved","text":"This model shows where water goes.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a1p7-1-alt","status":"approved","text":"Soldiers in army trucks drive through deep flood water on a town street.","parts":[],"statement":null,"placeConfirmed":false},

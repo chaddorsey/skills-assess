@@ -3988,12 +3988,13 @@
       "b": "",
       "source": "docs/pedagogy/review/activity-context-flood-2026-12-08.md, \"The open page (`page=open`)\", proposed table, slide 2, Words (draft) cell, verbatim.",
       "flag": "fact",
-      "text": "You can change the storm, how wet the ground is at the start, the map, and where levees go.",
+      "text": "To explore your question, you can change the storm, how wet the ground is at the start, the map, and where levees go.",
       "parts": [],
       "status": "approved",
       "approvedBy": {
-        "sheet": "docs/pedagogy/review/activity-context-flood-2026-12-08.md",
-        "answer": "\"The owner's changes from the review page, 2026-12-09, verbatim\": \"Context slides review: changes (everything not listed is approved as written)\" -- this row is not listed, so it is approved as written."
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-CX-open-2-body (change) was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md, section 9): approve the change to \"To explore your question, you can change the storm, how wet the ground is at the start, the map, and where levees go.\".",
+        "reading": "Plan 020 unit FR2: the row's words changed from the approved \"You can change the storm, how wet the ground is at the start, the map, and where levees go.\" (approved by the context review of 2026-12-08, docs/pedagogy/review/activity-context-flood-2026-12-08.md) to the F1 sheet's proposed words, which the owner's round 3 approved. Its draft cell (a) keeps the context sheet's original words."
       }
     },
     {
@@ -4777,6 +4778,473 @@
       "text": "Cancel",
       "parts": [],
       "status": "draft"
+    }
+  ],
+  "_aboutFraming": "Plan 020, unit FR2 (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"; the F1 sheet docs/pedagogy/review/framing-flood-2026-12-09.md): the framing lines of the flood activity pages, rows W-FR-*, under their own key. Each page's frame line on the question card of its context deck (G-1 A, context=1), affordance lines as captions on page-tour steps (G-2 B, the owner's change, tour=1; a line whose control no tour step rings is approved but not shown), the invitations on a3p4 and a5p5 (G-3 A, glosses=1 and the question card), and three lines on the open deck's slide 2. Every row approved in round 3 at the sheet's best guess, but a2p1's frame (the owner's combined text) and two rows the best guess drops (withdrawn). Generated into packages/contracts/src/statements/scaffold-wording-flood-framing.ts (FLOOD_FRAMING_WORDS).",
+  "framing": [
+    {
+      "id": "W-FR-a1p7-frame",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a1p7 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3).",
+      "a": "\"Watch where the water goes. Which places flood, and which stay dry?\"",
+      "b": "\"Look closely at the places that flood and the places that stay dry. How are they different?\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 4 (plan 020 unit F1's draft), verbatim.",
+      "flag": "question",
+      "text": "Look closely at the places that flood and the places that stay dry. How are they different?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a1p7-frame was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): b."
+      }
+    },
+    {
+      "id": "W-FR-a1p7-aff-1",
+      "section": "W-FR",
+      "where": "Not shown (plan 020 unit FR2): no tour step rings its control: the a1p7 tour rings no Start button, and its map stop points at two river places without ringing an anchor. Approved in round 3; G-2 B puts affordance lines only on tour steps.",
+      "a": "\"To find out, start the storm and watch the map as the water spreads.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 4 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To find out, start the storm and watch the map as the water spreads.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a1p7-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a1p7-aff-2",
+      "section": "W-FR",
+      "where": "A caption beside the time slider (anchor time-slider) on the a1p7 page tour's step that rings it (features/tour-captions.ts, the curriculum's `tourCaptions`), only with tour=1 (G-2 B, the owner's change in round 3: \"G-2: CHANGED to \"As captions on tour steps (reverses the wordless-tour rulings; only 4 pages)\"\".).",
+      "a": "\"To look again, drag the time slider to any moment of the flood.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 4 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To look again, drag the time slider to any moment of the flood.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a1p7-aff-2 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a1p7-aff-3",
+      "section": "W-FR",
+      "where": "A caption beside the Maps tab (anchor maps-tab) on the a1p7 page tour's step that rings it (features/tour-captions.ts, the curriculum's `tourCaptions`), only with tour=1 (G-2 B, the owner's change in round 3: \"G-2: CHANGED to \"As captions on tour steps (reverses the wordless-tour rulings; only 4 pages)\"\".).",
+      "a": "\"To look closer, the Maps tab shows the land in other ways.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 4 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To look closer, the Maps tab shows the land in other ways.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a1p7-aff-3 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a1p7-aff-4",
+      "section": "W-FR",
+      "where": "Not shown: dropped (the page asks for one storm; a2p1 carries it).",
+      "a": "\"To try another storm, change the Amount of Rain or the Storm Duration.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 4 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To try another storm, change the Amount of Rain or the Storm Duration.",
+      "parts": [],
+      "status": "withdrawn",
+      "withdrawn": {
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a1p7-aff-4 was untouched, so it takes the F1 sheet's best guess: drop.",
+        "note": "drop (the F1 sheet's best guess, untouched by the owner)"
+      }
+    },
+    {
+      "id": "W-FR-a2p1-frame",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a2p1 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3).",
+      "a": "\"Every storm is different. Which storms make the biggest floods, and which the smallest?\"",
+      "b": "\"Try different storms. What changes how big the flood gets?\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 5 (plan 020 unit F1's draft), verbatim.",
+      "flag": "question",
+      "text": "Every storm is different. What changes how big the flood gets?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). The owner's answer on this row, verbatim: \"W-FR-a2p1-frame: CHANGED to \"b. 'Try different storms. What changes how big the flood gets?'\" — NOTE: Combine: \"Every storm is different. What changes how big the flood gets?\"\". The owner's combined text is the row's words, approved as given."
+      }
+    },
+    {
+      "id": "W-FR-a2p1-aff-1",
+      "section": "W-FR",
+      "where": "Not shown (plan 020 unit FR2): a2p1 has no page tour. Approved in round 3; G-2 B puts affordance lines only on tour steps.",
+      "a": "\"To find out, you can change how hard it rains and how long the storm lasts.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 5 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To find out, you can change how hard it rains and how long the storm lasts.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a2p1-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a2p1-aff-2",
+      "section": "W-FR",
+      "where": "Not shown (plan 020 unit FR2): a2p1 has no page tour. Approved in round 3; G-2 B puts affordance lines only on tour steps.",
+      "a": "\"To compare floods, open the Graph after each run. Your runs are kept in My runs.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 5 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To compare floods, open the Graph after each run. Your runs are kept in My runs.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a2p1-aff-2 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a2p6-frame",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a2p6 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3). On a2p6 that is the page card flood-a2p6-card's question card (G-4 A) and, re-opened, the flood-a2 deck's.",
+      "a": "\"Can the same storm make a small flood one time and a big flood another?\"",
+      "b": "\"The storm stays the same here. What else could change the flood's size?\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 5 (plan 020 unit F1's draft), verbatim.",
+      "flag": "question",
+      "text": "Can the same storm make a small flood one time and a big flood another?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a2p6-frame was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): a."
+      }
+    },
+    {
+      "id": "W-FR-a2p6-aff-1",
+      "section": "W-FR",
+      "where": "Not shown (plan 020 unit FR2): no tour step rings its control: the a2p6 tour rings only the three gauge tabs (Starting Water Level is not new against a2p1). Approved in round 3; G-2 B puts affordance lines only on tour steps.",
+      "a": "\"To find out, you can change how full of water the ground and river are before the storm.\"",
+      "b": "\"Before the rain starts, the ground and river can already hold water.\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 5 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To find out, you can change how full of water the ground and river are before the storm.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a2p6-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve, as drafted (not the softer line)."
+      }
+    },
+    {
+      "id": "W-FR-a2p6-aff-2",
+      "section": "W-FR",
+      "where": "A caption beside the Gauge 1 tab (anchor gauge-1-tab), the first of the three gauge stops on the a2p6 page tour's step that rings it (features/tour-captions.ts, the curriculum's `tourCaptions`), only with tour=1 (G-2 B, the owner's change in round 3: \"G-2: CHANGED to \"As captions on tour steps (reverses the wordless-tour rulings; only 4 pages)\"\".).",
+      "a": "\"To see how high the river got, open Gauge 1, 2 or 3.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 5 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To see how high the river got, open Gauge 1, 2 or 3.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a2p6-aff-2 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a3p4-frame",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a3p4 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3).",
+      "a": "\"Silverton grew into Silver City. Does the same storm flood it the same way?\"",
+      "b": "\"Same river, same storm, 100 years later. What is different, and why?\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 6 (plan 020 unit F1's draft), verbatim.",
+      "flag": "question",
+      "text": "Silverton grew into Silver City. Does the same storm flood it the same way?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a3p4-frame was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): a."
+      }
+    },
+    {
+      "id": "W-FR-a3p4-aff-1",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a3p4 (as a frame line, after the frame), only with context=1; and the one-time invitation caption beside the Maps tab on a3p4 (features/glosses.ts, the gloss trigger `runEnded`), only with glosses=1: after the visit's first run on the present map that ends by itself, when the record holds no run on the past map on that page (G-3 A, round 3).",
+      "a": "\"To compare, open the Maps tab and press Past to run the same storm on Silverton.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 6 (plan 020 unit F1's draft), verbatim.",
+      "flag": "prompt",
+      "text": "To compare, open the Maps tab and press Past to run the same storm on Silverton.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a3p4-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve (also the invitation I-a3p4, G-3 A)."
+      }
+    },
+    {
+      "id": "W-FR-a3p4-aff-2",
+      "section": "W-FR",
+      "where": "Not shown: dropped (slide W-CX-a3p4-3 already reads the map).",
+      "a": "\"To see what covers the ground, look at the Maps tab.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 6 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To see what covers the ground, look at the Maps tab.",
+      "parts": [],
+      "status": "withdrawn",
+      "withdrawn": {
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a3p4-aff-2 was untouched, so it takes the F1 sheet's best guess: drop.",
+        "note": "drop (the F1 sheet's best guess, untouched by the owner)"
+      }
+    },
+    {
+      "id": "W-FR-a3p4-aff-3",
+      "section": "W-FR",
+      "where": "Not shown (plan 020 unit FR2): a3p4 has no page tour. Approved in round 3; G-2 B puts affordance lines only on tour steps.",
+      "a": "\"To see how high the river got near town, open Gauge 3.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 6 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To see how high the river got near town, open Gauge 3.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a3p4-aff-3 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a4p5-frame",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a4p5 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3). First of the combined page's two frames (H-a4 A).",
+      "a": "\"The hospital is close to the river. How could the town keep it safe?\"",
+      "b": "\"Which places in Silver City are in harm's way?\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 7 (plan 020 unit F1's draft), verbatim.",
+      "flag": "question",
+      "text": "The hospital is close to the river. How could the town keep it safe?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a4p5-frame was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): a."
+      }
+    },
+    {
+      "id": "W-FR-a4p5-aff-1",
+      "section": "W-FR",
+      "where": "A caption beside the Levees button (anchor levees-button) on the a4p5 page tour's step that rings it (features/tour-captions.ts, the curriculum's `tourCaptions`), only with tour=1 (G-2 B, the owner's change in round 3: \"G-2: CHANGED to \"As captions on tour steps (reverses the wordless-tour rulings; only 4 pages)\"\".).",
+      "a": "\"To protect a place, press Levees, then click a river bank.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 7 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To protect a place, press Levees, then click a river bank.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a4p5-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a4p5-aff-2",
+      "section": "W-FR",
+      "where": "Not shown (plan 020 unit FR2): no tour step rings its control: the a4p5 tour rings only the Levees button, and the map's places have no anchor. Approved in round 3; G-2 B puts affordance lines only on tour steps.",
+      "a": "\"To see who is in harm's way, look for the places named on the map.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 7 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To see who is in harm's way, look for the places named on the map.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a4p5-aff-2 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a4p7-frame",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a4p5 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3). a4p7 is retired into a4p5 (plan 020 unit PA3): the combined page's second frame, after a4p5's (H-a4 A).",
+      "a": "\"Try your levees in different places. Who stays dry, and who does not?\"",
+      "b": "\"Can your levees keep everyone dry?\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 7 (plan 020 unit F1's draft), verbatim.",
+      "flag": "question",
+      "text": "Try your levees in different places. Who stays dry, and who does not?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a4p7-frame was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): a; H-a4: A (both frames, a4p5's first)."
+      }
+    },
+    {
+      "id": "W-FR-a4p7-aff-1",
+      "section": "W-FR",
+      "where": "Not shown (plan 020 unit FR2): no tour step rings its control: the a4p5 tour (the combined page's) rings no Restart button; its one stop, the Levees button, carries W-FR-a4p5-aff-1. Approved in round 3; G-2 B puts affordance lines only on tour steps.",
+      "a": "\"To try another plan, press Restart and move your levees.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 7 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To try another plan, press Restart and move your levees.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a4p7-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a5p2-frame",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a5p2 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3).",
+      "a": "\"What could a storm bigger than any before do to Silver City?\"",
+      "b": "\"Future storms may be bigger. What would one do here?\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 8 (plan 020 unit F1's draft), verbatim.",
+      "flag": "question",
+      "text": "What could a storm bigger than any before do to Silver City?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a5p2-frame was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): a."
+      }
+    },
+    {
+      "id": "W-FR-a5p2-aff-1",
+      "section": "W-FR",
+      "where": "Not shown (plan 020 unit FR2): a5p2 has no page tour. Approved in round 3; G-2 B puts affordance lines only on tour steps.",
+      "a": "\"To find out, try the new Extreme rain and Very Long storm settings.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 8 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To find out, try the new Extreme rain and Very Long storm settings.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a5p2-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-a5p4-frame",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a5p5 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3). a5p4 is retired into a5p5 (plan 020 unit PA3): the first line, on the page card flood-a5p4-card's question card (G-4 A) and on the flood-a5 deck re-opened there.",
+      "a": "\"Silver City keeps growing. In 100 years, will the same storm flood it the same way?\"",
+      "b": "\"Silver City, 100 years from now: what changes for the people who live here?\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 8 (plan 020 unit F1's draft), verbatim.",
+      "flag": "question",
+      "text": "Silver City keeps growing. In 100 years, will the same storm flood it the same way?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a5p4-frame was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): a."
+      }
+    },
+    {
+      "id": "W-FR-a5p4-aff-1",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a5p5 (as a frame line, after the frame), only with context=1; and the one-time invitation caption beside the Maps tab on a5p5 (a5p4 is retired into it) (features/glosses.ts, the gloss trigger `runEnded`), only with glosses=1: after the visit's first run on the future map that ends by itself, when the record holds no run on the present map on that page (G-3 A, round 3).",
+      "a": "\"To compare, open the Maps tab and press Present to run the same storm on Silver City today.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 8 (plan 020 unit F1's draft), verbatim.",
+      "flag": "prompt",
+      "text": "To compare, open the Maps tab and press Present to run the same storm on Silver City today.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a5p4-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve (also the invitation I-a5p4, G-3 A)."
+      }
+    },
+    {
+      "id": "W-FR-a5p5-frame",
+      "section": "W-FR",
+      "where": "The question card of the context deck shown on a5p5 (features/context.ts, the curriculum's context member's `frames`), one line under the activity's central question; only with context=1 (G-1 A, round 3). The combined page's second frame, after a5p4's frame and invitation line.",
+      "a": "\"You have 10 levees for the city of the future. Where would they keep the most people safe?\"",
+      "b": "\"Who would you protect first, and why?\"",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 8 (plan 020 unit F1's draft), verbatim.",
+      "flag": "question",
+      "text": "You have 10 levees for the city of the future. Where would they keep the most people safe?",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a5p5-frame was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): a."
+      }
+    },
+    {
+      "id": "W-FR-a5p5-aff-1",
+      "section": "W-FR",
+      "where": "A caption beside the Levees button (anchor levees-button) on the a5p5 page tour's step that rings it (features/tour-captions.ts, the curriculum's `tourCaptions`), only with tour=1 (G-2 B, the owner's change in round 3: \"G-2: CHANGED to \"As captions on tour steps (reverses the wordless-tour rulings; only 4 pages)\"\".).",
+      "a": "\"To plan, watch the number on Levees: it shows how many you have left.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 8 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To plan, watch the number on Levees: it shows how many you have left.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-a5p5-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-open-aff-1",
+      "section": "W-FR",
+      "where": "Context slide 2 of the open deck (features/context.ts), only with context=1, after the slide's sentences (W-CX-open-2-body, W-CX-open-3-body, W6-no-damage). Slide lines, not tour captions; tour-open stays wordless (the owner approved this placement in round 3). Line 1 of 3.",
+      "a": "\"To compare times, open the Maps tab and press Past, Present or Future.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 9 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To compare times, open the Maps tab and press Past, Present or Future.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-open-aff-1 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-open-aff-2",
+      "section": "W-FR",
+      "where": "Context slide 2 of the open deck (features/context.ts), only with context=1, after the slide's sentences (W-CX-open-2-body, W-CX-open-3-body, W6-no-damage). Slide lines, not tour captions; tour-open stays wordless (the owner approved this placement in round 3). Line 2 of 3.",
+      "a": "\"To keep track, save your ideas and your runs in your notebook.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 9 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To keep track, save your ideas and your runs in your notebook.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-open-aff-2 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
+    },
+    {
+      "id": "W-FR-open-aff-3",
+      "section": "W-FR",
+      "where": "Context slide 2 of the open deck (features/context.ts), only with context=1, after the slide's sentences (W-CX-open-2-body, W-CX-open-3-body, W6-no-damage), only where companion= gives the page a Lab tab. Slide lines, not tour captions; tour-open stays wordless (the owner approved this placement in round 3). Line 3 of 3.",
+      "a": "\"To see what happens under the ground, try the Lab tab.\"",
+      "b": "",
+      "source": "docs/pedagogy/review/framing-flood-2026-12-09.md, section 9 (plan 020 unit F1's draft), verbatim.",
+      "flag": "fact",
+      "text": "To see what happens under the ground, try the Lab tab.",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-09, verbatim: \"Decisions review: answers (untouched items = best guess)\" (plan 020, \"Owner's decisions review, round 3 (2026-12-09, verbatim)\"). W-FR-open-aff-3 was untouched, so it takes the F1 sheet's best guess (docs/pedagogy/review/framing-flood-2026-12-09.md): approve."
+      }
     }
   ]
 }

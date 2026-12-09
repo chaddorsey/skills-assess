@@ -60,6 +60,13 @@
 //    document's `claimTest` (rows W-CT-*, the words of "Test this" on an answered statement card and of the new "I think"
 //    card it opens; all draft), each row written by rowLine. Their own key, not `claimCards`: the claim cards are
 //    refused while any W-CL row may not be shown. Neither the flood table, the other tables nor the sheet changes.
+//  - packages/contracts/src/statements/scaffold-wording-flood-framing.ts (plan 020, unit FR2): FLOOD_FRAMING_WORDS, the
+//    authored document's `framing` (rows W-FR-*, the framing lines of the flood activity pages: frame lines on the
+//    question card, affordance captions on page-tour steps, the a3p4 and a5p5 invitations and the open deck's slide-2
+//    lines; docs/pedagogy/review/framing-flood-2026-12-09.md, approved in plan 020's round 3), each row written by
+//    rowLine. Draft, approved or withdrawn; an approved row's text is the words of its A or B cell, or words its
+//    approvedBy answer quotes exactly (the owner's own text, as a2p1's frame). Neither the flood table, the other tables
+//    nor the sheet changes.
 //  - packages/contracts/src/statements/scaffold-wording-flood-prove.ts (plan 020, unit PW1): FLOOD_PROVE_WORDS, the
 //    authored document's `prove` (rows W-PW-*, the words of the "Prove me wrong" card, features/prove.ts), each row
 //    written by rowLine. Neither the flood table, the other tables nor the sheet changes. Its heading is the owner's own
@@ -125,6 +132,8 @@ export const CLAIM_CARDS_TS_OUT = 'packages/contracts/src/statements/scaffold-wo
 export const CLAIM_TEST_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-claim-test.ts';
 // Plan 020, unit PW1: the "Prove me wrong" card's rows' table.
 export const PROVE_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-flood-prove.ts';
+// Plan 020, unit FR2: the framing rows' table.
+export const FRAMING_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-flood-framing.ts';
 // Plan 019, unit R2: the wildfire resource wording.
 export const WILDFIRE_AUTHORED = 'docs/pedagogy/store/authored/scaffold-wording-wildfire.json';
 export const WILDFIRE_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-wildfire.ts';
@@ -298,6 +307,26 @@ export function checkTable(doc, readFile = readRoot) {
       for (const r of doc.prove) if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a Prove me wrong row is ${r.status}; PW1 drafts them, and only the owner's marks change a status`);
     }
   }
+  // Plan 020, unit FR2: the framing rows (W-FR-*), under their own key, checked by W0's rules (ids unique across every
+  // list). A row is a draft, approved (round 3) or withdrawn (a line the best guess drops). An approved row's words are
+  // its A cell's or its B cell's (the owner chose a drafted option), or words its approvedBy answer quotes exactly (the
+  // owner's own text: W-FR-a2p1-frame), as the wildfire table's D2 rule: no words are written that no one approved.
+  if (doc.framing !== undefined) {
+    if (!Array.isArray(doc.framing)) e('framing is not a list');
+    else {
+      checkRows(doc.framing, { idRe: FRAMING_ID, idShape: 'W-FR-<name>', sections: new Set([FRAMING_SECTION]), seen, statementWords, readFile, e });
+      for (const r of doc.framing) {
+        if (![...DRAFT_OR_APPROVED, 'withdrawn'].includes(r.status)) e(`${r.id}: a framing row is ${r.status}; F1 drafts them, and only the owner's marks change a status`);
+        if (r.statement !== undefined) e(`${r.id}: a framing row names no statement`);
+        if ((r.parts || []).length) e(`${r.id}: a framing row is one line (no parts)`);
+        if (r.status === 'approved' && typeof r.text === 'string') {
+          const cells = [wordsOfCell(r.a || '').text, wordsOfCell(r.b || '').text];
+          const quoted = typeof r.approvedBy?.answer === 'string' && r.approvedBy.answer.includes(`"${r.text}"`);
+          if (!cells.includes(r.text) && !quoted) e(`${r.id}: approved text is neither its A or B cell's words nor words its approvedBy answer quotes`);
+        }
+      }
+    }
+  }
   for (const s of doc.sections || []) if (!/^W\d+$/.test(s.id)) e(`section id "${s.id}"`);
   if (typeof doc.sheet !== 'string' || !doc.sheet.startsWith('docs/pedagogy/review/') || doc.sheet === doc.drafting) e(`sheet "${doc.sheet}" must be a new file under docs/pedagogy/review/, not the drafting sheet`);
   return errs;
@@ -335,6 +364,9 @@ export const LAB_LINK_SECTION = 'W-LK';
 // Plan 020, unit CX1: the context rows' id form and section.
 export const CONTEXT_ID = /^W-CX-[a-z0-9-]+$/;
 export const CONTEXT_SECTION = 'W-CX';
+// Plan 020, unit FR2: the framing rows' id form and section.
+export const FRAMING_ID = /^W-FR-[a-z0-9-]+$/;
+export const FRAMING_SECTION = 'W-FR';
 // Plan 020, unit PW1: the "Prove me wrong" card's rows' id form and section.
 export const PROVE_ID = /^W-PW-[a-z0-9-]+$/;
 export const PROVE_SECTION = 'W-PW';
@@ -721,6 +753,29 @@ export function renderClaimTestTs(doc) {
   return L.join('\n');
 }
 
+// Plan 020, unit FR2: FLOOD_FRAMING_WORDS, the framing lines (the authored document's `framing`), each written by
+// rowLine.
+export function renderFramingTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\` (its \`framing\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 020, unit FR2: the framing lines of the flood activity pages (docs/pedagogy/review/framing-flood-2026-12-09.md;',
+    '// approved in plan 020\'s round 3), rows W-FR-*: frame lines on the question card of the context deck (context=1),',
+    '// affordance captions on page-tour steps (tour=1), the a3p4 and a5p5 invitations (glosses=1 and the question card) and',
+    '// the open deck\'s slide-2 lines. Read through apps/activity/src/features/scaffold-words.ts: approved rows always, a',
+    '// draft only with drafts=1 and marked, a withdrawn row never.',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const FLOOD_FRAMING_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.framing ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
 // Plan 020, unit PW1: FLOOD_PROVE_WORDS, the words of the "Prove me wrong" card (the authored document's `prove`), each
 // written by rowLine.
 export function renderProveTs(doc) {
@@ -1033,19 +1088,19 @@ export function build(readFile = readRoot) {
   const wildfire = JSON.parse(readFile(WILDFIRE_AUTHORED));
   const errs = [...checkTable(doc, readFile), ...checkCommon(common, doc), ...checkWildfireTable(wildfire, readFile)];
   if (errs.length) throw new Error(errs.join('\n'));
-  return { doc, ts: renderTs(doc), sheet: renderSheet(doc), common, commonTs: renderCommonTs(common, doc), startersTs: renderStartersTs(doc), companionsTs: renderCompanionsTs(doc), labStartersTs: renderLabStartersTs(doc), labRunCardTs: renderLabRunCardTs(doc), labChoicesTs: renderLabChoicesTs(doc), labLinkTs: renderLabLinkTs(doc), questionWordsTs: renderQuestionWordsTs(doc), notebookTs: renderNotebookTs(doc), contextTs: renderContextTs(doc), proveTs: renderProveTs(doc), claimCardsTs: renderClaimCardsTs(doc), claimTestTs: renderClaimTestTs(doc), wildfireTs: renderWildfireTs(wildfire), wildfireGlossTs: renderWildfireGlossTs(wildfire), wildfire, wildfireRunLabelsTs: renderWildfireRunLabelsTs(wildfire), wildfireRunLabelsSheet: renderWildfireRunLabelsSheet(wildfire), wildfireEngineDraftsTs: renderWildfireEngineDraftsTs(wildfire), wildfireEngineDraftsSheet: renderWildfireEngineDraftsSheet(wildfire) };
+  return { doc, ts: renderTs(doc), sheet: renderSheet(doc), common, commonTs: renderCommonTs(common, doc), startersTs: renderStartersTs(doc), companionsTs: renderCompanionsTs(doc), labStartersTs: renderLabStartersTs(doc), labRunCardTs: renderLabRunCardTs(doc), labChoicesTs: renderLabChoicesTs(doc), labLinkTs: renderLabLinkTs(doc), questionWordsTs: renderQuestionWordsTs(doc), notebookTs: renderNotebookTs(doc), contextTs: renderContextTs(doc), proveTs: renderProveTs(doc), claimCardsTs: renderClaimCardsTs(doc), claimTestTs: renderClaimTestTs(doc), framingTs: renderFramingTs(doc), wildfireTs: renderWildfireTs(wildfire), wildfireGlossTs: renderWildfireGlossTs(wildfire), wildfire, wildfireRunLabelsTs: renderWildfireRunLabelsTs(wildfire), wildfireRunLabelsSheet: renderWildfireRunLabelsSheet(wildfire), wildfireEngineDraftsTs: renderWildfireEngineDraftsTs(wildfire), wildfireEngineDraftsSheet: renderWildfireEngineDraftsSheet(wildfire) };
 }
 
 export function run(readFile = readRoot, root = ROOT) {
-  const { doc, ts, sheet, commonTs, startersTs, companionsTs, labStartersTs, labRunCardTs, labChoicesTs, labLinkTs, questionWordsTs, notebookTs, contextTs, proveTs, claimCardsTs, claimTestTs, wildfireTs, wildfireGlossTs, wildfire, wildfireRunLabelsTs, wildfireRunLabelsSheet, wildfireEngineDraftsTs, wildfireEngineDraftsSheet } = build(readFile);
+  const { doc, ts, sheet, commonTs, startersTs, companionsTs, labStartersTs, labRunCardTs, labChoicesTs, labLinkTs, questionWordsTs, notebookTs, contextTs, proveTs, claimCardsTs, claimTestTs, framingTs, wildfireTs, wildfireGlossTs, wildfire, wildfireRunLabelsTs, wildfireRunLabelsSheet, wildfireEngineDraftsTs, wildfireEngineDraftsSheet } = build(readFile);
   const runLabelOut = wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, wildfireRunLabelsTs], [wildfire.runLabelsSheet, wildfireRunLabelsSheet]] : [];
   // Plan 020, unit WF2: the engine draft rows' table and review line.
   if (wildfire.engineDrafts !== undefined) runLabelOut.push([WILDFIRE_ENGINE_DRAFTS_TS_OUT, wildfireEngineDraftsTs], [wildfire.engineDraftsSheet, wildfireEngineDraftsSheet]);
-  for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet], [COMMON_TS_OUT, commonTs], [STARTERS_TS_OUT, startersTs], [COMPANIONS_TS_OUT, companionsTs], [LAB_STARTERS_TS_OUT, labStartersTs], [LAB_RUN_CARD_TS_OUT, labRunCardTs], [LAB_CHOICES_TS_OUT, labChoicesTs], [LAB_LINK_TS_OUT, labLinkTs], [QUESTION_WORDS_TS_OUT, questionWordsTs], [NOTEBOOK_TS_OUT, notebookTs], [CONTEXT_TS_OUT, contextTs], [PROVE_TS_OUT, proveTs], [CLAIM_CARDS_TS_OUT, claimCardsTs], [CLAIM_TEST_TS_OUT, claimTestTs], [WILDFIRE_TS_OUT, wildfireTs], [WILDFIRE_GLOSS_TS_OUT, wildfireGlossTs], ...runLabelOut]) {
+  for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet], [COMMON_TS_OUT, commonTs], [STARTERS_TS_OUT, startersTs], [COMPANIONS_TS_OUT, companionsTs], [LAB_STARTERS_TS_OUT, labStartersTs], [LAB_RUN_CARD_TS_OUT, labRunCardTs], [LAB_CHOICES_TS_OUT, labChoicesTs], [LAB_LINK_TS_OUT, labLinkTs], [QUESTION_WORDS_TS_OUT, questionWordsTs], [NOTEBOOK_TS_OUT, notebookTs], [CONTEXT_TS_OUT, contextTs], [PROVE_TS_OUT, proveTs], [CLAIM_CARDS_TS_OUT, claimCardsTs], [CLAIM_TEST_TS_OUT, claimTestTs], [FRAMING_TS_OUT, framingTs], [WILDFIRE_TS_OUT, wildfireTs], [WILDFIRE_GLOSS_TS_OUT, wildfireGlossTs], ...runLabelOut]) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
   }
-  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, QUESTION_WORDS_TS_OUT, NOTEBOOK_TS_OUT, CONTEXT_TS_OUT, PROVE_TS_OUT, CLAIM_CARDS_TS_OUT, CLAIM_TEST_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f)];
+  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, QUESTION_WORDS_TS_OUT, NOTEBOOK_TS_OUT, CONTEXT_TS_OUT, PROVE_TS_OUT, CLAIM_CARDS_TS_OUT, CLAIM_TEST_TS_OUT, FRAMING_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f)];
 }
 
 export function checkCommitted(readFile = readRoot) {
@@ -1056,7 +1111,7 @@ export function checkCommitted(readFile = readRoot) {
     return String(err.message).split('\n');
   }
   const errs = [];
-  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet], [COMMON_TS_OUT, out.commonTs], [STARTERS_TS_OUT, out.startersTs], [COMPANIONS_TS_OUT, out.companionsTs], [LAB_STARTERS_TS_OUT, out.labStartersTs], [LAB_RUN_CARD_TS_OUT, out.labRunCardTs], [LAB_CHOICES_TS_OUT, out.labChoicesTs], [LAB_LINK_TS_OUT, out.labLinkTs], [QUESTION_WORDS_TS_OUT, out.questionWordsTs], [NOTEBOOK_TS_OUT, out.notebookTs], [CONTEXT_TS_OUT, out.contextTs], [PROVE_TS_OUT, out.proveTs], [CLAIM_CARDS_TS_OUT, out.claimCardsTs], [CLAIM_TEST_TS_OUT, out.claimTestTs], [WILDFIRE_TS_OUT, out.wildfireTs], [WILDFIRE_GLOSS_TS_OUT, out.wildfireGlossTs], ...(out.wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, out.wildfireRunLabelsTs], [out.wildfire.runLabelsSheet, out.wildfireRunLabelsSheet]] : []), ...(out.wildfire.engineDrafts !== undefined ? [[WILDFIRE_ENGINE_DRAFTS_TS_OUT, out.wildfireEngineDraftsTs], [out.wildfire.engineDraftsSheet, out.wildfireEngineDraftsSheet]] : [])]) {
+  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet], [COMMON_TS_OUT, out.commonTs], [STARTERS_TS_OUT, out.startersTs], [COMPANIONS_TS_OUT, out.companionsTs], [LAB_STARTERS_TS_OUT, out.labStartersTs], [LAB_RUN_CARD_TS_OUT, out.labRunCardTs], [LAB_CHOICES_TS_OUT, out.labChoicesTs], [LAB_LINK_TS_OUT, out.labLinkTs], [QUESTION_WORDS_TS_OUT, out.questionWordsTs], [NOTEBOOK_TS_OUT, out.notebookTs], [CONTEXT_TS_OUT, out.contextTs], [PROVE_TS_OUT, out.proveTs], [CLAIM_CARDS_TS_OUT, out.claimCardsTs], [CLAIM_TEST_TS_OUT, out.claimTestTs], [FRAMING_TS_OUT, out.framingTs], [WILDFIRE_TS_OUT, out.wildfireTs], [WILDFIRE_GLOSS_TS_OUT, out.wildfireGlossTs], ...(out.wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, out.wildfireRunLabelsTs], [out.wildfire.runLabelsSheet, out.wildfireRunLabelsSheet]] : []), ...(out.wildfire.engineDrafts !== undefined ? [[WILDFIRE_ENGINE_DRAFTS_TS_OUT, out.wildfireEngineDraftsTs], [out.wildfire.engineDraftsSheet, out.wildfireEngineDraftsSheet]] : [])]) {
     let have = null;
     try { have = readFile(f); } catch { /* missing */ }
     if (have !== t) errs.push(`W0: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
