@@ -11,7 +11,8 @@ import { simByKey } from "../index";
 import { resolveFrame, simUrl } from "../../sim-frame";
 import { surfaceTables } from "../../features/actions";
 import { erAdapter, erQuery, ER_PAGES } from "./adapter";
-import { erLayout, ER_ANCHORS_BY_MODEL } from "./layout";
+import { erLayout, ER_ANCHORS_BY_MODEL, ER_TOOLBAR_BY_MODEL } from "./layout";
+import { erGraphRead, erRegionLocator } from "@hazbot/sim-host/sims/evolution-readiness";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../../../../..");
@@ -23,8 +24,13 @@ interface Incarnation {
 const MANIFEST: readonly Incarnation[] = JSON.parse(readFileSync(path.join(HERE, "incarnations.json"), "utf8")).incarnations;
 
 // shell/markup.js is a classic browser script that sets window.ErMarkup; run it against a bare object.
-const markup = (): { PAGES: readonly { id: string; body: string }[] } => {
-  const win: { ErMarkup?: { PAGES: readonly { id: string; body: string }[] } } = {};
+// Plan 022, unit ER4: `toolbar(id)` is unit ER5's (the toolbar's [{testid, label}] per page); absent before ER5.
+interface ErMarkupShape {
+  PAGES: readonly { id: string; body: string }[];
+  toolbar?: (id: string) => readonly { testid: string; label: string }[];
+}
+const markup = (): ErMarkupShape => {
+  const win: { ErMarkup?: ErMarkupShape } = {};
   new Function("window", readFileSync(path.join(HERE, "shell", "markup.js"), "utf8"))(win);
   return win.ErMarkup!;
 };
@@ -73,7 +79,13 @@ describe("the Evolution Readiness adapter", () => {
     // are present since ER3 and asserted present here.
     for (const name of ["runLifecycle", "runData", "runPhase", "studentActs"] as const) expect(erAdapter[name], name).toBeDefined();
     expect(erAdapter.studentActs).toBe(ER_STUDENT_ACTS);
-    const absent = ["graphRead", "regions", "camera", "highlight", "predicates", "engine", "facts", "curriculum", "runRecord"] as const;
+    // Plan 022, unit ER4 (the members ER4 adds move with the unit; was: ["graphRead", "regions", "camera", ...] here and
+    // `expect("reachControls" in erLayout).toBe(false)` below): graphRead and regions are present since ER4 (sim-host's
+    // erGraphRead and erRegionLocator), and the layout's reachControls is true; asserted here.
+    expect(erAdapter.graphRead).toBe(erGraphRead);
+    expect(erAdapter.regions).toBe(erRegionLocator);
+    expect(erLayout.reachControls).toBe(true);
+    const absent = ["camera", "highlight", "predicates", "engine", "facts", "curriculum", "runRecord"] as const;
     for (const name of absent) {
       expect(name in erAdapter, name).toBe(false);
       expect(erAdapter[name], name).toBeUndefined();
@@ -82,7 +94,6 @@ describe("the Evolution Readiness adapter", () => {
     for (const name of ["runCapture", "graphControl", "scripts", "starterVocabulary", "marks"] as const) {
       expect(name in erAdapter, name).toBe(false);
     }
-    expect("reachControls" in erLayout).toBe(false);
   });
 
   it("its vocabulary is the contracts tables", () => {
@@ -105,14 +116,35 @@ describe("the Evolution Readiness adapter", () => {
     expect([...listed].sort()).toEqual(Object.keys(ER_ANCHORS).sort());
   });
 
-  it("each incarnation's anchors are play, pause, reset and exactly the data-testids its markup writes, in order", () => {
+  // Plan 022, unit ER4 (named in ER4's brief: "extend that test"; was: `toEqual(["play", "pause", "reset", ...written])`
+  // on the whole list): the list is play, pause, reset, then the toolbar's other buttons (layout's ER_TOOLBAR_BY_MODEL),
+  // then exactly the data-testids the markup writes. The toolbar part is checked against markup.js's own
+  // `ErMarkup.toolbar(id)` in the next test, which is skipped until unit ER5's markup.js (which defines it) is merged.
+  it("each incarnation's anchors are play, pause, reset, its toolbar's other buttons, and exactly the data-testids its markup writes, in order", () => {
     const pages = markup().PAGES;
     expect(pages.map((p) => p.id)).toEqual([...ER_INCARNATION_IDS]);
     for (const p of pages) {
+      const id = p.id as (typeof ER_INCARNATION_IDS)[number];
       const written = [...p.body.matchAll(/data-testid="([^"]+)"/g)].map((m) => m[1]);
-      expect(ER_ANCHORS_BY_MODEL[p.id as (typeof ER_INCARNATION_IDS)[number]], p.id).toEqual(["play", "pause", "reset", ...written]);
+      expect(ER_ANCHORS_BY_MODEL[id], p.id).toEqual(["play", "pause", "reset", ...ER_TOOLBAR_BY_MODEL[id], ...written]);
     }
   });
+
+  const hasToolbar = typeof markup().toolbar === "function";
+  it.skipIf(!hasToolbar)(
+    hasToolbar
+      ? "each incarnation's toolbar anchors are exactly ErMarkup.toolbar(id)'s testids beyond play, pause and reset, in its order"
+      : "SKIPPED until unit ER5 is merged: markup.js has no ErMarkup.toolbar(id) to check the toolbar anchors against",
+    () => {
+      const m = markup();
+      for (const id of ER_INCARNATION_IDS) {
+        const own = m.toolbar!(id).map((b) => b.testid);
+        expect(own.slice(0, 2), id).toEqual(["play", "pause"]);
+        expect(own.at(-1), id).toBe("reset");
+        expect(own.filter((t) => !["play", "pause", "reset"].includes(t)), id).toEqual([...ER_TOOLBAR_BY_MODEL[id]]);
+      }
+    },
+  );
 });
 
 describe("the three captured log streams (fixtures/evolution-readiness/log-stream-<page>.jsonl)", () => {

@@ -13,15 +13,18 @@
 // ModelStopped {by: "model"} or ModelReset) and studentActs (contracts ER_STUDENT_ACTS). The seed and
 // the state hook are the shell's (`./shell/random.js`, `./shell/run.js`), read in the frame by
 // sim-host's `readErState` (`@hazbot/sim-host/sims/evolution-readiness`).
+// Present since ER4 (K11): graphRead (the shell's charts through `window.hazbotGraph`) and regions (the
+// named places of contracts ER_REGION_NAMES, projected in 2D through the field's canvas), both from
+// `@hazbot/sim-host/sims/evolution-readiness` by way of `./layout.ts` (`erSurface`); the layout's
+// `reachControls`; and the toolbar's add, remove and tool buttons as anchors (contracts ER_ANCHORS).
 // Absent (plan 004 K7: absent, not stubbed), so the page refuses every action that needs one, naming
-// it: graphRead, regions, reachControls (ER4);
-// graphControl, highlight, camera (never: plan 022 K11); predicates, engine, facts, curriculum,
+// it: graphControl, highlight, camera (never: plan 022 K11; so `openGraph` is refused); predicates, engine, facts, curriculum,
 // starterVocabulary, scripts (the parallel session's, plan 022 section 6); runCapture, runRecord
 // (not in plan 022, K11).
 
 import { ER_ANCHORS, ER_GRAPH_SERIES, ER_KEY, ER_REGION_NAMES, ER_STUDENT_ACTS, type ErPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary } from "@hazbot/contracts";
 import data from "./pages.json";
-import { erLayout } from "./layout";
+import { erLayout, erSurface } from "./layout";
 import { erRunLifecycle } from "./run-lifecycle";
 import { erRunData } from "./run-data";
 import { erRunPhases } from "./run-phase";
@@ -57,6 +60,8 @@ export const erAdapter: SimAdapter<ErParts> = {
   vocabulary,
   pages: { list: ER_PAGES, query: erQuery },
   layout: erLayout,
+  // Plan 022, unit ER4 (K11): graphRead and regions.
+  ...erSurface,
   // Plan 022, unit ER3 (K11): runs from the shell's events, their (empty) setup and how they ended, and the phase.
   runLifecycle: erRunLifecycle,
   runData: erRunData,

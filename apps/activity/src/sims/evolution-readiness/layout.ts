@@ -1,23 +1,67 @@
-// The Evolution Readiness layout (plan 022, unit ER2).
+// The Evolution Readiness layout (plan 022, unit ER2; ER4 adds `reachControls`, the toolbar's other anchors and the
+// surface members).
 //
 // No bottom bar of wildfire's and flood's kind and no panel: the library's toolbar sits beside or
 // under the model's field inside our shell, and each incarnation's own controls sit around it
 // (shell/markup.js), as Connected Bio's and the Lab's do. With an empty bar and no panel every anchor
-// is a control to `standingSpot` (features/actions.ts). `reachControls` is ER4's (plan 022 ER4 Files),
-// so it is not set here.
+// is a control to `standingSpot` (features/actions.ts). Plan 022, unit ER4: `reachControls` (plan 004
+// amendment 95(b), as the Lab's and Connected Bio's) makes Hazbot stand so its hand ends beside the
+// control's edge.
 //
 // `anchorsByModel`: which of ER_ANCHORS's ids exist on each incarnation (the frame's document holds
-// exactly one element for each): the toolbar's `play`, `pause` and `reset` on all 24, then that
-// incarnation's own controls in the order its markup writes them. A curriculum page reads the list
-// of the incarnation its `params.model` names. adapter.test.ts holds each list to markup.js (every
-// `data-testid` the incarnation's markup writes, and no other), and every id to ER_ANCHORS (K3).
+// exactly one element for each): the toolbar's `play`, `pause` and `reset` on all 24, then (ER4) the
+// toolbar's other buttons in the library's order, then that incarnation's own controls in the order its
+// markup writes them. A curriculum page reads the list of the incarnation its `params.model` names.
+// adapter.test.ts holds each list to markup.js (every `data-testid` the incarnation's markup writes, and
+// no other; the toolbar's against `ErMarkup.toolbar(id)` once unit ER5's markup.js has it), and every id
+// to ER_ANCHORS (K3).
+//
+// `erSurface` (ER4): the optional adapter members, from `@hazbot/sim-host/sims/evolution-readiness`:
+// `graphRead` (the shell's charts through `window.hazbotGraph`, K7) and `regions` (the named places,
+// projected in 2D through the field's canvas, as the Lab's). Never present: graphControl, highlight,
+// camera (plan 022 K11).
 
 import type { ErIncarnationId, SimLayout } from "@hazbot/contracts";
+import { erGraphRead, erRegionLocator } from "@hazbot/sim-host/sims/evolution-readiness";
 
 const TOOLBAR = ["play", "pause", "reset"] as const;
 const MOUNTAINS = ["mountains5", "mountains4", "mountains3", "mountains2", "mountains1"] as const;
 const HIGHLIGHT = ["highlight-none", "highlight-big", "highlight-medium", "highlight-small"] as const;
 const KEYPAD = ["up", "left", "right", "down", "hunger-slider"] as const;
+
+// Plan 022, unit ER4: the library's toolbar buttons other than play, pause and reset, per incarnation, in the library's
+// order (add buttons, each followed by its remove button where the model has one, then the tools). The ids are unit
+// ER5's, which tags them (shell/markup.js `TOOLBARS`, read through `ErMarkup.toolbar(id)`; shell/shell.js sets them as
+// the library builds the toolbar). Copied from ER5's draft (branch `er5-chrome` at 5db778b): every testid
+// `ErMarkup.toolbar(id)` gives there, without play, pause and reset. adapter.test.ts compares this table with
+// `ErMarkup.toolbar` once ER5's markup.js is on this branch.
+const SEEDS_3 = ["add-seeds-1", "add-seeds-2", "add-seeds-3"] as const;
+export const ER_TOOLBAR_BY_MODEL: { readonly [M in ErIncarnationId]: readonly string[] } = {
+  "five-sunlight-one-plant": ["add-seeds"],
+  "five-sunlight-three-plants": SEEDS_3,
+  "five-sunlight-three-plants-graph": SEEDS_3,
+  "five-water-three-plants": ["add-seeds-x", "add-seeds-y", "add-seeds-z", "info", "carry"],
+  "field-three-plants-breed-true": [...SEEDS_3, "info"],
+  "three-sunlight": ["add-seeds", "info", "carry"],
+  "field-one-plant-one-sunlight": ["add-seeds", "info"],
+  "field-one-plant-variation": ["add-seeds", "info"],
+  "field-water-one-plant-variation": ["add-seeds", "info"],
+  "rabbit-controllable": [],
+  "rabbit-controllable-multi": [],
+  "hawk-controllable": [],
+  "hawk-rabbit-evolution": ["add-grass", "add-rabbits", "add-hawks", "info"],
+  "mountain-sunlight-variation": ["add-seeds", "info"],
+  "mountain-sunlight-variation-chart": ["add-seeds", "info"],
+  "grass-variation": ["add-grass"],
+  "grass-rabbits-variation": ["add-grass-a", "add-grass-b", "add-grass-c"],
+  "dam-plants-rabbits": ["add-grass", "add-rabbits", "info"],
+  "dam-plants-rabbits-reverse": ["info"],
+  "super-model-foxes-open": ["add-grass", "remove-grass", "add-rabbits", "remove-rabbits", "add-hawks", "remove-hawks", "add-foxes", "remove-foxes", "info"],
+  "super-model-no-foxes": ["add-grass", "remove-grass", "add-rabbits", "remove-rabbits", "add-hawks", "remove-hawks", "info"],
+  "dam-plants": ["add-grass", "info"],
+  "hawk-rabbit-snow": ["add-white", "add-brown", "info"],
+  "hawk-rabbit-brown": ["add-rabbits", "info"],
+};
 
 const own: { readonly [M in ErIncarnationId]: readonly string[] } = {
   "five-sunlight-one-plant": [],
@@ -48,11 +92,24 @@ const own: { readonly [M in ErIncarnationId]: readonly string[] } = {
 };
 
 export const ER_ANCHORS_BY_MODEL: { readonly [M in ErIncarnationId]: readonly string[] } = Object.fromEntries(
-  Object.entries(own).map(([m, ids]) => [m, [...TOOLBAR, ...ids]]),
+  Object.entries(own).map(([m, ids]) => [m, [...TOOLBAR, ...ER_TOOLBAR_BY_MODEL[m as ErIncarnationId], ...ids]]),
 ) as unknown as { readonly [M in ErIncarnationId]: readonly string[] };
 
-export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL } = {
+export const erLayout: SimLayout & { readonly anchorsByModel: typeof ER_ANCHORS_BY_MODEL; readonly reachControls: true } = {
   barControls: [],
   panel: null,
   anchorsByModel: ER_ANCHORS_BY_MODEL,
+  // Plan 022, unit ER4.
+  reachControls: true,
+};
+
+export interface ErSurface {
+  readonly graphRead?: unknown;
+  readonly regions?: unknown;
+}
+
+// Plan 022, unit ER4: graph read and regions (K11).
+export const erSurface: ErSurface = {
+  graphRead: erGraphRead,
+  regions: erRegionLocator,
 };
