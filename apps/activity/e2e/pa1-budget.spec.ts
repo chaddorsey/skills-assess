@@ -3,7 +3,8 @@
 // situations table on (the URL of flood-situations.spec.ts: `opening=beside` lets a card come at a pause, before any
 // run is completed), the student makes two runs on ONE visit, each paused past its peak:
 //  1. Heavy rain, Long (3-day) storm, paused past hour 96: within 25 s one rules support, R-card for ST-F-042 (as
-//     flood-situations.spec.ts; ST-F-001's card is refused, not a statement of a2p1). The student answers it.
+//     flood-situations.spec.ts; ST-F-001's card is refused, not a statement of a2p1). The student answers it
+//     (Wonder: no run has finished, so Agree and Disagree are disabled).
 //  2. Restart; Heavy rain, Medium (2-day) storm, paused past hour 72 (the cohort's measured peak for this key,
 //     docs/analysis/flood-data/B1-replay.md): within 25 s a SECOND rules support, R-card for ST-F-005, a claim of
 //     a2p1's own (pages: a2p1), delivered ahead of the revisit of ST-F-042 (a repeat: pages a1p7, a2p1, a5p2), which
@@ -100,12 +101,13 @@ test("pa1 budget: two runs on a2p1 on one visit, each settling a different claim
   await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-F-042");
   await page.getByTestId("statement-card").screenshot({ path: new URL("01-run1-card-ST-F-042.png", SHOTS).pathname });
 
-  // The student answers it (agree, not seen yet; skips the "Why?").
-  await page.getByTestId("statement-agree").click();
-  await page.getByTestId("statement-not-seen").click();
-  const why = page.getByTestId("statement-why-skip");
-  if (await why.isVisible().catch(() => false)) await why.click();
-  await expect.poll(async () => (await record(page)).some((e) => e.kind === "statement" && e.statementId === "ST-F-042" && e.response === "agree"), { timeout: 10_000 }).toBe(true);
+  // The student answers it. No run has finished (run 1 is paused), so Agree and Disagree are disabled and the card
+  // offers Wonder: the student wonders, as flood-signs.spec.ts does (the four blanks, then Save).
+  await page.getByTestId("statement-wonder").click();
+  for (const k of ["if", "then", "will", "because"]) await page.getByTestId(`statement-frame-${k}`).fill("an invented blank");
+  await page.getByTestId("statement-save-prediction").click();
+  await expect(page.getByTestId("statement-status")).toHaveText("Saved. You can answer again.");
+  await expect.poll(async () => (await record(page)).some((e) => e.kind === "statement" && e.statementId === "ST-F-042" && e.response !== null), { timeout: 10_000 }).toBe(true);
 
   // Restart, then run 2: Heavy, Medium (2 days), paused past hour 72.
   await clickCentre(page, sim.locator('[data-testid="restart-button"]'));
