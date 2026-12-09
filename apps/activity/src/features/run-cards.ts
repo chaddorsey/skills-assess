@@ -165,9 +165,17 @@ export function itemsInClaims(entries: readonly EvidenceEntry[], runStarts: Read
   const out = new Set<string>();
   const byStart = new Map<number, string>();
   for (const s of shelfItems) if (s.itemKind === "run") byStart.set(s.startedSeq, s.item);
-  const attach = new Map<string, boolean>();
+  // Plan 020, unit CL1: an attachment to one of the notebook's claim cards is keyed by its claim as well, so detaching an
+  // item from one claim leaves it in the others. An attachment to an idea without a claim is keyed by the item alone,
+  // as before.
+  const claimOf = new Map<number, string>();
+  const attach = new Map<string, { item: string; on: boolean }>();
   for (const e of entries) {
-    if (e.kind === "attachment") attach.set(e.item, e.op !== "detach");
+    if (e.kind === "thinking" && e.claim !== undefined) claimOf.set(e.seq, e.claim);
+    if (e.kind === "attachment") {
+      const claim = claimOf.get(e.thinkingSeq);
+      attach.set(claim === undefined ? e.item : `${e.item}\u0000${claim}`, { item: e.item, on: e.op !== "detach" });
+    }
     const refs = (e.kind === "statement" || e.kind === "thinking") && "evidence" in e && Array.isArray(e.evidence) ? e.evidence : [];
     for (const r of refs as readonly { kind: string; item?: unknown; run?: unknown }[]) {
       if (r.kind === "item" && typeof r.item === "string") out.add(r.item);
@@ -178,7 +186,7 @@ export function itemsInClaims(entries: readonly EvidenceEntry[], runStarts: Read
       }
     }
   }
-  for (const [item, on] of attach) if (on) out.add(item);
+  for (const { item, on } of attach.values()) if (on) out.add(item);
   return out;
 }
 
