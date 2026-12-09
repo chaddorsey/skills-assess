@@ -37,8 +37,8 @@ describe("SC1: a triad at a pause past the peak, ahead of a plain card", () => {
       "R-first-run:3 suppressed: did it unaided first (a run started)",
       "R-slider:5 suppressed: did it unaided first (a run started)",
       "R-triad:14:TR-F-05 delivered",
-      "R-card:14 suppressed: budget: one card already this visit",
-      "R-card:14 suppressed: budget: one card already this visit",
+      "R-card:14 suppressed: budget: one card already this run", // Plan 020, unit PA1 (per run): was "... already this visit"
+      "R-card:14 suppressed: budget: one card already this run", // Plan 020, unit PA1 (per run): was "... already this visit"
     ]);
     const t = r.decisions.find((d) => d.candidate.row === "R-triad")!;
     expect(t.at).toBe(pauseOf(es).at + 20_000);
@@ -58,8 +58,8 @@ describe("SC1: a triad at a pause past the peak, ahead of a plain card", () => {
     const r = run(es, { ...ALL, decisions: { d5: "first-come" } });
     expect(dec(r).filter((d) => d.startsWith("R-triad") || d.startsWith("R-card"))).toEqual([
       "R-triad:14:TR-F-05 delivered",
-      "R-card:14 suppressed: budget: one card already this visit",
-      "R-card:14 suppressed: budget: one card already this visit",
+      "R-card:14 suppressed: budget: one card already this run", // Plan 020, unit PA1 (per run): was "... already this visit"
+      "R-card:14 suppressed: budget: one card already this run", // Plan 020, unit PA1 (per run): was "... already this visit"
     ]);
   });
 
@@ -94,13 +94,13 @@ describe("SC1: a triad at a pause past the peak, ahead of a plain card", () => {
       "R-first-run:3 suppressed: did it unaided first (a run started)",
       "R-slider:5 suppressed: did it unaided first (a run started)",
       "R-card:14 delivered",
-      "R-card:14 suppressed: budget: one card already this visit",
-      "R-triad:14:TR-F-05 suppressed: budget: one card already this visit",
+      "R-card:14 suppressed: budget: one card already this run", // Plan 020, unit PA1 (per run): was "... already this visit"
+      "R-triad:14:TR-F-05 suppressed: budget: one card already this run", // Plan 020, unit PA1 (per run): was "... already this visit"
     ]);
   });
 
   it("without triads (no triadPoseable) the decisions are exactly as before: the first R-card raised takes the card", () => {
     const es = confoundedThenPaused((x) => idle(x, 30_000).tab("maps"));
-    expect(dec(run(es)).filter((d) => d.startsWith("R-card"))).toEqual(["R-card:14 delivered", "R-card:14 suppressed: budget: one card already this visit", "R-card:14 suppressed: budget: one card already this visit"]);
+    expect(dec(run(es)).filter((d) => d.startsWith("R-card"))).toEqual(["R-card:14 delivered", "R-card:14 suppressed: budget: one card already this run", "R-card:14 suppressed: budget: one card already this run"]); // Plan 020, unit PA1 (per run): was "... already this visit"
   });
 });

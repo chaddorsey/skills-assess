@@ -66,17 +66,20 @@ describe("the words", () => {
     for (const [id, text] of [["W-CL-claim", "I claim"], ["W-CL-think", "I think"], ["W-CL-still", "Still investigating"], ["W-CL-make-claim", "Make this a Claim"]] as const) {
       expect(by.get(id)).toMatchObject({ status: "approved", text });
     }
-    for (const r of CLAIM_CARD_WORDS.filter((x) => !["W-CL-claim", "W-CL-think", "W-CL-still", "W-CL-make-claim"].includes(x.id))) expect(r.status, r.id).toBe("draft");
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): every W-CL row is approved. Was: every other row "draft".
+    for (const r of CLAIM_CARD_WORDS) expect(r.status, r.id).toBe("approved");
   });
   it("all or nothing: without drafts=1 the cards are refused, naming the draft rows; with it every word is shown, drafts marked", () => {
-    const off = claimCardWords("?notebook=1");
-    expect("refused" in off && off.refused).toMatch(/^claim cards are refused: their words \(W-CL-edit, /);
-    const on = claimCardWords("?notebook=1&drafts=1");
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): every W-CL row is approved. The all-or-nothing rule is still checked, on a synthetic table with one row put back to draft.
+    // Was: the real table refused without drafts=1, naming W-CL-edit first, and marked "Edit" a draft with drafts=1.
+    const oneDraft: ScaffoldWordRow[] = CLAIM_CARD_WORDS.map((r) => (r.id === "W-CL-edit" ? { ...r, status: "draft" } : r));
+    const off = claimCardWords("?notebook=1", oneDraft);
+    expect("refused" in off && off.refused).toMatch(/^claim cards are refused: their words \(W-CL-edit/);
+    const on = claimCardWords("?notebook=1&drafts=1", oneDraft);
     expect("words" in on && on.words["W-CL-claim"]).toEqual({ text: "I claim", draft: false });
     expect("words" in on && on.words["W-CL-edit"]).toEqual({ text: "Edit", draft: true });
-    // Were every row approved, notebook=1 alone would do.
-    const approved: ScaffoldWordRow[] = CLAIM_CARD_WORDS.map((r) => ({ ...r, status: "approved" }));
-    expect("words" in claimCardWords("?notebook=1", approved)).toBe(true);
+    const real = claimCardWords("?notebook=1");
+    expect("words" in real && real.words["W-CL-edit"]).toEqual({ text: "Edit", draft: false });
     expect(claimCardsState("?drafts=1")).toEqual({ refused: null });
   });
   it("the student's words and the labels in the hand; buttons plain", () => {
@@ -98,23 +101,25 @@ describe("without the switches nothing changes", () => {
     mountFloodWords(ctx, r, PAGE, search);
     return { html: document.documentElement.outerHTML, debug: Object.keys(ctx.debug).filter((k) => k !== "claimCardsRefused"), entries: r.entries().length };
   };
-  it("notebook off (or refused without drafts=1): the box's DOM, the page and the record are exactly as before", () => {
+  it("notebook off: the box's DOM, the page and the record are exactly as before", () => {
     const before = html(BASE);
-    for (const s of [`${BASE}&question=1`, `${BASE}&notebook=0&drafts=1&question=1`, `${BASE}&notebook=true&drafts=1`, `${BASE}&notebook=1&question=1`, `${BASE}&drafts=1`]) {
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): every W-CL row is approved. Was: the list also held `${BASE}&notebook=1&question=1` (refused while the words were drafts).
+    for (const s of [`${BASE}&question=1`, `${BASE}&notebook=0&drafts=1&question=1`, `${BASE}&notebook=true&drafts=1`, `${BASE}&drafts=1`]) {
       const got = html(s);
       // drafts=1 alone changes nothing in this box (it has no draft words).
       expect(got, s).toEqual(before);
     }
     expect(document.getElementById(CLAIM_CARDS_STYLE_ID)).toBeNull();
   });
-  it("refused without drafts=1 is stated; a saved idea is restored into the box as before", () => {
+  it("with notebook=1 alone the cards mount (approved words); no refusal", () => {
     const r = newRecord();
     r.append({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "old idea", because: "", frame: null, evidence: [], ideaSource: "student", kept: false });
     const ctx = ctxFor();
     mountFloodWords(ctx, r, PAGE, `${BASE}&notebook=1`);
-    expect(ctx.debug.claimCardsRefused).toMatch(/^claim cards are refused/);
-    expect((tid("flood-words-text") as HTMLTextAreaElement).value).toBe("old idea");
-    expect(app.querySelector('[data-testid="claim-list"]')).toBeNull();
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): every W-CL row is approved.
+    // Was: refused (claimCardsRefused set), the old idea restored into the box, and no claim list.
+    expect(ctx.debug.claimCardsRefused).toBeUndefined();
+    expect(app.querySelector('[data-testid="claim-list"]')).not.toBeNull();
   });
 });
 
@@ -251,12 +256,14 @@ describe("cards (notebook=1)", () => {
     const btn1 = tid("claim-attach-question", card("claim-1")) as HTMLButtonElement;
     expect(btn1.disabled).toBe(true);
     expect(tid("claim-need", card("claim-1")).hidden).toBe(false);
-    expect(tid("claim-need", card("claim-1")).textContent).toBe("Needs evidence first [draft]");
+    // Named edit (2026-12-09, approved): was "Needs evidence first [draft]".
+    expect(tid("claim-need", card("claim-1")).textContent).toBe("Needs evidence first");
     btn1.click();
     expect(kinds(r, "claim-attached")).toHaveLength(0);
     const btn2 = tid("claim-attach-question", card("claim-2")) as HTMLButtonElement;
     expect(btn2.disabled).toBe(false);
-    expect(btn2.textContent).toBe("Attach to the question [draft]");
+    // Named edit (2026-12-09, approved): was "Attach to the question [draft]".
+    expect(btn2.textContent).toBe("Attach to the question");
     btn2.click();
     expect(kinds(r, "claim-attached")).toEqual([expect.objectContaining({ claim: "claim-2", target: "question", runs: [1], items: [] })]);
     expect(qa('[data-testid="cq-claim"]', slot).map((x) => [x.dataset.claim, x.textContent])).toEqual([["claim-2", "I claim Run 1 shows it."]]);
@@ -264,6 +271,34 @@ describe("cards (notebook=1)", () => {
     tid("claim-detach", card("claim-2")).click();
     expect(kinds(r, "claim-detached")).toEqual([expect.objectContaining({ claim: "claim-2", target: "question", runs: [1] })]);
     expect(slot.children).toHaveLength(0);
+  });
+
+  // The owner, 2026-12-09 ("I approve 1-3 so you can continue.", item 1): a claim that loses all its evidence is detached
+  // from the question automatically.
+  it("a claim edited down to no evidence is detached from the question automatically", async () => {
+    const r = newRecord();
+    run(r);
+    const { w } = mount(r);
+    const band = document.createElement("section");
+    const slot = document.createElement("div");
+    slot.dataset.testid = "cq-attached";
+    band.append(slot);
+    document.body.append(band);
+    w.cards!.bindQuestion(band);
+    write("Run 1 shows it.", "1");
+    tid("claim-attach-question", card("claim-1")).click();
+    expect(kinds(r, "claim-attached")).toHaveLength(1);
+    tid("claim-edit", card("claim-1")).click();
+    (tid("claim-edit-run", card("claim-1")) as HTMLSelectElement).value = "";
+    tid("claim-edit-save", card("claim-1")).click();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(kinds(r, "claim-detached")).toEqual([expect.objectContaining({ claim: "claim-1", target: "question", runs: [], items: [] })]);
+    expect(slot.children).toHaveLength(0);
+    // Nothing repeats: a later entry detaches nothing more.
+    write("Another.");
+    await Promise.resolve();
+    expect(kinds(r, "claim-detached")).toHaveLength(1);
   });
 
   it("sub-questions: written in the tab; a claim attaches to one; it shows under it, not under the question", () => {
@@ -285,7 +320,8 @@ describe("cards (notebook=1)", () => {
     expect(tid("claim-attach-question", card("claim-1")).hidden).toBe(true);
     const sel = tid("claim-attach-target", card("claim-1")) as HTMLSelectElement;
     expect([...sel.options].map((o) => [o.value, o.textContent])).toEqual([
-      ["question", "The question [draft]"],
+      // Named edit (2026-12-09, approved): was "The question [draft]".
+      ["question", "The question"],
       ["subq-1", "Does a longer storm matter?"],
     ]);
     sel.value = "subq-1";
@@ -330,7 +366,8 @@ describe("cards (notebook=1)", () => {
     const past = tid("claim-past") as HTMLDetailsElement;
     expect(past.hidden).toBe(false);
     expect(past.open).toBe(false);
-    expect(tid("claim-past-summary").textContent).toBe("Past activities [draft]");
+    // Named edit (2026-12-09, approved): was "Past activities [draft]".
+    expect(tid("claim-past-summary").textContent).toBe("Past activities");
     expect(qa('[data-testid="claim-past-card"]').map((x) => x.dataset.claim)).toEqual(["claim-2", "claim-1"]);
     expect(qa('[data-testid="claim-past-card"] button')).toEqual([]);
     expect(qa('[data-testid="claim-pinned"] > *')).toEqual([]);

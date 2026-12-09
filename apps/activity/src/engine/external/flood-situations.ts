@@ -88,6 +88,7 @@
 import {
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
+  FLOOD_PAGE_IDS,
   FLOOD_STATEMENTS,
   FLOOD_TRIADS,
   STATEMENT_CLAIM_KINDS,
@@ -272,6 +273,11 @@ export interface FloodSituationsOptions {
   // Plan 018 FT2: the triads the record shows were put up (default: features/statement-family.ts's reading,
   // `floodTriadsShown`).
   readonly triadsShown?: (entries: readonly EvidenceEntry[]) => ReadonlySet<string>;
+  // Plan 020, unit PA1 (the owner, 2026-12-08: "1) yes", the revisit spacing; docs/completion/020-PA1.md): R-revisit
+  // brings a claim back only when at least this many OTHER runs have started after the student's latest answer to it
+  // and have ended or been cut ("other": not the run that made the revisit's moment). Default 1; 0 is plan 018's rule
+  // (a revisit at the first moment after the answer).
+  readonly revisitAfterRuns?: number;
   // Plan 020 PW1: whether counterclaim `claim` can be put in the "Prove me wrong" card on `page` (prove=1 with the card
   // mounted). Default: never (no R-prove is raised; the E2/H2 harness passes none).
   readonly provePoseable?: (page: string, claim: string) => boolean;
@@ -384,6 +390,35 @@ export function floodPageClaims(page: string): string[] {
     })
     .map((c) => c.id)
     .sort();
+}
+
+// Plan 020, unit PA1, fix 4 (the owner, 2026-12-08, verbatim: "Let page claims go before repeats for 4."): where a
+// card's claim sorts on `page`, among cards due at one time (flood-scheduler.ts's priority order; no claim's content
+// changes). Exactly, for a page in the activity order (contracts FLOOD_PAGE_IDS: Concord's sequence 678, the same
+// order as curricula/geo-flood-678/index.ts FLOOD_PAGE_ORDER), with the claim's approved statement row (contracts
+// FLOOD_STATEMENTS) and its `pages`:
+//  - OWN: `pages` lists `page` and no page before it in the activity order;
+//  - REPEAT: `pages` lists `page` AND at least one page before it (floodClaimIsRepeat);
+//  - NOT THE PAGE'S: `pages` does not list `page`, or the claim has no statement row (the page refuses such a card).
+// floodClaimOrder is 0 for OWN and 1 for the other two: own claims go first, and repeats and claims not of the page
+// keep their order as before among themselves (so a card the page refuses is still refused where it was, recorded as
+// before, and costs nothing). A page not in the activity order (the open page's view pages `open:<map>`, which reach
+// their maps' pages through curricula/open-pages.ts onPage) gives 0 for every claim: no reordering there. E.g.
+// ST-F-042 (pages a1p7, a2p1, a5p2) is own on a1p7 and a repeat on a2p1 and a5p2; ST-F-005 (a2p1) is own on a2p1;
+// ST-F-001 (a1p7) is own on a1p7 and not a2p1's.
+const FLOOD_ORDER_INDEX = new Map<string, number>(FLOOD_PAGE_IDS.map((p, i) => [p, i]));
+const statementPages = (claim: string): readonly string[] | undefined =>
+  (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === claim)?.pages;
+export function floodClaimIsRepeat(claim: string, page: string): boolean {
+  const at = FLOOD_ORDER_INDEX.get(page);
+  const pages = statementPages(claim);
+  if (at === undefined || pages === undefined || !pages.includes(page)) return false;
+  return pages.some((q) => (FLOOD_ORDER_INDEX.get(q) ?? Infinity) < at);
+}
+export function floodClaimOrder(claim: string, page: string): 0 | 1 {
+  if (!FLOOD_ORDER_INDEX.has(page)) return 0;
+  const pages = statementPages(claim);
+  return pages !== undefined && pages.includes(page) && !floodClaimIsRepeat(claim, page) ? 0 : 1;
 }
 
 const isMisconception = (id: string): boolean => recordOf(id)?.nodeKind === "misconception";
@@ -513,6 +548,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const signals = new Map<number, Signal[]>(); // run startedSeq -> the student's attention events
   let pending: PendingClose | null = null;
   const runSettings = new Map<string, unknown[][]>(); // page -> each run's [rain, storm, water]
+  // Plan 020, unit PA1: the start seqs of the runs that have ended or been cut (any page), for the revisit spacing.
+  const revisitAfterRuns = opts.revisitAfterRuns ?? 1;
+  const closedRuns: number[] = [];
 
   const make = (row: FloodSituationRow, claim: string | null, e: EvidenceEntry, p: string, extra: Partial<FloodCandidate> = {}): FloodCandidate => ({
     row: row.id,
@@ -591,7 +629,10 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         sig.some((s) => (s.name === "SidePanelTabChanged" && s.value !== null && disp.includes(s.value)) || (s.name === "MapLayerChanged" && disp.includes("maps")) || s.name === "TimeSliderChanged");
       return { proposed, refined: proposed || disp.includes(showing) };
     };
-    const revisit = (m: FloodSeenEnoughMoment, response: string) => {
+    const revisit = (m: FloodSeenEnoughMoment, response: string, stanceSeq: number) => {
+      // Plan 020, unit PA1: the revisit spacing (see FloodSituationsOptions.revisitAfterRuns). Not raised: no fact,
+      // no candidate (the claim's card is not raised either: the student has answered it).
+      if (closedRuns.filter((r) => r > stanceSeq && r !== m.startedSeq).length < revisitAfterRuns) return;
       const contradicted = (!isMisconception(m.claim) && response === "disagree") || (isMisconception(m.claim) && response === "agree");
       if (contradicted) facts.push({ fact: "S9", seq: e.seq, page: p, claim: m.claim });
       add(out, make(rowOf("R-revisit"), m.claim, e, p, { folded: contradicted ? "S9" : null, moment: { claim: m.claim } }));
@@ -625,7 +666,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
           const st = latestStance(x.claim);
           if (st) {
             stanced = true;
-            revisit(x, st.response);
+            revisit(x, st.response, st.seq);
           }
         }
         if (!stanced && !latestStance(m.claim) && !latestStance(cp)) card(pairCardClaim(m.claim, cp, p, dec.d7.side), m);
@@ -633,7 +674,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         continue;
       }
       const st = latestStance(m.claim);
-      if (st) revisit(m, st.response);
+      if (st) revisit(m, st.response, st.seq);
       else card(m.claim, m);
       if (!attended(m).refined) point(m.claim, m);
     }
@@ -725,6 +766,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         } else if (f.trigger === "run-ended" || f.trigger === "run-cut") {
           const startedSeq = f.trigger === "run-cut" ? f.startedSeq : openRun.get(p);
           openRun.delete(p);
+          if (startedSeq !== undefined) closedRuns.push(startedSeq);
           if (startedSeq !== undefined) pending = { kind: f.trigger, seq: e.seq, at: e.at, page: p, startedSeq };
         } else if (f.trigger === "stance-given" && f.source === "statement") {
           const row = factsOf(seen, p).claimTiers.claims.find((r) => r.id === f.statementId);

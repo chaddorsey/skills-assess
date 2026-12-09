@@ -12,6 +12,6 @@ import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 export const FLOOD_QUESTION_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CQ-write","status":"approved","text":"What question are you exploring?","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CQ-choose-link","status":"approved","text":"Not sure? Choose a question to investigate","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CQ-save","status":"approved-reuse","text":"Save","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CQ-change","status":"draft","text":"Change question","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CQ-save","status":"approved-reuse","text":"Save","parts":[],"statement":null,"placeConfirmed":true},
+  {"id":"W-CQ-change","status":"approved","text":"Change question","parts":[],"statement":null,"placeConfirmed":false},
 ];

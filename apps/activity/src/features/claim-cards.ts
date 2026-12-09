@@ -44,6 +44,7 @@ import {
   evidenceCount,
   planClaimAttach,
   planClaimDetach,
+  planBareDetaches,
   planClaimEdit,
   planMakeClaim,
   planNewClaim,
@@ -592,6 +593,13 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       (e.kind === "student-event" && e.name === "SimulationEnded")
     )
       refresh();
+    // The owner, 2026-12-09 (item 1): a claim left with no evidence is detached from every place it is attached to.
+    // After the entry that took the evidence away; each detach is its own entry, and once detached nothing repeats.
+    if (e.kind === "thinking" || e.kind === "attachment" || e.kind === "unsaved") {
+      queueMicrotask(() => {
+        for (const d of planBareDetaches(record.entries())) record.append(d);
+      });
+    }
   });
   refresh();
 

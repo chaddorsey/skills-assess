@@ -26,7 +26,10 @@ import {
 import { HEAVY_LONG, LiveRecord, curveSeries, idle, prefixOf, stance } from "./flood-situations.testkit";
 
 const LONG = curveSeries(HEAVY_LONG, 337);
-const run = (entries: readonly EvidenceEntry[], opts: FloodScaffoldDriverOptions = {}) => replayFloodScaffold(entries, opts);
+// Plan 020, unit PA1: these cases are plan 018's rows, so they run with `revisitAfterRuns: 0` (plan 018's revisit: at
+// the first moment after the answer). The default spacing (one other run between) is tested in
+// flood-scheduler-per-run.test.ts. Was `replayFloodScaffold(entries, opts)`.
+const run = (entries: readonly EvidenceEntry[], opts: FloodScaffoldDriverOptions = {}) => replayFloodScaffold(entries, { revisitAfterRuns: 0, ...opts });
 const cand = (c: FloodCandidate) => `${c.row} ${c.claim ?? "-"} @${c.triggerSeq}${c.folded ? ` folded ${c.folded}` : ""}`;
 const dec = (r: ReturnType<typeof run>) => r.decisions.map((d) => `${d.decisionKey} ${d.candidate.claim ?? "-"} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
 const delivered = (r: ReturnType<typeof run>) => r.decisions.filter((d) => d.outcome === "delivered").map((d) => d.decisionKey);
@@ -78,7 +81,8 @@ describe("the rows, one case each", () => {
     expect(dec(r)).toEqual([
       "R-first-run:3 - suppressed: did it unaided first (a run started)",
       "R-card:6 ST-F-001 delivered",
-      "R-card:6 ST-F-042 suppressed: budget: one card already this visit",
+      // Plan 020, unit PA1 (per run). Was "R-card:6 ST-F-042 suppressed: budget: one card already this visit".
+      "R-card:6 ST-F-042 suppressed: budget: one card already this run",
     ]);
   });
 
@@ -160,13 +164,15 @@ describe("each E2 misfire, one case each", () => {
     const entries = cutPastPeak();
     expect(dec(run(entries)).slice(1)).toEqual([
       "R-revisit:9 ST-F-042 delivered",
-      "R-card:9 ST-F-001 suppressed: budget: one card already this visit",
+      // Plan 020, unit PA1 (per run). Was "R-card:9 ST-F-001 suppressed: budget: one card already this visit".
+      "R-card:9 ST-F-001 suppressed: budget: one card already this run",
       "R-display:9 ST-F-001 delivered",
     ]);
     expect(dec(run(entries, { decisions: { d5: "first-come" } })).slice(1)).toEqual([
       "R-card:9 ST-F-001 delivered",
       "R-display:9 ST-F-001 delivered",
-      "R-revisit:9 ST-F-042 suppressed: budget: two moves already this visit",
+      // Plan 020, unit PA1 (per run). Was "R-revisit:9 ST-F-042 suppressed: budget: two moves already this visit".
+      "R-revisit:9 ST-F-042 suppressed: budget: two moves already this run",
     ]);
   });
 
@@ -304,8 +310,13 @@ describe("the scheduler: budget, quiet interval, held cards", () => {
   it("D4: two moves a visit, one card; the alternative counts each stance against the budget", () => {
     const entries = cutBeforePeak(["ST-F-005"]);
     expect(delivered(run(entries))).toEqual(["R-suggest:7", "R-slider:7"]);
+    // Plan 020, unit PA1: per "run" (flood's default) the stance given before the run's Start is in the stretch before
+    // the run, and the Start begins a new budget, so the slider is delivered. Was (per visit, kept below):
+    //   ["R-suggest:7 ST-F-005 delivered", "R-slider:7 - suppressed: budget: two moves already this visit"]
     const counted = run(entries, { decisions: { d4: { promptsCount: true } } });
-    expect(dec(counted).slice(1)).toEqual(["R-suggest:7 ST-F-005 delivered", "R-slider:7 - suppressed: budget: two moves already this visit"]);
+    expect(dec(counted).slice(1)).toEqual(["R-suggest:7 ST-F-005 delivered", "R-slider:7 - delivered"]);
+    const countedPerVisit = run(entries, { decisions: { d4: { promptsCount: true, per: "visit" } } });
+    expect(dec(countedPerVisit).slice(1)).toEqual(["R-suggest:7 ST-F-005 delivered", "R-slider:7 - suppressed: budget: two moves already this visit"]);
   });
 
   it("a card waits while a run is running and is never delivered then", () => {
@@ -333,7 +344,8 @@ describe("the owner's decisions D3 to D10 are options", () => {
   it("defaults: the recommendations, D3 (a), D7 read as a rule with sibling signs preferred", () => {
     expect(FLOOD_SCAFFOLD_DEFAULTS).toEqual({
       d3: "moment",
-      d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false },
+      // Plan 020, unit PA1: per "run" and a visit cap of 4 (was absent: per visit, no cap).
+      d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false, per: "run", maxVisitMoves: 4 },
       d5: "priority",
       d6: "run-can-bear",
       d7: { side: "knowledge", signs: "preferred" },

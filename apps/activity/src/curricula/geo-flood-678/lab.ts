@@ -117,7 +117,9 @@ export const labFace: Curriculum<LabFaceParts> = {
   claims: { map: LAB_CLAIM_MAP, paths: LAB_CLAIM_PATHS, affordances: LAB_AFFORDANCES, claimAffordances: LAB_CLAIM_AFFORDANCES, reading: "lab-fold", ruleMoves: LAB_RULE_MOVES },
   // Plan 016, unit L8 (K9, K10), PROPOSED until the owner's "Rows yes" of 2026-12-08 (plan 019 unit G4): approved.
   ladder: { targets: LAB_LADDER_TARGET_TABLE, ceiling: LAB_LADDER_CEILING },
-  situations: { defaults: FLOOD_SCAFFOLD_DEFAULTS, rows: LAB_SITUATION_ROWS, hosted: COMPANION_SITUATION_ROWS },
+  // Plan 020, unit PA1: the Lab keeps D4's budget per page VISIT (flood's became per run; the owner's answer was about
+  // the Flood Explorer pages of the path audit, and the Lab's pages were not audited). Was `defaults: FLOOD_SCAFFOLD_DEFAULTS`.
+  situations: { defaults: { ...FLOOD_SCAFFOLD_DEFAULTS, d4: { ...FLOOD_SCAFFOLD_DEFAULTS.d4, per: "visit" } }, rows: LAB_SITUATION_ROWS, hosted: COMPANION_SITUATION_ROWS },
   // Plan 016, unit L5m (the owner's approval of 2026-12-07; was ["statements", "triads", "claims"]): see the header.
   // Plan 019, unit M2 (the owner's G2 mark 4=A, 2026-12-07: the Lab tours approved; was ["triads", "claims.affordances",
   // "claims.claimAffordances", "claims.ruleMoves", "ladder", "situations"]): the affordances and the claim -> affordances

@@ -424,12 +424,14 @@ test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; th
 // owner's own words, the rest draft; checked by W0's rules, written to their own table; every other table and the review
 // sheet unchanged.
 import { CLAIM_CARDS_TS_OUT } from './pedagogy-scaffold-wording.mjs';
-test('CL1: the claim card rows are W-CL-*, four approved (the owner\'s own words), the rest draft; their table is rowLine of each', () => {
+test('CL1: the claim card rows are W-CL-*, all approved (four the owner\'s own words, the rest 2026-12-09); their table is rowLine of each', () => {
   const d = doc();
-  const approved = d.claimCards.filter((r) => r.status === 'approved').map((r) => [r.id, r.text]);
-  assert.deepEqual(approved, [['W-CL-claim', 'I claim'], ['W-CL-think', 'I think'], ['W-CL-still', 'Still investigating'], ['W-CL-make-claim', 'Make this a Claim']]);
-  for (const r of d.claimCards.filter((x) => x.status === 'approved')) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md');
-  assert.ok(d.claimCards.filter((r) => r.status !== 'approved').every((r) => r.status === 'draft'));
+  // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): every W-CL row is now approved. Was: four
+  // approved (W-CL-claim, -think, -still, -make-claim, the owner's own words) and the other sixteen draft.
+  assert.deepEqual(d.claimCards.slice(0, 4).map((r) => [r.id, r.text]), [['W-CL-claim', 'I claim'], ['W-CL-think', 'I think'], ['W-CL-still', 'Still investigating'], ['W-CL-make-claim', 'Make this a Claim']]);
+  for (const r of d.claimCards) assert.equal(r.status, 'approved', r.id);
+  for (const r of d.claimCards) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md');
+  assert.ok(d.claimCards.slice(4).every((r) => /2026-12-09/.test(r.approvedBy.answer)));
   assert.equal(d.claimCards.length, 20);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook]) assert.ok(list.every((r) => !r.id.startsWith('W-CL-')));
   const ts = read(CLAIM_CARDS_TS_OUT);
@@ -441,7 +443,9 @@ test('CL1: the claim card rows are W-CL-*, four approved (the owner\'s own words
   mut((x) => { const r = x.claimCards[4]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-CL-edit: a claim card row is withdrawn/);
   mut((x) => { x.claimCards[0].id = 'W-CL-Claim'; }, /row id "W-CL-Claim" is not W-CL-<name>/);
   mut((x) => { x.claimCards = {}; }, /claimCards is not a list/);
-  mut((x) => { x.claimCards[4].text = 'Change'; }, /W-CL-edit: text and parts are not what the draft cell holds/);
+  // Named edit (2026-12-09): row 4 is approved now, so the draft-cell check is exercised on it put back to draft. Was:
+  // mut((x) => { x.claimCards[4].text = 'Change'; }, ...).
+  mut((x) => { const r = x.claimCards[4]; r.status = 'draft'; delete r.approvedBy; r.text = 'Change'; }, /W-CL-edit: text and parts are not what the draft cell holds/);
   mut((x) => { delete x.claimCards[0].approvedBy; }, /W-CL-claim: approved with no approvedBy/);
 });
 
@@ -533,13 +537,15 @@ test('CX1: the context rows are 74 drafts (52 slide and control rows, 22 alt tex
 // Plan 020, unit RN1 (docs/completion/020-RN1.md): the run cards' and the wide Runs tab's words, rows W-NB-rc-*, under
 // the notebook's key (so the generator is unchanged): all drafts, each its draft cell's words, citing the owner's
 // words; in the notebook's table and in no other.
-test('RN1: the run-card rows are 37 drafts W-NB-rc-*, after the four notebook rows, in the notebook table only', () => {
+test('RN1: the run-card rows are 37 W-NB-rc-* (approved 2026-12-09), after the four notebook rows, in the notebook table only', () => {
   const d = doc();
   const rc = d.notebook.filter((r) => r.id.startsWith('W-NB-rc-'));
   assert.equal(rc.length, 37);
   assert.deepEqual(d.notebook.slice(0, 4).map((r) => r.id), ['W-NB-tab-claims', 'W-NB-tab-runs', 'W-NB-expand', 'W-NB-collapse']);
   for (const r of rc) {
-    assert.equal(r.status, 'draft', r.id);
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): was assert.equal(r.status, 'draft', r.id).
+    assert.equal(r.status, 'approved', r.id);
+    assert.match(r.approvedBy.answer, /2026-12-09/, r.id);
     assert.equal(r.section, 'W-NB', r.id);
     assert.equal(r.a, `"${r.text}"`, r.id);
     assert.match(r.source, /The owner, 2026-12-08, verbatim/, r.id);
