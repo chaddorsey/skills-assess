@@ -216,7 +216,7 @@ test("pa0 flood continuing a1p7-a3p4", async ({ page }) => {
   await playFloodPages(page, log, [["a1p7", A1P7], ["a3p4", A3P4]]);
 });
 // The fix candidate "carry a past-map comparison run forward": the same, but the a1p7 run is heavy, long, HIGH (the
-// settings of a3p4's snapshot picture of Silverton, PAGES.md 1199-1201).
+// settings of a3p4's snapshot picture of Silverton, PAGES.md 1199).
 test("pa0 flood continuing a1p7high-a3p4", async ({ page }) => {
   test.setTimeout(3 * 3_600_000);
   const log = newLog("flood-continuing-a1p7high-a3p4");

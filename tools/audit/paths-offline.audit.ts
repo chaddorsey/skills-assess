@@ -47,16 +47,16 @@ interface PagePath {
 
 // The intended runs, from each page's own text (docs/pedagogy/flooding-model/PAGES.md; line numbers in the report).
 export const PATHS: readonly PagePath[] = [
-  { page: "a1p7", period: "past", intended: [{ rain: "heavy", storm: 3, water: "medium", note: "PAGES.md 381: heavy, long, medium" }], extra: [{ rain: "medium", storm: 2, water: "medium", note: "a default-ish second run" }] },
+  { page: "a1p7", period: "past", intended: [{ rain: "heavy", storm: 3, water: "medium", note: "PAGES.md 383: heavy, long, medium" }], extra: [{ rain: "medium", storm: 2, water: "medium", note: "a default-ish second run" }] },
   {
     page: "a2p1",
     period: "past",
     intended: [
-      { rain: "heavy", storm: 3, water: "medium", note: "PAGES.md 601: heavy, long" },
-      { rain: "heavy", storm: 1, water: "medium", note: "PAGES.md 615-619: heavy, try storm durations: short" },
-      { rain: "heavy", storm: 2, water: "medium", note: "PAGES.md 615-619: heavy, medium storm" },
-      { rain: "light", storm: 3, water: "medium", note: "PAGES.md 633 hint: light rain, very long storm (very long is hidden: veryLongStorm=false; long instead)" },
-      { rain: "medium", storm: 3, water: "medium", note: "PAGES.md 633 hint: medium rain, long storm" },
+      { rain: "heavy", storm: 3, water: "medium", note: "PAGES.md 589: heavy, long" },
+      { rain: "heavy", storm: 1, water: "medium", note: "PAGES.md 605-611: heavy, try storm durations: short" },
+      { rain: "heavy", storm: 2, water: "medium", note: "PAGES.md 605-611: heavy, medium storm" },
+      { rain: "light", storm: 3, water: "medium", note: "PAGES.md 625 hint: light rain, very long storm (very long is hidden: veryLongStorm=false; long instead)" },
+      { rain: "medium", storm: 3, water: "medium", note: "PAGES.md 625 hint: medium rain, long storm" },
     ],
     extra: [{ rain: "medium", storm: 2, water: "medium", note: "variation: medium, medium" }],
   },
@@ -64,16 +64,16 @@ export const PATHS: readonly PagePath[] = [
     page: "a2p6",
     period: "past",
     intended: [
-      { rain: "heavy", storm: 2, water: "low", note: "PAGES.md 927-931: heavy, medium storm, water low" },
-      { rain: "heavy", storm: 2, water: "medium", note: "PAGES.md 931: water medium" },
-      { rain: "heavy", storm: 2, water: "high", note: "PAGES.md 931: water high" },
+      { rain: "heavy", storm: 2, water: "low", note: "PAGES.md 921-923: heavy, medium storm, water low" },
+      { rain: "heavy", storm: 2, water: "medium", note: "PAGES.md 923: water medium" },
+      { rain: "heavy", storm: 2, water: "high", note: "PAGES.md 923: water high" },
     ],
     extra: [{ rain: "medium", storm: 2, water: "high", note: "variation: a smaller storm on a high water table" }],
   },
   {
     page: "a3p4",
     period: "present",
-    intended: [{ rain: "heavy", storm: 3, water: "high", note: "PAGES.md 1213-1215: heavy, long, high (the past run is a snapshot picture, not a run)" }],
+    intended: [{ rain: "heavy", storm: 3, water: "high", note: "PAGES.md 1217: heavy, long, high (the past run is a snapshot picture, not a run)" }],
     extra: [{ rain: "heavy", storm: 3, water: "medium", note: "variation: water medium" }],
   },
   {
@@ -358,7 +358,7 @@ it("offline path audit", () => {
     const s = new Student("a3p4", "pa0-fix-buttons");
     s.enter("a3p4");
     s.run("past", { rain: "heavy", storm: 3, water: "high", note: "fix: the Past button, a3p4's snapshot storm" });
-    s.run("present", { rain: "heavy", storm: 3, water: "high", note: "PAGES.md 1213-1215" });
+    s.run("present", { rain: "heavy", storm: 3, water: "high", note: "PAGES.md 1217" });
     out["fix:time-period-buttons:fresh:a3p4"] = summarise(s.log);
   }
   {
