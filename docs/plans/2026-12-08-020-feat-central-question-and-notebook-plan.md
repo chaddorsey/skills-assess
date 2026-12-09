@@ -271,3 +271,17 @@ How the orchestrator reads it:
 So in CC1 the claim cards sit just right of the notebook sidebar, at the top of that space (the top-left of the simulation area), beneath the central question. The notebook does not move.
 
 Owner, 2026-12-08, verbatim: "and merge yes" (merge CQ1 and CX1).
+
+## Path audit (unit PA0): the owner's go-ahead (2026-12-08, verbatim)
+
+> Go
+
+This answers the orchestrator's proposal, which followed the owner's report on a3p4: "I've run a number of things but don't see much interaction or posed suggestions … There are a lot of settings and options -- we need to start moving through, weeding out, and finding paths."
+
+PA0 produces a report and no code. For each flood page and each wildfire page it covers:
+- the intended path;
+- an automated play-through as a fresh student and as a continuing student;
+- what fires on that path, and what is held back and why;
+- dead spots, gaps against the page's central question, and noise.
+
+It also inventories every switch, sorted into product, testing and retire, and lists the drafts still waiting on the owner.
