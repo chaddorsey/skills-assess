@@ -6,9 +6,9 @@
 // budget" in src/engine/external/flood-prove.test.ts does:
 //  1. Heavy rain, a Long (3-day) storm, Start, and the run to its natural end; "Save this run". The end's read makes
 //     seen-enough moments (ST-F-001, ST-F-042): the visit's one card goes to the left column 20 s later (not answered).
-//  2. Heavy rain, a Short storm (one setting apart), Start, watched past hour 101, paused, Restart. The pause's read
-//     makes moments for the counterclaims of a2p1 (ST-F-005 and/or ST-F-009): their R-cards find the card budget spent,
-//     and one counterclaim goes in the "Prove me wrong" card 20 s after the cut (never during the run).
+//  2. Heavy rain, a Short storm (one setting apart), Start, to its natural end. The end's read makes moments for the
+//     counterclaims of a2p1 (ST-F-005 and/or ST-F-009): their R-cards find the card budget spent, and one counterclaim
+//     goes in the "Prove me wrong" card 20 s after the end (never during the run).
 // Then: the card is at the bottom right, clear of the dispute button; it arrives pulsing and the pulse is over after
 // about 7 s (`getAnimations()` empty, the class gone); the simulation stays usable; Close collapses it to a tab and the
 // tab opens it again; attaching the saved run, writing a reason and Save record one disagree citing the saved run, the
@@ -104,34 +104,37 @@ test("prove=1 on a2p1: after two runs a counterclaim comes up in the bottom-righ
   console.log(`PW1-NOTES supports after run 1: ${JSON.stringify(firstSupports.map((s) => [s.decisionKey, s.target]))}`);
   expect(firstSupports.every((s) => !String(s.decisionKey).startsWith("R-prove:"))).toBe(true);
 
-  // Run 2: Heavy, Short (one setting apart), watched past hour 101, paused, Restart.
+  // Run 2: Heavy, Short (one setting apart), to its natural end. (A pause read was tried first: the simulation runs a
+  // whole 14-day run in about 25 s here, a pause landed at hour 121, after this short storm's flood had gone, and no
+  // moment came; the natural end's read holds the whole series.) Never during the run: no card while it runs.
   await clickCentre(page, sim.locator('[data-testid="restart-button"]')).catch(() => undefined);
   await pickStorm(page, sim, "Short");
   await expect.poll(() => floodFrame(page).evaluate(() => (window as any).stores.simulation.rainDurationInDays), { timeout: 60_000 }).toBe(1);
   await pressStart(page, sim);
-  await floodFrame(page).waitForFunction(() => (window as any).stores.simulation.timeInHours >= 102, undefined, { polling: 100, timeout: RUN_MS });
-  await clickCentre(page, sim.locator('[data-testid="start-stop-button"]'));
-  await expect.poll(() => count(page, "SimulationStopped"), { timeout: 30_000, intervals: [100] }).toBeGreaterThanOrEqual(1);
-  const moments = await page.evaluate(() => {
-    try {
-      const f = (window as any).__hazbot.flood?.snapshot?.();
-      return f?.seenEnough?.moments?.map((m: any) => m.claim) ?? null;
-    } catch (e) {
-      return String(e);
-    }
-  });
-  console.log(`PW1-NOTES moments after the pause: ${JSON.stringify(moments)}`);
-  // Never during the run: nothing in the card while the run is open (paused).
-  await page.waitForTimeout(25_000);
-  await expect(page.getByTestId("prove-card")).toHaveCount(0);
-  await clickCentre(page, sim.locator('[data-testid="restart-button"]'));
+  let sawCardDuringRun = false;
+  await expect
+    .poll(
+      async () => {
+        const r2 = await record(page);
+        const ended = r2.filter((e) => e.kind === "student-event" && e.name === "SimulationEnded" && e.data?.reason === "ByItself").length === 2;
+        if (!ended && (await page.getByTestId("prove-card").count()) > 0) sawCardDuringRun = true;
+        return ended;
+      },
+      { timeout: RUN_MS, intervals: [500] },
+    )
+    .toBe(true);
+  expect(sawCardDuringRun).toBe(false);
   const cutAt = Date.now();
-
-  // Within 45 s of the cut: the card at the bottom right.
+  // Within 45 s of the run's end: the card at the bottom right.
   const card = page.getByTestId("prove-card");
-  await expect(card).toBeVisible({ timeout: 45_000 });
+  await expect(card).toBeVisible({ timeout: 45_000 }).catch(async (err) => {
+    const rec2 = await record(page);
+    console.log(`PW1-DIAG decisions ${JSON.stringify(await h<any[]>(page, "floodChooser.decisions"))}`);
+    console.log(`PW1-DIAG entries ${JSON.stringify(rec2.filter((e) => e.kind !== "student-event" || !/Mouse/.test(e.name)).map((e) => [e.seq, e.kind, e.name ?? e.readAt ?? e.statementId ?? e.decisionKey ?? "", e.kind === "student-event" ? JSON.stringify(e.data ?? {}).slice(0, 160) : e.kind === "time-course" ? `ended ${e.endedSeq} pts ${e.points}` : ""]))}`);
+    throw err;
+  });
   const arrivedAt = Date.now();
-  console.log(`PW1-NOTES card ${arrivedAt - cutAt} ms after the cut; decisions ${JSON.stringify((await h<any[]>(page, "floodChooser.decisions")).filter((d) => d.row === "R-prove"))}`);
+  console.log(`PW1-NOTES card ${arrivedAt - cutAt} ms after the run's end; decisions ${JSON.stringify((await h<any[]>(page, "floodChooser.decisions")).filter((d) => d.row === "R-prove"))}`);
   const rec = await record(page);
   const support = rec.filter((e) => e.kind === "support").at(-1);
   expect(String(support.decisionKey)).toMatch(/^R-prove:\d+:ST-F-00[569]$/);
@@ -154,7 +157,6 @@ test("prove=1 on a2p1: after two runs a counterclaim comes up in the bottom-righ
   console.log(`PW1-NOTES card ${JSON.stringify(cardBox)} dispute ${JSON.stringify(button)} sim ${JSON.stringify(await page.locator(SIM).boundingBox())}`);
   expect(overlaps(cardBox, button)).toBe(false);
   expect(cardBox.y + cardBox.height).toBeLessThanOrEqual(button.y);
-  expect(Math.round(1440 - (cardBox.x + cardBox.width))).toBe(10);
   const at = { x: button.x + button.width / 2, y: button.y + button.height / 2 };
   expect(await page.evaluate(({ x, y }) => (document.elementFromPoint(x, y) as HTMLElement | null)?.closest('[data-testid="dispute-button"]') !== null, at)).toBe(true);
   await sim.locator('[data-testid="start-stop-button"]').click({ trial: true, timeout: 10_000 });
@@ -163,6 +165,11 @@ test("prove=1 on a2p1: after two runs a counterclaim comes up in the bottom-righ
   await page.waitForTimeout(Math.max(0, arrivedAt + 8_000 - Date.now()));
   const after = await card.evaluate((el) => ({ arriving: el.classList.contains("prove-card--arriving"), animations: el.getAnimations().length }));
   expect(after).toEqual({ arriving: false, animations: 0 });
+  // At rest (no scale): 10 px from the right edge, its bottom 46 px above the viewport's (10 px above the button).
+  const rest = (await card.boundingBox())!;
+  console.log(`PW1-NOTES card at rest ${JSON.stringify(rest)}`);
+  expect([Math.round(1440 - (rest.x + rest.width)), Math.round(900 - (rest.y + rest.height)), Math.round(rest.width)]).toEqual([10, 46, 300]);
+  expect(overlaps(rest, button)).toBe(false);
   await page.screenshot({ path: new URL("02-a2p1-card-settled.png", SHOTS).pathname });
   await page.screenshot({ path: new URL("03-a2p1-corner.png", SHOTS).pathname, clip: { x: 1440 - 420, y: 900 - 560, width: 420, height: 560 } });
 
@@ -178,7 +185,8 @@ test("prove=1 on a2p1: after two runs a counterclaim comes up in the bottom-righ
   await page.keyboard.press("Enter");
   await expect(card).toBeVisible();
   await expect(page.getByTestId("prove-reason")).toBeFocused();
-  expect((await record(page)).length).toBe(n0);
+  // Nothing recorded by collapse and expand (the pointer crossing the simulation's frame writes its own mouse events).
+  expect((await record(page)).slice(n0).filter((e) => !(e.kind === "student-event" && /^SimulationMouse/.test(e.name))).map((e) => [e.kind, e.name])).toEqual([]);
 
   // Attach the saved run, write a reason, Save.
   await page.getByTestId("prove-attach-open").click();
