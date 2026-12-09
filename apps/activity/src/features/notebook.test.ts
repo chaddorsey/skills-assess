@@ -65,7 +65,8 @@ describe("without the switch: the page is byte-identical", () => {
 describe("the words: approved; a draft row would still be refused", () => {
   it("every row is approved (the owner, 2026-12-08): shown with notebook=1 alone, unmarked", () => {
     // was: every row "draft", the tabs "Claims" and "Runs".
-    expect(NOTEBOOK_WORDS.map((r) => [r.id, r.status, r.text])).toEqual([
+    // Plan 020, RN1: the run cards' draft rows (W-NB-rc-*, features/run-cards.ts) share the table; the notebook reads only these four.
+    expect(NOTEBOOK_WORDS.filter((r) => !r.id.startsWith("W-NB-rc-")).map((r) => [r.id, r.status, r.text])).toEqual([
       ["W-NB-tab-claims", "approved", "My claims"],
       ["W-NB-tab-runs", "approved", "My runs"],
       ["W-NB-expand", "approved", "Open the notebook wide"],
