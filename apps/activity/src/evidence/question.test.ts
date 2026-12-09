@@ -51,9 +51,9 @@ describe("the question-set entry (plan 020, CQ1)", () => {
     const e = record.append({ text: null, activity: "a3", source: "chosen", kind: "question-set" });
     expect(Object.keys(e)).toEqual(["seq", "at", "rung", "kind", "source", "activity", "text"]);
     expect(e).toMatchObject({ rung: "open", kind: "question-set", source: "chosen", activity: "a3", text: null });
-    const back = parseExport(exportJsonl(record.entries(), []));
+    const back = parseExport(exportJsonl(record.entries()));
     expect(back.entries).toEqual(record.entries());
-    const bad = exportJsonl(record.entries(), []).replace('"activity":"a3"', '"activity":"x"');
+    const bad = exportJsonl(record.entries()).replace('"activity":"a3"', '"activity":"x"');
     expect(() => parseExport(bad)).toThrow(/question-set entry refused: activity is not a<n>/);
   });
 
