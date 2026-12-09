@@ -109,6 +109,12 @@ export interface TableSetupOptions {
   /** The sign's words. */
   readonly text: string;
   /**
+   * Plan 021 amendment 1: "walkOn" (default) or "inPlace" (no walk; `centre` ignored).
+   * STUB in branch change-my-mind-api (unit T2) so the action typechecks: the field is not read here;
+   * unit T1's table-routine.ts (branch change-my-mind) implements it and wins the merge.
+   */
+  readonly entrance?: "walkOn" | "inPlace";
+  /**
    * Where the whole set-up (character, table and sign) is centred: viewport x,
    * and the ground line y (the feet). The character's own spot is worked out
    * from it, so the set-up fits; clamped inside the stage.

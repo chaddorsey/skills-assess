@@ -36,6 +36,7 @@ import type {
   Source,
   StreamEvent,
   Target,
+  TableEntrance,
 } from "@hazbot/contracts";
 
 // A port method may finish at once (return nothing) or return a promise that
@@ -239,6 +240,20 @@ export interface FamilyOps {
   lookAt(sibling: SiblingId, point: Point): void;
   // Starts the point pose; the pose is held.
   pointAt(sibling: SiblingId, point: Point): void;
+  // Plan 021, unit T2: the sibling walks on (from off stage, or from where it
+  // stands; `walkOn`) or stays where it stands (`inPlace`, amendment 1), sets
+  // up the "change my mind" table with this sign on it and perches behind it. `done` settles when the set-up is complete (true), or
+  // false when it was cancelled or packed first; `cancel` ends it at once.
+  // Optional, so a family that cannot set a table up (a test's fake) is
+  // refused by the realiser, naming why.
+  changeMyMind?(sign: Sign, origin: SignOrigin, entrance: TableEntrance): TableHandle;
+}
+
+// Plan 021, unit T2: a table set-up in progress (packages/stage TableSetup's
+// `done` and `cancel`, as plain promises and calls).
+export interface TableHandle {
+  readonly done: Promise<boolean>;
+  cancel(): void;
 }
 
 // The port the realisers see. `ids` is known at once, from the URL; the

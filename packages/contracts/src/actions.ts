@@ -18,8 +18,8 @@ export type Presenter = (typeof PRESENTERS)[number];
 export const SPEECH_PRESENTERS = ["hazbot", "activity"] as const satisfies readonly Presenter[];
 export type SpeechPresenter = (typeof SPEECH_PRESENTERS)[number];
 
-import { RAISE_STYLES, SIBLINGS, SIGN_LAYOUTS } from "./family";
-import type { IdeaId, RaiseStyle, SiblingId, Sign, SignLayout } from "./family";
+import { RAISE_STYLES, SIBLINGS, SIGN_LAYOUTS, TABLE_ENTRANCES } from "./family";
+import type { IdeaId, RaiseStyle, SiblingId, Sign, SignLayout, TableEntrance } from "./family";
 
 // Wildfire's closed lists live in `./sims/wildfire-model.ts` (plan 004, unit
 // S7; K3) and are re-exported here under their old names and values, so
@@ -247,6 +247,26 @@ export interface ChangeSignAction {
   readonly idea: IdeaId;
   readonly text: string;
 }
+// Plan 021, unit T2: "Change my mind". The sibling walks on (from off stage, or
+// from where it stands), sets up a folding table draped CHANGE MY MIND, puts a
+// sign with these words on it and perches behind it (packages/stage
+// table-routine.ts). It puts words on a sign, so it is a sign-word action,
+// tier edit (plan 008 amendment 3, finding 6b): a model cannot dispatch it.
+// changeSign's parameters, and `entrance`. A statement id (`ST-…`, `PROP-…`) must carry
+// that statement's approved sign words (apps/activity actions/sign-words.ts); the
+// realiser refuses any other text. A free id (`idea-<n>`) carries any text.
+// Plan 021 amendment 1 (the owner, 2026-12-09): `entrance` (required; the
+// vocabulary has no optional parameters) says how the sibling comes to the
+// table: `walkOn` (from off stage, or from where it stands) or `inPlace` (no
+// walk: an on-stage sibling sets up where it stands; refused off stage).
+export interface ChangeMyMindAction {
+  readonly type: "changeMyMind";
+  readonly presenter: "sibling";
+  readonly sibling: SiblingId;
+  readonly idea: IdeaId;
+  readonly text: string;
+  readonly entrance: TableEntrance;
+}
 
 export type Action =
   | MoveToAction
@@ -283,7 +303,8 @@ export type Action =
   | RaiseSignAction
   | SiblingReactAction
   | SiblingLookAtAction
-  | SiblingPointAtAction;
+  | SiblingPointAtAction
+  | ChangeMyMindAction;
 
 export type ActionType = Action["type"];
 export type ActionOf<T extends ActionType> = Extract<Action, { type: T }>;
@@ -324,6 +345,7 @@ export const ACTION_TYPES = [
   "siblingReact",
   "siblingLookAt",
   "siblingPointAt",
+  "changeMyMind",
 ] as const satisfies readonly ActionType[];
 
 // What an action's parameter may hold; enough for a validator and a script
@@ -453,6 +475,19 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   siblingReact: { tier: "indicate", words: false, params: { sibling: SIBLING, emote: { kind: "enum", values: EMOTES } } },
   siblingLookAt: { tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } },
   siblingPointAt: { tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } },
+  // Plan 021, unit T2: the table set-up (a sign-word action, so tier edit);
+  // amendment 1: and how the sibling comes to it.
+  changeMyMind: {
+    tier: "edit",
+    words: true,
+    params: {
+      presenter: SIBLING_PRESENTER,
+      sibling: SIBLING,
+      idea: { kind: "idea" },
+      text: { kind: "text" },
+      entrance: { kind: "enum", values: TABLE_ENTRANCES },
+    },
+  },
 };
 
 // The longest a hold may last, whatever its own maximum says (OD2).
