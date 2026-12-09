@@ -250,7 +250,7 @@
    "new_wording": null,
    "reviewer": "Chad Dorsey",
    "date": "2026-12-01",
-   "about": "risk-and-consequence"
+   "claim": "interaction"
   },
   {
    "id": "ST-F-013",
@@ -259,7 +259,7 @@
    "new_wording": null,
    "reviewer": "Chad Dorsey",
    "date": "2026-12-01",
-   "about": "risk-and-consequence"
+   "claim": "interaction"
   },
   {
    "id": "ST-F-014",
@@ -286,7 +286,7 @@
    "new_wording": null,
    "reviewer": "Chad Dorsey",
    "date": "2026-12-01",
-   "about": "risk-and-consequence"
+   "claim": "effect"
   },
   {
    "id": "ST-F-017",
@@ -295,7 +295,7 @@
    "new_wording": null,
    "reviewer": "Chad Dorsey",
    "date": "2026-12-01",
-   "about": "risk-and-consequence"
+   "claim": "mechanism"
   },
   {
    "id": "ST-F-018",
@@ -447,7 +447,7 @@
    "new_wording": null,
    "reviewer": "Chad Dorsey",
    "date": "2026-12-05",
-   "about": "risk-and-consequence"
+   "claim": "mechanism"
   },
   {
    "id": "ST-F-034",

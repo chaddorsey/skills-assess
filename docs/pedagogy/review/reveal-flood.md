@@ -15,8 +15,8 @@ comparison is the counterpart's, the block points there.
 
 | | Count | Claims |
 |---|---|---|
-| Claim records | 28 | |
-| Revealable (conditions written, own or the counterpart's) | 24 | |
+| Claim records | 33 | |
+| Revealable (conditions written, own or the counterpart's) | 29 | |
 | Not showable in this simulation (cannotShow) | 4 | ST-F-035, ST-F-036, ST-F-043, ST-F-044 |
 | Unknown in the model (with what would settle it) | 10 | ST-F-004, ST-F-011, ST-F-028, ST-F-031, ST-F-034, ST-F-035, ST-F-036, ST-F-042, ST-F-043, ST-F-044 |
 | Revealable, but no page offers everything | 1 | ST-F-031 |
@@ -26,15 +26,15 @@ exactly one of them; the claim's block says which.
 
 | Page | Time period | All: count | All: claims | Part: count |
 |---|---|---|---|---|
-| a1p7 | past | 9 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-032, ST-F-042 | 9 |
-| a2p1 | past | 9 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-032, ST-F-042 | 9 |
-| a2p6 | past | 12 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-032, ST-F-034, ST-F-042 | 9 |
-| a3p4 | past, present, future | 15 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-027, ST-F-032, ST-F-034, ST-F-042 | 7 |
-| a4p5 | present | 17 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030, ST-F-032, ST-F-034, ST-F-042 | 5 |
-| a4p7 | present | 17 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030, ST-F-032, ST-F-034, ST-F-042 | 5 |
-| a5p2 | present | 13 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-026, ST-F-032, ST-F-034, ST-F-042 | 10 |
-| a5p4 | past, present, future | 17 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-026, ST-F-027, ST-F-028, ST-F-032, ST-F-034, ST-F-042 | 7 |
-| a5p5 | future | 19 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-026, ST-F-029, ST-F-030, ST-F-032, ST-F-034, ST-F-042 | 5 |
+| a1p7 | past | 9 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-032, ST-F-042 | 12 |
+| a2p1 | past | 9 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-032, ST-F-042 | 12 |
+| a2p6 | past | 14 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-012, ST-F-013, ST-F-032, ST-F-034, ST-F-042 | 12 |
+| a3p4 | past, present, future | 20 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-012, ST-F-013, ST-F-014, ST-F-015, ST-F-016, ST-F-017, ST-F-027, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 7 |
+| a4p5 | present | 19 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-017, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 8 |
+| a4p7 | present | 19 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-017, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 8 |
+| a5p2 | present | 15 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-017, ST-F-026, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 13 |
+| a5p4 | past, present, future | 22 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-012, ST-F-013, ST-F-014, ST-F-015, ST-F-016, ST-F-017, ST-F-026, ST-F-027, ST-F-028, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 7 |
+| a5p5 | future | 19 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-026, ST-F-029, ST-F-030, ST-F-032, ST-F-034, ST-F-042 | 10 |
 
 **Named places and times** (no id in the code; G1's question 8, the owner's ruling):
 
@@ -52,6 +52,7 @@ exactly one of them; the claim's block says which.
 - `far-bank` (place): the bank of the river across from the levees (data: docs/completion/012-G1.md The owner's review (2026-12-02), "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"; data: docs/pedagogy/flooding-model/PAGES.md line 1691, "the area across the river")
 - `downstream` (place): land farther down the river than the levees (data: docs/completion/012-G1.md The owner's review (2026-12-02), "Time since the spark, other places on the flood map, trees surviving and fuel left are named as places and times in G3"; data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:18004:1].expects, "If I try to protect areas farther up river")
 - `before-land-floods` (time): from the start of a run until water first spreads onto the land beside the river (data: docs/pedagogy/review/flood-new-claims-2026-12-05.md C2 (GAP-F-16): saturation, the mechanism under ST-F-011, "can show that line reaching the top of the ground before the land floods"; reading: The moment the owner's proxy for saturation is read at (plan 015, 2026-12-05: the water-table line "is intended as a proxy for that"): the line reaching the top of the ground, before water lies on the land.)
+- `route-8` (place): Route 8, the road in the bottom right corner of the Silver City map (data: docs/pedagogy/flooding-model/PAGES.md line 1281, "what happens along Route 8 shown in the bottom right corner of the map"; data: docs/pedagogy/store/misconceptions.json nodes[MC-F-only-flooded-places-affected].tested_by[flooding-model], "watch Route 8 and the other roads go under water")
 
 **The owner's rulings on this file:**
 
@@ -223,6 +224,39 @@ exactly one of them; the claim's block says which.
 - **Flag:** "A smaller storm" is less rain or a shorter storm (G1); the conditions use less rain and the settling measurement covers both.
 - Owner: approve | change:
 
+### ST-F-012 · interaction · misconception · in the model: false
+
+> The place that floods the most is the place at the highest risk.
+
+- **Revealed by the counterpart's comparison:** see ST-F-013. Its tested_by (MC-R-risk-is-flood-size-only: "At medium starting water level, run the storm and compare water height at gauges 1, 2 and 3 with what each gauge sits beside") is ST-F-013's reading.
+- **Seen enough (plan 018 F1; the owner's answer D13):** E, past the peak with a gauge above its baseline
+- Owner: approve | change:
+
+### ST-F-013 · interaction · knowledge · in the model: true
+
+> Risk is higher where a flood is likely and there is more to lose.
+
+- **Compare:** within one run
+- **Change:** nothing; the comparison is between places or times in one run
+  - basis: none
+- **Hold:** `rain-amount` at heavy; `storm-length` at medium; `starting-water-level` at medium; `time-period` at past
+  - basis: data: docs/pedagogy/flooding-model/PAGES.md line 921, "set the Amount of Rain to heavy and the Storm Duration to medium"; data: docs/pedagogy/flooding-model/PAGES.md line 963, "when the water level is medium"; reading: Held on past: the gauge sites are described for Silverton (PAGES.md lines 895-899).
+- **Read:** whether the river stage passes the flood-stage line beside undeveloped land (display `gauge1`, at `gauge-1`)
+- **Read:** the same beside Hidden Valley Farm (display `gauge2`, at `gauge-2`)
+- **Read:** the same near the edge of Silverton (display `gauge3`, at `gauge-3`)
+  - basis: data: docs/pedagogy/flooding-model/PAGES.md line 963, "Remember to check the water level at all three gauges!"; data: docs/pedagogy/flooding-model/PAGES.md line 895, "Gauge 1 is located on undeveloped land"; data: docs/pedagogy/flooding-model/PAGES.md line 897, "Gauge 2 is located near the Hidden Valley Farm"; data: docs/pedagogy/flooding-model/PAGES.md line 899, "Gauge 3 is located near the edge of the City of Silverton"
+- **Runs or zones:** 1. One run, read at the three gauge sites.
+- **Offered in full on:** a2p6 (past), a3p4 (past, present, future), a5p4 (past, present, future)
+  - in part on a4p5 (present): missing time-period at past
+  - in part on a4p7 (present): missing time-period at past
+  - in part on a5p2 (present): missing time-period at past
+  - in part on a5p5 (future): missing time-period at past
+- **Seen enough (plan 018 F1; the owner's answer D13):** E, past the peak with a gauge above its baseline
+- **Part the simulation cannot show:** what there is to lose at each site: the simulation computes water, not damage (data: docs/pedagogy/flooding-model/PAGES.md line 965, "Consider both the likelihood of flooding and the damage flooding can cause in the area."; reading: What each site has to lose is in the page's text (PAGES.md lines 895-899), not in the run's outcome (INVENTORY.md lines 196-204).)
+- Note: Not measured (CG1 drafted it as settles, which the check allows only on an unknown claim; trueInModel is true, from tg:F:17910:1): at heavy rain, a medium storm and a medium starting level on the past map, record for each gauge whether its River Stage line passes the flood-stage line, and when.
+- Note: Plan 020 unit CG2, 2026-12-09: entered as CG1 drafted it (CG-11, docs/pedagogy/review/flood-claim-gaps-2026-12-09.md) on CG1's best guess; the owner has not answered, and a later answer wins (docs/completion/020-CG2.md).
+- Owner: approve | change:
+
 ### ST-F-014 · effect · knowledge · in the model: true
 
 > Building on farmland and paving it can make floods bigger.
@@ -278,6 +312,22 @@ exactly one of them; the claim's block says which.
 - Note: Plan 020 unit PA2: a3p4 and a5p4 still set the given picture beside the run (the page text is unchanged); their Time Period buttons now let the student also run the other maps on the page, and those runs are in the record.
 - **Flag:** Plan 020 unit PA2 (the owner, 2026-12-08: "Turn on the past/present for 2. Add a Present for 3."): a3p4 and a5p4 offer every map through the simulation's own Time Period buttons (pages.json timePeriodButtons=true; a URL value wins over the preset), so the comparison can be run on either page. The other seven pages' presets fix their map (INVENTORY: "Time period only comes from the preset."); there the comparison needs runs on two pages. Was: "No page offers two time periods: each page's preset fixes its map."
 - **Flag:** Pages with the same map are not otherwise alike: pages.json gives a1p7 "permeabilityValues": "[0.002,0.002,0.0008]" and a2p1 "[0.001,0.002,0.0008]" (both past), and a2p6, a5p4 and a5p5 their own rainStrength. Runs on two pages differ in those parameters as well as the map.
+- Owner: approve | change:
+
+### ST-F-016 · effect · misconception · in the model: false
+
+> Silver City is at more risk only because more people live there.
+
+- **Revealed by the counterpart's comparison:** see ST-F-014. Its tested_by (MC-R-risk-is-people-only: "Run the same storm on Silverton and Silver City and read the acres and days flooded for each") is ST-F-014's reading.
+- **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
+- Owner: approve | change:
+
+### ST-F-017 · mechanism · misconception · in the model: false
+
+> A flood only affects people whose buildings are under water.
+
+- **Revealed by the counterpart's comparison:** see ST-F-033. Its tested_by (MC-F-only-flooded-places-affected: "watch Route 8 and the other roads go under water; note the places that stay dry but are cut off") is ST-F-033's reading.
+- **Seen enough (plan 018 F1; the owner's answer D13):** B, past the peak and still flooded
 - Owner: approve | change:
 
 ### ST-F-019 · effect · knowledge · in the model: true
@@ -396,10 +446,13 @@ exactly one of them; the claim's block says which.
   - in part on a4p5 (present): missing rain-amount extreme
   - in part on a4p7 (present): missing rain-amount extreme
 - **The page's own instruction cannot reveal it (the owner's ruling of 2026-12-05):** a5p2: Following the page's instruction cannot meet the condition: its two runs change the storm length together with the rain (heavy and long, then extreme and very long), and the condition holds storm length the same. The page offers every value the condition needs, so a student who holds the storm length there can still reveal it. (data: docs/pedagogy/flooding-model/PAGES.md line 1911, "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high."; data: docs/pedagogy/flooding-model/PAGES.md line 1915, "Now, set the Amount of Rain to extreme, the Storm Duration to very long, and the Starting Water Level to high."; reading: The owner's answer f4-reveal-026 of 2026-12-05: record the page as unable to reveal the claim; do not loosen the condition (B3 proposal 1, docs/analysis/flood-data/B3-claims-map.md).)
+- **The page's own instruction cannot reveal it (the owner's ruling of 2026-12-05):** a5p4: The page offers every value the condition needs, but its rainStrength makes the condition's two arms run the other way: the page's URL sets rainStrength [0.0025,0.005,0.0125,0.01], indexed light, medium, heavy, extreme, so extreme (0.01) raises the river less than heavy (0.0125), as Concord authored it (docs/completion/020-PA4.md section 3, left under the owner's rule "if they are truly such in the original, leave it"). A heavy run against an extreme run here would show a smaller flood for the extreme storm, so the page is recorded as unable to reveal the claim; the condition is unchanged. (data: apps/activity/src/sims/flooding-model/pages.json a5p4 params.rainStrength, ""rainStrength": "[0.0025,0.005,0.0125,0.01]""; data: docs/completion/020-PA4.md section 3, "extreme is 0.01, which is weaker than heavy."; reading: Plan 020 unit CG2, 2026-12-09: CG1's finding 4.1 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md, section 4, best guess: record a5p4 and a5p5 in instructionCannotReveal), entered on the owner's standing instruction to proceed on best guesses; the owner has not answered, and a later answer wins (docs/completion/020-CG2.md).)
+- **The page's own instruction cannot reveal it (the owner's ruling of 2026-12-05):** a5p5: The page offers every value the condition needs, but its rainStrength makes the condition's two arms run the other way: the page's URL sets rainStrength [0.0025,0.005,0.0125,0.01], indexed light, medium, heavy, extreme, so extreme (0.01) raises the river less than heavy (0.0125), as Concord authored it (docs/completion/020-PA4.md section 3, left under the owner's rule "if they are truly such in the original, leave it"). A heavy run against an extreme run here would show a smaller flood for the extreme storm, so the page is recorded as unable to reveal the claim; the condition is unchanged. (data: apps/activity/src/sims/flooding-model/pages.json a5p5 params.rainStrength, ""rainStrength": "[0.0025,0.005,0.0125,0.01]""; data: docs/completion/020-PA4.md section 3, "extreme is 0.01, which is weaker than heavy."; reading: Plan 020 unit CG2, 2026-12-09: CG1's finding 4.1 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md, section 4, best guess: record a5p4 and a5p5 in instructionCannotReveal), entered on the owner's standing instruction to proceed on best guesses; the owner has not answered, and a later answer wins (docs/completion/020-CG2.md).)
 - **Seen enough (plan 018 F1; the owner's answer D13):** D, the flood came and went
 - **Part the simulation cannot show:** the warmer climate the storm comes from: the flood simulation has no climate model (data: docs/pedagogy/store/misconceptions.json nodes[MC-R-climate-only-warming-or-weird].tested_by[flooding-model], "the flood simulation has no climate or tectonic model")
 - Note: a5p2 changes rain and storm length together (heavy and long, then extreme and very long). Read as "a heavier storm" in both, that pair is the comparison; the conditions here hold storm length to isolate the rain.
 - Note: Amended 2026-12-05 (plan 015 unit 015-F1, the owner's answer f4-reveal-026): a5p2 is recorded in instructionCannotReveal; the conditions are unchanged (storm length still held the same).
+- Note: Amended 2026-12-09 (plan 020 unit CG2, CG1's finding 4.1, a best guess): a5p4 and a5p5 are recorded in instructionCannotReveal, where the page's rainStrength makes extreme weaker than heavy; the conditions are unchanged.
 - Owner: approve | change:
 
 ### ST-F-027 · condition · knowledge · in the model: true
@@ -544,6 +597,31 @@ exactly one of them; the claim's block says which.
 - Note: Measured on another branch, not counted as G1 evidence: plan 011 F6 (branch flood-facts, docs/completion/011-F6.md) read this run's time course on a1p7 (heavy rain, Long storm, medium level): flooded above 1 acre from day 2.5 to day 5.875 with a 3-day storm. One page, one set-up.
 - **Flag:** G1: the record cannot show it (run-data.ts keeps the flooded area only at the end of a run); the simulation's graph and time slider can. Reading it from a record waits on plan 011 F7.
 - **Flag:** The days of a short storm are not established (plan 011 F1: null until measured in F6).
+- Owner: approve | change:
+
+### ST-F-033 · mechanism · knowledge · in the model: true
+
+> A flood can affect people whose buildings stay dry, by cutting off the roads they need.
+
+- **Compare:** within one run
+- **Change:** nothing; the comparison is between places or times in one run
+  - basis: none
+- **Hold:** `rain-amount` at heavy; `storm-length` at long; `starting-water-level` at high; `time-period` at present; `levees` at none
+  - basis: data: docs/pedagogy/flooding-model/PAGES.md line 1217, "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high."; data: docs/pedagogy/flooding-model/PAGES.md line 1911, "1. Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high."; reading: Held on present: Route 8 is named on the Silver City map (PAGES.md line 1281), and the past map is not known to have it. Held on no levees: a levee could keep the road dry.
+- **Read:** whether water covers Route 8 while places beside it stay dry (display `map`, at `route-8`, `higher-ground`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
+- **Read:** the Places layer, which names the places the road links (display `maps`)
+  - basis: data: docs/pedagogy/flooding-model/PAGES.md line 1281, "what happens along Route 8 shown in the bottom right corner of the map"; data: docs/pedagogy/store/misconceptions.json nodes[MC-F-only-flooded-places-affected].tested_by[flooding-model], "watch Route 8 and the other roads go under water"
+- **Runs or zones:** 1. One run that floods, read at a road and at the dry places it links.
+- **Offered in full on:** a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future)
+  - in part on a1p7 (past): missing time-period at present
+  - in part on a2p1 (past): missing time-period at present
+  - in part on a2p6 (past): missing time-period at present
+  - in part on a5p5 (future): missing time-period at present
+- **Seen enough (plan 018 F1; the owner's answer D13):** B, past the peak and still flooded
+- **Part the simulation cannot show:** who is affected and how: the simulation computes water, not damage or who is cut off (data: docs/sims/flooding-model/INVENTORY.md line 195, "`SimulationStopped.data` = `{ outcome }`"; reading: The run's outcome (INVENTORY.md lines 196-204) records flood acres, gauge readings, cross-sections and levee water levels; nothing in it is damage or a person.)
+- Note: The storm is held by value: whether Route 8 goes under water in smaller storms is not measured.
+- Note: Not measured (CG1's 'Settles' for whoever enters it; still open): which map layer labels Route 8 (a3p4 opens on mapType=permeability, PAGES.md 1293; a5p2 on street), and whether Route 8 goes under water on the future map too.
+- Note: Plan 020 unit CG2, 2026-12-09: entered as CG1 drafted it (CG-01, docs/pedagogy/review/flood-claim-gaps-2026-12-09.md) on CG1's best guess; the owner has not answered, and a later answer wins (docs/completion/020-CG2.md).
 - Owner: approve | change:
 
 ### ST-F-034 · mechanism · knowledge · in the model: unknown

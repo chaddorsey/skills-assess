@@ -194,6 +194,11 @@ describe("the F2 fixtures (synthetic)", () => {
     const f = deriveSeenEnough(load("facts-synthetic-a2p1-cut-past-peak"), "a2p1");
     expect(f.moments.map(row)).toEqual([
       // Run 1 (Heavy / Medium), its natural end: flooded after the rain stopped at hour 72.
+      // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-11/12; docs/completion/020-CG2.md; was ST-F-042's row
+      // alone): ST-F-013's within-run hold (heavy, medium storm, medium water, past) is this run's set-up, so it and
+      // ST-F-012 (which reads ST-F-013's reveal) get a moment at E (a gauge above its baseline past the peak), hour 75.
+      ["ST-F-012", "E", 3, 1, 4, "natural end", 75, null, []],
+      ["ST-F-013", "E", 3, 1, 4, "natural end", 75, null, []],
       ["ST-F-042", "C", 3, 1, 4, "natural end", 72, null, []],
       // Run 2 (Heavy / Long), cut by Restart at hour 120, kept to 110 (10 stale).
       ["ST-F-001", "B", 7, null, 8, "cut", 97, 10, []],

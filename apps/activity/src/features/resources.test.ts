@@ -210,12 +210,14 @@ describe("never a correction: no card is offered in reply to a stance it contrad
     const answer = stance(r, "ST-F-013", "agree", risk);
     const out = resourcesDue(r.entries(), "a2p6", WITH_SYNTHETIC, { exposedOf: nothingExposed });
     // The note at the rival stance (ST-F-038 is outside the model); in the next visit the risk dispute at the posing,
-    // the recurrence dispute at the answer, and the note; the recurrence card withheld both times.
+    // the recurrence dispute at the answer; the recurrence card withheld both times.
+    // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-11; docs/completion/020-CG2.md; was also
+    // ["about-model", "note", answer] last): ST-F-013 is now a claim record a run can bear on (floodBearsOnRuns true), so
+    // an agree on it no longer brings the note (D6, as unit I2 reads it).
     expect(out.due.map((d) => [d.offer, d.kind, d.seq])).toEqual([
       ["about-model", "note", rivalSeq],
       ["risk-claims", "dispute", risk],
       ["recurrence-claims", "dispute", answer],
-      ["about-model", "note", answer],
     ]);
     expect(out.due.some((d) => d.offer === "recurrence" && d.kind === "card" && d.seq === answer)).toBe(false);
     expect(out.withheld.map((w) => [w.offer, w.seq])).toEqual([
@@ -253,18 +255,19 @@ describe("the note and the disputes", () => {
     const p2 = pose(r, "ST-F-013");
     const a1 = r.record.append({ kind: "statement", statementId: "ST-F-012", posedSeq: p1, response: "opinion", assistance: "prompted-content", supportSeq: null }).seq;
     stance(r, "ST-F-013", "agree", p2);
+    // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-11; docs/completion/020-CG2.md; was also
+    // ["about-model", seqOf(r), seqOf(r)] last in both lists, and "about-model:note" last in kinds): ST-F-013 is now a
+    // claim record a run can bear on, so the agree on it no longer brings the note (D6, as unit I2 reads it).
     expect(short(r.entries(), "a2p6")).toEqual([
       ["risk-claims", p1, p1],
-      ["about-model", seqOf(r), seqOf(r)],
     ]);
     const kinds = resourcesDue(r.entries(), "a2p6", FLOOD_RESOURCES, { exposedOf: nothingExposed }).due.map((d) => `${d.offer}:${d.kind}`);
-    expect(kinds).toEqual(["risk-claims:dispute", "about-model:note"]);
+    expect(kinds).toEqual(["risk-claims:dispute"]);
     // P4's order on the synthetic table (the dispute and its card at the first answer), for the mechanism.
     expect(short(r.entries(), "a2p6", nothingExposed, WITH_SYNTHETIC)).toEqual([
       ["risk-claims", p1, p1],
       ["recurrence-claims", a1, a1],
       ["recurrence", a1, a1],
-      ["about-model", seqOf(r), seqOf(r)],
     ]);
   });
 
@@ -404,8 +407,12 @@ describe("the page", () => {
       const h = mountResources({ sim: flood, debug: {} as never, surface: s }, r.record, "a2p6", search, { siblings: [...SIBLINGS], dispatch, exposedOf: nothingExposed })!;
       r.ev("SidePanelTabChanged", { value: "gauge1" });
       r.ev("AddRemoveLeveeModeEnabled");
-      const p = pose(r, "ST-F-013");
-      stance(r, "ST-F-013", "agree", p);
+      pose(r, "ST-F-013");
+      // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-11; docs/completion/020-CG2.md; was the agree on ST-F-013,
+      // posed above): ST-F-013 is now a claim record a run can bear on, so its agree no longer brings the note. The agree
+      // is given on ST-F-007 (about: procedure, a statement of a2p6 no run can bear on), so every trigger still fires.
+      const q = pose(r, "ST-F-007");
+      stance(r, "ST-F-007", "agree", q);
       await h.idle();
       return { due: h.due().due.map((d) => d.offer), requests: [...requests], showing: h.showing(), log: h.log(), marked: document.querySelectorAll("[data-wording]").length };
     };
@@ -471,12 +478,16 @@ describe("the page", () => {
     // drawn (was: the marker with data-rows "W13-risk-013 W13-risk-012").
     expect(tray.querySelector('[data-testid="resource-dispute"][data-dispute="risk-claims"]')).toBeNull();
 
+    // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-11; docs/completion/020-CG2.md; was the agree on ST-F-013,
+    // the card posed above, "a statement no run can bear on"): ST-F-013 is now a claim record a run can bear on, so the
+    // agree is given on ST-F-007 (about: procedure, a statement of a2p6), posed here; everything after is unchanged.
+    pose(r, "ST-F-007");
     requests.length = 0;
     const posed = r.entries().filter((e) => e.kind === "statement").at(-1)!.seq;
-    stance(r, "ST-F-013", "agree", posed);
+    stance(r, "ST-F-007", "agree", posed);
     await h.idle();
     // RC2: the agree sends Hazbot home; no recurrence claims and no card; Hazbot walks to and points at the note
-    // (ST-F-013 is a statement no run can bear on).
+    // (ST-F-007 is a statement no run can bear on).
     expect(requests.map((q) => q.action.type)).toEqual(["goHome", "lookAt", "moveTo", "pointAt"]);
     expect(tray.querySelector('[data-card="recurrence"]')).toBeNull();
     expect(h.tray().items.find((i) => i.ushered)).toEqual({ id: "about-model", kind: "note", ushered: true });

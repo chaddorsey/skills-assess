@@ -325,9 +325,12 @@ describe("the scheduler: budget, quiet interval, held cards", () => {
     r.restart().start({ storm: 3 });
     idle(r, 60_000).tab("maps");
     const out = run(r.entries());
-    expect(out.candidates.filter((c) => c.card).map(cand)).toEqual(["R-card ST-F-042 @6"]);
+    // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-11; docs/completion/020-CG2.md; was ["R-card ST-F-042 @6"]):
+    // the first run (heavy, medium storm, medium water, past) meets ST-F-013's within-run hold, so it is a candidate too.
+    expect(out.candidates.filter((c) => c.card).map(cand)).toEqual(["R-card ST-F-013 @6", "R-card ST-F-042 @6"]);
     expect(out.decisions.filter((x) => x.candidate.card)).toEqual([]);
-    expect(out.pending.map(cand)).toEqual(["R-card ST-F-042 @6"]);
+    // Unit CG2 (plan 020, 2026-12-09; was ["R-card ST-F-042 @6"]): both wait while the second run runs.
+    expect(out.pending.map(cand)).toEqual(["R-card ST-F-013 @6", "R-card ST-F-042 @6"]);
   });
 
   it("every decision key is '<row>:<triggerSeq>' and every delivered move is one of the table's", () => {

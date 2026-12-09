@@ -43,7 +43,8 @@ test('one record per claim record, in the claims file order, each with its revea
   // Plan 018 unit 015-F2 (2026-12-05): 25 -> 26, ST-F-042 (ST-F-032's reason, the owner's Draft A) entered with reveal conditions; still two cannot show.
   // Unit G4 (owner, 2026-12-08, P1 (a): ST-F-044 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was 26 and cannot-show ['ST-F-035', 'ST-F-036']): 26 -> 27, ST-F-044 cannotShow in the Flood Explorer.
   // Unit G4 (owner, 2026-12-08, P2 (a): ST-F-043 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was 27 and cannot-show ['ST-F-035', 'ST-F-036', 'ST-F-044']): 27 -> 28, ST-F-043 cannotShow in the Flood Explorer.
-  assert.equal(f.claims.length, 28);
+  // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-01, 02, 04, 11, 12, entered on the owner's standing instruction; docs/completion/020-CG2.md; was 28): 28 -> 33, ST-F-012, 013, 016, 017 and 033 (none cannot show).
+  assert.equal(f.claims.length, 33);
   assert.deepEqual(w.claims.filter((c) => c.reveal.kind === 'cannot-show').map((c) => c.id), ['ST-W-007', 'ST-W-038']);
   assert.deepEqual(f.claims.filter((c) => c.reveal.kind === 'cannot-show').map((c) => c.id), ['ST-F-035', 'ST-F-036', 'ST-F-043', 'ST-F-044']);
 });

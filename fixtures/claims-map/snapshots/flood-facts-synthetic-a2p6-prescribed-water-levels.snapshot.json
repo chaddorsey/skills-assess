@@ -680,8 +680,8 @@
       "id": "ST-F-012",
       "nodeId": "MC-R-risk-is-flood-size-only",
       "nodeKind": "misconception",
-      "claim": null,
-      "about": "risk-and-consequence",
+      "claim": "interaction",
+      "about": null,
       "responses": [
         "agree",
         "disagree",
@@ -696,8 +696,8 @@
       "id": "ST-F-013",
       "nodeId": "K-LP-F-R1",
       "nodeKind": "knowledge",
-      "claim": null,
-      "about": "risk-and-consequence",
+      "claim": "interaction",
+      "about": null,
       "responses": [
         "agree",
         "disagree",

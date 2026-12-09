@@ -627,6 +627,88 @@
       "statedNothingBehind": []
     },
     {
+      "id": "ST-F-012",
+      "exposedDerivable": true,
+      "exposed": [
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": "ST-F-013",
+            "run": {
+              "page": "a2p1",
+              "run": 1,
+              "startedSeq": 3,
+              "endedSeq": 5,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "E",
+          "how": "natural end",
+          "startedSeq": 3,
+          "run": 1,
+          "seq": 5,
+          "courseSeq": 6,
+          "hour": 75,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        }
+      ],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-013",
+      "exposedDerivable": true,
+      "exposed": [
+        {
+          "source": "produced",
+          "piece": {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a2p1",
+              "run": 1,
+              "startedSeq": 3,
+              "endedSeq": 5,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        },
+        {
+          "source": "seen-enough",
+          "page": "a2p1",
+          "condition": "E",
+          "how": "natural end",
+          "startedSeq": 3,
+          "run": 1,
+          "seq": 5,
+          "courseSeq": 6,
+          "hour": 75,
+          "staleHours": null,
+          "with": [],
+          "assistance": "unaided",
+          "supportSeq": null
+        }
+      ],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
       "id": "ST-F-014",
       "exposedDerivable": true,
       "exposed": [],
@@ -637,6 +719,24 @@
     },
     {
       "id": "ST-F-015",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-016",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-017",
       "exposedDerivable": true,
       "exposed": [],
       "attended": [],
@@ -753,6 +853,15 @@
           "citedStartedSeq": 3
         }
       ],
+      "statedNothingBehind": []
+    },
+    {
+      "id": "ST-F-033",
+      "exposedDerivable": true,
+      "exposed": [],
+      "attended": [],
+      "attested": [],
+      "mismatches": [],
       "statedNothingBehind": []
     },
     {

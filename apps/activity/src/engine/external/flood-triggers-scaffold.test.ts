@@ -100,7 +100,9 @@ describe("the new triggers' literal counts on unit F2's fixtures", () => {
       "map-layer-shown": 0,
       "levee-added": 0,
       "thinking-saved": 0,
-      "seen-enough": 9,
+      // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-11/12; docs/completion/020-CG2.md; was 9): + ST-F-012 and
+      // ST-F-013 at run 1's natural end (its set-up is ST-F-013's within-run hold).
+      "seen-enough": 11,
       "run-cut": 3,
       "paused-past-peak": 1,
       "stance-given": 0,
@@ -113,6 +115,9 @@ describe("the new triggers' literal counts on unit F2's fixtures", () => {
       "3 run-started",
       "4 run-ended",
       // The natural end fires run-ended, then seen-enough on its time-course entry.
+      // Unit CG2 (plan 020, 2026-12-09; was ST-F-042's line alone): ST-F-012 and ST-F-013 at E, hour 75.
+      "5 seen-enough ST-F-012 E natural end started 3 run 1 hour 75 stale null with []",
+      "5 seen-enough ST-F-013 E natural end started 3 run 1 hour 75 stale null with []",
       "5 seen-enough ST-F-042 C natural end started 3 run 1 hour 72 stale null with []",
       "7 run-started",
       // Nothing was read of run 7 before its cut; the kept series (seq 10) then meets B, A and C.

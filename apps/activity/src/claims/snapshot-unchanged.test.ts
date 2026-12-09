@@ -14,6 +14,12 @@
 // item 1): the eight flood files only. ST-F-043 and ST-F-044 (approved 2026-12-07) put two misconception nodes in
 // flood-nodes.ts, so each file adds, and only adds, the two node entries MC-F-rain-only-in-river and
 // MC-F-groundwater-lake ("not-observed"); every line of the old bytes is kept. The wildfire files are unchanged.
+// Re-pinned a fourth time, by hand, on 2026-12-09 (plan 020 unit CG2, docs/completion/020-CG2.md; CG1's best guesses
+// CG-01, 02, 11 and 12): two flood files only (a2p6, a5p2). ST-F-012 and ST-F-013 (a2p6) and ST-F-017 and ST-F-033 (a5p2)
+// moved from about (risk-and-consequence) to claim records, so each of their statement entries changes exactly two
+// values, `claim` null -> the kind and `about` "risk-and-consequence" -> null (8 lines in each file, nothing else). sha1
+// a2p6 6c88410f7e72 -> 037141636dc5, a5p2 5c3b75e2c1ed -> 4369315dfb18. The other six flood files and the wildfire files
+// are unchanged.
 // With a claim table, the snapshot is the same bytes with one key, `claims`,
 // added last.
 import { readdirSync, readFileSync } from "node:fs";

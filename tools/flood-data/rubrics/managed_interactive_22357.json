@@ -152,6 +152,8 @@
     }
   ],
   "authoring_flags": [],
-  "reveal_entries": [],
+  "reveal_entries": [
+    "ST-F-013"
+  ],
   "invented_examples": []
 }
