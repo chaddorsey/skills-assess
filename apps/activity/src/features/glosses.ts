@@ -71,6 +71,7 @@
 // One box at a time; it ends at the student's next act of another kind (GLOSS_ACT_EVENTS), at the next gloss, or
 // when its anchor is gone.
 import {
+  FLOOD_FRAMING_WORDS,
   FLOOD_SCAFFOLD_WORDS,
   WILDFIRE_GLOSS_WORDS,
   FLOOD_TIME_COURSE_FORMAT,
@@ -159,6 +160,19 @@ const reasonOf = (data: unknown): string | null => {
   const v = (data as { reason?: unknown } | null | undefined)?.reason;
   return typeof v === "string" ? v : null;
 };
+// Plan 020, unit FR2: the map a run ended on (`SimulationEnded.outcome.activeTimePeriod`) and the map a run started on
+// (`SimulationStarted.activeTimePeriod`), or null.
+const endedOn = (data: unknown): string | null => {
+  const v = (data as { outcome?: { activeTimePeriod?: unknown } } | null | undefined)?.outcome?.activeTimePeriod;
+  return typeof v === "string" ? v : null;
+};
+const startedOn = (data: unknown): string | null => {
+  const v = (data as { activeTimePeriod?: unknown } | null | undefined)?.activeTimePeriod;
+  return typeof v === "string" ? v : null;
+};
+// Plan 020, unit FR2: whether the record holds a run on map `period` on `page` (a student's SimulationStarted there).
+export const ranOn = (entries: readonly EvidenceEntry[], page: string, period: string): boolean =>
+  entries.some((e) => e.kind === "student-event" && e.name === "SimulationStarted" && e.rung === page && startedOn(e.data) === period);
 
 // Whether the moment's read had flooded area at some hour up to the moment's hour.
 export function momentFlooded(m: FloodSeenEnoughMoment, bySeq: ReadonlyMap<number, EvidenceEntry>): boolean {
@@ -194,6 +208,21 @@ export function createGlossReader(page: string, glosses: readonly GlossSpec[] = 
       if (!active) return [];
       const due: GlossDue[] = [];
       if (entry.kind === "student-event" && entry.actor === "student" && (entry.rung === null || entry.rung === page)) {
+        // Plan 020, unit FR2: a page's invitation (`runEnded`). When one falls due, it is shown alone: the other glosses
+        // due at the same entry (the graph-end gloss) are not used, so they fall due again at their next trigger.
+        const invites: GlossDue[] = [];
+        if (entry.name === "SimulationEnded" && reasonOf(entry.data) === "ByItself") {
+          for (const g of glosses) {
+            if (used.has(g.id) || !("runEnded" in g.when)) continue;
+            const w = g.when.runEnded;
+            if (!w.pages.includes(page) || endedOn(entry.data) !== w.period || ranOn(entries, page, w.unlessRunOn)) continue;
+            const anchor = anchorFor(g, null);
+            if (anchor === null) continue;
+            used.add(g.id);
+            invites.push({ gloss: g.id, seq: entry.seq, anchor, value: null });
+          }
+        }
+        if (invites.length > 0) return invites;
         for (const g of glosses) {
           if (used.has(g.id) || !("event" in g.when) || g.when.event !== entry.name) continue;
           const field = g.when.field;
@@ -248,8 +277,9 @@ export interface GlossText {
   readonly draft: boolean;
 }
 
-// Plan 019, unit F3: with wildfire's gloss rows (W4-W-*, all draft).
-const ROWS: ReadonlyMap<string, ScaffoldWordRow> = new Map([...FLOOD_SCAFFOLD_WORDS, ...WILDFIRE_GLOSS_WORDS].map((r) => [r.id, r]));
+// Plan 019, unit F3: with wildfire's gloss rows (W4-W-*, all draft). Plan 020, unit FR2: and flood's framing rows (W-FR-*,
+// the invitations' words).
+const ROWS: ReadonlyMap<string, ScaffoldWordRow> = new Map([...FLOOD_SCAFFOLD_WORDS, ...WILDFIRE_GLOSS_WORDS, ...FLOOD_FRAMING_WORDS].map((r) => [r.id, r]));
 
 // The lines a gloss shows on a page with this search: only words its rows allow (TD5); none when none may be shown.
 export function glossLines(g: GlossSpec, value: string | null, search: string): GlossText[] {

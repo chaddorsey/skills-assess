@@ -3,7 +3,7 @@
 // generated words, the order on a1p7 (clip -> slides -> know/wonder -> question card), once per deck per record, the
 // skip (Start Exploring never disabled), the re-open control, and the switch off: byte-identical page and record.
 import { describe, expect, it } from "vitest";
-import { FLOOD_CONTEXT_WORDS, FLOOD_SCAFFOLD_WORDS, OPENING_WORDS, type CurriculumContext } from "@hazbot/contracts";
+import { FLOOD_CONTEXT_WORDS, FLOOD_FRAMING_WORDS, FLOOD_SCAFFOLD_WORDS, OPENING_WORDS, type CurriculumContext } from "@hazbot/contracts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createRecord, type EvidenceRecord } from "../evidence/record";
@@ -15,7 +15,7 @@ import { floodCurriculum, FLOOD_PAGE_ORDER } from "../curricula/geo-flood-678/in
 import { FLOOD_CONTEXT, FLOOD_CONTEXT_DECKS } from "../curricula/geo-flood-678/context";
 import { curriculumParts } from "../curricula/parts";
 import { mountOpening } from "./opening";
-import { contextChoice, contextOn, createContextState, prepareContextReopen, resolveDeck } from "./context";
+import { companionTabOn, contextChoice, contextOn, createContextState, prepareContextReopen, resolveDeck } from "./context";
 import { contextProblem, contextLinkProblem } from "../evidence/context";
 
 guardNetwork();
@@ -52,7 +52,8 @@ const visible = (e: HTMLElement | null) => {
 };
 const shownStep = () => qa("context-deck").flatMap((d) => [...d.querySelectorAll<HTMLElement>(".context-steps > *")]).find((s) => visible(s)) ?? null;
 const contextEntries = (r: EvidenceRecord) => r.entries().filter((e) => e.kind === "context");
-const words = (id: string) => [...FLOOD_CONTEXT_WORDS, ...FLOOD_SCAFFOLD_WORDS].find((r) => r.id === id)!;
+// Named edit (plan 020, unit FR2): and the framing rows (W-FR-*). Was [...FLOOD_CONTEXT_WORDS, ...FLOOD_SCAFFOLD_WORDS].
+const words = (id: string) => [...FLOOD_CONTEXT_WORDS, ...FLOOD_FRAMING_WORDS, ...FLOOD_SCAFFOLD_WORDS].find((r) => r.id === id)!;
 
 describe("the member and its generated words", () => {
   it("is the flood curriculum's K16 member, and passes the member check", () => {
@@ -90,10 +91,20 @@ describe("the member and its generated words", () => {
       expect(approved).toContain(`| ${i + 1}, `);
       expect(approved).toContain(`| ${row.text}`);
       const card = resolveDeck(d, FLOOD_CONTEXT, floodCurriculum, `?context=1${DRAFTS}`, false).at(-1)!;
-      expect([card.kind, card.sentences]).toEqual(["question", [{ text: row.text, draft: false }]]);
+      // Named edit (plan 020, unit FR2, G-1 A): the question, then the deck's page's framing lines (each with its row).
+      // Was ["question", [{ text: row.text, draft: false }]].
+      const frames = (FLOOD_CONTEXT.framing!.cards[d.page] ?? []).map((id) => ({ text: words(id).text, draft: false, row: id }));
+      expect(frames.length).toBeGreaterThan(0);
+      expect([card.kind, card.sentences]).toEqual(["question", [{ text: row.text, draft: false }, ...frames]]);
     }
     expect(FLOOD_CONTEXT_WORDS.some((r) => r.id.startsWith("W-CX-q-"))).toBe(false);
-    for (const d of FLOOD_CONTEXT_DECKS.filter((x) => x.kind !== "activity")) expect(d.question).toBeNull();
+    // Named edit (plan 020, unit FR2, G-4 A): the two page cards name their activity's question now; only the open deck
+    // has none. Was: every deck but the activity decks had question null.
+    expect(FLOOD_CONTEXT_DECKS.filter((x) => x.kind !== "activity").map((x) => [x.id, x.question])).toEqual([
+      ["flood-a2p6-card", "a2"],
+      ["flood-a5p4-card", "a5"],
+      ["flood-open", null],
+    ]);
   });
 
   // Named edit (CX2): was "every slide word is a draft W-CX row"; now every one is approved but a2p1-4's alt text.
@@ -101,11 +112,13 @@ describe("the member and its generated words", () => {
     const reused = new Set<string>();
     for (const d of FLOOD_CONTEXT_DECKS) {
       for (const s of d.slides) {
-        for (const id of [s.title, ...s.sentences, ...(s.picture && s.alt ? [s.alt] : [])]) {
+        // Named edit (plan 020, unit FR2): and a slide's companion sentences; a W-FR framing row (the open slide's lines)
+        // is the member's own, as a W-CX row is. Was [s.title, ...s.sentences, ...alt] and id.startsWith("W-CX-").
+        for (const id of [s.title, ...s.sentences, ...(s.companionSentences ?? []), ...(s.picture && s.alt ? [s.alt] : [])]) {
           const r = words(id);
           expect(r, id).toBeDefined();
           // Named edit (AP2): was id === "W-CX-a2p1-4-alt" ? "draft" : "approved".
-          if (id.startsWith("W-CX-")) expect([id, r.status]).toEqual([id, "approved"]);
+          if (id.startsWith("W-CX-") || id.startsWith("W-FR-")) expect([id, r.status]).toEqual([id, "approved"]);
           else {
             expect([id, r.status]).toEqual([id, "approved"]);
             reused.add(id);
@@ -188,7 +201,16 @@ describe("the member and its generated words", () => {
     const slides = resolveDeck(open, FLOOD_CONTEXT, floodCurriculum, "?context=1", false);
     expect(slides.map((s) => [s.id, s.title!.text, s.sentences.map((w) => w.text)])).toEqual([
       ["open-1", "One place, three times", [words("W-CX-open-1-body").text]],
-      ["open-2", "What you can change", [words("W-CX-open-2-body").text, "This model shows where water goes.", "It does not show damage to homes, roads or people."]],
+      // Named edit (plan 020, unit FR2, round 3): open-2's first sentence has the owner's approved words, and the
+      // approved lines W-FR-open-aff-1 and -2 follow the slide's sentences (aff-3 only with a Lab tab, below). Was
+      // [open-2-body, "This model ...", "It does not ..."].
+      ["open-2", "What you can change", [
+        "To explore your question, you can change the storm, how wet the ground is at the start, the map, and where levees go.",
+        "This model shows where water goes.",
+        "It does not show damage to homes, roads or people.",
+        "To compare times, open the Maps tab and press Past, Present or Future.",
+        "To keep track, save your ideas and your runs in your notebook.",
+      ]],
     ]);
     expect(words("W-CX-open-3-title").status).toBe("withdrawn");
   });
@@ -322,7 +344,8 @@ describe("skip, once per deck, re-open", () => {
   it("the page card shows once on a2p6, and its control re-opens Activity 2's deck from slide 1", () => {
     const w = mount("a2p6", `?context=1${DRAFTS}`);
     expect(q("context")!.dataset.deck).toBe("flood-a2p6-card");
-    expect(qa("context-dot")).toHaveLength(1);
+    // Named edit (plan 020, unit FR2, G-4 A): the card, then Activity 2's question card with a2p6's frame. Was 1.
+    expect(qa("context-dot")).toHaveLength(2);
     // Named edit (CX2): was "Three gauges [draft]".
     expect(q("context-slide")!.textContent).toContain("Three gauges");
     expect(q("context-slide")!.textContent).not.toContain("[draft]");
@@ -398,5 +421,88 @@ describe("the switch off: the page and the record are exactly as before", () => 
     expect(visible(q("opening-questions"))).toBe(true);
     expect(q("context-deck")).toBeNull();
     expect(q("context-reopen")).toBeNull();
+  });
+});
+
+// Plan 020, unit FR2 (docs/completion/020-FR2.md; plan 020, "Owner's decisions review, round 3"): the framing lines on
+// the question card (G-1 A), chosen by the page the deck is shown on; the page cards' question cards (G-4 A); the
+// invitation line on the card (G-3 A); the open deck's slide-2 lines, the third only with a Lab tab.
+describe("the framing lines (plan 020, unit FR2)", () => {
+  const card = (page: string): string[] => {
+    const deck = FLOOD_CONTEXT_DECKS.find((d) => d.page === page) ?? FLOOD_CONTEXT_DECKS.find((d) => d.reopenOn?.includes(page))!;
+    const last = resolveDeck(deck, FLOOD_CONTEXT, floodCurriculum, "?context=1", false, page).at(-1)!;
+    expect(last.kind).toBe("question");
+    return last.sentences.map((s) => s.text);
+  };
+  const Q = (a: string) => floodCurriculum.questions!.rows.find((r) => r.activity === a)!.text;
+
+  it("each live page's question card: the activity's question, then the page's frame (and invitation) lines, exactly", () => {
+    expect(card("a1p7")).toEqual([Q("a1"), "Look closely at the places that flood and the places that stay dry. How are they different?"]);
+    // The owner's combined text.
+    expect(card("a2p1")).toEqual([Q("a2"), "Every storm is different. What changes how big the flood gets?"]);
+    expect(card("a2p6")).toEqual([Q("a2"), "Can the same storm make a small flood one time and a big flood another?"]);
+    expect(card("a3p4")).toEqual([Q("a3"), "Silverton grew into Silver City. Does the same storm flood it the same way?", "To compare, open the Maps tab and press Past to run the same storm on Silverton."]);
+    // H-a4 A: both frames, a4p5's first.
+    expect(card("a4p5")).toEqual([Q("a4"), "The hospital is close to the river. How could the town keep it safe?", "Try your levees in different places. Who stays dry, and who does not?"]);
+    expect(card("a5p2")).toEqual([Q("a5"), "What could a storm bigger than any before do to Silver City?"]);
+    expect(card("a5p5")).toEqual([
+      Q("a5"),
+      "Silver City keeps growing. In 100 years, will the same storm flood it the same way?",
+      "To compare, open the Maps tab and press Present to run the same storm on Silver City today.",
+      "You have 10 levees for the city of the future. Where would they keep the most people safe?",
+    ]);
+    // Every card line is an approved W-FR row; no affordance caption line is on a card but the two invitations.
+    const lines = Object.values(FLOOD_CONTEXT.framing!.cards).flat();
+    for (const id of lines) expect(words(id).status, id).toBe("approved");
+    expect(lines.filter((id) => id.includes("-aff-"))).toEqual(["W-FR-a3p4-aff-1", "W-FR-a5p4-aff-1"]);
+  });
+
+  it("on the page: the a2p1 card shows the owner's frame under the question, marked with its row; nothing marked a draft", () => {
+    mount("a2p1", "?context=1");
+    qa("context-dot").at(-1)!.click();
+    const frame = q("context-question")!.querySelector<HTMLElement>('[data-testid="context-frame"]')!;
+    expect(frame.textContent).toBe("Every storm is different. What changes how big the flood gets?");
+    expect(frame.dataset.row).toBe("W-FR-a2p1-frame");
+    expect(q("context-question")!.querySelector("p")!.textContent).toBe(Q("a2"));
+    expect(document.querySelector('[data-wording="draft"]')).toBeNull();
+  });
+
+  it("a page card ends on its activity's question card (G-4 A); re-opened on a2p6, Activity 2's deck carries a2p6's frame", () => {
+    mount("a2p6", "?context=1");
+    qa("context-dot").at(-1)!.click();
+    expect(shownStep()!.dataset.testid).toBe("context-question");
+    expect(q("context-frame")!.dataset.row).toBe("W-FR-a2p6-frame");
+    q("context-start")!.click();
+    q("context-reopen")!.click();
+    expect(q("context")!.dataset.deck).toBe("flood-a2");
+    expect(qa("context-frame").map((e) => e.dataset.row)).toEqual(["W-FR-a2p6-frame"]);
+  });
+
+  it("the open deck's slide 2: the two lines always, the Lab tab line only where companion= gives the page a Lab tab", () => {
+    const open = FLOOD_CONTEXT_DECKS.find((d) => d.id === "flood-open")!;
+    const slide2 = (search: string) => resolveDeck(open, FLOOD_CONTEXT, floodCurriculum, search, false).find((s) => s.id === "open-2")!.sentences.map((s) => s.text);
+    const LAB = "To see what happens under the ground, try the Lab tab.";
+    expect(slide2("?context=1")).not.toContain(LAB);
+    expect(slide2("?context=1&companion=lab:a2p5,lab:a3p2").at(-1)).toBe(LAB);
+    expect(slide2("?context=1&companion=lab:a2p5").at(-1)).toBe(LAB);
+    // Not a declared companion, or malformed: no tab, no line.
+    expect(slide2("?context=1&companion=lab:a9p9")).not.toContain(LAB);
+    expect(slide2("?context=1&companion=lab")).not.toContain(LAB);
+    expect(slide2("?context=1&companion=")).not.toContain(LAB);
+    // Only the open page declares companions: the same search on an activity page's deck adds nothing.
+    expect(companionTabOn("?companion=lab:a2p5", floodCurriculum, "a2p1")).toBe(false);
+    expect(companionTabOn("?companion=lab:a2p5", floodCurriculum, "open")).toBe(true);
+  });
+
+  it("switch off (no context=1): nothing is chosen, nothing is built, the record is not touched", () => {
+    for (const page of ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5", "open"]) {
+      expect(contextChoice("flooding-model", page, [], "?glosses=1&tour=1"), page).toBeNull();
+      const w = mount(page, "?glosses=1&tour=1");
+      expect(w.opening, page).toBeNull();
+      expect(w.reopen, page).toBeNull();
+      expect(document.querySelector('[data-testid="context-frame"]'), page).toBeNull();
+      // The page's own entries only (setRung's), as before: no context entry.
+      expect(w.record.entries().map((e) => e.kind).filter((k) => k === "context"), page).toEqual([]);
+    }
   });
 });
