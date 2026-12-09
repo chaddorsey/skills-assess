@@ -362,12 +362,15 @@ test('L8: the ask:link rows are 1 draft W-LK-*, outside every other list; their 
 });
 
 // Plan 020, unit PW1: the words of the "Prove me wrong" card (W-PW-*), under the document's own key `prove`: the owner's
-// heading (approved, holding a word of design rule 4's list, let through only by `ownerWords`) and one draft; written to
+// heading (approved, holding a word of design rule 4's list, let through only by `ownerWords`) and the evidence heading
+// (approved by the owner's "2) approve all", plan 020 "Owner's answers on PA4 and PW1"; was a draft); written to
 // their own table; every other table and the review sheet unchanged.
 import { PROVE_TS_OUT } from './pedagogy-scaffold-wording.mjs';
 test('PW1: the prove rows are W-PW-*, outside every other list; their table is rowLine of each; a forbidden word passes only on an approved prove row whose ownerWords quote it', () => {
   const d = doc();
-  assert.deepEqual(d.prove.map((r) => [r.id, r.status, r.section, r.text]), [['W-PW-heading', 'approved', 'W-PW', 'Prove me wrong:'], ['W-PW-evidence-heading', 'draft', 'W-PW', 'Your evidence']]);
+  assert.deepEqual(d.prove.map((r) => [r.id, r.status, r.section, r.text]), [['W-PW-heading', 'approved', 'W-PW', 'Prove me wrong:'], ['W-PW-evidence-heading', 'approved', 'W-PW', 'Your evidence']]);
+  // Plan 020, the owner's "2) approve all" (was: ['W-PW-evidence-heading', 'draft', 'W-PW', 'Your evidence']).
+  assert.match(d.prove[1].approvedBy.answer, /approve all/);
   assert.ok(d.prove[0].ownerWords.includes('"Prove me wrong:"'));
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink]) assert.ok(list.every((r) => !r.id.startsWith('W-PW-')));
   const ts = read(PROVE_TS_OUT);
@@ -379,9 +382,10 @@ test('PW1: the prove rows are W-PW-*, outside every other list; their table is r
   mut((x) => { delete x.prove[0].ownerWords; }, /W-PW-heading: forbidden word "wrong" in "Prove me wrong:"/);
   mut((x) => { x.prove[0].ownerWords = 'The owner said something else.'; }, /W-PW-heading: forbidden word "wrong"/);
   mut((x) => { x.prove[1].text = 'Show it is wrong'; x.prove[1].a = '"Show it is wrong"'; }, /W-PW-evidence-heading: forbidden word "wrong"/);
-  mut((x) => { x.prove[1].ownerWords = 'x'; }, /W-PW-evidence-heading: ownerWords on a row that is draft/);
+  // Plan 020 (the row approved; was: ownerWords on the draft row as it stood).
+  mut((x) => { const r = x.prove[1]; r.status = 'draft'; delete r.approvedBy; r.ownerWords = 'x'; }, /W-PW-evidence-heading: ownerWords on a row that is draft/);
   mut((x) => { x.labLink[0].ownerWords = 'x'; }, /W-LK-ask-link: ownerWords on a row outside the prove list/);
-  mut((x) => { const r = x.prove[1]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-PW-evidence-heading: a Prove me wrong row is withdrawn/);
+  mut((x) => { const r = x.prove[1]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-PW-evidence-heading: a Prove me wrong row is withdrawn/);
   mut((x) => { x.prove[0].id = 'W-PW-Heading'; }, /row id "W-PW-Heading" is not W-PW-<name>/);
   mut((x) => { x.prove = {}; }, /prove is not a list/);
 });

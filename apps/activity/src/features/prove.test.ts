@@ -122,8 +122,10 @@ describe("posing", () => {
     expect(q<HTMLButtonElement>("prove-save").disabled).toBe(true);
     expect(q("prove-hint").textContent).toBe("Choose a run first.");
     expect(q("prove-close").textContent).toBe("Close");
-    // The draft heading of the evidence half is shown only with drafts=1.
-    expect(app.querySelector('[data-testid="prove-evidence-heading"]')).toBeNull();
+    // Plan 020, the owner's "2) approve all": the evidence half's heading is approved, shown without drafts=1 (was:
+    // `expect(app.querySelector('[data-testid="prove-evidence-heading"]')).toBeNull();`, a draft).
+    expect(q("prove-evidence-heading").textContent).toBe("Your evidence");
+    expect(q("prove-evidence-heading").dataset.wording).toBeUndefined();
     expect(q("prove-card").getAttribute("role")).toBe("region");
     expect(q("prove-card").classList.contains("prove-card--arriving")).toBe(true);
     expect(document.getElementById("hazbot-prove-style")!.textContent).toBe(PROVE_CSS);
@@ -135,15 +137,13 @@ describe("posing", () => {
     expect(card.whyNot("ST-F-009")).toBe("a Prove me wrong card is already up on this page");
   });
 
-  it("the draft row shows with drafts=1, marked", () => {
-    expect(proveWording("W-PW-heading", "")).toEqual({ text: "Prove me wrong:", draft: false });
-    expect(proveWording("W-PW-evidence-heading", "")).toBeNull();
-    expect(proveWording("W-PW-evidence-heading", "?drafts=1")).toEqual({ text: "Your evidence", draft: true });
-    const r = newRecord();
-    completedRun(r);
-    mount(r, `${ON}&drafts=1`)!.present(ST, "R-prove:1:ST-F-005");
-    expect(q("prove-evidence-heading").textContent).toBe("Your evidence");
-    expect(q<HTMLElement>("prove-evidence-heading").dataset.wording).toBe("draft");
+  // Plan 020, the owner's "2) approve all" (was: "the draft row shows with drafts=1, marked": W-PW-evidence-heading null
+  // without drafts=1, `{ text: "Your evidence", draft: true }` with it, and the element marked data-wording="draft").
+  it("both rows are approved: shown with and without drafts=1, never marked", () => {
+    for (const s of ["", "?drafts=1"]) {
+      expect(proveWording("W-PW-heading", s)).toEqual({ text: "Prove me wrong:", draft: false });
+      expect(proveWording("W-PW-evidence-heading", s)).toEqual({ text: "Your evidence", draft: false });
+    }
   });
 });
 
