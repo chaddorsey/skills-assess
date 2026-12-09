@@ -20,7 +20,7 @@
 //    the owner puts it in a profile".
 //  - `facts=1` and `tiers=1` are no longer listed: `situations=1` implies them (features/situations-implies.ts), and a
 //    URL that names either still decides it. Was: listed in flood's and the Lab's profiles, before `situations`.
-//  - `drafts=1` comes out of every profile (the owner, 2026-12-09: "Can be off, actually"); the switch still works when
+//  - `drafts=1` comes out of every profile (the owner, 2026-12-08: "Can be off, actually"); the switch still works when
 //    the URL names it. Was: in flood's, wildfire's and the Lab's profiles.
 //  - `signs=` and `certainty=` are retired (inert no-ops; features/flood-statement.ts FLOOD_SIGNS_PARAM,
 //    features/statement-family.ts SIGNS_PARAM, features/statement.ts CERTAINTY_PARAM). Was: "not in the profile".
@@ -43,7 +43,7 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["resources", "1"],
     ["flood-ladder", "1"],
     ["triads", "1"],
-    // Plan 020, unit PA2 (the owner, 2026-12-09, verbatim: "Can be off, actually"): drafts=1 is in no profile; add &drafts=1
+    // Plan 020, unit PA2 (the owner, 2026-12-08, verbatim: "Can be off, actually"): drafts=1 is in no profile; add &drafts=1
     // to the URL to see drafts. Was: ["drafts", "1"] here.
     ["open", "1"],
     ["family", "1"],
@@ -78,7 +78,7 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["glosses", "1"],
     ["resources", "1"],
     ["starters", "1"],
-    // Plan 020, unit PA2 (the owner, 2026-12-09, verbatim: "Can be off, actually"): drafts=1 is in no profile; add &drafts=1
+    // Plan 020, unit PA2 (the owner, 2026-12-08, verbatim: "Can be off, actually"): drafts=1 is in no profile; add &drafts=1
     // to the URL to see drafts. Was: ["drafts", "1"] here.
   ],
   // Plan 019, unit DF3, by plan 016 OL10 ("A Lab defaults profile entry: family=1 and the switches the Lab is capable
@@ -92,7 +92,7 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["statements", "1"],
     // Plan 020, unit PA2: facts and tiers, listed here until PA2, are implied by situations=1 (below), as on flood.
     ["flood-ladder", "1"],
-    // Plan 020, unit PA2 (the owner, 2026-12-09, verbatim: "Can be off, actually"): drafts=1 is in no profile; add &drafts=1
+    // Plan 020, unit PA2 (the owner, 2026-12-08, verbatim: "Can be off, actually"): drafts=1 is in no profile; add &drafts=1
     // to the URL to see drafts. Was: ["drafts", "1"] here.
     ["family", "1"],
     // Plan 019, unit G2d (the owner's best-guess instruction of 2026-12-07; docs/completion/019-G2d.md), appended after

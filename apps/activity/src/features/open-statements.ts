@@ -100,7 +100,7 @@ export function mountOpenView(
     return null;
   };
   const member = curriculumFor(ctx.sim)?.openPages as OpenPagesMember | undefined;
-  // Plan 020, unit PA2 (the owner, 2026-12-09: "agree -- only on open page"): the switch is read only on an open page;
+  // Plan 020, unit PA2 (the owner, 2026-12-08: "agree -- only on open page"): the switch is read only on an open page;
   // on any other page it does nothing and says nothing (the path audit flagged the refusal on every curriculum page as
   // noise). Was: refused with "open-statements=1 is refused: page <page> is not an open page of this simulation's
   // curriculum". The other two refusals below are unchanged.
