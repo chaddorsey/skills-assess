@@ -176,7 +176,9 @@ describe("the system-view question and its record entry", () => {
     // Plan 020, the merge of units CQ1, CX1 and CL1 (2026-12-08; one named edit): 24 -> 29, + `question-set` (CQ1),
     // + `claim-attached`, `claim-detached`, `sub-question` (CL1) and + `context` (CX1), all before `note`; G16 still
     // adds none, and `opening` stays eighteenth. Was 26 on flood-engine (CQ1 + CX1) and 28 on cl1 (CQ1 + CL1).
-    expect(EVIDENCE_KINDS.length).toBe(29);
+    // Plan 024, unit CM1 (CM-D8; a named edit): 29 -> 30, + `cmm-turn` (a "Change my mind" turn), after `replay`; G16
+    // still adds none, and `opening` stays eighteenth. Was: `expect(EVIDENCE_KINDS.length).toBe(29);`.
+    expect(EVIDENCE_KINDS.length).toBe(30);
     expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
     const r = floodRecord();
     const a = askSystemView(r, "flooding-model", FLOOD_ANSWER);

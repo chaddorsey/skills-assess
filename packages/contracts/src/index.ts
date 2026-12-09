@@ -50,6 +50,8 @@ export * from "./statements/scaffold-wording-claims";
 export * from "./statements/scaffold-wording-claim-test";
 // Plan 020, unit FR2: the framing lines (W-FR-*).
 export * from "./statements/scaffold-wording-flood-framing";
+// Plan 024, unit CM1: the Change my mind words (W-CM-*).
+export * from "./statements/scaffold-wording-change-my-mind";
 export * from "./statements/scaffold-wording-wildfire";
 // Plan 019, unit F3: the words of wildfire's glosses (rows W4-W-*, all draft).
 export * from "./statements/scaffold-wording-wildfire-glosses";

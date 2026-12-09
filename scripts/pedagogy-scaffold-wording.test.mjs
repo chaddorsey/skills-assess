@@ -483,6 +483,31 @@ test('OX9: the Test this rows are five approved W-CT-* under claimTest (plan 020
   mut((x) => { x.claimTest.push({ ...x.claimCards[0] }); }, /row id W-CL-claim appears twice|is not W-CT-<name>/);
 });
 
+// Plan 024, unit CM1: the words of the "Change my mind" panel and the sibling's moves (W-CM-*), under the document's own
+// key `changeMyMind`; all draft; one row W-CM-move-<move> per worded move of the closed menu, and none for another move;
+// written to their own table; every other table and the review sheet unchanged.
+import { CHANGE_MY_MIND_TS_OUT, CHANGE_MY_MIND_WORDED_MOVES } from './pedagogy-scaffold-wording.mjs';
+test('CM1: the Change my mind rows are draft W-CM-* under changeMyMind, one per worded move; their table is rowLine of each', () => {
+  const d = doc();
+  assert.deepEqual(CHANGE_MY_MIND_WORDED_MOVES, ['ask-for-run', 'ask-which', 'not-yet', 'reconsider', 'concede']);
+  assert.deepEqual(d.changeMyMind.filter((r) => r.id.startsWith('W-CM-move-')).map((r) => r.id), CHANGE_MY_MIND_WORDED_MOVES.map((m) => `W-CM-move-${m}`));
+  for (const r of d.changeMyMind) assert.equal(r.status, 'draft', r.id);
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook, d.claimCards, d.claimTest, d.questionWords, d.prove, d.context]) assert.ok(list.every((r) => !r.id.startsWith('W-CM-')));
+  const ts = read(CHANGE_MY_MIND_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.changeMyMind.map(rowLine));
+  for (const f of [TS_OUT, COMMON_TS_OUT, STARTERS_TS_OUT, CLAIM_CARDS_TS_OUT, CLAIM_TEST_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-CM-'), f);
+  assert.equal(build().changeMyMindTs, ts);
+  assert.deepEqual(checkTable(d), []);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { x.changeMyMind = {}; }, /changeMyMind is not a list/);
+  mut((x) => { x.changeMyMind[0].id = 'W-CM-Heading'; }, /row id "W-CM-Heading" is not W-CM-<name>/);
+  mut((x) => { const r = x.changeMyMind[0]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-CM-heading: a Change my mind row is withdrawn/);
+  mut((x) => { x.changeMyMind[1].text = 'Show me.'; }, /W-CM-move-ask-for-run: text and parts are not what the draft cell holds/);
+  mut((x) => { x.changeMyMind = x.changeMyMind.filter((r) => r.id !== 'W-CM-move-concede'); }, /W-CM-move-concede: the move concede has no word row/);
+  mut((x) => { x.changeMyMind.push({ ...x.changeMyMind[1], id: 'W-CM-move-close' }); }, /W-CM-move-close: close is not a worded move/);
+  mut((x) => { const r = x.changeMyMind[4]; r.a = '"That is wrong."'; r.text = 'That is wrong.'; }, /forbidden word "wrong"/);
+});
+
 // Plan 019, unit F3: the words of wildfire's glosses (W4-W-*), under the wildfire document's own key `glosses`: all draft
 // (the owner's alone), checked by W0's rules, written to their own table; the wildfire resource table unchanged.
 import { WILDFIRE_GLOSS_TS_OUT, renderWildfireGlossTs } from './pedagogy-scaffold-wording.mjs';
