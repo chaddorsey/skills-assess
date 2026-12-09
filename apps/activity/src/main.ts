@@ -45,7 +45,9 @@ import { mountProve } from "./features/prove";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { withPageTargets } from "./features/page-anchors";
-import { mountOpenView } from "./features/open-statements";
+import { mountOpenView, openStatementsOn } from "./features/open-statements";
+// Plan 021, unit OX4.
+import { openPagesEntry } from "./curricula/open-pages";
 import { mountNotebook, notebookColumn } from "./features/notebook";
 
 export interface FeatureContext {
@@ -167,7 +169,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // Plan 021, unit OX5 (OX-D14 (a)): with tour=1, our page's own controls (the central question, the notebook) join the
   // actions' vocabulary as page anchors `page:<name>`, located on our page (features/page-anchors.ts), for a page tour
   // that names them (flood's `tour-open`). Without tour=1 the targets are the companion's exactly, as before.
-  const paged = withPageTargets(companion?.targets, ctx.sim.vocabulary, search);
+  // Plan 021, unit OX4 (OX-D2 (b)), merged: the same page anchors also on an open page with question=1 and
+  // open-statements=1, so Hazbot's wordless point at `page:question` (the situations' R-question,
+  // features/question-point.ts) is located there. One source for the anchor: features/page-anchors.ts.
+  const questionPoint = questionOn(search) && openStatementsOn(search) && openPagesEntry(page.id) !== null;
+  const paged = withPageTargets(companion?.targets, ctx.sim.vocabulary, search, undefined, questionPoint);
   if (paged.refused !== null) debug.pageAnchorsRefused = paged.refused;
   const actions = mountActions(ctx, bridge, hazbot, page.id, family, paged.targets);
   companion?.mount(actions.record);
@@ -309,7 +315,8 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // Plan 020, unit PW1: the "Prove me wrong" card at the bottom right, only when the URL carries prove=1 (with
   // statements=1) on a flood page (features/prove.ts); the situations table's chooser poses counterclaims in it (row
   // R-prove) when situations=1 mounts. Without the switch nothing of it exists. Debug: __hazbot.prove.
-  const prove = mountProve(ctx, actions.record, page.id, search);
+  // Plan 021, unit OX4 (gap G9): on the open page, with the open view, the card reads each map as its own page.
+  const prove = mountProve(ctx, actions.record, page.id, search, openView !== null ? { view: openView } : {});
   const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView, prove);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads

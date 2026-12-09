@@ -9,7 +9,8 @@
 // which are located the same way. A page anchor whose control is not on the page (the switch that makes it is off) is
 // simply not found: lookAt/pointAt/pulse at it are refused by their realisers as for any absent control.
 //
-// Only with `tour=1` (features/tour.ts): without it nothing here is created and the page's vocabulary, the dispatcher
+// Only with `tour=1` (features/tour.ts), or on the open page where Hazbot's question point uses `page:question` (plan 021
+// OX4, `withPageTargets`'s `also`; features/question-point.ts reads the anchor id and selector from here): without them nothing here is created and the page's vocabulary, the dispatcher
 // and every lookup are exactly as before. Rejected: adding them on every page (no move but the tour uses them yet, and
 // an always-larger vocabulary reaches every flood and wildfire page for nothing); a new `surface` target id (contracts
 // SURFACE_IDS is a published enum; `pulse` takes an anchor, not a surface target).
@@ -64,8 +65,11 @@ export function withPageTargets(
   vocabulary: SimVocabulary,
   search: string,
   doc?: Document,
+  // Plan 021, unit OX4 (merged): also without tour=1, when the page shows Hazbot's question point (main.ts: question=1
+  // and open-statements=1 on an open page; features/question-point.ts). Default false: exactly as OX5 built it.
+  also: boolean = false,
 ): { readonly targets: CompanionTargets | undefined; readonly refused: string | null } {
-  if (!tourOn(search)) return { targets: base, refused: null };
+  if (!tourOn(search) && !also) return { targets: base, refused: null };
   const added = withPageAnchors(base?.vocabulary ?? vocabulary);
   if (!added.ok) return { targets: base, refused: added.reason };
   return {

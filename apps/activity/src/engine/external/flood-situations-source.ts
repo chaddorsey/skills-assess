@@ -63,6 +63,10 @@
 //    counterclaims the card says it can pose (`prove.poseable`), and a delivered one is carried out by the card
 //    (`prove.present`: the support, the posing and the card at the bottom right) instead of the flood external. Its
 //    decision key is "R-prove:<triggerSeq>:<claim>".
+//  - Plan 021, unit OX4: with the option `questionPoint` (features/engine.ts: only on the open page's view with
+//    question=1), the situations raise R-question (flood-situations.ts FLOOD_QUESTION_ROW) and a delivered one is
+//    carried by the page (`questionPoint.present`: Hazbot looks and points at the question field, wordless). With
+//    `continuesVisit`, a map switch continues the open page's visit for the cap (flood-scheduler.ts).
 //  - Plan 020, unit FD1: with the option `fade` (features/engine.ts: only with fade=1, in no profile), the scheduler
 //    suppresses an R-card whose claim a starter the student holds covers ("the student's own claim covers it";
 //    flood-scheduler.ts option `fade`, flood-fade.ts; docs/completion/020-FD1.md).
@@ -102,6 +106,13 @@ export interface FloodSituationsSourceOptions {
   // Plan 020, FD1: fading the pushes (fade=1): an R-card for a claim a starter the student holds covers is suppressed
   // (flood-scheduler.ts option `fade`, with flood-fade.ts floodFadeCovers). Default false.
   readonly fade?: boolean;
+  // Plan 021, unit OX4 (OX-D2 (b)): the open page's question field, whose presenter points at it (R-question). Absent:
+  // no question point is raised.
+  readonly questionPoint?: FloodQuestionPresenter;
+  // Plan 021, unit OX4 (OX-D6 (c)): a map switch continues the open page's visit (open-hazbot.ts floodOpenMapSwitch).
+  readonly continuesVisit?: (e: EvidenceEntry) => boolean;
+  // Plan 021, unit OX4 (with OX5's measurement): a companion's span read as a run (flood-scheduler.ts companionSpans).
+  readonly companionSpans?: boolean;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
 }
@@ -120,6 +131,12 @@ export interface FloodProvePresenter {
   poseable(page: string, claim: string): boolean;
   // Carries a delivered counterclaim out (the support, the posing, the card); false when it could not be shown now.
   present(claim: string, decisionKey: string): boolean;
+}
+
+// Plan 021, unit OX4: the open page's question field (features/question-point.ts), as the scaffold reads it.
+export interface FloodQuestionPresenter {
+  // Hazbot looks and points at the question field, wordless; false when the field is not on the page now.
+  present(decisionKey: string): boolean;
 }
 
 // One decision as the debug handle and the inspector show it: ids, closed words and numbers only.
@@ -180,6 +197,10 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     ...(opts.prove !== undefined ? { provePoseable: (p: string, claim: string) => opts.prove!.poseable(p, claim) } : {}),
     // Plan 020, FD1: only with fade=1.
     ...(opts.fade === true ? { fade: floodFadeCovers } : {}),
+    // Plan 021, OX4: only on the open page's view.
+    ...(opts.questionPoint !== undefined ? { questionPoint: true } : {}),
+    ...(opts.continuesVisit !== undefined ? { continuesVisit: opts.continuesVisit } : {}),
+    ...(opts.companionSpans === true ? { companionSpans: true } : {}),
   });
   opts.resources?.connect();
   const log: FloodSourceDecision[] = [];
@@ -218,6 +239,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     if (c.row === "R-resource") return opts.resources !== undefined && c.resource !== undefined && opts.resources.present(c.resource, decisionKey);
     // Plan 020, PW1: a counterclaim is the card's to put up.
     if (c.row === "R-prove") return opts.prove !== undefined && c.claim !== null && opts.prove.present(c.claim, decisionKey);
+    // Plan 021, OX4: the question point is the page's to carry (Hazbot at the question field, wordless).
+    if (c.row === "R-question") return opts.questionPoint !== undefined && opts.questionPoint.present(decisionKey);
     const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment, ...(c.triad !== undefined ? { triad: c.triad } : {}) });
     results.set(decisionKey + "|" + (c.claim ?? ""), result);
     return result.ok;

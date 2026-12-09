@@ -40,6 +40,10 @@ import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedPro
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
 import { fadeOn } from "../engine/external/flood-fade";
+// Plan 021, unit OX4.
+import { floodOpenMapSwitch } from "../engine/external/open-hazbot";
+import { questionOn, questionPlace } from "./question-switch";
+import { createQuestionPoint } from "./question-point";
 import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
 import { FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
@@ -842,6 +846,12 @@ function mountFloodSituations(
     ...(prove !== null ? { prove } : {}),
     // Plan 020, FD1: fading the pushes, only with fade=1 (engine/external/flood-fade.ts; in no defaults profile).
     ...(fadeOn(search) ? { fade: true } : {}),
+    // Plan 021, OX4 (OX-D6 (c)): on the open page's view, a map switch continues the host's visit (the cap counts per
+    // question in force within it); (OX-D2 (b)) with question=1 and the band on the page, the wordless point at it.
+    ...(openView !== null ? { continuesVisit: (e: EvidenceEntry) => floodOpenMapSwitch(raw.entries(), e), companionSpans: true } : {}),
+    ...(openView !== null && questionOn(search) && questionPlace(curriculumFor(ctx.sim)?.questions, curriculumFor(ctx.sim)?.id ?? null, openView.host).kind !== "none"
+      ? { questionPoint: createQuestionPoint(document, (request) => actions.dispatcher.dispatch(request as never)) }
+      : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
