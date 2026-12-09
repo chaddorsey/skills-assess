@@ -577,3 +577,26 @@ Bail-outs: plan 021 section 10 — bail out and report — do not decide.
 
 An honest failure is a completion note that says what was tried, what was measured, and where it stopped.
 ```
+
+## Owner's answers (2026-12-09, verbatim, from the decisions review page)
+
+> Decisions review: answers (untouched items = best guess)
+> OX-D7: best guess "The map's counterable claims, limited to the question's relevant claims" — NOTE: But also open to previously tested/substantiated claims that are in some way (can be tangentially) associated with the current claims/question. These are for testing the student's understanding and ability to wield evidence -- revisiting former claims can reinforce understanding and make the proving /contesting process easier.
+> OX-D11: CHANGED to "Stands alone, reached by a teacher's link (today)"
+> OX-D13: CHANGED to "Yes, as a new card in the student's words" — NOTE: Pushed cards should be able to be testable as well -- a student may wonder or not know about a pushed claim and want/need to test it out.
+
+**All other OX decisions take their best guess.** That covers OX-D1 to D6, D8 to D10, D12, D14 and D15.
+
+How the orchestrator reads the three answers:
+- **OX-D7 (b), widened.** The counterclaims considered on the open page are of two kinds:
+  - claims relevant to the question in force;
+  - claims the student has already tested or substantiated (a stance with evidence, or an attached claim) that are associated, even tangentially, with the current question or claims. "Associated" means sharing a variable or outcome in the claim map, or a counterpart pair.
+  - Purpose: test the student's understanding and use of evidence; revisiting reinforces it.
+  - This belongs to OX4.
+- **OX-D11 (b).** The open page stands alone. `FLOOD_PAGE_ORDER` is unchanged, and OX8 drops the "Next page → open" part.
+- **OX-D13 (b), widened.** A pushed card can be turned into the student's own card in their own words. It must also be *testable*: a student who answered Wonder, or doesn't know, can take it up as an "I think" to investigate.
+  - Best guess: a "Test this" control on an answered pushed card creates an "I think" card with an empty text box, prompted to put the idea in their own words. It is linked by an optional `from: <statement id>`.
+  - Approved statement words are never copied into the record (CQ1's rule).
+  - The new label is a draft row.
+  - The record's new optional field is checked.
+  - This belongs to a new unit, OX9, which applies on activity pages too.
