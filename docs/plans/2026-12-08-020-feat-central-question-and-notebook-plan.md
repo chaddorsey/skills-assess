@@ -376,3 +376,30 @@ Approved wording:
 - **Wide-view controls:** "Open the notebook wide" and "Put the notebook back at the side".
 
 NB1 merges once its tests reflect the approval.
+
+## Owner's answers after PA1, PA2 and PA0 (2026-12-08, verbatim)
+
+> 1) yes; 2) agree; 3) yes -- per run and four. And approve the second H2 repin.
+>
+> Others:
+> 1) agree; 2) Can be off, actually; 3) fix as small after flood; 4) check; 5) if they are truly such in the original,
+> leave it; 6) agree -- only on open page.
+
+How the orchestrator reads it:
+- **H2 re-pin (conditional).** APPROVED on the merged tree, if every difference from `ac95fd06…` traces to two
+  sources: (a) PA1's per-run budget and its rule that the page's own claims go first; (b) PA2's new partly-revealed
+  claims from the time-period buttons. "approve the second H2 repin" covers PA2's change. Any difference from another
+  cause is a bail-out to the owner.
+- **Revisit spacing.** A claim is not revisited until at least one other run has followed the student's answer.
+- **Budget.** One card per run, and at most **4 moves per page visit** in all.
+- **Evidence picker.** It offers the paused or cut run that raised the card, labelled unfinished.
+- **`drafts=1`.** Comes OUT of every defaults profile. The owner adds it to the URL to see drafts.
+- **Wildfire.** a2p4's silence, a2p5's row 2 and the untraced ST-W-012: a small unit after flood.
+- **ST-F-015.** Its "same" holds are checked across pages.
+- **Future pages' `rainStrength`.** Check the original module. If the values truly are so there, leave them.
+- **`open-statements`.** Read only on the open page, so there is no refusal on curriculum pages.
+- **Where each goes.**
+  - PA1 takes the spacing and the 4-per-visit cap.
+  - PA2 takes `drafts` and `open-statements` (switches).
+  - A new unit PA4 takes the evidence picker, ST-F-015 and the `rainStrength` check.
+  - A difference in H2 from PA4 is outside the condition above, so it goes back to the owner.
