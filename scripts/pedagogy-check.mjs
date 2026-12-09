@@ -574,6 +574,75 @@ add('G8 claim-paths.ts: the generated claims-paths table is what the generator w
 const G14 = await import('./pedagogy-affordances.mjs');
 add('G14 affordances-wildfire.json and affordances-flood.json: every G3 item has one affordance, a wordless tour on its own targets or a stated reason; claim-affordances.ts and affordance-tours.md are what the generator writes', () => has(STORE, 'authored', 'affordances-wildfire.json') || has(STORE, 'authored', 'affordances-flood.json'), () => G14.checkCommitted());
 
+// ---- Plan 023, unit EC2: Evolution Readiness's stores (new lines; the 21 lines above are unchanged) ----------------
+// The curriculum's authored stores (plan 023 D2), every one PROPOSED (D3): only the owner approves, and no store of
+// this curriculum may say otherwise. Later units fill the lists; the lines stay.
+export const EVO_STORES = ['lesson-evolution-readiness', 'misconceptions-evo', 'knowledge-edges-evo', 'statements-evo', 'claims-evo', 'reveal-evo',
+  'dependencies-evo', 'gaps-evo', 'triads-evo', 'affordances-evo', 'questions-evo', 'question-variables-evo', 'scaffold-wording-evo'].map((n) => `${n}.json`);
+// The reading bar of plan 023 D9 (fixed from wildfire's and flood's tables at 30e055d; scripts/pedagogy-reading.test.mjs).
+export const EVO_READING_BAR = { maxWords: 25, maxChars: 118, maxMean: 4.74 };
+const { checkList: readingCheck } = await import('./pedagogy-reading.mjs');
+const { ER_PAGE_TABLE } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
+
+// E1: one store's document. Errors name the file and the path of the offending field.
+export function checkEvoStore(name, doc) {
+  const errs = [];
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return [`E1: ${name} is not an object`];
+  if (doc.status !== 'PROPOSED') errs.push(`E1: ${name} status is "${doc.status}", not PROPOSED`);
+  if (typeof doc._about !== 'string' || !doc._about.trim()) errs.push(`E1: ${name} has no _about`);
+  const walk = (v, at) => {
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${at}[${i}]`)); return; }
+    if (!v || typeof v !== 'object') return;
+    for (const [k, x] of Object.entries(v)) {
+      const here = `${at}.${k}`;
+      if (k === 'reviewed_by_owner' && x !== false) errs.push(`E1: ${name} ${here} is ${JSON.stringify(x)} (only false: plan 023 D3)`);
+      if (k === 'approved' && x === true) errs.push(`E1: ${name} ${here} is true (plan 023 D3)`);
+      if (k === 'approvedBy') errs.push(`E1: ${name} ${here}: only the owner approves (plan 023 D3)`);
+      if (k === 'status' && typeof x === 'string' && /^approved/i.test(x)) errs.push(`E1: ${name} ${here} is "${x}" (plan 023 D3)`);
+      if (k === 'decision' && (x === 'approve' || x === 'edit')) errs.push(`E1: ${name} ${here} is "${x}" (plan 023 D3)`);
+      walk(x, here);
+    }
+  };
+  walk(doc, '');
+  return errs;
+}
+
+// E2: statement and question ids, their pages in the page table, and the reading bar.
+export function checkEvoReading(statements, questions, table = ER_PAGE_TABLE, bar = EVO_READING_BAR) {
+  const errs = [];
+  const ids = new Set(table.map((r) => r.id));
+  const seen = new Set();
+  for (const s of statements.statements || []) {
+    if (!/^ST-E-\d{3}$/.test(s.id ?? '')) errs.push(`E2: statement id "${s.id}" is not ST-E-<nnn>`);
+    if (seen.has(s.id)) errs.push(`E2: statement id ${s.id} appears twice`);
+    seen.add(s.id);
+    if (typeof s.text !== 'string' || !s.text.trim()) errs.push(`E2: ${s.id} has no text`);
+    for (const p of s.pages || []) {
+      const m = /^lesson:E:(.+)$/.exec(p);
+      if (!m || !ids.has(m[1])) errs.push(`E2: ${s.id} page "${p}" is not lesson:E:<a page of the Evolution Readiness page table>`);
+    }
+  }
+  const texts = (statements.statements || []).map((s) => s.text).filter((t) => typeof t === 'string');
+  for (const e of readingCheck(texts, bar).errs) errs.push(`E2: statements-evo.json: ${e}`);
+  const qs = (questions.questions || []).map((q) => q.text).filter((t) => typeof t === 'string');
+  for (const e of readingCheck(qs, { maxWords: bar.maxWords, maxChars: bar.maxChars }).errs) errs.push(`E2: questions-evo.json: ${e}`);
+  return errs;
+}
+
+add('E1 lesson-evolution-readiness.json and the -evo.json stores: each present and PROPOSED; nothing approved by the owner (no reviewed_by_owner true, approved status, approve or edit decision)', () => has(STORE, 'authored', 'lesson-evolution-readiness.json'), () => {
+  const errs = [];
+  for (const n of EVO_STORES) {
+    if (!has(STORE, 'authored', n)) { errs.push(`E1: authored/${n} is missing`); continue; }
+    try { errs.push(...checkEvoStore(n, readJson(path.join(STORE, 'authored', n)))); } catch (e) { errs.push(`E1: ${n} does not parse: ${e.message}`); }
+  }
+  if (has(STORE, 'proposed-statements-evo.json')) errs.push(...checkEvoStore('proposed-statements-evo.json', readJson(path.join(STORE, 'proposed-statements-evo.json'))));
+  return errs;
+});
+
+add('E2 statements-evo.json and questions-evo.json: ids, pages in the Evolution Readiness page table, and the reading bar of plan 023 D9 (each at most 25 words and 118 characters; the statements\' mean index at most 4.74)', () => has(STORE, 'authored', 'statements-evo.json'), () =>
+  checkEvoReading(readJson(path.join(STORE, 'authored', 'statements-evo.json')),
+    has(STORE, 'authored', 'questions-evo.json') ? readJson(path.join(STORE, 'authored', 'questions-evo.json')) : { questions: [] }));
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {

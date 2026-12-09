@@ -13,6 +13,16 @@ export const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 
 export const MODULES = ['wildfire-model', 'flooding-model', 'connected-bio-spaces'];
 
+// Plan 023, unit EC2 (section 7: "`MODULES` for the lesson and knowledge stores only"; MODULES above is unchanged, so
+// the URL register, the Teacher Edition, guidance, scaffolds, framework and surface stores keep their three modules).
+// The modules of the lesson store (scripts/pedagogy-lesson.mjs), and so of the knowledge store's nodes
+// (scripts/pedagogy-graphs.mjs reads lesson.json). Evolution Readiness has no sequence JSON (plan 023 section 1.3,
+// inputs ABSENT): its pages are the authored lesson file's, keyed by the page table's ids
+// (packages/contracts/src/sims/evolution-readiness-page-table.ts), and a module whose authored file is empty adds
+// nothing to the store.
+export const LESSON_MODULES = [...MODULES, 'evolution-readiness'];
+export const NO_SEQUENCE_MODULES = new Set(['evolution-readiness']);
+
 // The files P0 scans: the three sequence JSON files and the saved module pages
 // (plus the saved short-link locations, which are the resolved targets of links
 // on those pages). Sequence 576 (Connected Bio, touch devices) is on disk but is

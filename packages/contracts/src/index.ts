@@ -75,3 +75,8 @@ export * from "./claims/claim-affordances";
 export * from "./claims/claim-affordances-lab";
 export * from "./claims/claim-reading";
 export * from "./claims/claim-kinds";
+// Plan 023, unit EC2: Evolution Readiness's curriculum page table (PROVISIONAL) and its two generated tables, both
+// empty until units EC3 and EC4 (every row PROPOSED).
+export * from "./sims/evolution-readiness-page-table";
+export * from "./statements/evolution";
+export * from "./statements/questions-evo";

@@ -9,9 +9,14 @@ import { wildfireCurriculum } from "./wildfire-830/index";
 import { floodCurriculum } from "./geo-flood-678/index";
 import { cbioCurriculum } from "./connected-bio-573/index";
 import { labFace } from "./geo-flood-678/lab";
+import { erCurriculum } from "./evolution-readiness/index";
 
 // Plan 016, unit L5: and the flood curriculum's Lab face, whose claims map is of the Lab (`sim: "lab"`; 6b.2 Addition 1).
-export const CURRICULA: readonly Curriculum[] = [wildfireCurriculum, floodCurriculum, cbioCurriculum, labFace];
+// Plan 023, unit EC2: and Evolution Readiness's curriculum (PROVISIONAL; every content member in `drafts`), placed before
+// the Lab's face as a new key goes before `lab` (CURRICULUM-PATTERN.md lesson 3). Was
+// `[wildfireCurriculum, floodCurriculum, cbioCurriculum, labFace]`. It has no claims member until unit EC5, so
+// `curriculumOfClaimsSim` finds nothing new; the adapter names it only at unit EC9 (plan 023 D14).
+export const CURRICULA: readonly Curriculum[] = [wildfireCurriculum, floodCurriculum, cbioCurriculum, erCurriculum, labFace];
 
 // The curriculum whose claims map is of simulation `sim`, or null.
 export function curriculumOfClaimsSim(sim: string): Curriculum | null {

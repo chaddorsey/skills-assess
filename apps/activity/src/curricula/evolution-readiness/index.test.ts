@@ -1,0 +1,118 @@
+// Plan 023, unit EC2 ("Done when", section 8): the Evolution Readiness curriculum's shape. The page table has the 21
+// pages of plan section 2.1, each provisional, each in an investigation or open; the curriculum's page order is the
+// paper's 19; every content member it has is in `drafts`; `curriculumParts` accepts it; the registry holds five
+// curricula; and the simulation does not name it yet (`curriculumOf("evolution-readiness")` is null until EC9, D14).
+import { CURRICULUM_MEMBERS, ER_CURRICULUM_PAGE_IDS, ER_INCARNATION_IDS, ER_OPEN_PAGE_IDS, ER_PAGE_ORDER, ER_PAGE_TABLE, type CurriculumMember } from "@hazbot/contracts";
+import { describe, expect, it } from "vitest";
+import { erAdapter } from "../../sims/evolution-readiness/adapter";
+import { curriculumOf, reaches } from "../index";
+import { curriculumParts } from "../parts";
+import { CURRICULA, curriculumOfClaimsSim } from "../registry";
+import { ER_CURRICULUM_PAGES, erAttachedAdapter } from "./attached";
+import { ER_CURRICULUM_ID, ER_DRAFT_MEMBERS, erCurriculum } from "./index";
+
+// Plan 023 section 2.1: page id -> [incarnation, investigation].
+const SECTION_2_1: Readonly<Record<string, readonly [string, string]>> = {
+  a1p1: ["five-sunlight-one-plant", "i1"],
+  a1p2: ["five-sunlight-three-plants", "i1"],
+  a1p3: ["five-sunlight-three-plants-graph", "i1"],
+  a5p1: ["five-water-three-plants", "i1"],
+  a2p1: ["field-three-plants-breed-true", "i2"],
+  a2p2: ["three-sunlight", "i2"],
+  a3p1: ["field-one-plant-one-sunlight", "i2"],
+  a3p2: ["field-one-plant-variation", "i2"],
+  a5p2: ["field-water-one-plant-variation", "i2"],
+  a6p1: ["rabbit-controllable", "i3"],
+  a6p2: ["rabbit-controllable-multi", "i3"],
+  a7p1: ["grass-variation", "i3"],
+  a7p2: ["grass-rabbits-variation", "i3"],
+  a9p1: ["hawk-controllable", "i3"],
+  a4p1: ["mountain-sunlight-variation", "i4"],
+  a4p2: ["mountain-sunlight-variation-chart", "i4"],
+  a8p1: ["dam-plants-rabbits", "i4"],
+  a8p2: ["dam-plants-rabbits-reverse", "i4"],
+  a9p2: ["hawk-rabbit-evolution", "i4"],
+  a10p1: ["super-model-no-foxes", "open"],
+  a10p2: ["super-model-foxes-open", "open"],
+};
+const PAGE_ORDER = ["a1p1", "a1p2", "a1p3", "a2p1", "a2p2", "a3p1", "a3p2", "a4p1", "a4p2", "a5p1", "a5p2", "a6p1", "a6p2", "a7p1", "a7p2", "a8p1", "a8p2", "a9p1", "a9p2"];
+// Plan 023 D3: the content members, every one PROPOSED.
+const D3_CONTENT: readonly CurriculumMember[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context"];
+
+describe("the page table (contracts ER_PAGE_TABLE): section 2.1's 21 pages, PROVISIONAL", () => {
+  it("has 21 rows with section 2.1's ids, incarnations and investigations, each provisional", () => {
+    expect(ER_PAGE_TABLE).toHaveLength(21);
+    expect([...ER_CURRICULUM_PAGE_IDS].sort()).toEqual(Object.keys(SECTION_2_1).sort());
+    for (const r of ER_PAGE_TABLE) {
+      expect([r.id, r.incarnation, r.investigation, r.provisional]).toEqual([r.id, ...SECTION_2_1[r.id]!, true]);
+      expect(["i1", "i2", "i3", "i4", "open"]).toContain(r.investigation);
+      expect(ER_INCARNATION_IDS as readonly string[]).toContain(r.incarnation);
+      expect(r.id).toMatch(new RegExp(`^a${r.sourceActivity}p\\d$`));
+    }
+  });
+
+  it("no incarnation is on two pages, and the three outside the sequence are on none (BG4)", () => {
+    const used = ER_PAGE_TABLE.map((r) => r.incarnation as string);
+    expect(new Set(used).size).toBe(21);
+    for (const id of ["dam-plants", "hawk-rabbit-snow", "hawk-rabbit-brown"]) expect(used).not.toContain(id);
+  });
+
+  it("the page order is the paper's 19; the open pages are a10p1 and a10p2", () => {
+    expect(ER_PAGE_ORDER).toEqual(PAGE_ORDER);
+    expect(ER_OPEN_PAGE_IDS).toEqual(["a10p1", "a10p2"]);
+  });
+});
+
+describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
+  it("is evolution-readiness-000, titled PROVISIONAL, with the 21 pages and the 19-entry page order", () => {
+    expect(erCurriculum.id).toBe(ER_CURRICULUM_ID);
+    expect(ER_CURRICULUM_ID).toBe("evolution-readiness-000");
+    expect(erCurriculum.title).toMatch(/PROVISIONAL/);
+    expect(erCurriculum.pages!.ids).toEqual([...ER_CURRICULUM_PAGE_IDS]);
+    expect(erCurriculum.pageOrder).toEqual(PAGE_ORDER);
+    expect(erCurriculum.pageOrder).toHaveLength(19);
+  });
+
+  it("every content member it has is in drafts, and drafts names every content member of D3", () => {
+    const drafts = erCurriculum.drafts ?? [];
+    const present = CURRICULUM_MEMBERS.filter((m) => (erCurriculum as unknown as Record<string, unknown>)[m] !== undefined);
+    for (const m of present.filter((m) => m !== "pages" && m !== "pageOrder")) expect([m, drafts.includes(m)]).toEqual([m, true]);
+    expect([...drafts].sort()).toEqual([...D3_CONTENT].sort());
+    expect(ER_DRAFT_MEMBERS).toBe(drafts);
+  });
+
+  it("curriculumParts accepts it, alone and on the attached adapter", () => {
+    expect(() => curriculumParts(erCurriculum)).not.toThrow();
+    const parts = curriculumParts(erCurriculum, erAttachedAdapter)!;
+    expect(parts.pages!.ids).toHaveLength(21);
+    expect(parts.pageOrder).toHaveLength(19);
+    expect(parts.statements!.ids).toEqual(parts.statements!.table.map((s) => s.id));
+  });
+
+  it("CURRICULA holds five entries, Evolution Readiness's before the Lab's face; it is no claims map's curriculum yet", () => {
+    expect(CURRICULA).toHaveLength(5);
+    expect(CURRICULA.indexOf(erCurriculum)).toBe(3);
+    expect(CURRICULA.at(-1)!.id).toBe("geo-flood-678");
+    expect(curriculumOfClaimsSim("evolution-readiness")).toBeNull();
+  });
+
+  it("the simulation does not name it until EC9: curriculumOf('evolution-readiness') is null", () => {
+    expect(curriculumOf("evolution-readiness")).toBeNull();
+    expect(erAdapter.curriculum).toBeUndefined();
+  });
+});
+
+describe("attached.ts: the registry's adapter with section 6.3's edits (D14)", () => {
+  it("appends the 21 curriculum pages after plan 022's 24, none removed, and names the curriculum, which reaches it", () => {
+    expect(erAttachedAdapter.pages.list).toHaveLength(45);
+    expect(erAttachedAdapter.pages.list.slice(0, 24)).toEqual(erAdapter.pages.list);
+    expect(erAttachedAdapter.pages.list.slice(24).map((p) => p.id)).toEqual([...ER_CURRICULUM_PAGE_IDS]);
+    for (const p of ER_CURRICULUM_PAGES) {
+      expect([p.id, p.params.model, p.sourcePage, p.embedRef]).toEqual([p.id, SECTION_2_1[p.id]![0], null, null]);
+      expect(erAttachedAdapter.pages.query(p)).toBe(`model=${p.params.model}`);
+    }
+    expect(erAttachedAdapter.curriculum).toBe(erCurriculum);
+    expect(reaches(erCurriculum, erAttachedAdapter)).toBe(true);
+    expect(reaches(erCurriculum, erAdapter)).toBe(false);
+  });
+});

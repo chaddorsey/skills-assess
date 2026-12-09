@@ -1,0 +1,9 @@
+{
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: learning points (LP-E-<C|P|R><n>, from the project's 11 big ideas) and, per curriculum page (`pages`, keyed by the page ids of packages/contracts/src/sims/evolution-readiness-page-table.ts), the inquiry type, background, scaffolds and learning points. Read by scripts/pedagogy-lesson.mjs into store/lesson.json (module evolution-readiness, page ids lesson:E:<page>). Written by plan 023 unit EC3 (author a). Empty-but-valid since unit EC2, which registered the curriculum's shape. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
+ "status": "PROPOSED",
+ "module": "evolution-readiness",
+ "learning_points": [],
+ "fading": [],
+ "notes": [],
+ "pages": {}
+}
