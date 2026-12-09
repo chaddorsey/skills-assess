@@ -14,7 +14,7 @@ import { isProvePosing } from "../evidence/prove";
 import { SIMS } from "../sims/index";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { DEFAULTS_PROFILE } from "../defaults";
-import { mountProve, PROVE_CSS, PROVE_PARAM, PROVE_PULSE_MS, proveOn, proveSaveDrafts, proveWording, provePickable, restorableProve } from "./prove";
+import { mountProve, PROVE_CSS, PROVE_PARAM, PROVE_PULSE_MS, proveOn, proveRefs, proveSaveDrafts, proveWording, provePickable, restorableProve } from "./prove";
 import { restorablePosing } from "./statement";
 
 const PAGE = "a2p1";
@@ -167,7 +167,7 @@ describe("the response and the record", () => {
     q<HTMLTextAreaElement>("prove-reason").value = "  In my run the low places flooded even in a short storm.  ";
     q<HTMLButtonElement>("prove-save").click();
     const [posing, answer] = kinds(r, "statement");
-    expect(answer).toMatchObject({ kind: "statement", statementId: ST, posedSeq: posing!.seq, response: "disagree", evidence: [{ kind: "item", item: saved.item }], prediction: null, assistance: "prompted-content", supportSeq: posing!.kind === "statement" && posing!.response === null ? posing!.supportSeq : -1 });
+    expect(answer).toMatchObject({ kind: "statement", statementId: ST, posedSeq: posing!.seq, response: "disagree", evidence: [{ kind: "run", run: 1 }], prediction: null, assistance: "prompted-content", supportSeq: posing!.kind === "statement" && posing!.response === null ? posing!.supportSeq : -1 });
     expect(kinds(r, "rationale")).toEqual([expect.objectContaining({ stanceSeq: answer!.seq, question: "Your reason", text: "In my run the low places flooded even in a short storm.", version: 1, previousSeq: null, assistance: "prompted-neutral", supportSeq: null })]);
     expect(kinds(r, "uptake")).toEqual([expect.objectContaining({ supportSeq: kinds(r, "support")[0]!.seq, outcome: "taken" })]);
     expect(app.querySelector('[data-testid="prove-card"]')).toBeNull();
@@ -192,16 +192,26 @@ describe("the response and the record", () => {
     (app.querySelector(`[data-testid="prove-detach"][data-item="${c.item}"]`) as HTMLButtonElement).click();
     expect(Array.from(app.querySelectorAll<HTMLElement>('[data-testid="prove-attached-item"]')).map((x) => x.dataset.item)).toEqual([b.item]);
     q<HTMLButtonElement>("prove-save").click();
-    expect(kinds(r, "statement").at(-1)).toMatchObject({ response: "disagree", evidence: [{ kind: "item", item: b.item }] });
+    expect(kinds(r, "statement").at(-1)).toMatchObject({ response: "disagree", evidence: [{ kind: "run", run: 2 }] });
     expect(kinds(r, "rationale")).toEqual([]);
     expect(kinds(r, "uptake")).toHaveLength(1);
   });
 
-  it("proveSaveDrafts: nothing without a run; the reason trimmed, null when empty", () => {
+  it("proveSaveDrafts: nothing without a run; at most two; the reason trimmed, null when empty", () => {
     const p = { seq: 5, statementId: ST, supportSeq: 4 };
+    const i = (item: string) => ({ kind: "item" as const, item });
     expect(proveSaveDrafts(p, [], "x")).toBeNull();
-    expect(proveSaveDrafts(p, ["i1"], "   ")!.reason).toBeNull();
-    expect(proveSaveDrafts(p, ["i1", "i2", "i3"], " r ")).toEqual({ answer: { kind: "statement", statementId: ST, posedSeq: 5, response: "disagree", evidence: [{ kind: "item", item: "i1" }, { kind: "item", item: "i2" }], prediction: null, assistance: "prompted-content", supportSeq: 4 }, reason: "r" });
+    expect(proveSaveDrafts(p, [i("i1")], "   ")!.reason).toBeNull();
+    expect(proveSaveDrafts(p, [{ kind: "run", run: 3 }, i("i2"), i("i3")], " r ")).toEqual({ answer: { kind: "statement", statementId: ST, posedSeq: 5, response: "disagree", evidence: [{ kind: "run", run: 3 }, i("i2")], prediction: null, assistance: "prompted-content", supportSeq: 4 }, reason: "r" });
+  });
+
+  it("proveRefs: a saved run of the page's simulation by its run number; a companion's saved run (or an unknown item) as the item", () => {
+    const r = newRecord();
+    const a = savedRun(r);
+    const b = savedRun(r);
+    expect(proveRefs(r.entries(), [b.item, a.item, "run:x:99"])).toEqual([{ kind: "run", run: 2 }, { kind: "run", run: 1 }, { kind: "item", item: "run:x:99" }]);
+    const lab = { ...b, item: "lab-item", frame: "lab" } as SavedEntry;
+    expect(proveRefs([...r.entries(), lab], ["lab-item"])).toEqual([{ kind: "item", item: "lab-item" }]);
   });
 });
 

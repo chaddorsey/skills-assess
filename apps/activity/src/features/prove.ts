@@ -34,7 +34,9 @@
 // (intent "rival" or "compare" as flood's cards, target the claim, rung 6, source rules, presenter activity, the
 // scaffold's decision key "R-prove:<triggerSeq>:<claim>"), then an ordinary page posing naming it. Save writes ONE
 // statement answer: response `disagree` (the refuting stance: the card asks the student to disprove the claim), the
-// attached runs cited in order as saved items (`{kind: "item", item}`), stamped prompted-content with the support;
+// attached saved runs cited in order (proveRefs: a run of the page by its run number, `{kind: "run", run}`, as the
+// statement card cites it, so the reporting layer reads a disagree citing a run; a companion's saved run as the item),
+// stamped prompted-content with the support;
 // then, when the text area holds words, ONE `rationale` entry (the reason, question "Your reason"); then the support's
 // `uptake` "taken". Close and the tab write nothing.
 //
@@ -47,6 +49,7 @@ import { FLOOD_PROVE_WORDS, FLOOD_STATEMENTS, type EvidenceEntry, type EvidenceR
 import type { FeatureContext } from "../main";
 import type { EvidenceRecord } from "../evidence/record";
 import { shelf } from "../evidence/saved";
+import { deriveRunCores } from "../evidence/runs";
 import { statementItemProblem } from "../evidence/statement";
 import { PROVE_KEY_PREFIX, isProvePosing } from "../evidence/prove";
 import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
@@ -136,10 +139,24 @@ export function restorableProve(entries: readonly EvidenceEntry[], page: string)
   return null;
 }
 
+// How an attached saved run is cited: a run of the page's own simulation by its run number (`{kind: "run", run}`, as
+// the statement card cites flood's completed runs, so the reporting layer reads the answer as a disagree citing a run:
+// packages/reporting/src/statements.ts counts run references only); a companion's saved run (the Lab's, on a page that
+// hosts it) as the saved item (`{kind: "item", item}`, as the card's companion choices cite it). In the order attached.
+export function proveRefs(entries: readonly EvidenceEntry[], items: readonly string[]): EvidenceRef[] {
+  const saved = shelf(entries);
+  const runs = deriveRunCores(entries, floodRunLifecycle);
+  return items.map((item): EvidenceRef => {
+    const s = saved.find((x) => x.item === item);
+    const n = s !== undefined && (s.frame ?? null) === null ? runs.find((r) => r.core.startedSeq === s.startedSeq)?.core.run : undefined;
+    return n !== undefined ? { kind: "run", run: n } : { kind: "item", item };
+  });
+}
+
 // What Save appends, in order (the answer, then the reason when there is one); null when no run is attached.
-export function proveSaveDrafts(posing: Pick<StatementPosedEntry, "seq" | "statementId" | "supportSeq">, items: readonly string[], reason: string): { readonly answer: ReturnType<typeof citedRefsDraft>; readonly reason: string | null } | null {
-  if (items.length === 0) return null;
-  const refs: EvidenceRef[] = items.slice(0, MAX_CITED_RUNS).map((item) => ({ kind: "item", item }));
+export function proveSaveDrafts(posing: Pick<StatementPosedEntry, "seq" | "statementId" | "supportSeq">, refs: readonly EvidenceRef[], reason: string): { readonly answer: ReturnType<typeof citedRefsDraft>; readonly reason: string | null } | null {
+  if (refs.length === 0) return null;
+  refs = refs.slice(0, MAX_CITED_RUNS);
   const text = reason.trim();
   return { answer: citedRefsDraft(posing, "disagree", refs), reason: text === "" ? null : text };
 }
@@ -433,7 +450,7 @@ export function mountProve(ctx: Pick<FeatureContext, "sim" | "debug">, record: E
     save.addEventListener("click", () => {
       const p0 = posing;
       if (!p0) return;
-      const d = proveSaveDrafts(p0, attached, reason.value);
+      const d = proveSaveDrafts(p0, proveRefs(record.entries(), attached), reason.value);
       if (d === null) return;
       const answer = record.append(d.answer);
       if (d.reason !== null) record.append(rationaleDraft(answer.seq, W.reasonLabel, d.reason));

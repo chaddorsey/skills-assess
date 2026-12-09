@@ -192,7 +192,7 @@ test("prove=1 on a2p1: after two runs a counterclaim comes up in the bottom-righ
   await expect(page.getByTestId("prove-saved")).toHaveText("Saved.");
   const done = await record(page);
   const answer = done.find((e) => e.kind === "statement" && e.posedSeq === posing.seq);
-  expect(answer).toMatchObject({ statementId: posing.statementId, response: "disagree", evidence: [{ kind: "item", item: saved.item }], prediction: null, assistance: "prompted-content", supportSeq: support.seq });
+  expect(answer).toMatchObject({ statementId: posing.statementId, response: "disagree", evidence: [{ kind: "run", run: 1 }], prediction: null, assistance: "prompted-content", supportSeq: support.seq });
   expect(done.find((e) => e.kind === "rationale" && e.stanceSeq === answer.seq)).toMatchObject({ question: "Your reason", text: "My long-storm run still flooded the low ground." });
   expect(done.find((e) => e.kind === "uptake" && e.supportSeq === support.seq)).toMatchObject({ outcome: "taken" });
   await page.screenshot({ path: new URL("06-a2p1-saved.png", SHOTS).pathname });
