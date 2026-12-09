@@ -1,8 +1,69 @@
 {
- "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: the four central questions CQ-E-i1 to CQ-E-i4 (one per investigation; `pages` from the page table's `investigation`) and the open pages a10p1, a10p2. Generated into packages/contracts/src/statements/questions-evo.ts by scripts/pedagogy-questions.mjs. Plan 023 units EC3 (drafted) and EC4 (reviewed). Empty-but-valid since unit EC2, which registered the curriculum's shape. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: the four central questions CQ-E-i1 to CQ-E-i4 (one per investigation; `pages` from the page table's `investigation`) and the open pages a10p1, a10p2. Generated into packages/contracts/src/statements/questions-evo.ts by scripts/pedagogy-questions.mjs. Plan 023 units EC3 (drafted) and EC4 (reviewed). Filled by unit EC3 (author a, 2026-12-09) with the wordings of plan 023 section 2.1, kept as drafted. On an open page the student writes a question (the default) or chooses one of the four, as on flood's open page. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
  "status": "PROPOSED",
- "questions": [],
+ "questions": [
+  {
+   "id": "CQ-E-i1",
+   "activity": "i1",
+   "title": "Right plant, right place",
+   "pages": [
+    "a1p1",
+    "a1p2",
+    "a1p3",
+    "a5p1"
+   ],
+   "text": "Why does a plant grow well in one place and not in another?",
+   "status": "proposed"
+  },
+  {
+   "id": "CQ-E-i2",
+   "activity": "i2",
+   "title": "Parents and young",
+   "pages": [
+    "a2p1",
+    "a2p2",
+    "a3p1",
+    "a3p2",
+    "a5p2"
+   ],
+   "text": "How can one kind of plant come to live all across a field?",
+   "status": "proposed"
+  },
+  {
+   "id": "CQ-E-i3",
+   "activity": "i3",
+   "title": "Eat and be eaten",
+   "pages": [
+    "a6p1",
+    "a6p2",
+    "a7p1",
+    "a7p2",
+    "a9p1"
+   ],
+   "text": "What decides which animals and plants live and which die?",
+   "status": "proposed"
+  },
+  {
+   "id": "CQ-E-i4",
+   "activity": "i4",
+   "title": "When a place changes",
+   "pages": [
+    "a4p1",
+    "a4p2",
+    "a8p1",
+    "a8p2",
+    "a9p2"
+   ],
+   "text": "What happens to living things when the place they live in changes?",
+   "status": "proposed"
+  }
+ ],
  "open": {
-  "pages": []
+  "pages": [
+   "a10p1",
+   "a10p2"
+  ],
+  "write": true,
+  "choose": true
  }
 }
