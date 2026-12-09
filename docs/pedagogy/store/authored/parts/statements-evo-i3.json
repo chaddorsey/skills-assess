@@ -1,0 +1,231 @@
+{
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), unit EC3, author c: the PROPOSED general statements of investigation i3 \"Eat and be eaten\" (pages a6p1 rabbit-controllable, a6p2 rabbit-controllable-multi, a7p1 grass-variation, a7p2 grass-rabbits-variation, a9p1 hawk-controllable). A part file: the orchestrator merges the four parts into authored/statements-evo.json and numbers the ids ST-E-001... in page order; the TMP-i3-<nn> ids here are temporary. Every statement is true or false IN THE MODEL; `inferred_from` names the model rule or message that settles it. Nothing here is approved by the owner (plan 023 D3). PROVISIONAL sequence (plan 023 D11).",
+ "status": "PROPOSED",
+ "statements": [
+  {
+   "id": "TMP-i3-01",
+   "text": "A rabbit that goes too long without grass to eat will die.",
+   "knowledge": "K-LP-E-C1",
+   "pages": [
+    "lesson:E:a6p1",
+    "lesson:E:a6p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Food\" (plan 023 section 2.2). Settled by the model rule quoted in docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md (\"Hunger = round(100 - energy) ... above 99 the rabbit dies\"; rabbit-controllable.coffee lines 144-147) and by the model's own end messages in docs/sims/evolution-readiness/inputs/messages.json for rabbit-controllable and rabbit-controllable-multi (the model stops with a message when the rabbit has died for lack of food, or after 30 s alive on a6p1). Test: steer the rabbit away from grass and watch the hunger bar; then steer it to grass."
+  },
+  {
+   "id": "TMP-i3-02",
+   "text": "A rabbit that has eaten once will not get hungry again.",
+   "misconception": "MC-E-one-meal-lasts",
+   "pages": [
+    "lesson:E:a6p1",
+    "lesson:E:a6p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. The rabbit's energy is taken down at every step (the framework's BasicAnimal._depleteEnergy: energy minus \"metabolism\", 0.5 for species/white-rabbits) and the hunger bar is redrawn from it at every step (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md, \"Hunger = round(100 - energy); above 70 the food bubble shows; above 99 the rabbit dies\"; rabbit-controllable.coffee setupHungerSlider). Test: feed the rabbit once, then keep it off the grass and watch the hunger bar climb. No literature entry; a lesson-specific rival to LP-E-C1."
+  },
+  {
+   "id": "TMP-i3-03",
+   "text": "Grass that a rabbit eats is gone from the field.",
+   "knowledge": "K-LP-E-C15",
+   "pages": [
+    "lesson:E:a6p1",
+    "lesson:E:a6p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Settled by the framework rule behind both pages (BasicAnimal._eatPrey: the eaten agent dies and is removed) and by the pages' graph \"Number of plants in field\", which counts grass plants at every step (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md and docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md, \"a graph of plant count\"). Test: watch one grass plant as the rabbit eats it, and the graph step down. Note: grass also makes new plants at a fixed rate, so the count can rise again between meals; the statement is about the eaten plant. Tied to LP-E-C15 (one kind changes the numbers of another) as the nearest learning point; LP-E-C11 is the other candidate."
+  },
+  {
+   "id": "TMP-i3-04",
+   "text": "When more rabbits come to a field, there is less grass for each one.",
+   "knowledge": "K-LP-E-C11",
+   "pages": [
+    "lesson:E:a6p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Shared food\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md: \"A new immortal, non-breeding rabbit joins every 10 s\"; each one eats grass (an eaten plant is removed), the grass's rate of making new plants is fixed, and the run ends when the steered rabbit dies, with the message parts \"How long were you able to survive for?\" and \"How many rabbits are in the field?\" (messages.json, rabbit-controllable-multi). Evidence: the plants graph and the hunger bar as rabbits join, set against a6p1 where the rabbit is alone. Model mechanism to note: the added rabbits are put in by a timer, cannot die and have no young."
+  },
+  {
+   "id": "TMP-i3-05",
+   "text": "Rabbits leave grass for each other, so every rabbit gets enough.",
+   "misconception": "MC-E-animals-share-fairly",
+   "pages": [
+    "lesson:E:a6p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. MN-08 (docs/pedagogy/misconceptions/natural-selection.md: members of a kind work together instead of competing for scarce food). On a6p2 each added rabbit eats the grass it finds (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md); nothing in rabbit-controllable-multi.coffee holds grass back for another rabbit, and the run ends when the steered rabbit dies of hunger (messages.json, rabbit-controllable-multi: \"The bunny died because it was not able to find enough food to live!\"). Test: watch what the other rabbits do with grass near the steered rabbit, and the hunger bar as more join."
+  },
+  {
+   "id": "TMP-i3-06",
+   "text": "How much rain falls decides which kinds of grass grow well.",
+   "knowledge": "K-LP-E-C12",
+   "pages": [
+    "lesson:E:a7p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Fit to food and rain\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: rain level Most / Medium / Least sets water 10 / 8.5 / 6.7 over the whole map; the desert environment (interactives/environments/desert.coffee) gives grass with roots 1 a chance of survival below 1 when water is under 9, grass with roots 2 when water is under 7, and has no rule for roots 3; grass-variation.coffee _setGrowthRateForVariety stops a variety growing past 49 plants when its chance of survival is not above 0.999. So with Most rain all three kinds (the chart's Small, Medium, Big) grow well, with Medium the small kind does not, with Least the big kind alone does. Evidence: the bar chart of grass by kind under each rain level."
+  },
+  {
+   "id": "TMP-i3-07",
+   "text": "Rain helps or hurts every grass plant in the same way.",
+   "misconception": "MC-E-one-kind-all-alike",
+   "pages": [
+    "lesson:E:a7p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. MN-05 (docs/pedagogy/misconceptions/natural-selection.md: members of a kind are alike, so their differences do not matter to living or dying). On a7p1 one grass button plants grass whose roots are 1, 2 or 3 at random (docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md, grass-variation.coffee lines 46-60), and the desert rules treat the three differently when rain is Medium or Least (see the rule lines named for the statement on LP-E-C12). With Most rain the three kinds do equally well, so the test needs a run with less rain: compare the three bars of the chart."
+  },
+  {
+   "id": "TMP-i3-08",
+   "text": "Grass plants are not all alike. Some are small and some are big.",
+   "knowledge": "K-LP-E-C7",
+   "pages": [
+    "lesson:E:a7p1",
+    "lesson:E:a7p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Variation\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: the one grass button gives each new plant roots 1, 2 or 3 at random, drawn as small, medium or tall grass (species/fast-plants-roots image rules) and counted in the chart as Small, Medium, Big. docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md: buttons A, B, C plant grass of roots 1, 2, 3. Test: plant grass and look, or read the three bars."
+  },
+  {
+   "id": "TMP-i3-09",
+   "text": "Each rabbit eats grass of its own size and leaves the rest.",
+   "knowledge": "K-LP-E-C3",
+   "pages": [
+    "lesson:E:a7p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Fit to food and rain\" (plan 023 section 2.2). Settled by the desert environment's rule (interactives/environments/desert.coffee, first rule: an animal's prey is set to grass whose \"roots\" equals the animal's \"size\") with the three rabbits of sizes 1, 2, 3 that docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md says are added at load. Test: plant one kind of grass (button A, B or C) at a time and see which rabbit goes to it. What this page cannot show: the rabbits cannot die and have no young, so the page shows who eats what, not who lives."
+  },
+  {
+   "id": "TMP-i3-10",
+   "text": "The biggest rabbit can eat all three kinds of grass.",
+   "misconception": "MC-E-biggest-eats-all",
+   "pages": [
+    "lesson:E:a7p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. MN-06 (docs/pedagogy/misconceptions/natural-selection.md: the fittest is the biggest or strongest). On a7p2 the size-3 rabbit's prey is grass with roots 3 and no other (interactives/environments/desert.coffee, first rule; docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md). Test: plant the small grass alone (button A) and watch the biggest rabbit."
+  },
+  {
+   "id": "TMP-i3-11",
+   "text": "On snow, a hawk catches brown rabbits more easily than white rabbits.",
+   "knowledge": "K-LP-E-C14",
+   "pages": [
+    "lesson:E:a9p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Being seen\" (plan 023 section 2.2). Settled by docs/sims/evolution-readiness/inputs/model-rules/hawk-controllable.md, hawk-controllable.coffee line 171: \"if color is 'brown' or ExtMath.flip() is 1\" - a click near a brown rabbit catches it every time, near a white one half the time. Evidence: the model's end message with the two counts (messages.json, hawk-controllable, line 196) and the graph of white and brown rabbits. MODEL MECHANISM DIFFERS (plan 023 BG9): the white rabbit's escape is a coin flip, not anything about being seen that the model works out; and rabbits are topped up silently (one white and one brown at a time when fewer than 15 remain), so the graph does not show catches alone."
+  },
+  {
+   "id": "TMP-i3-12",
+   "text": "Brown rabbits and white rabbits are just as easy for a hawk to catch.",
+   "misconception": "MC-E-looks-do-not-matter",
+   "pages": [
+    "lesson:E:a9p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. MN-05 (docs/pedagogy/misconceptions/natural-selection.md: differences within a kind are outward looks with no effect on living or dying). docs/sims/evolution-readiness/inputs/model-rules/hawk-controllable.md, hawk-controllable.coffee line 171: a brown rabbit is caught on every try, a white one on half of them. Test: try for white and brown rabbits equally often and read the two counts in the model's end message. MODEL MECHANISM DIFFERS (plan 023 BG9): the difference is a coin flip in the catch rule; rabbits are topped up silently."
+  },
+  {
+   "id": "TMP-i3-13",
+   "text": "One hunt is enough to tell which rabbits a hawk catches most.",
+   "misconception": "MC-X-single-run",
+   "pages": [
+    "lesson:E:a9p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Inquiry (cross-cutting)\" (plan 023 section 2.2), existing node MC-X-single-run. On a9p1 each try for a white rabbit is a coin flip (docs/sims/evolution-readiness/inputs/model-rules/hawk-controllable.md, hawk-controllable.coffee line 171), a hunt lasts 20 s, and which rabbits are near the hawk differs from hunt to hunt, so the two counts in the end message (messages.json, hawk-controllable, line 196) differ between hunts and a single short hunt can come out even or the other way round. Test: hunt several times and compare the counts."
+  }
+ ]
+}
