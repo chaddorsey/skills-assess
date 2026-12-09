@@ -70,6 +70,9 @@
 //    (the owner chose A or B; R2 only applies the choice), or, for flood's W9 form "Word: words." (amendment 2026-12-07,
 //    plan 019 section 6e), the cell's `word: "words"` (isLabelForm). No review sheet is written for it: the owner's filled sheet,
 //    docs/pedagogy/review/wildfire-resources.md, is never regenerated.
+//  - packages/contracts/src/statements/scaffold-wording-wildfire-engine.ts (plan 020, unit WF2): WILDFIRE_ENGINE_DRAFT_WORDS,
+//    the wildfire table's `engineDrafts` (rows W-EN-W-*, draft words for the causal engine's rows 2, 3 and 4 on the wind
+//    page, all draft and NOT wired), each written by rowLine, and their review line (the table's `engineDraftsSheet`).
 //  - packages/contracts/src/statements/scaffold-wording-wildfire-glosses.ts (plan 019, unit F3): WILDFIRE_GLOSS_WORDS, the
 //    wildfire table's `glosses` (rows W4-W-*, the words of wildfire's glosses, all draft: the owner's alone), each row
 //    written by rowLine. Which gloss shows which row is docs/pedagogy/store/authored/glosses-wildfire.json
@@ -126,6 +129,16 @@ export const WILDFIRE_RUN_LABELS_TS_OUT = 'packages/contracts/src/statements/sca
 export const WILDFIRE_RUN_LABEL_ID = /^W15-W-[a-z0-9-]+$/;
 export const WILDFIRE_RUN_LABEL_SECTION = 'W15-W';
 export const WILDFIRE_GLOSS_ID = /^W4-W-[a-z0-9-]+$/;
+// Plan 020, unit WF2: draft words for the causal engine's rows 2, 3 and 4 on a page compared across runs (a2p4), the
+// wildfire table's `engineDrafts` (rows W-EN-W-*), and their review line (the table's `engineDraftsSheet`, generated).
+// Not wired: the causal engine has no drafts switch (docs/completion/020-WF2.md).
+export const WILDFIRE_ENGINE_DRAFTS_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-wildfire-engine.ts';
+export const WILDFIRE_ENGINE_DRAFT_ID = /^W-EN-W-[a-z0-9-]+$/;
+export const WILDFIRE_ENGINE_DRAFT_SECTION = 'W-EN-W';
+// The engine's own word rules (apps/activity/src/engine/policy/words.ts, enforced there by words.test.ts): at most 140
+// characters; amendment 47's words never in a sentence shown before the student has set up a comparison (row 2).
+export const ENGINE_SENTENCE_MAX = 140;
+export const ENGINE_EARLY_FORBIDDEN = ['test', 'compare', 'experiment', 'control', 'variable'];
 export const WILDFIRE_GLOSS_SECTION = 'W4-W';
 export const WILDFIRE_ID = /^W\d+-W-[a-z0-9-]+$/;
 const APPROVED_FLOOD = 'docs/pedagogy/store/approved-statements-flood.json';
@@ -735,6 +748,26 @@ export function checkWildfireTable(doc, readFile = readRoot) {
       if (typeof doc.runLabelsSheet !== 'string' || !doc.runLabelsSheet.endsWith('.md')) e('runLabelsSheet does not name a .md sheet');
     }
   }
+  // Plan 020, unit WF2: the engine draft rows (W-EN-W-*), checked by W0's rules (ids unique across every list), each a
+  // draft (only the owner's marks change a status), naming its row (2, 3 or 4) and the approved words it would stand in
+  // for (`stands`), and kept to the engine's own rules; the review sheet named.
+  if (doc.engineDrafts !== undefined) {
+    if (!Array.isArray(doc.engineDrafts)) e('engineDrafts is not a list');
+    else {
+      checkRows(doc.engineDrafts, { idRe: WILDFIRE_ENGINE_DRAFT_ID, idShape: 'W-EN-W-<name>', sections: new Set([WILDFIRE_ENGINE_DRAFT_SECTION]), seen, statementWords: () => new Map(), readFile, e });
+      for (const r of doc.engineDrafts) {
+        if (r.status !== 'draft') e(`${r.id}: an engine draft row is ${r.status}; WF2 drafts them, and they are not wired until the engine can show a draft`);
+        if (![2, 3, 4].includes(r.row)) e(`${r.id}: row ${r.row} is not 2, 3 or 4`);
+        if (typeof r.stands !== 'string' || !r.stands.startsWith('WORDS.')) e(`${r.id}: stands does not name the approved words (WORDS.…) it would stand in for`);
+        if (r.statement !== undefined || r.reuses !== undefined) e(`${r.id}: an engine draft row reuses nothing and names no statement`);
+        for (const t of [r.text, ...(r.parts || [])].filter((x) => typeof x === 'string')) {
+          if (t.length > ENGINE_SENTENCE_MAX) e(`${r.id}: ${t.length} characters, more than the engine's ${ENGINE_SENTENCE_MAX}`);
+          if (r.row === 2) for (const f of ENGINE_EARLY_FORBIDDEN) if (new RegExp(`\\b${f}`, 'i').test(t)) e(`${r.id}: "${f}" in a row-2 sentence (amendment 47)`);
+        }
+      }
+      if (typeof doc.engineDraftsSheet !== 'string' || !doc.engineDraftsSheet.endsWith('.md')) e('engineDraftsSheet does not name a .md sheet');
+    }
+  }
   for (const r of doc.rows || []) {
     if (r.status === 'approved-reuse' || r.statement !== undefined) e(`${r.id}: the wildfire table reuses nothing and names no statement`);
     if (r.status !== 'approved') continue;
@@ -858,6 +891,54 @@ export function renderWildfireRunLabelsTs(doc) {
   return L.join('\n');
 }
 
+// Plan 020, unit WF2: WILDFIRE_ENGINE_DRAFT_WORDS (the wildfire table's `engineDrafts`, each written by rowLine).
+export function renderWildfireEngineDraftsTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${WILDFIRE_AUTHORED}\` (its \`engineDrafts\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 020, unit WF2 (docs/completion/020-WF2.md): draft words for the causal engine\'s rows 2, 3 and 4 on a page whose',
+    '// target is compared between runs (the wind page, a2p4), drafts D1-D3 of docs/completion/020-WF1.md. Every row a draft.',
+    '// NOT WIRED: the causal engine has no drafts switch, so nothing shows them; their review line is',
+    `// ${doc.engineDraftsSheet ?? '(none)'}.`,
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const WILDFIRE_ENGINE_DRAFT_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.engineDrafts ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
+// Plan 020, unit WF2: the owner's review line for the engine draft rows (blank answers; regenerated from the table, so a
+// mark is entered in the table, never in the sheet).
+export function renderWildfireEngineDraftsSheet(doc) {
+  const rows = doc.engineDrafts ?? [];
+  const L = [
+    '<!-- GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `\`${WILDFIRE_AUTHORED}\` (its \`engineDrafts\`). Do not edit by hand. -->`,
+    '',
+    '# Wildfire engine words on the wind page (W-EN-W): review sheet',
+    '',
+    'Plan 020, unit WF2 (`docs/completion/020-WF2.md`), drafts D1-D3 of `docs/completion/020-WF1.md`. On the wind page',
+    '(a2p4) the target, wind speed, is compared between runs, and the approved words of rows 2, 3 and 4',
+    '(`apps/activity/src/engine/policy/words.ts`) speak of zones; so since WF1 rows 2 and 3 are silent there and row 4',
+    'stops at rung 5 (wordless). These rows would let them speak. They are drafts and are NOT wired: the causal engine',
+    'has no drafts switch, so no page shows them yet.',
+    '',
+    '**How to answer.** In the last column write **approve A**, **approve B** (keep the row silent), **edit:** with the',
+    'exact words, or **drop**. The marks are entered in the authored table, not here.',
+    '',
+    "| Id | Row | Stands in for | Where and when | Draft (A) | Alternative (B) | Status | Owner's answer |",
+    '|---|---|---|---|---|---|---|---|',
+    ...rows.map((r) => `| ${r.id} | ${r.row} | ${r.stands} | ${r.where} | ${r.a} | ${r.b} | ${r.status} | |`),
+    '',
+  ];
+  return L.join('\n');
+}
+
 // Plan 019, unit G2b: the owner's review line for the run-label rows (blank answers; regenerated from the table, so a
 // mark is entered in the table, never in the sheet).
 export function renderWildfireRunLabelsSheet(doc) {
@@ -892,12 +973,14 @@ export function build(readFile = readRoot) {
   const wildfire = JSON.parse(readFile(WILDFIRE_AUTHORED));
   const errs = [...checkTable(doc, readFile), ...checkCommon(common, doc), ...checkWildfireTable(wildfire, readFile)];
   if (errs.length) throw new Error(errs.join('\n'));
-  return { doc, ts: renderTs(doc), sheet: renderSheet(doc), common, commonTs: renderCommonTs(common, doc), startersTs: renderStartersTs(doc), companionsTs: renderCompanionsTs(doc), labStartersTs: renderLabStartersTs(doc), labRunCardTs: renderLabRunCardTs(doc), labChoicesTs: renderLabChoicesTs(doc), labLinkTs: renderLabLinkTs(doc), questionWordsTs: renderQuestionWordsTs(doc), notebookTs: renderNotebookTs(doc), contextTs: renderContextTs(doc), proveTs: renderProveTs(doc), claimCardsTs: renderClaimCardsTs(doc), wildfireTs: renderWildfireTs(wildfire), wildfireGlossTs: renderWildfireGlossTs(wildfire), wildfire, wildfireRunLabelsTs: renderWildfireRunLabelsTs(wildfire), wildfireRunLabelsSheet: renderWildfireRunLabelsSheet(wildfire) };
+  return { doc, ts: renderTs(doc), sheet: renderSheet(doc), common, commonTs: renderCommonTs(common, doc), startersTs: renderStartersTs(doc), companionsTs: renderCompanionsTs(doc), labStartersTs: renderLabStartersTs(doc), labRunCardTs: renderLabRunCardTs(doc), labChoicesTs: renderLabChoicesTs(doc), labLinkTs: renderLabLinkTs(doc), questionWordsTs: renderQuestionWordsTs(doc), notebookTs: renderNotebookTs(doc), contextTs: renderContextTs(doc), proveTs: renderProveTs(doc), claimCardsTs: renderClaimCardsTs(doc), wildfireTs: renderWildfireTs(wildfire), wildfireGlossTs: renderWildfireGlossTs(wildfire), wildfire, wildfireRunLabelsTs: renderWildfireRunLabelsTs(wildfire), wildfireRunLabelsSheet: renderWildfireRunLabelsSheet(wildfire), wildfireEngineDraftsTs: renderWildfireEngineDraftsTs(wildfire), wildfireEngineDraftsSheet: renderWildfireEngineDraftsSheet(wildfire) };
 }
 
 export function run(readFile = readRoot, root = ROOT) {
-  const { doc, ts, sheet, commonTs, startersTs, companionsTs, labStartersTs, labRunCardTs, labChoicesTs, labLinkTs, questionWordsTs, notebookTs, contextTs, proveTs, claimCardsTs, wildfireTs, wildfireGlossTs, wildfire, wildfireRunLabelsTs, wildfireRunLabelsSheet } = build(readFile);
+  const { doc, ts, sheet, commonTs, startersTs, companionsTs, labStartersTs, labRunCardTs, labChoicesTs, labLinkTs, questionWordsTs, notebookTs, contextTs, proveTs, claimCardsTs, wildfireTs, wildfireGlossTs, wildfire, wildfireRunLabelsTs, wildfireRunLabelsSheet, wildfireEngineDraftsTs, wildfireEngineDraftsSheet } = build(readFile);
   const runLabelOut = wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, wildfireRunLabelsTs], [wildfire.runLabelsSheet, wildfireRunLabelsSheet]] : [];
+  // Plan 020, unit WF2: the engine draft rows' table and review line.
+  if (wildfire.engineDrafts !== undefined) runLabelOut.push([WILDFIRE_ENGINE_DRAFTS_TS_OUT, wildfireEngineDraftsTs], [wildfire.engineDraftsSheet, wildfireEngineDraftsSheet]);
   for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet], [COMMON_TS_OUT, commonTs], [STARTERS_TS_OUT, startersTs], [COMPANIONS_TS_OUT, companionsTs], [LAB_STARTERS_TS_OUT, labStartersTs], [LAB_RUN_CARD_TS_OUT, labRunCardTs], [LAB_CHOICES_TS_OUT, labChoicesTs], [LAB_LINK_TS_OUT, labLinkTs], [QUESTION_WORDS_TS_OUT, questionWordsTs], [NOTEBOOK_TS_OUT, notebookTs], [CONTEXT_TS_OUT, contextTs], [PROVE_TS_OUT, proveTs], [CLAIM_CARDS_TS_OUT, claimCardsTs], [WILDFIRE_TS_OUT, wildfireTs], [WILDFIRE_GLOSS_TS_OUT, wildfireGlossTs], ...runLabelOut]) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
@@ -913,7 +996,7 @@ export function checkCommitted(readFile = readRoot) {
     return String(err.message).split('\n');
   }
   const errs = [];
-  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet], [COMMON_TS_OUT, out.commonTs], [STARTERS_TS_OUT, out.startersTs], [COMPANIONS_TS_OUT, out.companionsTs], [LAB_STARTERS_TS_OUT, out.labStartersTs], [LAB_RUN_CARD_TS_OUT, out.labRunCardTs], [LAB_CHOICES_TS_OUT, out.labChoicesTs], [LAB_LINK_TS_OUT, out.labLinkTs], [QUESTION_WORDS_TS_OUT, out.questionWordsTs], [NOTEBOOK_TS_OUT, out.notebookTs], [CONTEXT_TS_OUT, out.contextTs], [PROVE_TS_OUT, out.proveTs], [CLAIM_CARDS_TS_OUT, out.claimCardsTs], [WILDFIRE_TS_OUT, out.wildfireTs], [WILDFIRE_GLOSS_TS_OUT, out.wildfireGlossTs], ...(out.wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, out.wildfireRunLabelsTs], [out.wildfire.runLabelsSheet, out.wildfireRunLabelsSheet]] : [])]) {
+  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet], [COMMON_TS_OUT, out.commonTs], [STARTERS_TS_OUT, out.startersTs], [COMPANIONS_TS_OUT, out.companionsTs], [LAB_STARTERS_TS_OUT, out.labStartersTs], [LAB_RUN_CARD_TS_OUT, out.labRunCardTs], [LAB_CHOICES_TS_OUT, out.labChoicesTs], [LAB_LINK_TS_OUT, out.labLinkTs], [QUESTION_WORDS_TS_OUT, out.questionWordsTs], [NOTEBOOK_TS_OUT, out.notebookTs], [CONTEXT_TS_OUT, out.contextTs], [PROVE_TS_OUT, out.proveTs], [CLAIM_CARDS_TS_OUT, out.claimCardsTs], [WILDFIRE_TS_OUT, out.wildfireTs], [WILDFIRE_GLOSS_TS_OUT, out.wildfireGlossTs], ...(out.wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, out.wildfireRunLabelsTs], [out.wildfire.runLabelsSheet, out.wildfireRunLabelsSheet]] : []), ...(out.wildfire.engineDrafts !== undefined ? [[WILDFIRE_ENGINE_DRAFTS_TS_OUT, out.wildfireEngineDraftsTs], [out.wildfire.engineDraftsSheet, out.wildfireEngineDraftsSheet]] : [])]) {
     let have = null;
     try { have = readFile(f); } catch { /* missing */ }
     if (have !== t) errs.push(`W0: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
