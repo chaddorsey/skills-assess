@@ -178,6 +178,28 @@ questions approved before it shows a question to a student.
 - A fixed graph axis needs a value no source gives (the model's maxima not readable).
 - The peak map cannot be captured without slowing a run visibly.
 
-## Owner's answers
+## Owner's answers (2026-12-08, verbatim)
 
-(Blank until the owner answers.)
+> 1) Yes, one per activity -- pages may generate sub-claims (or may not be relevant at times, depending on the
+> situation); 2) Agreed, no for now, but can add sub-questions as well as claims, and can optionally attach claims to
+> sub-questions if they exist; 3) Claims are the student's to adopt and support with evidence -- only claims the
+> student attaches will show under the question; 4) Yes, and yes for those uses; 5) Flood for now; 6) Yes -- same
+> component.
+>
+> Start speed work and then the rest. I'll keep exploring and taking notes.
+
+Read by the orchestrator as (these supersede the best guesses above where they differ):
+- **Q-A1:** one question per ACTIVITY (flood has five: Go with the Flow, Here Comes the Flood, Permeability Problems,
+  Flood Hazards, Future Floods). A page does not override it; a page may generate sub-claims, or none, as the
+  situation needs.
+- **Q-A2:** students cannot edit the activity's question for now. They can add **sub-questions** and **claims** in the
+  notebook, and may optionally attach a claim to a sub-question when one exists (as well as to the main question).
+- **Q-A3:** claims are the student's to adopt and support. **Only claims the student attaches show under the
+  question.** Nothing is pre-filled under it.
+- **Q-B1, Q-B2:** download one OFL handwriting font into the repo (approved); use it for headings, labels and the
+  student's own writing only; approved wording and long text stay in the plain font.
+- **Q-E1:** speed: flood only, for now.
+- **Q-B3:** wildfire's thinking box becomes the notebook too, the same component (after flood).
+- **Order:** S1 (speed) first, then the rest. The orchestrator runs S1, N1 (notebook shell) and the drafting of the
+  five activity questions (a review sheet only) in parallel worktrees; R1 (run cards) follows N1 because both change
+  the left column. Merges wait for the owner's go-ahead, since each reloads the demo server.
