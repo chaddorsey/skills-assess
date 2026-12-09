@@ -800,3 +800,17 @@ on it. An honest failure is a written reason with evidence, never a loosened met
   use; no patch beyond K6's, `vendor.js` untouched. (c) An animated art id's PNG is a strip of
   frames, so it cannot also be an add button's picture; ER6 adds static `button-*` ids for those
   buttons, beyond the 80 ids of 7.3 A and B (which stay exactly as listed).
+- **2026-12-09, at ER2 (the owner's decision, through the orchestrator).** P11's list of tests that
+  pin the key list was incomplete. Registering the fifth key failed three tests it does not name:
+  `apps/activity/src/curricula/curricula.test.ts` ("the statements=1 card can mount on flood and the
+  Lab model…" and "plan 019 A7 … on flood's curriculum, and on no other": both compare a map over
+  `Object.keys(SIMS)`) and `apps/activity/src/curricula/parts.test.ts` ("accepts the three curricula
+  and every adapter's curriculum": requires every adapter to have a `curriculum`, which ER2 must
+  leave absent, K11). Measured: `cd apps/activity && npx vitest run --maxWorkers=3` at `8a6fba3` gave
+  3 failed, 4187 passed, 23 skipped, those three and no others. ER2's agent stopped without editing
+  them. **The owner was asked and answered "Yes, extend P11":** the three are named edits of ER2 —
+  add `"evolution-readiness": null` and `"evolution-readiness": []` to the two maps, and make the
+  `parts.test.ts` loop check only adapters that declare a curriculum — each marked `Plan 022, unit
+  ER2 (named edit added by the owner 2026-12-09)` with its old value. No other line of those files
+  may change. Also from ER2: the key is registered before `lab`, not last, because
+  `sims/lab/adapter.test.ts` pins `SIM_KEYS.at(-1) === "lab"` and the Lab's files may not change.
