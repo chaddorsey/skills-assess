@@ -50,15 +50,20 @@ import { inquiryView, type InquiryView } from "./inquiry";
 // ---- Words the page shows (researcher-facing labels, not student wording) ------------------------------------
 
 export const NEEDS_MODEL = "needs a model (K4 not answered)";
-// Plan 020, unit RP1: the draft list's note.
+// Plan 020, unit RP1: the draft list's note. Unit RS3: plan 020's drafts were approved (the owner's decisions review,
+// round 2, 2026-12-09), so the list is empty until the next proposal; the note says so.
 export const DRAFT_NOTE =
-  "Proposed descriptors for plan 020's new evidence (the question, sub-questions, claim cards, the counterclaim card), on review sheet docs/pedagogy/review/reporting-020-evidence-2026-12-09.md. Not approved: each item bears on no indicator and no rule weighs it; \"proposed for\" names what the sheet proposes.";
+  "Proposed descriptors not yet approved by the owner: each item bears on no indicator and no rule weighs it; \"proposed for\" names what its review sheet proposes. Plan 020's (docs/pedagogy/review/reporting-020-evidence-2026-12-09.md) were approved on 2026-12-09 and are weighed by rule set 3.";
 export const MEMORY_ONLY_NOTE =
   "The situations chooser's full decisions (suppressed and pending candidates, and why) are held only in the activity tab's memory (window.__hazbot.floodChooser.decisions()); this page cannot read them and the activity page writes nothing for it. Below is what the record holds: every move Hazbot made or had refused, with its decision key, and what came of it.";
 
-// "reviewed rules, not approved by the owner", read from the rule set's own status.
-export function ruleSetWords(status: CtRuleSet["status"]): string {
-  return status === "approved" ? "approved rules" : `${status} rules, not approved by the owner`;
+// "reviewed rules, not approved by the owner", read from the rule set's own status. Plan 020, unit RS3: a set that
+// records rules the owner approved within it (rule set 3's `approved`) says how many and when:
+// "reviewed rules (12 approved by the owner on 2026-12-09, the others not)".
+export function ruleSetWords(status: CtRuleSet["status"], approved?: CtRuleSet["approved"]): string {
+  if (status === "approved") return "approved rules";
+  if (approved !== undefined) return `${status} rules (${approved.rules.length} approved by the owner on ${approved.on}, the others not)`;
+  return `${status} rules, not approved by the owner`;
 }
 
 const clip = (s: string, n: number): string => (s.length <= n ? s : `${s.slice(0, n - 1)}…`);
@@ -411,7 +416,7 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
       completedRuns: runs.runs.length,
       runOpen: runs.inProgress,
       runsCutShort: runs.abandoned.length,
-      ruleSet: { id: rs.id, version: rs.version, status: rs.status, words: ruleSetWords(rs.status) },
+      ruleSet: { id: rs.id, version: rs.version, status: rs.status, words: ruleSetWords(rs.status, rs.approved) },
       learner: DASHBOARD_LEARNER,
     },
     pages: live.pages.map((p) => ({

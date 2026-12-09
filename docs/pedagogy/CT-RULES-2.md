@@ -5,6 +5,8 @@
 
 Rule set `ct-rules`, version 2, status **reviewed** (plan 010, unit C5). Reviewed by the owner on 2026-12-02; the answers are in `docs/pedagogy/review/answers-2026-12-02-rules/responses.json`.
 
+**Superseded** by `ct-rules` version 3. Kept as written; ratings made under it are never placed on one timeline with another version's.
+
 Rule set 2 for the Carnegie-ETS critical thinking progression (plan 010, unit C5), made from the owner's review of rule set 1 on 2026-12-02 (docs/completion/C5.md, "The owner's review"). No blanket assistance cap: assistance moves a level only in rules whose rubric cell words it (1.1A and 4.1A). A rating rests on the learner's best evidence: the highest level any rule below supports.
 
 ## How a rating is made

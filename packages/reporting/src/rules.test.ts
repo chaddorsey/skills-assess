@@ -39,12 +39,16 @@ import {
 const fileOf = (v: number): string => readFileSync(new URL(`../rules/ct-rules-${v}.json`, import.meta.url), "utf8");
 const RAW1 = JSON.parse(fileOf(1)) as unknown;
 const RAW2 = JSON.parse(fileOf(2)) as unknown;
-// Version 1: the draft, superseded. Version 2: made from the owner's review (2026-12-02).
+const RAW3 = JSON.parse(fileOf(3)) as unknown;
+// Version 1: the draft, superseded. Version 2: made from the owner's review (2026-12-02), superseded by version 3.
+// Version 3 (plan 020, RS3): version 2 plus the rules the owner's decisions review, round 2 (2026-12-09) approved;
+// its own tests are in rules-3.test.ts.
 const RS1: CtRuleSet = readCtRuleSet(RAW1);
 const RS2: CtRuleSet = readCtRuleSet(RAW2);
-const SETS = [RS1, RS2] as const;
+const RS3: CtRuleSet = readCtRuleSet(RAW3);
+const SETS = [RS1, RS2, RS3] as const;
 // The set in use, and the default in these tests.
-const RS: CtRuleSet = RS2;
+const RS: CtRuleSet = RS3;
 // Variants for the reader's refusals are built from version 1.
 const RAW = RAW1;
 
@@ -81,6 +85,10 @@ function fullOffer(activity: ActivityRef): ActivityOffer {
     thinkingBox: true,
     statements: [...Object.values(STATEMENT_OF), MODEL_LIMITS].map((id) => ({ id, misconception: id === STATEMENT_OF.effect })),
     competing: [[STATEMENT_OF.effect, STATEMENT_OF.condition]],
+    // Plan 020, RS3: the question, the notebook and the counterclaim card.
+    question: "open",
+    notebook: true,
+    counterclaims: [STATEMENT_OF.effect],
   };
 }
 const OFFERS = [fullOffer(WF), fullOffer(WF2), fullOffer(FL)];
@@ -232,11 +240,12 @@ describe("the two versions on disk", () => {
     expect(RS1.assistanceCeiling?.states).toEqual(["prompted-neutral", "prompted-content", "told"]);
   });
 
-  it("version 2 is reviewed by the owner on 2026-12-02 and has no ceiling", () => {
+  it("version 2 is reviewed by the owner on 2026-12-02 and has no ceiling; version 3 supersedes it (plan 020, RS3)", () => {
     expect(() => readRuleSet(RAW2)).not.toThrow();
     expect(RS2).toMatchObject({ id: "ct-rules", version: 2, status: "reviewed", reviewed: { by: "owner", on: "2026-12-02" } });
     expect(RS2.assistanceCeiling).toBeUndefined();
-    expect(RS2.supersededBy).toBeUndefined();
+    expect(RS2.supersededBy).toEqual({ id: "ct-rules", version: 3 });
+    expect(RS3.supersededBy).toBeUndefined();
   });
 
   it("only two rules of version 2 move a level by assistance: 1.1 Analyzing and 4.1 Analyzing, each on its cell's words", () => {
@@ -287,10 +296,15 @@ describe.each(SETS.map((x) => [x.version, x] as const))("rule set version %i as 
     }
   });
 
-  it("has rules for 1.1, 1.2, 1.3, 2.2, 3.1, 3.2, 4.1 and 4.2, and none for 2.1", () => {
+  it("has rules for 1.1, 1.2, 1.3, 2.2, 3.1, 3.2, 4.1 and 4.2; for 2.1 none before version 3, and Exploring only in version 3", () => {
     const ruled = [...new Set(RS.rules.map((r) => r.indicator))].sort();
-    expect(ruled).toEqual(["1.1", "1.2", "1.3", "2.2", "3.1", "3.2", "4.1", "4.2"]);
-    expect(RS.notRuled.find((n) => n.indicator === "2.1")!.levels).toEqual(LEVELS);
+    if (version < 3) {
+      expect(ruled).toEqual(["1.1", "1.2", "1.3", "2.2", "3.1", "3.2", "4.1", "4.2"]);
+      expect(RS.notRuled.find((n) => n.indicator === "2.1")!.levels).toEqual(LEVELS);
+    } else {
+      expect(ruled).toEqual(["1.1", "1.2", "1.3", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2"]);
+      expect(RS.notRuled.find((n) => n.indicator === "2.1")!.levels).toEqual(LEVELS.slice(1));
+    }
   });
 
   it("every level of every indicator is either ruled or listed as not ruled, never both", () => {

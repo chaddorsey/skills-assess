@@ -74,7 +74,7 @@ test("G6: the dashboard in a second tab follows the activity's record live; the 
   await expect(dash.getByTestId("dash-pages")).toContainText("a1p7");
   await expect(dash.getByTestId("dash-completed-runs")).toHaveText("0");
   await expect(dash.getByTestId("dash-run-open")).toHaveText("no");
-  await expect(dash.getByTestId("dash-rules")).toHaveText("ct-rules version 2: reviewed rules, not approved by the owner");
+  await expect(dash.getByTestId("dash-rules")).toHaveText("ct-rules version 3: reviewed rules (12 approved by the owner on 2026-12-09, the others not)");
   await expect(dash.getByTestId("dash-moves-note")).toContainText("held only in the activity tab's memory");
 
   // The student: Start, then Pause.

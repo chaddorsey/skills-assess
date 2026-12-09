@@ -117,12 +117,27 @@ export interface RuleSetReview {
   readonly answers: string;
 }
 
+// Plan 020, unit RS3: rules of a set the owner approved, when the set as a whole
+// carries a lower status (a rule set has one `status`; version 3 keeps rule set
+// 2's "reviewed" and adds rules the owner approved). `answer` is the owner's
+// answer, verbatim; `answers` says where it is kept; `rules` names the rules it
+// approves, each a rule of the set.
+export interface RuleSetApproval {
+  readonly by: string;
+  readonly on: string;
+  readonly answer: string;
+  readonly answers: string;
+  readonly rules: readonly string[];
+}
+
 export interface CtRuleSet extends RuleSet<CtRule> {
   readonly status: "draft" | "reviewed" | "approved";
   readonly framework: "critical-thinking";
   // Optional: version 2 has none (the owner's review, Q-ceiling).
   readonly assistanceCeiling?: AssistanceCeiling;
   readonly reviewed?: RuleSetReview;
+  // Optional: version 3 has one (plan 020, RS3).
+  readonly approved?: RuleSetApproval;
   // The version that replaces this one, when there is one.
   readonly supersededBy?: { readonly id: string; readonly version: number };
   readonly noRating: { readonly "no-opportunity": NoRatingRule; readonly "not-enough-evidence": NoRatingRule };
@@ -221,6 +236,18 @@ export function readCtRuleSet(value: unknown): CtRuleSet {
     const n = rs.supersededBy;
     if (typeof n.id !== "string" || n.id === "" || !Number.isInteger(n.version) || (n.id === rs.id && n.version <= rs.version)) {
       out.push("supersededBy names a rule set id and a later version");
+    }
+  }
+  if (rs.approved !== undefined) {
+    const a = rs.approved;
+    if (typeof a.by !== "string" || a.by === "" || !/^\d{4}-\d{2}-\d{2}$/.test(a.on ?? "") || typeof a.answer !== "string" || a.answer === "" || typeof a.answers !== "string" || a.answers === "") {
+      out.push("approved records who approved, on what date (YYYY-MM-DD), the answer verbatim and where it is kept");
+    }
+    if (!Array.isArray(a.rules) || a.rules.length === 0) out.push("approved names no rule");
+    else {
+      const ruleIds = new Set(rs.rules.map((r) => r.id));
+      if (new Set(a.rules).size !== a.rules.length) out.push("approved names a rule twice");
+      for (const id of a.rules) if (!ruleIds.has(id)) out.push(`approved names "${id}", which is not a rule of the set`);
     }
   }
   if (rs.framework !== "critical-thinking") out.push(`framework must be "critical-thinking"`);

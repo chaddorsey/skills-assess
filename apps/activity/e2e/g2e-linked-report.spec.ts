@@ -135,8 +135,8 @@ test("G2e: an open-page idea carrying a Lab item and a flood run shows the linke
   const linked = [...entries, attach(labSaved.item, 1), attach(floodSaved.item, 2)];
   const sessionId = entries.find((e) => e.kind === "session").sessionId as string;
 
-  // The report: the offline replay over the record as one learner on flooding-model/open, rule set 2.
-  const ruleSet = readCtRuleSet(JSON.parse(readFileSync(new URL("../../../packages/reporting/rules/ct-rules-2.json", import.meta.url), "utf8")));
+  // The report: the offline replay over the record as one learner on flooding-model/open, rule set 3 (plan 020, RS3).
+  const ruleSet = readCtRuleSet(JSON.parse(readFileSync(new URL("../../../packages/reporting/rules/ct-rules-3.json", import.meta.url), "utf8")));
   const run = (e: any[]) => replay([{ source: "e2e g2e open", sim: "flooding-model", page: "open", learner: LEARNER, sessionId, entries: e }], ruleSet);
   const result = run(linked);
   const bare = run(entries);

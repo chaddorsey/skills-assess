@@ -1,5 +1,6 @@
-// Plan 020, unit RP1: the draft descriptors' items from plan 020's new evidence (notebook.ts), on a synthetic record;
-// and that a record without that evidence gives none (the repository's fixture records).
+// Plan 020, unit RP1: the items of plan 020's new evidence (notebook.ts), on a synthetic record; and that a record
+// without that evidence gives none (the repository's fixture records). Plan 020, unit RS3: the descriptors are approved
+// (the owner's decisions review, round 2, 2026-12-09), so the items are rated or recorded ones, no longer drafts.
 import { readdirSync, readFileSync } from "node:fs";
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
@@ -7,8 +8,9 @@ import {
   DESCRIPTORS,
   DRAFT_DESCRIPTORS,
   RECORDED_DESCRIPTORS,
-  draftDescriptorById,
+  descriptorById,
   groupIntoPackets,
+  recordedDescriptorById,
   indicatorProblem,
   itemProblem,
   itemsFromDrafts,
@@ -93,20 +95,32 @@ const attachmentsAt: AttachmentsAt = (entries) => {
 
 const record = () => readRecord(ENTRIES, "s", { sim: "flooding-model", page: P }, { s: "learner-1" });
 
-describe("plan 020 RP1: draft descriptors", () => {
-  it("are their own list: ids unique and in no other list, bearing on nothing, each proposal a real indicator", () => {
-    const ids = DRAFT_DESCRIPTORS.map((d) => d.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    const others = new Set<string>([...DESCRIPTORS.map((d) => d.id), ...RECORDED_DESCRIPTORS.map((d) => d.id)]);
-    expect(ids.filter((id) => others.has(id))).toEqual([]);
-    for (const d of DRAFT_DESCRIPTORS) {
-      expect(d.bearsOn).toEqual([]);
-      expect(d.status).toBe("draft");
-      for (const ref of d.proposed) expect(indicatorProblem(ref)).toBeNull();
+describe("plan 020 RP1 and RS3: the descriptors of plan 020's evidence", () => {
+  it("are approved (RS3): eight rated rows added last to DESCRIPTORS with the sheet's indicators, two recorded only, no draft left", () => {
+    expect(DRAFT_DESCRIPTORS).toEqual([]);
+    const ct = (...xs: string[]) => xs.map((indicator) => ({ framework: "critical-thinking", indicator }));
+    expect(DESCRIPTORS.length).toBe(53);
+    expect(DESCRIPTORS.slice(44).map((d) => [d.id, d.kind, d.bearsOn])).toEqual([
+      ["wrote-own-question", "E5", ct("1.1")],
+      ["wrote-a-sub-question", "E5", ct("1.1")],
+      ["attached-a-claim-with-evidence", "E4", ct("3.2", "2.2")],
+      ["attached-a-claim-resting-on-two-or-more-pieces", "E4", ct("2.1")],
+      ["detached-a-claim-after-new-evidence", "E6", ct("1.3")],
+      ["made-a-claim-after-investigating", "E6", ct("3.2", "1.3")],
+      ["marked-a-claim-still-investigating", "E6", ct("1.1")],
+      ["revised-a-claim-after-new-evidence", "E6", ct("1.3")],
+      ["disagreed-with-a-counterclaim-citing-a-run", "E4", ct("3.1")],
+    ]);
+    for (const d of DESCRIPTORS.slice(44)) {
+      expect(d.sims).toEqual(["flooding-model"]);
+      for (const ref of d.bearsOn) expect(indicatorProblem(ref)).toBeNull();
     }
-    // The rated list is unchanged by RP1: 44 descriptors, the last plan 019 G2c's.
-    expect(DESCRIPTORS.length).toBe(44);
-    expect(DESCRIPTORS.at(-1)!.id).toBe("linked-mechanism-and-effect-with-evidence");
+    expect(RECORDED_DESCRIPTORS.slice(2).map((d) => [d.id, d.kind, d.bearsOn, d.asWritten])).toEqual([
+      ["chose-a-question-to-investigate", "E1", [], false],
+      ["detached-a-claim", "E6", [], false],
+    ]);
+    const ids = [...DESCRIPTORS, ...RECORDED_DESCRIPTORS].map((d) => d.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("finds each new kind of evidence on the page, and nothing else", () => {
@@ -121,27 +135,54 @@ describe("plan 020 RP1: draft descriptors", () => {
       ["attached-a-claim-resting-on-two-or-more-pieces", [12, 11, 8, 9, 10], 12, { target: ["question"], evidence: ["run", "saved-item"], stance: ["supports"] }],
       ["attached-a-claim-with-evidence", [13, 11, 8, 9], 13, { target: ["sub-question"], evidence: ["run"] }],
       ["revised-a-claim-after-new-evidence", [11, 16, 14, 15], 16, { after: ["run-completed"], form: ["claim"] }],
-      ["detached-a-claim", [12, 17], 17, { target: ["question"], evidenceThen: ["run"], since: ["new-version", "run-completed"] }],
+      ["detached-a-claim-after-new-evidence", [12, 17], 17, { target: ["question"], evidenceThen: ["run"], since: ["new-version", "run-completed"] }],
       ["disagreed-with-a-counterclaim-citing-a-run", [18, 19, 14, 15, 20, 21], 20, { statement: ["ST-F-005"], reason: ["given"] }],
-      ["detached-a-claim", [13, 27], 27, { target: ["sub-question"], evidenceThen: ["none"], since: ["new-version", "run-completed"] }],
+      ["detached-a-claim-after-new-evidence", [13, 27], 27, { target: ["sub-question"], evidenceThen: ["none"], since: ["new-version", "run-completed"] }],
     ]);
   });
 
-  it("makes items marked draft that bear on nothing, are well formed, and enter no packet", () => {
+  it("RP-6 split: a detach with a completed run or evidence against in between is rated; any other is recorded only", () => {
+    const base: EvidenceEntry[] = [
+      e(1, { kind: "session", sessionId: "s", persisted: false, sim: "flooding-model" }, null),
+      version(2, "claim-1", 1, null, "claim", [1]),
+      e(3, { kind: "claim-attached", claim: "claim-1", target: "question", thinkingSeq: 2, runs: [1], items: [] }),
+    ];
+    const detach = (seq: number) => e(seq, { kind: "claim-detached", claim: "claim-1", target: "question", thinkingSeq: 2, runs: [1], items: [] });
+    const runs: CompletedRunRef[] = [{ run: 1, startedSeq: 4, endedSeq: 5, page: P }];
+    const of = (entries: EvidenceEntry[], rs: CompletedRunRef[] = []) =>
+      notebookDrafts(entries, { page: P, runs: rs }).filter((d) => d.descriptor.startsWith("detached")).map((d) => [d.descriptor, d.facets!.since ?? null]);
+    // Nothing between: recorded only.
+    expect(of([...base, detach(4)])).toEqual([["detached-a-claim", null]]);
+    // Only a new version between: recorded only.
+    expect(of([...base, version(4, "claim-1", 2, 2, "claim", [1]), detach(5)])).toEqual([["detached-a-claim", ["new-version"]]]);
+    // A completed run of the page between: rated.
+    expect(of([...base, ev(4, "SimulationStarted"), ev(5, "SimulationEnded"), detach(6)], runs)).toEqual([["detached-a-claim-after-new-evidence", ["run-completed"]]]);
+    // Evidence attached against the claim between: rated.
+    const against = e(4, { kind: "attachment", op: "attach", item: "saved-9", stance: "against", thinkingSeq: 2, actor: "student", assistance: "unaided", supportSeq: null });
+    expect(of([...base, against, detach(5)])).toEqual([["detached-a-claim-after-new-evidence", ["evidence-against"]]]);
+    // Evidence attached in support between: recorded only.
+    const supports = e(4, { kind: "attachment", op: "attach", item: "saved-9", stance: "supports", thinkingSeq: 2, actor: "student", assistance: "unaided", supportSeq: null });
+    expect(of([...base, supports, detach(5)])).toEqual([["detached-a-claim", null]]);
+  });
+
+  it("makes well-formed items: rated ones bear on their descriptor's indicators and enter packets; recorded ones bear on none", () => {
     const items = itemsFromDrafts(record(), notebookDrafts(ENTRIES, { page: P, runs: RUNS, attachmentsAt }));
     expect(items.length).toBe(12);
     for (const i of items) {
       expect(itemProblem(i)).toBeNull();
-      expect(i.bearsOn).toEqual([]);
-      expect((i as { draft?: unknown }).draft).toBe(true);
-      expect(draftDescriptorById(i.descriptor)).toBeDefined();
-      expect(Object.keys(i).at(-1)).toBe("draft");
+      expect("draft" in i).toBe(false);
+      const rated = descriptorById(i.descriptor);
+      if (rated !== undefined) expect(i.bearsOn).toEqual(rated.bearsOn);
+      else {
+        expect(recordedDescriptorById(i.descriptor)).toBeDefined();
+        expect(i.bearsOn).toEqual([]);
+      }
     }
+    expect(items.filter((i) => i.bearsOn.length === 0).map((i) => i.descriptor)).toEqual(["chose-a-question-to-investigate"]);
     // The stamps are the acts' own: unaided where the entry carries none, the answer's for the counterclaim.
     expect(items.find((i) => i.descriptor === "disagreed-with-a-counterclaim-citing-a-run")!.assistance).toBe("prompted-content");
     expect(items.find((i) => i.descriptor === "wrote-own-question")!.assistance).toBe("unaided");
-    expect(groupIntoPackets(items, "activity")).toEqual([]);
-    expect(groupIntoPackets(items, "simulation")).toEqual([]);
+    expect(groupIntoPackets(items, "activity").map((p) => `${p.indicator.indicator}:${p.items.length}`).sort()).toEqual(["1.1:3", "1.3:4", "2.1:1", "2.2:2", "3.1:1", "3.2:3"]);
   });
 
   it("an unfinished run cited on the counterclaim card counts, marked unfinished; no run cited gives no item", () => {
@@ -159,7 +200,7 @@ describe("plan 020 RP1: draft descriptors", () => {
     expect(d.seqs).toEqual([12, 11, 8, 9]);
   });
 
-  it("a record without plan 020's evidence gives no draft item (every fixture record, every page)", () => {
+  it("a record without plan 020's evidence gives no item here (every fixture record, every page)", () => {
     const files: string[] = [];
     const walk = (dir: URL) => {
       for (const d of readdirSync(dir, { withFileTypes: true })) {

@@ -8,7 +8,7 @@ import { run, DEFAULT_RULES, DEFAULT_RUBRIC, VERSIONS, rulesFile, docFile } from
 const tmp = () => mkdtempSync(path.join(tmpdir(), 'rules-doc-'));
 
 test('each version\'s document is written with identical bytes on two runs and equals the committed file', () => {
-  assert.deepEqual(VERSIONS, [1, 2]);
+  assert.deepEqual(VERSIONS, [1, 2, 3]);
   for (const n of VERSIONS) {
     const d = tmp();
     run(rulesFile(n), DEFAULT_RUBRIC, path.join(d, 'a.md'));
@@ -29,7 +29,21 @@ test('version 1 shows it is superseded and has a ceiling; version 2 shows its re
   assert.match(two, /status \*\*reviewed\*\*/);
   assert.match(two, /Reviewed by the owner on 2026-12-02/);
   assert.match(two, /\*\*No ceiling\.\*\*/);
-  assert.doesNotMatch(two, /Superseded|ceiling applies/);
+  // Plan 020, RS3: version 2 is superseded by version 3. Was: assert.doesNotMatch(two, /Superseded|ceiling applies/).
+  assert.match(two, /\*\*Superseded\*\* by `ct-rules` version 3/);
+  assert.doesNotMatch(two, /ceiling applies|Approved/);
+});
+
+test('version 3 (plan 020, RS3) shows rule set 2\'s review, the owner\'s approval of its new rules verbatim, and marks exactly those rules', () => {
+  const three = readFileSync(docFile(3), 'utf8');
+  const rules = JSON.parse(readFileSync(rulesFile(3), 'utf8'));
+  assert.match(three, /status \*\*reviewed\*\*/);
+  assert.match(three, /Reviewed by the owner on 2026-12-02/);
+  assert.match(three, /\*\*Approved rules\.\*\* The 12 rules marked \*\*Approved 2026-12-09\*\* below were approved by the owner on 2026-12-09/);
+  assert.ok(three.includes('> OK -- did the decisions review round 2 now.'));
+  assert.doesNotMatch(three, /Superseded/);
+  const marked = three.split('\n').filter((l) => l.includes('**Approved 2026-12-09.**')).map((l) => l.split('`')[1]);
+  assert.deepEqual(marked.sort(), [...rules.approved.rules].sort());
 });
 
 for (const n of VERSIONS) test(`version ${n}: every rule appears once, beside the verbatim text of each cell it cites`, () => {

@@ -35,8 +35,11 @@ describe("the four descriptors", () => {
   // Plan 019, unit G2c: the selector only; the four expected lines are unchanged. The owner's approved proposal adds
   // `linked-mechanism-and-effect-with-evidence` last (Lab sheet row 14), so R1's four are now the four before it.
   // Was: title "are the last four rows of DESCRIPTORS, ...", `DESCRIPTORS.slice(-4)`.
-  it("are the four rows of DESCRIPTORS before G2c's last row, flood's alone, with these kinds and indicators", () => {
-    expect(DESCRIPTORS.slice(-5, -1).map((d) => `${d.id} ${d.kind} ${d.bearsOn.map((b) => `${b.framework}/${b.indicator}`).join(",")} ${d.sims.join(",")}`)).toEqual([
+  // Plan 020, unit RS3: the selector only, again; plan 020's nine approved rows follow G2c's, so R1's four are the four
+  // before G2c's row. Was: title "... before G2c's last row ...", `DESCRIPTORS.slice(-5, -1)`.
+  it("are the four rows of DESCRIPTORS before G2c's row, flood's alone, with these kinds and indicators", () => {
+    const g2c = DESCRIPTORS.findIndex((d) => d.id === "linked-mechanism-and-effect-with-evidence");
+    expect(DESCRIPTORS.slice(g2c - 4, g2c).map((d) => `${d.id} ${d.kind} ${d.bearsOn.map((b) => `${b.framework}/${b.indicator}`).join(",")} ${d.sims.join(",")}`)).toEqual([
       "gave-a-reason-for-a-stance E5 critical-thinking/3.2 flooding-model",
       "ran-after-saying-not-seen-yet E4 critical-thinking/1.1,critical-thinking/1.3 flooding-model",
       "revised-a-stance-after-a-run E6 critical-thinking/1.3 flooding-model",

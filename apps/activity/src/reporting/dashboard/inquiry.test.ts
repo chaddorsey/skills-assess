@@ -229,3 +229,23 @@ describe("the Inquiry section on the dashboard (jsdom)", () => {
     expect(render([]).querySelector('[data-testid="dash-inquiry"]')).toBeNull();
   });
 });
+
+// Plan 020, unit RS3 (docs/completion/020-RS3.md): the same open-page record, rated. The offer the dashboard infers
+// from the record (pipeline.ts `plan020Switches`) opens the new evidence, and rule set 3 weighs it.
+describe("the open-page record under rule set 3 (RS3)", () => {
+  const RULES3 = readCtRuleSet(JSON.parse(readFileSync(resolve(HERE, "../../../../../packages/reporting/rules/ct-rules-3.json"), "utf8")));
+  it("infers the question, the notebook and the counterclaim card from the record", async () => {
+    const { plan020Switches } = await import("./pipeline");
+    expect(plan020Switches("open", openRecord().entries)).toEqual({ question: "open", notebook: true, counterclaims: ["ST-F-005"] });
+    expect(plan020Switches("a2p1", openRecord().entries)).toEqual({});
+  });
+
+  it("rates it with no problem; the counterclaim answer gives 3.1 Exploring; a written question with an unaided sub-question 1.1 Analyzing", () => {
+    const view = buildDashboard(openRecord().entries, "flooding-model", RULES3, NOW);
+    expect(view.problems).toEqual([]);
+    const ct = view.frameworks.find((f) => f.id === "critical-thinking")!;
+    const lv = (id: string) => ct.indicators.find((i) => i.id === id)!;
+    expect([lv("3.1").level?.level, lv("3.1").level?.rule]).toEqual(["Exploring", "3.1-exploring-disagreed-with-a-counterclaim-citing-a-run"]);
+    expect([lv("1.1").level?.level, lv("1.1").level?.rule]).toEqual(["Analyzing", "1.1-analyzing-wrote-a-sub-question-unaided"]);
+  });
+});
