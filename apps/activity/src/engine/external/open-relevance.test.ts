@@ -115,9 +115,11 @@ const FIXTURES: readonly [string, readonly string[]][] = [
   ["Does draining the river help?", []],
 ];
 
-describe("written questions: the keyword table (PROPOSED)", () => {
-  it("is PROPOSED and names exactly the starter vocabulary", () => {
-    expect(FLOOD_QUESTION_VARIABLES.status).toBe("PROPOSED");
+// Named edit (plan 020, "Owner's decisions review, round 3 (2026-12-09, verbatim)", item OX3 keyword table: "approved
+// as drafted"): the table's status is APPROVED (was PROPOSED); the stems and the fixtures below are unchanged.
+describe("written questions: the keyword table (APPROVED)", () => {
+  it("is APPROVED and names exactly the starter vocabulary", () => {
+    expect(FLOOD_QUESTION_VARIABLES.status).toBe("APPROVED");
     expect(FLOOD_QUESTION_VARIABLES.variables.map((v) => v.variable)).toEqual([...FLOOD_FADE_VARIABLES]);
   });
   it.each(FIXTURES)("%s", (text, want) => {

@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 // Plan 020, unit RP1: the dashboard's draft list (view.ts), on the synthetic record of
 // sims/flooding-model/reporting/extractor-notebook.test.ts rebuilt here in brief, and on an empty record.
+// Unit RS3: plan 020's drafts are approved (the owner's decisions review, round 2, 2026-12-09), so the same record now
+// lists no draft item; its items are in the evidence log, rated under rule set 3.
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +15,7 @@ import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 import { buildDashboard, DRAFT_NOTE } from "./model";
 import { renderDashboard } from "./view";
 
-const RULES = readCtRuleSet(JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../../../../../packages/reporting/rules/ct-rules-2.json"), "utf8")));
+const RULES = readCtRuleSet(JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../../../../../packages/reporting/rules/ct-rules-3.json"), "utf8")));
 
 function render(entries: Parameters<typeof buildDashboard>[0]): HTMLElement {
   const root = document.createElement("div");
@@ -23,7 +25,7 @@ function render(entries: Parameters<typeof buildDashboard>[0]): HTMLElement {
 }
 
 describe("the dashboard's draft list (RP1)", () => {
-  it("lists each draft item with what the sheet proposes, under its note", () => {
+  it("lists no draft item for plan 020's evidence, now approved; the items are in the evidence log (RS3)", () => {
     let t = 1796084130000;
     const r = createRecord({ store: createMemoryStore([], "flooding-model"), now: () => (t += 1000), sessionId: "synthetic-rp1v", runLifecycle: floodRunLifecycle });
     r.setRung("a2p1");
@@ -34,12 +36,12 @@ describe("the dashboard's draft list (RP1)", () => {
     const sec = root.querySelector('[data-testid="dash-draft"]')!;
     expect(sec).not.toBeNull();
     expect(sec.querySelector('[data-testid="dash-draft-note"]')!.textContent).toBe(DRAFT_NOTE);
-    const rows = [...sec.querySelectorAll('[data-testid="dash-item"]')];
-    expect(rows.map((x) => x.getAttribute("data-descriptor"))).toEqual(["wrote-a-sub-question", "marked-a-claim-still-investigating"]);
-    expect(rows[0]!.textContent).toContain("proposed for 1.1");
-    // Not in the evidence log of items bearing on an indicator.
+    expect(sec.querySelectorAll('[data-testid="dash-item"]')).toHaveLength(0);
+    expect(sec.querySelector('[data-testid="dash-draft-none"]')!.textContent).toBe("None in the record.");
     const log = root.querySelector('[data-testid="dash-evidence-log"]')!;
-    expect([...log.querySelectorAll('[data-testid="dash-item"]')].map((x) => x.getAttribute("data-descriptor"))).not.toContain("wrote-a-sub-question");
+    const logged = [...log.querySelectorAll('[data-testid="dash-item"]')].map((x) => x.getAttribute("data-descriptor"));
+    expect(logged).toContain("wrote-a-sub-question");
+    expect(logged).toContain("marked-a-claim-still-investigating");
   });
 
   it("says none when the record has none", () => {

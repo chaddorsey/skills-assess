@@ -527,3 +527,128 @@ H2 moves from `2e0a44345d75a0e30c66e09d50363f484d166b5e` to **`646a7c5f983f7121f
 **Replay** is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
 
 **Open, the owner's call.** The E2 harness's hand-written `CLAIM_SEEN` table does not list the five new claims, so H2 counts stances on them as "no run here can show". Whether to add them is left to the owner.
+
+## Owner's decisions review, round 2 (2026-12-09, verbatim)
+
+> OK -- did the decisions review round 2 now. Decisions review: answers (untouched items = best guess)
+> W-wf-D2: CHANGED to "Change" — NOTE: "These two runs differ in more than one way. What do you think changed the fire?"
+>
+> Proceed.
+
+Every other item takes its best guess. How the orchestrator reads them:
+- **Reporting (RP-1 to RP-12).** Each draft descriptor is rated as proposed. RP-6 is split into two descriptors, so that it rates only after a run or after evidence against. Unfinished runs keep the same weight as finished ones. **RP-12:** write rule set 3 now, in one unit, and re-pin replay if every difference traces to the approved descriptors. That unit is RS3.
+- **Words.**
+  - W-CQ-earlier "Earlier questions": approved.
+  - The place of "On: <question>": confirmed.
+  - Moving a claim to a new question stays detach-then-attach.
+  - W-CX-a2p1-4-alt: approved.
+  - The wildfire engine words: D1 and D3 approved as drafted. D2 approved with the owner's wording: "These two runs differ in more than one way. What do you think changed the fire?"
+- **Fading.** Keep it as built, and put `fade=1` in flood's profile.
+- **Unused picture.** Delete the "rain controls" picture.
+- **Process.** RP1's review sheet is kept and merged. The owner settles the refusal-workaround question by accepting the file.
+- **Units.** RS3 builds rule set 3. AP2 applies the words, the profile change and the picture deletion, and wires the wildfire D1–D3 rows (WF2's follow-up F1).
+
+**Owner, 2026-12-09, verbatim:** "Yes, please." This approves starting two units now:
+- **PA3**, the page combines (a4p5+a4p7, a5p4+a5p5), approved earlier as "agree on the combines and keep separates".
+- **F1**, the framing pass: drafts for the owner's review.
+
+## Replay re-pinned after RS3, under RP-12 (2026-12-09)
+
+**Replay is re-pinned to `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`.** This uses the owner's round-2 condition for RP-12: "re-pin replay if every difference traces to the approved descriptors".
+- **Measured** on flood-engine at `97c4e72` (RS3 merged): tsc 0; activity vitest 4242 passed, 23 skipped; replay `63b903c0…`. This equals RS3's own measurement on its branch.
+- **RS3's decomposition** (`docs/completion/020-RS3.md`):
+  - D1: the rows of the rule table gain the nine approved descriptors and nothing else.
+  - D2: the rule-set label changes from `ct-rules@2` to `ct-rules@3`.
+  - D3: no difference remains after D1 and D2.
+- The previous pin was `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
+- H2 is unchanged by RS3 at `646a7c5f…`.
+
+## AP2 and PA3 merged; measured on the merged tree (2026-12-09)
+
+AP2 (`ap2`) and PA3 (`pa3`) are merged into flood-engine. Both merges were clean. Measured on the merged tree:
+- **Checks:** the seven pedagogy checks and `pedagogy-claims --check` all exit 0. tsc is 0 in all five packages.
+- **vitest:**
+  - activity 4253 passed, 23 skipped;
+  - contracts 53, sim-host 206, stage 341 and reporting 183: all pass.
+- **test:scripts:** 312 pass, 0 fail.
+- **Replay:** `63b903c0…`, equal to the pin.
+- **H2:** `3fd1b93b86407ea30d937dfc3a98ff34dbd2f6fd`, equal to PA3's own measurement in `pa3-root`.
+
+**H2 is NOT re-pinned. It waits for the owner.**
+- The pin stays `646a7c5f…`.
+- PA3's decomposition is in `docs/completion/020-PA3.md`. Every one of the 1048 differences appears in the a4-alone or a5-alone combine run. 753 of them are the a4p7 and a5p4 keys merging into their survivors.
+- The decision is on the decisions page, round 3, as item PA3-H2. Best guess: re-pin.
+- The merge of flood-engine into `main` waits for that answer.
+
+Named spec edit `c886b8b`: `pa2-pages.spec.ts` dismisses the context deck, which `context=1` (in flood's profile since CX2) opens on entry.
+
+## Owner's decisions review, round 3 (2026-12-09, verbatim)
+
+> Decisions review: answers (untouched items = best guess)
+> G-2: CHANGED to "As captions on tour steps (reverses the wordless-tour rulings; only 4 pages)"
+> W-FR-a2p1-frame: CHANGED to "b. 'Try different storms. What changes how big the flood gets?'" — NOTE: Combine: "Every storm is different. What changes how big the flood gets?"
+> W-CQ-vars: CHANGED to "Change" — NOTE: "What will you do to investigate?"
+
+Every other item takes its best guess. The round-3 items are on the decisions page (`review/index.html`, round 3). How the orchestrator reads them:
+
+**Framing (F1 sheet, `docs/pedagogy/review/framing-flood-2026-12-09.md`)**
+- **G-1 A.** The frame line goes on the question card.
+- **G-2 B, the owner's change.** Affordance lines are captions on tour steps. This knowingly reverses plan 009 amendment 12 and plan 019 OD11 ("wordless only while a page's tour plays"; "no new words"), but only for approved `W-FR-*` caption rows, never free text.
+  - Consequence the orchestrator reads: tours exist on a1p7, a2p6, a4p5 and a5p5 only, behind `tour=1`, which is not in flood's profile. Pages without a tour (a2p1, a3p4, a5p2) therefore get no affordance lines unless a later decision adds tours there.
+  - The invitations (G-3 A) still carry the a3p4 and a5p5 "Past/Present" lines.
+- **G-3 A.** A one-time caption beside the Maps tab, plus the line on the question card.
+- **G-4 A.** Page cards gain the activity's question card.
+- **Words.** Every W-FR draft is approved at its best guess, except a2p1's frame. The owner combined the two drafts into: "Every storm is different. What changes how big the flood gets?"
+  - H-a4: both frames, a4p5's first.
+  - W-FR-a5p2: as drafted.
+  - The a5p5 lines: all four.
+  - Open page: slide 2 changed to the "To explore your question, …" form, and the three lines added.
+
+**Open page and cards**
+- **W-CT words approved:** "Test this", "Put this idea in your own words", "The card said:", "Save", "Cancel".
+- **W-CQ-bring-here approved:** "Bring here".
+- **W-CQ-vars-prompt approved with the owner's text:** "What will you do to investigate?". The chips are approved.
+- **OX3 keyword table:** approved as drafted.
+- **OX4-assoc:** narrow "associated" to claims sharing a cause, or counterparts of claims the student holds.
+- **OX4-fade:** the same rule as on activity pages.
+- **OX4-point:** once per visit, as built.
+- **CC1-dock:** keep as built.
+
+**Page combines**
+- **PA3-H2:** re-pin H2 to `3fd1b93b…`.
+- **PA3-cap:** leave at 4.
+- **PA3-perm:** leave it.
+- **PA3-old:** keep (old records are read as their own page).
+- **PA3-a5p2:** a5p2 stays separate (confirmed).
+
+**Smaller items**
+- **CG2:** keep as built.
+- **CG-05:** leave ST-F-026 unreachable on those pages.
+- **CLAIM_SEEN:** add the five claims. The orchestrator re-pins H2 if every difference traces to those five claims (the same condition the owner set for RP-12). Any other difference is a bail-out to the owner.
+- **WF-a2p4:** draft a version about runs for the owner's approval.
+- **SHELF:** raise the limit a little.
+- **RS3-limits:** fix both as a small unit after this wave.
+
+## H2 re-pinned to 3fd1b93b (2026-12-09)
+
+**H2 is re-pinned to `3fd1b93b86407ea30d937dfc3a98ff34dbd2f6fd`** (owner, round 3, PA3-H2). It was measured on flood-engine at `5b667ff`, which equals PA3's measurement in `pa3-root`. The decomposition is in `docs/completion/020-PA3.md`. The previous pin was `646a7c5f…`.
+
+## RS4 merged; H2 re-pinned to cdd032f3 under the owner's CLAIM_SEEN condition (2026-12-09)
+
+**H2 is re-pinned to `cdd032f38a140ade9ff38dda8ef67aef774323b3`.** This uses the owner's round-3 condition for CLAIM_SEEN: re-pin if every difference traces to the five new entries.
+- **Measured** on flood-engine after the RS4 merge, with change-my-mind (CM0) already merged.
+- **Gates:** every gate passes. Activity vitest 4291 passed, 23 skipped. Stage 357. test:scripts 313 pass.
+- **Replay** is unchanged at `63b903c0…`.
+- **RS4's decomposition** (`docs/completion/020-RS4.md`, `020-RS4-data/`) added the five entries one at a time:
+
+  | Entry | sha1 | Differences |
+  |---|---|---|
+  | ST-F-033 | `020da7cf` | 273 |
+  | ST-F-017 | `a78623d4` | 34 |
+  | ST-F-016 | `1f2b3eb8` | 30 |
+  | ST-F-013 | `1eecf04a` | 263 |
+  | ST-F-012 | `cdd032f3` | 25 |
+
+  Each of the 412 differences from the pin appears at exactly one single-entry step.
+- RS4's Part A (the RS3 limits) moved neither pin.
+- The previous pin was `3fd1b93b…`.

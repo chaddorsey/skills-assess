@@ -23,8 +23,8 @@
 // Lives in engine/external/ (not features/, as the plan's file list says) because OX4's scheduler reads it and the
 // import guard (src/actions/import-graph.test.ts) lets only features/engine.ts import engine/external.
 //
-// Which question is "in force" is questionOf (evidence/question.ts) today; plan 021 OX2 replaces that with the question
-// in force at a seq. A confirmation of the chips appends an entry that is the SAME question (evidence/question.ts
+// Which question is "in force": OX2's questionInForceAt (evidence/question.ts) at a seq (plan 021 OX4; was questionOf,
+// the page's latest entry, which is the same reading at the end of the record). A confirmation of the chips appends an entry that is the SAME question (evidence/question.ts
 // `sameQuestion`).
 import {
   FLOOD_CLAIM_MAP,
@@ -36,7 +36,7 @@ import {
   type QuestionVariablesTable,
 } from "@hazbot/contracts";
 import { FLOOD_FADE_VARIABLES, heldStarters } from "./flood-fade";
-import { questionOf } from "../../evidence/question";
+import { questionInForceAt } from "../../evidence/question";
 import { questionVariables as tableVariables } from "../../evidence/question-variables";
 
 // The variables the PROPOSED keyword table names in a written question (evidence/question-variables.ts, the rule).
@@ -109,6 +109,11 @@ export function relevantClaims(question: RelevanceQuestion | null, own: readonly
 }
 
 // The relevant claims for the question in force on `page`, widened by the student's own attached claims there.
-export function openRelevance(entries: readonly EvidenceEntry[], page: string): string[] | null {
-  return relevantClaims(questionOf(entries, page), ownClaimVariables(entries, page));
+// Plan 021, unit OX4 (OX3's note, "Not done"): read AT `seq` (default: after every entry): the question in force is
+// OX2's `questionInForceAt` (the latest `question-set` on the page with a smaller seq), and the student's own claims are
+// those attached before `seq`. Without `seq` this reads exactly as OX3 built it (questionOf = questionInForceAt at
+// Infinity).
+export function openRelevance(entries: readonly EvidenceEntry[], page: string, seq: number = Infinity): string[] | null {
+  const before = seq === Infinity ? entries : entries.filter((e) => e.seq < seq);
+  return relevantClaims(questionInForceAt(before, page, seq), ownClaimVariables(before, page));
 }

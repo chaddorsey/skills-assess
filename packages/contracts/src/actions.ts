@@ -18,8 +18,8 @@ export type Presenter = (typeof PRESENTERS)[number];
 export const SPEECH_PRESENTERS = ["hazbot", "activity"] as const satisfies readonly Presenter[];
 export type SpeechPresenter = (typeof SPEECH_PRESENTERS)[number];
 
-import { RAISE_STYLES, SIBLINGS, SIGN_LAYOUTS } from "./family";
-import type { IdeaId, RaiseStyle, SiblingId, Sign, SignLayout } from "./family";
+import { RAISE_STYLES, SIBLINGS, SIGN_LAYOUTS, TABLE_ENTRANCES } from "./family";
+import type { IdeaId, RaiseStyle, SiblingId, Sign, SignLayout, TableEntrance } from "./family";
 
 // Wildfire's closed lists live in `./sims/wildfire-model.ts` (plan 004, unit
 // S7; K3) and are re-exported here under their old names and values, so
@@ -212,6 +212,20 @@ export interface ClearPromptAction { readonly type: "clearPrompt" }
 // simulation, so it is not `operate`. The realiser refuses it while a run is
 // open, while a statement card waits for an answer, and on the last page.
 export interface NextPageAction { readonly type: "nextPage" }
+// Plan 020, unit FR2 (the owner's G-2 B, round 3: "As captions on tour steps (reverses the wordless-tour rulings; only 4
+// pages)"; docs/pedagogy/review/framing-flood-2026-12-09.md section 11 item 5): an approved wording row's words in a small
+// box beside an anchor, during a page tour. Never free text: `row` is a wording row id, and the words are the row's
+// (features/tour-captions.ts reads them; a page tour admits only rows of its page's caption table that are approved,
+// features/tour.ts `wordlessOnly`). The activity presents it (not Hazbot speaking). Tier `edit` ("change what the
+// surface says around the simulation"), so a model (edit off, DEFAULT_PERMISSIONS) may never propose words. It is not
+// realised through the dispatcher: the tour draws it itself and dispatches nothing, so no record entry is written; the
+// dispatcher refuses one (realisers/index.ts).
+export interface CaptionAction {
+  readonly type: "caption";
+  readonly presenter: "activity";
+  readonly anchor: AnyAnchorId;
+  readonly row: string;
+}
 
 // ---- The family (plan 008, unit A1; amendment 3) -----------------------------
 // The family never blocks, operates or changes the simulation: no family
@@ -247,6 +261,26 @@ export interface ChangeSignAction {
   readonly idea: IdeaId;
   readonly text: string;
 }
+// Plan 021, unit T2: "Change my mind". The sibling walks on (from off stage, or
+// from where it stands), sets up a folding table draped CHANGE MY MIND, puts a
+// sign with these words on it and perches behind it (packages/stage
+// table-routine.ts). It puts words on a sign, so it is a sign-word action,
+// tier edit (plan 008 amendment 3, finding 6b): a model cannot dispatch it.
+// changeSign's parameters, and `entrance`. A statement id (`ST-…`, `PROP-…`) must carry
+// that statement's approved sign words (apps/activity actions/sign-words.ts); the
+// realiser refuses any other text. A free id (`idea-<n>`) carries any text.
+// Plan 021 amendment 1 (the owner, 2026-12-09): `entrance` (required; the
+// vocabulary has no optional parameters) says how the sibling comes to the
+// table: `walkOn` (from off stage, or from where it stands) or `inPlace` (no
+// walk: an on-stage sibling sets up where it stands; refused off stage).
+export interface ChangeMyMindAction {
+  readonly type: "changeMyMind";
+  readonly presenter: "sibling";
+  readonly sibling: SiblingId;
+  readonly idea: IdeaId;
+  readonly text: string;
+  readonly entrance: TableEntrance;
+}
 
 export type Action =
   | MoveToAction
@@ -274,6 +308,7 @@ export type Action =
   | SetPromptAction
   | ClearPromptAction
   | NextPageAction
+  | CaptionAction
   | FamilyEnterAction
   | FamilyLeaveAction
   | FamilyDeliberateAction
@@ -283,7 +318,8 @@ export type Action =
   | RaiseSignAction
   | SiblingReactAction
   | SiblingLookAtAction
-  | SiblingPointAtAction;
+  | SiblingPointAtAction
+  | ChangeMyMindAction;
 
 export type ActionType = Action["type"];
 export type ActionOf<T extends ActionType> = Extract<Action, { type: T }>;
@@ -314,6 +350,7 @@ export const ACTION_TYPES = [
   "setPrompt",
   "clearPrompt",
   "nextPage",
+  "caption",
   "familyEnter",
   "familyLeave",
   "familyDeliberate",
@@ -324,6 +361,7 @@ export const ACTION_TYPES = [
   "siblingReact",
   "siblingLookAt",
   "siblingPointAt",
+  "changeMyMind",
 ] as const satisfies readonly ActionType[];
 
 // What an action's parameter may hold; enough for a validator and a script
@@ -347,6 +385,9 @@ export type ParamSpec =
   | { readonly kind: "enum"; readonly values: readonly string[] }
   // An idea id (G1): text of the form IDEA_ID_PATTERN; no table is consulted.
   | { readonly kind: "idea" }
+  // Plan 020, unit FR2: a wording row id, text of the form WORDING_ROW_ID_PATTERN (W1-why-prompt, W-FR-a1p7-aff-2); the
+  // form only, no table is consulted here (the page tour checks the row against its caption table).
+  | { readonly kind: "wordingRow" }
   // A list of `min` to `max` items, each an `of` (plan 008, amendment 4).
   // `unique`, when present, says no two items may be the same: `true`
   // compares whole items (a list of siblings); a field name compares that
@@ -433,6 +474,9 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   clearPrompt: { tier: "edit", words: false, params: {} },
   // Plan 009, unit M5: the page change (edit the page, R16).
   nextPage: { tier: "edit", words: false, params: {} },
+  // Plan 020, unit FR2: a tour step's caption, an approved row's words (never free text).
+  // On one line, so scripts/pedagogy-surface.mjs reads its tier (it reads `<type>: { tier: "..."` only).
+  caption: { tier: "edit", words: true, params: { presenter: { kind: "enum", values: ["activity"] }, anchor: { kind: "anyAnchor" }, row: { kind: "wordingRow" } } },
 
   // The family (plan 008, amendment 3).
   familyEnter: { tier: "indicate", words: false, params: { siblings: SIBLING_LIST } },
@@ -453,7 +497,24 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   siblingReact: { tier: "indicate", words: false, params: { sibling: SIBLING, emote: { kind: "enum", values: EMOTES } } },
   siblingLookAt: { tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } },
   siblingPointAt: { tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } },
+  // Plan 021, unit T2: the table set-up (a sign-word action, so tier edit);
+  // amendment 1: and how the sibling comes to it.
+  changeMyMind: {
+    tier: "edit",
+    words: true,
+    params: {
+      presenter: SIBLING_PRESENTER,
+      sibling: SIBLING,
+      idea: { kind: "idea" },
+      text: { kind: "text" },
+      entrance: { kind: "enum", values: TABLE_ENTRANCES },
+    },
+  },
 };
+
+// Plan 020, unit FR2: the form of a wording row id (the `wordingRow` parameter): W, then a section and a name, lower
+// case words and digits joined by hyphens (W1-why-prompt, W4-W-wind, W-FR-a1p7-aff-2, W-CX-open-2-body).
+export const WORDING_ROW_ID_PATTERN = /^W[0-9]*(-[A-Za-z0-9]+)+$/;
 
 // The longest a hold may last, whatever its own maximum says (OD2).
 export const HOLD_MAX_MS_LIMIT = 300_000;

@@ -32,6 +32,8 @@ export function checkFile(file) {
   need(file.format === FORMAT, 'format is ' + JSON.stringify(file.format));
   for (const k of ['ruleSet', 'noRating', 'report']) need(file[k] && typeof file[k] === 'object', 'no ' + k);
   for (const k of ['frameworks', 'evidenceKinds', 'descriptors', 'rules', 'profile']) need(Array.isArray(file[k]), k + ' is not a list');
+  // Plan 020, RS4: the rule set's `approved` record, when present, names its rules and its date.
+  if (file.ruleSet.approved !== undefined) need(file.ruleSet.approved && Array.isArray(file.ruleSet.approved.rules) && typeof file.ruleSet.approved.on === 'string', 'ruleSet.approved has no rules or date');
   need(file.report.ruleSet && file.report.ruleSet.id === file.ruleSet.id && file.report.ruleSet.version === file.ruleSet.version, 'report.ruleSet differs from ruleSet');
   need(Array.isArray(file.report.learners) && Array.isArray(file.report.items), 'report has no learners or items');
   need(file.frameworks.filter((f) => f.hasLevels).length === 1, 'exactly one framework with levels is expected');
@@ -249,7 +251,11 @@ var RULE = {}; DATA.rules.forEach(function (r) { RULE[r.id] = r; });
 function stateWords(r) { return r.state === 'level' ? r.level : r.state === 'no-opportunity' ? 'no opportunity' : 'not enough evidence'; }
 function tone(r) { return r.state === 'level' ? 'l' + (LV.indexOf(r.level) + 1) : r.state === 'no-opportunity' ? 'no' : 'ne'; }
 function chip(r) { return el('span', 'chip ' + tone(r), stateWords(r)); }
-function rulesWords() { return DATA.ruleSet.status + ' rules'; }
+// Plan 020, unit RS4 (the owner's "RS3-limits", decisions review round 3, 2026-12-09): a set that records rules the
+// owner approved within it (rule set 3's approved record) says how many and when, in the dashboard's words
+// (apps/activity/src/reporting/dashboard/model.ts ruleSetWords); a set without one reads as before.
+function rulesWords() { var s = DATA.ruleSet, a = s.approved; return a && s.status !== 'approved' ? s.status + ' rules (' + a.rules.length + ' approved by the owner on ' + a.on + ', the others not)' : s.status + ' rules'; }
+function ruleApproval(id) { var a = DATA.ruleSet.approved; return a && a.rules.indexOf(id) >= 0 ? ' (approved by the owner on ' + a.on + ')' : ''; }
 function indOf(sec, id) {
   for (var i = 0; i < sec.indicators.length; i++) { var x = sec.indicators[i]; if (x.indicator.framework === CT.id && x.indicator.indicator === id) return x; }
   return null;
@@ -276,7 +282,7 @@ function offeredNote(a) { var t = el('span', 'tiny', offered(a) + ' of ' + CT.in
 function refDetail(r, ids) {
   var d = el('details', 'ref');
   d.appendChild(el('summary', '', 'Reference'));
-  d.appendChild(el('div', '', 'Rule: ' + r.rule));
+  d.appendChild(el('div', '', 'Rule: ' + r.rule + ruleApproval(r.rule)));
   d.appendChild(el('div', '', 'Rule set: ' + r.ruleSet.id + ' version ' + r.ruleSet.version + ' (' + DATA.ruleSet.status + ')'));
   d.appendChild(el('div', '', 'Evidence items: ' + (ids.length ? ids.join(', ') : 'none')));
   return d;

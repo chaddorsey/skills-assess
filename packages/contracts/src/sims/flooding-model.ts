@@ -17,6 +17,21 @@ export const FLOOD_KEY = "flooding-model";
 export const FLOOD_PAGE_IDS = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"] as const;
 export type FloodPageId = (typeof FLOOD_PAGE_IDS)[number];
 
+// Plan 020, unit PA3 (the owner, 2026-12-08, verbatim: "Also agree on the combines and keep separates"; the PA0 audit's
+// "Combining pages", docs/completion/020-PA0-path-audit.md section 7; the completion note docs/completion/020-PA3.md):
+// two pairs of pages become one page each. THE ONE ALIAS TABLE: a retired page id -> the page that now serves it.
+//  - a4p7 -> a4p5: identical parameters; a4p5 survives (the replay's flood fixtures are on a4p5).
+//  - a5p4 -> a5p5: one URL (a5p5's, with a5p4's timePeriodButtons=true from PA2) serves both; the map layer is the
+//    student's to switch in the Maps tab. a5p5 survives because its URL is the one kept.
+// FLOOD_PAGE_IDS above stays the nine ids a flood RECORD may carry (Concord's pages: records written before PA3 name
+// a4p7 and a5p4), so every reader that validates a record's page still accepts them; the pages the product SERVES are
+// FLOOD_LIVE_PAGE_IDS (pages.json, the curriculum's page order). A reader that keys content by page reads a retired id
+// as its survivor (adapter `pages.retired`, the reporting offers, the statement and triad generators).
+export const FLOOD_RETIRED_PAGES = { a4p7: "a4p5", a5p4: "a5p5" } as const satisfies Readonly<Partial<Record<FloodPageId, FloodPageId>>>;
+export type FloodRetiredPageId = keyof typeof FLOOD_RETIRED_PAGES;
+// The seven pages the product serves, in Concord's order (FLOOD_PAGE_IDS without the retired ids).
+export const FLOOD_LIVE_PAGE_IDS = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5"] as const satisfies readonly Exclude<FloodPageId, FloodRetiredPageId>[];
+
 // One embedding page. `params` are the embed URL's parameters as the
 // simulation reads them (`getURLParam` in upstream `src/config.ts`): key and
 // value strings, in the URL's order, before the simulation converts a value

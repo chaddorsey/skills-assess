@@ -163,7 +163,10 @@ test("a3p4, glosses=1: the Maps-tab point, the key under the graph and the perme
   expect(rec.filter((e: any) => e.kind === "student-event" && e.actor !== "student")).toHaveLength(0);
 });
 
-test("a5p4 (mapType=perm, no key drawn by the simulation), glosses=1: the permeability key is drawn", async ({ page }) => {
+// Plan 020, unit PA3 (named edit; was run): a5p4 is retired into a5p5, whose URL has mapType=street, so page=a5p4 now
+// loads the street map and no curriculum page opens on mapType=perm. The perm branch of sims/flooding-model/marks.ts is
+// unreached from a page; the test is skipped, not deleted, until the owner decides (docs/completion/020-PA3.md).
+test.skip("a5p4 (mapType=perm, no key drawn by the simulation), glosses=1: the permeability key is drawn", async ({ page }) => {
   test.setTimeout(LOAD_MS + 2 * STEP_MS);
   await boot(page, "/?sim=flooding-model&page=a5p4&glosses=1");
   await expect(key(page, "W4-permeability-key")).toBeVisible({ timeout: STEP_MS });

@@ -24,7 +24,12 @@
 //  - Plan 021, unit OX2 (OX-D3 best guess (a); docs/completion/021-OX2.md): each attachment to the question and each
 //    sub-question belongs to the question in force at its seq (evidence/claims.ts `questionHistory`). The band and the
 //    tab's sub-questions show only the question in force; every earlier question of this activity, with its claims and
-//    sub-questions, sits in a collapsed "Earlier questions" section (row W-CQ-earlier, a draft), read only.
+//    sub-questions, sits in a collapsed "Earlier questions" section (row W-CQ-earlier; approved by the owner's round 2, plan 020 unit AP2), read only.
+//  - Plan 021, unit OX6 (OX-D8 best guess (b); docs/completion/021-OX6.md): on the open page only (option `bringWord`),
+//    each card in "Past activities" has "Bring here" (row W-CQ-bring-here, a draft): it appends version 1 of a new
+//    statement on this page, "I think", with the past card's words, no evidence, and `from` naming the past card
+//    (evidence/claims.ts `planBringHere`). The past card is unchanged and stays read only; once brought, it offers it no
+//    more.
 //
 // Its words are rows W-CL-* (contracts CLAIM_CARD_WORDS): four approved (the owner's own), the rest drafts. All or
 // nothing: while a row may not be shown, the cards are refused (`__hazbot.claimCardsRefused`) and the words box stays as
@@ -39,6 +44,7 @@ import {
   attachedTargets,
   attachedTo,
   canAttach,
+  canBringHere,
   canMakeClaim,
   canStillInvestigate,
   claimActivity,
@@ -50,11 +56,13 @@ import {
   planClaimAttach,
   planClaimDetach,
   planBareDetaches,
+  planBringHere,
   planClaimEdit,
   planMakeClaim,
   planNewClaim,
   planStillInvestigating,
   planSubQuestion,
+  planTestClaim,
   questionHistory,
   subQuestionsOf,
   type ClaimCard,
@@ -177,12 +185,32 @@ export interface ClaimCardsOptions {
   // not shown, and the record and status are unchanged). Both optional: without them no earlier question is shown.
   readonly questionText?: (q: QuestionSetEntry) => string | null;
   readonly earlierWord?: ClaimWord | null;
+  // Plan 021, unit OX6: the "Bring here" words on a past card (row W-CQ-bring-here, a draft), given only on the open
+  // page; null or absent elsewhere, and where the row may not be shown: past cards are then exactly as before.
+  readonly bringWord?: ClaimWord | null;
   readonly debug?: Record<string, unknown>;
+}
+
+// Plan 021, unit OX9 ("Test this"; docs/completion/021-OX9.md): the words of the new "I think" card "Test this" opens
+// (rows W-CT-*, all or nothing: features/claim-test.ts).
+export type ClaimTestWordId = "W-CT-test" | "W-CT-prompt" | "W-CT-from" | "W-CT-save" | "W-CT-cancel";
+export type ClaimTestWords = Readonly<Record<ClaimTestWordId, ClaimWord>>;
+// The answered statement taken up: its id (recorded as `from`) and its words as its card showed them (displayed beside
+// the box, never recorded).
+export interface TestFrom {
+  readonly statementId: string;
+  readonly words: string;
 }
 
 export interface ClaimCards {
   // The words box's Save: a new statement; true when one was appended.
   save(c: ClaimContent): boolean;
+  // Plan 021, unit OX9: opens the new "I think" card for `from` at the top of the pinned strip (an empty box, focused,
+  // the statement's words read only above it), replacing one already open for another statement; nothing is written
+  // until its Save. False (nothing opened) for a blank id.
+  test(from: TestFrom, words: ClaimTestWords): boolean;
+  // Plan 021, unit OX9: the statement id of the new "I think" card open now, or null.
+  testing(): string | null;
   // CQ1's question band: its `cq-attached` slot lists the claims attached to the question.
   bindQuestion(band: HTMLElement): void;
   refresh(): void;
@@ -198,7 +226,8 @@ export interface ClaimCardsStatus {
   // Plan 021, unit OX2: the earlier questions of this activity, in the order first set, each with its claims and
   // sub-questions (`text`: the question's words, or null when the curriculum names none).
   readonly earlierQuestions: readonly EarlierQuestionStatus[];
-  readonly cards: readonly { readonly claim: string; readonly form: string; readonly text: string; readonly runs: readonly number[]; readonly items: readonly string[]; readonly targets: readonly string[] }[];
+  // `from` only on a statement brought from a past one (plan 021, unit OX6), so every other card reads as before.
+  readonly cards: readonly { readonly claim: string; readonly form: string; readonly text: string; readonly runs: readonly number[]; readonly items: readonly string[]; readonly targets: readonly string[]; readonly from?: string }[];
 }
 
 export interface EarlierQuestionStatus {
@@ -209,6 +238,15 @@ export interface EarlierQuestionStatus {
 }
 
 export const CLAIM_CARDS_STYLE_ID = "claim-cards-style";
+
+// Plan 020, unit CC1: the pinned strip's floor (the pin, "I think" and about two lines of the first card show).
+export const PINNED_MIN_PX = 72;
+// The strip's max height: the room the tab has above the words box's bottom once the strip is taken out (all in the
+// tab's content pixels: `boxBottom` is the box's bottom measured from the top of the tab's content, with the strip at
+// `pinnedHeight`), floored at PINNED_MIN_PX.
+export function pinnedMaxHeight(m: { readonly regionHeight: number; readonly boxBottom: number; readonly pinnedHeight: number }): number {
+  return Math.max(PINNED_MIN_PX, Math.floor(m.regionHeight - (m.boxBottom - m.pinnedHeight)));
+}
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] => {
   const node = document.createElement(tag);
@@ -251,6 +289,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   const earlierList = el("ul", { class: "claim-past-list", "data-testid": "claim-earlier-list" });
   earlier.append(earlierSummary, earlierList);
   earlier.hidden = true;
+  const bringWord = o.bringWord ?? null;
   o.region.insertBefore(pinned, o.box);
   o.box.after(subqs, list, earlier, past);
 
@@ -501,16 +540,87 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const li = el("li", { class: "claim-card claim-card-past", "data-testid": "claim-past-card", "data-claim": c.claim, "data-form": c.form });
     const fw = c.form === "think" ? W["W-CL-think"] : W["W-CL-claim"];
     li.append(el("p", { class: "claim-form" }, shown(fw)), el("p", { class: "claim-text", "data-testid": "claim-text" }, c.latest.text), chipsOf(entries, c.claim));
+    // Plan 021, unit OX6: "Bring here", on the open page only, while this statement has not been brought here.
+    if (bringWord && canBringHere(entries, o.page, o.activityOf, c.claim)) {
+      const bring = button("claim-bring-here", bringWord, "claim-quiet");
+      bring.dataset.claim = c.claim;
+      bring.addEventListener("click", () => {
+        const d = planBringHere(record.entries(), o.page, o.activityOf, c.claim);
+        if (d) record.append(d);
+      });
+      li.append(bring);
+    }
     return li;
   };
 
   const views = new Map<string, CardView>();
   let band: HTMLElement | null = null;
 
+  // Plan 021, unit OX9: the new "I think" card "Test this" opens (not yet in the record), first in the pinned strip.
+  let pendingTest: { readonly from: string; readonly li: HTMLLIElement; readonly input: HTMLTextAreaElement } | null = null;
+  const makeTestCard = (from: TestFrom, TW: ClaimTestWords): { li: HTMLLIElement; input: HTMLTextAreaElement } => {
+    const li = el("li", { class: "claim-card claim-test-card", "data-testid": "claim-test-card", "data-form": "think", "data-from": from.statementId });
+    const formLabel = el("p", { class: "claim-form", "data-testid": "claim-form" }, shown(W["W-CL-think"]));
+    markDraft(formLabel, W["W-CL-think"]);
+    // The statement's words, read only, as a reference: displayed, never recorded.
+    const ref = el("div", { class: "claim-test-from", "data-testid": "claim-test-from" });
+    const refLabel = el("p", { class: "claim-test-from-label" }, shown(TW["W-CT-from"]));
+    markDraft(refLabel, TW["W-CT-from"]);
+    ref.append(refLabel, el("p", { class: "claim-test-from-words", "data-testid": "claim-test-from-words" }, from.words));
+    const input = el("textarea", { rows: "3", class: "claim-edit-text", "data-testid": "claim-test-text", placeholder: shown(TW["W-CT-prompt"]), "aria-label": TW["W-CT-prompt"].text });
+    const row = el("div", { class: "claim-actions" });
+    const save = button("claim-test-save", TW["W-CT-save"], "claim-button claim-primary");
+    const cancel = button("claim-test-cancel", TW["W-CT-cancel"], "claim-quiet");
+    row.append(save, cancel);
+    save.disabled = true;
+    input.addEventListener("input", () => {
+      save.disabled = input.value.trim() === "";
+    });
+    save.addEventListener("click", () => {
+      const d = planTestClaim(record.entries(), { text: input.value, from: from.statementId });
+      if (!d) return;
+      pendingTest = null;
+      record.append(d);
+      refresh();
+      views.get(d.claim!)?.li.querySelector<HTMLElement>('[data-testid="claim-edit"]')?.focus();
+    });
+    cancel.addEventListener("click", () => {
+      pendingTest = null;
+      refresh();
+      o.box.querySelector<HTMLElement>("textarea")?.focus();
+    });
+    li.append(el("span", { class: "claim-pin", "aria-hidden": "true" }), formLabel, ref, input, row);
+    return { li, input };
+  };
+
   const sync = (target: HTMLElement, items: readonly HTMLElement[]): void => {
     const now = [...target.children];
     if (now.length !== items.length || now.some((x, i) => x !== items[i])) target.replaceChildren(...items);
   };
+
+  // Plan 020, unit CC1 (CL1's open item 5): the pinned "I think" strip gets at most the height that leaves the words
+  // box whole in the tab (so its Save is in view without scrolling), never less than PINNED_MIN_PX; beyond it the strip
+  // scrolls by itself. Measured on each redraw and whenever the tab or the window changes size. Not laid out (a test's
+  // DOM, or the Runs tab open): nothing is set.
+  const fitPinned = (): void => {
+    const region = o.region;
+    if (pinned.hidden || region.clientHeight === 0 || !pinned.isConnected) {
+      pinned.style.removeProperty("max-height");
+      if (pinned.getAttribute("style") === "") pinned.removeAttribute("style");
+      return;
+    }
+    const r = region.getBoundingClientRect();
+    const padBottom = parseFloat(getComputedStyle(region).paddingBottom) || 0;
+    const max = pinnedMaxHeight({
+      regionHeight: region.clientHeight - padBottom,
+      boxBottom: o.box.getBoundingClientRect().bottom - r.top + region.scrollTop - region.clientTop,
+      pinnedHeight: pinned.getBoundingClientRect().height,
+    });
+    pinned.style.maxHeight = `${max}px`;
+  };
+  const View = document.defaultView;
+  if (View && "ResizeObserver" in View) new View.ResizeObserver(() => fitPinned()).observe(o.region);
+  View?.addEventListener("resize", () => fitPinned());
 
   const refresh = (): void => {
     const entries = record.entries();
@@ -523,9 +633,10 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       }
       v.update(entries);
     }
-    sync(pinned, m.pinned.map((c) => views.get(c.claim)!.li));
+    sync(pinned, [...(pendingTest ? [pendingTest.li] : []), ...m.pinned.map((c) => views.get(c.claim)!.li)]);
     sync(list, m.claims.map((c) => views.get(c.claim)!.li));
-    pinned.hidden = m.pinned.length === 0;
+    pinned.hidden = m.pinned.length === 0 && pendingTest === null;
+    fitPinned();
     list.hidden = m.claims.length === 0;
 
     // Sub-questions of this activity, each with the claims attached to it.
@@ -651,7 +762,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       })),
       cards: claimsOf(entries).map((c) => {
         const ev = claimEvidence(entries, c.claim);
-        return { claim: c.claim, form: c.form, text: c.latest.text, runs: ev.runs, items: ev.items.map((i) => i.item), targets: attachedTargets(entries, c.claim) };
+        return { claim: c.claim, form: c.form, text: c.latest.text, runs: ev.runs, items: ev.items.map((i) => i.item), targets: attachedTargets(entries, c.claim), ...(c.first.from !== undefined ? { from: c.first.from } : {}) };
       }),
     };
   };
@@ -666,6 +777,17 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       band = b;
       renderUnderQuestion(record.entries());
     },
+    test: (from, TW) => {
+      if (from.statementId === "") return false;
+      if (pendingTest?.from !== from.statementId) {
+        pendingTest = { from: from.statementId, ...makeTestCard(from, TW) };
+        refresh();
+      }
+      pendingTest.input.focus();
+      pendingTest.li.scrollIntoView?.({ block: "nearest" });
+      return true;
+    },
+    testing: () => pendingTest?.from ?? null,
     refresh,
     status,
   };
@@ -696,6 +818,10 @@ export const CLAIM_CARDS_CSS = `
 /* "I think": pinned to a strip of cork at the top of the tab, each card tilted, with a drawn pin. */
 .claim-pinned {
   display: grid;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: 14px;
   margin: 0 0 10px;
   padding: 14px 10px 12px;
@@ -853,6 +979,23 @@ export const CLAIM_CARDS_CSS = `
   width: 100%;
   background: rgba(255, 255, 255, 0.7);
   font: 400 18px/1.3 var(--nb-hand, cursive);
+}
+/* Plan 021, unit OX9: the statement's words beside the new "I think" card's box, read only (plain, not the hand). */
+.claim-test-from {
+  margin: 2px 0 6px;
+  padding: 4px 8px;
+  border-left: 3px solid rgba(138, 90, 26, 0.5);
+  background: rgba(255, 255, 255, 0.6);
+}
+.claim-test-from-label {
+  margin: 0;
+  font: 400 14px/1.2 var(--nb-hand, cursive);
+  color: #8a5a1a;
+}
+.claim-test-from-words {
+  margin: 2px 0 0;
+  font: italic 400 13px/1.35 system-ui, sans-serif;
+  color: #4a4238;
 }
 .claim-card .thinking-attached {
   margin-top: 4px;

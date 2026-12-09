@@ -41,10 +41,12 @@ afterEach(() => {
 });
 
 describe("the wording rows", () => {
-  it("one draft prompt, five approved-reuse chips in the starter's approved words, and an approved-reuse Save; no place confirmed", () => {
+  // Named edit (plan 020, "Owner's decisions review, round 3 (2026-12-09, verbatim)", item W-CQ-vars-prompt: approved
+  // with the owner's text, "What will you do to investigate?"; was the draft "What will you change to find out?").
+  it("one approved prompt (the owner's text), five approved-reuse chips in the starter's approved words, and an approved-reuse Save; no place confirmed", () => {
     const rows = FLOOD_QUESTION_WORDS.filter((r) => r.id.startsWith("W-CQ-vars-"));
     expect(rows.map((r) => [r.id, r.status, r.text, r.placeConfirmed])).toEqual([
-      ["W-CQ-vars-prompt", "draft", "What will you change to find out?", false],
+      ["W-CQ-vars-prompt", "approved", "What will you do to investigate?", false],
       ["W-CQ-vars-rain-amount", "approved-reuse", "the amount of rain", false],
       ["W-CQ-vars-storm-length", "approved-reuse", "how long the storm lasts", false],
       ["W-CQ-vars-starting-water-level", "approved-reuse", "the starting water level", false],
@@ -61,7 +63,11 @@ describe("the chips (drafts=1, while their rows are not approved)", () => {
     expect(q("cq-vars")!.hidden).toBe(true);
     view.write("Do levees make floods worse downstream?");
     expect(q("cq-vars")!.hidden).toBe(false);
-    expect(q("cq-vars-prompt")!.textContent).toBe("What will you change to find out? [draft]");
+    // Named edit (plan 020, round 3, item W-CQ-vars-prompt approved with the owner's text): the prompt is the owner's
+    // words, unmarked (was: "What will you change to find out? [draft]"). The chips are still approved-reuse rows whose
+    // place is not confirmed, so they stay marked and need drafts=1.
+    expect(q("cq-vars-prompt")!.textContent).toBe("What will you do to investigate?");
+    expect(q("cq-vars-prompt")!.dataset.wording).toBeUndefined();
     expect(chips().map((b) => b.textContent)).toEqual([
       "the amount of rain [draft]",
       "how long the storm lasts [draft]",

@@ -82,6 +82,10 @@ const GOOD: Record<string, unknown> = {
   siblingPointAt: { type: "siblingPointAt", sibling: "rabbit", target: { kind: "graph", series: "zone1", stretch: "whole" } },
   // Plan 009, unit M5: the page change (no parameters).
   nextPage: { type: "nextPage" },
+  // Plan 021, unit T2: the table set-up (added to the table of every action type).
+  changeMyMind: { type: "changeMyMind", presenter: "sibling", sibling: "chick", idea: "ST-W-026", text: "A bigger fire is always a hotter fire.", entrance: "walkOn" },
+  // Plan 020, unit FR2 (named edit: the new action `caption`; the table had no entry for it): a row id, never text.
+  caption: { type: "caption", presenter: "activity", anchor: "spark-button", row: "W-FR-a1p7-aff-2" },
 };
 
 const rejected = (input: unknown) => {
@@ -138,6 +142,12 @@ describe("validateAction — rejections", () => {
         expect(v.reason).toContain(param);
       }
     }
+  });
+  // Plan 020, unit FR2: a caption's row is a wording row id; free text is rejected.
+  it("a caption whose row is free text is rejected", () => {
+    const v = rejected({ type: "caption", presenter: "activity", anchor: "spark-button", row: "To look again, drag the slider." });
+    expect(v.code).toBe("invalid-parameter");
+    expect(v.reason).toContain("wording row id");
   });
   it("a say with no presenter is rejected", () => {
     const v = rejected({ type: "say", text: "hello" });

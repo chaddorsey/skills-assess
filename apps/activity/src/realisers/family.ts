@@ -32,15 +32,33 @@
 //    features/family.ts's changeSign falls back), and that is what is checked.
 // Free ids (`idea-<n>`) are shown in any layout.
 //
+// Plan 021, unit T2: changeMyMind (the table set-up). With `entrance: "walkOn"`
+// it is, like familyEnter, accepted while the family is still loading and for
+// a sibling off stage (the sibling walks on itself). With `"inPlace"`
+// (amendment 1) the sibling sets up where it stands, so it must be on the
+// stage: refused otherwise ("<sibling> is not on the stage", and so while the
+// family loads), by the same check as every on-stage family action. The page
+// and its siblings are checked first, as for every family action. Then its words: a statement id (`ST-…`, `PROP-…`)
+// must carry exactly that statement's approved sign words (actions/sign-words.ts
+// `approvedSignWords`, the same tables `signWordsFor` puts on a sign, wildfire
+// and flood), and is refused otherwise, or when no approved table holds it.
+// A free id (`idea-<n>`) carries any text. No layout rule applies: the table's
+// sign is laid out by the stage (`TABLE_SIGN_TEXT`), not in a sign layout.
+// A family that cannot set a table up (no `changeMyMind` operation) is refused.
+// `done`: the set-up complete (TableSetup.done); `cancel` ends it at once.
+//
 // What `done` means (amendment 6): enter/leave, every named sibling's
 // entrance or exit resolved; showSigns/changeSign, every board laid out;
 // lowerSigns/raiseSign, the sign state reached; siblingReact, the clip ended;
 // siblingLookAt, at once; siblingPointAt, the point pose started.
 
 import type { ActionOf, Point, SiblingId, Sign, SignLayout, Target } from "@hazbot/contracts";
-import type { FamilyOps, FamilyPort, RealiserContext, RealiserResult, SignOrigin } from "./types";
+import { approvedSignWords, isStatementIdea } from "../actions/sign-words";
+import type { FamilyOps, FamilyPort, RealiserContext, RealiserResult, SignOrigin, TableHandle } from "./types";
 
 export const NO_FAMILY = "this page has no family";
+// Plan 021, unit T2: a family without the table set-up (a test's fake).
+export const CANNOT_SET_UP = "this page's family cannot set up a table";
 
 // Amendment 18: the layout statement signs use, and the one the huddle ends in.
 export const STATEMENT_LAYOUT: SignLayout = "stagger";
@@ -198,6 +216,37 @@ export function createFamilyRealisers(locate: Locate) {
       if ("reason" in where) return refuse(where.reason);
       f.lookAt(action.sibling, where.point);
       return { ok: true };
+    },
+
+    changeMyMind(action: ActionOf<"changeMyMind">, context: RealiserContext): RealiserResult {
+      const port = portOf(context, [action.sibling]);
+      if ("reason" in port) return refuse(port.reason);
+      if (action.entrance === "inPlace") {
+        const f = present(port, [action.sibling], false);
+        if ("reason" in f) return refuse(f.reason);
+      }
+      const now = port.current();
+      if (now && !now.changeMyMind) return refuse(CANNOT_SET_UP);
+      if (isStatementIdea(action.idea)) {
+        const words = approvedSignWords(action.idea);
+        if (words === null) return refuse(`changeMyMind is refused: ${action.idea} is in no approved statement table, so it has no approved sign words`);
+        if (action.text !== words) {
+          return refuse(`changeMyMind is refused: the text for statement ${action.idea} is not its approved sign words (${JSON.stringify(words)})`);
+        }
+      }
+      const origin: SignOrigin = { seq: null };
+      const sign: Sign = { sibling: action.sibling, idea: action.idea, text: action.text };
+      let cancelled = false;
+      let handle: TableHandle | null = null;
+      const done = whenReady(port, (f) => {
+        if (cancelled || !f.changeMyMind) return Promise.resolve(false);
+        handle = f.changeMyMind(sign, origin, action.entrance);
+        return handle.done;
+      });
+      return accepted(done, origin, () => {
+        cancelled = true;
+        handle?.cancel();
+      });
     },
 
     siblingPointAt(action: ActionOf<"siblingPointAt">, context: RealiserContext): RealiserResult {

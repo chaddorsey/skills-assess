@@ -115,7 +115,15 @@ describe("what flood refuses (K7; plan 004 amendment 94(d))", () => {
 describe("flood's scripts", () => {
   it("each parses with flood's vocabulary and uses no predicate", () => {
     for (const [name, text] of Object.entries(floodScripts)) {
+      // Plan 021, unit OX5 (named edit; was: every script parses with flood's own vocabulary): `tour-open` names our
+      // page's controls (`page:*`, features/page-anchors.ts) and the Lab tabs (`model-tab:*`), so it parses only with the
+      // open page's vocabulary (tour=1, companion=); sims/flooding-model/open-tour.test.ts parses it there.
       const parsed = parseScript(text, floodAdapter.vocabulary);
+      if (name === "tour-open") {
+        expect(parsed.ok, name).toBe(false);
+        expect(text, name).not.toMatch(/^\s*(wait for|on|hold)\b/m);
+        continue;
+      }
       expect(parsed.ok, name).toBe(true);
       expect(text, name).not.toMatch(/^\s*(wait for|on|hold)\b/m);
     }
@@ -130,6 +138,7 @@ describe("flood's scripts", () => {
     const none = mountScript(dispatcher, stream, floodAdapter, "?script=fixture-cross");
     // Plan 019, unit F6 (orchestrator-named edit, 2026-12-07; was "(known: tour, claims-demo, tour-a1p7, tour-a2p1, tour-a2p6, tour-a3p4, tour-a4p5, tour-a4p7, tour-a5p2, tour-a5p4, tour-a5p5)"): the nine page tours.
     // Unit M2 (owner's G2 marks, 2026-12-07; was "(known: tour, claims-demo, tour-a1p7, tour-a2p1, tour-a2p6, tour-a3p4, tour-a4p5, tour-a4p7, tour-a5p2, tour-a5p4, tour-a5p5)"): 3a B, four page tours.
-    expect(none.errors).toEqual([{ line: 0, message: 'no script is named "fixture-cross" for the simulation "flooding-model" (known: tour, claims-demo, tour-a1p7, tour-a2p6, tour-a4p5, tour-a5p5)' }]);
+    // Plan 021, unit OX5 (named edit; was "(known: ..., tour-a5p5)"): + tour-open.
+    expect(none.errors).toEqual([{ line: 0, message: 'no script is named "fixture-cross" for the simulation "flooding-model" (known: tour, claims-demo, tour-a1p7, tour-a2p6, tour-a4p5, tour-a5p5, tour-open)' }]);
   });
 });

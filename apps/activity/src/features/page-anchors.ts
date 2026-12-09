@@ -1,0 +1,83 @@
+// Plan 021, unit OX5 (OX-D14 (a), the owner's best guess, 2026-12-09: "A wordless open-page tour (`tour-open`): the
+// question field, the time-period buttons, the notebook, the Lab tab ... behind `tour=1`"; docs/completion/021-OX5.md):
+// PAGE ANCHORS, the controls of OUR page (not of any simulation) that Hazbot may look at, point at and ring. Common: no
+// simulation is named; any page with the control has the anchor.
+//
+// Each is an anchor `page:<name>` added to the page's vocabulary (the dispatcher's, so its actions validate, and the
+// tour's), located on our page by a CSS selector, and at no model (features/companion.ts `modelOf`: never refused as
+// "that model is not in view"). The pattern is plan 016 L7's model-tab anchors (`model-tab:<tab>`, features/companion.ts),
+// which are located the same way. A page anchor whose control is not on the page (the switch that makes it is off) is
+// simply not found: lookAt/pointAt/pulse at it are refused by their realisers as for any absent control.
+//
+// Only with `tour=1` (features/tour.ts), or on the open page where Hazbot's question point uses `page:question` (plan 021
+// OX4, `withPageTargets`'s `also`; features/question-point.ts reads the anchor id and selector from here): without them nothing here is created and the page's vocabulary, the dispatcher
+// and every lookup are exactly as before. Rejected: adding them on every page (no move but the tour uses them yet, and
+// an always-larger vocabulary reaches every flood and wildfire page for nothing); a new `surface` target id (contracts
+// SURFACE_IDS is a published enum; `pulse` takes an anchor, not a surface target).
+import type { AnchorLookup, AnchorLocator, SimVocabulary } from "@hazbot/contracts";
+import type { CompanionTargets } from "./actions";
+import { tourOn } from "./tour";
+
+export const PAGE_ANCHOR_PREFIX = "page:";
+export const isPageAnchor = (id: string): boolean => id.startsWith(PAGE_ANCHOR_PREFIX);
+// An anchor located on our page rather than in a simulation's frame: a page anchor, or a model tab (features/companion.ts
+// MODEL_TAB_PREFIX, "model-tab:", repeated here so this module stays free of the companion's; page-anchors.test.ts holds
+// the two equal). A tour's readiness (features/tour-ready.ts `placed`) asks only that such a target resolve, as for a
+// `surface` target, since it lies outside the simulation's frame by design.
+export const OUR_PAGE_PREFIXES: readonly string[] = [PAGE_ANCHOR_PREFIX, "model-tab:"];
+export const onOurPage = (id: string): boolean => OUR_PAGE_PREFIXES.some((p) => id.startsWith(p));
+
+// The table: our page's controls, by the test ids their features give them.
+//  - page:question: the central question's band (features/question.ts, question=1): on the open page it holds the
+//    student's question field (`cq-input`) or, once a question is set, the question and its Change control; the band is
+//    there in both states, so Hazbot points at the band.
+//  - page:notebook: the notebook's tab strip, "My claims" / "My runs" (features/notebook.ts, notebook=1): the top of the
+//    notebook, where its two tabs are.
+export const PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
+  "page:question": { by: "css", selector: '[data-testid="central-question"]' },
+  "page:notebook": { by: "css", selector: '[data-testid="notebook-tabs"]' },
+};
+
+// The vocabulary with the page anchors added; refused when an id is already one of its anchors.
+export function withPageAnchors(vocabulary: SimVocabulary): { readonly ok: true; readonly vocabulary: SimVocabulary } | { readonly ok: false; readonly reason: string } {
+  for (const id of Object.keys(PAGE_ANCHORS)) {
+    if (Object.hasOwn(vocabulary.anchors, id)) return { ok: false, reason: `the page anchor "${id}" is already an anchor of the page` };
+  }
+  return { ok: true, vocabulary: { ...vocabulary, anchors: { ...vocabulary.anchors, ...PAGE_ANCHORS } } };
+}
+
+// A page anchor's rectangle on our page, in viewport pixels; not found when the control is absent, hidden or empty.
+export function pageAnchorRect(id: string, doc: Document = document): AnchorLookup {
+  const loc = PAGE_ANCHORS[id];
+  if (loc === undefined || loc.by !== "css") return { found: false, testId: id };
+  const el = doc.querySelector(loc.selector);
+  if (!el || !el.isConnected) return { found: false, testId: id };
+  const r = el.getBoundingClientRect();
+  if (r.width <= 0 || r.height <= 0) return { found: false, testId: id };
+  return { found: true, testId: id, rect: { x: r.left, y: r.top, width: r.width, height: r.height } };
+}
+
+// The targets handed to the actions (features/actions.ts): with `tour=1`, the companion's (when there is one) with the
+// page anchors added; without it, the companion's exactly (undefined on a page without one). Refused (the page anchors
+// left out, the reason returned) only if an id collides.
+export function withPageTargets(
+  base: CompanionTargets | undefined,
+  vocabulary: SimVocabulary,
+  search: string,
+  doc?: Document,
+  // Plan 021, unit OX4 (merged): also without tour=1, when the page shows Hazbot's question point (main.ts: question=1
+  // and open-statements=1 on an open page; features/question-point.ts). Default false: exactly as OX5 built it.
+  also: boolean = false,
+): { readonly targets: CompanionTargets | undefined; readonly refused: string | null } {
+  if (!tourOn(search) && !also) return { targets: base, refused: null };
+  const added = withPageAnchors(base?.vocabulary ?? vocabulary);
+  if (!added.ok) return { targets: base, refused: added.reason };
+  return {
+    refused: null,
+    targets: {
+      vocabulary: added.vocabulary,
+      anchorRect: (id) => (isPageAnchor(id) ? pageAnchorRect(id, doc) : (base?.anchorRect(id) ?? null)),
+      inView: (action) => base?.inView(action) ?? null,
+    },
+  };
+}

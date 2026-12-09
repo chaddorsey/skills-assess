@@ -14,11 +14,15 @@
 //
 // Not in the profile (unchanged behaviour): `model=`, `script=`, `opening=`, `tour=`, `affordance=`, `inspect=`,
 // `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9) `dispute=`, a testing control (features/dispute-switch.ts);
-// and (plan 020, unit NB1) `notebook=`, the notebook shell (features/notebook.ts), until the owner approves it as the
-// default; and (plan 020, unit PW1) `prove=`, the "Prove me wrong" card
-// (features/prove-switch.ts), in no profile for now; and (plan 020, unit FD1) `fade=`, fading the pushed cards as the
-// student makes matching claims (engine/external/flood-fade.ts), in no profile for now. (Plan 020, unit CX2: `context=`
-// is now in flood's profile; the owner, 2026-12-09, "CX-on".)
+// (Plan 020, unit CX2: `context=` is now in flood's profile; the owner, 2026-12-09, "CX-on".)
+// Plan 020, unit AP2 (the owner's decisions review, round 2, 2026-12-09, plan 020's last section: "Fading. Keep it as
+// built, and put `fade=1` in flood's profile."): `fade=1` (plan 020 FD1, engine/external/flood-fade.ts) is in flood's
+// profile, last. Was: "(plan 020, unit FD1) `fade=`, fading the pushed cards as the student makes matching claims
+// (engine/external/flood-fade.ts), in no profile for now" in this list.
+// Plan 021, unit OX5 (OX-D1 (a)): `notebook=1`, `prove=1` and `companion=lab:a2p5,lab:a3p2` are now in flood's profile
+// (below). Was: "(plan 020, unit NB1) `notebook=` ... until the owner approves it as the default" and "(plan 020, unit
+// PW1) `prove=` ... in no profile for now" in this list; `companion=` was "never in a defaults profile" (plan 016 6b.7,
+// features/companion.ts).
 //
 // Plan 020, unit PA2 (fix 5; the owner, 2026-12-08, verbatim: "And do 5's suggestions."; docs/completion/020-PA2.md):
 //  - `question=1` (plan 020 CQ1, the central question) is now in flood's profile. Was: "not in the profile ... until
@@ -77,6 +81,19 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // slides (features/context.ts). Appended after PA2's switch, so the earlier order is kept. Not in wildfire's or the
     // Lab's profile (neither curriculum has a context member).
     ["context", "1"],
+    // Plan 021, unit OX5 (OX-D1 (a) and OX-D10 (a), the owner's best guesses, 2026-12-09: "All other OX decisions take
+    // their best guess"; docs/completion/021-OX5.md): the notebook (features/notebook.ts, plan 020 NB1; its words
+    // approved) and "Prove me wrong" (features/prove.ts, plan 020 PW1) on every flood page; and the Lab companion's two
+    // setups (features/companion.ts), read ONLY on a page whose curriculum declares a companion for it (today flood's
+    // open page) and silent on every other page (as PA2 made open-statements). Appended after CX2's context=1, so the
+    // earlier order is kept. Was: notebook, prove and companion in no profile. Not in wildfire's or the Lab's profile.
+    ["notebook", "1"],
+    ["prove", "1"],
+    ["companion", "lab:a2p5,lab:a3p2"],
+    // Plan 020, unit AP2 (the owner's round 2, 2026-12-09: "put `fade=1` in flood's profile"): fading the pushed cards as
+    // the student makes matching claims (engine/external/flood-fade.ts, plan 020 FD1). Appended after OX5's switches, so
+    // the earlier order is kept. Not in wildfire's or the Lab's profile (the fade table is flood's).
+    ["fade", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],

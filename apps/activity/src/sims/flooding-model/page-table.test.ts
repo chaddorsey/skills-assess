@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import {
   FLOOD_OPEN_PAGE_ROW,
+  FLOOD_PAGE_IDS,
+  FLOOD_RETIRED_PAGES,
   FLOOD_PAGE_SETTING_IDS,
   FLOOD_PAGE_TABLE,
   FLOOD_PAGE_TABLE_UNKNOWNS,
@@ -57,11 +59,17 @@ function derive(params: Record<string, string>) {
 }
 
 describe("the flood page table covers pages.json, no more and no fewer", () => {
-  it("has exactly one row for each page, in pages.json's order", () => {
-    expect(rows.map((r) => r.id)).toEqual(pages.map((p) => p.id));
+  // Plan 020, unit PA3 (named edit; was: rows equal to pages.json's ids, nine): a4p7 and a5p4 are retired into a4p5
+  // and a5p5 (FLOOD_RETIRED_PAGES) and leave pages.json, but their rows stay, unchanged but for a RETIRED note, as the
+  // facts of the pages records written before PA3 name. So the rows are FLOOD_PAGE_IDS (the nine), and the rows of
+  // pages that are not retired are pages.json's pages, in its order.
+  it("has exactly one row for each page, in pages.json's order, and the retired pages' rows", () => {
+    expect(rows.map((r) => r.id)).toEqual([...FLOOD_PAGE_IDS]);
+    expect(rows.filter((r) => !(r.id in FLOOD_RETIRED_PAGES)).map((r) => r.id)).toEqual(pages.map((p) => p.id));
     expect(new Set(rows.map((r) => r.id)).size).toBe(rows.length);
     expect(rows).toHaveLength(9);
     for (const p of pages) expect(rowOf(p.id).title, p.id).toBe(p.title);
+    for (const id of Object.keys(FLOOD_RETIRED_PAGES)) expect(rowOf(id).flags.some((f) => f.text.startsWith("Plan 020 unit PA3: RETIRED.")), id).toBe(true);
   });
 });
 
@@ -112,10 +120,12 @@ describe("what each page offers agrees with its parameters", () => {
       }
       // Plan 020, unit PA2 (named edit; was every pages.json key compared): timePeriodButtons=true on a3p4 and a5p4 is
       // the owner's fixes 2 and 3, not in Concord's embed URL; it is checked apart, and the row's offered flag says so.
-      const pa2Added = p.id === "a3p4" || p.id === "a5p4" ? ["timePeriodButtons"] : [];
+      // Plan 020, unit PA3 (named edit; was a3p4 and a5p4): a5p4 is retired into a5p5, whose URL now carries a5p4's
+      // timePeriodButtons=true; its row's offered flag cites PA3 (with PA2's fix 3).
+      const pa2Added = p.id === "a3p4" || p.id === "a5p5" ? ["timePeriodButtons"] : [];
       for (const k of pa2Added) {
         expect((p.params as unknown as Record<string, string>)[k], `${p.id} ${k} (PA2)`).toBe("true");
-        expect(rowOf(p.id).flags.some((f) => f.field === "offered" && f.text.includes("Plan 020 unit PA2")), p.id).toBe(true);
+        expect(rowOf(p.id).flags.some((f) => f.field === "offered" && (f.text.includes("Plan 020 unit PA2") || f.text.includes("Plan 020 unit PA3"))), p.id).toBe(true);
       }
       const fromJson = Object.fromEntries(Object.entries(p.params).filter(([k]) => !pa2Added.includes(k)).map(([k, v]) => [k, String(v).trim()]));
       expect(fromMd, p.id).toEqual(fromJson);
@@ -226,16 +236,23 @@ describe("every row traces to the curriculum text", () => {
     }
   });
 
-  it("each prescribed source line lies inside the page's own section of PAGES.md", () => {
-    for (const r of rows) {
-      const start = MD_LINES.findIndex((l) => l.startsWith(`### ${r.id.toUpperCase()} `)) + 1;
-      expect(start, r.id).toBeGreaterThan(0);
+  // Plan 020, unit PA3 (named edit; was: the first cited line only, inside the row's own section): a combined page's
+  // prescribed values are the union of its own and its retired page's instruction runs (a4p5 with a4p7, a5p5 with
+  // a5p4), so each cited line lies inside the section of the row's page or of a page retired into it.
+  it("each prescribed source line lies inside the page's own section of PAGES.md (or a page retired into it)", () => {
+    const sectionOf = (id: string): [number, number] => {
+      const start = MD_LINES.findIndex((l) => l.startsWith(`### ${id.toUpperCase()} `)) + 1;
+      expect(start, id).toBeGreaterThan(0);
       const next = MD_LINES.findIndex((l, i) => i >= start && l.startsWith("### ") || i >= start && l.startsWith("## "));
-      const end = next < 0 ? MD_LINES.length : next + 1;
+      return [start, next < 0 ? MD_LINES.length : next + 1];
+    };
+    for (const r of rows) {
+      const ids = [r.id, ...Object.entries(FLOOD_RETIRED_PAGES).filter(([, to]) => to === r.id).map(([from]) => from)];
+      const sections = ids.map(sectionOf);
       for (const s of r.prescribed) {
-        const n = Number(/PAGES\.md:(\d+)/.exec(s.source)![1]);
-        expect(n, `${r.id} ${s.setting}`).toBeGreaterThanOrEqual(start);
-        expect(n, `${r.id} ${s.setting}`).toBeLessThanOrEqual(end);
+        const lines = [...s.source.matchAll(/PAGES\.md:(\d+)/g)].map((m) => Number(m[1]));
+        expect(lines.length, `${r.id} ${s.setting}`).toBeGreaterThan(0);
+        for (const n of lines) expect(sections.some(([a, b]) => n >= a && n <= b), `${r.id} ${s.setting} line ${n}`).toBe(true);
       }
     }
   });

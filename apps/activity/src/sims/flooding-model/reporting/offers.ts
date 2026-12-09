@@ -79,8 +79,32 @@
 //      - `floodOffer(page, { thinking: true })`: the thinking box. The dashboard (reporting/dashboard/pipeline.ts)
 //        passes it when the record holds a `thinking` entry on that page.
 //  The open page's box stays on with or without the switch (G2e).
+//
+// Plan 020, unit RS3 (the owner's decisions review, round 2, 2026-12-09: RP-1 to RP-12 at their best guesses on
+// docs/pedagogy/review/reporting-020-evidence-2026-12-09.md, whose "Offer" lines these are): three more switches,
+// passed through to the offer's optional fields as `thinking` is (absent: off, the default, what the replay uses, so
+// its offers are unchanged):
+//  - `question`: "fixed" when the page shows the activity's question, "open" when the student writes or chooses one
+//    (plan 020 CQ1, `question=1` and the curriculum's `questions` member);
+//  - `notebook`: claims as cards (plan 020 CL1, `notebook=1`);
+//  - `counterclaims`: the statements the counterclaim card can pose on the page (plan 020 PW1, `prove=1`; on the
+//    page, `floodCounterable(page)`, which this module does not import: it reaches the engine's situation table).
+//  The dashboard (reporting/dashboard/pipeline.ts `offerFor`) infers each from the record.
+//  Plan 020, unit RS4 (decisions review round 3, item RS3-limits; docs/completion/020-RS4.md): the offline replay now
+//  infers them too, with the dashboard's function (pipeline.ts `floodSwitchesOf`, also `statements` and `thinking`),
+//  merged over the records on a page. Every repository fixture shows no switch, so it still gets `floodOffer(page)`.
 
-import { FLOOD_OPEN_PAGE_ROW, FLOOD_STATEMENTS } from "@hazbot/contracts";
+//
+// Plan 020, unit PA3 (the owner's "agree on the combines"; docs/completion/020-PA3.md): a4p7 and a5p4 are retired into
+// a4p5 and a5p5 (contracts FLOOD_RETIRED_PAGES, the one alias table). The combined offers are the union of the two
+// pages': a4p5 + a4p7 are identical (gauges, 10 levees); a5p5 (gauges, 10 levees) already offered everything a5p4 did
+// (gauges, no levees). So no surviving page's row changed, and a4p5's offer (the replay's) is byte-identical. A record
+// written on a retired page before PA3 still reports (best guess, the rejected alternative in the completion note):
+//  - its page's own row stays in PAGES, marked retired: what that page physically offered when the record was written
+//    (a5p4 had no levees, so an old a5p4 record is not rated as having had a levee to place);
+//  - its statements are its survivor's (`floodStatementsOffered`): the statements' `pages` now name the survivor only
+//    (scripts/pedagogy-statements-table.mjs reads a retired lesson page as its survivor).
+import { FLOOD_OPEN_PAGE_ROW, FLOOD_RETIRED_PAGES, FLOOD_STATEMENTS } from "@hazbot/contracts";
 import type { ActivityOffer, OfferDisplay, OfferedStatement } from "@hazbot/reporting";
 import { FLOOD_SETTING_DIMENSION, FLOOD_SETTINGS } from "./dimensions";
 import { FLOOD_SIM, floodStatementsCompete } from "./extractor";
@@ -104,9 +128,9 @@ const PAGES: Readonly<Record<string, PageOffer>> = {
   a2p6: { gauges: true, maxLevees: 0 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "0" (G7)
   a3p4: { gauges: true, maxLevees: 0 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "0" (G7)
   a4p5: { gauges: true, maxLevees: 10 },
-  a4p7: { gauges: true, maxLevees: 10 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "10" (G7)
+  a4p7: { gauges: true, maxLevees: 10 }, // RETIRED into a4p5 (PA3); tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "10" (G7)
   a5p2: { gauges: true, maxLevees: 0 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "0" (G7)
-  a5p4: { gauges: true, maxLevees: 0 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "0" (G7)
+  a5p4: { gauges: true, maxLevees: 0 }, // RETIRED into a5p5 (PA3); tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "0" (G7)
   a5p5: { gauges: true, maxLevees: 10 }, // tabs [maps,graph,gauge1,gauge2,gauge3], maxLevees "10" (G7)
   [FLOOD_OPEN_PAGE_ROW.id]: {
     gauges: FLOOD_OPEN_PAGE_ROW.displays.some((d) => d.startsWith("gauge")),
@@ -122,13 +146,21 @@ export interface FloodOfferSwitches {
   readonly statements?: boolean;
   // `facts=1`'s words box is on the page (plan 011 F8; plan 019 G7, the owner's C1 (c)).
   readonly thinking?: boolean;
+  // Plan 020, RS3: the question (CQ1), the notebook (CL1) and the counterclaim card's statements (PW1).
+  readonly question?: "fixed" | "open";
+  readonly notebook?: boolean;
+  readonly counterclaims?: readonly string[];
 }
 
-// The curriculum pages whose statements `page` poses: an open page's (K13) every map's pages; any other page, itself.
+// Plan 020, unit PA3: the page that serves `page`: a retired id's survivor, else the page itself.
+const servedBy = (page: string): string => (FLOOD_RETIRED_PAGES as Readonly<Record<string, string>>)[page] ?? page;
+
+// The curriculum pages whose statements `page` poses: an open page's (K13) every map's pages; any other page, itself
+// (PA3: a retired page, its survivor).
 // Plan 019, unit G2e follow-up.
 function statementPagesOf(page: string): readonly string[] {
   const open = (FLOOD_OPEN_PAGES as Readonly<Record<string, { readonly maps: Readonly<Record<string, readonly string[]>> }>>)[page];
-  return open === undefined ? [page] : Object.values(open.maps).flat();
+  return open === undefined ? [servedBy(page)] : Object.values(open.maps).flat();
 }
 
 // The approved flood statements whose `pages` name `page` (an open page: any of its maps' pages), in table order.
@@ -161,5 +193,8 @@ export function floodOffer(page: string, switches: FloodOfferSwitches = {}): Act
     statements,
     competing,
     ...(p.companions !== undefined && p.companions.length > 0 ? { companions: p.companions } : {}),
+    ...(switches.question !== undefined ? { question: switches.question } : {}),
+    ...(switches.notebook === true ? { notebook: true } : {}),
+    ...(switches.counterclaims !== undefined && switches.counterclaims.length > 0 ? { counterclaims: [...switches.counterclaims] } : {}),
   };
 }

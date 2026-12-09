@@ -12,7 +12,9 @@
 // simulation and its need is met by the offer. "Opportunity" here means: an
 // evidence item THIS LAYER can extract could have arisen there. An indicator no
 // descriptor bears on (today 2.1, which needs words or a two-run citation) has
-// no opportunity anywhere until such a descriptor exists.
+// no opportunity anywhere until such a descriptor exists (plan 020, RS3: one
+// does now, `attached-a-claim-resting-on-two-or-more-pieces`, where the offer
+// has a question and the notebook).
 
 import { FLOOD_CLAIM_MAP, WILDFIRE_CLAIM_MAP, type ClaimMapRecord } from "@hazbot/contracts";
 import { DESCRIPTORS, type Descriptor, type DescriptorId } from "./descriptors";
@@ -70,6 +72,20 @@ export interface ActivityOffer {
   // (plan 016: the Lab water model beside the Flood Explorer on the open flood
   // page), whose saved items an idea can carry. Absent or empty: none.
   readonly companions?: readonly string[];
+  // Plan 020, unit RS3 (the offer fields proposed on
+  // docs/pedagogy/review/reporting-020-evidence-2026-12-09.md, approved with its
+  // descriptors by the owner's decisions review, round 2, 2026-12-09). Each is
+  // read from the page's switches, as `statements` and `thinking` are; absent:
+  // the page has none of it (every offer before plan 020, and the replay's).
+  //  - question: the page shows the activity's question ("fixed"), or lets the
+  //    student write or choose one ("open") (plan 020 CQ1, `question=1`);
+  //  - notebook: claims as cards (plan 020 CL1, `notebook=1`); sub-questions and
+  //    attaching a claim follow from `question` set and `notebook` true;
+  //  - counterclaims: the statements the counterclaim card can pose on the page
+  //    (plan 020 PW1, `prove=1`).
+  readonly question?: "fixed" | "open";
+  readonly notebook?: boolean;
+  readonly counterclaims?: readonly string[];
 }
 
 const settingsAtLeast = (o: ActivityOffer, n: number): boolean => o.runs && o.settings.length >= n;
@@ -99,6 +115,8 @@ export function runsCanShowClaim(statementId: string): boolean | undefined {
   const reveal = rec.reveal.kind === "see-counterpart" ? CLAIM_RECORDS.get(rec.reveal.counterpart)?.reveal : rec.reveal;
   return reveal !== undefined && reveal.kind !== "cannot-show";
 }
+const questionSet = (o: ActivityOffer): boolean => o.question === "fixed" || o.question === "open";
+const notebook = (o: ActivityOffer): boolean => o.notebook === true;
 const withClaimNoRunCanShow = (o: ActivityOffer): boolean => o.statements.some((s) => runsCanShowClaim(s.id) === false);
 
 // What each descriptor needs from an activity before it could fire there. A
@@ -154,6 +172,16 @@ export const DESCRIPTOR_NEEDS: Readonly<Record<DescriptorId, (o: ActivityOffer) 
   // item of a companion. A narrowing of `cited-a-run-in-the-thinking-box`'s need
   // (same indicator), so it gives 3.2 an opportunity nowhere that it lacked.
   "linked-mechanism-and-effect-with-evidence": (o) => o.thinkingBox && o.runs && (o.companions ?? []).length > 0,
+  // Plan 020, RS3: each the "Offer" line of its entry on the review sheet.
+  "wrote-own-question": (o) => o.question === "open",
+  "wrote-a-sub-question": (o) => questionSet(o) && notebook(o),
+  "attached-a-claim-with-evidence": (o) => questionSet(o) && notebook(o),
+  "attached-a-claim-resting-on-two-or-more-pieces": (o) => questionSet(o) && notebook(o) && o.runs,
+  "detached-a-claim-after-new-evidence": (o) => questionSet(o) && notebook(o),
+  "made-a-claim-after-investigating": (o) => notebook(o) && o.runs,
+  "marked-a-claim-still-investigating": (o) => notebook(o),
+  "revised-a-claim-after-new-evidence": (o) => notebook(o) && o.runs,
+  "disagreed-with-a-counterclaim-citing-a-run": (o) => (o.counterclaims ?? []).length > 0 && o.runs,
 };
 
 // The descriptors that could fire on this activity.

@@ -35,8 +35,11 @@ describe("the four descriptors", () => {
   // Plan 019, unit G2c: the selector only; the four expected lines are unchanged. The owner's approved proposal adds
   // `linked-mechanism-and-effect-with-evidence` last (Lab sheet row 14), so R1's four are now the four before it.
   // Was: title "are the last four rows of DESCRIPTORS, ...", `DESCRIPTORS.slice(-4)`.
-  it("are the four rows of DESCRIPTORS before G2c's last row, flood's alone, with these kinds and indicators", () => {
-    expect(DESCRIPTORS.slice(-5, -1).map((d) => `${d.id} ${d.kind} ${d.bearsOn.map((b) => `${b.framework}/${b.indicator}`).join(",")} ${d.sims.join(",")}`)).toEqual([
+  // Plan 020, unit RS3: the selector only, again; plan 020's nine approved rows follow G2c's, so R1's four are the four
+  // before G2c's row. Was: title "... before G2c's last row ...", `DESCRIPTORS.slice(-5, -1)`.
+  it("are the four rows of DESCRIPTORS before G2c's row, flood's alone, with these kinds and indicators", () => {
+    const g2c = DESCRIPTORS.findIndex((d) => d.id === "linked-mechanism-and-effect-with-evidence");
+    expect(DESCRIPTORS.slice(g2c - 4, g2c).map((d) => `${d.id} ${d.kind} ${d.bearsOn.map((b) => `${b.framework}/${b.indicator}`).join(",")} ${d.sims.join(",")}`)).toEqual([
       "gave-a-reason-for-a-stance E5 critical-thinking/3.2 flooding-model",
       "ran-after-saying-not-seen-yet E4 critical-thinking/1.1,critical-thinking/1.3 flooding-model",
       "revised-a-stance-after-a-run E6 critical-thinking/1.3 flooding-model",
@@ -248,7 +251,11 @@ describe("opportunity (conditions 2 and 3, beyond the replay)", () => {
   it("with statements=1, the indicators that gain an opportunity (listed in docs/completion/018-R1.md)", () => {
     const gained = (o: ActivityOffer) => opportunity(o, true).filter((k) => !opportunity(o, false).includes(k));
     expect(gained(floodOffer("a2p1", { statements: true }))).toEqual(["critical-thinking/3.2"]);
-    expect(gained(floodOffer("a4p5", { statements: true }))).toEqual(["critical-thinking/3.2", "systems-reasoning/S6"]);
+    // Plan 020, unit PA3 (named edit; was ["critical-thinking/3.2", "systems-reasoning/S6"]): a4p5 now also poses a4p7's
+    // statements (the union), and with them systems-reasoning/S6 already has an opportunity without the four rows, so
+    // only critical-thinking/3.2 is gained.
+    expect(gained(floodOffer("a4p5", { statements: true }))).toEqual(["critical-thinking/3.2"]);
+    expect(opportunity(floodOffer("a4p5", { statements: true }), false)).toContain("systems-reasoning/S6");
   });
 });
 

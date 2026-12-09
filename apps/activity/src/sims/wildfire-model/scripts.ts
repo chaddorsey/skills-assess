@@ -17,6 +17,8 @@
 import type { SimScripts } from "@hazbot/contracts";
 import fixtureCross from "../../scripts/fixture-cross.hazbot?raw";
 import familyDemo from "../../scripts/family-demo.hazbot?raw";
+import changeMyMindDemo from "../../scripts/change-my-mind-demo.hazbot?raw";
+import changeMyMindInPlace from "../../scripts/change-my-mind-in-place.hazbot?raw";
 import nextPage from "../../scripts/next-page.hazbot?raw";
 import tourA2p3 from "../../scripts/tour-a2p3.hazbot?raw";
 import tourA2p4 from "../../scripts/tour-a2p4.hazbot?raw";
@@ -26,6 +28,10 @@ import firstRunReward from "../../scripts/first-run-reward.hazbot?raw";
 export const wildfireScripts: SimScripts = {
   "fixture-cross": fixtureCross,
   "family-demo": familyDemo,
+  // Plan 021, unit T2: the table set-up (`?family=1&script=change-my-mind-demo`).
+  "change-my-mind-demo": changeMyMindDemo,
+  // Plan 021 amendment 1: the set-up from on the stage (`?family=1&script=change-my-mind-in-place`).
+  "change-my-mind-in-place": changeMyMindInPlace,
   "next-page": nextPage,
   "tour-a2p3": tourA2p3,
   "tour-a2p4": tourA2p4,

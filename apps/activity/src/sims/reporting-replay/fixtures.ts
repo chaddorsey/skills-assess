@@ -43,8 +43,8 @@ export function repositoryFixtureInputs(): ReplayInput[] {
   return inputs.map((i, n) => ({ ...i, learner: `fixture-learner-${n + 1}` }));
 }
 
-// Rule set version 1 or 2 from packages/reporting/rules (default 2, the reviewed set).
-export function ruleSetFile(version: 1 | 2): URL {
+// Rule set version 1, 2 or 3 from packages/reporting/rules (default 3, the set in use since plan 020, unit RS3).
+export function ruleSetFile(version: 1 | 2 | 3): URL {
   return new URL(`../../../../../packages/reporting/rules/ct-rules-${version}.json`, import.meta.url);
 }
 

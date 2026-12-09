@@ -146,5 +146,10 @@ export function createRealisers(context: RealiserContext): RealiserTable {
       if (why !== null) return refuse(why);
       return { ok: true, recorded: () => port.change() };
     },
+
+    // Plan 020, unit FR2: a caption is drawn by a page tour itself (features/tour-captions.ts), which dispatches
+    // nothing for it; one that reaches the dispatcher (a script played by name, a proposal) is refused, so no words
+    // are ever shown through here.
+    caption: () => refuse("caption is not realised here: a caption is drawn only by a page tour (features/tour-captions.ts, tour=1)"),
   };
 }

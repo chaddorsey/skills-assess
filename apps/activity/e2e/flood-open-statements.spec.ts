@@ -20,7 +20,8 @@ const FRAME_PATH = "/sim/flooding-model/index.html";
 const LOAD_MS = 120_000;
 const RUN_MS = 120_000;
 const URL_ON = "/?sim=flooding-model&page=open&open=1&claims=1&statements=1&facts=1&tiers=1&situations=1&open-statements=1";
-const MAPS: Record<string, readonly string[]> = { past: ["a1p7", "a2p1", "a2p6"], present: ["a3p4", "a4p5", "a4p7", "a5p2"], future: ["a5p4", "a5p5"] };
+// Plan 020, unit PA3 (named edit; was present with a4p7 and future with a5p4): the retired pages leave the lists.
+const MAPS: Record<string, readonly string[]> = { past: ["a1p7", "a2p1", "a2p6"], present: ["a3p4", "a4p5", "a5p2"], future: ["a5p5"] };
 const pagesOf = (id: string): readonly string[] => (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === id)?.pages ?? [];
 
 const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());

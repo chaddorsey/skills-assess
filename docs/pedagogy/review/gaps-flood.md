@@ -132,7 +132,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
   - LP-F-C6: "Assessing risk involves both uncertainty and impact at a specific location in time. (epistemic uncertainty associated with simulation-based investigation to assess risks)"
     - Pages that list it: a2p6, a3p4, a4p7, a5p4. Statements on its node: none. Misconception statements that compete with its node: ST-F-012, ST-F-016.
   - ST-F-012 (MC-R-risk-is-flood-size-only, misconception; pages a2p6): "The place that floods the most is the place at the highest risk."
-  - ST-F-016 (MC-R-risk-is-people-only, misconception; pages a3p4, a5p4): "Silver City is at more risk only because more people live there."
+  - ST-F-016 (MC-R-risk-is-people-only, misconception; pages a3p4, a5p5): "Silver City is at more risk only because more people live there."
   - Node K-LP-F-R1: "Judge risk by combining the likelihood of flooding with the damage it would cause at a place (risk = uncertainty and impact, as in F5-F6 and the wildfire module)."
 - **Authoring it would involve:** One true statement about risk as uncertainty and impact, to go through the statement wording review.
 - **New statements if authored:** 1
@@ -188,7 +188,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 - **Missing:** Flood has one whole claim, ST-F-028 (rain, land, ground and water table decide the flood together), unknown in the model. The S5 cell is rated weak because the record has nowhere for a student's own whole claim.
 - **Evidence:**
-  - ST-F-028 (K-LP-F-R5, knowledge; pages a5p4, a5p5): "Rain, the shape of the land, the ground and the water table all decide the flood together."
+  - ST-F-028 (K-LP-F-R5, knowledge; pages a5p5): "Rain, the shape of the land, the ground and the water table all decide the flood together."
   - ct-evidence.json flooding-model S5 (Reasoning from parts to the whole): fit **weak**. Note: "Breadth across the factors is automatic; bringing them together is a claim, and flood has nowhere for one."
   - Claim kind: whole
   - Counts: claims 1; knowledge 1; trueInModel 0
@@ -232,7 +232,7 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 - **Missing:** The model's limits have one approved "about" statement, ST-F-025, and no claim; the S6 cell is rated none. The cell's example names a limit (the model's levees never breach) that no statement says.
 - **Evidence:**
-  - ST-F-025 (K-LP-F-C5, knowledge; pages a4p7): "I can be fairly sure about what the model shows and still not sure about a real flood."
+  - ST-F-025 (K-LP-F-C5, knowledge; pages a4p5): "I can be fairly sure about what the model shows and still not sure about a real flood."
   - ct-evidence.json flooding-model S6 (A named limit of the model): fit **none**. Note: ""
   - Quote, S6: "noting that the model's levees never breach"
 - **Note:** S6 is rated none mainly because flood has no statement card to record an answer (ct-evidence.json needs flood-statements: not built), not only for want of a statement.
@@ -263,10 +263,10 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 - **Evidence:**
   - ST-F-003 (K-LP-F-P3, knowledge; pages a1p7): "The highest point on the flood line is the most acres that flooded."
   - ST-F-007 (K-LP-F-R3, knowledge; pages a2p1, a2p6): "To see what the rain does, I should change only one setting at a time."
-  - ST-F-018 (K-LP-F-R2, knowledge; pages a3p4, a4p7): "I can say how sure I am and then explain why using what the model showed."
+  - ST-F-018 (K-LP-F-R2, knowledge; pages a3p4, a4p5): "I can say how sure I am and then explain why using what the model showed."
   - ST-F-022 (K-LP-F-C3, knowledge; pages a4p5, a5p2): "A flood at the hospital would hurt more people than a flood in an empty field."
-  - ST-F-024 (MC-R-wait-for-certainty, misconception; pages a4p7): "If I cannot be completely sure the levees work, it is better to wait than to build them."
-  - ST-F-025 (K-LP-F-C5, knowledge; pages a4p7): "I can be fairly sure about what the model shows and still not sure about a real flood."
+  - ST-F-024 (MC-R-wait-for-certainty, misconception; pages a4p5): "If I cannot be completely sure the levees work, it is better to wait than to build them."
+  - ST-F-025 (K-LP-F-C5, knowledge; pages a4p5): "I can be fairly sure about what the model shows and still not sure about a real flood."
   - ST-F-037 (K-LP-F-C5, knowledge; pages none): "A 500-year flood has a small chance of happening every year, so two can come close together."
   - ST-F-038 (MC-F-100yr-schedule, misconception; pages none): "A 500-year flood comes once every 500 years, so another one cannot come soon."
   - ST-F-039 (MC-R-event-due, misconception; pages none): "If there has not been a big flood for a long time, one is due soon."

@@ -63,13 +63,17 @@ export type FloodSituationRowId = "R-revisit" | "R-card" | "R-suggest" | "R-disp
 // handed to the scaffold by the page (flood-scheduler.ts FloodResourceOffers).
 // Plan 020, unit PW1: "R-prove", the "Prove me wrong" counterclaim (engine/external/flood-situations.ts FLOOD_PROVE_ROW),
 // raised only when the page says counterclaims can be posed (prove=1); not a row of FLOOD_SITUATION_ROWS.
-export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad" | "R-prove";
+// Plan 021, unit OX4: "R-question", OX-D2's wordless point at the question field on the open page (engine/external/
+// flood-situations.ts FLOOD_QUESTION_ROW), raised only when the page says it has the field; not a row of
+// FLOOD_SITUATION_ROWS.
+export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad" | "R-prove" | "R-question";
 
 export interface FloodSituationRow {
   readonly id: FloodCandidateRowId;
   // Plan 018 FT2: "route" for a triad at the design's route steps (T1 (c)).
   // Plan 020 PW1: "PW" for a counterclaim posed in the "Prove me wrong" card (FLOOD_PROVE_ROW).
-  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route" | "PW";
+  // Plan 021 OX4: "OQ" for the open page's point at the question field (FLOOD_QUESTION_ROW).
+  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route" | "PW" | "OQ";
   // Situations folded into this row (M7); kept as recorded facts.
   readonly folds: readonly string[];
   // What raises it: trigger names (contracts FLOOD_SCAFFOLD_TRIGGERS, FLOOD_PROPOSAL_TRIGGERS),
@@ -83,7 +87,8 @@ export interface FloodSituationRow {
   // How a pick of it is checked: at a moment (D3) or by reach (checkPick).
   readonly check: "moment" | "reach";
   // What the student doing first drops it (a wordless point only).
-  readonly dropWhen: "looked" | "run-started" | null;
+  // Plan 021 OX4: "question-set" (the open page's question point, dropped when the student sets a question first).
+  readonly dropWhen: "looked" | "run-started" | "question-set" | null;
   // A move the owner approved under D10 (raised only with d10 "approved").
   readonly newMove: boolean;
 }

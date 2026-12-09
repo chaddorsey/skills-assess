@@ -2,7 +2,7 @@
 // `docs/pedagogy/store/authored/question-variables-flood.json`. Do not edit by hand: change the authored table and rerun the script.
 //
 // Plan 021, unit OX3: the keyword table that pre-selects the variable chips under a question the student wrote on the
-// open flood page (section 4.3 item 2 (a)). Status PROPOSED: NOT APPROVED, the owner reviews it. Never shown to a student.
+// open flood page (section 4.3 item 2 (a)). Status APPROVED. Never shown to a student.
 // The rule (apps/activity/src/evidence/question-variables.ts `questionVariables`): lower-case, split at every character
 // that is not a letter or a digit; a stem matches a word that begins with it (a stem of several words, that many
 // consecutive words); the variables named, in this table's order. No fuzzy matching, no model.
@@ -19,7 +19,7 @@ export interface QuestionVariablesTable {
 }
 
 export const FLOOD_QUESTION_VARIABLES: QuestionVariablesTable = {
-  status: "PROPOSED",
+  status: "APPROVED",
   variables: [
     {"variable":"rain-amount","stems":["rain","storm","downpour","precipitat","inches"]},
     {"variable":"storm-length","stems":["long","length","lasts","lasting","duration","hour","days"]},

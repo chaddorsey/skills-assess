@@ -165,10 +165,13 @@ const ALL = [
 ] as const;
 
 describe("the family's actions (plan 008, unit A2)", () => {
-  it("are the ten family actions, none of them a character action", () => {
-    expect(FAMILY_ACTION_TYPES).toHaveLength(10);
-    expect(new Set(ALL.map((a) => a.type))).toEqual(new Set(FAMILY_ACTION_TYPES));
-    for (const a of ALL) {
+  // Plan 021, unit T2 adds changeMyMind to this enumeration of every family action (its own tests are in
+  // dispatcher-change-my-mind.test.ts); ALL itself, used by the tests below, is unchanged.
+  it("are the eleven family actions, none of them a character action", () => {
+    const every = [...ALL, { type: "changeMyMind", presenter: "sibling", sibling: "chick", idea: "idea-4", text: "Slope.", entrance: "walkOn" }] as const;
+    expect(FAMILY_ACTION_TYPES).toHaveLength(11);
+    expect(new Set(every.map((a) => a.type))).toEqual(new Set(FAMILY_ACTION_TYPES));
+    for (const a of every) {
       expect(isFamilyAction(a as never), a.type).toBe(true);
       expect(isCharacterAction(a as never), a.type).toBe(false);
     }

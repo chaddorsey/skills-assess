@@ -46,6 +46,10 @@ export * from "./statements/question-variables-flood";
 export * from "./statements/scaffold-wording-notebook";
 // Plan 020, unit CL1: the claim cards' words (rows W-CL-*, generated).
 export * from "./statements/scaffold-wording-claims";
+// Plan 021, unit OX9: the words of "Test this" and the new "I think" card it opens (rows W-CT-*, generated, all draft).
+export * from "./statements/scaffold-wording-claim-test";
+// Plan 020, unit FR2: the framing lines (W-FR-*).
+export * from "./statements/scaffold-wording-flood-framing";
 export * from "./statements/scaffold-wording-wildfire";
 // Plan 019, unit F3: the words of wildfire's glosses (rows W4-W-*, all draft).
 export * from "./statements/scaffold-wording-wildfire-glosses";

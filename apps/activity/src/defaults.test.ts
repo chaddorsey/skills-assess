@@ -21,6 +21,9 @@ import { openStatementsOn } from "./features/open-statements";
 import { nextPageOn } from "./features/page-change";
 import { questionOn } from "./features/question-switch";
 import { certaintyOn } from "./features/statement";
+import { notebookOn } from "./features/notebook";
+import { proveOn } from "./features/prove-switch";
+import { companionChoice, readSwitch } from "./features/companion";
 
 const ON = { on: true, source: "build" } as const;
 const OFF = { on: false, source: "build" } as const;
@@ -104,6 +107,11 @@ describe("mergeDefaults: precedence", () => {
       question: "1",
       // Plan 020, unit CX2 (named edit; was: the list ending at question): the owner, 2026-12-09, "CX-on".
       context: "1",
+      // Plan 021, unit OX5 (named edit; OX-D1 (a); was: the list ending at context, after the merge with CX2): notebook,
+      // prove and the Lab companion.
+      notebook: "1", prove: "1", companion: "lab:a2p5,lab:a3p2",
+      // Plan 020, unit AP2 (named edit; was: the list ending at companion): the owner's round 2, "put `fade=1` in flood's profile".
+      fade: "1",
     });
     // Plan 019, unit DF3 (proposed named edit; was { engine: "causal", claims: "1", triads: "1", family: "1" }).
     expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({
@@ -189,8 +197,12 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // "nextpage=1"]): attach=1 appended after DF3's switches.
     // Plan 020, unit PA2 (named edit; was ending at "attach" / slice(-4)): question=1 appended (the owner's fix 5).
     // Plan 020, unit CX2 (named edit; was ending at "question" / slice(-5)): context=1 appended (the owner, 2026-12-09, "CX-on").
-    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage", "attach", "question", "context"]);
-    expect(all("flooding-model").slice(-6)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1"]);
+    // Plan 021, unit OX5 (named edit; OX-D1 (a); was ending at "context" / slice(-6) ending "context=1", after the merge
+    // with CX2): notebook, prove and companion appended after CX2's context.
+    // Plan 020, unit AP2 (named edit; was ending at "companion" / slice(-9) ending "companion=lab:a2p5,lab:a3p2"): fade
+    // appended (the owner's round 2, "put `fade=1` in flood's profile").
+    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage", "attach", "question", "context", "notebook", "prove", "companion", "fade"]);
+    expect(all("flooding-model").slice(-10)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2", "fade=1"]);
   });
   it("wildfire: DF2's switches, then ask, revisit, glosses, resources, starters, drafts; not open-statements, nextpage, situations", () => {
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts" / slice(-6) ending "drafts=1".
@@ -215,10 +227,14 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
   it("no test switch is in any profile: signs, tour, inspect (plan 018 DF1: signs=1 'TEST SWITCH, never default')", () => {
     for (const sim of Object.keys(DEFAULTS_PROFILE)) {
       // Plan 020, unit PA2 (named edit; was with "question" in this list for every profile): question=1 is now in
-      // flood's profile (the owner's fix 5), so it is checked only for wildfire and the Lab. NB1's notebook, PW1's prove
-      // and FD1's fade stay in no profile. Plan 020, unit CX2 (named edit; was with "context" for every profile):
-      // context=1 is now in flood's profile (the owner, 2026-12-09, "CX-on"), so it is checked only for wildfire and the Lab.
-      for (const k of ["signs", "tour", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "companion", "sim", "page", "dispute", ...(sim === "flooding-model" ? [] : ["question", "context"]), "notebook", "prove", "fade"]) {
+      // flood's profile (the owner's fix 5), so it is checked only for wildfire and the Lab. FD1's fade stays in no
+      // profile. Plan 020, unit CX2 (named edit; was with "context" for every profile): context=1 is now in flood's
+      // profile (the owner, 2026-12-09, "CX-on"), so it is checked only for wildfire and the Lab.
+      // Plan 021, unit OX5 (named edit; was with "companion", "notebook" and "prove" in this list for every profile):
+      // OX-D1 (a) puts the three in flood's profile, so they are checked only for wildfire and the Lab.
+      // Plan 020, unit AP2 (named edit; was with "fade" in this list for every profile): the owner's round 2 puts fade=1 in
+      // flood's profile, so it is checked only for wildfire and the Lab.
+      for (const k of ["signs", "tour", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "sim", "page", "dispute", ...(sim === "flooding-model" ? [] : ["question", "context", "companion", "notebook", "prove", "fade"])]) {
         expect([sim, k, keys(sim).includes(k)]).toEqual([sim, k, false]);
       }
     }
@@ -304,5 +320,38 @@ describe("plan 020 PA2: question in flood's profile; facts and tiers implied by 
       expect(signsOn(s), s).toBe(false);
     }
     for (const s of ["?certainty=1", "?page=a2p5&engine=causal&certainty=1", mergeDefaults("?certainty=1", "wildfire-model", ON).search]) expect(certaintyOn(s), s).toBe(false);
+  });
+});
+
+// Plan 021, unit OX5 (added cases; docs/completion/021-OX5.md): OX-D1 (a) and OX-D10 (a), the owner's best guesses
+// (2026-12-09, "All other OX decisions take their best guess"): notebook=1, prove=1 and companion=lab:a2p5,lab:a3p2 in
+// flood's profile; the companion read only on the open page (silent elsewhere).
+describe("plan 021 OX5: notebook, prove and the Lab companion in flood's profile", () => {
+  it("flood's profile gives notebook=1, prove=1 and companion=lab:a2p5,lab:a3p2, last, and each reads as on", () => {
+    const m = mergeDefaults("?sim=flooding-model&page=open", "flooding-model", ON);
+    // Plan 020, unit AP2 (named edit; was slice(-3)): fade=1 is appended after them.
+    expect(m.added.slice(-4, -1)).toEqual(["notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2"]);
+    expect(notebookOn(m.search)).toBe(true);
+    expect(proveOn(m.search)).toBe(true);
+    expect(readSwitch(m.search)).toEqual({ on: true, ok: true, wanted: [{ sim: "lab", page: "a2p5" }, { sim: "lab", page: "a3p2" }] });
+    // The URL still wins.
+    const off = mergeDefaults("?sim=flooding-model&page=open&notebook=&prove=0&companion=lab:a2p5", "flooding-model", ON).search;
+    expect(notebookOn(off)).toBe(false);
+    expect(proveOn(off)).toBe(false);
+    expect(new URLSearchParams(off).getAll("companion")).toEqual(["lab:a2p5"]);
+  });
+  it("the open page with the profile: the Lab tab row, both setups, unmarked; on a2p1 (and every activity page) nothing and no refusal", () => {
+    const flood = simByKey("flooding-model");
+    if (!flood.ok) throw new Error("flood");
+    const open = mergeDefaults("?sim=flooding-model&page=open", "flooding-model", ON).search;
+    const c = companionChoice(open, flood.adapter, "open", (k) => simByKey(k));
+    expect(c?.ok).toBe(true);
+    if (c?.ok) expect(c.tabs.map((t) => [t.id, t.words.text, t.words.draft])).toEqual([["host", "Town model", false], ["lab:a2p5", "Water close-up: water table", false], ["lab:a3p2", "Water close-up: farm and pavement", false]]);
+    for (const p of ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"]) {
+      expect(companionChoice(mergeDefaults(`?sim=flooding-model&page=${p}`, "flooding-model", ON).search, flood.adapter, p, (k) => simByKey(k)), p).toBeNull();
+    }
+  });
+  it("not in wildfire's or the Lab's profile", () => {
+    for (const sim of ["wildfire-model", "lab"]) for (const k of ["notebook", "prove", "companion"]) expect(DEFAULTS_PROFILE[sim]!.map(([x]) => x)).not.toContain(k);
   });
 });

@@ -99,7 +99,10 @@ async function clickCentre(page: Page, l: Locator): Promise<void> {
 }
 async function slideTo(page: Page, sim: FrameLocator, testId: string, label: string): Promise<void> {
   const root = sim.locator(`[data-testid="${testId}"]`);
-  const mark = (await root.locator(".MuiSlider-markLabel").filter({ hasText: new RegExp(`^${label}$`) }).first().boundingBox())!;
+  // Named edit (wave-3 queue): with notebook=1 in flood's profile (OX5) the model is narrower and the slider shortens
+  // its marks ("Extreme" shows as "Ext"), so a mark matches its full label or the label's first three letters.
+  const short = label.length > 4 ? `|${label.slice(0, 3)}` : "";
+  const mark = (await root.locator(".MuiSlider-markLabel").filter({ hasText: new RegExp(`^(${label}${short})$`) }).first().boundingBox())!;
   const rail = (await root.locator(".MuiSlider-rail").boundingBox())!;
   await clickAsStudent(page, mark.x + mark.width / 2, rail.y + rail.height / 2);
 }
@@ -122,6 +125,15 @@ async function bootFlood(page: Page, pageId: string, log: Log): Promise<FrameLoc
   await expect.poll(() => floodFrame(page).evaluate(() => !!(window as any).sim?.dataReady), { timeout: LOAD_MS, intervals: [1000] }).toBe(true);
   await expect(start).toBeEnabled({ timeout: LOAD_MS });
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
+  // Plan 020, named edit after CX2 (found in the wave-3 queue): context=1 is in flood's profile, so a page with a deck
+  // opens it for a fresh record and it covers the page. Dismiss it with Start Exploring, as defaults-on.spec.ts does.
+  {
+    const deck = page.getByTestId("context");
+    if (await deck.waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false)) {
+      await page.getByTestId("context-start").click();
+      await expect(deck).toHaveCount(0);
+    }
+  }
   lastDecisions = ((await h<any[]>(page, "floodChooser.decisions")) ?? []).length;
   const refusals = await page.evaluate(() => Object.fromEntries(Object.entries((window as any).__hazbot).filter(([k]) => /Refused$/.test(k))));
   await page.waitForTimeout(25_000);

@@ -25,7 +25,14 @@ import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
-const URL_A2P1 = "/?sim=flooding-model&page=a2p1&defaults=on";
+// Plan 021, unit OX5 (named edit; was "/?sim=flooding-model&page=a2p1&defaults=on"): `notebook=` (off) is named,
+// because OX-D1 (a) put notebook=1 in flood's profile and RR1b's limits below (the shelf directly under the thinking
+// region, as wide as it; the first card wholly inside the shelf, 597 px at 1440x900 in 019-G3b) are limits of the
+// column WITHOUT the notebook: with it the thinking region and the shelf are two tabs of one notebook (plan 020 NB1,
+// the owner's design), never one above the other, so "under the thinking region" has no meaning there. The limits are
+// kept, unchanged, for the layout they were measured on; the notebook's own geometry is nb1-notebook.spec.ts's, and the
+// open page's with the whole profile is defaults-on.spec.ts's OX5 case (docs/completion/021-OX5.md, "Layout decisions").
+const URL_A2P1 = "/?sim=flooding-model&page=a2p1&defaults=on&notebook=";
 const LOAD_MS = 900_000;
 const RUN_TICKS = 240;
 const SHOTS = new URL("../../../docs/completion/018-RR1-shots/", import.meta.url);
@@ -133,6 +140,15 @@ async function boot(page: Page): Promise<FrameLocator> {
   await expect.poll(async () => (await liveFrame(page)).evaluate(() => !!(window as any).sim?.dataReady), { timeout: LOAD_MS, intervals: [1000] }).toBe(true);
   await expect(start).toBeEnabled({ timeout: LOAD_MS });
   await page.waitForFunction(() => !!(window as any).__hazbot?.savedRuns && (window as any).__hazbot.bridge.ready(), undefined, { timeout: LOAD_MS });
+  // Plan 020, named edit after CX2 (found in the wave-3 queue): context=1 is in flood's profile, so a page with a deck
+  // opens it for a fresh record and it covers the page. Dismiss it with Start Exploring, as defaults-on.spec.ts does.
+  {
+    const deck = page.getByTestId("context");
+    if (await deck.waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false)) {
+      await page.getByTestId("context-start").click();
+      await expect(deck).toHaveCount(0);
+    }
+  }
   await expect(page.getByTestId("surface")).toHaveAttribute("data-saved", "flood");
   await expect(page.locator(".saved-runs")).toBeVisible();
   await page.waitForTimeout(2_000);

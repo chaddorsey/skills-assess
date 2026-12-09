@@ -48,8 +48,8 @@ test("G8: the dashboard at a glance, and the evidence panel", async ({ page }) =
 
   // The summary band.
   await expect(page.getByTestId("dash-summary")).toHaveText("4 of 9 indicators have a provisional level; highest: Analyzing (1.1, 1.3, 4.1)");
-  await expect(page.getByTestId("dash-glance-rules")).toContainText("reviewed rules, not approved by the owner");
-  await expect(page.getByTestId("dash-rules")).toHaveText("ct-rules version 2: reviewed rules, not approved by the owner");
+  await expect(page.getByTestId("dash-glance-rules")).toContainText("reviewed rules (12 approved by the owner on 2026-12-09, the others not)");
+  await expect(page.getByTestId("dash-rules")).toHaveText("ct-rules version 3: reviewed rules (12 approved by the owner on 2026-12-09, the others not)");
   await expect(page.getByTestId("dash-subskill")).toHaveCount(4);
   await expect(page.locator('[data-testid="dash-subskill"][data-subskill="1"] [data-testid="dash-subskill-highest"]')).toHaveText("highest: Analyzing");
   await expect(page.locator('[data-testid="dash-subskill"][data-subskill="2"] [data-testid="dash-subskill-highest"]')).toHaveText("no level yet");

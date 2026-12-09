@@ -101,7 +101,7 @@ test("wildfire: without notebook=1 the page is as before; with it, the notebook 
   expect(errors).toEqual([]);
 });
 
-test("wildfire with notebook=1: a run completes while the Runs tab is open; the posed statement card brings back Claims", async ({ page }) => {
+test("wildfire with notebook=1: a run completes while the Runs tab is open; the posed statement card shows in the dock beside the notebook", async ({ page }) => {
   test.setTimeout(400_000);
   page.setDefaultTimeout(STEP_MS);
   await boot(page, "&notebook=1");
@@ -116,7 +116,10 @@ test("wildfire with notebook=1: a run completes while the Runs tab is open; the 
     .poll(async () => (await record(page)).filter((e) => e.kind === "statement" && e.response === null).map((e) => e.statementId), { timeout: STEP_MS })
     .toEqual(["ST-W-010"]);
   await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-W-010", { timeout: STEP_MS });
-  await expect.poll(() => page.evaluate(() => (window as any).__hazbot.notebook.tab())).toBe("claims");
-  await expect(page.getByTestId("notebook-claims").getByTestId("statement-card")).toBeVisible();
+  // Plan 020, named edit after CC1 (found in the wave-3 queue): with the notebook mounted, the posed card goes to the
+  // claim dock to the right of the notebook (owner, CC1: "the cards appear to the right of the notebook sidebar"), so it
+  // is in view on either tab and the notebook keeps the student's tab.
+  await expect(page.locator('[data-testid="claim-dock"] > [data-testid="statement-card"]')).toBeVisible();
+  expect(await page.evaluate(() => (window as any).__hazbot.notebook.tab())).toBe("runs");
   await shot(page, "05-on-statement-card");
 });

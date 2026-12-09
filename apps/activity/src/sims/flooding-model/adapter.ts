@@ -18,6 +18,7 @@
 import {
   FLOOD_ANCHORS,
   FLOOD_OPEN_PAGE_SWITCH,
+  FLOOD_RETIRED_PAGES,
   FRAME_DIRECTIONS,
   FLOOD_GRAPH_SERIES,
   FLOOD_KEY,
@@ -90,7 +91,9 @@ export const floodAdapter: SimAdapter<FloodParts> = {
   // not read that message.
   interactiveName: "Flood Explorer",
   vocabulary,
-  pages: { list: FLOOD_PAGES, query: floodQuery, behindSwitch: [{ param: FLOOD_OPEN_PAGE_SWITCH, page: FLOOD_OPEN_PAGE }] },
+  // Plan 020, unit PA3: a4p7 and a5p4 are retired into a4p5 and a5p5 (contracts FLOOD_RETIRED_PAGES, the one alias
+  // table); pages.json lists the seven pages served.
+  pages: { list: FLOOD_PAGES, query: floodQuery, behindSwitch: [{ param: FLOOD_OPEN_PAGE_SWITCH, page: FLOOD_OPEN_PAGE }], retired: FLOOD_RETIRED_PAGES },
   layout: floodLayout,
   ...(floodRunLifecycle ? { runLifecycle: floodRunLifecycle } : {}),
   ...(floodRunData ? { runData: floodRunData } : {}),

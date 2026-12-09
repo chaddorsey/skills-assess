@@ -20,6 +20,14 @@
 // values, `claim` null -> the kind and `about` "risk-and-consequence" -> null (8 lines in each file, nothing else). sha1
 // a2p6 6c88410f7e72 -> 037141636dc5, a5p2 5c3b75e2c1ed -> 4369315dfb18. The other six flood files and the wildfire files
 // are unchanged.
+// Re-pinned a fifth time, by hand, on 2026-12-09 (plan 020 unit PA3, docs/completion/020-PA3.md; the owner's "agree on
+// the combines"): the two a4p5 flood files only (claims-flood-synthetic and flood-facts-synthetic-a4p5-levee-mid-run).
+// a4p7 is combined into a4p5, so (1) a4p5's page row is the union of the two rows: three prescribed `source` strings
+// name both PAGES.md lines, the starting water level's prescribed values add "medium" (also in the three per-run
+// coverage entries), and two flags are added (a4p7's targets note and the PA3 note); (2) a4p7's statements
+// (ST-F-018, 023, 024, 025) are now posed on a4p5, so each adds its statement entry. Every other line of the old bytes is
+// kept but the three `source` lines. sha1 claims-flood-synthetic 09e60cfc4672 -> ac5b13c5d4f4, a4p5
+// b7a069e96ce2 -> 46f9de0c344f. The other six flood files and the wildfire files are unchanged.
 // With a claim table, the snapshot is the same bytes with one key, `claims`,
 // added last.
 import { readdirSync, readFileSync } from "node:fs";

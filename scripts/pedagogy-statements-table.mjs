@@ -8,8 +8,12 @@
 // statements.json or its `original` differs from that file's text. Output bytes depend on the inputs only.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ROOT, STORE } from './pedagogy/lib.mjs';
+
+// Plan 020, unit PA3: the one alias table of retired flood pages (a page id -> the page that now serves it), from
+// packages/contracts/src/sims/flooding-model.ts.
+const { FLOOD_RETIRED_PAGES } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/flooding-model.ts')).href);
 
 export const DEFAULT_APPROVED = path.join(STORE, 'approved-statements.json');
 export const DEFAULT_STATEMENTS = path.join(STORE, 'statements.json');
@@ -31,9 +35,14 @@ export function rungOf(page, rungIds) {
 }
 
 // `lesson:F:a2p1` -> `a2p1` when that is a page id of the Flood Explorer (pages.json); else left out.
-export function floodPageOf(page, pageIds) {
+// Plan 020, unit PA3: a lesson page whose Flood Explorer page is retired (`retired`, contracts FLOOD_RETIRED_PAGES)
+// -> the page that now serves it (`lesson:F:a4p7` -> `a4p5`, `lesson:F:a5p4` -> `a5p5`), so a statement of a retired
+// page is posed on the combined page (the union of the two pages' statements). Was: left out once not in pages.json.
+export function floodPageOf(page, pageIds, retired = FLOOD_RETIRED_PAGES) {
   const m = /^lesson:F:(a\d+p\d+)$/.exec(page);
-  return m && pageIds.has(m[1]) ? m[1] : null;
+  if (!m) return null;
+  const id = Object.hasOwn(retired, m[1]) ? retired[m[1]] : m[1];
+  return pageIds.has(id) ? id : null;
 }
 
 export function buildTable(approved, statements, rungIds, mod = 'wildfire') {
@@ -58,7 +67,8 @@ export function buildTable(approved, statements, rungIds, mod = 'wildfire') {
     });
     rows.push({
       id: r.id, words, nodeId, nodeKind: s.knowledge ? 'knowledge' : 'misconception',
-      pages: (s.pages || []).map((p) => pageOf(p, rungIds)).filter(Boolean), responses,
+      // PA3: deduplicated, first occurrence kept (a retired page and its survivor name one page).
+      pages: [...new Set((s.pages || []).map((p) => pageOf(p, rungIds)).filter(Boolean))], responses,
     });
     if (flood) {
       const row = rows[rows.length - 1];

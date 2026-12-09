@@ -9,6 +9,10 @@ import { createFloodExtractor, floodExtractor, type LinkedSource, type RevisitSo
 import { floodEntries, floodRecord } from "./fixtures.testkit";
 import { stanceRecord } from "./stances.testkit";
 import { LINKED, both, labOnly } from "./linked.testkit";
+import { createRecord, type EvidenceRecord } from "../../../evidence/record";
+import { createMemoryStore } from "../../../evidence/store";
+import { planClaimAttach, planClaimDetach, planClaimEdit, planMakeClaim, planNewClaim, planStillInvestigating, planSubQuestion } from "../../../evidence/claims";
+import { floodRunLifecycle } from "../run-lifecycle";
 
 interface Setup {
   rain?: string;
@@ -91,6 +95,72 @@ const ENTRY_CASES: Record<string, { page: string; yes: () => EvidenceEntry[]; no
   // (linked.testkit.ts). Literal items and the other cases are in extractor-linked.test.ts.
   "linked-mechanism-and-effect-with-evidence": { page: "open", sid: "companion-synthetic-1", linked: LINKED, yes: both, no: labOnly },
 };
+// Plan 020, unit RS3: the approved descriptors of plan 020's evidence (reporting's notebook.ts), each on a record the
+// app's own plans wrote (evidence/claims.ts; the question entry as features/question.ts writes it), and the counterclaim
+// card's support, posing and answer in PW1's shapes (evidence/prove.ts's key). Literal items: extractor-notebook.test.ts.
+function nb(build: (r: EvidenceRecord, run: () => void) => void): () => EvidenceEntry[] {
+  return () => {
+    let t = 1796300000000;
+    const r = createRecord({ store: createMemoryStore([], "flooding-model"), now: () => ++t, sessionId: "synthetic-flood-r1", runLifecycle: floodRunLifecycle });
+    r.setRung("a2p1");
+    const runOnce = (): void => {
+      for (const e of run()) r.appendStreamEvent(e);
+    };
+    build(r, runOnce);
+    return [...r.entries()];
+  };
+}
+const put = (r: EvidenceRecord, d: unknown): number => {
+  if (d === null) throw new Error("a plan gave nothing");
+  const e = r.append(d as never);
+  if (e === null) throw new Error("the record refused an entry");
+  return e.seq;
+};
+const claimWithRuns = (r: EvidenceRecord, runs: number[]) => put(r, planNewClaim(r.entries(), { text: "Rain floods.", evidence: runs.map((n) => ({ kind: "run" as const, run: n })) }));
+const counterclaim = (key: string) =>
+  nb((r, runOnce) => {
+    runOnce();
+    const sup = put(r, { kind: "support", intent: "rival", target: "ST-F-005", ladderRung: 6, source: "rules", presenter: "activity", decisionKey: `${key}1:ST-F-005` });
+    const posed = put(r, { kind: "statement", statementId: "ST-F-005", presenter: "activity", words: "w", response: null, supportSeq: sup });
+    put(r, { kind: "statement", statementId: "ST-F-005", posedSeq: posed, response: "disagree", evidence: [{ kind: "run", run: 1 }], prediction: null, assistance: "prompted-content", supportSeq: sup });
+  });
+const NOTEBOOK_CASES: Record<string, { yes: () => EvidenceEntry[]; no: () => EvidenceEntry[] }> = {
+  "wrote-own-question": {
+    yes: nb((r) => put(r, { kind: "question-set", source: "written", activity: null, text: "Why?" })),
+    no: nb((r) => put(r, { kind: "question-set", source: "activity", activity: "a2", text: null })),
+  },
+  "wrote-a-sub-question": {
+    yes: nb((r) => put(r, planSubQuestion(r.entries(), "Does the ground matter?"))),
+    no: nb((r) => put(r, { kind: "question-set", source: "activity", activity: "a2", text: null })),
+  },
+  "attached-a-claim-with-evidence": {
+    yes: nb((r, runOnce) => { runOnce(); claimWithRuns(r, [1]); put(r, planClaimAttach(r.entries(), "claim-1", "question")); }),
+    no: nb((r, runOnce) => { runOnce(); claimWithRuns(r, [1]); }),
+  },
+  "attached-a-claim-resting-on-two-or-more-pieces": {
+    yes: nb((r, runOnce) => { runOnce(); runOnce(); claimWithRuns(r, [1, 2]); put(r, planClaimAttach(r.entries(), "claim-1", "question")); }),
+    no: nb((r, runOnce) => { runOnce(); runOnce(); claimWithRuns(r, [1]); put(r, planClaimAttach(r.entries(), "claim-1", "question")); }),
+  },
+  "detached-a-claim-after-new-evidence": {
+    yes: nb((r, runOnce) => { runOnce(); claimWithRuns(r, [1]); put(r, planClaimAttach(r.entries(), "claim-1", "question")); runOnce(); put(r, planClaimDetach(r.entries(), "claim-1", "question")); }),
+    no: nb((r, runOnce) => { runOnce(); claimWithRuns(r, [1]); put(r, planClaimAttach(r.entries(), "claim-1", "question")); put(r, planClaimDetach(r.entries(), "claim-1", "question")); }),
+  },
+  "made-a-claim-after-investigating": {
+    yes: nb((r, runOnce) => { put(r, planNewClaim(r.entries(), { text: "Rain floods.", evidence: [] })); put(r, planStillInvestigating(r.entries(), "claim-1")); runOnce(); put(r, planClaimEdit(r.entries(), "claim-1", { text: "Rain floods.", evidence: [{ kind: "run", run: 1 }] })); put(r, planMakeClaim(r.entries(), "claim-1")); }),
+    no: nb((r, runOnce) => { runOnce(); claimWithRuns(r, [1]); }),
+  },
+  "marked-a-claim-still-investigating": {
+    yes: nb((r) => { put(r, planNewClaim(r.entries(), { text: "Rain floods.", evidence: [] })); put(r, planStillInvestigating(r.entries(), "claim-1")); }),
+    no: nb((r) => { put(r, planNewClaim(r.entries(), { text: "Rain floods.", evidence: [] })); }),
+  },
+  "revised-a-claim-after-new-evidence": {
+    yes: nb((r, runOnce) => { runOnce(); claimWithRuns(r, [1]); runOnce(); put(r, planClaimEdit(r.entries(), "claim-1", { text: "Rain floods more.", evidence: [{ kind: "run", run: 2 }] })); }),
+    no: nb((r, runOnce) => { runOnce(); claimWithRuns(r, [1]); put(r, planClaimEdit(r.entries(), "claim-1", { text: "Rain floods more.", evidence: [{ kind: "run", run: 1 }] })); }),
+  },
+  "disagreed-with-a-counterclaim-citing-a-run": { yes: counterclaim("R-prove:"), no: counterclaim("R-card:") },
+};
+for (const [id, c] of Object.entries(NOTEBOOK_CASES)) ENTRY_CASES[id] = { page: "a2p1", ...c };
+
 const firedIn = (entries: readonly EvidenceEntry[], page: string, d: string, revisits?: RevisitSource, linked?: LinkedSource, sid = "synthetic-flood-r1") =>
   createFloodExtractor({ revisits, linked }).extract(floodRecord(entries, sid, page)).filter((i) => i.descriptor === d);
 

@@ -374,6 +374,84 @@ export const DESCRIPTORS = [
     bearsOn: [ct("3.2")],
     sims: [F],
   },
+  // ---- Plan 020, unit RS3: plan 020's evidence, approved -------------------------
+  // The owner's decisions review, round 2 (2026-12-09; plan 020, last section,
+  // verbatim: "Decisions review: answers (untouched items = best guess)", RP-1 to
+  // RP-12 untouched): every descriptor proposed on
+  // docs/pedagogy/review/reporting-020-evidence-2026-12-09.md is approved with the
+  // indicators the sheet proposed (`bearsOn` below is the sheet's), except RP-2
+  // (`chose-a-question-to-investigate`, recorded only) and RP-6, split in two:
+  // `detached-a-claim-after-new-evidence` (here, 1.3) and `detached-a-claim` (any
+  // other detach, recorded only; RECORDED_DESCRIPTORS). Ids are the sheet's (RP1's
+  // draft ids), the split's new one the sheet's own alternative name. Added last,
+  // so every row above keeps its order. Made by the shared `notebookDrafts`
+  // (notebook.ts), called by flood's extractor; rule set 3 (rules/ct-rules-3.json)
+  // weighs them. No text is read by any of them.
+  {
+    id: "wrote-own-question",
+    description: "Wrote their own question to explore on a page with no fixed question (the words are not read).",
+    kind: "E5",
+    bearsOn: [ct("1.1")],
+    sims: [F],
+  },
+  {
+    id: "wrote-a-sub-question",
+    description: "Wrote a sub-question under the activity's question (the words are not read).",
+    kind: "E5",
+    bearsOn: [ct("1.1")],
+    sims: [F],
+  },
+  {
+    id: "attached-a-claim-with-evidence",
+    description: "Attached one of their own claims, with its evidence, to the question or to a sub-question (target, evidence and stance named on the item).",
+    kind: "E4",
+    bearsOn: [ct("3.2"), ct("2.2")],
+    sims: [F],
+  },
+  {
+    id: "attached-a-claim-resting-on-two-or-more-pieces",
+    description: "Attached one of their own claims to the question or a sub-question while it rested on two or more pieces of evidence.",
+    kind: "E4",
+    bearsOn: [ct("2.1")],
+    sims: [F],
+  },
+  {
+    // RP-6, first half: the detach with a completed run of the page, or a saved
+    // item attached against the claim, between its attach and the detach.
+    id: "detached-a-claim-after-new-evidence",
+    description: "Took one of their own claims off the question or a sub-question after a run completed or evidence was attached against it since they attached it (facet since names which; evidenceThen none when its last evidence had been removed).",
+    kind: "E6",
+    bearsOn: [ct("1.3")],
+    sims: [F],
+  },
+  {
+    id: "made-a-claim-after-investigating",
+    description: "Turned an \"I think\" of their own into an \"I claim\" (Make this a Claim) once it had evidence.",
+    kind: "E6",
+    bearsOn: [ct("3.2"), ct("1.3")],
+    sims: [F],
+  },
+  {
+    id: "marked-a-claim-still-investigating",
+    description: "Turned an \"I claim\" of their own with no evidence yet into an \"I think\" (Still investigating).",
+    kind: "E6",
+    bearsOn: [ct("1.1")],
+    sims: [F],
+  },
+  {
+    id: "revised-a-claim-after-new-evidence",
+    description: "Edited a claim of their own after new evidence came in since its previous version (facet after: a completed run, a piece attached).",
+    kind: "E6",
+    bearsOn: [ct("1.3")],
+    sims: [F],
+  },
+  {
+    id: "disagreed-with-a-counterclaim-citing-a-run",
+    description: "Answered a counterclaim put to them in the counterclaim card by disagreeing and citing a run (facet reason: given when they wrote one).",
+    kind: "E4",
+    bearsOn: [ct("3.1")],
+    sims: [F],
+  },
 ] as const satisfies readonly Descriptor[];
 
 export type DescriptorId = (typeof DESCRIPTORS)[number]["id"];
@@ -424,6 +502,26 @@ export const RECORDED_DESCRIPTORS = [
     sims: BOTH,
     asWritten: false,
   },
+  // Plan 020, unit RS3: the owner's decisions review, round 2 (2026-12-09), RP-2
+  // and RP-6 at their best guesses (docs/pedagogy/review/reporting-020-evidence-2026-12-09.md,
+  // 1b and 4a). Made by notebook.ts; described by facets only.
+  {
+    id: "chose-a-question-to-investigate",
+    description: "Chose one of the activity questions to investigate from the list offered (facet activity; shown as chosen; no rule reads it).",
+    kind: "E1",
+    bearsOn: [],
+    sims: [F],
+    asWritten: false,
+  },
+  {
+    // RP-6, second half: every detach that is not `detached-a-claim-after-new-evidence`.
+    id: "detached-a-claim",
+    description: "Took one of their own claims off the question or a sub-question with no run completed and no evidence attached against it since they attached it (facet since: new-version when a new version came between; evidenceThen none when its last evidence had been removed; shown as recorded; no rule reads it).",
+    kind: "E6",
+    bearsOn: [],
+    sims: [F],
+    asWritten: false,
+  },
 ] as const satisfies readonly RecordedDescriptor[];
 
 export type RecordedDescriptorId = (typeof RECORDED_DESCRIPTORS)[number]["id"];
@@ -456,97 +554,13 @@ export interface DraftDescriptor {
   readonly status: "draft";
 }
 
+// Plan 020, unit RS3: empty. The ten drafts RP1 entered here were answered by the
+// owner's decisions review, round 2 (2026-12-09): eight moved into DESCRIPTORS
+// (one of them, RP-6, split: `detached-a-claim-after-new-evidence`), and
+// `chose-a-question-to-investigate` and `detached-a-claim` into
+// RECORDED_DESCRIPTORS. The list, its item kind (items.ts, DraftItem) and the
+// dashboard's draft section stay for the next proposal.
 export const DRAFT_DESCRIPTORS = [
-  {
-    id: "wrote-own-question",
-    description: "Wrote their own question to explore on a page with no fixed question (the words are not read).",
-    kind: "E5",
-    bearsOn: [],
-    proposed: [ct("1.1")],
-    sims: [F],
-    status: "draft",
-  },
-  {
-    id: "chose-a-question-to-investigate",
-    description: "Chose one of the activity questions to investigate from the list offered.",
-    kind: "E1",
-    bearsOn: [],
-    proposed: [],
-    sims: [F],
-    status: "draft",
-  },
-  {
-    id: "wrote-a-sub-question",
-    description: "Wrote a sub-question under the activity's question (the words are not read).",
-    kind: "E5",
-    bearsOn: [],
-    proposed: [ct("1.1")],
-    sims: [F],
-    status: "draft",
-  },
-  {
-    id: "attached-a-claim-with-evidence",
-    description: "Attached one of their own claims, with its evidence, to the question or to a sub-question (target, evidence and stance named on the item).",
-    kind: "E4",
-    bearsOn: [],
-    proposed: [ct("3.2"), ct("2.2")],
-    sims: [F],
-    status: "draft",
-  },
-  {
-    id: "attached-a-claim-resting-on-two-or-more-pieces",
-    description: "Attached one of their own claims to the question or a sub-question while it rested on two or more pieces of evidence.",
-    kind: "E4",
-    bearsOn: [],
-    proposed: [ct("2.1")],
-    sims: [F],
-    status: "draft",
-  },
-  {
-    id: "detached-a-claim",
-    description: "Took one of their own claims off the question or a sub-question (facet since names what came in between: a new version, a completed run, evidence attached against it; evidenceThen none when its last evidence had been removed).",
-    kind: "E6",
-    bearsOn: [],
-    proposed: [ct("1.3")],
-    sims: [F],
-    status: "draft",
-  },
-  {
-    id: "made-a-claim-after-investigating",
-    description: "Turned an \"I think\" of their own into an \"I claim\" (Make this a Claim) once it had evidence.",
-    kind: "E6",
-    bearsOn: [],
-    proposed: [ct("3.2"), ct("1.3")],
-    sims: [F],
-    status: "draft",
-  },
-  {
-    id: "marked-a-claim-still-investigating",
-    description: "Turned an \"I claim\" of their own with no evidence yet into an \"I think\" (Still investigating).",
-    kind: "E6",
-    bearsOn: [],
-    proposed: [ct("1.1")],
-    sims: [F],
-    status: "draft",
-  },
-  {
-    id: "revised-a-claim-after-new-evidence",
-    description: "Edited a claim of their own after new evidence came in since its previous version (facet after: a completed run, a piece attached).",
-    kind: "E6",
-    bearsOn: [],
-    proposed: [ct("1.3")],
-    sims: [F],
-    status: "draft",
-  },
-  {
-    id: "disagreed-with-a-counterclaim-citing-a-run",
-    description: "Answered a counterclaim put to them in the counterclaim card by disagreeing and citing a run (facet reason: given when they wrote one).",
-    kind: "E4",
-    bearsOn: [],
-    proposed: [ct("3.1")],
-    sims: [F],
-    status: "draft",
-  },
 ] as const satisfies readonly DraftDescriptor[];
 
 export type DraftDescriptorId = (typeof DRAFT_DESCRIPTORS)[number]["id"];

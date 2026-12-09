@@ -333,6 +333,11 @@
      "tier": "edit",
      "works": true
     },
+    "caption": {
+     "tier": "edit",
+     "works": false,
+     "reason": "refused by the dispatcher: a caption is drawn only by a page tour (features/tour-captions.ts, tour=1)"
+    },
     "familyEnter": {
      "tier": "indicate",
      "works": true
@@ -371,6 +376,10 @@
     },
     "siblingPointAt": {
      "tier": "indicate",
+     "works": true
+    },
+    "changeMyMind": {
+     "tier": null,
      "works": true
     }
    }
@@ -621,6 +630,11 @@
      "tier": "edit",
      "works": true
     },
+    "caption": {
+     "tier": "edit",
+     "works": false,
+     "reason": "refused by the dispatcher: a caption is drawn only by a page tour (features/tour-captions.ts, tour=1)"
+    },
     "familyEnter": {
      "tier": "indicate",
      "works": true
@@ -659,6 +673,10 @@
     },
     "siblingPointAt": {
      "tier": "indicate",
+     "works": true
+    },
+    "changeMyMind": {
+     "tier": null,
      "works": true
     }
    }
@@ -1037,6 +1055,11 @@
      "tier": "edit",
      "works": true
     },
+    "caption": {
+     "tier": "edit",
+     "works": false,
+     "reason": "refused by the dispatcher: a caption is drawn only by a page tour (features/tour-captions.ts, tour=1)"
+    },
     "familyEnter": {
      "tier": "indicate",
      "works": true
@@ -1075,6 +1098,10 @@
     },
     "siblingPointAt": {
      "tier": "indicate",
+     "works": true
+    },
+    "changeMyMind": {
+     "tier": null,
      "works": true
     }
    }

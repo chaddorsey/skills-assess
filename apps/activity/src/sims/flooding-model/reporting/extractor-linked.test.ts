@@ -25,8 +25,11 @@ const line = (i: EvidenceItem): string =>
 const linkedLines = (items: readonly EvidenceItem[]): string[] => items.filter((i) => i.descriptor === D).map(line);
 
 describe("the descriptor (the owner's words, rubric 3.2)", () => {
-  it("is the last row of DESCRIPTORS: E4, critical-thinking 3.2, flood's, in the owner's words verbatim", () => {
-    const d = DESCRIPTORS.at(-1)!;
+  // Plan 020, unit RS3: plan 020's nine approved rows now follow it, so it is the row before them. Was: title "is the
+  // last row of DESCRIPTORS: ...", `DESCRIPTORS.at(-1)`.
+  it("is the row before plan 020's nine: E4, critical-thinking 3.2, flood's, in the owner's words verbatim", () => {
+    const d = DESCRIPTORS.at(-10)!;
+    expect(DESCRIPTORS.at(-9)!.id).toBe("wrote-own-question");
     expect([d.id, d.kind, d.bearsOn.map((b) => `${b.framework}/${b.indicator}`).join(","), d.sims.join(",")]).toEqual([D, "E4", "critical-thinking/3.2", "flooding-model"]);
     expect(d.description).toBe("Attached evidence from the Lab water model and from the Flood Explorer to one idea, for a mechanism and the effect it explains");
   });

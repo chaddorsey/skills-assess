@@ -32,7 +32,16 @@
 // the student can act at any moment, and the act itself is what stops it.
 //
 // Words: a tour script has only wordless actions (a test asserts it against
-// ACTION_SPECS' `words` flag). While a tour waits or plays, `busy()` is true,
+// ACTION_SPECS' `words` flag). Plan 020, unit FR2 (the owner's G-2 B, round 3,
+// reversing plan 009 amendment 12 and plan 019 OD11 for approved caption rows
+// only): the one exception is `caption` whose row is one of the page's approved
+// caption rows (`captions.rows(page)`; features/tour-captions.ts); its words
+// are the row's, never free text. The tour draws a caption itself
+// (`captions.show`) and dispatches nothing for it, so it writes no record
+// entry; it is cleared at the next caption and when the tour ends. Without
+// `captions` (every page without tour=1 never gets here; and a simulation whose
+// curriculum has no caption table) a caption is not admitted, exactly as before.
+// While a tour waits or plays, `busy()` is true,
 // and the engine (engine/index.ts, option `busy`) starts nothing, asks nothing
 // and poses nothing, and refuses a proposal's start; when it ends `onIdle`
 // lets the engine read the record again, and the existing rule alone governs
@@ -46,7 +55,7 @@
 // armed across a page change until it fires.
 //
 // Debug: window.__hazbot.tour.status() (plain data).
-import { ACTION_SPECS, WILDFIRE_STUDENT_ACTS, type SimScripts, type SimVocabulary, type StreamEvent, type EvidenceEntry } from "@hazbot/contracts";
+import { ACTION_SPECS, WILDFIRE_STUDENT_ACTS, type Action, type SimScripts, type SimVocabulary, type StreamEvent, type EvidenceEntry } from "@hazbot/contracts";
 import type { EventStreamPort, Timers } from "../actions/holds";
 import { statementSignals } from "../engine/facts/statements";
 import { parseScript, type Script } from "../sources/script/language";
@@ -66,12 +75,24 @@ export const DEFAULT_STUDENT_ACTS: readonly string[] = WILDFIRE_STUDENT_ACTS;
 export const isStudentAct = (name: string, acts: ReadonlySet<string> | readonly string[] = DEFAULT_STUDENT_ACTS): boolean =>
   name.endsWith("Clicked") || ("has" in acts ? acts.has(name) : acts.includes(name));
 
-// True when every action of the script is wordless (ACTION_SPECS `words`).
-export function wordlessOnly(script: Script): boolean {
-  return script.steps.every((s) =>
-    s.kind === "on" ? s.steps.every((t) => t.kind !== "action" || !ACTION_SPECS[t.action.type].words) : s.kind !== "action" || !ACTION_SPECS[s.action.type].words,
-  );
+// True when every action of the script is wordless (ACTION_SPECS `words`). Plan 020, unit FR2: or a `caption` whose
+// row is in `captionRows` (the page's approved caption rows); any other word-bearing action, or a caption of another row,
+// is refused. Absent `captionRows`: none, so every caption is refused (was: `wordlessOnly(script)`, unchanged for a
+// script without a caption).
+export function wordlessOnly(script: Script, captionRows: ReadonlySet<string> = new Set()): boolean {
+  const ok = (a: Action): boolean => !ACTION_SPECS[a.type].words || (a.type === "caption" && captionRows.has(a.row));
+  return script.steps.every((s) => (s.kind === "on" ? s.steps.every((t) => t.kind !== "action" || ok(t.action)) : s.kind !== "action" || ok(s.action)));
 }
+
+// Plan 020, unit FR2: how a tour shows its captions (features/tour-captions.ts).
+export interface TourCaptions {
+  // The rows a caption on `page`'s tour may name (its approved caption rows).
+  rows(page: string): ReadonlySet<string>;
+  // Draws the row's words beside the anchor (replacing any caption showing).
+  show(anchor: string, row: string): void;
+  clear(why: string): void;
+}
+const DONE: DispatchHandleLike = { accepted: Promise.resolve(), completed: Promise.resolve() };
 
 export type TourEnd = "finished" | "stopped" | "left" | "failed";
 export interface TourVisit {
@@ -114,6 +135,8 @@ export interface TourOptions {
   readonly timers?: Timers;
   // How work started from a record or stream listener is deferred (tests may pass a synchronous one).
   readonly defer?: (fn: () => void) => void;
+  // Plan 020, unit FR2: the page's tour captions (tour-captions.ts). Absent: no caption is admitted.
+  readonly captions?: TourCaptions;
 }
 
 export interface Tour {
@@ -152,6 +175,8 @@ export function createTour(o: TourOptions): Tour {
       if (wasPlaying) tidy(c.owner);
     }
     state = "idle";
+    // Plan 020, unit FR2: a caption ends with its tour, however it ends.
+    o.captions?.clear(`the tour ${how}`);
     patch(c.index, { end: how, stoppedBy: by, endSeq: visits[c.index]!.startSeq === null ? null : lastSeq() });
     if (notify) o.onIdle?.();
   };
@@ -172,13 +197,22 @@ export function createTour(o: TourOptions): Tour {
       () => {
         if (disposed || current?.token !== mine || state !== "waiting") return;
         const parsed = parseScript(text, o.vocabulary);
-        if (!parsed.ok || !wordlessOnly(parsed.script)) {
+        if (!parsed.ok || !wordlessOnly(parsed.script, o.captions?.rows(page))) {
           end("failed");
           return;
         }
         patch(index, { startSeq: lastSeq() });
         state = "playing";
-        const run = runScript(parsed.script, { dispatch: o.dispatch, stream: o.stream, cancelOwner: o.cancelOwner, owner, ...(o.timers ? { timers: o.timers } : {}) });
+        // Plan 020, unit FR2: a caption is drawn here, never dispatched (no record entry); every other action as before.
+        const captions = o.captions;
+        const dispatch = captions
+          ? (request: ScriptRequest): DispatchHandleLike => {
+              if (request.action.type !== "caption") return o.dispatch(request);
+              if (current?.token === mine) captions.show(request.action.anchor, request.action.row);
+              return DONE;
+            }
+          : o.dispatch;
+        const run = runScript(parsed.script, { dispatch, stream: o.stream, cancelOwner: o.cancelOwner, owner, ...(o.timers ? { timers: o.timers } : {}) });
         current.run = run;
         void run.done.then((r) => {
           if (r.completed && current?.token === mine) end("finished");

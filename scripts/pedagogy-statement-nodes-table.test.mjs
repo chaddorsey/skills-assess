@@ -139,7 +139,13 @@ test('flood: one row per node of the approved flood statements; counts equal the
   }
   // shown-by: every flood edge with a flood page id is carried, none with a predicate.
   const pageIds = new Set(j(path.join(path.dirname(DEFAULT_OUT), '..', '..', '..', '..', 'apps', 'activity', 'src', 'sims', 'flooding-model', 'pages.json')).map((p) => p.id));
-  const shown = m.edges.filter((e) => e.type === 'shown-by' && nodes.has(e.from) && /^lesson:F:(a\d+p\d+)$/.test(e.page ?? '') && pageIds.has(e.page.slice(-4)));
+  // Plan 020, unit PA3 (named edit; was: an edge counted when its page is in pages.json): a retired page's edge
+  // (a4p7, a5p4) is carried on the page that now serves it (contracts FLOOD_RETIRED_PAGES), once per node, page and
+  // observable.
+  const RETIRED = { a4p7: 'a4p5', a5p4: 'a5p5' };
+  const served = (e) => RETIRED[e.page.slice(-4)] ?? e.page.slice(-4);
+  const shownAll = m.edges.filter((e) => e.type === 'shown-by' && nodes.has(e.from) && /^lesson:F:(a\d+p\d+)$/.test(e.page ?? '') && pageIds.has(served(e)));
+  const shown = [...new Set(shownAll.map((e) => JSON.stringify([e.from, served(e), e.observable])))];
   assert.equal([...t.matchAll(/predicate: null,/g)].length, shown.length);
   assert.ok(!/predicate: "/.test(t));
   assert.ok(!/=>|function/.test(t));

@@ -14,9 +14,10 @@
 //   slots repeats ids as stand-ins, e.g. `family=chick,crocodile,rabbit,chick,rabbit`.
 //
 // `family=1` means the three built characters.
-import { FamilyCharacter, SIGN_DEFAULTS, posedVertices, type FamilyAssetUrls, type Hand } from "@hazbot/stage";
-import { type IdeaId, type Point, type SiblingId, type Sign, type SignLayout } from "@hazbot/contracts";
+import { FamilyCharacter, SIGN_DEFAULTS, posedVertices, setUpTable, type FamilyAssetUrls, type Hand, type TableSetup } from "@hazbot/stage";
+import { type ActionRequest, type IdeaId, type TableEntrance, type Point, type SiblingId, type Sign, type SignLayout } from "@hazbot/contracts";
 import type { FamilyOps, SignOrigin, SignPick } from "../actions/dispatcher";
+import { approvedSignWords } from "../actions/sign-words";
 import type { FeatureContext } from "../main";
 import type { Hazbot } from "./hazbot";
 import type { Surface } from "../surface";
@@ -112,7 +113,11 @@ export interface DeliberateReport {
 type Rect = { x: number; y: number; w: number; h: number };
 type LayoutReport = { cols: number; rows: number; px: number; overflow: boolean } | null;
 
-export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazbot>, value: string): Promise<Family> {
+// Plan 021, unit T2: the page's single gate, for the debug handle's `changeMyMind` (main.ts passes
+// `actions.dispatcher.dispatch`). Absent, the handle's `changeMyMind` reports that it cannot dispatch.
+export type FamilyGate = (request: ActionRequest) => { readonly accepted: Promise<unknown>; readonly completed: Promise<unknown> };
+
+export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazbot>, value: string, gate?: FamilyGate): Promise<Family> {
   const ids = parseFamily(value);
   const hazbot = await hazbotReady;
   const surface: Surface = ctx.surface;
@@ -255,6 +260,28 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     });
   // Plan 008, unit A4: each slot's last sign text layout (its text px), for measuring.
   const signLayouts: LayoutReport[] = members.map(() => null);
+  // Plan 021, unit T2: each slot's table set-up (changeMyMind), with the idea on its sign and the action that
+  // put it up; null when none, or once it has ended (packed, cancelled, superseded by a move or an entrance).
+  const tables: ({ setup: TableSetup; idea: IdeaId; origin: SignOrigin } | null)[] = members.map(() => null);
+  const tableOf = (i: number): TableSetup | null => {
+    const t = tables[i];
+    if (!t) return null;
+    if (members[i]!.activeRoutine !== t.setup) {
+      tables[i] = null;
+      return null;
+    }
+    return t.setup;
+  };
+  // The union of a table set-up's rectangles (table, cloth, sign) on screen, or null when none is drawn.
+  const tableRect = (i: number): Rect | null => {
+    const t = tableOf(i);
+    if (!t) return null;
+    const rs = Object.values(t.rects()).filter((r): r is Rect => r !== null);
+    if (rs.length === 0) return null;
+    const x = Math.min(...rs.map((r) => r.x));
+    const y = Math.min(...rs.map((r) => r.y));
+    return { x, y, w: Math.max(...rs.map((r) => r.x + r.w)) - x, h: Math.max(...rs.map((r) => r.y + r.h)) - y };
+  };
   const overlaps = () => {
     const b = boardRects();
     const out: { a: number; b: number; area: number }[] = [];
@@ -645,6 +672,9 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   };
   const EVIDENCE_LOOK_MS = 900;
 
+  // Plan 021, unit T2: the debug handle's free ideas (`idea-<n>`), counted on this page.
+  let freeIdeas = 0;
+
   // Debug handle (window.__hazbot.family), for tests and for looking: every
   // call returns plain data.
   ctx.debug.family = {
@@ -757,6 +787,44 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
         huddle: huddleSpots(),
       };
     },
+    /**
+     * Plan 021, unit T2: the table set-up as an action, through the page's single gate as source `script`:
+     * `{ statement: "ST-…" }` puts that statement's approved sign words on the table's sign (idea = the id);
+     * `{ text }` a custom message (idea = a fresh `idea-<n>`). Resolves with the dispatch outcome (plain data)
+     * once accepted or refused, or once completed with `{ wait: true }`. An id in no approved table is not
+     * dispatched: `{ ok: false, code: "no-approved-words" }`. Amendment 1: `{ entrance }` in either form,
+     * "walkOn" (default) or "inPlace".
+     */
+    changeMyMind: async (
+      sibling: SiblingId,
+      what: ({ statement: string } | { text: string }) & { entrance?: TableEntrance },
+      opts: { wait?: boolean } = {},
+    ) => {
+      if (!gate) return { ok: false, code: "no-gate", reason: "this family was mounted without the page's dispatcher" };
+      let idea: string;
+      let text: string;
+      if ("statement" in what) {
+        const words = approvedSignWords(what.statement);
+        if (words === null) return { ok: false, code: "no-approved-words", reason: `${what.statement} is in no approved statement table` };
+        idea = what.statement;
+        text = words;
+      } else {
+        idea = `idea-${++freeIdeas}`;
+        text = what.text;
+      }
+      const entrance: TableEntrance = what.entrance ?? "walkOn";
+      const h = gate({ source: "script", action: { type: "changeMyMind", presenter: "sibling", sibling, idea, text, entrance } });
+      return JSON.parse(JSON.stringify(await (opts.wait ? h.completed : h.accepted))) as unknown;
+    },
+    /** Plan 021, unit T2: each slot's table set-up (phase, idea, the dispatched seq, rectangles), null when none. */
+    tables: () =>
+      members.map((_, i) => {
+        const t = tableOf(i);
+        const tag = tables[i];
+        if (!t || !tag) return null;
+        const r = t.rects();
+        return { phase: t.phase, idea: tag.idea, seq: tag.origin.seq, text: t.text, overflow: t.layout.overflow, px: t.layout.px, rects: JSON.parse(JSON.stringify(r)) as unknown };
+      }),
   };
 
   // Slots follow the layout.
@@ -869,6 +937,52 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     pointAt(sibling, point) {
       void memberOf(sibling)?.pointAt(point.x, point.y);
     },
+    // Plan 021, unit T2: the table set-up. The sibling's held sign (if any) goes (the routine puts it away), so
+    // its slot no longer shows a pickable sign: the pick is closed if that sign was in it, and the slot's shown
+    // text and origin are cleared. One table per sibling: a second set-up for the same sibling replaces the
+    // first (packed up, then the new one is set up: unit T4, below). Centred on the simulation frame,
+    // feet on the family's ground line (slotsOver's `ground`, with the page's `familyGround`). Amendment 1: the
+    // entrance is passed through (`inPlace`: the routine sets up where the sibling stands and ignores `centre`).
+    changeMyMind(sign, origin, entrance) {
+      const i = slotOf(sign.sibling);
+      const c = members[i]!;
+      if (pickLayer && shown?.texts[i] != null) closePick();
+      if (shown) shown.texts[i] = null;
+      origins[i] = null;
+      const b = pickButton(i);
+      if (b) b.hidden = true;
+      // Unit T4 (docs/completion/021-T4.md): the set-up is kept inside the simulation frame (`within`), and a table
+      // already standing is packed up first (its puff, 0.6 s) instead of vanishing in one frame; under reduced
+      // motion it goes at once, as before. If the packing is itself cut short (the sibling was sent elsewhere),
+      // the new table is not set up.
+      const start = (): TableSetup => {
+        const sim = surface.rectOf("sim");
+        const centre = slotsOver(sim, 1, slotOptions)[0]!;
+        const setup = setUpTable(c, { text: sign.text, centre, entrance, within: { left: sim.x, right: sim.x + sim.width } });
+        tables[i] = { setup, idea: sign.idea, origin };
+        return setup;
+      };
+      const old = tableOf(i);
+      if (old && !reduced) {
+        let cancelled = false;
+        let setup: TableSetup | null = null;
+        const done = old.pack().then((packed) => {
+          if (cancelled || !packed) return false;
+          setup = start();
+          return setup.done;
+        });
+        return {
+          done,
+          cancel: () => {
+            cancelled = true;
+            (setup ?? old).cancel();
+          },
+        };
+      }
+      old?.cancel();
+      const setup = start();
+      return { done: setup.done, cancel: () => setup.cancel() };
+    },
   };
 
   return {
@@ -878,8 +992,13 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     deliberate: (texts, opts) => deliberate(texts, opts),
     ...ops,
     bodies: () => bodies(),
+    // Plan 021, unit T2: a sibling at a table holds no sign; its entry is the table set-up's rectangle (the
+    // union of table, cloth and sign), so Hazbot's stand-aside keeps clear of it. One entry per member, as before.
     boards: () =>
-      boardRects().map((r, i) => (r && !members[i]!.offstage ? { x: r.x, y: r.y, width: r.w, height: r.h } : null)),
+      boardRects().map((r0, i) => {
+        const r = r0 ?? tableRect(i);
+        return r && !members[i]!.offstage ? { x: r.x, y: r.y, width: r.w, height: r.h } : null;
+      }),
     onPick(listener) {
       pickListeners.add(listener);
       return () => {

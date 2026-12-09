@@ -427,7 +427,8 @@ function mountWithContext(
     content = null;
   }
   const { deck, member, curriculum } = choice;
-  const slides = resolveDeck(deck, member, curriculum, search, content !== null);
+  // Plan 020, unit FR2: the question card carries the framing lines of the page entered (`page`).
+  const slides = resolveDeck(deck, member, curriculum, search, content !== null, page);
   const words = stepperWords(member, curriculum, search);
   const openingState = content ? createOpeningState(record, content, form) : null;
   const deckState = createContextState(record, deck.id, form, "entry");

@@ -41,6 +41,10 @@ export interface ContextSlide {
   readonly alt?: string;
   // Shown only when the opening's clip is not in the same modal (the sheet's best guess for Activity 1, slide 1).
   readonly withoutClip?: boolean;
+  // Plan 020, unit FR2: wording row ids shown after `sentences` only where the page has a model tab (the curriculum's
+  // `companions` declares one for the page and `companion=` names only declared ones: W-FR-open-aff-3, "try the Lab
+  // tab"). Absent: none.
+  readonly companionSentences?: readonly string[];
 }
 
 // `activity`: an activity's deck, on its first app page, ending on the central question card.
@@ -57,15 +61,34 @@ export interface ContextDeck {
   readonly page: string;
   readonly slides: readonly ContextSlide[];
   // An activity deck's last card: the activity id (a<n>) whose approved central question it shows, read from the
-  // curriculum's `questions` member (K16, plan 020 unit CQ1), so the five questions are stored once; null for a page
-  // card or the open deck.
+  // curriculum's `questions` member (K16, plan 020 unit CQ1), so the five questions are stored once; null for the open
+  // deck. Plan 020, unit FR2 (G-4 A, round 3): a page card may name its activity too, and then ends on the same card.
   readonly question: string | null;
   // The pages whose re-open control re-opens this deck (an activity's pages; the open page). Absent or empty: none.
   readonly reopenOn?: readonly string[];
 }
 
+// Plan 020, unit FR2 (docs/pedagogy/review/framing-flood-2026-12-09.md; plan 020, "Owner's decisions review, round 3"):
+// the framing lines of the activity pages, by the page they show on. Every entry is a wording row id (W-FR-*), shown only
+// as features/scaffold-words.ts allows.
+export interface ContextTourCaption {
+  // The anchor the tour step rings (`pulse <anchor>`): the caption is shown at the first step that rings it.
+  readonly anchor: string;
+  readonly row: string;
+}
+export interface ContextFraming {
+  // G-1 A: page -> the lines under the central question on the question card of the deck shown on that page (its frame
+  // line or lines, then any invitation line, G-3 A). Read by features/context.ts, only with context=1.
+  readonly cards: { readonly [page: string]: readonly string[] };
+  // G-2 B (the owner's change): page -> the caption rows on that page's tour (`tour-<page>`). Read by
+  // features/tour-captions.ts, only with tour=1. A page with no tour has none.
+  readonly tourCaptions: { readonly [page: string]: readonly ContextTourCaption[] };
+}
+
 export interface CurriculumContext {
   readonly decks: readonly ContextDeck[];
+  // Plan 020, unit FR2: the framing lines (above). Absent: no frame line and no tour caption.
+  readonly framing?: ContextFraming;
   // The member's own wording rows (W-CX-*), read before the curriculum's K5 table and the common table.
   readonly wording: readonly ScaffoldWordRow[];
   // The deck's controls, as wording row ids.

@@ -48,6 +48,7 @@
         "setPrompt",
         "clearPrompt",
         "nextPage",
+        "caption",
         "familyEnter",
         "familyLeave",
         "familyDeliberate",
@@ -57,7 +58,8 @@
         "raiseSign",
         "siblingReact",
         "siblingLookAt",
-        "siblingPointAt"
+        "siblingPointAt",
+        "changeMyMind"
       ]
     },
     "predicate": {
@@ -662,6 +664,33 @@
           "type": "object",
           "required": [
             "type",
+            "presenter",
+            "anchor",
+            "row"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "caption"
+            },
+            "presenter": {
+              "enum": [
+                "activity"
+              ]
+            },
+            "anchor": {
+              "$ref": "#/$defs/anyAnchorId"
+            },
+            "row": {
+              "type": "string",
+              "pattern": "^W[0-9]*(-[A-Za-z0-9]+)+$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
             "siblings"
           ],
           "additionalProperties": false,
@@ -986,6 +1015,51 @@
             },
             "target": {
               "$ref": "#/$defs/target"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "sibling",
+            "idea",
+            "text",
+            "entrance"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "changeMyMind"
+            },
+            "presenter": {
+              "enum": [
+                "sibling"
+              ]
+            },
+            "sibling": {
+              "enum": [
+                "chick",
+                "crocodile",
+                "rabbit"
+              ]
+            },
+            "idea": {
+              "type": "string",
+              "pattern": "^(ST-[A-Z]+-\\d{3}|PROP-[A-Z]+-[A-Z]\\d+|idea-\\d+)$"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "\\S"
+            },
+            "entrance": {
+              "enum": [
+                "walkOn",
+                "inPlace"
+              ]
             }
           }
         }

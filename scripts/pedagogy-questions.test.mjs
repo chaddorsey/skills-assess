@@ -56,9 +56,11 @@ import { VARIABLES_AUTHORED, VARIABLES_TS_OUT, checkVariables, renderVariablesTs
 
 const varsDoc = () => JSON.parse(read(VARIABLES_AUTHORED));
 
-test('OX3: the keyword table passes its checks, is PROPOSED, and its committed output is current; two runs give identical bytes', () => {
+// Named edit (plan 020, "Owner's decisions review, round 3 (2026-12-09, verbatim)", item OX3 keyword table: approved as
+// drafted): the status is APPROVED (was PROPOSED); the stems are unchanged.
+test('OX3: the keyword table passes its checks, is APPROVED (plan 020 round 3), and its committed output is current; two runs give identical bytes', () => {
   assert.deepEqual(checkVariables(varsDoc(), starterVariables()), []);
-  assert.equal(varsDoc().status, 'PROPOSED');
+  assert.equal(varsDoc().status, 'APPROVED');
   assert.equal(read(VARIABLES_TS_OUT), renderVariablesTs(varsDoc()));
   assert.equal(build().varsTs, build().varsTs);
   assert.equal(build().varsTs, read(VARIABLES_TS_OUT));

@@ -89,6 +89,10 @@
 //    drawn); above the buttons, W3-question. Each through `scaffoldWording` with the page's search from the option
 //    `revisit` (TD5): with W3 still a draft and no `drafts=1`, none is drawn and the card is exactly a plain posing's
 //    card. The answer, the evidence request and "Why?" are the card's own (I2's options). Nothing judges the reply.
+//  - Plan 021, unit OX9 (docs/completion/021-OX9.md; the owner's OX-D13 answer, 2026-12-09: "Pushed cards should be
+//    able to be testable as well"): `offerTest` adds a "Test this" button beside Close on an answered card (any
+//    answer), in the "ask" mode. Its press hands the statement's id, posing and words to the offer; the card records
+//    nothing for it. Never offered (wildfire, flood without the claim cards or without the W-CT words): exactly as before.
 //
 // The first half of the file is pure (no DOM) and is what most tests cover.
 import {
@@ -392,6 +396,22 @@ export interface StatementCard {
   // Plan 018, unit I4: poses `id` as `pose` does and shows the earlier stance beside the new run (`view`), each line
   // only when its W3 words may be shown (option `revisit`). Null, appending nothing, for an id the table does not hold.
   poseRevisit(id: string, view: RevisitView, supportSeq?: number | null): { readonly statementId: string; readonly posedSeq: number } | null;
+  // Plan 020, unit CC1 (docs/completion/020-CC1.md): puts the card, now and from now on, in `region` instead of the one
+  // it was made with (the shown card, if any, is moved: the same element, its listeners and state kept). Called only by
+  // features/claim-dock.ts, with notebook=1. Optional so that a test's stand-in card need not have it.
+  moveTo?(region: HTMLElement): void;
+  // Plan 021, unit OX9 ("Test this" on pushed cards; docs/completion/021-OX9.md): offers, from now on, a "Test this"
+  // button on an answered card (any answer), beside Close, in the "ask" mode; null withdraws it. Called only by
+  // features/claim-test.ts, when the claim cards are mounted and the W-CT words may be shown. Never called: the card's
+  // DOM is exactly as before. Optional so that a test's stand-in card need not have it.
+  offerTest?(offer: TestOffer | null): void;
+}
+
+// Plan 021, unit OX9: what "Test this" shows and what its press calls (with the statement's id, its posing and its
+// words as the card shows them; the words are for display beside the new card's box, never for the record).
+export interface TestOffer {
+  readonly label: { readonly text: string; readonly draft: boolean };
+  onTest(t: { readonly statementId: string; readonly posedSeq: number; readonly words: string }): void;
 }
 
 // Plan 018, unit I4: what a brought-back card shows beside the statement. The caller (features/flood-statement.ts)
@@ -608,6 +628,10 @@ export function createStatementCard(
   options: StatementCardOptions = {},
 ): StatementCard {
   let live: Live | null = null;
+  // Plan 021, unit OX9: "Test this", when offered (offerTest).
+  let testOffer: TestOffer | null = null;
+  // Plan 020, unit CC1: where the card is put (`moveTo` changes it; docs/completion/020-CC1.md). Until then, `region`.
+  let host: HTMLElement = region;
   // Plan 019, unit F2: the W rows from the option's table (absent: the default, as before).
   const wordsOf = (id: string, search: string) => wordsIn(id, search, options.wording);
   const completedChoices: (entries: readonly EvidenceEntry[]) => readonly RunChoice[] = options.runChoices ?? wildfireRunChoices;
@@ -738,6 +762,23 @@ export function createStatementCard(
 
     const status = el("p", { class: "statement-card-status", role: "status", "aria-live": "polite", "data-testid": "statement-status" });
     const close = el("button", { type: "button", class: "statement-card-close", "data-testid": "statement-close", hidden: "" }, W.close);
+    // Plan 021, unit OX9: "Test this", made only while offered (so a card never offered it has exactly its old DOM).
+    let testButton: HTMLButtonElement | null = null;
+    const syncTest = (answered: boolean): void => {
+      if (testOffer === null) {
+        testButton?.remove();
+        testButton = null;
+        return;
+      }
+      if (testButton === null) {
+        const b = el("button", { type: "button", class: "statement-card-test", "data-testid": "statement-test" });
+        setWords(b, testOffer.label);
+        b.addEventListener("click", () => testOffer?.onTest({ statementId: posing.statementId, posedSeq: posing.seq, words }));
+        close.before(b);
+        testButton = b;
+      }
+      testButton.hidden = !answered || state.mode !== "ask";
+    };
 
     // Plan 018, I2: the "Why?" box, built only when its prompt, Save and Skip may all be shown (TD5).
     const aw = options.askWhy;
@@ -777,7 +818,7 @@ export function createStatementCard(
     // Plan 018, I4: the brought-back card's lines, each only when its W3 words may be shown (TD5).
     const rv = revisit && options.revisit ? revisitLines(revisit, options.revisit.search, options.wording) : null;
     root.append(...(rv?.before ?? []), text, ...(rv?.after ?? []), buttons, noRun, cite, frame, ...(why ? [why.box] : []), status, close);
-    region.prepend(root);
+    host.prepend(root);
 
     const clearBlanks = (): void => {
       for (const input of Object.values(blanks)) input.value = "";
@@ -831,6 +872,7 @@ export function createStatementCard(
         if (why) why.box.hidden = state.mode !== "why";
         if (noneOfThese) noneOfThese.hidden = none;
         close.hidden = !answered || state.mode !== "ask";
+        syncTest(answered);
         // The picker's choices, keeping the one already chosen (as the thinking box does).
         const chosen = runSelect.value;
         runSelect.replaceChildren(
@@ -1070,6 +1112,14 @@ export function createStatementCard(
       };
     },
     close: remove,
+    moveTo(next) {
+      host = next;
+      if (live) next.prepend(live.root);
+    },
+    offerTest(offer) {
+      testOffer = offer;
+      live?.update();
+    },
   };
 }
 

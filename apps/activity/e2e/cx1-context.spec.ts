@@ -3,7 +3,8 @@
 // Named edit (plan 020 unit CX2): the owner's review of 2026-12-09 approved the slide words, so every URL here is
 // context=1 WITHOUT drafts=1 (was `&drafts=1` throughout), nothing is marked "[draft]", the open deck has 2 slides
 // (open-3's sentences are on open-2), and a2p1-4 shows the new map picture with an empty alt (its alt row is the one
-// draft).
+// draft). Named edit (plan 020 unit AP2): that alt row is approved now (the owner's round 2), so a2p1-4's alt is its
+// words.
 //
 // (a) flood a1p7 with context=1&opening=modal: the clip first; its Next leads to the slides (all clicked through:
 //     slides 2, 3, 4; slide 1 is left out with the clip); then know/wonder; then the question card; Start Exploring;
@@ -11,7 +12,7 @@
 // (b) a2p1 with context=1: Activity 2's slides open on slide 1; Start Exploring at once (a skip); the page is usable
 //     (no dialog open, the simulation frame is what is at the stage's centre); a reload does not show the deck again;
 //     the re-open control shows it again from slide 1.
-// (c) a2p6: the page card, once.
+// (c) a2p6: the page card, once. Named edit (plan 020, unit FR2): it ends on Activity 2's question card (G-4 A).
 // (d) the pictures for review: every deck's slides at 1440x900, and a1p7, a2p1 and a2p6 at 1280x800, into
 //     docs/completion/020-CX1-shots/.
 import { mkdirSync } from "node:fs";
@@ -147,10 +148,11 @@ test("(b) a2p1: Activity 2's slides, a skip, the page usable; a reload does not 
     if (i < 5) await page.keyboard.press("ArrowRight");
   }
   expect(await shownSlide(page)).toBe("flood-a2-question");
-  // CX2: a2p1-2 shows a2p1-1's picture; a2p1-4 the past map near the flood's peak, with an empty alt (a draft row).
+  // CX2: a2p1-2 shows a2p1-1's picture; a2p1-4 the past map near the flood's peak. Named edit (AP2): was an empty alt
+  // (a draft row); the row is approved now.
   await expect(page.locator('[data-slide="a2p1-2"] img')).toHaveAttribute("src", "/context/flood/model-past-topo.jpg");
   await expect(page.locator('[data-slide="a2p1-4"] img')).toHaveAttribute("src", "/context/flood/model-past-flood-peak.jpg");
-  await expect(page.locator('[data-slide="a2p1-4"] img')).toHaveAttribute("alt", "");
+  await expect(page.locator('[data-slide="a2p1-4"] img')).toHaveAttribute("alt", "The model's map of Silverton in a big flood, with blue flood water spread out beside the river near the farms and the town.");
   await page.getByTestId("context-start").click();
   await expect(deck).toHaveCount(0);
   expect((await contextOf(page)).slice(-2).map((e) => [e.phase, e.phase === "shown" ? e.trigger : e.reached])).toEqual([
@@ -172,8 +174,14 @@ test("(c) a2p6: the page card, once", async ({ page }) => {
     await expect(deck).toHaveAttribute("data-deck", "flood-a2p6-card");
     await expect(page.getByTestId("context-slide")).toContainText("Three gauges");
     await expect(page.getByTestId("context-slide")).not.toContainText("[draft]");
-    await expect(page.getByTestId("context-next")).toBeHidden();
+    // Named edit (plan 020, unit FR2, G-4 A, round 3): the page card now ends on Activity 2's question card, with a2p6's
+    // frame line, so it has two steps and Next shows on the first. Was: expect(context-next).toBeHidden().
+    await expect(page.getByTestId("context-dot")).toHaveCount(2);
+    await expect(page.getByTestId("context-next")).toBeVisible();
     await shot(page, `a2p6-card-${size}`);
+    await page.getByTestId("context-next").click();
+    await expect(page.getByTestId("context-question")).toContainText("What causes floods to be different sizes?");
+    await expect(page.getByTestId("context-frame")).toHaveText("Can the same storm make a small flood one time and a big flood another?");
     await page.getByTestId("context-start").click();
     await expect(deck).toHaveCount(0);
     await bootTo(page, "/?sim=flooding-model&page=a2p6&context=1");

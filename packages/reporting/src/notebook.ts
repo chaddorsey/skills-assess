@@ -1,8 +1,12 @@
-// Plan 020, unit RP1: items of the DRAFT descriptors (descriptors.ts,
-// DRAFT_DESCRIPTORS) from the evidence plan 020 added, for any simulation whose
-// record holds it. Proposed on docs/pedagogy/review/reporting-020-evidence-2026-12-09.md,
-// NOT APPROVED: every item made here bears on no indicator (extract.ts), so no
-// packet, opportunity or rating changes. Simulation-agnostic: the simulation
+// Plan 020, unit RP1: items of the descriptors of the evidence plan 020 added,
+// for any simulation whose record holds it. Proposed on
+// docs/pedagogy/review/reporting-020-evidence-2026-12-09.md; plan 020, unit RS3:
+// APPROVED by the owner's decisions review, round 2 (2026-12-09), so they are now
+// rows of DESCRIPTORS (weighed by rule set 3) or, for RP-2 and half of RP-6, of
+// RECORDED_DESCRIPTORS (descriptors.ts). RP-6 is split here: a detach with a
+// completed run or evidence against in between is
+// `detached-a-claim-after-new-evidence`; any other is `detached-a-claim`.
+// Simulation-agnostic: the simulation
 // supplies its completed runs and, optionally, how saved items attach to a
 // version of a statement (apps/activity/src/evidence/saved.ts `attachmentsOf`,
 // which this package may not import).
@@ -29,7 +33,9 @@
 //    gives `attachmentsAt`).
 //  - attached-a-claim-resting-on-two-or-more-pieces: the same, when the entry
 //    names two or more pieces (runs plus saved items).
-//  - detached-a-claim: each `claim-detached`; facets `target`, `evidenceThen`
+//  - detached-a-claim-after-new-evidence / detached-a-claim: each `claim-detached`
+//    (the first when `since` names run-completed or evidence-against, else the
+//    second: plan 020 RS3, RP-6); facets `target`, `evidenceThen`
 //    (none when it named no evidence: the detach CL1 writes itself once a claim's
 //    last evidence is removed), and `since`: what came between the latest attach
 //    of that claim to that target and the detach (new-version, run-completed,
@@ -131,7 +137,7 @@ export function notebookDrafts(entries: readonly EvidenceEntry[], ctx: NotebookC
         if (entries.some((x) => x.kind === "attachment" && x.op !== "detach" && x.stance === "against" && mine.has(x.thinkingSeq) && between(x.seq))) since.push("evidence-against");
       }
       out.push({
-        descriptor: "detached-a-claim",
+        descriptor: since.includes("run-completed") || since.includes("evidence-against") ? "detached-a-claim-after-new-evidence" : "detached-a-claim",
         seqs: [...(attach !== undefined ? [attach.seq] : []), e.seq],
         act: e.seq,
         key: e.target,

@@ -33,6 +33,7 @@ import {
 } from "@hazbot/reporting";
 import { floodOffer } from "../flooding-model/reporting/offers";
 import { floodExtractor, FLOOD_SIM } from "../flooding-model/reporting/extractor";
+import { floodSwitchesOf, mergeFloodSwitches } from "../../reporting/dashboard/pipeline";
 import { wildfireOffer } from "../wildfire-model/reporting/offers";
 import { wildfireExtractor, WILDFIRE_SIM } from "../wildfire-model/reporting/extractor";
 
@@ -50,7 +51,18 @@ export interface ReplayInput {
 }
 
 const EXTRACTORS: Readonly<Record<string, Extractor>> = { [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor };
-const OFFERS: Readonly<Record<string, (page: string) => ActivityOffer>> = { [WILDFIRE_SIM]: wildfireOffer, [FLOOD_SIM]: floodOffer };
+// Plan 020, unit RS4 (the owner's "RS3-limits: fix both as a small unit", decisions review round 3, 2026-12-09;
+// docs/completion/020-RS4.md): flood's offer is the page with the switches its records show, inferred exactly as the
+// dashboard does (reporting/dashboard/pipeline.ts `floodSwitchesOf`), merged over every record on the page
+// (`mergeFloodSwitches`). Before RS4 the replay passed none, so a record holding plan 020's evidence (a question, the
+// notebook, a counterclaim) or a `thinking` entry on a curriculum page was refused: "the activity offer gives no
+// opportunity". No repository fixture shows any switch, so their offers, and the replay's output, are unchanged.
+// Wildfire's offer is the page as recorded (`engine=causal`), as before.
+function offerOf(sim: string, page: string, records: readonly ReplayInput[]): ActivityOffer {
+  if (sim === FLOOD_SIM) return floodOffer(page, mergeFloodSwitches(records.map((r) => floodSwitchesOf(page, r.entries))));
+  if (sim === WILDFIRE_SIM) return wildfireOffer(page);
+  throw new Error(`no activity offer for simulation "${sim}"`);
+}
 
 export interface RecordResult {
   readonly input: ReplayInput;
@@ -82,8 +94,15 @@ export function replay(inputs: readonly ReplayInput[], ruleSet: CtRuleSet): Repl
     itemsOf.set(input.sessionId, extractor.extract(record));
   }
   const items = reads.flatMap((r) => itemsOf.get(r.sessionId)!);
+  const onActivity = new Map<string, { sim: string; page: string; records: ReplayInput[] }>();
+  reads.forEach((r, i) => {
+    const key = `${r.activity.sim}/${r.activity.page}`;
+    const a = onActivity.get(key) ?? { sim: r.activity.sim, page: r.activity.page, records: [] };
+    a.records.push(inputs[i]!);
+    onActivity.set(key, a);
+  });
   const offers = new Map<string, ActivityOffer>();
-  for (const r of reads) offers.set(`${r.activity.sim}/${r.activity.page}`, OFFERS[r.activity.sim]!(r.activity.page));
+  for (const [key, a] of onActivity) offers.set(key, offerOf(a.sim, a.page, a.records));
   const { ratings, profile } = rate(ruleSet, { offers: [...offers.values()], records: reads, items });
   const report = assembleReport({ records: reads, items, ratings });
   const results = reads.map((record, i): RecordResult => {

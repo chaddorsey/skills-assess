@@ -107,6 +107,8 @@ import { onPage } from "../../curricula/open-pages";
 import type { FloodTriggerFired } from "./flood-triggers";
 // Plan 020, unit PW1.
 import { PROVE_KEY_PREFIX, floodProveShown, isProvePosing } from "../../evidence/prove";
+// Plan 021, unit OX4.
+import { openNoQuestionAt, openProveAllows, openProvePool } from "./open-hazbot";
 
 // ---- The owner's decisions D3 to D10 as options, and the rows: plan 019, unit A7 moved them VERBATIM to the flood
 // curriculum (curricula/geo-flood-678/situations.ts; the curriculum's `situations` member) and re-exports them here.
@@ -209,8 +211,30 @@ export const FLOOD_ROUTE_TRIADS = ["TR-F-03", "TR-F-16"] as const;
 // other row (a card due at the same time goes first).
 export const FLOOD_PROVE_ROW: FloodSituationRow = { id: "R-prove", situation: "PW", folds: [], when: ["seen-enough"], move: "pose:counterclaim", card: false, priority: 8, check: "moment", dropWhen: null, newMove: false };
 
+// Plan 021, unit OX4 (OX-D2 best guess (b), taken by the owner on 2026-12-09; docs/completion/021-OX4.md): ONE WORDLESS
+// POINT at the question field when a run starts on the open page with no question in force there (the owner's e1, "the
+// robot is a wordless guide", and the central-questions sheet's "urge them": a nudge, never a hold; plan 021 section 11
+// rejects gating Start). Raised ONLY when the page says it has the field (`questionPoint`: open-statements=1 and
+// question=1 on the open page; default never, so nothing here changes on any other page, and the E2/H2 harness, which
+// passes no such option, is unchanged). Not a row of FLOOD_SITUATION_ROWS (the table and its tests are unchanged, as
+// R-resource, R-triad and R-prove). At a `run-started` on a view page (`open:<map>`) when OX2's question in force on the
+// host page is none (open-hazbot.ts openNoQuestionAt); once per HOST visit (a map switch continues the visit:
+// `continuesVisit`). A move: it counts against the run's moves and the visit's cap like any point (not a card, so it
+// does not wait for the run); dropped when the student sets a question first ("did it unaided first (a question
+// set)"). Priority 6, as R-first-run (the other point at a control). Carried by the page (flood-situations-source.ts
+// option `questionPoint`: Hazbot looks and points at the band, features/question-point.ts), not by the flood external.
+export const FLOOD_QUESTION_ROW: FloodSituationRow = { id: "R-question", situation: "OQ", folds: [], when: ["run-started"], move: "point:question", card: false, priority: 6, check: "reach", dropWhen: "question-set", newMove: false };
+
 export const rowOf = (id: FloodCandidateRowId): FloodSituationRow =>
-  id === "R-resource" ? FLOOD_RESOURCE_ROW : id === "R-triad" ? FLOOD_TRIAD_ROW : id === "R-prove" ? FLOOD_PROVE_ROW : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!;
+  id === "R-resource"
+    ? FLOOD_RESOURCE_ROW
+    : id === "R-triad"
+      ? FLOOD_TRIAD_ROW
+      : id === "R-prove"
+        ? FLOOD_PROVE_ROW
+        : id === "R-question"
+          ? FLOOD_QUESTION_ROW
+          : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!;
 
 // ---- What the rows raise.
 
@@ -283,6 +307,12 @@ export interface FloodSituationsOptions {
   readonly provePoseable?: (page: string, claim: string) => boolean;
   // Plan 020 PW1: the counterclaims the record shows were put in the card (default: floodProveShown).
   readonly proveShown?: (entries: readonly EvidenceEntry[]) => ReadonlySet<string>;
+  // Plan 021 OX4 (OX-D2 (b)): the open page has a question field, so R-question may be raised on its view pages.
+  // Default: never.
+  readonly questionPoint?: boolean;
+  // Plan 021 OX4 (OX-D6 (c)): whether a page-entered at entry `e` continues the host page's visit (a map switch on the
+  // open page, open-hazbot.ts floodOpenMapSwitch). Default: never (every entry is a new visit, as before).
+  readonly continuesVisit?: (e: EvidenceEntry) => boolean;
 }
 
 // ---- Plan 020, unit PW1: counterclaims ("Prove me wrong").
@@ -533,6 +563,10 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   // Plan 020 PW1.
   const provePoseable = opts.provePoseable ?? null;
   const proveShownOf = opts.proveShown ?? floodProveShown;
+  // Plan 021 OX4.
+  const questionPoint = opts.questionPoint === true;
+  const continuesVisit = opts.continuesVisit ?? (() => false);
+  let questionPointed = false;
   const rowOn = (r: FloodSituationRow) => dec.d10 === "approved" || !r.newMove;
 
   const seen: EvidenceEntry[] = [];
@@ -681,9 +715,14 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
     // Plan 020 PW1: the counterclaims the group makes due (see FLOOD_PROVE_ROW), after every other row's candidates.
     if (provePoseable !== null) {
       let shown: ReadonlySet<string> | null = null;
+      // Plan 021 OX4 (OX-D7 (b), widened by the owner): on a view page of the open page, the pool (open-hazbot.ts
+      // openProvePool): relevant claims with no stance, or tested claims associated with the question or claims. Null on
+      // every other page: PW1's rule exactly as before.
+      const pool = openProvePool(seen, p, e.seq);
       for (const m of group) {
         for (const x of floodCounterclaimsAt(m.claim, p)) {
-          if (latestStance(x) !== null || !provePoseable(p, x)) continue;
+          const stanced = latestStance(x) !== null;
+          if ((pool === null ? stanced : !openProveAllows(pool, x, stanced)) || !provePoseable(p, x)) continue;
           if ((shown ??= proveShownOf(seen)).has(x)) continue;
           const cp = floodCounterpart(x);
           add(out, make(FLOOD_PROVE_ROW, x, e, p, { moment: { claim: m.claim }, pair: cp === null ? [x] : [x, cp] }));
@@ -736,6 +775,8 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         tab = null;
         actedThisVisit = false;
         once = new Set();
+        // Plan 021 OX4: the question point is once per HOST visit (a map switch continues it).
+        if (!continuesVisit(e)) questionPointed = false;
       } else if (f.trigger === "returned") {
         if (f.leftOpen !== null && !f.leftOpen.conditionsMet.includes("A")) add(out, make(rowOf("R-slider"), null, e, f.page, { points: ["time-slider"] }));
       }
@@ -759,6 +800,11 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
       }
       for (const f of fired) {
         if (f.trigger === "run-started") {
+          // Plan 021 OX4 (OX-D2 (b)): a run starting on a view page with no question in force on the host.
+          if (questionPoint && !questionPointed && openNoQuestionAt(seen, p, e.seq)) {
+            questionPointed = true;
+            add(out, make(FLOOD_QUESTION_ROW, null, e, p, { points: ["question"] }));
+          }
           runEver.add(p);
           openRun.set(p, f.seq);
           const d = (e.kind === "student-event" ? e.data : null) as Record<string, unknown> | null;

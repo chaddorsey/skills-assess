@@ -14,6 +14,12 @@ export type SignLayout = (typeof SIGN_LAYOUTS)[number];
 export const RAISE_STYLES = ["raise", "thrust"] as const;
 export type RaiseStyle = (typeof RAISE_STYLES)[number];
 
+// Plan 021 amendment 1 (the owner, 2026-12-09): how a sibling comes to the "change my mind" table:
+// `walkOn` walks to the spot (on from the right if off stage) and sets up; `inPlace` sets up where an
+// on-stage sibling stands, with no walk.
+export const TABLE_ENTRANCES = ["walkOn", "inPlace"] as const;
+export type TableEntrance = (typeof TABLE_ENTRANCES)[number];
+
 // The idea a sign holds (G1): plan 007's statement id when a statement is
 // shown (`ST-W-001`), else a free id (`idea-<n>`). The validator checks the
 // form only, not membership of any table.
