@@ -562,3 +562,22 @@ Every other item takes its best guess. How the orchestrator reads them:
   - D3: no difference remains after D1 and D2.
 - The previous pin was `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
 - H2 is unchanged by RS3 at `646a7c5f…`.
+
+## AP2 and PA3 merged; measured on the merged tree (2026-12-09)
+
+AP2 (`ap2`) and PA3 (`pa3`) are merged into flood-engine. Both merges were clean. Measured on the merged tree:
+- **Checks:** the seven pedagogy checks and `pedagogy-claims --check` all exit 0. tsc is 0 in all five packages.
+- **vitest:**
+  - activity 4253 passed, 23 skipped;
+  - contracts 53, sim-host 206, stage 341 and reporting 183: all pass.
+- **test:scripts:** 312 pass, 0 fail.
+- **Replay:** `63b903c0…`, equal to the pin.
+- **H2:** `3fd1b93b86407ea30d937dfc3a98ff34dbd2f6fd`, equal to PA3's own measurement in `pa3-root`.
+
+**H2 is NOT re-pinned. It waits for the owner.**
+- The pin stays `646a7c5f…`.
+- PA3's decomposition is in `docs/completion/020-PA3.md`. Every one of the 1048 differences appears in the a4-alone or a5-alone combine run. 753 of them are the a4p7 and a5p4 keys merging into their survivors.
+- The decision is on the decisions page, round 3, as item PA3-H2. Best guess: re-pin.
+- The merge of flood-engine into `main` waits for that answer.
+
+Named spec edit `c886b8b`: `pa2-pages.spec.ts` dismisses the context deck, which `context=1` (in flood's profile since CX2) opens on entry.
