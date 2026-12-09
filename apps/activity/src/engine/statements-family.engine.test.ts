@@ -808,6 +808,13 @@ describe("plan 019 F4d: with statementPosing external and triads=1, an outside r
     await a.clock.advance(1_000);
     await run(a);
     await a.clock.advance(QUIET + 1_000);
+    // Plan 020, WF1 (finding 2): row 2 no longer asks after the terrain page's intended first run (one spark in each
+    // zone), so the question this item needs comes after a second run that is still not a fair test.
+    expect(a.of("elicitation")).toEqual([]);
+    sparks(a);
+    await a.clock.advance(1_000);
+    await run(a);
+    await a.clock.advance(QUIET + 1_000);
     const asked = a.of("elicitation").find((e) => e.response === null)!;
     expect(asked).toBeDefined();
     expect(a.engine.status().openQuestion).toBe(asked.questionId);

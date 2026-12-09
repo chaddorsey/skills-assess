@@ -17,7 +17,7 @@ import {
 import { createRunTracker } from "../../evidence/runs";
 import { upgradeEntry } from "../../evidence/upgrade";
 import { codeRuns, runCodes, symbolOf } from "./coding";
-import { atStart, differsBetween, fairTest, zonesDifferOn } from "./compare";
+import { atStart, comparedAcrossRuns, differsBetween, fairTest, fairTestAcrossRuns, zonesDifferOn } from "./compare";
 import { readOutcome } from "./outcome";
 import { pageInfo, type PageInfo } from "./pages";
 import { ENUMERATIONS, obj, readSetup } from "./setup";
@@ -81,7 +81,8 @@ export function deriveFacts(entries: readonly EvidenceEntry[], rung: string | nu
       endedSeq: c.endedSeq,
       setup: c.setup,
       zonesDifferOn: zonesDifferOn(c.setup),
-      fairTest: fairTest(c.setup, target),
+      // Plan 020, WF1: wind (a2p4) is tested between runs, so its run is read against the previous one.
+      fairTest: target !== null && comparedAcrossRuns(target) ? fairTestAcrossRuns(prev?.setup ?? null, c.setup, target) : fairTest(c.setup, target),
       atStartingState: atStart(c.setup, page?.start ?? null),
       differsFromPreviousOn: prev ? differsBetween(prev.setup, c.setup) : null,
       repeatOfPrevious: marker === "=",
@@ -126,6 +127,11 @@ function coverage(runs: readonly RunFacts[], page: PageInfo | null): CoverageFac
   if (target === "spark-position") {
     const used = new Set(runs.flatMap((r) => r.setup.sparks.map((s) => s.position)));
     targetValuesUsed = ["bottom", "neither", "top", "unknown"].filter((p) => used.has(p as never));
+  } else if (target === "wind-speed") {
+    // Plan 020, WF1: the wind speeds the runs used, in MPH as the student saw them (a run without a scale factor
+    // is left out), as strings to match the page's targetValues.
+    const used = new Set(runs.map((r) => r.setup.wind.mph).filter((m): m is number => m !== null));
+    targetValuesUsed = [...used].sort((a, b) => a - b).map(String);
   } else if (target !== null && (ZONE_VARIABLES as readonly string[]).includes(target)) {
     targetValuesUsed = valuesUsed[target as ZoneVariable];
   }

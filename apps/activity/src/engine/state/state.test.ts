@@ -61,12 +61,13 @@ describe("deriveState", () => {
 });
 
 describe("inquiryOf", () => {
-  it("knows the two causal pages and nothing else", () => {
-    expect([inquiryOf("a2p3"), inquiryOf("a2p5"), inquiryOf("a2p4"), inquiryOf(null)]).toEqual(["causal", "causal", null, null]);
+  // Plan 020, WF1: the wind page (a2p4) joined the causal pages; a3p2 is a wildfire page with no inquiry type.
+  it("knows the three causal pages and nothing else", () => {
+    expect([inquiryOf("a2p3"), inquiryOf("a2p5"), inquiryOf("a2p4"), inquiryOf("a3p2"), inquiryOf(null)]).toEqual(["causal", "causal", "causal", null, null]);
   });
   it("a page with no inquiry type has no investigation", () => {
-    const s = new Session("t", "a2p4");
-    expect(stateOf(s.entries(), "a2p4").process.investigation).toBeNull();
+    const s = new Session("t", "a3p2");
+    expect(stateOf(s.entries(), "a3p2").process.investigation).toBeNull();
   });
 });
 
