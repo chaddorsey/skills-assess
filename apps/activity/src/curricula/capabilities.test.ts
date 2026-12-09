@@ -384,7 +384,9 @@ export const afterER2EvolutionReadiness: Capabilities = {
   "causal-engine": no("engine"),
   "thinking-frames": no("engine"),
   "engine-statement-card": no("engine"),
-  "saved-runs": no("runRecord", "runPhase"),
+  // Plan 022, unit ER3 (named edit, "capabilities.test.ts (the key's row)"; was: no("runRecord", "runPhase")): ER3
+  // declares runPhase (K11); runRecord stays absent (saved runs are not in plan 022).
+  "saved-runs": no("runRecord"),
   "page-change": no("curriculum.pageOrder"),
   "statement-card": no("curriculum.statements", "facts"),
   "engine-triads-signs": no("engine"),

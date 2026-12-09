@@ -1,0 +1,8 @@
+{"name":"ModelLoaded","data":{"model":"hawk-rabbit-evolution","seed":7,"build":"er/867018e+1+022-ER2"},"at":1796849779164}
+{"name":"OrganismsAdded","data":{"species":"fast plants","count":45,"button":"add-1"},"at":1796849779502}
+{"name":"OrganismsAdded","data":{"species":"rabbits","count":30,"button":"add-2"},"at":1796849779514}
+{"name":"OrganismsAdded","data":{"species":"hawks","count":2,"button":"add-3"},"at":1796849779547}
+{"name":"ModelStarted","data":{},"at":1796849779581}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796849785414}
+{"name":"ModelReset","data":{},"at":1796849785414}
+{"name":"MessageShown","data":{"text":"Uh oh, all the animals have died!\nWas there any food for the rabbits to eat? Reset the model and try it again."},"at":1796849785429}

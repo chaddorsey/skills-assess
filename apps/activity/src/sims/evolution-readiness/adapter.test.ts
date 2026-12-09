@@ -68,13 +68,18 @@ describe("the Evolution Readiness adapter", () => {
   });
 
   it("has none of the capabilities later units or the parallel session build (absent, not stubbed)", () => {
-    const absent = ["runLifecycle", "runData", "graphRead", "regions", "camera", "highlight", "predicates", "engine", "facts", "curriculum", "runRecord"] as const;
+    // Plan 022, unit ER3 (the members ER3 adds move with the unit; was: ["runLifecycle", "runData", "graphRead", ...]
+    // here and ["runPhase", "runCapture", "studentActs", ...] below): runLifecycle, runData, runPhase and studentActs
+    // are present since ER3 and asserted present here.
+    for (const name of ["runLifecycle", "runData", "runPhase", "studentActs"] as const) expect(erAdapter[name], name).toBeDefined();
+    expect(erAdapter.studentActs).toBe(ER_STUDENT_ACTS);
+    const absent = ["graphRead", "regions", "camera", "highlight", "predicates", "engine", "facts", "curriculum", "runRecord"] as const;
     for (const name of absent) {
       expect(name in erAdapter, name).toBe(false);
       expect(erAdapter[name], name).toBeUndefined();
     }
     // Also absent at ER2: the members ER3 and ER4 add, and those plan 022 never builds.
-    for (const name of ["runPhase", "runCapture", "studentActs", "graphControl", "scripts", "starterVocabulary", "marks"] as const) {
+    for (const name of ["runCapture", "graphControl", "scripts", "starterVocabulary", "marks"] as const) {
       expect(name in erAdapter, name).toBe(false);
     }
     expect("reachControls" in erLayout).toBe(false);

@@ -1,0 +1,62 @@
+{
+  "about": "Plan 022, unit ER3: hazbotRun.digests() (sha-256 of the canonical modelState() right after ticks 50 and 100) for two loads with seed=7 and one with seed=8, the same presses before Play (apps/activity/e2e/er-seeded.spec.ts). Written by er-seeded with HAZBOT_ER_FIXTURE_DIR.",
+  "incarnations": {
+    "hawk-rabbit-evolution": {
+      "build": "er/867018e+1+022-ER2",
+      "seed7": [
+        {
+          "50": "e773278cb94c48a47aa7d66f8bfac43b2a1f19bd088a0c1821b47269e7a9e967",
+          "100": "71db72957d8391bca0e7bd457bd99adddf246654d23054492af2a3137c7c3d76"
+        },
+        {
+          "50": "e773278cb94c48a47aa7d66f8bfac43b2a1f19bd088a0c1821b47269e7a9e967",
+          "100": "71db72957d8391bca0e7bd457bd99adddf246654d23054492af2a3137c7c3d76"
+        }
+      ],
+      "seed8": {
+        "50": "706690000a41b2ce8b1537887b40fc0fed3dc47e66222a4f223c381e5849b28d",
+        "100": "83f711738684270045f0f47dbc99fa0fedda13e836f36fc156493855641a79bc"
+      },
+      "seed7Equal": true,
+      "seed8Differs": true
+    },
+    "dam-plants-rabbits": {
+      "build": "er/867018e+1+022-ER2",
+      "seed7": [
+        {
+          "50": "9cb3864262d5ec2f4e8cf3180333f42916fa8021fe0c403b36189fe6654c3266",
+          "100": "ae974309e61cccd48c2ecd1c031f0586c083b7937a9548fb0ecafb3f4b6ac41b"
+        },
+        {
+          "50": "9cb3864262d5ec2f4e8cf3180333f42916fa8021fe0c403b36189fe6654c3266",
+          "100": "ae974309e61cccd48c2ecd1c031f0586c083b7937a9548fb0ecafb3f4b6ac41b"
+        }
+      ],
+      "seed8": {
+        "50": "56fa2497b1586f35b6dd5aac8759dd4529543809dc92507eeb6118db94b8e024",
+        "100": "87e86feeb8b6f6e6d0e4c4da6491c3466c22c4c558e4739c3e53e817d0a13b42"
+      },
+      "seed7Equal": true,
+      "seed8Differs": true
+    },
+    "field-one-plant-variation": {
+      "build": "er/867018e+1+022-ER2",
+      "seed7": [
+        {
+          "50": "ae5c82a82f60d23782657379e2a84e89d0c87794c8fc1731a87a2eba41d06d5d",
+          "100": "0a92fc22b437a1acfbf9bf84f1d355593bc18886edb79295c8c4d2e2ebad6f18"
+        },
+        {
+          "50": "ae5c82a82f60d23782657379e2a84e89d0c87794c8fc1731a87a2eba41d06d5d",
+          "100": "0a92fc22b437a1acfbf9bf84f1d355593bc18886edb79295c8c4d2e2ebad6f18"
+        }
+      ],
+      "seed8": {
+        "50": "ae5c82a82f60d23782657379e2a84e89d0c87794c8fc1731a87a2eba41d06d5d",
+        "100": "460e52ca5dd3208ee44025c130d746df50ffec344d73f21750cdbdfaeeb65f02"
+      },
+      "seed7Equal": true,
+      "seed8Differs": true
+    }
+  }
+}

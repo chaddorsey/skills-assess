@@ -8,15 +8,23 @@
 // Present (ER2): pages (the 24 incarnations of plan 022 section 1.1, in its order), vocabulary
 // (contracts ER_ANCHORS, ER_REGION_NAMES, ER_GRAPH_SERIES), layout (no bar, no panel; the anchors of
 // each incarnation, `./layout.ts`).
+// Present since ER3 (K11): runLifecycle, runData, runPhase (`./run-lifecycle.ts`, `./run-data.ts`,
+// `./run-phase.ts`: a run opens at the first ModelStarted after a load or reset and completes on
+// ModelStopped {by: "model"} or ModelReset) and studentActs (contracts ER_STUDENT_ACTS). The seed and
+// the state hook are the shell's (`./shell/random.js`, `./shell/run.js`), read in the frame by
+// sim-host's `readErState` (`@hazbot/sim-host/sims/evolution-readiness`).
 // Absent (plan 004 K7: absent, not stubbed), so the page refuses every action that needs one, naming
-// it: runLifecycle, runData, runPhase, studentActs (ER3); graphRead, regions, reachControls (ER4);
+// it: graphRead, regions, reachControls (ER4);
 // graphControl, highlight, camera (never: plan 022 K11); predicates, engine, facts, curriculum,
 // starterVocabulary, scripts (the parallel session's, plan 022 section 6); runCapture, runRecord
 // (not in plan 022, K11).
 
-import { ER_ANCHORS, ER_GRAPH_SERIES, ER_KEY, ER_REGION_NAMES, type ErPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary } from "@hazbot/contracts";
+import { ER_ANCHORS, ER_GRAPH_SERIES, ER_KEY, ER_REGION_NAMES, ER_STUDENT_ACTS, type ErPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary } from "@hazbot/contracts";
 import data from "./pages.json";
 import { erLayout } from "./layout";
+import { erRunLifecycle } from "./run-lifecycle";
+import { erRunData } from "./run-data";
+import { erRunPhases } from "./run-phase";
 
 export { ER_KEY };
 
@@ -38,6 +46,7 @@ const vocabulary: SimVocabulary = {
 export interface ErParts extends SimParts {
   readonly page: ErPage;
   readonly layout: SimLayout;
+  readonly runData: typeof erRunData;
 }
 
 export const erAdapter: SimAdapter<ErParts> = {
@@ -48,4 +57,10 @@ export const erAdapter: SimAdapter<ErParts> = {
   vocabulary,
   pages: { list: ER_PAGES, query: erQuery },
   layout: erLayout,
+  // Plan 022, unit ER3 (K11): runs from the shell's events, their (empty) setup and how they ended, and the phase.
+  runLifecycle: erRunLifecycle,
+  runData: erRunData,
+  runPhase: erRunPhases,
+  // Plan 022, unit ER3: the shell's events that are the student acting on the simulation (contracts ER_STUDENT_ACTS).
+  studentActs: ER_STUDENT_ACTS,
 };

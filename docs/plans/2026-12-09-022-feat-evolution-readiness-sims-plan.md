@@ -546,7 +546,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     records exactly one `ControlChanged` with `id:"build-button"` and no entry named `Build Dam`.
     With `HAZBOT_ER_FIXTURE_DIR` set it writes the three fixtures.
 
-### [ ] ER3 — seed, state, runs (Opus 5.5; one browser run)
+### [x] ER3 — seed, state, runs (Opus 5.5; one browser run)
 
 - **Files:** `shell/random.js`, `shell/run.js` and their `*.test.ts`; `apps/activity/src/sims/
   evolution-readiness/{run-lifecycle.ts,run-data.ts,run-phase.ts}` and tests; `adapter.ts`

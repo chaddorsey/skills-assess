@@ -1,0 +1,156 @@
+// Plan 022 (K9), unit ER3: seeded draws for every Evolution Readiness incarnation, without touching the library.
+//
+// A classic script, loaded by index.html right after shell.js, so it runs once the head shell.js wrote has run
+// (js/vendor.js, charts.js and the incarnation's scripts: the library's modules exist, the models' window.onload has
+// not fired yet). `vendor.js` is never patched (K6); the library is wrapped here, at load.
+//
+// `?seed=<uint32>` (0 to 4294967295) picks the seed; without one (or with a malformed one) the shell picks one from
+// the browser and writes it to `ErShell.seed`, so log.js's `ModelLoaded {seed}` reports the seed actually used.
+// Two mulberry32 generators, as in patches/lab/0002-seeded-draws.patch: the MODEL's (state = seed) and the INPUT's
+// (state = seed ^ 0x9e3779b9). `Math.random` draws
+//  - from the model's while `Environment.prototype.step` runs (everything the model does per tick: rules, agents'
+//    steps, the models' own environment-step listeners, all dispatched synchronously inside step);
+//  - from the input's while a student's handler runs: a trusted press event (click, mousedown, mouseup, touchstart,
+//    touchend, keydown, change, input, pointerdown, pointerup) on the toolbar, the field (`#environment`, which holds
+//    the canvas and its message boxes) or a page control (button, input, select, `[data-testid]`), for as long as that
+//    event is being dispatched (its `eventPhase` is not NONE): a scatter add button's positions and an added
+//    organism's trait draws;
+//  - from the browser's own otherwise (jQuery, iframe-phone, pixi, a model's window.onload).
+// A step inside a handler draws from the model's; a handler's event dispatched inside a step stays the model's.
+//
+// `window.hazbotRandom {seed, state(), restore(st)}`: `state()` is `{model, input}` (the two generators' 32-bit
+// states); `restore(state())` repeats the next draws.
+//
+// `create(options)` makes the generators without installing anything, for shell/random.test.ts.
+(function (root) {
+  "use strict";
+
+  var INPUT_MIX = 0x9e3779b9;
+  var PRESS_TYPES = ["click", "mousedown", "mouseup", "touchstart", "touchend", "keydown", "change", "input", "pointerdown", "pointerup"];
+  var STUDENT_TARGETS = ".toolbar, #environment, button, input, select, [data-testid]";
+
+  // mulberry32, exactly as patches/lab/0002-seeded-draws.patch.
+  function next(g) {
+    g.s = (g.s + 0x6d2b79f5) | 0;
+    var t = g.s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  function seedOf(raw) {
+    if (raw == null || !/^\d{1,10}$/.test(String(raw))) return null;
+    var n = Number(raw);
+    return n <= 4294967295 ? n : null;
+  }
+
+  // options: {seed (uint32), browserRandom () -> [0, 1)}
+  function create(options) {
+    var seed = options.seed >>> 0;
+    var browserRandom = options.browserRandom;
+    var model = { s: seed | 0 };
+    var input = { s: (seed ^ INPUT_MIX) | 0 };
+    var active = null;
+    // The press event whose dispatch makes the input generator active (null: none).
+    var pressEvent = null;
+
+    function random() {
+      if (active) return next(active);
+      if (pressEvent) {
+        if (pressEvent.eventPhase !== 0) return next(input);
+        pressEvent = null;
+      }
+      return browserRandom();
+    }
+
+    function within(g, fn, self, args) {
+      var was = active;
+      active = g;
+      try {
+        return fn.apply(self, args);
+      } finally {
+        active = was;
+      }
+    }
+
+    return {
+      seed: seed,
+      random: random,
+      // fn run with the model's generator (a step) or the input's (a student's handler).
+      inStep: function (fn, self, args) { return within(model, fn, self, args); },
+      inInput: function (fn, self, args) { return within(input, fn, self, args); },
+      // The input generator stays active while `event` is dispatched (eventPhase not NONE).
+      beginPress: function (event) { if (!active) pressEvent = event; },
+      state: function () { return { model: model.s, input: input.s }; },
+      restore: function (st) {
+        model.s = st.model | 0;
+        input.s = st.input | 0;
+      }
+    };
+  }
+
+  function closest(el, selector) {
+    while (el && el.nodeType === 1) {
+      if (el.matches(selector)) return el;
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  // Wraps Environment.prototype.step (once) so that a step draws from the model's generator.
+  function wrapStep(Environment, gen) {
+    var proto = Environment && Environment.prototype;
+    if (!proto || typeof proto.step !== "function" || proto.step.__erSeeded) return false;
+    var step = proto.step;
+    proto.step = function () { return gen.inStep(step, this, arguments); };
+    proto.step.__erSeeded = true;
+    return true;
+  }
+
+  // options.acceptSynthetic: let an untrusted event stand for a press (shell/random.test.ts, jsdom).
+  function listenForPresses(win, gen, acceptSynthetic) {
+    PRESS_TYPES.forEach(function (type) {
+      win.addEventListener(type, function (e) {
+        if (e.isTrusted !== true && !acceptSynthetic) return;
+        var target = e.target && e.target.nodeType === 1 ? e.target : null;
+        if (!target || !closest(target, STUDENT_TARGETS)) return;
+        gen.beginPress(e);
+      }, true);
+    });
+  }
+
+  function pickSeed(win) {
+    try {
+      var a = new win.Uint32Array(1);
+      win.crypto.getRandomValues(a);
+      return a[0] >>> 0;
+    } catch (e) {
+      return Math.floor(Math.random() * 4294967296) >>> 0;
+    }
+  }
+
+  // The page's generators: only on a page whose model is known (the shell wrote the library).
+  function install(win, options) {
+    var shell = win.ErShell;
+    if (!shell || !shell.ok || typeof win.require !== "function") return null;
+    var Environment;
+    try {
+      Environment = win.require("models/environment");
+    } catch (e) {
+      return null;
+    }
+    var seed = seedOf(shell.seed);
+    if (seed === null) seed = pickSeed(win);
+    shell.seed = String(seed);
+    var browserRandom = win.Math.random;
+    var gen = create({ seed: seed, browserRandom: function () { return browserRandom.call(win.Math); } });
+    win.Math.random = gen.random;
+    wrapStep(Environment, gen);
+    listenForPresses(win, gen, Boolean(options && options.acceptSynthetic));
+    win.hazbotRandom = { seed: seed, state: gen.state, restore: gen.restore };
+    return gen;
+  }
+
+  root.ErRandom = { create: create, install: install, wrapStep: wrapStep, listenForPresses: listenForPresses, seedOf: seedOf, next: next };
+  if (root.document && root.ErShell) root.ErRandom.generators = install(root);
+})(window);
