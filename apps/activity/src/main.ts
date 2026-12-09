@@ -29,6 +29,7 @@ import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
 import { prepareContextReopen } from "./features/context";
 import { mountFloodStatement } from "./features/flood-statement";
+import { mountClaimDock } from "./features/claim-dock";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountLabFacts } from "./features/lab-facts";
 import { mountFloodWords } from "./features/flood-words";
@@ -349,7 +350,12 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     // drafts, so it also needs drafts=1): the column's thinking region and shelf, moved (not re-created) into a lined
     // notebook with Claims and Runs tabs and an expand drawer (features/notebook.ts). Without the switch it returns at
     // once and nothing on the page changes. Debug: __hazbot.notebook, __hazbot.notebookRefused.
-    mountNotebook({ column: left, claims: surface.thinking, shelf: left.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug });
+    const notebook = mountNotebook({ column: left, claims: surface.thinking, shelf: left.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug });
+    // Plan 020, unit CC1: with the notebook mounted, the claim card (the page's statement card) sits in a floating dock
+    // just right of the notebook, at the top of the simulation, under the central question, with sparkles
+    // (features/claim-dock.ts). Without the notebook it returns null and the card stays in the column. Debug:
+    // __hazbot.claimDock.
+    if (floodStatement?.card) mountClaimDock({ search, notebook, column: left, root: surface.root, simSlot: surface.simSlot, card: floodStatement.card, debug });
   }
   // Plan 019, unit F6 (OD10): the student's "Next page" control on a simulation with no engine whose curriculum has a
   // page order (flood: Concord's order, curricula/geo-flood-678), only when the URL carries nextpage=1
