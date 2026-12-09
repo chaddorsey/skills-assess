@@ -31,6 +31,15 @@
 //     After `concede` the sibling reacts (siblingReact, react-positive), packs up and leaves. One session per
 //     counterclaim per visit.
 //
+// RELOAD (plan 024, unit CM2; the owner's round-4 answer CM-reload: "Brings the table and chat back"): on load, the
+// session the record shows still open on this page visit (`cmmRestorable`) is brought back: its sibling's table set up
+// in place (the family's `restoreTable`: the routine's `inPlace` form, NOT through the gate) and the panel reopened with
+// every earlier turn. Nothing is written to the record until the student acts (no opening move is asked for again).
+//
+// MODEL WORDS (CM2; round 4, CM-Q3): a responder's reply may carry its own words (`{ move, text }`); they are shown as
+// the sibling's bubble as given and kept verbatim in the turn's `said`, with no check of their content. A move alone
+// shows its approved row, as before. The table's sign still shows the claim's approved sign words.
+//
 // THE RECORD (CM-D8): every turn is a `cmm-turn` entry (contracts evidence.ts CmmTurnEntry; evidence/cmm.ts). When the
 // session ends with a run cited in it, the stance is also written in PW1's answer shape: ONE statement answer, a
 // `disagree` citing the cited runs (in order, at most two), prompted-content with the support; then ONE `rationale`
@@ -66,6 +75,7 @@ import {
   CMM_MAX_REPLY_MOVES,
   CMM_RULE_RESPONDER,
   cmmMoveProblem,
+  cmmReplyParts,
   cmmRunReadings,
   cmmRunShows,
   floodCounterable,
@@ -153,6 +163,40 @@ export function cmmHeldThisVisit(entries: readonly EvidenceEntry[], claim: strin
   return false;
 }
 
+// Plan 024, unit CM2 (CM-reload): the session a reload brings back, or null. It is the LATEST counterclaim posing
+// (`isProvePosing`) of the current page visit, held by a sibling (the first `changeMyMind` action dispatched after it
+// for its claim names the sibling and the table's seq), with no concession, no Close and no leave recorded:
+//  - the visit: walking back from the end, a `rung` entering another page ends it (a reload's own `rung` re-enters the
+//    same page and does not), and a posing on another page is skipped; the same convention as the PW1 card's
+//    `restorableProve` and the main card's `restorablePosing` (prove.ts, statement.ts);
+//  - open: no `cmm-turn` of the session with move `concede` (the sibling's) or `close` (the student's), no answer to
+//    the posing, and no `familyLeave` naming the sibling dispatched after it.
+// A posing with no `changeMyMind` dispatched after it (the PW1 card's, or a table refused) is not a session to bring
+// back. Only the latest posing is looked at: one session at a time.
+export function cmmRestorable(entries: readonly EvidenceEntry[], page: string): { readonly posing: StatementPosedEntry; readonly sibling: SiblingId; readonly tableSeq: number } | null {
+  let posing: StatementPosedEntry | null = null;
+  for (let i = entries.length - 1; i >= 0 && posing === null; i--) {
+    const e = entries[i]!;
+    if (e.kind === "rung" && e.enteredRung !== page) return null;
+    if (e.kind === "statement" && e.response === null && isProvePosing(entries, e)) {
+      if (e.rung !== page) continue;
+      posing = e as StatementPosedEntry;
+    }
+  }
+  if (posing === null) return null;
+  const p = posing;
+  const after = entries.filter((e) => e.seq > p.seq);
+  const table = after.find((e) => e.kind === "action-dispatched" && e.action.type === "changeMyMind" && e.action.idea === p.statementId);
+  if (table === undefined || table.kind !== "action-dispatched" || table.action.type !== "changeMyMind") return null;
+  const sibling = table.action.sibling;
+  for (const e of after) {
+    if (e.kind === "cmm-turn" && e.posedSeq === p.seq && (e.move === "concede" || e.move === "close")) return null;
+    if (e.kind === "statement" && e.response !== null && e.posedSeq === p.seq) return null;
+    if (e.kind === "action-dispatched" && e.action.type === "familyLeave" && e.action.siblings.includes(sibling)) return null;
+  }
+  return { posing: p, sibling, tableSeq: table.seq };
+}
+
 // The session's turns in the record, in order.
 export function cmmTurnsOf(entries: readonly EvidenceEntry[], posedSeq: number): CmmTurnEntry[] {
   return entries.filter((e): e is CmmTurnEntry => e.kind === "cmm-turn" && e.posedSeq === posedSeq);
@@ -166,7 +210,8 @@ export function cmmSnapshot(entries: readonly EvidenceEntry[], posing: Pick<Stat
     turns: cmmTurnsOf(entries, posing.seq).map((t) => ({
       who: t.who === "student" ? ("student" as const) : ("sibling" as const),
       move: t.move,
-      text: t.text,
+      // CM2: a sibling turn's own words (`said`), when its responder wrote them.
+      text: t.who === "student" ? t.text : (t.said ?? null),
       runs: t.who === "student" ? cmmRunReadings(entries, t.cited, factsPage) : [],
     })),
   };
@@ -215,7 +260,7 @@ export const CMM_CSS = `
 .cmm-turn:not([data-who="student"]){align-self:flex-start;border-bottom-left-radius:3px}
 .cmm-turn[data-who="chick"]{background:#fbf1cc}.cmm-turn[data-who="crocodile"]{background:#e1f0dc}.cmm-turn[data-who="rabbit"]{background:#efe7e0}
 .cmm-who{display:block;font-size:11px;font-weight:700;color:#5a5044}
-.cmm-words{margin:0}
+.cmm-words{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .cmm-cited{margin:2px 0 0;padding:0;list-style:none;font-size:12px;color:#3d4b5e}
 .cmm-compose{border-top:1px solid rgba(52,44,34,.15);padding-top:6px}
 .cmm-label{display:block;font-weight:600;margin:0 0 2px}
@@ -240,6 +285,8 @@ type Dispatch = (request: ActionRequest) => { readonly accepted: Promise<unknown
 export interface CmmOptions {
   // The page's family (main.ts `family`): its sibling ids, and the promise of the loaded family. Absent: refused.
   readonly family?: { readonly ids: readonly SiblingId[]; readonly loading: Promise<unknown> };
+  // (CM2: when the loaded family offers `restoreTable` (features/family.ts), a reload brings an open session's table
+  // back through it.)
   // The page's single gate (main.ts passes `actions.dispatcher.dispatch`).
   readonly dispatch: Dispatch;
   // Plan 021, unit OX4's open view (as the PW1 card reads it): the rules' entries and page on the open page.
@@ -257,6 +304,8 @@ export interface CmmStatus {
   readonly sibling: SiblingId;
   readonly phase: CmmPhase;
   readonly attached: readonly string[];
+  // CM2: true for a session brought back by a reload.
+  readonly restored: boolean;
 }
 
 export interface ChangeMyMind extends FloodProvePresenter {
@@ -340,6 +389,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
     readonly posing: StatementPosedEntry;
     readonly sibling: SiblingId;
     phase: CmmPhase;
+    readonly restored: boolean;
   }
   let session: Session | null = null;
   let lastPosedSeq: number | null = null;
@@ -369,7 +419,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
     present: (claim, decisionKey) => put(claim, decisionKey) !== null,
     whyNot: (id) => whyNot(id),
     pose: (id) => (typeof id === "string" ? (put(id, `${PROVE_KEY_PREFIX}debug:${id}`)?.seq ?? null) : null),
-    status: () => (session === null ? null : { statementId: session.posing.statementId, posedSeq: session.posing.seq, sibling: session.sibling, phase: session.phase, attached: [...attached] }),
+    status: () => (session === null ? null : { statementId: session.posing.statementId, posedSeq: session.posing.seq, sibling: session.sibling, phase: session.phase, attached: [...attached], restored: session.restored }),
     turns: () => (lastPosedSeq === null ? [] : cmmTurnsOf(record.entries(), lastPosedSeq)),
     settled: () => busy,
   };
@@ -389,11 +439,14 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
 
   const nameOf = (who: CmmTurnEntry["who"]): CmmWord => (who === "student" ? words["W-CM-you"] : words[cmmNameWordId(who)]);
   const bubble = (t: CmmTurnEntry): HTMLLIElement | null => {
-    if (t.who !== "student" && cmmMoveWordId(t.move!) === null) return null;
+    if (t.who !== "student" && cmmMoveWordId(t.move!) === null && t.said === undefined) return null;
     if (t.who === "student" && t.text === null && t.cited.length === 0) return null;
     const li = el("li", { class: "cmm-turn", "data-testid": "cmm-turn", "data-who": t.who, ...(t.move !== null ? { "data-move": t.move } : {}), "data-seq": String(t.seq) });
     li.append(worded(el("span", { class: "cmm-who", "data-testid": "cmm-who" }), nameOf(t.who)));
-    if (t.who !== "student") li.append(worded(el("p", { class: "cmm-words", "data-testid": "cmm-words" }), words[cmmMoveWordId(t.move!)!]));
+    // CM2 (round 4, CM-Q3): the responder's own words, as given (no table, no filter; the bubble wraps and the
+    // conversation scrolls, so nothing is cut); else the move's row.
+    if (t.who !== "student" && t.said !== undefined) li.append(el("p", { class: "cmm-words", "data-testid": "cmm-words", "data-said": "" }, t.said));
+    else if (t.who !== "student") li.append(worded(el("p", { class: "cmm-words", "data-testid": "cmm-words" }), words[cmmMoveWordId(t.move!)!]));
     else {
       if (t.text !== null) li.append(el("p", { class: "cmm-words", "data-testid": "cmm-words" }, t.text));
       if (t.cited.length > 0) {
@@ -566,21 +619,25 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
     if (!s) return false;
     for (let i = 0; i < CMM_MAX_REPLY_MOVES; i++) {
       const snap = cmmSnapshot(record.entries(), s.posing, rulesPage(), factsPage);
-      let move: CmmMove | null;
+      let reply: unknown;
       try {
-        move = api.responder.respond(snap);
+        reply = api.responder.respond(snap);
       } catch (err) {
         console.warn("change-my-mind: the responder failed:", err);
         return false;
       }
-      if (move === null) return false;
-      const problem = cmmMoveProblem(snap, move);
-      if (problem !== null) {
+      if (reply === null) return false;
+      // CM2: the move is checked; the reply's own words (if any) only for their type, and passed on untouched.
+      const parts = cmmReplyParts(reply);
+      const problem = "problem" in parts ? parts.problem : cmmMoveProblem(snap, parts.move);
+      if (problem !== null || "problem" in parts) {
         console.warn(`change-my-mind: ${api.responder.id}'s move refused: ${problem}`);
         ctx.debug.cmmMoveRefused = problem;
         return false;
       }
-      record.append({ kind: "cmm-turn", posedSeq: s.posing.seq, statementId: s.posing.statementId, who: s.sibling, move, text: null, cited: [] });
+      const move = parts.move as CmmMove | null;
+      if (move === null) return false;
+      record.append({ kind: "cmm-turn", posedSeq: s.posing.seq, statementId: s.posing.statementId, who: s.sibling, move, text: null, cited: [], ...(parts.text !== null ? { said: parts.text } : {}) });
       renderLog();
       if (move === "concede") return true;
       if (move === "close") {
@@ -647,7 +704,7 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
     const intent = floodPosingIntent(claim)!;
     const support = record.append({ kind: "support", intent, target: claim as never, ladderRung: FLOOD_POSING_RUNG, source: "rules", presenter: "activity", decisionKey });
     const p = record.append(posingDraft(row, support.seq)) as StatementPosedEntry;
-    const s: Session = { posing: p, sibling, phase: "setting-up" };
+    const s: Session = { posing: p, sibling, phase: "setting-up", restored: false };
     session = s;
     lastPosedSeq = p.seq;
     const h = o.dispatch({ source: "rules", action: { type: "changeMyMind", presenter: "sibling", sibling, idea: claim, text: signWords, entrance: "walkOn" } });
@@ -660,6 +717,30 @@ export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, re
     });
     return p;
   };
+
+  // CM2 (CM-reload): a session the record shows still open on this visit comes back: the table in place, then the panel
+  // with every earlier turn. Nothing is appended: no dispatch (the family's restoreTable is not the gate), and the
+  // responder is not asked until the student's next turn.
+  const open = cmmRestorable(rulesEntries(), rulesPage());
+  if (open !== null) {
+    const signWords = cmmSignWords(open.posing.statementId);
+    if (signWords !== null) {
+      const s: Session = { posing: open.posing, sibling: open.sibling, phase: "setting-up", restored: true };
+      session = s;
+      lastPosedSeq = open.posing.seq;
+      step(async () => {
+        try {
+          const f = (await family.loading) as { restoreTable?: (sign: { sibling: SiblingId; idea: string; text: string }, origin: { seq: number | null }) => { done: Promise<boolean> } } | null;
+          if (f && typeof f.restoreTable === "function") await f.restoreTable({ sibling: open.sibling, idea: open.posing.statementId, text: signWords }, { seq: open.tableSeq }).done;
+        } catch (err) {
+          console.warn("change-my-mind: the table could not be brought back:", err);
+        }
+        if (session !== s || s.phase !== "setting-up") return;
+        s.phase = "open";
+        build(s, signWords);
+      });
+    }
+  }
 
   record.subscribe((e) => {
     if (e.kind === "saved" || e.kind === "unsaved" || (e.kind === "student-event" && e.name === "SimulationEnded")) refresh();

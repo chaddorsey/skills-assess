@@ -4,8 +4,9 @@
 // THE PORT (CM-D6). A snapshot in, one move of the closed menu out (or none: the sibling waits for the student). The
 // snapshot holds the claim, the page, and every turn of the session so far: each student turn's text and the runs it
 // attached, each run with its descriptors (its run number, page and set-up as the record holds them) and its seen-enough
-// reading (the claims the flood seen-enough facts give that run a moment for). The menu is contracts' CMM_MOVES: the
-// sibling never writes words; a move's words are its approved (or, under drafts=1, draft) row W-CM-move-<move>. A model
+// reading (the claims the flood seen-enough facts give that run a moment for). The menu is contracts' CMM_MOVES; a move
+// alone shows its approved (or, under drafts=1, draft) row W-CM-move-<move> (CM2: a reply may carry its own words, see
+// MODEL WORDS below). A model
 // responder (plan 017, on hold; unit CM3) returns a move from the same menu and its move is checked by `cmmMoveProblem`
 // exactly as a rule responder's is, before anything is recorded or shown. Nothing here dispatches an action: the page
 // (features/change-my-mind.ts) records the move and shows its words; the table is set up and packed up by the page's
@@ -29,6 +30,16 @@
 //  4. A session that ended (concede, or the student closed it) gets nothing.
 // The student's text is passed in the snapshot and kept in the record, never judged: the rules read only whether there
 // is some. Reading it is a model's future job.
+//
+// MODEL WORDS (plan 024, unit CM2; the owner's round-4 answer CM-Q3, verbatim: "yes fully without review - standards
+// will be policed separately; no gating in our code"). A responder's reply may carry words of its own with its move:
+// `{ move, text }` (a `CmmReply`). The move is still checked (`cmmMoveProblem`: one of the menu's moves, the session not
+// ended, at most two per student turn); the text is NOT checked, filtered, cut or compared with any table: the page
+// shows it as the sibling's bubble as given and records it verbatim (`cmm-turn` `said`). Only its type is checked
+// (`cmmReplyParts`: a string when present). A reply without text (a bare move, or `{ move }`) shows the move's approved
+// row W-CM-move-<move>, as in CM1. The rule responder never gives text. The table's SIGN is not a reply: it still shows
+// the claim's approved sign words (the plan's reading of CM-Q3), and no responder can set it. No model is connected
+// here (plan 017 stays on hold); this is the port only.
 //
 // Pure: no DOM, clock, timer or network (actions/import-graph.test.ts, the engine/external rule).
 import { CMM_MOVES, type CmmMove, type EvidenceEntry, type EvidenceRef, type FloodSeenEnough } from "@hazbot/contracts";
@@ -57,6 +68,8 @@ export interface CmmRunReading {
 export interface CmmSnapshotTurn {
   readonly who: "student" | "sibling";
   readonly move: CmmMove | null;
+  // A student turn's words; a sibling turn's own words when its responder wrote them (CM2, the record's `said`), else
+  // null (the move's approved row was shown).
   readonly text: string | null;
   readonly runs: readonly CmmRunReading[];
 }
@@ -68,10 +81,25 @@ export interface CmmSnapshot {
   readonly turns: readonly CmmSnapshotTurn[];
 }
 
+// One reply (CM2): a move of the menu, alone (CM1's form; its words are the move's approved row) or with words of the
+// responder's own (`text`, shown and recorded as given).
+export type CmmReply = CmmMove | { readonly move: CmmMove; readonly text?: string };
+
 // The port. `id` names the responder in the debug handle and the completion note ("rules", "recorded", a model's id).
+// `respond` gives one reply, or null: the sibling waits for the student.
 export interface CmmResponder {
   readonly id: string;
-  respond(snapshot: CmmSnapshot): CmmMove | null;
+  respond(snapshot: CmmSnapshot): CmmReply | null;
+}
+
+// A reply taken apart: its move (checked separately, by cmmMoveProblem) and its text (null when none was given), or the
+// reason the reply is malformed. Only shapes and types are read here: the text is passed through untouched.
+export function cmmReplyParts(reply: unknown): { readonly move: unknown; readonly text: string | null } | { readonly problem: string } {
+  if (reply === null || typeof reply !== "object" || Array.isArray(reply)) return { move: reply, text: null };
+  const r = reply as { move?: unknown; text?: unknown };
+  if (!("move" in r)) return { problem: "a reply is a move, or {move, text}" };
+  if (r.text !== undefined && typeof r.text !== "string") return { problem: "a reply's text is a string when present" };
+  return { move: r.move, text: r.text ?? null };
 }
 
 // At most this many sibling moves answer one student turn (the rules give two at most: not-yet then ask-for-run, or
@@ -81,7 +109,7 @@ export const CMM_MAX_REPLY_MOVES = 2;
 const ended = (s: CmmSnapshot): boolean => s.turns.some((t) => t.move === "concede" || t.move === "close");
 
 // The proposal check (plan 017's, for this menu): why `move` may not be taken now, or null. Every responder's move is
-// checked here before the page records it.
+// checked here before the page records it. CM2: it reads the MOVE only; a reply's own words never reach it.
 export function cmmMoveProblem(snapshot: CmmSnapshot, move: unknown): string | null {
   if (move === null) return null;
   if (typeof move !== "string" || !(CMM_MOVES as readonly string[]).includes(move)) return `${JSON.stringify(move)} is not a move of the menu (${CMM_MOVES.join(", ")})`;
@@ -98,8 +126,15 @@ export function cmmRunShows(claim: string, reading: Pick<CmmRunReading, "moments
   return reading.moments.includes(claim) || (cp !== null && reading.moments.includes(cp));
 }
 
-// The rule responder (CM-D7).
-export const CMM_RULE_RESPONDER: CmmResponder = {
+// CM2: a responder that gives bare moves only, never words of its own (the rules; a recording without text). It is a
+// CmmResponder.
+export interface CmmMoveResponder {
+  readonly id: string;
+  respond(snapshot: CmmSnapshot): CmmMove | null;
+}
+
+// The rule responder (CM-D7). CM2: typed to give a bare move only, never words of its own.
+export const CMM_RULE_RESPONDER: CmmMoveResponder = {
   id: "rules",
   respond(s: CmmSnapshot): CmmMove | null {
     if (ended(s)) return null;
@@ -125,9 +160,15 @@ export const CMM_RULE_RESPONDER: CmmResponder = {
 // A recorded stand-in (plan 017's pattern: every model call in tests is a recording): answers each snapshot with the
 // move recorded for exactly that snapshot (compared as JSON), and throws on a snapshot it has no recording for, so a
 // test that drifts from its recording fails loudly. A future model responder is tested by recording its answers once
-// and replaying them through this.
-export function recordedCmmResponder(recording: readonly { readonly snapshot: CmmSnapshot; readonly move: CmmMove | null }[], id = "recorded"): CmmResponder {
-  const table = new Map(recording.map((r) => [JSON.stringify(r.snapshot), r.move]));
+// and replaying them through this. CM2: a recording may carry the responder's own words (`text`); it is then replayed
+// as `{ move, text }`, exactly as recorded.
+export function recordedCmmResponder(recording: readonly { readonly snapshot: CmmSnapshot; readonly move: CmmMove | null; readonly text?: undefined }[], id?: string): CmmMoveResponder;
+export function recordedCmmResponder(recording: readonly { readonly snapshot: CmmSnapshot; readonly move: CmmMove | null; readonly text?: string }[], id?: string): CmmResponder;
+export function recordedCmmResponder(
+  recording: readonly { readonly snapshot: CmmSnapshot; readonly move: CmmMove | null; readonly text?: string }[],
+  id = "recorded",
+): CmmResponder {
+  const table = new Map(recording.map((r): [string, CmmReply | null] => [JSON.stringify(r.snapshot), r.move !== null && r.text !== undefined ? { move: r.move, text: r.text } : r.move]));
   return {
     id,
     respond(snapshot) {

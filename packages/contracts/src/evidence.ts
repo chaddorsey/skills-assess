@@ -544,8 +544,13 @@ export type ContextEntry = ContextShownEntry | ContextDismissedEntry;
 //    cites them); `move` null, or "close" when the student closed the session. A turn says something: text, a cited
 //    run, or the close.
 //  - A SIBLING turn (`who`: the sibling at the table): `move` one of CMM_MOVES, chosen by a responder from the closed
-//    menu (CM-D5); `text` null and `cited` empty. The sibling's words are never recorded: they are the move's approved
-//    (or, under drafts=1, draft) word row, looked up by the move.
+//    menu (CM-D5); `text` null and `cited` empty. When the responder gave only the move, the sibling's words are not
+//    recorded: they are the move's approved word row, looked up by the move.
+//    Plan 024, unit CM2 (the owner's round-4 answer CM-Q3: a model may write the sibling's chat words, "fully without
+//    review - standards will be policed separately; no gating in our code"): when the responder gave words of its own
+//    with the move, they are kept verbatim in the optional `said`, after `cited`, so replay and reporting read what the
+//    student saw. Only its type is checked (a string, on a sibling turn); its content is never filtered or cut. A
+//    turn without words of its own has no `said` key at all (its bytes are CM1's).
 // No assistance stamp; no field is a score, a verdict or a rating. The student's text is kept and never judged.
 // Written only under `cmm=1`: a record made without it holds none, and reads (and replays) exactly as before.
 export const CMM_MOVES = ["ask-for-run", "ask-which", "not-yet", "reconsider", "concede", "close"] as const;
@@ -560,6 +565,8 @@ export interface CmmTurnEntry extends EntryBase {
   readonly move: CmmMove | null;
   readonly text: string | null;
   readonly cited: readonly EvidenceRef[];
+  // Plan 024, CM2: a sibling turn's own words, verbatim, when the responder wrote them (see above). Absent otherwise.
+  readonly said?: string;
 }
 
 // Plan 018, unit I1 (technical decision TD3; the owner's answers e2 and D12): the student's reply to the interface's

@@ -91,6 +91,15 @@ export interface Family extends FamilyOps {
    * keeps clear of these too (features/stand-aside.ts).
    */
   boards(): ({ x: number; y: number; width: number; height: number } | null)[];
+  /**
+   * Plan 024, unit CM2 (the owner's round-4 answer CM-reload: "Brings the table and chat back"): a "Change my mind"
+   * session's table brought back after a reload, WITHOUT the page's gate, so nothing is recorded (the session's
+   * `changeMyMind` is already in the record; `origin` carries its seq). A sibling off the stage is put at the table's
+   * place at once (no walk: its entrance with no clip, FamilyCharacter.enter's "placed at once"), then the table is set
+   * up there in the routine's in-place form (plan 021, Amendment 1: `inPlace`, 4.0 s). Not a dispatcher operation: no
+   * script, rule or model can call it through an action.
+   */
+  restoreTable(sign: Sign, origin: SignOrigin): { readonly done: Promise<boolean>; cancel(): void };
 }
 
 export interface DeliberateOptions {
@@ -1004,6 +1013,15 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
         const r = r0 ?? tableRect(i);
         return r && !members[i]!.offstage ? { x: r.x, y: r.y, width: r.w, height: r.h } : null;
       }),
+    restoreTable(sign, origin) {
+      const c = memberOf(sign.sibling);
+      if (c && c.offstage) {
+        const sim = surface.rectOf("sim");
+        const centre0 = slotsOver(sim, 1, slotOptions)[0]!;
+        void c.enter(tablePlace ? sim.x + sim.width * tablePlace.centre : centre0.x, centre0.y, { clip: "" });
+      }
+      return ops.changeMyMind!(sign, origin, "inPlace");
+    },
     onPick(listener) {
       pickListeners.add(listener);
       return () => {
