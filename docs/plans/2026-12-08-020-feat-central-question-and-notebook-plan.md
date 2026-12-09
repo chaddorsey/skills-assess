@@ -318,3 +318,21 @@ reads them as follows:
   - PA3: the combines, after PA2.
 - **Pins.** Replay and H2 are measured. A moved pin is reported with its diff for the owner. Nothing is re-pinned
   without the owner.
+
+## Owner: a saved claim becomes a card (2026-12-08, verbatim)
+
+> Will the fixes running now address the fact that a claim made currently just sits on the page? When saved, it should
+> become a card and make way for a new claim to be created.
+
+The orchestrator's answer: none of the running units does this. NB1 re-homes the words box without changing its
+behaviour. Today the box holds ONE idea per page as a chain of versions; a `thinking` entry has no claim id. This
+becomes unit CL1, "claims as cards", built on NB1 and folded together with Q2 (attaching claims to the question):
+
+- **Save makes a card.** Saving turns the text into a claim card in the notebook's Claims tab, under the current
+  activity, and the box clears for a new claim.
+- **Editing a card is a new version of that claim.**
+- **The card carries:** its text in the handwriting font; its evidence (runs attached, including the "run that shows
+  it" slot); and attach to the question or a sub-question, allowed only with at least one piece of evidence.
+- **Record.** `thinking` entries gain an optional `claim` id (`claim-<n>`). An entry without one reads as the page's
+  single claim, as today, so replay and H2 are unchanged.
+- **Claims from past activities** go in a collapsed section, per the owner's earlier ruling.
