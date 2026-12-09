@@ -80,7 +80,7 @@ requires. This is also the arrangement of the well-known "change my mind" pictur
 - [x] **T0: the routine's first draft** (Opus 5.5, in the session). `table-routine.ts`, the routines
   section of `family-character.ts`, exports in `index.ts`. `npx tsc --noEmit` exits 0 in
   `packages/stage`. Never yet seen running: T1 starts by looking at it.
-- [ ] **T1: the motion and look** (Fable 5.2). A test page `packages/stage/test-page/table.html` +
+- [x] **T1: the motion and look** (Fable 5.2). Done at `5930fc6`; re-run by the orchestrator 2026-12-09 on that commit: `tsc` exit 0, vitest 350 passed, `STAGE_PORT=5191 npx playwright test e2e/table.spec.ts` 27 passed. Note `docs/completion/021-T1.md`; a polish pass on its listed weaknesses is unit T1b. A test page `packages/stage/test-page/table.html` +
   `table.ts` (`?character=`, `?text=`, buttons to set up, pack, scrub `t`; exposes `window.__tableTest`).
   Look at every phase on all three characters, by screenshots at fixed `t`, and revise the routine until it
   reads well: the walk, the table appearing, unfolding, legs, the set-down, the cloth, the sign's carry and
@@ -99,6 +99,14 @@ requires. This is also the arrangement of the well-known "change my mind" pictur
   - `npx vitest run` and `npx tsc --noEmit` in `packages/stage` pass, existing tests UNEDITED.
   Completion note `docs/completion/021-T1.md` with the screenshots looked at (under
   `docs/completion/021-shots/`).
+- [ ] **T1b: polish** (Fable 5.2), on the weaknesses `docs/completion/021-T1.md` lists: the sibling
+  looks at the sign as it places it and at the viewer at the end; the crocodile's snout through the bare
+  table top (4.2-4.9 s); the cloth in flight (a flat pale rectangle); the carried sign over the head
+  (5.6-5.9 s); the very wide folded panel beside a small sibling with a long sign. The walk keeps the
+  `travel` clip: Hazbot's own walk covers 260 px/s on the same clip, so its slide is the house walk, not
+  this routine's defect. **Done when** `table.spec.ts` (27 tests, UNEDITED except additions), vitest and
+  `tsc` pass, and `docs/completion/021-T1b.md` lists each item, the before and after shot, and whether
+  it was fixed.
 - [ ] **T2: the action** (Opus 5.5). `changeMyMind` in `packages/contracts/src/actions.ts`
   (`Action`, `ACTION_TYPES`, `ACTION_SPECS`); realiser in `apps/activity/src/realisers/family.ts`;
   `FamilyOps.changeMyMind(sign, origin)` in `features/family.ts` calling `setUpTable`; the debug handle
