@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450">
+<!--er
+// The snowy field, melting. Params: melt (0 all snow .. 9 bare brown ground; upstream's
+// "brownness" is 0.1 per step).
+// A fixed pseudo-random sequence (mulberry32): the same marks on every run.
+const rng = ((a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; })(p.seed || 22);
+const m = p.melt / 9;
+// Bare patches open from fixed centres and grow until they join.
+let bare = "", drift = "";
+for (let i = 0; i < 16; i++) {
+  const x = rng() * 450, y = rng() * 450, big = 70 + rng() * 90, squash = 0.6 + rng() * 0.35, rot = rng() * 180;
+  const r = big * Math.pow(m, 1.5) * 1.5;
+  if (r > 1) bare += `<ellipse transform="rotate(${rot.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${r.toFixed(1)}" ry="${(r * squash).toFixed(1)}"/>`;
+}
+for (let i = 0; i < 14; i++) drift += `<ellipse cx="${(rng() * 450).toFixed(0)}" cy="${(rng() * 450).toFixed(0)}" rx="${(40 + rng() * 60).toFixed(0)}" ry="${(14 + rng() * 16).toFixed(0)}" fill="#c9d9e6" opacity="0.45"/>`;
+let specks = "";
+for (let i = 0; i < 70; i++) specks += `<circle cx="${(rng() * 450).toFixed(0)}" cy="${(rng() * 450).toFixed(0)}" r="${(1.5 + rng() * 2.5).toFixed(1)}" fill="#6f4a22" opacity="0.35"/>`;
+-->
+  <defs>
+    <clipPath id="bare">{{bare}}</clipPath>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="450" height="450" fill="#f4f8fb"/>
+  {{drift}}
+  <g filter="url(#soft)" fill="#9a6a34" opacity="{{m > 0 ? 1 : 0}}">{{bare}}</g>
+  <g clip-path="url(#bare)">{{specks}}</g>
+  <rect width="450" height="450" fill="#9a6a34" opacity="{{max(0, (m - 0.85) / 0.15)}}"/>
+  <g opacity="{{max(0, (m - 0.85) / 0.15)}}">{{specks}}</g>
+</svg>

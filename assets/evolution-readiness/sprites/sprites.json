@@ -517,6 +517,282 @@
    "group": "agents",
    "w": 100,
    "h": 190
+  },
+  "snow-0.png": {
+   "sha256": "0cd21655d0e76a2c88784a48186d8cb082aa941c301ccfc172954b220a5fa1a6",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "snow-1.png": {
+   "sha256": "88b4f06a4e6e3cf7ffa407626337084bdcb4f010bbd4984c389949c9e1f27e68",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "snow-2.png": {
+   "sha256": "4b41f7b7d21c43dd779f0ebfb425a53122ee977867c466556479b46772f53929",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "snow-3.png": {
+   "sha256": "84aa1f6c159162577ef5085dd3b9f07090a0749576035b4db915bd0d10b2651f",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "snow-4.png": {
+   "sha256": "e5e69c0c312f7d4914549b71b73fb171b7dbe4996b79b484cc2257e63321c5bb",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "snow-5.png": {
+   "sha256": "17011090825e7e78a74035b43d5d8e32f5c1fb28d61a177cf3fb65ea683a4a60",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "snow-6.png": {
+   "sha256": "a005e2271c587f708f546ae18a43e769aa5e43979b8acf237f1f9b47dd7a1b58",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "snow-7.png": {
+   "sha256": "5282b8a2bbd86e294a73a3d9d30680ca3bbc18fe12b0a288cbc4ae28416826f2",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "snow-8.png": {
+   "sha256": "5dab41edab33b10265d005a5ce4f7e200f938096facdeb3238ce20c801ef32b4",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "snow-9.png": {
+   "sha256": "60af02a0f3d011fd3f5d55ca7208ead122e473bfe854ec6480935e94e8849456",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "grass-field.png": {
+   "sha256": "a245c2d182a703210a8767f4983785782824000229a0895bd50c90361cacb2b0",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "open-field.png": {
+   "sha256": "a199453d230abed3d785dbd2afe4dcdc354b3dae63034015d95ea93b08cdb619",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "desert.png": {
+   "sha256": "c32232e93536d2e64927c3689acdbe406ac22445cb1c53c576d4f047c0027f80",
+   "group": "environments",
+   "w": 450,
+   "h": 450
+  },
+  "mountains-1.png": {
+   "sha256": "2e6a21843a0f1d379bac70e4d5d23a7b82f2528f96d4be2e89c3f37323ca903c",
+   "group": "environments",
+   "w": 600,
+   "h": 520
+  },
+  "mountains-2.png": {
+   "sha256": "41c021ba3932b87171a53255e1a5c7983c509896b171e0c5f80b8dd2ed8cedb1",
+   "group": "environments",
+   "w": 600,
+   "h": 520
+  },
+  "mountains-3.png": {
+   "sha256": "c0279be10958d3be45ab187c26df119874f83a29191051d7fdec29d168991870",
+   "group": "environments",
+   "w": 600,
+   "h": 520
+  },
+  "mountains-4.png": {
+   "sha256": "2c5309fa0378b3049a6d32bf243e615e0c1e5ab51e3d2e4e7629df09cad40366",
+   "group": "environments",
+   "w": 600,
+   "h": 520
+  },
+  "mountains-5.png": {
+   "sha256": "e905a80913f256507f41ac77cc593f70ba425ed5d8e229665219070b25b24df1",
+   "group": "environments",
+   "w": 600,
+   "h": 520
+  },
+  "sun-boxes-5.png": {
+   "sha256": "db6377f88b175207c42ee9286e2ef7b9997dbb0f713b69d005446b7b0b110e90",
+   "group": "environments",
+   "w": 580,
+   "h": 520
+  },
+  "sun-boxes-3.png": {
+   "sha256": "8c6fd02fb87139889a5a300607dec20d23f7fcf12faff9d7387481ee3294217e",
+   "group": "environments",
+   "w": 580,
+   "h": 490
+  },
+  "sun-field-10.png": {
+   "sha256": "1c1892ead4ce9b11c73956cb011c932762fde170ff48b4690a508ba7042808ee",
+   "group": "environments",
+   "w": 600,
+   "h": 700
+  },
+  "water-boxes-5.png": {
+   "sha256": "14a2678c83fb2e0dce479fbc01f9cba5cd64d7aa282096dd2362e52c6a50bdb6",
+   "group": "environments",
+   "w": 520,
+   "h": 580
+  },
+  "water-field-10.png": {
+   "sha256": "141521049fd6d1878009c67c9424dc941f28e6a362f0973bd1c89d99a9c81798",
+   "group": "environments",
+   "w": 700,
+   "h": 740
+  },
+  "winter-overlay.png": {
+   "sha256": "9314f24e84ba52e316f55e60b4eca34d77b3a21c3a483ba17b3e7a6aa15e958e",
+   "group": "environments",
+   "w": 350,
+   "h": 370
+  },
+  "dam-0.png": {
+   "sha256": "67147f79e8ff858ec70c1e1f7b2d64a7716cfe8749453f46342b28fd7171fe44",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-1.png": {
+   "sha256": "aa08725aff6e2f190b62a68e25b7e32de3c7b23c7670161e271411a65c618f93",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-2.png": {
+   "sha256": "d6675563bd2a022b0afd451927bd8b3bbd8f5e258d3c81c6a9aebe399eac60aa",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-3.png": {
+   "sha256": "b46bc8dae74a40ead16791fe4c903d83baf56ba9cf216b875e49431192afd86f",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-4.png": {
+   "sha256": "f5efd8172e526924532528131014748ea815f9d7385861159318adb210ad162d",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-5.png": {
+   "sha256": "fca181e9de47be9d4d9779fe8b5957e8d2bdd28868e495555fb40fc62efc30b3",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-6.png": {
+   "sha256": "5173f683a8ed3f3d97e5e92df4788881ef60607cb73226e11115531f3459cf36",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-7.png": {
+   "sha256": "66933969c1560fbd2d375d5e7c45e05d27b6a18a73685fadcc84b5752ee197a1",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-8.png": {
+   "sha256": "23baafbcd2d5471bbee91df99423ba9373ef828701fecb5ef9549af342ce5d79",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-9.png": {
+   "sha256": "1566f8faf6949318ffc250c833fc670a46d2f18bcbcad6d4a7b3217bb6e9c1a9",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-10.png": {
+   "sha256": "738091e8bc015378392360d918ba1381e94c6d496ed2fa0b5d8b106d8ef8ab62",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-0.png": {
+   "sha256": "738091e8bc015378392360d918ba1381e94c6d496ed2fa0b5d8b106d8ef8ab62",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-1.png": {
+   "sha256": "d92d4d9109a838a5e4748a408cb0b423fa98d900b524f7706f6035b9cb4ef181",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-2.png": {
+   "sha256": "d2c57c2ff58059610b9c9e98b0bec4c6f9498584b99fb2ce8f34c7feb86d41b9",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-3.png": {
+   "sha256": "f1fa28163c4d3ec5aabf76afa44809c4d4a6d3c4619f8fc29435f4a956b4b3ab",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-4.png": {
+   "sha256": "00f2cf8655a9ec61ae8cd8b75cd90e23162485af42f2d38d6f8ee22d007191a2",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-5.png": {
+   "sha256": "5ebb9b8685142bd39dba0f512114d6fa9238cff327ea048ac35c91d4873efa49",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-6.png": {
+   "sha256": "5d192f8c000de3cdf99e22419c8702c76530c8154da431a1416393fc8c3da2c3",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-7.png": {
+   "sha256": "33afc41580f2843298c917bb410c7d5fec8c855761c6aaf1f6b5f647dae0adc3",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-8.png": {
+   "sha256": "a166913d350d821dc211fc99f1e75fd3e2786e5132a57a14c66ba72d2618e2d2",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-9.png": {
+   "sha256": "a54cad80355dc1220ad36528ec22ee6991a566bff16ce8e07fcd21b5a4fd1829",
+   "group": "environments",
+   "w": 500,
+   "h": 500
+  },
+  "dam-rv-10.png": {
+   "sha256": "67147f79e8ff858ec70c1e1f7b2d64a7716cfe8749453f46342b28fd7171fe44",
+   "group": "environments",
+   "w": 500,
+   "h": 500
   }
  }
 }
