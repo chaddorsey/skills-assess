@@ -36,6 +36,7 @@ import {
   bearsOnClaimKind,
   itemsFromDrafts,
   linkedPieceDrafts,
+  notebookDrafts,
   openingDrafts,
   opinionDrafts,
   runSetDrafts,
@@ -237,6 +238,11 @@ function extract(record: RecordRead, revisits: RevisitSource, linked: LinkedSour
   // Plan 019, G2c: one item per idea that links a companion's mechanism to the
   // effect it explains here (the shared helper; the pieces come from `linked`).
   drafts.push(...linkedPieceDrafts(entries, linked(entries), { page }));
+
+  // Plan 020, unit RP1: items of the DRAFT descriptors (proposed, not approved; bearing on no indicator) from the
+  // question, sub-questions, claims as cards and the counterclaim card (the shared helper, reporting's notebook.ts).
+  // A record without those kinds and fields gives none, so older records' items are unchanged.
+  drafts.push(...notebookDrafts(entries, { page, runs, attachmentsAt: attachmentsOf }));
 
   return itemsFromDrafts(record, drafts).map(stampCued);
 }
