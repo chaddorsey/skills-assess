@@ -185,7 +185,21 @@
 //    left"), never held to the next entry;
 //  - priority 8: after every other row among candidates due together; in D5's "first-come" it sorts last among them.
 // Its decision key is "R-prove:<triggerSeq>:<claim>" (two counterclaims can be raised at one entry).
-import { FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
+//
+// Plan 020, unit FD1 (fading the pushes; docs/completion/020-FD1.md; the owner, verbatim: "Ideally we will encourage the
+// student to begin to make claims themselves in ways that obviate the pushes increasingly."): the option `fade` (the
+// page passes flood-fade.ts floodFadeCovers only with fade=1, in no profile; without it nothing here changes). The
+// scheduler keeps the starters the student holds (flood-fade.ts heldKey: the latest version of each statement, "I
+// think" or "I claim", and of each page's single idea). When the budget would deliver an R-card (row R-card, either
+// move) for claim C and a held starter covers C (`fade(starter)` names C: the student's own claim says what C says),
+// the card is NOT carried: it is decided "suppressed", "the student's own claim covers it", and it is counted exactly
+// as a delivered card (the run's card and move, the visit's cap, the visit's last card for R-prove's gap, the claims a
+// card named), so the run stays as quiet as it would have been and no other candidate comes in its place. It only
+// suppresses: no candidate is raised, and nothing else is reordered. Kept (best guesses, recorded in the note):
+// R-revisit (it brings the run's evidence back to a stance the student already took), R-triad, R-prove (option (a)
+// above is decided first: a counterclaim may still take the card's place), points, suggestions, resources.
+import { FLOOD_TRIADS, type EvidenceEntry, type ThinkingStarter } from "@hazbot/contracts";
+import { heldKey } from "./flood-fade";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
   createFloodSituations,
@@ -222,7 +236,9 @@ export type FloodSuppression =
   | "answered unaided first"
   // Plan 020, unit PA1 merged with PW1 (option (a), the orchestrator's best guess under the owner's "use your best
   // guesses to proceed"): the R-card's place was taken by the counterclaim for the same claim.
-  | "replaced by the counterclaim";
+  | "replaced by the counterclaim"
+  // Plan 020, unit FD1 (option `fade`): the R-card's claim is covered by a claim of the student's own.
+  | "the student's own claim covers it";
 
 export interface FloodDecision {
   readonly candidate: FloodCandidate;
@@ -289,6 +305,9 @@ export interface FloodSchedulerOptions {
   readonly claimOrder?: (claim: string, page: string) => number;
   // Plan 020, unit PW1: at most this many counterclaims ("Prove me wrong") delivered per page visit. Default 1.
   readonly maxProves?: number;
+  // Plan 020, unit FD1: the claims a starter the student holds covers (flood-fade.ts floodFadeCovers); an R-card for a
+  // covered claim is suppressed "the student's own claim covers it" (see the header). Absent: no fading.
+  readonly fade?: (starter: ThinkingStarter) => readonly string[];
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -334,6 +353,14 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   // Plan 020, unit PW1: the counterclaims' own limit, the visit's last card delivery, and the claims a card named.
   const maxProves = options.maxProves ?? 1;
   let proves = 0;
+  // Plan 020, unit FD1: the starters the student holds (flood-fade.ts heldKey), and whether an R-card is covered.
+  const fade = options.fade;
+  const held_ = new Map<string, ThinkingStarter | null>();
+  const covered = (c: FloodCandidate): boolean => {
+    if (fade === undefined || c.row !== "R-card" || c.claim === null) return false;
+    for (const s of held_.values()) if (s !== null && fade(s).includes(c.claim)) return true;
+    return false;
+  };
   let lastCardAt: number | null = null;
   let cardClaims = new Set<string>();
   let page: string | null = null;
@@ -499,6 +526,11 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       }
     }
     if (isFloodStudentAct(e)) lastAct = Math.max(lastAct, e.at);
+    // Plan 020, unit FD1.
+    if (fade !== undefined && e.kind === "thinking") {
+      const k = heldKey(e);
+      if (k !== null) held_.set(k, e.starter ?? null);
+    }
     add(candidates);
     return { decisions: out, reoffer };
   };
@@ -576,7 +608,16 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", cardsFull(), t));
       else if (isResource(x.c) && resources >= maxResources) out.push(decide(x.c, "suppressed", "budget: one resource offer already this visit", t));
       else if (isProve(x.c) && proves >= maxProves) out.push(decide(x.c, "suppressed", "budget: one counterclaim already this visit", t));
-      else {
+      else if (covered(x.c)) {
+        // Plan 020, unit FD1: not carried, counted as a delivered card (see the header).
+        delivered++;
+        visitMoves++;
+        cards++;
+        lastCardAt = t;
+        if (x.c.claim !== null) cardClaims.add(x.c.claim);
+        quietHold = null;
+        out.push(decide(x.c, "suppressed", "the student's own claim covers it", t));
+      } else {
         const carried = carry === undefined ? true : carry(x.c, key(x.c));
         if (carried !== true) {
           if (refusedUsesBudget) {
@@ -662,6 +703,8 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     ...(opts.ownClaimsFirst === false ? {} : { claimOrder: floodClaimOrder }),
     // Plan 020 PW1 (no flood caller sets it; default 1).
     ...(opts.maxProves === undefined ? {} : { maxProves: opts.maxProves }),
+    // Plan 020, unit FD1 (only with fade=1).
+    ...(opts.fade === undefined ? {} : { fade: opts.fade }),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;

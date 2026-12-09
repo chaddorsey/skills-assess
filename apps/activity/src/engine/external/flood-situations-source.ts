@@ -63,10 +63,14 @@
 //    counterclaims the card says it can pose (`prove.poseable`), and a delivered one is carried out by the card
 //    (`prove.present`: the support, the posing and the card at the bottom right) instead of the flood external. Its
 //    decision key is "R-prove:<triggerSeq>:<claim>".
+//  - Plan 020, unit FD1: with the option `fade` (features/engine.ts: only with fade=1, in no profile), the scheduler
+//    suppresses an R-card whose claim a starter the student holds covers ("the student's own claim covers it";
+//    flood-scheduler.ts option `fade`, flood-fade.ts; docs/completion/020-FD1.md).
 // Pure (the engine/external rule): no DOM, no clock, no timer of its own; the
 // caller gives `schedule` and `now`.
 import { FLOOD_AFFORDANCES, FLOOD_CLAIM_AFFORDANCES, type EvidenceEntry, type MenuPick } from "@hazbot/contracts";
 import { floodLadderTargetId } from "../ladder/flood-targets";
+import { floodFadeCovers } from "./flood-fade";
 import { FLOOD_POSING_RUNG, FLOOD_RULE_CARD_MOVES, floodPosingIntent, type FloodExternal, type FloodRuleResult } from "./flood";
 import { createFloodScaffold, type FloodCarry, type FloodDecision, type FloodResourceOffers, type FloodScaffoldDriverOptions } from "./flood-scheduler";
 import { isFloodStudentAct, type FloodCandidate, type FloodScaffoldDecisionsInput } from "./flood-situations";
@@ -95,6 +99,9 @@ export interface FloodSituationsSourceOptions {
   readonly triadPoseable?: (page: string, triad: string) => boolean;
   // Plan 020, PW1: the "Prove me wrong" card (prove=1). Absent: no counterclaim is raised.
   readonly prove?: FloodProvePresenter;
+  // Plan 020, FD1: fading the pushes (fade=1): an R-card for a claim a starter the student holds covers is suppressed
+  // (flood-scheduler.ts option `fade`, with flood-fade.ts floodFadeCovers). Default false.
+  readonly fade?: boolean;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
 }
@@ -171,6 +178,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     ...(opts.triadPoseable ? { triadPoseable: opts.triadPoseable } : {}),
     // Plan 020, PW1: only with the card (prove=1).
     ...(opts.prove !== undefined ? { provePoseable: (p: string, claim: string) => opts.prove!.poseable(p, claim) } : {}),
+    // Plan 020, FD1: only with fade=1.
+    ...(opts.fade === true ? { fade: floodFadeCovers } : {}),
   });
   opts.resources?.connect();
   const log: FloodSourceDecision[] = [];

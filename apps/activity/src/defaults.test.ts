@@ -213,8 +213,8 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     for (const sim of Object.keys(DEFAULTS_PROFILE)) {
       // Plan 020, unit PA2 (named edit; was with "question" in this list for every profile): question=1 is now in
       // flood's profile (the owner's fix 5), so it is checked only for wildfire and the Lab. NB1's notebook, CX1's
-      // context and PW1's prove stay in no profile.
-      for (const k of ["signs", "tour", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "companion", "sim", "page", "dispute", ...(sim === "flooding-model" ? [] : ["question"]), "notebook", "context", "prove"]) {
+      // context and PW1's prove stay in no profile (and FD1's fade).
+      for (const k of ["signs", "tour", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "companion", "sim", "page", "dispute", ...(sim === "flooding-model" ? [] : ["question"]), "notebook", "context", "prove", "fade"]) {
         expect([sim, k, keys(sim).includes(k)]).toEqual([sim, k, false]);
       }
     }
