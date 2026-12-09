@@ -440,3 +440,15 @@ S1 (speed) stays paused. All other planned units go ahead on best guesses:
 - **CC1:** card placement and sparkles, after CL1.
 - **PA3:** page combines, after PA1 and PA2 merge.
 - **F1:** the framing pass, which waits for the owner's notes.
+
+**Best guess (orchestrator, 2026-12-09, under the owner's "use your best guesses to proceed"), PA1 × PW1.**
+
+The case: a run's card (R-card) would go to a claim that is counterable on the page, and a "Prove me wrong" for that claim is due.
+
+The rule: the counterclaim TAKES THE PLACE of the plain card, in the way a triad takes an R-card's place. PA1's option (a).
+
+Rejected:
+- (b) Changing the spec so the card goes to another claim. It hides the interaction instead of resolving it.
+- (c) Leaving it, so that counterclaims come only when a run's card is spent elsewhere. Under the per-run budget that would mostly suppress "Prove me wrong".
+
+The owner may overrule this.
