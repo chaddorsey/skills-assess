@@ -39,7 +39,10 @@ describe("the generated member (scripts/pedagogy-situations.mjs)", () => {
     expect(wildfireCurriculum.situations).toBe(WILDFIRE_SITUATIONS);
     expect(WILDFIRE_SITUATIONS.status).toBe("APPROVED");
     expect(AUTHORED.reviewed_by_owner).toBe(true);
-    expect(WILDFIRE_SCAFFOLD_DEFAULTS).toEqual(AUTHORED.defaults);
+    // Plan 020, unit PA1: the generator writes D4's `per` explicitly, "visit" when the authored table names none
+    // (flood's defaults became per run; wildfire keeps per visit). Was `toEqual(AUTHORED.defaults)`.
+    expect(AUTHORED.defaults.d4.per).toBeUndefined();
+    expect(WILDFIRE_SCAFFOLD_DEFAULTS).toEqual({ ...AUTHORED.defaults, d4: { ...AUTHORED.defaults.d4, per: "visit" } });
     const fields = ["id", "situation", "folds", "when", "move", "card", "priority", "check", "dropWhen", "newMove"];
     expect(WILDFIRE_SITUATION_ROWS).toEqual(AUTHORED.rows.map((r: Record<string, unknown>) => Object.fromEntries(fields.map((k) => [k, r[k]]))));
   });

@@ -168,7 +168,7 @@ describe("SC1 on the page (mountFloodChooser with situations=1, triads=1 and a f
       .filter((d) => d.decisionKey.startsWith("R-triad") || d.decisionKey.startsWith("R-card"))
       .map((d) => `${d.decisionKey} ${d.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
     expect(decisions[0]).toMatch(/^R-triad:\d+:TR-F-05 ST-F-032 delivered$/);
-    expect(decisions.slice(1).every((d) => d.endsWith("suppressed: budget: one card already this visit"))).toBe(true);
+    expect(decisions.slice(1).every((d) => d.endsWith("suppressed: budget: one card already this run"))).toBe(true); // Plan 020, unit PA1 (per run): was "... already this visit"
     expect(of(r, "support").map((s) => [s.target, s.presenter, s.decisionKey.replace(/\d+/, "N")])).toEqual([["ST-F-032", "sibling", "R-triad:N:TR-F-05"]]);
     expect(g.requests.map((q) => q.action.type)).toEqual(["familyEnter", "showSigns"]);
     chooser.dispose();

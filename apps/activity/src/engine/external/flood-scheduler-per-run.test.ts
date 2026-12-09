@@ -1,0 +1,252 @@
+// Plan 020, unit PA1 (the owner, 2026-12-08, verbatim: "one card per run yes. … Let page claims go before repeats for
+// 4."; docs/completion/020-PA1.md): flood's D4 budget counted per RUN (D4 `per: "run"`, flood's default), and the
+// page's own claims before repeats in D5's priority order (option `claimOrder`, flood-situations.ts floodClaimOrder).
+// SYNTHETIC entries and candidates (the scheduler alone, as flood-scheduler-resources.test.ts), plus one replay of a
+// LiveRecord through the scaffold.
+import { describe, expect, it } from "vitest";
+import { FLOOD_LEVEE_BANKS, type EvidenceEntry } from "@hazbot/contracts";
+import { createFloodScheduler, replayFloodScaffold, type FloodDecision } from "./flood-scheduler";
+import { FLOOD_SCAFFOLD_DEFAULTS, floodClaimIsRepeat, floodClaimOrder, type FloodCandidate } from "./flood-situations";
+import type { FloodTriggerFired } from "./flood-triggers";
+import { WILDFIRE_SCAFFOLD_DEFAULTS } from "../../curricula/wildfire-830/situations";
+import { labFace } from "../../curricula/geo-flood-678/lab";
+import { LiveRecord, curveSeries } from "./flood-situations.testkit";
+
+const Q = 20_000;
+let seq = 0;
+let PAGE = "a2p1";
+const rung = (at: number): EvidenceEntry => ({ seq: ++seq, at, rung: PAGE, kind: "rung", enteredRung: PAGE, actor: "system", assistance: "unaided", supportSeq: null, causeSeq: null }) as unknown as EvidenceEntry;
+const ev = (at: number, name: string, actor = "student"): EvidenceEntry =>
+  ({ seq: ++seq, at, rung: PAGE, kind: "student-event", name, data: {}, actor, assistance: "unaided", supportSeq: null, causeSeq: null }) as unknown as EvidenceEntry;
+const card = (claim: string, e: EvidenceEntry, row: "R-card" | "R-revisit" = "R-card"): FloodCandidate => ({
+  row, situation: row === "R-card" ? "S7" : "S9b", folded: null, move: row === "R-card" ? "pose:flood-card" : "revisit-stance", claim, page: PAGE, triggerSeq: e.seq, at: e.at, card: true, check: "moment", moment: { claim }, points: [], signPair: false,
+});
+const display = (claim: string, e: EvidenceEntry): FloodCandidate => ({
+  row: "R-display", situation: "S4", folded: null, move: "attend:hazbot", claim, page: PAGE, triggerSeq: e.seq, at: e.at, card: false, check: "moment", moment: { claim }, points: ["graph"], signPair: null,
+});
+const show = (ds: readonly FloodDecision[]) => ds.map((d) => `${d.candidate.row} ${d.candidate.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
+
+// A visit to PAGE entered at 0; `start` and `end` are a run's Start and its natural end (the triggers T1 fires).
+function visit(decisions: Parameters<typeof createFloodScheduler>[0] = {}, opts: Parameters<typeof createFloodScheduler>[1] = {}) {
+  seq = 0;
+  const s = createFloodScheduler(decisions, opts);
+  const r = rung(0);
+  s.observe(r, [{ trigger: "page-entered", seq: r.seq, page: PAGE, visit: 1 }], [], []);
+  const observe = (e: EvidenceEntry, fired: FloodTriggerFired[] = [], cs: FloodCandidate[] = []) => s.observe(e, fired, [], cs);
+  const start = (at: number) => {
+    const e = ev(at, "SimulationStarted");
+    observe(e, [{ trigger: "run-started", seq: e.seq } as FloodTriggerFired]);
+    return e;
+  };
+  const end = (at: number, cs: (e: EvidenceEntry) => FloodCandidate[]) => {
+    const e = ev(at, "SimulationEnded", "system");
+    observe(e, [{ trigger: "run-ended", seq: e.seq } as FloodTriggerFired], cs(e));
+    return e;
+  };
+  return { s, observe, start, end };
+}
+
+describe("D4 per run (fix 1)", () => {
+  it("flood's default is per run; wildfire and the Lab keep per visit", () => {
+    expect(FLOOD_SCAFFOLD_DEFAULTS.d4).toEqual({ maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false, per: "run" });
+    expect(WILDFIRE_SCAFFOLD_DEFAULTS.d4.per).toBe("visit");
+    expect(labFace.situations!.defaults.d4.per).toBe("visit");
+    expect({ ...labFace.situations!.defaults, d4: { ...labFace.situations!.defaults.d4, per: "run" } }).toEqual(FLOOD_SCAFFOLD_DEFAULTS);
+  });
+
+  it("one card per run: two runs, each raising a card, deliver two cards; within a run the second card is suppressed", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit();
+    start(10_000);
+    const e1 = end(100_000, (e) => [card("ST-F-005", e), card("ST-F-008", e)]);
+    expect(show(s.deliver(e1.at + Q))).toEqual(["R-card ST-F-005 delivered", "R-card ST-F-008 suppressed: budget: one card already this run"]);
+    start(130_000);
+    const e2 = end(200_000, (e) => [card("ST-F-006", e)]);
+    expect(show(s.deliver(e2.at + Q))).toEqual(["R-card ST-F-006 delivered"]);
+  });
+
+  it("per visit (the alternative, plan 018's rule): the second run's card is suppressed", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit({ d4: { per: "visit" } });
+    start(10_000);
+    const e1 = end(100_000, (e) => [card("ST-F-005", e)]);
+    expect(show(s.deliver(e1.at + Q))).toEqual(["R-card ST-F-005 delivered"]);
+    start(130_000);
+    const e2 = end(200_000, (e) => [card("ST-F-006", e)]);
+    expect(show(s.deliver(e2.at + Q))).toEqual(["R-card ST-F-006 suppressed: budget: one card already this visit"]);
+  });
+
+  it("the budget starts again at a Start: two moves used in run 1, a third move in run 1 is over, the next run's is delivered; a resume is no Start", () => {
+    PAGE = "a2p1";
+    const { s, observe, start, end } = visit();
+    // The stretch before the first Start is a budget of its own: a point delivered there does not count in run 1.
+    const a = ev(1_000, "TimeSliderChanged");
+    observe(a, [], [display("ST-F-009", a)]);
+    expect(show(s.deliver(a.at + Q))).toEqual(["R-display ST-F-009 delivered"]);
+    start(30_000);
+    const e1 = end(100_000, (e) => [card("ST-F-005", e), display("ST-F-005", e)]);
+    expect(show(s.deliver(e1.at + Q))).toEqual(["R-card ST-F-005 delivered", "R-display ST-F-005 delivered"]);
+    const b = ev(130_000, "TimeSliderChanged");
+    observe(b, [], [display("ST-F-008", b)]);
+    expect(show(s.deliver(b.at + Q))).toEqual(["R-display ST-F-008 suppressed: budget: two moves already this run"]);
+    // A pause and a resume (SimulationStarted with no run-started: T1 fires none for a resume) do not reset it.
+    observe(ev(160_000, "SimulationStopped"));
+    observe(ev(161_000, "SimulationStarted"));
+    observe(ev(162_000, "SimulationStopped"));
+    const c = ev(163_000, "TimeSliderChanged");
+    observe(c, [], [display("ST-F-032", c)]);
+    expect(show(s.deliver(c.at + Q))).toEqual(["R-display ST-F-032 suppressed: budget: two moves already this run"]);
+    // Run 2's Start: a new budget.
+    start(200_000);
+    const e2 = end(280_000, (e) => [display("ST-F-006", e)]);
+    expect(show(s.deliver(e2.at + Q))).toEqual(["R-display ST-F-006 delivered"]);
+  });
+
+  it("a re-entry starts a new visit (the stretch before its first Start says 'this visit')", () => {
+    PAGE = "a2p1";
+    const { s, observe, start, end } = visit();
+    start(10_000);
+    const e1 = end(100_000, (e) => [card("ST-F-005", e)]);
+    expect(show(s.deliver(e1.at + Q))).toEqual(["R-card ST-F-005 delivered"]);
+    const r = rung(150_000);
+    observe(r, [{ trigger: "page-left", seq: r.seq, page: PAGE } as FloodTriggerFired, { trigger: "page-entered", seq: r.seq, page: PAGE, visit: 2 } as FloodTriggerFired]);
+    const a = ev(151_000, "TimeSliderChanged");
+    observe(a, [], [card("ST-F-006", a), card("ST-F-008", a)]);
+    expect(show(s.deliver(a.at + Q))).toEqual(["R-card ST-F-006 delivered", "R-card ST-F-008 suppressed: budget: one card already this visit"]);
+  });
+
+  it("the quiet interval still holds within a run: a card waits 20 s after the last act, and a later act pushes it back", () => {
+    PAGE = "a2p1";
+    const { s, observe, start, end } = visit();
+    start(10_000);
+    const e1 = end(100_000, (e) => [card("ST-F-005", e)]);
+    expect(show(s.deliver(e1.at + Q))).toEqual(["R-card ST-F-005 delivered"]);
+    start(130_000);
+    const e2 = end(200_000, (e) => [card("ST-F-006", e)]);
+    // The run's Start (130 s) was the last act: due at the end (200 s), past 130 + 20 s.
+    expect(s.nextDue()).toBe(e2.at);
+    const a = ev(205_000, "SidePanelTabChanged");
+    observe(a);
+    expect(s.nextDue()).toBe(a.at + Q);
+    expect(show(s.deliver(a.at + Q - 1))).toEqual([]);
+    expect(show(s.deliver(a.at + Q))).toEqual(["R-card ST-F-006 delivered"]);
+  });
+
+  it("no card during a run: a card raised by run 1 and still pending at run 2's Start waits out run 2 and competes for run 2's one card", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit();
+    start(10_000);
+    end(100_000, (e) => [card("ST-F-005", e)]);
+    // The student starts run 2 at once (within the quiet interval): the card is blocked while run 2 runs.
+    start(105_000);
+    expect(s.nextDue()).toBeNull();
+    const e2 = end(200_000, (e) => [card("ST-F-006", e)]);
+    expect(show(s.deliver(e2.at))).toEqual(["R-card ST-F-005 delivered", "R-card ST-F-006 suppressed: budget: one card already this run"]);
+  });
+});
+
+describe("the page's own claims before repeats (fix 4)", () => {
+  it("floodClaimOrder / floodClaimIsRepeat: own, repeat and not the page's, from the statements' pages and Concord's order", () => {
+    expect(floodClaimIsRepeat("ST-F-042", "a1p7")).toBe(false);
+    expect(floodClaimIsRepeat("ST-F-042", "a2p1")).toBe(true);
+    expect(floodClaimIsRepeat("ST-F-042", "a5p2")).toBe(true);
+    expect(floodClaimIsRepeat("ST-F-005", "a2p1")).toBe(false);
+    expect(floodClaimIsRepeat("ST-F-001", "a2p1")).toBe(false);
+    expect(floodClaimIsRepeat("ST-F-020", "a4p7")).toBe(true);
+    expect(floodClaimIsRepeat("ST-F-015", "a5p4")).toBe(true);
+    expect([floodClaimOrder("ST-F-042", "a1p7"), floodClaimOrder("ST-F-005", "a2p1"), floodClaimOrder("ST-F-023", "a4p7")]).toEqual([0, 0, 0]);
+    expect([floodClaimOrder("ST-F-042", "a2p1"), floodClaimOrder("ST-F-001", "a2p1"), floodClaimOrder("ST-F-999", "a2p1")]).toEqual([1, 1, 1]);
+    // A page not in the activity order (the open page's views): no reordering.
+    expect([floodClaimOrder("ST-F-042", "open:past"), floodClaimOrder("ST-F-001", "open:present")]).toEqual([0, 0]);
+  });
+
+  it("a2p1: a repeat (ST-F-042) raised first and an own claim (ST-F-005) due together: the own claim takes the card", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit({}, { claimOrder: floodClaimOrder });
+    start(10_000);
+    const e1 = end(100_000, (e) => [card("ST-F-042", e), card("ST-F-005", e)]);
+    expect(show(s.deliver(e1.at + Q))).toEqual(["R-card ST-F-005 delivered", "R-card ST-F-042 suppressed: budget: one card already this run"]);
+  });
+
+  it("own before repeat beats the row priority among cards (a revisit of a repeat after an own card); points are not reordered", () => {
+    PAGE = "a5p2";
+    const { s, start, end } = visit({}, { claimOrder: floodClaimOrder });
+    start(10_000);
+    const e1 = end(100_000, (e) => [card("ST-F-042", e, "R-revisit"), display("ST-F-042", e), card("ST-F-026", e)]);
+    expect(show(s.deliver(e1.at + Q))).toEqual([
+      "R-card ST-F-026 delivered",
+      "R-revisit ST-F-042 suppressed: budget: one card already this run",
+      "R-display ST-F-042 delivered",
+    ]);
+  });
+
+  it("without claimOrder (wildfire's, the Lab's, and ownClaimsFirst: false) the order is as before: the row, then the order raised", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit();
+    start(10_000);
+    const e1 = end(100_000, (e) => [card("ST-F-042", e), card("ST-F-005", e)]);
+    expect(show(s.deliver(e1.at + Q))).toEqual(["R-card ST-F-042 delivered", "R-card ST-F-005 suppressed: budget: one card already this run"]);
+  });
+
+  it("repeats and claims not of the page keep their order among themselves (a card the page refuses stays where it was)", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit({}, { claimOrder: floodClaimOrder });
+    start(10_000);
+    const e1 = end(100_000, (e) => [card("ST-F-001", e), card("ST-F-042", e)]);
+    const refused: string[] = [];
+    const out = s.deliver(e1.at + Q, (c) => (c.claim === "ST-F-001" ? (refused.push(c.claim), false) : true));
+    expect(show(out)).toEqual(["R-card ST-F-001 refused", "R-card ST-F-042 delivered"]);
+    expect(refused).toEqual(["ST-F-001"]);
+  });
+});
+
+describe("the scaffold (createFloodScaffold's defaults: per run, own claims first)", () => {
+  // a4p7, the PA0 audit's intended path (tools/audit/pa1-budget.audit.ts, the same modelled curve and levees): run 1
+  // heavy / long / medium with no levees, run 2 the same with levees on the Retirement Village bank. Run 2's natural
+  // end raises cards for ST-F-019 (a4p5 only: not a4p7's), ST-F-020 (a4p5, a4p7: a repeat), ST-F-023 (a4p7: own) and
+  // ST-F-030 (a5p5: not a4p7's), in that order.
+  const a4p7 = (): EvidenceEntry[] => {
+    const r = new LiveRecord("a4p7", "pa1-scaffold");
+    const map = FLOOD_LEVEE_BANKS.find((m) => m.period === "present")!;
+    const bank1 = map.segments.filter((x) => x.bank !== map.segments[0]!.bank).slice(0, 3).map((x) => ({ x: x.cellX / map.gridWidth, y: x.cellY / map.gridHeight, segmentIndex: x.segmentIndex }));
+    const series = curveSeries({ from: 64, peakHour: 95, until: 162, peak: 1393 }, 337);
+    const clock = r as unknown as { t: number; course: (seq: number, s: unknown) => void };
+    for (const levees of [[], bank1]) {
+      r.ev("SimulationStarted", { rainIntensity: "heavy", stormDuration: 3, startingWaterLevel: "medium", simulationLength: 14, presetName: "present", activeTimePeriod: "present", levees });
+      const e = r.ev("SimulationEnded", { reason: "ByItself", outcome: { presetName: "present", activeTimePeriod: "present", timeInDays: 14, timeInHours: 336, floodAreaAcres: series.area[336] ?? 0, baselineGaugeReadings: [], finalGaugeReadings: [], leveeWaterLevels: [] } });
+      clock.course(e.seq, series);
+      clock.t += 25_000;
+      r.ev("SimulationRestarted");
+      clock.t += 25_000;
+      r.tab("graph");
+    }
+    return r.entries();
+  };
+  const runTwoCards = (x: ReturnType<typeof replayFloodScaffold>, es: readonly EvidenceEntry[]) => {
+    const start2 = es.filter((e) => e.kind === "student-event" && e.name === "SimulationStarted")[1]!.seq;
+    return x.decisions.filter((d) => d.candidate.card && d.candidate.triggerSeq > start2).map((d) => `${d.candidate.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
+  };
+
+  it("replayFloodScaffold orders the page's own claim first by default; ownClaimsFirst: false keeps the order raised", () => {
+    const es = a4p7();
+    expect(runTwoCards(replayFloodScaffold(es), es)).toEqual([
+      "ST-F-023 delivered",
+      "ST-F-019 suppressed: budget: one card already this run",
+      "ST-F-020 suppressed: budget: one card already this run",
+      "ST-F-030 suppressed: budget: one card already this run",
+    ]);
+    expect(runTwoCards(replayFloodScaffold(es, { ownClaimsFirst: false }), es)).toEqual([
+      "ST-F-019 delivered",
+      "ST-F-020 suppressed: budget: one card already this run",
+      "ST-F-023 suppressed: budget: one card already this run",
+      "ST-F-030 suppressed: budget: one card already this run",
+    ]);
+  });
+
+  it("per run, run 2 has its own card; per visit (the alternative) run 1's card spends it", () => {
+    const es = a4p7();
+    const delivered = (x: ReturnType<typeof replayFloodScaffold>) => x.decisions.filter((d) => d.candidate.card && d.outcome === "delivered").length;
+    expect(delivered(replayFloodScaffold(es))).toBe(2);
+    expect(delivered(replayFloodScaffold(es, { decisions: { d4: { per: "visit" } } }))).toBe(1);
+  });
+});

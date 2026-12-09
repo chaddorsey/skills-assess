@@ -13,7 +13,12 @@ export interface FloodScaffoldDecisions {
   // not built: it changes reach's rule (a Boundary of plan 018).
   readonly d3: "moment" | "reach";
   // D4: the budget, and whether the interface's prompts count against it.
-  readonly d4: { readonly maxMoves: number; readonly maxCards: number; readonly quietMs: number; readonly promptsCount: boolean };
+  // Plan 020, unit PA1 (the owner, 2026-12-08, verbatim: "one card per run yes"; docs/completion/020-PA1.md): `per`,
+  // what the budget's maxMoves and maxCards count over. "visit" = a page visit (plan 018's D4 as built; absent means
+  // "visit"). "run" = a RUN: the counts start again at each run's Start (the `run-started` trigger on the visit's
+  // page) as well as at the page's entry, so the stretch from the entry to the first Start is a budget of its own.
+  // quietMs, maxResources (per visit), the D8 hold and "no card during a run" are unchanged.
+  readonly d4: { readonly maxMoves: number; readonly maxCards: number; readonly quietMs: number; readonly promptsCount: boolean; readonly per?: "visit" | "run" };
   // D5 (M2): "priority" = revisit, card, S2, S4, S1, P0 among candidates due at one time;
   // "first-come" = by due time only (E2's design as first written).
   readonly d5: "priority" | "first-come";
@@ -35,7 +40,9 @@ export interface FloodScaffoldDecisions {
 
 export const FLOOD_SCAFFOLD_DEFAULTS: FloodScaffoldDecisions = {
   d3: "moment",
-  d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false },
+  // Plan 020, unit PA1: per "run" (was absent, i.e. per page visit: `d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000,
+  // promptsCount: false }`).
+  d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false, per: "run" },
   d5: "priority",
   d6: "run-can-bear",
   d7: { side: "knowledge", signs: "preferred" },

@@ -88,6 +88,7 @@
 import {
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
+  FLOOD_PAGE_IDS,
   FLOOD_STATEMENTS,
   FLOOD_TRIADS,
   type TriadRow,
@@ -318,6 +319,35 @@ export function floodPageClaims(page: string): string[] {
     })
     .map((c) => c.id)
     .sort();
+}
+
+// Plan 020, unit PA1, fix 4 (the owner, 2026-12-08, verbatim: "Let page claims go before repeats for 4."): where a
+// card's claim sorts on `page`, among cards due at one time (flood-scheduler.ts's priority order; no claim's content
+// changes). Exactly, for a page in the activity order (contracts FLOOD_PAGE_IDS: Concord's sequence 678, the same
+// order as curricula/geo-flood-678/index.ts FLOOD_PAGE_ORDER), with the claim's approved statement row (contracts
+// FLOOD_STATEMENTS) and its `pages`:
+//  - OWN: `pages` lists `page` and no page before it in the activity order;
+//  - REPEAT: `pages` lists `page` AND at least one page before it (floodClaimIsRepeat);
+//  - NOT THE PAGE'S: `pages` does not list `page`, or the claim has no statement row (the page refuses such a card).
+// floodClaimOrder is 0 for OWN and 1 for the other two: own claims go first, and repeats and claims not of the page
+// keep their order as before among themselves (so a card the page refuses is still refused where it was, recorded as
+// before, and costs nothing). A page not in the activity order (the open page's view pages `open:<map>`, which reach
+// their maps' pages through curricula/open-pages.ts onPage) gives 0 for every claim: no reordering there. E.g.
+// ST-F-042 (pages a1p7, a2p1, a5p2) is own on a1p7 and a repeat on a2p1 and a5p2; ST-F-005 (a2p1) is own on a2p1;
+// ST-F-001 (a1p7) is own on a1p7 and not a2p1's.
+const FLOOD_ORDER_INDEX = new Map<string, number>(FLOOD_PAGE_IDS.map((p, i) => [p, i]));
+const statementPages = (claim: string): readonly string[] | undefined =>
+  (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === claim)?.pages;
+export function floodClaimIsRepeat(claim: string, page: string): boolean {
+  const at = FLOOD_ORDER_INDEX.get(page);
+  const pages = statementPages(claim);
+  if (at === undefined || pages === undefined || !pages.includes(page)) return false;
+  return pages.some((q) => (FLOOD_ORDER_INDEX.get(q) ?? Infinity) < at);
+}
+export function floodClaimOrder(claim: string, page: string): 0 | 1 {
+  if (!FLOOD_ORDER_INDEX.has(page)) return 0;
+  const pages = statementPages(claim);
+  return pages !== undefined && pages.includes(page) && !floodClaimIsRepeat(claim, page) ? 0 : 1;
 }
 
 const isMisconception = (id: string): boolean => recordOf(id)?.nodeKind === "misconception";

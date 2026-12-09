@@ -214,7 +214,7 @@ describe("the synthetic expectation for flood-situations.spec.ts (a2p1, Heavy, 3
     const { r, c, pauseAt, source } = paused(`${ON}&opening=beside`, { refusedUsesBudget: true });
     c.to(pauseAt + 20_000);
     expect(of(r, "support")).toEqual([]);
-    expect(source.decisions().map((d) => `${d.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`)).toEqual(["ST-F-001 refused", "ST-F-042 suppressed: budget: one card already this visit"]);
+    expect(source.decisions().map((d) => `${d.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`)).toEqual(["ST-F-001 refused", "ST-F-042 suppressed: budget: one card already this run"]); // Plan 020, unit PA1 (per run): was "... already this visit"
   });
 
   it("a student act inside the quiet interval pushes the card back (the scaffold's rule)", () => {
@@ -288,7 +288,7 @@ describe("a revisit posed by the rules carries its situation in decisionKey (row
       // The card answer was the visit's first act, with no run yet (P0); the Start then dropped it.
       `R-first-run:${stanceSeq(r)} null suppressed: did it unaided first (a run started)`,
       `R-revisit:${read.seq} ST-F-042 delivered`,
-      `R-card:${read.seq} ST-F-001 suppressed: budget: one card already this visit`,
+      `R-card:${read.seq} ST-F-001 suppressed: budget: one card already this run`, // Plan 020, unit PA1 (per run): was "... already this visit"
     ]);
   });
   it("without revisit=1 the revisit pick is refused by the page (one action-rejected), and the card goes to the next candidate", () => {
