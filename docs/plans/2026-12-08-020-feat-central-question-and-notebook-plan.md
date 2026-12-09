@@ -551,3 +551,14 @@ Every other item takes its best guess. How the orchestrator reads them:
 **Owner, 2026-12-09, verbatim:** "Yes, please." This approves starting two units now:
 - **PA3**, the page combines (a4p5+a4p7, a5p4+a5p5), approved earlier as "agree on the combines and keep separates".
 - **F1**, the framing pass: drafts for the owner's review.
+
+## Replay re-pinned after RS3, under RP-12 (2026-12-09)
+
+**Replay is re-pinned to `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`.** This uses the owner's round-2 condition for RP-12: "re-pin replay if every difference traces to the approved descriptors".
+- **Measured** on flood-engine at `97c4e72` (RS3 merged): tsc 0; activity vitest 4242 passed, 23 skipped; replay `63b903c0…`. This equals RS3's own measurement on its branch.
+- **RS3's decomposition** (`docs/completion/020-RS3.md`):
+  - D1: the rows of the rule table gain the nine approved descriptors and nothing else.
+  - D2: the rule-set label changes from `ct-rules@2` to `ct-rules@3`.
+  - D3: no difference remains after D1 and D2.
+- The previous pin was `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
+- H2 is unchanged by RS3 at `646a7c5f…`.
