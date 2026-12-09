@@ -136,7 +136,11 @@ requires. This is also the arrangement of the well-known "change my mind" pictur
   `family-pages-long` (their code paths are not touched). The simulation bundles
   (`apps/activity/public/sim`, git-ignored) were copied from the main checkout. Merge `change-my-mind-api` into `change-my-mind`; re-run
   T1's and T2's checks on the merged tree; add "How to demo the table" to `docs/sims/README.md`.
-- [ ] **T4: an independent look** (Fable 5.2, fresh agent, given the code and the brief, not this
+- [x] **T4: an independent look** (done at `0e492e2`, note `docs/completion/021-T4.md`, pictures
+  `docs/completion/021-shots/t4/`; re-run by the orchestrator on `0e492e2`, 2026-12-09: `tsc` exit 0 in
+  the four packages and the app; vitest contracts 54, stage 357, activity 4054 passed; fixtures diff
+  exit 0; `table.spec.ts` 45 passed; `run-queue.sh cmm-t4v change-my-mind-demo` 2 passed). Original text:
+  **an independent look** (Fable 5.2, fresh agent, given the code and the brief, not this
   session's opinions): watch the routine in the activity on wildfire and flood, list what reads badly,
   fix what is cheap, report the rest.
 
@@ -209,6 +213,33 @@ cloth front at least 40 px tall, T1's metric) may be changed to the nearest chec
 something for the new look; every such edit is listed, old and new, in `docs/completion/021-T4.md`. The
 timing, board-right-of-body, inside-viewport, 14 px, pack, cancel and reduced-motion checks do not change,
 and no test outside those two files is edited.
+
+## Amendment 4 (2026-12-09): T4's outcome and what is left for the owner
+
+- The owner also asked, during T4: "make the painted text a bit more brushed -- the ends of some letter
+  descenders or the like should appear a bit paint-frayed." Built in `paintCloth` (letters brushed one by
+  one, lower stroke ends frayed, seeded).
+- Amendment 3 as built: 15 degrees clockwise seen from above plus a prop-only look-down
+  (`VIEW_DROP` 0.42); 42% of the table's height bare below the hem; long tables turn less. Each is a
+  constant at the top of `packages/stage/src/table-routine.ts`.
+- One existing assertion was edited under the owner's permission (Amendment 3): in `table.spec.ts`,
+  "T1b long sign", the table's on-screen length now allows for the turn
+  (`r.width * cos(yaw) + 0.7 * sin(yaw)`, was `r.width`).
+- T1's metric "the cloth's front at least 40 px tall" still passes unedited, but it measures the turned
+  cloth's bounding rectangle; the drop itself is 28 px (chick), 34 (crocodile), 37 (rabbit). A new test
+  asserts the drop at least 24 px and the legs at least 12 px below the hem.
+- Also fixed by T4: a second `changeMyMind` packs the first table up (0.6 s) before the new one; an
+  `inPlace` set-up stays inside the simulation frame.
+- **Open, the owner's to decide** (T4's findings 5 to 8; nothing was decided):
+  1. `walkOn` asked of a sibling already at its spot stands idle about 2 s of the 3 s walk; use the
+     in-place form then? (Changes Amendment 1's wording.)
+  2. Several tables, or a table beside standing siblings, overlap: one table at a time, or neighbours
+     step aside?
+  3. Where the table stands per simulation: centred, it covers the lower-left of flood's graph panel,
+     and a right-hand sibling's in-place table covers most of wildfire's Graph tab; a per-simulation
+     place (as `familyGround` is) would clear both.
+  4. The view's numbers above, and whether the 40 px cloth metric is restated as the drop.
+- Still not built: the table's sign cannot be picked. The walk slides (the house `travel` walk).
 
 ## Browser runs (the owner, 2026-12-09: "browser queues have been a big slowdown")
 
