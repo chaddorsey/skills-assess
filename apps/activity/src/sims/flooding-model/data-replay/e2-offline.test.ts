@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import {
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
-  FLOOD_PAGE_IDS,
+  FLOOD_LIVE_PAGE_IDS,
+  FLOOD_RETIRED_PAGES,
   FLOOD_STATEMENTS,
   FLOOD_STORM_LENGTHS,
   FLOOD_TRIAD_STATEMENTS,
@@ -58,7 +59,18 @@ const ROOT = process.env.HAZBOT_FLOOD_DATA;
 const REPO = fileURLToPath(new URL("../../../../../../", import.meta.url));
 const MAP = FLOOD_CLAIM_MAP;
 const PATHS = FLOOD_CLAIM_PATHS;
-const PAGES: readonly string[] = FLOOD_PAGE_IDS;
+// Plan 020, unit PA3 (the page combines; docs/completion/020-PA3.md): a4p7 and a5p4 are retired into a4p5 and a5p5
+// (contracts FLOOD_RETIRED_PAGES, the one alias table). The cohort's records were written on Concord's nine pages; the
+// harness reads them as the product now serves them, on the seven pages: every page id it reads (the records' `rung`
+// and `enteredRung`, C3's page visits, a rubric's page and placement, the saved answers' page) is read through the
+// alias table at load (`servedPage`), so a visit to a4p7 is a visit to a4p5 and its runs join a4p5's lifecycle, as a
+// student's would on the combined page. One exception: B1's curves are measured per page and run settings, so a run's
+// curve is still looked up under the page it was run on (`ORIGINAL_RUNG`, by the start entry's seq): a5p4's runs had
+// no levees, and B1 measured a5p4's own curves. Was: FLOOD_PAGE_IDS (the nine) and no alias.
+const PAGES: readonly string[] = FLOOD_LIVE_PAGE_IDS;
+const servedPage = <T extends string | null>(p: T): T => ((p !== null && (FLOOD_RETIRED_PAGES as Readonly<Record<string, string>>)[p]) || p) as T;
+// The page each of the current record's entries was written on, by seq, where the alias changed it (PA3).
+let ORIGINAL_RUNG: ReadonlyMap<number, string> = new Map();
 
 // ---- Plan 018, unit H1: the nine fixes of E2's misfires as switches (docs/plans/2026-12-05-018-feat-flood-engine-
 // and-scaffolding-build-plan.md, "The situations table, and the fix for each E2 misfire"). HAZBOT_E2_FIXES is a comma
@@ -189,7 +201,9 @@ const keyOf = (page: string, start: StudentEventEntry | undefined | null): strin
   const r = strOf(d.rainIntensity);
   const s = numOf(d.stormDuration);
   const w = strOf(d.startingWaterLevel);
-  return r === null || s === null || w === null ? null : `${page}|${r}|${s}|${w}`;
+  // PA3: the curve of the page the run was run on (ORIGINAL_RUNG), not the page that now serves it.
+  const runPage = start ? (ORIGINAL_RUNG.get(start.seq) ?? page) : page;
+  return r === null || s === null || w === null ? null : `${runPage}|${r}|${s}|${w}`;
 };
 const settingsOf = (start: StudentEventEntry): [unknown, unknown, unknown] => {
   const d = (start.data ?? {}) as Obj;
@@ -379,7 +393,8 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
         if (!existsSync(f)) rubricCache.set(q, null);
         else {
           const j = JSON.parse(readFileSync(f, "utf8")) as { claims?: { id?: string; claim?: string }[]; page_id?: string; placement?: { page_id?: string } | null };
-          rubricCache.set(q, { claims: (j.claims ?? []).map((c) => alias(String(c.id ?? c.claim))), page: j.page_id ?? null, placement: j.placement?.page_id ?? null });
+          // PA3: a rubric's page and placement read through the alias table (a question of a4p7 is a4p5's).
+          rubricCache.set(q, { claims: (j.claims ?? []).map((c) => alias(String(c.id ?? c.claim))), page: servedPage(j.page_id ?? null), placement: servedPage(j.placement?.page_id ?? null) });
         }
       }
       return rubricCache.get(q)!;
@@ -418,7 +433,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
     const visitsCsv = new Map<string, { page: string; t0: number; t1: number }[]>();
     for (const r of readCsv(path.join(AN, "c3-out", "page-visits.csv"))) {
       const l = visitsCsv.get(r.student_id!) ?? visitsCsv.set(r.student_id!, []).get(r.student_id!)!;
-      l.push({ page: r.page!, t0: Number(r.t0), t1: Number(r.t1) });
+      l.push({ page: servedPage(r.page!), t0: Number(r.t0), t1: Number(r.t1) }); // PA3: through the alias table
     }
     for (const l of visitsCsv.values()) l.sort((a, b) => a.t0 - b.t0);
 
@@ -492,6 +507,18 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
       } catch {
         A.refusals++;
         continue;
+      }
+      // PA3: the record read on the pages served (servedPage), remembering each changed entry's own page for B1's curves.
+      {
+        const orig = new Map<number, string>();
+        entries = entries.map((e) => {
+          const rung = e.rung === null ? null : servedPage(e.rung);
+          const entered = e.kind === "rung" ? servedPage(e.enteredRung) : null;
+          if (rung === e.rung && (e.kind !== "rung" || entered === e.enteredRung)) return e;
+          if (e.rung !== null && rung !== e.rung) orig.set(e.seq, e.rung);
+          return { ...e, rung, ...(e.kind === "rung" ? { enteredRung: entered } : {}) } as EvidenceEntry;
+        });
+        ORIGINAL_RUNG = orig;
       }
       A.records++;
       const student = studentOfOpaque.get(o)!;
@@ -760,7 +787,7 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
       const myStances = (stancesBy.get(student) ?? []).slice().sort((a, b) => a.t - b.t || a.q.localeCompare(b.q));
       interface PlacedStance extends Stance { visit: Visit | null }
       const placed: PlacedStance[] = myStances.map((s) => ({ ...s, visit: s.page && PAGES.includes(s.page) ? visitOfTime(s.page, s.t) : null }));
-      const saves = readJsonl(path.join(recDir, o, "answers.jsonl")).map((s) => ({ at: Number(s.at), page: strOf(s.page) }));
+      const saves = readJsonl(path.join(recDir, o, "answers.jsonl")).map((s) => ({ at: Number(s.at), page: servedPage(strOf(s.page)) })); // PA3: alias
 
       // ---- Path position of a claim on a page at time t.
       const runsOn = (page: string, t: number) => runs.filter((r) => r.page === page && atOf(r.startedSeq) <= t);
