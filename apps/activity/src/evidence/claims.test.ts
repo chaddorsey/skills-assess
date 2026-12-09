@@ -53,9 +53,10 @@ const add = (text: string, runNo: number | null = null): ThinkingEntry => r.appe
 const thinking = (): ThinkingEntry[] => r.entries().filter((e): e is ThinkingEntry => e.kind === "thinking");
 
 describe("the record (plan 020, CL1)", () => {
-  it("three kinds after question-set, before note; note stays just before rationale, which stays last", () => {
+  // The merge with CX1 (2026-12-08): CX1's `context` sits between these and `note` (was: [..., "sub-question", "note"]).
+  it("three kinds after question-set, before context and note; note stays just before rationale, which stays last", () => {
     const i = EVIDENCE_KINDS.indexOf("question-set");
-    expect(EVIDENCE_KINDS.slice(i, i + 5)).toEqual(["question-set", "claim-attached", "claim-detached", "sub-question", "note"]);
+    expect(EVIDENCE_KINDS.slice(i, i + 6)).toEqual(["question-set", "claim-attached", "claim-detached", "sub-question", "context", "note"]);
     expect(EVIDENCE_KINDS.at(-1)).toBe("rationale");
   });
 

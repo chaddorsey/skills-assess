@@ -173,10 +173,10 @@ describe("the system-view question and its record entry", () => {
     // 22 kinds, `opening` eighteenth, since the merge of saved-runs (docs/completion/MERGE-005-012.md); G16 added none.
     // Plan 018 unit I1 (2026-12-05): 22 -> 23, + `rationale` (a reply to "Why?", TD3), appended last; G16 still adds none.
     // Plan 019 unit N1 (2026-12-06): 23 -> 24, + `note` (a note on a saved item), before `rationale`; G16 still adds none.
-    // Plan 020 unit CQ1 (2026-12-08): 24 -> 25, + `question-set` (the central question), before `note`; G16 still adds none.
-    // Plan 020 unit CL1 (2026-12-08): 25 -> 28, + `claim-attached`, `claim-detached`, `sub-question` (claims as cards),
-    // after `question-set`; G16 still adds none.
-    expect(EVIDENCE_KINDS.length).toBe(28);
+    // Plan 020, the merge of units CQ1, CX1 and CL1 (2026-12-08; one named edit): 24 -> 29, + `question-set` (CQ1),
+    // + `claim-attached`, `claim-detached`, `sub-question` (CL1) and + `context` (CX1), all before `note`; G16 still
+    // adds none, and `opening` stays eighteenth. Was 26 on flood-engine (CQ1 + CX1) and 28 on cl1 (CQ1 + CL1).
+    expect(EVIDENCE_KINDS.length).toBe(29);
     expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
     const r = floodRecord();
     const a = askSystemView(r, "flooding-model", FLOOD_ANSWER);

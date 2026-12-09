@@ -90,6 +90,7 @@ import {
   FLOOD_CLAIM_PATHS,
   FLOOD_STATEMENTS,
   FLOOD_TRIADS,
+  STATEMENT_CLAIM_KINDS,
   type TriadRow,
   type ClaimMapRecord,
   type EvidenceEntry,
@@ -103,6 +104,8 @@ import { FLOOD_LOAD_TABS } from "../../sims/flooding-model/load-tabs";
 // the list includes it (curricula/open-pages.ts).
 import { onPage } from "../../curricula/open-pages";
 import type { FloodTriggerFired } from "./flood-triggers";
+// Plan 020, unit PW1.
+import { PROVE_KEY_PREFIX, floodProveShown, isProvePosing } from "../../evidence/prove";
 
 // ---- The owner's decisions D3 to D10 as options, and the rows: plan 019, unit A7 moved them VERBATIM to the flood
 // curriculum (curricula/geo-flood-678/situations.ts; the curriculum's `situations` member) and re-exports them here.
@@ -189,8 +192,24 @@ export const FLOOD_TRIAD_ROW: FloodSituationRow = { id: "R-triad", situation: "S
 // The two route-step triads of T1 (c), in order.
 export const FLOOD_ROUTE_TRIADS = ["TR-F-03", "TR-F-16"] as const;
 
+// Plan 020, unit PW1 ("Prove me wrong"; docs/completion/020-PW1.md; the owner's direction in plan 020's last sections,
+// verbatim: "identifying counterclaims that can be posed at a point where the student has sufficient evidence or
+// experience to point to or generate evidence to disprove them ... in a separate card at the bottom right"): a
+// COUNTERCLAIM (floodCounterable, below) raised at a seen-enough moment for the counterclaim itself or for its
+// counterpart (`see-counterpart`, either direction), when the student has no stance on it and it was never put in the
+// card before (any page, any visit). Raised ONLY when the page says counterclaims can be posed (`provePoseable`: prove=1
+// with the card mounted; default never, so without it nothing here changes and the E2/H2 harness, which passes no such
+// option, is unchanged). Not a row of FLOOD_SITUATION_ROWS (the table and its tests are unchanged, as R-resource and
+// R-triad). Never a card of the budget: its own budget (flood-scheduler.ts `maxProves`, one per visit), not maxMoves,
+// not maxCards; the quiet interval; never while a run is open (not even paused past the peak) and never before the
+// first run's close; due no earlier than a quiet interval after the visit's last card (so never in the same moment group
+// as the R-card for its pair: the card goes first, the counterclaim waits for the next quiet gap); dropped when a card
+// naming the counterclaim itself is delivered on the visit, or the student answers the claim first. Priority 8, after every
+// other row (a card due at the same time goes first).
+export const FLOOD_PROVE_ROW: FloodSituationRow = { id: "R-prove", situation: "PW", folds: [], when: ["seen-enough"], move: "pose:counterclaim", card: false, priority: 8, check: "moment", dropWhen: null, newMove: false };
+
 export const rowOf = (id: FloodCandidateRowId): FloodSituationRow =>
-  id === "R-resource" ? FLOOD_RESOURCE_ROW : id === "R-triad" ? FLOOD_TRIAD_ROW : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!;
+  id === "R-resource" ? FLOOD_RESOURCE_ROW : id === "R-triad" ? FLOOD_TRIAD_ROW : id === "R-prove" ? FLOOD_PROVE_ROW : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!;
 
 // ---- What the rows raise.
 
@@ -219,6 +238,8 @@ export interface FloodCandidate {
   readonly resource?: string;
   // R-triad only (plan 018 FT2): the triad's id (contracts FLOOD_TRIADS).
   readonly triad?: string;
+  // R-prove only (plan 020 PW1): the counterclaim and its counterpart, when it has one (its pair, as M4 reads pairs).
+  readonly pair?: readonly string[];
 }
 
 export interface FloodSituationFact {
@@ -251,6 +272,51 @@ export interface FloodSituationsOptions {
   // Plan 018 FT2: the triads the record shows were put up (default: features/statement-family.ts's reading,
   // `floodTriadsShown`).
   readonly triadsShown?: (entries: readonly EvidenceEntry[]) => ReadonlySet<string>;
+  // Plan 020 PW1: whether counterclaim `claim` can be put in the "Prove me wrong" card on `page` (prove=1 with the card
+  // mounted). Default: never (no R-prove is raised; the E2/H2 harness passes none).
+  readonly provePoseable?: (page: string, claim: string) => boolean;
+  // Plan 020 PW1: the counterclaims the record shows were put in the card (default: floodProveShown).
+  readonly proveShown?: (entries: readonly EvidenceEntry[]) => ReadonlySet<string>;
+}
+
+// ---- Plan 020, unit PW1: counterclaims ("Prove me wrong").
+
+// The record's mark of a counterclaim's posing (evidence/prove.ts), re-exported for the situations' readers.
+export { PROVE_KEY_PREFIX, isProvePosing, floodProveShown };
+
+// The rival statements of the unretired triads (a sign of stance "against" that is an approved statement, not a
+// proposal).
+const TRIAD_RIVALS: ReadonlySet<string> = new Set(FLOOD_TRIADS.filter((t) => !t.retired).flatMap((t) => t.signs.filter((x) => x.stance === "against" && !x.proposed).map((x) => x.ref)));
+
+// The COUNTERABLE claims of a page: a statement the student could disprove with the model. Drawn from the misconception
+// side of the claim map's counterpart pairs (`see-counterpart`) and the rival statements of the triads; each one
+//  - a claim (contracts STATEMENT_CLAIM_KINDS gives it a claim kind; an "about" label, `outside-the-model` among them,
+//    is never counterable),
+//  - whose reveal (its counterpart's, for one that points at one) is not cannot-show, with a seen-enough condition,
+//  - poseable on the page (its statement's `pages`, curricula/open-pages.ts `onPage`),
+//  - and not held (FLOOD_NEVER_POSED).
+// Nothing shown to the student says which side of a pair a claim is.
+export function floodCounterable(page: string): string[] {
+  return FLOOD_CLAIM_MAP.claims
+    .filter((c) => {
+      if (FLOOD_NEVER_POSED.includes(c.id)) return false;
+      const cp = floodCounterpart(c.id);
+      const misconceptionSide = cp !== null && isMisconception(c.id);
+      if (!misconceptionSide && !TRIAD_RIVALS.has(c.id)) return false;
+      const kind = STATEMENT_CLAIM_KINDS[c.id];
+      if (kind === undefined || !("claim" in kind)) return false;
+      const r = ownReveal(c.id);
+      if (r === undefined || r.kind === "cannot-show" || c.seenEnough === undefined) return false;
+      return poseableOnPage(c.id, page);
+    })
+    .map((c) => c.id)
+    .sort();
+}
+
+// The counterclaims a seen-enough moment for `claim` makes due on `page`: the counterable claims that are `claim` itself
+// or whose counterpart it is.
+export function floodCounterclaimsAt(claim: string, page: string): string[] {
+  return floodCounterable(page).filter((x) => x === claim || floodCounterpart(x) === claim);
 }
 
 // Plan 018 FT2: the triads the record shows were put up: an `action-dispatched` showSigns whose ideas are exactly a
@@ -429,6 +495,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const signPoseable = opts.signPoseable ?? (() => false);
   const triadPoseable = opts.triadPoseable ?? null;
   const shownOf = opts.triadsShown ?? floodTriadsShown;
+  // Plan 020 PW1.
+  const provePoseable = opts.provePoseable ?? null;
+  const proveShownOf = opts.proveShown ?? floodProveShown;
   const rowOn = (r: FloodSituationRow) => dec.d10 === "approved" || !r.newMove;
 
   const seen: EvidenceEntry[] = [];
@@ -567,6 +636,18 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
       if (st) revisit(m, st.response);
       else card(m.claim, m);
       if (!attended(m).refined) point(m.claim, m);
+    }
+    // Plan 020 PW1: the counterclaims the group makes due (see FLOOD_PROVE_ROW), after every other row's candidates.
+    if (provePoseable !== null) {
+      let shown: ReadonlySet<string> | null = null;
+      for (const m of group) {
+        for (const x of floodCounterclaimsAt(m.claim, p)) {
+          if (latestStance(x) !== null || !provePoseable(p, x)) continue;
+          if ((shown ??= proveShownOf(seen)).has(x)) continue;
+          const cp = floodCounterpart(x);
+          add(out, make(FLOOD_PROVE_ROW, x, e, p, { moment: { claim: m.claim }, pair: cp === null ? [x] : [x, cp] }));
+        }
+      }
     }
   };
 

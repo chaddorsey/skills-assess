@@ -27,6 +27,7 @@ import { mountPageChange, pageChangePort, type PageChange } from "./features/pag
 import { mountTour } from "./features/tour-mount";
 import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
+import { prepareContextReopen } from "./features/context";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountLabFacts } from "./features/lab-facts";
@@ -38,6 +39,7 @@ import { mountSavedRuns } from "./features/saved-runs";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
 import { loadDispute, withDisputeFamily } from "./features/dispute-switch";
 import { loadQuestion, questionOn, questionPlace, reserveQuestionBand } from "./features/question-switch";
+import { mountProve } from "./features/prove";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { mountOpenView } from "./features/open-statements";
@@ -206,7 +208,12 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // it waits or plays the engine does nothing. Without both switches nothing of it exists. Debug:
   // __hazbot.modelTabTour.
   const modelTabTour = companion?.mountTour(ctx, actions, bridge, page.id, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed) ?? null;
-  const busy = busyOf(tour, opening, affordanceTour, modelTabTour);
+  // Plan 020, unit CX1: with context=1 (in no profile), the opening's modal also carries the page's context deck
+  // (features/context.ts, through mountOpening above), and a small control re-opens the activity's deck. While a
+  // re-opened deck is up the engine does nothing, as while the opening is up. Without the switch it is null and
+  // busyOf is given exactly what it was before. Debug: __hazbot.context, __hazbot.contextReopen.
+  const contextReopen = prepareContextReopen(ctx, actions.record, page.id, search, () => opening?.busy() ?? false);
+  const busy = contextReopen ? busyOf(tour, opening, affordanceTour, modelTabTour, contextReopen) : busyOf(tour, opening, affordanceTour, modelTabTour);
   const engine = startEngine(chooseEngine(search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);
@@ -282,7 +289,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // `recurrence-claims` dispute and the `recurrence` card; the owner, 2026-12-06). Mounted before the chooser, which
   // schedules its offers when situations=1 mounts. Debug: __hazbot.resources.
   const resources = mountResources(ctx, actions.record, page.id, search, { ...(family ? { siblings: family.ids } : {}), dispatch: (request) => actions.dispatcher.dispatch(request) });
-  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView);
+  // Plan 020, unit PW1: the "Prove me wrong" card at the bottom right, only when the URL carries prove=1 (with
+  // statements=1) on a flood page (features/prove.ts); the situations table's chooser poses counterclaims in it (row
+  // R-prove) when situations=1 mounts. Without the switch nothing of it exists. Debug: __hazbot.prove.
+  const prove = mountProve(ctx, actions.record, page.id, search);
+  const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView, prove);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
   // it to act. Unit F7: under the same switch, each run's time course is read
@@ -373,9 +384,14 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // nothing (__hazbot.questionRefused). Debug: __hazbot.question.
   // Plan 020, unit CL1: with notebook=1 too, the claims the student attaches to the question are listed under it
   // (features/claim-cards.ts `bindQuestion`, into the band's `cq-attached` slot).
-  void loadQuestion(search, () => import("./features/question"))?.then((m) => {
+  const questionView = loadQuestion(search, () => import("./features/question"))?.then((m) => {
     const view = m.mountQuestion({ root: surface.root, curriculum: adapter.curriculum, record: actions.record, page: page.id, search, debug });
     if (view && floodWords?.cards) floodWords.cards.bindQuestion(view.el);
+    return view;
   });
   opening?.attach();
+  contextReopen?.attach();
+  // Plan 020, unit CX1, with CQ1: with question=1 and a band on this page, the re-open control moves beside the central
+  // question (the band's aside); without question=1 (or no band on the page) it stays on the simulation's header strip.
+  if (contextReopen) void questionView?.then((v) => v && contextReopen.moveTo(v.aside()));
 });

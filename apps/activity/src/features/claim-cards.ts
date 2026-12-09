@@ -260,7 +260,9 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   const chipsOf = (entries: readonly EvidenceEntry[], claim: string): HTMLElement => {
     const ev = claimEvidence(entries, claim);
     const ul = el("ul", { class: "claim-chips", "data-testid": "claim-chips", "aria-label": W["W-CL-evidence"].text });
-    for (const r of ev.runs) ul.append(el("li", { class: "claim-chip", "data-testid": "claim-chip", "data-run": String(r) }, runLabel(r)));
+    // The run slot's run by the label the run choices give it (plan 020 PA4: its started number, "Run n").
+    const choices = ev.runs.length > 0 ? o.runChoices(entries) : [];
+    for (const r of ev.runs) ul.append(el("li", { class: "claim-chip", "data-testid": "claim-chip", "data-run": String(r) }, choices.find((c) => c.run === r)?.label ?? runLabel(r)));
     for (const i of ev.items) {
       const t = o.attach ? itemTitle(entries, i.item, o.attach.titles) : i.item;
       ul.append(el("li", { class: "claim-chip", "data-testid": "claim-chip", "data-item": i.item, "data-stance": i.stance, title: t }, t));

@@ -58,9 +58,11 @@ export interface LinkedItem {
   // The companion frame; null for the host's own.
   readonly frame: string | null;
   readonly kind: "saved" | "run";
-  // The saved item's id, or the run number.
+  // The saved item's id, or the run number. Plan 020, unit PA4: an unfinished run a card answer cites (`runPoint`) has
+  // no number: its ref is `point:<startedSeq>` and it carries `unfinished: true`.
   readonly ref: string | number;
   readonly page: string | null;
+  readonly unfinished?: true;
 }
 
 export interface LinkedPiece {
@@ -164,7 +166,9 @@ export function linkedPieces(entries0: readonly EvidenceEntry[], options: LinkOp
         const s = saved.get(r.item);
         return s ? [itemOf(s)] : [];
       }
-      return []; // `runPoint`, `graph`, `snapshot`: reserved, no fields (contracts engine.ts)
+      // Plan 020, unit PA4 ("2) agree - count and unfinished"): an unfinished run of the host counts as the host's run.
+      if (r.kind === "runPoint") return [{ sim: options.host.sim, frame: null, kind: "run" as const, ref: `point:${r.startedSeq}`, page: e.rung, unfinished: true as const }];
+      return []; // `graph`, `snapshot`: reserved, no fields (contracts engine.ts)
     });
     for (const pair of pairs) {
       if (e.statementId !== pair.mechanism && e.statementId !== pair.effect) continue;

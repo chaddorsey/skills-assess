@@ -176,6 +176,7 @@ import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 import { createLadder, type Ladder } from "../ladder/index";
 import { FLOOD_LADDER_CEILING, FLOOD_LADDER_TARGET_TABLE, isFloodLadderTarget } from "../ladder/flood-targets";
 import type { LadderDispatchHandle, LadderSubject } from "../ladder/ports";
+import { isProvePosing } from "../../evidence/prove";
 import { checkProposalPick, dispatchActions, recordable, settleRejected, validateActions, type ProposalHeld, type ProposalResult } from "./propose";
 
 // Plan 018, FT2: whether a flood run is open in the record (flood's lifecycle; features/flood-statement.ts floodRunOpen,
@@ -382,6 +383,8 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       return;
     }
     if (e.kind === "statement" && e.response === null) {
+      // Plan 020, unit PW1: a counterclaim's posing in the "Prove me wrong" card supersedes no triad.
+      if (isProvePosing(record.entries(), e)) return;
       for (const s of [...triadOpen.keys()]) {
         if (e.supportSeq === s) {
           triadOpen.delete(s);
@@ -404,6 +407,8 @@ export function createFloodExternal(opts: FloodExternalOptions): FloodExternal {
       return;
     }
     if (e.kind !== "statement") return;
+    // Plan 020, unit PW1: a counterclaim put in the "Prove me wrong" card sits beside the card; it supersedes nothing.
+    if (e.response === null && isProvePosing(record.entries(), e)) return;
     for (const [s, posedSeq] of [...open]) {
       if (e.response !== null && e.posedSeq === posedSeq) uptake(s, "taken");
       else if (e.response === null && e.seq !== posedSeq) uptake(s, "superseded");

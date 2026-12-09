@@ -205,14 +205,21 @@ function extract(record: RecordRead): EvidenceItem[] {
         (i: OpenInterval) => i.by === "student" && i.shownSeq < untilSeq && (i.hiddenSeq === null || i.hiddenSeq > r.startedSeq),
       ),
     );
-  const setupOf = new Map(runs.map((r) => [r.run, r.setup]));
+  // Plan 020, unit PA4: by start seq, with an unfinished run's set-up read from its start entry (see flood's extractor).
+  const setupOf = new Map(runs.map((r) => [r.startedSeq, r.setup]));
+  const setupFor = (r: CompletedRunRef) => {
+    const known = setupOf.get(r.startedSeq);
+    if (known !== undefined) return known;
+    const e = entries.find((x) => x.seq === r.startedSeq);
+    return readSetup(e !== undefined && e.kind === "student-event" ? e.data : null);
+  };
   const ctx = {
     page,
     runs,
     competes: wildfireStatementsCompete,
     isMisconception,
     bears: (kind: Parameters<typeof bearsOnClaimKind>[0], rs: readonly CompletedRunRef[], untilSeq: number) => {
-      const setups = rs.map((r) => setupOf.get(r.run)!);
+      const setups = rs.map(setupFor);
       const groups = [summarise(setups, WILDFIRE_RUN_COMPARATOR), ...setups.map((s) => summarise(zoneCases(s), zoneComparator))];
       return bearsOnClaimKind(kind, groups, seenOverTime(rs, untilSeq));
     },

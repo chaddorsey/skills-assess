@@ -202,7 +202,14 @@ function extract(record: RecordRead, revisits: RevisitSource, linked: LinkedSour
 
   // Statements through the shared helper. Which flood statements compete is
   // read from FLOOD_IDEA_NODES (plan 012, G5).
-  const setupOf = new Map(runs.map((r) => [r.run, r.setup]));
+  // Plan 020, unit PA4: set-ups by start seq, so an unfinished run an answer cites (a `runPoint`, reporting's
+  // CompletedRunRef with `unfinished`) is read too: from its start entry and its cited point's entry.
+  const setupOf = new Map(runs.map((r) => [r.startedSeq, r.setup]));
+  const dataAt = (seq: number): unknown => {
+    const e = entries.find((x) => x.seq === seq);
+    return e !== undefined && e.kind === "student-event" ? e.data : null;
+  };
+  const setupFor = (r: CompletedRunRef) => setupOf.get(r.startedSeq) ?? floodRunCase(dataAt(r.startedSeq), dataAt(r.endedSeq));
   const ctx = {
     page,
     runs,
@@ -210,7 +217,7 @@ function extract(record: RecordRead, revisits: RevisitSource, linked: LinkedSour
     isMisconception: (id: string) => MISCONCEPTION_STATEMENTS.has(id),
     bears: (kind: Parameters<typeof bearsOnClaimKind>[0], rs: readonly CompletedRunRef[], untilSeq: number) => {
       const seenOverTime = rs.some((r) => timeCourse.some((s) => s > r.startedSeq && s < untilSeq));
-      return bearsOnClaimKind(kind, [summarise(rs.map((r) => setupOf.get(r.run)!), FLOOD_RUN_COMPARATOR)], seenOverTime);
+      return bearsOnClaimKind(kind, [summarise(rs.map(setupFor), FLOOD_RUN_COMPARATOR)], seenOverTime);
     },
   };
   drafts.push(...statementDrafts(entries, ctx), ...thinkingDrafts(entries, ctx));
