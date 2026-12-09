@@ -225,7 +225,8 @@ test("DF3: flood A2P1 with the whole profile: the starter is shown and Save is i
   // Plan 020, unit CX2 (named edit; was slice(-5) ending "question=1"): context=1 appended to flood's profile.
   // Plan 021, unit OX5 (named edit; was slice(-6) ending "context=1", after the merge with CX2): notebook, prove and
   // companion appended.
-  expect(defaults.added.slice(-9)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2"]);
+  // Plan 020, unit AP2 (named edit; was slice(-9) ending "companion=lab:a2p5,lab:a3p2"): fade=1 appended (the owner's round 2).
+  expect(defaults.added.slice(-10)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2", "fade=1"]);
   // Plan 020, unit CX2 (named addition): Activity 2's context slides open on entry; dismissed before Save is measured.
   await dismissContext(page, "flood-a2");
   const starter = page.getByTestId("flood-words-starter");
