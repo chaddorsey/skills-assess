@@ -25,6 +25,11 @@
 //    sub-question belongs to the question in force at its seq (evidence/claims.ts `questionHistory`). The band and the
 //    tab's sub-questions show only the question in force; every earlier question of this activity, with its claims and
 //    sub-questions, sits in a collapsed "Earlier questions" section (row W-CQ-earlier, a draft), read only.
+//  - Plan 021, unit OX6 (OX-D8 best guess (b); docs/completion/021-OX6.md): on the open page only (option `bringWord`),
+//    each card in "Past activities" has "Bring here" (row W-CQ-bring-here, a draft): it appends version 1 of a new
+//    statement on this page, "I think", with the past card's words, no evidence, and `from` naming the past card
+//    (evidence/claims.ts `planBringHere`). The past card is unchanged and stays read only; once brought, it offers it no
+//    more.
 //
 // Its words are rows W-CL-* (contracts CLAIM_CARD_WORDS): four approved (the owner's own), the rest drafts. All or
 // nothing: while a row may not be shown, the cards are refused (`__hazbot.claimCardsRefused`) and the words box stays as
@@ -39,6 +44,7 @@ import {
   attachedTargets,
   attachedTo,
   canAttach,
+  canBringHere,
   canMakeClaim,
   canStillInvestigate,
   claimActivity,
@@ -50,6 +56,7 @@ import {
   planClaimAttach,
   planClaimDetach,
   planBareDetaches,
+  planBringHere,
   planClaimEdit,
   planMakeClaim,
   planNewClaim,
@@ -177,6 +184,9 @@ export interface ClaimCardsOptions {
   // not shown, and the record and status are unchanged). Both optional: without them no earlier question is shown.
   readonly questionText?: (q: QuestionSetEntry) => string | null;
   readonly earlierWord?: ClaimWord | null;
+  // Plan 021, unit OX6: the "Bring here" words on a past card (row W-CQ-bring-here, a draft), given only on the open
+  // page; null or absent elsewhere, and where the row may not be shown: past cards are then exactly as before.
+  readonly bringWord?: ClaimWord | null;
   readonly debug?: Record<string, unknown>;
 }
 
@@ -198,7 +208,8 @@ export interface ClaimCardsStatus {
   // Plan 021, unit OX2: the earlier questions of this activity, in the order first set, each with its claims and
   // sub-questions (`text`: the question's words, or null when the curriculum names none).
   readonly earlierQuestions: readonly EarlierQuestionStatus[];
-  readonly cards: readonly { readonly claim: string; readonly form: string; readonly text: string; readonly runs: readonly number[]; readonly items: readonly string[]; readonly targets: readonly string[] }[];
+  // `from` only on a statement brought from a past one (plan 021, unit OX6), so every other card reads as before.
+  readonly cards: readonly { readonly claim: string; readonly form: string; readonly text: string; readonly runs: readonly number[]; readonly items: readonly string[]; readonly targets: readonly string[]; readonly from?: string }[];
 }
 
 export interface EarlierQuestionStatus {
@@ -251,6 +262,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   const earlierList = el("ul", { class: "claim-past-list", "data-testid": "claim-earlier-list" });
   earlier.append(earlierSummary, earlierList);
   earlier.hidden = true;
+  const bringWord = o.bringWord ?? null;
   o.region.insertBefore(pinned, o.box);
   o.box.after(subqs, list, earlier, past);
 
@@ -501,6 +513,16 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const li = el("li", { class: "claim-card claim-card-past", "data-testid": "claim-past-card", "data-claim": c.claim, "data-form": c.form });
     const fw = c.form === "think" ? W["W-CL-think"] : W["W-CL-claim"];
     li.append(el("p", { class: "claim-form" }, shown(fw)), el("p", { class: "claim-text", "data-testid": "claim-text" }, c.latest.text), chipsOf(entries, c.claim));
+    // Plan 021, unit OX6: "Bring here", on the open page only, while this statement has not been brought here.
+    if (bringWord && canBringHere(entries, o.page, o.activityOf, c.claim)) {
+      const bring = button("claim-bring-here", bringWord, "claim-quiet");
+      bring.dataset.claim = c.claim;
+      bring.addEventListener("click", () => {
+        const d = planBringHere(record.entries(), o.page, o.activityOf, c.claim);
+        if (d) record.append(d);
+      });
+      li.append(bring);
+    }
     return li;
   };
 
@@ -651,7 +673,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       })),
       cards: claimsOf(entries).map((c) => {
         const ev = claimEvidence(entries, c.claim);
-        return { claim: c.claim, form: c.form, text: c.latest.text, runs: ev.runs, items: ev.items.map((i) => i.item), targets: attachedTargets(entries, c.claim) };
+        return { claim: c.claim, form: c.form, text: c.latest.text, runs: ev.runs, items: ev.items.map((i) => i.item), targets: attachedTargets(entries, c.claim), ...(c.first.from !== undefined ? { from: c.first.from } : {}) };
       }),
     };
   };

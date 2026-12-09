@@ -243,6 +243,11 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   // such an entry reads as the page's single idea, exactly as before.
   readonly claim?: string;
   readonly form?: ClaimForm;
+  // Plan 021, unit OX6 (OX-D8 best guess (b); docs/completion/021-OX6.md): on version 1 of a statement only, the past
+  // statement it was brought from with "Bring here" (`claim-<n>`, an earlier statement in the record). Such a version
+  // is in the `think` form with no evidence: the past statement's evidence does not come with it (OX-D9: runs from
+  // other pages are not evidence here). Absent on every other entry, which reads exactly as before.
+  readonly from?: string;
 }
 
 // Plan 020, unit CL1: the two forms of a student's statement (the owner's words, "I think" and "I claim").

@@ -337,6 +337,53 @@ export function planMakeClaim(entries: readonly EvidenceEntry[], claim: string):
   return canMakeClaim(entries, claim) ? nextVersion(latestOf(entries, claim)!, { form: "claim" }) : null;
 }
 
+// ---- "Bring here" (plan 021, unit OX6; OX-D8 best guess (b); docs/completion/021-OX6.md) ---------------------------
+//
+// On the open page a past activity's statement can be brought here: version 1 of a new statement, in the think form
+// ("I think", pinned, to be tested on this page), with the past statement's latest words and `from` naming it. No
+// evidence comes with it: its runs and saved items belong to their own page (OX-D9 best guess (a): runs from other
+// pages are not evidence here). The past statement is not changed. Rejected: attaching the past claim directly (OX-D8
+// (c), which would mix another page's evidence into this one).
+
+// The statements brought from `claim`, in the order brought.
+export function broughtFrom(entries: readonly EvidenceEntry[], claim: string): string[] {
+  return claimsOf(entries)
+    .filter((c) => c.first.from === claim)
+    .map((c) => c.claim);
+}
+
+// Whether `claim` can be brought to `page`: a statement of another activity (by `activityOf`), not already brought to
+// this page's activity. Once brought, the past card offers it no more (the new card is the place to work on it).
+export function canBringHere(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string, claim: string): boolean {
+  const here = activityOf(page);
+  const cards = claimsOf(entries);
+  const card = cards.find((c) => c.claim === claim);
+  if (!card || claimActivity(card, activityOf) === here) return false;
+  return !cards.some((c) => c.first.from === claim && claimActivity(c, activityOf) === here);
+}
+
+export function planBringHere(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string, claim: string): ThinkingDraft | null {
+  if (!canBringHere(entries, page, activityOf, claim)) return null;
+  const source = latestOf(entries, claim)!;
+  return {
+    kind: "thinking",
+    box: "think",
+    version: 1,
+    previousSeq: null,
+    text: source.text,
+    because: "",
+    frame: null,
+    evidence: [],
+    ideaSource: "student",
+    kept: false,
+    // The words are the past statement's, so the starter they were built with (ids, never words) comes with them.
+    ...(source.starter ? { starter: { ...source.starter } } : {}),
+    claim: nextClaimId(entries),
+    form: "think",
+    from: claim,
+  };
+}
+
 // Whether a statement can be attached to `target`: in the claim form, with at least one piece of evidence (the owner:
 // "Only claims with at least one piece of evidence can be attached to the question"), not attached there already, and
 // the target the question or a sub-question in the record.
@@ -399,12 +446,23 @@ export function thinkingClaimProblem(x: unknown): string | null {
   if (!isRecord(x) || x.kind !== "thinking") return null;
   const has = "claim" in x;
   const hasForm = "form" in x;
-  if (!has && !hasForm) return null;
+  if (!has && !hasForm) return "from" in x ? "from names no claim" : null;
   if (!has) return "a form names no claim";
   if (!hasForm) return "a claim has no form";
   if (typeof x.claim !== "string" || !CLAIM_ID.test(x.claim)) return "claim is not claim-<n>";
   if (!(CLAIM_FORMS as readonly unknown[]).includes(x.form)) return `form "${String(x.form)}" is not one of ${CLAIM_FORMS.join(", ")}`;
   if (x.box !== "think") return "a claim is a version of the think box";
+  return "from" in x ? fromProblem(x) : null;
+}
+
+// Plan 021, unit OX6: a version's optional `from` (OX-D8 best guess (b)): claim-<n>, not the statement itself, only on
+// version 1, in the think form, with no evidence (the past statement's evidence does not come with it; OX-D9).
+function fromProblem(x: Record<string, unknown>): string | null {
+  if (typeof x.from !== "string" || !CLAIM_ID.test(x.from)) return "from is not claim-<n>";
+  if (x.from === x.claim) return "a statement is not brought from itself";
+  if (x.version !== 1 || x.previousSeq !== null) return "from is only on a statement's first version";
+  if (x.form !== "think") return "a statement brought from another is in the think form";
+  if (!Array.isArray(x.evidence) || x.evidence.length !== 0) return "a statement brought from another carries no evidence";
   return null;
 }
 
@@ -412,7 +470,12 @@ export function thinkingClaimProblem(x: unknown): string | null {
 export function thinkingClaimLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
   if (!isRecord(x) || x.kind !== "thinking" || typeof x.claim !== "string") return null;
   const latest = latestOf(earlier, x.claim);
-  if (latest === null) return x.version === 1 && x.previousSeq === null ? null : `${x.claim} has no earlier version`;
+  if (latest === null) {
+    if (x.version !== 1 || x.previousSeq !== null) return `${x.claim} has no earlier version`;
+    // Plan 021, unit OX6: the statement it was brought from is an earlier statement in the record.
+    if (typeof x.from === "string" && latestOf(earlier, x.from) === null) return `from: ${x.from} is not a statement in the record`;
+    return null;
+  }
   if (x.previousSeq !== latest.seq || x.version !== latest.version + 1) return `a version of ${x.claim} does not follow its latest (#${latest.seq})`;
   return null;
 }

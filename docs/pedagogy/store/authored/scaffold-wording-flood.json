@@ -2320,7 +2320,7 @@
       }
     }
   ],
-  "_aboutQuestionWords": "Plan 020, unit CQ1: the words of the central question's controls on the open flood page (rows W-CQ-*), under their own key, checked by W0's rules (ids unique across every list). W-CQ-write and W-CQ-choose-link are the owner's own words (approved, 2026-12-08); W-CQ-save reuses W1-save-button (place not yet confirmed); W-CQ-change was a draft (approved 2026-12-09). Plan 021, unit OX2 added W-CQ-earlier, a draft (the \"Earlier questions\" section of the claim cards). The questions themselves are not here: docs/pedagogy/store/authored/questions-flood.json. Generated into packages/contracts/src/statements/scaffold-wording-flood-questions.ts (FLOOD_QUESTION_WORDS).",
+  "_aboutQuestionWords": "Plan 020, unit CQ1: the words of the central question's controls on the open flood page (rows W-CQ-*), under their own key, checked by W0's rules (ids unique across every list). W-CQ-write and W-CQ-choose-link are the owner's own words (approved, 2026-12-08); W-CQ-save reuses W1-save-button (place not yet confirmed); W-CQ-change was a draft (approved 2026-12-09). Plan 021, unit OX2 added W-CQ-earlier, a draft (the \"Earlier questions\" section of the claim cards). Plan 021, unit OX6 added W-CQ-bring-here, a draft (\"Bring here\" on a past card, open page only). The questions themselves are not here: docs/pedagogy/store/authored/questions-flood.json. Generated into packages/contracts/src/statements/scaffold-wording-flood-questions.ts (FLOOD_QUESTION_WORDS).",
   "questionWords": [
     {
       "id": "W-CQ-write",
@@ -2401,6 +2401,18 @@
       "source": "Drafted by plan 021 unit OX2 from the plan's OX-D3 best guess (a): earlier questions \"sit in a collapsed \\\"Earlier questions\\\" section (one new draft word row)\" (docs/plans/2026-12-09-021-feat-open-exploration-plan.md, section 7).",
       "flag": "label",
       "text": "Earlier questions",
+      "parts": [],
+      "status": "draft"
+    },
+    {
+      "id": "W-CQ-bring-here",
+      "section": "W-CQ",
+      "where": "The notebook's \"My claims\" tab (features/claim-cards.ts), only with notebook=1 and only on the open flood page: a button on each card in the collapsed \"Past activities\" section. Pressed, it copies that past claim's words onto the open page as a new \"I think\" card with no evidence; the past card is unchanged. Plan 021, unit OX6 (OX-D8 best guess (b)).",
+      "a": "\"Bring here\"",
+      "b": "",
+      "source": "Drafted by plan 021 unit OX6 from the plan's OX-D8 best guess (b): \"\\\"Bring here\\\" copies a past claim into the open page as a new \\\"I think\\\" with no evidence (... one new draft word row)\" (docs/plans/2026-12-09-021-feat-open-exploration-plan.md, section 7).",
+      "flag": "label",
+      "text": "Bring here",
       "parts": [],
       "status": "draft"
     }
