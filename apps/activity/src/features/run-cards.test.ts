@@ -173,10 +173,13 @@ describe("RN1: when the rich cards are drawn", () => {
   it("only with notebook=1 and a face, and while the words are drafts only with drafts=1", () => {
     const ids = [...RUN_CARD_WORD_IDS, ...floodRunCardFace.wordIds];
     expect(NOTEBOOK_WORDS.filter((r) => r.id.startsWith("W-NB-rc-")).length).toBe(ids.length);
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): the W-NB-rc rows are approved, so the rich cards draw with notebook=1 alone, unmarked.
+    // Was: runCardWords("", ids) null, and createRichCards null for "notebook=1" (drafts only with drafts=1).
     expect(runCardWords("drafts=1", ids)).not.toBeNull();
-    expect(runCardWords("", ids)).toBeNull();
+    expect(runCardWords("", ids)).not.toBeNull();
     expect(createRichCards({ search: "notebook=1&drafts=1", face: floodRunCardFace })).not.toBeNull();
-    for (const search of ["", "drafts=1", "notebook=0&drafts=1", "notebook=true&drafts=1", "notebook=1"]) expect(createRichCards({ search, face: floodRunCardFace }), search).toBeNull();
+    expect(createRichCards({ search: "notebook=1", face: floodRunCardFace })).not.toBeNull();
+    for (const search of ["", "drafts=1", "notebook=0&drafts=1", "notebook=true&drafts=1"]) expect(createRichCards({ search, face: floodRunCardFace }), search).toBeNull();
     expect(createRichCards({ search: "notebook=1&drafts=1", face: undefined })).toBeNull();
     // Approved rows: shown without drafts=1, and unmarked.
     const approved: ScaffoldWordRow[] = NOTEBOOK_WORDS.map((r) => ({ ...r, status: "approved" }));
@@ -272,7 +275,9 @@ describe("RN1 mounted on flood (a2p6, notebook=1&drafts=1)", () => {
       expect(svg.getAttribute("data-points")).toBe("40");
       expect(c.querySelector('[data-testid="saved-card-picture"]')).not.toBeNull();
       expect(c.querySelector('[data-testid="run-card-map-caption"]')!.textContent).toBe("At the pause");
-      expect(c.querySelector('[data-testid="run-card-draft"]')!.textContent).toBe("[draft]");
+      // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): the W-NB-rc rows are approved, so the rich cards draw with notebook=1 alone, unmarked.
+      // Was: expect(c.querySelector('[data-testid="run-card-draft"]')!.textContent).toBe("[draft]").
+      expect(c.querySelector('[data-testid="run-card-draft"]')).toBeNull();
       // The old test ids are kept.
       for (const id of ["saved-card-title", "saved-card-kind", "saved-card-page", "saved-card-remove", "saved-card-note"]) expect(c.querySelector(`[data-testid="${id}"]`), id).not.toBeNull();
     }
@@ -368,8 +373,10 @@ describe("RN1 switch-off identity", () => {
     await pausedRunWithSeries("light", 100);
     return { html: document.body.innerHTML, style: document.getElementById("run-cards-style") !== null, debugKeys: Object.keys(m.debug.savedRuns).sort() };
   }
-  it("without notebook=1, or with it but without drafts=1, the shelf is byte-identical to a member with no face", async () => {
-    for (const search of ["", "drafts=1", "notebook=0&drafts=1", "notebook=1"]) {
+  it("without notebook=1 the shelf is byte-identical to a member with no face", async () => {
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): the W-NB-rc rows are approved, so the rich cards draw with notebook=1 alone, unmarked.
+    // Was: the searches also included "notebook=1" (refused while the words were drafts).
+    for (const search of ["", "drafts=1", "notebook=0&drafts=1"]) {
       const withFace = await shelfHtml(search, floodRunCardFace);
       const noFace = await shelfHtml(search, null);
       expect(withFace.html, search).toBe(noFace.html);
