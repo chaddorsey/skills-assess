@@ -98,7 +98,7 @@ test("pa4: a card posed at a pause past the peak lets the student cite that run"
   expect(point![1]).toMatch(/^Run 1, stopped at day \d+(\.\d)? of 14: rain heavy, storm 3 days, starting water level medium, time period past, levees at start 0$/);
   await picker.selectOption(`point:${startedSeq}`);
   // PA4 follow-up (styling): the chosen run's whole label, wrapped, under the closed select.
-  await expect(card.getByTestId("statement-run-chosen")).toHaveText(point![1]);
+  await expect(card.getByTestId("statement-run-chosen")).toHaveText(point![1]!);
   await shot(page, "02-picker-offers-the-paused-run.png");
   await page.getByTestId("statement-use-run").click();
 
