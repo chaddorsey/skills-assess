@@ -1,0 +1,23 @@
+/* Plan 022, section 7.2, unit ER5: the Evolution Readiness shell's colour tokens. Exactly these
+   13 names and values (shell/tokens.test.ts holds the file to them); the launching point is
+   Connected Bio's amber palette. This is the ONLY shell stylesheet that may hold a colour
+   literal: shell.css names colours through var(--er-...) alone. ER8 appends the series colours
+   (--er-series-<name>) below; nothing else is added here.
+
+   --er-label is Connected Bio's darkest amber, not its label colour: on --er-button the label
+   colour gives 4.1:1, this one 6.6:1 (computed in tokens.test.ts). */
+:root {
+  --er-ground: #d49600;
+  --er-header: #ebb93e;
+  --er-panel: #ffecc0;
+  --er-panel-light: #fff8e6;
+  --er-button: #ffecc0;
+  --er-button-hover: #ffd56d;
+  --er-button-on: #d49600;
+  --er-icon: #ebb93e;
+  --er-label: #6d4d00;
+  --er-text: #434e56;
+  --er-chrome: #dde2e5;
+  --er-accent: #0caadd;
+  --er-white: #ffffff;
+}
