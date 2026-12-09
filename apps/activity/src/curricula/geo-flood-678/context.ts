@@ -1,0 +1,116 @@
+// Plan 020, unit CX1: the flood curriculum's context member (K16; contracts context.ts), read by features/context.ts
+// only with `context=1`. Data only. Each deck, slide, word and picture is the review sheet's
+// (docs/pedagogy/review/activity-context-flood-2026-12-08.md), at its best guess, with the owner's answers of
+// 2026-12-08 (module pictures cleared; on a1p7 the slides come before know/wonder). Every title and sentence is a row of
+// FLOOD_CONTEXT_WORDS (W-CX-*, all draft) or an approved row reused by id (W4-acre, W4-levee-word, W12-permeability,
+// W6-no-damage); the last card of each activity deck is its approved central question (W-CX-q-a<n>).
+//
+// Pictures are served from apps/activity/public/context/flood/ (sources in public/context/SOURCES.md) or the opening's
+// own folder. A slide whose picture the sheet names but we do not hold has `picture: null` and `needsPicture`.
+import { FLOOD_CONTEXT_WORDS, type ContextDeck, type ContextPicture, type CurriculumContext } from "@hazbot/contracts";
+
+const D = "/context/flood/";
+const module_ = (...files: string[]): ContextPicture => ({ source: "module", images: files.map((f) => D + f) });
+const model = (...files: string[]): ContextPicture => ({ source: "model", images: files.map((f) => D + f) });
+
+const s = (page: string, n: number) => ({ id: `${page}-${n}`, title: `W-CX-${page}-${n}-title` });
+
+export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
+  {
+    id: "flood-a1",
+    kind: "activity",
+    page: "a1p7",
+    slides: [
+      // Shown only when the opening clip is not in the same modal (the sheet's best guess for Activity 1).
+      { ...s("a1p7", 1), sentences: ["W-CX-a1p7-1-body"], picture: { source: "clip", images: ["/opening/flood-opening.jpg"] }, withoutClip: true },
+      { ...s("a1p7", 2), sentences: ["W-CX-a1p7-2-body"], picture: null, needsPicture: "The Missouri River satellite pair, 2018 and 2019 (module CI-a1p3-22234, PAGES.md line 153): not held." },
+      { ...s("a1p7", 3), sentences: ["W-CX-a1p7-3-body"], picture: model("model-past-topo.jpg") },
+      { ...s("a1p7", 4), sentences: ["W-CX-a1p7-4-body"], picture: model("model-past-3d.jpg") },
+    ],
+    question: "W-CX-q-a1",
+    reopenOn: ["a1p7"],
+  },
+  {
+    id: "flood-a2",
+    kind: "activity",
+    page: "a2p1",
+    slides: [
+      { ...s("a2p1", 1), sentences: ["W-CX-a2p1-1-body"], picture: model("model-past-topo.jpg") },
+      { ...s("a2p1", 2), sentences: ["W-CX-a2p1-2-body"], picture: model("model-rain-controls.jpg") },
+      { ...s("a2p1", 3), sentences: ["W-CX-a2p1-3-body"], picture: module_("elkader-10yr.jpg", "elkader-500yr.jpg") },
+      { ...s("a2p1", 4), sentences: ["W-CX-a2p1-4-body", "W4-acre"], picture: model("model-graph-after-run.jpg") },
+    ],
+    question: "W-CX-q-a2",
+    reopenOn: ["a2p1", "a2p6"],
+  },
+  {
+    id: "flood-a2p6-card",
+    kind: "page-card",
+    page: "a2p6",
+    slides: [{ id: "a2p6-card", title: "W-CX-a2p6-card-title", sentences: ["W-CX-a2p6-card-body"], picture: model("model-gauges.jpg") }],
+    question: null,
+  },
+  {
+    id: "flood-a3",
+    kind: "activity",
+    page: "a3p4",
+    slides: [
+      { ...s("a3p4", 1), sentences: ["W-CX-a3p4-1-body"], picture: null, needsPicture: "Kansas City then and now, 1869 drawing and 2007 photo (module CI-a3p1-22310 and CI-a3p1-22311, PAGES.md line 1057): not held." },
+      { ...s("a3p4", 2), sentences: ["W-CX-a3p4-2-body"], picture: model("model-past-street.jpg", "model-present-street.jpg") },
+      { ...s("a3p4", 3), sentences: ["W-CX-a3p4-3-body", "W-CX-a3p4-3-word", "W12-permeability"], picture: model("model-present-permeability.jpg") },
+    ],
+    question: "W-CX-q-a3",
+    reopenOn: ["a3p4"],
+  },
+  {
+    id: "flood-a4",
+    kind: "activity",
+    page: "a4p5",
+    slides: [
+      // The sheet's best guess drops slide 1 (Living by the river), so the slides keep their numbers 2 to 5.
+      { ...s("a4p5", 2), sentences: ["W-CX-a4p5-2-body"], picture: module_("inundation.jpg") },
+      { ...s("a4p5", 3), sentences: ["W-CX-a4p5-3-body"], picture: null, needsPicture: "Fast-moving flood water. The module's only footage is the iStock clip CI-a4p3-22351 (a commercial stock licence; the sheet: treat as unusable); the opening clip has no fast-water shot without its burned-in captions." },
+      { ...s("a4p5", 4), sentences: ["W4-levee-word", "W-CX-a4p5-4-body"], picture: module_("levee-concrete.jpg") },
+      { ...s("a4p5", 5), sentences: ["W-CX-a4p5-5-body"], picture: model("model-present-street.jpg") },
+    ],
+    question: "W-CX-q-a4",
+    reopenOn: ["a4p5", "a4p7"],
+  },
+  {
+    id: "flood-a5",
+    kind: "activity",
+    page: "a5p2",
+    slides: [
+      { ...s("a5p2", 1), sentences: ["W-CX-a5p2-1-body"], picture: model("model-present-street.jpg") },
+      { ...s("a5p2", 2), sentences: ["W-CX-a5p2-2-body"], picture: null, needsPicture: "A heavy-rain photo (the sheet: needs a new image; no module picture shows it, and the climate graphs are held back by the owner's W5-warming ruling)." },
+      { ...s("a5p2", 3), sentences: ["W-CX-a5p2-3-body"], picture: model("model-extreme-controls.jpg") },
+    ],
+    question: "W-CX-q-a5",
+    reopenOn: ["a5p2", "a5p4", "a5p5"],
+  },
+  {
+    id: "flood-a5p4-card",
+    kind: "page-card",
+    page: "a5p4",
+    slides: [{ id: "a5p4-card", title: "W-CX-a5p4-card-title", sentences: ["W-CX-a5p4-card-body"], picture: model("model-future-map.jpg") }],
+    question: null,
+  },
+  {
+    id: "flood-open",
+    kind: "open",
+    page: "open",
+    slides: [
+      { ...s("open", 1), sentences: ["W-CX-open-1-body"], picture: model("model-past-street.jpg", "model-present-street.jpg", "model-future-street.jpg") },
+      { ...s("open", 2), sentences: ["W-CX-open-2-body"], picture: model("model-controls.jpg") },
+      { ...s("open", 3), sentences: ["W-CX-open-3-body", "W6-no-damage"], picture: null },
+    ],
+    question: null,
+    reopenOn: ["open"],
+  },
+];
+
+export const FLOOD_CONTEXT: CurriculumContext = {
+  decks: FLOOD_CONTEXT_DECKS,
+  wording: FLOOD_CONTEXT_WORDS,
+  controls: { back: "W-CX-back", next: "W-CX-next", dot: "W-CX-dot", reopen: "W-CX-reopen", questionTitle: "W-CX-question-title" },
+};

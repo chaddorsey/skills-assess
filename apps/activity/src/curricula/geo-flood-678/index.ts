@@ -32,6 +32,7 @@ import { FLOOD_RESOURCES, type ResourceOffer } from "./resources";
 import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions, type FloodSituationRow } from "./situations";
 import type { OpenPagesMember } from "../open-pages";
 import { FLOOD_OPEN_PAGES } from "./open-pages";
+import { FLOOD_CONTEXT } from "./context";
 
 // Plan 019, unit A7: the types of the members whose types live in the app (contracts CurriculumParts).
 export interface FloodCurriculumParts {
@@ -103,4 +104,7 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
     pages: { open: [{ sim: "lab", page: "a2p5" }, { sim: "lab", page: "a3p2" }] },
     wording: { prefix: "W-CO-", rows: FLOOD_COMPANION_WORDS },
   },
+  // K16 (plan 020, unit CX1): the context slides (./context.ts), shown only with context=1 (features/context.ts). Every
+  // slide word is a draft row (W-CX-*), shown only with drafts=1; the questions are the approved central questions.
+  context: FLOOD_CONTEXT,
 };

@@ -15,6 +15,8 @@
 // Not in the profile (unchanged behaviour): `signs=1` (a test switch since FS1 and FT2), `model=`, `script=`,
 // `opening=`, `tour=`, `affordance=`, `inspect=`, `certainty=`, `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9)
 // `dispute=`, a testing control (features/dispute-switch.ts).
+// Plan 020, unit CX1: and `context=`, the activity context slides (features/context.ts), until the owner approves their
+// words and mechanics.
 
 export const DEFAULTS_PARAM = "defaults";
 // The build-time value's name (Vite exposes `VITE_*` to the page as `import.meta.env.VITE_*`).

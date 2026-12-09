@@ -30,6 +30,8 @@ const MALFORMED: { readonly [member: string]: readonly [unknown, string] } = {
   reporting: ["extractor", "a reporting member (an object)"],
   // Plan 016, unit L2 (6b.3 named edit: MALFORMED gains one entry, `companions`; was: no entry).
   companions: [{ pages: { open: [{ sim: "lab" }] }, wording: { prefix: "W-CO-", rows: [] } }, "a companions member ({pages: {<host page>: [{sim, page}]}, wording: {prefix, rows}})"],
+  // Plan 020, unit CX1: MALFORMED gains one entry, `context` (K16).
+  context: [{ decks: [{ id: "d", kind: "activity", page: "a1p7", slides: [{ id: "s" }], question: null }], wording: [], controls: {} }, "a context member ({decks: [{id, kind, page, slides: [{id, title, sentences}], question}], wording, controls})"],
 };
 
 const throwsFor = (member: string): void => {
@@ -71,6 +73,7 @@ describe("curriculumParts", () => {
   it("throws the stated message for a malformed openPages member", () => throwsFor("openPages"));
   it("throws the stated message for a malformed reporting member", () => throwsFor("reporting"));
   it("throws the stated message for a malformed companions member", () => throwsFor("companions"));
+  it("throws the stated message for a malformed context member", () => throwsFor("context"));
 
   it("accepts the three curricula and every adapter's curriculum", () => {
     for (const c of [wildfireCurriculum, floodCurriculum, cbioCurriculum]) expect(curriculumParts(c)).not.toBeNull();

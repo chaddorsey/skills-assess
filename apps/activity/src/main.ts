@@ -27,6 +27,7 @@ import { mountPageChange, pageChangePort, type PageChange } from "./features/pag
 import { mountTour } from "./features/tour-mount";
 import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
+import { prepareContextReopen } from "./features/context";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountLabFacts } from "./features/lab-facts";
@@ -201,7 +202,12 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // it waits or plays the engine does nothing. Without both switches nothing of it exists. Debug:
   // __hazbot.modelTabTour.
   const modelTabTour = companion?.mountTour(ctx, actions, bridge, page.id, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed) ?? null;
-  const busy = busyOf(tour, opening, affordanceTour, modelTabTour);
+  // Plan 020, unit CX1: with context=1 (in no profile), the opening's modal also carries the page's context deck
+  // (features/context.ts, through mountOpening above), and a small control re-opens the activity's deck. While a
+  // re-opened deck is up the engine does nothing, as while the opening is up. Without the switch it is null and
+  // busyOf is given exactly what it was before. Debug: __hazbot.context, __hazbot.contextReopen.
+  const contextReopen = prepareContextReopen(ctx, actions.record, page.id, search, () => opening?.busy() ?? false);
+  const busy = contextReopen ? busyOf(tour, opening, affordanceTour, modelTabTour, contextReopen) : busyOf(tour, opening, affordanceTour, modelTabTour);
   const engine = startEngine(chooseEngine(search, adapter), ctx, {
     thinking: () => {
       mountThinking(ctx, actions.record);
@@ -358,4 +364,5 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // none of it exists (features/dispute-switch.ts, features/dispute.ts). Debug: __hazbot.dispute.
   void loadDispute(search, () => import("./features/dispute"))?.then((m) => m.mountDispute({ debug }));
   opening?.attach();
+  contextReopen?.attach();
 });

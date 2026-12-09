@@ -1,5 +1,6 @@
 import { CONTENT_PIECES, type EvidenceEntry } from "@hazbot/contracts";
 import { openingLinkProblem, openingProblem } from "./opening";
+import { contextLinkProblem, contextProblem } from "./context";
 import type { ContentLine } from "./content";
 import { noteLinkProblem, noteProblem } from "./note";
 import { rationaleLinkProblem, rationaleProblem } from "./rationale";
@@ -73,6 +74,9 @@ export function parseExport(text: string): { entries: EvidenceEntry[]; content: 
     if (problem !== null) throw new Error(`line ${i + 1}: statement entry refused: ${problem}`);
     const opening = openingProblem(entry) ?? openingLinkProblem(entry, out);
     if (opening !== null) throw new Error(`line ${i + 1}: opening entry refused: ${opening}`);
+    // Plan 020, CX1: the context slides' entries (context.ts).
+    const context = contextProblem(entry) ?? contextLinkProblem(entry, out);
+    if (context !== null) throw new Error(`line ${i + 1}: context entry refused: ${context}`);
     const timeCourse = timeCourseProblem(entry) ?? timeCourseLinkProblem(entry, out);
     if (timeCourse !== null) throw new Error(`line ${i + 1}: time-course entry refused: ${timeCourse}`);
     // Plan 018, I1: a reply to "Why?" (rationale.ts).
