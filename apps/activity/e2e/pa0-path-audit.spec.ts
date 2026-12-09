@@ -99,7 +99,10 @@ async function clickCentre(page: Page, l: Locator): Promise<void> {
 }
 async function slideTo(page: Page, sim: FrameLocator, testId: string, label: string): Promise<void> {
   const root = sim.locator(`[data-testid="${testId}"]`);
-  const mark = (await root.locator(".MuiSlider-markLabel").filter({ hasText: new RegExp(`^${label}$`) }).first().boundingBox())!;
+  // Named edit (wave-3 queue): with notebook=1 in flood's profile (OX5) the model is narrower and the slider shortens
+  // its marks ("Extreme" shows as "Ext"), so a mark matches its full label or the label's first three letters.
+  const short = label.length > 4 ? `|${label.slice(0, 3)}` : "";
+  const mark = (await root.locator(".MuiSlider-markLabel").filter({ hasText: new RegExp(`^(${label}${short})$`) }).first().boundingBox())!;
   const rail = (await root.locator(".MuiSlider-rail").boundingBox())!;
   await clickAsStudent(page, mark.x + mark.width / 2, rail.y + rail.height / 2);
 }
