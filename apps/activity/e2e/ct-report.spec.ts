@@ -368,6 +368,10 @@ test("two wildfire pages, one learner: a report, three pages, and every rating t
   expect(await checkShownItems(viewer)).toBeGreaterThan(0);
   const cardText = await viewer.locator("main").innerText();
   expect(cardText).toContain("reviewed rules");
+  // Plan 020, unit RS4 (decisions review round 3, 2026-12-09, item RS3-limits; an addition): the report file carries rule
+  // set 3's `approved` record, and the card says it.
+  expect(file.ruleSet.approved?.rules).toHaveLength(12);
+  expect(cardText).toContain("reviewed rules (12 approved by the owner on 2026-12-09, the others not)");
   for (const r of file.rules) expect(cardText, "the rule id is reference detail, not the label").not.toContain(r.id);
   // the verbatim descriptor of each level shown
   const blocks = await viewer.locator(".desc").evaluateAll((els) => els.map((e) => ({ part: e.querySelector(".desc-part")!.textContent!, text: e.querySelector(".desc-text")!.textContent! })));

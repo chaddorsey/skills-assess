@@ -52,7 +52,11 @@ test('no "draft rules" in the class view; the card words the rule set status and
   const p = buildPages(file);
   assert.ok(!p[PAGE_NAMES.class].includes('draft rules'));
   const card = p[PAGE_NAMES.card];
-  assert.ok(card.includes("function rulesWords() { return DATA.ruleSet.status + ' rules'; }"));
+  // Named edit, plan 020, decisions review round 3 (2026-12-09), item RS3-limits (unit RS4, docs/completion/020-RS4.md):
+  // rulesWords now also reads the set's `approved` record; was
+  //   assert.ok(card.includes("function rulesWords() { return DATA.ruleSet.status + ' rules'; }"));
+  // Its words are tested by running it in the RS4 test below; here, only that it reads the status.
+  assert.ok(/function rulesWords\(\) \{[^\n]*DATA\.ruleSet[^\n]*s\.status \+ ' rules'/.test(card));
   assert.ok(card.includes("el('span', 'rulesnote', rulesWords())"));
   // the draft wording comes from the data's status
   const draft = structuredClone(file); draft.ruleSet.status = 'draft';
@@ -155,3 +159,36 @@ test('a file that is not a report file is refused', () => {
   assert.throws(() => checkFile({ ...file, report: { ...file.report, ruleSet: { id: 'a', version: 9 } } }), /differs/);
   assert.throws(() => generate({ input: INPUT }), /--out/);
 });
+
+// Plan 020, unit RS4 (the owner's "RS3-limits: fix both as a small unit", decisions review round 3, 2026-12-09;
+// docs/completion/020-RS4.md): the report file carries the rule set's `approved` record (rule set 3's twelve rules the
+// owner approved on 2026-12-09), and the pages say so. The two page functions are run as the page runs them.
+test('RS4: a rule set with an approved record: the card says how many rules and when; the reference marks an approved rule', () => {
+  const rs3 = JSON.parse(fs.readFileSync(path.join(HERE, '../packages/reporting/rules/ct-rules-3.json'), 'utf8'));
+  assert.equal(rs3.approved.rules.length, 12);
+  const withApproval = structuredClone(file);
+  withApproval.ruleSet.approved = rs3.approved;
+  const card = buildPages(withApproval)[PAGE_NAMES.card];
+  assert.deepEqual(dataOf(card).ruleSet.approved, rs3.approved);
+  const pick = (name, html) => new RegExp('^function ' + name + '\\(.*$', 'm').exec(html)[0];
+  const words = (html, data, id) => new Function('DATA', pick('rulesWords', html) + '\n' + pick('ruleApproval', html) + '\nreturn [rulesWords(), ruleApproval(' + JSON.stringify(id) + ')];')(data);
+  assert.deepEqual(words(card, withApproval, rs3.approved.rules[0]), ['reviewed rules (12 approved by the owner on 2026-12-09, the others not)', ' (approved by the owner on 2026-12-09)']);
+  assert.deepEqual(words(card, withApproval, '1.1-exploring-asked-a-question'), ['reviewed rules (12 approved by the owner on 2026-12-09, the others not)', '']);
+  // Without the record (rule set 2, this fixture), as before.
+  assert.equal('approved' in file.ruleSet, false);
+  assert.deepEqual(words(buildPages(file)[PAGE_NAMES.card], file, rs3.approved.rules[0]), ['reviewed rules', '']);
+  // A set approved whole says "approved rules", as the dashboard.
+  const whole = structuredClone(withApproval); whole.ruleSet.status = 'approved';
+  assert.equal(words(buildPages(whole)[PAGE_NAMES.card], whole, 'x')[0], 'approved rules');
+  // The reference line carries it; no forbidden word reaches a page with the owner's answer embedded.
+  assert.ok(card.includes("'Rule: ' + r.rule + ruleApproval(r.rule)"));
+  for (const html of Object.values(buildPages(withApproval))) {
+    let low = html;
+    for (const t of withApproval.rules.flatMap((r) => r.cells.map((c) => c.text))) low = low.split(JSON.stringify(t).slice(1, -1)).join('');
+    for (const w of FORBIDDEN) assert.ok(!low.toLowerCase().includes(w), w);
+  }
+  // A malformed record is refused.
+  const bad = structuredClone(withApproval); bad.ruleSet.approved = { on: '2026-12-09' };
+  assert.throws(() => checkFile(bad), /approved/);
+});
+
