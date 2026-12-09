@@ -8,8 +8,8 @@
 // point. Every name is in flood's vocabulary
 // (packages/contracts/src/sims/flooding-model.ts).
 
-import { FLOOD_AFFORDANCES, type AffordanceEntry, type MenuPick, type SimScripts } from "@hazbot/contracts";
-import { FLOOD_PAGE_ORDER } from "../../curricula/geo-flood-678/index";
+import { FLOOD_AFFORDANCES, MODEL_TAB_TOUR, MODEL_TAB_TOUR_PLACEHOLDER, type AffordanceEntry, type MenuPick, type SimScripts } from "@hazbot/contracts";
+import { FLOOD_PAGE_ORDER, floodCurriculum } from "../../curricula/geo-flood-678/index";
 
 // A wordless tour of flood's inputs and its graph: ring and point at the three
 // inputs and Start, look at the Graph tab, then go home. Runs on any flood page
@@ -124,7 +124,57 @@ export const FLOOD_PAGE_TOURS: SimScripts = Object.fromEntries(
   }),
 );
 
-export const floodScripts: SimScripts = { tour, "claims-demo": claimsDemo, ...FLOOD_PAGE_TOURS };
+// Plan 021, unit OX5 (OX-D14 (a), the owner's best guess, 2026-12-09: "A wordless open-page tour (`tour-open`): the
+// question field, the time-period buttons, the notebook, the Lab tab. (a) yes, behind `tour=1` ... no new words (OD11's
+// rule)"; docs/completion/021-OX5.md): the open page's tour, `tour-open`, played by features/tour.ts when the open page
+// is entered with `tour=1`, as every page tour is. The open page is not in FLOOD_PAGE_ORDER (it stands alone, OX-D11
+// (b)), so it has no "page before" and the 3a B rule above does not make its tour; it is written here, the way the page
+// tours are built: each stop is an approved tour's steps where one exists, the same five steps (look, point, ring, wait
+// 3 s, clear) where none does, with ONE `goHome` at the end. Wordless (no `say`, no new words), tier indicate, no
+// `moveTo`, nothing pressed. In order:
+//  1. the question field: the page anchor `page:question` (features/page-anchors.ts; the central question's band,
+//     question=1), the five steps;
+//  2. the time-period buttons: the approved "maps" affordance tour (FLOOD_AFFORDANCES, unchanged). The buttons are drawn
+//     only inside the simulation's Maps tab (the open page's `timePeriodButtons: "true"`, open-page.json; the
+//     simulation's maps-tab.tsx), the open page loads on the Graph tab (`activeTab: "graph"`), FLOOD_ANCHORS has no
+//     anchor for the buttons (affordances-flood.json, `time-period`), and Hazbot presses nothing; so Hazbot rings the
+//     Maps tab, where they are. Rejected: a new in-frame anchor for the buttons (they are not drawn at load, so the tour
+//     would wait out its 30 s settle limit and then be refused "not on screen"); pressing the Maps tab (Hazbot never
+//     presses a simulation control in flood, plan 004 Boundaries);
+//  3. the notebook: the page anchor `page:notebook` (the notebook's tab strip, notebook=1), the five steps;
+//  4. the Lab tab: the approved model-tab tour (contracts MODEL_TAB_TOUR, the owner's 5=A) for each Lab tab the
+//     curriculum declares on the open page (`companions.pages.open`: lab:a2p5, then lab:a3p2), the anchor
+//     `model-tab:<tab>` (features/companion.ts, companion=).
+// Its anchors exist only with the open page's profile switches (question=1, notebook=1, companion=lab:a2p5,lab:a3p2;
+// defaults.ts) and tour=1 (the page anchors). Without companion= the model-tab anchors are not in the page's vocabulary,
+// the script does not parse, and the tour ends `failed` with nothing dispatched (features/tour.ts); without question=1
+// or notebook=1 that stop's control is absent and its actions are refused "not on screen", as any absent control's.
+// Status: built on the owner's answer to OX-D14; the owner has not yet seen it played (no review sheet: it has no words).
+const OPEN_TOUR_PAGE = "open";
+const fiveSteps = (anchor: string): readonly string[] => [`lookAt anchor:${anchor}`, `pointAt anchor:${anchor}`, `pulse ${anchor}`, "wait 3s", "clearPulse"];
+const withoutGoHome = (steps: readonly string[], what: string): readonly string[] => {
+  const lines = steps.map((l) => l.trim()).filter((l) => l !== "");
+  if (lines.at(-1) !== "goHome") throw new Error(`${what} does not end with goHome`);
+  return lines.slice(0, -1);
+};
+export function floodOpenTour(
+  table: readonly AffordanceEntry[] = FLOOD_AFFORDANCES,
+  tabs: readonly string[] = (floodCurriculum.companions?.pages[OPEN_TOUR_PAGE] ?? []).map((c) => `${c.sim}:${c.page}`),
+): string {
+  const maps = table.find((a) => a.id === "maps");
+  if (!maps?.tour) throw new Error('the flood affordance "maps" has no tour');
+  const parts: readonly (readonly [string, readonly string[]])[] = [
+    ["the question field (page:question)", fiveSteps("page:question")],
+    ["the time-period buttons: the approved maps tour (the buttons are in the Maps tab)", withoutGoHome(maps.tour.split("\n"), 'the flood affordance tour "maps"')],
+    ["the notebook (page:notebook)", fiveSteps("page:notebook")],
+    ...tabs.map((tab) => [`the Lab tab ${tab}: the approved model-tab tour`, withoutGoHome(MODEL_TAB_TOUR.map((l) => l.split(MODEL_TAB_TOUR_PLACEHOLDER).join(tab)), "MODEL_TAB_TOUR")] as const),
+  ];
+  const body = parts.map(([what, lines]) => `# ${what}\n${lines.join("\n")}\n`).join("");
+  return `# Plan 021 (OX5; OX-D14 (a)): the wordless tour of the open page: the question field, the time-period buttons, the notebook, the Lab tabs.\n${body}goHome\n`;
+}
+export const FLOOD_OPEN_TOUR: SimScripts = { [`tour-${OPEN_TOUR_PAGE}`]: floodOpenTour() };
+
+export const floodScripts: SimScripts = { tour, "claims-demo": claimsDemo, ...FLOOD_PAGE_TOURS, ...FLOOD_OPEN_TOUR };
 
 // Plan 012, unit G12: what each script picks from the claims menu, by script
 // name. Read by the demonstration's tests only (the claims-demo unit test and

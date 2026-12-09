@@ -5,8 +5,10 @@
 // declares it. Flood's curriculum declares the Lab water model's two setups on the open flood page (owner answers O4,
 // O5).
 //
-// The switch: `companion=<sim>:<page>` (several, comma-separated, in the tabs' order), off by default and never in a
-// defaults profile (6b.7). It is refused, with a stated reason on window.__hazbot.companionRefused and nothing created,
+// The switch: `companion=<sim>:<page>` (several, comma-separated, in the tabs' order), off by default. Plan 021, unit
+// OX5 (OX-D1 (a)): in flood's defaults profile as `companion=lab:a2p5,lab:a3p2` (was: "never in a defaults profile",
+// 6b.7), and read only on a page whose curriculum declares a companion for it: elsewhere it does nothing and says
+// nothing. On such a page it is refused, with a stated reason on window.__hazbot.companionRefused and nothing created,
 // when: the value is malformed; the page's curriculum does not declare that companion for this page; the companion's
 // simulation or page is unknown; a prefixed id collides with the page's own vocabulary; or a tab label or the reason
 // is not approved and the page has no drafts=1 (OL4: the labels are the owner's alone, so no unapproved word reaches a
@@ -72,6 +74,7 @@ import type { Actions } from "./actions";
 import { createTour, TOUR_PARAM, tourScriptName, type Tour } from "./tour";
 import { readyFor, type Readiness } from "./tour-mount";
 import { affordanceParam } from "./affordance-tour";
+import { isPageAnchor } from "./page-anchors";
 
 export const COMPANION_PARAM = "companion";
 export const NOT_IN_VIEW = "that model is not in view";
@@ -181,7 +184,8 @@ const GRAPH_ACTIONS: readonly string[] = ["openGraph", "closeGraph", "highlightG
 export function modelOf(action: Action, hostKey: string, companionSims: readonly string[]): string | null {
   const a = action as unknown as Record<string, unknown>;
   // Plan 016, unit L7: a model tab is a page control of ours, at no model.
-  const anchorModel = (id: string): string | null => (id.startsWith(MODEL_TAB_PREFIX) ? null : (companionSims.find((s) => id.startsWith(`${s}:`)) ?? hostKey));
+  // Plan 021, unit OX5: so is a page anchor (`page:<name>`, features/page-anchors.ts).
+  const anchorModel = (id: string): string | null => (id.startsWith(MODEL_TAB_PREFIX) || isPageAnchor(id) ? null : (companionSims.find((s) => id.startsWith(`${s}:`)) ?? hostKey));
   const target = a.target as { kind?: unknown; id?: unknown } | undefined;
   if (target && typeof target === "object") {
     if (target.kind === "anchor" && typeof target.id === "string") return anchorModel(target.id);
@@ -216,12 +220,15 @@ export type CompanionChoice =
 export function companionChoice(search: string, host: SimAdapter, pageId: string, lookup: (key: string) => SimLookup): CompanionChoice | null {
   const read = readSwitch(search);
   if (!read.on) return null;
-  if (!read.ok) return { ok: false, reason: read.reason };
   const member = host.curriculum?.companions;
   const declared = member?.pages[pageId] ?? [];
-  if (!member || declared.length === 0) {
-    return { ok: false, reason: `the page "${pageId}" of the simulation "${host.key}" hosts no companion (its curriculum declares none for it)` };
-  }
+  // Plan 021, unit OX5 (OX-D1 (a), the owner's best guess: "companion=lab:a2p5,lab:a3p2 read only on the open page
+  // (silent elsewhere, as PA2 did for open-statements)"): the switch is read only on a page whose curriculum declares a
+  // companion for it; on any other page it does nothing and says nothing, before its value is even read (it is in
+  // flood's defaults profile, so it reaches every flood page). Was: refused with "the page "<page>" of the simulation
+  // "<sim>" hosts no companion (its curriculum declares none for it)", and a malformed value refused on any page.
+  if (!member || declared.length === 0) return null;
+  if (!read.ok) return { ok: false, reason: read.reason };
   const companions: { sim: string; adapter: SimAdapter; page: SimPage; tab: string }[] = [];
   for (const w of read.wanted) {
     if (!declared.some((d) => d.sim === w.sim && d.page === w.page)) {

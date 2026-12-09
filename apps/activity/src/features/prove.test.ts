@@ -58,11 +58,16 @@ const mount = (r: EvidenceRecord, search = ON, d = debug()) =>
 const q = <T extends Element = HTMLElement>(id: string): T => app.querySelector<T>(`[data-testid="${id}"]`)!;
 
 describe("the switch", () => {
-  it("prove=1 only; in no defaults profile", () => {
+  // Plan 021, unit OX5 (named edit; OX-D1 (a); was "prove=1 only; in no defaults profile", every profile without
+  // `prove`): in flood's profile; wildfire's and the Lab's still do not list it.
+  it("prove=1 only; in flood's defaults profile only", () => {
     expect(PROVE_PARAM).toBe("prove");
     expect(proveOn("?prove=1")).toBe(true);
     for (const s of ["", "?prove=0", "?prove=true", "?Prove=1"]) expect(proveOn(s), s).toBe(false);
-    for (const rows of Object.values(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k)).not.toContain("prove");
+    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) {
+      if (sim === "flooding-model") expect(rows.filter(([k]) => k === "prove")).toEqual([["prove", "1"]]);
+      else expect(rows.map(([k]) => k), sim).not.toContain("prove");
+    }
   });
 
   it("without it: nothing mounted, no element, no style, no debug key; the document is byte-identical", () => {

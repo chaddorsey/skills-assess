@@ -48,9 +48,13 @@ describe("flood's page tours (plan 019, F6; OD11)", () => {
     expect(FLOOD_PAGE_ORDER).toEqual(FLOOD_PAGE_IDS);
     expect(Object.keys(FLOOD_PAGE_TOURS)).toEqual(TOURED.map(tourScriptName));
     expect(floodAdapter.scripts).toBe(floodScripts);
-    expect(Object.keys(floodScripts)).toEqual(["tour", "claims-demo", ...TOURED.map(tourScriptName)]);
+    // Plan 021, unit OX5 (named edit; was toEqual(["tour", "claims-demo", ...TOURED.map(tourScriptName)]) and "open" in
+    // the list of pages with no tour): + `tour-open` (OX-D14 (a)), last; it is not one of FLOOD_PAGE_TOURS (the open
+    // page is not in FLOOD_PAGE_ORDER), and is tested in open-tour.test.ts.
+    expect(Object.keys(floodScripts)).toEqual(["tour", "claims-demo", ...TOURED.map(tourScriptName), "tour-open"]);
     for (const [name, text] of Object.entries(FLOOD_PAGE_TOURS)) expect(floodScripts[name], name).toBe(text);
-    for (const p of ["a2p1", "a3p4", "a4p7", "a5p2", "a5p4", "open"]) expect(Object.hasOwn(floodScripts, tourScriptName(p)), p).toBe(false);
+    expect(Object.hasOwn(FLOOD_PAGE_TOURS, tourScriptName("open"))).toBe(false);
+    for (const p of ["a2p1", "a3p4", "a4p7", "a5p2", "a5p4"]) expect(Object.hasOwn(floodScripts, tourScriptName(p)), p).toBe(false);
     expect(FLOOD_PAGE_TOURS_STATUS).toBe("APPROVED");
   });
 

@@ -99,7 +99,9 @@ describe("coverage of the code's moves", () => {
     // Unit M2 (owner's G2 marks, 2026-12-07; was ["tour", "claims-demo", "tour-a1p7", "tour-a2p1", "tour-a2p6",
     // "tour-a3p4", "tour-a4p5", "tour-a4p7", "tour-a5p2", "tour-a5p4", "tour-a5p5"]): 3a B, only the pages with something
     // new against the page before have a tour; APPROVED.
-    expect(Object.keys(floodAdapter.scripts ?? {})).toEqual(["tour", "claims-demo", "tour-a1p7", "tour-a2p6", "tour-a4p5", "tour-a5p5"]);
+    // Plan 021, unit OX5 (named edit; was ending "tour-a5p5"): + "tour-open" (OX-D14 (a)), behind tour=1; whether it gets a
+    // `tour:open` move in claim-moves.ts is open, as for flood's other page tours.
+    expect(Object.keys(floodAdapter.scripts ?? {})).toEqual(["tour", "claims-demo", "tour-a1p7", "tour-a2p6", "tour-a4p5", "tour-a5p5", "tour-open"]);
   });
 });
 

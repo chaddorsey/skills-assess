@@ -40,10 +40,13 @@ describe("notebook=1: the switch", () => {
     expect(notebookOn("?sim=lab&notebook=1")).toBe(true);
     for (const s of ["", "?", "?notebook=0", "?notebook=", "?notebook=true", "?notebooks=1"]) expect(notebookOn(s)).toBe(false);
   });
-  it("is in no defaults profile, and the profile never adds it", () => {
+  // Plan 021, unit OX5 (named edit; OX-D1 (a); was "is in no defaults profile, and the profile never adds it", for every
+  // profile): flood's profile adds it; wildfire's and the Lab's never do.
+  it("is in flood's defaults profile only: the profile adds it on flood, never on wildfire or the Lab", () => {
     for (const [sim, pairs] of Object.entries(DEFAULTS_PROFILE)) {
-      expect(pairs.map(([k]) => k)).not.toContain(NOTEBOOK_PARAM);
-      expect(notebookOn(mergeDefaults("?page=a2p1", sim, { on: true, source: "build" }).search)).toBe(false);
+      const flood = sim === "flooding-model";
+      expect(pairs.map(([k]) => k).includes(NOTEBOOK_PARAM), sim).toBe(flood);
+      expect(notebookOn(mergeDefaults("?page=a2p1", sim, { on: true, source: "build" }).search), sim).toBe(flood);
     }
   });
 });
