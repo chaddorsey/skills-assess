@@ -1,0 +1,7 @@
+{"name":"ModelLoaded","data":{"model":"hawk-rabbit-evolution","seed":122,"build":"er/867018e+1+022-ER2"},"at":1796953500000}
+{"name":"OrganismsAdded","data":{"species":"rabbits","count":30,"button":"add-2"},"at":1796953502000}
+{"name":"ModelStarted","data":{},"at":1796953503500}
+{"name":"ModelStopped","data":{"by":"model"},"at":1796953528500}
+{"name":"MessageShown","data":{"text":"Uh oh, all the rabbits have died!<br/>Did you add any plants? Reset the model and try it again."},"at":1796953528600}
+{"name":"MessageClosed","data":{},"at":1796953532600}
+{"name":"ModelReset","data":{},"at":1796953534100}

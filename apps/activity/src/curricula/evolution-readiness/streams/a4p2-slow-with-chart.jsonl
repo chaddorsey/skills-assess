@@ -1,0 +1,17 @@
+{"name":"ModelLoaded","data":{"model":"mountain-sunlight-variation-chart","seed":118,"build":"er/867018e+1+022-ER2"},"at":1796953100000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":40,"button":"add-1"},"at":1796953102200}
+{"name":"ModelStarted","data":{},"at":1796953103700}
+{"name":"ControlChanged","data":{"id":"mountains2","value":true},"at":1796953124700}
+{"name":"ControlChanged","data":{"id":"mountains3","value":true},"at":1796953144700}
+{"name":"ControlChanged","data":{"id":"mountains4","value":true},"at":1796953166700}
+{"name":"ControlChanged","data":{"id":"mountains5","value":true},"at":1796953187700}
+{"name":"MessageShown","data":{"text":"Congratulations! The mountains grew slowly and the plants had time to evolve.\\n Take a Snapshot to help answer the question.\\nThen click reset and try changing the environment quickly. What do you think will happen?"},"at":1796953245700}
+{"name":"ModelStopped","data":{"by":"model"},"at":1796953245800}
+{"name":"MessageClosed","data":{},"at":1796953250800}
+{"name":"ModelReset","data":{},"at":1796953252800}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":40,"button":"add-1"},"at":1796953254800}
+{"name":"ModelStarted","data":{},"at":1796953256200}
+{"name":"ControlChanged","data":{"id":"mountains5","value":true},"at":1796953259200}
+{"name":"MessageShown","data":{"text":"The plants went extinct. Why did the plants go\\nextinct when the mountains changed quickly?"},"at":1796953284200}
+{"name":"ModelStopped","data":{"by":"model"},"at":1796953284300}
+{"name":"MessageClosed","data":{},"at":1796953288300}

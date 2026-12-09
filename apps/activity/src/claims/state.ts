@@ -65,6 +65,14 @@ function displaySource(sim: ClaimMap["sim"], display: string): DisplaySource {
     if (display === "town-markers") return { kind: "none", reason: `The town markers. ${ON_SCREEN}` };
     return { kind: "none", reason: `No event of the record shows the display "${display}" was consulted.` };
   }
+  // Plan 023, unit EC7 ("er-fold"; no old value: before it the set fell to flood's displays below). An Evolution
+  // Readiness page's graph is opened by the student's own press on "Make graph" (`make-graph`) or "Show Graph"
+  // (`chart-visibility`), logged as `ControlChanged` (plan 022 K8); on the other pages a graph is on screen whenever the
+  // page shows it. No other display is opened by an event.
+  if (readingOf(sim) === "er-fold") {
+    if (display === "graph") return { kind: "events", limit: lim("graph on screen at load", `Only a press on ${ER_GRAPH_CONTROLS.join(" or ")} is recorded; on a page whose graph is always shown it is read with no event.`) };
+    return { kind: "none", reason: `No event of the record shows the display "${display}" was consulted.` };
+  }
   switch (display) {
     case "graph":
       return { kind: "events", limit: lim("graph on screen at load", `The Total Flood Area graph is the active tab when every flood page loads (pages.json activeTab=graph), so it can be read with no event; only the student's return to the tab is recorded. ${floodReason("display-on-screen-without-an-event")}`) };
@@ -85,6 +93,9 @@ function displaySource(sim: ClaimMap["sim"], display: string): DisplaySource {
   }
 }
 
+// Plan 023, unit EC7: the Evolution Readiness controls that open a graph (contracts ER_ANCHORS).
+const ER_GRAPH_CONTROLS = ["make-graph", "chart-visibility"] as const;
+
 const followsRun = (page: PageRead, seq: number): number | null => {
   let n: number | null = null;
   for (const r of page.runs) if (r.ref.endedSeq < seq) n = r.ref.run;
@@ -104,6 +115,17 @@ function consultedPieces(record: RecordRead, display: string): ClaimConsultedPie
       for (const e of page.events) {
         if (e.name === "ChartTabShown" && e.actor === "student") {
           out.push({ page: page.page, display, which: null, seq: e.seq, followsRun: followsRun(page, e.seq), ...stamp(e.seq) });
+        }
+      }
+      continue;
+    }
+    // Plan 023, unit EC7 ("er-fold"; no old value): the student's presses on a graph control.
+    if (readingOf(record.sim) === "er-fold") {
+      if (display !== "graph") continue;
+      for (const e of page.events) {
+        const id = (e.data as { id?: unknown } | null)?.id;
+        if (e.name === "ControlChanged" && e.actor === "student" && (ER_GRAPH_CONTROLS as readonly unknown[]).includes(id)) {
+          out.push({ page: page.page, display, which: id as string, seq: e.seq, followsRun: followsRun(page, e.seq), ...stamp(e.seq) });
         }
       }
       continue;

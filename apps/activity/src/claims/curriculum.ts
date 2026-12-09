@@ -40,6 +40,13 @@ export const CLAIMS_READINGS = {
   // their question, not by a setting (a2p5 the riverbanks, a3p2 the farm and the pavement), so a within-run claim of
   // a3p2 (ST-F-035) would otherwise count every a2p5 span. False for wildfire and flood: their readings are unchanged.
   "lab-fold": { zones: false, fixedPerPage: [] as readonly string[], facts: null, pageScoped: true },
+  // Plan 023, unit EC7 (decision D6): Evolution Readiness (no old value: a new set). One value per setting per run (the
+  // facts fold, sims/evolution-readiness/facts/fold.ts: what the student added, removed and carried, the page's
+  // controls); runs are read through ./runs.ts `erPage`. Page-scoped, as the Lab's: each page is one incarnation of the
+  // model, so a run counts toward a claim only on a page of the claim's availableOn. `facts` is null, as the Lab's is:
+  // the readers of `factsOf` (the consulted fold, the live seen-enough reads of tiers) are flood-shaped; the displays
+  // an Evolution Readiness run consults are read in ./state.ts's own branch.
+  "er-fold": { zones: false, fixedPerPage: [] as readonly string[], facts: null, pageScoped: true },
 } as const;
 export type ClaimsReading = keyof typeof CLAIMS_READINGS;
 

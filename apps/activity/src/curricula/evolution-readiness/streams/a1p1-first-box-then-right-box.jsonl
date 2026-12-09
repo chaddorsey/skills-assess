@@ -1,0 +1,14 @@
+{"name":"ModelLoaded","data":{"model":"five-sunlight-one-plant","seed":101,"build":"er/867018e+1+022-ER2"},"at":1796950000000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796950002400}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796950003300}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796950004200}
+{"name":"ModelStarted","data":{},"at":1796950005700}
+{"name":"MessageShown","data":{"text":"You haven't yet found out which flower box is right for your plant.<br/><br/>\n                      Try planting the rest of your seeds in the other boxes."},"at":1796950026700}
+{"name":"MessageClosed","data":{},"at":1796950029700}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796950030900}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796950033500}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796950034400}
+{"name":"ModelStarted","data":{},"at":1796950035800}
+{"name":"MessageShown","data":{"text":"Great! You found the right flower box for the plant.<br/><br/>\n                      Look to see how much sun the plant needs to grow a flower."},"at":1796950054800}
+{"name":"MessageClosed","data":{},"at":1796950059000}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796950060500}
