@@ -11,11 +11,34 @@ import type { CentralQuestionRow } from "./questions-flood";
 export type ProposedCentralQuestionRow = Omit<CentralQuestionRow, "status"> & { readonly status: "proposed" };
 
 export const EVO_QUESTIONS: readonly ProposedCentralQuestionRow[] = [
+  {"id":"CQ-E-i1","activity":"i1","text":"Why does a plant grow well in one place and not in another?","status":"proposed","pages":["a1p1","a1p2","a1p3","a5p1"]},
+  {"id":"CQ-E-i2","activity":"i2","text":"How can one kind of plant come to live all across a field?","status":"proposed","pages":["a2p1","a2p2","a3p1","a3p2","a5p2"]},
+  {"id":"CQ-E-i3","activity":"i3","text":"What decides which animals and plants live and which die?","status":"proposed","pages":["a6p1","a6p2","a7p1","a7p2","a9p1"]},
+  {"id":"CQ-E-i4","activity":"i4","text":"What happens to living things when the place they live in changes?","status":"proposed","pages":["a4p1","a4p2","a8p1","a8p2","a9p2"]},
 ];
 
 // Every curriculum page of an investigation -> its investigation (each in exactly one).
 export const EVO_QUESTION_PAGES: Readonly<Record<string, string>> = {
+  "a1p1": "i1",
+  "a1p2": "i1",
+  "a1p3": "i1",
+  "a5p1": "i1",
+  "a2p1": "i2",
+  "a2p2": "i2",
+  "a3p1": "i2",
+  "a3p2": "i2",
+  "a5p2": "i2",
+  "a6p1": "i3",
+  "a6p2": "i3",
+  "a7p1": "i3",
+  "a7p2": "i3",
+  "a9p1": "i3",
+  "a4p1": "i4",
+  "a4p2": "i4",
+  "a8p1": "i4",
+  "a8p2": "i4",
+  "a9p2": "i4",
 };
 
 // The open pages: no fixed question; the student writes one (the default) or chooses one of EVO_QUESTIONS.
-export const EVO_QUESTION_OPEN_PAGES: readonly string[] = [];
+export const EVO_QUESTION_OPEN_PAGES: readonly string[] = ["a10p1","a10p2"];
