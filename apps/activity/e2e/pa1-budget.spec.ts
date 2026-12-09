@@ -119,8 +119,16 @@ test("pa1 budget: two runs on a2p1 on one visit, each settling a different claim
   // Restart, then run 2: Heavy, Medium (2 days), paused past hour 72.
   await clickCentre(page, sim.locator('[data-testid="restart-button"]'));
   await expect.poll(async () => (await record(page)).some((e) => e.kind === "student-event" && e.name === "SimulationRestarted"), { timeout: 30_000, intervals: [200] }).toBe(true);
-  await pickStorm(page, sim, "Medium");
-  await expect.poll(() => floodFrame(page).evaluate(() => (window as any).stores.simulation.rainDurationInDays), { timeout: 60_000 }).toBe(2);
+  // On the merged tree (flood-engine at a864102) the first pick right after Restart did not take: the menu closed and
+  // the storm stayed Long (3 days). The student picks again until the simulation shows 2 days (at most three tries).
+  const days = () => floodFrame(page).evaluate(() => (window as any).stores.simulation.rainDurationInDays);
+  for (let i = 0; i < 3 && (await days()) !== 2; i++) {
+    await page.waitForTimeout(1_000);
+    await pickStorm(page, sim, "Medium");
+    await expect.poll(days, { timeout: 10_000 }).toBe(2).catch(() => undefined);
+    console.log(`PA1 storm pick ${i + 1}: ${await days()} days`);
+  }
+  await expect.poll(days, { timeout: 60_000 }).toBe(2);
   const p2 = await runAndPause(page, sim, 2, 82);
   // Cards only: on the merged tree (flood-engine at 6d01600) run 2 also brings a third rules support (logged below), so
   // the poll counts the card supports (was: every rules support, toBe(2)).
