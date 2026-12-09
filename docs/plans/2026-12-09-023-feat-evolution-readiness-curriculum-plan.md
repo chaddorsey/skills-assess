@@ -442,6 +442,11 @@ guesses made during the work are appended here (BG13 onward), with the unit that
 | BG24 | (EC3) "Two statements on one node with the same relation" = same node and word overlap of at least 0.6, or the orchestrator's reading; a node may carry several statements when each is tested in a different living system | Section 2.1's point: the same general statement tested in two systems | `023-EC3.md`, `docs/completion/023-EC3/merge-parts.mjs` | Statements dropped; coverage re-checked |
 | BG25 | (EC3) No learning point for "runs differ by chance" (`MC-X-single-run` serves it); "classification of organisms" is folded into `LP-E-C3`, `LP-E-C4`; need-driven change is `LP-E-C9`'s rival and is not listed on a9p2 | No page sorts organisms; rabbits on a9p2 have mutation 0 | `023-EC3.md` | Learning points and `pages` lists |
 | BG26 | (EC3) Authors cite the pinned clone in `inferred_from` where `model-rules/` was thin; EC5 extends `model-rules/<id>.md` with the lines its claim records quote | D16 needs saved inputs for claim evidence; EC1's test checks every quotation against the clone | `023-EC3.md` | — |
+| BG27 | (EC7) Plan 022's ER3 has not committed how model state enters the record; the fold reads it from any non-event entry that carries a K10 `state` field, and `stateOfEntry` in `facts/state-read.ts` is the one place to change. Streams hold events only; synthetic states sit in `.states.json` files beside them | D6's layer 2 | `docs/completion/023-EC7.md` | `stateOfEntry` |
+| BG28 | (EC7) A paused run counts as closed (K11's paused/completed distinction is kept; a resume continues the same run) | The EC7 metric says the hawk fixture's run is "closed by the student" | `023-EC7.md` | 14 streams each gain a reset (listed in the note) |
+| BG29 | (EC7) The starter vocabulary has 12 setting ids and 7 outcomes (the 27 verdicts grouped under 5, plus 2 state outcomes); verdict ids are one per distinct meaning, prompts and trailing parts of multi-part messages map to `none` | A starter names an outcome a student can say | `023-EC7.md` | EC8's starter rows |
+| BG30 | (EC7) Streams quote `messages.json` strings verbatim, so `a9p1-hunt-twice` shows the "caught" message with its `#{…}` placeholders unfilled and `a6p2-more-rabbits` only the first part of a four-part message; the verdict matcher also reads the filled-in, joined text | The streams metric requires verbatim strings | `023-EC7.md` | Streams re-captured once ER3 is merged |
+| BG31 | (EC7) `er-fold` has `facts: null` (as the Lab's set); one branch each was needed in `claims/runs.ts` (`erPage`), `claims/experiences.ts` (`ER_READERS`, `EXP-E-ran`) and `claims/state.ts` (graph display), each marked `Plan 023, unit EC7` | Section 7 allows exactly these | `023-EC7.md` | — |
 
 ## 6. The interface with plan 022
 
@@ -725,7 +730,7 @@ is a claim: the orchestrator re-runs the unit's tests before ticking.**
     (BG8: one plant or animal does not evolve).
   - Gates N, O, R1 on the merged tree.
 
-### [ ] EC7 — the facts fold and the reading set (Opus 5.5; no browser) · parallel with EC3
+### [x] EC7 — the facts fold and the reading set (Opus 5.5; no browser) · parallel with EC3
 
 - **Files:** `apps/activity/src/sims/evolution-readiness/facts/{fold.ts,runs.ts,settings.ts,verdicts.ts,
   state-read.ts,seen-enough.ts,index.ts}` and tests; `apps/activity/src/claims/curriculum.ts` (and section
