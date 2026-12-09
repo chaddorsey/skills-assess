@@ -52,7 +52,8 @@ describe("vocabulary", () => {
     }
     // Plan 008, unit A1 added the three sign-word actions.
     expect(ACTION_TYPES.filter((t) => ACTION_SPECS[t].words).sort()).toEqual([
-      "changeSign", "familyDeliberate", "hold", "say", "setPrompt", "showSigns",
+      // Plan 021, unit T2 adds changeMyMind (this list names every word-bearing action).
+      "changeMyMind", "changeSign", "familyDeliberate", "hold", "say", "setPrompt", "showSigns",
     ]);
   });
 
@@ -73,7 +74,8 @@ describe("vocabulary", () => {
     // Unit E11 added setGraphRange: was 22. clearPulse (2026-11-23): was 23.
     // Plan 008, unit A1 added the family's ten: was 24.
     // Plan 009, unit M5 added nextPage: was 34.
-    expect(ACTION_TYPES).toHaveLength(35);
+    // Plan 021, unit T2 added changeMyMind: was 35.
+    expect(ACTION_TYPES).toHaveLength(36);
     expect(ACTION_SPECS.clearPulse).toEqual({ tier: "indicate", words: false, params: {} });
   });
 
@@ -154,14 +156,16 @@ describe("the family's actions (plan 008, unit A1)", () => {
     });
     expect(ACTION_SPECS.siblingLookAt).toEqual({ tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } });
     expect(ACTION_SPECS.siblingPointAt).toEqual({ tier: "indicate", words: false, params: { sibling: SIBLING, target: { kind: "target" } } });
-    expect(ACTION_TYPES.slice(-10)).toEqual([
+    // Plan 021, unit T2 appends changeMyMind (this list names every family action).
+    expect(ACTION_TYPES.slice(-11)).toEqual([
       "familyEnter", "familyLeave", "familyDeliberate", "showSigns", "changeSign",
-      "lowerSigns", "raiseSign", "siblingReact", "siblingLookAt", "siblingPointAt",
+      "lowerSigns", "raiseSign", "siblingReact", "siblingLookAt", "siblingPointAt", "changeMyMind",
     ]);
   });
 
   it("gives no family action the gate or operate tier", () => {
-    const family = ACTION_TYPES.slice(-10);
+    // Plan 021, unit T2: eleven family actions (changeMyMind appended).
+    const family = ACTION_TYPES.slice(-11);
     for (const type of family) expect(["indicate", "edit"], type).toContain(ACTION_SPECS[type].tier);
   });
 
@@ -180,6 +184,26 @@ describe("the family's actions (plan 008, unit A1)", () => {
     for (const id of ["ST-W-01", "ST-w-001", "idea-", "idea-1a", "x-idea-1", "ST-W-001 "]) expect(contracts.IDEA_ID_PATTERN.test(id), id).toBe(false);
   });
 
+  // Plan 021, unit T2: the table set-up.
+  it("states changeMyMind: tier edit, words, changeSign's parameters and the entrance (amendment 1), last in ACTION_TYPES", () => {
+    expect(ACTION_SPECS.changeMyMind).toEqual({
+      tier: "edit",
+      words: true,
+      params: {
+        presenter: PRESENTER,
+        sibling: SIBLING,
+        idea: { kind: "idea" },
+        text: { kind: "text" },
+        entrance: { kind: "enum", values: ["walkOn", "inPlace"] },
+      },
+    });
+    expect(contracts.TABLE_ENTRANCES).toEqual(["walkOn", "inPlace"]);
+    expect(ACTION_SPECS.changeMyMind.params).toMatchObject(ACTION_SPECS.changeSign.params);
+    expect(ACTION_TYPES.at(-1)).toBe("changeMyMind");
+    expect(DEFAULT_PERMISSIONS.model.edit).toBe(false);
+    expect(DEFAULT_PERMISSIONS.script.edit && DEFAULT_PERMISSIONS.rules.edit).toBe(true);
+  });
+
   it("leaves the default permissions alone: a model may not edit, so may not put words on a sign", () => {
     for (const type of ["familyDeliberate", "showSigns", "changeSign"] as const) {
       expect(DEFAULT_PERMISSIONS.model[ACTION_SPECS[type].tier], type).toBe(false);
@@ -191,7 +215,8 @@ describe("the family's actions (plan 008, unit A1)", () => {
 });
 
 // Type-level: these are checked by `tsc --noEmit`, not at runtime.
-type WordBearing = "say" | "setPrompt" | "hold" | "familyDeliberate" | "showSigns" | "changeSign";
+// Plan 021, unit T2 adds changeMyMind (the word-bearing actions, every one).
+type WordBearing = "say" | "setPrompt" | "hold" | "familyDeliberate" | "showSigns" | "changeSign" | "changeMyMind";
 type RequiresPresenter<T extends ActionType> = ActionOf<T> extends { presenter: Presenter } ? true : false;
 const _say: RequiresPresenter<"say"> = true;
 const _prompt: RequiresPresenter<"setPrompt"> = true;
@@ -199,6 +224,17 @@ const _hold: RequiresPresenter<"hold"> = true;
 const _deliberate: RequiresPresenter<"familyDeliberate"> = true;
 const _showSigns: RequiresPresenter<"showSigns"> = true;
 const _changeSign: RequiresPresenter<"changeSign"> = true;
+// Plan 021, unit T2.
+const _changeMyMind: RequiresPresenter<"changeMyMind"> = true;
+const _tableSiblingOnly: ActionOf<"changeMyMind">["presenter"] extends "sibling" ? true : false = true;
+// @ts-expect-error changeMyMind presented by Hazbot is not an Action
+const _hazbotTable: Action = { type: "changeMyMind", presenter: "hazbot", sibling: "chick", idea: "idea-1", text: "t", entrance: "walkOn" };
+// @ts-expect-error changeMyMind needs its entrance (amendment 1)
+const _noEntrance: Action = { type: "changeMyMind", presenter: "sibling", sibling: "chick", idea: "idea-1", text: "t" };
+// @ts-expect-error the entrance is walkOn or inPlace
+const _badEntrance: Action = { type: "changeMyMind", presenter: "sibling", sibling: "chick", idea: "idea-1", text: "t", entrance: "fly" };
+const _inPlace: Action = { type: "changeMyMind", presenter: "sibling", sibling: "chick", idea: "idea-1", text: "t", entrance: "inPlace" };
+void [_changeMyMind, _tableSiblingOnly, _hazbotTable, _noEntrance, _badEntrance, _inPlace];
 // Signs are presented by a sibling only; speech never is (plan 008, amendment 5).
 const _signsSiblingOnly: ActionOf<"showSigns" | "changeSign" | "familyDeliberate">["presenter"] extends "sibling" ? true : false = true;
 const _speechNotSibling: "sibling" extends ActionOf<"say" | "setPrompt">["presenter"] ? false : true = true;

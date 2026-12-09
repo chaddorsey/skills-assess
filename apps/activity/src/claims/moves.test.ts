@@ -58,8 +58,9 @@ describe("coverage of the code's moves", () => {
     expect(new Set(MOVES.map((m) => m.id)).size).toBe(MOVES.length);
     for (const n of MOVES_NOT_BUILT) expect(byId.has(n.id)).toBe(false);
   });
-  it("every action type (35) has its entry, with ACTION_SPECS' tier; every action named anywhere is in the vocabulary", () => {
-    expect(ACTION_TYPES).toHaveLength(35);
+  // Plan 021, unit T2: 36 (changeMyMind added to the vocabulary).
+  it("every action type (36) has its entry, with ACTION_SPECS' tier; every action named anywhere is in the vocabulary", () => {
+    expect(ACTION_TYPES).toHaveLength(36);
     for (const t of ACTION_TYPES) expect(byId.get(`action:${t}`)?.tier).toBe(ACTION_SPECS[t].tier);
     for (const m of MOVES) for (const a of m.actions) expect(ACTION_TYPES as readonly string[]).toContain(a);
   });
@@ -80,7 +81,8 @@ describe("coverage of the code's moves", () => {
   });
   it("every family action (a sibling or siblings parameter) has a sibling entry and is used by a family move", () => {
     const family = ACTION_TYPES.filter((t) => Object.keys(ACTION_SPECS[t].params).some((p) => p === "sibling" || p === "siblings" || p === "signs"));
-    expect(family).toHaveLength(10);
+    // Plan 021, unit T2: eleven (changeMyMind added; it is used by the move script:change-my-mind-demo).
+    expect(family).toHaveLength(11);
     for (const t of family) {
       expect(byId.get(`action:${t}`)?.who).toBe("sibling");
       expect(MOVES.some((m) => m.kind !== "action" && m.actions.includes(t)) || ["lowerSigns", "raiseSign", "changeSign"].includes(t)).toBe(true);

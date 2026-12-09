@@ -8,6 +8,8 @@ import { RUNGS, rungQuery } from "../../rungs/rungs";
 import { RUNG1_PARAMS, SIM_TITLE } from "../../sim-frame";
 import fixtureCross from "../../scripts/fixture-cross.hazbot?raw";
 import familyDemo from "../../scripts/family-demo.hazbot?raw";
+import changeMyMindDemo from "../../scripts/change-my-mind-demo.hazbot?raw";
+import changeMyMindInPlace from "../../scripts/change-my-mind-in-place.hazbot?raw";
 import nextPage from "../../scripts/next-page.hazbot?raw";
 import tourA2p3 from "../../scripts/tour-a2p3.hazbot?raw";
 import tourA2p4 from "../../scripts/tour-a2p4.hazbot?raw";
@@ -113,6 +115,9 @@ describe("the wildfire adapter wraps the existing modules", () => {
     expect(wildfireAdapter.scripts).toEqual({
       "fixture-cross": fixtureCross,
       "family-demo": familyDemo,
+      // Plan 021, unit T2 adds change-my-mind-demo (an enumeration of the authored scripts).
+      "change-my-mind-demo": changeMyMindDemo,
+      "change-my-mind-in-place": changeMyMindInPlace,
       "next-page": nextPage,
       "tour-a2p3": tourA2p3,
       "tour-a2p4": tourA2p4,
