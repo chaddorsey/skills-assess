@@ -42,7 +42,7 @@ import type { ReachIn } from "@hazbot/sim-host";
 import { floodMapLocator } from "@hazbot/sim-host/sims/flooding-model";
 import { describe, expect, it } from "vitest";
 import { wordlessOnly } from "../features/tour";
-import { floodAdapter } from "../sims/flooding-model/adapter";
+import { FLOOD_PAGES, floodAdapter } from "../sims/flooding-model/adapter";
 import { wildfireAdapter } from "../sims/wildfire-model/adapter";
 import { parseScript, type Script } from "../sources/script/language";
 import { affordancesOf, deriveAffordanceUse } from "./affordances";
@@ -182,9 +182,14 @@ const SILVER_CITY_RIVER_GAUGES = [
   { x: 184 / 300, y: 63 / 300 },
 ];
 function floodPlacesOnEntry(row: (typeof FLOOD_PAGE_TABLE)[number]): string[] {
+  // Plan 020, unit PA2 (named edit; was `expect(periods, ...one time period).toHaveLength(1)` and `periods[0]`): a3p4
+  // and a5p4 offer every map through their Time Period buttons (pages.json timePeriodButtons=true), but each opens on
+  // its preset's map, so the map on entry is pages.json's `preset`; every other page still offers exactly that one.
   const periods = row.offered["time-period"];
-  expect(periods, `${row.id}: one time period`).toHaveLength(1);
-  const period = periods[0]!;
+  const preset = (FLOOD_PAGES.find((p) => p.id === row.id)!.params as Record<string, string>).preset!;
+  expect(periods as readonly string[], `${row.id}: the preset's map is offered`).toContain(preset);
+  if (periods.length !== 1) expect((FLOOD_PAGES.find((p) => p.id === row.id)!.params as Record<string, string>).timePeriodButtons, row.id).toBe("true");
+  const period = preset;
   const crossSections = SILVER_CITY_RIVER_GAUGES.map((riverGauge) => ({ riverGauge }));
   const config = { tabs: [], modelWidth: 8000, modelHeight: 8000, crossSections, pointsOfInterestImg: `data/${period}-maps/${period}_map_03_point_of_interest_labels.png` };
   const grid = { gridWidth: 300, gridHeight: 300, planeWidth: 1, planeHeight: 1, ftToViewUnit: 1 / 8000 };
