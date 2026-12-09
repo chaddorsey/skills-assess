@@ -20,10 +20,21 @@
 //    attaches. Nothing is shown there now.
 //  - A curriculum without the member (wildfire, the Lab, Connected Bio), or a page in no activity, shows nothing; the
 //    reason is on __hazbot.questionRefused.
+// Plan 021, unit OX3 (docs/plans/2026-12-09-021-feat-open-exploration-plan.md, section 4.3 item 2 (b); OX-D4 (b);
+// docs/completion/021-OX3.md): on the open page, once the student has written a question, a small panel under the band
+// holds a prompt (W-CQ-vars-prompt, draft), one toggle chip per variable of the curriculum's starter vocabulary (the
+// approved starter words in a new place: W-CQ-vars-<id>, approved-reuse) and a Save (W-CQ-vars-save, approved-reuse).
+// The chips start pressed where the member's keyword table (`questions.variables`, PROPOSED) names the variable in the
+// question. Save appends a `question-set` entry that is the same question with `variables` (the chips pressed, in the
+// vocabulary's order; possibly none). The panel shows while the written question in force has no `variables`, not
+// while the field is open, and only when every one of its rows may be shown (today: drafts=1 only), so without them the
+// band is exactly as before and a written question is recorded without the field. A chosen question has no chips (its
+// relevance is exact: engine/external/open-relevance.ts).
 // Debug: __hazbot.question (status(), and set/choose for tests: the same paths as the controls).
 import type { Curriculum, EvidenceEntry } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import { questionChanges, questionOf, questionText } from "../evidence/question";
+import { questionVariables } from "../evidence/question-variables";
 import { scaffoldWording } from "./scaffold-words";
 import { QUESTION_BAND_PX, questionPlace, reserveQuestionBand, type QuestionPlace } from "./question-switch";
 
@@ -46,6 +57,10 @@ export interface QuestionStatus {
   // Whether the open page's field (and the link) is showing.
   readonly editing: boolean;
   readonly choicesOpen: boolean;
+  // Plan 021, OX3: the question in force's confirmed variables (null: none confirmed), and the chips pressed now while
+  // the chips panel shows (null: not showing).
+  readonly variables?: readonly string[] | null;
+  readonly chips?: readonly string[] | null;
 }
 
 export interface QuestionView {
@@ -54,6 +69,9 @@ export interface QuestionView {
   // The open page only: the same paths as the field and the list's buttons. False when nothing was set.
   write(raw: string): boolean;
   choose(activity: string): boolean;
+  // Plan 021, OX3: the chips panel's Save, with the chips given (or those pressed now). False when the panel is not
+  // showing or an id is not a chip.
+  confirmVariables(ids?: readonly string[]): boolean;
   // Plan 020, unit CX1: a place beside the question for another feature's small control (the context slides' re-open
   // control, features/context.ts). Created on the first call, so without a caller the band is exactly as before.
   aside(): HTMLElement;
@@ -145,6 +163,46 @@ const CSS = `
 .cq-choice:hover, .cq-save:hover { background: #ece8e1; }
 .cq-band button:focus-visible, .cq-input:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 1px; }
 .cq-attached:empty { display: none; }
+.cq-vars[hidden] { display: none; }
+.cq-vars {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 4px;
+  width: max-content;
+  max-width: min(760px, calc(100vw - 32px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(52, 44, 34, 0.12), 0 6px 18px rgba(52, 44, 34, 0.16);
+  font: 400 14px/1.3 system-ui, sans-serif;
+}
+.cq-vars-prompt { margin: 0; font-weight: 600; }
+.cq-var {
+  padding: 3px 10px;
+  border: 1px solid rgba(52, 44, 34, 0.3);
+  border-radius: 999px;
+  background: #f7f4ef;
+  font: 400 14px/1.3 system-ui, sans-serif;
+  color: inherit;
+  cursor: pointer;
+}
+.cq-var[aria-pressed="true"] { background: #1a5fb4; border-color: #1a5fb4; color: #fff; }
+.cq-vars-save {
+  padding: 3px 12px;
+  border: 1px solid rgba(52, 44, 34, 0.35);
+  border-radius: 6px;
+  background: #f7f4ef;
+  font: 500 14px/1.3 system-ui, sans-serif;
+  color: inherit;
+  cursor: pointer;
+}
 .cq-aside { flex: none; align-self: center; }
 .cq-aside .context-reopen { position: static; }
 `;
@@ -200,6 +258,8 @@ export function mountQuestion(c: QuestionContext): QuestionView | null {
   let show: () => void = () => {};
   let write: (raw: string) => boolean = () => false;
   let choose: (activity: string) => boolean = () => false;
+  let confirmVariables: (ids?: readonly string[]) => boolean = () => false;
+  let chipsNow: () => readonly string[] | null = () => null;
 
   if (place.kind === "activity") {
     text.textContent = place.text;
@@ -244,6 +304,54 @@ export function mountQuestion(c: QuestionContext): QuestionView | null {
     band.append(form);
     if (linkWords) band.append(link, list);
 
+    // Plan 021, OX3: the chips panel, built only when the member has a keyword table and every row may be shown.
+    const table = member.variables;
+    const promptWords = table ? words("W-CQ-vars-prompt", c.search, member) : null;
+    const varsSaveWords = table ? words("W-CQ-vars-save", c.search, member) : null;
+    const chipWords = table ? table.variables.map((v) => [v.variable, words(`W-CQ-vars-${v.variable}`, c.search, member)] as const) : [];
+    const chipsOn = table !== undefined && promptWords !== null && varsSaveWords !== null && chipWords.every(([, w]) => w !== null);
+    const vars = el("div", { class: "cq-vars", "data-testid": "cq-vars", role: "group" });
+    vars.hidden = true;
+    const pressed = new Set<string>();
+    let chipsFor: string | null = null;
+    const chips: HTMLButtonElement[] = [];
+    if (chipsOn) {
+      const prompt = el("p", { class: "cq-vars-prompt", "data-testid": "cq-vars-prompt", id: "cq-vars-prompt" }, label(promptWords));
+      if (promptWords.draft) prompt.dataset.wording = "draft";
+      vars.setAttribute("aria-labelledby", "cq-vars-prompt");
+      vars.append(prompt);
+      for (const [id, w] of chipWords) {
+        const b = el("button", { type: "button", class: "cq-var", "data-testid": "cq-var", "data-variable": id, "aria-pressed": "false" }, label(w!));
+        if (w!.draft) b.dataset.wording = "draft";
+        b.addEventListener("click", () => {
+          if (pressed.has(id)) pressed.delete(id);
+          else pressed.add(id);
+          b.setAttribute("aria-pressed", String(pressed.has(id)));
+        });
+        chips.push(b);
+        vars.append(b);
+      }
+      const save = el("button", { type: "button", class: "cq-vars-save", "data-testid": "cq-vars-save" }, label(varsSaveWords));
+      if (varsSaveWords.draft) save.dataset.wording = "draft";
+      save.addEventListener("click", () => confirmVariables());
+      vars.append(save);
+      band.append(vars);
+    }
+    // Shows the panel while the written question in force has no variables (and the field is closed); the chips start
+    // pressed from the keyword table, once per question text.
+    const showChips = (now: ReturnType<typeof questionOf>): void => {
+      const due = chipsOn && !editing && now !== null && now.source === "written" && now.text !== null && now.variables === undefined;
+      vars.hidden = !due;
+      if (!due) return;
+      if (chipsFor !== now.text) {
+        chipsFor = now.text;
+        pressed.clear();
+        for (const v of questionVariables(now.text!, table!)) pressed.add(v);
+        for (const b of chips) b.setAttribute("aria-pressed", String(pressed.has(b.dataset.variable!)));
+      }
+    };
+    chipsNow = () => (vars.hidden ? null : table!.variables.map((v) => v.variable).filter((v) => pressed.has(v)));
+
     const setOpen = (open: boolean): void => {
       choicesOpen = open;
       list.hidden = !open;
@@ -260,6 +368,7 @@ export function mountQuestion(c: QuestionContext): QuestionView | null {
       link.hidden = !editing;
       if (!editing) setOpen(false);
       band.dataset.source = now?.source ?? "";
+      showChips(now);
     };
     const set = (draft: { readonly source: "written" | "chosen"; readonly activity: string | null; readonly text: string | null }): boolean => {
       const full = { kind: "question-set" as const, ...draft };
@@ -277,6 +386,18 @@ export function mountQuestion(c: QuestionContext): QuestionView | null {
     choose = (activity) => {
       if (!member.rows.some((r) => r.activity === activity)) return false;
       return set({ source: "chosen", activity, text: null });
+    };
+    confirmVariables = (ids) => {
+      const now = questionOf(c.record.entries(), c.page);
+      if (vars.hidden || now === null || now.source !== "written") return false;
+      const order = table!.variables.map((v) => v.variable);
+      const chosen = ids ?? order.filter((v) => pressed.has(v));
+      if (!chosen.every((v) => order.includes(v))) return false;
+      const variables = order.filter((v) => chosen.includes(v));
+      const full = { kind: "question-set" as const, source: "written" as const, activity: null, text: now.text, variables };
+      if (questionChanges(now, full)) c.record.append(full);
+      show();
+      return true;
     };
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
@@ -316,10 +437,13 @@ export function mountQuestion(c: QuestionContext): QuestionView | null {
         text: now === null ? null : questionWords(now, c.curriculum),
         editing,
         choicesOpen,
+        variables: now?.variables ?? null,
+        chips: chipsNow(),
       };
     },
     write: (raw) => write(raw),
     choose: (a) => choose(a),
+    confirmVariables: (ids) => confirmVariables(ids),
   };
   c.debug.question = view;
   return view;

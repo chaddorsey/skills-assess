@@ -40,6 +40,8 @@ export * from "./statements/scaffold-wording-flood-prove";
 // Plan 020, unit CQ1: the central question's control words (rows W-CQ-*) and flood's five questions (generated).
 export * from "./statements/scaffold-wording-flood-questions";
 export * from "./statements/questions-flood";
+// Plan 021, unit OX3: the keyword table that pre-selects the variable chips under a written question (generated; PROPOSED).
+export * from "./statements/question-variables-flood";
 // Plan 020, unit NB1: the notebook's words (rows W-NB-*, generated).
 export * from "./statements/scaffold-wording-notebook";
 // Plan 020, unit CL1: the claim cards' words (rows W-CL-*, generated).

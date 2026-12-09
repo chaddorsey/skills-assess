@@ -21,6 +21,7 @@ import type { TriadRow } from "./statements/triads";
 import type { ScaffoldWordRow } from "./statements/scaffold-wording-flood";
 import type { StatementResponse } from "./engine";
 import type { CentralQuestionRow } from "./statements/questions-flood";
+import type { QuestionVariablesTable } from "./statements/question-variables-flood";
 
 // K4: the claims map and everything the claims machinery reads with it (apps/activity/src/claims/).
 export interface CurriculumClaims {
@@ -104,6 +105,10 @@ export interface CurriculumQuestions {
   readonly pages: { readonly [pageId: string]: string };
   readonly open: readonly string[];
   readonly wording: StarterWording;
+  // Plan 021, unit OX3 (OX-D4 (b)): on an open page, after the student writes a question, a row of variable chips
+  // (`<prefix>vars-prompt`, `<prefix>vars-<id>` for each id of `variables.variables`, `<prefix>vars-save`), pre-selected
+  // by this keyword table; the confirmed set is the `question-set` entry's optional `variables`. Absent: no chips.
+  readonly variables?: QuestionVariablesTable;
 }
 
 // The members whose types live outside contracts. A curriculum narrows them; the defaults leave them open.
