@@ -814,3 +814,20 @@ on it. An honest failure is a written reason with evidence, never a loosened met
   ER2 (named edit added by the owner 2026-12-09)` with its old value. No other line of those files
   may change. Also from ER2: the key is registered before `lab`, not last, because
   `sims/lab/adapter.test.ts` pins `SIM_KEYS.at(-1) === "lab"` and the Lab's files may not change.
+- **2026-12-09, from the ER5 draft (the owner's decision, through the orchestrator).** Section 7.2
+  and ER5's bar contradict each other: 7.2 fixes `--er-button-on` at `#d49600`, and ER5 requires the
+  WCAG contrast of `--er-white` on `--er-button-on` to be ≥ 3; white on `#d49600` computes to 2.57
+  (relative luminance 0.358; `(1.05)/(0.358+0.05)`), measured by `tokens.test.ts` on branch
+  `er5-chrome` at `9878f9c` and checked by hand. **The owner was asked and answered "Darken the
+  pressed colour":** `--er-button-on` is `#c08700` (old `#d49600`; contrast with white ≈ 3.13), white
+  text and the ≥ 3 bar stay, and `--er-ground` stays `#d49600`. `tokens.test.ts` asserts the 13
+  names with this one value changed. Two further findings of the draft, decided by the orchestrator
+  inside 7.2's intent (legibility): the header title is drawn in `--er-label`, not white (white on
+  `--er-header` `#ebb93e` is 1.82), and button glyphs are drawn in the button's text colour, not
+  `--er-icon` (1.56 on `--er-button`).
+- **2026-12-09, from the ER8 draft (orchestrator).** 7.2's "white rabbits grey" and ER8's "the
+  validator reports no failure" conflict: a grey (`#868b93`, chroma 0.013) fails the `dataviz`
+  validator's chroma floor of 0.10. The validator is the metric, so `--er-series-white-rabbits` is a
+  blue-grey that passes it; the value and the validator's output go in `022-ER8.md`. The draft also
+  added `scripts/er-chart-options.mjs` (the recorder of `chart-options.json`, with `--check`), which
+  ER8's file list does not name; it is kept, because without it the fixture cannot be regenerated.
