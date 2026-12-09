@@ -2294,9 +2294,13 @@
       "b": "\"My claims\"",
       "source": "The owner, 2026-12-08, verbatim (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, \"The owner's request\"): \"When it's shown as a sidebar, the notebook will have a tab for claims (the current interface for now) and a tab for run post-it notes. The notebook will be expandable from the right to appear as a drawer extending across the screen.\"",
       "flag": "label",
-      "text": "Claims",
+      "text": "My claims",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-08, verbatim: \"go with my claims and runs and the draft for the other two and merge now\" (plan 020 NB1); choice b"
+      }
     },
     {
       "id": "W-NB-tab-runs",
@@ -2306,9 +2310,13 @@
       "b": "\"My runs\"",
       "source": "The owner, 2026-12-08, verbatim (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, \"The owner's request\"): \"When it's shown as a sidebar, the notebook will have a tab for claims (the current interface for now) and a tab for run post-it notes. The notebook will be expandable from the right to appear as a drawer extending across the screen.\"",
       "flag": "label",
-      "text": "Runs",
+      "text": "My runs",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-08, verbatim: \"go with my claims and runs and the draft for the other two and merge now\" (plan 020 NB1); choice b"
+      }
     },
     {
       "id": "W-NB-expand",
@@ -2320,7 +2328,11 @@
       "flag": "label",
       "text": "Open the notebook wide",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-08, verbatim: \"go with my claims and runs and the draft for the other two and merge now\" (plan 020 NB1); choice a"
+      }
     },
     {
       "id": "W-NB-collapse",
@@ -2332,7 +2344,11 @@
       "flag": "label",
       "text": "Put the notebook back at the side",
       "parts": [],
-      "status": "draft"
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "The owner, 2026-12-08, verbatim: \"go with my claims and runs and the draft for the other two and merge now\" (plan 020 NB1); choice a"
+      }
     }
   ]
 }

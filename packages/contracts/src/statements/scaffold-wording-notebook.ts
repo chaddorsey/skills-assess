@@ -7,8 +7,8 @@
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const NOTEBOOK_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-NB-tab-claims","status":"draft","text":"Claims","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-NB-tab-runs","status":"draft","text":"Runs","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-NB-expand","status":"draft","text":"Open the notebook wide","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-NB-collapse","status":"draft","text":"Put the notebook back at the side","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-tab-claims","status":"approved","text":"My claims","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-tab-runs","status":"approved","text":"My runs","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-expand","status":"approved","text":"Open the notebook wide","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-NB-collapse","status":"approved","text":"Put the notebook back at the side","parts":[],"statement":null,"placeConfirmed":false},
 ];
