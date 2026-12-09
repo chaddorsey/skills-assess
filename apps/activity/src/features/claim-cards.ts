@@ -24,7 +24,7 @@
 //  - Plan 021, unit OX2 (OX-D3 best guess (a); docs/completion/021-OX2.md): each attachment to the question and each
 //    sub-question belongs to the question in force at its seq (evidence/claims.ts `questionHistory`). The band and the
 //    tab's sub-questions show only the question in force; every earlier question of this activity, with its claims and
-//    sub-questions, sits in a collapsed "Earlier questions" section (row W-CQ-earlier, a draft), read only.
+//    sub-questions, sits in a collapsed "Earlier questions" section (row W-CQ-earlier; approved by the owner's round 2, plan 020 unit AP2), read only.
 //  - Plan 021, unit OX6 (OX-D8 best guess (b); docs/completion/021-OX6.md): on the open page only (option `bringWord`),
 //    each card in "Past activities" has "Bring here" (row W-CQ-bring-here, a draft): it appends version 1 of a new
 //    statement on this page, "I think", with the past card's words, no evidence, and `from` naming the past card

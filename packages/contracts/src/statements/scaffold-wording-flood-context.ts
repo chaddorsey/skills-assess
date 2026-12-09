@@ -70,7 +70,7 @@ export const FLOOD_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CX-a2p1-1-alt","status":"approved","text":"The model's map of Silverton from above, with the river winding through it.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a2p1-2-alt","status":"approved","text":"The model's map of Silverton from above, with the river winding through it.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a2p1-3-alt","status":"approved","text":"Two maps of the town of Elkader. Blue shows flood water: a narrow strip on the left, a much wider area on the right.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-a2p1-4-alt","status":"draft","text":"The model's map of Silverton in a big flood, with blue flood water spread out beside the river near the farms and the town.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-a2p1-4-alt","status":"approved","text":"The model's map of Silverton in a big flood, with blue flood water spread out beside the river near the farms and the town.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a2p6-card-alt","status":"approved","text":"The model's map of Silverton with three numbered gauge markers along the river.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a3p4-1-alt","status":"approved","text":"Kansas City in 1869, a drawing of a small town by a river with steamboats, and Kansas City today, with tall buildings.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-a3p4-2-alt","status":"approved","text":"Two street maps of the same place: a small town in the 1800s on the left, and a city today on the right.","parts":[],"statement":null,"placeConfirmed":false},

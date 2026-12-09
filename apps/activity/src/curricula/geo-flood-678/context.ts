@@ -2,8 +2,8 @@
 // only with `context=1`. Data only. Each deck, slide, word and picture is the review sheet's
 // (docs/pedagogy/review/activity-context-flood-2026-12-08.md), at its best guess, with the owner's answers of
 // 2026-12-08 (module pictures cleared; on a1p7 the slides come before know/wonder). Every title and sentence is a row of
-// FLOOD_CONTEXT_WORDS (W-CX-*; approved by the owner's review of 2026-12-09, plan 020 unit CX2, but for the one draft
-// W-CX-a2p1-4-alt) or an approved row reused by id (W4-acre, W4-levee-word, W12-permeability,
+// FLOOD_CONTEXT_WORDS (W-CX-*; approved by the owner's review of 2026-12-09, plan 020 unit CX2; the one draft,
+// W-CX-a2p1-4-alt, approved by plan 020's round 2, unit AP2) or an approved row reused by id (W4-acre, W4-levee-word, W12-permeability,
 // W6-no-damage); the last card of each activity deck is its approved central question, named by activity and read from the
 // curriculum's questions member (CQ1's FLOOD_QUESTIONS).
 //
@@ -50,7 +50,7 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
       { ...s("a2p1", 2), sentences: ["W-CX-a2p1-2-body"], picture: model("model-past-topo.jpg") },
       { ...s("a2p1", 3), sentences: ["W-CX-a2p1-3-body"], picture: module_("elkader-10yr.jpg", "elkader-500yr.jpg") },
       // CX2 (the owner, 2026-12-09: "Maybe a screenshot of the model map at high flood stage?"): the past map near the
-      // flood's peak, in place of CX1's graph picture (SOURCES.md). Its alt text (W-CX-a2p1-4-alt) is the one draft.
+      // flood's peak, in place of CX1's graph picture (SOURCES.md). Its alt text (W-CX-a2p1-4-alt) was the one draft; approved by plan 020's round 2 (unit AP2).
       { ...s("a2p1", 4), sentences: ["W-CX-a2p1-4-body", "W4-acre"], picture: model("model-past-flood-peak.jpg") },
     ],
     question: "a2",
