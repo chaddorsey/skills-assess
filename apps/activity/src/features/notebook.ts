@@ -29,7 +29,7 @@
 //    labels and tab names, and for the student's own typed words in the words box. Approved statement wording and long
 //    text stay in the plain font.
 //
-// Behind `notebook=1`, in NO defaults profile. Without the switch `mountNotebook` returns null at once and touches
+// Behind `notebook=1`, in flood's defaults profile since plan 021 unit OX5 (OX-D1 (a); was: in NO defaults profile). Without the switch `mountNotebook` returns null at once and touches
 // nothing (no element, no style, no font, no debug entry): the page is byte-identical (notebook.test.ts).
 // Its words are rows W-NB-* (contracts NOTEBOOK_WORDS, generated from the authored scaffold wording), approved by the
 // owner on 2026-12-08 ("go with my claims and runs and the draft for the other two and merge now"), so `notebook=1`
