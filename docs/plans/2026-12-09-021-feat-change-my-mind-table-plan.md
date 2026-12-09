@@ -189,6 +189,23 @@ T2's own new `table-sign-length.test.ts` pinned `TABLE_SIGN_TEXT` at T0's 12 x 4
 16 x 6 (so the chick's 160-character sign has margin), and the pin was updated to the merged value
 (`20aff62`); all 300 layouts still fit.
 
+## Amendment 3 (the owner, 2026-12-09, after watching the routine): it must read as a table
+
+The owner: "Make this more obviously a table now -- maybe rotated 15 degrees or so clockwise, with the
+tablecloth appearing more draped, and with the table legs apparent at the bottom." Seen dead-on by the
+level front camera, the finished set-up was a flat white banner with red words. Given to unit T4 as its
+first fix:
+- the table (cloth and sign with it) is seen three-quarter: turned about 15 degrees (read as clockwise
+  seen from above; T4 tries both directions and records the one kept), with whatever prop-only pitch or
+  shear makes the top's surface show, since the camera is level and does not change;
+- the cloth lies over the top, breaks over the front edge and an end, and hangs in folds with an uneven
+  hem; CHANGE MY MIND stays on the front drop, dull red, legible, unmirrored;
+- the hem stops well above the ground (about a third to a half of the table's height bare), so the
+  folding legs and foot bars show below it.
+The brief's other terms, the timing, the exported names and `table.spec.ts`'s existing assertions hold.
+If an existing assertion (for example the cloth front at least 40 px tall on the chick) cannot hold with
+the short hem, that is reported to the owner as a decision, not edited.
+
 ## Browser runs (the owner, 2026-12-09: "browser queues have been a big slowdown")
 
 Rules in `tools/e2e/README.md`; only one Playwright run may happen on the machine at a time.
