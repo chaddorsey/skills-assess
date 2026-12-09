@@ -174,7 +174,9 @@ describe("the system-view question and its record entry", () => {
     // Plan 018 unit I1 (2026-12-05): 22 -> 23, + `rationale` (a reply to "Why?", TD3), appended last; G16 still adds none.
     // Plan 019 unit N1 (2026-12-06): 23 -> 24, + `note` (a note on a saved item), before `rationale`; G16 still adds none.
     // Plan 020 unit CQ1 (2026-12-08): 24 -> 25, + `question-set` (the central question), before `note`; G16 still adds none.
-    expect(EVIDENCE_KINDS.length).toBe(25);
+    // Plan 020 unit CL1 (2026-12-08): 25 -> 28, + `claim-attached`, `claim-detached`, `sub-question` (claims as cards),
+    // after `question-set`; G16 still adds none.
+    expect(EVIDENCE_KINDS.length).toBe(28);
     expect(EVIDENCE_KINDS.indexOf("opening")).toBe(17);
     const r = floodRecord();
     const a = askSystemView(r, "flooding-model", FLOOD_ANSWER);

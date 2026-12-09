@@ -14,6 +14,7 @@ import {
   type SimRunLifecycle,
   type SimRunPhase,
   type SimRunPhases,
+  type ThinkingEntry,
 } from "@hazbot/contracts";
 import { frameProblem } from "./frames";
 
@@ -210,18 +211,28 @@ export function shelf(entries: readonly EvidenceEntry[]): readonly SavedEntry[] 
 
 // The version that began the wording `seq` belongs to: a version kept with
 // "I still think this" (`kept: true`) has its previous version's wording.
+// Plan 020, unit CL1: so has a version of a statement (`claim`) that changes
+// only its form ("Still investigating", "Make this a Claim": the same words and
+// run slot as the version before it), so its attachments stay with it. A
+// version without `claim` (every one written before CL1) is read as before.
 // Null when `seq` is not a version of the think box.
 export function wordingOf(entries: readonly EvidenceEntry[], seq: number): number | null {
   const bySeq = new Map<number, EvidenceEntry>();
   for (const e of entries) bySeq.set(e.seq, e);
   let v = bySeq.get(seq);
   if (v?.kind !== "thinking" || v.box !== "think") return null;
-  while (v.kept && v.previousSeq !== null) {
+  while (v.previousSeq !== null) {
     const prev = bySeq.get(v.previousSeq);
     if (prev?.kind !== "thinking") break;
+    if (!v.kept && !formOnly(v, prev)) break;
     v = prev;
   }
   return v.seq;
+}
+
+// Plan 020, unit CL1: a statement's version that changes its form only.
+function formOnly(v: ThinkingEntry, prev: ThinkingEntry): boolean {
+  return v.claim !== undefined && prev.claim === v.claim && prev.form !== v.form && prev.text === v.text && JSON.stringify(prev.evidence) === JSON.stringify(v.evidence);
 }
 
 export interface Attachment {

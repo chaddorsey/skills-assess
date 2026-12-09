@@ -299,7 +299,7 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // Plan 011, unit F8: under the same switch, a free-text box with no sentence
   // frame on flood pages (features/flood-words.ts); each saved version is a
   // `thinking` entry with a null frame. Debug: __hazbot.floodWords.
-  mountFloodWords(ctx, actions.record, page.id, search);
+  const floodWords = mountFloodWords(ctx, actions.record, page.id, search);
   // Plan 018, unit P3: glosses and keys at first use, only when the URL carries
   // glosses=1 on a flood page (features/glosses.ts): a caption beside the
   // anchor first used, once a visit, never over an anchor; words only through
@@ -371,8 +371,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // only when the URL carries question=1; loaded on demand, so without the switch none of it exists (features/
   // question-switch.ts, features/question.ts). Read from the curriculum's K16 member; a curriculum without it shows
   // nothing (__hazbot.questionRefused). Debug: __hazbot.question.
-  void loadQuestion(search, () => import("./features/question"))?.then((m) =>
-    m.mountQuestion({ root: surface.root, curriculum: adapter.curriculum, record: actions.record, page: page.id, search, debug }),
-  );
+  // Plan 020, unit CL1: with notebook=1 too, the claims the student attaches to the question are listed under it
+  // (features/claim-cards.ts `bindQuestion`, into the band's `cq-attached` slot).
+  void loadQuestion(search, () => import("./features/question"))?.then((m) => {
+    const view = m.mountQuestion({ root: surface.root, curriculum: adapter.curriculum, record: actions.record, page: page.id, search, debug });
+    if (view && floodWords?.cards) floodWords.cards.bindQuestion(view.el);
+  });
   opening?.attach();
 });

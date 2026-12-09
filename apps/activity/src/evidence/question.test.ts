@@ -18,7 +18,9 @@ beforeEach(() => {
 
 describe("the question-set entry (plan 020, CQ1)", () => {
   it("is its own kind, before note; note stays just before rationale, which stays last", () => {
-    expect(EVIDENCE_KINDS.indexOf("question-set")).toBe(EVIDENCE_KINDS.indexOf("note") - 1);
+    // Plan 020, unit CL1: `claim-attached`, `claim-detached` and `sub-question` sit between `question-set` and `note`
+    // (was: question-set just before note).
+    expect(EVIDENCE_KINDS.indexOf("question-set")).toBe(EVIDENCE_KINDS.indexOf("note") - 4);
     expect(EVIDENCE_KINDS.indexOf("note")).toBe(EVIDENCE_KINDS.indexOf("rationale") - 1);
     expect(EVIDENCE_KINDS.at(-1)).toBe("rationale");
     expect(QUESTION_SOURCES).toEqual(["activity", "chosen", "written"]);
