@@ -259,19 +259,14 @@ has a line **Recommendation** (the drafting agent's, not a decision). To take ev
 
 ### GAP-F-13 · about-group
 
-- **Missing:** Not a gap in itself: 15 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07; 17 until plan 019 G4 made ST-F-044 and ST-F-043 claim records under the owner's P1 (a) and P2 (a) on 2026-12-08.)
+- **Missing:** Not a gap in itself: 10 approved statements have no claim kind (representation, procedure, risk and consequence, certainty and decision, the model's limits, variation, outside the model). The question is whether any should become a claim. (10 until plan 015 A2c added ST-F-033, 037, 038, 039 and 041 on 2026-12-05; 15 until plan 019 G2a added ST-F-043 and 044, outside the model, on 2026-12-07; 17 until plan 019 G4 made ST-F-044 and ST-F-043 claim records under the owner's P1 (a) and P2 (a) on 2026-12-08; 15 until plan 020 CG2 made ST-F-012, ST-F-013, ST-F-016, ST-F-017, ST-F-033 claim records on CG1's best guesses on 2026-12-09.)
 - **Evidence:**
   - ST-F-003 (K-LP-F-P3, knowledge; pages a1p7): "The highest point on the flood line is the most acres that flooded."
   - ST-F-007 (K-LP-F-R3, knowledge; pages a2p1, a2p6): "To see what the rain does, I should change only one setting at a time."
-  - ST-F-012 (MC-R-risk-is-flood-size-only, misconception; pages a2p6): "The place that floods the most is the place at the highest risk."
-  - ST-F-013 (K-LP-F-R1, knowledge; pages a2p6): "Risk is higher where a flood is likely and there is more to lose."
-  - ST-F-016 (MC-R-risk-is-people-only, misconception; pages a3p4, a5p4): "Silver City is at more risk only because more people live there."
-  - ST-F-017 (MC-F-only-flooded-places-affected, misconception; pages a3p4, a5p2): "A flood only affects people whose buildings are under water."
   - ST-F-018 (K-LP-F-R2, knowledge; pages a3p4, a4p7): "I can say how sure I am and then explain why using what the model showed."
   - ST-F-022 (K-LP-F-C3, knowledge; pages a4p5, a5p2): "A flood at the hospital would hurt more people than a flood in an empty field."
   - ST-F-024 (MC-R-wait-for-certainty, misconception; pages a4p7): "If I cannot be completely sure the levees work, it is better to wait than to build them."
   - ST-F-025 (K-LP-F-C5, knowledge; pages a4p7): "I can be fairly sure about what the model shows and still not sure about a real flood."
-  - ST-F-033 (K-LP-F-C3, knowledge; pages a3p4, a5p2): "A flood can affect people whose buildings stay dry, by cutting off the roads they need."
   - ST-F-037 (K-LP-F-C5, knowledge; pages none): "A 500-year flood has a small chance of happening every year, so two can come close together."
   - ST-F-038 (MC-F-100yr-schedule, misconception; pages none): "A 500-year flood comes once every 500 years, so another one cannot come soon."
   - ST-F-039 (MC-R-event-due, misconception; pages none): "If there has not been a big flood for a long time, one is due soon."

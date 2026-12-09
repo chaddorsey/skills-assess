@@ -28,7 +28,8 @@ test('every claim record has a triad or a stated reason, and the counts are thos
   // Plan 018 unit 015-F2 (2026-12-05): flood 25 -> 26, ST-F-042 (ST-F-032's reason) in noTriad (the ruling on TR-F-05 stands).
   // Unit G4 (owner, 2026-12-08, P1 (a): ST-F-044 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was flood 26): 26 -> 27, ST-F-044 in noTriad (no triad was approved for it).
   // Unit G4 (owner, 2026-12-08, P2 (a): ST-F-043 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was flood 27): 27 -> 28, ST-F-043 in noTriad.
-  for (const [sim, ctx, n] of [[W, ctxW, 28], [F, ctxF, 28]]) {
+  // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-01, 02, 04, 11, 12, entered on the owner's standing instruction; docs/completion/020-CG2.md; was flood 28): 28 -> 33, ST-F-012, 013, 016, 017 and 033 in noTriad (CG1 drafted no triad).
+  for (const [sim, ctx, n] of [[W, ctxW, 28], [F, ctxF, 33]]) {
     const d = docOf(sim);
     assert.equal(ctx.claims.size, n);
     const served = new Set(d.triads.flatMap((t) => t.serves));
@@ -37,7 +38,8 @@ test('every claim record has a triad or a stated reason, and the counts are thos
   }
   // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was ['ST-F-034', 'ST-F-035', 'ST-F-036', 'ST-F-042']): + ST-F-044.
   // Unit G4 (owner, 2026-12-08, P2 (a): ST-F-043 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was without ST-F-043): + ST-F-043.
-  assert.deepEqual(docOf(F).noTriad.map((x) => x.claim), ['ST-F-034', 'ST-F-035', 'ST-F-036', 'ST-F-042', 'ST-F-043', 'ST-F-044']);
+  // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-01, 02, 04, 11, 12, entered on the owner's standing instruction; docs/completion/020-CG2.md; was without the five): + ST-F-012, 013, 016, 017 and 033, appended in id order.
+  assert.deepEqual(docOf(F).noTriad.map((x) => x.claim), ['ST-F-034', 'ST-F-035', 'ST-F-036', 'ST-F-042', 'ST-F-043', 'ST-F-044', 'ST-F-012', 'ST-F-013', 'ST-F-016', 'ST-F-017', 'ST-F-033']);
   const d = docOf(F);
   for (const t of d.triads) t.serves = t.serves.filter((x) => x !== 'ST-F-021');
   has(checkTriads(d, ctxF), /claim record ST-F-021 has no triad and no stated reason/);
