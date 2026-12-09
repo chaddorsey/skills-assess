@@ -16,6 +16,7 @@ import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
 import { contextLinkProblem, contextProblem, orderedContext } from "./context";
 import { noteLinkProblem, noteProblem, orderedNote } from "./note";
+import { orderedQuestion, questionProblem } from "./question";
 import { orderedRationale, rationaleLinkProblem, rationaleProblem } from "./rationale";
 import { orderedSavedRun, savedRunLinkProblem, savedRunProblem } from "./saved";
 import { orderedStatement, statementLinkProblem, statementProblem } from "./statement";
@@ -247,6 +248,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = noteProblem(draft) ?? noteLinkProblem(draft, log);
       if (problem !== null) throw new Error(`note entry refused: ${problem}`);
       return orderedNote(draft);
+    }
+    if (draft.kind === "question-set") {
+      // Plan 020, CQ1: a malformed question-set entry is refused before it takes a seq (question.ts). No assistance
+      // stamp: nothing prompts it but the page's own control.
+      const problem = questionProblem(draft);
+      if (problem !== null) throw new Error(`question-set entry refused: ${problem}`);
+      return orderedQuestion(draft);
     }
     if (draft.kind === "time-course") {
       // Plan 011, F7: a malformed time-course entry, or one naming no earlier

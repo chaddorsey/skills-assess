@@ -4,7 +4,8 @@
 // or the curriculum and the member. The checks are of shape only; what a member says is its curriculum's.
 //
 // - `simParts(sim)`: the simulation members this plan adds (S8 `facts`, S9 `starterVocabulary`, S11 `curriculum`).
-// - `curriculumParts(curriculum, sim)`: every curriculum member (K1 to K14, and K15 since plan 016 unit L2; contracts `CURRICULUM_MEMBERS`).
+// - `curriculumParts(curriculum, sim)`: every curriculum member (K1 to K14, K15 since plan 016 unit L2, and K16 since plan 020
+//   unit CQ1; contracts `CURRICULUM_MEMBERS`).
 //
 // Data only, as the curricula are: it imports nothing from features/ (sims/ may reach it).
 import type { Curriculum, CurriculumMember, SimFacts, StarterVocabulary } from "@hazbot/contracts";
@@ -104,7 +105,7 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
       isArrayOf(x.wording.rows, (r) => hasId(r) && typeof (r as { status?: unknown }).status === "string"),
     shape: "a companions member ({pages: {<host page>: [{sim, page}]}, wording: {prefix, rows}})",
   },
-  // K16 (plan 020, unit CX1): decks [{id, kind, page, slides: [{id, title, sentences}], question}], wording rows, controls.
+  // K17 (plan 020, unit CX1): decks [{id, kind, page, slides: [{id, title, sentences}], question}], wording rows, controls.
   context: {
     is: (x) =>
       isObject(x) &&
@@ -122,6 +123,19 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
           isArrayOf(d.slides, (sl) => isObject(sl) && typeof sl.id === "string" && typeof sl.title === "string" && isStrings(sl.sentences)),
       ),
     shape: "a context member ({decks: [{id, kind, page, slides: [{id, title, sentences}], question}], wording, controls})",
+  },
+  // K16 (plan 020, unit CQ1): one question per activity, page -> activity, the open pages, and the controls' words.
+  questions: {
+    is: (x) =>
+      isObject(x) &&
+      isArrayOf(x.rows, (r) => hasId(r) && typeof (r as { activity?: unknown }).activity === "string" && typeof (r as { text?: unknown }).text === "string" && isStrings((r as { pages?: unknown }).pages)) &&
+      isObject(x.pages) &&
+      Object.values(x.pages).every((a) => typeof a === "string") &&
+      isStrings(x.open) &&
+      isObject(x.wording) &&
+      typeof x.wording.prefix === "string" &&
+      isArrayOf(x.wording.rows, (r) => hasId(r) && typeof (r as { status?: unknown }).status === "string"),
+    shape: "a questions member ({rows: [{id, activity, text, pages}], pages: {<page>: <activity>}, open, wording: {prefix, rows}})",
   },
 };
 

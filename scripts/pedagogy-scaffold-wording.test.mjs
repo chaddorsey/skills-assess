@@ -425,26 +425,20 @@ test('G2b: the run-label rows are 2 approved W15-W-* variants of the common W15 
 });
 
 // Plan 020, unit CX1: the words of the context slides (W-CX-*), under the document's own key `context`: every slide
-// title, sentence and control a draft; W-CX-q-a1 to W-CX-q-a5 the approved central questions, each checked against the
-// central-questions sheet's approved table; written to their own table; every other table and the review sheet unchanged.
-import { CONTEXT_TS_OUT, approvedCentralQuestions } from './pedagogy-scaffold-wording.mjs';
-test('CX1: the context rows are 52 drafts and the 5 approved questions; their table is rowLine of each; the check refuses a changed question, a bad id and a repeated id', () => {
+// title, sentence and control a draft; the central questions are CQ1's (the merge retired W-CX-q-a1 to a5); written to
+// their own table; every other table and the review sheet unchanged.
+import { CONTEXT_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('CX1: the context rows are 52 drafts and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
   const d = doc();
-  assert.equal(d.context.length, 57);
-  assert.equal(d.context.filter((r) => r.status === 'draft').length, 52);
-  const qs = d.context.filter((r) => r.status === 'approved');
-  assert.deepEqual(qs.map((r) => r.id), ['W-CX-q-a1', 'W-CX-q-a2', 'W-CX-q-a3', 'W-CX-q-a4', 'W-CX-q-a5']);
-  const approved = approvedCentralQuestions();
-  assert.deepEqual(qs.map((r) => r.text), ['1', '2', '3', '4', '5'].map((n) => approved.get(n)));
-  assert.equal(approved.get('3'), 'What makes floods change as a town grows into a city?');
-  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink]) assert.ok(list.every((r) => !r.id.startsWith('W-CX-')));
+  assert.equal(d.context.length, 52);
+  assert.ok(d.context.every((r) => r.status === 'draft'));
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.questionWords]) assert.ok(list.every((r) => !r.id.startsWith('W-CX-')));
   const ts = read(CONTEXT_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.context.map(rowLine));
   for (const f of [TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-CX-'), f);
   assert.equal(build().contextTs, ts);
   const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
-  mut((x) => { const r = x.context.find((y) => y.id === 'W-CX-q-a3'); r.text = 'How does a town growing into a city change its floods?'; }, /W-CX-q-a3: .* is not activity 3's approved question/);
-  mut((x) => { const r = x.context.find((y) => y.id === 'W-CX-q-a1'); r.status = 'draft'; delete r.approvedBy; }, /W-CX-q-a1: a central question row must be approved/);
+  mut((x) => { x.context.push({ ...x.context[0], id: 'W-CX-q-a1', a: '"Why?"', text: 'Why?' }); }, /W-CX-q-a1: a central question is read from the curriculum's questions member/);
   mut((x) => { x.context[0].id = 'W-CX-Back'; }, /row id "W-CX-Back" is not W-CX-<name>/);
   mut((x) => { x.context.push({ ...x.context[0] }); }, /row id W-CX-back appears twice/);
   mut((x) => { x.context[5].text = 'Rivers, people'; }, /text and parts are not what the draft cell holds/);

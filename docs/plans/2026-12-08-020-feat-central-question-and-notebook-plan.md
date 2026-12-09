@@ -215,3 +215,59 @@ How the orchestrator reads it: unit CX0 does a gap analysis and drafts, per acti
 (pictures and words) shown before the affordance tour, in the opening modal. It is a review sheet only. Every word on
 it is a draft for the owner's approval. Pictures are named by source; the module's own pictures stay internal-testing
 only and are never committed, under the standing rule.
+
+## Owner's direction on posing claims and "Prove me wrong" (2026-12-08, verbatim)
+
+> We should continue to push cards -- providing a list of claims to sort through becomes either overwhelming or an
+> invitation to cherry-pick. Ideally we will encourage the student to begin to make claims themselves in ways that
+> obviate the pushes increasingly. The claims the student makes and supports should focus on the current relevant
+> question (which may span multiple pages, but changes per activity for sure). Past claims should be available in a
+> collapsed expandable section (or a different tab if needed). The student should not see which claims are
+> misconceptions -- they should be engaged in both proving and disproving claims.
+>
+> We should also be in the practice of identifying counterclaims that can be posed at a point where the student has
+> sufficient evidence or experience to point to or generate evidence to disprove them. We want to start by posing
+> these in a separate card at the bottom right of the screen that we will eventually turn into a family-supported
+> feature. These counterable claims should be headed with "Prove me wrong:" and have an open-response and
+> evidence-attachment affordance pair.
+
+How the orchestrator reads it:
+- **No claim bank.** Pushed cards stay; the earlier idea of a claim bank to sort through is REJECTED (the owner:
+  overwhelming, or an invitation to cherry-pick).
+- **Fade the pushes.** Later work should let the student's own claims make pushes unnecessary. One route: a claim
+  the student writes with the sentence starter names a variable and a direction, so it can be matched to a claim on
+  the map without a model, and the push for that claim is suppressed.
+- **Claims follow the activity's question.** The notebook's current claims are the current activity's. Claims from
+  past activities sit in a collapsed section, or a separate tab if needed (NB and Q2 units).
+- **Misconceptions are never labelled to the student.** Students prove and disprove claims alike.
+- **New unit PW1, "Prove me wrong".**
+  - Counterclaims are posed in a separate card at the bottom right, headed with the owner's words "Prove me wrong:".
+  - The card pairs an open response with evidence attachment.
+  - A counterclaim is posed when the student has enough evidence or experience to point to, or to generate, evidence
+    against it.
+  - It is later to become a family feature.
+
+## Owner's direction on card motion and placement (2026-12-08, verbatim)
+
+> Prove me wrong cards should show up with a slight pulsing effect that degrades after about 7 seconds. Claim cards in
+> general should show up to the right of the notebook at upper-right of the screen (they may appear above the
+> simulation) and should appear with animated sparkle adornments, initially several in number and then fading to
+> alternating pulse-sparkles that continue until the card is taken up or dismissed.
+
+How the orchestrator reads it:
+- **"Prove me wrong" (PW1):** the card arrives with a slight pulse that fades away over about 7 s.
+- **Claim cards in general** (the pushed statement card, revisit and suggest; new unit CC1):
+  - **Placement:** the card appears to the right of the notebook, in the upper right of the screen, and may overlay the
+    simulation. It must not cover the central question at top centre.
+  - **Arrival:** several animated sparkles at first. These then fade to a few sparkles that pulse in turn, and keep
+    going until the student takes up or dismisses the card.
+  - **Reduced motion:** honour the reduced-motion setting with a static marker. This is a best guess.
+- **Order:** CC1 follows NB1, because both move the card out of or within the left column.
+- **Open reading:** "to the right of the notebook" and "upper-right of the screen" could mean two different places.
+  The best guess is the upper right of the screen, beside the notebook when it is wide. The owner is asked to confirm.
+
+**The owner's answer on placement (2026-12-08, verbatim):** "b -- the notebook stays where it is; the cards appear to the right of the notebook sidebar, at the top of that space but under the main question, yes."
+
+So in CC1 the claim cards sit just right of the notebook sidebar, at the top of that space (the top-left of the simulation area), beneath the central question. The notebook does not move.
+
+Owner, 2026-12-08, verbatim: "and merge yes" (merge CQ1 and CX1).

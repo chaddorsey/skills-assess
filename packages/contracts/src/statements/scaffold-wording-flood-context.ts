@@ -3,8 +3,8 @@
 //
 // Plan 020, unit CX1: the words of the activity context slides, page cards and open-page orientation slides, and of
 // the deck's controls, rows W-CX-*, all draft until the owner approves them, so shown only with drafts=1 and marked.
-// Rows W-CX-q-a1 to W-CX-q-a5 are the five APPROVED central questions (docs/pedagogy/review/central-questions-flood-
-// 2026-12-08.md). The flood curriculum's context member names this table (apps/activity/src/curricula/geo-flood-678/
+// A deck's question card reads the curriculum's questions member (CQ1). The flood curriculum's context member names
+// this table (apps/activity/src/curricula/geo-flood-678/
 // context.ts); apps/activity/src/features/context.ts reads it through features/scaffold-words.ts.
 
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
@@ -62,9 +62,4 @@ export const FLOOD_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CX-open-2-body","status":"draft","text":"You can change the storm, how wet the ground is at the start, the map, and where levees go.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-3-title","status":"draft","text":"What this model leaves out","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-3-body","status":"draft","text":"This model shows where water goes.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-q-a1","status":"approved","text":"Why do some places along a river flood while others stay dry?","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-q-a2","status":"approved","text":"What causes floods to be different sizes?","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-q-a3","status":"approved","text":"What makes floods change as a town grows into a city?","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-q-a4","status":"approved","text":"What harm can floods do, and how can people reduce it?","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-q-a5","status":"approved","text":"How might flood risk for Silver City's people change in the next 100 years?","parts":[],"statement":null,"placeConfirmed":false},
 ];

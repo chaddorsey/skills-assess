@@ -3,7 +3,8 @@
 // (docs/pedagogy/review/activity-context-flood-2026-12-08.md), at its best guess, with the owner's answers of
 // 2026-12-08 (module pictures cleared; on a1p7 the slides come before know/wonder). Every title and sentence is a row of
 // FLOOD_CONTEXT_WORDS (W-CX-*, all draft) or an approved row reused by id (W4-acre, W4-levee-word, W12-permeability,
-// W6-no-damage); the last card of each activity deck is its approved central question (W-CX-q-a<n>).
+// W6-no-damage); the last card of each activity deck is its approved central question, named by activity and read from the
+// curriculum's questions member (CQ1's FLOOD_QUESTIONS).
 //
 // Pictures are served from apps/activity/public/context/flood/ (sources in public/context/SOURCES.md) or the opening's
 // own folder. A slide whose picture the sheet names but we do not hold has `picture: null` and `needsPicture`.
@@ -27,7 +28,7 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
       { ...s("a1p7", 3), sentences: ["W-CX-a1p7-3-body"], picture: model("model-past-topo.jpg") },
       { ...s("a1p7", 4), sentences: ["W-CX-a1p7-4-body"], picture: model("model-past-3d.jpg") },
     ],
-    question: "W-CX-q-a1",
+    question: "a1",
     reopenOn: ["a1p7"],
   },
   {
@@ -40,7 +41,7 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
       { ...s("a2p1", 3), sentences: ["W-CX-a2p1-3-body"], picture: module_("elkader-10yr.jpg", "elkader-500yr.jpg") },
       { ...s("a2p1", 4), sentences: ["W-CX-a2p1-4-body", "W4-acre"], picture: model("model-graph-after-run.jpg") },
     ],
-    question: "W-CX-q-a2",
+    question: "a2",
     reopenOn: ["a2p1", "a2p6"],
   },
   {
@@ -59,7 +60,7 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
       { ...s("a3p4", 2), sentences: ["W-CX-a3p4-2-body"], picture: model("model-past-street.jpg", "model-present-street.jpg") },
       { ...s("a3p4", 3), sentences: ["W-CX-a3p4-3-body", "W-CX-a3p4-3-word", "W12-permeability"], picture: model("model-present-permeability.jpg") },
     ],
-    question: "W-CX-q-a3",
+    question: "a3",
     reopenOn: ["a3p4"],
   },
   {
@@ -73,7 +74,7 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
       { ...s("a4p5", 4), sentences: ["W4-levee-word", "W-CX-a4p5-4-body"], picture: module_("levee-concrete.jpg") },
       { ...s("a4p5", 5), sentences: ["W-CX-a4p5-5-body"], picture: model("model-present-street.jpg") },
     ],
-    question: "W-CX-q-a4",
+    question: "a4",
     reopenOn: ["a4p5", "a4p7"],
   },
   {
@@ -85,7 +86,7 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
       { ...s("a5p2", 2), sentences: ["W-CX-a5p2-2-body"], picture: null, needsPicture: "A heavy-rain photo (the sheet: needs a new image; no module picture shows it, and the climate graphs are held back by the owner's W5-warming ruling)." },
       { ...s("a5p2", 3), sentences: ["W-CX-a5p2-3-body"], picture: model("model-extreme-controls.jpg") },
     ],
-    question: "W-CX-q-a5",
+    question: "a5",
     reopenOn: ["a5p2", "a5p4", "a5p5"],
   },
   {

@@ -75,7 +75,7 @@ export interface ResolvedSlide {
 // The deck as it may be shown here: the slides whose title may be shown (a `withoutClip` slide only when the clip is
 // not in the same modal), each with the sentences that may be shown; then the question card when the deck has a
 // question whose words may be shown.
-export function resolveDeck(deck: ContextDeck, member: CurriculumContext, curriculum: Pick<Curriculum, "wording">, search: string, withClip: boolean): ResolvedSlide[] {
+export function resolveDeck(deck: ContextDeck, member: CurriculumContext, curriculum: Pick<Curriculum, "wording" | "questions">, search: string, withClip: boolean): ResolvedSlide[] {
   const w = (id: string) => contextWords(id, search, member, curriculum);
   const out: ResolvedSlide[] = [];
   for (const s of deck.slides) {
@@ -86,7 +86,9 @@ export function resolveDeck(deck: ContextDeck, member: CurriculumContext, curric
     out.push({ id: s.id, kind: "slide", title, sentences, picture: s.picture, needsPicture: s.needsPicture ?? null });
   }
   if (deck.question !== null) {
-    const q = w(deck.question);
+    // The activity's approved central question, from the curriculum's questions member (CQ1), shown as it is.
+    const row = curriculum.questions?.rows.find((r) => r.activity === deck.question) ?? null;
+    const q: Words | null = row !== null && row.status === "approved" ? { text: row.text, draft: false } : null;
     if (q !== null) out.push({ id: `${deck.id}-question`, kind: "question", title: w(member.controls.questionTitle), sentences: [q], picture: null, needsPicture: null });
   }
   return out;
@@ -338,6 +340,8 @@ export interface ContextReopen {
   busy(): boolean;
   // Puts the control on the page (after every other feature, as the opening is attached).
   attach(): void;
+  // Moves the control into `host` (the central question's aside, with question=1; plan 020 unit CQ1's band).
+  moveTo(host: HTMLElement): void;
   // As a press of the control.
   open(): void;
 }
@@ -399,6 +403,9 @@ export function prepareContextReopen(
       if (label.draft) button.dataset.wording = "draft";
       button.addEventListener("click", open);
       ctx.surface.simSlot.appendChild(button);
+    },
+    moveTo(host) {
+      if (button) host.appendChild(button);
     },
     open,
   };

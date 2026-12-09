@@ -77,13 +77,17 @@ describe("the member and its generated words", () => {
     const sheet = readFileSync(join(ROOT, "docs/pedagogy/review/central-questions-flood-2026-12-08.md"), "utf8");
     const approved = sheet.slice(sheet.indexOf("— APPROVED"));
     const activities = FLOOD_CONTEXT_DECKS.filter((d) => d.kind === "activity");
-    expect(activities.map((d) => d.question)).toEqual(["W-CX-q-a1", "W-CX-q-a2", "W-CX-q-a3", "W-CX-q-a4", "W-CX-q-a5"]);
+    // Read from CQ1's questions member, by activity (the merge of CQ1 and CX1 retired the copies W-CX-q-a1 to a5).
+    expect(activities.map((d) => d.question)).toEqual(["a1", "a2", "a3", "a4", "a5"]);
     for (const [i, d] of activities.entries()) {
-      const row = words(d.question!);
+      const row = floodCurriculum.questions!.rows.find((r) => r.activity === d.question)!;
       expect(row.status).toBe("approved");
       expect(approved).toContain(`| ${i + 1}, `);
       expect(approved).toContain(`| ${row.text}`);
+      const card = resolveDeck(d, FLOOD_CONTEXT, floodCurriculum, `?context=1${DRAFTS}`, false).at(-1)!;
+      expect([card.kind, card.sentences]).toEqual(["question", [{ text: row.text, draft: false }]]);
     }
+    expect(FLOOD_CONTEXT_WORDS.some((r) => r.id.startsWith("W-CX-q-"))).toBe(false);
     for (const d of FLOOD_CONTEXT_DECKS.filter((x) => x.kind !== "activity")) expect(d.question).toBeNull();
   });
 
@@ -110,10 +114,9 @@ describe("the member and its generated words", () => {
     expect(words("W6-no-damage").text).toBe("It does not show damage to homes, roads or people.");
   });
 
-  it("has 57 rows: 52 drafts (titles, sentences, controls) and the 5 approved questions", () => {
-    expect(FLOOD_CONTEXT_WORDS).toHaveLength(57);
-    expect(FLOOD_CONTEXT_WORDS.filter((r) => r.status === "draft")).toHaveLength(52);
-    expect(FLOOD_CONTEXT_WORDS.filter((r) => r.status === "approved").map((r) => r.id)).toEqual(["W-CX-q-a1", "W-CX-q-a2", "W-CX-q-a3", "W-CX-q-a4", "W-CX-q-a5"]);
+  it("has 52 rows, every one a draft (titles, sentences, controls); the questions are CQ1's", () => {
+    expect(FLOOD_CONTEXT_WORDS).toHaveLength(52);
+    expect(FLOOD_CONTEXT_WORDS.every((r) => r.status === "draft")).toBe(true);
   });
 
   it("names a picture only by a committed file; a slide without one says what it needs", () => {
@@ -138,11 +141,11 @@ describe("the member and its generated words", () => {
 
   it("a curriculum adds decks by data alone: any member shape the contract allows is read the same way", () => {
     const member: CurriculumContext = {
-      decks: [{ id: "x", kind: "activity", page: "p1", slides: [{ id: "s1", title: "W-CX-a1p7-3-title", sentences: ["W4-acre"], picture: null }], question: "W-CX-q-a2" }],
+      decks: [{ id: "x", kind: "activity", page: "p1", slides: [{ id: "s1", title: "W-CX-a1p7-3-title", sentences: ["W4-acre"], picture: null }], question: "a2" }],
       wording: FLOOD_CONTEXT_WORDS,
       controls: FLOOD_CONTEXT.controls,
     };
-    const s = resolveDeck(member.decks[0]!, member, { wording: FLOOD_SCAFFOLD_WORDS }, `?context=1${DRAFTS}`, false);
+    const s = resolveDeck(member.decks[0]!, member, { wording: FLOOD_SCAFFOLD_WORDS, questions: floodCurriculum.questions }, `?context=1${DRAFTS}`, false);
     expect(s.map((x) => [x.kind, x.title?.text, x.sentences.map((w) => [w.text, w.draft])])).toEqual([
       ["slide", "Meet Silverton", [["An acre is about the size of a football field.", false]]],
       ["question", "Our question", [["What causes floods to be different sizes?", false]]],

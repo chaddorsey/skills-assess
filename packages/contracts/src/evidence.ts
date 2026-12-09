@@ -68,11 +68,14 @@ export const EVIDENCE_KINDS = [
   "attachment",
   // Added by plan 005, unit V8 (K3, K13; owner's answer B1).
   "replay",
+  // Added by plan 020, unit CQ1 (the central question): placed before
+  // `note`, so `note` stays just before `rationale` and `rationale` last.
+  "question-set",
+  // Added by plan 020, unit CX1 (the context slides, features/context.ts): placed after `question-set` and before
+  // `note`, so `note` stays just before `rationale`, which stays last (evidence/note.test.ts pins both).
+  "context",
   // Added by plan 019, unit N1 (the owner's notes on run cards): placed
   // before `rationale`, which stays last as plan 019 section 6b requires.
-  // Added by plan 020, unit CX1 (the context slides, features/context.ts): placed before `note`, so `note` stays just
-  // before `rationale`, which stays last as plan 019 section 6b requires (evidence/note.test.ts pins both).
-  "context",
   "note",
   // Added by plan 018, unit I1 (technical decision TD3): a reply to "Why?".
   "rationale",
@@ -716,6 +719,32 @@ export interface NoteEntry extends EntryBase {
   readonly text: string | null;
 }
 
+// ---- The central question (plan 020, unit CQ1) ------------------------------
+//
+// The question in force on a page: one entry each time it is set. `source`:
+//  - "activity": the page's activity question, recorded when an activity page
+//    shows it (at page entry; a reload of the same page that already has it
+//    writes nothing). `activity` names it (a<n>); `text` is null (the approved
+//    words are the curriculum's, as a statement's are never copied).
+//  - "chosen": the student chose one of the activity questions on a page with
+//    no fixed question (the open page). `activity` names it; `text` null.
+//  - "written": the student wrote their own (the open page's default; the
+//    owner, 2026-12-08). `activity` null; `text` the question as typed, one
+//    line, trimmed, at most QUESTION_MAX_CHARS characters (as a note is kept).
+// The page is the entry's `rung`. Each change appends; nothing is rewritten.
+// The question in force on a page is its latest `question-set` entry
+// (apps/activity/src/evidence/question.ts, `questionOf`). No assistance stamp:
+// nothing prompts it but the page's own control. Never judged or scored.
+export const QUESTION_SOURCES = ["activity", "chosen", "written"] as const;
+export type QuestionSource = (typeof QUESTION_SOURCES)[number];
+export const QUESTION_MAX_CHARS = 140;
+export interface QuestionSetEntry extends EntryBase {
+  readonly kind: "question-set";
+  readonly source: QuestionSource;
+  readonly activity: string | null;
+  readonly text: string | null;
+}
+
 // ---- Replay (plan 005, unit V8; K11, K13, amendment 75) ---------------------
 //
 // The record gets ONLY these from a replay (K13; R14): that the student opened
@@ -796,6 +825,7 @@ export type EvidenceEntry =
   | UnsavedEntry
   | AttachmentEntry
   | ReplayEntry
+  | QuestionSetEntry
   | NoteEntry
   | ContextEntry
   | RationaleEntry;

@@ -1,0 +1,106 @@
+{
+  "_about": "Plan 020, unit CQ1 (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, section A and 'Owner's answers'): the flood curriculum's central questions, ONE PER ACTIVITY (owner, Q-A1: 'one per activity -- pages may generate sub-claims'). Each row's text is the approved question, copied verbatim from the APPROVED table of the review sheet named in `sheet` (section \"Owner's answers (2026-12-08, verbatim) — APPROVED\"); scripts/pedagogy-questions.mjs checks that the sheet holds exactly this text for the activity. `pages` maps every curriculum page to its activity (each flood page in exactly one activity); the open page is in `open`, with no fixed question: there the student writes a question or chooses one of these. Generated into packages/contracts/src/statements/questions-flood.ts by `node scripts/pedagogy-questions.mjs`; never edit that file by hand. The words of the open page's controls are wording rows W-CQ-* (docs/pedagogy/store/authored/scaffold-wording-flood.json, `questionWords`).",
+  "status": "APPROVED",
+  "sheet": "docs/pedagogy/review/central-questions-flood-2026-12-08.md",
+  "review": {
+    "date": "2026-12-08",
+    "by": "the owner",
+    "answer": "Change 3 to \"What makes floods change as a town grows into a city?\" and 4 to the \"What harm...\" question. The others are good as your best guess draft. And yes, on the open page, we should supply questions for the student to choose from."
+  },
+  "statuses": [
+    "approved"
+  ],
+  "questions": [
+    {
+      "id": "CQ-F-a1",
+      "activity": "a1",
+      "title": "Go with the Flow",
+      "pages": [
+        "a1p7"
+      ],
+      "text": "Why do some places along a river flood while others stay dry?",
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/central-questions-flood-2026-12-08.md",
+        "answer": "approve (best-guess draft, kept as drafted)"
+      }
+    },
+    {
+      "id": "CQ-F-a2",
+      "activity": "a2",
+      "title": "Here Comes the Flood",
+      "pages": [
+        "a2p1",
+        "a2p6"
+      ],
+      "text": "What causes floods to be different sizes?",
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/central-questions-flood-2026-12-08.md",
+        "answer": "approve (best-guess draft, kept as drafted)"
+      }
+    },
+    {
+      "id": "CQ-F-a3",
+      "activity": "a3",
+      "title": "Permeability Problems",
+      "pages": [
+        "a3p4"
+      ],
+      "text": "What makes floods change as a town grows into a city?",
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/central-questions-flood-2026-12-08.md",
+        "answer": "change (the owner's own wording)"
+      }
+    },
+    {
+      "id": "CQ-F-a4",
+      "activity": "a4",
+      "title": "Flood Hazards",
+      "pages": [
+        "a4p5",
+        "a4p7"
+      ],
+      "text": "What harm can floods do, and how can people reduce it?",
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/central-questions-flood-2026-12-08.md",
+        "answer": "approve alternative 1 (\"the 'What harm...' question\")"
+      }
+    },
+    {
+      "id": "CQ-F-a5",
+      "activity": "a5",
+      "title": "Future Floods",
+      "pages": [
+        "a5p2",
+        "a5p4",
+        "a5p5"
+      ],
+      "text": "How might flood risk for Silver City's people change in the next 100 years?",
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/pedagogy/review/central-questions-flood-2026-12-08.md",
+        "answer": "approve (best-guess draft, kept as drafted)"
+      }
+    }
+  ],
+  "open": {
+    "pages": [
+      "open"
+    ],
+    "write": true,
+    "choose": true,
+    "ruling": {
+      "date": "2026-12-08",
+      "by": "the owner",
+      "sheet": "docs/pedagogy/review/central-questions-flood-2026-12-08.md",
+      "answers": [
+        "And yes, on the open page, we should supply questions for the student to choose from.",
+        "They should also be able to write their own -- that should be the default we urge them to \"What question are you exploring?\" with a link to \"Not sure? Choose a question to investigate\" that expands a list of question buttons to click."
+      ]
+    },
+    "note": "The open page has no fixed question. The default is the student writing their own (prompt W-CQ-write); choosing one of the activity questions is the fallback behind the link W-CQ-choose-link. Not every flood page is an activity page: `open` is behind open=1 (flood's profile)."
+  }
+}

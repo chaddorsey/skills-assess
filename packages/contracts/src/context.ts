@@ -49,7 +49,9 @@ export interface ContextDeck {
   // The page it shows on (an activity's first app page, a page card's page, or the open page).
   readonly page: string;
   readonly slides: readonly ContextSlide[];
-  // An activity deck's last card: the approved central question's wording row; null for a page card or the open deck.
+  // An activity deck's last card: the activity id (a<n>) whose approved central question it shows, read from the
+  // curriculum's `questions` member (K16, plan 020 unit CQ1), so the five questions are stored once; null for a page
+  // card or the open deck.
   readonly question: string | null;
   // The pages whose re-open control re-opens this deck (an activity's pages; the open page). Absent or empty: none.
   readonly reopenOn?: readonly string[];

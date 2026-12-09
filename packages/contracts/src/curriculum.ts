@@ -20,6 +20,7 @@ import type { ClaimPaths, MoveEntry } from "./claims/claim-reach";
 import type { TriadRow } from "./statements/triads";
 import type { ScaffoldWordRow } from "./statements/scaffold-wording-flood";
 import type { StatementResponse } from "./engine";
+import type { CentralQuestionRow } from "./statements/questions-flood";
 
 // K4: the claims map and everything the claims machinery reads with it (apps/activity/src/claims/).
 export interface CurriculumClaims {
@@ -92,6 +93,19 @@ export interface CurriculumCompanions {
   readonly wording: StarterWording;
 }
 
+// K16 (plan 020, unit CQ1; the owner's Q-A1: "one per activity"): the curriculum's central questions. `rows`: one
+// approved question per activity (id, activity, the approved words, the activity's pages). `pages`: every curriculum page
+// -> its activity, so a page knows its activity's question. `open`: the pages with no fixed question, where the student
+// writes one (the default; the owner, 2026-12-08) or chooses one of `rows`. `wording`: the words of those controls, as
+// K15 carries its tab row's (`<prefix>write`, `<prefix>choose-link`, `<prefix>save`, `<prefix>change`). Read by the one
+// common feature apps/activity/src/features/question.ts (question=1). A curriculum without it shows no question.
+export interface CurriculumQuestions {
+  readonly rows: readonly CentralQuestionRow[];
+  readonly pages: { readonly [pageId: string]: string };
+  readonly open: readonly string[];
+  readonly wording: StarterWording;
+}
+
 // The members whose types live outside contracts. A curriculum narrows them; the defaults leave them open.
 export interface CurriculumParts {
   readonly glosses: unknown;
@@ -137,7 +151,9 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   readonly reporting?: T["reporting"];
   // K15 (plan 016, unit L2): the companions a page hosts.
   readonly companions?: CurriculumCompanions;
-  // K16 (plan 020, unit CX1): the context slides (contracts context.ts): activity decks, page cards, the open deck.
+  // K16 (plan 020, unit CQ1): the central questions, one per activity.
+  readonly questions?: CurriculumQuestions;
+  // K17 (plan 020, unit CX1): the context slides (contracts context.ts): activity decks, page cards, the open deck.
   readonly context?: CurriculumContext;
   // Plan 016, unit L5: the members whose content is PROPOSED, NOT APPROVED (the owner's to approve: a statement's pages,
   // triads, reveal entries, experiences and edges). A feature that would show any of them to a student mounts only with
@@ -161,7 +177,7 @@ export type CurriculumDraftPart = "claims.affordances" | "claims.claimAffordance
 // What `Curriculum.drafts` lists: a whole member, or one field of the claims member.
 export type CurriculumDraft = CurriculumMember | CurriculumDraftPart;
 
-// The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2; K16 `context`, plan 020 unit CX1, last). `curriculumParts` checks each one present.
+// The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2; K16 `questions`, plan 020 unit CQ1; K17 `context`, plan 020 unit CX1, last). `curriculumParts` checks each one present.
 export const CURRICULUM_MEMBERS = [
   "pages",
   "statements",
@@ -178,6 +194,9 @@ export const CURRICULUM_MEMBERS = [
   "openPages",
   "reporting",
   "companions",
+  // Plan 020, unit CQ1: K16, the central questions.
+  "questions",
+  // Plan 020, unit CX1: K17, the context slides.
   "context",
 ] as const;
 export type CurriculumMember = (typeof CURRICULUM_MEMBERS)[number];
