@@ -518,6 +518,9 @@ export function notebookCss(fontUrl: string): string {
   padding-bottom: 6px;
   border-top: 1px dashed rgba(52, 44, 34, 0.2);
 }
+.surface-left[data-notebook="wide"] .notebook-footer > .saved-runs-save {
+  max-width: 260px;
+}
 .notebook-footer > .saved-runs-status:empty {
   display: none;
 }
