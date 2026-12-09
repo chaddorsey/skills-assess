@@ -452,3 +452,16 @@ Rejected:
 - (c) Leaving it, so that counterclaims come only when a run's card is spent elsewhere. Under the per-run budget that would mostly suppress "Prove me wrong".
 
 The owner may overrule this.
+
+## H2 re-pinned on the merged tree (2026-12-09)
+
+**New pin.** H2 moves from `ac95fd063faefaf04e6456dfffd4b0aea37753b7` to **`2e0a44345d75a0e30c66e09d50363f484d166b5e`**. The pin is measured on flood-engine `b72e69e` into `final-root`, and it is byte-equal to PA1's own measurement in `pa1-out`.
+
+The owner's conditional approval covers it ("approve the second H2 repin"; ST-F-015 added by "1) yes"). Each difference was traced by the unit that caused it, with decomposition runs:
+- **(a) PA1:** the per-run budget, revisit spacing, the 4-move visit cap and own-first priority. Each part was measured separately; PA1's option (a) by itself moves nothing.
+- **(b) PA2:** the two new part entries, ST-F-028 on a3p4 and ST-F-031 on a5p4. Restoring `claim-map.ts` alone gives the old value.
+- **(c) PA4:** the ST-F-015 same-holds check. With the picker change alone, H2 does not move.
+
+Every other unit merged since measured H2 equal to its base: CQ1, NB1, CX1, PW1, RN1, WF1 and CL1.
+
+**Replay** is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
