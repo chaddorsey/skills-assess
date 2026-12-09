@@ -42,7 +42,8 @@ async function boot(page: Page, query: string) {
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("signs=1 with family=1 on A2P1: the chick holds ST-F-007 up on a sign; the pick opens the flood card; Wonder answered; the posing is the sibling's", async ({ page }) => {
+// Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5, "And do 5's suggestions."; docs/completion/020-PA2.md): the switch is an inert no-op, so this path cannot be reached from a page's URL. Skipped; its code is kept for a later removal.
+test.skip("signs=1 with family=1 on A2P1: the chick holds ST-F-007 up on a sign; the pick opens the flood card; Wonder answered; the posing is the sibling's", async ({ page }) => {
   test.setTimeout(LOAD_MS + 240_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));

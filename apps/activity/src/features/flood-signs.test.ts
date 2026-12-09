@@ -9,6 +9,9 @@
 //  - the move label: with a sibling poser the R-card where D7 prefers signs is pose:sibling-sign, checked against the
 //    flood row (contracts FLOOD_SIGN_MOVE), and every card posing of the external is held by a sibling (support
 //    presenter `sibling`); without one, pose:sibling-sign is on no flood menu.
+// Plan 020, unit PA2 (docs/completion/020-PA2.md): `signs=1` is retired (an inert no-op). The cases that mounted the
+// sibling sign from a page's URL are skipped (named edits below); the poser's own cases (createFamilyPoser given flood's
+// table) and the cases without a sibling poser still run; "the switch" now pins the retirement.
 import {
   FLOOD_SIGN_MOVE,
   FLOOD_SIGN_WORDINGS,
@@ -30,7 +33,7 @@ import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { createSurface } from "../surface";
 import type { Actions } from "./actions";
 import { floodSituationsKnownSwitches, mountFloodChooser } from "./engine";
-import { FLOOD_SIGNS_PARAM, floodRunOpen, floodSignsOn, mountFloodStatement } from "./flood-statement";
+import { FLOOD_SIGNS_PARAM, FLOOD_SIGNS_RETIRED, floodRunOpen, floodSignsOn, mountFloodStatement } from "./flood-statement";
 import type { StatementFamily } from "./statement";
 import { createFamilyPoser, signWordsFor } from "./statement-family";
 
@@ -79,12 +82,14 @@ beforeEach(() => {
 const ctxFor = (key = "flooding-model") => ({ sim: (key === "flooding-model" ? floodAdapter : { key }) as never, surface: createSurface(app), debug: {} as Record<string, unknown> as never });
 
 describe("the switch", () => {
-  it("is on only for signs=1", () => {
+  // Plan 020, unit PA2 (named edit; was "is on only for signs=1", with floodSignsOn("?sim=flooding-model&signs=1") true).
+  it("is retired: off for every URL, signs=1 included", () => {
     expect(FLOOD_SIGNS_PARAM).toBe("signs");
     expect(floodSignsOn("")).toBe(false);
     expect(floodSignsOn("?signs=0")).toBe(false);
     expect(floodSignsOn("?signs=true")).toBe(false);
-    expect(floodSignsOn("?sim=flooding-model&signs=1")).toBe(true);
+    expect(floodSignsOn("?sim=flooding-model&signs=1")).toBe(false);
+    expect(floodSignsOn("?sim=flooding-model&signs=1&family=1")).toBe(false);
   });
 });
 
@@ -138,9 +143,11 @@ describe("the switch off gives the old bytes", () => {
     const fs = mountFloodStatement(ctx, r, PAGE, search, withFamily ? fam.family : undefined)!;
     return { ctx, r, fs, fam };
   };
+  // Plan 020, unit PA2 (named edit; added the third case, "signs=1 with a family", which before PA2 mounted the sign).
   for (const [search, withFamily, what] of [
     ["?sim=flooding-model&page=a2p1&statements=1&opening=beside", true, "a family without signs=1"],
     ["?sim=flooding-model&page=a2p1&statements=1&opening=beside&signs=1", false, "signs=1 without a family"],
+    ["?sim=flooding-model&page=a2p1&statements=1&opening=beside&signs=1", true, "signs=1 with a family (retired, PA2)"],
   ] as const) {
     it(`${what}: the page, the debug handle and a posing are exactly as with neither`, () => {
       const base = mountWith("?sim=flooding-model&page=a2p1&statements=1&opening=beside", false);
@@ -159,13 +166,15 @@ describe("the switch off gives the old bytes", () => {
       expect(app.outerHTML).toBe(baseAfter);
       expect(m.r.entries().map(({ seq: _s, at: _a, ...e }) => e)).toEqual(baseEntries);
       expect(m.fam.g.requests).toEqual([]);
-      // signs=1 without a family says why on the debug handle (nothing on the page).
-      expect((m.ctx.debug as Record<string, unknown>).signsRefused).toBe(withFamily ? undefined : "signs=1 is refused: it needs a family on the page (family=)");
+      // signs=1 says why on the debug handle (nothing on the page). Plan 020, unit PA2 (named edit; was "signs=1 is
+      // refused: it needs a family on the page (family=)" for signs=1 without a family): the retirement note.
+      expect((m.ctx.debug as Record<string, unknown>).signsRefused).toBe(search.includes("signs=1") ? FLOOD_SIGNS_RETIRED : undefined);
     });
   }
 });
 
-describe("the page with signs=1 and a family", () => {
+// Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5; features/flood-statement.ts FLOOD_SIGNS_PARAM is an inert no-op), so a page can no longer mount this path from its URL; the case is skipped, its code kept for a later removal.
+describe.skip("the page with signs=1 and a family", () => {
   it("a debug posing is held by a sibling on a sign; no card until the pick; the pick opens the card with the table's words; the answer is tied to the sibling's posing", async () => {
     const ctx = ctxFor();
     const r = newRecord();
@@ -250,7 +259,8 @@ describe("the move label and the external (engine/external/flood.ts with poseByS
   }
   const intentFor = (id: string) => ({ name: floodPosingIntent(id), target: id, rung: 6 });
 
-  it("with a sibling poser: a rule's pick of pose:sibling-sign is carried (form sign), its support's presenter is sibling with the decisionKey, and the posing follows with that support", async () => {
+  // Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5; features/flood-statement.ts FLOOD_SIGNS_PARAM is an inert no-op), so a page can no longer mount this path from its URL; the case is skipped, its code kept for a later removal.
+  it.skip("with a sibling poser: a rule's pick of pose:sibling-sign is carried (form sign), its support's presenter is sibling with the decisionKey, and the posing follows with that support", async () => {
     const r = newRecord();
     const { ext, fam } = external(r, `${ON}&signs=1&family=1`, true);
     const res = ext.carryRule({ pick: { claim: "ST-F-042", move: "pose:sibling-sign" }, intent: intentFor("ST-F-042") }, { decisionKey: "R-card:9", check: "reach", moment: null });
@@ -282,7 +292,8 @@ describe("the move label and the external (engine/external/flood.ts with poseByS
     expect(fam.g.requests).toEqual([]);
   });
 
-  it("a sibling posing refused while a run is open (no D8 pause allowance): one action-rejected, no support", () => {
+  // Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5; features/flood-statement.ts FLOOD_SIGNS_PARAM is an inert no-op), so a page can no longer mount this path from its URL; the case is skipped, its code kept for a later removal.
+  it.skip("a sibling posing refused while a run is open (no D8 pause allowance): one action-rejected, no support", () => {
     const r = newRecord();
     const { ext } = external(r, `${ON}&signs=1&family=1`, true);
     stream(r, started);
@@ -292,7 +303,8 @@ describe("the move label and the external (engine/external/flood.ts with poseByS
     expect(r.entries().filter((e) => e.kind === "action-rejected")).toHaveLength(1);
   });
 
-  it("a recorded proposal's pose:flood-card awaits the sibling: support presenter sibling (source model), then the posing with that support", async () => {
+  // Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5; features/flood-statement.ts FLOOD_SIGNS_PARAM is an inert no-op), so a page can no longer mount this path from its URL; the case is skipped, its code kept for a later removal.
+  it.skip("a recorded proposal's pose:flood-card awaits the sibling: support presenter sibling (source model), then the posing with that support", async () => {
     const r = newRecord();
     const { ext } = external(r, `${ON}&signs=1&family=1`, true);
     const res = await ext.propose({ pick: { claim: "ST-F-042", move: "pose:flood-card" }, intent: intentFor("ST-F-042") });
@@ -357,7 +369,8 @@ describe("the situations on the page (mountFloodChooser with situations=1, signs
     r.start({ storm: 3 }).cut("restart", 120, prefixOf(LONG, 111));
   };
 
-  it("a run cut past the peak: D7's R-card for ST-F-001 is labelled pose:sibling-sign (refused: not a statement of a2p1); ST-F-042's card is held by a sibling, support presenter sibling", async () => {
+  // Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5; features/flood-statement.ts FLOOD_SIGNS_PARAM is an inert no-op), so a page can no longer mount this path from its URL; the case is skipped, its code kept for a later removal.
+  it.skip("a run cut past the peak: D7's R-card for ST-F-001 is labelled pose:sibling-sign (refused: not a statement of a2p1); ST-F-042's card is held by a sibling, support presenter sibling", async () => {
     const r = new LiveRecord(PAGE, "fs1-cut");
     const m = mount(r, `${ON}&signs=1&family=1`, true);
     cut(r);
@@ -391,9 +404,11 @@ describe("the situations on the page (mountFloodChooser with situations=1, signs
     expect(m.fam.g.requests.filter((q) => ["familyEnter", "showSigns"].includes(q.action.type))).toEqual([]);
   });
 
-  it("mountFloodChooser hands the source signPoseable only with a sibling poser (the debug decisions show the label)", () => {
+  // Plan 020, unit PA2 (named edit; was the first case's move "pose:sibling-sign"): with signs=1 retired, the URL that
+  // named it mounts no sibling poser, so the source gets no signPoseable and the label is the page's card.
+  it("mountFloodChooser hands the source signPoseable only with a sibling poser, which signs=1 no longer mounts (the debug decisions show the label)", () => {
     for (const [search, withSigns, move] of [
-      [`${ON}&signs=1&family=1`, true, "pose:sibling-sign"],
+      [`${ON}&signs=1&family=1`, true, "pose:flood-card"],
       [ON, false, "pose:flood-card"],
     ] as const) {
       document.body.replaceChildren((app = document.createElement("div")));

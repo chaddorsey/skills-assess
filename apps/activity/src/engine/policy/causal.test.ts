@@ -257,7 +257,11 @@ describe("row 2 on the terrain page (plan amendment 12)", () => {
   });
 
   it("fires on a run at the starting state that is not a fair test, with the terrain page's own words for the gap", () => {
+    // Plan 020, WF1 (finding 2): not on the page's intended first run (one spark in each zone, the zones as the page
+    // set them), only on a later run that is still not a fair test. Before WF1 this test fired row 2 on the first run.
     const s = new Session("terrain-unfair", RUNG_3);
+    s.run({ zones: [MOUNTAIN_ZONE, MOUNTAIN_ZONE], sparks: [SPARK_A, SPARK_B], preset }, [FLAT_1, FLAT_2]);
+    expect(run(s.entries(), RUNG_3).some((d) => d.row === 2)).toBe(false);
     s.run({ zones: [MOUNTAIN_ZONE, MOUNTAIN_ZONE], sparks: [SPARK_A, SPARK_B], preset }, [FLAT_1, FLAT_2]);
     expect(short(run(s.entries(), RUNG_3))).toEqual([[2, "elicit", "thinking-box", null]]);
     ask(s, "q", Q2);

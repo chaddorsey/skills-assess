@@ -68,6 +68,9 @@
 //    per page, as before: which settings the student can change. Measured by plan 018, unit M0
 //    (docs/completion/018-M0.md): no curriculum page shows the Time Period buttons, yet `time-period` is listed on
 //    every page, as on a2p1 and a4p5; it changes no opportunity (its dimension, materials, is also rain amount's).
+//    Plan 020, unit PA2: a3p4 and a5p4 now show the Time Period buttons (pages.json `timePeriodButtons=true`), so on
+//    those two pages the student can change the time period; their offers are unchanged (time-period was listed
+//    already), and nothing here moved.
 //  Owner's answers, 2026-12-08, verbatim: "1) yes; 2) c; 3) go with your guess" (REVIEW-GUIDE-2026-12-08.md, last
 //  section): the seven offers APPROVED as drafted; C2 (a), time-period kept; C1 (c), built here: a `thinking` switch.
 //  The words box (features/flood-words.ts, `thinking` entries with box "think") is on a page only with `facts=1`, a

@@ -51,6 +51,7 @@ import type { FeatureContext } from "../main";
 import type { Actions } from "./actions";
 import type { StatementPoser } from "./statement";
 import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type FloodStatement } from "./flood-statement";
+import { impliedSwitchOn } from "./situations-implies";
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
 import { curriculumFor, resolveSim } from "../curricula/index";
@@ -358,6 +359,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     ladder: () => plain(e.ladder()),
     decisions: () => plain(e.decisions()),
     fired: () => plain(e.fired()),
+    // Plan 020, WF1: every decision the engine acted on, with why (the statement row's included).
+    trace: () => plain(e.trace()),
     card: () => plain(card.shown()),
     // Unit E8: what an outside model reads, how it answers, and the recorded stand-in.
     snapshot: () => external.snapshot(),
@@ -508,8 +511,10 @@ export { FLOOD_SITUATIONS_PARAM, floodSituationsOn };
 
 // facts=1 and tiers=1, read as features/flood-facts.ts reads them (floodFactsOn, floodTiersOn); not imported, because
 // that module reaches the simulation host, which a page without a simulation frame (and engine.test.ts) cannot load.
-const floodFactsOn = (search: string): boolean => new URLSearchParams(search).get("facts") === "1";
-const floodTiersOn = (search: string): boolean => new URLSearchParams(search).get("tiers") === "1";
+// Plan 020, unit PA2 (fix 5): both are implied by situations=1 unless the URL names them (./situations-implies.ts), so
+// situations=1 alone no longer misses them. Was: each on only with its own `=1`.
+const floodFactsOn = (search: string): boolean => impliedSwitchOn(search, "facts");
+const floodTiersOn = (search: string): boolean => impliedSwitchOn(search, "tiers");
 
 // The switches situations=1 needs, and those missing from `search`.
 export function floodSituationsMissing(search: string): string[] {

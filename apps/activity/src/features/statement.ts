@@ -149,8 +149,13 @@ type PosingRef = Pick<StatementPosedEntry, "seq" | "statementId"> & Partial<Pick
 
 // Plan 010, unit C10: the certainty switch, in the page's style (`tour=1`,
 // `inspect=1`): on only for `certainty=1`. Off by default.
+// Plan 020, unit PA2 (fix 5; the owner, 2026-12-08: "And do 5's suggestions."; the path audit, section 8:
+// `certainty=1` "retire or fold into the notebook (Q2) ... superseded by the claim-attaching design"): RETIRED. An
+// inert no-op: false for every URL, so no page mounts the certainty question. The card's `certainty` option and the
+// answer's optional `certainty` field (evidence/statement.ts) are unchanged, so records that carry one still parse.
+// Was: `new URLSearchParams(search).get(CERTAINTY_PARAM) === "1"`.
 export const CERTAINTY_PARAM = "certainty";
-export const certaintyOn = (search: string): boolean => new URLSearchParams(search).get(CERTAINTY_PARAM) === "1";
+export const certaintyOn = (_search: string): boolean => false;
 
 // Plan 010, unit C10: an answer cites at most two runs.
 export const MAX_CITED_RUNS = 2;

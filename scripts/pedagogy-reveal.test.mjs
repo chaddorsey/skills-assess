@@ -111,7 +111,11 @@ test('availability is what the tables give: literal pages for claims that need a
   assert.deepEqual(fullOn(f, 'ST-F-010'), ['a2p6', 'a3p4', 'a4p5', 'a4p7', 'a5p2', 'a5p4', 'a5p5']); // gauges
   assert.deepEqual(fullOn(f, 'ST-F-019'), ['a4p5', 'a4p7', 'a5p5']); // levees
   assert.deepEqual(fullOn(f, 'ST-F-029'), ['a5p5']); // extreme rain and levees
-  for (const id of ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028', 'ST-F-031']) assert.deepEqual(fullOn(f, id), [], `${id}: no page offers two maps`);
+  // Plan 020, unit PA2 (named edit; was all five claims with fullOn [] "no page offers two maps"): a3p4 and a5p4 show the
+  // Time Period buttons (pages.json timePeriodButtons=true), so they offer every map.
+  for (const id of ['ST-F-014', 'ST-F-015', 'ST-F-027']) assert.deepEqual(fullOn(f, id), ['a3p4', 'a5p4'], `${id}: the two pages with the buttons`);
+  assert.deepEqual(fullOn(f, 'ST-F-028'), ['a5p4']); // extreme rain and every map (a3p4 has no extreme rain: part)
+  assert.deepEqual(fullOn(f, 'ST-F-031'), []); // levees on the future map beside another map: no page offers both
   const d = docOf(W);
   entry(d, 'ST-W-037').availableOn.push({ page: 'a2p3', offers: 'all' });
   has(checkReveal(d, ctxW), /ST-W-037 availableOn differs from the page tables/);
@@ -174,9 +178,12 @@ test('summary counts and the claims no page can reveal', () => {
   // Plan 018 unit 015-F2 (2026-12-05): revealable 23 -> 24 and unknown 7 -> 8: ST-F-042 (ST-F-032's reason), read through the graph after the rain ends.
   // Unit G4 (owner, 2026-12-08, P1 (a): ST-F-044 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was [24, 2, 8, 5] and cannot ['ST-F-035', 'ST-F-036']): cannot 2 -> 3 and unknown 8 -> 9, ST-F-044 (cannotShow, unknown).
   // Unit G4 (owner, 2026-12-08, P2 (a): ST-F-043 a claim record with a Lab reveal entry on a2p5; docs/completion/019-G4.md; was [24, 3, 9, 5] and cannot ['ST-F-035', 'ST-F-036', 'ST-F-044']): cannot 3 -> 4 and unknown 9 -> 10, ST-F-043.
-  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [24, 4, 10, 5]);
+  // Plan 020, unit PA2 (named edit; was [24, 4, 10, 5] and nowhere ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028',
+  // 'ST-F-031']): nowhere 5 -> 1, since a3p4 and a5p4 show the Time Period buttons and reveal ST-F-014, 015, 027 (and
+  // a5p4 ST-F-028) in full.
+  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [24, 4, 10, 1]);
   assert.deepEqual(sf.cannot, ['ST-F-035', 'ST-F-036', 'ST-F-043', 'ST-F-044']);
-  assert.deepEqual(sf.nowhere, ['ST-F-014', 'ST-F-015', 'ST-F-027', 'ST-F-028', 'ST-F-031']);
+  assert.deepEqual(sf.nowhere, ['ST-F-031']);
 });
 
 test('a true claim needs conditions or cannotShow; an unknown claim needs settles; a known one has none', () => {
@@ -250,9 +257,13 @@ test('flood offers are derived from pages.json and the documented defaults', () 
   assert.equal(p.get('a1p7').leveesMax, 0);
   assert.deepEqual(p.get('a5p2').values['rain-amount'], ['light', 'medium', 'heavy', 'extreme']); // default extremeRain true
   assert.deepEqual(p.get('a5p2').values['storm-length'], ['short', 'medium', 'long', 'very long']); // default veryLongStorm true
-  assert.deepEqual(p.get('a5p4').values['time-period'], ['future']);
+  // Plan 020, unit PA2 (named edit; was a5p4 ['future'] and timePeriod 'present' for a3p4, 'future' for a5p4): pages.json
+  // timePeriodButtons=true on a3p4 and a5p4 offers every map; a5p5 still offers only its preset's.
+  assert.deepEqual(p.get('a5p4').values['time-period'], ['past', 'present', 'future']);
+  assert.deepEqual(p.get('a3p4').values['time-period'], ['past', 'present', 'future']);
+  assert.deepEqual(p.get('a5p5').values['time-period'], ['future']);
   assert.equal(p.get('a4p5').leveesMax, 10);
-  assert.deepEqual([...p.values()].map((x) => x.timePeriod), ['past', 'past', 'past', 'present', 'present', 'present', 'present', 'future', 'future']);
+  assert.deepEqual([...p.values()].map((x) => x.timePeriod), ['past', 'past', 'past', 'past, present, future', 'present', 'present', 'present', 'past, present, future', 'future']);
 });
 
 const floodTable = path.join(ROOT, FLOOD_TABLE_FILE);

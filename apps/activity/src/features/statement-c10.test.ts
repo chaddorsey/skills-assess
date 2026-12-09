@@ -192,9 +192,12 @@ describe("C10: two runs in one answer on the card", () => {
 });
 
 describe("C10: the certainty switch", () => {
-  it("is on only for certainty=1", () => {
+  // Plan 020, unit PA2 (named edit; was "is on only for certainty=1", these three URLs true): certainty=1 is RETIRED
+  // (the owner's fix 5; features/statement.ts CERTAINTY_PARAM is an inert no-op). The card's `certainty` option and
+  // the answer's optional field are unchanged (the cases below that pass `certainty: true` to the card still run).
+  it("is retired: off for every URL, certainty=1 included", () => {
     expect(CERTAINTY_PARAM).toBe("certainty");
-    for (const on of ["?certainty=1", "?page=a2p5&engine=causal&certainty=1", "?certainty=1&family=1"]) expect(certaintyOn(on), on).toBe(true);
+    for (const on of ["?certainty=1", "?page=a2p5&engine=causal&certainty=1", "?certainty=1&family=1"]) expect(certaintyOn(on), on).toBe(false);
     for (const off of ["", "?", "?page=a2p5&engine=causal", "?certainty=0", "?certainty=", "?certainty", "?certainty=true", "?certainty=on", "?Certainty=1", "?certainty=2", "?engine=causal&tour=1&opening=modal"]) {
       expect(certaintyOn(off), off).toBe(false);
     }

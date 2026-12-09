@@ -21,16 +21,22 @@ const LOAD_MS = 600_000;
 const SETTLE_MS = 8_000;
 const SHOTS = new URL("../../../docs/completion/018-DF1-shots/", import.meta.url);
 
+// Plan 020, unit PA2 (named edit; was with "facts=1", "tiers=1" after "statements=1", and ending at "attach=1"): facts
+// and tiers are implied by situations=1 (features/situations-implies.ts), so the profile no longer adds them; question=1
+// is appended (the owner's fix 5, "And do 5's suggestions.").
 const FLOOD_ADDED = [
-  "claims=1", "statements=1", "facts=1", "tiers=1", "situations=1", "ask=1", "revisit=1", "glosses=1", "resources=1",
-  "flood-ladder=1", "triads=1", "drafts=1", "open=1", "family=1",
+  "claims=1", "statements=1", "situations=1", "ask=1", "revisit=1", "glosses=1", "resources=1",
+  // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "drafts=1" after "triads=1".
+  "flood-ladder=1", "triads=1", "open=1", "family=1",
   // Plan 019, unit DF3 (proposed named edit; was: the list ending at "family=1").
   "starters=1", "open-statements=1", "nextpage=1",
   // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was: the list ending at "nextpage=1").
   "attach=1",
+  "question=1",
 ];
 // Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
-const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"];
+// Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts=1".
+const WILDFIRE_ADDED = ["engine=causal", "claims=1", "triads=1", "family=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1"];
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
   page.evaluate(([f, a]) => {
@@ -109,7 +115,9 @@ test("flood A2P1 with the profile on: family, tray, column; no error, no refusal
   expect(rejected, JSON.stringify(rejected)).toEqual([]);
   // Plan 019, unit DF3 (proposed named edit, option (a); was toEqual({})): open-statements=1 (OD13 amended) mounts only
   // on the open page and says so on every other page.
-  expect(await refusals(page)).toEqual({ openStatementsRefused: "open-statements=1 is refused: page a2p1 is not an open page of this simulation's curriculum" });
+  // Plan 020, unit PA2 (named edit; was { openStatementsRefused: "open-statements=1 is refused: page a2p1 is not an open page ..." }):
+  // open-statements is read only on the open page (the owner: "agree -- only on open page"), silent elsewhere.
+  expect(await refusals(page)).toEqual({});
   expect(seen.errors).toEqual([]);
   test.info().annotations.push({ type: "console-errors", description: JSON.stringify(seen.consoleErrors) });
   test.info().annotations.push({ type: "record-kinds", description: JSON.stringify(rec.map((e) => e.kind)) });
@@ -148,7 +156,7 @@ test("the URL's family wins over the profile's, and the family is mounted once",
   await bootWildfire(page, "/?page=a2p5&defaults=on&family=chick,rabbit");
   await page.waitForTimeout(SETTLE_MS);
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
-  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"] });
+  expect(defaults).toMatchObject({ on: true, source: "url", added: ["engine=causal", "claims=1", "triads=1", "ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1"] }); // PA2 named edit: was ending "drafts=1"
   expect(new URLSearchParams(defaults.search).getAll("family")).toEqual(["chick,rabbit"]);
   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "rabbit"]);
   expect(await familyMounts(page)).toBe(1);
@@ -160,7 +168,9 @@ test("the URL's family wins over the profile's, and the family is mounted once",
 // each profile after the old ones. Pictures to docs/completion/019-DF3-shots/.
 const DF3_SHOTS = new URL("../../../docs/completion/019-DF3-shots/", import.meta.url);
 // Unit G2d (owner's best-guess instruction 2026-12-07; was ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]).
-const LAB_ADDED = ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1"];
+// Plan 020, unit PA2 (named edit; was with "facts=1", "tiers=1" after "statements=1"): implied by situations=1.
+// Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "drafts=1" after "flood-ladder=1".
+const LAB_ADDED = ["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1"];
 
 // Save in the words box is visible at 1440x900 without scrolling: neither the thinking region nor the window is
 // scrolled, Save lies inside the region's box and the window, and the point at Save's centre is Save.
@@ -190,7 +200,8 @@ test("DF3: flood A2P1 with the whole profile: the starter is shown and Save is i
   await page.waitForFunction(() => !!(window as any).__hazbot?.floodWords && !!(window as any).__hazbot?.savedRuns, undefined, { timeout: 240_000 });
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
   // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was slice(-3) ["starters=1", "open-statements=1", "nextpage=1"]).
-  expect(defaults.added.slice(-4)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1"]);
+  // Plan 020, unit PA2 (named edit; was slice(-4) ending "attach=1"): question=1 appended to flood's profile.
+  expect(defaults.added.slice(-5)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1"]);
   const starter = page.getByTestId("flood-words-starter");
   await expect(starter).toBeVisible({ timeout: 15_000 });
   await page.waitForTimeout(SETTLE_MS);

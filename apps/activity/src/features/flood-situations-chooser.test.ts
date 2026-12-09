@@ -117,15 +117,21 @@ describe("the switches (situations=1)", () => {
     expect(floodSituationsOn(ON)).toBe(true);
     expect(floodSituationsOn("?situations=0")).toBe(false);
     expect(floodSituationsMissing(ON)).toEqual([]);
-    expect(floodSituationsMissing("?situations=1")).toEqual(["claims=1", "statements=1", "facts=1", "tiers=1"]);
-    expect(floodSituationsMissing("?situations=1&claims=1&statements=1&facts=1")).toEqual(["tiers=1"]);
+    // Plan 020, unit PA2 (named edit; was ["claims=1", "statements=1", "facts=1", "tiers=1"] and ["tiers=1"] for the URLs
+    // without facts or tiers): situations=1 implies facts=1 and tiers=1 unless the URL names them.
+    expect(floodSituationsMissing("?situations=1")).toEqual(["claims=1", "statements=1"]);
+    expect(floodSituationsMissing("?situations=1&claims=1&statements=1&facts=1")).toEqual([]);
+    expect(floodSituationsMissing("?situations=1&claims=1&statements=1&facts=1&tiers=0")).toEqual(["tiers=1"]);
+    expect(floodSituationsMissing("?situations=1&facts=0&tiers=")).toEqual(["claims=1", "statements=1", "facts=1", "tiers=1"]);
   });
   it("the situations' page knows statements=1 and family; no recorded file", () => {
     expect(floodSituationsKnownSwitches(ON)).toEqual({ "statements=1": true, family: false, "model=recorded": false });
   });
   const REFUSED: [string, string][] = [
-    ["?sim=flooding-model&page=a2p1&situations=1", "situations=1 is refused: it needs claims=1, statements=1, facts=1, tiers=1 as well"],
-    ["?sim=flooding-model&page=a2p1&situations=1&claims=1&statements=1&facts=1", "situations=1 is refused: it needs tiers=1 as well"],
+    // Plan 020, unit PA2 (named edit; was the first URL refused for "claims=1, statements=1, facts=1, tiers=1" and the
+    // second "...&facts=1" with no tiers): facts and tiers are implied by situations=1, so they are named off here.
+    ["?sim=flooding-model&page=a2p1&situations=1&facts=0&tiers=0", "situations=1 is refused: it needs claims=1, statements=1, facts=1, tiers=1 as well"],
+    ["?sim=flooding-model&page=a2p1&situations=1&claims=1&statements=1&facts=1&tiers=0", "situations=1 is refused: it needs tiers=1 as well"],
     [`${ON}&model=recorded:flood-demo-a2p1`, "situations=1 is refused with model=: the flood chooser takes one source, the situations table or a recorded file"],
   ];
   for (const [url, reason] of REFUSED) {
@@ -351,9 +357,12 @@ describe("at mount, the record so far is replayed and nothing is carried out aga
 describe("facts=1 and tiers=1 are read as flood-facts.ts reads them", () => {
   it("the same answer on each switch form", async () => {
     const { floodFactsOn, floodTiersOn } = await import("./flood-facts");
+    // Plan 020, unit PA2 (named edit; was floodFactsOn(q) and floodTiersOn(q) on `q` alone): both readers are asked of the
+    // same URL, which carries situations=1, now that situations=1 implies them.
     for (const q of ["?facts=1&tiers=1", "?facts=0&tiers=1", "?facts=1", "?tiers=true", ""]) {
-      const missing = floodSituationsMissing(`?situations=1&claims=1&statements=1&${q.slice(1)}`);
-      expect([missing.includes("facts=1"), missing.includes("tiers=1")], q).toEqual([!floodFactsOn(q), !floodTiersOn(q)]);
+      const url = `?situations=1&claims=1&statements=1&${q.slice(1)}`;
+      const missing = floodSituationsMissing(url);
+      expect([missing.includes("facts=1"), missing.includes("tiers=1")], q).toEqual([!floodFactsOn(url), !floodTiersOn(url)]);
     }
   });
 });

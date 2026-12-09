@@ -69,7 +69,8 @@
       "activeTab": "graph",
       "extremeRain": "false",
       "view3d": "true",
-      "veryLongStorm": "false"
+      "veryLongStorm": "false",
+      "timePeriodButtons": "true"
     }
   },
   {
@@ -138,7 +139,8 @@
       "extremeRain": "true",
       "preset": "future",
       "view3d": "true",
-      "rainStrength": "[0.0025,0.005,0.0125,0.01]"
+      "rainStrength": "[0.0025,0.005,0.0125,0.01]",
+      "timePeriodButtons": "true"
     }
   },
   {

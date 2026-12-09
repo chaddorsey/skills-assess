@@ -279,7 +279,8 @@ describe("mountStatement", () => {
     expect(poser.card.shown()).toMatchObject({ statementId: A });
   });
 
-  it("with the family: a sibling poses; `poseByFamily(id)` takes the same path with no support, and the card waits for the pick", async () => {
+  // Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5; features/statement-family.ts SIGNS_PARAM is an inert no-op), so the one-sign poser cannot be mounted from a page's URL; skipped, its code kept for a later removal.
+  it.skip("with the family: a sibling poses; `poseByFamily(id)` takes the same path with no support, and the card waits for the pick", async () => {
     const debug: Record<string, unknown> = {};
     const requests: ActionRequest[] = [];
     const dispatch = (request: ActionRequest) => {

@@ -1,7 +1,8 @@
 import type { FrameVariable } from "@hazbot/contracts";
 
-// What facts need to know about a page (a simulation rung), for the two pages
-// this pass targets (plan "Scope"). Keyed by rung id (apps/activity/src/rungs/rungs.json).
+// What facts need to know about a page (a simulation rung), for the pages
+// the causal policy reads: the two of the first pass (plan "Scope") and the
+// wind page a2p4 (plan 020, unit WF1). Keyed by rung id (apps/activity/src/rungs/rungs.json).
 //
 // Sources:
 //  - target variable: docs/research/pedagogy/12-presets.md §5.1 (from
@@ -43,6 +44,23 @@ export const PAGES: { readonly [id: string]: PageInfo } = {
       wind: { speed: 0, direction: 0 },
     },
     targetValues: DROUGHT_0_2,
+  },
+  // Plan 020, unit WF1 (docs/completion/020-WF1.md): the wind page, rung 2. Same preset as rung 1
+  // (12-presets.md §3.2 line 284: `plainsTwoZone`, P/S/Mild twice, 0 MPH from N, no preset sparks). Wind is
+  // one value for the whole map, so the page compares runs (compare.ts fairTestAcrossRuns). The two values
+  // the page names: the snapshot's 0 mph and the 20 mph it asks for (PAGES.md a2p4), in MPH as shown.
+  a2p4: {
+    id: "a2p4",
+    name: "rung 2",
+    target: "wind-speed",
+    start: {
+      zones: [
+        { terrain: "Plains", vegetation: "Shrub", drought: "Mild Drought" },
+        { terrain: "Plains", vegetation: "Shrub", drought: "Mild Drought" },
+      ],
+      wind: { speed: 0, direction: 0 },
+    },
+    targetValues: ["0", "20"],
   },
   a2p5: {
     id: "a2p5",
