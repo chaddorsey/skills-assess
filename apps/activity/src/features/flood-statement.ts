@@ -97,7 +97,7 @@
 //    of each companion (`companionItemChoices`), labelled by that simulation's member (`card.choiceLabel`: the Lab's
 //    draft row W-CH-lab-run) and cited as `{kind: "item", item}`. A companion whose label may not be shown (a draft
 //    without drafts=1) offers nothing. Without a companion the picker is flood's, unchanged.
-import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type ClaimMap, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type ClaimMap, type Curriculum, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
 import { deriveRunCores } from "../evidence/runs";
 import { setupsOf, setupView } from "../evidence/frames";
 import { shelf } from "../evidence/saved";
@@ -112,7 +112,7 @@ import { floodRunOpen } from "../sims/flooding-model/run-open";
 import { deriveRevisits, revisitBasis, type RevisitLink } from "../sims/flooding-model/facts/snapshot";
 import type { FeatureContext } from "../main";
 import { openingForm } from "./opening";
-import { draftMembersRefusal } from "./scaffold-words";
+import { draftMembersRefusal, unfinishedRunLabel, type UnfinishedRunKind } from "./scaffold-words";
 import { certaintyOn, type CardView, type RevisitView, type RunChoice, type StatementCard, type StatementFamily } from "./statement";
 import { createFamilyPoser, createTriadPoser, triadsDebug, triadsOn, type FamilyPosing, type TriadPoser } from "./statement-family";
 import { runLabel } from "./thinking";
@@ -157,17 +157,100 @@ export function bearsOnRunsOf(curriculum: { readonly claims?: { readonly map: Pi
 // for flood (run-data.ts `format`), the set-up part only.
 const SETUP_LINES = new Set(["rain", "storm", "starting water level", "time period", "levees at start"]);
 
+// A run's set-up line, from its record (the inspector's lines, the set-up part only).
+const setupLine = (run: Parameters<typeof floodRunData.format>[0]): string =>
+  floodRunData
+    .format(run)
+    .filter((l) => SETUP_LINES.has(l.label))
+    .map((l) => `${l.label} ${l.value}`)
+    .join(", ");
+
 // The completed flood runs in the record, as the card's picker offers them.
 export function floodRunChoices(entries: readonly EvidenceEntry[]): RunChoice[] {
   return deriveRunCores(entries, floodRunLifecycle).map(({ core, start, end }) => {
     const run = floodRunData.record(core, floodRunData.readSetup(start.data), floodRunData.readOutcome(end.data));
-    const description = floodRunData
-      .format(run)
-      .filter((l) => SETUP_LINES.has(l.label))
-      .map((l) => `${l.label} ${l.value}`)
-      .join(", ");
-    return { run: core.run, label: runLabel(core.run), description };
+    return { run: core.run, label: runLabel(core.run), description: setupLine(run) };
   });
+}
+
+// ---- Plan 020, unit PA4: the unfinished run that raised a card ------------------------------------------------------
+// The owner's answer of 2026-12-08 ("1) agree", on the PA0 path audit's browser finding 1: "No run has finished yet, so
+// there is no run to point to" on a card posed at a pause past the peak), read with plan 018 D2 (approved): the picker
+// offers the paused or cut run that raised the card, labelled unfinished, cited as `runPoint` (contracts engine.ts).
+// The run that raised the card is the run of the page's own simulation OPEN when the card was posed: the posing rules
+// let a card come while a run is open only when it is paused past the peak (D8, `floodPoseProblem`), so that run is
+// the paused one. Then, read over the whole record:
+//  - it later completed: null (it is offered as a completed run, by its number, as before);
+//  - it is still open (paused, or running again): "stopped" (W15-stopped), at the latest pause before the posing;
+//  - it was cut (Restart, Reload, the top bar's reload, a load of the page): "ended early" (W15-ended-early), at the
+//    entry that ended it; the day is that entry's `outcome.timeInDays`, or, when it carries none (a load), the pause's.
+// No run open at the posing, or no pause of it before the posing (the debug handle can pose while a run is running):
+// null. `n` is the number the run would have had: one more than the runs completed before it started (so a paused run
+// that then completes keeps its number; a cut run shares it with the next run to complete; see
+// docs/completion/020-PA4.md). `length` is the run's `simulationLength`; the day is given to one decimal place;
+// `setup` is the completed runs' set-up line. The words are the approved rows W15-stopped and W15-ended-early, through
+// the page's curriculum (scaffold-words.ts `unfinishedRunLabel`); when they may not be shown, null. Entries of a
+// companion's frame are not read.
+export function floodUnfinishedRun(search: string, curriculum: Pick<Curriculum, "wording" | "wordingVariants">): (entries: readonly EvidenceEntry[], posedSeq: number) => RunChoice | null {
+  return (entries, posedSeq) => {
+    const tracker = floodRunLifecycle.create();
+    let completed = 0;
+    let n = 0;
+    let open: number | null = null;
+    let start: Extract<EvidenceEntry, { kind: "student-event" }> | null = null;
+    let stop: Extract<EvidenceEntry, { kind: "student-event" }> | null = null;
+    let end: EvidenceEntry | null = null;
+    for (const e of entries) {
+      if (e.kind === "session") {
+        const t = tracker.observeSession?.(e.seq);
+        if (open === null || t?.kind !== "abandoned" || t.startedSeq !== open) continue;
+        if (e.seq < posedSeq) {
+          open = null;
+          start = null;
+          stop = null;
+          continue;
+        }
+        end = e;
+        break;
+      }
+      if (e.kind !== "student-event" || e.frame !== undefined) continue;
+      const t = tracker.observe(e.name, e.data, e.seq);
+      if (e.seq < posedSeq) {
+        if (t.kind === "completed") completed++;
+        if (t.kind === "started") {
+          open = t.startedSeq;
+          start = e;
+          stop = null;
+          n = completed + 1;
+        }
+        if ((t.kind === "completed" || t.kind === "abandoned") && t.startedSeq === open) {
+          open = null;
+          start = null;
+          stop = null;
+        }
+        if (open !== null && e.name === "SimulationStopped") stop = e;
+        continue;
+      }
+      if (open === null) return null;
+      if (t.kind === "completed" && t.startedSeq === open) return null;
+      if (t.kind === "abandoned" && t.startedSeq === open) {
+        end = e;
+        break;
+      }
+    }
+    if (open === null || start === null || stop === null) return null;
+    const setup = floodRunData.readSetup(start.data);
+    const stopDay = floodRunData.readOutcome(stop.data).timeInDays;
+    const endDay = end !== null && end.kind === "student-event" ? floodRunData.readOutcome(end.data).timeInDays : null;
+    const kind: UnfinishedRunKind = end === null ? "stopped" : "ended-early";
+    const at = kind === "stopped" ? stopDay : (endDay ?? stopDay);
+    if (at === null || setup.simulationLength === null) return null;
+    const record = floodRunData.record({ run: n, rung: start.rung, startedSeq: start.seq, endedSeq: (end ?? stop).seq, supports: [] }, setup, floodRunData.readOutcome(null));
+    // The day to one decimal place (the record's `timeInDays` is a fraction of a day: 101 hours is 4.2083...).
+    const w = unfinishedRunLabel(kind, { n, at: Math.round(at * 10) / 10, length: setup.simulationLength, setup: setupLine(record) }, search, curriculum);
+    if (w === null) return null;
+    return { run: n, label: w.draft ? `${w.text} [draft]` : w.text, description: "", point: { startedSeq: start.seq, atSeq: (end ?? stop).seq } };
+  };
 }
 
 // Plan 016, unit L6c (b): a companion simulation on the page, as the picker reads it: its key (the `frame` its entries
@@ -530,6 +613,9 @@ export function mountFloodStatement(
   const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : statements.table, {
     certainty: certaintyOn(search),
     runChoices,
+    // Plan 020, unit PA4: the paused or cut run that raised the card, on flood's own table (not the Lab face's: its
+    // members give no run length or pause day, and its cards are not posed at a pause).
+    ...(members === undefined ? { unfinishedRun: floodUnfinishedRun(search, curriculum) } : {}),
     // Plan 018, I2: only with ask=1.
     // Plan 019, unit G2d (the common-framework rule): whether a run can bear on the statement is read over the page's
     // curriculum's claims map (statement-mount.ts `bearsOnRunsIn`), so the Lab face's card reads the Lab's map (where

@@ -111,8 +111,9 @@ export function scaffoldWordingVariant(
 // read "day {d} of {length}"; wildfire's names W15-W-stopped and W15-W-ended-early, so its runs read "hour {h} of
 // {length}". Nothing here names a simulation: the unit is in the row's words, and `at` and `length` are the run's time
 // and length in the simulation's own unit (flood's run data: days; wildfire's: hours), filling {d} or {h} alike. Null
-// when the words may not be shown. NOT YET ON A PAGE: the picker's unfinished-run entries (statement.ts
-// `EvidenceChoicesOptions.unfinishedRuns`, typed `never`) need seen-enough moments and are not built on any simulation.
+// when the words may not be shown. Plan 020, unit PA4: ON A PAGE for flood: the picker's entry for the paused or cut
+// run that raised the card (flood-statement.ts `floodUnfinishedRun`, the card's option `unfinishedRun`). Wildfire's
+// card does not pass one (docs/completion/020-PA4.md: its engine poses no statement while a run is open).
 export type UnfinishedRunKind = "stopped" | "ended-early";
 export const UNFINISHED_RUN_ROWS: Readonly<Record<UnfinishedRunKind, string>> = { stopped: "W15-stopped", "ended-early": "W15-ended-early" };
 export interface UnfinishedRun {

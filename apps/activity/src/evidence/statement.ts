@@ -62,6 +62,12 @@ type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 //    `runPoint`). A later item kind (an annotated snapshot, the owner's example) adds its own rule here. Completion
 //    is checked only where the frames' lifecycles are known (the record's append, evidence/record.ts); a record file
 //    being read (export.ts parseExport) checks the shelf and the item kind only.
+//  - plan 020, unit PA4 (plan 018 D2; contracts engine.ts `runPoint`): an evidence reference may be
+//    `{kind: "runPoint", startedSeq, atSeq}`, an UNFINISHED run of the page's own simulation (paused, or cut by Restart,
+//    Reload or a load), which has no run number. Here: two seqs, `atSeq` not before `startedSeq`; rebuilt as
+//    `{kind, startedSeq, atSeq}`. Against the record (statementRunPointProblem): both seqs name entries, the start a
+//    student-event of the page's simulation; on the record's append (lifecycles known) that event opened a run that is
+//    not completed. A completed run is still cited only as `run`.
 // Only `statement` entries are looked at; every other kind passes untouched,
 // so nothing about how an existing kind is written or read changes.
 
@@ -89,6 +95,45 @@ function refProblem(ref: unknown, i: number): string | null {
   if (ref.kind === "run" && !isSeq(ref.run)) return `evidence[${i}] is a run reference without a run number`;
   // Plan 016, unit L6c (b).
   if (ref.kind === "item" && !isText(ref.item)) return `evidence[${i}] is an item reference without an item id`;
+  // Plan 020, unit PA4 (contracts engine.ts `runPoint`): an unfinished run, by the seq that opened it and the seq of
+  // the point cited (a pause or the run's end), which cannot come before the start.
+  if (ref.kind === "runPoint") {
+    if (!isSeq(ref.startedSeq) || !isSeq(ref.atSeq)) return `evidence[${i}] is a run point without startedSeq and atSeq`;
+    if ((ref.atSeq as number) < (ref.startedSeq as number)) return `evidence[${i}] is a run point whose atSeq comes before its startedSeq`;
+  }
+  return null;
+}
+
+// Plan 020, unit PA4: why the run points of `x` (a statement answer) cannot follow `earlier`; null when they can, or
+// when it cites none. Each names entries in the record: `startedSeq` a student-event of the page's own simulation (no
+// `frame`) and `atSeq` an entry at or after it. With `lifecycles` (the record's append), the run that opened at
+// `startedSeq` must be a run of the page's simulation (its lifecycle opened one there) that is NOT completed before the
+// answer: a completed run is cited by its number (`run`), so a run point is only ever an unfinished run.
+export function statementRunPointProblem(x: Record<string, unknown>, earlier: readonly EvidenceEntry[], lifecycles?: FrameLifecycles): string | null {
+  if (!Array.isArray(x.evidence)) return null;
+  const refs = x.evidence as unknown[];
+  if (!refs.some((r) => isRecord(r) && r.kind === "runPoint")) return null;
+  const lifecycle = lifecycles?.(null);
+  const own = earlier.filter((e) => !(e.kind === "student-event" && e.frame !== undefined));
+  for (let i = 0; i < refs.length; i++) {
+    const r = refs[i];
+    if (!isRecord(r) || r.kind !== "runPoint") continue;
+    const start = own.find((e) => e.seq === r.startedSeq);
+    if (start === undefined || start.kind !== "student-event") return `evidence[${i}] names startedSeq ${String(r.startedSeq)}, which is no event of the page's simulation in the record`;
+    if (!earlier.some((e) => e.seq === r.atSeq)) return `evidence[${i}] names atSeq ${String(r.atSeq)}, which is not in the record`;
+    if (lifecycles === undefined) continue;
+    if (!lifecycle) return `evidence[${i}] is a run point on a simulation with no run lifecycle`;
+    const tracker = lifecycle.create();
+    let opened = false;
+    for (const e of own) {
+      if (e.kind === "session") tracker.observeSession?.(e.seq);
+      if (e.kind !== "student-event") continue;
+      const t = tracker.observe(e.name, e.data, e.seq);
+      if (t.kind === "started" && t.startedSeq === r.startedSeq) opened = true;
+      if (t.kind === "completed" && t.startedSeq === r.startedSeq) return `evidence[${i}] is a run point on a completed run (cite it as a run)`;
+    }
+    if (!opened) return `evidence[${i}] names startedSeq ${String(r.startedSeq)}, which opened no run`;
+  }
   return null;
 }
 
@@ -208,7 +253,7 @@ export function statementLinkProblem(x: unknown, earlier: readonly EvidenceEntry
   if (posing.statementId !== x.statementId) {
     return `posedSeq ${String(x.posedSeq)} poses ${posing.statementId}, not ${String(x.statementId)}`;
   }
-  return statementItemProblem(x, earlier, lifecycles);
+  return statementItemProblem(x, earlier, lifecycles) ?? statementRunPointProblem(x, earlier, lifecycles);
 }
 
 function signLinkProblem(x: Record<string, unknown>, earlier: readonly EvidenceEntry[]): string | null {
@@ -254,7 +299,10 @@ export function orderedStatement(x: StatementDraft): object {
     posedSeq: x.posedSeq,
     response: x.response,
     // Plan 016, unit L6c (b): an item reference keeps its id; every other kind is written exactly as before.
-    evidence: x.evidence.map((r) => (r.kind === "run" ? { kind: r.kind, run: r.run } : r.kind === "item" ? { kind: r.kind, item: r.item } : { kind: r.kind })),
+    // Plan 020, unit PA4: a run point keeps its two seqs.
+    evidence: x.evidence.map((r) =>
+      r.kind === "run" ? { kind: r.kind, run: r.run } : r.kind === "item" ? { kind: r.kind, item: r.item } : r.kind === "runPoint" ? { kind: r.kind, startedSeq: r.startedSeq, atSeq: r.atSeq } : { kind: r.kind },
+    ),
     // Plan 018, unit I1: only on an uncited answer, so every other answer keeps its bytes.
     ...("noEvidence" in x ? { noEvidence: x.noEvidence } : {}),
     prediction:
