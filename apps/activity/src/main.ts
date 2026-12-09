@@ -30,6 +30,7 @@ import { busyOf, mountOpening } from "./features/opening";
 import { prepareContextReopen } from "./features/context";
 import { mountFloodStatement } from "./features/flood-statement";
 import { mountClaimDock } from "./features/claim-dock";
+import { mountClaimTest } from "./features/claim-test";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountLabFacts } from "./features/lab-facts";
 import { mountFloodWords } from "./features/flood-words";
@@ -371,6 +372,10 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     // (features/claim-dock.ts). Without the notebook it returns null and the card stays in the column. Debug:
     // __hazbot.claimDock.
     if (floodStatement?.card) mountClaimDock({ search, notebook, column: left, root: surface.root, simSlot: surface.simSlot, card: floodStatement.card, debug });
+    // Plan 021, unit OX9: "Test this" on an answered statement card, opening a new "I think" card in "My claims", only
+    // with the claim cards mounted and the W-CT words shown here (all draft: drafts=1); otherwise nothing changes
+    // (features/claim-test.ts). Debug: __hazbot.claimTest, __hazbot.claimTestRefused.
+    if (floodStatement?.card && floodWords?.cards) mountClaimTest({ search, card: floodStatement.card, cards: floodWords.cards, notebook, debug });
   }
   // Plan 019, unit F6 (OD10): the student's "Next page" control on a simulation with no engine whose curriculum has a
   // page order (flood: Concord's order, curricula/geo-flood-678), only when the URL carries nextpage=1
