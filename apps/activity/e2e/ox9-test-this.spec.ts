@@ -5,11 +5,11 @@
 // page may pose a card. The posing is made through the debug handle (flood has no engine); everything after it is the
 // student's.
 //
-//  1. Posed ST-F-026: no "Test this" while unanswered. The student presses Wonder and saves a prediction: "Test this
+//  1. Posed ST-F-005: no "Test this" while unanswered. The student presses Wonder and saves a prediction: "Test this
 //     [draft]" shows beside Close.
 //  2. Pressed: the notebook's "My claims" tab is open; a new "I think" card is first in the pinned strip, its box empty
 //     and focused, the statement's approved words shown read only above it. Picture 01.
-//  3. The student writes and saves: one new `thinking` entry, version 1, think form, `from: "ST-F-026"`, their words
+//  3. The student writes and saves: one new `thinking` entry, version 1, think form, `from: "ST-F-005"`, their words
 //     only (the statement's words appear in no thinking entry). The card is pinned as an "I think". Picture 02.
 // Pictures into docs/completion/021-OX9-shots/.
 import type { Page } from "@playwright/test";
@@ -23,7 +23,9 @@ const STEP_MS = 60_000;
 const SHOTS = new URL("../../../docs/completion/021-OX9-shots/", import.meta.url);
 const URL_A2P1 = "/?sim=flooding-model&page=a2p1&statements=1&facts=1&attach=1&drafts=1&notebook=1&question=1";
 const PREFIX = "hazbot.evidence.flooding-model.v1.";
-const ST = "ST-F-026";
+// Fixed after the one browser run: ST-F-026 is not a statement of a2p1 (its pages are a5p2), so the debug pose was refused
+// there; ST-F-005 is a2p1's, as cc1-cards poses it.
+const ST = "ST-F-005";
 const WORDS = FLOOD_STATEMENTS.find((s) => s.id === ST)!.words;
 
 const STREAM = readFileSync(new URL("../../../fixtures/flooding-model/runs-start-end.jsonl", import.meta.url), "utf8")
