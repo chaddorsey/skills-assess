@@ -357,3 +357,19 @@ on the open page the student writes it (or picks one)"; the owner's request, "In
 pose it"). No question is drafted for it here. Whether the open page also offers the five activity questions above as
 ones the student may pick is open (plan 020 section A says "or picks one"); it is Q1's to raise with the owner, and is
 not decided on this sheet.
+
+## Owner's answers (2026-12-08, verbatim) — APPROVED
+
+> Change 3 to "What makes floods change as a town grows into a city?" and 4 to the "What harm..." question. The others are good as your best guess draft. And yes, on the open page, we should supply questions for the student to choose from.
+
+The approved central questions, which supersede the "PROPOSED" state above:
+
+| Activity | Approved question |
+|---|---|
+| 1, Go with the Flow | Why do some places along a river flood while others stay dry? |
+| 2, Here Comes the Flood | What causes floods to be different sizes? |
+| 3, Permeability Problems | What makes floods change as a town grows into a city? *(the owner's own wording)* |
+| 4, Flood Hazards | What harm can floods do, and how can people reduce it? *(Alt 1)* |
+| 5, Future Floods | How might flood risk for Silver City's people change in the next 100 years? |
+
+**The open page:** the student chooses from supplied questions. The orchestrator reads "supply questions" as the five approved questions above. Whether the student may also write their own on the open page is not yet ruled; plan 020 section A says "the student writes it (or picks one)".
