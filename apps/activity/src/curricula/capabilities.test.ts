@@ -366,6 +366,42 @@ export const afterDF3: { readonly [K in Key]: Capabilities } = {
   },
 };
 
+// Plan 022, unit ER2 (named edit, P11: "capabilities.test.ts (a row for the key)"; was: no row). The Evolution
+// Readiness row at ER2: the bridge, Hazbot, the family and the actions on its anchors (contracts ER_ANCHORS) are
+// on-capable; it has no scripts, no engine, no curriculum (the parallel session's, plan 022 section 6), no facts, no run
+// phase or run record, no page switch and no defaults profile entry. The four keys above (KEYS, TODAY, the after-*
+// tables) are the retrofit's own record and are kept as they were; this row is pinned beside them. ER3 and ER4 change it
+// by named edits.
+export const afterER2EvolutionReadiness: Capabilities = {
+  bridge: ON,
+  hazbot: ON,
+  actions: ON,
+  family: ON,
+  scripts: no("scripts"),
+  opening: no("curriculum.opening"),
+  "page-tour": no("scripts tour-<page>"),
+  "affordance-tour": no("curriculum.claims"),
+  "causal-engine": no("engine"),
+  "thinking-frames": no("engine"),
+  "engine-statement-card": no("engine"),
+  "saved-runs": no("runRecord", "runPhase"),
+  "page-change": no("curriculum.pageOrder"),
+  "statement-card": no("curriculum.statements", "facts"),
+  "engine-triads-signs": no("engine"),
+  resources: no("curriculum.resources", "facts"),
+  situations: no("curriculum.situations", "curriculum.claims", "facts"),
+  "wordless-ladder": no("curriculum.ladder", "facts"),
+  "facts-tiers": no("facts"),
+  "words-box": no("facts"),
+  glosses: no("curriculum.glosses", "facts"),
+  claims: no("curriculum.claims"),
+  wording: no("curriculum.wording"),
+  "open-page": no("pages.behindSwitch"),
+  inspector: part("engine"),
+  defaults: no("defaults profile entry"),
+  companion: no("curriculum.companions"),
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -394,14 +430,21 @@ describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
     for (const k of KEYS) expect(Object.keys(afterRetrofit[k])).toEqual([...FEATURES]);
   });
 
-  it("covers exactly the registry's four simulations", () => {
-    expect(Object.keys(SIMS).sort()).toEqual([...KEYS].sort());
+  // Plan 022, unit ER2 (named edit, P11; was: it("covers exactly the registry's four simulations") with
+  // `toEqual([...KEYS].sort())`): the registry's five, the four of KEYS and evolution-readiness.
+  it("covers exactly the registry's five simulations (the four of KEYS, and evolution-readiness)", () => {
+    expect(Object.keys(SIMS).sort()).toEqual([...KEYS, "evolution-readiness"].sort());
   });
 
   it("pins today's statuses for wildfire-model", () => pinsToday(0));
   it("pins today's statuses for flooding-model", () => pinsToday(1));
   it("pins today's statuses for connected-bio-spaces", () => pinsToday(2));
   it("pins today's statuses for lab", () => pinsToday(3));
+  // Plan 022, unit ER2 (named edit, P11; was: no test): the Evolution Readiness row, status and missing.
+  it("pins today's statuses for evolution-readiness", () => {
+    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterER2EvolutionReadiness]);
+    expect(Object.keys(afterER2EvolutionReadiness)).toEqual([...FEATURES]);
+  });
 
   it("the table after the retrofit has today's statuses (the retrofit changes no behaviour)", () => {
     for (const [i, key] of KEYS.entries()) {

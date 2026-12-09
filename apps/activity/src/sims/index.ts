@@ -7,6 +7,7 @@ import { WILDFIRE_KEY, wildfireAdapter } from "./wildfire-model/adapter";
 import { FLOOD_KEY, floodAdapter } from "./flooding-model/adapter";
 import { CBIO_KEY, cbioAdapter } from "./connected-bio-spaces/adapter";
 import { LAB_KEY, labAdapter } from "./lab/adapter";
+import { ER_KEY, erAdapter } from "./evolution-readiness/adapter";
 
 export const DEFAULT_SIM_KEY = WILDFIRE_KEY;
 
@@ -14,6 +15,9 @@ export const SIMS: { readonly [key: string]: SimAdapter } = {
   [WILDFIRE_KEY]: wildfireAdapter,
   [FLOOD_KEY]: floodAdapter,
   [CBIO_KEY]: cbioAdapter,
+  // Plan 022, unit ER2: the Evolution Readiness simulations (`?sim=evolution-readiness&page=<incarnation id>`). Placed
+  // before the Lab so that the Lab stays the last key (sims/lab/adapter.test.ts pins `SIM_KEYS.at(-1)` to "lab").
+  [ER_KEY]: erAdapter,
   // Plan 016, unit L0: the Lab water model, stand-alone (`?sim=lab&page=a2p5|a3p2`).
   [LAB_KEY]: labAdapter,
 };

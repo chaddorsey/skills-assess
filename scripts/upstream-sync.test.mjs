@@ -229,3 +229,12 @@ test('the real lock pins the Lab water model with exactly the three submodules i
   assert.deepEqual(Object.keys(lock.lab.submodules).sort(), ['lib/agentscript', 'lib/iframe-phone', 'lib/shutterbug.js']);
   assert.deepEqual(readdirSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'patches', 'lab')), ['0001-local-jquery.patch', '0002-seeded-draws.patch']); // Plan 016 L6 (named by the orchestrator, 2026-12-07; was ['0001-local-jquery.patch'])
 });
+
+// Plan 022, unit ER0 (K1): the Evolution Readiness models and, as a reference only, the library
+// source, at the commits of plan 022 section 1. No patch exists yet (K6 names three, written later).
+test('the real lock pins evolution-readiness and populations-js at plan 022\'s commits', () => {
+  const lock = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'upstream.lock.json'), 'utf8'));
+  assert.deepEqual(lock['evolution-readiness'], { url: 'https://github.com/concord-consortium/populations-models.git', commit: '867018e52db0fbb886c4e8dc91b96006390d94c6' });
+  assert.deepEqual(lock['populations-js'], { url: 'https://github.com/concord-consortium/populations.js.git', commit: '604c76a026d185f57f4151dce77db85dc4061508' });
+  assert.equal(readLock(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'upstream.lock.json'), 'evolution-readiness').commit, '867018e52db0fbb886c4e8dc91b96006390d94c6');
+});
