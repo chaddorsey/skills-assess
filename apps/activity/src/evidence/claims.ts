@@ -8,7 +8,8 @@
 //  - the folds the notebook's claim cards read: the statements of a record (`claimsOf`), each statement's own view of
 //    the record (`claimView`, so the thinking box's pure functions and the attach control work per statement), its
 //    evidence, where it is attached, the sub-questions;
-//  - the plans the cards append: a new statement, an edit, "Still investigating", "Make this a Claim", attach and detach.
+//  - the plans the cards append: a new statement, an edit, "Still investigating", "Make this a Claim", attach and detach;
+//    and (plan 021, unit OX9) "Test this": a new "I think" statement linked to an answered pushed card by `from`.
 //
 // A `thinking` entry with no `claim` is the page's single idea, exactly as before CL1: nothing here reads it as a
 // statement, and every reader that read it before reads it unchanged.
@@ -282,6 +283,56 @@ export function planNewClaim(entries: readonly EvidenceEntry[], c: ClaimContent)
   };
 }
 
+// ---- "Test this" (plan 021, unit OX9; docs/completion/021-OX9.md) -----------------------------------------------------
+//
+// The owner (OX-D13, 2026-12-09, verbatim): "Pushed cards should be able to be testable as well -- a student may wonder
+// or not know about a pushed claim and want/need to test it out." An answered pushed card offers "Test this"; the student
+// writes the idea in their own words and it is saved as a new "I think" statement whose version 1 carries
+// `from: <statement id>`. The statement's approved words are shown beside the box but never written (CQ1's rule): only
+// the student's words and the id are recorded. Later versions do not repeat `from`; the link is the statement's first
+// version's (`claimFrom`).
+
+export interface TestContent {
+  // The student's own words.
+  readonly text: string;
+  // The id of the answered statement the card was taken up from.
+  readonly from: string;
+}
+
+// A new "I think" statement from "Test this": version 1 of a new id, in the think form, with `from`, no evidence and no
+// starter (the box is free text). Null for blank words or a blank id.
+export function planTestClaim(entries: readonly EvidenceEntry[], c: TestContent): ThinkingDraft | null {
+  const text = textOf(c.text);
+  if (text === "" || typeof c.from !== "string" || c.from === "") return null;
+  return {
+    kind: "thinking",
+    box: "think",
+    version: 1,
+    previousSeq: null,
+    text,
+    because: "",
+    frame: null,
+    evidence: [],
+    ideaSource: "student",
+    kept: false,
+    claim: nextClaimId(entries),
+    form: "think",
+    from: c.from,
+  };
+}
+
+// The statement id a student's statement was taken up from by "Test this" (its first version's `from`), or null.
+export function claimFrom(entries: readonly EvidenceEntry[], claim: string): string | null {
+  const first = claimVersions(entries, claim)[0];
+  return first?.from ?? null;
+}
+
+// Whether the record holds an answer to a posing of statement `id` (any response: Agree, Disagree, Wonder, the opinion
+// answer, an uncited one). "Test this" is offered only on an answered card, and a `from` must name such a statement.
+export function statementAnswered(entries: readonly EvidenceEntry[], id: string): boolean {
+  return entries.some((e) => e.kind === "statement" && e.statementId === id && e.response !== null);
+}
+
 const latestOf = (entries: readonly EvidenceEntry[], claim: string): (ThinkingEntry & { claim: string; form: ClaimForm }) | null => {
   const vs = claimVersions(entries, claim);
   return vs[vs.length - 1] ?? null;
@@ -399,6 +450,13 @@ export function thinkingClaimProblem(x: unknown): string | null {
   if (!isRecord(x) || x.kind !== "thinking") return null;
   const has = "claim" in x;
   const hasForm = "form" in x;
+  // Plan 021, unit OX9: `from` only with the CL1 fields, a non-empty id, on a version 1 in the think form.
+  if ("from" in x) {
+    if (!has) return "from names no claim";
+    if (typeof x.from !== "string" || x.from.trim() === "" || x.from !== x.from.trim()) return "from is not a statement id";
+    if (x.version !== 1) return "from is only on a statement's first version";
+    if (x.form !== "think") return 'from is only on an "I think" statement';
+  }
   if (!has && !hasForm) return null;
   if (!has) return "a form names no claim";
   if (!hasForm) return "a claim has no form";
@@ -412,6 +470,8 @@ export function thinkingClaimProblem(x: unknown): string | null {
 export function thinkingClaimLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
   if (!isRecord(x) || x.kind !== "thinking" || typeof x.claim !== "string") return null;
   const latest = latestOf(earlier, x.claim);
+  // Plan 021, unit OX9: a `from` names a statement the student has answered earlier in the record.
+  if (typeof x.from === "string" && !statementAnswered(earlier, x.from)) return `from names ${x.from}, which has no answer in the record`;
   if (latest === null) return x.version === 1 && x.previousSeq === null ? null : `${x.claim} has no earlier version`;
   if (x.previousSeq !== latest.seq || x.version !== latest.version + 1) return `a version of ${x.claim} does not follow its latest (#${latest.seq})`;
   return null;

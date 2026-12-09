@@ -243,6 +243,11 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   // such an entry reads as the page's single idea, exactly as before.
   readonly claim?: string;
   readonly form?: ClaimForm;
+  // Plan 021, unit OX9 ("Test this" on pushed cards; docs/completion/021-OX9.md): the statement id of the answered
+  // pushed card the student took up to test (e.g. "ST-F-026"). Only on a statement's version 1, in the "think" form,
+  // written by "Test this". An id, never the statement's words (those stay in the statement table). Absent on every
+  // other entry, so every older record reads exactly as before.
+  readonly from?: string;
 }
 
 // Plan 020, unit CL1: the two forms of a student's statement (the owner's words, "I think" and "I claim").
