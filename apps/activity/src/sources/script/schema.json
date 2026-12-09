@@ -48,6 +48,7 @@
         "setPrompt",
         "clearPrompt",
         "nextPage",
+        "caption",
         "familyEnter",
         "familyLeave",
         "familyDeliberate",
@@ -655,6 +656,33 @@
           "properties": {
             "type": {
               "const": "nextPage"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "presenter",
+            "anchor",
+            "row"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "caption"
+            },
+            "presenter": {
+              "enum": [
+                "activity"
+              ]
+            },
+            "anchor": {
+              "$ref": "#/$defs/anyAnchorId"
+            },
+            "row": {
+              "type": "string",
+              "pattern": "^W[0-9]*(-[A-Za-z0-9]+)+$"
             }
           }
         },

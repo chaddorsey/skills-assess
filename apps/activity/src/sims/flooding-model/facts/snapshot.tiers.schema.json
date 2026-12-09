@@ -2166,6 +2166,7 @@
         "action:setPrompt",
         "action:clearPrompt",
         "action:nextPage",
+        "action:caption",
         "action:familyEnter",
         "action:familyLeave",
         "action:familyDeliberate",

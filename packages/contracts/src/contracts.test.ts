@@ -51,8 +51,10 @@ describe("vocabulary", () => {
       expect("presenter" in spec.params, type).toBe(spec.words);
     }
     // Plan 008, unit A1 added the three sign-word actions.
+    // Named edit (plan 020, unit FR2): and `caption`, a tour step's approved row (presented by the activity). Was the
+    // list without "caption".
     expect(ACTION_TYPES.filter((t) => ACTION_SPECS[t].words).sort()).toEqual([
-      "changeSign", "familyDeliberate", "hold", "say", "setPrompt", "showSigns",
+      "caption", "changeSign", "familyDeliberate", "hold", "say", "setPrompt", "showSigns",
     ]);
   });
 
@@ -73,7 +75,8 @@ describe("vocabulary", () => {
     // Unit E11 added setGraphRange: was 22. clearPulse (2026-11-23): was 23.
     // Plan 008, unit A1 added the family's ten: was 24.
     // Plan 009, unit M5 added nextPage: was 34.
-    expect(ACTION_TYPES).toHaveLength(35);
+    // Named edit (plan 020, unit FR2) added caption: was 35.
+    expect(ACTION_TYPES).toHaveLength(36);
     expect(ACTION_SPECS.clearPulse).toEqual({ tier: "indicate", words: false, params: {} });
   });
 
@@ -113,7 +116,9 @@ describe("vocabulary", () => {
   it("lets only pulse take an extra anchor as a parameter; gates and operate stay on Concord's ten", () => {
     const kindOf = (type: ActionType): string[] =>
       Object.values(ACTION_SPECS[type].params as Record<string, { kind: string }>).map((p) => p.kind);
-    expect(ACTION_TYPES.filter((t) => kindOf(t).includes("anyAnchor"))).toEqual(["pulse"]);
+    // Named edit (plan 020, unit FR2): a caption stands beside any anchor (it only shows a row's words), as pulse rings
+    // one. Was ["pulse"].
+    expect(ACTION_TYPES.filter((t) => kindOf(t).includes("anyAnchor"))).toEqual(["pulse", "caption"]);
     expect(ACTION_TYPES.filter((t) => kindOf(t).includes("anchor"))).toEqual(["cover", "uncover", "hold", "operate"]);
   });
 });
@@ -389,3 +394,18 @@ const _noSavedRuns: contracts.SimAdapter = {
   layout: { barControls: [], panel: null },
 };
 void _noSavedRuns;
+
+// Plan 020, unit FR2: the caption action (the owner's G-2 B, round 3): an approved wording row beside an anchor, never
+// free text; tier edit, so a model never proposes it.
+describe("the caption action (plan 020, unit FR2)", () => {
+  it("takes a presenter (the activity), an anchor and a wording row id, and is tier edit", () => {
+    expect(ACTION_SPECS.caption).toEqual({
+      tier: "edit",
+      words: true,
+      params: { presenter: { kind: "enum", values: ["activity"] }, anchor: { kind: "anyAnchor" }, row: { kind: "wordingRow" } },
+    });
+    expect(DEFAULT_PERMISSIONS.model.edit).toBe(false);
+    for (const id of ["W-FR-a1p7-aff-2", "W1-why-prompt", "W4-W-wind", "W-CX-open-2-body"]) expect(contracts.WORDING_ROW_ID_PATTERN.test(id), id).toBe(true);
+    for (const t of ["To look again, drag the slider.", "W", "w-fr-x", "W-FR-", ""]) expect(contracts.WORDING_ROW_ID_PATTERN.test(t), t).toBe(false);
+  });
+});

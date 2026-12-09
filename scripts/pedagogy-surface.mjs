@@ -81,6 +81,9 @@ export function build() {
       else if (['view', 'restoreView'].includes(a) && cameraReadOnly) { works = false; reason = 'refused: read-only camera (amendment 94(d))'; }
       else if (['cover', 'uncover', 'hold'].includes(a) && gate.length === 0) { works = false; reason = 'no anchor may be gated: the vocabulary has no gateAnchors'; }
       else if (a === 'highlightGraph' && series.length === 0) { works = false; reason = 'no graph series'; }
+      // Plan 020, unit FR2: a caption is drawn by a page tour itself (features/tour-captions.ts, tour=1), never realised
+      // through the dispatcher (realisers/index.ts refuses it), on every simulation.
+      else if (a === 'caption') { works = false; reason = 'refused by the dispatcher: a caption is drawn only by a page tour (features/tour-captions.ts, tour=1)'; }
       actions[a] = { tier, works, ...(reason ? { reason } : {}) };
     }
     sims[m] = {

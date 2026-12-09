@@ -1034,7 +1034,9 @@ export const MOVES: readonly MoveEntry[] = [
     ],
   },
 
-  // ---- The 35 actions of the closed vocabulary, in ACTION_TYPES order ------------------------
+  // ---- The 36 actions of the closed vocabulary, in ACTION_TYPES order ------------------------
+  // (Plan 020, unit FR2: `caption` added after nextPage, was 35. It is not dispatched: a page tour draws it itself, so
+  // its entry is its own, below, not the dispatched actions' map.)
   ...(
     [
       ["moveTo", "hazbot", "indicate"],
@@ -1062,6 +1064,7 @@ export const MOVES: readonly MoveEntry[] = [
       ["setPrompt", "activity", "edit"],
       ["clearPrompt", "activity", "edit"],
       ["nextPage", "activity", "edit"],
+      ["caption", "activity", "edit"],
       ["familyEnter", "sibling", "indicate"],
       ["familyLeave", "sibling", "indicate"],
       ["familyDeliberate", "sibling", "edit"],
@@ -1074,6 +1077,35 @@ export const MOVES: readonly MoveEntry[] = [
       ["siblingPointAt", "sibling", "indicate"],
     ] as const
   ).map(([type, who, tier]): MoveEntry => {
+    // Plan 020, unit FR2: a tour step's caption (the owner's G-2 B, round 3), played only inside a page tour with tour=1
+    // on the pages whose caption table names a row; drawn by the tour, never dispatched, so it writes nothing.
+    if (type === "caption") {
+      return {
+        id: "action:caption",
+        kind: "action",
+        who,
+        what: "The action caption (tier edit): an approved wording row's words beside the anchor a page-tour step rings.",
+        tier,
+        actions: [type],
+        rung: null,
+        channels: ["page-entry"],
+        trigger: "Played inside a page tour (features/tour.ts) at the step that rings its anchor, from the page's caption table (the curriculum's context member, framing.tourCaptions; features/tour-captions.ts). Never dispatched: the dispatcher refuses it.",
+        switches: ["tour=1"],
+        writes: [],
+        assistance: null,
+        assistanceNote: "It writes nothing and stamps nothing; the tour around it is the move.",
+        words: "approved-rows",
+        where: [{ sim: "flooding-model", pages: ["a1p7", "a2p6", "a4p5", "a5p5"] }],
+        aimsAt: [],
+        aimsAtNone: "A caption names a control's purpose; the tour it is part of names the change of state.",
+        scope: "none",
+        reaches: [],
+        reachesBasis: "",
+        menu: { offered: false, why: "A single action inside a page tour; the menu never offers it." },
+        limits: ["Only rows of the page's caption table, and only approved ones (features/tour.ts wordlessOnly); never free text."],
+        code: [{ file: F.actions, symbol: "ACTION_SPECS" }, { file: F.tour, symbol: "wordlessOnly" }],
+      };
+    }
     // Wildfire-only: the capabilities flood lacks (graphControl, highlight,
     // predicates; its camera is read-only), Concord's gate anchors, and the page change.
     const wildfireOnly = ["view", "restoreView", "openGraph", "closeGraph", "setGraphRange", "highlight", "clearHighlight", "highlightGraph", "clearGraphHighlight", "cover", "uncover", "hold", "nextPage"].includes(type);
