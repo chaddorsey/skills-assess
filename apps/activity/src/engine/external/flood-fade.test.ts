@@ -5,11 +5,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { FLOOD_CLAIM_MAP, FLOOD_STARTER_WORDS, type EvidenceEntry, type ThinkingStarter } from "@hazbot/contracts";
-import { floodAdapter } from "../sims/flooding-model/adapter";
-import { DEFAULTS_PROFILE } from "../defaults";
-import { FADE_PARAM, FLOOD_FADE_DIRECTIONS, FLOOD_FADE_OUTCOMES, FLOOD_FADE_RELATIONS, FLOOD_FADE_VARIABLES, coveredClaims, fadeOn, fadeRelationsOf, floodFadeCovers, heldStarters, matchStarter } from "./fade";
+import { floodAdapter } from "../../sims/flooding-model/adapter";
+import { DEFAULTS_PROFILE } from "../../defaults";
+import { FADE_PARAM, FLOOD_FADE_DIRECTIONS, FLOOD_FADE_OUTCOMES, FLOOD_FADE_RELATIONS, FLOOD_FADE_VARIABLES, coveredClaims, fadeOn, fadeRelationsOf, floodFadeCovers, heldStarters, matchStarter } from "./flood-fade";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
 const AUTHORED = JSON.parse(readFileSync(path.join(ROOT, "docs/pedagogy/store/authored/claims-flood.json"), "utf8")) as { claims: Parameters<typeof fadeRelationsOf>[0] };
 const vocab = floodAdapter.starterVocabulary!;
 

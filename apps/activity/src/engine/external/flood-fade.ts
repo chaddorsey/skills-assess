@@ -11,7 +11,7 @@
 //
 // What a starter matches: the rows of FLOOD_FADE_RELATIONS, which are the claims of the flood claim map whose
 // relation (docs/pedagogy/store/authored/claims-flood.json, `relation`) a starter can say exactly. A claim's relation
-// gives a row when ALL of these hold (`fadeRelationsOf`, the rule; fade.test.ts derives the table from the authored
+// gives a row when ALL of these hold (`fadeRelationsOf`, the rule; flood-fade.test.ts derives the table from the authored
 // file with it and requires byte-equality, so the table cannot drift from the map):
 //  - claimKind "effect", or "condition" whose condition names NO second variable (`condition.variable` null: the
 //    condition is read as the starter's own comparison, "If I increase X", everything else held);
@@ -51,7 +51,7 @@ export interface FadeMatch {
 // The map's outcome ids and directions, in the starter's ids.
 export const FLOOD_FADE_OUTCOMES: Readonly<Record<string, string>> = { "flood-area": "flooded-area" };
 export const FLOOD_FADE_DIRECTIONS: Readonly<Record<string, string>> = { increases: "increase", decreases: "decrease", "no effect": "stay-the-same" };
-// flood's starterVocabulary variables (sims/flooding-model/adapter.ts; fade.test.ts checks they are the adapter's).
+// flood's starterVocabulary variables (sims/flooding-model/adapter.ts; flood-fade.test.ts checks they are the adapter's).
 export const FLOOD_FADE_VARIABLES: readonly string[] = ["rain-amount", "storm-length", "starting-water-level", "levees", "time-period"];
 
 // The authored claim record, as far as the rule reads it.
@@ -76,7 +76,7 @@ export function fadeRelationsOf(claims: readonly AuthoredClaim[]): FadeRelation[
   return out;
 }
 
-// The table, as `fadeRelationsOf` gives it on docs/pedagogy/store/authored/claims-flood.json (fade.test.ts).
+// The table, as `fadeRelationsOf` gives it on docs/pedagogy/store/authored/claims-flood.json (flood-fade.test.ts).
 export const FLOOD_FADE_RELATIONS: readonly FadeRelation[] = [
   { claim: "ST-F-010", variable: "starting-water-level", outcome: "flooded-area", direction: "stay-the-same" },
   { claim: "ST-F-011", variable: "starting-water-level", outcome: "flooded-area", direction: "increase" },

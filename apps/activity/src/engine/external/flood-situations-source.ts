@@ -65,12 +65,12 @@
 //    decision key is "R-prove:<triggerSeq>:<claim>".
 //  - Plan 020, unit FD1: with the option `fade` (features/engine.ts: only with fade=1, in no profile), the scheduler
 //    suppresses an R-card whose claim a starter the student holds covers ("the student's own claim covers it";
-//    flood-scheduler.ts option `fade`, claims/fade.ts; docs/completion/020-FD1.md).
+//    flood-scheduler.ts option `fade`, flood-fade.ts; docs/completion/020-FD1.md).
 // Pure (the engine/external rule): no DOM, no clock, no timer of its own; the
 // caller gives `schedule` and `now`.
 import { FLOOD_AFFORDANCES, FLOOD_CLAIM_AFFORDANCES, type EvidenceEntry, type MenuPick } from "@hazbot/contracts";
 import { floodLadderTargetId } from "../ladder/flood-targets";
-import { floodFadeCovers } from "../../claims/fade";
+import { floodFadeCovers } from "./flood-fade";
 import { FLOOD_POSING_RUNG, FLOOD_RULE_CARD_MOVES, floodPosingIntent, type FloodExternal, type FloodRuleResult } from "./flood";
 import { createFloodScaffold, type FloodCarry, type FloodDecision, type FloodResourceOffers, type FloodScaffoldDriverOptions } from "./flood-scheduler";
 import { isFloodStudentAct, type FloodCandidate, type FloodScaffoldDecisionsInput } from "./flood-situations";
@@ -100,7 +100,7 @@ export interface FloodSituationsSourceOptions {
   // Plan 020, PW1: the "Prove me wrong" card (prove=1). Absent: no counterclaim is raised.
   readonly prove?: FloodProvePresenter;
   // Plan 020, FD1: fading the pushes (fade=1): an R-card for a claim a starter the student holds covers is suppressed
-  // (flood-scheduler.ts option `fade`, with claims/fade.ts floodFadeCovers). Default false.
+  // (flood-scheduler.ts option `fade`, with flood-fade.ts floodFadeCovers). Default false.
   readonly fade?: boolean;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;

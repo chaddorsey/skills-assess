@@ -7,7 +7,7 @@ import type { EvidenceEntry, ThinkingStarter } from "@hazbot/contracts";
 import { createFloodScheduler, replayFloodScaffold, type FloodDecision } from "./flood-scheduler";
 import type { FloodCandidate } from "./flood-situations";
 import type { FloodTriggerFired } from "./flood-triggers";
-import { floodFadeCovers } from "../../claims/fade";
+import { floodFadeCovers } from "./flood-fade";
 import { HEAVY_LONG, LiveRecord, curveSeries, idle, prefixOf } from "./flood-situations.testkit";
 
 const Q = 20_000;

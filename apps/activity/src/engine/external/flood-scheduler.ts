@@ -188,8 +188,8 @@
 //
 // Plan 020, unit FD1 (fading the pushes; docs/completion/020-FD1.md; the owner, verbatim: "Ideally we will encourage the
 // student to begin to make claims themselves in ways that obviate the pushes increasingly."): the option `fade` (the
-// page passes claims/fade.ts floodFadeCovers only with fade=1, in no profile; without it nothing here changes). The
-// scheduler keeps the starters the student holds (claims/fade.ts heldKey: the latest version of each statement, "I
+// page passes flood-fade.ts floodFadeCovers only with fade=1, in no profile; without it nothing here changes). The
+// scheduler keeps the starters the student holds (flood-fade.ts heldKey: the latest version of each statement, "I
 // think" or "I claim", and of each page's single idea). When the budget would deliver an R-card (row R-card, either
 // move) for claim C and a held starter covers C (`fade(starter)` names C: the student's own claim says what C says),
 // the card is NOT carried: it is decided "suppressed", "the student's own claim covers it", and it is counted exactly
@@ -199,7 +199,7 @@
 // R-revisit (it brings the run's evidence back to a stance the student already took), R-triad, R-prove (option (a)
 // above is decided first: a counterclaim may still take the card's place), points, suggestions, resources.
 import { FLOOD_TRIADS, type EvidenceEntry, type ThinkingStarter } from "@hazbot/contracts";
-import { heldKey } from "../../claims/fade";
+import { heldKey } from "./flood-fade";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
   createFloodSituations,
@@ -305,7 +305,7 @@ export interface FloodSchedulerOptions {
   readonly claimOrder?: (claim: string, page: string) => number;
   // Plan 020, unit PW1: at most this many counterclaims ("Prove me wrong") delivered per page visit. Default 1.
   readonly maxProves?: number;
-  // Plan 020, unit FD1: the claims a starter the student holds covers (claims/fade.ts floodFadeCovers); an R-card for a
+  // Plan 020, unit FD1: the claims a starter the student holds covers (flood-fade.ts floodFadeCovers); an R-card for a
   // covered claim is suppressed "the student's own claim covers it" (see the header). Absent: no fading.
   readonly fade?: (starter: ThinkingStarter) => readonly string[];
 }
@@ -353,7 +353,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   // Plan 020, unit PW1: the counterclaims' own limit, the visit's last card delivery, and the claims a card named.
   const maxProves = options.maxProves ?? 1;
   let proves = 0;
-  // Plan 020, unit FD1: the starters the student holds (claims/fade.ts heldKey), and whether an R-card is covered.
+  // Plan 020, unit FD1: the starters the student holds (flood-fade.ts heldKey), and whether an R-card is covered.
   const fade = options.fade;
   const held_ = new Map<string, ThinkingStarter | null>();
   const covered = (c: FloodCandidate): boolean => {
