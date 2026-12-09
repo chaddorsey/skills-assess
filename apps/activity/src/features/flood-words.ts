@@ -119,6 +119,9 @@ export function mountFloodWords(
         // the "Earlier questions" words (row W-CQ-earlier, a draft: null without drafts=1).
         questionText: (q) => (q.source === "written" ? q.text : (member?.rows.find((r) => r.activity === q.activity)?.text ?? null)),
         earlierWord: member ? scaffoldWording("W-CQ-earlier", search, member.wording.rows) : null,
+        // Plan 021, unit OX6 (OX-D8 (b)): "Bring here" on a past card, on the open page only (row W-CQ-bring-here, a
+        // draft: null without drafts=1, and then past cards are as before).
+        bringWord: member && member.open.includes(page) ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows) : null,
         debug: ctx.debug,
       });
     }

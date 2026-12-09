@@ -88,11 +88,15 @@ test.describe("refusals", () => {
   // its tabs unmarked (asserted at the end of this test); only the a2p6 refusal remains.
   test("companion=lab:a2p5 is refused on a2p6 (no companion declared there); on the open page without drafts=1 it is offered, unmarked (unit M2)", async ({ page }) => {
     test.setTimeout(TEST_MS);
+    // Plan 021, unit OX5 (named edit; OX-D1 (a), companion= read only on a page that hosts a companion, silent
+    // elsewhere; was: reason 'the page "a2p6" of the simulation "flooding-model" hosts no companion (its curriculum
+    // declares none for it)', polled on __hazbot.companionRefused): no reason, and nothing created.
     for (const [url, reason] of [
-      ["/?sim=flooding-model&page=a2p6&drafts=1&companion=lab:a2p5", 'the page "a2p6" of the simulation "flooding-model" hosts no companion (its curriculum declares none for it)'],
+      ["/?sim=flooding-model&page=a2p6&drafts=1&companion=lab:a2p5", null],
     ] as const) {
       await page.goto(url, { timeout: LOAD_MS });
-      await expect.poll(() => page.evaluate(() => (window as any).__hazbot?.companionRefused ?? null), { timeout: LOAD_MS, intervals: [250] }).toBe(reason);
+      await page.waitForFunction(() => !!(window as any).__hazbot?.record, undefined, { timeout: LOAD_MS });
+      expect(await page.evaluate(() => (window as any).__hazbot?.companionRefused ?? null)).toBe(reason);
       expect(await page.evaluate(() => (window as any).__hazbot.companion)).toBeUndefined();
       await expect(page.getByTestId("companion-tabs")).toHaveCount(0);
       expect(await labIframes(page)).toBe(0);

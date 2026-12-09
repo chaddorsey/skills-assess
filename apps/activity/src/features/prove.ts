@@ -6,7 +6,7 @@
 // and evidence-attachment affordance pair." And: "Prove me wrong cards should show up with a slight pulsing effect that
 // degrades after about 7 seconds."
 //
-// Behind `prove=1` (features/prove-switch.ts), in no defaults profile. Without the switch nothing of this exists: no
+// Behind `prove=1` (features/prove-switch.ts), in flood's defaults profile since plan 021 OX5 (was: in no defaults profile). Without the switch nothing of this exists: no
 // element, no style, no debug key, no candidate (main.ts calls `mountProve`, which returns null at once).
 //
 // WHO POSES: the flood situations table (engine/external/flood-situations.ts FLOOD_PROVE_ROW, row R-prove), through the

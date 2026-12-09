@@ -29,6 +29,8 @@ import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
 import { prepareContextReopen } from "./features/context";
 import { mountFloodStatement } from "./features/flood-statement";
+import { mountClaimDock } from "./features/claim-dock";
+import { mountClaimTest } from "./features/claim-test";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountLabFacts } from "./features/lab-facts";
 import { mountFloodWords } from "./features/flood-words";
@@ -42,9 +44,9 @@ import { loadQuestion, questionOn, questionPlace, reserveQuestionBand } from "./
 import { mountProve } from "./features/prove";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
+import { withPageTargets } from "./features/page-anchors";
 import { mountOpenView, openStatementsOn } from "./features/open-statements";
 // Plan 021, unit OX4.
-import { withPageAnchor } from "./features/question-point";
 import { openPagesEntry } from "./curricula/open-pages";
 import { mountNotebook, notebookColumn } from "./features/notebook";
 
@@ -164,11 +166,16 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // model not in view is refused; so it is prepared before the actions and put on the page after them. Without the
   // switch nothing of it exists and the actions are as before. Debug: __hazbot.companion, __hazbot.companionRefused.
   const companion = prepareCompanion(ctx, page.id, search, (k) => simByKey(k));
-  // Plan 021, unit OX4 (OX-D2 (b)): on an open page with question=1 and open-statements=1, the central question's band
-  // joins the actions' vocabulary as the anchor `page:question` (features/question-point.ts), so Hazbot's wordless point
-  // at it (the situations' R-question) can be located on our page. Everywhere else the targets are as before.
-  const pageTargets = questionOn(search) && openStatementsOn(search) && openPagesEntry(page.id) !== null ? withPageAnchor(document, adapter.vocabulary, companion?.targets) : companion?.targets;
-  const actions = mountActions(ctx, bridge, hazbot, page.id, family, pageTargets);
+  // Plan 021, unit OX5 (OX-D14 (a)): with tour=1, our page's own controls (the central question, the notebook) join the
+  // actions' vocabulary as page anchors `page:<name>`, located on our page (features/page-anchors.ts), for a page tour
+  // that names them (flood's `tour-open`). Without tour=1 the targets are the companion's exactly, as before.
+  // Plan 021, unit OX4 (OX-D2 (b)), merged: the same page anchors also on an open page with question=1 and
+  // open-statements=1, so Hazbot's wordless point at `page:question` (the situations' R-question,
+  // features/question-point.ts) is located there. One source for the anchor: features/page-anchors.ts.
+  const questionPoint = questionOn(search) && openStatementsOn(search) && openPagesEntry(page.id) !== null;
+  const paged = withPageTargets(companion?.targets, ctx.sim.vocabulary, search, undefined, questionPoint);
+  if (paged.refused !== null) debug.pageAnchorsRefused = paged.refused;
+  const actions = mountActions(ctx, bridge, hazbot, page.id, family, paged.targets);
   companion?.mount(actions.record);
   // Unit 11: an authored script, when the URL asks for one (?script=fixture-cross),
   // from the simulation's own scripts. Plan 008, unit A5: and the page's family,
@@ -202,7 +209,7 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // the switch nothing of it exists and the tour and engine are as before.
   // Debug: __hazbot.opening.
   const opening = mountOpening(ctx, actions.record, page.id, () => engineForTour?.evaluate(), search);
-  const tour = mountTour(ctx, actions, bridge, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed);
+  const tour = mountTour(ctx, actions, bridge, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed, paged.targets?.vocabulary);
   // Plan 012, unit G14: an affordance tour chosen at page load, only when the
   // URL carries affordance=<id> (features/affordance-tour.ts). It plays as a
   // page tour does, once, when the page is ready; while it waits or plays the
@@ -246,14 +253,17 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // bridge (`bridge.capture`, V0's method). The page control's status line is
   // told when a finished run is not saved (B5). Debug: __hazbot.savedRuns.
   if (engine) {
-    // Plan 020, unit WF2 (the owner's answer 6, "Yes -- same component"): with notebook=1 (in no defaults profile), the
+    // Plan 020, unit WF2 (the owner's answer 6, "Yes -- same component"): with notebook=1 (in flood's defaults profile since plan 021 OX5; not wildfire's), the
     // thinking region goes into a left column built as flood's is, the shelf is mounted in it, and the notebook moves
     // both into its Claims and Runs tabs (features/notebook.ts). Without the switch `notebookColumn` is null and the
     // shelf is mounted exactly as before. Debug: __hazbot.notebook.
     const nbColumn = notebookColumn({ root: surface.root, claims: surface.thinking, search });
     // Plan 005, V7: and the run hook (`bridge.run`, patch 0005), read at a save.
     const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, ...(nbColumn ? { host: nbColumn } : {}) });
-    if (nbColumn) mountNotebook({ column: nbColumn, claims: surface.thinking, shelf: nbColumn.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug });
+    const wildfireNotebook = nbColumn ? mountNotebook({ column: nbColumn, claims: surface.thinking, shelf: nbColumn.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug }) : null;
+    // Plan 020, unit CC1: the same dock as flood's (below) for the engine's statement card, when the notebook is mounted.
+    const wildfireCard = (statementPoser as StatementPoser | null)?.card ?? null;
+    if (nbColumn && wildfireCard) mountClaimDock({ search, notebook: wildfireNotebook, column: nbColumn, root: surface.root, simSlot: surface.simSlot, card: wildfireCard, debug });
     // Plan 016, unit L6c: a companion frame's runs join the shelf (features/companion.ts).
     if (savedRuns) companion?.attachShelf(savedRuns);
     const pageChange = mountPageChange(
@@ -359,11 +369,20 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     // and frame) is supplied by features/companion.ts once the frame exists (docs/completion/016-L6c.md).
     if (shelf) companion?.attachShelf(shelf);
     floodShelf = shelf;
-    // Plan 020, unit NB1: the notebook shell, only when the URL carries notebook=1 (in no defaults profile; its words are
+    // Plan 020, unit NB1: the notebook shell, only when the URL carries notebook=1 (in flood's defaults profile since plan 021 OX5; was: in no profile; its words were
     // drafts, so it also needs drafts=1): the column's thinking region and shelf, moved (not re-created) into a lined
     // notebook with Claims and Runs tabs and an expand drawer (features/notebook.ts). Without the switch it returns at
     // once and nothing on the page changes. Debug: __hazbot.notebook, __hazbot.notebookRefused.
-    mountNotebook({ column: left, claims: surface.thinking, shelf: left.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug });
+    const notebook = mountNotebook({ column: left, claims: surface.thinking, shelf: left.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug });
+    // Plan 020, unit CC1: with the notebook mounted, the claim card (the page's statement card) sits in a floating dock
+    // just right of the notebook, at the top of the simulation, under the central question, with sparkles
+    // (features/claim-dock.ts). Without the notebook it returns null and the card stays in the column. Debug:
+    // __hazbot.claimDock.
+    if (floodStatement?.card) mountClaimDock({ search, notebook, column: left, root: surface.root, simSlot: surface.simSlot, card: floodStatement.card, debug });
+    // Plan 021, unit OX9: "Test this" on an answered statement card, opening a new "I think" card in "My claims", only
+    // with the claim cards mounted and the W-CT words shown here (all draft: drafts=1); otherwise nothing changes
+    // (features/claim-test.ts). Debug: __hazbot.claimTest, __hazbot.claimTestRefused.
+    if (floodStatement?.card && floodWords?.cards) mountClaimTest({ search, card: floodStatement.card, cards: floodWords.cards, notebook, debug });
   }
   // Plan 019, unit F6 (OD10): the student's "Next page" control on a simulation with no engine whose curriculum has a
   // page order (flood: Concord's order, curricula/geo-flood-678), only when the URL carries nextpage=1

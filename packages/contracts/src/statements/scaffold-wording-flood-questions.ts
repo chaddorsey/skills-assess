@@ -22,4 +22,5 @@ export const FLOOD_QUESTION_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CQ-vars-levees","status":"approved-reuse","text":"levees","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CQ-vars-time-period","status":"approved-reuse","text":"the time period","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CQ-vars-save","status":"approved-reuse","text":"Save","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CQ-bring-here","status":"draft","text":"Bring here","parts":[],"statement":null,"placeConfirmed":false},
 ];

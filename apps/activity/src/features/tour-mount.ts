@@ -13,7 +13,7 @@
 // resolved, so the opening comes first and the tour after it (the owner's Q7).
 // Without it (the opening's switch off) the wait is exactly as before.
 import type { Bridge } from "@hazbot/sim-host";
-import type { Target } from "@hazbot/contracts";
+import type { SimVocabulary, Target } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
 import { parseScript } from "../sources/script/language";
 import type { Actions } from "./actions";
@@ -29,8 +29,13 @@ export function mountTour(
   onIdle: () => void,
   search: string = pageSearch(),
   after?: Promise<void>,
+  // Plan 021, unit OX5: the page's vocabulary as the dispatcher has it (with the page anchors, features/page-anchors.ts,
+  // and a companion's anchors when there is one), so a tour may name our page's controls (`tour-open`). Absent: the
+  // simulation's own, as before.
+  pageVocabulary?: SimVocabulary,
 ): Tour | null {
   if (!tourOn(search)) return null;
+  if (pageVocabulary) ctx = { ...ctx, sim: { ...ctx.sim, vocabulary: pageVocabulary } };
   const scripts = ctx.sim.scripts ?? {};
   if (!Object.keys(scripts).some((n) => n.startsWith("tour-"))) {
     ctx.debug.tourRefused = `tour=1 is refused: the simulation "${ctx.sim.key}" has no tour scripts`;

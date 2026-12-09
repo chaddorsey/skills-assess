@@ -11,7 +11,8 @@ import { floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import { floodMapInView, floodOpenViewEntries } from "../sims/flooding-model/open-view";
 import { openViewPage } from "../curricula/open-pages";
 import { mountProve } from "./prove";
-import { withPageAnchor, createQuestionPoint, QUESTION_ANCHOR } from "./question-point";
+import { createQuestionPoint, QUESTION_ANCHOR, QUESTION_BAND_SELECTOR } from "./question-point";
+import { withPageTargets } from "./page-anchors";
 
 const FLOOD = SIMS["flooding-model"]!;
 const ON = "?sim=flooding-model&page=open&statements=1&prove=1&open-statements=1";
@@ -64,10 +65,11 @@ describe("G9: Prove me wrong on the open page", () => {
 });
 
 describe("OX-D2's target: the question band as a page anchor", () => {
-  it("joins the vocabulary as a css anchor located on our page; other anchors are the simulation's", () => {
-    const t = withPageAnchor(document, FLOOD.vocabulary, undefined);
-    expect(t.vocabulary.anchors[QUESTION_ANCHOR]).toEqual({ by: "css", selector: '[data-testid="central-question"]' });
-    expect(Object.keys(t.vocabulary.anchors).length).toBe(Object.keys(FLOOD.vocabulary.anchors).length + 1);
+  it("one source: features/page-anchors.ts; the anchors join without tour=1 only when the open page asks (also)", () => {
+    expect(QUESTION_BAND_SELECTOR).toBe('[data-testid="central-question"]');
+    expect(withPageTargets(undefined, FLOOD.vocabulary, "?page=open").targets).toBeUndefined();
+    const t = withPageTargets(undefined, FLOOD.vocabulary, "?page=open", document, true).targets!;
+    expect(t.vocabulary.anchors[QUESTION_ANCHOR]).toEqual({ by: "css", selector: QUESTION_BAND_SELECTOR });
     expect(t.anchorRect("start-stop-button")).toBeNull();
     expect(t.anchorRect(QUESTION_ANCHOR)).toEqual({ found: false, testId: QUESTION_ANCHOR });
   });

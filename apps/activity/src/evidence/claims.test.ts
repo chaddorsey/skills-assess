@@ -26,9 +26,14 @@ import {
   planNewClaim,
   planStillInvestigating,
   planSubQuestion,
+  planTestClaim,
+  claimFrom,
+  statementAnswered,
   subQuestionsOf,
 } from "./claims";
 import { planAttach } from "../features/thinking";
+import { FLOOD_STATEMENTS, type StatementPosedEntry } from "@hazbot/contracts";
+import { opinionDraft, posingDraft, wonderDraft } from "../features/statement";
 
 let t = 50_000;
 let r: EvidenceRecord;
@@ -199,6 +204,76 @@ describe("old records read unchanged (plan 020, CL1)", () => {
     expect(() => parseExport(bad)).toThrow(/claim-attached entry refused: runs and items are not claim-1's evidence/);
     const bad2 = text.replace('"form":"claim"', '"form":"maybe"');
     expect(() => parseExport(bad2)).toThrow(/thinking entry refused/);
+  });
+});
+
+// Plan 021, unit OX9 ("Test this" on pushed cards; docs/completion/021-OX9.md): a new "I think" statement linked to an
+// answered pushed card by `from` on its version 1; the statement's approved words are never written.
+describe('"Test this" (plan 021, OX9)', () => {
+  const row = FLOOD_STATEMENTS.find((x) => x.id === "ST-F-026")!;
+  const pose = (): StatementPosedEntry => r.append(posingDraft(row)) as StatementPosedEntry;
+
+  it("an answer of any kind makes the statement answered; a posing alone does not", () => {
+    const p = pose();
+    expect(statementAnswered(r.entries(), "ST-F-026")).toBe(false);
+    r.append(wonderDraft(p, "If I add rain, then the flood will grow because water."));
+    expect(statementAnswered(r.entries(), "ST-F-026")).toBe(true);
+    expect(statementAnswered(r.entries(), "ST-F-005")).toBe(false);
+  });
+
+  it("the plan: version 1 of a new id, think form, from, no evidence, no starter; the statement's words are not in it", () => {
+    const p = pose();
+    r.append(opinionDraft(p));
+    add("Other.");
+    expect(planTestClaim(r.entries(), { text: "   ", from: "ST-F-026" })).toBeNull();
+    expect(planTestClaim(r.entries(), { text: "x", from: "" })).toBeNull();
+    const e = r.append(planTestClaim(r.entries(), { text: "  More rain, more flooding.  ", from: "ST-F-026" })!) as ThinkingEntry;
+    expect(e).toMatchObject({ kind: "thinking", box: "think", version: 1, previousSeq: null, claim: "claim-2", form: "think", from: "ST-F-026", text: "More rain, more flooding.", evidence: [] });
+    expect("starter" in e).toBe(false);
+    expect(Object.keys(e)).toEqual(["seq", "at", "rung", "kind", "box", "version", "previousSeq", "text", "because", "frame", "evidence", "ideaSource", "claim", "form", "from", "kept", "assistance", "supportSeq"]);
+    expect(JSON.stringify(e)).not.toContain(row.words);
+    expect(claimFrom(r.entries(), "claim-2")).toBe("ST-F-026");
+    expect(claimFrom(r.entries(), "claim-1")).toBeNull();
+    // It is an ordinary "I think" from then on: Make this a Claim once it has evidence; later versions carry no from.
+    run();
+    const v2 = r.append(planClaimEdit(r.entries(), "claim-2", { text: "More rain, more flooding.", evidence: [{ kind: "run", run: 1 }] })!) as ThinkingEntry;
+    expect("from" in v2).toBe(false);
+    expect(canMakeClaim(r.entries(), "claim-2")).toBe(true);
+    const v3 = r.append(planMakeClaim(r.entries(), "claim-2")!) as ThinkingEntry;
+    expect(v3).toMatchObject({ form: "claim", version: 3 });
+    expect("from" in v3).toBe(false);
+    expect(claimFrom(r.entries(), "claim-2")).toBe("ST-F-026");
+  });
+
+  it("refuses a malformed or unlinked from on append and on import", () => {
+    const base = { kind: "thinking", box: "think", version: 1, previousSeq: null, text: "x", because: "", frame: null, evidence: [], ideaSource: "student", kept: false } as const;
+    expect(() => r.append({ ...base, from: "ST-F-026" } as never)).toThrow(/from names no claim/);
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "" } as never)).toThrow(/from is not claim-<n>/);
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: 7 } as never)).toThrow(/from is not claim-<n>/);
+    // Not a statement of the approved tables (merged with OX6's `from: claim-<n>`: a value that is neither is refused).
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "ST-F-999" } as never)).toThrow(/from is not claim-<n>/);
+    expect(planTestClaim(r.entries(), { text: "x", from: "ST-F-999" })).toBeNull();
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "ST-F-026", evidence: [{ kind: "run", run: 1 }] } as never)).toThrow(/carries no evidence/);
+    expect(() => r.append({ ...base, claim: "claim-1", form: "claim", from: "ST-F-026" } as never)).toThrow(/in the think form/);
+    // Not answered yet: a posing alone is not enough.
+    const p = pose();
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "ST-F-026" } as never)).toThrow(/from: ST-F-026 has no answer in the record/);
+    r.append(wonderDraft(p, "a"));
+    const a = r.append({ ...base, claim: "claim-1", form: "think", from: "ST-F-026" } as never) as ThinkingEntry;
+    expect(() => r.append({ ...base, version: 2, previousSeq: a.seq, claim: "claim-1", form: "think", from: "ST-F-026" } as never)).toThrow(/first version/);
+    // Export and import: identical bytes; a tampered from is refused naming its line.
+    const text = exportJsonl(r.entries());
+    expect(exportJsonl(parseExport(text).entries)).toBe(text);
+    expect(() => parseExport(text.replace('"from":"ST-F-026"', '"from":"ST-F-005"'))).toThrow(/thinking entry refused: from: ST-F-005 has no answer/);
+  });
+
+  it("a record with no from reads exactly as before: claimsOf, the checks and the export are unchanged", () => {
+    add("Rain floods.");
+    expect(claimFrom(r.entries(), "claim-1")).toBeNull();
+    expect(thinking().every((e) => !("from" in e))).toBe(true);
+    const text = exportJsonl(r.entries());
+    expect(text).not.toContain('"from"');
+    expect(exportJsonl(parseExport(text).entries)).toBe(text);
   });
 });
 

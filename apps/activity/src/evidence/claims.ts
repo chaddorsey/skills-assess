@@ -8,14 +8,17 @@
 //  - the folds the notebook's claim cards read: the statements of a record (`claimsOf`), each statement's own view of
 //    the record (`claimView`, so the thinking box's pure functions and the attach control work per statement), its
 //    evidence, where it is attached, the sub-questions;
-//  - the plans the cards append: a new statement, an edit, "Still investigating", "Make this a Claim", attach and detach.
+//  - the plans the cards append: a new statement, an edit, "Still investigating", "Make this a Claim", attach and detach;
+//    and (plan 021, unit OX9) "Test this": a new "I think" statement linked to an answered pushed card by `from`.
 //
 // A `thinking` entry with no `claim` is the page's single idea, exactly as before CL1: nothing here reads it as a
 // statement, and every reader that read it before reads it unchanged.
 import {
   ATTACHMENT_STANCES,
   CLAIM_FORMS,
+  FLOOD_TRIAD_STATEMENTS,
   QUESTION_MAX_CHARS,
+  WILDFIRE_STATEMENTS,
   type AttachmentStance,
   type ClaimAttachEntry,
   type ClaimForm,
@@ -282,6 +285,60 @@ export function planNewClaim(entries: readonly EvidenceEntry[], c: ClaimContent)
   };
 }
 
+// ---- "Test this" (plan 021, unit OX9; docs/completion/021-OX9.md) -----------------------------------------------------
+//
+// The owner (OX-D13, 2026-12-09, verbatim): "Pushed cards should be able to be testable as well -- a student may wonder
+// or not know about a pushed claim and want/need to test it out." An answered pushed card offers "Test this"; the student
+// writes the idea in their own words and it is saved as a new "I think" statement whose version 1 carries
+// `from: <statement id>`. The statement's approved words are shown beside the box but never written (CQ1's rule): only
+// the student's words and the id are recorded. Later versions do not repeat `from`; the link is the statement's first
+// version's (`claimFrom`).
+
+// The statements a pushed card can pose (the approved tables: flood's statements and its triads' approved proposals,
+// wildfire's statements), by id: what a `from` other than claim-<n> may name.
+export const TEST_FROM_IDS: ReadonlySet<string> = new Set<string>([...FLOOD_TRIAD_STATEMENTS, ...WILDFIRE_STATEMENTS].map((r) => r.id));
+
+export interface TestContent {
+  // The student's own words.
+  readonly text: string;
+  // The id of the answered statement the card was taken up from.
+  readonly from: string;
+}
+
+// A new "I think" statement from "Test this": version 1 of a new id, in the think form, with `from`, no evidence and no
+// starter (the box is free text). Null for blank words or a blank id.
+export function planTestClaim(entries: readonly EvidenceEntry[], c: TestContent): ThinkingDraft | null {
+  const text = textOf(c.text);
+  if (text === "" || !TEST_FROM_IDS.has(c.from)) return null;
+  return {
+    kind: "thinking",
+    box: "think",
+    version: 1,
+    previousSeq: null,
+    text,
+    because: "",
+    frame: null,
+    evidence: [],
+    ideaSource: "student",
+    kept: false,
+    claim: nextClaimId(entries),
+    form: "think",
+    from: c.from,
+  };
+}
+
+// The statement id a student's statement was taken up from by "Test this" (its first version's `from`), or null.
+export function claimFrom(entries: readonly EvidenceEntry[], claim: string): string | null {
+  const first = claimVersions(entries, claim)[0];
+  return first?.from ?? null;
+}
+
+// Whether the record holds an answer to a posing of statement `id` (any response: Agree, Disagree, Wonder, the opinion
+// answer, an uncited one). "Test this" is offered only on an answered card, and a `from` must name such a statement.
+export function statementAnswered(entries: readonly EvidenceEntry[], id: string): boolean {
+  return entries.some((e) => e.kind === "statement" && e.statementId === id && e.response !== null);
+}
+
 const latestOf = (entries: readonly EvidenceEntry[], claim: string): (ThinkingEntry & { claim: string; form: ClaimForm }) | null => {
   const vs = claimVersions(entries, claim);
   return vs[vs.length - 1] ?? null;
@@ -335,6 +392,53 @@ export function canMakeClaim(entries: readonly EvidenceEntry[], claim: string): 
 }
 export function planMakeClaim(entries: readonly EvidenceEntry[], claim: string): ThinkingDraft | null {
   return canMakeClaim(entries, claim) ? nextVersion(latestOf(entries, claim)!, { form: "claim" }) : null;
+}
+
+// ---- "Bring here" (plan 021, unit OX6; OX-D8 best guess (b); docs/completion/021-OX6.md) ---------------------------
+//
+// On the open page a past activity's statement can be brought here: version 1 of a new statement, in the think form
+// ("I think", pinned, to be tested on this page), with the past statement's latest words and `from` naming it. No
+// evidence comes with it: its runs and saved items belong to their own page (OX-D9 best guess (a): runs from other
+// pages are not evidence here). The past statement is not changed. Rejected: attaching the past claim directly (OX-D8
+// (c), which would mix another page's evidence into this one).
+
+// The statements brought from `claim`, in the order brought.
+export function broughtFrom(entries: readonly EvidenceEntry[], claim: string): string[] {
+  return claimsOf(entries)
+    .filter((c) => c.first.from === claim)
+    .map((c) => c.claim);
+}
+
+// Whether `claim` can be brought to `page`: a statement of another activity (by `activityOf`), not already brought to
+// this page's activity. Once brought, the past card offers it no more (the new card is the place to work on it).
+export function canBringHere(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string, claim: string): boolean {
+  const here = activityOf(page);
+  const cards = claimsOf(entries);
+  const card = cards.find((c) => c.claim === claim);
+  if (!card || claimActivity(card, activityOf) === here) return false;
+  return !cards.some((c) => c.first.from === claim && claimActivity(c, activityOf) === here);
+}
+
+export function planBringHere(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string, claim: string): ThinkingDraft | null {
+  if (!canBringHere(entries, page, activityOf, claim)) return null;
+  const source = latestOf(entries, claim)!;
+  return {
+    kind: "thinking",
+    box: "think",
+    version: 1,
+    previousSeq: null,
+    text: source.text,
+    because: "",
+    frame: null,
+    evidence: [],
+    ideaSource: "student",
+    kept: false,
+    // The words are the past statement's, so the starter they were built with (ids, never words) comes with them.
+    ...(source.starter ? { starter: { ...source.starter } } : {}),
+    claim: nextClaimId(entries),
+    form: "think",
+    from: claim,
+  };
 }
 
 // Whether a statement can be attached to `target`: in the claim form, with at least one piece of evidence (the owner:
@@ -399,12 +503,26 @@ export function thinkingClaimProblem(x: unknown): string | null {
   if (!isRecord(x) || x.kind !== "thinking") return null;
   const has = "claim" in x;
   const hasForm = "form" in x;
-  if (!has && !hasForm) return null;
+  if (!has && !hasForm) return "from" in x ? "from names no claim" : null;
   if (!has) return "a form names no claim";
   if (!hasForm) return "a claim has no form";
   if (typeof x.claim !== "string" || !CLAIM_ID.test(x.claim)) return "claim is not claim-<n>";
   if (!(CLAIM_FORMS as readonly unknown[]).includes(x.form)) return `form "${String(x.form)}" is not one of ${CLAIM_FORMS.join(", ")}`;
   if (x.box !== "think") return "a claim is a version of the think box";
+  return "from" in x ? fromProblem(x) : null;
+}
+
+// Plan 021, unit OX6: a version's optional `from` (OX-D8 best guess (b)): claim-<n>, not the statement itself, only on
+// version 1, in the think form, with no evidence (the past statement's evidence does not come with it; OX-D9).
+// Plan 021, unit OX9 ("Test this"): widened to also take the id of an approved statement (TEST_FROM_IDS), on the same
+// terms (version 1, think form, no evidence). OX6's message is kept for a value that is neither, so its tests read
+// unedited.
+function fromProblem(x: Record<string, unknown>): string | null {
+  if (typeof x.from !== "string" || !(CLAIM_ID.test(x.from) || TEST_FROM_IDS.has(x.from))) return "from is not claim-<n>";
+  if (x.from === x.claim) return "a statement is not brought from itself";
+  if (x.version !== 1 || x.previousSeq !== null) return "from is only on a statement's first version";
+  if (x.form !== "think") return "a statement brought from another is in the think form";
+  if (!Array.isArray(x.evidence) || x.evidence.length !== 0) return "a statement brought from another carries no evidence";
   return null;
 }
 
@@ -412,7 +530,14 @@ export function thinkingClaimProblem(x: unknown): string | null {
 export function thinkingClaimLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
   if (!isRecord(x) || x.kind !== "thinking" || typeof x.claim !== "string") return null;
   const latest = latestOf(earlier, x.claim);
-  if (latest === null) return x.version === 1 && x.previousSeq === null ? null : `${x.claim} has no earlier version`;
+  if (latest === null) {
+    if (x.version !== 1 || x.previousSeq !== null) return `${x.claim} has no earlier version`;
+    // Plan 021, unit OX6: the statement it was brought from is an earlier statement in the record.
+    if (typeof x.from === "string" && CLAIM_ID.test(x.from) && latestOf(earlier, x.from) === null) return `from: ${x.from} is not a statement in the record`;
+    // Plan 021, unit OX9: a statement id names one the student has answered earlier in the record.
+    if (typeof x.from === "string" && !CLAIM_ID.test(x.from) && !statementAnswered(earlier, x.from)) return `from: ${x.from} has no answer in the record`;
+    return null;
+  }
   if (x.previousSeq !== latest.seq || x.version !== latest.version + 1) return `a version of ${x.claim} does not follow its latest (#${latest.seq})`;
   return null;
 }
