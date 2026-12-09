@@ -87,14 +87,16 @@ describe("mergeDefaults: precedence", () => {
     for (const [k] of DEFAULTS_PROFILE["flooding-model"]!) expect(q(f.search).getAll(k)).toHaveLength(1);
     const w = mergeDefaults("", "wildfire-model", ON);
     // Plan 019, unit DF3 (proposed named edit; was "?engine=causal&claims=1&triads=1&family=1").
-    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1&drafts=1");
+    // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "&drafts=1".
+    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1");
   });
   it("the profile's contents, as plan 018's amendment (unit DF1) lists them", () => {
     // Plan 020, unit PA2 (named edit; was with facts: "1", tiers: "1" after statements, and no question): facts and
     // tiers are implied by situations=1 (features/situations-implies.ts); question=1 appended (the owner's fix 5).
     expect(Object.fromEntries(DEFAULTS_PROFILE["flooding-model"]!)).toEqual({
       claims: "1", statements: "1", situations: "1", ask: "1", revisit: "1", glosses: "1",
-      resources: "1", "flood-ladder": "1", triads: "1", drafts: "1", open: "1", family: "1",
+      // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with drafts: "1" after triads.
+      resources: "1", "flood-ladder": "1", triads: "1", open: "1", family: "1",
       // Plan 019, unit DF3 (proposed named edit; was: the list ending at family).
       starters: "1", "open-statements": "1", nextpage: "1",
       // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was: the list ending at nextpage).
@@ -103,7 +105,8 @@ describe("mergeDefaults: precedence", () => {
     });
     // Plan 019, unit DF3 (proposed named edit; was { engine: "causal", claims: "1", triads: "1", family: "1" }).
     expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({
-      engine: "causal", claims: "1", triads: "1", family: "1", ask: "1", revisit: "1", glosses: "1", resources: "1", starters: "1", drafts: "1",
+      // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending drafts: "1".
+      engine: "causal", claims: "1", triads: "1", family: "1", ask: "1", revisit: "1", glosses: "1", resources: "1", starters: "1",
     });
     // Off: signs=1, model=, script=, opening= (and everything else not listed). Plan 020, unit PA2: and facts, tiers
     // (implied by situations=1) and certainty (retired), in no profile.
@@ -127,7 +130,7 @@ describe("every switch in the profile reads the merged value", () => {
     expect(resourcesOn(s)).toBe(true);
     expect(floodLadderOn(s)).toBe(true);
     expect(triadsOn(s)).toBe(true);
-    expect(draftsOn(s)).toBe(true);
+    expect(draftsOn(s)).toBe(false); // PA2 named edit: drafts=1 out of every profile (was true)
     expect(parseFamily(q(s).get("family")!)).toEqual(parseFamily("1"));
     expect(floodSignsOn(s)).toBe(false);
     expect(signsOn(s)).toBe(false);
@@ -151,7 +154,7 @@ describe("every switch in the profile reads the merged value", () => {
     expect(parseFamily(q(s).get("family")!)).toEqual(parseFamily("1"));
     expect(claimsOn(s)).toBe(true);
     // Plan 019, unit DF3 (proposed named edit; was false): drafts=1 is OD13's.
-    expect(draftsOn(s)).toBe(true);
+    expect(draftsOn(s)).toBe(false); // PA2 named edit: drafts=1 out of every profile (was true)
     expect(signsOn(s)).toBe(false);
   });
   it("pageSearch() is the merged value once set, the address's before; a feature's default reads it", () => {
@@ -171,7 +174,8 @@ describe("every switch in the profile reads the merged value", () => {
 describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's entry", () => {
   // Plan 020, unit PA2 (named edit; was DF1's list with "facts", "tiers" after "statements"): implied by situations=1.
   const DF1_FLOOD = [
-    "claims", "statements", "situations", "ask", "revisit", "glosses", "resources", "flood-ladder", "triads", "drafts", "open", "family",
+    // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "drafts" after "triads".
+    "claims", "statements", "situations", "ask", "revisit", "glosses", "resources", "flood-ladder", "triads", "open", "family",
   ];
   const DF2_WILDFIRE = ["engine", "claims", "triads", "family"];
   const keys = (sim: string) => DEFAULTS_PROFILE[sim]!.map(([k]) => k);
@@ -186,14 +190,16 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     expect(all("flooding-model").slice(-5)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1"]);
   });
   it("wildfire: DF2's switches, then ask, revisit, glosses, resources, starters, drafts; not open-statements, nextpage, situations", () => {
-    expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters", "drafts"]);
-    expect(all("wildfire-model").slice(-6)).toEqual(["ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "drafts=1"]);
+    // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts" / slice(-6) ending "drafts=1".
+    expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters"]);
+    expect(all("wildfire-model").slice(-5)).toEqual(["ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1"]);
     for (const k of ["open-statements", "nextpage", "situations", "open"]) expect(keys("wildfire-model")).not.toContain(k);
   });
   it("the Lab (OL10): family=1 and the switches whose capability row is on-capable for the Lab, each in flood's profile", () => {
     // Unit G2d (owner's best-guess instruction 2026-12-07; was ["claims=1", "statements=1", "facts=1", "tiers=1", "flood-ladder=1", "drafts=1", "family=1"]).
     // Plan 020, unit PA2 (named edit; was with "facts=1", "tiers=1" after "statements=1"): implied by situations=1.
-    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "drafts=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1"]);
+    // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "drafts=1" after "flood-ladder=1".
+    expect(all("lab")).toEqual(["claims=1", "statements=1", "flood-ladder=1", "family=1", "ask=1", "revisit=1", "starters=1", "situations=1"]);
     for (const k of keys("lab")) expect(keys("flooding-model")).toContain(k);
     // Unit G2d (owner's best-guess instruction 2026-12-07; was ["situations", "triads", "ask", "revisit", "starters", "open", "open-statements", "nextpage", "glosses", "resources"]).
     for (const k of ["triads", "open", "open-statements", "nextpage", "glosses", "resources"]) {
@@ -231,7 +237,7 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     expect(glossesOn(s)).toBe(true);
     expect(resourcesOn(s)).toBe(true);
     expect(startersOn(s)).toBe(true);
-    expect(draftsOn(s)).toBe(true);
+    expect(draftsOn(s)).toBe(false); // PA2 named edit: drafts=1 out of every profile (was true)
     expect(floodSituationsOn(s)).toBe(false);
     expect(openStatementsOn(s)).toBe(false);
     expect(nextPageOn(s)).toBe(false);
@@ -242,13 +248,14 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Unit G2d (owner's best-guess instruction 2026-12-07; was "?sim=lab&page=a2p5&claims=1&statements=1&facts=1&tiers=1&flood-ladder=1&drafts=1&family=1").
     // Plan 020, unit PA2 (named edit; was with "&facts=1&tiers=1" after "&statements=1"): implied by situations=1, so
     // floodFactsOn and floodTiersOn below still read true.
-    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&drafts=1&family=1&ask=1&revisit=1&starters=1&situations=1");
+    // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was with "&drafts=1" after "&flood-ladder=1".
+    expect(s).toBe("?sim=lab&page=a2p5&claims=1&statements=1&flood-ladder=1&family=1&ask=1&revisit=1&starters=1&situations=1");
     expect(claimsOn(s)).toBe(true);
     expect(floodStatementsOn(s)).toBe(true);
     expect(floodFactsOn(s)).toBe(true);
     expect(floodTiersOn(s)).toBe(true);
     expect(floodLadderOn(s)).toBe(true);
-    expect(draftsOn(s)).toBe(true);
+    expect(draftsOn(s)).toBe(false); // PA2 named edit: drafts=1 out of every profile (was true)
     expect(parseFamily(q(s).get("family")!)).toEqual(parseFamily("1"));
     // Unit G2d (owner's best-guess instruction 2026-12-07; was false for each of floodSituationsOn, floodAskOn, floodRevisitOn, startersOn).
     expect(floodSituationsOn(s)).toBe(true);

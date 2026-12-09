@@ -100,7 +100,11 @@ export function mountOpenView(
     return null;
   };
   const member = curriculumFor(ctx.sim)?.openPages as OpenPagesMember | undefined;
-  if (member === undefined || member[page] === undefined) return refuse(`open-statements=1 is refused: page ${page} is not an open page of this simulation's curriculum`);
+  // Plan 020, unit PA2 (the owner, 2026-12-09: "agree -- only on open page"): the switch is read only on an open page;
+  // on any other page it does nothing and says nothing (the path audit flagged the refusal on every curriculum page as
+  // noise). Was: refused with "open-statements=1 is refused: page <page> is not an open page of this simulation's
+  // curriculum". The other two refusals below are unchanged.
+  if (member === undefined || member[page] === undefined) return null;
   const openView = (resolveSim(ctx.sim)?.facts as { readonly openView?: unknown } | undefined)?.openView;
   if (!isOpenViewMember(openView)) return refuse(`open-statements=1 is refused: the simulation "${ctx.sim.key}" has no open view in its facts member`);
   if (preset === null || openPagesEntry(page)?.maps[preset] === undefined) return refuse(`open-statements=1 is refused: the page's preset (${String(preset)}) is not one of its maps`);
