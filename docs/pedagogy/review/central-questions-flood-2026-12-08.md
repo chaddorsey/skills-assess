@@ -373,3 +373,10 @@ The approved central questions, which supersede the "PROPOSED" state above:
 | 5, Future Floods | How might flood risk for Silver City's people change in the next 100 years? |
 
 **The open page:** the student chooses from supplied questions. The orchestrator reads "supply questions" as the five approved questions above. Whether the student may also write their own on the open page is not yet ruled; plan 020 section A says "the student writes it (or picks one)".
+
+**Owner, 2026-12-08, verbatim, on the open page:** "They should also be able to write their own -- that should be the default we urge them to "What question are you exploring?" with a link to "Not sure? Choose a question to investigate" that expands a list of question buttons to click."
+
+The orchestrator reads it this way:
+- **The default is to write one's own question.** The open page shows a text field prompted "What question are you exploring?".
+- **Choosing is secondary.** A link-styled control, "Not sure? Choose a question to investigate", expands a list of buttons, one for each of the five approved questions.
+- **The words are approved.** Both strings are the owner's own wording, so they are APPROVED as given.
