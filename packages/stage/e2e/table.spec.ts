@@ -1,0 +1,380 @@
+// End-to-end checks of the table set-up (plan 021, unit T1 and Amendment 1;
+// docs/plans/2026-12-09-021-feat-change-my-mind-table-plan.md), on the table
+// test page (test-page/table.html?character=<id>) at 1280 x 800, for the
+// chick, the crocodile and the rabbit. Each test below is one item of the
+// plan's "Done when" list (T1) or of the amendment's added T1 metrics; the
+// thresholds are the plan's.
+//
+// Cheap by design (tools/e2e/README.md): ONE page load per character, shared
+// by its tests. That is sound here because every test uses the same URL, none
+// asserts anything about the load, and each begins by putting the stage in a
+// known state itself (`fresh`: any set-up cancelled, the character off the
+// stage, motion not reduced, the frame loop stopped). Nothing waits on the
+// wall clock: the page's frame loop is stopped and the stage is stepped by
+// hand at 60 Hz, so "seconds" below are seconds of stage time
+// (`Stage.clock`), the same however loaded the machine is.
+//
+// Screenshots of each character's end state go to
+// test-results/table-shots/<id>-end.png (not committed; the ones judged for
+// T1 are in docs/completion/021-shots/).
+import { mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import type { BrowserContext, Page } from "@playwright/test";
+import { expect, test } from "../../../tools/e2e/fixtures";
+import { installNetworkGuard, type NetworkGuard } from "../../../tools/e2e/network-guard";
+
+const CHARACTERS = process.env.TABLE_CHARACTERS ? process.env.TABLE_CHARACTERS.split(",") : ["chick", "crocodile", "rabbit"];
+const SHOTS = fileURLToPath(new URL("../test-results/table-shots/", import.meta.url));
+const VIEW = { width: 1280, height: 800 };
+const TEXT_20 = "Dry fuel burns fast.";
+const TEXT_160 = "Homes built where towns meet wildland, with wooden roofs and dry brush close by, are far more likely to catch when embers fly on ahead of the fire's front edge.";
+
+// The page's debug handle, loosely typed: it crosses the evaluate boundary.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Handle = any;
+type Rect = { x: number; y: number; w: number; h: number };
+
+/** What a run of one set-up measured, in stage seconds from its start. */
+interface Run {
+  begins: Record<string, number>; // phase -> when it was first seen
+  doneAt: number | null; // when `done` resolved
+  doneValue: boolean | null;
+  seconds: number;
+  phases: { phase: string; t: number }[];
+  spot: { x: number; y: number };
+  foot0: { x: number; y: number }; // the foot point just before the set-up began
+  footAtTable: { x: number; y: number } | null; // the foot point when the table phase began
+  lowestAtTable: number | null; // the body's lowest drawn point then, viewport y
+  footEnd: { x: number; y: number };
+  rects: { table: Rect | null; cloth: Rect | null; sign: Rect | null };
+  body: Rect;
+  layout: { cols: number; rows: number; px: number; overflow: boolean; lines: string[] };
+  phaseEnd: string;
+  holdsSign: boolean;
+}
+
+/** Define the helpers the tests share, once per page. */
+async function install(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const t = (window as Handle).__tableTest;
+    const { character } = await t.ready;
+    // a known state: no set-up, the character off the stage, motion not reduced, the loop stopped
+    t.fresh = async () => {
+      t.freeze(true);
+      t.setup?.cancel();
+      character.setReducedMotion(false);
+      await character.leave({ instant: true });
+    };
+    // run one set-up from a fresh stage to its end, stepping 1/60 s, and measure it
+    t.measureRun = async (text: string, entrance: "walkOn" | "inPlace", standX?: number) => {
+      await t.fresh();
+      if (entrance === "inPlace") {
+        await t.stand(standX);
+        t.tick(30);
+      }
+      const foot0 = character.offstage ? { x: NaN, y: NaN } : character.footPoint();
+      const clock0 = t.stage.clock;
+      const s = await t.start(text, entrance);
+      let doneAt: number | null = null;
+      let doneValue: boolean | null = null;
+      void s.done.then((v: boolean) => {
+        doneValue = v;
+        doneAt = t.stage.clock - clock0;
+      });
+      const begins: Record<string, number> = { [s.phase]: 0 };
+      let footAtTable: { x: number; y: number } | null = null;
+      let lowestAtTable: number | null = null;
+      const note = async () => {
+        if (!(s.phase in begins)) begins[s.phase] = t.stage.clock - clock0;
+        if (footAtTable === null && s.phase === "table") {
+          footAtTable = character.footPoint();
+          const b = await t.bodyRect();
+          lowestAtTable = b.y + b.h;
+        }
+      };
+      await note();
+      for (let i = 0; i < 60 * 9 && doneAt === null; i++) {
+        t.stage.tick(t.STEP);
+        await note();
+        await Promise.resolve();
+        await Promise.resolve();
+      }
+      t.stage.render();
+      return {
+        begins, doneAt, doneValue, seconds: s.seconds, phases: s.phases, spot: s.spot, foot0, footAtTable, lowestAtTable,
+        footEnd: character.footPoint(), rects: s.rects(), body: await t.bodyRect(),
+        layout: { cols: s.layout.cols, rows: s.layout.rows, px: s.layout.px, overflow: s.layout.overflow, lines: s.layout.lines },
+        phaseEnd: s.phase, holdsSign: character.sign !== null,
+      };
+    };
+  });
+}
+
+const right = (r: Rect) => r.x + r.w;
+const bottom = (r: Rect) => r.y + r.h;
+function expectInside(r: Rect, what: string): void {
+  expect(r.x, `${what}: left edge`).toBeGreaterThanOrEqual(0);
+  expect(r.y, `${what}: top edge`).toBeGreaterThanOrEqual(0);
+  expect(right(r), `${what}: right edge`).toBeLessThanOrEqual(VIEW.width);
+  expect(bottom(r), `${what}: bottom edge`).toBeLessThanOrEqual(VIEW.height);
+}
+/** The board wholly right of the body (no overlap), both inside the viewport. */
+function expectBoardRightOfBody(run: Run): void {
+  expect(run.rects.sign, "the sign's board is shown").not.toBeNull();
+  const board = run.rects.sign!;
+  expect(board.x, "the board's left edge is right of the body's right edge").toBeGreaterThan(right(run.body));
+  expectInside(board, "board");
+  expectInside(run.body, "body");
+}
+
+for (const id of CHARACTERS) {
+  test.describe(`table set-up: ${id}`, () => {
+    let context: BrowserContext;
+    let guard: NetworkGuard;
+    let page: Page;
+    const errors: string[] = [];
+    let walkOn: Run; // measured once (in beforeAll), asserted by several tests
+
+    test.beforeAll(async ({ browser }, info) => {
+      info.setTimeout(120_000);
+      context = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: VIEW });
+      guard = await installNetworkGuard(context);
+      page = await context.newPage();
+      page.on("pageerror", (e) => errors.push(String(e)));
+      await page.goto(`/table.html?character=${id}`);
+      await page.waitForFunction(() => (window as Handle).__tableTest !== undefined);
+      await page.evaluate(() => (window as Handle).__tableTest.ready.then(() => true));
+      await install(page);
+      walkOn = await page.evaluate((text) => (window as Handle).__tableTest.measureRun(text, "walkOn"), TEXT_20);
+      mkdirSync(SHOTS, { recursive: true });
+      await page.screenshot({ path: `${SHOTS}${id}-end.png` });
+    });
+
+    test.afterAll(async () => {
+      expect(errors, "page errors").toEqual([]);
+      expect(guard.violations, "requests outside localhost and Google Fonts").toEqual([]);
+      await context.close();
+    });
+
+    test("the phases begin at 0, 3.0 and 5.5 s and the set-up is done at 7.0 s of stage time, within 0.05 s", () => {
+      expect(walkOn.seconds).toBe(7);
+      expect(walkOn.begins.walk).toBe(0);
+      expect(Math.abs(walkOn.begins.table! - 3.0)).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(walkOn.begins.sign! - 5.5)).toBeLessThanOrEqual(0.05);
+      expect(walkOn.doneValue).toBe(true);
+      expect(Math.abs(walkOn.doneAt! - 7.0)).toBeLessThanOrEqual(0.05);
+      expect(walkOn.phaseEnd).toBe("done");
+      expect(Math.abs(walkOn.begins.done! - 7.0)).toBeLessThanOrEqual(0.05);
+    });
+
+    test("at the end the board lies wholly right of the body, and both lie inside the viewport", async () => {
+      expectBoardRightOfBody(walkOn);
+      expect(walkOn.holdsSign, "the table sign is not a held sign").toBe(false);
+      // and it stays so while the character idles on its perch: sampled every 0.1 s for 5 s
+      const gaps: number[] = await page.evaluate(async () => {
+        const t = (window as Handle).__tableTest;
+        await t.at(7.0, undefined, "walkOn");
+        const out: number[] = [];
+        for (let i = 0; i < 50; i++) {
+          t.tick(6);
+          const b = await t.bodyRect();
+          out.push(t.setup.rects().sign.x - (b.x + b.w));
+        }
+        return out;
+      });
+      expect(Math.min(...gaps), "the smallest gap between body and board over 5 s on the perch, px").toBeGreaterThan(0);
+    });
+
+    test("the cloth's front is on screen, at least 40 px tall, and its texture holds red-dominant pixels on a near-white ground", async () => {
+      const cloth = walkOn.rects.cloth;
+      expect(cloth, "the cloth is shown").not.toBeNull();
+      expectInside(cloth!, "cloth");
+      expect(cloth!.h).toBeGreaterThanOrEqual(40);
+      const px = await page.evaluate(async () => {
+        const t = (window as Handle).__tableTest;
+        await t.at(7.0, undefined, "walkOn");
+        return t.clothPixels();
+      });
+      expect(px, "the cloth's painted texture").not.toBeNull();
+      const n = px.w * px.h;
+      expect(px.red / n, "red-dominant share of the cloth (the words)").toBeGreaterThan(0.05);
+      expect(px.white / n, "near-white share of the cloth (the ground)").toBeGreaterThan(0.6);
+      expect(px.white).toBeGreaterThan(px.red);
+    });
+
+    test("the sign's text is laid out at >= 14 px with overflow false for a 20-character and a 160-character text", async () => {
+      expect(TEXT_20).toHaveLength(20);
+      expect(TEXT_160).toHaveLength(160);
+      // the 20-character sign is the one the walk-on run above set up
+      expect(walkOn.layout.overflow).toBe(false);
+      expect(walkOn.layout.px).toBeGreaterThanOrEqual(14);
+      expect(walkOn.layout.lines.join(" ")).toBe(TEXT_20);
+      // the 160-character sign: set the table up with it, and check the whole set-up still fits the page
+      const long: Run = await page.evaluate((text) => (window as Handle).__tableTest.measureRun(text, "walkOn"), TEXT_160);
+      expect(long.layout.overflow).toBe(false);
+      expect(long.layout.px).toBeGreaterThanOrEqual(14);
+      expect(long.layout.lines.join(" ").replace(/- /g, "")).toBe(TEXT_160);
+      expectBoardRightOfBody(long);
+      expectInside(long.rects.cloth!, "cloth with the long sign");
+      expectInside(long.rects.table!, "table with the long sign");
+    });
+
+    test("feet: at t = 3.0 s within 2 px of the spot's ground line", () => {
+      expect(walkOn.footAtTable, "the foot point when the table phase began").not.toBeNull();
+      expect(Math.abs(walkOn.footAtTable!.y - walkOn.spot.y)).toBeLessThanOrEqual(2);
+      // more than the plan asks: it has also arrived at the spot, and the body's lowest drawn point is on the
+      // ground line too (the meshes reach 0.017 GLB units below the foot point at rest, and the ambient bob adds to it)
+      expect(Math.abs(walkOn.footAtTable!.x - walkOn.spot.x)).toBeLessThanOrEqual(2);
+      expect(Math.abs(walkOn.lowestAtTable! - walkOn.spot.y)).toBeLessThanOrEqual(4);
+    });
+
+    test("pack() resolves true and leaves no object of the set-up in the scene; cancel() likewise at once", async () => {
+      const r = await page.evaluate(async () => {
+        const t = (window as Handle).__tableTest;
+        const { character } = await t.ready;
+        await t.fresh();
+        const before = t.sceneCount();
+        // pack: from the finished set-up
+        await t.at(7.0, undefined, "walkOn");
+        const during = t.sceneCount();
+        const group = t.setup.group;
+        const packed = await t.run(t.setup.pack(), 120);
+        const afterPack = t.sceneCount();
+        const packPhase = t.setup.phase;
+        const packRects = t.setup.rects();
+        const footAfterPack = character.footPoint();
+        const spot = t.setup.spot;
+        const routineAfterPack = character.activeRoutine === null;
+        // cancel: in the middle of the table phase, with no frame stepped after it
+        await t.at(4.2, undefined, "walkOn");
+        const mid = t.sceneCount();
+        const s = t.setup;
+        let doneValue: boolean | null = null;
+        void s.done.then((v: boolean) => (doneValue = v));
+        s.cancel();
+        const afterCancel = t.sceneCount();
+        const cancelPhase = s.phase;
+        const packAfterCancel = await s.pack();
+        await Promise.resolve();
+        return {
+          before, during, afterPack, mid, afterCancel, packed, packPhase, packRects, footAfterPack, spot, routineAfterPack,
+          groupParent: group.parent === null, cancelPhase, doneValue, packAfterCancel, routineAfterCancel: character.activeRoutine === null,
+        };
+      });
+      expect(r.during.hasSetup).toBe(true);
+      expect(r.during.objects).toBeGreaterThan(r.before.objects);
+      expect(r.packed.settled).toBe(true);
+      expect(r.packed.value).toBe(true);
+      expect(r.packed.frames / 60, "pack-up, seconds of stage time").toBeLessThanOrEqual(0.6 + 0.05);
+      expect(r.packPhase).toBe("packed");
+      expect(r.afterPack.hasSetup).toBe(false);
+      expect(r.groupParent).toBe(true);
+      expect(r.afterPack.objects, "scene objects after pack = before the set-up").toBe(r.before.objects);
+      expect(r.packRects).toEqual({ table: null, cloth: null, sign: null });
+      expect(r.routineAfterPack).toBe(true);
+      // back on its feet at the spot
+      expect(Math.abs(r.footAfterPack.y - r.spot.y)).toBeLessThanOrEqual(2);
+      expect(Math.abs(r.footAfterPack.x - r.spot.x)).toBeLessThanOrEqual(2);
+      // cancel
+      expect(r.mid.hasSetup).toBe(true);
+      expect(r.afterCancel.hasSetup).toBe(false);
+      expect(r.afterCancel.objects, "scene objects after cancel = before the set-up").toBe(r.before.objects);
+      expect(r.cancelPhase).toBe("cancelled");
+      expect(r.doneValue, "done resolves false when cancelled").toBe(false);
+      expect(r.packAfterCancel, "pack() after cancel has nothing to pack").toBe(false);
+      expect(r.routineAfterCancel).toBe(true);
+    });
+
+    test("under reduced motion the end state is reached on the first frame", async () => {
+      const r = await page.evaluate(async (text) => {
+        const t = (window as Handle).__tableTest;
+        const { character } = await t.ready;
+        const out: Record<string, unknown> = {};
+        for (const entrance of ["walkOn", "inPlace"] as const) {
+          await t.fresh();
+          if (entrance === "inPlace") await t.stand();
+          character.setReducedMotion(true);
+          const clock0 = t.stage.clock;
+          const s = await t.start(text, entrance);
+          let done: boolean | null = null;
+          void s.done.then((v: boolean) => (done = v));
+          t.tick(1); // the first frame
+          await Promise.resolve();
+          out[entrance] = { phase: s.phase, t: s.t, seconds: s.seconds, done, clock: t.stage.clock - clock0, rects: s.rects(), body: await t.bodyRect(), foot: character.footPoint(), spot: s.spot };
+          character.setReducedMotion(false);
+        }
+        // the same set-up reached the long way
+        const full = await t.measureRun(text, "walkOn");
+        return { ...out, full: { rects: full.rects, body: full.body } };
+      }, TEXT_20);
+      for (const entrance of ["walkOn", "inPlace"] as const) {
+        const e = (r as Handle)[entrance];
+        expect(e.phase, `${entrance}: phase after one frame`).toBe("done");
+        expect(e.done).toBe(true);
+        expect(e.t).toBe(e.seconds);
+        expect(e.clock).toBeLessThanOrEqual(1 / 60 + 1e-9);
+        expect(e.rects.sign.x).toBeGreaterThan(e.body.x + e.body.w);
+        expect(e.rects.cloth.h).toBeGreaterThanOrEqual(40);
+        expect(Math.abs(e.foot.x - e.spot.x)).toBeLessThanOrEqual(2);
+      }
+      // the props are where the animated set-up leaves them, to the pixel
+      const { walkOn: w, full } = r as Handle;
+      for (const k of ["table", "cloth", "sign"] as const) {
+        for (const d of ["x", "y", "w", "h"] as const) expect(Math.abs(w.rects[k][d] - full.rects[k][d]), `${k}.${d}`).toBeLessThanOrEqual(1);
+      }
+    });
+
+    test("inPlace: the phases begin at 0 and 2.5 s, done at 4.0 s within 0.05 s; the foot point ends where it began; the board is right of the body, inside the viewport", async () => {
+      const run: Run = await page.evaluate((text) => (window as Handle).__tableTest.measureRun(text, "inPlace"), TEXT_20);
+      expect(run.seconds).toBe(4);
+      expect(run.phases.map((p) => p.phase)).not.toContain("walk");
+      expect(run.begins.walk).toBeUndefined();
+      expect(run.begins.table).toBe(0);
+      expect(Math.abs(run.begins.sign! - 2.5)).toBeLessThanOrEqual(0.05);
+      expect(run.doneValue).toBe(true);
+      expect(Math.abs(run.doneAt! - 4.0)).toBeLessThanOrEqual(0.05);
+      expect(run.phaseEnd).toBe("done");
+      // the set-up fits from where the test page stands the character (x 520), so it does not move:
+      // its foot point at the end (perched: the hop lifts the hips, the foot point stays on the ground) is where it began
+      expect(run.foot0.x).toBe(520);
+      expect(Math.abs(run.footEnd.x - run.foot0.x)).toBeLessThanOrEqual(2);
+      expect(Math.abs(run.footEnd.y - run.foot0.y)).toBeLessThanOrEqual(2);
+      expect(Math.abs(run.spot.x - run.foot0.x)).toBeLessThanOrEqual(2);
+      expect(Math.abs(run.spot.y - run.foot0.y)).toBeLessThanOrEqual(2);
+      expectBoardRightOfBody(run);
+      expect(run.rects.cloth!.h).toBeGreaterThanOrEqual(40);
+      // packed up, it stands exactly where it began
+      const back = await page.evaluate(async () => {
+        const t = (window as Handle).__tableTest;
+        const { character } = await t.ready;
+        await t.run(t.setup.pack(), 120);
+        return character.footPoint();
+      });
+      expect(Math.abs(back.x - run.foot0.x)).toBeLessThanOrEqual(2);
+      expect(Math.abs(back.y - run.foot0.y)).toBeLessThanOrEqual(2);
+    });
+
+    test("inPlace too near the right edge: the spot moves the least that fits, the character sidesteps there within 0.5 s, and the set-up is inside the viewport", async () => {
+      const r = await page.evaluate(async (text) => {
+        const t = (window as Handle).__tableTest;
+        const { character } = await t.ready;
+        const run = await t.measureRun(text, "inPlace", 1200);
+        // the same again, to see where it is 0.5 s in
+        await t.at(0.5, text, "inPlace", 1200);
+        return { run, footAtHalf: character.footPoint() };
+      }, TEXT_20);
+      const run: Run = r.run;
+      expect(run.foot0.x).toBe(1200);
+      expect(run.spot.x).toBeLessThan(1200);
+      expect(Math.abs(run.doneAt! - 4.0)).toBeLessThanOrEqual(0.05);
+      expectBoardRightOfBody(run);
+      expectInside(run.rects.table!, "table");
+      expectInside(run.rects.cloth!, "cloth");
+      // the least distance: the table's right end is at the stage's 8 px margin
+      expect(Math.abs(right(run.rects.table!) - (VIEW.width - 8))).toBeLessThanOrEqual(2);
+      expect(Math.abs(r.footAtHalf.x - run.spot.x), "at the spot 0.5 s in").toBeLessThanOrEqual(2);
+      expect(Math.abs(run.footEnd.x - run.spot.x)).toBeLessThanOrEqual(2);
+      expect(Math.abs(run.footEnd.y - run.spot.y)).toBeLessThanOrEqual(2);
+    });
+  });
+}

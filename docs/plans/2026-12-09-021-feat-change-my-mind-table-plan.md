@@ -124,6 +124,51 @@ requires. This is also the arrangement of the well-known "change my mind" pictur
   session's opinions): watch the routine in the activity on wildfire and flood, list what reads badly,
   fix what is cheap, report the rest.
 
+## Amendment 1 (the owner, 2026-12-09): the set-up alone, from on the stage
+
+The owner: "there is a separate animation for setting the table up so a character can be triggered to do
+so while already on the stage (characters should not need to enter the stage for the table-setup
+animation to be able to trigger)." So the routine has two forms, chosen by the caller:
+
+- **`walkOn`** (the brief's seven seconds): the walk on from the right (3.0 s), then the set-up (4.0 s).
+  A sibling already on the stage walks from where it stands to the spot instead.
+- **`inPlace`** (4.0 s): no walk. The sibling sets the table up where it stands: phases `table` at 0 s,
+  `sign` at 2.5 s, done at 4.0 s. Its spot is its own foot point; if the set-up would not fit on the stage
+  from there, it is moved the least distance that makes it fit, and the sibling sidesteps there (the
+  `travel` clip) within the first 0.5 s of the table phase, while it turns to the front.
+
+How it is expressed:
+- Stage: `TableSetupOptions.entrance: "walkOn" | "inPlace"` (default `"walkOn"`); with `inPlace`,
+  `centre` is ignored. `TableSetup.seconds` is the form's total (7.0 or 4.0) and `TableSetup.phases` its
+  phase table; `TABLE_SETUP_SECONDS = 4.0` is exported. Poses stay pure functions of `t`.
+- Action: `changeMyMind` gains a required parameter `entrance`, an enum `["walkOn", "inPlace"]` (the
+  vocabulary has no optional parameters). `inPlace` for a sibling that is not on the stage is refused
+  ("<sibling> is not on the stage"), as every on-stage family action is. `walkOn` is accepted from off
+  or on the stage. The debug handle takes `{ entrance }` too, default `walkOn`.
+- Rejected: a second action type for the in-place form (two actions with one meaning and one record
+  shape); deciding the form silently from whether the sibling is on the stage (a script could not say
+  which it meant, and an `inPlace` asked of an absent sibling would walk on instead of being refused).
+
+Added metrics. **T1:** for `inPlace` on each character, phases begin at 0 and 2.5 s and the set-up is
+done at 4.0 s of stage time, within 0.05 s; the character's foot point at the end is its starting foot
+point within 2 px when the set-up fits from there; the board-right-of-body and inside-viewport checks
+hold. **T2:** tests show `changeMyMind` with `entrance: "inPlace"` refused for a sibling off the stage
+and realised for one on it; script `change-my-mind-demo` uses `walkOn`, and a second script
+`change-my-mind-in-place` (familyEnter, then `changeMyMind` `inPlace`) exists and the same e2e file runs
+it.
+
+## Browser runs (the owner, 2026-12-09: "browser queues have been a big slowdown")
+
+Rules in `tools/e2e/README.md`; only one Playwright run may happen on the machine at a time.
+- Hone in Node (tsc, vitest) and, for the look, in ONE long-lived browser on one warm dev server
+  (scrub `t`, screenshot); never a `playwright test` run per iteration.
+- A spec file is run once per final candidate. Activity specs go through
+  `tools/e2e/run-queue.sh <label> <spec>` with the worktree's own `PORT`; before a stage spec, check
+  `pgrep -f "bin/playwright test"` is empty.
+- Full-stack and regression browser suites run once, at T3, after the merge, not per unit. T4 looks in
+  one live browser and re-runs only `table.spec.ts` and the `change-my-mind-demo` e2e.
+- A timeout under load is re-run alone before it is called a failure.
+
 ## Boundaries — do not
 
 - Change `packages/stage/src/rig-contract.ts`, anything under `assets/`, or `docs/design/family/`.

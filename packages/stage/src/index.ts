@@ -18,8 +18,8 @@ export * from "./rig-contract";
 // The Hazbot family on the stage (plan Unit F2).
 export { FamilyCharacter, FamilyContractError, DEFAULT_UNIT_PIXELS, VISOR_MATERIALS, posedVertices, rectOf, rectsIntersect, MIRRORED_CLIPS, mirrorName } from "./family-character";
 export type { FamilyManifest, FamilyLoadOptions, FamilyAssetUrls, CharacterRoutine } from "./family-character";
-export { TableSetup, setUpTable, TABLE_TIMING, TABLE_SECONDS, TABLE_PHASES, PACK_SECONDS, CLOTH_TEXT, CLOTH_INK, TABLE_SIGN_TEXT, TABLE_SIGN_CELL, phaseAt as tablePhaseAt, walkProgress as tableWalkProgress } from "./table-routine";
-export type { TableSetupOptions, TablePhase } from "./table-routine";
+export { TableSetup, setUpTable, TABLE_TIMING, TABLE_SECONDS, TABLE_SETUP_SECONDS, TABLE_PHASES, TABLE_SETUP_PHASES, SIDESTEP_SECONDS, PACK_SECONDS, CLOTH_TEXT, CLOTH_INK, TABLE_SIGN_TEXT, TABLE_SIGN_CELL, phaseAt as tablePhaseAt, walkProgress as tableWalkProgress } from "./table-routine";
+export type { TableSetupOptions, TablePhase, TableEntrance } from "./table-routine";
 export { SignProp, SIGN_DEFAULTS } from "./sign-prop";
 export type { Hand, SignOptions, SignState, SignHost, SignPlayOptions } from "./sign-prop";
 export { SIGN_TEXT_MIN_PX, layoutSignText, canvasMeasure, drawSignText, wrap as wrapSignText } from "./sign-text";
