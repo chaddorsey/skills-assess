@@ -137,6 +137,10 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
   // default 0.82 of `slotsOver`, unchanged.
   const familyGround = (ctx.sim.layout as { readonly familyGround?: unknown }).familyGround;
   const slotOptions = typeof familyGround === "number" ? { ground: familyGround } : {};
+  // Plan 024, unit CM1 (CM-D9): a simulation's layout may say where the "Change my mind" table stands (`familyTable`,
+  // features/actions.ts SurfaceLayout). Absent: centred on the frame and kept inside it, as plan 021 built.
+  const familyTable = (ctx.sim.layout as { readonly familyTable?: { readonly centre?: unknown; readonly right?: unknown } }).familyTable;
+  const tablePlace = familyTable && typeof familyTable.centre === "number" && typeof familyTable.right === "number" ? { centre: familyTable.centre, right: familyTable.right } : null;
   const slots = () => slotsOver(surface.rectOf("sim"), members.length, slotOptions);
   // Plan 008, unit A4: a sibling's body is every mesh it loaded with, named by
   // material (taken now, before any sign exists, so a board and its pole are
@@ -957,8 +961,9 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       // the new table is not set up.
       const start = (): TableSetup => {
         const sim = surface.rectOf("sim");
-        const centre = slotsOver(sim, 1, slotOptions)[0]!;
-        const setup = setUpTable(c, { text: sign.text, centre, entrance, within: { left: sim.x, right: sim.x + sim.width } });
+        const centre0 = slotsOver(sim, 1, slotOptions)[0]!;
+        const centre = tablePlace ? { x: sim.x + sim.width * tablePlace.centre, y: centre0.y } : centre0;
+        const setup = setUpTable(c, { text: sign.text, centre, entrance, within: { left: sim.x, right: sim.x + sim.width * (tablePlace?.right ?? 1) } });
         tables[i] = { setup, idea: sign.idea, origin };
         return setup;
       };

@@ -1,0 +1,691 @@
+// Plan 024, unit CM1 (docs/plans/2026-12-09-024-feat-change-my-mind-replaces-prove-plan.md; docs/completion/024-CM1.md):
+// "Change my mind" replaces the "Prove me wrong" card's presentation of a counterclaim. The owner, 2026-12-09, verbatim:
+// "This functionality should be swapped in for the Prove Me Wrong statements and machinery -- we would like to build out
+// additional functions to accompany this, including chat features and run connection that may start as basic claim
+// affordances but should be expected to be model-connected shortly."
+//
+// Behind `cmm=1` (features/cmm-switch.ts), flood only (CM-D11), in no defaults profile (CM2 swaps it in). With cmm=1 the
+// PW1 card is not mounted (main.ts, `counterclaimFrame`); with prove=1 and no cmm=1 the page is exactly as before.
+//
+// WHAT TRIGGERS A SESSION (CM-D1): unchanged. The situations table's row R-prove (flood-situations.ts FLOOD_PROVE_ROW),
+// its counterable set, its seen-enough trigger, its budget and timing; this module is the presenter the chooser carries
+// a delivered counterclaim out through (`poseable`, `present`, as the PW1 card is). The debug handle
+// `window.__hazbot.cmm.pose(id)` poses one directly.
+//
+// A SESSION:
+//  1. The record's mark, PW1's, unchanged: the ask rung's `support` (decision key "R-prove:<seq>:<claim>"), then an
+//     ordinary page posing naming it (presenter "activity", the statement's approved words).
+//  2. A family sibling (CM-D3: the first of chick, crocodile, rabbit on the page that did not hold the last table) sets
+//     up its table through the existing action `changeMyMind { presenter: "sibling", sibling, idea: <the claim>, text:
+//     <its approved sign words, signWordsFor>, entrance: "walkOn" }`, dispatched as source rules (a model cannot
+//     dispatch it). The table stands where the simulation's layout says (CM-D9, `familyTable`; flood: left of its graph
+//     panel). Only one session at a time.
+//  3. When the table is set, the "Change my mind" panel opens at the bottom right (where the PW1 card stood, CM-D4): the
+//     claim as the sign shows it; the conversation, the sibling's turns as chat bubbles attributed to it and the
+//     student's own; the student's turn: free text ("Your reason") and saved runs attached as evidence (PW1's
+//     attachment: the shelf's completed runs, cited by run number), sent with "Send"; and "Close".
+//  4. The sibling's turns come from the closed menu (CM-D5) through the port `CmmResponder` (CM-D6,
+//     engine/external/cmm-responder.ts; today the rule responder, CM-D7). Each move is checked (`cmmMoveProblem`) and
+//     recorded before its words show. Its words are the move's row W-CM-move-<move>.
+//  5. Ending (CM-D10): Close ends it at any time (the sibling packs up and leaves: familyLeave packs the table first).
+//     After `concede` the sibling reacts (siblingReact, react-positive), packs up and leaves. One session per
+//     counterclaim per visit.
+//
+// THE RECORD (CM-D8): every turn is a `cmm-turn` entry (contracts evidence.ts CmmTurnEntry; evidence/cmm.ts). When the
+// session ends with a run cited in it, the stance is also written in PW1's answer shape: ONE statement answer, a
+// `disagree` citing the cited runs (in order, at most two), prompted-content with the support; then ONE `rationale`
+// ("Your reason") holding the student's words when there are any (each turn's, in order, a blank line between); then
+// the support's `uptake` "taken". A session closed with no run cited writes no answer (as PW1's Close).
+//
+// WORDS: the panel's and the moves' rows W-CM-* are drafts (CM-Q1), shown only with drafts=1 and marked; while any may
+// not be shown the session is refused (`window.__hazbot.cmmRefused`) and no counterclaim is presented. Reused approved
+// words come from their own tables (prove.ts PROVE_REUSED_WORDS, W-PW-evidence-heading).
+import {
+  CHANGE_MY_MIND_WORDS,
+  CMM_TEXT_MAX_CHARS,
+  FLOOD_SIGN_WORDINGS,
+  FLOOD_STATEMENTS,
+  SIBLINGS,
+  type ActionRequest,
+  type CmmMove,
+  type CmmTurnEntry,
+  type EvidenceDraft,
+  type EvidenceEntry,
+  type EvidenceRef,
+  type ScaffoldWordRow,
+  type SiblingId,
+  type StatementPosedEntry,
+} from "@hazbot/contracts";
+import type { FeatureContext } from "../main";
+import type { EvidenceRecord } from "../evidence/record";
+import { shelf } from "../evidence/saved";
+import { PROVE_KEY_PREFIX, isProvePosing } from "../evidence/prove";
+import { itemTitle, type TitleContext } from "./attach-control";
+import { cmmOn } from "./cmm-switch";
+import {
+  CMM_MAX_REPLY_MOVES,
+  CMM_RULE_RESPONDER,
+  cmmMoveProblem,
+  cmmRunReadings,
+  cmmRunShows,
+  floodCounterable,
+  floodPosingIntent,
+  FLOOD_POSING_RUNG,
+  type CmmResponder,
+  type CmmSnapshot,
+  type FloodProvePresenter,
+} from "./engine";
+import { floodStatementsOn } from "./flood-statement";
+import { PROVE_REUSED_WORDS, proveProblem, provePickable, proveRefs, proveSaveDrafts, proveWording } from "./prove";
+import { shownAs } from "./scaffold-words";
+import { MAX_CITED_RUNS, posingDraft, rationaleDraft } from "./statement";
+import { signWordsFor } from "./statement-family";
+import { statementCurriculum } from "./statement-mount";
+
+export { CMM_PARAM, cmmOn, counterclaimFrame } from "./cmm-switch";
+
+// ---- Pure ---------------------------------------------------------------------------------------------------------------
+
+export const CMM_WORD_IDS = [
+  "W-CM-heading",
+  "W-CM-move-ask-for-run",
+  "W-CM-move-ask-which",
+  "W-CM-move-not-yet",
+  "W-CM-move-reconsider",
+  "W-CM-move-concede",
+  "W-CM-you",
+  "W-CM-name-chick",
+  "W-CM-name-crocodile",
+  "W-CM-name-rabbit",
+  "W-CM-send",
+] as const;
+export type CmmWordId = (typeof CMM_WORD_IDS)[number];
+export interface CmmWord {
+  readonly text: string;
+  readonly draft: boolean;
+}
+export type CmmWords = Readonly<Record<CmmWordId, CmmWord>>;
+
+// The words on a page with this search, or the stated reason the session is refused (a row not shown here). All or
+// nothing, as "Test this" (features/claim-test.ts).
+export function cmmWords(search: string, rows: readonly ScaffoldWordRow[] = CHANGE_MY_MIND_WORDS): { words: CmmWords } | { refused: string } {
+  const out: Partial<Record<CmmWordId, CmmWord>> = {};
+  const hidden: string[] = [];
+  for (const id of CMM_WORD_IDS) {
+    const r = rows.find((x) => x.id === id);
+    if (!r) throw new Error(`change-my-mind: no wording row ${id}`);
+    const as = shownAs(r, search);
+    if (as === null || r.text === null) hidden.push(id);
+    else out[id] = { text: r.text, draft: as === "draft" };
+  }
+  if (hidden.length > 0) return { refused: `cmm=1 is refused: the Change my mind words (${hidden.join(", ")}) are proposed, not approved (shown only with drafts=1)` };
+  return { words: out as CmmWords };
+}
+
+// The word row of a move (null for "close", which says nothing: the sibling packs up).
+export const cmmMoveWordId = (move: CmmMove): CmmWordId | null => (move === "close" ? null : (`W-CM-move-${move}` as CmmWordId));
+export const cmmNameWordId = (sibling: SiblingId): CmmWordId => `W-CM-name-${sibling}` as CmmWordId;
+
+// CM-D3: the sibling that poses, among the page's family: the first in the fixed order chick, crocodile, rabbit that
+// did not hold the most recent table (the record's last `changeMyMind` action), or the only one there is. Null with no
+// family.
+export function cmmSiblingFor(entries: readonly EvidenceEntry[], family: readonly SiblingId[]): SiblingId | null {
+  const order = SIBLINGS.filter((s) => family.includes(s));
+  if (order.length === 0) return null;
+  let last: SiblingId | null = null;
+  for (const e of entries) if (e.kind === "action-dispatched" && e.action.type === "changeMyMind") last = e.action.sibling;
+  return order.find((s) => s !== last) ?? order[0]!;
+}
+
+// The sign's words for a counterclaim: its approved sign words (flood's sign wordings, else the statement's words).
+export function cmmSignWords(claim: string): string | null {
+  const row = FLOOD_STATEMENTS.find((s) => s.id === claim);
+  return row ? signWordsFor(row, FLOOD_SIGN_WORDINGS) : null;
+}
+
+// Whether a session for `claim` was already posed on the current visit (since the last `rung` entry).
+export function cmmHeldThisVisit(entries: readonly EvidenceEntry[], claim: string): boolean {
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i]!;
+    if (e.kind === "rung") return false;
+    if (e.kind === "statement" && e.response === null && e.statementId === claim && isProvePosing(entries, e)) return true;
+  }
+  return false;
+}
+
+// The session's turns in the record, in order.
+export function cmmTurnsOf(entries: readonly EvidenceEntry[], posedSeq: number): CmmTurnEntry[] {
+  return entries.filter((e): e is CmmTurnEntry => e.kind === "cmm-turn" && e.posedSeq === posedSeq);
+}
+
+// The responder's snapshot of a session, from the record.
+export function cmmSnapshot(entries: readonly EvidenceEntry[], posing: Pick<StatementPosedEntry, "seq" | "statementId">, page: string, factsPage?: Parameters<typeof cmmRunReadings>[2]): CmmSnapshot {
+  return {
+    claim: posing.statementId,
+    page,
+    turns: cmmTurnsOf(entries, posing.seq).map((t) => ({
+      who: t.who === "student" ? ("student" as const) : ("sibling" as const),
+      move: t.move,
+      text: t.text,
+      runs: t.who === "student" ? cmmRunReadings(entries, t.cited, factsPage) : [],
+    })),
+  };
+}
+
+// A student turn's draft: the words trimmed (null when blank; cut to CMM_TEXT_MAX_CHARS), the cited runs (at most
+// MAX_CITED_RUNS); null when it says nothing.
+export function cmmStudentTurnDraft(posing: Pick<StatementPosedEntry, "seq" | "statementId">, text: string, cited: readonly EvidenceRef[], move: "close" | null = null): Extract<EvidenceDraft, { kind: "cmm-turn" }> | null {
+  const t = text.trim().slice(0, CMM_TEXT_MAX_CHARS).trim();
+  const refs = cited.slice(0, MAX_CITED_RUNS);
+  if (t === "" && refs.length === 0 && move === null) return null;
+  return { kind: "cmm-turn", posedSeq: posing.seq, statementId: posing.statementId, who: "student", move, text: t === "" ? null : t, cited: refs };
+}
+
+// What the session's end writes in PW1's answer shape (CM-D8): the disagree citing the session's cited runs (distinct,
+// in order, at most two) and the reason (the student's words, each turn's, a blank line between); null when no run was
+// cited.
+export function cmmStanceDrafts(posing: Pick<StatementPosedEntry, "seq" | "statementId" | "supportSeq">, turns: readonly CmmTurnEntry[]): ReturnType<typeof proveSaveDrafts> {
+  const refs: EvidenceRef[] = [];
+  const seen = new Set<string>();
+  for (const t of turns) {
+    if (t.who !== "student") continue;
+    for (const r of t.cited) {
+      const k = JSON.stringify(r);
+      if (!seen.has(k)) refs.push(r);
+      seen.add(k);
+    }
+  }
+  const reason = turns.filter((t) => t.who === "student" && t.text !== null).map((t) => t.text!).join("\n\n");
+  return proveSaveDrafts(posing, refs, reason);
+}
+
+// ---- DOM ----------------------------------------------------------------------------------------------------------------
+
+const STYLE_ID = "hazbot-cmm-style";
+export const CMM_CSS = `
+.cmm-panel{position:fixed;right:10px;bottom:46px;z-index:2147482990;width:320px;max-width:calc(100vw - 20px);max-height:min(calc(100vh - 120px),470px);
+  display:flex;flex-direction:column;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid rgba(150,40,30,.35);
+  background:#fffdf8;color:#2a241c;font:14px/1.4 system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.cmm-panel [data-wording="draft"]::after{content:" [draft]";font-weight:400;font-size:12px;color:#8a5a00}
+.cmm-heading{margin:0 0 2px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8c2f24}
+.cmm-claim{margin:0 0 8px;padding:6px 8px;border-radius:6px;background:#f6efe2;font-weight:600}
+.cmm-log{list-style:none;margin:0 0 6px;padding:0;overflow:auto;flex:1 1 auto;min-height:40px;display:flex;flex-direction:column;gap:6px}
+.cmm-turn{max-width:86%;padding:5px 9px;border-radius:12px;background:#eef3ea}
+.cmm-turn[data-who="student"]{align-self:flex-end;background:#e3ecf8;border-bottom-right-radius:3px}
+.cmm-turn:not([data-who="student"]){align-self:flex-start;border-bottom-left-radius:3px}
+.cmm-turn[data-who="chick"]{background:#fbf1cc}.cmm-turn[data-who="crocodile"]{background:#e1f0dc}.cmm-turn[data-who="rabbit"]{background:#efe7e0}
+.cmm-who{display:block;font-size:11px;font-weight:700;color:#5a5044}
+.cmm-words{margin:0}
+.cmm-cited{margin:2px 0 0;padding:0;list-style:none;font-size:12px;color:#3d4b5e}
+.cmm-compose{border-top:1px solid rgba(52,44,34,.15);padding-top:6px}
+.cmm-label{display:block;font-weight:600;margin:0 0 2px}
+.cmm-reason{width:100%;box-sizing:border-box;min-height:44px;resize:vertical;font:inherit}
+.cmm-evidence-heading{margin:4px 0 2px;font-weight:600}
+.cmm-attached{list-style:none;margin:0 0 4px;padding:0}
+.cmm-attached li{display:flex;gap:6px;align-items:baseline;justify-content:space-between}
+.cmm-picker{border:1px solid rgba(52,44,34,.2);border-radius:6px;padding:6px;margin:4px 0}
+.cmm-picker ul{list-style:none;margin:0 0 4px;padding:0}
+.cmm-hint{margin:4px 0;color:#5a5044;font-size:13px}
+.cmm-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.cmm-panel[hidden]{display:none}
+.cmm-panel :focus-visible{outline:2px solid rgba(40,90,160,.9);outline-offset:1px}
+@media (prefers-color-scheme: dark){.cmm-panel{background:#2a2620;color:#f0ece4;border-color:rgba(240,180,170,.4)}
+  .cmm-claim{background:#3a342b}.cmm-turn{background:#353b30;color:#f0ece4}.cmm-turn[data-who="student"]{background:#2f3a4a}
+  .cmm-turn[data-who="chick"]{background:#4a4226}.cmm-turn[data-who="crocodile"]{background:#2f4229}.cmm-turn[data-who="rabbit"]{background:#433a33}
+  .cmm-who,.cmm-hint{color:#c8beb0}.cmm-heading{color:#f0a89c}}
+`;
+
+type Dispatch = (request: ActionRequest) => { readonly accepted: Promise<unknown>; readonly completed: Promise<unknown> };
+
+export interface CmmOptions {
+  // The page's family (main.ts `family`): its sibling ids, and the promise of the loaded family. Absent: refused.
+  readonly family?: { readonly ids: readonly SiblingId[]; readonly loading: Promise<unknown> };
+  // The page's single gate (main.ts passes `actions.dispatcher.dispatch`).
+  readonly dispatch: Dispatch;
+  // Plan 021, unit OX4's open view (as the PW1 card reads it): the rules' entries and page on the open page.
+  readonly view?: { entries(raw: readonly EvidenceEntry[]): readonly EvidenceEntry[]; page(raw: readonly EvidenceEntry[]): string } | null;
+  // The responder (default the rule responder). Tests pass a recorded stand-in.
+  readonly responder?: CmmResponder;
+  readonly root?: HTMLElement;
+  readonly rows?: readonly ScaffoldWordRow[];
+}
+
+export type CmmPhase = "setting-up" | "open" | "ending";
+export interface CmmStatus {
+  readonly statementId: string;
+  readonly posedSeq: number;
+  readonly sibling: SiblingId;
+  readonly phase: CmmPhase;
+  readonly attached: readonly string[];
+}
+
+export interface ChangeMyMind extends FloodProvePresenter {
+  whyNot(id: unknown): string | null;
+  pose(id: unknown): number | null;
+  status(): CmmStatus | null;
+  // The session's turns in the record (the current or the last session).
+  turns(): CmmTurnEntry[];
+  responder: CmmResponder;
+  // Resolves when the session's current step (set-up, a reply, the ending) is done (tests).
+  settled(): Promise<void>;
+}
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<Record<string, string>> = {}, text?: string): HTMLElementTagNameMap[K] => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) if (v !== undefined) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const worded = <E extends HTMLElement>(node: E, w: CmmWord): E => {
+  node.textContent = w.text;
+  if (w.draft) node.dataset.wording = "draft";
+  return node;
+};
+
+// How a saved item is named (as the PW1 card and flood's words box name it).
+function titlesOf(sim: FeatureContext["sim"]): TitleContext {
+  return {
+    sim,
+    pageLabel: (page) => {
+      const p = sim.pages.list.find((x) => x.id === (sim.pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
+      if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
+      return page ?? "";
+    },
+    timeOf: (at) => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
+  };
+}
+
+// Called from main.ts in place of mountProve when cmm=1 is on; null, and nothing created, without it. Refused with a
+// stated reason (`window.__hazbot.cmmRefused`) on a page whose statements are not flood's, without statements=1, without
+// a family, or while a W-CM row may not be shown (no drafts=1).
+export function mountChangeMyMind(ctx: Pick<FeatureContext, "sim" | "debug">, record: EvidenceRecord, page: string, search: string, o: CmmOptions): ChangeMyMind | null {
+  if (!cmmOn(search)) return null;
+  const refuse = (reason: string): null => {
+    ctx.debug.cmmRefused = reason;
+    console.warn(reason);
+    return null;
+  };
+  if (statementCurriculum(ctx.sim)?.statements?.table !== FLOOD_STATEMENTS) return refuse("cmm=1 is refused: a Change my mind session reads flood's statements and claims map for now (plan 024 CM-D11), and this simulation's statements are not those");
+  if (!floodStatementsOn(search)) return refuse("cmm=1 is refused: it needs statements=1 as well (the session's posing rules are the statement card's)");
+  if (!o.family || o.family.ids.length === 0) return refuse("cmm=1 is refused: it needs a family on the page (family=)");
+  const got = cmmWords(search, o.rows);
+  if ("refused" in got) return refuse(got.refused);
+  const words = got.words;
+  const family = o.family;
+  const doc = (o.root ?? document.body).ownerDocument;
+  const root = o.root ?? doc.body;
+  if (!doc.getElementById(STYLE_ID)) {
+    const style = doc.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = CMM_CSS;
+    doc.head.append(style);
+  }
+  const W = PROVE_REUSED_WORDS;
+  const evidenceHeading = proveWording("W-PW-evidence-heading", search);
+  const titles = titlesOf(ctx.sim);
+  let familyReady = false;
+  void family.loading.then(
+    () => (familyReady = true),
+    () => undefined,
+  );
+
+  const view = o.view ?? null;
+  const rulesEntries = (): readonly EvidenceEntry[] => (view === null ? record.entries() : view.entries(record.entries()));
+  const rulesPage = (): string => (view === null ? page : view.page(record.entries()));
+  // The seen-enough facts of a run: on the host page with the open view, the view's entries and page.
+  const factsPage = (runPage: string): { entries: readonly EvidenceEntry[]; page: string } =>
+    view !== null && runPage === page ? { entries: rulesEntries(), page: rulesPage() } : { entries: record.entries(), page: runPage };
+
+  interface Session {
+    readonly posing: StatementPosedEntry;
+    readonly sibling: SiblingId;
+    phase: CmmPhase;
+  }
+  let session: Session | null = null;
+  let lastPosedSeq: number | null = null;
+  let attached: string[] = [];
+  let picks = new Set<string>();
+  let panel: HTMLElement | null = null;
+  let busy: Promise<void> = Promise.resolve();
+  const step = (fn: () => Promise<void>): void => {
+    busy = busy.then(fn, fn).catch((err: unknown) => console.warn("change-my-mind:", err));
+  };
+  let parts: {
+    log: HTMLUListElement;
+    reason: HTMLTextAreaElement;
+    list: HTMLUListElement;
+    open: HTMLButtonElement;
+    picker: HTMLElement;
+    pickerList: HTMLUListElement;
+    pickerEmpty: HTMLParagraphElement;
+    pickerAttach: HTMLButtonElement;
+    send: HTMLButtonElement;
+    close: HTMLButtonElement;
+  } | null = null;
+
+  const api: ChangeMyMind = {
+    responder: o.responder ?? CMM_RULE_RESPONDER,
+    poseable: (p, claim) => p === rulesPage() && floodCounterable(p).includes(claim),
+    present: (claim, decisionKey) => put(claim, decisionKey) !== null,
+    whyNot: (id) => whyNot(id),
+    pose: (id) => (typeof id === "string" ? (put(id, `${PROVE_KEY_PREFIX}debug:${id}`)?.seq ?? null) : null),
+    status: () => (session === null ? null : { statementId: session.posing.statementId, posedSeq: session.posing.seq, sibling: session.sibling, phase: session.phase, attached: [...attached] }),
+    turns: () => (lastPosedSeq === null ? [] : cmmTurnsOf(record.entries(), lastPosedSeq)),
+    settled: () => busy,
+  };
+
+  const whyNot = (id: unknown): string | null => {
+    if (session !== null) return "a Change my mind session is already up on this page";
+    if (!familyReady) return "the family is not on the page yet";
+    const problem = proveProblem(rulesEntries(), id, rulesPage());
+    if (problem !== null) return problem;
+    if (cmmHeldThisVisit(rulesEntries(), id as string)) return `a Change my mind session for ${String(id)} was already held on this visit`;
+    if (cmmSiblingFor(record.entries(), family.ids) === null) return "no sibling to hold the table";
+    if (cmmSignWords(id as string) === null) return `${String(id)} has no approved sign words`;
+    return null;
+  };
+
+  // ---- the panel ----
+
+  const nameOf = (who: CmmTurnEntry["who"]): CmmWord => (who === "student" ? words["W-CM-you"] : words[cmmNameWordId(who)]);
+  const bubble = (t: CmmTurnEntry): HTMLLIElement | null => {
+    if (t.who !== "student" && cmmMoveWordId(t.move!) === null) return null;
+    if (t.who === "student" && t.text === null && t.cited.length === 0) return null;
+    const li = el("li", { class: "cmm-turn", "data-testid": "cmm-turn", "data-who": t.who, ...(t.move !== null ? { "data-move": t.move } : {}), "data-seq": String(t.seq) });
+    li.append(worded(el("span", { class: "cmm-who", "data-testid": "cmm-who" }), nameOf(t.who)));
+    if (t.who !== "student") li.append(worded(el("p", { class: "cmm-words", "data-testid": "cmm-words" }), words[cmmMoveWordId(t.move!)!]));
+    else {
+      if (t.text !== null) li.append(el("p", { class: "cmm-words", "data-testid": "cmm-words" }, t.text));
+      if (t.cited.length > 0) {
+        const ul = el("ul", { class: "cmm-cited", "data-testid": "cmm-cited" });
+        const entries = record.entries();
+        // Each cited run named as the shelf names it (the saved item found back from its reference).
+        const items = shelf(entries).map((x) => x.item);
+        const byRef = new Map(proveRefs(entries, items).map((r, i) => [JSON.stringify(r), items[i]!]));
+        for (const r of t.cited) {
+          const item = byRef.get(JSON.stringify(r));
+          ul.append(el("li", {}, item !== undefined ? itemTitle(entries, item, titles) : r.kind === "run" ? String(r.run) : ""));
+        }
+        li.append(ul);
+      }
+    }
+    return li;
+  };
+  const renderLog = (): void => {
+    if (!parts || !session) return;
+    const turns = cmmTurnsOf(record.entries(), session.posing.seq);
+    parts.log.replaceChildren(...turns.map(bubble).filter((x): x is HTMLLIElement => x !== null));
+    parts.log.scrollTop = parts.log.scrollHeight;
+  };
+
+  const refresh = (): void => {
+    if (!parts || !session) return;
+    const entries = record.entries();
+    const pickable = provePickable(entries);
+    attached = attached.filter((x) => pickable.includes(x));
+    for (const x of [...picks]) if (!pickable.includes(x) || attached.includes(x)) picks.delete(x);
+    parts.list.replaceChildren(
+      ...attached.map((item) => {
+        const name = itemTitle(entries, item, titles);
+        const li = el("li", { "data-testid": "cmm-attached-item", "data-item": item });
+        const off = el("button", { type: "button", "data-testid": "cmm-detach", "data-item": item, "aria-label": `${W.detach} ${name}` }, W.detach);
+        off.addEventListener("click", () => {
+          attached = attached.filter((x) => x !== item);
+          refresh();
+          parts?.open.focus();
+        });
+        li.append(el("span", {}, name), off);
+        return li;
+      }),
+    );
+    const free = pickable.filter((x) => !attached.includes(x));
+    const full = attached.length >= MAX_CITED_RUNS;
+    const open = session.phase === "open";
+    parts.open.disabled = full || !open;
+    if (full && !parts.picker.hidden) closePicker();
+    parts.pickerEmpty.hidden = free.length > 0;
+    parts.pickerEmpty.textContent = shelf(entries).length === 0 ? W.empty : W.allAttached;
+    parts.pickerList.replaceChildren(
+      ...free.map((item, i) => {
+        const li = el("li", { "data-testid": "cmm-picker-item", "data-item": item });
+        const id = `cmm-pick-${i}`;
+        const box = el("input", { type: "checkbox", id, "data-testid": "cmm-picker-check", "data-item": item });
+        box.checked = picks.has(item);
+        box.disabled = parts!.picker.hidden !== false;
+        box.addEventListener("change", () => {
+          if (box.checked) picks.add(item);
+          else picks.delete(item);
+          refreshConfirm();
+        });
+        li.append(box, el("label", { for: id }, itemTitle(entries, item, titles)));
+        return li;
+      }),
+    );
+    parts.reason.disabled = !open;
+    parts.send.disabled = !open || (attached.length === 0 && parts.reason.value.trim() === "");
+    parts.close.disabled = session.phase === "ending";
+    refreshConfirm();
+  };
+  const refreshConfirm = (): void => {
+    if (!parts) return;
+    const room = MAX_CITED_RUNS - attached.length;
+    parts.pickerAttach.disabled = parts.picker.hidden !== false || picks.size === 0 || picks.size > room;
+  };
+  const closePicker = (): void => {
+    if (!parts) return;
+    parts.picker.hidden = true;
+    parts.open.setAttribute("aria-expanded", "false");
+    picks = new Set();
+  };
+
+  const removePanel = (): void => {
+    panel?.remove();
+    panel = null;
+    parts = null;
+  };
+
+  const build = (s: Session, signWords: string): void => {
+    removePanel();
+    attached = [];
+    picks = new Set();
+    panel = el("section", { class: "cmm-panel", role: "region", "aria-labelledby": "cmm-heading", "data-testid": "cmm-panel", "data-statement": s.posing.statementId, "data-sibling": s.sibling, id: "cmm-panel" });
+    const h = worded(el("h2", { class: "cmm-heading", id: "cmm-heading", "data-testid": "cmm-heading" }), words["W-CM-heading"]);
+    const claim = el("p", { class: "cmm-claim", "data-testid": "cmm-claim" }, signWords);
+    const log = el("ul", { class: "cmm-log", "data-testid": "cmm-log", "aria-live": "polite" });
+    const compose = el("div", { class: "cmm-compose" });
+    const label = el("label", { class: "cmm-label", for: "cmm-reason" }, W.reasonLabel);
+    const reason = el("textarea", { id: "cmm-reason", class: "cmm-reason", placeholder: W.reasonPlaceholder, "data-testid": "cmm-reason", rows: "2", maxlength: String(CMM_TEXT_MAX_CHARS) });
+    const evidence = el("div", { class: "cmm-evidence", role: "group", "data-testid": "cmm-evidence" });
+    if (evidenceHeading) {
+      const eh = el("p", { class: "cmm-evidence-heading", id: "cmm-evidence-heading" }, evidenceHeading.text);
+      if (evidenceHeading.draft) eh.dataset.wording = "draft";
+      evidence.setAttribute("aria-labelledby", "cmm-evidence-heading");
+      evidence.append(eh);
+    } else evidence.setAttribute("aria-label", W.attachOpen);
+    const list = el("ul", { class: "cmm-attached", "data-testid": "cmm-attached" });
+    const open = el("button", { type: "button", "data-testid": "cmm-attach-open", "aria-expanded": "false", "aria-controls": "cmm-picker" }, W.attachOpen);
+    const picker = el("div", { class: "cmm-picker", id: "cmm-picker", role: "group", "aria-label": W.picker, "data-testid": "cmm-picker" });
+    picker.hidden = true;
+    const pickerEmpty = el("p", { class: "cmm-hint", "data-testid": "cmm-picker-empty" });
+    const pickerList = el("ul", { "data-testid": "cmm-picker-list" });
+    const pickerAttach = el("button", { type: "button", "data-testid": "cmm-picker-attach" }, W.attach);
+    const pickerCancel = el("button", { type: "button", "data-testid": "cmm-picker-cancel" }, W.cancel);
+    const pickerRow = el("div", { class: "cmm-actions" });
+    pickerRow.append(pickerAttach, pickerCancel);
+    picker.append(pickerEmpty, pickerList, pickerRow);
+    evidence.append(list, open, picker);
+    const send = worded(el("button", { type: "button", "data-testid": "cmm-send" }), words["W-CM-send"]);
+    const close = el("button", { type: "button", "data-testid": "cmm-close", "aria-controls": "cmm-panel" }, W.close);
+    const actions = el("div", { class: "cmm-actions" });
+    actions.append(send, close);
+    compose.append(label, reason, evidence, actions);
+    panel.append(h, claim, log, compose);
+    parts = { log, reason, list, open, picker, pickerList, pickerEmpty, pickerAttach, send, close };
+
+    open.addEventListener("click", () => {
+      if (picker.hidden) {
+        picker.hidden = false;
+        open.setAttribute("aria-expanded", "true");
+      } else closePicker();
+      refresh();
+      if (!picker.hidden) (pickerList.querySelector("input") as HTMLInputElement | null)?.focus();
+    });
+    pickerCancel.addEventListener("click", () => {
+      closePicker();
+      refresh();
+      open.focus();
+    });
+    pickerAttach.addEventListener("click", () => {
+      const room = MAX_CITED_RUNS - attached.length;
+      const chosen = provePickable(record.entries()).filter((x) => picks.has(x)).slice(0, room);
+      attached = [...attached, ...chosen];
+      closePicker();
+      refresh();
+      open.focus();
+    });
+    reason.addEventListener("input", () => refresh());
+    send.addEventListener("click", () => sendTurn());
+    close.addEventListener("click", () => closeSession());
+    panel.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" && ev.target === reason && !ev.shiftKey && !send.disabled) {
+        ev.preventDefault();
+        sendTurn();
+      }
+    });
+    root.append(panel);
+    renderLog();
+    refresh();
+  };
+
+  // ---- the turns ----
+
+  // Asks the responder until it waits (at most CMM_MAX_REPLY_MOVES moves); records each checked move. True when the
+  // sibling conceded.
+  const reply = (): boolean => {
+    const s = session;
+    if (!s) return false;
+    for (let i = 0; i < CMM_MAX_REPLY_MOVES; i++) {
+      const snap = cmmSnapshot(record.entries(), s.posing, rulesPage(), factsPage);
+      let move: CmmMove | null;
+      try {
+        move = api.responder.respond(snap);
+      } catch (err) {
+        console.warn("change-my-mind: the responder failed:", err);
+        return false;
+      }
+      if (move === null) return false;
+      const problem = cmmMoveProblem(snap, move);
+      if (problem !== null) {
+        console.warn(`change-my-mind: ${api.responder.id}'s move refused: ${problem}`);
+        ctx.debug.cmmMoveRefused = problem;
+        return false;
+      }
+      record.append({ kind: "cmm-turn", posedSeq: s.posing.seq, statementId: s.posing.statementId, who: s.sibling, move, text: null, cited: [] });
+      renderLog();
+      if (move === "concede") return true;
+      if (move === "close") {
+        end("close");
+        return false;
+      }
+    }
+    return false;
+  };
+
+  const sendTurn = (): void => {
+    const s = session;
+    if (!s || s.phase !== "open" || !parts) return;
+    const d = cmmStudentTurnDraft(s.posing, parts.reason.value, proveRefs(record.entries(), attached));
+    if (d === null) return;
+    record.append(d);
+    parts.reason.value = "";
+    attached = [];
+    closePicker();
+    renderLog();
+    refresh();
+    if (reply()) end("concede");
+  };
+
+  const closeSession = (): void => {
+    const s = session;
+    if (!s || s.phase === "ending") return;
+    const d = cmmStudentTurnDraft(s.posing, "", [], "close")!;
+    record.append(d);
+    end("close");
+  };
+
+  // The ending (CM-D10): the stance in PW1's shape, then the sibling's reaction (after a concession), packing up and
+  // leaving; the panel goes once the sibling has left (at once on Close).
+  const end = (how: "concede" | "close"): void => {
+    const s = session;
+    if (!s || s.phase === "ending") return;
+    s.phase = "ending";
+    const d = cmmStanceDrafts(s.posing, cmmTurnsOf(record.entries(), s.posing.seq));
+    if (d !== null) {
+      const answer = record.append(d.answer);
+      if (d.reason !== null) record.append(rationaleDraft(answer.seq, W.reasonLabel, d.reason));
+      if (s.posing.supportSeq !== null) record.append({ kind: "uptake", supportSeq: s.posing.supportSeq, outcome: "taken" });
+    }
+    refresh();
+    if (how === "close") removePanel();
+    step(async () => {
+      if (how === "concede") await o.dispatch({ source: "rules", action: { type: "siblingReact", sibling: s.sibling, emote: "react-positive" } }).completed;
+      await o.dispatch({ source: "rules", action: { type: "familyLeave", siblings: [s.sibling] } }).completed;
+      if (session === s) {
+        removePanel();
+        session = null;
+      }
+    });
+  };
+
+  // ---- posing ----
+
+  const put = (claim: string, decisionKey: string): StatementPosedEntry | null => {
+    if (whyNot(claim) !== null) return null;
+    const row = FLOOD_STATEMENTS.find((x) => x.id === claim)!;
+    const sibling = cmmSiblingFor(record.entries(), family.ids)!;
+    const signWords = cmmSignWords(claim)!;
+    const intent = floodPosingIntent(claim)!;
+    const support = record.append({ kind: "support", intent, target: claim as never, ladderRung: FLOOD_POSING_RUNG, source: "rules", presenter: "activity", decisionKey });
+    const p = record.append(posingDraft(row, support.seq)) as StatementPosedEntry;
+    const s: Session = { posing: p, sibling, phase: "setting-up" };
+    session = s;
+    lastPosedSeq = p.seq;
+    const h = o.dispatch({ source: "rules", action: { type: "changeMyMind", presenter: "sibling", sibling, idea: claim, text: signWords, entrance: "walkOn" } });
+    step(async () => {
+      await h.completed;
+      if (session !== s || s.phase !== "setting-up") return;
+      s.phase = "open";
+      build(s, signWords);
+      if (reply()) end("concede");
+    });
+    return p;
+  };
+
+  record.subscribe((e) => {
+    if (e.kind === "saved" || e.kind === "unsaved" || (e.kind === "student-event" && e.name === "SimulationEnded")) refresh();
+  });
+
+  ctx.debug.cmm = {
+    pose: (id: unknown) => api.pose(id),
+    whyNot: (id: unknown) => api.whyNot(id),
+    status: () => JSON.parse(JSON.stringify(api.status())) as CmmStatus | null,
+    turns: () => JSON.parse(JSON.stringify(api.turns())) as CmmTurnEntry[],
+    counterable: () => floodCounterable(rulesPage()),
+    // The readings of the saved runs the panel offers now, each with its item and, during a session, whether it shows
+    // evidence against the session's claim (the rule responder's reading).
+    readings: () => {
+      const entries = record.entries();
+      const items = provePickable(entries);
+      const claim = session?.posing.statementId ?? null;
+      return JSON.parse(JSON.stringify(cmmRunReadings(entries, proveRefs(entries, items), factsPage).map((x, i) => ({ item: items[i], ...x, shows: claim === null ? null : cmmRunShows(claim, x) })))) as unknown;
+    },
+    get responder() {
+      return api.responder;
+    },
+    set responder(r: CmmResponder) {
+      api.responder = r;
+    },
+    settled: () => api.settled(),
+  };
+  return api;
+}
