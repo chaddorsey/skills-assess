@@ -775,3 +775,28 @@ on it. An honest failure is a written reason with evidence, never a loosened met
   upstream/evolution-readiness/interactives/models/*.coffee` finds 6 files. Seven pages load d3, but
   `hawk-rabbit-brown` draws a `ColumnChart`. ER8 is measured against 19. The image count stands at 131
   (two further files under `interactives/assets/images/` are `.DS_Store`).
+- **2026-12-09, after ER1 (orchestrator).** ER1's bullet "after one press of `[data-testid="play"]`,
+  `model.env.date > 0` within 10 s" cannot hold as worded for four incarnations, because upstream
+  holds the date at 0 until the student acts (retained, K13): `three-sunlight.coffee` lines 158–166
+  ("don't start counting days until a seed is planted"), `dam-plants.coffee` 171–173,
+  `dam-plants-rabbits.coffee` 209–211 (`unless @damCreated … @env.date = 0`),
+  `dam-plants-rabbits-reverse.coffee` 226–228 (`damRemoved`). For exactly these four, `er-shell`
+  first does that one student act (plant one seed; press Build Dam; press Remove the Dam), then
+  presses Play and requires the date to rise above 0 and above its value before the press. The other
+  20 are checked exactly as worded. No behaviour was changed and nothing was dropped, so this is not
+  a bail-out; it is recorded here because the metric's wording assumed something upstream does not
+  do. Later units run this spec UNEDITED. Also from ER1: upstream's own resize script scales the page
+  to the window (at 1280×800 six pages are clipped at an edge); ER5 owns the page chrome and decides
+  what replaces it.
+- **2026-12-09, found while drafting ER6 (orchestrator).** (a) Section 7.3's frame names
+  `<animationName>-<i>` would collide: pixi 2.2.9 keeps frames in one global cache keyed by frame
+  name (`PIXI.Texture.fromFrame`, `vendor.js` line 31465), so `walk-0` of `rabbit-white` and of
+  `rabbit-brown` would be one texture. Atlas frames are named `<art id>-<animation>-<i>` and the
+  species' `animationName` is `<art id>-<animation>`. (b) Section 7.1's "walk cycles can be added in
+  the species files alone" is half true: `AgentView.rerender` (`vendor.js` near line 38210) calls
+  `agent.getMovement()`, which exists only on `AnimatedAgent` and which nothing in the bundled
+  library or the models ever sets. The shell supplies `getMovement` on the agent prototypes at load
+  (derived from whether the agent moved since its last draw), the same "wrap at load" K9 and K10
+  use; no patch beyond K6's, `vendor.js` untouched. (c) An animated art id's PNG is a strip of
+  frames, so it cannot also be an add button's picture; ER6 adds static `button-*` ids for those
+  buttons, beyond the 80 ids of 7.3 A and B (which stay exactly as listed).
