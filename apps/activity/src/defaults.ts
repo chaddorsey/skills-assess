@@ -12,10 +12,16 @@
 // warm e2e server), so the existing specs run against the page without the profile; anything else (the dev server,
 // a build) means on. With the profile off the merged parameters are the URL's own, byte for byte.
 //
-// Not in the profile (unchanged behaviour): `signs=1` (a test switch since FS1 and FT2), `model=`, `script=`,
-// `opening=`, `tour=`, `affordance=`, `inspect=`, `certainty=`, `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9)
-// `dispute=`, a testing control (features/dispute-switch.ts); and (plan 020, unit CQ1) `question=`, the central question
-// (features/question-switch.ts), until the owner puts it in a profile.
+// Not in the profile (unchanged behaviour): `model=`, `script=`, `opening=`, `tour=`, `affordance=`, `inspect=`,
+// `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9) `dispute=`, a testing control (features/dispute-switch.ts).
+//
+// Plan 020, unit PA2 (fix 5; the owner, 2026-12-08, verbatim: "And do 5's suggestions."; docs/completion/020-PA2.md):
+//  - `question=1` (plan 020 CQ1, the central question) is now in flood's profile. Was: "not in the profile ... until
+//    the owner puts it in a profile".
+//  - `facts=1` and `tiers=1` are no longer listed: `situations=1` implies them (features/situations-implies.ts), and a
+//    URL that names either still decides it. Was: listed in flood's and the Lab's profiles, before `situations`.
+//  - `signs=` and `certainty=` are retired (inert no-ops; features/flood-statement.ts FLOOD_SIGNS_PARAM,
+//    features/statement-family.ts SIGNS_PARAM, features/statement.ts CERTAINTY_PARAM). Was: "not in the profile".
 
 export const DEFAULTS_PARAM = "defaults";
 // The build-time value's name (Vite exposes `VITE_*` to the page as `import.meta.env.VITE_*`).
@@ -27,8 +33,7 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
   "flooding-model": [
     ["claims", "1"],
     ["statements", "1"],
-    ["facts", "1"],
-    ["tiers", "1"],
+    // Plan 020, unit PA2: facts and tiers, listed here until PA2, are implied by situations=1.
     ["situations", "1"],
     ["ask", "1"],
     ["revisit", "1"],
@@ -52,6 +57,10 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // card 11 px out of the shelf at 1440x900 (608.17 > 597; docs/completion/019-G3b.md). Appended after DF3's
     // switches, so their order is kept. Not in the Lab's or wildfire's profile (wildfire's thinking box has its own).
     ["attach", "1"],
+    // Plan 020, unit PA2 (the owner, 2026-12-08: "And do 5's suggestions."; the path audit's fix 5: "Put `question=1`
+    // in flood's profile"): the central question band (features/question-switch.ts, plan 020 CQ1; the five questions
+    // are approved). Appended after G5's switch, so the earlier order is kept. Not in wildfire's or the Lab's profile.
+    ["question", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],
@@ -77,8 +86,7 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
   lab: [
     ["claims", "1"],
     ["statements", "1"],
-    ["facts", "1"],
-    ["tiers", "1"],
+    // Plan 020, unit PA2: facts and tiers, listed here until PA2, are implied by situations=1 (below), as on flood.
     ["flood-ladder", "1"],
     ["drafts", "1"],
     ["family", "1"],

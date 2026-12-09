@@ -75,12 +75,15 @@ import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import { createFloodRunTracker, floodRunLifecycle } from "../sims/flooding-model/run-lifecycle";
 import type { FeatureContext } from "../main";
 import { isStateReadFacts } from "./lab-facts";
+import { impliedSwitchOn, situationsImplied } from "./situations-implies";
 
 export const FLOOD_FACTS_PARAM = "facts";
-export const floodFactsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_FACTS_PARAM) === "1";
-// Plan 018, F2: the live reads' switch (needs facts=1).
+// Plan 020, unit PA2 (fix 5): on with `facts=1`, or implied by `situations=1` when the URL does not name `facts`
+// (./situations-implies.ts). Was: `facts=1` only.
+export const floodFactsOn = (search: string): boolean => impliedSwitchOn(search, FLOOD_FACTS_PARAM);
+// Plan 018, F2: the live reads' switch (needs facts=1). Plan 020, unit PA2: implied by situations=1 as facts is.
 export const FLOOD_TIERS_PARAM = "tiers";
-export const floodTiersOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_TIERS_PARAM) === "1";
+export const floodTiersOn = (search: string): boolean => impliedSwitchOn(search, FLOOD_TIERS_PARAM);
 // Plan 018, F2: the interval of the incremental read (the amendment's "once a second").
 export const LIVE_READ_INTERVAL_MS = 1000;
 
@@ -176,6 +179,8 @@ export function mountFloodFacts(
   // features/lab-facts.ts, not here: nothing of this mount is created, and nothing is refused.
   if (isStateReadFacts(engineFree.facts)) return null;
   if (!isFloodFoldFacts(engineFree.facts)) {
+    // Plan 020, unit PA2: facts implied by situations=1 (not named in the URL) is silent where it does not apply.
+    if (situationsImplied(search, FLOOD_FACTS_PARAM) === "implied") return null;
     const reason =
       engineFree.missing === "facts"
         ? `facts=1 is refused: it is flood's switch, and the simulation is "${ctx.sim.key}"`

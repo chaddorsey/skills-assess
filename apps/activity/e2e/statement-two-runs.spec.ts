@@ -401,7 +401,8 @@ test("A2P5: two runs, then Disagree citing both in the order chosen; the idea st
   expect(errors).toEqual([]);
 });
 
-test("A2P5 with certainty=1: a certainty is recorded on the entry it qualifies; skipping it leaves the field absent", async ({ page }) => {
+// Plan 020, unit PA2 (named edit): certainty=1 is RETIRED (the owner's fix 5, "And do 5's suggestions."; docs/completion/020-PA2.md): the switch is an inert no-op, so this path cannot be reached from a page's URL. Skipped; its code is kept for a later removal.
+test.skip("A2P5 with certainty=1: a certainty is recorded on the entry it qualifies; skipping it leaves the field absent", async ({ page }) => {
   test.setTimeout(3 * RUN_LIMIT_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));

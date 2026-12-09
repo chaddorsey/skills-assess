@@ -3,7 +3,7 @@
 // central question itself (features/question.ts) is loaded on demand by main.ts through `loadQuestion`, so without the
 // switch none of it exists and nothing on the page changes (no element, no style, no record entry).
 //
-// In no defaults profile yet (defaults.ts; defaults.test.ts lists `question` among the switches in no profile).
+// In flood's defaults profile since plan 020 unit PA2 (defaults.ts); was "In no defaults profile yet". Not in wildfire's or the Lab's.
 
 export const QUESTION_PARAM = "question";
 export const questionOn = (search: string): boolean => new URLSearchParams(search).get(QUESTION_PARAM) === "1";

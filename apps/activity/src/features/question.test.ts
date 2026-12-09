@@ -54,11 +54,16 @@ afterEach(() => {
 });
 
 describe("question=1: parsing; absent without the switch", () => {
-  it("on only for exactly question=1, and in no defaults profile", () => {
+  // Plan 020, unit PA2 (named edit; was "...and in no defaults profile", every profile without `question`): the owner's
+  // fix 5 puts question=1 in flood's profile; wildfire's and the Lab's still do not list it.
+  it("on only for exactly question=1, and in flood's defaults profile only", () => {
     expect(QUESTION_PARAM).toBe("question");
     expect(questionOn("?question=1")).toBe(true);
     for (const s of ["", "?", "?question=0", "?question=", "?questions=1"]) expect(questionOn(s)).toBe(false);
-    for (const rows of Object.values(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k)).not.toContain("question");
+    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) {
+      if (sim === "flooding-model") expect(rows.filter(([k]) => k === "question")).toEqual([["question", "1"]]);
+      else expect(rows.map(([k]) => k), sim).not.toContain("question");
+    }
   });
   it("the loader is not called without question=1", async () => {
     const load = vi.fn(async () => "loaded");
