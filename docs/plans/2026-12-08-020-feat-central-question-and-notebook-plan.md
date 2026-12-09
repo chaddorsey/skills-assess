@@ -269,3 +269,5 @@ How the orchestrator reads it:
 **The owner's answer on placement (2026-12-08, verbatim):** "b -- the notebook stays where it is; the cards appear to the right of the notebook sidebar, at the top of that space but under the main question, yes."
 
 So in CC1 the claim cards sit just right of the notebook sidebar, at the top of that space (the top-left of the simulation area), beneath the central question. The notebook does not move.
+
+Owner, 2026-12-08, verbatim: "and merge yes" (merge CQ1 and CX1).
