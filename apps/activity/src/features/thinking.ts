@@ -48,6 +48,8 @@ import {
   type ThinkingFrame,
 } from "@hazbot/contracts";
 import { deriveRuns } from "../sims/wildfire-model/run-data";
+import { wildfireRunLifecycle } from "../sims/wildfire-model/run-lifecycle";
+import { shownNumbersOfCompleted } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
 import { attachmentsOf, currentAttachments, latestThink, shelf, type Attachment } from "../evidence/saved";
 import { citedRunNumbers } from "../evidence/refs";
@@ -212,9 +214,18 @@ export function describeRun(run: RunRecord): string {
 
 export const runLabel = (run: number): string => `Run ${run}`;
 
-export function runChoices(entries: readonly EvidenceEntry[]): { run: number; label: string; description: string }[] {
-  return deriveRuns(entries).map((r) => ({ run: r.run, label: runLabel(r.run), description: describeRun(r) }));
+// Plan 020, unit PA4 ("3) number every started"): the label shows the run's STARTED number (evidence/runs.ts
+// `startedRunNumbers`); `run` stays the record's number, which a citation writes.
+export function runChoices(entries: readonly EvidenceEntry[]): { run: number; label: string; description: string; number: number }[] {
+  const shown = shownNumbersOfCompleted(entries, wildfireRunLifecycle);
+  return deriveRuns(entries).map((r) => {
+    const number = shown.get(r.run) ?? r.run;
+    return { run: r.run, label: runLabel(number), description: describeRun(r), number };
+  });
 }
+
+// Plan 020, unit PA4: the label of a cited run (the record's number) as the student sees it (its started number).
+export const shownRunLabel = (entries: readonly EvidenceEntry[], run: number): string => runLabel(shownNumbersOfCompleted(entries, wildfireRunLifecycle).get(run) ?? run);
 
 // ---- Pure: attaching saved items to the idea (plan 005, unit V3) ------------------------------
 
@@ -602,7 +613,7 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
       (key) => {
         const run = Number(key);
         const li = el("li", { class: "thinking-attached-item thinking-citation", "data-testid": "thinking-old-citation", "data-run": key });
-        const rm = el("button", { type: "button", class: "thinking-quiet", "aria-label": removeLabel(runLabel(run)), "data-testid": "thinking-old-citation-remove", "data-item": key }, A.remove);
+        const rm = el("button", { type: "button", class: "thinking-quiet", "aria-label": removeLabel(shownRunLabel(record.entries(), run)), "data-testid": "thinking-old-citation-remove", "data-item": key }, A.remove);
         rm.addEventListener("click", () => {
           // The student's act: the citation leaves what is on screen; the next save of the
           // box (button or blur) writes a version without it.
@@ -610,7 +621,7 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
           refreshAttachments();
           refreshKeep();
         });
-        li.append(el("span", { class: "thinking-attached-title" }, chosenEarlier(runLabel(run))), rm);
+        li.append(el("span", { class: "thinking-attached-title" }, chosenEarlier(shownRunLabel(record.entries(), run))), rm);
         return { li };
       },
       () => undefined,
@@ -712,7 +723,7 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
         if (e.kept) li.append(el("br"), el("span", {}, "kept after looking again"));
         if (e.because) li.append(el("br"), el("span", {}, `because ${e.because}`));
         const run = e.evidence.find((x) => x.kind === "run");
-        if (run && run.kind === "run") li.append(el("br"), el("span", {}, `shown by ${runLabel(run.run)}`));
+        if (run && run.kind === "run") li.append(el("br"), el("span", {}, `shown by ${shownRunLabel(record.entries(), run.run)}`));
         const its = e.box === "think" ? attachmentsOf(record.entries(), e.seq) : [];
         if (its.length) {
           const parts = its.map((a) => `${titleOf(record.entries(), a.item)} (${STANCE_WORDS[a.stance]})`);

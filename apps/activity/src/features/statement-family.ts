@@ -225,8 +225,11 @@ export function createFamilyPoser(o: {
 // Plan 018, unit FT2: wildfire's single sibling sign (plan 007 T6) is retired as a product path (the owner,
 // 2026-12-06: "yes retire it"); it stays behind this test switch, as FS1's flood sign does (flood-statement.ts
 // FLOOD_SIGNS_PARAM, the same name), never default-on.
+// Plan 020, unit PA2 (fix 5): RETIRED with flood's (flood-statement.ts FLOOD_SIGNS_PARAM, the same name): an inert
+// no-op, false for every URL, so the one-sign poser (`createFamilyPoser`) is never created by a page; its code stays,
+// unreached from the page, for a later removal. Was: `new URLSearchParams(search).get(SIGNS_PARAM) === "1"`.
 export const SIGNS_PARAM = "signs";
-export const signsOn = (search: string): boolean => new URLSearchParams(search).get(SIGNS_PARAM) === "1";
+export const signsOn = (_search: string): boolean => false;
 export const TRIADS_PARAM = "triads";
 export const triadsOn = (search: string): boolean => new URLSearchParams(search).get(TRIADS_PARAM) === "1";
 

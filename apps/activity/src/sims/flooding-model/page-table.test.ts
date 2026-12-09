@@ -47,7 +47,9 @@ function derive(params: Record<string, string>) {
     rain,
     storm,
     level: ["low", "medium", "high"],
-    period: [params.preset!],
+    // Plan 020, unit PA2 (named edit; was `period: [params.preset!]`): a page whose URL sets timePeriodButtons=true
+    // (a3p4, a5p4) shows the simulation's own Past / Present / Future buttons, so it offers every map.
+    period: params.timePeriodButtons === "true" ? ["past", "present", "future"] : [params.preset!],
     leveesMax: max,
     leveesAvailable: max > 0,
     displays: list(params.tabs, ["maps", "graph", "gauge1", "gauge2", "gauge3"]),
@@ -67,7 +69,7 @@ describe("what each page offers agrees with its parameters", () => {
   for (const p of pages) {
     it(`${p.id}: offered values, levees and displays are derived from pages.json`, () => {
       const row = rowOf(p.id);
-      const d = derive(p.params as Record<string, string>);
+      const d = derive(p.params as unknown as Record<string, string>); // PA2 named edit: via unknown (was a direct cast)
       expect([...row.offered["rain-amount"]]).toEqual(d.rain);
       expect([...row.offered["storm-length"]]).toEqual(d.storm);
       expect([...row.offered["starting-water-level"]]).toEqual(d.level);
@@ -108,7 +110,14 @@ describe("what each page offers agrees with its parameters", () => {
         if (k.startsWith("?")) { malformed = true; k = k.slice(1); }
         fromMd[k] = kv.slice(eq + 1).trim();
       }
-      const fromJson = Object.fromEntries(Object.entries(p.params).map(([k, v]) => [k, String(v).trim()]));
+      // Plan 020, unit PA2 (named edit; was every pages.json key compared): timePeriodButtons=true on a3p4 and a5p4 is
+      // the owner's fixes 2 and 3, not in Concord's embed URL; it is checked apart, and the row's offered flag says so.
+      const pa2Added = p.id === "a3p4" || p.id === "a5p4" ? ["timePeriodButtons"] : [];
+      for (const k of pa2Added) {
+        expect((p.params as unknown as Record<string, string>)[k], `${p.id} ${k} (PA2)`).toBe("true");
+        expect(rowOf(p.id).flags.some((f) => f.field === "offered" && f.text.includes("Plan 020 unit PA2")), p.id).toBe(true);
+      }
+      const fromJson = Object.fromEntries(Object.entries(p.params).filter(([k]) => !pa2Added.includes(k)).map(([k, v]) => [k, String(v).trim()]));
       expect(fromMd, p.id).toEqual(fromJson);
       // Plan 011, F7: unit F6 measured what our page offers (docs/completion/011-F6.md,
       // 6(a)), so a "?"-prefixed key's flag is either still a disagreement or a

@@ -66,6 +66,8 @@ import {
   decideStatement,
   decideStatementFor,
   decideTriad,
+  describeDecision,
+  describeStatementDecision,
   type TriadRuleRow,
   firedFromRecord,
   nextLapseAt,
@@ -168,6 +170,21 @@ export interface EngineStatus {
   readonly questionsAsked: number;
 }
 
+// Plan 020, unit WF1, finding 3: one decision the engine ACTED on (a row of the policy or its statement row), kept in
+// memory for readers (the debug handle `engine.trace`; the path audit). Not in the record: the record is unchanged.
+// `result`: what came of it ("started", "asked", "recorded", "refused: <reason>", "waiting until <ms>").
+export interface EngineTraceItem {
+  readonly at: number;
+  readonly page: string | null;
+  readonly row: number | "statement";
+  readonly key: string;
+  readonly intent: string;
+  readonly target: string;
+  readonly triggerSeq: number;
+  readonly why: string;
+  readonly result: string;
+}
+
 export interface Engine {
   // For createRecord({ assist }). Never throws.
   readonly assist: (subject: LadderSubject) => AssistanceStamp;
@@ -207,6 +224,8 @@ export interface Engine {
   decisions(): readonly Decision[];
   // The keys already acted on.
   fired(): readonly string[];
+  // Plan 020, WF1: every decision acted on since the engine was created, oldest first.
+  trace(): readonly EngineTraceItem[];
   dispose(): void;
 }
 
@@ -244,6 +263,9 @@ export function createEngine(opts: EngineOptions): Engine {
   const active = (): boolean => inquiryOf(page) === "causal";
 
   const fired = new Set<string>();
+  const traced: EngineTraceItem[] = [];
+  const trace = (d: Decision, result: string) =>
+    traced.push({ at: opts.now(), page, row: d.row, key: d.key, intent: d.intent, target: d.target, triggerSeq: d.triggerSeq, why: describeDecision(d), result });
   // Plan 019, F4b: the policy's statement row yields to an outside chooser (EngineOptions.statementPosing).
   const statementsYielded = opts.statementPosing === "external";
   let openQuestion: { id: string; askedAt: number; options: readonly QuestionOption[] } | null = null;
@@ -307,6 +329,7 @@ export function createEngine(opts: EngineOptions): Engine {
   };
 
   const refuse = (d: Decision, reason: string) => {
+    trace(d, `refused: ${reason}`);
     fired.add(d.key);
     record.append({ kind: "intent-refused", intent: d.intent, target: d.target, reason });
   };
@@ -360,6 +383,7 @@ export function createEngine(opts: EngineOptions): Engine {
     if (!d) return statementsYielded ? false : poseStatement(r);
 
     if (d.intent === "holdBack") {
+      trace(d, "recorded");
       fired.add(d.key);
       record.append({ kind: "support", intent: "holdBack", target: d.target, ladderRung: 0, presenter: "activity", source: "rules", decisionKey: d.key });
       return true;
@@ -379,6 +403,7 @@ export function createEngine(opts: EngineOptions): Engine {
         wakeAt(until);
         return false;
       }
+      trace(d, "asked");
       fired.add(d.key);
       questionsAsked++;
       const asked = record.append({
@@ -430,6 +455,7 @@ export function createEngine(opts: EngineOptions): Engine {
         ...(d.words?.tell ? { tell: { presenter: "activity" as const, text: d.words.tell } } : {}),
       },
     );
+    trace(d, started.ok ? "started" : `refused: ${started.reason}`);
     if (started.ok) return false;
     record.append({ kind: "intent-refused", intent: d.intent, target: d.target, reason: started.reason });
     return true;
@@ -444,7 +470,8 @@ export function createEngine(opts: EngineOptions): Engine {
   const poseStatement = (r: ReturnType<typeof read>): boolean => {
     const table = opts.statements;
     if (!table || !ui.poseStatement) return false;
-    const s = decideStatement(r.facts, r.state, { table, signals: statementSignals(r.entries, page), fired });
+    const signals = statementSignals(r.entries, page);
+    const s = decideStatement(r.facts, r.state, { table, signals, fired });
     if (!s) return false;
     // Plan 018, FT2: the rule's own decision only (a proposal names a statement and is posed on the card, as before).
     const triad = ui.triads ? decideTriad(s, ui.triads.table, { fits: (t) => ui.triads!.fits(t), shown: ui.triads.shown() }) : null;
@@ -456,7 +483,21 @@ export function createEngine(opts: EngineOptions): Engine {
     // target (amendment 15 widens only the support's).
     // (Plan 018 SC1: the ladder's own quiet-interval refusal now carries `until` too; it cannot occur here, since the
     // engine's quietUntil above covers the ladder's interval with the same limits.)
-    if (!started.ok && started.reason === "quiet-interval" && "until" in started && started.until !== undefined) wakeAt(started.until);
+    const waiting = !started.ok && started.reason === "quiet-interval" && "until" in started && started.until !== undefined;
+    // Plan 020, WF1: the trace names why this statement, why now (a run on any page; the visit's rung entry).
+    const firstRunPage = r.entries.find((e) => e.seq === signals.firstCompletedRunSeq)?.rung ?? null;
+    traced.push({
+      at: opts.now(),
+      page,
+      row: "statement",
+      key: s.key,
+      intent: s.intent,
+      target: s.statementId,
+      triggerSeq: s.triggerSeq,
+      why: `${describeStatementDecision(s, signals, firstRunPage)}${triad !== null ? `; shown as triad ${triad}` : ""}`,
+      result: started.ok ? "started" : waiting ? `waiting until ${(started as { until: number }).until}` : `refused: ${started.reason}`,
+    });
+    if (waiting) wakeAt((started as { until: number }).until);
     else fired.add(s.key);
     return false;
   };
@@ -651,7 +692,7 @@ export function createEngine(opts: EngineOptions): Engine {
       active: active(),
       note: active()
         ? "the causal policy is active on this page"
-        : `the causal policy is inactive on this page (${page ?? "no page"}): only the drought page (a2p3) and the terrain page (a2p5) are supported in this pass`,
+        : `the causal policy is inactive on this page (${page ?? "no page"}): only the drought page (a2p3), the wind page (a2p4) and the terrain page (a2p5) are supported`,
       openQuestion: openQuestion?.id ?? null,
       questionsAsked,
     }),
@@ -664,6 +705,7 @@ export function createEngine(opts: EngineOptions): Engine {
       return decide(r.facts, r.state, context(r.signals));
     },
     fired: () => [...fired],
+    trace: () => traced.map((t) => ({ ...t })),
     dispose() {
       disposed = true;
       debounce?.();

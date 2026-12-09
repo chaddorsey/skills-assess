@@ -13,7 +13,15 @@ export interface FloodScaffoldDecisions {
   // not built: it changes reach's rule (a Boundary of plan 018).
   readonly d3: "moment" | "reach";
   // D4: the budget, and whether the interface's prompts count against it.
-  readonly d4: { readonly maxMoves: number; readonly maxCards: number; readonly quietMs: number; readonly promptsCount: boolean };
+  // Plan 020, unit PA1 (the owner, 2026-12-08, verbatim: "one card per run yes"; docs/completion/020-PA1.md): `per`,
+  // what the budget's maxMoves and maxCards count over. "visit" = a page visit (plan 018's D4 as built; absent means
+  // "visit"). "run" = a RUN: the counts start again at each run's Start (the `run-started` trigger on the visit's
+  // page) as well as at the page's entry, so the stretch from the entry to the first Start is a budget of its own.
+  // quietMs, maxResources (per visit), the D8 hold and "no card during a run" are unchanged.
+  // Plan 020, unit PA1, the owner's follow-up ("3) yes -- per run and four"): `maxVisitMoves`, a cap on the engine
+  // moves of a whole page VISIT, counted as maxMoves counts them (every move the budget counts), on top of the per-run
+  // budget. Absent: no cap.
+  readonly d4: { readonly maxMoves: number; readonly maxCards: number; readonly quietMs: number; readonly promptsCount: boolean; readonly per?: "visit" | "run"; readonly maxVisitMoves?: number };
   // D5 (M2): "priority" = revisit, card, S2, S4, S1, P0 among candidates due at one time;
   // "first-come" = by due time only (E2's design as first written).
   readonly d5: "priority" | "first-come";
@@ -35,7 +43,9 @@ export interface FloodScaffoldDecisions {
 
 export const FLOOD_SCAFFOLD_DEFAULTS: FloodScaffoldDecisions = {
   d3: "moment",
-  d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false },
+  // Plan 020, unit PA1: per "run" and at most 4 moves a visit (was absent, i.e. per page visit with no cap:
+  // `d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false }`).
+  d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false, per: "run", maxVisitMoves: 4 },
   d5: "priority",
   d6: "run-can-bear",
   d7: { side: "knowledge", signs: "preferred" },
@@ -51,12 +61,15 @@ export type FloodSituationRowId = "R-revisit" | "R-card" | "R-suggest" | "R-disp
 // Plan 018, unit RC1: a candidate's row is a row of the situations table, or the resource row (FLOOD_RESOURCE_ROW),
 // which is not a situation of the table: its candidates come from the resource reader (features/resources.ts),
 // handed to the scaffold by the page (flood-scheduler.ts FloodResourceOffers).
-export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad";
+// Plan 020, unit PW1: "R-prove", the "Prove me wrong" counterclaim (engine/external/flood-situations.ts FLOOD_PROVE_ROW),
+// raised only when the page says counterclaims can be posed (prove=1); not a row of FLOOD_SITUATION_ROWS.
+export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad" | "R-prove";
 
 export interface FloodSituationRow {
   readonly id: FloodCandidateRowId;
   // Plan 018 FT2: "route" for a triad at the design's route steps (T1 (c)).
-  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route";
+  // Plan 020 PW1: "PW" for a counterclaim posed in the "Prove me wrong" card (FLOOD_PROVE_ROW).
+  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route" | "PW";
   // Situations folded into this row (M7); kept as recorded facts.
   readonly folds: readonly string[];
   // What raises it: trigger names (contracts FLOOD_SCAFFOLD_TRIGGERS, FLOOD_PROPOSAL_TRIGGERS),

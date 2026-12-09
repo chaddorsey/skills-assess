@@ -552,9 +552,10 @@ describe("fade is the default from a target's second episode on (plan amendment 
 });
 
 describe("pages", () => {
+  // Plan 020, WF1: a2p4 is supported now; a3p2 is a wildfire page that is not.
   it("on a page this pass does not support the engine does nothing and says so", async () => {
-    const w = load("a2p4");
-    expect(w.engine.status()).toMatchObject({ page: "a2p4", active: false });
+    const w = load("a3p2");
+    expect(w.engine.status()).toMatchObject({ page: "a3p2", active: false });
     expect(w.engine.status().note).toMatch(/inactive on this page/);
     sparks(w);
     await w.clock.advance(1_000);

@@ -130,10 +130,66 @@
 //    caller's `holdRecheck` says the candidate is no longer eligible at the moment it falls due (checked before it is
 //    carried again). A reload builds a new scheduler, so nothing is held across one.
 // A carrier that never returns a FloodCarryRefusal (every flood caller) sees nothing of this.
-import type { EvidenceEntry } from "@hazbot/contracts";
+//
+// Plan 020, unit PA1 (the owner, 2026-12-08, verbatim: "one card per run yes. … Let page claims go before repeats for
+// 4."; docs/completion/020-PA1.md):
+//  - FIX 1, THE BUDGET PER RUN. With D4 `per: "run"` (flood's default since PA1; absent or "visit" = plan 018's rule
+//    above, which wildfire and the Lab keep), the counts of maxMoves and maxCards start again at every `run-started`
+//    on the visit's page (a run's Start; a resume after a pause is no Start), as well as at `page-entered`. So the
+//    stretch from the entry to the first Start has its own budget, and each run, from its Start to the next Start or
+//    the leave, has its own: at most maxMoves (2) moves and maxCards (1) card. Once a run has started on the visit the
+//    suppressions read "budget: two moves already this run" / "budget: one card already this run" (before the first
+//    Start, "... this visit" as before). A candidate is counted against the run in which it
+//    is DELIVERED, not the run that raised it (a card raised by run 1 and still pending when run 2 starts waits out
+//    run 2, D8, and then competes with run 2's candidates for run 2's one card). Unchanged: quietMs (the quiet
+//    interval runs within a run as before), no card during a run (D8), the hold to the next entry, maxResources (per
+//    VISIT), promptsCount (it uses a move of the current run), refusals costing nothing.
+//  - THE VISIT CAP (the owner's follow-up, "3) yes -- per run and four"): with D4 `maxVisitMoves` (flood's default 4),
+//    a visit delivers at most that many engine moves in all, counted as maxMoves counts them (usesMoves; a stance under
+//    promptsCount too), whatever the runs. It is checked first: "budget: the visit's cap of moves already reached". It
+//    is reset only at `page-entered`.
+//    Merged with plan 020 PW1: a counterclaim (R-prove) is NOT under the visit cap, nor under the per-run budget: it
+//    is no move of the budget (usesMoves is false for it) and has its own limit, maxProves (1 per visit). Best guess,
+//    recorded in docs/completion/020-PA1.md; the alternative (R-prove counted under the cap) was rejected because the
+//    owner gave it a budget of its own and its own timing (after the visit's last card, in the next quiet gap).
+//    Own-first ordering does not reorder it: it is not a card, and its priority 8 keeps it last.
+//  - OPTION (a) (merged with PW1; the orchestrator's best guess under the owner's "use your best guesses to proceed",
+//    plan 020 on flood-engine): when the budget would deliver an R-card for claim C and an R-prove for C is pending and
+//    due at that moment (its own timing, without the gap after the last card: never while a run is open, never before
+//    the run's close), the R-card is suppressed "replaced by the counterclaim" and the counterclaim is carried in its
+//    place, as the run's card: it uses the run's card and move, the visit's cap and the visit's one counterclaim. If
+//    the page refuses the counterclaim, the R-card goes as before.
+//  - FIX 4, OWN CLAIMS BEFORE REPEATS. With the option `claimOrder` (createFloodScaffold gives flood-situations.ts
+//    floodClaimOrder unless `ownClaimsFirst: false`; wildfire's and the Lab's schedulers give none), in D5's
+//    "priority" order, among the candidates due at one time, the CARDS come first (as the rows' priorities already
+//    put them), and among the cards the page's OWN claims come before the rest (repeats, and claims not of the page:
+//    floodClaimOrder 0, then 1); within each group the order is as before (row priority, then due time, then raised
+//    order). A card with no claim sorts as own. Points are not reordered. "first-come" is unchanged.
+//
+// Plan 020, unit PW1 ("Prove me wrong"; docs/completion/020-PW1.md): a COUNTERCLAIM (row R-prove, flood-situations.ts
+// FLOOD_PROVE_ROW), raised only with the situations' option `provePoseable` (prove=1), so without it nothing here
+// changes. It is never a card of the budget and never one of the visit's moves:
+//  - its own limit `maxProves` per visit (option, default 1): "budget: one counterclaim already this visit";
+//  - the quiet interval, as any candidate;
+//  - never while a run is open, not even paused past the peak (the owner's "never posed during a run"), and due no
+//    earlier than the `at` of the run's close on the page (so never before the first completed run);
+//  - due no earlier than quietMs after the visit's last delivered card (the owner's "the R-card goes first, and Prove me
+//    wrong waits for the next quiet gap"): within one `deliver` call it is re-checked after each delivery, so a card
+//    delivered at the same time leaves it pending until that gap has passed;
+//  - suppressed, "a card for the same claim this visit", when a card naming the counterclaim ITSELF (or a triad holding
+//    it on a sign) is delivered on the visit (before or at its own turn): the claim was just put to the student; a card
+//    naming its counterpart does not drop it, it only makes it wait for the next quiet gap (above), so it is never posed
+//    in the same moment group as that card; and "answered unaided first" when the student answers the counterclaim's
+//    statement before it is delivered;
+//  - at a leave it is suppressed ("no quiet moment before the student left", or "a run in progress until the student
+//    left"), never held to the next entry;
+//  - priority 8: after every other row among candidates due together; in D5's "first-come" it sorts last among them.
+// Its decision key is "R-prove:<triggerSeq>:<claim>" (two counterclaims can be raised at one entry).
+import { FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
 import { createFloodTriggerReader, type FloodScaffoldOptions, type FloodTriggerFired } from "./flood-triggers";
 import {
   createFloodSituations,
+  floodClaimOrder,
   floodScaffoldDecisions,
   isFloodStudentAct,
   rowOf,
@@ -148,13 +204,25 @@ import {
 export type FloodSuppression =
   | "budget: two moves already this visit"
   | "budget: one card already this visit"
+  // Plan 020, unit PA1: the same with D4 per "run".
+  | "budget: two moves already this run"
+  | "budget: one card already this run"
+  // Plan 020, unit PA1: D4 maxVisitMoves (flood: 4) reached on this visit.
+  | "budget: the visit's cap of moves already reached"
   | "did it unaided first (a run started)"
   | "did it unaided first (looked)"
   | "no quiet moment before the student left"
   | "a run in progress until the student left"
   | "held: offered at the next entry"
   // Plan 018, unit RC1.
-  | "budget: one resource offer already this visit";
+  | "budget: one resource offer already this visit"
+  // Plan 020, unit PW1.
+  | "budget: one counterclaim already this visit"
+  | "a card for the same claim this visit"
+  | "answered unaided first"
+  // Plan 020, unit PA1 merged with PW1 (option (a), the orchestrator's best guess under the owner's "use your best
+  // guesses to proceed"): the R-card's place was taken by the counterclaim for the same claim.
+  | "replaced by the counterclaim";
 
 export interface FloodDecision {
   readonly candidate: FloodCandidate;
@@ -216,6 +284,11 @@ export interface FloodSchedulerOptions {
   // Plan 019, unit F4c: with holdOnQuiet, whether the held candidate is still eligible when it falls due again (the
   // caller's table: not answered, still raised by its rows). Absent: always.
   readonly holdRecheck?: (candidate: FloodCandidate) => boolean;
+  // Plan 020, unit PA1, fix 4: where a card's claim sorts on its page (flood-situations.ts floodClaimOrder: 0 own,
+  // 1 a repeat or not the page's), in D5's "priority" order (see the header). Absent: no reordering.
+  readonly claimOrder?: (claim: string, page: string) => number;
+  // Plan 020, unit PW1: at most this many counterclaims ("Prove me wrong") delivered per page visit. Default 1.
+  readonly maxProves?: number;
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -226,6 +299,8 @@ export interface FloodResourceOffers {
 }
 
 const isResource = (c: FloodCandidate): boolean => c.row === "R-resource";
+// Plan 020, unit PW1.
+const isProve = (c: FloodCandidate): boolean => c.row === "R-prove";
 
 interface Pending {
   readonly c: FloodCandidate;
@@ -241,14 +316,32 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   // Plan 019, unit F4c.
   const holdOnQuiet = options.holdOnQuiet === true;
   const holdRecheck = options.holdRecheck;
+  // Plan 020, unit PA1.
+  const perRun = dec.d4.per === "run";
+  const claimOrder = options.claimOrder;
+  const repeatTier = (c: FloodCandidate): number => (claimOrder !== undefined && c.card && c.claim !== null ? claimOrder(c.claim, c.page) : 0);
+  const cardGroup = (c: FloodCandidate): number => (claimOrder !== undefined && !c.card ? 1 : 0);
+  // Whether a run has started on this visit (per "run": the suppressions then say "this run"; before the visit's first
+  // Start the budget is the visit's so far, and they say "this visit" as before).
+  let inRun = false;
+  const movesFull = (): FloodSuppression => (perRun && inRun ? "budget: two moves already this run" : "budget: two moves already this visit");
+  const cardsFull = (): FloodSuppression => (perRun && inRun ? "budget: one card already this run" : "budget: one card already this visit");
   // Plan 019, unit F4: the row of a candidate (the given rows first; flood's table otherwise, as before).
   const rows = options.rows;
   const rowFor = (id: FloodCandidate["row"]): FloodSituationRow => rows?.find((r) => r.id === id) ?? rowOf(id);
   // RC2: whether this candidate counts against (and uses) the visit's maxMoves.
-  const usesMoves = (c: FloodCandidate): boolean => !isResource(c) || resourcesUseMoves;
+  const usesMoves = (c: FloodCandidate): boolean => !isProve(c) && (!isResource(c) || resourcesUseMoves);
+  // Plan 020, unit PW1: the counterclaims' own limit, the visit's last card delivery, and the claims a card named.
+  const maxProves = options.maxProves ?? 1;
+  let proves = 0;
+  let lastCardAt: number | null = null;
+  let cardClaims = new Set<string>();
   let page: string | null = null;
   let lastAct = 0;
   let delivered = 0;
+  // Plan 020, unit PA1: the visit's moves, for D4 maxVisitMoves (reset only at page-entered).
+  let visitMoves = 0;
+  const maxVisitMoves = dec.d4.maxVisitMoves ?? Infinity;
   let cards = 0;
   let resources = 0;
   let pend: Pending[] = [];
@@ -268,19 +361,39 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   // Plan 018 FT2: a triad is blocked by any open run. SC1: only with `triadWaitsForClose`; otherwise as a card (D8).
   const isTriad = (c: FloodCandidate): boolean => c.row === "R-triad";
   const strictTriad = (c: FloodCandidate): boolean => triadWaitsForClose && isTriad(c);
-  const blockedFor = (c: FloodCandidate): boolean => (strictTriad(c) ? runOf(c.page).open : blockedPage(c.page));
+  const blockedFor = (c: FloodCandidate): boolean => (strictTriad(c) || isProve(c) ? runOf(c.page).open : blockedPage(c.page));
   // Plan 018 SC1: the order among candidates due together; a triad ahead of a plain card (between R-revisit and R-card).
   const rank = (c: FloodCandidate): number => (isTriad(c) ? 1.5 : rowFor(c.row).priority);
   const key = (c: FloodCandidate) =>
-    isResource(c) ? `${c.row}:${c.triggerSeq}:${c.resource ?? ""}` : isTriad(c) ? `${c.row}:${c.triggerSeq}:${c.triad ?? ""}` : `${c.row}:${c.triggerSeq}`;
-  // A card, or a resource offer (RC1): waits while a run blocks it.
-  const waitsForRun = (c: FloodCandidate): boolean => c.card || isResource(c);
+    isResource(c)
+      ? `${c.row}:${c.triggerSeq}:${c.resource ?? ""}`
+      : isTriad(c)
+        ? `${c.row}:${c.triggerSeq}:${c.triad ?? ""}`
+        : isProve(c)
+          ? `${c.row}:${c.triggerSeq}:${c.claim ?? ""}`
+          : `${c.row}:${c.triggerSeq}`;
+  // A card, or a resource offer (RC1), or a counterclaim (PW1): waits while a run blocks it.
+  const waitsForRun = (c: FloodCandidate): boolean => c.card || isResource(c) || isProve(c);
   const decide = (c: FloodCandidate, outcome: FloodDecision["outcome"], why: FloodSuppression | null, at: number): FloodDecision => ({ candidate: c, outcome, why, at, decisionKey: key(c) });
 
   const dueOf = (x: Pending): number | null => {
     if (waitsForRun(x.c) && blockedFor(x.c)) return null;
     let t = Math.max(x.c.at, lastAct + dec.d4.quietMs);
-    if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
+    if (waitsForRun(x.c)) t = Math.max(t, strictTriad(x.c) || isProve(x.c) ? runOf(x.c.page).closedAt : runOf(x.c.page).unblockedAt);
+    // Plan 020 PW1: never before the page's first run's close, and the next quiet gap after the visit's last card.
+    if (isProve(x.c)) {
+      if (runOf(x.c.page).closedAt === 0) return null;
+      if (lastCardAt !== null) t = Math.max(t, lastCardAt + dec.d4.quietMs);
+    }
+    return t;
+  };
+  // Plan 020, unit PA1 merged with PW1, option (a): a counterclaim's due time WITHOUT the gap after the visit's last card
+  // (it is due "at that moment" when it would take the card's place).
+  const proveDueAsCard = (x: Pending): number | null => {
+    const saved = lastCardAt;
+    lastCardAt = null;
+    const t = dueOf(x);
+    lastCardAt = saved;
     return t;
   };
   // Plan 019, unit F4c: the held candidate's due time.
@@ -305,6 +418,15 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     }
     add(early);
     const p = e.rung ?? page;
+    // Plan 020 PW1: a counterclaim the student answers before it is delivered.
+    if (pend.some((x) => isProve(x.c))) {
+      const answered = new Set(fired.flatMap((f) => (f.trigger === "stance-given" && "statementId" in f ? [f.statementId] : [])));
+      if (answered.size > 0)
+        pend = pend.filter((x) => {
+          if (isProve(x.c) && x.c.claim !== null && answered.has(x.c.claim)) return out.push(decide(x.c, "suppressed", "answered unaided first", e.at)), false;
+          return true;
+        });
+    }
     // Drops: the student did the thing first.
     if (p !== null && e.kind === "student-event" && e.actor === "student") {
       const started = fired.some((f) => f.trigger === "run-started");
@@ -327,7 +449,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
               (held.get(x.c.page) ?? held.set(x.c.page, []).get(x.c.page)!).push(x.c);
               out.push(decide(x.c, "suppressed", "held: offered at the next entry", e.at));
             } else out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
-          } else if (isResource(x.c) && blockedFor(x.c)) out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
+          } else if ((isResource(x.c) || isProve(x.c)) && blockedFor(x.c)) out.push(decide(x.c, "suppressed", "a run in progress until the student left", e.at));
           else out.push(decide(x.c, "suppressed", "no quiet moment before the student left", e.at));
         }
         pend = [];
@@ -335,8 +457,14 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         page = f.page;
         lastAct = e.at;
         delivered = 0;
+        visitMoves = 0;
         cards = 0;
         resources = 0;
+        inRun = false;
+        // Plan 020 PW1.
+        proves = 0;
+        lastCardAt = null;
+        cardClaims = new Set();
         reoffer = held.get(f.page) ?? [];
         held.delete(f.page);
       }
@@ -346,7 +474,15 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       const r = runOf(p);
       const wasBlocked = blockedPage(p);
       for (const f of fired) {
-        if (f.trigger === "run-started") Object.assign(r, { open: true, running: true, pastPeak: false });
+        if (f.trigger === "run-started") {
+          Object.assign(r, { open: true, running: true, pastPeak: false });
+          // Plan 020, unit PA1: a run's Start begins a new budget (D4 per "run"), on the visit's page.
+          if (perRun && p === page) {
+            delivered = 0;
+            cards = 0;
+            inRun = true;
+          }
+        }
         else if (f.trigger === "run-ended" || f.trigger === "run-cut") Object.assign(r, { open: false, running: false, pastPeak: false, closedAt: e.at });
         else if (f.trigger === "paused-past-peak") r.pastPeak = true;
       }
@@ -356,7 +492,11 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       }
       if (wasBlocked && !blockedPage(p)) r.unblockedAt = e.at;
       // D4's alternative: an interface prompt uses one of the visit's moves.
-      if (dec.d4.promptsCount) delivered += fired.filter((f) => f.trigger === "stance-given").length;
+      if (dec.d4.promptsCount) {
+        const n = fired.filter((f) => f.trigger === "stance-given").length;
+        delivered += n;
+        visitMoves += n;
+      }
     }
     if (isFloodStudentAct(e)) lastAct = Math.max(lastAct, e.at);
     add(candidates);
@@ -384,22 +524,69 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       if (holdRecheck === undefined || holdRecheck(x.c)) due.push({ x, t: h });
     }
     let heldNow = false;
-    if (dec.d5 === "priority") due.sort((a, b) => rank(a.x.c) - rank(b.x.c) || a.t - b.t || a.x.order - b.x.order);
-    else due.sort((a, b) => a.t - b.t || Number(isResource(a.x.c)) - Number(isResource(b.x.c)) || Number(!isTriad(a.x.c)) - Number(!isTriad(b.x.c)) || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
+    // Plan 020, unit PA1, fix 4: with claimOrder, cards first, and among the cards the page's own claims first.
+    if (dec.d5 === "priority") due.sort((a, b) => cardGroup(a.x.c) - cardGroup(b.x.c) || repeatTier(a.x.c) - repeatTier(b.x.c) || rank(a.x.c) - rank(b.x.c) || a.t - b.t || a.x.order - b.x.order);
+    else due.sort((a, b) => a.t - b.t || Number(isProve(a.x.c)) - Number(isProve(b.x.c)) || Number(isResource(a.x.c)) - Number(isResource(b.x.c)) || Number(!isTriad(a.x.c)) - Number(!isTriad(b.x.c)) || a.x.c.at - b.x.c.at || a.x.c.row.localeCompare(b.x.c.row) || a.x.order - b.x.order);
     const out: FloodDecision[] = [];
     const taken = new Set<Pending>();
     for (const { x, t } of due) {
+      // Plan 020, unit PA1 merged with PW1: a counterclaim already decided in an R-card's place (option (a)).
+      if (taken.has(x)) continue;
+      // Plan 020 PW1: a counterclaim is checked again at its turn: a card delivered just before it (same call) names its
+      // claim or counterpart (dropped), or starts a new quiet gap (left pending).
+      if (isProve(x.c)) {
+        if (x.c.claim !== null && cardClaims.has(x.c.claim)) {
+          taken.add(x);
+          out.push(decide(x.c, "suppressed", "a card for the same claim this visit", t));
+          continue;
+        }
+        const now = dueOf(x);
+        if (now === null || now > at) continue;
+      }
       taken.add(x);
-      if (usesMoves(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", "budget: two moves already this visit", t));
-      else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", "budget: one card already this visit", t));
+      // Plan 020, unit PA1 merged with PW1, OPTION (a): an R-card the budget would deliver, for a claim whose counterclaim
+      // (R-prove, same claim) is pending and due at this moment, gives its place to the counterclaim: the R-card is
+      // suppressed "replaced by the counterclaim", and the counterclaim is carried (PW1's bottom-right card) as the
+      // run's card: it uses the run's card and move, the visit's cap, and the visit's one counterclaim. If the page
+      // refuses the counterclaim, the R-card goes as before.
+      if (x.c.row === "R-card" && x.c.claim !== null && !(usesMoves(x.c) && visitMoves >= maxVisitMoves) && !(usesMoves(x.c) && delivered >= dec.d4.maxMoves) && !(cards >= dec.d4.maxCards) && proves < maxProves) {
+        const p = pend.find((y) => isProve(y.c) && y.c.claim === x.c.claim && !taken.has(y));
+        const pt = p === undefined ? null : proveDueAsCard(p);
+        if (p !== undefined && pt !== null && pt <= at) {
+          const carried = carry === undefined ? true : carry(p.c, key(p.c));
+          if (carried === true) {
+            taken.add(p);
+            out.push(decide(x.c, "suppressed", "replaced by the counterclaim", t));
+            delivered++;
+            visitMoves++;
+            cards++;
+            proves++;
+            lastCardAt = t;
+            cardClaims.add(x.c.claim);
+            quietHold = null;
+            out.push(decide(p.c, "delivered", null, t));
+            continue;
+          }
+          taken.add(p);
+          out.push(decide(p.c, "refused", null, t));
+        }
+      }
+      if (usesMoves(x.c) && visitMoves >= maxVisitMoves) out.push(decide(x.c, "suppressed", "budget: the visit's cap of moves already reached", t));
+      else if (usesMoves(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", movesFull(), t));
+      else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", cardsFull(), t));
       else if (isResource(x.c) && resources >= maxResources) out.push(decide(x.c, "suppressed", "budget: one resource offer already this visit", t));
+      else if (isProve(x.c) && proves >= maxProves) out.push(decide(x.c, "suppressed", "budget: one counterclaim already this visit", t));
       else {
         const carried = carry === undefined ? true : carry(x.c, key(x.c));
         if (carried !== true) {
           if (refusedUsesBudget) {
-            if (usesMoves(x.c)) delivered++;
+            if (usesMoves(x.c)) {
+              delivered++;
+              visitMoves++;
+            }
             if (x.c.card) cards++;
             if (isResource(x.c)) resources++;
+            if (isProve(x.c)) proves++;
           }
           // Plan 019, unit F4c: a refusal on the quiet interval, with its end, is held (option holdOnQuiet).
           if (holdOnQuiet && !heldNow && typeof carried === "object" && carried !== null && Number.isFinite(carried.retryAt) && carried.retryAt > t) {
@@ -408,9 +595,20 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
             out.push({ ...decide(x.c, "refused", null, t), heldUntil: carried.retryAt });
           } else out.push(decide(x.c, "refused", null, t));
         } else {
-          if (usesMoves(x.c)) delivered++;
+          if (usesMoves(x.c)) {
+            delivered++;
+            visitMoves++;
+          }
           if (x.c.card) cards++;
           if (isResource(x.c)) resources++;
+          // Plan 020 PW1.
+          if (isProve(x.c)) proves++;
+          if (x.c.card) {
+            lastCardAt = t;
+            if (x.c.claim !== null) cardClaims.add(x.c.claim);
+            // A triad puts every one of its signs' statements up.
+            if (x.c.triad !== undefined) for (const sg of FLOOD_TRIADS.find((tr) => tr.id === x.c.triad)?.signs ?? []) cardClaims.add(sg.ref);
+          }
           // Plan 019, unit F4c: a card delivered drops the hold.
           if (x.c.card) quietHold = null;
           out.push(decide(x.c, "delivered", null, t));
@@ -444,6 +642,9 @@ export interface FloodScaffoldDriverOptions extends FloodSituationsOptions, Floo
   readonly seenEnough?: FloodScaffoldOptions["seenEnough"];
   // Plan 018, unit RC1: the page's resource offers, as R-resource candidates. Absent: none.
   readonly resources?: FloodResourceOffers;
+  // Plan 020, unit PA1, fix 4: the page's own claims before repeats (floodClaimOrder). Default true; false is the order
+  // as before PA1.
+  readonly ownClaimsFirst?: boolean;
 }
 
 export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): FloodScaffold {
@@ -457,6 +658,10 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     // Plan 019, unit F4c (no flood caller sets them).
     ...(opts.holdOnQuiet === undefined ? {} : { holdOnQuiet: opts.holdOnQuiet }),
     ...(opts.holdRecheck === undefined ? {} : { holdRecheck: opts.holdRecheck }),
+    // Plan 020, unit PA1, fix 4.
+    ...(opts.ownClaimsFirst === false ? {} : { claimOrder: floodClaimOrder }),
+    // Plan 020 PW1 (no flood caller sets it; default 1).
+    ...(opts.maxProves === undefined ? {} : { maxProves: opts.maxProves }),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;

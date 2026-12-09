@@ -27,6 +27,7 @@ import { createReachIn, type ReachIn } from "@hazbot/sim-host";
 import type { EvidenceRecord } from "../evidence/record";
 import { resolveSim } from "../curricula/index";
 import type { FeatureContext } from "../main";
+import { impliedSwitchOn } from "./situations-implies";
 
 export const LAB_READ_INTERVAL_MS = 1000;
 
@@ -85,8 +86,9 @@ export function mountLabFacts(
   options: LabFactsOptions = {},
 ): LabFactsHandle | null {
   // The same switch as flood's facts mount (features/flood-facts.ts, FLOOD_FACTS_PARAM), read here to keep the two files
-  // free of each other's imports.
-  if (new URLSearchParams(search).get("facts") !== "1") return null;
+  // free of each other's imports. Plan 020, unit PA2 (fix 5): implied by situations=1 unless the URL names `facts`
+  // (./situations-implies.ts). Was: `facts=1` only.
+  if (!impliedSwitchOn(search, "facts")) return null;
   const adapter = resolveSim(ctx.sim);
   const member = adapter?.facts;
   if (!adapter || !isStateReadFacts(member) || !adapter.runPhase) return null;

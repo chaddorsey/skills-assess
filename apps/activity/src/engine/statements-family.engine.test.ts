@@ -299,7 +299,8 @@ async function postedAfterFirstRun(page = "a2p5", o: Parameters<typeof load>[1] 
   return w;
 }
 
-describe("with the family, a sibling poses the statement the policy chooses (plan 007, T6)", () => {
+// Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5; features/statement-family.ts SIGNS_PARAM is an inert no-op), so the one-sign poser cannot be mounted from a page's URL; skipped, its code kept for a later removal.
+describe.skip("with the family, a sibling poses the statement the policy chooses (plan 007, T6)", () => {
   it("support (presenter sibling) -> familyEnter -> showSigns with the approved words -> the posing naming the sibling and the sign's entry; all source rules", async () => {
     const w = await postedAfterFirstRun();
     const [support] = w.ideaSupports();
@@ -527,7 +528,8 @@ describe("a model never puts words on a sign (plan 008, the owner's 1A)", () => 
 });
 
 describe("when the sign cannot go up, nothing is posed", () => {
-  it("the family failed to load: the entrance is refused (recorded); no sign, no posing, no card; the support times out", async () => {
+  // Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5; features/statement-family.ts SIGNS_PARAM is an inert no-op), so the one-sign poser cannot be mounted from a page's URL; skipped, its code kept for a later removal.
+  it.skip("the family failed to load: the entrance is refused (recorded); no sign, no posing, no card; the support times out", async () => {
     const w = load("a2p5", { failure: "no WebGL" });
     sparks(w);
     await w.clock.advance(1_000);
@@ -802,6 +804,13 @@ describe("plan 019 F4d: with statementPosing external and triads=1, an outside r
   // the run; a start then is refused "a question card is open", with until = asked + the elicitation timeout + quiet.
   it("item 1: while the policy's question card is open, the refusal keeps its reason and detail and carries the question's end plus the quiet interval", async () => {
     const a = load("a2p5", { search: TRIADS, extra: { statementPosing: "external" } });
+    sparks(a);
+    await a.clock.advance(1_000);
+    await run(a);
+    await a.clock.advance(QUIET + 1_000);
+    // Plan 020, WF1 (finding 2): row 2 no longer asks after the terrain page's intended first run (one spark in each
+    // zone), so the question this item needs comes after a second run that is still not a fair test.
+    expect(a.of("elicitation")).toEqual([]);
     sparks(a);
     await a.clock.advance(1_000);
     await run(a);

@@ -54,6 +54,9 @@ export interface QuestionView {
   // The open page only: the same paths as the field and the list's buttons. False when nothing was set.
   write(raw: string): boolean;
   choose(activity: string): boolean;
+  // Plan 020, unit CX1: a place beside the question for another feature's small control (the context slides' re-open
+  // control, features/context.ts). Created on the first call, so without a caller the band is exactly as before.
+  aside(): HTMLElement;
 }
 
 const STYLE_ID = "central-question-feature-style";
@@ -142,6 +145,8 @@ const CSS = `
 .cq-choice:hover, .cq-save:hover { background: #ece8e1; }
 .cq-band button:focus-visible, .cq-input:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 1px; }
 .cq-attached:empty { display: none; }
+.cq-aside { flex: none; align-self: center; }
+.cq-aside .context-reopen { position: static; }
 `;
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] => {
@@ -291,8 +296,16 @@ export function mountQuestion(c: QuestionContext): QuestionView | null {
   band.append(attached);
   document.body.append(band);
 
+  let aside: HTMLElement | null = null;
   const view: QuestionView = {
     el: band,
+    aside: () => {
+      if (!aside) {
+        aside = el("span", { class: "cq-aside", "data-testid": "cq-aside" });
+        line.append(aside);
+      }
+      return aside;
+    },
     status: () => {
       const now = questionOf(c.record.entries(), c.page);
       return {

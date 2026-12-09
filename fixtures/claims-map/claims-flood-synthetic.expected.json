@@ -1428,33 +1428,6 @@
               "kind": "separate-page-run",
               "via": null,
               "run": {
-                "page": "a5p4",
-                "run": 3,
-                "startedSeq": 24,
-                "endedSeq": 25,
-                "assistance": "unaided",
-                "supportSeq": null
-              },
-              "arm": "future",
-              "values": [
-                {
-                  "id": "rain-amount",
-                  "value": "heavy"
-                },
-                {
-                  "id": "starting-water-level",
-                  "value": "high"
-                },
-                {
-                  "id": "time-period",
-                  "value": "future"
-                }
-              ]
-            },
-            {
-              "kind": "separate-page-run",
-              "via": null,
-              "run": {
                 "page": "a4p5",
                 "run": 1,
                 "startedSeq": 32,
@@ -1538,6 +1511,13 @@
               "what": "time period",
               "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
               "seqs": []
+            },
+            {
+              "what": "same holds across pages",
+              "reason": "This claim holds storm-length the same across its time periods. These runs have no run in every other time period that holds them at the same values, so they are not listed as pieces (plan 020 PA4, the owner's answer \"4) check\" of 2026-12-08); they are the runs started at these seqs.",
+              "seqs": [
+                24
+              ]
             }
           ]
         },

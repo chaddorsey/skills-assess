@@ -88,8 +88,10 @@
 import {
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
+  FLOOD_PAGE_IDS,
   FLOOD_STATEMENTS,
   FLOOD_TRIADS,
+  STATEMENT_CLAIM_KINDS,
   type TriadRow,
   type ClaimMapRecord,
   type EvidenceEntry,
@@ -103,6 +105,8 @@ import { FLOOD_LOAD_TABS } from "../../sims/flooding-model/load-tabs";
 // the list includes it (curricula/open-pages.ts).
 import { onPage } from "../../curricula/open-pages";
 import type { FloodTriggerFired } from "./flood-triggers";
+// Plan 020, unit PW1.
+import { PROVE_KEY_PREFIX, floodProveShown, isProvePosing } from "../../evidence/prove";
 
 // ---- The owner's decisions D3 to D10 as options, and the rows: plan 019, unit A7 moved them VERBATIM to the flood
 // curriculum (curricula/geo-flood-678/situations.ts; the curriculum's `situations` member) and re-exports them here.
@@ -189,8 +193,24 @@ export const FLOOD_TRIAD_ROW: FloodSituationRow = { id: "R-triad", situation: "S
 // The two route-step triads of T1 (c), in order.
 export const FLOOD_ROUTE_TRIADS = ["TR-F-03", "TR-F-16"] as const;
 
+// Plan 020, unit PW1 ("Prove me wrong"; docs/completion/020-PW1.md; the owner's direction in plan 020's last sections,
+// verbatim: "identifying counterclaims that can be posed at a point where the student has sufficient evidence or
+// experience to point to or generate evidence to disprove them ... in a separate card at the bottom right"): a
+// COUNTERCLAIM (floodCounterable, below) raised at a seen-enough moment for the counterclaim itself or for its
+// counterpart (`see-counterpart`, either direction), when the student has no stance on it and it was never put in the
+// card before (any page, any visit). Raised ONLY when the page says counterclaims can be posed (`provePoseable`: prove=1
+// with the card mounted; default never, so without it nothing here changes and the E2/H2 harness, which passes no such
+// option, is unchanged). Not a row of FLOOD_SITUATION_ROWS (the table and its tests are unchanged, as R-resource and
+// R-triad). Never a card of the budget: its own budget (flood-scheduler.ts `maxProves`, one per visit), not maxMoves,
+// not maxCards; the quiet interval; never while a run is open (not even paused past the peak) and never before the
+// first run's close; due no earlier than a quiet interval after the visit's last card (so never in the same moment group
+// as the R-card for its pair: the card goes first, the counterclaim waits for the next quiet gap); dropped when a card
+// naming the counterclaim itself is delivered on the visit, or the student answers the claim first. Priority 8, after every
+// other row (a card due at the same time goes first).
+export const FLOOD_PROVE_ROW: FloodSituationRow = { id: "R-prove", situation: "PW", folds: [], when: ["seen-enough"], move: "pose:counterclaim", card: false, priority: 8, check: "moment", dropWhen: null, newMove: false };
+
 export const rowOf = (id: FloodCandidateRowId): FloodSituationRow =>
-  id === "R-resource" ? FLOOD_RESOURCE_ROW : id === "R-triad" ? FLOOD_TRIAD_ROW : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!;
+  id === "R-resource" ? FLOOD_RESOURCE_ROW : id === "R-triad" ? FLOOD_TRIAD_ROW : id === "R-prove" ? FLOOD_PROVE_ROW : FLOOD_SITUATION_ROWS.find((r) => r.id === id)!;
 
 // ---- What the rows raise.
 
@@ -219,6 +239,8 @@ export interface FloodCandidate {
   readonly resource?: string;
   // R-triad only (plan 018 FT2): the triad's id (contracts FLOOD_TRIADS).
   readonly triad?: string;
+  // R-prove only (plan 020 PW1): the counterclaim and its counterpart, when it has one (its pair, as M4 reads pairs).
+  readonly pair?: readonly string[];
 }
 
 export interface FloodSituationFact {
@@ -251,6 +273,56 @@ export interface FloodSituationsOptions {
   // Plan 018 FT2: the triads the record shows were put up (default: features/statement-family.ts's reading,
   // `floodTriadsShown`).
   readonly triadsShown?: (entries: readonly EvidenceEntry[]) => ReadonlySet<string>;
+  // Plan 020, unit PA1 (the owner, 2026-12-08: "1) yes", the revisit spacing; docs/completion/020-PA1.md): R-revisit
+  // brings a claim back only when at least this many OTHER runs have started after the student's latest answer to it
+  // and have ended or been cut ("other": not the run that made the revisit's moment). Default 1; 0 is plan 018's rule
+  // (a revisit at the first moment after the answer).
+  readonly revisitAfterRuns?: number;
+  // Plan 020 PW1: whether counterclaim `claim` can be put in the "Prove me wrong" card on `page` (prove=1 with the card
+  // mounted). Default: never (no R-prove is raised; the E2/H2 harness passes none).
+  readonly provePoseable?: (page: string, claim: string) => boolean;
+  // Plan 020 PW1: the counterclaims the record shows were put in the card (default: floodProveShown).
+  readonly proveShown?: (entries: readonly EvidenceEntry[]) => ReadonlySet<string>;
+}
+
+// ---- Plan 020, unit PW1: counterclaims ("Prove me wrong").
+
+// The record's mark of a counterclaim's posing (evidence/prove.ts), re-exported for the situations' readers.
+export { PROVE_KEY_PREFIX, isProvePosing, floodProveShown };
+
+// The rival statements of the unretired triads (a sign of stance "against" that is an approved statement, not a
+// proposal).
+const TRIAD_RIVALS: ReadonlySet<string> = new Set(FLOOD_TRIADS.filter((t) => !t.retired).flatMap((t) => t.signs.filter((x) => x.stance === "against" && !x.proposed).map((x) => x.ref)));
+
+// The COUNTERABLE claims of a page: a statement the student could disprove with the model. Drawn from the misconception
+// side of the claim map's counterpart pairs (`see-counterpart`) and the rival statements of the triads; each one
+//  - a claim (contracts STATEMENT_CLAIM_KINDS gives it a claim kind; an "about" label, `outside-the-model` among them,
+//    is never counterable),
+//  - whose reveal (its counterpart's, for one that points at one) is not cannot-show, with a seen-enough condition,
+//  - poseable on the page (its statement's `pages`, curricula/open-pages.ts `onPage`),
+//  - and not held (FLOOD_NEVER_POSED).
+// Nothing shown to the student says which side of a pair a claim is.
+export function floodCounterable(page: string): string[] {
+  return FLOOD_CLAIM_MAP.claims
+    .filter((c) => {
+      if (FLOOD_NEVER_POSED.includes(c.id)) return false;
+      const cp = floodCounterpart(c.id);
+      const misconceptionSide = cp !== null && isMisconception(c.id);
+      if (!misconceptionSide && !TRIAD_RIVALS.has(c.id)) return false;
+      const kind = STATEMENT_CLAIM_KINDS[c.id];
+      if (kind === undefined || !("claim" in kind)) return false;
+      const r = ownReveal(c.id);
+      if (r === undefined || r.kind === "cannot-show" || c.seenEnough === undefined) return false;
+      return poseableOnPage(c.id, page);
+    })
+    .map((c) => c.id)
+    .sort();
+}
+
+// The counterclaims a seen-enough moment for `claim` makes due on `page`: the counterable claims that are `claim` itself
+// or whose counterpart it is.
+export function floodCounterclaimsAt(claim: string, page: string): string[] {
+  return floodCounterable(page).filter((x) => x === claim || floodCounterpart(x) === claim);
 }
 
 // Plan 018 FT2: the triads the record shows were put up: an `action-dispatched` showSigns whose ideas are exactly a
@@ -318,6 +390,35 @@ export function floodPageClaims(page: string): string[] {
     })
     .map((c) => c.id)
     .sort();
+}
+
+// Plan 020, unit PA1, fix 4 (the owner, 2026-12-08, verbatim: "Let page claims go before repeats for 4."): where a
+// card's claim sorts on `page`, among cards due at one time (flood-scheduler.ts's priority order; no claim's content
+// changes). Exactly, for a page in the activity order (contracts FLOOD_PAGE_IDS: Concord's sequence 678, the same
+// order as curricula/geo-flood-678/index.ts FLOOD_PAGE_ORDER), with the claim's approved statement row (contracts
+// FLOOD_STATEMENTS) and its `pages`:
+//  - OWN: `pages` lists `page` and no page before it in the activity order;
+//  - REPEAT: `pages` lists `page` AND at least one page before it (floodClaimIsRepeat);
+//  - NOT THE PAGE'S: `pages` does not list `page`, or the claim has no statement row (the page refuses such a card).
+// floodClaimOrder is 0 for OWN and 1 for the other two: own claims go first, and repeats and claims not of the page
+// keep their order as before among themselves (so a card the page refuses is still refused where it was, recorded as
+// before, and costs nothing). A page not in the activity order (the open page's view pages `open:<map>`, which reach
+// their maps' pages through curricula/open-pages.ts onPage) gives 0 for every claim: no reordering there. E.g.
+// ST-F-042 (pages a1p7, a2p1, a5p2) is own on a1p7 and a repeat on a2p1 and a5p2; ST-F-005 (a2p1) is own on a2p1;
+// ST-F-001 (a1p7) is own on a1p7 and not a2p1's.
+const FLOOD_ORDER_INDEX = new Map<string, number>(FLOOD_PAGE_IDS.map((p, i) => [p, i]));
+const statementPages = (claim: string): readonly string[] | undefined =>
+  (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === claim)?.pages;
+export function floodClaimIsRepeat(claim: string, page: string): boolean {
+  const at = FLOOD_ORDER_INDEX.get(page);
+  const pages = statementPages(claim);
+  if (at === undefined || pages === undefined || !pages.includes(page)) return false;
+  return pages.some((q) => (FLOOD_ORDER_INDEX.get(q) ?? Infinity) < at);
+}
+export function floodClaimOrder(claim: string, page: string): 0 | 1 {
+  if (!FLOOD_ORDER_INDEX.has(page)) return 0;
+  const pages = statementPages(claim);
+  return pages !== undefined && pages.includes(page) && !floodClaimIsRepeat(claim, page) ? 0 : 1;
 }
 
 const isMisconception = (id: string): boolean => recordOf(id)?.nodeKind === "misconception";
@@ -429,6 +530,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const signPoseable = opts.signPoseable ?? (() => false);
   const triadPoseable = opts.triadPoseable ?? null;
   const shownOf = opts.triadsShown ?? floodTriadsShown;
+  // Plan 020 PW1.
+  const provePoseable = opts.provePoseable ?? null;
+  const proveShownOf = opts.proveShown ?? floodProveShown;
   const rowOn = (r: FloodSituationRow) => dec.d10 === "approved" || !r.newMove;
 
   const seen: EvidenceEntry[] = [];
@@ -444,6 +548,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const signals = new Map<number, Signal[]>(); // run startedSeq -> the student's attention events
   let pending: PendingClose | null = null;
   const runSettings = new Map<string, unknown[][]>(); // page -> each run's [rain, storm, water]
+  // Plan 020, unit PA1: the start seqs of the runs that have ended or been cut (any page), for the revisit spacing.
+  const revisitAfterRuns = opts.revisitAfterRuns ?? 1;
+  const closedRuns: number[] = [];
 
   const make = (row: FloodSituationRow, claim: string | null, e: EvidenceEntry, p: string, extra: Partial<FloodCandidate> = {}): FloodCandidate => ({
     row: row.id,
@@ -522,7 +629,10 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         sig.some((s) => (s.name === "SidePanelTabChanged" && s.value !== null && disp.includes(s.value)) || (s.name === "MapLayerChanged" && disp.includes("maps")) || s.name === "TimeSliderChanged");
       return { proposed, refined: proposed || disp.includes(showing) };
     };
-    const revisit = (m: FloodSeenEnoughMoment, response: string) => {
+    const revisit = (m: FloodSeenEnoughMoment, response: string, stanceSeq: number) => {
+      // Plan 020, unit PA1: the revisit spacing (see FloodSituationsOptions.revisitAfterRuns). Not raised: no fact,
+      // no candidate (the claim's card is not raised either: the student has answered it).
+      if (closedRuns.filter((r) => r > stanceSeq && r !== m.startedSeq).length < revisitAfterRuns) return;
       const contradicted = (!isMisconception(m.claim) && response === "disagree") || (isMisconception(m.claim) && response === "agree");
       if (contradicted) facts.push({ fact: "S9", seq: e.seq, page: p, claim: m.claim });
       add(out, make(rowOf("R-revisit"), m.claim, e, p, { folded: contradicted ? "S9" : null, moment: { claim: m.claim } }));
@@ -556,7 +666,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
           const st = latestStance(x.claim);
           if (st) {
             stanced = true;
-            revisit(x, st.response);
+            revisit(x, st.response, st.seq);
           }
         }
         if (!stanced && !latestStance(m.claim) && !latestStance(cp)) card(pairCardClaim(m.claim, cp, p, dec.d7.side), m);
@@ -564,9 +674,21 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         continue;
       }
       const st = latestStance(m.claim);
-      if (st) revisit(m, st.response);
+      if (st) revisit(m, st.response, st.seq);
       else card(m.claim, m);
       if (!attended(m).refined) point(m.claim, m);
+    }
+    // Plan 020 PW1: the counterclaims the group makes due (see FLOOD_PROVE_ROW), after every other row's candidates.
+    if (provePoseable !== null) {
+      let shown: ReadonlySet<string> | null = null;
+      for (const m of group) {
+        for (const x of floodCounterclaimsAt(m.claim, p)) {
+          if (latestStance(x) !== null || !provePoseable(p, x)) continue;
+          if ((shown ??= proveShownOf(seen)).has(x)) continue;
+          const cp = floodCounterpart(x);
+          add(out, make(FLOOD_PROVE_ROW, x, e, p, { moment: { claim: m.claim }, pair: cp === null ? [x] : [x, cp] }));
+        }
+      }
     }
   };
 
@@ -644,6 +766,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         } else if (f.trigger === "run-ended" || f.trigger === "run-cut") {
           const startedSeq = f.trigger === "run-cut" ? f.startedSeq : openRun.get(p);
           openRun.delete(p);
+          if (startedSeq !== undefined) closedRuns.push(startedSeq);
           if (startedSeq !== undefined) pending = { kind: f.trigger, seq: e.seq, at: e.at, page: p, startedSeq };
         } else if (f.trigger === "stance-given" && f.source === "statement") {
           const row = factsOf(seen, p).claimTiers.claims.find((r) => r.id === f.statementId);

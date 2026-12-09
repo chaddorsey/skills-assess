@@ -3,7 +3,7 @@
 // central question itself (features/question.ts) is loaded on demand by main.ts through `loadQuestion`, so without the
 // switch none of it exists and nothing on the page changes (no element, no style, no record entry).
 //
-// In no defaults profile yet (defaults.ts; defaults.test.ts lists `question` among the switches in no profile).
+// In flood's defaults profile since plan 020 unit PA2 (defaults.ts); was "In no defaults profile yet". Not in wildfire's or the Lab's.
 
 export const QUESTION_PARAM = "question";
 export const questionOn = (search: string): boolean => new URLSearchParams(search).get(QUESTION_PARAM) === "1";
@@ -49,12 +49,20 @@ export function questionPlace(member: QuestionsMemberLike | undefined, curriculu
 // a question; the style is injected here (index.html is unchanged), so without the switch nothing exists.
 export const QUESTION_BAND_PX = 58;
 export const QUESTION_STYLE_ID = "central-question-style";
+// Plan 020, unit PA2 (best guess, "use your best guesses to proceed"; docs/completion/020-PA2.md): with the band on, the
+// flood/Lab left stack (index.html `.surface-left`: the thinking region above the saved-runs shelf) is 58 px shorter.
+// The thinking region took 39 px of it, and the words box's Save ended 17 px below the region's fold at 1440x900. The
+// shelf takes the loss instead: its floor (`--saved-min-height`, 230 px in index.html) is lowered by just enough for
+// Save to sit inside the region at 1440x900. The words box is unchanged. Without the band, nothing changes.
+export const QUESTION_BAND_SHELF_MIN_PX = 212;
 
 export function reserveQuestionBand(root: HTMLElement): void {
   if (!document.getElementById(QUESTION_STYLE_ID)) {
     const style = document.createElement("style");
     style.id = QUESTION_STYLE_ID;
-    style.textContent = `.surface[data-question] { padding-top: calc(var(--pad-top) + ${QUESTION_BAND_PX}px); }`;
+    style.textContent =
+      `.surface[data-question] { padding-top: calc(var(--pad-top) + ${QUESTION_BAND_PX}px); }\n` +
+      `.surface[data-question] .surface-left { --saved-min-height: ${QUESTION_BAND_SHELF_MIN_PX}px; }`;
     document.head.append(style);
   }
   root.dataset.question = "on";

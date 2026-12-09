@@ -67,6 +67,8 @@ export const FLOOD_SOURCES = [
   { what: 'the present preset turns the time-period buttons off', file: INV, quote: '| `present` | same map, `timePeriodButtons: false`' },
   { what: 'the past preset has no levees', file: INV, quote: '| `past` | past map, buttons off, **`maxLevees: 0`**' },
   { what: 'the future preset turns the buttons off', file: INV, quote: '| `future` | future map, buttons off |' },
+  { what: 'a URL parameter wins over a preset (so timePeriodButtons=true shows the buttons on a named preset)', file: INV, quote: 'URL parameters win over presets, presets win over defaults.' },
+  { what: 'timePeriodButtons shows the Past/Present/Future buttons', file: INV, quote: '| `timePeriodButtons` | `true` | show Past/Present/Future buttons in the Maps tab' },
 ];
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
@@ -109,7 +111,9 @@ export function floodPagesFromPagesJson(pagesJson) {
   return pagesJson.map((p) => {
     const q = p.params || {};
     const preset = q.preset ?? 'default';
-    const tp = ['past', 'present', 'future'].includes(preset) ? [preset] : ['past', 'present', 'future'];
+    // Plan 020, unit PA2: a page whose URL sets timePeriodButtons=true (a3p4, a5p4) shows the simulation's own Past /
+    // Present / Future buttons (a URL value wins over the preset's), so it offers every map. Was: the preset's map only.
+    const tp = ['past', 'present', 'future'].includes(preset) && q.timePeriodButtons !== 'true' ? [preset] : ['past', 'present', 'future'];
     const maxLevees = q.maxLevees === undefined ? 10 : Number(q.maxLevees);
     return {
       id: p.id,

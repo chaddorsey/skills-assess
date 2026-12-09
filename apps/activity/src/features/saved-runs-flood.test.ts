@@ -248,7 +248,8 @@ describe("mounted on flood: save, the shelf's card, Replay offered", () => {
     expect((await m.content.get(item, "replay"))!.value).toMatchObject({ ticks: 4, format: 1 });
     const cards = m.debug.savedRuns.cards() as ReturnType<typeof cardModel>[];
     expect(cards).toHaveLength(1);
-    expect(cards[0]!.title).toMatch(/^Run started /);
+    // Plan 020, unit PA4 (named edit; "3) number every started"): was /^Run started /.
+    expect(cards[0]!.title).toBe("Run 1");
     expect(cards[0]).toMatchObject({ kindLabel: SAVED_RUNS_WORDS.running, setup: [], burned: "", graph: null });
     // Restart ends it: the piece is completed to where the record ended.
     live = { ...floodRead(9), endedByRestart: true };

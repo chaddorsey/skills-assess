@@ -58,6 +58,11 @@
 //    the flood card's triad poser), the situations raise R-triad (flood-situations.ts FLOOD_TRIAD_ROW), carried as a
 //    pick of pose:triad on the triad's target with the intent of a card posing, its triad in the rule's `meta.triad`
 //    (flood.ts carryRule). Its decision key is "R-triad:<triggerSeq>:<triad>".
+//  - Plan 020, unit PW1: with the option `prove` (features/engine.ts: only with prove=1 and the "Prove me wrong" card
+//    mounted, features/prove.ts), the situations raise R-prove (flood-situations.ts FLOOD_PROVE_ROW) for the
+//    counterclaims the card says it can pose (`prove.poseable`), and a delivered one is carried out by the card
+//    (`prove.present`: the support, the posing and the card at the bottom right) instead of the flood external. Its
+//    decision key is "R-prove:<triggerSeq>:<claim>".
 // Pure (the engine/external rule): no DOM, no clock, no timer of its own; the
 // caller gives `schedule` and `now`.
 import { FLOOD_AFFORDANCES, FLOOD_CLAIM_AFFORDANCES, type EvidenceEntry, type MenuPick } from "@hazbot/contracts";
@@ -88,6 +93,8 @@ export interface FloodSituationsSourceOptions {
   readonly signPoseable?: (page: string) => boolean;
   // Plan 018, FT2: whether a triad can come up on the page (flood-situations.ts). Default: never.
   readonly triadPoseable?: (page: string, triad: string) => boolean;
+  // Plan 020, PW1: the "Prove me wrong" card (prove=1). Absent: no counterclaim is raised.
+  readonly prove?: FloodProvePresenter;
   // Tests only: the scaffold's facts functions.
   readonly scaffold?: Omit<FloodScaffoldDriverOptions, "decisions" | "refusedUsesBudget">;
 }
@@ -98,6 +105,14 @@ export interface FloodResourcePresenter extends FloodResourceOffers {
   connect(): void;
   // Carries a delivered offer out (the card into the tray, Hazbot's point); false when it could not be shown.
   present(offer: string, decisionKey: string): boolean;
+}
+
+// Plan 020, unit PW1: the "Prove me wrong" card (features/prove.ts), as the scaffold reads it.
+export interface FloodProvePresenter {
+  // Whether counterclaim `claim` can be put in the card on `page` (its lasting checks; the situations' provePoseable).
+  poseable(page: string, claim: string): boolean;
+  // Carries a delivered counterclaim out (the support, the posing, the card); false when it could not be shown now.
+  present(claim: string, decisionKey: string): boolean;
 }
 
 // One decision as the debug handle and the inspector show it: ids, closed words and numbers only.
@@ -154,6 +169,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
     ...(opts.resources !== undefined ? { resources: opts.resources } : {}),
     ...(opts.signPoseable ? { signPoseable: opts.signPoseable } : {}),
     ...(opts.triadPoseable ? { triadPoseable: opts.triadPoseable } : {}),
+    // Plan 020, PW1: only with the card (prove=1).
+    ...(opts.prove !== undefined ? { provePoseable: (p: string, claim: string) => opts.prove!.poseable(p, claim) } : {}),
   });
   opts.resources?.connect();
   const log: FloodSourceDecision[] = [];
@@ -190,6 +207,8 @@ export function createFloodSituationsSource(opts: FloodSituationsSourceOptions):
   const carry: FloodCarry = (c, decisionKey) => {
     // Plan 018, RC1: a resource offer is the page's to present, not the flood external's.
     if (c.row === "R-resource") return opts.resources !== undefined && c.resource !== undefined && opts.resources.present(c.resource, decisionKey);
+    // Plan 020, PW1: a counterclaim is the card's to put up.
+    if (c.row === "R-prove") return opts.prove !== undefined && c.claim !== null && opts.prove.present(c.claim, decisionKey);
     const result = external.carryRule(proposalOf(c), { decisionKey, check: c.check, moment: c.moment, ...(c.triad !== undefined ? { triad: c.triad } : {}) });
     results.set(decisionKey + "|" + (c.claim ?? ""), result);
     return result.ok;

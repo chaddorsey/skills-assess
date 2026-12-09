@@ -26,6 +26,7 @@ import type {
 } from "./engine";
 import type { IdeaId, SiblingId } from "./family";
 import type { OpeningForm, OpeningId, OpeningQuestionId } from "./opening";
+import type { ContextTrigger } from "./context";
 import type { SimRunCore } from "./sim";
 import type { LabReadPoint, LabStateRead } from "./sims/lab-facts";
 
@@ -70,6 +71,15 @@ export const EVIDENCE_KINDS = [
   // Added by plan 020, unit CQ1 (the central question): placed before
   // `note`, so `note` stays just before `rationale` and `rationale` last.
   "question-set",
+  // Added by plan 020, unit CL1 (claims as cards): placed after
+  // `question-set`, before `context` and `note`, so `context` stays just
+  // before `note`, `note` just before `rationale`, and `rationale` last.
+  "claim-attached",
+  "claim-detached",
+  "sub-question",
+  // Added by plan 020, unit CX1 (the context slides, features/context.ts): placed after `question-set` and before
+  // `note`, so `note` stays just before `rationale`, which stays last (evidence/note.test.ts pins both).
+  "context",
   // Added by plan 019, unit N1 (the owner's notes on run cards): placed
   // before `rationale`, which stays last as plan 019 section 6b requires.
   "note",
@@ -226,7 +236,18 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   // words. Absent for free text and on every entry written before F1, so nothing older needs upgrading; any hand edit of
   // the text drops it, as it drops `frame`.
   readonly starter?: ThinkingStarter;
+  // Plan 020, unit CL1 (claims as cards; docs/completion/020-CL1.md): the statement this version belongs to
+  // (`claim-<n>`, unique in the record) and its form ("think": an "I think" statement, still investigating; "claim": an
+  // "I claim" statement). Both or neither; only on the `think` box. With `claim`, `version` and `previousSeq` count
+  // within that statement. Absent on every entry written before CL1 and on every entry written without notebook=1:
+  // such an entry reads as the page's single idea, exactly as before.
+  readonly claim?: string;
+  readonly form?: ClaimForm;
 }
+
+// Plan 020, unit CL1: the two forms of a student's statement (the owner's words, "I think" and "I claim").
+export const CLAIM_FORMS = ["think", "claim"] as const;
+export type ClaimForm = (typeof CLAIM_FORMS)[number];
 
 // Plan 019, unit F1: a sentence starter by id: a variable id, an outcome and a direction of the simulation's
 // starterVocabulary. Not `ThinkingFrame`, whose ids are wildfire's and are in the engine snapshot schema (section 8,
@@ -470,6 +491,32 @@ export interface OpeningDismissedEntry extends OpeningBase {
   readonly shownSeq: number;
 }
 export type OpeningEntry = OpeningShownEntry | OpeningAnswerEntry | OpeningDismissedEntry;
+
+// Plan 020, unit CX1: an activity's context slides (contracts context.ts; apps/activity/src/features/context.ts), its own
+// kind, modelled on OpeningEntry. Only written with the page switch `context=1`, so a record made without it holds none
+// (and the replay fixtures hold none). Two phases, each one entry:
+//  - `shown`: the deck `deckId` was put up, in which form (the opening's forms), and why: `entry` (on entering its page,
+//    once per deck per record) or `reopen` (the student pressed the re-open control). Evidence of nothing the student
+//    did beyond the press.
+//  - `dismissed`: the student pressed "Start Exploring" (or closed the modal with Escape), or left the page with it up.
+//    `reached` is the highest slide number the student saw (1-based) of `of` slides shown, so a skip is readable
+//    (reached 1) from a read-through (reached = of). No field here is a score, a verdict or a rating.
+interface ContextBase extends EntryBase {
+  readonly kind: "context";
+  readonly deckId: string;
+}
+export interface ContextShownEntry extends ContextBase {
+  readonly phase: "shown";
+  readonly form: OpeningForm;
+  readonly trigger: ContextTrigger;
+}
+export interface ContextDismissedEntry extends ContextBase {
+  readonly phase: "dismissed";
+  readonly shownSeq: number;
+  readonly reached: number;
+  readonly of: number;
+}
+export type ContextEntry = ContextShownEntry | ContextDismissedEntry;
 
 // Plan 018, unit I1 (technical decision TD3; the owner's answers e2 and D12): the student's reply to the interface's
 // "Why?", its own kind, modelled on OpeningAnswerEntry. Written only when the student writes something: a skipped
@@ -715,6 +762,43 @@ export interface QuestionSetEntry extends EntryBase {
   readonly text: string | null;
 }
 
+// ---- Claims attached to the question; sub-questions (plan 020, unit CL1) ---
+//
+// `claim-attached`: the student attached the "I claim" statement `claim` to the
+// page's central question (`target: "question"`) or to one of their own
+// sub-questions (`target: "subq-<n>"`). `thinkingSeq` is the statement's version
+// at that moment, and `runs` / `items` its evidence then: the runs its run slot
+// names (that version's `evidence` refs of kind run) and the saved items attached
+// to it (with their stance). Only a statement in the claim form with at least
+// one piece of evidence can be attached (evidence/claims.ts checks it).
+// `claim-detached`: the same fields; the student took it off that target.
+// What is attached now is a fold (evidence/claims.ts `attachedTargets`).
+//
+// `sub-question`: a sub-question the student wrote under the activity's
+// question (the owner: students "can add sub-questions as well as claims").
+// `subQuestion` is its id (`subq-<n>`, unique in the record); `text` one line,
+// trimmed, at most QUESTION_MAX_CHARS characters. The page is the entry's
+// `rung`. No assistance stamp on any of the three (as `question-set`).
+interface ClaimAttachBase extends EntryBase {
+  readonly claim: string;
+  readonly target: string;
+  readonly thinkingSeq: number;
+  readonly runs: readonly number[];
+  readonly items: readonly { readonly item: string; readonly stance: AttachmentStance }[];
+}
+export interface ClaimAttachedEntry extends ClaimAttachBase {
+  readonly kind: "claim-attached";
+}
+export interface ClaimDetachedEntry extends ClaimAttachBase {
+  readonly kind: "claim-detached";
+}
+export type ClaimAttachEntry = ClaimAttachedEntry | ClaimDetachedEntry;
+export interface SubQuestionEntry extends EntryBase {
+  readonly kind: "sub-question";
+  readonly subQuestion: string;
+  readonly text: string;
+}
+
 // ---- Replay (plan 005, unit V8; K11, K13, amendment 75) ---------------------
 //
 // The record gets ONLY these from a replay (K13; R14): that the student opened
@@ -796,7 +880,11 @@ export type EvidenceEntry =
   | AttachmentEntry
   | ReplayEntry
   | QuestionSetEntry
+  | ClaimAttachedEntry
+  | ClaimDetachedEntry
+  | SubQuestionEntry
   | NoteEntry
+  | ContextEntry
   | RationaleEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a

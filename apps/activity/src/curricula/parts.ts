@@ -105,6 +105,25 @@ export const CURRICULUM_SHAPES: { readonly [M in CurriculumMember]: { readonly i
       isArrayOf(x.wording.rows, (r) => hasId(r) && typeof (r as { status?: unknown }).status === "string"),
     shape: "a companions member ({pages: {<host page>: [{sim, page}]}, wording: {prefix, rows}})",
   },
+  // K17 (plan 020, unit CX1): decks [{id, kind, page, slides: [{id, title, sentences}], question}], wording rows, controls.
+  context: {
+    is: (x) =>
+      isObject(x) &&
+      isArrayOf(x.wording, (r) => hasId(r) && typeof (r as { status?: unknown }).status === "string") &&
+      isObject(x.controls) &&
+      isArrayOf(
+        x.decks,
+        (d) =>
+          isObject(d) &&
+          typeof d.id === "string" &&
+          d.id !== "" &&
+          typeof d.page === "string" &&
+          (d.kind === "activity" || d.kind === "page-card" || d.kind === "open") &&
+          (d.question === null || typeof d.question === "string") &&
+          isArrayOf(d.slides, (sl) => isObject(sl) && typeof sl.id === "string" && typeof sl.title === "string" && isStrings(sl.sentences)),
+      ),
+    shape: "a context member ({decks: [{id, kind, page, slides: [{id, title, sentences}], question}], wording, controls})",
+  },
   // K16 (plan 020, unit CQ1): one question per activity, page -> activity, the open pages, and the controls' words.
   questions: {
     is: (x) =>

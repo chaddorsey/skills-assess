@@ -1,0 +1,83 @@
+# Sources for the context slides' pictures (plan 020, unit CX1)
+
+Every picture the context slides show (`apps/activity/src/curricula/geo-flood-678/context.ts`). Two kinds are committed
+here; the third is the opening clip's own poster, committed earlier with its credits.
+
+**Why module pictures are committed now.** Until 2026-12-08 the module's pictures were for internal testing only and
+never committed (`apps/activity/public/resource-media/`, gitignored). The owner lifted that for these slides, verbatim
+(`docs/pedagogy/review/activity-context-flood-2026-12-08.md`, "Owner's answers (2026-12-08, verbatim)"): "The module's
+pictures are cleared for use in this context -- they are already part of publicly available activities we own the
+rights to. Slides may use screenshots of the model where appropriate and useful." Only the four module pictures below
+are committed; the rest of `resource-media` stays uncommitted.
+
+## Module pictures (Concord sequence 678, the Flood Risks & Impacts module)
+
+Each came from the copy held outside the repository (`/Users/chaddorsey/hazbot-data/flood-media/`, fetched by plan 019
+R2; `manifest.tsv` gives the URL), via `apps/activity/public/resource-media/flood/`, and was re-encoded as JPEG with
+ffmpeg (command given). No crop. The page and line are in `docs/pedagogy/flooding-model/PAGES.md` (generated; the
+picture shows there only as its interactive id).
+
+| File | Module id | Page, PAGES.md line | Original file (sha1 of the held copy) | What it shows | How made |
+|---|---|---|---|---|---|
+| `flood/elkader-10yr.jpg` | `CI-a2p2-22270` | a2p2, lines 647, 653–659 | https://has-production.s3.amazonaws.com/resources/geohazard-flood/Elkader10yr.png (`000e814a2934`) | Elkader, Iowa: a 10-year flood's extent (IFIS map) | `ffmpeg -i Elkader10yr.png -q:v 4` (830x879) |
+| `flood/elkader-500yr.jpg` | `CI-a2p2-22271` | a2p2, lines 647, 653–659 | https://has-production.s3.amazonaws.com/resources/geohazard-flood/Elkader500yr.png (`9a64620af49f`) | Elkader, Iowa: a 500-year flood's extent | `ffmpeg -i Elkader500yr.png -q:v 4` (828x890) |
+| `flood/inundation.jpg` | `CI-a4p2-22345` | a4p2, line 1453 | https://has-production.s3.amazonaws.com/resources/geohazard-flood/Inundation.png (`4eee2de44064`) | A house nearly under flood water (weather.gov, per E1b) | `ffmpeg -i Inundation.png -q:v 3` (667x374) |
+| `flood/levee-concrete.jpg` | `CI-a4p4-22352` | a4p4, lines 1609–1623 | https://has-production.s3.amazonaws.com/resources/geohazard-flood/Twall-Iwall-2.jpg (`5e4692c0e64d`) | A concrete levee beside a river (Roy Arrigo, Greater Greater Washington, per E1b) | `ffmpeg -i Twall-Iwall-2.jpg -vf scale=800:-1 -q:v 4` (800x600) |
+
+Not used, though held: `CI-a4p4-22353` (a levee being repaired after a break; the model never breaks a levee,
+W6-levees-hold, so it was left out), `CI-a4p3-22351` (iStock video; the review sheet: "treat as unusable"), the
+Turkey River photos and the climate graph (no slide names them; the climate link is held back by the owner's
+W5-warming ruling).
+
+## Model pictures (the Flood Explorer itself)
+
+Captured once on 2026-12-08 by `apps/activity/e2e/cx1-capture.skip.ts` (config `apps/activity/cx1-capture.config.ts`):
+the real simulation as the app embeds it (`apps/activity/public/sim/flooding-model/index.html`), loaded on its own with
+one page's parameters from `apps/activity/src/sims/flooding-model/pages.json` (or `open-page.json`), in a 1280x800
+headless Chrome window (GPU renderer), cut from the window as JPEG quality 80. Nothing of ours is on the page.
+Control pictures were taken at device scale 2. The simulation is Concord's `flooding-model` (MIT); the owner's answer
+above clears model screenshots for the slides.
+
+| File | Page parameters | What was done | Region of the window |
+|---|---|---|---|
+| `flood/model-past-topo.jpg` | a1p7 | as it loads | map, x0 y22 640x698 |
+| `flood/model-past-3d.jpg` | a1p7 | one mouse drag up on the map (320,420 to 320,330), tilting the 3D view | map |
+| `flood/model-rain-controls.jpg` | a2p1 | as it loads | x282 y722 204x78 (scale 2) |
+| `flood/model-graph-after-run.jpg` | a2p1 | Amount of Rain set to Heavy, Storm Duration to Long, Start, wait until `sim.timeInDays >= 14` | graph panel, x641 y70 639x650 |
+| `flood/model-gauges.jpg` | a2p6 | as it loads (the three gauge markers on the map) | map |
+| `flood/model-past-street.jpg` | a1p7 with `mapType=street` | as it loads | map |
+| `flood/model-present-street.jpg` | a4p5 | as it loads | map |
+| `flood/model-present-permeability.jpg` | a3p4 | the Maps tab pressed, so the simulation's own Key shows | x0 y22 1280x698 |
+| `flood/model-extreme-controls.jpg` | a5p2 | the Storm Duration list opened (Very Long showing; Ext on the rain slider) | x270 y560 260x240 (scale 2) |
+| `flood/model-future-map.jpg` | a5p4 | as it loads (permeability layer) | map |
+| `flood/model-future-street.jpg` | a5p5 | as it loads | map |
+| `flood/model-controls.jpg` | the open page | as it loads (the whole bottom bar) | x0 y722 1280x78 (scale 2) |
+
+## Openly licensed pictures (the four slides the module could not supply)
+
+The owner, 2026-12-08, verbatim ("1) yes"; the review sheet's "Owner, 2026-12-08, verbatim, on the four CX1
+follow-ups", item 1): downloading openly licensed or public-domain pictures is approved for the four slides that had
+none. Each was found on Wikimedia Commons with plain `curl` (its search and image-information API; no custom identity),
+its licence read from the file's Commons metadata on 2026-12-08, looked at, and re-encoded as JPEG with ffmpeg (command
+given). A CC BY picture shows its attribution line small under it (`credit` in
+`apps/activity/src/curricula/geo-flood-678/context.ts`; fixed source text, not a wording row).
+
+| File | Slide | Source page | Author | Licence | Attribution shown | sha1 of the download | How made |
+|---|---|---|---|---|---|---|---|
+| `flood/missouri-2018-2019.jpg` | A1 slide 2 | https://commons.wikimedia.org/wiki/File:Historic_floods_have_inundated_Nebraska_(40463013783).jpg (from https://www.flickr.com/photos/gsfc/40463013783/) | NASA Goddard Space Flight Center; Landsat 8 OLI false colour, the Missouri, Platte and Elkhorn Rivers, March 2018 (left) and March 16, 2019 (right) | CC BY 2.0 | "Image: NASA Goddard Space Flight Center (Landsat 8), CC BY 2.0" | `3d3a77d807a6` | `ffmpeg -i <original 700x742> -q:v 3` |
+| `flood/kansas-city-1869.jpg` | A3 slide 1 (left) | https://commons.wikimedia.org/wiki/File:Bird%27s_eye_view_of_Kansas_City,_Missouri._Jan%27y._1869._LOC_73693480.jpg (Library of Congress 73693480) | A. Ruger, drawn; A. C. Christy, photographed; Merchant's Lithographing Co. (1869) | Public domain | none required | `172b51564edf` (the 1280 px Commons thumbnail) | `-vf "crop=1280:870:0:0,scale=800:-1" -q:v 4` (the title cartouche and library stamp cut off) |
+| `flood/kansas-city-2008.jpg` | A3 slide 1 (right) | https://commons.wikimedia.org/wiki/File:Kansas_City_MO_Skyline_14July2008.jpg | User:Charvex (Wikimedia Commons), 14 July 2008 | Public domain (released by the author) | none required | `31773b872550` (1280 px thumbnail) | `-vf scale=800:-1 -q:v 4` |
+| `flood/fast-water.jpg` | A4 slide 3 | https://commons.wikimedia.org/wiki/File:Tathatso_Wash_during_a_Flash_Flood_Event-July_2018_(51313687358).jpg | Grand Canyon National Park (Flickr), Tatahatso Wash during a flash flood, July 2018 | CC BY 2.0 | "Photo: Grand Canyon National Park, CC BY 2.0" | `82d48b95c43b` (1280 px thumbnail) | `-vf scale=960:-1 -q:v 4` |
+| `flood/heavy-rain.jpg` | A5 slide 2 | https://commons.wikimedia.org/wiki/File:Downpour_on_a_river_(Unsplash).jpg | Christopher (Unsplash user kismet) | CC0 | none required | `2fc8cb8c317c` (1280 px thumbnail) | `-vf scale=960:-1 -q:v 4` |
+
+Looked at and not used: the MODIS overview "Flooding in Midwest (MODIS 2019-03-25)" (PD; too small a scale to see a
+river's edge), Sentinel-2 "2019 Midwestern U.S. floods" (CC BY 2.0; one date, no normal year), "View From Inner Canyon
+During Bright Angel Flash Flood" (PD; mist, no water in view), "Flash Flood in Chepstow" (CC BY-SA 2.0; a child in the
+picture), a NARA farmer in a downpour (PD; the rain barely shows), "Rain shaft 1" (CC BY-SA 2.5; a distant shower, not
+a downpour).
+
+## The opening clip's poster
+
+`/opening/flood-opening.jpg` (Activity 1, slide 1, shown only when the clip is not in the modal): committed with the
+opening; a frame of "Texas Army National Guard Soldiers Rescue Residents of Flooded Areas", public domain
+(`apps/activity/public/opening/SOURCES.md`, shot 2).

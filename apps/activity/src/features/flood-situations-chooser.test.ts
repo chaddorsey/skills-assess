@@ -81,7 +81,7 @@ const lastAt = (r: LiveRecord) => r.entries().at(-1)!.at;
 // The page: the real card (statements=1, opening=beside so a card may be posed before a completed run: plan 007
 // amendment 19, as flood-ask.spec.ts and flood-revisit.spec.ts do), the real flood external with the situations'
 // switches and D8, and the source on a hand-run clock.
-function mount(r: LiveRecord, search: string, sourceOpts: { refusedUsesBudget?: boolean } = {}) {
+function mount(r: LiveRecord, search: string, sourceOpts: { refusedUsesBudget?: boolean; scaffold?: { revisitAfterRuns?: number } } = {}) {
   const ctx = ctxFor();
   const card = mountFloodStatement(ctx, r.record, PAGE, search)!;
   const { actions, requests } = gate(r.record);
@@ -117,15 +117,21 @@ describe("the switches (situations=1)", () => {
     expect(floodSituationsOn(ON)).toBe(true);
     expect(floodSituationsOn("?situations=0")).toBe(false);
     expect(floodSituationsMissing(ON)).toEqual([]);
-    expect(floodSituationsMissing("?situations=1")).toEqual(["claims=1", "statements=1", "facts=1", "tiers=1"]);
-    expect(floodSituationsMissing("?situations=1&claims=1&statements=1&facts=1")).toEqual(["tiers=1"]);
+    // Plan 020, unit PA2 (named edit; was ["claims=1", "statements=1", "facts=1", "tiers=1"] and ["tiers=1"] for the URLs
+    // without facts or tiers): situations=1 implies facts=1 and tiers=1 unless the URL names them.
+    expect(floodSituationsMissing("?situations=1")).toEqual(["claims=1", "statements=1"]);
+    expect(floodSituationsMissing("?situations=1&claims=1&statements=1&facts=1")).toEqual([]);
+    expect(floodSituationsMissing("?situations=1&claims=1&statements=1&facts=1&tiers=0")).toEqual(["tiers=1"]);
+    expect(floodSituationsMissing("?situations=1&facts=0&tiers=")).toEqual(["claims=1", "statements=1", "facts=1", "tiers=1"]);
   });
   it("the situations' page knows statements=1 and family; no recorded file", () => {
     expect(floodSituationsKnownSwitches(ON)).toEqual({ "statements=1": true, family: false, "model=recorded": false });
   });
   const REFUSED: [string, string][] = [
-    ["?sim=flooding-model&page=a2p1&situations=1", "situations=1 is refused: it needs claims=1, statements=1, facts=1, tiers=1 as well"],
-    ["?sim=flooding-model&page=a2p1&situations=1&claims=1&statements=1&facts=1", "situations=1 is refused: it needs tiers=1 as well"],
+    // Plan 020, unit PA2 (named edit; was the first URL refused for "claims=1, statements=1, facts=1, tiers=1" and the
+    // second "...&facts=1" with no tiers): facts and tiers are implied by situations=1, so they are named off here.
+    ["?sim=flooding-model&page=a2p1&situations=1&facts=0&tiers=0", "situations=1 is refused: it needs claims=1, statements=1, facts=1, tiers=1 as well"],
+    ["?sim=flooding-model&page=a2p1&situations=1&claims=1&statements=1&facts=1&tiers=0", "situations=1 is refused: it needs tiers=1 as well"],
     [`${ON}&model=recorded:flood-demo-a2p1`, "situations=1 is refused with model=: the flood chooser takes one source, the situations table or a recorded file"],
   ];
   for (const [url, reason] of REFUSED) {
@@ -214,7 +220,7 @@ describe("the synthetic expectation for flood-situations.spec.ts (a2p1, Heavy, 3
     const { r, c, pauseAt, source } = paused(`${ON}&opening=beside`, { refusedUsesBudget: true });
     c.to(pauseAt + 20_000);
     expect(of(r, "support")).toEqual([]);
-    expect(source.decisions().map((d) => `${d.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`)).toEqual(["ST-F-001 refused", "ST-F-042 suppressed: budget: one card already this visit"]);
+    expect(source.decisions().map((d) => `${d.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`)).toEqual(["ST-F-001 refused", "ST-F-042 suppressed: budget: one card already this run"]); // Plan 020, unit PA1 (per run): was "... already this visit"
   });
 
   it("a student act inside the quiet interval pushes the card back (the scaffold's rule)", () => {
@@ -271,7 +277,10 @@ describe("the same, through mountFloodChooser (window.setTimeout and Date.now, f
 describe("a revisit posed by the rules carries its situation in decisionKey (row R-revisit)", () => {
   it("a stance on ST-F-042, then the run paused past the peak: the support's decisionKey is R-revisit:<pause read>", () => {
     const r = new LiveRecord(PAGE, "s2-revisit");
-    const m = mount(r, `${ON}&opening=beside&revisit=1`);
+    // Plan 020, unit PA1: plan 018's revisit timing (revisitAfterRuns 0: the run right after the answer may bring it
+    // back); the default spacing would hold this revisit until another run has started and ended. Was `mount(r, ...)`
+    // without the scaffold option.
+    const m = mount(r, `${ON}&opening=beside&revisit=1`, { scaffold: { revisitAfterRuns: 0 } });
     stance(r, "ST-F-042", "agree");
     m.c.to(lastAt(r));
     r.start({ storm: 3 });
@@ -288,12 +297,15 @@ describe("a revisit posed by the rules carries its situation in decisionKey (row
       // The card answer was the visit's first act, with no run yet (P0); the Start then dropped it.
       `R-first-run:${stanceSeq(r)} null suppressed: did it unaided first (a run started)`,
       `R-revisit:${read.seq} ST-F-042 delivered`,
-      `R-card:${read.seq} ST-F-001 suppressed: budget: one card already this visit`,
+      `R-card:${read.seq} ST-F-001 suppressed: budget: one card already this run`, // Plan 020, unit PA1 (per run): was "... already this visit"
     ]);
   });
   it("without revisit=1 the revisit pick is refused by the page (one action-rejected), and the card goes to the next candidate", () => {
     const r = new LiveRecord(PAGE, "s2-revisit-off");
-    const m = mount(r, `${ON}&opening=beside`);
+    // Plan 020, unit PA1: plan 018's revisit timing (revisitAfterRuns 0: the run right after the answer may bring it
+    // back); the default spacing would hold this revisit until another run has started and ended. Was `mount(r, ...)`
+    // without the scaffold option.
+    const m = mount(r, `${ON}&opening=beside`, { scaffold: { revisitAfterRuns: 0 } });
     stance(r, "ST-F-042", "agree");
     m.c.to(lastAt(r));
     r.start({ storm: 3 });
@@ -351,9 +363,12 @@ describe("at mount, the record so far is replayed and nothing is carried out aga
 describe("facts=1 and tiers=1 are read as flood-facts.ts reads them", () => {
   it("the same answer on each switch form", async () => {
     const { floodFactsOn, floodTiersOn } = await import("./flood-facts");
+    // Plan 020, unit PA2 (named edit; was floodFactsOn(q) and floodTiersOn(q) on `q` alone): both readers are asked of the
+    // same URL, which carries situations=1, now that situations=1 implies them.
     for (const q of ["?facts=1&tiers=1", "?facts=0&tiers=1", "?facts=1", "?tiers=true", ""]) {
-      const missing = floodSituationsMissing(`?situations=1&claims=1&statements=1&${q.slice(1)}`);
-      expect([missing.includes("facts=1"), missing.includes("tiers=1")], q).toEqual([!floodFactsOn(q), !floodTiersOn(q)]);
+      const url = `?situations=1&claims=1&statements=1&${q.slice(1)}`;
+      const missing = floodSituationsMissing(url);
+      expect([missing.includes("facts=1"), missing.includes("tiers=1")], q).toEqual([!floodFactsOn(url), !floodTiersOn(url)]);
     }
   });
 });

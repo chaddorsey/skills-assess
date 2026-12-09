@@ -36,6 +36,7 @@ import { FLOOD_RESOURCES, type ResourceOffer } from "./resources";
 import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions, type FloodSituationRow } from "./situations";
 import type { OpenPagesMember } from "../open-pages";
 import { FLOOD_OPEN_PAGES } from "./open-pages";
+import { FLOOD_CONTEXT } from "./context";
 
 // Plan 019, unit A7: the types of the members whose types live in the app (contracts CurriculumParts).
 export interface FloodCurriculumParts {
@@ -112,4 +113,7 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
   // from docs/pedagogy/store/authored/questions-flood.json by scripts/pedagogy-questions.mjs), and the open page's
   // control words (FLOOD_QUESTION_WORDS, rows W-CQ-*). Read only with question=1 (features/question.ts).
   questions: { rows: FLOOD_QUESTIONS, pages: FLOOD_QUESTION_PAGES, open: FLOOD_QUESTION_OPEN_PAGES, wording: { prefix: "W-CQ-", rows: FLOOD_QUESTION_WORDS } },
+  // K17 (plan 020, unit CX1): the context slides (./context.ts), shown only with context=1 (features/context.ts). Every
+  // slide word is a draft row (W-CX-*), shown only with drafts=1; the questions are the approved central questions.
+  context: FLOOD_CONTEXT,
 };

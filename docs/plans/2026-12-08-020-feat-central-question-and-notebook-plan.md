@@ -376,3 +376,92 @@ Approved wording:
 - **Wide-view controls:** "Open the notebook wide" and "Put the notebook back at the side".
 
 NB1 merges once its tests reflect the approval.
+
+## Owner's answers after PA1, PA2 and PA0 (2026-12-08, verbatim)
+
+> 1) yes; 2) agree; 3) yes -- per run and four. And approve the second H2 repin.
+>
+> Others:
+> 1) agree; 2) Can be off, actually; 3) fix as small after flood; 4) check; 5) if they are truly such in the original,
+> leave it; 6) agree -- only on open page.
+
+How the orchestrator reads it:
+- **H2 re-pin (conditional).** APPROVED on the merged tree, if every difference from `ac95fd06…` traces to two
+  sources: (a) PA1's per-run budget and its rule that the page's own claims go first; (b) PA2's new partly-revealed
+  claims from the time-period buttons. "approve the second H2 repin" covers PA2's change. Any difference from another
+  cause is a bail-out to the owner.
+- **Revisit spacing.** A claim is not revisited until at least one other run has followed the student's answer.
+- **Budget.** One card per run, and at most **4 moves per page visit** in all.
+- **Evidence picker.** It offers the paused or cut run that raised the card, labelled unfinished.
+- **`drafts=1`.** Comes OUT of every defaults profile. The owner adds it to the URL to see drafts.
+- **Wildfire.** a2p4's silence, a2p5's row 2 and the untraced ST-W-012: a small unit after flood.
+- **ST-F-015.** Its "same" holds are checked across pages.
+- **Future pages' `rainStrength`.** Check the original module. If the values truly are so there, leave them.
+- **`open-statements`.** Read only on the open page, so there is no refusal on curriculum pages.
+- **Where each goes.**
+  - PA1 takes the spacing and the 4-per-visit cap.
+  - PA2 takes `drafts` and `open-statements` (switches).
+  - A new unit PA4 takes the evidence picker, ST-F-015 and the `rainStrength` check.
+  - A difference in H2 from PA4 is outside the condition above, so it goes back to the owner.
+
+## Owner's answers on PA4 and PW1 (2026-12-08, verbatim)
+
+> 1) yes; 2) agree - count and unfinished; 3) number every started; 4) proceed.
+>
+> also
+> 1) accept; 2) approve all; 3) fine; 4) keep
+
+The first set answers the PA4 questions:
+1. **ST-F-015.** Its cross-page "same" check is accepted. It joins the H2 re-pin condition as source (c), alongside
+   PA1's budget and PA2's part entries.
+2. **Paused or cut runs as evidence.** An answer citing a paused or cut run (`runPoint`) COUNTS as cited-run evidence
+   in reporting, and is marked unfinished.
+3. **Run numbers.** Every started run gets its own number, so a cut run keeps its number.
+4. **Long run labels.** The long run labels in the narrow picker are restyled ("proceed").
+
+The second set answers the PW1 questions:
+1. **The heading's wording rule.** The narrow design-rule-4 exception for the owner's heading "Prove me wrong:" is
+   accepted.
+2. **Reused strings and "Your evidence".** The reused approved strings in their new places are confirmed, and the
+   draft "Your evidence" is approved.
+3. **Corner overlap.** The 300 px card covering the simulation's corner is fine.
+4. **Rules.** The rules as built are kept: always a disagree; Save needs a run; Close collapses; once per student;
+   never during an open run.
+
+**Owner, 2026-12-08, verbatim (standing permission):** "merge each as it finishes"
+
+From now on, each unit is merged into `flood-engine` as soon as it is green and merges cleanly. No separate go-ahead is needed, even though a merge reloads the demo server. The pins rule stands: replay and H2 must match their pins, or the change must fall inside the owner's re-pin condition.
+
+**Owner, 2026-12-08, verbatim:** "wait on speed -- the rest can continue; use your best guesses to proceed."
+
+S1 (speed) stays paused. All other planned units go ahead on best guesses:
+- **RN1, now:** run cards and the wide Runs tab's sort and filter, together, since both are in the Runs tab.
+- **WF1, now:** the wildfire fixes.
+- **CC1:** card placement and sparkles, after CL1.
+- **PA3:** page combines, after PA1 and PA2 merge.
+- **F1:** the framing pass, which waits for the owner's notes.
+
+**Best guess (orchestrator, 2026-12-09, under the owner's "use your best guesses to proceed"), PA1 × PW1.**
+
+The case: a run's card (R-card) would go to a claim that is counterable on the page, and a "Prove me wrong" for that claim is due.
+
+The rule: the counterclaim TAKES THE PLACE of the plain card, in the way a triad takes an R-card's place. PA1's option (a).
+
+Rejected:
+- (b) Changing the spec so the card goes to another claim. It hides the interaction instead of resolving it.
+- (c) Leaving it, so that counterclaims come only when a run's card is spent elsewhere. Under the per-run budget that would mostly suppress "Prove me wrong".
+
+The owner may overrule this.
+
+## H2 re-pinned on the merged tree (2026-12-09)
+
+**New pin.** H2 moves from `ac95fd063faefaf04e6456dfffd4b0aea37753b7` to **`2e0a44345d75a0e30c66e09d50363f484d166b5e`**. The pin is measured on flood-engine `b72e69e` into `final-root`, and it is byte-equal to PA1's own measurement in `pa1-out`.
+
+The owner's conditional approval covers it ("approve the second H2 repin"; ST-F-015 added by "1) yes"). Each difference was traced by the unit that caused it, with decomposition runs:
+- **(a) PA1:** the per-run budget, revisit spacing, the 4-move visit cap and own-first priority. Each part was measured separately; PA1's option (a) by itself moves nothing.
+- **(b) PA2:** the two new part entries, ST-F-028 on a3p4 and ST-F-031 on a5p4. Restoring `claim-map.ts` alone gives the old value.
+- **(c) PA4:** the ST-F-015 same-holds check. With the picker change alone, H2 does not move.
+
+Every other unit merged since measured H2 equal to its base: CQ1, NB1, CX1, PW1, RN1, WF1 and CL1.
+
+**Replay** is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.

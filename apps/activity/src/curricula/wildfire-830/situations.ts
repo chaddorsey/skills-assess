@@ -12,7 +12,7 @@ import type { FloodScaffoldDecisions, FloodSituationRow } from "../geo-flood-678
 
 export const WILDFIRE_SITUATIONS_STATUS = "APPROVED" as const;
 
-export const WILDFIRE_SCAFFOLD_DEFAULTS: FloodScaffoldDecisions = {"d3":"moment","d4":{"maxMoves":2,"maxCards":1,"quietMs":20000,"promptsCount":false},"d5":"priority","d6":"run-can-bear","d7":{"side":"knowledge","signs":"never"},"d8":{"pausedPastPeak":false,"heldToNextEntry":true},"d9":"first-act","d10":"approved"};
+export const WILDFIRE_SCAFFOLD_DEFAULTS: FloodScaffoldDecisions = {"d3":"moment","d4":{"maxMoves":2,"maxCards":1,"quietMs":20000,"promptsCount":false,"per":"visit"},"d5":"priority","d6":"run-can-bear","d7":{"side":"knowledge","signs":"never"},"d8":{"pausedPastPeak":false,"heldToNextEntry":true},"d9":"first-act","d10":"approved"};
 
 export const WILDFIRE_SITUATION_ROWS: readonly FloodSituationRow[] = [
   {"id":"R-card","situation":"S7","folds":[],"when":["seen-enough"],"move":"pose:card","card":true,"priority":2,"check":"moment","dropWhen":null,"newMove":false},

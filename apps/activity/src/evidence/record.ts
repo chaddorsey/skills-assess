@@ -14,8 +14,10 @@ import type {
 } from "@hazbot/contracts";
 import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
+import { contextLinkProblem, contextProblem, orderedContext } from "./context";
 import { noteLinkProblem, noteProblem, orderedNote } from "./note";
 import { orderedQuestion, questionProblem } from "./question";
+import { claimEntryLinkProblem, claimEntryProblem, orderedClaimEntry, thinkingClaimLinkProblem, thinkingClaimProblem } from "./claims";
 import { orderedRationale, rationaleLinkProblem, rationaleProblem } from "./rationale";
 import { orderedSavedRun, savedRunLinkProblem, savedRunProblem } from "./saved";
 import { orderedStatement, statementLinkProblem, statementProblem } from "./statement";
@@ -200,6 +202,10 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       };
     }
     if (draft.kind === "thinking") {
+      // Plan 020, CL1: a version of a statement (`claim`, `form`) that is malformed or does not follow its statement's
+      // latest version is refused before it takes a seq (claims.ts). A version without them is appended as before.
+      const claimProblem = thinkingClaimProblem(draft) ?? thinkingClaimLinkProblem(draft, log);
+      if (claimProblem !== null) throw new Error(`thinking entry refused: ${claimProblem}`);
       const { assistance, supportSeq, kept, ...rest } = draft;
       // `kept` (plan amendment 19) defaults to false; only the box's "I still
       // think this" control sets it.
@@ -227,6 +233,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       if (problem !== null) throw new Error(`opening entry refused: ${problem}`);
       return orderedOpening(draft);
     }
+    if (draft.kind === "context") {
+      // Plan 020, CX1: a malformed context entry, or a dismissal naming no earlier showing of the same deck, is refused
+      // before it takes a seq (context.ts).
+      const problem = contextProblem(draft) ?? contextLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`context entry refused: ${problem}`);
+      return orderedContext(draft);
+    }
     if (draft.kind === "rationale") {
       // Plan 018, I1: a malformed reply to "Why?", or one following no stance or opening answer (or the wrong
       // earlier version), is refused before it takes a seq (rationale.ts). The appender supplies the stamp.
@@ -247,6 +260,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = questionProblem(draft);
       if (problem !== null) throw new Error(`question-set entry refused: ${problem}`);
       return orderedQuestion(draft);
+    }
+    if (draft.kind === "claim-attached" || draft.kind === "claim-detached" || draft.kind === "sub-question") {
+      // Plan 020, CL1: a statement attached to (or detached from) the question or a sub-question, and a sub-question;
+      // refused before it takes a seq when malformed or unlinked (claims.ts). No assistance stamp, as `question-set`.
+      const problem = claimEntryProblem(draft) ?? claimEntryLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`${draft.kind} entry refused: ${problem}`);
+      return orderedClaimEntry(draft);
     }
     if (draft.kind === "time-course") {
       // Plan 011, F7: a malformed time-course entry, or one naming no earlier
