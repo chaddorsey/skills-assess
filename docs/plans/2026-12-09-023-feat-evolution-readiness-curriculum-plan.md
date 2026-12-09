@@ -428,6 +428,16 @@ guesses made during the work are appended here (BG13 onward), with the unit that
 | BG10 | Review URLs, not a profile: the owner's page lists one URL per page with the switches and `drafts=1` | D15 | plan 020 PA2 | A `DEFAULTS_PROFILE` entry (one named edit) |
 | BG11 | The offline classroom activities of the project (clip birds, the timeline, Fast Plants) are not represented | Not simulations; no text on disk | The paper | Resource cards in a later plan |
 | BG12 | A test outside section 7's list that fails only because Evolution Readiness rows were added (its expected value differs from the received one by Evolution Readiness ids only, or by a count equal to the rows added) is edited as a named edit, marked `Plan 023, unit <id>` with its old value, and added to section 7 | Lists of pinning tests were incomplete twice (`CURRICULUM-PATTERN.md`, lesson 2); the owner's answer then was "Yes, extend" | `docs/completion/022-ER2.md` | The edit is reverted and the unit's registration with it |
+| BG13 | (EC2) Lesson pages of Evolution Readiness are the keys of the authored lesson file's `pages` (page-table ids), not all 21 automatically; an empty file adds nothing to `lesson.json` | The additive test must pass with nothing added; P5 needs an inquiry and learning points per lesson page | `docs/completion/023-EC2.md` | One change in `tablePages`, `scripts/pedagogy-lesson.mjs` |
+| BG14 | (EC2) Statement pages are written `lesson:E:<page id>` in the authored store; the generated table maps them to bare page ids | Flood's `lesson:F:` convention, needed by check P8 | `023-EC2.md` | Check E2 and `evoPageOf` |
+| BG15 | (EC2) `drafts` lists all nine D3 content members from EC2 on, including members not yet present | A member a later unit adds is a draft from birth | `023-EC2.md` | `ER_DRAFT_MEMBERS` lists only present members |
+| BG16 | (EC2) The `statements` member is attached in EC2 over the empty generated table; `questions` is wired later | The shared row type says `"approved"`; the member needs wording rows | `023-EC2.md` | — |
+| BG17 | (EC2) A page's confidence copies its activity's confidence of section 1.2 | No finer evidence | `023-EC2.md` | Rows of the page table |
+| BG18 | (orchestrator, after EC2) The `ST-E-` entries of `authored/claim-kinds.json` (and the regenerated `claim-kinds.ts`, `claim-kinds.generated.ts`, `docs/pedagogy/CT-EVIDENCE-MATRIX.md`) are brought forward from EC5 into EC3's merge step, with kinds the orchestrator assigns; EC4 removes the entries of dropped statements and EC5 may revise kinds | EC2 measured that with one `ST-E-` statement the existing check lines "C1 claim-kinds.json covers statements.json exactly" and "C1 ct-evidence.json" fail, so gate N would exit 1 from EC3 to EC5 | `023-EC2.md`, "Foreseeable failure at EC3" | The entries move back to EC5 and gate N between EC3 and EC5 is recorded as failing on those two lines only |
+| BG19 | (orchestrator, after EC2) EC6 appends the export lines for `triads-evo.ts` and `sign-wordings-evo.ts` to `packages/contracts/src/index.ts` (section 7 named EC2, EC5, EC8 only) | The tables need an export; no unit owned it | `023-EC2.md` | EC8 appends them instead |
+| BG20 | (orchestrator, after EC2) The curriculum's `questions` member is wired in EC8, which writes its wording rows; the rows are read through a cast or a new sibling type in a file of this plan's own, never by editing flood's generated type | BG16 | `023-EC2.md` | — |
+| BG21 | (EC1) The paper could not be fetched anonymously (the publisher served a "Client Challenge" page); the file is absent, the failed row is in `docs/pedagogy/fetch-log.tsv`, and every learning point is `basis: "inferred"`, `inferred_from` citing `docs/completion/023-PLANNING.md` section 3 | Plan's own fallback (EC1 "Done when") | `docs/completion/023-EC1.md` | When the owner saves the paper's text, learning points are re-based `verbatim` |
+| BG22 | (EC1) A model "message string" is a string literal passed to a message-box call (plus one conditional suffix in `five-sunlight-one-plant`); labels and axis titles are excluded; `mountain-sunlight-variation-chart` shares `mountain-sunlight-variation`'s model file and strings; the reconcile script matches by incarnation, activity and position | Needed to make `messages.json` and D12 checkable | `023-EC1.md` | `messages.json` and the verdict table gain rows |
 
 ## 6. The interface with plan 022
 
@@ -652,7 +662,7 @@ is a claim: the orchestrator re-runs the unit's tests before ticking.**
     `moved` line.
   - Gates N, O, R1.
 
-### [ ] EC2 — the pipeline takes a third curriculum (Opus 5.5; no browser) · parallel with EC1
+### [x] EC2 — the pipeline takes a third curriculum (Opus 5.5; no browser) · parallel with EC1
 
 - **Files:** section 7's scripts and their tests; `scripts/pedagogy-reading.mjs`,
   `scripts/pedagogy-reading.test.mjs`; `scripts/er-additive.test.mjs`;
