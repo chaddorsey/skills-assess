@@ -2,14 +2,15 @@
 // `docs/pedagogy/store/authored/scaffold-wording-wildfire.json` (its `engineDrafts`). Do not edit by hand: change the authored table and rerun the script.
 //
 // Plan 020, unit WF2 (docs/completion/020-WF2.md): draft words for the causal engine's rows 2, 3 and 4 on a page whose
-// target is compared between runs (the wind page, a2p4), drafts D1-D3 of docs/completion/020-WF1.md. Every row a draft.
-// NOT WIRED: the causal engine has no drafts switch, so nothing shows them; their review line is
+// target is compared between runs (the wind page, a2p4), drafts D1-D3 of docs/completion/020-WF1.md. Plan 020, unit
+// AP2 (docs/completion/020-AP2.md): approved by the owner's round 2 and WIRED (features/engine.ts gives the causal
+// policy the rows whose words may be shown, as its acrossRunWords); their review line is
 // docs/pedagogy/review/wildfire-engine-words.md.
 
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const WILDFIRE_ENGINE_DRAFT_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-EN-W-row2-tell-a2p4","status":"draft","text":"Both runs had the same wind, so nothing about the wind could make the fires differ.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-EN-W-row3-ask-runs","status":"draft","text":"These two runs differ in more than one way. Which difference do you think changed the fire?","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-EN-W-row4-ask-runs","status":"draft","text":"How does this graph differ from your last run's? What does that tell you about the wind?","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-EN-W-row2-tell-a2p4","status":"approved","text":"Both runs had the same wind, so nothing about the wind could make the fires differ.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-EN-W-row3-ask-runs","status":"approved","text":"These two runs differ in more than one way. What do you think changed the fire?","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-EN-W-row4-ask-runs","status":"approved","text":"How does this graph differ from your last run's? What does that tell you about the wind?","parts":[],"statement":null,"placeConfirmed":false},
 ];

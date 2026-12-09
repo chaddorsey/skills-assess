@@ -77,6 +77,7 @@ import {
   type StatementDecision,
   type StatementIntent,
   type StatementPolicyTable,
+  type AcrossRunWords,
 } from "./policy/causal";
 import { statementSignals } from "./facts/statements";
 import type { QuestionOption } from "./policy/words";
@@ -142,6 +143,10 @@ export interface EngineOptions {
   // statement table still feeds the learner state and `startStatement`'s checks. With `policy: false` it changes
   // nothing (the policy, statement row included, is already off).
   readonly statementPosing?: "policy" | "external";
+  // Plan 020, unit AP2 (WF2's follow-up F1; docs/completion/020-AP2.md): the words rows 2, 3 and 4 speak on a page
+  // compared across runs (policy/causal.ts AcrossRunWords), given by features/engine.ts from the approved W-EN-W rows.
+  // Absent (every caller before AP2 and every test that does not name it), the policy is exactly as before.
+  readonly acrossRunWords?: AcrossRunWords;
   // Plan 009, unit M2: true while the page is busy with a wordless tour
   // (features/tour.ts). While it is, the engine starts nothing, asks nothing
   // and poses nothing (evaluate does nothing), and refuses an external start
@@ -286,6 +291,7 @@ export function createEngine(opts: EngineOptions): Engine {
     fired,
     signals,
     elicitTimeoutMs: timing.elicitTimeoutMs,
+    ...(opts.acrossRunWords ? { acrossRunWords: opts.acrossRunWords } : {}),
   });
 
   // After a reload the record says what was already acted on.

@@ -33,6 +33,7 @@ import { draftMembersRefusal } from "./scaffold-words";
 import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
+import { acrossRunWordsFor } from "./engine-words";
 import { createExternal, type External } from "../engine/external/propose";
 import { createWildfireSituationsSource, type WildfireSituationsMember } from "../engine/external/wildfire-situations";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
@@ -308,6 +309,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // (situations=1) the policy keeps its prompts, hints and questions and only the table's cards pose statements.
     policy: model.kind === "none",
     ...(situationsHere ? { statementPosing: "external" as const } : {}),
+    // Plan 020, unit AP2 (WF2's F1): the approved W-EN-W words rows 2, 3 and 4 speak on a page compared across runs.
+    acrossRunWords: acrossRunWordsFor(pageSearch()),
     // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.
     busy: () => paused.open() || busy?.() === true,
   });
@@ -844,7 +847,7 @@ function mountFloodSituations(
     ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === pageNow() && fs.triads!.fits(triad) === null } : {}),
     // Plan 020, PW1: counterclaims in the "Prove me wrong" card, only with prove=1.
     ...(prove !== null ? { prove } : {}),
-    // Plan 020, FD1: fading the pushes, only with fade=1 (engine/external/flood-fade.ts; in no defaults profile).
+    // Plan 020, FD1: fading the pushes, only with fade=1 (engine/external/flood-fade.ts; in flood's defaults profile since plan 020 AP2).
     ...(fadeOn(search) ? { fade: true } : {}),
     // Plan 021, OX4 (OX-D6 (c)): on the open page's view, a map switch continues the host's visit (the cap counts per
     // question in force within it); (OX-D2 (b)) with question=1 and the band on the page, the wordless point at it.

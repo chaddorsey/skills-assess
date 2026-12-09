@@ -27,8 +27,8 @@
 // with no `claim`, written without notebook=1) its latest version on that page; a latest version without a starter
 // holds none (a hand edit dropped it).
 //
-// THE SWITCH: `fade=1` (FADE_PARAM), in no defaults profile. Read by features/engine.ts mountFloodSituations only;
-// the scheduler's rule is flood-scheduler.ts option `fade`.
+// THE SWITCH: `fade=1` (FADE_PARAM), in flood's defaults profile since plan 020 unit AP2 (was: in no defaults
+// profile). Read by features/engine.ts mountFloodSituations only; the scheduler's rule is flood-scheduler.ts option `fade`.
 import type { EvidenceEntry, ThinkingStarter } from "@hazbot/contracts";
 
 export const FADE_PARAM = "fade";

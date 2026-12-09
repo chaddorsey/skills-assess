@@ -8,7 +8,7 @@
 //  1. Write "Why does the city flood more?" in the question field and press Enter.
 //  2. A run (started, paused, saved on the shelf). A claim, the saved run attached to it, attached to the question.
 //     Picture 01.
-//  3. Change question, choose Activity 3's question. The band is empty; "Earlier questions [draft]" shown, closed; the
+//  3. Change question, choose Activity 3's question. The band is empty; "Earlier questions" shown, closed (AP2: approved, no [draft]); the
 //     claim's mark names the first question. Picture 02.
 //  4. A second claim, the same saved run attached, attached to the question: only it is in the band. Earlier questions
 //     opened: the first question with claim-1. Picture 03. __hazbot.claims.status() as OX2's unit test states it.
@@ -120,7 +120,8 @@ test("OX2: a claim stays with the question it was attached under; Change questio
   const earlier = page.getByTestId("claim-earlier");
   await expect(earlier).toBeVisible();
   expect(await earlier.evaluate((d) => (d as HTMLDetailsElement).open)).toBe(false);
-  await expect(page.getByTestId("claim-earlier-summary")).toHaveText("Earlier questions [draft]");
+  // Named edit (plan 020 unit AP2: W-CQ-earlier approved by the owner's round 2): was "Earlier questions [draft]".
+  await expect(page.getByTestId("claim-earlier-summary")).toHaveText("Earlier questions");
   const card1 = page.locator('[data-testid="claim-card"][data-claim="claim-1"]');
   await expect(card1.getByTestId("claim-mark")).toContainText(`On: ${WRITTEN}`);
   await shoot(page, "02-open-changed-question");

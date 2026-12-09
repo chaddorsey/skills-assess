@@ -76,7 +76,8 @@
 //    docs/pedagogy/review/wildfire-resources.md, is never regenerated.
 //  - packages/contracts/src/statements/scaffold-wording-wildfire-engine.ts (plan 020, unit WF2): WILDFIRE_ENGINE_DRAFT_WORDS,
 //    the wildfire table's `engineDrafts` (rows W-EN-W-*, draft words for the causal engine's rows 2, 3 and 4 on the wind
-//    page, all draft and NOT wired), each written by rowLine, and their review line (the table's `engineDraftsSheet`).
+//    page; drafted by WF2, approved by the owner's round 2 and wired by plan 020 unit AP2), each written by rowLine, and
+//    their review line (the table's `engineDraftsSheet`).
 //  - packages/contracts/src/statements/scaffold-wording-wildfire-glosses.ts (plan 019, unit F3): WILDFIRE_GLOSS_WORDS, the
 //    wildfire table's `glosses` (rows W4-W-*, the words of wildfire's glosses, all draft: the owner's alone), each row
 //    written by rowLine. Which gloss shows which row is docs/pedagogy/store/authored/glosses-wildfire.json
@@ -137,7 +138,7 @@ export const WILDFIRE_RUN_LABEL_SECTION = 'W15-W';
 export const WILDFIRE_GLOSS_ID = /^W4-W-[a-z0-9-]+$/;
 // Plan 020, unit WF2: draft words for the causal engine's rows 2, 3 and 4 on a page compared across runs (a2p4), the
 // wildfire table's `engineDrafts` (rows W-EN-W-*), and their review line (the table's `engineDraftsSheet`, generated).
-// Not wired: the causal engine has no drafts switch (docs/completion/020-WF2.md).
+// Plan 020, unit AP2: approved by the owner's decisions review, round 2, and wired (docs/completion/020-AP2.md).
 export const WILDFIRE_ENGINE_DRAFTS_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-wildfire-engine.ts';
 export const WILDFIRE_ENGINE_DRAFT_ID = /^W-EN-W-[a-z0-9-]+$/;
 export const WILDFIRE_ENGINE_DRAFT_SECTION = 'W-EN-W';
@@ -378,6 +379,18 @@ function checkRows(rows, { idRe, idShape, sections, seen, statementWords, readFi
       if (r.status !== 'approved-reuse') e(`${id}: placeConfirmedBy on a row that is ${r.status}`);
       if (!p || typeof p.by !== 'string' || !p.by || typeof p.date !== 'string' || !p.date) e(`${id}: placeConfirmedBy with no owner and date`);
       if (!p || typeof p.source !== 'string' || !p.source.trim()) e(`${id}: placeConfirmedBy with no source`);
+    }
+    // Plan 020, unit AP2: an APPROVED row's words placed somewhere new (the owner confirming the place, as placeConfirmedBy
+    // does for an approved-reuse row) are recorded in `placesConfirmed`: each with the place, the owner, the date and the
+    // source verbatim. The first: W-CL-on's "On: <question>" (plan 021 OX2), confirmed in plan 020's round 2.
+    if (r.placesConfirmed !== undefined) {
+      if (r.status !== 'approved') e(`${id}: placesConfirmed on a row that is ${r.status}`);
+      if (!Array.isArray(r.placesConfirmed) || r.placesConfirmed.length === 0) e(`${id}: placesConfirmed is not a non-empty list`);
+      else for (const p of r.placesConfirmed) {
+        if (!p || typeof p.place !== 'string' || !p.place.trim()) e(`${id}: a confirmed place with no place`);
+        if (!p || typeof p.by !== 'string' || !p.by || typeof p.date !== 'string' || !p.date) e(`${id}: a confirmed place with no owner and date`);
+        if (!p || typeof p.source !== 'string' || !p.source.trim()) e(`${id}: a confirmed place with no source`);
+      }
     }
     if (r.status === 'withdrawn') {
       if (!r.withdrawn || !r.withdrawn.answer || !r.withdrawn.note) e(`${id}: withdrawn with no answer and note`);
@@ -792,12 +805,17 @@ export function checkWildfireTable(doc, readFile = readRoot) {
   // Plan 020, unit WF2: the engine draft rows (W-EN-W-*), checked by W0's rules (ids unique across every list), each a
   // draft (only the owner's marks change a status), naming its row (2, 3 or 4) and the approved words it would stand in
   // for (`stands`), and kept to the engine's own rules; the review sheet named.
+  // Plan 020, unit AP2: a row may now be approved (the owner's round 2); its text is then its A cell's words, or words
+  // its approvedBy answer quotes exactly (the owner's own edit, as D2's).
   if (doc.engineDrafts !== undefined) {
     if (!Array.isArray(doc.engineDrafts)) e('engineDrafts is not a list');
     else {
       checkRows(doc.engineDrafts, { idRe: WILDFIRE_ENGINE_DRAFT_ID, idShape: 'W-EN-W-<name>', sections: new Set([WILDFIRE_ENGINE_DRAFT_SECTION]), seen, statementWords: () => new Map(), readFile, e });
       for (const r of doc.engineDrafts) {
-        if (r.status !== 'draft') e(`${r.id}: an engine draft row is ${r.status}; WF2 drafts them, and they are not wired until the engine can show a draft`);
+        if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: an engine draft row is ${r.status}; WF2 drafts them, and only the owner's marks approve them`);
+        if (r.status === 'approved' && typeof r.text === 'string' && r.approvedBy && typeof r.approvedBy.answer === 'string') {
+          if (r.text !== wordsOfCell(r.a).text && !r.approvedBy.answer.includes(`"${r.text}"`)) e(`${r.id}: approved text is neither its A cell's words nor words its approvedBy answer quotes`);
+        }
         if (![2, 3, 4].includes(r.row)) e(`${r.id}: row ${r.row} is not 2, 3 or 4`);
         if (typeof r.stands !== 'string' || !r.stands.startsWith('WORDS.')) e(`${r.id}: stands does not name the approved words (WORDS.…) it would stand in for`);
         if (r.statement !== undefined || r.reuses !== undefined) e(`${r.id}: an engine draft row reuses nothing and names no statement`);
@@ -939,8 +957,9 @@ export function renderWildfireEngineDraftsTs(doc) {
     `// \`${WILDFIRE_AUTHORED}\` (its \`engineDrafts\`). Do not edit by hand: change the authored table and rerun the script.`,
     '//',
     '// Plan 020, unit WF2 (docs/completion/020-WF2.md): draft words for the causal engine\'s rows 2, 3 and 4 on a page whose',
-    '// target is compared between runs (the wind page, a2p4), drafts D1-D3 of docs/completion/020-WF1.md. Every row a draft.',
-    '// NOT WIRED: the causal engine has no drafts switch, so nothing shows them; their review line is',
+    '// target is compared between runs (the wind page, a2p4), drafts D1-D3 of docs/completion/020-WF1.md. Plan 020, unit',
+    '// AP2 (docs/completion/020-AP2.md): approved by the owner\'s round 2 and WIRED (features/engine.ts gives the causal',
+    '// policy the rows whose words may be shown, as its acrossRunWords); their review line is',
     `// ${doc.engineDraftsSheet ?? '(none)'}.`,
     '',
     'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
@@ -966,15 +985,15 @@ export function renderWildfireEngineDraftsSheet(doc) {
     'Plan 020, unit WF2 (`docs/completion/020-WF2.md`), drafts D1-D3 of `docs/completion/020-WF1.md`. On the wind page',
     '(a2p4) the target, wind speed, is compared between runs, and the approved words of rows 2, 3 and 4',
     '(`apps/activity/src/engine/policy/words.ts`) speak of zones; so since WF1 rows 2 and 3 are silent there and row 4',
-    'stops at rung 5 (wordless). These rows would let them speak. They are drafts and are NOT wired: the causal engine',
-    'has no drafts switch, so no page shows them yet.',
+    'stops at rung 5 (wordless). These rows let them speak. Plan 020, unit AP2 (`docs/completion/020-AP2.md`): the owner',
+    'approved them in the decisions review, round 2 (2026-12-09; D2 in the owner\'s words), and AP2 wired them.',
     '',
     '**How to answer.** In the last column write **approve A**, **approve B** (keep the row silent), **edit:** with the',
     'exact words, or **drop**. The marks are entered in the authored table, not here.',
     '',
     "| Id | Row | Stands in for | Where and when | Draft (A) | Alternative (B) | Status | Owner's answer |",
     '|---|---|---|---|---|---|---|---|',
-    ...rows.map((r) => `| ${r.id} | ${r.row} | ${r.stands} | ${r.where} | ${r.a} | ${r.b} | ${r.status} | |`),
+    ...rows.map((r) => `| ${r.id} | ${r.row} | ${r.stands} | ${r.where} | ${r.a} | ${r.b} | ${r.status} | ${r.status === 'approved' ? `${r.approvedBy.sheet}: ${r.approvedBy.answer}` : ''} |`),
     '',
   ];
   return L.join('\n');

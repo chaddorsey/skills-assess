@@ -24,7 +24,8 @@ HTMLMediaElement.prototype.pause = () => {};
 
 const ROOT = join(__dirname, "../../../..");
 // Named edit (plan 020 unit CX2): was "&drafts=1". The owner's review of 2026-12-09 approved the slide words, so
-// context=1 works without drafts=1; only W-CX-a2p1-4-alt is still a draft (an empty alt without drafts=1).
+// context=1 works without drafts=1. Plan 020 unit AP2: W-CX-a2p1-4-alt, the last draft, is approved too (the owner's
+// round 2, 2026-12-09), so every slide word and alt text shows without drafts=1.
 const DRAFTS = "";
 const WITH_DRAFTS = "&drafts=1";
 
@@ -95,14 +96,15 @@ describe("the member and its generated words", () => {
   });
 
   // Named edit (CX2): was "every slide word is a draft W-CX row"; now every one is approved but a2p1-4's alt text.
-  it("every slide word is an approved W-CX row (but the one draft alt text), or an approved definition reused by id (never altered)", () => {
+  it("every slide word is an approved W-CX row (AP2: the last draft alt text approved too), or an approved definition reused by id (never altered)", () => {
     const reused = new Set<string>();
     for (const d of FLOOD_CONTEXT_DECKS) {
       for (const s of d.slides) {
         for (const id of [s.title, ...s.sentences, ...(s.picture && s.alt ? [s.alt] : [])]) {
           const r = words(id);
           expect(r, id).toBeDefined();
-          if (id.startsWith("W-CX-")) expect([id, r.status]).toEqual([id, id === "W-CX-a2p1-4-alt" ? "draft" : "approved"]);
+          // Named edit (AP2): was id === "W-CX-a2p1-4-alt" ? "draft" : "approved".
+          if (id.startsWith("W-CX-")) expect([id, r.status]).toEqual([id, "approved"]);
           else {
             expect([id, r.status]).toEqual([id, "approved"]);
             reused.add(id);
@@ -118,14 +120,14 @@ describe("the member and its generated words", () => {
     expect(words("W6-no-damage").text).toBe("It does not show damage to homes, roads or people.");
   });
 
-  it("has 74 rows (titles, sentences, controls, 22 alt texts), approved but one draft and one withdrawn (CX2); the questions are CQ1's", () => {
+  it("has 74 rows (titles, sentences, controls, 22 alt texts), approved but one withdrawn (CX2; AP2 approved the one draft); the questions are CQ1's", () => {
     expect(FLOOD_CONTEXT_WORDS).toHaveLength(74);
     expect(FLOOD_CONTEXT_WORDS.filter((r) => r.id.endsWith("-alt"))).toHaveLength(22);
     expect(words("W-CX-a3p4-3-body").text).toBe("The colours show what covers the ground. Green is rural, like farms and fields. Yellow is suburban, and orange is urban, the city.");
     // Named edit (CX2): was every((r) => r.status === "draft").
+    // Named edit (AP2): was also ["W-CX-a2p1-4-alt", "draft"].
     expect(FLOOD_CONTEXT_WORDS.filter((r) => r.status !== "approved").map((r) => [r.id, r.status])).toEqual([
       ["W-CX-open-3-title", "withdrawn"],
-      ["W-CX-a2p1-4-alt", "draft"],
     ]);
     // a2p1-2 shows a2p1-1's picture, so its alt text is a2p1-1's (the owner, 2026-12-09).
     expect(words("W-CX-a2p1-2-alt").text).toBe(words("W-CX-a2p1-1-alt").text);
@@ -150,7 +152,8 @@ describe("the member and its generated words", () => {
     ]);
     // Every picture has an alt text row. Named edit (CX2): was every one a draft, and only open-3 had no picture; now
     // every alt row is approved but a2p1-4's (redrafted for its new picture), and open-3 is gone, so every slide has one.
-    for (const d of FLOOD_CONTEXT_DECKS) for (const s of d.slides) if (s.picture) expect([s.id, words(s.alt!)?.status]).toEqual([s.id, s.id === "a2p1-4" ? "draft" : "approved"]);
+    // Named edit (plan 020 unit AP2): a2p1-4's alt row is approved too (the owner's round 2); was s.id === "a2p1-4" ? "draft" : "approved".
+    for (const d of FLOOD_CONTEXT_DECKS) for (const s of d.slides) if (s.picture) expect([s.id, words(s.alt!)?.status]).toEqual([s.id, "approved"]);
     expect(FLOOD_CONTEXT_DECKS.flatMap((d) => d.slides.filter((s) => !s.picture).map((s) => s.id))).toEqual([]);
     // CX2: a2p1-2 shows a2p1-1's picture; a2p1-4 the past map near the flood's peak (the graph picture is deleted).
     const slide = (id: string) => FLOOD_CONTEXT_DECKS.flatMap((d) => d.slides).find((x) => x.id === id)!;
@@ -161,17 +164,19 @@ describe("the member and its generated words", () => {
 
   // Named edit (CX2): was "shows nothing without drafts=1 while every slide word is a draft". The words are approved,
   // so without drafts=1 every slide shows, unmarked; only a2p1-4's picture has an empty alt (its row is a draft).
-  it("without drafts=1 every slide shows, unmarked; only a2p1-4's alt text (a draft) is left out", () => {
+  it("without drafts=1 every slide shows, unmarked, every picture with its alt text (AP2: a2p1-4's approved)", () => {
     for (const d of FLOOD_CONTEXT_DECKS) {
       const slides = resolveDeck(d, FLOOD_CONTEXT, floodCurriculum, "?context=1", false).filter((s) => s.kind === "slide");
       expect(slides.map((s) => s.id), d.id).toEqual(d.slides.map((s) => s.id));
       for (const s of slides) {
         expect([s.title!.draft, ...s.sentences.map((w) => w.draft)].every((x) => x === false), s.id).toBe(true);
-        expect([s.id, s.alt === null], s.id).toEqual([s.id, s.id === "a2p1-4"]);
+        // Named edit (AP2): was s.id === "a2p1-4" (its alt row was a draft); every picture now has its alt text.
+        expect([s.id, s.alt === null], s.id).toEqual([s.id, false]);
       }
     }
     const withDrafts = resolveDeck(FLOOD_CONTEXT_DECKS.find((d) => d.id === "flood-a2")!, FLOOD_CONTEXT, floodCurriculum, `?context=1${WITH_DRAFTS}`, false);
-    expect(withDrafts.find((s) => s.id === "a2p1-4")!.alt).toEqual({ text: words("W-CX-a2p1-4-alt").text, draft: true });
+    // Named edit (AP2): was draft: true.
+    expect(withDrafts.find((s) => s.id === "a2p1-4")!.alt).toEqual({ text: words("W-CX-a2p1-4-alt").text, draft: false });
     const r = createRecord({ store: createMemoryStore(), now: () => 1, sessionId: "s" });
     expect(contextChoice("flooding-model", "a2p1", r.entries(), "?context=1")).toMatchObject({ deck: { id: "flood-a2" } });
   });

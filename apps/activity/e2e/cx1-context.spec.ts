@@ -3,7 +3,8 @@
 // Named edit (plan 020 unit CX2): the owner's review of 2026-12-09 approved the slide words, so every URL here is
 // context=1 WITHOUT drafts=1 (was `&drafts=1` throughout), nothing is marked "[draft]", the open deck has 2 slides
 // (open-3's sentences are on open-2), and a2p1-4 shows the new map picture with an empty alt (its alt row is the one
-// draft).
+// draft). Named edit (plan 020 unit AP2): that alt row is approved now (the owner's round 2), so a2p1-4's alt is its
+// words.
 //
 // (a) flood a1p7 with context=1&opening=modal: the clip first; its Next leads to the slides (all clicked through:
 //     slides 2, 3, 4; slide 1 is left out with the clip); then know/wonder; then the question card; Start Exploring;
@@ -147,10 +148,11 @@ test("(b) a2p1: Activity 2's slides, a skip, the page usable; a reload does not 
     if (i < 5) await page.keyboard.press("ArrowRight");
   }
   expect(await shownSlide(page)).toBe("flood-a2-question");
-  // CX2: a2p1-2 shows a2p1-1's picture; a2p1-4 the past map near the flood's peak, with an empty alt (a draft row).
+  // CX2: a2p1-2 shows a2p1-1's picture; a2p1-4 the past map near the flood's peak. Named edit (AP2): was an empty alt
+  // (a draft row); the row is approved now.
   await expect(page.locator('[data-slide="a2p1-2"] img')).toHaveAttribute("src", "/context/flood/model-past-topo.jpg");
   await expect(page.locator('[data-slide="a2p1-4"] img')).toHaveAttribute("src", "/context/flood/model-past-flood-peak.jpg");
-  await expect(page.locator('[data-slide="a2p1-4"] img')).toHaveAttribute("alt", "");
+  await expect(page.locator('[data-slide="a2p1-4"] img')).toHaveAttribute("alt", "The model's map of Silverton in a big flood, with blue flood water spread out beside the river near the farms and the town.");
   await page.getByTestId("context-start").click();
   await expect(deck).toHaveCount(0);
   expect((await contextOf(page)).slice(-2).map((e) => [e.phase, e.phase === "shown" ? e.trigger : e.reached])).toEqual([
