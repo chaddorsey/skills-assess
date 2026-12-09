@@ -19,13 +19,17 @@
 //   5. A second run (Restart, Start) cut early by Restart at hour 3.
 //   6. R-slider: Hazbot's point at the time slider, climbing the flood ladder to a ring (rungs 1 to 3).
 //  V2 (reload; visit 2)
-//   7. A second card. ADAPTED: the product's second card is R-revisit on ST-F-042 (S1 priority 1 beats R-card; a
-//      claim with a stance is brought back at its next moment), after the visit's first run ends by itself. The
-//      student chooses Agree and "I haven't seen it yet".
+//   7. A second card. Plan 020, unit PA1 (own claims first): the second card is R-card on ST-F-005, a2p1's OWN claim,
+//      ahead of R-revisit on ST-F-042 (a repeat: pages a1p7, a2p1, a5p2), which is suppressed by the run's one card.
+//      The student chooses Agree and "I haven't seen this happen". (Was: R-revisit on ST-F-042, by row priority.)
 //  V3 (reload; visit 3)
 //   8. A third run (Heavy, 3-day) ends by itself; it is the run the brought-back card names.
-//   9. R-revisit brings ST-F-042 back beside it: the student disagrees citing it and replies to "Why?". With it,
-//      R-display for ST-F-001 climbs the ladder at the time slider to a ring (the visit's second move).
+//   9. R-revisit brings ST-F-042 back beside it (its latest answer is V1's, and runs 2 and V2's have since finished:
+//      the revisit spacing is met; ST-F-005's revisit is held, no run between its V2 answer and run 3): the student
+//      disagrees citing it and replies to "Why?". With it, R-display for ST-F-001 climbs the ladder at the time
+//      slider to a ring (the visit's second move).
+//  Plan 020, unit PA1 also: in V1 the early-cut run 2 has a card budget of its own, so R-suggest (ST-F-042) is
+//  carried and refused by the page (ST-F-042 is already evidenced by the cited run 1): one more action-rejected.
 //  The student never presses Restart before a reload: the reload alone starts the next run afresh (defect 1, fixed).
 //  10. The record's moments, tiers and items as the expectation below says.
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
@@ -151,7 +155,12 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   expect(posing1).toMatchObject({ supportSeq: cardSupport.seq });
   await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-F-042");
   // The paused run is open, so the card has no run to cite yet (what the product does; see the note).
-  expect(await h<any>(page, "statement.card")).toMatchObject({ statementId: "ST-F-042", mode: "ask", noRun: true, runs: [] });
+  // Plan 020 PA4 (merged into flood-engine; met here by PA1's merge): the picker now offers the paused run that raised
+  // the card, labelled unfinished, so the card has a run to point to (was `noRun: true, runs: []`). The student still
+  // resumes and lets run 1 end, as before.
+  const card1 = await h<any>(page, "statement.card");
+  console.log(`X1 card at the pause: ${JSON.stringify(card1)}`);
+  expect(card1).toMatchObject({ statementId: "ST-F-042", mode: "ask", noRun: false });
   await shot(page, "03-card-posed-at-the-pause");
 
   // The student resumes and run 1 ends by itself, so there is a run to cite.
@@ -218,10 +227,15 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   expect(slider[0].decisionKey).toBe(`R-slider:${cut2.seq}`);
   const decisions1 = await h<any[]>(page, "floodChooser.decisions");
   console.log(`X1 v1 decisions: ${JSON.stringify(decisions1)}`);
+  // Plan 020, unit PA1 (D4 per run, the owner: "3) yes -- per run and four"): run 2 (the early cut) has a budget of
+  // its own, so R-suggest is no longer suppressed by run 1's card. Was:
+  //   ["R-first-run", "did it unaided first (a run started)"],
+  //   ["R-suggest", "budget: one card already this visit"],
   expect(decisions1.filter((d) => d.outcome === "suppressed").map((d) => [d.row, d.why])).toEqual([
     ["R-first-run", "did it unaided first (a run started)"],
-    ["R-suggest", "budget: one card already this visit"],
   ]);
+  // Plan 020, unit PA1: R-suggest is carried and refused (no support; the slider's supports are unchanged).
+  expect(decisions1.filter((d) => d.row === "R-suggest").map((d) => [d.claim, d.outcome])).toEqual([["ST-F-042", "refused"]]);
 
   // ---------------------------------------------------------------- V2: the student reloads the page (a new visit)
   const v1Length = rec.length;
@@ -241,21 +255,19 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   const read2 = rec.find((e) => e.kind === "time-course" && e.seq > end2.seq);
   expect(read2).toBeTruthy();
 
-  // 7. The second card: R-revisit on ST-F-042 (priority 1); one more move (R-display, a point).
+  // 7. The second card. Plan 020, unit PA1 (own claims first): R-card on ST-F-005 (a2p1's own claim) ahead of the
+  // revisit of ST-F-042 (a repeat). Was: R-revisit on ST-F-042 (decisionKey R-revisit:<read2>), with the revisit
+  // lines "You said this earlier: Agree", "Run 1", "A newer run: Run 2: ...", "What do you think now?".
   await expect.poll(async () => supportsOf(await record(page), visit2).length, { timeout: 60_000, intervals: [250] }).toBeGreaterThanOrEqual(1);
   rec = await record(page);
   const card2 = supportsOf(rec, visit2)[0];
-  expect(card2).toMatchObject({ source: "rules", target: "ST-F-042", ladderRung: 6, presenter: "activity", decisionKey: `R-revisit:${read2.seq}` });
+  expect(card2).toMatchObject({ source: "rules", target: "ST-F-005", ladderRung: 6, presenter: "activity", decisionKey: `R-card:${read2.seq}` });
   const posing2 = rec.find((e) => e.kind === "statement" && e.response === null && e.seq > card2.seq);
-  expect(posing2).toMatchObject({ statementId: "ST-F-042", supportSeq: card2.seq });
-  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-F-042");
-  // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W3 rows approved (W3-earlier with choice b), unmarked (was "Earlier you chose: Agree [draft]", the
-  // new-run line ending " [draft]", "What do you think now? [draft]").
-  await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("You said this earlier: Agree");
-  await expect(page.getByTestId("statement-revisit-earlier-run")).toHaveText(/Run 1/);
-  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 2: rain heavy, storm 2 days, .*levees at start \d+$/);
-  await expect(page.getByTestId("statement-revisit-question")).toHaveText("What do you think now?");
-  await shot(page, "08-second-card-brought-back");
+  expect(posing2).toMatchObject({ statementId: "ST-F-005", supportSeq: card2.seq });
+  await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-F-005");
+  await expect(page.getByTestId("statement-revisit-earlier")).toHaveCount(0);
+  expect((await h<any[]>(page, "floodChooser.decisions")).filter((d) => d.row === "R-revisit").map((d) => [d.claim, d.outcome, d.why])).toEqual([["ST-F-042", "suppressed", "budget: one card already this run"]]);
+  await shot(page, "08-second-card-own-claim");
   await page.getByTestId("statement-agree").click();
   // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): W2-not-seen B, approved, unmarked (was "I haven't seen it yet [draft]").
   await expect(page.getByTestId("statement-not-seen")).toHaveText("I haven't seen this happen");
@@ -265,7 +277,8 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   await expect(page.getByTestId("statement-why")).toBeHidden();
   rec = await record(page);
   const stance2 = rec.find((e) => e.kind === "statement" && e.posedSeq === posing2.seq && e.response !== null);
-  expect(stance2).toMatchObject({ statementId: "ST-F-042", response: "agree", evidence: [], noEvidence: "not-seen-yet", supportSeq: card2.seq });
+  // Plan 020, unit PA1: on ST-F-005 (was ST-F-042).
+  expect(stance2).toMatchObject({ statementId: "ST-F-005", response: "agree", evidence: [], noEvidence: "not-seen-yet", supportSeq: card2.seq });
   console.log(`X1 v2 supports: ${JSON.stringify(supportsOf(rec, visit2))}`);
   await ladderSettled(page);
   // The student leaves with the run ended by itself and no Restart: the reload alone starts the next run afresh
@@ -311,8 +324,13 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   expect((await h<any[]>(page, "floodChooser.decisions")).filter((d) => d.row === "R-display" && d.outcome === "delivered").map((d) => [d.decisionKey, d.claim])).toEqual([[`R-display:${read3.seq}`, "ST-F-001"]]);
   // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): approved, unmarked (was "Earlier you chose: Agree [draft]" and the line ending " [draft]").
   await expect(page.getByTestId("statement-revisit-earlier")).toHaveText("You said this earlier: Agree");
-  await expect(page.getByTestId("statement-revisit-earlier-run")).toHaveCount(0);
-  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 3: rain heavy, storm 3 days, .*levees at start \d+$/);
+  // Plan 020, unit PA1: the earlier answer is now V1's, which cited run 1 (was toHaveCount(0): V2's not-seen answer).
+  await expect(page.getByTestId("statement-revisit-earlier-run")).toHaveText(/Run 1/);
+  // Plan 020 PA4 (merged): a run's label shows its STARTED number; V1's cut run is Run 2, V2's run Run 3, so this run
+  // is Run 4 (was "Run 3"; the record's run reference, and the picker's value below, keep the completed number 3).
+  await expect(page.getByTestId("statement-revisit-new-run")).toHaveText(/^A newer run: Run 4: rain heavy, storm 3 days, .*levees at start \d+$/);
+  // Plan 020, unit PA1: ST-F-005's revisit is held by the spacing (no run finished between its V2 answer and run 3).
+  expect((await h<any[]>(page, "floodChooser.decisions")).filter((d) => d.row === "R-revisit" && d.claim === "ST-F-005")).toEqual([]);
   await shot(page, "09-claim-brought-back-beside-run-3");
   await page.getByTestId("statement-disagree").click();
   await page.getByTestId("statement-run").selectOption("3");
@@ -331,10 +349,9 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   // Linked pairs (read through the handle): the second and the third stance each follow an earlier one beside a later run.
   const links = await h<any[]>(page, "statement.revisits");
   console.log(`X1 links: ${JSON.stringify(links)}`);
-  expect(links.map((l) => [l.claim, l.earlierSeq, l.seq, l.startedSeq, l.run])).toEqual([
-    ["ST-F-042", stance1.seq, stance2.seq, start2.seq, 2],
-    ["ST-F-042", stance2.seq, stance3.seq, start3.seq, 3],
-  ]);
+  // Plan 020, unit PA1: one linked pair (V1's answer, then V3's beside run 3). Was two: [stance1 -> stance2 (run 2)],
+  // [stance2 -> stance3 (run 3)].
+  expect(links.map((l) => [l.claim, l.earlierSeq, l.seq, l.startedSeq, l.run])).toEqual([["ST-F-042", stance1.seq, stance3.seq, start3.seq, 3]]);
 
   // ---------------------------------------------------------------- 10. The record, as the expectation says.
   rec = await record(page);
@@ -367,7 +384,8 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   console.log(`X1 points: ${points}`);
   // Two from R-slider (rungs 2 and 3, visit 1) and two from R-display (its rungs, visit 3).
   expect(points).toBe(4);
-  expect(rec.filter((e) => e.kind === "action-rejected").map((e) => e.action?.proposal?.pick?.claim)).toEqual(["ST-F-001"]);
+  // Plan 020, unit PA1: and V1's R-suggest on ST-F-042 (was ["ST-F-001"]).
+  expect(rec.filter((e) => e.kind === "action-rejected").map((e) => e.action?.proposal?.pick?.claim)).toEqual(["ST-F-001", "ST-F-042"]);
 
   // The snapshot's seenEnough part (through the debug handle): the moments of the three runs, in order.
   const moments = await momentLines(page);
@@ -388,10 +406,11 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   const tiers = (await h<any>(page, "flood.snapshot", { claimTiers: true })).claimTiers;
   const row = tiers.claims.find((c: any) => c.id === "ST-F-042")!;
   console.log(`X1 ST-F-042 tiers row: ${JSON.stringify(row)}`);
+  // Plan 020, unit PA1: two stances on ST-F-042 (V2's answer is on ST-F-005). Was three: stance1; stance2 (agree,
+  // not-seen-yet, revises stance1); stance3 (revises stance2).
   expect(row.stances.map((s: any) => [s.seq, s.response, s.citedRuns, s.noEvidence, s.revises, s.rationales.length])).toEqual([
     [stance1.seq, "agree", [1], null, null, 1],
-    [stance2.seq, "agree", [], "not-seen-yet", stance1.seq, 0],
-    [stance3.seq, "disagree", [3], null, stance2.seq, 1],
+    [stance3.seq, "disagree", [3], null, stance1.seq, 1],
   ]);
   expect(row.mismatches).toEqual([]);
   // Attested: the two cited answers (runs 1 and 3); the not-seen-yet answer attests nothing. The path is P6.
@@ -408,7 +427,7 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
       "gave-a-reason-for-a-stance E5 prompted-neutral",
       "gave-a-reason-for-a-stance E5 prompted-neutral",
       "ran-after-saying-not-seen-yet E4 cued",
-      "revised-a-stance-after-a-run E6 prompted-content",
+      // Plan 020, unit PA1: one revision (stance3 of stance1; was two).
       "revised-a-stance-after-a-run E6 prompted-content",
     ].sort(),
   );

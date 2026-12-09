@@ -98,18 +98,27 @@ describe("the trigger and the budget", () => {
     const p = out.candidates.find((c) => c.row === "R-prove")!;
     expect([p.situation, p.card, p.check, p.moment, p.pair]).toEqual(["PW", false, "moment", { claim: "ST-F-005" }, ["ST-F-005"]]);
     expect(dec(out).filter((d) => d.startsWith("R-prove") || d.startsWith("R-card"))).toEqual([
+      // Plan 020, unit PA1 (merged; option (a), the orchestrator's best guess): run 2 has its own card (D4 per run),
+      // own-first puts a2p1's own ST-F-005 first, and its counterclaim takes the R-card's place ("replaced by the
+      // counterclaim"), as the run's card; ST-F-009 then finds the visit's one counterclaim spent. Was (per visit):
+      //   "R-card:6 delivered", "R-card:6 suppressed: budget: one card already this visit",
+      //   "R-card:13 suppressed: budget: one card already this visit" (x4),
+      //   "R-prove:13:ST-F-005 delivered", "R-prove:13:ST-F-009 suppressed: budget: one counterclaim already this visit".
       "R-card:6 delivered",
-      "R-card:6 suppressed: budget: one card already this visit",
-      "R-card:13 suppressed: budget: one card already this visit",
-      "R-card:13 suppressed: budget: one card already this visit",
-      "R-card:13 suppressed: budget: one card already this visit",
-      "R-card:13 suppressed: budget: one card already this visit",
+      "R-card:6 suppressed: budget: one card already this run",
+      "R-card:13 suppressed: replaced by the counterclaim",
       "R-prove:13:ST-F-005 delivered",
+      "R-card:13 suppressed: budget: one card already this run",
+      "R-card:13 suppressed: budget: one card already this run",
+      "R-card:13 suppressed: budget: one card already this run",
       "R-prove:13:ST-F-009 suppressed: budget: one counterclaim already this visit",
     ]);
+    expect(out.decisions.find((x) => x.why === "replaced by the counterclaim")!.candidate.claim).toBe("ST-F-005");
     // Never during the run (paused past the peak at hour 101): delivered at the latest of the cut and the quiet
     // interval after the last student act.
     const cut = r.entries().filter((e) => e.kind === "student-event" && e.name === "SimulationRestarted").at(-1)!;
+    // Plan 020, unit PA1 (merged, option (a)): ST-F-005's counterclaim again, in the card's place, at the card's time
+    // (the cut + 20 s), as before PA1.
     const d = out.decisions.find((x) => x.decisionKey === "R-prove:13:ST-F-005")!;
     expect(d.at).toBe(cut.at + 20_000);
   });
@@ -152,7 +161,11 @@ describe("the trigger and the budget", () => {
 
   it("the budget is its own: maxProves 2 delivers both", () => {
     const out = run(twoRuns().entries(), { ...PROVE, maxProves: 2 });
+    // Plan 020, unit PA1 (merged, option (a)): as before PA1 (ST-F-005 now in run 2's card place, ST-F-009 one quiet gap
+    // later); per visit too.
     expect(dec(out).filter((x) => x.startsWith("R-prove"))).toEqual(["R-prove:13:ST-F-005 delivered", "R-prove:13:ST-F-009 delivered"]);
+    const perVisit = run(twoRuns().entries(), { ...PROVE, maxProves: 2, decisions: { d4: { per: "visit" } } });
+    expect(dec(perVisit).filter((x) => x.startsWith("R-prove"))).toEqual(["R-prove:13:ST-F-005 delivered", "R-prove:13:ST-F-009 delivered"]);
   });
 });
 
@@ -204,7 +217,10 @@ describe("without the page's provePoseable (prove=1 off; the E2/H2 harness), not
       const drop = <T extends { readonly row?: string; readonly candidate?: FloodCandidate }>(xs: readonly T[]) => xs.filter((x) => (x.row ?? x.candidate?.row) !== "R-prove");
       expect(off.candidates.some((c) => c.row === "R-prove")).toBe(false);
       expect(JSON.stringify(drop(on.candidates))).toBe(JSON.stringify(off.candidates));
-      expect(JSON.stringify(drop(on.decisions))).toBe(JSON.stringify(off.decisions));
+      // Plan 020, unit PA1 (merged, option (a)): an R-card whose place a counterclaim took is the only difference (it
+      // is "delivered" without prove=1). Was: drop(on.decisions) equal to off.decisions as they are.
+      const unreplace = (xs: readonly { readonly why: string | null; readonly outcome: string }[]) => xs.map((x) => (x.why === "replaced by the counterclaim" ? { ...x, outcome: "delivered", why: null } : x));
+      expect(JSON.stringify(unreplace(drop(on.decisions)))).toBe(JSON.stringify(off.decisions));
       expect(JSON.stringify(drop(on.pending))).toBe(JSON.stringify(off.pending));
     }
   });

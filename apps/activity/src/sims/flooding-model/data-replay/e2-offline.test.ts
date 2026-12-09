@@ -1373,7 +1373,8 @@ describe.skipIf(!ROOT)("E2: offline check of the flood engine design over the co
             const row = (A.candidates[x.c.kind] ??= {});
             bump(row, "candidates");
             if (!x.delivered) {
-              bump(row, `suppressed: ${x.why.replace(/^budget: two moves already this visit$/, "budget (two moves already this visit)").replace(/^budget: one card already this visit$/, "budget (one card already this visit)")}`);
+              // Plan 020, unit PA1: the product's per-run reasons get the harness's label form too.
+              bump(row, `suppressed: ${x.why.replace(/^budget: two moves already this (visit|run)$/, "budget (two moves already this $1)").replace(/^budget: one card already this (visit|run)$/, "budget (one card already this $1)")}`);
               continue;
             }
             delivered++;

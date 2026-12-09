@@ -94,8 +94,8 @@ describe("T8: the budget", () => {
       "R-first-run:3 suppressed: did it unaided first (a run started)",
       "R-slider:5 suppressed: did it unaided first (a run started)",
       "R-card:14 delivered",
-      "R-card:14 suppressed: budget: one card already this visit",
-      "R-triad:14:TR-F-05 suppressed: budget: one card already this visit",
+      "R-card:14 suppressed: budget: one card already this run", // Plan 020, unit PA1 (per run): was "... already this visit"
+      "R-triad:14:TR-F-05 suppressed: budget: one card already this run", // Plan 020, unit PA1 (per run): was "... already this visit"
     ]);
   });
 

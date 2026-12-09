@@ -63,6 +63,7 @@ export function checkDefaults(d) {
   const d4 = d.d4 ?? {};
   for (const k of ['maxMoves', 'maxCards', 'quietMs']) if (!Number.isInteger(d4[k]) || d4[k] < 0) e(`d4.${k} is not a whole number`);
   if (typeof d4.promptsCount !== 'boolean') e('d4.promptsCount is not true or false');
+  if (d4.per !== undefined && !['visit', 'run'].includes(d4.per)) e(`d4.per "${d4.per}" is not visit or run`);
   if (!['priority', 'first-come'].includes(d.d5)) e(`d5 "${d.d5}" is not priority or first-come`);
   if (!['run-can-bear', 'always'].includes(d.d6)) e(`d6 "${d.d6}" is not run-can-bear or always`);
   if (!['knowledge', 'rival'].includes(d.d7?.side)) e(`d7.side "${d.d7?.side}" is not knowledge or rival`);
@@ -133,7 +134,9 @@ const ROW_FIELDS = ['id', 'situation', 'folds', 'when', 'move', 'card', 'priorit
 const rowData = (r) => Object.fromEntries(ROW_FIELDS.map((k) => [k, r[k]]));
 const defaultsData = (d) => ({
   d3: d.d3,
-  d4: { maxMoves: d.d4.maxMoves, maxCards: d.d4.maxCards, quietMs: d.d4.quietMs, promptsCount: d.d4.promptsCount },
+  // Plan 020, unit PA1: `per` (what the budget counts over) is written explicitly, "visit" when the authored table names
+  // none, so wildfire keeps plan 018's per-visit budget when flood's defaults (which wildfire's merge with) say "run".
+  d4: { maxMoves: d.d4.maxMoves, maxCards: d.d4.maxCards, quietMs: d.d4.quietMs, promptsCount: d.d4.promptsCount, per: d.d4.per ?? 'visit' },
   d5: d.d5,
   d6: d.d6,
   d7: { side: d.d7.side, signs: d.d7.signs },
