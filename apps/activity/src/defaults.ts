@@ -14,9 +14,9 @@
 //
 // Not in the profile (unchanged behaviour): `model=`, `script=`, `opening=`, `tour=`, `affordance=`, `inspect=`,
 // `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9) `dispute=`, a testing control (features/dispute-switch.ts);
-// and (plan 020, unit CX1) `context=`, the activity context slides (features/context.ts), until the owner
-// approves their words and mechanics; and (plan 020, unit FD1) `fade=`, fading the pushed cards as the
-// student makes matching claims (engine/external/flood-fade.ts), in no profile for now.
+// and (plan 020, unit FD1) `fade=`, fading the pushed cards as the
+// student makes matching claims (engine/external/flood-fade.ts), in no profile for now. (Plan 020, unit CX2: `context=`
+// is now in flood's profile; the owner, 2026-12-09, "CX-on".)
 // Plan 021, unit OX5 (OX-D1 (a)): `notebook=1`, `prove=1` and `companion=lab:a2p5,lab:a3p2` are now in flood's profile
 // (below). Was: "(plan 020, unit NB1) `notebook=` ... until the owner approves it as the default" and "(plan 020, unit
 // PW1) `prove=` ... in no profile for now" in this list; `companion=` was "never in a defaults profile" (plan 016 6b.7,
@@ -31,6 +31,10 @@
 //    the URL names it. Was: in flood's, wildfire's and the Lab's profiles.
 //  - `signs=` and `certainty=` are retired (inert no-ops; features/flood-statement.ts FLOOD_SIGNS_PARAM,
 //    features/statement-family.ts SIGNS_PARAM, features/statement.ts CERTAINTY_PARAM). Was: "not in the profile".
+//
+// Plan 020, unit CX2 (the owner, 2026-12-09, decisions review: "CX-on: `context=1` goes into flood's profile" (plan 020, last section); every slide
+// word but one alt text is approved): `context=1`, the activity context slides (features/context.ts), is in flood's
+// profile. Was: "not in the profile ... until the owner approves their words and mechanics" (plan 020, unit CX1).
 
 export const DEFAULTS_PARAM = "defaults";
 // The build-time value's name (Vite exposes `VITE_*` to the page as `import.meta.env.VITE_*`).
@@ -71,11 +75,15 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // in flood's profile"): the central question band (features/question-switch.ts, plan 020 CQ1; the five questions
     // are approved). Appended after G5's switch, so the earlier order is kept. Not in wildfire's or the Lab's profile.
     ["question", "1"],
+    // Plan 020, unit CX2 (the owner, 2026-12-09: "CX-on: `context=1` goes into flood's profile"): the activity context
+    // slides (features/context.ts). Appended after PA2's switch, so the earlier order is kept. Not in wildfire's or the
+    // Lab's profile (neither curriculum has a context member).
+    ["context", "1"],
     // Plan 021, unit OX5 (OX-D1 (a) and OX-D10 (a), the owner's best guesses, 2026-12-09: "All other OX decisions take
     // their best guess"; docs/completion/021-OX5.md): the notebook (features/notebook.ts, plan 020 NB1; its words
     // approved) and "Prove me wrong" (features/prove.ts, plan 020 PW1) on every flood page; and the Lab companion's two
     // setups (features/companion.ts), read ONLY on a page whose curriculum declares a companion for it (today flood's
-    // open page) and silent on every other page (as PA2 made open-statements). Appended after PA2's switch, so the
+    // open page) and silent on every other page (as PA2 made open-statements). Appended after CX2's context=1, so the
     // earlier order is kept. Was: notebook, prove and companion in no profile. Not in wildfire's or the Lab's profile.
     ["notebook", "1"],
     ["prove", "1"],

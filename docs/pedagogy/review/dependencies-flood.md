@@ -37,12 +37,12 @@ Authored edges by kind and basis (provisional edges, keyed by a proposed gap sta
 | | Count | Ids |
 |---|---|---|
 | Authored edges | 26 | 0 of them provisional |
-| Derived from G3 (displays and tools a reveal uses; order-only) | 38 | listed under each claim |
+| Derived from G3 (displays and tools a reveal uses; order-only) | 42 | listed under each claim |
 | `requires` edges for your review | 16 | DE-F-01, DE-F-02, DE-F-03, DE-F-04, DE-F-07, DE-F-09, DE-F-10, DE-F-11, DE-F-12, DE-F-13, DE-F-14, DE-F-16, DE-F-17, DE-F-24, DE-F-25, DE-F-26 |
 | Alternative-route groups ("any of") | 1 | ANY-F-028-routes |
-| Entry claims (require no other claim) | 16 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-014, ST-F-015, ST-F-019, ST-F-026, ST-F-032, ST-F-042, ST-F-043, ST-F-044 |
-| Top claims (no claim requires them) | 21 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032, ST-F-034, ST-F-035, ST-F-036, ST-F-042, ST-F-043, ST-F-044 |
-| Standing alone (both) | 10 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-015, ST-F-032, ST-F-042, ST-F-043, ST-F-044 |
+| Entry claims (require no other claim) | 21 | ST-F-001, ST-F-002, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-012, ST-F-013, ST-F-014, ST-F-015, ST-F-016, ST-F-017, ST-F-019, ST-F-026, ST-F-032, ST-F-033, ST-F-042, ST-F-043, ST-F-044 |
+| Top claims (no claim requires them) | 26 | ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-012, ST-F-013, ST-F-015, ST-F-016, ST-F-017, ST-F-020, ST-F-021, ST-F-023, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032, ST-F-033, ST-F-034, ST-F-035, ST-F-036, ST-F-042, ST-F-043, ST-F-044 |
+| Standing alone (both) | 15 | ST-F-002, ST-F-005, ST-F-006, ST-F-009, ST-F-010, ST-F-012, ST-F-013, ST-F-015, ST-F-016, ST-F-017, ST-F-032, ST-F-033, ST-F-042, ST-F-043, ST-F-044 |
 | Experiences detectable today | 11 | EXP-F-ran, EXP-F-changed-one-setting, EXP-F-repeated-setup, EXP-F-opened-graph, EXP-F-opened-gauge, EXP-F-moved-time-slider, EXP-F-opened-map-layer, EXP-F-placed-levee, EXP-F-ran-with-levee, EXP-F-saw-flood-after-rain, EXP-F-answered-opening |
 | Experiences detectable after | 0 |  |
 | Experiences detectable never | 6 | EXP-F-predicted-then-ran, EXP-F-saw-other-bank-worse, EXP-F-compared-given-picture, EXP-F-met-flood-diamond, EXP-F-saw-levees-not-keep-dry, EXP-F-surprising-outcome |
@@ -159,7 +159,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - detectable today: event `SidePanelTabChanged`, report `opened-a-gauge`
   - source: docs/pedagogy/flooding-model/PAGES.md, line 901, A2P6 text block: "At each stream gauge, you can see a cross section view of the river in the Flood Explorer."
   - note: A gauge opened from its marker on the map is not logged (plan 011 F3, not observable: gauge-opened-from-the-map).
-  - needed by: ST-F-010, ST-F-011, ST-F-020, ST-F-029, ST-F-034
+  - needed by: ST-F-010, ST-F-011, ST-F-013, ST-F-020, ST-F-029, ST-F-034
 - **EXP-F-moved-time-slider**: moved the time slider to look back over a run (affordances: `time-slider`)
   - detectable today: event `TimeSliderChanged`, report `moved-the-time-slider`
   - source: docs/pedagogy/store/misconceptions.json, nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model]: "drag the time slider to the end of the rain"
@@ -168,7 +168,7 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
   - detectable today: event `MapLayerChanged`, report `opened-a-map-layer`, report `opened-the-permeability-layer`
   - source: docs/pedagogy/flooding-model/TEACHER-EDITION.md, line 988, A3P4: "You can click on the Maps tab on the model to see all the map types."
   - note: On a3p4 and a5p4 the permeability layer is showing at load (pages.json mapType), so reading it needs no event.
-  - needed by: ST-F-014
+  - needed by: ST-F-014, ST-F-033
 - **EXP-F-placed-levee**: placed a levee (affordances: `levees`)
   - detectable today: event `LeveeAdded`, report `placed-or-removed-a-levee`
   - source: docs/pedagogy/flooding-model/PAGES.md, line 1637, A4P5 text block: "Using the Flood Explorer, you can experiment with where to place levees along the river."
@@ -284,6 +284,20 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 - Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`, `gauge1`
 - Required by: ST-F-028, ST-F-034
 
+### ST-F-012 · interaction · misconception
+
+> The place that floods the most is the place at the highest risk.
+
+- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
+- Displays and tools: as its counterpart ST-F-013 (G3 points there).
+
+### ST-F-013 · interaction · knowledge
+
+> Risk is higher where a flood is likely and there is more to lose.
+
+- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
+- Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `gauge1`, `gauge2`, `gauge3`
+
 ### ST-F-014 · effect · knowledge
 
 > Building on farmland and paving it can make floods bigger.
@@ -299,6 +313,20 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 
 - No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
 - Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`
+
+### ST-F-016 · effect · misconception
+
+> Silver City is at more risk only because more people live there.
+
+- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
+- Displays and tools: as its counterpart ST-F-014 (G3 points there).
+
+### ST-F-017 · mechanism · misconception
+
+> A flood only affects people whose buildings are under water.
+
+- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
+- Displays and tools: as its counterpart ST-F-033 (G3 points there).
 
 ### ST-F-019 · effect · knowledge
 
@@ -440,6 +468,13 @@ which display or tool it is the use of (`affordances`: G3's ids, for unit G14), 
 
 - No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
 - Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `graph`, `time-slider`
+
+### ST-F-033 · mechanism · knowledge
+
+> A flood can affect people whose buildings stay dry, by cutting off the roads they need.
+
+- No authored edge: it requires no other claim, experience or skill that a source states or the drafting agent could argue for.
+- Displays and tools its reveal uses (derived from G3; order-only; G14's tours): `maps`
 
 ### ST-F-034 · mechanism · knowledge
 

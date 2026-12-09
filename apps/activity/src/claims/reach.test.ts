@@ -140,7 +140,11 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
     // present and future arms only, so it is no longer evidenced (a claim needs every arm).
     // Plan 018 unit P1 (the owner's answer c8, 2026-12-05: "remove three existing gates"; docs/completion/018-P1.md): + ST-F-011, whose edge DE-F-08 to
     // ST-F-008 is order-only (it was its only reason for being out of reach here).
-    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-011", "ST-F-015", "ST-F-034"]);
+    // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-04; docs/completion/020-CG2.md; was without ST-F-016): + ST-F-016,
+    // which reads ST-F-014's reveal (a separate-page piece on a4p5) and, unlike ST-F-014, has no stance yet. ST-F-033 and
+    // ST-F-017 are already evidenced (produced: the record's present heavy/long/high run with no levees); ST-F-012 and
+    // ST-F-013 are offered on a4p5 in part only (missing the past map).
+    expect(r.withinReach).toEqual(["ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-011", "ST-F-015", "ST-F-016", "ST-F-034"]);
   });
   // Plan 018 unit P1 (the owner's answer c8, 2026-12-05: "remove three existing gates"; docs/completion/018-P1.md): DE-F-08 no longer gates. Until then:
   // "ST-F-011 requires ST-F-008 (DE-F-08), not yet evidenced", outOfReachBecause [requires DE-F-08 not-observed].
@@ -270,7 +274,10 @@ describe("ST-F-026 on a5p2: the page's instruction cannot reveal it (015-F1, f4)
     expect(c.page).toMatchObject({ page: "a5p2", reveals: "instruction-cannot-reveal", inFullOn: ["a5p2", "a5p4", "a5p5"] });
     expect(c.outOfReachBecause).toEqual([{ kind: "page", reveals: "instruction-cannot-reveal" }]);
   });
-  it("on a5p4 the same record leaves it in full", () => {
-    expect(claim(reachOf("flooding-model", entries, "a5p4"), "ST-F-026").page.reveals).toBe("in-full");
+  // Unit CG2 (plan 020, 2026-12-09, CG1's finding 4.1, a best guess; docs/completion/020-CG2.md; was "on a5p4 the same
+  // record leaves it in full", reveals "in-full"): a5p4 and a5p5 are now recorded in instructionCannotReveal too (their
+  // rainStrength makes extreme weaker than heavy), so a5p4 is instruction-cannot-reveal as a5p2 is; inFullOn is unchanged.
+  it("on a5p4 the same record is instruction-cannot-reveal too (CG2: extreme is weaker than heavy there)", () => {
+    expect(claim(reachOf("flooding-model", entries, "a5p4"), "ST-F-026").page.reveals).toBe("instruction-cannot-reveal");
   });
 });

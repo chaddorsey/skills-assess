@@ -17,6 +17,7 @@ import {
   FLOOD_PAGE_IDS,
   FLOOD_QUESTION_OPEN_PAGES,
   FLOOD_QUESTION_PAGES,
+  FLOOD_QUESTION_VARIABLES,
   FLOOD_QUESTION_WORDS,
   FLOOD_QUESTIONS,
   FLOOD_RULE_CHANNEL_MOVES,
@@ -111,8 +112,9 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
   // K16 (plan 020, unit CQ1; the owner's Q-A1, "one per activity"): the five approved central questions, every page's
   // activity and the open page (contracts' generated FLOOD_QUESTIONS, FLOOD_QUESTION_PAGES, FLOOD_QUESTION_OPEN_PAGES,
   // from docs/pedagogy/store/authored/questions-flood.json by scripts/pedagogy-questions.mjs), and the open page's
-  // control words (FLOOD_QUESTION_WORDS, rows W-CQ-*). Read only with question=1 (features/question.ts).
-  questions: { rows: FLOOD_QUESTIONS, pages: FLOOD_QUESTION_PAGES, open: FLOOD_QUESTION_OPEN_PAGES, wording: { prefix: "W-CQ-", rows: FLOOD_QUESTION_WORDS } },
+  // control words (FLOOD_QUESTION_WORDS, rows W-CQ-*). Read only with question=1 (features/question.ts). Plan 021, unit
+  // OX3: `variables`, the PROPOSED keyword table that pre-selects the variable chips under a written question.
+  questions: { rows: FLOOD_QUESTIONS, pages: FLOOD_QUESTION_PAGES, open: FLOOD_QUESTION_OPEN_PAGES, wording: { prefix: "W-CQ-", rows: FLOOD_QUESTION_WORDS }, variables: FLOOD_QUESTION_VARIABLES },
   // K17 (plan 020, unit CX1): the context slides (./context.ts), shown only with context=1 (features/context.ts). Every
   // slide word is a draft row (W-CX-*), shown only with drafts=1; the questions are the approved central questions.
   context: FLOOD_CONTEXT,

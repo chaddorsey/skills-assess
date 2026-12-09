@@ -33,7 +33,10 @@ const FLOOD_ADDED = [
   // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was: the list ending at "nextpage=1").
   "attach=1",
   "question=1",
-  // Plan 021, unit OX5 (named edit; OX-D1 (a); was: the list ending at "question=1"): notebook, prove and the Lab companion.
+  // Plan 020, unit CX2 (named edit; was: the list ending at "question=1"): the owner, 2026-12-09, "CX-on: `context=1` goes into flood's profile".
+  "context=1",
+  // Plan 021, unit OX5 (named edit; OX-D1 (a); was: the list ending at "context=1", after the merge with CX2): notebook,
+  // prove and the Lab companion.
   "notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2",
 ];
 // Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
@@ -84,6 +87,16 @@ async function bootWildfire(page: Page, url: string) {
   await page.waitForFunction(() => !!(window as any).__hazbot?.family && !!(window as any).__hazbot?.triads, undefined, { timeout: LOAD_MS });
 }
 
+// Plan 020, unit CX2: with context=1 in flood's profile, the page's context deck is up on entry for a fresh record.
+// Checks it is the expected deck and dismisses it with Start Exploring (features/context.ts).
+async function dismissContext(page: Page, deckId: string) {
+  const deck = page.getByTestId("context");
+  await expect(deck).toBeVisible({ timeout: LOAD_MS });
+  await expect(deck).toHaveAttribute("data-deck", deckId);
+  await page.getByTestId("context-start").click();
+  await expect(deck).toHaveCount(0);
+}
+
 test.use({ viewport: { width: 1440, height: 900 } });
 
 test("flood A2P1 with the profile on: family, tray, column; no error, no refusal, nothing rejected at boot", async ({ page }) => {
@@ -105,6 +118,9 @@ test("flood A2P1 with the profile on: family, tray, column; no error, no refusal
 
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
   expect(defaults).toMatchObject({ on: true, source: "url", added: FLOOD_ADDED });
+  // Plan 020, unit CX2 (named addition): with context=1 in the profile, Activity 2's context slides open on entry;
+  // they are dismissed with Start Exploring before the page is checked.
+  await dismissContext(page, "flood-a2");
   expect(await h<string[]>(page, "family.ids")).toEqual(["chick", "crocodile", "rabbit"]);
   expect(await familyMounts(page)).toBe(1);
   await expect(page.getByTestId("resource-tray")).toBeVisible();
@@ -203,8 +219,12 @@ test("DF3: flood A2P1 with the whole profile: the starter is shown and Save is i
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
   // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was slice(-3) ["starters=1", "open-statements=1", "nextpage=1"]).
   // Plan 020, unit PA2 (named edit; was slice(-4) ending "attach=1"): question=1 appended to flood's profile.
-  // Plan 021, unit OX5 (named edit; was slice(-5) ending "question=1"): notebook, prove and companion appended.
-  expect(defaults.added.slice(-8)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2"]);
+  // Plan 020, unit CX2 (named edit; was slice(-5) ending "question=1"): context=1 appended to flood's profile.
+  // Plan 021, unit OX5 (named edit; was slice(-6) ending "context=1", after the merge with CX2): notebook, prove and
+  // companion appended.
+  expect(defaults.added.slice(-9)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2"]);
+  // Plan 020, unit CX2 (named addition): Activity 2's context slides open on entry; dismissed before Save is measured.
+  await dismissContext(page, "flood-a2");
   const starter = page.getByTestId("flood-words-starter");
   await expect(starter).toBeVisible({ timeout: 15_000 });
   await page.waitForTimeout(SETTLE_MS);
@@ -255,6 +275,8 @@ test("DF3: the open flood page with the profile on: open-statements mounts; no e
   await page.waitForFunction(() => !!(window as any).__hazbot?.openStatements && !!(window as any).__hazbot?.statement, undefined, { timeout: LOAD_MS });
   await page.waitForTimeout(SETTLE_MS);
   expect(await page.evaluate(() => (window as any).__hazbot.openStatements.page())).toMatch(/^open:/);
+  // Plan 020, unit CX2 (named addition): the open page's orientation slides open for a fresh record; dismissed.
+  await dismissContext(page, "flood-open");
   expect(await refusals(page)).toEqual({});
   const rec = await record(page);
   expect(rec.filter((e) => e.kind === "action-rejected")).toEqual([]);
@@ -273,6 +295,9 @@ test("OX5: the open flood page with the profile on: notebook, question field, La
   await page.goto("/?sim=flooding-model&page=open&defaults=on", { waitUntil: "commit" });
   await page.waitForFunction(() => !!(window as any).__hazbot?.openStatements && !!(window as any).__hazbot?.notebook && !!(window as any).__hazbot?.companion && !!(window as any).__hazbot?.question, undefined, { timeout: LOAD_MS });
   await page.waitForTimeout(SETTLE_MS);
+  // After the merge with CX2 (context=1 in flood's profile): the open page's orientation slides are up on entry for a
+  // fresh record; dismissed first, as CX2's DF3 open-page case does.
+  await dismissContext(page, "flood-open");
   const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
   expect(defaults).toMatchObject({ on: true, source: "url", added: FLOOD_ADDED });
   await expect(page.getByTestId("notebook")).toBeVisible();

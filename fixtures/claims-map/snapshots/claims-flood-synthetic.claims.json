@@ -398,6 +398,90 @@
       }
     },
     {
+      "id": "ST-F-012",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "consulted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "page": "a3p4",
+            "display": "gauge1",
+            "which": "gauge1",
+            "seq": 8,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          {
+            "page": "a5p4",
+            "display": "gauge2",
+            "which": "gauge2",
+            "seq": 19,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          }
+        ]
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-013",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "consulted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "page": "a3p4",
+            "display": "gauge1",
+            "which": "gauge1",
+            "seq": 8,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          {
+            "page": "a5p4",
+            "display": "gauge2",
+            "which": "gauge2",
+            "seq": 19,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          }
+        ]
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
       "id": "ST-F-014",
       "predicted": {
         "derivable": true,
@@ -480,6 +564,108 @@
             "display": "graph",
             "which": null,
             "seq": 20,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          }
+        ]
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-016",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "consulted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "page": "a3p4",
+            "display": "maps",
+            "which": "permeability",
+            "seq": 9,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          },
+          {
+            "page": "a5p4",
+            "display": "graph",
+            "which": null,
+            "seq": 20,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          }
+        ]
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
+      "id": "ST-F-017",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "kind": "within-run",
+            "via": "ST-F-033",
+            "run": {
+              "page": "a3p4",
+              "run": 1,
+              "startedSeq": 5,
+              "endedSeq": 6,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          },
+          {
+            "kind": "within-run",
+            "via": "ST-F-033",
+            "run": {
+              "page": "a4p5",
+              "run": 1,
+              "startedSeq": 32,
+              "endedSeq": 33,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        ]
+      },
+      "consulted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "page": "a3p4",
+            "display": "maps",
+            "which": "permeability",
+            "seq": 9,
             "followsRun": 1,
             "assistance": "unaided",
             "supportSeq": null
@@ -1399,6 +1585,66 @@
       }
     },
     {
+      "id": "ST-F-033",
+      "predicted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": []
+      },
+      "produced": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a3p4",
+              "run": 1,
+              "startedSeq": 5,
+              "endedSeq": 6,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          },
+          {
+            "kind": "within-run",
+            "via": null,
+            "run": {
+              "page": "a4p5",
+              "run": 1,
+              "startedSeq": 32,
+              "endedSeq": 33,
+              "assistance": "unaided",
+              "supportSeq": null
+            },
+            "tools": []
+          }
+        ]
+      },
+      "consulted": {
+        "derivable": true,
+        "limited": true,
+        "pieces": [
+          {
+            "page": "a3p4",
+            "display": "maps",
+            "which": "permeability",
+            "seq": 9,
+            "followsRun": 1,
+            "assistance": "unaided",
+            "supportSeq": null
+          }
+        ]
+      },
+      "stated": {
+        "derivable": true,
+        "limited": false,
+        "pieces": []
+      }
+    },
+    {
       "id": "ST-F-034",
       "predicted": {
         "derivable": true,
@@ -2124,6 +2370,7 @@
       "ST-F-008",
       "ST-F-011",
       "ST-F-015",
+      "ST-F-016",
       "ST-F-034"
     ],
     "claims": [
@@ -2264,6 +2511,40 @@
         "outOfReachBecause": []
       },
       {
+        "id": "ST-F-012",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "reveals": "in-part-only",
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "in-part-only"
+          }
+        ]
+      },
+      {
+        "id": "ST-F-013",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "reveals": "in-part-only",
+        "outOfReachBecause": [
+          {
+            "kind": "page",
+            "reveals": "in-part-only"
+          }
+        ]
+      },
+      {
         "id": "ST-F-014",
         "inReach": false,
         "evidence": {
@@ -2293,6 +2574,37 @@
         },
         "reveals": "separate-page-piece",
         "outOfReachBecause": []
+      },
+      {
+        "id": "ST-F-016",
+        "inReach": true,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "empty",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "reveals": "separate-page-piece",
+        "outOfReachBecause": []
+      },
+      {
+        "id": "ST-F-017",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "pieces",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "reveals": "in-full",
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
       },
       {
         "id": "ST-F-019",
@@ -2491,6 +2803,25 @@
       },
       {
         "id": "ST-F-032",
+        "inReach": false,
+        "evidence": {
+          "predicted": "empty",
+          "produced": "pieces",
+          "consulted": "pieces",
+          "stated": "empty"
+        },
+        "reveals": "in-full",
+        "outOfReachBecause": [
+          {
+            "kind": "evidenced",
+            "headings": [
+              "produced"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-F-033",
         "inReach": false,
         "evidence": {
           "predicted": "empty",

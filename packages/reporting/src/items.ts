@@ -13,7 +13,7 @@ import {
   type EvidenceItemKind,
   type IndicatorRef,
 } from "./frameworks";
-import { recordedDescriptorById, type RecordedDescriptorId } from "./descriptors";
+import { draftDescriptorById, recordedDescriptorById, type DraftDescriptorId, type RecordedDescriptorId } from "./descriptors";
 import { activityKey, type ActivityRef, type LearnerRef, type SimKey } from "./refs";
 
 // The statement an item was offered for, when it was. A statement with a claim
@@ -82,7 +82,19 @@ export interface RecordedChoiceItem extends ItemCore {
   readonly text?: never;
 }
 
-export type EvidenceItem = RatedItem | RecordedItem | RecordedChoiceItem;
+// Plan 020, unit RP1: an item of a DRAFT descriptor (descriptors.ts,
+// DRAFT_DESCRIPTORS), proposed for the owner and not approved. It bears on no
+// indicator, is in no packet and is weighed by no rule; `draft` marks it so a
+// reader can tell it from an approved one.
+export interface DraftItem extends ItemCore {
+  readonly descriptor: DraftDescriptorId;
+  readonly bearsOn: readonly [];
+  readonly draft: true;
+  readonly beforeAnyRun?: never;
+  readonly text?: never;
+}
+
+export type EvidenceItem = RatedItem | RecordedItem | RecordedChoiceItem | DraftItem;
 
 export type ItemFacets = { readonly [name: string]: readonly string[] };
 
@@ -99,7 +111,13 @@ export function itemProblem(item: EvidenceItem): string | null {
   if (!(ASSISTANCE_STATES as readonly string[]).includes(item.assistance)) return `item ${item.id}: unknown assistance state "${item.assistance}"`;
   if (item.descriptor === "") return `item ${item.id}: needs a descriptor id`;
   const recordedDesc = recordedDescriptorById(item.descriptor);
-  const recorded = recordedDesc !== undefined;
+  // Plan 020, RP1: a draft descriptor's item is checked as a recorded one that
+  // carries no words, plus its `draft` mark.
+  const isDraft = draftDescriptorById(item.descriptor) !== undefined;
+  const draftMark = (item as { draft?: unknown }).draft;
+  if (isDraft && draftMark !== true) return `item ${item.id}: a draft descriptor's item needs draft: true`;
+  if (!isDraft && draftMark !== undefined) return `item ${item.id}: only a draft descriptor's item carries draft`;
+  const recorded = recordedDesc !== undefined || isDraft;
   const asWritten = recordedDesc?.asWritten === true;
   if (item.bearsOn.length === 0 && !recorded) return `item ${item.id}: bears on no indicator`;
   if (item.bearsOn.length > 0 && recorded) return `item ${item.id}: a recorded descriptor's item bears on no indicator`;

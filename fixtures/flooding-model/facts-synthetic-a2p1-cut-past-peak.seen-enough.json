@@ -343,6 +343,30 @@
     ],
     "moments": [
       {
+        "claim": "ST-F-012",
+        "condition": "E",
+        "startedSeq": 3,
+        "run": 1,
+        "seq": 4,
+        "courseSeq": 5,
+        "hour": 75,
+        "how": "natural end",
+        "staleHours": null,
+        "with": []
+      },
+      {
+        "claim": "ST-F-013",
+        "condition": "E",
+        "startedSeq": 3,
+        "run": 1,
+        "seq": 4,
+        "courseSeq": 5,
+        "hour": 75,
+        "how": "natural end",
+        "staleHours": null,
+        "with": []
+      },
+      {
         "claim": "ST-F-042",
         "condition": "C",
         "startedSeq": 3,

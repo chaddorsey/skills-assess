@@ -42,6 +42,7 @@ import { mountWordsBox, starterOffer, type WordsBox } from "./words-box";
 import { attachOn, type TitleContext } from "./attach-control";
 import { claimCardsState, mountClaimCards, type ClaimCards } from "./claim-cards";
 import { questionOn, questionPlace } from "./question-switch";
+import { scaffoldWording } from "./scaffold-words";
 
 
 // Student-facing wording of the box. Approved as written by the owner,
@@ -113,6 +114,14 @@ export function mountFloodWords(
         activityOf: (p) => member?.pages[p] ?? p,
         question: questionOn(search) && questionPlace(member, curriculum?.id ?? null, page).kind !== "none",
         attach: attachOn(search) ? { titles: titlesOf(ctx.sim) } : null,
+        // Plan 021, unit OX2: a question-set entry's words (the student's own, or the curriculum's approved question;
+        // as features/question.ts `questionWords`, not imported so the question module stays loaded on demand), and
+        // the "Earlier questions" words (row W-CQ-earlier, a draft: null without drafts=1).
+        questionText: (q) => (q.source === "written" ? q.text : (member?.rows.find((r) => r.activity === q.activity)?.text ?? null)),
+        earlierWord: member ? scaffoldWording("W-CQ-earlier", search, member.wording.rows) : null,
+        // Plan 021, unit OX6 (OX-D8 (b)): "Bring here" on a past card, on the open page only (row W-CQ-bring-here, a
+        // draft: null without drafts=1, and then past cards are as before).
+        bringWord: member && member.open.includes(page) ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows) : null,
         debug: ctx.debug,
       });
     }

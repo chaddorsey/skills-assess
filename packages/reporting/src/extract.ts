@@ -3,14 +3,22 @@
 // are made the same way everywhere.
 
 import type { AssistanceState, EvidenceEntry } from "@hazbot/contracts";
-import { descriptorById, recordedDescriptorById, type DescriptorId, type RecordedDescriptorId } from "./descriptors";
+import {
+  descriptorById,
+  draftDescriptorById,
+  recordedDescriptorById,
+  type DescriptorId,
+  type DraftDescriptorId,
+  type RecordedDescriptorId,
+} from "./descriptors";
 import type { EvidenceItem, ItemClaim, ItemFacets } from "./items";
 import type { RecordRead } from "./record";
 
 // One match of one descriptor, before it is made an item.
 export interface ItemDraft {
-  // A descriptor of DESCRIPTORS, or (plan 010, C11) of RECORDED_DESCRIPTORS.
-  readonly descriptor: DescriptorId | RecordedDescriptorId;
+  // A descriptor of DESCRIPTORS, or (plan 010, C11) of RECORDED_DESCRIPTORS, or
+  // (plan 020, RP1) of DRAFT_DESCRIPTORS.
+  readonly descriptor: DescriptorId | RecordedDescriptorId | DraftDescriptorId;
   // The record entries it rests on (any order; duplicates are dropped).
   readonly seqs: readonly number[];
   // The entry whose assistance stamp the item carries: the student's act the
@@ -37,7 +45,7 @@ const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 // Items from drafts, for one record. Throws when a draft rests on a seq the
 // record does not hold (an item must trace to its entries) or names a
-// descriptor that is in neither DESCRIPTORS nor RECORDED_DESCRIPTORS. Two drafts that would make the same id
+// descriptor that is in none of DESCRIPTORS, RECORDED_DESCRIPTORS and DRAFT_DESCRIPTORS. Two drafts that would make the same id
 // make one item (the first). Ordered by time, then first seq, then id.
 export function itemsFromDrafts(record: RecordRead, drafts: readonly ItemDraft[]): EvidenceItem[] {
   const bySeq = new Map<number, EvidenceEntry>();
@@ -46,7 +54,8 @@ export function itemsFromDrafts(record: RecordRead, drafts: readonly ItemDraft[]
   for (const d of drafts) {
     const rated = descriptorById(d.descriptor);
     const recorded = rated === undefined ? recordedDescriptorById(d.descriptor) : undefined;
-    const desc = rated ?? recorded;
+    const draft = rated === undefined && recorded === undefined ? draftDescriptorById(d.descriptor) : undefined;
+    const desc = rated ?? recorded ?? draft;
     if (desc === undefined) throw new Error(`unknown descriptor "${d.descriptor}"`);
     if (recorded?.asWritten === true && (d.beforeAnyRun === undefined || d.text === undefined)) {
       throw new Error(`${d.descriptor}: a recorded descriptor's item needs beforeAnyRun and text`);
@@ -55,7 +64,7 @@ export function itemsFromDrafts(record: RecordRead, drafts: readonly ItemDraft[]
     if (recorded?.asWritten === false && (d.beforeAnyRun !== undefined || d.text !== undefined)) {
       throw new Error(`${d.descriptor}: this recorded descriptor's item carries no beforeAnyRun or text`);
     }
-    if (rated !== undefined && (d.beforeAnyRun !== undefined || d.text !== undefined)) {
+    if ((rated !== undefined || draft !== undefined) && (d.beforeAnyRun !== undefined || d.text !== undefined)) {
       throw new Error(`${d.descriptor}: only a recorded descriptor's item carries beforeAnyRun or text`);
     }
     const seqs = [...new Set(d.seqs)].sort((a, b) => a - b);
@@ -68,7 +77,8 @@ export function itemsFromDrafts(record: RecordRead, drafts: readonly ItemDraft[]
     });
     const id = `${record.sessionId}#${d.descriptor}@${seqs.join(".")}${d.key !== undefined ? `~${d.key}` : ""}`;
     if (out.has(id)) continue;
-    // Key order is fixed (a recorded item adds its two fields last).
+    // Key order is fixed (a recorded item adds its two fields last; a draft item
+    // adds `draft` last).
     const item = {
       id,
       learner: record.learner,
@@ -83,6 +93,7 @@ export function itemsFromDrafts(record: RecordRead, drafts: readonly ItemDraft[]
       ...(d.claim !== undefined ? { claim: d.claim } : {}),
       ...(d.facets !== undefined ? { facets: d.facets } : {}),
       ...(recorded?.asWritten === true ? { beforeAnyRun: d.beforeAnyRun, text: d.text } : {}),
+      ...(draft !== undefined ? { draft: true } : {}),
     } as EvidenceItem;
     out.set(id, item);
   }

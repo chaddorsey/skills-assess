@@ -38,6 +38,14 @@ test("OX5: tour-open plays on the open page with the profile and tour=1: wordles
   await page.goto(URL_OPEN, { waitUntil: "commit" });
   await page.waitForFunction(() => !!(window as any).__hazbot?.tour && !!(window as any).__hazbot?.record && !!(window as any).__hazbot?.companion, undefined, { timeout: LOAD_MS });
   expect(await page.evaluate(() => (window as any).__hazbot.tourRefused ?? null)).toBeNull();
+  // After the merge with CX2 (context=1 in flood's profile): the open page's orientation slides come up on entry in the
+  // opening's modal, and a page tour waits for the opening's dismissal (main.ts, mountTour's `after`). The student
+  // dismisses them with Start Exploring (as defaults-on.spec.ts's dismissContext); only then does the tour's wait begin.
+  const deck = page.getByTestId("context");
+  await expect(deck).toBeVisible({ timeout: LOAD_MS });
+  await expect(deck).toHaveAttribute("data-deck", "flood-open");
+  await page.getByTestId("context-start").click();
+  await expect(deck).toHaveCount(0);
   expect(await page.evaluate(() => (window as any).__hazbot.pageAnchorsRefused ?? null)).toBeNull();
   await expect.poll(async () => (await tour(page)).visits[0]?.startSeq ?? null, { timeout: LOAD_MS, intervals: [500] }).not.toBeNull();
   const playingAtS = Math.round((Date.now() - t0) / 1000);

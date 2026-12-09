@@ -134,3 +134,34 @@ describe("WF2: wildfire with notebook=1", () => {
     expect(p.notebook!.tab()).toBe("claims");
   });
 });
+
+// Plan 020, unit CC1 (docs/completion/020-CC1.md): main.ts's wildfire block also mounts the claim dock for the engine's
+// statement card when the notebook is mounted; a card posed then goes into the dock, not the Claims tab.
+describe("CC1: the claim dock on wildfire", () => {
+  it("with notebook=1: the engine's card is posed into the dock beside the notebook", async () => {
+    const { createStatementCard } = await import("./statement");
+    const { mountClaimDock } = await import("./claim-dock");
+    const { WILDFIRE_STATEMENTS } = await import("@hazbot/contracts");
+    const { root, thinking, column, notebook } = wildfirePage("?sim=wildfire-model&page=a2p4&engine=causal&notebook=1");
+    expect(notebook).not.toBeNull();
+    const r = createRecord({ store: createMemoryStore(), now: () => 2_000, sessionId: "s2" });
+    r.setRung("a2p5");
+    const card = createStatementCard(thinking, r, WILDFIRE_STATEMENTS);
+    const dock = mountClaimDock({ search: "?sim=wildfire-model&page=a2p4&engine=causal&notebook=1", notebook, column: column!, root, simSlot: tid("sim-slot")!, card, reducedMotion: false });
+    expect(dock).not.toBeNull();
+    card.pose("ST-W-012");
+    expect(dock!.el.querySelector('[data-testid="statement-card"]')).not.toBeNull();
+    expect(thinking.querySelector('[data-testid="statement-card"]')).toBeNull();
+  });
+  it("without notebook=1: no column, no dock (main.ts does not call it), the card stays in the thinking region", async () => {
+    const { createStatementCard } = await import("./statement");
+    const { WILDFIRE_STATEMENTS } = await import("@hazbot/contracts");
+    const { thinking, column } = wildfirePage("?sim=wildfire-model&page=a2p4&engine=causal");
+    expect(column).toBeNull();
+    const r = createRecord({ store: createMemoryStore(), now: () => 2_000, sessionId: "s3" });
+    r.setRung("a2p5");
+    createStatementCard(thinking, r, WILDFIRE_STATEMENTS).pose("ST-W-012");
+    expect(thinking.querySelector('[data-testid="statement-card"]')).not.toBeNull();
+    expect(tid("claim-dock")).toBeNull();
+  });
+});

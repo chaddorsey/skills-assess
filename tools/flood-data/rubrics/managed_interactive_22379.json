@@ -137,7 +137,9 @@
     }
   ],
   "authoring_flags": [],
-  "reveal_entries": [],
+  "reveal_entries": [
+    "ST-F-033"
+  ],
   "invented_examples": [
     {
       "label": "INVENTED (written by the C0 agent; not a real answer)",

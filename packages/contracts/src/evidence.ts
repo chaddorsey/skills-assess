@@ -243,6 +243,11 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   // such an entry reads as the page's single idea, exactly as before.
   readonly claim?: string;
   readonly form?: ClaimForm;
+  // Plan 021, unit OX6 (OX-D8 best guess (b); docs/completion/021-OX6.md): on version 1 of a statement only, the past
+  // statement it was brought from with "Bring here" (`claim-<n>`, an earlier statement in the record). Such a version
+  // is in the `think` form with no evidence: the past statement's evidence does not come with it (OX-D9: runs from
+  // other pages are not evidence here). Absent on every other entry, which reads exactly as before.
+  readonly from?: string;
 }
 
 // Plan 020, unit CL1: the two forms of a student's statement (the owner's words, "I think" and "I claim").
@@ -755,11 +760,19 @@ export interface NoteEntry extends EntryBase {
 export const QUESTION_SOURCES = ["activity", "chosen", "written"] as const;
 export type QuestionSource = (typeof QUESTION_SOURCES)[number];
 export const QUESTION_MAX_CHARS = 140;
+// Plan 021, unit OX3 (OX-D4 (b)): an optional `variables` on a "written"
+// entry only: the variable ids the student confirmed in the chips under the
+// question (ids of the simulation's starter vocabulary, unique, at most
+// QUESTION_MAX_VARIABLES). Present only after the student confirms; an entry
+// without it reads exactly as before. A confirmation appends a new entry with
+// the same `source` and `text` and the field (nothing is rewritten).
+export const QUESTION_MAX_VARIABLES = 16;
 export interface QuestionSetEntry extends EntryBase {
   readonly kind: "question-set";
   readonly source: QuestionSource;
   readonly activity: string | null;
   readonly text: string | null;
+  readonly variables?: readonly string[];
 }
 
 // ---- Claims attached to the question; sub-questions (plan 020, unit CL1) ---

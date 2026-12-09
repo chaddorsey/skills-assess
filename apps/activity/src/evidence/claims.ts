@@ -22,10 +22,12 @@ import {
   type EvidenceDraft,
   type EvidenceEntry,
   type EvidenceRef,
+  type QuestionSetEntry,
   type SubQuestionEntry,
   type ThinkingEntry,
   type ThinkingStarter,
 } from "@hazbot/contracts";
+import { questionBoundAt, questionKey, questionOf } from "./question";
 import { attachmentsOf } from "./saved";
 
 export const CLAIM_ID = /^claim-[1-9]\d*$/;
@@ -150,6 +152,101 @@ export function nextSubQuestionId(entries: readonly EvidenceEntry[]): string {
   return nextId(subQuestionsOf(entries).map((s) => s.subQuestion), "subq");
 }
 
+// ---- The question in force (plan 021, unit OX2; OX-D3 best guess (a); docs/completion/021-OX2.md) -------------------
+//
+// Each attachment to the question, and each sub-question, belongs to the question in force at its seq on its page
+// (evidence/question.ts `questionBoundAt`). The band shows only the claims of the question in force now; the earlier
+// questions keep theirs, with their sub-questions. Nothing is written: a question change leaves every attachment as it
+// was (rejected: detaching on a change, which writes entries the student did not make; a `question` field on
+// `claim-attached`, which the record's order already gives; plan 021 section 11).
+
+// The `claim-attached` entry (target the question) each claim attached to the question now stands on, in attach order.
+export function questionAttachments(entries: readonly EvidenceEntry[]): ClaimAttachEntry[] {
+  const by = new Map<string, ClaimAttachEntry>();
+  for (const e of entries) {
+    if ((e.kind !== "claim-attached" && e.kind !== "claim-detached") || e.target !== QUESTION_TARGET) continue;
+    by.delete(e.claim);
+    if (e.kind === "claim-attached") by.set(e.claim, e);
+  }
+  return [...by.values()];
+}
+
+export interface QuestionGroup {
+  // The question (its first entry in this activity's pages), and its key (evidence/question.ts `questionKey`).
+  readonly key: string;
+  readonly question: QuestionSetEntry;
+  // The claims attached to it now, in attach order.
+  readonly claims: readonly string[];
+  // Its sub-questions, each with the claims attached to it now.
+  readonly subQuestions: readonly (SubQuestion & { readonly claims: readonly string[] })[];
+}
+
+export interface QuestionHistory {
+  // The question in force on the page now (its latest question-set entry), or null.
+  readonly current: QuestionSetEntry | null;
+  // The claims of this page's activity attached to the question now and belonging to the question in force (all of
+  // them when no question is in force, or when an attachment's page never had a question).
+  readonly underQuestion: readonly string[];
+  // This activity's sub-questions belonging to the question in force (the same rule).
+  readonly subQuestions: readonly SubQuestion[];
+  // Every other question set on this activity's pages, in the order first set, with what belongs to it.
+  readonly earlier: readonly QuestionGroup[];
+}
+
+// The page's question history. `activityOf` maps a page to its activity, or to the page itself where the curriculum has
+// none (the open page is its own group, 020-CL1 item 7). On an activity page every entry is that activity's question, so
+// nothing is earlier and everything reads as before OX2.
+export function questionHistory(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string): QuestionHistory {
+  const here = activityOf(page);
+  const inGroup = (p: string | null): boolean => p !== null && activityOf(p) === here;
+  const current = questionOf(entries, page);
+  const now = questionKey(current);
+  const keyAt = (p: string | null, seq: number): string | null => questionKey(questionBoundAt(entries, p, seq));
+  const belongsNow = (k: string | null): boolean => now === null || k === null || k === now;
+  const claimPage = new Map(claimsOf(entries).map((c) => [c.claim, c.page]));
+
+  const attached = questionAttachments(entries)
+    .filter((a) => inGroup(claimPage.get(a.claim) ?? null))
+    .map((a) => ({ claim: a.claim, key: keyAt(a.rung, a.seq) }));
+  const subs = subQuestionsOf(entries)
+    .filter((s) => inGroup(s.page))
+    .map((s) => ({ s, key: keyAt(s.page, s.seq) }));
+
+  const earlier: QuestionGroup[] = [];
+  if (now !== null) {
+    const seen = new Set<string>([now]);
+    for (const e of entries) {
+      if (e.kind !== "question-set" || !inGroup(e.rung)) continue;
+      const k = questionKey(e)!;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      earlier.push({
+        key: k,
+        question: e,
+        claims: attached.filter((a) => a.key === k).map((a) => a.claim),
+        subQuestions: subs.filter((x) => x.key === k).map((x) => ({ ...x.s, claims: attachedTo(entries, x.s.subQuestion) })),
+      });
+    }
+  }
+  return {
+    current,
+    underQuestion: attached.filter((a) => belongsNow(a.key)).map((a) => a.claim),
+    subQuestions: subs.filter((x) => belongsNow(x.key)).map((x) => x.s),
+    earlier,
+  };
+}
+
+// The question a claim's attachment to the question belongs to, when that is not the question in force on `page` (the
+// card's mark then names it); null when it belongs to the question in force, or is not attached to the question.
+export function earlierQuestionOf(entries: readonly EvidenceEntry[], page: string, claim: string): QuestionSetEntry | null {
+  const a = questionAttachments(entries).find((x) => x.claim === claim);
+  if (!a) return null;
+  const now = questionKey(questionOf(entries, page));
+  const q = questionBoundAt(entries, a.rung, a.seq);
+  const k = questionKey(q);
+  return now === null || k === null || k === now ? null : q;
+}
+
 // ---- Plans ------------------------------------------------------------------------------------------------------------
 
 export interface ClaimContent {
@@ -240,6 +337,53 @@ export function planMakeClaim(entries: readonly EvidenceEntry[], claim: string):
   return canMakeClaim(entries, claim) ? nextVersion(latestOf(entries, claim)!, { form: "claim" }) : null;
 }
 
+// ---- "Bring here" (plan 021, unit OX6; OX-D8 best guess (b); docs/completion/021-OX6.md) ---------------------------
+//
+// On the open page a past activity's statement can be brought here: version 1 of a new statement, in the think form
+// ("I think", pinned, to be tested on this page), with the past statement's latest words and `from` naming it. No
+// evidence comes with it: its runs and saved items belong to their own page (OX-D9 best guess (a): runs from other
+// pages are not evidence here). The past statement is not changed. Rejected: attaching the past claim directly (OX-D8
+// (c), which would mix another page's evidence into this one).
+
+// The statements brought from `claim`, in the order brought.
+export function broughtFrom(entries: readonly EvidenceEntry[], claim: string): string[] {
+  return claimsOf(entries)
+    .filter((c) => c.first.from === claim)
+    .map((c) => c.claim);
+}
+
+// Whether `claim` can be brought to `page`: a statement of another activity (by `activityOf`), not already brought to
+// this page's activity. Once brought, the past card offers it no more (the new card is the place to work on it).
+export function canBringHere(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string, claim: string): boolean {
+  const here = activityOf(page);
+  const cards = claimsOf(entries);
+  const card = cards.find((c) => c.claim === claim);
+  if (!card || claimActivity(card, activityOf) === here) return false;
+  return !cards.some((c) => c.first.from === claim && claimActivity(c, activityOf) === here);
+}
+
+export function planBringHere(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string, claim: string): ThinkingDraft | null {
+  if (!canBringHere(entries, page, activityOf, claim)) return null;
+  const source = latestOf(entries, claim)!;
+  return {
+    kind: "thinking",
+    box: "think",
+    version: 1,
+    previousSeq: null,
+    text: source.text,
+    because: "",
+    frame: null,
+    evidence: [],
+    ideaSource: "student",
+    kept: false,
+    // The words are the past statement's, so the starter they were built with (ids, never words) comes with them.
+    ...(source.starter ? { starter: { ...source.starter } } : {}),
+    claim: nextClaimId(entries),
+    form: "think",
+    from: claim,
+  };
+}
+
 // Whether a statement can be attached to `target`: in the claim form, with at least one piece of evidence (the owner:
 // "Only claims with at least one piece of evidence can be attached to the question"), not attached there already, and
 // the target the question or a sub-question in the record.
@@ -302,12 +446,23 @@ export function thinkingClaimProblem(x: unknown): string | null {
   if (!isRecord(x) || x.kind !== "thinking") return null;
   const has = "claim" in x;
   const hasForm = "form" in x;
-  if (!has && !hasForm) return null;
+  if (!has && !hasForm) return "from" in x ? "from names no claim" : null;
   if (!has) return "a form names no claim";
   if (!hasForm) return "a claim has no form";
   if (typeof x.claim !== "string" || !CLAIM_ID.test(x.claim)) return "claim is not claim-<n>";
   if (!(CLAIM_FORMS as readonly unknown[]).includes(x.form)) return `form "${String(x.form)}" is not one of ${CLAIM_FORMS.join(", ")}`;
   if (x.box !== "think") return "a claim is a version of the think box";
+  return "from" in x ? fromProblem(x) : null;
+}
+
+// Plan 021, unit OX6: a version's optional `from` (OX-D8 best guess (b)): claim-<n>, not the statement itself, only on
+// version 1, in the think form, with no evidence (the past statement's evidence does not come with it; OX-D9).
+function fromProblem(x: Record<string, unknown>): string | null {
+  if (typeof x.from !== "string" || !CLAIM_ID.test(x.from)) return "from is not claim-<n>";
+  if (x.from === x.claim) return "a statement is not brought from itself";
+  if (x.version !== 1 || x.previousSeq !== null) return "from is only on a statement's first version";
+  if (x.form !== "think") return "a statement brought from another is in the think form";
+  if (!Array.isArray(x.evidence) || x.evidence.length !== 0) return "a statement brought from another carries no evidence";
   return null;
 }
 
@@ -315,7 +470,12 @@ export function thinkingClaimProblem(x: unknown): string | null {
 export function thinkingClaimLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
   if (!isRecord(x) || x.kind !== "thinking" || typeof x.claim !== "string") return null;
   const latest = latestOf(earlier, x.claim);
-  if (latest === null) return x.version === 1 && x.previousSeq === null ? null : `${x.claim} has no earlier version`;
+  if (latest === null) {
+    if (x.version !== 1 || x.previousSeq !== null) return `${x.claim} has no earlier version`;
+    // Plan 021, unit OX6: the statement it was brought from is an earlier statement in the record.
+    if (typeof x.from === "string" && latestOf(earlier, x.from) === null) return `from: ${x.from} is not a statement in the record`;
+    return null;
+  }
   if (x.previousSeq !== latest.seq || x.version !== latest.version + 1) return `a version of ${x.claim} does not follow its latest (#${latest.seq})`;
   return null;
 }
