@@ -12,7 +12,8 @@
 //  Test 1 (finding 1): a2p4 is active; wind 0, then 20 mph with the sparks in the same place. After run 1 the statement
 //   row poses ST-W-010 (a support of source rules at rung 6, its posing, the card). After run 2 (a fair test of wind,
 //   a fire above 6,000 acres, the graph never opened) row 4 points at the graph, wordless, up to rung 5. Rows 2 and 3
-//   never act. The page was silent here before WF1 (PA0 section 5).
+//   never act. Named edit (plan 020 unit AP2, docs/completion/020-AP2.md): the approved W-EN-W words are wired, so row 4
+//   now climbs up to rung 6 there (its ask D3); was "wordless, up to rung 5". The page was silent here before WF1 (PA0 section 5).
 //  Test 2 (finding 2): a2p5, the page's intended first run (one spark in each zone, the preset zones, the PA0 spec's
 //   sparks): row 2's question "What were you trying to find out?" is not asked, and its explanation names the rule.
 //  Test 3 (finding 3): a continuing student (one browser context, the record carried in localStorage): a run on a2p3,
@@ -112,7 +113,8 @@ test("finding 1: a2p4 (wind 0, then 20 mph) is no longer silent: ST-W-010 after 
   const trace = await h<any[]>(page, "engine.trace");
   const row4 = trace.find((t) => t.row === 4)!;
   expect(row4).toMatchObject({ page: "a2p4", intent: "notice", target: "graph-tab", result: "started" });
-  expect(row4.why).toContain("up to 5");
+  // Named edit (plan 020 unit AP2: D3 approved and wired, row 4 climbs to rung 6 on a2p4): was toContain("up to 5").
+  expect(row4.why).toContain("up to 6");
   expect(trace.some((t) => t.row === 2 || t.row === 3)).toBe(false);
   rec = await record(page);
   expect(rec.filter((e) => e.kind === "elicitation")).toEqual([]);
