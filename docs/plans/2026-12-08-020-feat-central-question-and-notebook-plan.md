@@ -285,3 +285,5 @@ PA0 produces a report and no code. For each flood page and each wildfire page it
 - dead spots, gaps against the page's central question, and noise.
 
 It also inventories every switch, sorted into product, testing and retire, and lists the drafts still waiting on the owner.
+
+**Owner, 2026-12-08, verbatim (added to PA0's scope):** "It may be that activities don't need all their pages -- in the review, look for places where pages might be combined and mechanisms we could leverage to allow that if such opportunities exist. (If not, say so.)"
