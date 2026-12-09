@@ -26,6 +26,7 @@ import { FLOOD_CELL_VALUES, FLOOD_RUN_HOOK_FORMAT, packFloodRun, unpackFloodRun 
 import { NOT_REPRODUCIBLE, REPLAY_PIECE_FORMAT, type Reproducibility } from "../../evidence/saved";
 import type { RunPieceCommon, SimRunRecord } from "../../evidence/run-record";
 import { floodReplayView } from "./replay-view";
+import { floodRunCardFace } from "./run-card-face";
 
 // A flood `replay` piece: the packed record and the common fields.
 export interface FloodReplayPiece extends PackedFloodRunRecord, RunPieceCommon {}
@@ -161,6 +162,9 @@ export const floodRunRecord: SimRunRecord<FloodRunRead, FloodReplayPiece, FloodR
   },
   card: {
     setup: () => [],
+    // Plan 020, unit RN1: the rich card (graph | map at the peak, chips), drawn only behind notebook=1 with its words
+    // (features/run-cards.ts); without it the card is as above.
+    face: floodRunCardFace,
   },
   // Plan 019, unit N3: the replay as the simulation (replay-view.ts, patch 0004).
   replayView: floodReplayView,

@@ -225,7 +225,7 @@ Owner: approve | change:
 - Rain amount: light, medium, heavy
 - Storm length: short (1 day), medium (2 days), long (3 days)
 - Starting water level: low, medium, high
-- Time period: present
+- Time period: past, present, future
 
 Owner: approve | change:
 
@@ -248,7 +248,7 @@ Owner: approve | change:
 
 Owner: approve | change:
 
-2. note (about offered): Time period is fixed to present by the page's preset (INV:108-117: the present preset has no time-period buttons).
+2. note (about offered): Plan 020 unit PA2 (the owner, 2026-12-08: "Turn on the past/present for 2."): pages.json adds timePeriodButtons=true, so the simulation's own Past / Present / Future buttons show on the Maps tab (the URL wins over the present preset's timePeriodButtons: false, INV section 2) and the student can run the past map beside the present one; the Future button shows too (the simulation has no way to hide one button). The page opens on the present map (preset=present). The URL's permeabilityValues [0.004,0.002,0.0008] and maxLevees 0 stay in force on every map (measured, docs/completion/020-PA2.md). Was: time period fixed to present by the preset.
 
 Owner: approve | change:
 
@@ -453,7 +453,7 @@ Owner: approve | change:
 - Rain amount: light, medium, heavy, extreme
 - Storm length: short (1 day), medium (2 days), long (3 days), very long (4 days)
 - Starting water level: low, medium, high
-- Time period: future
+- Time period: past, present, future
 
 Owner: approve | change:
 
@@ -476,11 +476,15 @@ Owner: approve | change:
 
 Owner: approve | change:
 
-2. note (about offered): Measured (docs/completion/011-F6.md, 6(a)): pages.json has extremeRain=true and no veryLongStorm; in the running simulation config.veryLongStorm was true (the upstream default, INV:85) and the storm menu offered Very Long (4 days).
+2. note (about offered): Plan 020 unit PA2 (the owner, 2026-12-08: "Add a Present for 3."): pages.json adds timePeriodButtons=true, so a Present button shows beside Future on the Maps tab (the Past button shows too; the simulation has no way to hide one button). The page opens on the future map (preset=future). This page's rainStrength [0.0025,0.005,0.0125,0.01] and permeabilityValues [0.009,0.0009,0.0001] are URL values, so they stay in force on the present map too (measured, docs/completion/020-PA2.md): the present map here is not a3p4's present map. Was: time period fixed to future by the preset.
 
 Owner: approve | change:
 
-3. note (about offered): Measured (docs/completion/011-F6.md, 6(a)): this page's rainStrength=[0.0025,0.005,0.0125,0.01] applies on our page (config.rainStrength had these values; PAGES.md:2093's `&?rainStrength=...` is not what our page loads). So heavy (0.0125) raises the river more than extreme (0.01). Rain amount is still ordered by name, light < medium < heavy < extreme (D1; the owner's ruling, 011-F1.md review item 5).
+3. note (about offered): Measured (docs/completion/011-F6.md, 6(a)): pages.json has extremeRain=true and no veryLongStorm; in the running simulation config.veryLongStorm was true (the upstream default, INV:85) and the storm menu offered Very Long (4 days).
+
+Owner: approve | change:
+
+4. note (about offered): Measured (docs/completion/011-F6.md, 6(a)): this page's rainStrength=[0.0025,0.005,0.0125,0.01] applies on our page (config.rainStrength had these values; PAGES.md:2093's `&?rainStrength=...` is not what our page loads). So heavy (0.0125) raises the river more than extreme (0.01). Rain amount is still ordered by name, light < medium < heavy < extreme (D1; the owner's ruling, 011-F1.md review item 5).
 
 Owner: approve | change:
 

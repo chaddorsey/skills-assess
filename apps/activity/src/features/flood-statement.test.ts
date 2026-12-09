@@ -61,7 +61,8 @@ describe("flood's completed runs, from the existing lifecycle", () => {
     expect(floodRunChoices(r.entries())).toEqual([]);
     stream(r, started("heavy"), ended);
     expect(floodRunChoices(r.entries())).toEqual([
-      { run: 1, label: "Run 1", description: "rain heavy, storm 3 days, starting water level medium, time period past, levees at start 0" },
+      // Plan 020, unit PA4 (named edit): `number`, the started number its label shows.
+      { run: 1, label: "Run 1", description: "rain heavy, storm 3 days, starting water level medium, time period past, levees at start 0", number: 1 },
     ]);
     stream(r, restart, started(), ended);
     expect(floodRunChoices(r.entries()).map((c) => c.run)).toEqual([1, 2]);

@@ -83,7 +83,7 @@ import type { Bridge, CaptureResult } from "@hazbot/sim-host";
 import type { EvidenceRecord } from "../evidence/record";
 import { openContentStore, saveItem, type ContentStore } from "../evidence/content";
 import { browserEngine } from "../evidence/digest";
-import { createRunTracker, deriveRunCores } from "../evidence/runs";
+import { createRunTracker, deriveRunCores, startedRunNumbers } from "../evidence/runs";
 import {
   REPLAY_PIECE_FORMAT,
   itemIdOf,
@@ -103,6 +103,9 @@ import { draftsOn } from "./scaffold-words";
 import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayViewer } from "./replay";
 import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunDisplayState, type RunPiece, type RunsSim, type SimRunRecord } from "./run-record";
 import type { FeatureContext } from "../main";
+// Plan 020, unit RN1: the rich run card and the wide Runs tab's sort and filter (behind notebook=1, with their words).
+import { arrangeCards, createRichCards, itemsInClaims, peakKey, peakStep, PEAK_START, type ArrangeCard, type PeakState } from "./run-cards";
+import type { RunCardFaceFacts, RunCardLiveRead } from "../evidence/run-card-face";
 
 export type { CardStatus, Graph };
 // Wildfire's card words and graph readers, in evidence/run-card.ts since RR1
@@ -280,7 +283,11 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
   const lifecycle = runLifecycleOf(sim);
   const start = entries.find((e) => e.seq === saved.startedSeq);
   const completed = deriveRunCores(entries, lifecycle).find((r) => r.core.startedSeq === saved.startedSeq);
-  const runText = completed ? runTitle(completed.core.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
+  // Plan 020, unit PA4 (the owner's "3) number every started"): every started run's card is titled by its STARTED
+  // number (evidence/runs.ts `startedRunNumbers`), as the picker labels it, so a run stopped early has its own number
+  // too. Only a run the lifecycle did not open (no number) keeps the clock-time title.
+  const startedN = startedRunNumbers(entries, lifecycle).get(saved.startedSeq);
+  const runText = startedN !== undefined ? runTitle(startedN) : completed ? runTitle(completed.core.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
   const setup = member ? [...member.card.setup(start?.kind === "student-event" ? start.data : null)] : [];
   const hasState = state !== null && state !== undefined;
   const base = { item: saved.item, itemKind: saved.itemKind, page: saved.page, pageLabel: c.pageLabel(saved.page), setup, hasState };
@@ -478,6 +485,9 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const host = o.host ?? ctx.surface.root;
   const search = o.search ?? pageSearch();
   const W = SAVED_RUNS_WORDS;
+  // Plan 020, unit RN1: the rich cards, or null (no notebook=1, no face on the member, or a word not allowed here):
+  // then every card, the shelf's order and its content are exactly as before.
+  const rich = createRichCards({ search, face: member.card.face });
 
   // This load's `session` entry (the record appends it as it is created).
   const loadSeq = [...record.entries()].reverse().find((e) => e.kind === "session" && e.sessionId === record.sessionId)?.seq ?? 0;
@@ -558,7 +568,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   for (const e of record.entries()) feedOf(own, e);
   // Content read for the cards, by item.
   // V8: and the item's `replay` piece (undefined until read).
-  const cache = new Map<string, { picture: string | null; state: unknown; replay?: unknown }>();
+  const cache = new Map<string, { picture: string | null; state: unknown; replay?: unknown; peak?: string | null }>();
   let busy = false;
   let statusText = "";
   let pendingState: (StatePosition & { state: unknown }) | null = null;
@@ -592,9 +602,16 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const load = (item: string): void => {
     if (cache.has(item) || loading.has(item)) return;
     loading.add(item);
-    void Promise.all([content.get(item, "picture"), content.get(item, "state"), content.get(item, "replay")])
-      .then(([picture, state, replay]) => {
-        cache.set(item, { picture: typeof picture?.value === "string" ? picture.value : null, state: state?.value ?? null, replay: replay?.value ?? null });
+    // RN1: and, with the rich cards, the item's picture at the peak (its own key, peakKey).
+    void Promise.all([content.get(item, "picture"), content.get(item, "state"), content.get(item, "replay"), rich ? content.get(peakKey(item), "picture") : Promise.resolve(null)])
+      .then(([picture, state, replay, peak]) => {
+        cache.set(item, {
+          picture: typeof picture?.value === "string" ? picture.value : null,
+          state: state?.value ?? null,
+          replay: replay?.value ?? null,
+          // A picture at the peak stored while this read was under way (storePeak) is kept.
+          ...(rich ? { peak: typeof peak?.value === "string" ? peak.value : (cache.get(item)?.peak ?? null) } : {}),
+        });
       })
       .catch(() => cache.set(item, { picture: null, state: null, replay: null }))
       .finally(() => {
@@ -630,7 +647,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   // The viewer open now, if any.
   const openViewer = (): ReplayViewer | null => sources().find((s) => s.viewer?.status().open)?.viewer ?? null;
 
-  const cardOf = (saved: SavedEntry, model: CardModel, picture: string | null, open: boolean, replay: CardReplay): HTMLLIElement => {
+  const cardOf = (saved: SavedEntry, model: CardModel, picture: string | null, open: boolean, replay: CardReplay, face: { facts: RunCardFaceFacts; peak: string | null } | null = null): HTMLLIElement => {
     const li = el("li", {
       class: "saved-card",
       "data-testid": "saved-card",
@@ -657,7 +674,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     );
     // V8 (K11): the most recent check on the save's engine differs.
     if (replay.label === "differs") words.append(el("span", { class: "saved-card-differs", "data-testid": "saved-card-differs" }, REPLAY_WORDS.differs));
-    summary.append(thumb, words);
+    // Plan 020, RN1: the rich face (title line, then graph | map at the peak, then chips); the picture keeps its test id.
+    if (rich && face) {
+      li.dataset.face = "rich";
+      summary.append(words, rich.summary(saved, face.facts, { peak: face.peak, end: picture, finished: model.status === "finished" }));
+    } else summary.append(thumb, words);
     // Design pass: an opened card grows its own thumbnail to the picture's full
     // shape (index.html), so the body holds no second copy of the picture. The
     // outcome and graph come before the setup, so they show first in the
@@ -701,6 +722,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     });
     body.append(remove);
     details.append(summary, body);
+    if (rich && face) rich.bind(details, saved.item, face.facts);
     li.append(details);
     return li;
   };
@@ -827,25 +849,67 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     return box;
   };
 
+  // ---- Plan 020, RN1: the rich card's facts, the tools and the "none match" line
+  const pageParamsOf = (page: string | null): Readonly<Record<string, string>> | null => {
+    const p = ctx.sim.pages.list.find((x) => x.id === page) as { params?: Readonly<Record<string, string>> } | undefined;
+    return p?.params ?? null;
+  };
+  const faceFactsOf = (entries: readonly EvidenceEntry[], saved: SavedEntry): RunCardFaceFacts | null => {
+    if (!rich) return null;
+    // A companion's item (another simulation's frame) keeps the plain card.
+    if (saved.frame !== undefined) return null;
+    const end = saved.itemKind === "run" ? runEndOf(entries, saved.startedSeq, lifecycle) : null;
+    const endSeq = end && end.kind !== "open" ? end.endSeq : null;
+    try {
+      return rich.face.facts({ entries, saved, endSeq, pageParams: pageParamsOf(saved.page), word: rich.words.word });
+    } catch {
+      return null;
+    }
+  };
+  const none = el("p", { class: "saved-runs-none", "data-testid": "saved-runs-none" }, rich ? rich.words.word("W-NB-rc-none") : "");
+  none.hidden = true;
+  if (rich) list.before(none);
+  let toolsMounted = false;
+  let wideWatch: MutationObserver | null = null;
+  const mountTools = (): void => {
+    if (!rich || toolsMounted) return;
+    const slot = root.closest(".notebook")?.querySelector<HTMLElement>('[data-testid="notebook-runs-tools"]') ?? null;
+    if (!slot) return;
+    toolsMounted = true;
+    rich.mountTools(slot, () => later());
+    // The arrangement applies only while wide: a change of width re-renders.
+    const column = root.closest<HTMLElement>(".surface-left");
+    if (column && typeof MutationObserver !== "undefined") {
+      wideWatch = new MutationObserver(() => later());
+      wideWatch.observe(column, { attributes: true, attributeFilter: ["data-notebook"] });
+    }
+  };
+
   const renderShelf = (): void => {
     const entries = record.entries();
     const items = [...shelf(entries)].reverse();
     empty.hidden = items.length > 0;
     const keep = new Set<string>();
     const ordered: HTMLLIElement[] = [];
+    // RN1: each item's face facts, and the li of each item (for the wide tab's arrangement).
+    const faces = new Map<string, RunCardFaceFacts>();
+    const liOf = new Map<string, HTMLLIElement>();
     for (const saved of items) {
       keep.add(saved.item);
       load(saved.item);
       const got = cache.get(saved.item) ?? { picture: null, state: null };
       const model = cardModel(entries, saved, got.state, cardContext(saved));
       const replay = cardReplay(entries, saved, cache.has(saved.item) ? got.replay : undefined);
-      const key = JSON.stringify([model, got.picture !== null, got.picture?.length ?? 0, cache.has(saved.item), replay]);
+      const facts = rich ? faceFactsOf(entries, saved) : null;
+      if (facts) faces.set(saved.item, facts);
+      const peak = got.peak ?? null;
+      const key = JSON.stringify([model, got.picture !== null, got.picture?.length ?? 0, cache.has(saved.item), replay, ...(rich ? [facts, peak?.length ?? 0] : [])]);
       const prev = shown.get(saved.item);
       let li: HTMLLIElement;
       if (prev && prev.key === key) li = prev.li;
       else {
         const open = prev?.li.querySelector("details")?.open ?? false;
-        const fresh = cardOf(saved, model, got.picture, open, replay);
+        const fresh = cardOf(saved, model, got.picture, open, replay, facts ? { facts, peak } : null);
         li = fresh;
         if (prev) {
           // Plan 019, N1: the card's <li> stays (so a note field being typed
@@ -873,6 +937,20 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       if (li.lastElementChild !== note.el) li.append(note.el);
       li.classList.toggle("saved-card-noting", view.mode === "editing");
       ordered.push(li);
+      liOf.set(saved.item, li);
+    }
+    // RN1: while the notebook is wide, the tools' sort and filter (presentation only; nothing is recorded).
+    if (rich) {
+      list.dataset.rich = "true";
+      mountTools();
+      const wide = root.closest('[data-notebook="wide"]') !== null;
+      if (wide) {
+        const inClaims = itemsInClaims(entries, new Map(deriveRunCores(entries, lifecycle).map((r) => [r.core.run, r.core.startedSeq])), items);
+        const cards: ArrangeCard[] = items.map((saved) => ({ saved, inClaim: inClaims.has(saved.item), facts: faces.get(saved.item) ?? null }));
+        const arranged = arrangeCards(cards, rich.state(), rich.face).map((c) => liOf.get(c.saved.item)!);
+        ordered.splice(0, ordered.length, ...arranged);
+      }
+      none.hidden = !(items.length > 0 && ordered.length === 0);
     }
     for (const item of [...shown.keys()]) if (!keep.has(item)) shown.delete(item);
     for (const item of [...noteShown.keys()]) {
@@ -986,10 +1064,102 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   };
   const replayCompletions: { item: string; from: number; to: number }[] = [];
 
+  // ---- Plan 020, RN1: the picture at the peak of the page's own run (only with the rich cards and a live reader)
+  // Once a second while the run is running (a task, never a frame callback: capture.ts), the face's live reader gives
+  // the main series' points since the last read; when they hold a new maximum, the map is captured (the same capture as
+  // the card's picture) and replaces the one kept. Kept in memory for the run, as `held` is (K6), until the next run
+  // starts or the page changes; written to the content store (its own key, peakKey) when the run is saved, and again
+  // at each new maximum after it was saved while open. Nothing is written for a run the student does not save.
+  interface PeakHeld {
+    readonly startedSeq: number;
+    state: PeakState;
+    // The maximum the kept picture was taken at (0: none yet).
+    shotBest: number;
+    picture: string | null;
+    taking: boolean;
+  }
+  let peak: PeakHeld | null = null;
+  let peakTimer: ReturnType<typeof setInterval> | null = null;
+  const peakLog: { point: number; best: number; ms: number; ok: boolean }[] = [];
+  const liveRead: RunCardLiveRead | null = rich?.face.liveRead ? rich.face.liveRead(ctx.frame) : null;
+  const peakItem = (startedSeq: number): string | null => {
+    const entries = record.entries();
+    const sessionId = sessionAt(entries, startedSeq);
+    if (sessionId === null) return null;
+    const item = itemIdOf({ sessionId, startedSeq, pausedSeq: null });
+    return shelf(entries).some((x) => x.item === item) ? item : null;
+  };
+  const storePeak = (h: PeakHeld): void => {
+    const item = peakItem(h.startedSeq);
+    if (item === null || h.picture === null) return;
+    const picture = h.picture;
+    void content
+      .put(peakKey(item), "picture", picture)
+      .then(() => {
+        const got = cache.get(item);
+        if (got) cache.set(item, { ...got, peak: picture });
+        later();
+      })
+      .catch(() => undefined);
+  };
+  const peakRead = (): void => {
+    const h = peak;
+    if (!h || !liveRead) return;
+    let r: ReturnType<RunCardLiveRead> = null;
+    try {
+      r = liveRead(h.state.from);
+    } catch {
+      r = null;
+    }
+    if (!r) return;
+    h.state = peakStep(h.state, r.values).state;
+    if (h.state.best <= h.shotBest || h.taking) return;
+    const best = h.state.best;
+    h.taking = true;
+    const t0 = performance.now();
+    void own.capture
+      .take()
+      .then(
+        (res) => {
+          peakLog.push({ point: h.state.from - 1, best, ms: Math.round(performance.now() - t0), ok: res.ok });
+          if (peak !== h || !res.ok) return;
+          h.picture = res.picture;
+          h.shotBest = best;
+          storePeak(h);
+        },
+        () => undefined,
+      )
+      .finally(() => {
+        h.taking = false;
+      });
+  };
+  const stopPeakTimer = (): void => {
+    if (peakTimer !== null) clearInterval(peakTimer);
+    peakTimer = null;
+  };
+  const peakPhase = (after: SimRunPhase | null, e: EvidenceEntry): void => {
+    if (!liveRead) return;
+    if (e.kind === "rung" || e.kind === "session") {
+      stopPeakTimer();
+      peak = null;
+      return;
+    }
+    if (!after) return;
+    if (after.phase === "running" && after.startedSeq !== null) {
+      if (!peak || peak.startedSeq !== after.startedSeq) peak = { startedSeq: after.startedSeq, state: PEAK_START, shotBest: 0, picture: null, taking: false };
+      if (peakTimer === null) peakTimer = setInterval(peakRead, 1000);
+    } else if (peakTimer !== null) {
+      stopPeakTimer();
+      // The last points before the pause or the end.
+      peakRead();
+    }
+  };
+
   // L6c: each source's phase steps by the entry (its own frame's stream events and the page's shared entries).
   const step = (src: Source, e: EvidenceEntry): void => {
     const before = src.phase.current;
     const after = feedOf(src, e);
+    if (src === own) peakPhase(after, e);
     if (after && e.kind === "student-event" && after.phase === "ended" && before.phase !== "ended" && after.startedSeq !== null) {
       completeReplay(src, after.startedSeq);
     }
@@ -1079,7 +1249,9 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     const outcome = await saveItem(record, content, { kind: "saved", ...id, ...replay.status, ...(src.frame !== null ? { frame: src.frame } : {}) }, pieces);
     busy = false;
     if (outcome.ok) {
-      cache.set(id.item, { picture, state: state ?? null });
+      cache.set(id.item, { picture, state: state ?? null, ...(rich ? { peak: cache.get(id.item)?.peak ?? null } : {}) });
+      // RN1: the run's picture at the peak, if one was taken (its own key; written after the item is on the shelf).
+      if (kind === "run" && peak && peak.startedSeq === target.startedSeq && peak.picture !== null) storePeak(peak);
       statusText = W.saved;
       // Plan 019, N1: the new card opens its note field, with the prompt.
       editing.clear();
@@ -1096,6 +1268,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
 
   renderControl();
   renderShelf();
+  // RN1: once the notebook has taken the shelf (main.ts mounts it right after), the tools go into its slot.
+  if (rich) later();
 
   // L6c: a companion frame's source, from features/companion.ts once the frame exists.
   const addSource = (fs: FrameSource): boolean => {
@@ -1135,6 +1309,8 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       unsubscribeRecord();
       unsubscribeState();
       unsubscribeHello();
+      stopPeakTimer();
+      wideWatch?.disconnect();
       for (const t of PRESS_EVENTS) document.removeEventListener(t, onPress, true);
       for (const t of RELEASE_EVENTS) document.removeEventListener(t, onRelease, true);
       if (pressTimer !== null) clearTimeout(pressTimer);
@@ -1161,6 +1337,19 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
         }),
       ),
     heldPicture: () => own.held?.picture ?? null,
+    // Plan 020, RN1: the rich cards (null without them), the picture at the peak kept for the run, each capture taken
+    // for it, and each card's face facts (read only).
+    runCards: () =>
+      rich
+        ? JSON.parse(
+            JSON.stringify({
+              state: rich.state(),
+              peak: peak ? { startedSeq: peak.startedSeq, from: peak.state.from, best: peak.state.best, shotBest: peak.shotBest, picture: peak.picture !== null } : null,
+              captures: peakLog,
+              faces: [...shelf(record.entries())].reverse().map((s) => ({ item: s.item, flip: rich.flipOf(s.item), facts: faceFactsOf(record.entries(), s) })),
+            }),
+          )
+        : null,
     // Plan 019, N1: each card's note area as shown, newest card first, and
     // any note the record refused (read only).
     notes: () => {

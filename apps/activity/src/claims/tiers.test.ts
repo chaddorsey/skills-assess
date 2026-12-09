@@ -101,7 +101,8 @@ describe("the tiers fixture (synthetic)", () => {
 
   it("attested, mismatch and stated with nothing behind, each with its answer's stamp", () => {
     const e = load();
-    const row = (a: { seq: number; response: string; citedRun: number; citedStartedSeq: number | null; assistance: string; supportSeq: number | null }) => [a.seq, a.response, a.citedRun, a.citedStartedSeq, a.assistance, a.supportSeq];
+    // Plan 020, unit PA4 (named edit): a cited run may now be unfinished (no `citedRun`); these fixtures cite none.
+    const row = (a: { seq: number; response: string; citedRun?: number; citedStartedSeq: number | null; assistance: string; supportSeq: number | null }) => [a.seq, a.response, a.citedRun, a.citedStartedSeq, a.assistance, a.supportSeq];
     const f042 = claimOf(e, "ST-F-042");
     expect(f042.attested.map(row)).toEqual([[8, "agree", 1, 3, "prompted-content", null]]);
     // Only run 1's pieces, as they stood before the answer (seq 8).

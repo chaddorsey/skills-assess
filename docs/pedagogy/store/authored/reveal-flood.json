@@ -319,7 +319,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -339,7 +339,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -464,7 +464,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -484,7 +484,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -612,7 +612,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -632,7 +632,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -757,7 +757,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -777,7 +777,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -910,7 +910,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -930,7 +930,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -1039,7 +1039,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -1059,7 +1059,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -1189,7 +1189,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -1209,7 +1209,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -1356,7 +1356,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -1376,7 +1376,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -1524,11 +1524,8 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
-     "offers": "part",
-     "missing": [
-      "time-period past"
-     ]
+     "timePeriod": "past, present, future",
+     "offers": "all"
     },
     {
      "page": "a4p5",
@@ -1556,11 +1553,8 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period past; present"
-     ]
+     "timePeriod": "past, present, future",
+     "offers": "all"
     },
     {
      "page": "a5p5",
@@ -1616,10 +1610,11 @@
     ]
    },
    "notes": [
-    "a3p4 and a5p4 set the other map beside the run as a given picture (plan 011 F1: comparesWith a-given-picture); that picture is outside the record."
+    "a3p4 and a5p4 set the other map beside the run as a given picture (plan 011 F1: comparesWith a-given-picture); that picture is outside the record.",
+    "Plan 020 unit PA2: a3p4 and a5p4 still set the given picture beside the run (the page text is unchanged); their Time Period buttons now let the student also run the other maps on the page, and those runs are in the record."
    ],
    "flags": [
-    "No page offers two time periods: each page's preset fixes its map (INVENTORY: \"Time period only comes from the preset.\"). The comparison needs runs on two pages, or a page that offers both maps.",
+    "Plan 020 unit PA2 (the owner, 2026-12-08: \"Turn on the past/present for 2. Add a Present for 3.\"): a3p4 and a5p4 offer every map through the simulation's own Time Period buttons (pages.json timePeriodButtons=true; a URL value wins over the preset), so the comparison can be run on either page. The other seven pages' presets fix their map (INVENTORY: \"Time period only comes from the preset.\"); there the comparison needs runs on two pages. Was: \"No page offers two time periods: each page's preset fixes its map.\"",
     "Pages with the same map are not otherwise alike: pages.json gives a1p7 \"permeabilityValues\": \"[0.002,0.002,0.0008]\" and a2p1 \"[0.001,0.002,0.0008]\" (both past), and a2p6, a5p4 and a5p5 their own rainStrength. Runs on two pages differ in those parameters as well as the map."
    ]
   },
@@ -1700,11 +1695,8 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
-     "offers": "part",
-     "missing": [
-      "time-period past; future"
-     ]
+     "timePeriod": "past, present, future",
+     "offers": "all"
     },
     {
      "page": "a4p5",
@@ -1732,11 +1724,8 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period past; present"
-     ]
+     "timePeriod": "past, present, future",
+     "offers": "all"
     },
     {
      "page": "a5p5",
@@ -1795,10 +1784,11 @@
    },
    "notes": [
     "Its counterparts are ST-F-027 and ST-F-014. Not pointed there: its tested_by compares all three maps.",
-    "a3p4 and a5p4 set the other map beside the run as a given picture (plan 011 F1: comparesWith a-given-picture); that picture is outside the record."
+    "a3p4 and a5p4 set the other map beside the run as a given picture (plan 011 F1: comparesWith a-given-picture); that picture is outside the record.",
+    "Plan 020 unit PA2: a3p4 and a5p4 still set the given picture beside the run (the page text is unchanged); their Time Period buttons now let the student also run the other maps on the page, and those runs are in the record."
    ],
    "flags": [
-    "No page offers two time periods: each page's preset fixes its map (INVENTORY: \"Time period only comes from the preset.\"). The comparison needs runs on two pages, or a page that offers both maps.",
+    "Plan 020 unit PA2 (the owner, 2026-12-08: \"Turn on the past/present for 2. Add a Present for 3.\"): a3p4 and a5p4 offer every map through the simulation's own Time Period buttons (pages.json timePeriodButtons=true; a URL value wins over the preset), so the comparison can be run on either page. The other seven pages' presets fix their map (INVENTORY: \"Time period only comes from the preset.\"); there the comparison needs runs on two pages. Was: \"No page offers two time periods: each page's preset fixes its map.\"",
     "Pages with the same map are not otherwise alike: pages.json gives a1p7 \"permeabilityValues\": \"[0.002,0.002,0.0008]\" and a2p1 \"[0.001,0.002,0.0008]\" (both past), and a2p6, a5p4 and a5p5 their own rainStrength. Runs on two pages differ in those parameters as well as the map."
    ]
   },
@@ -1876,7 +1866,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed"
@@ -1902,7 +1892,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed"
@@ -2019,7 +2009,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed on one bank"
@@ -2045,7 +2035,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed on one bank"
@@ -2182,7 +2172,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed; placed at another place"
@@ -2208,7 +2198,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed; placed at another place"
@@ -2334,7 +2324,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed on one bank"
@@ -2360,7 +2350,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed on one bank"
@@ -2489,7 +2479,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "rain-amount extreme"
@@ -2518,7 +2508,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -2690,11 +2680,8 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
-     "offers": "part",
-     "missing": [
-      "time-period future"
-     ]
+     "timePeriod": "past, present, future",
+     "offers": "all"
     },
     {
      "page": "a4p5",
@@ -2722,11 +2709,8 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period present"
-     ]
+     "timePeriod": "past, present, future",
+     "offers": "all"
     },
     {
      "page": "a5p5",
@@ -2776,10 +2760,11 @@
     ]
    },
    "notes": [
-    "a3p4 and a5p4 set the other map beside the run as a given picture (plan 011 F1: comparesWith a-given-picture); that picture is outside the record."
+    "a3p4 and a5p4 set the other map beside the run as a given picture (plan 011 F1: comparesWith a-given-picture); that picture is outside the record.",
+    "Plan 020 unit PA2: a3p4 and a5p4 still set the given picture beside the run (the page text is unchanged); their Time Period buttons now let the student also run the other maps on the page, and those runs are in the record."
    ],
    "flags": [
-    "No page offers two time periods: each page's preset fixes its map (INVENTORY: \"Time period only comes from the preset.\"). The comparison needs runs on two pages, or a page that offers both maps.",
+    "Plan 020 unit PA2 (the owner, 2026-12-08: \"Turn on the past/present for 2. Add a Present for 3.\"): a3p4 and a5p4 offer every map through the simulation's own Time Period buttons (pages.json timePeriodButtons=true; a URL value wins over the preset), so the comparison can be run on either page. The other seven pages' presets fix their map (INVENTORY: \"Time period only comes from the preset.\"); there the comparison needs runs on two pages. Was: \"No page offers two time periods: each page's preset fixes its map.\"",
     "Pages with the same map are not otherwise alike: pages.json gives a1p7 \"permeabilityValues\": \"[0.002,0.002,0.0008]\" and a2p1 \"[0.001,0.002,0.0008]\" (both past), and a2p6, a5p4 and a5p5 their own rainStrength. Runs on two pages differ in those parameters as well as the map."
    ]
   },
@@ -2849,6 +2834,14 @@
    "minimumRunsReason": "Three settings at two levels each: each one's effect read at every combination of the others, 2 × 2 × 2.",
    "availableOn": [
     {
+     "page": "a3p4",
+     "timePeriod": "past, present, future",
+     "offers": "part",
+     "missing": [
+      "rain-amount extreme"
+     ]
+    },
+    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -2858,11 +2851,8 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period present"
-     ]
+     "timePeriod": "past, present, future",
+     "offers": "all"
     },
     {
      "page": "a5p5",
@@ -2929,7 +2919,7 @@
     ]
    },
    "flags": [
-    "No page offers two time periods: each page's preset fixes its map (INVENTORY: \"Time period only comes from the preset.\"). The comparison needs runs on two pages, or a page that offers both maps.",
+    "Plan 020 unit PA2 (the owner, 2026-12-08: \"Turn on the past/present for 2. Add a Present for 3.\"): a3p4 and a5p4 offer every map through the simulation's own Time Period buttons (pages.json timePeriodButtons=true; a URL value wins over the preset), so the comparison can be run on either page. The other seven pages' presets fix their map (INVENTORY: \"Time period only comes from the preset.\"); there the comparison needs runs on two pages. Was: \"No page offers two time periods: each page's preset fixes its map.\"",
     "G1: each factor's effect is reported for the model on its own page; that they decide the flood together is not."
    ]
   },
@@ -3024,7 +3014,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees at placed"
@@ -3159,7 +3149,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed"
@@ -3185,7 +3175,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "part",
      "missing": [
       "levees placed"
@@ -3301,6 +3291,14 @@
    "minimumRunsReason": "Two rain amounts on each of two maps, the levees in the same places: 2 × 2.",
    "availableOn": [
     {
+     "page": "a5p4",
+     "timePeriod": "past, present, future",
+     "offers": "part",
+     "missing": [
+      "levees at placed"
+     ]
+    },
+    {
      "page": "a5p5",
      "timePeriod": "future",
      "offers": "part",
@@ -3364,7 +3362,7 @@
     "The same levee positions on two maps assume the river-bank segments match between maps; INVENTORY ran only the present map (its \"Other-period runs\" note)."
    ],
    "flags": [
-    "No page offers two time periods: each page's preset fixes its map (INVENTORY: \"Time period only comes from the preset.\"). The comparison needs runs on two pages, or a page that offers both maps."
+    "Plan 020 unit PA2 (the owner, 2026-12-08: \"Turn on the past/present for 2. Add a Present for 3.\"): a3p4 and a5p4 offer every map through the simulation's own Time Period buttons (pages.json timePeriodButtons=true; a URL value wins over the preset), so the comparison can be run on either page. The other seven pages' presets fix their map (INVENTORY: \"Time period only comes from the preset.\"); there the comparison needs runs on two pages. Was: \"No page offers two time periods: each page's preset fixes its map.\""
    ]
   },
   {
@@ -3416,7 +3414,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -3436,7 +3434,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -3563,7 +3561,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -3583,7 +3581,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -3784,7 +3782,7 @@
     },
     {
      "page": "a3p4",
-     "timePeriod": "present",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {
@@ -3804,7 +3802,7 @@
     },
     {
      "page": "a5p4",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     },
     {

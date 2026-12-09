@@ -25,11 +25,16 @@ import type { ItemClaim } from "./items";
 
 // A completed run, numbered as the record's run citations number it (1-based,
 // in order of completion over the whole record).
+// Plan 020, unit PA4 (the owner's answer of 2026-12-08, "2) agree - count and unfinished"): an answer may also cite an
+// UNFINISHED run (contracts EvidenceRef `runPoint`: a paused or cut run). Here it is a ref with `run` 0 (no record
+// number: run numbers are 1-based), `endedSeq` the cited point's seq (`atSeq`), its page the rung of its start, and
+// `unfinished: true`. A simulation's `bears` reads a run's set-up by `startedSeq`, so it reads this one too.
 export interface CompletedRunRef {
   readonly run: number;
   readonly startedSeq: number;
   readonly endedSeq: number;
   readonly page: string | null;
+  readonly unfinished?: true;
 }
 
 export interface StatementContext {
@@ -61,6 +66,19 @@ const isAnswer = (e: EvidenceEntry): e is Answer => e.kind === "statement" && e.
 // descriptor reads it yet); `runPoint`, `graph` and `snapshot` are reserved and carry no run.
 const citedRunNumbers = (a: Answer): number[] =>
   [...new Set(a.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])))].sort((x, y) => x - y);
+// Plan 020, unit PA4: the unfinished runs an answer cites (`runPoint`), as refs (see CompletedRunRef), by start seq.
+const citedPoints = (a: Answer, rungOf: (seq: number) => string | null): CompletedRunRef[] => {
+  const seen = new Set<number>();
+  const out: CompletedRunRef[] = [];
+  for (const r of a.evidence) {
+    if (r.kind !== "runPoint" || seen.has(r.startedSeq)) continue;
+    seen.add(r.startedSeq);
+    out.push({ run: 0, startedSeq: r.startedSeq, endedSeq: r.atSeq, page: rungOf(r.startedSeq), unfinished: true });
+  }
+  return out.sort((x, y) => x.startedSeq - y.startedSeq);
+};
+// Plan 020, unit PA4: the facet that marks an item resting on an unfinished run ("runs: unfinished"); absent otherwise.
+const UNFINISHED_FACETS = { runs: ["unfinished"] } as const;
 
 // The claim an item is offered for, with design rule 2's flag for a claim kind
 // and none for an "about" label (the owner's ruling on C1's 48 statements).
@@ -81,6 +99,8 @@ export function statementDrafts(entries: readonly EvidenceEntry[], ctx: Statemen
   const pageRuns = ctx.runs.filter((r) => r.page === ctx.page);
   const runByNumber = new Map(ctx.runs.map((r) => [r.run, r]));
   const answers = mine.filter(isAnswer);
+  const rungBySeq = new Map(entries.map((e) => [e.seq, e.rung]));
+  const rungOf = (seq: number): string | null => rungBySeq.get(seq) ?? null;
   // The first completed run on the page that starts after `seq` (and, when
   // given, ends before `before`).
   const firstRunAfter = (seq: number, before = Infinity): CompletedRunRef | undefined =>
@@ -95,26 +115,35 @@ export function statementDrafts(entries: readonly EvidenceEntry[], ctx: Statemen
       const r = firstRunAfter(a.seq);
       if (r) out.push({ descriptor: "ran-after-wondering", seqs: [...posedSeqs, a.seq, ...runSeqs([r])], act: r.startedSeq });
     } else {
-      const cited = citedRunNumbers(a)
+      const completedCited = citedRunNumbers(a)
         .map((n) => runByNumber.get(n))
         .filter((r): r is CompletedRunRef => r !== undefined);
+      // Plan 020, unit PA4 ("2) agree - count and unfinished"): an unfinished run cited counts wherever a completed run
+      // cited counts, and every item resting on one carries the facet "runs: unfinished". With none cited, exactly as
+      // before (no facet).
+      const points = citedPoints(a, rungOf);
+      const cited = [...completedCited, ...points];
+      const unfinished = points.length > 0 ? { facets: UNFINISHED_FACETS } : {};
       if (cited.length > 0) {
         const claim = claimOf(ctx, a.statementId, cited, a.seq);
         const seqs = [...posedSeqs, ...runSeqs(cited), a.seq];
-        out.push({ descriptor: "cited-runs-for-a-statement", seqs, act: a.seq, ...(claim ? { claim } : {}) });
-        if (claim && claim.bearsOnClaim === true) out.push({ descriptor: "cited-run-bearing-on-claim", seqs, act: a.seq, claim });
+        out.push({ descriptor: "cited-runs-for-a-statement", seqs, act: a.seq, ...(claim ? { claim } : {}), ...unfinished });
+        if (claim && claim.bearsOnClaim === true) out.push({ descriptor: "cited-run-bearing-on-claim", seqs, act: a.seq, claim, ...unfinished });
         if (a.response === "disagree" && ctx.isMisconception(a.statementId)) {
-          out.push({ descriptor: "disagreed-with-a-misconception-citing-a-run", seqs, act: a.seq, ...(claim ? { claim } : {}) });
+          out.push({ descriptor: "disagreed-with-a-misconception-citing-a-run", seqs, act: a.seq, ...(claim ? { claim } : {}), ...unfinished });
         }
-        // A run that was not the latest completed one when the student answered.
+        // A run that was not the latest completed one when the student answered. Plan 020, PA4: an unfinished run is
+        // earlier when it started before that latest completed run.
         const latest = ctx.runs.filter((r) => r.endedSeq < a.seq).at(-1);
         for (const r of cited) {
-          if (latest !== undefined && r.run !== latest.run) {
+          const earlier = r.unfinished === true ? latest !== undefined && r.startedSeq < latest.startedSeq : latest !== undefined && r.run !== latest.run;
+          if (earlier) {
             out.push({
               descriptor: "cited-an-earlier-run",
               seqs: [...posedSeqs, ...runSeqs([r]), a.seq],
               act: a.seq,
               ...(claim ? { claim } : {}),
+              ...(r.unfinished === true ? { facets: UNFINISHED_FACETS } : {}),
             });
           }
         }

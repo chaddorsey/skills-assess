@@ -133,21 +133,38 @@ interface AnswerFields {
   readonly supportSeq: number | null;
 }
 
-export interface AttestedPiece extends AnswerFields {
+export interface AttestedCompleted extends AnswerFields {
   readonly citedRun: number;
   readonly citedStartedSeq: number;
   // The exposed pieces of the claim that the cited run holds, as they stood before the answer.
   readonly exposed: readonly ExposedPiece[];
 }
+// Plan 020, unit PA4 (the owner's "2) agree - count and unfinished"): the cited run is UNFINISHED (a `runPoint`: paused
+// or cut), so it has no record number; `citedAtSeq` is the cited point.
+export interface AttestedUnfinished extends AnswerFields {
+  readonly unfinished: true;
+  readonly citedStartedSeq: number;
+  readonly citedAtSeq: number;
+  readonly exposed: readonly ExposedPiece[];
+}
+export type AttestedPiece = AttestedCompleted | AttestedUnfinished;
 
 export const MISMATCH_WORDS = "cited does not match exposed" as const;
 
-export interface MismatchEntry extends AnswerFields {
+export interface MismatchCompleted extends AnswerFields {
   readonly mismatch: typeof MISMATCH_WORDS;
   readonly citedRun: number;
   // Null when the page has no completed run with that number.
   readonly citedStartedSeq: number | null;
 }
+// Plan 020, unit PA4: an unfinished run cited that holds no exposed piece of the claim.
+export interface MismatchUnfinished extends AnswerFields {
+  readonly mismatch: typeof MISMATCH_WORDS;
+  readonly unfinished: true;
+  readonly citedStartedSeq: number;
+  readonly citedAtSeq: number;
+}
+export type MismatchEntry = MismatchCompleted | MismatchUnfinished;
 
 export interface StatedNothingBehindEntry extends AnswerFields {
   readonly noEvidence: NoEvidenceReason;
@@ -444,7 +461,16 @@ export function deriveClaimTiers(entries0: readonly EvidenceEntry[], map: ClaimM
       for (const ref of e.evidence) {
         // Only flood's own runs are read here. Plan 016, unit L6c (b): an `item` reference names a saved item (a
         // companion's run on the companion page), whose tiers are the linked pieces' (claims/linked.ts), not flood's;
-        // `runPoint`, `graph` and `snapshot` are reserved and carry no run (contracts engine.ts).
+        // `graph` and `snapshot` are reserved and carry no run (contracts engine.ts). Plan 020, unit PA4 ("2) agree -
+        // count and unfinished"): a `runPoint` (an unfinished run) is read by its start seq, against the exposed
+        // pieces that run holds (a seen-enough moment of a paused or cut run is one); marked `unfinished`.
+        if (ref.kind === "runPoint") {
+          const held = exposures.filter((x) => x.fromSeq < e.seq && x.runs.some((r) => r.startedSeq === ref.startedSeq)).map((x) => x.piece);
+          const cited = { unfinished: true as const, citedStartedSeq: ref.startedSeq, citedAtSeq: ref.atSeq };
+          if (held.length > 0) attested.push({ ...base, ...cited, exposed: held });
+          else mismatches.push({ ...base, mismatch: MISMATCH_WORDS, ...cited });
+          continue;
+        }
         if (ref.kind !== "run") continue;
         const startedSeq = rec.completed.get(page)?.get(ref.run) ?? null;
         const held = startedSeq === null ? [] : exposures.filter((x) => x.fromSeq < e.seq && x.runs.some((r) => r.startedSeq === startedSeq)).map((x) => x.piece);

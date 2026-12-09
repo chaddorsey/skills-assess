@@ -168,9 +168,15 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
       expect(claim(r, id).outOfReachBecause, id).toEqual([{ kind: "evidenced", headings: ["produced"] }]);
     }
   });
-  it("on a5p4, ST-F-027 (time period) is a separate-page piece: the page offers one time period", () => {
+  // Plan 020, unit PA2 (named edit; was this case on a5p4 with `inFullOn: []`): a5p4 and a3p4 now show the Time
+  // Period buttons, so a5p4 reveals ST-F-027 in full; a5p5 (future, buttons off) is the page that offers one period.
+  it("on a5p5, ST-F-027 (time period) is a separate-page piece: the page offers one time period", () => {
+    const on = reachOf("flooding-model", fixture("claims-flood-synthetic").entries(), "a5p5");
+    expect(claim(on, "ST-F-027").page).toMatchObject({ reveals: "separate-page-piece", missing: ["time-period present"], inFullOn: ["a3p4", "a5p4"] });
+  });
+  it("on a5p4 (plan 020 PA2: Time Period buttons), ST-F-027 is revealed in full", () => {
     const on = reachOf("flooding-model", fixture("claims-flood-synthetic").entries(), "a5p4");
-    expect(claim(on, "ST-F-027").page).toMatchObject({ reveals: "separate-page-piece", missing: ["time-period present"], inFullOn: [] });
+    expect(claim(on, "ST-F-027").page).toMatchObject({ reveals: "in-full", missing: [], inFullOn: ["a3p4", "a5p4"] });
   });
 });
 
@@ -209,11 +215,13 @@ describe("an any-of group is satisfied by either route", () => {
   // Plan 018 unit P1 (the owner's answer c8, 2026-12-05: "remove three existing gates"; docs/completion/018-P1.md): the connections-first route is
   // complete at once (DE-F-06 order-only), so ST-F-028 is within reach on a5p4 before the factors. Until then: not within
   // reach until ST-F-008 and 011 were stated, and then through each-factor-first only.
-  it("flood ST-F-028 on a5p4: the each-factor route complete once ST-F-001, 008, 011 and 014 are observed; the connections-first route complete at once (c8)", () => {
+  // Plan 020, unit PA2 (named edit; was on a5p4, which now reveals ST-F-028 in full): on a5p5, a future page with one
+  // period, so the page fact stays "separate-page-piece" as the case was written.
+  it("flood ST-F-028 on a5p5: the each-factor route complete once ST-F-001, 008, 011 and 014 are observed; the connections-first route complete at once (c8)", () => {
     const entries = fixture("claims-flood-synthetic").entries();
     let states = unevidenced(deriveClaimStates(entries, FLOOD_CLAIM_MAP)!, "ST-F-028");
     const exp = deriveExperiences(entries, FLOOD_CLAIM_MAP)!;
-    const at = () => claim(deriveClaimsWithinReach(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, states, exp, "a5p4"), "ST-F-028");
+    const at = () => claim(deriveClaimsWithinReach(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, states, exp, "a5p5"), "ST-F-028");
     expect(at().anyOf[0]!.routes.find((r) => r.route === "each-factor-first")!.edges.filter((e) => e.status !== "observed").map((e) => e.to)).toEqual(["ST-F-008", "ST-F-011"]);
     expect(at()).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["connections-first"] }], page: { reveals: "separate-page-piece" } });
     states = withClaimStated(withClaimStated(states, "ST-F-008"), "ST-F-011");

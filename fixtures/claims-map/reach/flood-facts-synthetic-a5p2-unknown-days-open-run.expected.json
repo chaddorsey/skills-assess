@@ -361,7 +361,10 @@
           "missing": [
             "time-period past"
           ],
-          "inFullOn": []
+          "inFullOn": [
+            "a3p4",
+            "a5p4"
+          ]
         },
         "outOfReachBecause": []
       },
@@ -384,7 +387,10 @@
           "missing": [
             "time-period past; future"
           ],
-          "inFullOn": []
+          "inFullOn": [
+            "a3p4",
+            "a5p4"
+          ]
         },
         "outOfReachBecause": []
       },
@@ -662,7 +668,10 @@
           "missing": [
             "time-period future"
           ],
-          "inFullOn": []
+          "inFullOn": [
+            "a3p4",
+            "a5p4"
+          ]
         },
         "outOfReachBecause": [
           {
@@ -767,7 +776,9 @@
           "missing": [
             "time-period future"
           ],
-          "inFullOn": []
+          "inFullOn": [
+            "a5p4"
+          ]
         },
         "outOfReachBecause": []
       },

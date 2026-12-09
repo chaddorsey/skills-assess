@@ -307,6 +307,11 @@ export const FRAME_VARIABLES = [
 ] as const;
 export type FrameVariable = (typeof FRAME_VARIABLES)[number];
 
+// Plan 020, unit WF1 (docs/completion/020-WF1.md): the variables one run cannot test, because each is one value for
+// the whole map; a page with one as its target compares RUNS (the wind page, a2p4). Read by the facts' fair test
+// (apps/activity/src/engine/facts/compare.ts) and the causal policy's rows 2–4.
+export const ACROSS_RUN_TARGETS: readonly FrameVariable[] = ["wind-speed"];
+
 export const FRAME_OUTCOMES = ["spread", "burned-area", "intensity"] as const;
 export type FrameOutcome = (typeof FRAME_OUTCOMES)[number];
 
@@ -332,7 +337,7 @@ export type EvidenceRefKind = (typeof EVIDENCE_REF_KINDS)[number];
 // In this pass only `run` can be filled (plan KE6). `run` is the 1-based run
 // number of RunRecord.run (evidence.ts). `runPoint`, `graph` and `snapshot` are
 // reserved: they carry no fields yet, and whichever unit first fills one
-// defines them.
+// defines them. (`runPoint` is defined by plan 020 PA4: below.)
 //
 // Plan 016, unit L6c (b) (the owner, 2026-12-07: "yes on evidence as pointing to saved item (this will include
 // annotated snapshots from runs among other things)"): `item` names a SAVED item by its id (`saved` entry `item`,
@@ -340,9 +345,18 @@ export type EvidenceRefKind = (typeof EVIDENCE_REF_KINDS)[number];
 // purpose: a saved item is today a run or a moment (SAVED_ITEM_KINDS), and later may be an annotated snapshot; the
 // reference stays `{kind, item}` and the record's check decides, per item kind, what may be cited
 // (apps/activity/src/evidence/statement.ts). Flood's and wildfire's own runs are still cited as `run`, unchanged.
+//
+// Plan 020, unit PA4 (plan 018 D2, approved: "A run cut or paused after a seen-enough moment for the statement's claim
+// may be cited, labelled differently (W15), recorded with the reserved `EvidenceRef` kind `runPoint`"; the owner's
+// answer of 2026-12-08: the picker "offers the paused or cut run that raised the card, labelled unfinished"): PA4 is
+// the first unit to fill `runPoint`, so it defines it. An UNFINISHED run of the page's own simulation, which has no run
+// number (run numbers are given in order of completion, apps/activity/src/evidence/runs.ts `deriveRunCores`):
+// `startedSeq` is the seq of the entry that opened the run (as a saved item's), `atSeq` the seq of the entry the cited
+// point is read from: the pause the card was posed at while the run stays open, or the entry that ended the run when it
+// was cut (Restart, Reload, a load of the page). A run that later completes is cited as `run`, never as `runPoint`.
 export type EvidenceRef =
   | { readonly kind: "run"; readonly run: number }
-  | { readonly kind: "runPoint" }
+  | { readonly kind: "runPoint"; readonly startedSeq: number; readonly atSeq: number }
   | { readonly kind: "graph" }
   | { readonly kind: "snapshot" }
   | { readonly kind: "item"; readonly item: string };

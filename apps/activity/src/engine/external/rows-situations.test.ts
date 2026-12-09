@@ -233,7 +233,10 @@ describe("the page's mount of the Lab's rows (features/engine.ts mountSituations
     expect(out?.name).toBe("situations");
     expect([(debug.floodChooser as { reader: string }).reader, (debug.floodChooser as { drafts: boolean }).drafts]).toEqual(["lab", false]);
     out!.dispose();
-    expect(mount(`${ALL.replace("&tiers=1", "")}&drafts=1`).debug.floodChooserRefused).toBe("situations=1 is refused: it needs tiers=1 as well");
+    // Plan 020, unit PA2 (named edit; was the same URL without "&tiers=0", refused for want of tiers=1): situations=1
+    // now implies tiers=1 unless the URL names it, so the missing switch is named off.
+    expect(mount(`${ALL.replace("&tiers=1", "&tiers=0")}&drafts=1`).debug.floodChooserRefused).toBe("situations=1 is refused: it needs tiers=1 as well");
+    expect(mount(`${ALL.replace("&tiers=1", "")}&drafts=1`).debug.floodChooserRefused).toBeUndefined();
     expect(mount(`${ALL}&drafts=1&model=recorded:x`).debug.floodChooserRefused).toBe("situations=1 is refused with model=: the page takes one source, the situations table or a recorded file");
   });
 });

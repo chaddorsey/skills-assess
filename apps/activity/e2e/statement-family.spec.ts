@@ -302,7 +302,8 @@ test.afterAll(() => {
   console.log(`STATEMENT-FAMILY-NOTES ${JSON.stringify(notes)}`);
 });
 
-test("A2P5 with the family: the chick poses ST-W-012 on a sign; the pick opens the card; wonder, run base and top, disagree citing that run", async ({ page }) => {
+// Plan 020, unit PA2 (named edit): signs=1 is RETIRED (the owner's fix 5, "And do 5's suggestions."; docs/completion/020-PA2.md): the switch is an inert no-op, so this path cannot be reached from a page's URL. Skipped; its code is kept for a later removal.
+test.skip("A2P5 with the family: the chick poses ST-W-012 on a sign; the pick opens the card; wonder, run base and top, disagree citing that run", async ({ page }) => {
   test.setTimeout(3 * RUN_LIMIT_MS);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
