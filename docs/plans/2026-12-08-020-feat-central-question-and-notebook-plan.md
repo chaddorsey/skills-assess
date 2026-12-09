@@ -265,3 +265,7 @@ How the orchestrator reads it:
 - **Order:** CC1 follows NB1, because both move the card out of or within the left column.
 - **Open reading:** "to the right of the notebook" and "upper-right of the screen" could mean two different places.
   The best guess is the upper right of the screen, beside the notebook when it is wide. The owner is asked to confirm.
+
+**The owner's answer on placement (2026-12-08, verbatim):** "b -- the notebook stays where it is; the cards appear to the right of the notebook sidebar, at the top of that space but under the main question, yes."
+
+So in CC1 the claim cards sit just right of the notebook sidebar, at the top of that space (the top-left of the simulation area), beneath the central question. The notebook does not move.
