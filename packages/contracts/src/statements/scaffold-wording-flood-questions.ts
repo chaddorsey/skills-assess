@@ -14,4 +14,5 @@ export const FLOOD_QUESTION_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CQ-choose-link","status":"approved","text":"Not sure? Choose a question to investigate","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CQ-save","status":"approved-reuse","text":"Save","parts":[],"statement":null,"placeConfirmed":true},
   {"id":"W-CQ-change","status":"approved","text":"Change question","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CQ-earlier","status":"draft","text":"Earlier questions","parts":[],"statement":null,"placeConfirmed":false},
 ];
