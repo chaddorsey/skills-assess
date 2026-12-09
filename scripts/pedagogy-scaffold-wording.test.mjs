@@ -368,13 +368,14 @@ import { NOTEBOOK_TS_OUT } from './pedagogy-scaffold-wording.mjs';
 // (was: all four 'draft', the tabs "Claims" and "Runs").
 test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; their table is rowLine of each; the check refuses a withdrawn row, a bad id and a repeated id', () => {
   const d = doc();
-  assert.deepEqual(d.notebook.map((r) => [r.id, r.status, r.section, r.text]), [
+  // Plan 020, unit RN1: the run cards' draft rows (W-NB-rc-*) follow the four; their own test is below.
+  assert.deepEqual(d.notebook.filter((r) => !r.id.startsWith('W-NB-rc-')).map((r) => [r.id, r.status, r.section, r.text]), [
     ['W-NB-tab-claims', 'approved', 'W-NB', 'My claims'], // was ['W-NB-tab-claims', 'draft', 'W-NB', 'Claims']
     ['W-NB-tab-runs', 'approved', 'W-NB', 'My runs'], // was ['W-NB-tab-runs', 'draft', 'W-NB', 'Runs']
     ['W-NB-expand', 'approved', 'W-NB', 'Open the notebook wide'], // was 'draft'
     ['W-NB-collapse', 'approved', 'W-NB', 'Put the notebook back at the side'], // was 'draft'
   ]);
-  for (const r of d.notebook) assert.match(r.approvedBy.answer, /go with my claims and runs and the draft for the other two and merge now/);
+  for (const r of d.notebook.filter((r) => !r.id.startsWith('W-NB-rc-'))) assert.match(r.approvedBy.answer, /go with my claims and runs and the draft for the other two and merge now/);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink]) assert.ok(list.every((r) => !r.id.startsWith('W-NB-')));
   const ts = read(NOTEBOOK_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.notebook.map(rowLine));
@@ -473,4 +474,24 @@ test('CX1: the context rows are 74 drafts (52 slide and control rows, 22 alt tex
   mut((x) => { x.context.push({ ...x.context[0] }); }, /row id W-CX-back appears twice/);
   mut((x) => { x.context[5].text = 'Rivers, people'; }, /text and parts are not what the draft cell holds/);
   mut((x) => { x.context = {}; }, /context is not a list/);
+});
+
+// Plan 020, unit RN1 (docs/completion/020-RN1.md): the run cards' and the wide Runs tab's words, rows W-NB-rc-*, under
+// the notebook's key (so the generator is unchanged): all drafts, each its draft cell's words, citing the owner's
+// words; in the notebook's table and in no other.
+test('RN1: the run-card rows are 37 drafts W-NB-rc-*, after the four notebook rows, in the notebook table only', () => {
+  const d = doc();
+  const rc = d.notebook.filter((r) => r.id.startsWith('W-NB-rc-'));
+  assert.equal(rc.length, 37);
+  assert.deepEqual(d.notebook.slice(0, 4).map((r) => r.id), ['W-NB-tab-claims', 'W-NB-tab-runs', 'W-NB-expand', 'W-NB-collapse']);
+  for (const r of rc) {
+    assert.equal(r.status, 'draft', r.id);
+    assert.equal(r.section, 'W-NB', r.id);
+    assert.equal(r.a, `"${r.text}"`, r.id);
+    assert.match(r.source, /The owner, 2026-12-08, verbatim/, r.id);
+  }
+  const ts = read(NOTEBOOK_TS_OUT);
+  for (const r of rc) assert.ok(ts.includes(rowLine(r)), r.id);
+  for (const f of [TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-NB-rc-'), f);
+  assert.deepEqual(checkTable(d), []);
 });
