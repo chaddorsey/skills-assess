@@ -60,6 +60,17 @@ test("pa4: a card posed at a pause past the peak lets the student cite that run"
   await expect.poll(() => floodFrame(page).evaluate(() => !!(window as any).sim?.dataReady), { timeout: LOAD_MS, intervals: [1000] }).toBe(true);
   await expect(start).toBeEnabled({ timeout: LOAD_MS });
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
+  // Plan 024 unit AP4's sweep (named edit; not caused by AP4): context=1 has been in flood's profile since plan 020 CX2,
+  // so a1p7's deck is up on entry for a fresh record and covers the bar. Dismissed with Start Exploring, as
+  // pa2-pages.spec.ts does. With tour=1 (plan 024, round 4, FR-tour) the a1p7 tour then plays; the student's first act
+  // below stops it, as any student act does. Was: no dismissal.
+  {
+    const deck = page.getByTestId("context");
+    if (await deck.waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false)) {
+      await page.getByTestId("context-start").click();
+      await expect(deck).toHaveCount(0);
+    }
+  }
 
   // a1p7's run: heavy, long, medium (PAGES.md 383).
   await slideTo(page, sim, "rain-intensity", "Heavy");
