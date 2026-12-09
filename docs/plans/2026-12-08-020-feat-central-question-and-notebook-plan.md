@@ -581,3 +581,54 @@ AP2 (`ap2`) and PA3 (`pa3`) are merged into flood-engine. Both merges were clean
 - The merge of flood-engine into `main` waits for that answer.
 
 Named spec edit `c886b8b`: `pa2-pages.spec.ts` dismisses the context deck, which `context=1` (in flood's profile since CX2) opens on entry.
+
+## Owner's decisions review, round 3 (2026-12-09, verbatim)
+
+> Decisions review: answers (untouched items = best guess)
+> G-2: CHANGED to "As captions on tour steps (reverses the wordless-tour rulings; only 4 pages)"
+> W-FR-a2p1-frame: CHANGED to "b. 'Try different storms. What changes how big the flood gets?'" — NOTE: Combine: "Every storm is different. What changes how big the flood gets?"
+> W-CQ-vars: CHANGED to "Change" — NOTE: "What will you do to investigate?"
+
+Every other item takes its best guess. The round-3 items are on the decisions page (`review/index.html`, round 3). How the orchestrator reads them:
+
+**Framing (F1 sheet, `docs/pedagogy/review/framing-flood-2026-12-09.md`)**
+- **G-1 A.** The frame line goes on the question card.
+- **G-2 B, the owner's change.** Affordance lines are captions on tour steps. This knowingly reverses plan 009 amendment 12 and plan 019 OD11 ("wordless only while a page's tour plays"; "no new words"), but only for approved `W-FR-*` caption rows, never free text.
+  - Consequence the orchestrator reads: tours exist on a1p7, a2p6, a4p5 and a5p5 only, behind `tour=1`, which is not in flood's profile. Pages without a tour (a2p1, a3p4, a5p2) therefore get no affordance lines unless a later decision adds tours there.
+  - The invitations (G-3 A) still carry the a3p4 and a5p5 "Past/Present" lines.
+- **G-3 A.** A one-time caption beside the Maps tab, plus the line on the question card.
+- **G-4 A.** Page cards gain the activity's question card.
+- **Words.** Every W-FR draft is approved at its best guess, except a2p1's frame. The owner combined the two drafts into: "Every storm is different. What changes how big the flood gets?"
+  - H-a4: both frames, a4p5's first.
+  - W-FR-a5p2: as drafted.
+  - The a5p5 lines: all four.
+  - Open page: slide 2 changed to the "To explore your question, …" form, and the three lines added.
+
+**Open page and cards**
+- **W-CT words approved:** "Test this", "Put this idea in your own words", "The card said:", "Save", "Cancel".
+- **W-CQ-bring-here approved:** "Bring here".
+- **W-CQ-vars-prompt approved with the owner's text:** "What will you do to investigate?". The chips are approved.
+- **OX3 keyword table:** approved as drafted.
+- **OX4-assoc:** narrow "associated" to claims sharing a cause, or counterparts of claims the student holds.
+- **OX4-fade:** the same rule as on activity pages.
+- **OX4-point:** once per visit, as built.
+- **CC1-dock:** keep as built.
+
+**Page combines**
+- **PA3-H2:** re-pin H2 to `3fd1b93b…`.
+- **PA3-cap:** leave at 4.
+- **PA3-perm:** leave it.
+- **PA3-old:** keep (old records are read as their own page).
+- **PA3-a5p2:** a5p2 stays separate (confirmed).
+
+**Smaller items**
+- **CG2:** keep as built.
+- **CG-05:** leave ST-F-026 unreachable on those pages.
+- **CLAIM_SEEN:** add the five claims. The orchestrator re-pins H2 if every difference traces to those five claims (the same condition the owner set for RP-12). Any other difference is a bail-out to the owner.
+- **WF-a2p4:** draft a version about runs for the owner's approval.
+- **SHELF:** raise the limit a little.
+- **RS3-limits:** fix both as a small unit after this wave.
+
+## H2 re-pinned to 3fd1b93b (2026-12-09)
+
+**H2 is re-pinned to `3fd1b93b86407ea30d937dfc3a98ff34dbd2f6fd`** (owner, round 3, PA3-H2). It was measured on flood-engine at `5b667ff`, which equals PA3's measurement in `pa3-root`. The decomposition is in `docs/completion/020-PA3.md`. The previous pin was `646a7c5f…`.
