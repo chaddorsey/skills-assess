@@ -82,20 +82,27 @@ describe("OX6's completion metric: Bring here on the open page", () => {
     expect(broughtFrom(r.entries(), "claim-1")).toEqual(["claim-2"]);
   });
 
-  it("the button: the draft words W-CQ-bring-here, marked; the row is a draft under questionWords, not claimCards", () => {
+  // Named edit (plan 020, "Owner's decisions review, round 3 (2026-12-09, verbatim)", item W-CQ-bring-here: approved
+  // as drafted): the row is approved, so the button shows its words unmarked (was: the draft words, "[draft]" and
+  // data-wording="draft").
+  it("the button: the approved words W-CQ-bring-here, unmarked; the row is under questionWords, not claimCards", () => {
     const r = withPast();
     mount(r, OPEN, "open");
     const b = bringOn("claim-1")!;
-    expect(b.textContent).toBe("Bring here [draft]");
-    expect(b.dataset.wording).toBe("draft");
-    expect(FLOOD_QUESTION_WORDS.find((x) => x.id === "W-CQ-bring-here")).toMatchObject({ status: "draft", text: "Bring here" });
+    expect(b.textContent).toBe("Bring here");
+    expect(b.dataset.wording).toBeUndefined();
+    expect(FLOOD_QUESTION_WORDS.find((x) => x.id === "W-CQ-bring-here")).toMatchObject({ status: "approved", text: "Bring here" });
   });
 
-  it("not without drafts=1 (the row is a draft): the past card is as before", () => {
+  // Named edit (plan 020, round 3, item W-CQ-bring-here approved): the row is no longer a draft, so drafts=1 is not
+  // needed; without it the past card offers "Bring here", unmarked (was: refused without drafts=1, the past card as before).
+  it("without drafts=1 (the row is approved): the past card offers Bring here, unmarked", () => {
     const r = withPast();
     mount(r, OPEN.replace("&drafts=1", ""), "open");
     expect(q('[data-testid="claim-past-card"][data-claim="claim-1"]')).not.toBeNull();
-    expect(qa('[data-testid="claim-bring-here"]')).toEqual([]);
+    const b = bringOn("claim-1")!;
+    expect(b.textContent).toBe("Bring here");
+    expect(b.dataset.wording).toBeUndefined();
   });
 
   it("not on an activity page: a3p4's past card is as before", () => {

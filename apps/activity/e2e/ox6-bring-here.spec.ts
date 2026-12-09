@@ -6,7 +6,8 @@
 // runs only.
 //
 //  1. A2P1: a claim with a saved run attached (evidence on its own page).
-//  2. The open page: "Past activities" opened; the a2 card with "Bring here [draft]". Picture 01.
+//  2. The open page: "Past activities" opened; the a2 card with "Bring here" (unmarked: W-CQ-bring-here approved, plan
+//     020 round 3). Picture 01.
 //  3. Bring here: one new thinking entry on `open`, version 1 of claim-2, think form, from claim-1, no evidence; claim-1's
 //     entries unchanged; claim-2 pinned with no chip; the past card no longer offers it. Picture 02.
 //  4. A reload: the same.
@@ -101,8 +102,10 @@ test("OX6: Bring here copies a past claim onto the open page as a new I think, w
   const pastCard = page.locator('[data-testid="claim-past-card"][data-claim="claim-1"]');
   await expect(pastCard).toBeVisible();
   const bring = pastCard.getByTestId("claim-bring-here");
-  await expect(bring).toHaveText("Bring here [draft]");
-  await expect(bring).toHaveAttribute("data-wording", "draft");
+  // Named edit (plan 020, "Owner's decisions review, round 3 (2026-12-09, verbatim)", item W-CQ-bring-here: approved as
+  // drafted): unmarked (was "Bring here [draft]" with data-wording="draft").
+  await expect(bring).toHaveText("Bring here");
+  await expect(bring).not.toHaveAttribute("data-wording", "draft");
   await shoot(page, "01-open-past-card");
 
   // 3. Bring here.

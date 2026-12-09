@@ -1,12 +1,14 @@
 // Plan 021, unit OX9 (docs/completion/021-OX9.md): "Test this" on an answered pushed card, on flood A2P1 with notebook=1,
-// question=1 and drafts=1 (the W-CT rows are drafts).
+// question=1 and drafts=1. Named edit (plan 020, "Owner's decisions review, round 3 (2026-12-09, verbatim)", item W-CT:
+// the five W-CT rows approved as drafted): the W-CT words are approved and shown unmarked (was: "the W-CT rows are
+// drafts", shown marked only with drafts=1).
 //
 // The stored record is SEEDED before the load with one completed synthetic run on A2P1 (cc1-cards' seed), so that the
 // page may pose a card. The posing is made through the debug handle (flood has no engine); everything after it is the
 // student's.
 //
-//  1. Posed ST-F-005: no "Test this" while unanswered. The student presses Wonder and saves a prediction: "Test this
-//     [draft]" shows beside Close.
+//  1. Posed ST-F-005: no "Test this" while unanswered. The student presses Wonder and saves a prediction: "Test this"
+//     (unmarked, plan 020 round 3) shows beside Close.
 //  2. Pressed: the notebook's "My claims" tab is open; a new "I think" card is first in the pinned strip, its box empty
 //     and focused, the statement's approved words shown read only above it. Picture 01.
 //  3. The student writes and saves: one new `thinking` entry, version 1, think form, `from: "ST-F-005"`, their words
@@ -92,7 +94,9 @@ test("Test this: an answered pushed card opens an I think in the student's own w
   if (await skip.isVisible()) await skip.click();
   const testBtn = card.getByTestId("statement-test");
   await expect(testBtn).toBeVisible();
-  await expect(testBtn).toHaveText("Test this [draft]");
+  // Named edit (plan 020, round 3, item W-CT approved as drafted): unmarked (was "Test this [draft]").
+  await expect(testBtn).toHaveText("Test this");
+  await expect(testBtn).not.toHaveAttribute("data-wording", "draft");
 
   // 2. Pressed: My claims open, a new I think first in the pinned strip, empty and focused, the words read only.
   await testBtn.click();

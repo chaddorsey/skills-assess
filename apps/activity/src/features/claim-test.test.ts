@@ -52,19 +52,31 @@ const wonder = (): void => {
 };
 
 describe("the words (rows W-CT-*)", () => {
-  it("five rows, all draft; refused without drafts=1, naming them; with drafts=1 every word shown and marked", () => {
+  // Named edit (plan 020, "Owner's decisions review, round 3 (2026-12-09, verbatim)", item W-CT: W-CT-test,
+  // W-CT-prompt, W-CT-from, W-CT-save and W-CT-cancel approved as drafted): the five rows are approved, so every word is
+  // shown unmarked with or without drafts=1 (was: all draft, refused without drafts=1, marked with it). The all-or-nothing
+  // refusal is still checked, on the same rows with one made a draft again.
+  it("five rows, all approved; every word shown unmarked with or without drafts=1; a draft row is still refused without drafts=1, naming it", () => {
     expect(CLAIM_TEST_WORDS.map((r) => r.id)).toEqual([...CLAIM_TEST_WORD_IDS]);
-    for (const r of CLAIM_TEST_WORDS) expect(r.status, r.id).toBe("draft");
-    const off = claimTestWords("?notebook=1");
-    expect("refused" in off && off.refused).toBe("Test this is not offered: its words (W-CT-test, W-CT-prompt, W-CT-from, W-CT-save, W-CT-cancel) are proposed, not approved (shown only with drafts=1)");
-    const on = claimTestWords("?notebook=1&drafts=1");
-    expect("words" in on && on.words["W-CT-test"]).toEqual({ text: "Test this", draft: true });
-    expect("words" in on && on.words["W-CT-prompt"]).toEqual({ text: "Put this idea in your own words", draft: true });
+    for (const r of CLAIM_TEST_WORDS) expect(r.status, r.id).toBe("approved");
+    for (const search of ["?notebook=1", "?notebook=1&drafts=1"]) {
+      const got = claimTestWords(search);
+      expect("words" in got && got.words["W-CT-test"], search).toEqual({ text: "Test this", draft: false });
+      expect("words" in got && got.words["W-CT-prompt"], search).toEqual({ text: "Put this idea in your own words", draft: false });
+      expect("words" in got && got.words["W-CT-from"], search).toEqual({ text: "The card said:", draft: false });
+      expect("words" in got && got.words["W-CT-save"], search).toEqual({ text: "Save", draft: false });
+      expect("words" in got && got.words["W-CT-cancel"], search).toEqual({ text: "Cancel", draft: false });
+    }
+    const oneDraft = CLAIM_TEST_WORDS.map((r) => (r.id === "W-CT-from" ? { ...r, status: "draft" as const } : r));
+    const off = claimTestWords("?notebook=1", oneDraft);
+    expect("refused" in off && off.refused).toBe("Test this is not offered: its words (W-CT-from) are proposed, not approved (shown only with drafts=1)");
   });
 });
 
 describe('"Test this" on the statement card', () => {
-  it("shown only once the card is answered (Wonder here), beside Close, marked draft; hidden while the frame is open", () => {
+  // Named edit (plan 020, round 3, item W-CT approved as drafted): the button's words are unmarked (was: "Test this
+  // [draft]" and data-wording="draft").
+  it("shown only once the card is answered (Wonder here), beside Close, unmarked; hidden while the frame is open", () => {
     const { card } = mount();
     card.pose("ST-F-026");
     const b = tid<HTMLButtonElement>("statement-test")!;
@@ -74,8 +86,8 @@ describe('"Test this" on the statement card', () => {
     tid<HTMLButtonElement>("statement-frame-back")!.click();
     wonder();
     expect(b.hidden).toBe(false);
-    expect(b.textContent).toBe("Test this [draft]");
-    expect(b.dataset.wording).toBe("draft");
+    expect(b.textContent).toBe("Test this");
+    expect(b.dataset.wording).toBeUndefined();
     expect(b.nextElementSibling).toBe(tid("statement-close"));
   });
 
@@ -93,12 +105,30 @@ describe('"Test this" on the statement card', () => {
     expect(tid("statement-card")).toBeNull();
   });
 
-  it("without the W-CT words (no drafts=1) nothing is offered and the card's DOM is exactly a card never offered it", () => {
-    // Every W-CL row is approved, so the cards mount; the W-CT rows are drafts, and drafts=1 is off.
-    const search = "?sim=flooding-model&page=a2p1&facts=1&attach=1&notebook=1";
-    const { card, test, debug } = mount(search);
+  // Named edit (plan 020, round 3, item W-CT approved as drafted): the W-CT rows are approved, so drafts=1 no longer
+  // withholds "Test this" (was: "without the W-CT words (no drafts=1) nothing is offered"). The switch-off check is kept
+  // on the switch that still withholds it: without notebook=1 there are no claim cards, nothing is offered, and the card's
+  // DOM is exactly a card never offered it. A W-CT row made a draft again still refuses it (claimTestRefused).
+  it("without drafts=1 Test this is offered, unmarked; without notebook=1 nothing is offered and the card's DOM is exactly a card never offered it", () => {
+    {
+      const m = mount("?sim=flooding-model&page=a2p1&facts=1&attach=1&notebook=1");
+      expect(m.test).not.toBeNull();
+      expect(m.debug.claimTestRefused).toBeUndefined();
+      m.card.pose("ST-F-026");
+      wonder();
+      expect(tid("statement-test")!.textContent).toBe("Test this");
+      expect(tid("statement-test")!.dataset.wording).toBeUndefined();
+      // A W-CT row made a draft again: refused, with nothing offered.
+      const debug2: Record<string, unknown> = {};
+      const draftRows = CLAIM_TEST_WORDS.map((r) => (r.id === "W-CT-save" ? { ...r, status: "draft" as const } : r));
+      expect(mountClaimTest({ search: "?notebook=1", card: m.card, cards: m.words.cards!, notebook: null, debug: debug2, rows: draftRows })).toBeNull();
+      expect(debug2.claimTestRefused).toMatch(/^Test this is not offered/);
+      app.replaceChildren();
+      dock.replaceChildren();
+    }
+    const search = "?sim=flooding-model&page=a2p1&facts=1&attach=1";
+    const { card, test } = mount(search);
     expect(test).toBeNull();
-    expect(debug.claimTestRefused).toMatch(/^Test this is not offered/);
     card.pose("ST-F-026");
     wonder();
     expect(tid("statement-test")).toBeNull();
@@ -150,7 +180,8 @@ describe('the new "I think" card', () => {
     const box = tid<HTMLTextAreaElement>("claim-test-text", li)!;
     expect(box.value).toBe("");
     expect(document.activeElement).toBe(box);
-    expect(box.placeholder).toBe("Put this idea in your own words [draft]");
+    // Named edit (plan 020, round 3, item W-CT approved as drafted): the prompt is unmarked (was: "... [draft]").
+    expect(box.placeholder).toBe("Put this idea in your own words");
     expect(tid<HTMLButtonElement>("claim-test-save", li)!.disabled).toBe(true);
     expect(test!.status()).toEqual({ offered: true, testing: "ST-F-026" });
   });
