@@ -765,3 +765,13 @@ on it. An honest failure is a written reason with evidence, never a loosened met
 - The licences of iframe-phone, LabGrapher and Shutterbug as bundled in `vendor.js` (no banner; they
   are Concord projects). `vendor.js` is served locally and never published.
 - Whether port 5381 is free.
+
+## 13. Corrections (each with its evidence; read the sections above in their light)
+
+- **2026-12-09, after ER0 (orchestrator).** The count of incarnations with a graph is **19, not 20**
+  (sections 7.3 E and ER8 say 20; section 1 says "LabGrapher (7 pages)"). Evidence: section 1.1's own
+  table has 13 `bars` and 6 `line` rows; `incarnations.json` (checked against the Jade pages by
+  `scripts/er-incarnations.test.mjs`) has `bars` 13, `line` 6, `none` 5; `grep -l LabGrapher
+  upstream/evolution-readiness/interactives/models/*.coffee` finds 6 files. Seven pages load d3, but
+  `hawk-rabbit-brown` draws a `ColumnChart`. ER8 is measured against 19. The image count stands at 131
+  (two further files under `interactives/assets/images/` are `.DS_Store`).
