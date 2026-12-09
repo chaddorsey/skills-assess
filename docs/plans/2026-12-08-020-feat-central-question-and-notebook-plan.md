@@ -353,3 +353,10 @@ How the orchestrator reads it for CL1:
 - **Approved words.** "Still investigating", "I think" and "I claim" are the owner's own words, so they are APPROVED.
 - **Record.** The stance form (think or claim) is added to the claim's version entry as an optional field. Records
   without it read as today's.
+
+**Owner, 2026-12-08, verbatim (CL1):** "There should be a Make this a Claim button as soon as evidence is attached, so it's a conscious act."
+
+For CL1:
+- An "I think" statement becomes a claim only through a **"Make this a Claim"** button. That button appears as soon as evidence is attached.
+- Attaching evidence alone never converts the statement.
+- "Make this a Claim" is the owner's own wording, so it is APPROVED.
