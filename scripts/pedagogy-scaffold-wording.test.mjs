@@ -361,6 +361,30 @@ test('L8: the ask:link rows are 1 draft W-LK-*, outside every other list; their 
   mut((x) => { x.labLink = {}; }, /labLink is not a list/);
 });
 
+// Plan 020, unit NB1: the notebook's words (W-NB-*), under the document's own key `notebook`: all draft (the owner's
+// alone), checked by W0's rules, written to their own table; every other table and the review sheet unchanged.
+import { NOTEBOOK_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('NB1: the notebook rows are 4 draft W-NB-*, outside every other list; their table is rowLine of each; the check refuses a withdrawn row, a bad id and a repeated id', () => {
+  const d = doc();
+  assert.deepEqual(d.notebook.map((r) => [r.id, r.status, r.section, r.text]), [
+    ['W-NB-tab-claims', 'draft', 'W-NB', 'Claims'],
+    ['W-NB-tab-runs', 'draft', 'W-NB', 'Runs'],
+    ['W-NB-expand', 'draft', 'W-NB', 'Open the notebook wide'],
+    ['W-NB-collapse', 'draft', 'W-NB', 'Put the notebook back at the side'],
+  ]);
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink]) assert.ok(list.every((r) => !r.id.startsWith('W-NB-')));
+  const ts = read(NOTEBOOK_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.notebook.map(rowLine));
+  for (const f of [TS_OUT, COMMON_TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-NB-'), f);
+  assert.equal(build().notebookTs, ts);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.notebook[0]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-NB-tab-claims: a notebook row is withdrawn/);
+  mut((x) => { x.notebook[0].id = 'W-NB-Tab'; }, /row id "W-NB-Tab" is not W-NB-<name>/);
+  mut((x) => { x.notebook.push({ ...x.notebook[0] }); }, /row id W-NB-tab-claims appears twice/);
+  mut((x) => { x.notebook = {}; }, /notebook is not a list/);
+  mut((x) => { x.notebook[0].text = 'Ideas'; }, /W-NB-tab-claims: text and parts are not what the draft cell holds/);
+});
+
 // Plan 019, unit F3: the words of wildfire's glosses (W4-W-*), under the wildfire document's own key `glosses`: all draft
 // (the owner's alone), checked by W0's rules, written to their own table; the wildfire resource table unchanged.
 import { WILDFIRE_GLOSS_TS_OUT, renderWildfireGlossTs } from './pedagogy-scaffold-wording.mjs';
