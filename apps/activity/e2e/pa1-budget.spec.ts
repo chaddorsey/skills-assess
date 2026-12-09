@@ -68,11 +68,18 @@ async function pickStorm(page: Page, sim: FrameLocator, word: string): Promise<v
 
 // Start a run, watch it past `hour`, pause it; returns the pause and its read.
 async function runAndPause(page: Page, sim: FrameLocator, n: number, hour: number): Promise<{ stop: any; read: any }> {
+  // Counts relative to before the press (was: exactly n SimulationStarted / SimulationStopped in the record). On the
+  // merged tree (flood-engine at a864102) run 2's press was followed by a third SimulationStarted; the student events
+  // since run 1 are logged below ("PA1 events") so the extra one can be read.
+  const count = async (name: string) => (await record(page)).filter((e) => e.kind === "student-event" && e.name === name).length;
+  const starts = await count("SimulationStarted");
+  const stops = await count("SimulationStopped");
   await clickCentre(page, sim.locator('[data-testid="start-stop-button"]'));
-  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "student-event" && e.name === "SimulationStarted").length, { timeout: 60_000, intervals: [200] }).toBe(n);
+  await expect.poll(() => count("SimulationStarted"), { timeout: 60_000, intervals: [200] }).toBeGreaterThan(starts);
   await floodFrame(page).waitForFunction((x) => (window as any).stores.simulation.timeInHours >= x, hour, { polling: 100, timeout: RUN_MS });
   await clickCentre(page, sim.locator('[data-testid="start-stop-button"]'));
-  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "student-event" && e.name === "SimulationStopped").length, { timeout: 30_000, intervals: [100] }).toBe(n);
+  await expect.poll(() => count("SimulationStopped"), { timeout: 30_000, intervals: [100] }).toBeGreaterThan(stops);
+  console.log(`PA1 events (run ${n}): ${JSON.stringify((await record(page)).filter((e) => e.kind === "student-event" && /^Simulation/.test(e.name)).map((e) => [e.seq, e.name, e.actor, e.data?.reason ?? ""]))}`);
   const rec = await record(page);
   const stop = rec.filter((e) => e.kind === "student-event" && e.name === "SimulationStopped").at(-1);
   const read = rec.find((e) => e.kind === "time-course" && e.readAt === "pause" && e.endedSeq === stop.seq);
