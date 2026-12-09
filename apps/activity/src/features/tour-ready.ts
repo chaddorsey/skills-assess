@@ -34,6 +34,7 @@
 //    long the engine can be held off.
 import type { Point, Rect, Target } from "@hazbot/contracts";
 import type { Script } from "../sources/script/language";
+import { onOurPage } from "./page-anchors";
 
 export const READY_POLL_MS = 250;
 export const SETTLE_PX = 1;
@@ -69,11 +70,13 @@ const inside = (p: Point, r: Rect): boolean => p.x >= r.x && p.x <= r.x + r.widt
 
 // Where each target is now, as one check sees it: null if it does not resolve,
 // or (other than a surface target) resolves outside the frame.
+// Plan 021, unit OX5: an anchor on our page (a page anchor `page:<name>` or a model tab `model-tab:<tab>`,
+// features/page-anchors.ts `onOurPage`) is placed as a surface target is: it must resolve only. Was: only `surface`.
 export function placed(targets: readonly Target[], points: readonly (Point | null)[], frame: Rect): (Point | null)[] {
   return targets.map((t, i) => {
     const p = points[i] ?? null;
     if (!p) return null;
-    return t.kind === "surface" || inside(p, frame) ? p : null;
+    return t.kind === "surface" || (t.kind === "anchor" && onOurPage(t.id)) || inside(p, frame) ? p : null;
   });
 }
 
