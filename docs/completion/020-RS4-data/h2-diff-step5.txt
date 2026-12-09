@@ -1,0 +1,26 @@
+25 differences
+/pageClaims/a2p6 | LIST | -[] +['ST-F-012']
+/pageClaims/a3p4 | LIST | -[] +['ST-F-012']
+/pageClaims/a4p5 | LIST | -[] +['ST-F-012']
+/pageClaims/a5p2 | LIST | -[] +['ST-F-012']
+/pageClaims/a5p5 | LIST | -[] +['ST-F-012']
+/triggers/a1p7/seen-enough/fires | CHANGED | 171 -> 187
+/triggers/a2p1/seen-enough/fires | CHANGED | 951 -> 1039
+/triggers/a2p6/seen-enough/fires | CHANGED | 258 -> 348
+/triggers/all/seen-enough/fires | CHANGED | 3748 -> 3942
+/seenHow/a1p7/natural end | CHANGED | 123 -> 129
+/seenHow/a1p7/pause | CHANGED | 31 -> 34
+/seenHow/a1p7/cut | CHANGED | 17 -> 24
+/seenHow/a2p1/natural end | CHANGED | 338 -> 358
+/seenHow/a2p1/pause | CHANGED | 288 -> 322
+/seenHow/a2p1/cut | CHANGED | 325 -> 359
+/seenHow/a2p6/pause | CHANGED | 94 -> 120
+/seenHow/a2p6/natural end | CHANGED | 88 -> 131
+/seenHow/a2p6/cut | CHANGED | 76 -> 97
+/s4Variant/proposed/fires | CHANGED | 2186 -> 2274
+/s4Variant/refined/fires | CHANGED | 1175 -> 1252
+/positionsAtExit/a2p6/ST-F-012 | ADDED | {"P0": 71, "P1": 60, "P2": 84, "P3": 5, "P4": 16, "P5": 45}
+/positionsAtExit/a3p4/ST-F-012 | ADDED | {"P0": 142, "P1": 21, "P2": 92, "P3": 26}
+/positionsAtExit/a4p5/ST-F-012 | ADDED | {"P0": 67, "P1": 36, "P2": 156, "P3": 36}
+/positionsAtExit/a5p2/ST-F-012 | ADDED | {"P0": 70, "P1": 11, "P2": 44, "P3": 159}
+/positionsAtExit/a5p5/ST-F-012 | ADDED | {"P0": 92, "P1": 38, "P2": 96, "P3": 66}

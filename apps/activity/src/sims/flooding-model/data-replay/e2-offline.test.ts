@@ -160,14 +160,22 @@ const ft2TriadPoseable = (page: string, id: string): boolean => {
 // Reach's page fact depends only on the map and the page (reach.ts pageFact), so it is cached across students.
 const PAGE_REVEAL = new Map<string, string>();
 
-// ---- Seen-enough groups: B1's (b1-replay.test.ts CLAIM_SEEN; B1-replay.md section 2), unchanged.
+// ---- Seen-enough groups: B1's (b1-replay.test.ts CLAIM_SEEN; B1-replay.md section 2), unchanged, plus five.
+// Plan 020, unit RS4 (the owner's decisions review, round 3, 2026-12-09, item CLAIM_SEEN: "add the five claims";
+// docs/completion/020-RS4.md): + ST-F-012 E, ST-F-013 E, ST-F-016 A, ST-F-017 B, ST-F-033 B, the claim records unit
+// CG2 entered, each with its reveal record's `seenEnough` (docs/pedagogy/store/authored/reveal-flood.json), derived as
+// B1's were: from the record's `read` (ST-F-013 reads the gauges as ST-F-011 does: E; ST-F-033 reads one run's map past
+// the peak while it floods, as ST-F-001: B) or, for a see-counterpart record, its counterpart's (ST-F-012 -> ST-F-013,
+// ST-F-016 -> ST-F-014 A, ST-F-017 -> ST-F-033), as ST-F-002 takes ST-F-001's. Before RS4 the harness counted stances on
+// them as "a claim no run here can show". scripts/pedagogy-seen-enough.test.mjs checks the table against the records.
 type Group = "A" | "B" | "C" | "D" | "E";
 const GROUPS: readonly Group[] = ["A", "B", "C", "D", "E"];
 const CLAIM_SEEN: Readonly<Record<string, Group>> = {
   "ST-F-001": "B", "ST-F-002": "B", "ST-F-004": "A", "ST-F-005": "A", "ST-F-006": "A", "ST-F-008": "A",
-  "ST-F-009": "C", "ST-F-010": "E", "ST-F-011": "E", "ST-F-014": "A", "ST-F-015": "D", "ST-F-019": "A",
-  "ST-F-020": "E", "ST-F-021": "A", "ST-F-023": "A", "ST-F-026": "D", "ST-F-027": "A", "ST-F-028": "A",
-  "ST-F-029": "E", "ST-F-030": "A", "ST-F-031": "A", "ST-F-032": "C",
+  "ST-F-009": "C", "ST-F-010": "E", "ST-F-011": "E", "ST-F-012": "E", "ST-F-013": "E", "ST-F-014": "A",
+  "ST-F-015": "D", "ST-F-016": "A", "ST-F-017": "B", "ST-F-019": "A", "ST-F-020": "E", "ST-F-021": "A",
+  "ST-F-023": "A", "ST-F-026": "D", "ST-F-027": "A", "ST-F-028": "A", "ST-F-029": "E", "ST-F-030": "A",
+  "ST-F-031": "A", "ST-F-032": "C", "ST-F-033": "B",
 };
 // A claim is revealable here when it has a seen-enough group. ST-F-034 to 036 have none the logs can show (the
 // water-table line is not logged; runoff and the levee-as-bank are not modelled). Whether its produced heading can be

@@ -90,6 +90,9 @@
 //  - `counterclaims`: the statements the counterclaim card can pose on the page (plan 020 PW1, `prove=1`; on the
 //    page, `floodCounterable(page)`, which this module does not import: it reaches the engine's situation table).
 //  The dashboard (reporting/dashboard/pipeline.ts `offerFor`) infers each from the record.
+//  Plan 020, unit RS4 (decisions review round 3, item RS3-limits; docs/completion/020-RS4.md): the offline replay now
+//  infers them too, with the dashboard's function (pipeline.ts `floodSwitchesOf`, also `statements` and `thinking`),
+//  merged over the records on a page. Every repository fixture shows no switch, so it still gets `floodOffer(page)`.
 
 //
 // Plan 020, unit PA3 (the owner's "agree on the combines"; docs/completion/020-PA3.md): a4p7 and a5p4 are retired into
