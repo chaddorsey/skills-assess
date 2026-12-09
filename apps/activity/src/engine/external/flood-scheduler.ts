@@ -153,6 +153,12 @@
 //    recorded in docs/completion/020-PA1.md; the alternative (R-prove counted under the cap) was rejected because the
 //    owner gave it a budget of its own and its own timing (after the visit's last card, in the next quiet gap).
 //    Own-first ordering does not reorder it: it is not a card, and its priority 8 keeps it last.
+//  - OPTION (a) (merged with PW1; the orchestrator's best guess under the owner's "use your best guesses to proceed",
+//    plan 020 on flood-engine): when the budget would deliver an R-card for claim C and an R-prove for C is pending and
+//    due at that moment (its own timing, without the gap after the last card: never while a run is open, never before
+//    the run's close), the R-card is suppressed "replaced by the counterclaim" and the counterclaim is carried in its
+//    place, as the run's card: it uses the run's card and move, the visit's cap and the visit's one counterclaim. If
+//    the page refuses the counterclaim, the R-card goes as before.
 //  - FIX 4, OWN CLAIMS BEFORE REPEATS. With the option `claimOrder` (createFloodScaffold gives flood-situations.ts
 //    floodClaimOrder unless `ownClaimsFirst: false`; wildfire's and the Lab's schedulers give none), in D5's
 //    "priority" order, among the candidates due at one time, the CARDS come first (as the rows' priorities already
@@ -213,7 +219,10 @@ export type FloodSuppression =
   // Plan 020, unit PW1.
   | "budget: one counterclaim already this visit"
   | "a card for the same claim this visit"
-  | "answered unaided first";
+  | "answered unaided first"
+  // Plan 020, unit PA1 merged with PW1 (option (a), the orchestrator's best guess under the owner's "use your best
+  // guesses to proceed"): the R-card's place was taken by the counterclaim for the same claim.
+  | "replaced by the counterclaim";
 
 export interface FloodDecision {
   readonly candidate: FloodCandidate;
@@ -378,6 +387,15 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     }
     return t;
   };
+  // Plan 020, unit PA1 merged with PW1, option (a): a counterclaim's due time WITHOUT the gap after the visit's last card
+  // (it is due "at that moment" when it would take the card's place).
+  const proveDueAsCard = (x: Pending): number | null => {
+    const saved = lastCardAt;
+    lastCardAt = null;
+    const t = dueOf(x);
+    lastCardAt = saved;
+    return t;
+  };
   // Plan 019, unit F4c: the held candidate's due time.
   const holdDue = (): number | null => {
     if (quietHold === null) return null;
@@ -512,6 +530,8 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     const out: FloodDecision[] = [];
     const taken = new Set<Pending>();
     for (const { x, t } of due) {
+      // Plan 020, unit PA1 merged with PW1: a counterclaim already decided in an R-card's place (option (a)).
+      if (taken.has(x)) continue;
       // Plan 020 PW1: a counterclaim is checked again at its turn: a card delivered just before it (same call) names its
       // claim or counterpart (dropped), or starts a new quiet gap (left pending).
       if (isProve(x.c)) {
@@ -524,6 +544,33 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         if (now === null || now > at) continue;
       }
       taken.add(x);
+      // Plan 020, unit PA1 merged with PW1, OPTION (a): an R-card the budget would deliver, for a claim whose counterclaim
+      // (R-prove, same claim) is pending and due at this moment, gives its place to the counterclaim: the R-card is
+      // suppressed "replaced by the counterclaim", and the counterclaim is carried (PW1's bottom-right card) as the
+      // run's card: it uses the run's card and move, the visit's cap, and the visit's one counterclaim. If the page
+      // refuses the counterclaim, the R-card goes as before.
+      if (x.c.row === "R-card" && x.c.claim !== null && !(usesMoves(x.c) && visitMoves >= maxVisitMoves) && !(usesMoves(x.c) && delivered >= dec.d4.maxMoves) && !(cards >= dec.d4.maxCards) && proves < maxProves) {
+        const p = pend.find((y) => isProve(y.c) && y.c.claim === x.c.claim && !taken.has(y));
+        const pt = p === undefined ? null : proveDueAsCard(p);
+        if (p !== undefined && pt !== null && pt <= at) {
+          const carried = carry === undefined ? true : carry(p.c, key(p.c));
+          if (carried === true) {
+            taken.add(p);
+            out.push(decide(x.c, "suppressed", "replaced by the counterclaim", t));
+            delivered++;
+            visitMoves++;
+            cards++;
+            proves++;
+            lastCardAt = t;
+            cardClaims.add(x.c.claim);
+            quietHold = null;
+            out.push(decide(p.c, "delivered", null, t));
+            continue;
+          }
+          taken.add(p);
+          out.push(decide(p.c, "refused", null, t));
+        }
+      }
       if (usesMoves(x.c) && visitMoves >= maxVisitMoves) out.push(decide(x.c, "suppressed", "budget: the visit's cap of moves already reached", t));
       else if (usesMoves(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", movesFull(), t));
       else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", cardsFull(), t));

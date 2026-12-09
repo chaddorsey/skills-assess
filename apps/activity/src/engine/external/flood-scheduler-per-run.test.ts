@@ -329,3 +329,40 @@ describe("the revisit spacing (the owner: \"1) yes\"; FloodSituationsOptions.rev
     expect(first.triggerSeq).toBeLessThan(run2!);
   });
 });
+
+describe("option (a): a counterclaim takes the R-card's place (the orchestrator's best guess, plan 020 on flood-engine)", () => {
+  const prove = (claim: string, e: EvidenceEntry): FloodCandidate => ({ ...display(claim, e), row: "R-prove", situation: "PW", move: "pose:counterclaim", points: [] }) as FloodCandidate;
+  it("after the run's close: the R-card is suppressed 'replaced by the counterclaim' and the counterclaim is the run's card", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit();
+    start(10_000);
+    const e = end(70_000, (x) => [card("ST-F-005", x), card("ST-F-008", x), prove("ST-F-005", x)]);
+    expect(show(s.deliver(e.at + Q))).toEqual(["R-card ST-F-005 suppressed: replaced by the counterclaim", "R-prove ST-F-005 delivered", "R-card ST-F-008 suppressed: budget: one card already this run"]);
+    // It used the run's card: the next run's card is free.
+    start(100_000);
+    const e2 = end(160_000, (x) => [card("ST-F-006", x)]);
+    expect(show(s.deliver(e2.at + Q))).toEqual(["R-card ST-F-006 delivered"]);
+  });
+
+  it("not while the run is open (a pause past the peak): the plain R-card goes, and PW1's rule drops the counterclaim", () => {
+    PAGE = "a2p1";
+    const { s, observe, start } = visit();
+    start(10_000);
+    const p = ev(60_000, "SimulationStopped");
+    observe(p, [{ trigger: "paused-past-peak", seq: p.seq } as FloodTriggerFired], [card("ST-F-005", p), prove("ST-F-005", p)]);
+    expect(show(s.deliver(p.at + Q))).toEqual(["R-card ST-F-005 delivered"]);
+    const cut = ev(90_000, "SimulationEnded", "system");
+    observe(cut, [{ trigger: "run-cut", seq: cut.seq, startedSeq: 2 } as unknown as FloodTriggerFired]);
+    const out: string[] = [];
+    for (let t = s.nextDue(); t !== null; t = s.nextDue()) out.push(...show(s.deliver(t)));
+    expect(out).toEqual(["R-prove ST-F-005 suppressed: a card for the same claim this visit"]);
+  });
+
+  it("a counterclaim the page refuses leaves the R-card to go as before", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit();
+    start(10_000);
+    const e = end(70_000, (x) => [card("ST-F-005", x), prove("ST-F-005", x)]);
+    expect(show(s.deliver(e.at + Q, (c) => c.row !== "R-prove"))).toEqual(["R-prove ST-F-005 refused", "R-card ST-F-005 delivered"]);
+  });
+});
