@@ -2,6 +2,7 @@ import { CONTENT_PIECES, type EvidenceEntry } from "@hazbot/contracts";
 import { openingLinkProblem, openingProblem } from "./opening";
 import type { ContentLine } from "./content";
 import { noteLinkProblem, noteProblem } from "./note";
+import { questionProblem } from "./question";
 import { rationaleLinkProblem, rationaleProblem } from "./rationale";
 import { savedRunLinkProblem, savedRunProblem } from "./saved";
 import { statementLinkProblem, statementProblem } from "./statement";
@@ -83,6 +84,9 @@ export function parseExport(text: string): { entries: EvidenceEntry[]; content: 
     // Plan 019, N1: a note on a saved item (note.ts).
     const note = noteProblem(entry) ?? noteLinkProblem(entry, out);
     if (note !== null) throw new Error(`line ${i + 1}: note entry refused: ${note}`);
+    // Plan 020, CQ1: the central question (question.ts).
+    const question = questionProblem(entry);
+    if (question !== null) throw new Error(`line ${i + 1}: question-set entry refused: ${question}`);
     // Plan 016, L3: a stream event's `frame` (the companion simulation's key; evidence/frames.ts). A `saved` entry's is
     // checked with the rest of it (saved.ts).
     if ((entry as { kind?: unknown }).kind === "student-event") {

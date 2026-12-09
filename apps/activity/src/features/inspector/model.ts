@@ -119,6 +119,9 @@ export function actorOf(e: EvidenceEntry): RowActor {
     // Plan 019, N1: a note on a saved item is the student's.
     case "note":
       return "student";
+    // Plan 020, CQ1: a question the student wrote or chose is the student's; an activity's, the page's.
+    case "question-set":
+      return e.source === "activity" ? "activity" : "student";
     default:
       return "activity";
   }
@@ -281,6 +284,9 @@ export function summaryOf(e: EvidenceEntry): string {
     case "replay":
       if (e.op === "checked") return `replay of ${e.item} checked at tick ${e.tick}: ${e.result} (${e.engine.family} ${e.engine.major})`;
       return `replay of ${e.item} ${e.op}${e.tick !== null ? ` at tick ${e.tick}` : ""}`;
+    // Plan 020, CQ1: the central question set: the activity named, or the student's words.
+    case "question-set":
+      return e.source === "written" ? `question (written): "${clip(e.text ?? "", 50)}"` : `question (${e.source}): ${e.activity}`;
     // Plan 019, N1: a note on a saved item, as written (as a reply to "Why?" is shown), or its removal.
     case "note":
       return e.text === null ? `note on ${e.item} removed` : `note on ${e.item}: "${clip(e.text, 50)}"`;
