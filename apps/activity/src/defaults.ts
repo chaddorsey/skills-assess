@@ -14,9 +14,11 @@
 //
 // Not in the profile (unchanged behaviour): `model=`, `script=`, `opening=`, `tour=`, `affordance=`, `inspect=`,
 // `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9) `dispute=`, a testing control (features/dispute-switch.ts);
-// and (plan 020, unit FD1) `fade=`, fading the pushed cards as the
-// student makes matching claims (engine/external/flood-fade.ts), in no profile for now. (Plan 020, unit CX2: `context=`
-// is now in flood's profile; the owner, 2026-12-09, "CX-on".)
+// (Plan 020, unit CX2: `context=` is now in flood's profile; the owner, 2026-12-09, "CX-on".)
+// Plan 020, unit AP2 (the owner's decisions review, round 2, 2026-12-09, plan 020's last section: "Fading. Keep it as
+// built, and put `fade=1` in flood's profile."): `fade=1` (plan 020 FD1, engine/external/flood-fade.ts) is in flood's
+// profile, last. Was: "(plan 020, unit FD1) `fade=`, fading the pushed cards as the student makes matching claims
+// (engine/external/flood-fade.ts), in no profile for now" in this list.
 // Plan 021, unit OX5 (OX-D1 (a)): `notebook=1`, `prove=1` and `companion=lab:a2p5,lab:a3p2` are now in flood's profile
 // (below). Was: "(plan 020, unit NB1) `notebook=` ... until the owner approves it as the default" and "(plan 020, unit
 // PW1) `prove=` ... in no profile for now" in this list; `companion=` was "never in a defaults profile" (plan 016 6b.7,
@@ -88,6 +90,10 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["notebook", "1"],
     ["prove", "1"],
     ["companion", "lab:a2p5,lab:a3p2"],
+    // Plan 020, unit AP2 (the owner's round 2, 2026-12-09: "put `fade=1` in flood's profile"): fading the pushed cards as
+    // the student makes matching claims (engine/external/flood-fade.ts, plan 020 FD1). Appended after OX5's switches, so
+    // the earlier order is kept. Not in wildfire's or the Lab's profile (the fade table is flood's).
+    ["fade", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],

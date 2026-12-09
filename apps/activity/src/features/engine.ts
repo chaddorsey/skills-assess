@@ -840,7 +840,7 @@ function mountFloodSituations(
     ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === pageNow() && fs.triads!.fits(triad) === null } : {}),
     // Plan 020, PW1: counterclaims in the "Prove me wrong" card, only with prove=1.
     ...(prove !== null ? { prove } : {}),
-    // Plan 020, FD1: fading the pushes, only with fade=1 (engine/external/flood-fade.ts; in no defaults profile).
+    // Plan 020, FD1: fading the pushes, only with fade=1 (engine/external/flood-fade.ts; in flood's defaults profile since plan 020 AP2).
     ...(fadeOn(search) ? { fade: true } : {}),
   });
   ctx.debug.floodChooser = {

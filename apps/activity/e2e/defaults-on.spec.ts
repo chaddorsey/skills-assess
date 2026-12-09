@@ -38,6 +38,9 @@ const FLOOD_ADDED = [
   // Plan 021, unit OX5 (named edit; OX-D1 (a); was: the list ending at "context=1", after the merge with CX2): notebook,
   // prove and the Lab companion.
   "notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2",
+  // Plan 020, unit AP2 (named edit; was: the list ending at "companion=lab:a2p5,lab:a3p2"): the owner's round 2, 2026-12-09,
+  // "put `fade=1` in flood's profile".
+  "fade=1",
 ];
 // Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
 // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts=1".
