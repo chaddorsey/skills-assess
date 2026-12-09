@@ -146,7 +146,11 @@ perches behind the table to the left of the sign. Plan:
   builds the action (looking the statement's words up) and dispatches it as source `script`.
   `__hazbot.family.tables()` reports each sibling's table (phase, rectangles, sign layout).
 - **Putting it away.** `familyLeave` packs the table up (0.6 s), then the sibling leaves as usual. A
-  second `changeMyMind` for the same sibling replaces its table.
+  second `changeMyMind` for the same sibling packs its table up (0.6 s), then sets the new one up.
+- **How it is drawn (unit T4, `docs/completion/021-T4.md`).** In a three-quarter view: the table turned 15
+  degrees clockwise seen from above (less for a long sign) and drawn as if looked down on a little, the
+  cloth draped over the top, the front and the right-hand end, the legs showing under its hem. In the
+  activity the set-up is kept inside the simulation frame.
 - **On the stage alone, to look at the motion.** `cd packages/stage && npx vite --config vite.config.ts`,
   then `http://localhost:5174/table.html?character=rabbit&text=...`: buttons set up (both forms), pack,
   cancel, reduced motion, and a scrubber for the routine's time.

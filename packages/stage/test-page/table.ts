@@ -9,7 +9,7 @@
 import * as THREE from "three";
 import { Character, Stage } from "../src/index";
 import { FamilyCharacter, posedVertices, rectOf, VISOR_MATERIALS } from "../src/family-character";
-import { TABLE_SIGN_CELL, TABLE_SIGN_TEXT, PACK_SECONDS, setUpTable, type TableEntrance, type TableSetup } from "../src/table-routine";
+import { TABLE_SIGN_CELL, TABLE_SIGN_TEXT, PACK_SECONDS, paintCloth, setUpTable, type TableEntrance, type TableSetup } from "../src/table-routine";
 import { canvasMeasure, layoutSignText } from "../src/sign-text";
 
 const params = new URLSearchParams(location.search);
@@ -262,6 +262,6 @@ Object.assign(window, {
   __tableTest: {
     id, stage, ready, THREE, GROUND_Y, CENTRE_X, STEP, VISOR_MATERIALS, posedVertices, rectOf,
     get setup() { return setup; },
-    start, stand, at, tick, run, freeze, bodyRect, bodyMaterials, feet, layoutFor, clothPixels, sceneCount, sheet, view,
+    start, stand, at, tick, run, freeze, bodyRect, bodyMaterials, feet, layoutFor, clothPixels, sceneCount, sheet, view, paintCloth,
   },
 });

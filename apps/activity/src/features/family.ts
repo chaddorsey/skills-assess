@@ -940,7 +940,7 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
     // Plan 021, unit T2: the table set-up. The sibling's held sign (if any) goes (the routine puts it away), so
     // its slot no longer shows a pickable sign: the pick is closed if that sign was in it, and the slot's shown
     // text and origin are cleared. One table per sibling: a second set-up for the same sibling replaces the
-    // first (cancelled at once; the routine's own start would cancel it too). Centred on the simulation frame,
+    // first (packed up, then the new one is set up: unit T4, below). Centred on the simulation frame,
     // feet on the family's ground line (slotsOver's `ground`, with the page's `familyGround`). Amendment 1: the
     // entrance is passed through (`inPlace`: the routine sets up where the sibling stands and ignores `centre`).
     changeMyMind(sign, origin, entrance) {
@@ -951,10 +951,36 @@ export async function mountFamily(ctx: FeatureContext, hazbotReady: Promise<Hazb
       origins[i] = null;
       const b = pickButton(i);
       if (b) b.hidden = true;
-      tableOf(i)?.cancel();
-      const centre = slotsOver(surface.rectOf("sim"), 1, slotOptions)[0]!;
-      const setup = setUpTable(c, { text: sign.text, centre, entrance });
-      tables[i] = { setup, idea: sign.idea, origin };
+      // Unit T4 (docs/completion/021-T4.md): the set-up is kept inside the simulation frame (`within`), and a table
+      // already standing is packed up first (its puff, 0.6 s) instead of vanishing in one frame; under reduced
+      // motion it goes at once, as before. If the packing is itself cut short (the sibling was sent elsewhere),
+      // the new table is not set up.
+      const start = (): TableSetup => {
+        const sim = surface.rectOf("sim");
+        const centre = slotsOver(sim, 1, slotOptions)[0]!;
+        const setup = setUpTable(c, { text: sign.text, centre, entrance, within: { left: sim.x, right: sim.x + sim.width } });
+        tables[i] = { setup, idea: sign.idea, origin };
+        return setup;
+      };
+      const old = tableOf(i);
+      if (old && !reduced) {
+        let cancelled = false;
+        let setup: TableSetup | null = null;
+        const done = old.pack().then((packed) => {
+          if (cancelled || !packed) return false;
+          setup = start();
+          return setup.done;
+        });
+        return {
+          done,
+          cancel: () => {
+            cancelled = true;
+            (setup ?? old).cancel();
+          },
+        };
+      }
+      old?.cancel();
+      const setup = start();
       return { done: setup.done, cancel: () => setup.cancel() };
     },
   };

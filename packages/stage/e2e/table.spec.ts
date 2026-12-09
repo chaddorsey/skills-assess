@@ -504,12 +504,124 @@ for (const id of CHARACTERS) {
         const s1 = await t.at(3.45, text, "walkOn");
         const folded = s1.rects().table.w;
         const s2 = await t.at(7.0, text, "walkOn");
-        return { folded, end: s2.rects().table.w, width: s2.width, px: character.screenUnitPixels, bodyW: (await t.bodyRect()).w };
+        return { folded, end: s2.rects().table.w, width: s2.width, yaw: s2.viewYaw as number, px: character.screenUnitPixels, bodyW: (await t.bodyRect()).w };
       }, TEXT_160);
       expect(r.width, "the long sign's table, GLB units").toBeGreaterThan(3.6);
       expect(r.folded, "the folded table at 3.45 s, px").toBeLessThanOrEqual(1.8 * r.px * 1.15); // its pop overshoots by about 10%
       expect(r.folded).toBeGreaterThan(40);
-      expect(Math.abs(r.end - r.width * r.px), "the table at the end is its full length, px").toBeLessThanOrEqual(1);
+      // Unit T4 (the owner's three-quarter view; docs/completion/021-T4.md, "Edited assertions"): the table is turned
+      // by `viewYaw`, so its full length L (and its 0.7 depth) are drawn L cos(yaw) + 0.7 sin(yaw) wide.
+      // Was: `Math.abs(r.end - r.width * r.px) <= 1` (the dead-on table's rectangle was exactly its length).
+      expect(Math.abs(r.end - (r.width * Math.cos(r.yaw) + 0.7 * Math.sin(r.yaw)) * r.px), "the table at the end is its full length (as drawn, turned), px").toBeLessThanOrEqual(1);
+    });
+
+    // ---- unit T4 (the owner, 2026-12-09: "more obviously a table ... rotated 15 degrees or so clockwise, with the
+    // tablecloth appearing more draped, and with the table legs apparent at the bottom"): docs/completion/021-T4.md.
+    test("T4 three-quarter view: the table is turned, its top shows as a plane, the cloth's front drop holds the words above bare legs", async () => {
+      const r = await page.evaluate(async (longText) => {
+        const t = (window as Handle).__tableTest;
+        await t.fresh();
+        const measure = async (text: string | undefined, entrance: "walkOn" | "inPlace") => {
+          const s = await t.at(entrance === "inPlace" ? 4.0 : 7.0, text, entrance);
+          s.group.updateMatrixWorld(true);
+          const v = new t.THREE.Vector3();
+          const screen = (o: Handle): { x: number; y: number }[] => {
+            const pos = o.geometry.attributes.position;
+            const out: { x: number; y: number }[] = [];
+            for (let i = 0; i < pos.count; i++) out.push(t.stage.screenFromWorld(v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld)));
+            return out;
+          };
+          // the cloth lying on the top: its upper face's four corners; front to back at each end, and how far the long edge runs down
+          // (the box's own axes: +x toward the viewer, +z the viewer's left)
+          const top = s.group.getObjectByName("table_cloth_top");
+          top.geometry.computeBoundingBox();
+          const bb = top.geometry.boundingBox;
+          const corner = (x: number, z: number): { x: number; y: number } => t.stage.screenFromWorld(new t.THREE.Vector3(x, bb.max.y, z).applyMatrix4(top.matrixWorld));
+          const backLeft = corner(bb.min.x, bb.max.z);
+          const topDepth = corner(bb.max.x, bb.max.z).y - backLeft.y; // > 0: the front edge is drawn below the back edge
+          const runDown = corner(bb.min.x, bb.min.z).y - backLeft.y; // > 0: the right-hand end is drawn lower (it is nearer)
+          // the front drop: its length in a narrow column at each leg frame, and how far the frame's feet show below its hem
+          const front = screen(s.group.getObjectByName("table_cloth_front"));
+          const legs: { below: number; drop: number; frame: number }[] = [];
+          s.group.traverse((o: Handle) => {
+            if (o.name !== "table_leg_frame") return;
+            const box = new t.THREE.Box3().setFromObject(o);
+            const corners: { x: number; y: number }[] = [];
+            for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(t.stage.screenFromWorld(new t.THREE.Vector3(x, y, z)));
+            const x0 = Math.min(...corners.map((p) => p.x));
+            const x1 = Math.max(...corners.map((p) => p.x));
+            const foot = Math.max(...corners.map((p) => p.y));
+            const column = front.filter((p) => p.x >= x0 - 3 && p.x <= x1 + 3).map((p) => p.y);
+            legs.push({ below: foot - Math.max(...column), drop: Math.max(...column) - Math.min(...column), frame: x1 - x0 });
+          });
+          const end = s.group.getObjectByName("table_cloth_end");
+          const endPts = screen(end);
+          return {
+            yaw: (s.viewYaw * 180) / Math.PI, topDepth, runDown, legs,
+            endShown: end.visible, endWidth: Math.max(...endPts.map((p) => p.x)) - Math.min(...endPts.map((p) => p.x)),
+            px: t.clothPixels(),
+          };
+        };
+        return { short: await measure(undefined, "walkOn"), inPlace: await measure(undefined, "inPlace"), long: await measure(longText, "walkOn") };
+      }, TEXT_160);
+      for (const [what, m] of Object.entries(r)) {
+        // the turn: 15 degrees clockwise seen from above (the right-hand end nearer); a long table turns less
+        expect(m.yaw, `${what}: the turn, degrees`).toBeGreaterThanOrEqual(5);
+        expect(m.yaw, `${what}: the turn, degrees`).toBeLessThanOrEqual(15 + 1e-6);
+        expect(m.runDown, `${what}: the long edge runs down to the viewer's right, px`).toBeGreaterThanOrEqual(8);
+        expect(m.topDepth, `${what}: the top as drawn, its back edge to its front edge, px`).toBeGreaterThanOrEqual(12);
+        expect(m.endShown, `${what}: the cloth over the right-hand end is shown`).toBe(true);
+        expect(m.endWidth, `${what}: and is at least 3 px wide`).toBeGreaterThanOrEqual(3);
+        expect(m.legs, `${what}: two leg frames`).toHaveLength(2);
+        for (const leg of m.legs) {
+          expect(leg.below, `${what}: a leg frame's feet below the cloth's hem, px`).toBeGreaterThanOrEqual(12);
+          expect(leg.drop, `${what}: the cloth's front drop at a leg frame, table edge to hem, px`).toBeGreaterThanOrEqual(24);
+        }
+        const n = m.px.w * m.px.h;
+        expect(m.px.red / n, `${what}: red-dominant share of the front drop (the words)`).toBeGreaterThan(0.05);
+        expect(m.px.white / n, `${what}: near-white share of the front drop`).toBeGreaterThan(0.6);
+      }
+      expect(Math.abs(r.short.yaw - 15), "the 20-character sign's table is turned the full 15 degrees").toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(r.inPlace.yaw - 15)).toBeLessThanOrEqual(1e-6);
+    });
+
+    test("T4 brushed words: the cloth's painting is the same every time, and its strokes' lower ends are frayed (paint below the letters' feet, cloth showing above them)", async () => {
+      const r = await page.evaluate(() => {
+        const t = (window as Handle).__tableTest;
+        const paint = (): { url: string; rows: number[] } => {
+          const c = document.createElement("canvas");
+          c.width = 1100;
+          c.height = 150;
+          const ctx = c.getContext("2d", { willReadFrequently: true })!;
+          t.paintCloth(ctx, c.width, c.height);
+          // red-dominant pixels in each row (the test page's own rule, clothPixels)
+          const d = ctx.getImageData(0, 0, c.width, c.height).data;
+          const rows: number[] = [];
+          for (let y = 0; y < c.height; y++) {
+            let n = 0;
+            for (let x = 0; x < c.width; x++) {
+              const i = (y * c.width + x) * 4;
+              if (d[i]! > 110 && d[i]! > d[i + 1]! * 1.6 && d[i]! > d[i + 2]! * 1.6) n++;
+            }
+            rows.push(n);
+          }
+          return { url: c.toDataURL("image/png"), rows };
+        };
+        const a = paint();
+        const b = paint();
+        return { same: a.url === b.url, rows: a.rows };
+      });
+      expect(r.same, "painted twice, the same picture").toBe(true);
+      // the letters' body: the rows with the most paint; their feet: the last row with at least half as much
+      const most = Math.max(...r.rows);
+      expect(most).toBeGreaterThan(200);
+      const feet = r.rows.map((n, y) => (n >= most * 0.5 ? y : -1)).reduce((a, b) => Math.max(a, b), -1);
+      // frayed: just above the feet the paint is broken (less than at the letters' middle); below them a little paint trails on
+      const above = r.rows.slice(feet - 6, feet).reduce((a, b) => a + b, 0) / 6;
+      const below = r.rows.slice(feet + 4, feet + 14).reduce((a, b) => a + b, 0) / 10;
+      expect(above, "paint in the 6 rows above the feet, against the fullest row").toBeLessThan(most * 0.97);
+      expect(below, "paint trailing below the feet, px a row").toBeGreaterThan(3);
+      expect(below, "but only a little: the words still end at their feet").toBeLessThan(most * 0.25);
     });
   });
 }

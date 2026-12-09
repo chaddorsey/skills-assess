@@ -24,14 +24,15 @@
 // pure function of the routine's time, so a frame can be computed for any t,
 // and under reduced motion the end pose is shown at once.
 //
-// Staging (unit T1, docs/completion/021-T1.md): the stage's camera is
+// Staging (unit T1, docs/completion/021-T1.md; the heights are unit T4's): the stage's camera is
 // orthographic and looks straight at the front, so depth shows only as what
-// hides what. The table is tall for these characters (its top at 0.92 GLB
-// units, above the shoulders of a standing sibling): the cloth must be at
-// least 40 px tall on the chick (49 px per unit), and the characters are
-// mostly head. So "perching" is a hop UP onto an unseen stool behind the
-// table, which brings head, shoulders and hands above the cloth; everything
-// below the table top is hidden by the cloth from then on.
+// hides what. The characters are mostly head, and the table is tall for them
+// (its top at 0.78 to 0.95 GLB units, above the shoulders of a standing
+// sibling): the cloth's front drop must be DROP_MIN_PX long on the chick
+// (49 px per unit) and leave LEGS_BARE of the table's height bare. So
+// "perching" is a hop UP onto an unseen stool behind the table, which brings
+// head, shoulders and hands above the table's back edge; the top and the
+// cloth's drop hide everything of the character below that from then on.
 //
 // Polish (unit T1b, docs/completion/021-T1b.md):
 // - The whole table stands in front of the character (x 1.4 .. 2.1; the
@@ -48,6 +49,18 @@
 //   the table, its far end up, and comes level as it is set down.
 // - A long table (a long sign) appears no wider than FOLDED_MAX and grows to
 //   its length as it opens.
+//
+// The three-quarter view (unit T4, the owner 2026-12-09: "Make this more obviously a table now -- maybe rotated
+// 15 degrees or so clockwise, with the tablecloth appearing more draped, and with the table legs apparent at the
+// bottom"; docs/completion/021-T4.md). Seen dead-on by the stage's level orthographic camera the finished set-up
+// was a flat white banner. Now the props (table, cloth, sign) hang under one fixed matrix, `view`: a yaw of
+// VIEW_YAW clockwise seen from above (the right-hand end comes toward the viewer, so that end shows), then a
+// shear that draws what is nearer the viewer lower on screen (VIEW_DROP per unit of depth), as a camera looking
+// down a little would: the top shows as a plane the sign stands on, the long edges run down to the right, and
+// verticals stay vertical. It is a cheat of the props only: the camera and the character do not change. The
+// turn and the shear pivot on the top's back edge in front of the character, so that edge is where it was. The
+// cloth's front drop stops LEGS_BARE of the table's height above the ground, so the folding legs show; the
+// character's hands, the sign's carry and the gaze aim at the props as drawn (`seen`).
 //
 // Coordinates: the props live in a group at the character's spot, in the
 // character's GLB units and glTF axes (+X toward the viewer, +Y up, +Z the
@@ -75,18 +88,24 @@ export const CLOTH_TEXT = "CHANGE MY MIND";
 export const CLOTH_INK = "#97392f";
 
 // ---- geometry, GLB units of the character, relative to its standing foot point
-const CLOTH_MIN_PX = 46; // the cloth's front is at least this tall on screen (plan 021 T1 asks for 40)
-const TOP_Y_MIN = 0.6; // the top's mid-plane height: this, or what CLOTH_MIN_PX needs (the chick: 0.91)
-const TOP_Y_MAX = 1.0;
+const DROP_MIN_PX = 28; // the cloth's front drop is at least this long on screen (its words are two thirds of it tall)
+const LEGS_BARE = 0.42; // this much of the table's height is left bare under the cloth's hem: the legs show
+const TOP_Y_MIN = 0.78; // the top's mid-plane height: this, or what DROP_MIN_PX needs (the chick: 0.95)
+const TOP_Y_MAX = 1.03;
+const LEG_IN = 0.42; // the leg frames stand this far in from the table's ends (clear of the cloth's corner swags)
+// The three-quarter view (see the header).
+const VIEW_YAW = THREE.MathUtils.degToRad(15); // the table's turn, clockwise seen from above
+const VIEW_SWING = 1.1; // a long table turns less: its length times sin(turn) is at most this (a 4.2 table turns the full 15 degrees)
+const VIEW_DROP = 0.42; // screen-down per unit of depth toward the viewer
 const TOP_T = 0.04; // the top's thickness
 const DEPTH = 0.7; // front to back
-// The top's centre, front-back: the table spans x 1.4 .. 2.1, wholly in front of every character (the
-// crocodile's snout reaches x 1.09). T1 had it at 0.6 .. 1.3, and the crocodile's snout passed through the bare top.
-const TABLE_X = 1.75;
+// The top's centre, front-back: the table spans x 1.75 .. 2.45 before its turn, wholly in front of every character
+// (the crocodile's snout reaches x 1.09) with its left end turned back toward it too. T1 had it at 0.6 .. 1.3, and
+// the crocodile's snout passed through the bare top. Depth shows only as what hides what, so the distance is free.
+const TABLE_X = 2.1;
 const APRON = 0.05; // a rail under each long edge: from the front the bare table is a bar, not a hairline
-const LEG_R = 0.026;
+const LEG_R = 0.034;
 const CLOTH_T = 0.01;
-const HEM_UNDER = 0.02; // the hem hangs this far below the ground line (the feet's meshes reach 0.017 below it)
 const CLOTH_OVER = 0.04; // the cloth's overhang past the top's edges
 const SIGN_THICK = 0.03;
 const SIGN_TILT = THREE.MathUtils.degToRad(7); // the board leans back
@@ -98,7 +117,7 @@ const LEFT_MARGIN = 0.25; // table past the character's widest point, to the vie
 const MIN_WIDTH = 3.6; // the cloth's words need room
 const HIPS_Y = 0.345; // the shared skeleton's hips (assets/family/skeleton.json)
 const PERCH_UNDER = 0.05; // perched, the hips are this far below the table's top: seen from the waist up
-const STAND_X = 1.55; // where the folded table stands on its edge, front-back (as it is tipped flat, nothing of it comes nearer than x 1.2)
+const STAND_X = 1.9; // where the folded table stands on its edge, front-back (as it is tipped flat, nothing of it comes nearer than x 1.55)
 const FOLDED_MAX = 1.8; // the folded table appears no wider than this; a longer table grows to its length as it opens
 const TOSS = 0.16; // how far above its place the table is tossed as it is tipped flat
 const HAND_X = 0.27; // how far forward the hands work (the arm is 0.39 long)
@@ -186,6 +205,12 @@ export interface TableSetupOptions {
    * SIDESTEP_SECONDS.
    */
   readonly entrance?: TableEntrance;
+  /**
+   * Keep the whole set-up between these viewport x (unit T4: the activity passes the simulation frame's left and
+   * right edges, so a table set up in place by the right-hand sibling does not hang over the frame's edge).
+   * Default, and never beyond: the stage's own edges. Both forms; a set-up wider than the range keeps its left end in.
+   */
+  readonly within?: { readonly left: number; readonly right: number };
   /** Where the walk starts (default: just off the right edge, on the ground line; or where the character stands, if it is on the stage). */
   readonly from?: ScreenPoint;
   /** What the cloth says (default CLOTH_TEXT). */
@@ -254,59 +279,235 @@ function seeded(seed: number): () => number {
 
 const CLOTH_GROUND = "#f8f6f0";
 
-/** The cloth's front: white cloth, the words painted across it in dull red, a little dry-brushed and dripping. */
-export function paintCloth(ctx: CanvasRenderingContext2D, w: number, h: number, words = CLOTH_TEXT, ink = CLOTH_INK): void {
+/**
+ * The cloth's front drop: white cloth, the words brushed across it by hand in dull red (unit T4, the owner
+ * 2026-12-09: "make the painted text a bit more brushed -- the ends of some letter descenders or the like should
+ * appear a bit paint-frayed"; capitals have no descenders, so: the lower ends of the strokes). Each letter is set
+ * down a little unevenly (height, size, lean); the paint is heavier at the top of the strokes, where the brush
+ * lands, and thinner and streaky lower down, where it lifts; at the feet of most letters, and at the open ends of
+ * C, G and E, the stroke breaks into bristle marks: thin dry gaps running into the stroke and thin streaks of
+ * paint trailing past its end. Seeded: the same picture every time. `folds`: how many soft folds the drop hangs
+ * in (drapeGeometry's), so the shading lies in the folds.
+ */
+export function paintCloth(ctx: CanvasRenderingContext2D, w: number, h: number, words = CLOTH_TEXT, ink = CLOTH_INK, folds = Math.max(3, Math.round(w / h) * 2)): void {
   ctx.fillStyle = CLOTH_GROUND;
   ctx.fillRect(0, 0, w, h);
   const rng = seeded(7);
   // the words: one line, as large as fits, a heavy face
   const font = (px: number) => `900 ${px}px "Arial Black", "Impact", "Helvetica Neue", system-ui, sans-serif`;
-  let px = h * 0.5;
+  let px = h * 0.66;
   ctx.font = font(px);
   const maxW = w * 0.9;
   const measured = ctx.measureText(words).width;
   if (measured > maxW) px *= maxW / measured;
-  ctx.font = font(px);
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  const cy = h * 0.46;
-  const tw = Math.min(maxW, ctx.measureText(words).width);
-  // drips under a few letters (under the words, so they join the strokes)
-  ctx.fillStyle = ink;
-  for (let i = 0; i < 4; i++) {
-    const x = w / 2 - tw / 2 + tw * (0.1 + 0.25 * i + 0.06 * rng());
-    const len = px * (0.2 + 0.3 * rng());
-    const y0 = cy + px * 0.2;
-    const dw = Math.max(2, px * 0.055);
-    ctx.fillRect(x - dw / 2, y0, dw, len);
-    ctx.beginPath();
-    ctx.arc(x, y0 + len, dw * 0.8, 0, Math.PI * 2);
-    ctx.fill();
+  const base = h * 0.41 + px * 0.36; // the letters' feet: the capitals (about 0.72 of the size tall) are centred at 0.41 of the drop
+  // the paint, on a layer of its own (so the brush's gaps show the cloth, whatever is under it)
+  const layer = document.createElement("canvas");
+  layer.width = w;
+  layer.height = h;
+  const L = layer.getContext("2d", { willReadFrequently: true })!;
+  L.font = font(px);
+  L.textAlign = "left";
+  L.textBaseline = "alphabetic";
+  L.fillStyle = ink;
+  const advances = [...words].map((ch) => L.measureText(ch).width);
+  const tw = advances.reduce((a, b) => a + b, 0);
+  const x0 = w / 2 - tw / 2;
+  const glyphs: { ch: string; x0: number; x1: number; fray: number }[] = [];
+  let x = x0;
+  [...words].forEach((ch, i) => {
+    const adv = advances[i]!;
+    if (ch.trim()) {
+      // set down by hand: a little up or down, leaning, larger or smaller
+      const dy = px * 0.035 * (rng() - 0.5);
+      const lean = 0.04 * (rng() - 0.5);
+      const sx = 1 + 0.04 * (rng() - 0.5);
+      const sy = 1 + 0.07 * (rng() - 0.5);
+      L.save();
+      L.translate(x + adv / 2, base + dy);
+      L.rotate(lean);
+      L.scale(sx, sy);
+      L.fillText(ch, -adv / 2, 0);
+      L.fillText(ch, -adv / 2 + px * 0.012, -px * 0.01); // a second pass, a hair off: uneven edges
+      L.restore();
+      glyphs.push({ ch, x0: x, x1: x + adv, fray: rng() });
+    }
+    x += adv;
+  });
+  // heavier where the brush lands (the top of the strokes)
+  L.globalCompositeOperation = "source-atop";
+  const heavy = L.createLinearGradient(0, base - px * 0.75, 0, base);
+  heavy.addColorStop(0, "rgba(70,14,10,0.3)");
+  heavy.addColorStop(0.5, "rgba(70,14,10,0.06)");
+  heavy.addColorStop(1, "rgba(70,14,10,0)");
+  L.fillStyle = heavy;
+  L.fillRect(0, 0, w, h);
+  // where there is paint just above the letters' feet (before any is taken off)
+  const row = L.getImageData(0, Math.max(0, Math.round(base - px * 0.07)), w, 1).data;
+  const inked = (at: number): boolean => (row[Math.min(w - 1, Math.max(0, Math.round(at))) * 4 + 3] ?? 0) > 128;
+  const bw = Math.max(1, px * 0.022); // a bristle's mark
+  // thinner and streaky where it lifts: dry streaks along the strokes, more of them lower down
+  L.globalCompositeOperation = "destination-out";
+  L.fillStyle = "#000";
+  for (let i = 0; i < (tw * px) / 800; i++) {
+    L.globalAlpha = 0.12 + 0.25 * rng();
+    const low = rng() * rng();
+    L.fillRect(x0 + rng() * tw, base - px * (0.08 + 0.6 * low) - px * 0.2, Math.max(1, px * 0.012), px * (0.12 + 0.3 * rng()));
   }
-  // two passes, a hair apart: uneven paint
-  ctx.fillText(words, w / 2, cy);
-  ctx.fillText(words, w / 2 + px * 0.012, cy - px * 0.01);
-  // dry-brush: a few thin streaks of cloth showing through the paint
-  ctx.fillStyle = CLOTH_GROUND;
-  for (let i = 0; i < (tw * px) / 700; i++) {
-    ctx.globalAlpha = 0.2 + 0.25 * rng();
-    ctx.fillRect(w / 2 - tw / 2 + rng() * tw, cy - px * 0.36 + rng() * px * 0.72, px * (0.15 + 0.4 * rng()), Math.max(1, px * 0.012));
+  for (let i = 0; i < (tw * px) / 2400; i++) {
+    L.globalAlpha = 0.15 + 0.2 * rng();
+    L.fillRect(x0 + rng() * tw, base - px * 0.68 * rng(), px * (0.15 + 0.4 * rng()), Math.max(1, px * 0.012));
   }
-  ctx.globalAlpha = 1;
-  // soft folds: faint vertical shading, so the cloth is not a flat card
-  for (let i = 0; i < Math.max(3, Math.round(w / h) * 2); i++) {
-    const x = w * ((i + 0.3 + 0.4 * rng()) / Math.max(3, Math.round(w / h) * 2));
-    const fw = h * (0.1 + 0.1 * rng());
-    const g = ctx.createLinearGradient(x - fw, 0, x + fw, 0);
+  // the frayed ends
+  for (const g of glyphs) {
+    if (g.fray < 0.28) continue; // some letters keep clean feet
+    const strength = 0.55 + 0.75 * g.fray;
+    for (let bx = g.x0; bx < g.x1; bx += bw * (1.2 + 1.6 * rng())) {
+      const r = rng();
+      const a = rng();
+      const b = rng();
+      if (!inked(bx)) continue;
+      if (r < 0.42) {
+        // a dry gap running up into the stroke from its end
+        const len = Math.min(0.28, 0.05 + 0.22 * a * a) * px * strength;
+        L.globalCompositeOperation = "destination-out";
+        L.globalAlpha = 0.6 + 0.4 * b;
+        L.fillStyle = "#000";
+        L.fillRect(bx, base - len, bw * (0.5 + 0.7 * b), len + px * 0.08);
+      } else if (r < 0.62) {
+        // a bristle's streak of paint trailing past the end
+        const len = px * (0.03 + 0.11 * a) * strength;
+        L.globalCompositeOperation = "source-over";
+        L.globalAlpha = 0.45 + 0.45 * b;
+        L.fillStyle = ink;
+        L.fillRect(bx, base - px * 0.04, bw * (0.45 + 0.5 * b), len + px * 0.04);
+      }
+    }
+    if ("CGE".includes(g.ch)) {
+      // the open ends of the curved and the barred letters: gaps running in from the right
+      L.globalCompositeOperation = "destination-out";
+      L.fillStyle = "#000";
+      for (let by = base - px * 0.7; by < base; by += bw * (1.5 + 2 * rng())) {
+        const a = rng();
+        const b = rng();
+        if (a > 0.28) continue;
+        L.globalAlpha = 0.55 + 0.4 * b;
+        const len = px * (0.04 + 0.12 * b) * strength;
+        L.fillRect(g.x1 - px * 0.06 - len, by, len + px * 0.06, bw * 0.6);
+      }
+    }
+  }
+  // two drips, where the brush was loaded
+  L.globalCompositeOperation = "source-over";
+  L.globalAlpha = 1;
+  L.fillStyle = ink;
+  for (const f of [0.23, 0.71]) {
+    let dx = x0 + tw * (f + 0.04 * rng());
+    for (let n = 0; n < px && !inked(dx); n++) dx += 1;
+    const len = px * (0.12 + 0.16 * rng());
+    const dw = Math.max(2, px * 0.045);
+    L.fillRect(dx - dw / 2, base - px * 0.1, dw, len + px * 0.1);
+    L.beginPath();
+    L.arc(dx, base + len, dw * 0.8, 0, Math.PI * 2);
+    L.fill();
+  }
+  ctx.drawImage(layer, 0, 0);
+  // the folds: a soft shadow in each hollow between two folds, deeper toward the hem
+  const fw = (w / folds) * 0.34;
+  for (let i = 0; i < folds; i++) {
+    const fx = w * ((i + 0.5 + 0.12 * (rng() - 0.5)) / folds);
+    const g = ctx.createLinearGradient(fx - fw, 0, fx + fw, 0);
     g.addColorStop(0, "rgba(120,125,140,0)");
-    g.addColorStop(0.5, "rgba(120,125,140,0.07)");
+    g.addColorStop(0.5, "rgba(120,125,140,0.075)");
     g.addColorStop(1, "rgba(120,125,140,0)");
     ctx.fillStyle = g;
-    ctx.fillRect(x - fw, h * 0.04, 2 * fw, h * 0.96);
+    ctx.fillRect(fx - fw, h * 0.03, 2 * fw, h * 0.97);
+    ctx.fillRect(fx - fw, h * 0.45, 2 * fw, h * 0.55);
   }
-  // the hem
-  ctx.fillStyle = "rgba(120,125,140,0.28)";
-  ctx.fillRect(0, h - Math.max(2, h * 0.02), w, Math.max(2, h * 0.02));
+  // where it breaks over the table's edge, and the hem
+  const edge = ctx.createLinearGradient(0, 0, 0, h * 0.09);
+  edge.addColorStop(0, "rgba(120,125,140,0.2)");
+  edge.addColorStop(1, "rgba(120,125,140,0)");
+  ctx.fillStyle = edge;
+  ctx.fillRect(0, 0, w, h * 0.09);
+  ctx.fillStyle = "rgba(120,125,140,0.3)";
+  ctx.fillRect(0, h - Math.max(2, h * 0.025), w, Math.max(2, h * 0.025));
+}
+
+/** The cloth over the right-hand end: plain cloth in shade, one hollow, darker toward the back. (w: front to back.) */
+function paintClothEnd(ctx: CanvasRenderingContext2D, w: number, h: number): void {
+  ctx.fillStyle = "#e6e2d9";
+  ctx.fillRect(0, 0, w, h);
+  const g = ctx.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, "rgba(120,125,140,0)");
+  g.addColorStop(0.5, "rgba(120,125,140,0.16)");
+  g.addColorStop(0.8, "rgba(120,125,140,0.04)");
+  g.addColorStop(1, "rgba(120,125,140,0.2)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "rgba(120,125,140,0.3)";
+  ctx.fillRect(0, h - Math.max(2, h * 0.025), w, Math.max(2, h * 0.025));
+}
+
+/** The cloth lying on the top: lighter than the drops, a little rumpled (soft creases along it). (w: front to back, h: along the table.) */
+function paintClothTop(ctx: CanvasRenderingContext2D, w: number, h: number): void {
+  ctx.fillStyle = "#fbfaf5";
+  ctx.fillRect(0, 0, w, h);
+  const rng = seeded(23);
+  ctx.lineCap = "round";
+  for (let i = 0; i < Math.max(3, Math.round(h / w)); i++) {
+    // a crease: a soft grey line across the cloth, a lighter one beside it
+    const y = h * rng();
+    const tilt = w * 0.5 * (rng() - 0.5);
+    for (const [dy, style, lw] of [[0, "rgba(120,125,140,0.09)", w * 0.05], [w * 0.045, "rgba(255,255,255,0.8)", w * 0.04]] as const) {
+      ctx.strokeStyle = style;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.05, y + dy - tilt);
+      ctx.quadraticCurveTo(w * 0.5, y + dy + w * 0.2 * (rng() - 0.5), w * 0.95, y + dy + tilt);
+      ctx.stroke();
+    }
+  }
+  // it turns down at its edges
+  for (const [x0, x1] of [[0, w * 0.12], [w, w * 0.88]] as const) {
+    const g = ctx.createLinearGradient(x0, 0, x1, 0);
+    g.addColorStop(0, "rgba(120,125,140,0.16)");
+    g.addColorStop(1, "rgba(120,125,140,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), h);
+  }
+}
+
+/** The lowest the hem hangs (at a corner's swag), as a multiple of the drop's length. */
+const HEM_MAX = 1.1;
+/** Above this fraction of the drop the cloth hangs straight (the words are there); below it the hem's shape takes over. */
+const HEM_FREE = 0.7;
+
+/**
+ * How long the cloth hangs at u (-0.5 .. 0.5 across a drop `width` wide), as a multiple of the drop's length: a
+ * scalloped hem (it rides up in each hollow between two of its `folds`), a little uneven, and a swag at each
+ * corner (cornerA at u = -0.5, cornerB at u = 0.5; 0 for none), where a rectangular cloth's corner hangs lowest.
+ * Between 0.91 and HEM_MAX.
+ */
+export function hemLength(u: number, width: number, folds: number, cornerA = 1, cornerB = 1): number {
+  const hollow = 0.5 - 0.5 * Math.cos(2 * Math.PI * (u + 0.5) * folds);
+  const swag = (d: number): number => Math.exp(-(((d * width) / 0.2) ** 2));
+  return 1 - 0.07 * hollow + 0.02 * Math.sin(u * width * 5.8) + (HEM_MAX - 1.02) * (cornerA * swag(u + 0.5) + cornerB * swag(0.5 - u));
+}
+
+/** A drop of the cloth: a plane `width` wide whose top edge is at y = 0, hanging in soft folds to a scalloped hem (hemLength). */
+function drapeGeometry(width: number, dropH: number, folds: number, cornerA: number, cornerB: number): THREE.PlaneGeometry {
+  const geo = new THREE.PlaneGeometry(width, dropH, Math.max(24, folds * 12), 24);
+  geo.translate(0, -dropH / 2, 0); // the top edge at y = 0
+  const pos = geo.attributes.position!;
+  for (let i = 0; i < pos.count; i++) {
+    const u = pos.getX(i) / width;
+    const down = -pos.getY(i) / dropH; // 0 at the top edge, 1 at the hem
+    if (down > HEM_FREE) pos.setY(i, -dropH * (HEM_FREE + ((down - HEM_FREE) / (1 - HEM_FREE)) * (hemLength(u, width, folds, cornerA, cornerB) - HEM_FREE)));
+    // the folds stand out toward the viewer, the hollows fall back; deeper toward the hem
+    pos.setZ(i, (Math.cos(2 * Math.PI * (u + 0.5) * folds) * 0.022 + Math.sin(u * 37.1) * 0.004) * (0.15 + down));
+  }
+  return geo;
 }
 
 function canvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void): THREE.CanvasTexture {
@@ -392,8 +593,16 @@ export class TableSetup implements CharacterRoutine {
   private drapeFront!: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   private drapeBase!: Float32Array; // the drape's vertices, fully unrolled
   private drapeLen = -1;
-  private dropH = 0;
+  private readonly dropH: number; // the front drop's length, table edge to hem
   private roll!: THREE.Mesh;
+  private drapeEnd!: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>; // the drop over the right-hand end
+  private drapeEndBase!: Float32Array;
+  /** The three-quarter view: the props' parent, with a fixed matrix (the turn and the shear; see the header). */
+  private readonly view = new THREE.Group();
+  private readonly viewM = new THREE.Matrix4();
+  private readonly viewInv = new THREE.Matrix4();
+  /** The table's turn, radians, clockwise seen from above (VIEW_YAW; less for a long table). */
+  readonly viewYaw: number;
   private readonly flying = new THREE.Group(); // the cloth in the air (it is the `cloth` group once landed)
   private flyGeo!: THREE.BufferGeometry;
   private edgeGeo!: THREE.BufferGeometry;
@@ -412,7 +621,7 @@ export class TableSetup implements CharacterRoutine {
   private readonly half: number; // the character's widest point from its middle, z
   private readonly folded: number; // the table's length when it appears, as a fraction of its full length (1 unless the sign is long)
   private gazing = false; // the routine has the character's gaze
-  /** The table top's mid-plane height, GLB units: taller for a small character, so the cloth is CLOTH_MIN_PX tall. */
+  /** The table top's mid-plane height, GLB units: taller for a small character, so the cloth's drop is DROP_MIN_PX long. */
   readonly topY: number;
   private readonly topSurface: number; // the top's upper face (the cloth lies on it)
   private readonly perchUp: number; // how far the hop onto the perch raises the root
@@ -435,9 +644,10 @@ export class TableSetup implements CharacterRoutine {
     this.layout = layoutSignText(opts.text, measure, { ...TABLE_SIGN_TEXT, ...opts.textOptions, cellPx });
     this.board = { width: this.layout.cols * TABLE_SIGN_CELL, height: this.layout.rows * TABLE_SIGN_CELL };
 
-    // the table's height: the cloth's front must be CLOTH_MIN_PX tall on screen
-    this.topY = Math.min(TOP_Y_MAX, Math.max(TOP_Y_MIN, CLOTH_MIN_PX / character.screenUnitPixels - TOP_T / 2 - CLOTH_T - HEM_UNDER));
+    // the table's height: the cloth's front drop (all but LEGS_BARE of the height) must be DROP_MIN_PX long on screen
+    this.topY = Math.min(TOP_Y_MAX, Math.max(TOP_Y_MIN, DROP_MIN_PX / character.screenUnitPixels / (1 - LEGS_BARE) - TOP_T / 2 - CLOTH_T));
     this.topSurface = this.topY + TOP_T / 2;
+    this.dropH = (this.topSurface + CLOTH_T) * (1 - LEGS_BARE);
     this.perchUp = this.topSurface - PERCH_UNDER - HIPS_Y;
 
     // widths: the character's widest point decides where the board may start
@@ -445,23 +655,39 @@ export class TableSetup implements CharacterRoutine {
     const half = Math.max(Math.abs(b.min[2]!), Math.abs(b.max[2]!));
     this.half = half;
     this.zLeft = half + LEFT_MARGIN;
-    const natural = this.zLeft + half + SIGN_GAP + this.board.width + RIGHT_MARGIN;
+    // (the turn is settled on a first estimate of the width, then the board is placed along the turned table so
+    // that on screen its left edge is SIGN_GAP past the character's widest point)
+    const backX = TABLE_X - DEPTH / 2; // the top's back edge: the view's pivot
+    const yaw = Math.min(VIEW_YAW, Math.asin(Math.min(1, VIEW_SWING / Math.max(MIN_WIDTH, this.zLeft + half + SIGN_GAP + this.board.width + RIGHT_MARGIN))));
+    this.viewYaw = yaw;
+    const signNear = -((half + SIGN_GAP + (SIGN_X - backX) * Math.sin(yaw)) / Math.cos(yaw)); // the board's left edge, along the table
+    const natural = this.zLeft - signNear + this.board.width + RIGHT_MARGIN;
     this.width = Math.max(MIN_WIDTH, natural);
     // a short sign on the minimum table stands a little further along, not hard against the character
-    this.zSignLeft = -(half + SIGN_GAP) - Math.min(0.3, (this.width - natural) / 2);
+    this.zSignLeft = signNear - Math.min(0.3, (this.width - natural) / 2);
     this.folded = Math.min(1, (2 * FOLDED_MAX) / this.width);
+    // the view: turn about the vertical through the back edge in front of the character, then shear depth into screen-down
+    const shear = new THREE.Matrix4().set(1, 0, 0, 0, -VIEW_DROP, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+    this.viewM.makeTranslation(backX, 0, 0).multiply(shear).multiply(new THREE.Matrix4().makeRotationY(-yaw)).multiply(new THREE.Matrix4().makeTranslation(-backX, 0, 0));
+    this.viewInv.copy(this.viewM).invert();
+    this.view.matrixAutoUpdate = false;
+    this.view.matrix.copy(this.viewM);
+    this.group.add(this.view);
 
     // where the character stands. With the walk on: the set-up (the table's
     // left end to its right end) centred on opts.centre. In place: where it
     // stands now. Either way kept on the stage (moved the least that fits).
     const px = character.screenUnitPixels;
-    const leftPx = this.zLeft * px; // left of the spot
-    const rightPx = (this.width - this.zLeft) * px; // right of the spot
+    // (as drawn: the turned table's front-left corner is its leftmost point, its back-right corner its rightmost)
+    const leftPx = (this.zLeft * Math.cos(yaw) + DEPTH * Math.sin(yaw)) * px; // left of the spot
+    const rightPx = (this.width - this.zLeft) * Math.cos(yaw) * px; // right of the spot
     const wasOff = character.offstage;
     const stood = character.footPoint();
     const centre = opts.centre ?? { x: stage.width / 2, y: stood.y };
     let x = inPlace ? stood.x : centre.x - (rightPx - leftPx) / 2;
-    x = Math.min(Math.max(x, leftPx + 8), Math.max(leftPx + 8, stage.width - rightPx - 8));
+    const lo = Math.max(0, opts.within?.left ?? 0) + leftPx + 8;
+    const hi = Math.min(stage.width, opts.within?.right ?? stage.width) - rightPx - 8;
+    x = Math.min(Math.max(x, lo), Math.max(lo, hi));
     this.spot = { x, y: inPlace ? stood.y : centre.y };
 
     character.beginRoutine(this);
@@ -551,36 +777,35 @@ export class TableSetup implements CharacterRoutine {
         bar.position.set(0, -legLen * k + LEG_R, 0);
         pivot.add(bar);
       }
+      pivot.name = "table_leg_frame";
       parent.add(pivot);
       this.legs.push({ pivot, fold });
     };
-    frame(this.tableBody, W / 2 - 0.16, -TOP_T / 2 - LEG_R, Math.PI / 2); // folds toward the seam (-z)
-    frame(this.halfB, -W / 2 + 0.16, -TOP_T - LEG_R, -Math.PI / 2); // in halfB's frame: folds toward +z
+    frame(this.tableBody, W / 2 - LEG_IN, -TOP_T / 2 - LEG_R, Math.PI / 2); // folds toward the seam (-z)
+    frame(this.halfB, -W / 2 + LEG_IN, -TOP_T - LEG_R, -Math.PI / 2); // in halfB's frame: folds toward +z
     this.tableBody.name = "table_body";
-    this.group.add(this.tableBody);
+    this.view.add(this.tableBody);
 
-    // the cloth: a sheet over the top and a drape down the front, painted.
-    // Unlit (as the sign's face is), so the white stays white and the paint its own dull red.
-    const sheet = new THREE.Mesh(new THREE.BoxGeometry(DEPTH + 2 * CLOTH_OVER, CLOTH_T, W + 2 * CLOTH_OVER), this.mat(new THREE.MeshBasicMaterial({ color: 0xf1eee6 })));
+    // the cloth: a sheet over the top, a drop down the front (painted) and one over the right-hand end, which
+    // the turn shows. Unlit (as the sign's face is), so the white stays white and the paint its own dull red;
+    // the three faces differ a little in tone (the top lightest, the end in shade), so the cloth reads as a solid.
+    const dW = W + 2 * CLOTH_OVER;
+    const dD = DEPTH + 2 * CLOTH_OVER;
+    const dropH = this.dropH;
+    const folds = Math.max(4, Math.round(dW / 0.62)); // soft vertical folds along the front
+    // (BoxGeometry's +y face: u runs front to back, v along the width)
+    const topTexC = canvasTexture(Math.round(128 * dD), Math.round(Math.min(2048, 128 * dW)), (c, w, h) => paintClothTop(c, w, h));
+    this.textures.push(topTexC);
+    const clothSide = this.mat(new THREE.MeshBasicMaterial({ color: 0xe9e5dc }));
+    const sheet = new THREE.Mesh(new THREE.BoxGeometry(dD, CLOTH_T, dW), [clothSide, clothSide, this.mat(new THREE.MeshBasicMaterial({ map: topTexC })), clothSide, clothSide, clothSide]);
+    sheet.name = "table_cloth_top";
     sheet.position.set(0, CLOTH_T / 2 + 0.003, 0);
     this.cloth.add(sheet);
-    const dropH = this.topSurface + CLOTH_T + HEM_UNDER; // to the ground and a hair past it: no foot shows under the hem
-    this.dropH = dropH;
-    const dW = W + 2 * CLOTH_OVER;
-    const geo = new THREE.PlaneGeometry(dW, dropH, 48, 24);
-    geo.translate(0, -dropH / 2, 0); // the top edge at y = 0
-    // folds: the cloth hangs in soft vertical waves, deeper toward the hem
-    const pos = geo.attributes.position!;
-    for (let i = 0; i < pos.count; i++) {
-      const u = pos.getX(i) / dW;
-      const down = -pos.getY(i) / dropH; // 0 at the top edge, 1 at the hem
-      pos.setZ(i, (Math.sin(u * Math.PI * 2 * (W / 0.7)) * 0.012 + Math.sin(u * 37.1) * 0.004) * (0.2 + down));
-    }
-    this.drapeBase = (pos.array as Float32Array).slice();
-    const tex = canvasTexture(Math.round(Math.min(4096, 256 * dW)), Math.round(256 * dropH), (c, w, h) => paintCloth(c, w, h, words));
+    const tex = canvasTexture(Math.round(Math.min(4096, 256 * dW)), Math.round(256 * dropH), (c, w, h) => paintCloth(c, w, h, words, CLOTH_INK, folds));
     this.textures.push(tex);
     const clothMat = this.mat(new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
-    const front = new THREE.Mesh(geo, clothMat);
+    const front = new THREE.Mesh(drapeGeometry(dW, dropH, folds, 1, 1), clothMat);
+    this.drapeBase = (front.geometry.attributes.position!.array as Float32Array).slice();
     front.name = "table_cloth_front";
     front.rotation.y = Math.PI / 2; // face +X (the viewer); the plane's +x runs to -z, the viewer's right
     this.drapeFront = front;
@@ -591,8 +816,18 @@ export class TableSetup implements CharacterRoutine {
     this.roll.rotation.x = Math.PI / 2;
     this.drape.add(this.roll);
     this.cloth.add(this.drape);
+    // the end drop: plain cloth, in shade; its front corner hangs with the front drop's (the corner's swag)
+    const endTex = canvasTexture(Math.round(256 * dD), Math.round(256 * dropH), (c, w, h) => paintClothEnd(c, w, h));
+    this.textures.push(endTex);
+    const end = new THREE.Mesh(drapeGeometry(dD, dropH, 1, 1, 0.5), this.mat(new THREE.MeshBasicMaterial({ map: endTex, side: THREE.DoubleSide })));
+    this.drapeEndBase = (end.geometry.attributes.position!.array as Float32Array).slice();
+    end.name = "table_cloth_end";
+    end.rotation.y = Math.PI; // face -Z (the viewer's right); the plane's +x runs to -x, front to back
+    end.position.set(0, CLOTH_T, -dW / 2);
+    this.drapeEnd = end;
+    this.cloth.add(end);
     this.cloth.position.set(TABLE_X, this.topSurface, this.zLeft - W / 2);
-    this.group.add(this.cloth);
+    this.view.add(this.cloth);
 
     // the cloth in the air: a grid posed each frame (fly), shaded by its folds, with a darker line round its edge
     {
@@ -626,7 +861,7 @@ export class TableSetup implements CharacterRoutine {
       this.flying.add(sheetMesh, edgeMesh);
       this.flying.name = "table_cloth_flying";
       this.flying.visible = false;
-      this.group.add(this.flying);
+      this.view.add(this.flying);
     }
 
     // the sign: a board leaning back on the table, the words on its front
@@ -650,7 +885,7 @@ export class TableSetup implements CharacterRoutine {
     strut.rotation.z = -0.35;
     this.sign.add(lean, strut);
     this.sign.userData.board = boardMesh;
-    this.group.add(this.sign);
+    this.view.add(this.sign);
 
     // puffs and sparks: the magic of appearing (and of going)
     const puffGeo = new THREE.SphereGeometry(0.1, 12, 8);
@@ -787,21 +1022,28 @@ export class TableSetup implements CharacterRoutine {
     ep.needsUpdate = true;
   }
 
-  /** Unroll the drape to `len` (0..dropH) below the table's edge: what is still rolled up is gathered at the hem. */
+  /** Unroll the drops to `len` below the table's edge: what is still rolled up is gathered at the hem. */
   private unrollTo(len: number): void {
     if (Math.abs(len - this.drapeLen) < 1e-5) return;
     this.drapeLen = len;
-    const pos = this.drapeFront.geometry.attributes.position!;
-    const base = this.drapeBase;
-    for (let i = 0; i < pos.count; i++) {
-      const y = base[i * 3 + 1]!;
-      const hung = y >= -len;
-      pos.setY(i, hung ? y : -len);
-      pos.setZ(i, hung ? base[i * 3 + 2]! * (len / this.dropH) : 0);
+    const k = Math.min(1, len / this.dropH);
+    for (const [mesh, base] of [[this.drapeFront, this.drapeBase], [this.drapeEnd, this.drapeEndBase]] as const) {
+      const pos = mesh.geometry.attributes.position!;
+      for (let i = 0; i < pos.count; i++) {
+        const y = base[i * 3 + 1]!;
+        const hung = y >= -len;
+        pos.setY(i, hung ? y : -len);
+        pos.setZ(i, hung ? base[i * 3 + 2]! * k : 0);
+      }
+      pos.needsUpdate = true;
+      mesh.geometry.computeBoundingBox();
+      mesh.geometry.computeBoundingSphere();
     }
-    pos.needsUpdate = true;
-    this.drapeFront.geometry.computeBoundingBox();
-    this.drapeFront.geometry.computeBoundingSphere();
+  }
+
+  /** A point of the props (in the set-up's frame, before the view) where it is drawn: through the view's turn and shear. */
+  private seen(p: THREE.Vector3): THREE.Vector3 {
+    return p.clone().applyMatrix4(this.viewM);
   }
 
   private frame(dt: number): void {
@@ -890,22 +1132,24 @@ export class TableSetup implements CharacterRoutine {
     this.cloth.visible = fall >= 1 && gone < 1;
     this.cloth.position.set(TABLE_X, this.topSurface + thump + 0.35 * gone, seam);
     this.cloth.scale.setScalar(shrink);
-    const hem = Math.min(this.dropH, this.dropH * (0.06 + 0.94 * unroll) * (1 + 0.035 * wobble(span(tr, UNROLL[1] - 0.04, UNROLL[1] + 0.3), 1.5)));
+    const hemMax = this.dropH * HEM_MAX; // the corners' swags hang lower than the rest
+    const hem = Math.min(hemMax, hemMax * (0.06 + 0.94 * unroll) * (1 + 0.035 * wobble(span(tr, UNROLL[1] - 0.04, UNROLL[1] + 0.3), 1.5)));
     this.unrollTo(hem);
     const rollR = 0.07 * (1 - unroll);
     this.roll.visible = rollR > 0.002;
-    this.roll.position.set(rollR, -hem, 0);
+    this.roll.position.set(rollR, -Math.min(hem, this.dropH), 0);
     this.roll.scale.set(Math.max(1e-4, rollR), 1, Math.max(1e-4, rollR));
 
     // ---- the sign: it appears in the left hand (the viewer's right), rides the hop, is set down, and shoved along
     const signTop = this.topSurface + CLOTH_T + 0.004;
     const bh = this.board.height;
     const gripUp = Math.min(0.24, bh * 0.45); // where on its left edge the hand holds it
-    const home = new THREE.Vector3(SIGN_X, signTop, this.zSignLeft); // the board's bottom-left corner, placed
-    const setDown = home.clone().setZ(home.z + SIGN_SHOVE);
+    // (as drawn, `seen`: the carry is beside the character, which the view does not turn; the table's places are in the view)
+    const home = this.seen(new THREE.Vector3(SIGN_X, signTop, this.zSignLeft)); // the board's bottom-left corner, placed
+    const setDown = this.seen(new THREE.Vector3(SIGN_X, signTop, this.zSignLeft + SIGN_SHOVE));
     // carried: at the hand, out to the side of the body, wherever the hop has it
-    // (clear of the head: beyond the character's widest point; and above the table, so the cloth does not hide it)
-    const carried = new THREE.Vector3(SIGN_X, Math.max(SHOULDER_Y + 0.08 - gripUp, signTop + 0.05) + rootY, -(this.half + CARRY_OUT));
+    // (clear of the head: beyond the character's widest point; and above the table's back edge, so the table does not hide it)
+    const carried = new THREE.Vector3(setDown.x, Math.max(SHOULDER_Y + 0.08 - gripUp, setDown.y + VIEW_DROP * DEPTH * 0.6 + 0.05) + rootY, -(this.half + CARRY_OUT));
     const carried0 = carried.clone();
     const place = smooth(span(sr, HOP[1] - 0.2, HOP[1] + 0.02));
     const shove = easeOut(span(sr, SHOVE[0], SHOVE[1]));
@@ -914,19 +1158,20 @@ export class TableSetup implements CharacterRoutine {
     const grow = lerp(0.35, 1, smooth(span(sr, SIGN_AT + 0.08, HOP[0] + 0.2))) * backOut(span(sr, SIGN_AT, SIGN_AT + 0.2));
     const s = Math.max(1e-4, grow * shrink);
     // while it is small it is held by the same point of its edge
-    this.sign.position.set(origin.x, origin.y + gripUp * (1 - grow), origin.z);
+    const signAt = new THREE.Vector3(origin.x, origin.y + gripUp * (1 - grow), origin.z); // as drawn
+    this.sign.position.copy(signAt).applyMatrix4(this.viewInv);
     this.sign.scale.setScalar(s);
     const rock = wobble(span(sr, HOP[1], HOP[1] + 0.45), 1.5);
     // carried, its far end is held up (a little: its near top corner must stay clear of the head); set down, it comes level
     this.sign.rotation.set(Math.min(0.26, 0.13 / bh) * (1 - place) * smooth(span(sr, SIGN_AT, SIGN_AT + 0.3)) - 0.07 * rock, 0, -0.05 * wobble(span(sr, SHOVE[1] - 0.05, SHOVE[1] + 0.3), 1.5));
     this.sign.visible = sr >= SIGN_AT && gone < 1;
-    const grip = new THREE.Vector3(HAND_X, this.sign.position.y + gripUp * grow, this.sign.position.z + 0.05);
+    const grip = new THREE.Vector3(HAND_X, signAt.y + gripUp * grow, signAt.z + 0.05);
 
     // ---- puffs
     const puffAt = {
-      table: { k: span(tr, TABLE_AT - 0.04, TABLE_AT + 0.46), o: new THREE.Vector3(STAND_X + 0.15, DEPTH / 2, this.zLeft - (W / 4) * this.folded), r: new THREE.Vector3(1, 0.7, Math.min(1.6, (W / 4) * this.folded + 0.2)) },
+      table: { k: span(tr, TABLE_AT - 0.04, TABLE_AT + 0.46), o: this.seen(new THREE.Vector3(STAND_X + 0.15, DEPTH / 2, this.zLeft - (W / 4) * this.folded)), r: new THREE.Vector3(1, 0.7, Math.min(1.6, (W / 4) * this.folded + 0.2)) },
       sign: { k: span(sr, SIGN_AT - 0.04, SIGN_AT + 0.4), o: new THREE.Vector3(SIGN_X + 0.1, carried0.y + gripUp, carried0.z - 0.08), r: new THREE.Vector3(1, 0.5, 0.5) },
-      pack: { k: packing ? span(this.packT, 0.12, PACK_SECONDS) : 0, o: new THREE.Vector3(STAND_X + 0.15, this.topY * 0.8, seam), r: new THREE.Vector3(1, 0.8, Math.min(2.2, W / 3)) },
+      pack: { k: packing ? span(this.packT, 0.12, PACK_SECONDS) : 0, o: this.seen(new THREE.Vector3(STAND_X + 0.15, this.topY * 0.8, seam)), r: new THREE.Vector3(1, 0.8, Math.min(2.2, W / 3)) },
     };
     for (const p of this.puffs) {
       const { k, o, r } = puffAt[p.at];
@@ -966,14 +1211,16 @@ export class TableSetup implements CharacterRoutine {
     // where each hand goes, in the set-up's frame (z: +ve is the character's right hand's side)
     const body = this.tableBody;
     const a = body.rotation.z;
-    const backEdgeY = body.position.y + (DEPTH / 2) * Math.sin(-a) + (TOP_T / 2) * Math.cos(a); // the edge nearest the character, its top
+    // the edge nearest the character, its top (in the set-up's frame; the hands go to where it is drawn)
+    const backEdge = new THREE.Vector3(body.position.x - (DEPTH / 2) * Math.cos(a) - (TOP_T / 2) * Math.sin(a), body.position.y + (DEPTH / 2) * Math.sin(-a) + (TOP_T / 2) * Math.cos(a), 0);
     const fling = Math.sin(Math.PI * span(tr, LAND, FLY[0] + 0.3)); // up and over, throwing the cloth
-    const restY = this.topSurface + CLOTH_T + 0.12;
+    const restEdge = new THREE.Vector3(TABLE_X - DEPTH / 2, this.topSurface + CLOTH_T, 0); // the cloth on the top's back edge
     for (const [i, h] of arms.entries()) {
       const side = h === "L" ? -1 : 1;
-      const rest = new THREE.Vector3(HAND_X + 0.04, restY, side * 0.44);
+      // at rest: on the table's back edge, where it is drawn at that hand (the edge runs down to the viewer's right)
+      const rest = new THREE.Vector3(HAND_X + 0.04, this.seen(restEdge.setZ(side * 0.44)).y + 0.1, side * 0.44);
       // the table phase: steady its top edge, follow it as it tips, throw the cloth
-      let p = new THREE.Vector3(HAND_X + 0.06 * fling, backEdgeY + 0.035 + 0.24 * fling, side * (0.3 + 0.1 * fling));
+      let p = new THREE.Vector3(HAND_X + 0.06 * fling, this.seen(backEdge.setZ(side * 0.3)).y + 0.035 + 0.24 * fling, side * (0.3 + 0.1 * fling));
       let wt = smooth(span(tr, TABLE_AT - 0.2, TABLE_AT + 0.06)) * (1 - smooth(span(tr, FLY[0] + 0.32, FLY[0] + 0.64)));
       if (h === "L" && sr >= 0) {
         // the sign: carry it, set it down, shove it, then come to rest on the table
@@ -1008,7 +1255,7 @@ export class TableSetup implements CharacterRoutine {
     if (packing) look = new THREE.Vector3(TABLE_X, this.topY + 0.35 * gone, seam * 0.5);
     else if (c.reducedMotion || t >= this.seconds) look = null;
     else if (sr >= SIGN_AT - 0.04) {
-      if (sr < SHOVE[1] + 0.1) look = new THREE.Vector3(SIGN_X, this.sign.position.y + (bh / 2) * s, this.sign.position.z - (this.board.width / 2) * s);
+      if (sr < SHOVE[1] + 0.1) look = this.sign.position.clone().add(new THREE.Vector3(0, (bh / 2) * s, -(this.board.width / 2) * s));
     } else if (tr >= FLY[0]) {
       if (tr < UNROLL[1] - 0.1) look = new THREE.Vector3(TABLE_X, this.topSurface + clothInFlight(0, 0, fall)[0] - hem * 0.5 * unroll, lerp(0, seam * 0.6, easeOut(fall)));
     } else if (tr >= TABLE_AT - 0.1) {
@@ -1017,7 +1264,7 @@ export class TableSetup implements CharacterRoutine {
       look = new THREE.Vector3(TABLE_X, this.tableBody.position.y, zLook);
     }
     if (look) {
-      const p = c.stage.screenFromWorld(this.local(look));
+      const p = c.stage.screenFromWorld(this.local(this.seen(look))); // where it is drawn
       c.lookAt(p.x, p.y);
       this.gazing = true;
       this.lookingAt = p;

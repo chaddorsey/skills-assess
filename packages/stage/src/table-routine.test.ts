@@ -15,6 +15,7 @@ import {
   TABLE_SIGN_TEXT,
   TABLE_TIMING,
   clothInFlight,
+  hemLength,
   phaseAt,
   walkProgress,
 } from "./table-routine";
@@ -171,5 +172,36 @@ describe("the thrown cloth's shape (unit T1b): a pure function of its progress",
         expect(Math.abs(a[i]!.z - b[i]!.z)).toBeLessThan(0.2);
       }
     }
+  });
+});
+
+describe("the cloth's hem (unit T4): a pure function of the place along a drop", () => {
+  const W = 4.3; // a drop's width, GLB units
+  const FOLDS = 7;
+  const at = (u: number, a = 1, b = 1): number => hemLength(u, W, FOLDS, a, b);
+
+  it("hangs between 0.9 and 1.1 of the drop's length everywhere", () => {
+    for (let i = 0; i <= 400; i++) {
+      const h = at(i / 400 - 0.5);
+      expect(h).toBeGreaterThanOrEqual(0.9);
+      expect(h).toBeLessThanOrEqual(1.1 + 1e-9);
+    }
+  });
+
+  it("is scalloped: it rides up in each hollow between two folds, by at least 0.04 of the drop", () => {
+    // away from the corners' swags: the fold lines at (i / FOLDS), the hollows half-way between
+    for (let i = 2; i < FOLDS - 2; i++) {
+      const fold = at(i / FOLDS - 0.5);
+      const hollow = at((i + 0.5) / FOLDS - 0.5);
+      expect(fold - hollow).toBeGreaterThanOrEqual(0.04);
+    }
+  });
+
+  it("hangs lowest at a corner that has a swag, and not at one that has none", () => {
+    const middle = at(0);
+    expect(at(-0.5)).toBeGreaterThan(middle + 0.05);
+    expect(at(0.5)).toBeGreaterThan(middle + 0.05);
+    expect(at(0.5, 1, 0)).toBeLessThan(at(0.5, 1, 1) - 0.05);
+    expect(at(-0.5, 0, 1)).toBeLessThan(at(-0.5, 1, 1) - 0.05);
   });
 });
