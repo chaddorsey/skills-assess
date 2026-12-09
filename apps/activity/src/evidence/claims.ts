@@ -263,6 +263,25 @@ export function planClaimDetach(entries: readonly EvidenceEntry[], claim: string
   return latestOf(entries, claim) !== null && attachedTargets(entries, claim).includes(target) ? attachDraft(entries, "claim-detached", claim, target) : null;
 }
 
+// The owner, 2026-12-09 ("I approve 1-3 so you can continue.", item 1: a claim that loses all its evidence is detached
+// from the question automatically; plan 020): one detach draft for every place a claim is attached to while it has no
+// evidence left (an edit that cleared its run slot, an attachment taken off, a saved item removed). Empty when every
+// attached claim still has evidence, so a caller can run it after any change without effect.
+export function planBareDetaches(entries: readonly EvidenceEntry[]): ClaimAttachDraft[] {
+  const claims = new Set<string>();
+  for (const e of entries) if (e.kind === "thinking" && typeof (e as { claim?: unknown }).claim === "string") claims.add((e as unknown as { claim: string }).claim);
+  const out: ClaimAttachDraft[] = [];
+  for (const claim of claims) {
+    const targets = attachedTargets(entries, claim);
+    if (targets.length === 0 || evidenceCount(claimEvidence(entries, claim)) > 0) continue;
+    for (const t of targets) {
+      const d = planClaimDetach(entries, claim, t);
+      if (d) out.push(d);
+    }
+  }
+  return out;
+}
+
 // What the student typed for a sub-question, kept as the central question's typed text is (evidence/question.ts
 // `questionText`: one line, trimmed, at most QUESTION_MAX_CHARS characters); null when nothing is left.
 export function subQuestionText(raw: string): string | null {
