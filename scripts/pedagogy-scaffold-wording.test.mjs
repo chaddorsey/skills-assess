@@ -361,6 +361,64 @@ test('L8: the ask:link rows are 1 draft W-LK-*, outside every other list; their 
   mut((x) => { x.labLink = {}; }, /labLink is not a list/);
 });
 
+// Plan 020, unit PW1: the words of the "Prove me wrong" card (W-PW-*), under the document's own key `prove`: the owner's
+// heading (approved, holding a word of design rule 4's list, let through only by `ownerWords`) and the evidence heading
+// (approved by the owner's "2) approve all", plan 020 "Owner's answers on PA4 and PW1"; was a draft); written to
+// their own table; every other table and the review sheet unchanged.
+import { PROVE_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('PW1: the prove rows are W-PW-*, outside every other list; their table is rowLine of each; a forbidden word passes only on an approved prove row whose ownerWords quote it', () => {
+  const d = doc();
+  assert.deepEqual(d.prove.map((r) => [r.id, r.status, r.section, r.text]), [['W-PW-heading', 'approved', 'W-PW', 'Prove me wrong:'], ['W-PW-evidence-heading', 'approved', 'W-PW', 'Your evidence']]);
+  // Plan 020, the owner's "2) approve all" (was: ['W-PW-evidence-heading', 'draft', 'W-PW', 'Your evidence']).
+  assert.match(d.prove[1].approvedBy.answer, /approve all/);
+  assert.ok(d.prove[0].ownerWords.includes('"Prove me wrong:"'));
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink]) assert.ok(list.every((r) => !r.id.startsWith('W-PW-')));
+  const ts = read(PROVE_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.prove.map(rowLine));
+  for (const f of [TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-PW-'), f);
+  assert.equal(build().proveTs, ts);
+  assert.deepEqual(checkTable(d), []);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { delete x.prove[0].ownerWords; }, /W-PW-heading: forbidden word "wrong" in "Prove me wrong:"/);
+  mut((x) => { x.prove[0].ownerWords = 'The owner said something else.'; }, /W-PW-heading: forbidden word "wrong"/);
+  mut((x) => { x.prove[1].text = 'Show it is wrong'; x.prove[1].a = '"Show it is wrong"'; }, /W-PW-evidence-heading: forbidden word "wrong"/);
+  // Plan 020 (the row approved; was: ownerWords on the draft row as it stood).
+  mut((x) => { const r = x.prove[1]; r.status = 'draft'; delete r.approvedBy; r.ownerWords = 'x'; }, /W-PW-evidence-heading: ownerWords on a row that is draft/);
+  mut((x) => { x.labLink[0].ownerWords = 'x'; }, /W-LK-ask-link: ownerWords on a row outside the prove list/);
+  mut((x) => { const r = x.prove[1]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-PW-evidence-heading: a Prove me wrong row is withdrawn/);
+  mut((x) => { x.prove[0].id = 'W-PW-Heading'; }, /row id "W-PW-Heading" is not W-PW-<name>/);
+  mut((x) => { x.prove = {}; }, /prove is not a list/);
+});
+
+// Plan 020, unit NB1: the notebook's words (W-NB-*), under the document's own key `notebook`: all draft (the owner's
+// alone), checked by W0's rules, written to their own table; every other table and the review sheet unchanged.
+import { NOTEBOOK_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+// The owner's approval, 2026-12-08, verbatim: "go with my claims and runs and the draft for the other two and merge now"
+// (was: all four 'draft', the tabs "Claims" and "Runs").
+test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; their table is rowLine of each; the check refuses a withdrawn row, a bad id and a repeated id', () => {
+  const d = doc();
+  assert.deepEqual(d.notebook.map((r) => [r.id, r.status, r.section, r.text]), [
+    ['W-NB-tab-claims', 'approved', 'W-NB', 'My claims'], // was ['W-NB-tab-claims', 'draft', 'W-NB', 'Claims']
+    ['W-NB-tab-runs', 'approved', 'W-NB', 'My runs'], // was ['W-NB-tab-runs', 'draft', 'W-NB', 'Runs']
+    ['W-NB-expand', 'approved', 'W-NB', 'Open the notebook wide'], // was 'draft'
+    ['W-NB-collapse', 'approved', 'W-NB', 'Put the notebook back at the side'], // was 'draft'
+  ]);
+  for (const r of d.notebook) assert.match(r.approvedBy.answer, /go with my claims and runs and the draft for the other two and merge now/);
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink]) assert.ok(list.every((r) => !r.id.startsWith('W-NB-')));
+  const ts = read(NOTEBOOK_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.notebook.map(rowLine));
+  for (const f of [TS_OUT, COMMON_TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-NB-'), f);
+  assert.equal(build().notebookTs, ts);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.notebook[0]; r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-NB-tab-claims: a notebook row is withdrawn/);
+  mut((x) => { x.notebook[0].id = 'W-NB-Tab'; }, /row id "W-NB-Tab" is not W-NB-<name>/);
+  mut((x) => { x.notebook.push({ ...x.notebook[0] }); }, /row id W-NB-tab-claims appears twice/);
+  mut((x) => { x.notebook = {}; }, /notebook is not a list/);
+  // A draft row's words must be its draft cell's (was checked on W-NB-tab-claims itself while it was a draft).
+  mut((x) => { const r = x.notebook[0]; r.status = 'draft'; delete r.approvedBy; r.text = 'Ideas'; }, /W-NB-tab-claims: text and parts are not what the draft cell holds/);
+  mut((x) => { delete x.notebook[0].approvedBy; }, /W-NB-tab-claims: approved with no approvedBy/);
+});
+
 // Plan 019, unit F3: the words of wildfire's glosses (W4-W-*), under the wildfire document's own key `glosses`: all draft
 // (the owner's alone), checked by W0's rules, written to their own table; the wildfire resource table unchanged.
 import { WILDFIRE_GLOSS_TS_OUT, renderWildfireGlossTs } from './pedagogy-scaffold-wording.mjs';
@@ -422,4 +480,26 @@ test('G2b: the run-label rows are 2 approved W15-W-* variants of the common W15 
   mut((x) => { x.runLabels[1].variantOf = 'W15-stopped'; }, /W15-W-ended-early: a second variant of W15-stopped/);
   mut((x) => { x.runLabels[0].id = 'W15-W-Stopped'; }, /row id "W15-W-Stopped" is not W15-W-<name>/);
   mut((x) => { x.runLabels = {}; }, /runLabels is not a list/);
+});
+
+// Plan 020, unit CX1: the words of the context slides (W-CX-*), under the document's own key `context`: every slide
+// title, sentence and control a draft; the central questions are CQ1's (the merge retired W-CX-q-a1 to a5); written to
+// their own table; every other table and the review sheet unchanged.
+import { CONTEXT_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('CX1: the context rows are 74 drafts (52 slide and control rows, 22 alt texts) and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
+  const d = doc();
+  assert.equal(d.context.length, 74);
+  assert.equal(d.context.filter((r) => r.id.endsWith('-alt')).length, 22);
+  assert.ok(d.context.every((r) => r.status === 'draft'));
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.questionWords]) assert.ok(list.every((r) => !r.id.startsWith('W-CX-')));
+  const ts = read(CONTEXT_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.context.map(rowLine));
+  for (const f of [TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-CX-'), f);
+  assert.equal(build().contextTs, ts);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { x.context.push({ ...x.context[0], id: 'W-CX-q-a1', a: '"Why?"', text: 'Why?' }); }, /W-CX-q-a1: a central question is read from the curriculum's questions member/);
+  mut((x) => { x.context[0].id = 'W-CX-Back'; }, /row id "W-CX-Back" is not W-CX-<name>/);
+  mut((x) => { x.context.push({ ...x.context[0] }); }, /row id W-CX-back appears twice/);
+  mut((x) => { x.context[5].text = 'Rivers, people'; }, /text and parts are not what the draft cell holds/);
+  mut((x) => { x.context = {}; }, /context is not a list/);
 });

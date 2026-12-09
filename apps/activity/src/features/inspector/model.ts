@@ -290,6 +290,9 @@ export function summaryOf(e: EvidenceEntry): string {
     // Plan 019, N1: a note on a saved item, as written (as a reply to "Why?" is shown), or its removal.
     case "note":
       return e.text === null ? `note on ${e.item} removed` : `note on ${e.item}: "${clip(e.text, 50)}"`;
+    // Plan 020, CX1: the context slides' showing and dismissal (how far the student went).
+    case "context":
+      return e.phase === "shown" ? `context ${e.deckId} shown (${e.form}, ${e.trigger})` : `context ${e.deckId} dismissed at slide ${e.reached} of ${e.of} (#${e.shownSeq})`;
     // Plan 018, I1: a reply to "Why?", as written (as the opening's answers are shown).
     case "rationale":
       return `why (#${e.stanceSeq}) v${e.version}: "${clip(e.text, 50)}"`;

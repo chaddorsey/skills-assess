@@ -1,0 +1,176 @@
+{
+ "test": "wildfire-fresh-a2p4",
+ "steps": [
+  {
+   "label": "boot a2p4",
+   "page": "a2p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "session",
+     1
+    ],
+    [
+     "rung",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "page": "a2p4",
+    "active": false,
+    "note": "the causal policy is inactive on this page (a2p4): only the drought page (a2p3) and the terrain page (a2p5) are supported in this pass",
+    "openQuestion": null,
+    "questionsAsked": 0
+   },
+   "ladder": null,
+   "ui": {
+    "question": null,
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "a2p4 wind 0 mph: sparks placed, +25 s",
+   "page": "a2p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SparkPlaced",
+     2
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "page": "a2p4",
+    "active": false,
+    "note": "the causal policy is inactive on this page (a2p4): only the drought page (a2p3) and the terrain page (a2p5) are supported in this pass",
+    "openQuestion": null,
+    "questionsAsked": 0
+   },
+   "ladder": null,
+   "ui": {
+    "question": null,
+    "card": null,
+    "tray": null,
+    "glossCount": 1
+   }
+  },
+  {
+   "label": "a2p4 wind 0 mph: ended, +35 s",
+   "page": "a2p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [
+    "lookAt@tray-card",
+    "moveTo@tray-card",
+    "pointAt@tray-card",
+    "goHome"
+   ],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationStarted",
+     1
+    ],
+    [
+     "ev:SimulationEnded",
+     1
+    ],
+    [
+     "action-dispatched",
+     4
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "page": "a2p4",
+    "active": false,
+    "note": "the causal policy is inactive on this page (a2p4): only the drought page (a2p3) and the terrain page (a2p5) are supported in this pass",
+    "openQuestion": null,
+    "questionsAsked": 0
+   },
+   "ladder": null,
+   "ui": {
+    "question": null,
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "a2p4 wind 20 mph: sparks placed, +25 s",
+   "page": "a2p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SparkPlaced",
+     2
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "page": "a2p4",
+    "active": false,
+    "note": "the causal policy is inactive on this page (a2p4): only the drought page (a2p3) and the terrain page (a2p5) are supported in this pass",
+    "openQuestion": null,
+    "questionsAsked": 0
+   },
+   "ladder": null,
+   "ui": {
+    "question": null,
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "a2p4 wind 20 mph: ended, +35 s",
+   "page": "a2p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationStarted",
+     1
+    ],
+    [
+     "ev:SimulationEnded",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "page": "a2p4",
+    "active": false,
+    "note": "the causal policy is inactive on this page (a2p4): only the drought page (a2p3) and the terrain page (a2p5) are supported in this pass",
+    "openQuestion": null,
+    "questionsAsked": 0
+   },
+   "ladder": null,
+   "ui": {
+    "question": null,
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  }
+ ]
+}

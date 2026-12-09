@@ -268,6 +268,20 @@ describe("the visit cap (D4 maxVisitMoves 4; the owner: \"3) yes -- per run and 
     expect(both(2, 410_000)).toEqual(["R-card ST-F-008 delivered", "R-display ST-F-009 delivered"]);
   });
 
+  it("merged with PW1: a counterclaim (R-prove) is not under the cap: after four moves it is still delivered (its own maxProves)", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit();
+    const prove = (claim: string, e: EvidenceEntry): FloodCandidate => ({ ...display(claim, e), row: "R-prove", situation: "PW", move: "pose:counterclaim", points: [] }) as FloodCandidate;
+    start(10_000);
+    let e = end(70_000, (x) => [card("ST-F-005", x), display("ST-F-009", x)]);
+    s.deliver(e.at + Q);
+    start(100_000);
+    e = end(160_000, (x) => [card("ST-F-006", x), display("ST-F-009", x), prove("ST-F-009", x)]);
+    const out: string[] = [];
+    for (let t = s.nextDue(); t !== null; t = s.nextDue()) out.push(...show(s.deliver(t)));
+    expect(out).toEqual(["R-card ST-F-006 delivered", "R-display ST-F-009 delivered", "R-prove ST-F-009 delivered"]);
+  });
+
   it("without maxVisitMoves (absent: no cap) the third run delivers", () => {
     PAGE = "a2p1";
     const { s, start, end } = visit({ d4: { maxVisitMoves: Infinity } });

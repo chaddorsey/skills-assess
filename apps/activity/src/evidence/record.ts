@@ -14,6 +14,7 @@ import type {
 } from "@hazbot/contracts";
 import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
+import { contextLinkProblem, contextProblem, orderedContext } from "./context";
 import { noteLinkProblem, noteProblem, orderedNote } from "./note";
 import { orderedQuestion, questionProblem } from "./question";
 import { orderedRationale, rationaleLinkProblem, rationaleProblem } from "./rationale";
@@ -226,6 +227,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = openingProblem(draft) ?? openingLinkProblem(draft, log);
       if (problem !== null) throw new Error(`opening entry refused: ${problem}`);
       return orderedOpening(draft);
+    }
+    if (draft.kind === "context") {
+      // Plan 020, CX1: a malformed context entry, or a dismissal naming no earlier showing of the same deck, is refused
+      // before it takes a seq (context.ts).
+      const problem = contextProblem(draft) ?? contextLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`context entry refused: ${problem}`);
+      return orderedContext(draft);
     }
     if (draft.kind === "rationale") {
       // Plan 018, I1: a malformed reply to "Why?", or one following no stance or opening answer (or the wrong

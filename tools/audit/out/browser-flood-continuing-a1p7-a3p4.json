@@ -1,0 +1,763 @@
+{
+ "test": "flood-continuing-a1p7-a3p4",
+ "steps": [
+  {
+   "label": "boot a1p7 (refusals: {\"openStatementsRefused\":\"open-statements=1 is refused: page a1p7 is not an open page of this simulation's curriculum\"})",
+   "page": "a1p7",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "session",
+     1
+    ],
+    [
+     "rung",
+     1
+    ],
+    [
+     "question-set",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 0,
+    "refused": 0,
+    "suppressed": 0,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "Why do some places along a river flood while others stay dry?",
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "progress: hour 1 after 0 s"
+  },
+  {
+   "label": "progress: hour 84 after 11 s"
+  },
+  {
+   "label": "progress: hour 113 after 14 s"
+  },
+  {
+   "label": "progress: hour 115 after 15 s"
+  },
+  {
+   "label": "run Heavy/Long/Medium: paused at hour >= 114 (17 s wall), +25 s",
+   "page": "a1p7",
+   "supports": [
+    {
+     "intent": "compare",
+     "target": "ST-F-001",
+     "rung": 6,
+     "source": "rules",
+     "presenter": "activity",
+     "key": "R-card:11"
+    }
+   ],
+   "posed": [
+    "ST-F-001"
+   ],
+   "answered": [],
+   "dispatched": [
+    "lookAt@tray-card",
+    "moveTo@tray-card"
+   ],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationMouseEnter",
+     2
+    ],
+    [
+     "ev:RainIntensityUpdated",
+     1
+    ],
+    [
+     "ev:StormDurationUpdated",
+     1
+    ],
+    [
+     "ev:StartingWaterLevelUpdated",
+     1
+    ],
+    [
+     "ev:SimulationStarted",
+     1
+    ],
+    [
+     "ev:SimulationStopped",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "support",
+     1
+    ],
+    [
+     "statement",
+     1
+    ],
+    [
+     "action-dispatched",
+     2
+    ]
+   ],
+   "decisions": [
+    {
+     "row": "R-first-run",
+     "claim": null,
+     "move": "offer-first-run",
+     "outcome": "suppressed",
+     "why": "did it unaided first (a run started)",
+     "result": null
+    },
+    {
+     "row": "R-card",
+     "claim": "ST-F-001",
+     "move": "pose:flood-card",
+     "outcome": "delivered",
+     "why": null,
+     "result": true
+    },
+    {
+     "row": "R-card",
+     "claim": "ST-F-042",
+     "move": "pose:flood-card",
+     "outcome": "suppressed",
+     "why": "budget: one card already this visit",
+     "result": null
+    },
+    {
+     "row": "R-resource",
+     "claim": null,
+     "move": "usher:resource",
+     "outcome": "delivered",
+     "why": null,
+     "result": null
+    }
+   ],
+   "status": {
+    "source": "situations",
+    "delivered": 2,
+    "refused": 0,
+    "suppressed": 2,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": true,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "Why do some places along a river flood while others stay dry?",
+    "card": "ST-F-001",
+    "tray": null,
+    "glossCount": 1
+   }
+  },
+  {
+   "label": "run Heavy/Long/Medium: Restart (cut), +25 s",
+   "page": "a1p7",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [
+    "pointAt@tray-card",
+    "goHome"
+   ],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationMouseLeave",
+     1
+    ],
+    [
+     "action-dispatched",
+     2
+    ],
+    [
+     "ev:SimulationMouseEnter",
+     1
+    ],
+    [
+     "ev:SimulationEnded",
+     1
+    ],
+    [
+     "abandoned",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "ev:SimulationRestarted",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 2,
+    "refused": 0,
+    "suppressed": 2,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "Why do some places along a river flood while others stay dry?",
+    "card": "ST-F-001",
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "could not answer ST-F-001: TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('statement-agree')\u001b[22m\n\u001b[2m    - locator resolved to <button ty"
+  },
+  {
+   "label": "boot a3p4 (refusals: {\"openStatementsRefused\":\"open-statements=1 is refused: page a3p4 is not an open page of this simulation's curriculum\"})",
+   "page": "a3p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "session",
+     1
+    ],
+    [
+     "rung",
+     1
+    ],
+    [
+     "question-set",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 0,
+    "refused": 0,
+    "suppressed": 2,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What makes floods change as a town grows into a city?",
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "progress: hour 1 after 0 s"
+  },
+  {
+   "label": "progress: hour 63 after 9 s"
+  },
+  {
+   "label": "progress: hour 111 after 16 s"
+  },
+  {
+   "label": "progress: hour 115 after 16 s"
+  },
+  {
+   "label": "run Heavy/Long/High: paused at hour >= 114 (18 s wall), +25 s",
+   "page": "a3p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [
+    "pick-not-available: pose:flood-card for ST-F-042 cannot be used now: statement-not-on-page"
+   ],
+   "kinds": [
+    [
+     "ev:SimulationMouseEnter",
+     2
+    ],
+    [
+     "ev:RainIntensityUpdated",
+     1
+    ],
+    [
+     "ev:StormDurationUpdated",
+     1
+    ],
+    [
+     "ev:StartingWaterLevelUpdated",
+     1
+    ],
+    [
+     "ev:SimulationStarted",
+     1
+    ],
+    [
+     "ev:SimulationStopped",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "action-rejected",
+     1
+    ]
+   ],
+   "decisions": [
+    {
+     "row": "R-first-run",
+     "claim": null,
+     "move": "offer-first-run",
+     "outcome": "suppressed",
+     "why": "did it unaided first (a run started)",
+     "result": null
+    },
+    {
+     "row": "R-card",
+     "claim": "ST-F-042",
+     "move": "pose:flood-card",
+     "outcome": "refused",
+     "why": null,
+     "result": "pick-not-available: pose:flood-card for ST-F-042 cannot be used now: statement-not-on-page"
+    }
+   ],
+   "status": {
+    "source": "situations",
+    "delivered": 0,
+    "refused": 1,
+    "suppressed": 3,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": true,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What makes floods change as a town grows into a city?",
+    "card": null,
+    "tray": null,
+    "glossCount": 1
+   }
+  },
+  {
+   "label": "run Heavy/Long/High: Restart (cut), +25 s",
+   "page": "a3p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationEnded",
+     1
+    ],
+    [
+     "abandoned",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "ev:SimulationRestarted",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 0,
+    "refused": 1,
+    "suppressed": 3,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "What makes floods change as a town grows into a city?",
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  }
+ ]
+}

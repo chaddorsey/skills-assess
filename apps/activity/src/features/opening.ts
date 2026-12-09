@@ -45,7 +45,8 @@ import {
 } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
-import { scaffoldWording } from "./scaffold-words";
+import { draftsOn, scaffoldWording } from "./scaffold-words";
+import { buildDeckModal, buildStepper, contextChoice, createContextState, deckForm, putUp, resolveDeck, stepperWords, takeDown, type ContextChoice, type Words } from "./context";
 import { pageSearch } from "../defaults";
 import { curriculumOf } from "../curricula/index";
 
@@ -170,7 +171,9 @@ export function busyOf(...parts: readonly ({ busy(): boolean } | null)[]): (() =
 
 export interface Opening {
   readonly form: OpeningForm;
-  readonly content: OpeningContent;
+  // Plan 020, CX1: null when the modal holds a context deck only (context=1 on a page with no opening, or with the
+  // opening switch off or its opening already dismissed).
+  readonly content: OpeningContent | null;
   busy(): boolean;
   readonly whenDismissed: Promise<void>;
   // Puts the opening on the page and writes its `shown` entry. Called by
@@ -190,6 +193,20 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
   return e;
 }
 
+// Plan 020, unit CX1: with `context=1`, the context slides as steps between the clip and "Start Exploring"
+// (features/context.ts): the clip's "Go to the questions" becomes Next and leads to the slides; the questions become a
+// step after the slides, before the question card. Without it (null) the opening is built exactly as before.
+export interface OpeningSteps {
+  readonly root: HTMLElement;
+  // The words of the clip's link to the slides (null: the link keeps "Go to the questions").
+  readonly toSlides: Words | null;
+  // Takes the questions view in as a step.
+  adopt(questions: HTMLElement): void;
+  // Shows the steps from the first (the clip is hidden by the caller); hides them (the clip is shown again).
+  enter(): void;
+  leave(): void;
+}
+
 // Builds the opening's elements. `on.save` is called when the student leaves
 // a field (its `change`) and for both fields on "Start Exploring", then
 // `on.start`; switching between the clip and the questions is local.
@@ -200,6 +217,7 @@ export function buildOpening(
   on: { save(q: OpeningQuestionId, text: string): void; start(): void },
   prefill: Partial<Record<OpeningQuestionId, string>> = {},
   caption: { readonly text: string; readonly draft: boolean } | null = null,
+  steps: OpeningSteps | null = null,
 ) {
   const n = ++openingCounter;
   const root = form === "modal" ? el("dialog") : el("section");
@@ -218,6 +236,10 @@ export function buildOpening(
   video.muted = true;
   video.playsInline = true;
   const toQuestions = el("button", { type: "button", class: "opening-link", "data-testid": "opening-to-questions" }, OPENING_WORDS.toQuestions);
+  if (steps?.toSlides) {
+    toQuestions.textContent = steps.toSlides.draft ? `${steps.toSlides.text} [draft]` : steps.toSlides.text;
+    if (steps.toSlides.draft) toQuestions.dataset.wording = "draft";
+  }
   clip.append(video, toQuestions);
   // Plan 018, I3: the scenario caption under the clip, only when its words may be shown (TD5); a draft is marked.
   if (caption) {
@@ -258,7 +280,8 @@ export function buildOpening(
   }
   credits.append(list, el("p", {}, OPENING_WORDS.creditsChanged), el("p", {}, OPENING_WORDS.creditsDod));
 
-  root.append(transcript, clip, questions, start, credits);
+  if (steps) steps.adopt(questions);
+  root.append(transcript, clip, steps ? steps.root : questions, start, credits);
 
   const pause = () => {
     try {
@@ -270,10 +293,12 @@ export function buildOpening(
   const showQuestions = () => {
     pause();
     clip.hidden = true;
-    questions.hidden = false;
+    if (steps) steps.enter();
+    else questions.hidden = false;
   };
   const showClip = () => {
-    questions.hidden = true;
+    if (steps) steps.leave();
+    else questions.hidden = true;
     clip.hidden = false;
     try {
       video.currentTime = 0;
@@ -301,6 +326,11 @@ export function mountOpening(
   onDismissed: () => void,
   search: string = pageSearch(),
 ): Opening | null {
+  // Plan 020, unit CX1: with context=1 and a deck to put up on this page, the deck (with the opening, where there is
+  // one). Without the switch `contextChoice` returns null at once and reads nothing, and the opening below is unchanged.
+  const choice = contextChoice(ctx.sim.key, page, record.entries(), search);
+  if (choice !== null && "refused" in choice) ctx.debug.contextRefused = choice.refused;
+  else if (choice !== null) return mountWithContext(ctx, record, page, onDismissed, search, choice);
   const form = openingForm(search);
   if (form === null) return null;
   if (form === "invalid") {
@@ -372,6 +402,105 @@ export function mountOpening(
   };
   ctx.debug.opening = {
     status: () => ({ form, openingId: content.id, page: content.page, busy: state.busy(), shownSeq: state.shownSeq() }),
+  };
+  return opening;
+}
+
+// Plan 020, unit CX1: the opening's modal with a context deck (features/context.ts). With the opening (its switch on,
+// on its page, not yet dismissed): clip -> slides -> know/wonder -> question card, the opening's entries written as
+// before and the deck's beside them. Without it: the deck alone, opening on slide 1. Either way one "Start Exploring",
+// never disabled, dismisses both; the tour and the engine wait for it as for the opening.
+function mountWithContext(
+  ctx: Pick<FeatureContext, "sim" | "surface" | "debug">,
+  record: Pick<EvidenceRecord, "append" | "entries" | "subscribe">,
+  page: string,
+  onDismissed: () => void,
+  search: string,
+  choice: ContextChoice,
+): Opening {
+  const asked = openingForm(search);
+  if (asked === "invalid") ctx.debug.openingRefused = `opening=${new URLSearchParams(search).get(OPENING_PARAM)} is refused: use opening=modal or opening=beside`;
+  const form = deckForm(search);
+  let content = asked === null || asked === "invalid" ? null : openingFor(ctx.sim.key, page);
+  if (content !== null && openingDismissed(record.entries(), content.id)) {
+    ctx.debug.openingRefused = `opening=${form}: already dismissed in this record`;
+    content = null;
+  }
+  const { deck, member, curriculum } = choice;
+  const slides = resolveDeck(deck, member, curriculum, search, content !== null);
+  const words = stepperWords(member, curriculum, search);
+  const openingState = content ? createOpeningState(record, content, form) : null;
+  const deckState = createContextState(record, deck.id, form, "entry");
+  let built: { root: HTMLElement; fields: Map<OpeningQuestionId, HTMLTextAreaElement> | null; pause(): void; stepper: ReturnType<typeof buildStepper> } | null = null;
+  let unsub: () => void = () => {};
+
+  const dismiss = () => {
+    if (!deckState.busy()) return;
+    if (built?.fields && openingState) for (const [q, area] of built.fields) openingState.save(q, area.value);
+    openingState?.dismiss();
+    deckState.dismiss(built ? built.stepper.reached() : 1, built ? built.stepper.count() : 1);
+    unsub();
+    if (built) {
+      built.pause();
+      takeDown(ctx, built.root);
+    }
+    onDismissed();
+  };
+
+  const opening: Opening = {
+    form,
+    content,
+    busy: () => deckState.busy(),
+    whenDismissed: deckState.whenDismissed,
+    attach() {
+      if (built || !deckState.busy()) return;
+      openingState?.show();
+      deckState.show();
+      if (content && openingState) {
+        const prefill: Partial<Record<OpeningQuestionId, string>> = {};
+        for (const q of content.questions) prefill[q.id] = latestAnswer(record.entries(), content.id, q.id)?.text ?? "";
+        const captionRow = OPENING_SCENARIO_CAPTIONS[content.id];
+        const caption = captionRow ? scaffoldWording(captionRow, search) : null;
+        let stepper: ReturnType<typeof buildStepper> | null = null;
+        const hook: OpeningSteps = {
+          get root() {
+            return stepper!.root;
+          },
+          toSlides: words.next,
+          adopt(questions) {
+            questions.hidden = false;
+            stepper = buildStepper(slides, words, draftsOn(search), questions);
+            stepper.root.hidden = true;
+          },
+          enter() {
+            stepper!.root.hidden = false;
+            stepper!.go(0);
+          },
+          leave() {
+            stepper!.root.hidden = true;
+          },
+        };
+        const b = buildOpening(content, form, { save: (q, t) => openingState.save(q, t), start: dismiss }, prefill, caption, hook);
+        b.root.dataset.context = deck.id;
+        built = { root: b.root, fields: b.fields, pause: b.pause, stepper: stepper! };
+      } else {
+        const stepper = buildStepper(slides, words, draftsOn(search));
+        const m = buildDeckModal(stepper, form, deck.id, dismiss);
+        built = { root: m.root, fields: null, pause: () => {}, stepper };
+      }
+      putUp(ctx, built.root, form, dismiss);
+      // Leaving the page with the deck still up dismisses it (it belongs to this page only).
+      unsub = record.subscribe((e) => {
+        if (e.kind === "rung" && e.enteredRung !== page) queueMicrotask(dismiss);
+      });
+    },
+    dismiss,
+  };
+  ctx.debug.opening = {
+    status: () => ({ form, openingId: content?.id ?? null, page, busy: deckState.busy(), shownSeq: openingState?.shownSeq() ?? null }),
+  };
+  ctx.debug.context = {
+    status: () => ({ deckId: deck.id, kind: deck.kind, form, withClip: content !== null, busy: deckState.busy(), shownSeq: deckState.shownSeq(), step: built?.stepper.index() ?? null, reached: built?.stepper.reached() ?? null, steps: built?.stepper.count() ?? null }),
   };
   return opening;
 }

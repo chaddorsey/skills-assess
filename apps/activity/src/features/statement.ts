@@ -123,6 +123,7 @@ import { curriculumFor } from "../curricula/index";
 // Unit F2b: the facts are read from the simulation's adapter (`adapter.facts`, S8), not imported; only their types are.
 import type { WildfireFactsMember, WildfireSeenEnoughCondition, WildfireSeenEnoughHow } from "../sims/wildfire-model/facts/index";
 import { resolveSim } from "../curricula/index";
+import { proveSupportSeqs } from "../evidence/prove";
 
 export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 // Plan 012, G15: `responses`, when a row has it, decides whether the card
@@ -302,7 +303,10 @@ export function restorablePosing(
   signWordings: SignWordings = WILDFIRE_SIGN_WORDINGS,
 ): StatementPosedEntry | null {
   let posing: StatementPosedEntry | null = null;
-  for (const e of entries) if (isPosing(e)) posing = e;
+  // Plan 020, unit PW1: a counterclaim put in the "Prove me wrong" card (evidence/prove.ts) is that card's, never this
+  // card's (a record without one reads exactly as before).
+  const prove = proveSupportSeqs(entries);
+  for (const e of entries) if (isPosing(e) && !(e.supportSeq !== null && prove.has(e.supportSeq))) posing = e;
   if (!posing) return null;
   const page = currentPage(entries);
   if (page === null || posing.rung !== page) return null;

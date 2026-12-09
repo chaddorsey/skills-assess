@@ -61,12 +61,15 @@ export type FloodSituationRowId = "R-revisit" | "R-card" | "R-suggest" | "R-disp
 // Plan 018, unit RC1: a candidate's row is a row of the situations table, or the resource row (FLOOD_RESOURCE_ROW),
 // which is not a situation of the table: its candidates come from the resource reader (features/resources.ts),
 // handed to the scaffold by the page (flood-scheduler.ts FloodResourceOffers).
-export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad";
+// Plan 020, unit PW1: "R-prove", the "Prove me wrong" counterclaim (engine/external/flood-situations.ts FLOOD_PROVE_ROW),
+// raised only when the page says counterclaims can be posed (prove=1); not a row of FLOOD_SITUATION_ROWS.
+export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad" | "R-prove";
 
 export interface FloodSituationRow {
   readonly id: FloodCandidateRowId;
   // Plan 018 FT2: "route" for a triad at the design's route steps (T1 (c)).
-  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route";
+  // Plan 020 PW1: "PW" for a counterclaim posed in the "Prove me wrong" card (FLOOD_PROVE_ROW).
+  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route" | "PW";
   // Situations folded into this row (M7); kept as recorded facts.
   readonly folds: readonly string[];
   // What raises it: trigger names (contracts FLOOD_SCAFFOLD_TRIGGERS, FLOOD_PROPOSAL_TRIGGERS),

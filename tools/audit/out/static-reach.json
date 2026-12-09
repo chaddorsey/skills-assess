@@ -1,0 +1,2990 @@
+[
+ {
+  "page": "a1p7",
+  "statement": "ST-F-001",
+  "words": "The areas next to the river and lower than it are the ones that flood.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": "ST-F-002",
+  "seenEnough": "B",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "starting-water-level∈medium"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-01",
+   "TR-F-02"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a1p7",
+  "statement": "ST-F-002",
+  "words": "Only the spot I picked will flood; the rest of the map stays dry.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "see-counterpart",
+  "via": "ST-F-001",
+  "counterpart": "ST-F-001",
+  "seenEnough": "B",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "starting-water-level∈medium"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-01",
+   "TR-F-02"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a1p7",
+  "statement": "ST-F-003",
+  "words": "The highest point on the flood line is the most acres that flooded.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a1p7",
+  "statement": "ST-F-004",
+  "words": "Where the flood goes depends on the rain and on how the land lies together.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "interaction",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:light/medium|heavy/extreme"
+  ],
+  "hold": [
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-02"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a1p7",
+  "statement": "ST-F-009",
+  "words": "When the rain stops, the flood is over.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05",
+   "TR-F-15"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a1p7",
+  "statement": "ST-F-032",
+  "words": "A flood can keep going after the rain stops.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a1p7",
+  "statement": "ST-F-042",
+  "words": "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a2p1",
+  "statement": "ST-F-005",
+  "words": "Heavy rain always floods the town, even if the storm is short.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "storm-length:short|medium|long"
+  ],
+  "hold": [
+   "rain-amount∈heavy",
+   "starting-water-level∈medium",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-03",
+   "TR-F-04",
+   "TR-F-17"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a2p1",
+  "statement": "ST-F-006",
+  "words": "A long storm will flood the town even if the rain is light.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:light|medium|heavy"
+  ],
+  "hold": [
+   "storm-length∈long",
+   "starting-water-level∈medium",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-03",
+   "TR-F-17",
+   "TR-F-15"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a2p1",
+  "statement": "ST-F-007",
+  "words": "To see what the rain does, I should change only one setting at a time.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [
+   "TR-F-06"
+  ],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a2p1",
+  "statement": "ST-F-008",
+  "words": "How much rain and how long it rains work together to decide how big the flood is.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "interaction",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:light|heavy",
+   "storm-length:short|long"
+  ],
+  "hold": [
+   "starting-water-level∈medium",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-03",
+   "TR-F-04"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a2p1",
+  "statement": "ST-F-009",
+  "words": "When the rain stops, the flood is over.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05",
+   "TR-F-15"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a2p1",
+  "statement": "ST-F-032",
+  "words": "A flood can keep going after the rain stops.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a2p1",
+  "statement": "ST-F-042",
+  "words": "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a2p6",
+  "statement": "ST-F-007",
+  "words": "To see what the rain does, I should change only one setting at a time.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [
+   "TR-F-06"
+  ],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a2p6",
+  "statement": "ST-F-010",
+  "words": "How wet the ground already is does not matter; only the size of the storm does.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "E",
+  "comparison": "runs",
+  "vary": [
+   "starting-water-level:low|medium|high"
+  ],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-06",
+   "TR-F-16"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a2p6",
+  "statement": "ST-F-011",
+  "words": "When the water table starts high, even a smaller storm can flood the land.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "E",
+  "comparison": "runs",
+  "vary": [
+   "starting-water-level:low|high",
+   "rain-amount:light/medium|heavy/extreme"
+  ],
+  "hold": [
+   "storm-length=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-06"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a2p6",
+  "statement": "ST-F-012",
+  "words": "The place that floods the most is the place at the highest risk.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a2p6",
+  "statement": "ST-F-013",
+  "words": "Risk is higher where a flood is likely and there is more to lose.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a2p6",
+  "statement": "ST-F-034",
+  "words": "When the ground is already full of water, new rain cannot soak in, so it floods the land.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "water-table-at-surface",
+  "comparison": "runs",
+  "vary": [
+   "starting-water-level:low|high"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a3p4",
+  "statement": "ST-F-014",
+  "words": "Building on farmland and paving it can make floods bigger.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "time-period:past|present"
+  ],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "starting-water-level∈high"
+  ],
+  "offersHere": [
+   "part"
+  ],
+  "missingHere": [
+   "time-period past"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-07"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period past)",
+   "compares time periods (past vs present): needs runs in every arm; this page has only present -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "a3p4",
+  "statement": "ST-F-015",
+  "words": "The same storm makes the same flood on any map.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "D",
+  "comparison": "runs",
+  "vary": [
+   "time-period:past|present|future"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same"
+  ],
+  "offersHere": [
+   "part"
+  ],
+  "missingHere": [
+   "time-period past; future"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-07",
+   "TR-F-08",
+   "TR-F-16"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period past; future)",
+   "compares time periods (past vs present vs future): needs runs in every arm; this page has only present -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "a3p4",
+  "statement": "ST-F-016",
+  "words": "Silver City is at more risk only because more people live there.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a3p4",
+  "statement": "ST-F-017",
+  "words": "A flood only affects people whose buildings are under water.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a3p4",
+  "statement": "ST-F-018",
+  "words": "I can say how sure I am and then explain why using what the model showed.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a3p4",
+  "statement": "ST-F-033",
+  "words": "A flood can affect people whose buildings stay dry, by cutting off the roads they need.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a3p4",
+  "statement": "ST-F-035",
+  "words": "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "cannot-show",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": "cannot-show",
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "cannot-show",
+  "reasons": [
+   "reveal cannot-show: Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps runoff stateable and askable only. No display shows rain soaking into far"
+  ]
+ },
+ {
+  "page": "a4p5",
+  "statement": "ST-F-019",
+  "words": "A levee can keep water away from the place it protects.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "levees:none|placed"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-09",
+   "TR-F-12",
+   "TR-F-13"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a4p5",
+  "statement": "ST-F-020",
+  "words": "A levee only helps; it cannot make things worse anywhere else.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "E",
+  "comparison": "runs",
+  "vary": [
+   "levees:none|placed on one bank"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-09",
+   "TR-F-10",
+   "TR-F-11"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a4p5",
+  "statement": "ST-F-021",
+  "words": "Where I put a levee matters, because water can go around the end of it.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "levees:placed|placed at another place"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-12",
+   "TR-F-13"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a4p5",
+  "statement": "ST-F-022",
+  "words": "A flood at the hospital would hurt more people than a flood in an empty field.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a4p5",
+  "statement": "ST-F-036",
+  "words": "A levee makes the river bank higher, so the river has to rise more before the land behind it floods.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "cannot-show",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": "cannot-show",
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "cannot-show",
+  "reasons": [
+   "reveal cannot-show: Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps the levee claim stateable and askable only. A run shows the effect (ST-F-"
+  ]
+ },
+ {
+  "page": "a4p7",
+  "statement": "ST-F-018",
+  "words": "I can say how sure I am and then explain why using what the model showed.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a4p7",
+  "statement": "ST-F-020",
+  "words": "A levee only helps; it cannot make things worse anywhere else.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "E",
+  "comparison": "runs",
+  "vary": [
+   "levees:none|placed on one bank"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-09",
+   "TR-F-10",
+   "TR-F-11"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a4p7",
+  "statement": "ST-F-023",
+  "words": "Protecting one side of the river can push more water onto the other side.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "levees:none|placed on one bank"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-09",
+   "TR-F-10"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a4p7",
+  "statement": "ST-F-024",
+  "words": "If I cannot be completely sure the levees work, it is better to wait than to build them.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [
+   "TR-F-11"
+  ],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a4p7",
+  "statement": "ST-F-025",
+  "words": "I can be fairly sure about what the model shows and still not sure about a real flood.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a5p2",
+  "statement": "ST-F-009",
+  "words": "When the rain stops, the flood is over.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05",
+   "TR-F-15"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a5p2",
+  "statement": "ST-F-017",
+  "words": "A flood only affects people whose buildings are under water.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a5p2",
+  "statement": "ST-F-022",
+  "words": "A flood at the hospital would hurt more people than a flood in an empty field.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a5p2",
+  "statement": "ST-F-026",
+  "words": "A heavier storm from a warmer climate can make floods bigger and longer.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "D",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:heavy|extreme"
+  ],
+  "hold": [
+   "starting-water-level∈high",
+   "storm-length=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "instruction-cannot-reveal",
+  "inPageClaims": true,
+  "suggestEligible": false,
+  "triadsWithSign": [
+   "TR-F-05",
+   "TR-F-14",
+   "TR-F-15"
+  ],
+  "verdict": "instruction-cannot",
+  "reasons": [
+   "the page's own instruction cannot meet its conditions (instructionCannotReveal)"
+  ]
+ },
+ {
+  "page": "a5p2",
+  "statement": "ST-F-032",
+  "words": "A flood can keep going after the rain stops.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a5p2",
+  "statement": "ST-F-033",
+  "words": "A flood can affect people whose buildings stay dry, by cutting off the roads they need.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a5p2",
+  "statement": "ST-F-042",
+  "words": "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a5p4",
+  "statement": "ST-F-015",
+  "words": "The same storm makes the same flood on any map.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "D",
+  "comparison": "runs",
+  "vary": [
+   "time-period:past|present|future"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same"
+  ],
+  "offersHere": [
+   "part"
+  ],
+  "missingHere": [
+   "time-period past; present"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-07",
+   "TR-F-08",
+   "TR-F-16"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period past; present)",
+   "compares time periods (past vs present vs future): needs runs in every arm; this page has only future -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "a5p4",
+  "statement": "ST-F-016",
+  "words": "Silver City is at more risk only because more people live there.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "a5p4",
+  "statement": "ST-F-027",
+  "words": "The same storm on the future map will flood Silver Metropolis worse than Silver City today.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "time-period:present|future"
+  ],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "starting-water-level∈high"
+  ],
+  "offersHere": [
+   "part"
+  ],
+  "missingHere": [
+   "time-period present"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-07",
+   "TR-F-08"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period present)",
+   "compares time periods (present vs future): needs runs in every arm; this page has only future -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "a5p4",
+  "statement": "ST-F-028",
+  "words": "Rain, the shape of the land, the ground and the water table all decide the flood together.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "whole",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:heavy|extreme",
+   "starting-water-level:low|high",
+   "time-period:present|future"
+  ],
+  "hold": [
+   "storm-length=same"
+  ],
+  "offersHere": [
+   "part"
+  ],
+  "missingHere": [
+   "time-period present"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-16"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period present)",
+   "compares time periods (present vs future): needs runs in every arm; this page has only future -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "a5p5",
+  "statement": "ST-F-028",
+  "words": "Rain, the shape of the land, the ground and the water table all decide the flood together.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "whole",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:heavy|extreme",
+   "starting-water-level:low|high",
+   "time-period:present|future"
+  ],
+  "hold": [
+   "storm-length=same"
+  ],
+  "offersHere": [
+   "part"
+  ],
+  "missingHere": [
+   "time-period present"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-16"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period present)",
+   "compares time periods (present vs future): needs runs in every arm; this page has only future -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "a5p5",
+  "statement": "ST-F-029",
+  "words": "With enough levees in the right places I can keep the city dry, even in extreme rain.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "E",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "rain-amount∈extreme",
+   "storm-length∈long",
+   "starting-water-level∈medium",
+   "levees∈placed"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-12",
+   "TR-F-14"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a5p5",
+  "statement": "ST-F-030",
+  "words": "A levee that protects one place can mean more water farther down the river.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "levees:none|placed"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-11"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "a5p5",
+  "statement": "ST-F-031",
+  "words": "Extreme rain and more pavement together make the city harder to protect.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "interaction",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:heavy|extreme",
+   "time-period:present|future"
+  ],
+  "hold": [
+   "levees∈placed",
+   "storm-length=same",
+   "starting-water-level=same"
+  ],
+  "offersHere": [
+   "part"
+  ],
+  "missingHere": [
+   "time-period present"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-14"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period present)",
+   "compares time periods (present vs future): needs runs in every arm; this page has only future -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-001",
+  "words": "The areas next to the river and lower than it are the ones that flood.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": "ST-F-002",
+  "seenEnough": "B",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "starting-water-level∈medium"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-01",
+   "TR-F-02"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-002",
+  "words": "Only the spot I picked will flood; the rest of the map stays dry.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "see-counterpart",
+  "via": "ST-F-001",
+  "counterpart": "ST-F-001",
+  "seenEnough": "B",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "starting-water-level∈medium"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-01",
+   "TR-F-02"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-003",
+  "words": "The highest point on the flood line is the most acres that flooded.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-004",
+  "words": "Where the flood goes depends on the rain and on how the land lies together.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "interaction",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:light/medium|heavy/extreme"
+  ],
+  "hold": [
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-02"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-005",
+  "words": "Heavy rain always floods the town, even if the storm is short.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "storm-length:short|medium|long"
+  ],
+  "hold": [
+   "rain-amount∈heavy",
+   "starting-water-level∈medium",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-03",
+   "TR-F-04",
+   "TR-F-17"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-006",
+  "words": "A long storm will flood the town even if the rain is light.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:light|medium|heavy"
+  ],
+  "hold": [
+   "storm-length∈long",
+   "starting-water-level∈medium",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-03",
+   "TR-F-17",
+   "TR-F-15"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-007",
+  "words": "To see what the rain does, I should change only one setting at a time.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [
+   "TR-F-06"
+  ],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-008",
+  "words": "How much rain and how long it rains work together to decide how big the flood is.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "interaction",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:light|heavy",
+   "storm-length:short|long"
+  ],
+  "hold": [
+   "starting-water-level∈medium",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-03",
+   "TR-F-04"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-009",
+  "words": "When the rain stops, the flood is over.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05",
+   "TR-F-15"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-010",
+  "words": "How wet the ground already is does not matter; only the size of the storm does.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "E",
+  "comparison": "runs",
+  "vary": [
+   "starting-water-level:low|medium|high"
+  ],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-06",
+   "TR-F-16"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-011",
+  "words": "When the water table starts high, even a smaller storm can flood the land.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "E",
+  "comparison": "runs",
+  "vary": [
+   "starting-water-level:low|high",
+   "rain-amount:light/medium|heavy/extreme"
+  ],
+  "hold": [
+   "storm-length=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "part",
+   "part",
+   "all"
+  ],
+  "missingHere": [
+   "display gauge1",
+   "display gauge1"
+  ],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-06"
+  ],
+  "verdict": "reachable",
+  "reasons": [
+   "page offers it only in part (missing: display gauge1; display gauge1)"
+  ]
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-012",
+  "words": "The place that floods the most is the place at the highest risk.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-013",
+  "words": "Risk is higher where a flood is likely and there is more to lose.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-032",
+  "words": "A flood can keep going after the rain stops.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-034",
+  "words": "When the ground is already full of water, new rain cannot soak in, so it floods the land.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "water-table-at-surface",
+  "comparison": "runs",
+  "vary": [
+   "starting-water-level:low|high"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:past",
+  "statement": "ST-F-042",
+  "words": "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [],
+  "offersHere": [
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-009",
+  "words": "When the rain stops, the flood is over.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05",
+   "TR-F-15"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-014",
+  "words": "Building on farmland and paving it can make floods bigger.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "time-period:past|present"
+  ],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "starting-water-level∈high"
+  ],
+  "offersHere": [
+   "part",
+   "part",
+   "part",
+   "part"
+  ],
+  "missingHere": [
+   "time-period past",
+   "time-period past",
+   "time-period past",
+   "time-period past"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-07"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period past; time-period past; time-period past; time-period past)",
+   "compares time periods (past vs present): needs runs in every arm; this page has only present -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-015",
+  "words": "The same storm makes the same flood on any map.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "D",
+  "comparison": "runs",
+  "vary": [
+   "time-period:past|present|future"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same"
+  ],
+  "offersHere": [
+   "part",
+   "part",
+   "part",
+   "part"
+  ],
+  "missingHere": [
+   "time-period past; future",
+   "time-period past; future",
+   "time-period past; future",
+   "time-period past; future"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-07",
+   "TR-F-08",
+   "TR-F-16"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period past; future; time-period past; future; time-period past; future; time-period past; future)",
+   "compares time periods (past vs present vs future): needs runs in every arm; this page has only present -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-016",
+  "words": "Silver City is at more risk only because more people live there.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-017",
+  "words": "A flood only affects people whose buildings are under water.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-018",
+  "words": "I can say how sure I am and then explain why using what the model showed.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-019",
+  "words": "A levee can keep water away from the place it protects.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "levees:none|placed"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "part",
+   "all",
+   "all",
+   "part"
+  ],
+  "missingHere": [
+   "levees placed",
+   "levees placed"
+  ],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-09",
+   "TR-F-12",
+   "TR-F-13"
+  ],
+  "verdict": "reachable",
+  "reasons": [
+   "page offers it only in part (missing: levees placed; levees placed)"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-020",
+  "words": "A levee only helps; it cannot make things worse anywhere else.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "E",
+  "comparison": "runs",
+  "vary": [
+   "levees:none|placed on one bank"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "part",
+   "all",
+   "all",
+   "part"
+  ],
+  "missingHere": [
+   "levees placed on one bank",
+   "levees placed on one bank"
+  ],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-09",
+   "TR-F-10",
+   "TR-F-11"
+  ],
+  "verdict": "reachable",
+  "reasons": [
+   "page offers it only in part (missing: levees placed on one bank; levees placed on one bank)"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-021",
+  "words": "Where I put a levee matters, because water can go around the end of it.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "levees:placed|placed at another place"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "part",
+   "all",
+   "all",
+   "part"
+  ],
+  "missingHere": [
+   "levees placed; placed at another place",
+   "levees placed; placed at another place"
+  ],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-12",
+   "TR-F-13"
+  ],
+  "verdict": "reachable",
+  "reasons": [
+   "page offers it only in part (missing: levees placed; placed at another place; levees placed; placed at another place)"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-022",
+  "words": "A flood at the hospital would hurt more people than a flood in an empty field.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-023",
+  "words": "Protecting one side of the river can push more water onto the other side.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "levees:none|placed on one bank"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "part",
+   "all",
+   "all",
+   "part"
+  ],
+  "missingHere": [
+   "levees placed on one bank",
+   "levees placed on one bank"
+  ],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-09",
+   "TR-F-10"
+  ],
+  "verdict": "reachable",
+  "reasons": [
+   "page offers it only in part (missing: levees placed on one bank; levees placed on one bank)"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-024",
+  "words": "If I cannot be completely sure the levees work, it is better to wait than to build them.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [
+   "TR-F-11"
+  ],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-025",
+  "words": "I can be fairly sure about what the model shows and still not sure about a real flood.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-026",
+  "words": "A heavier storm from a warmer climate can make floods bigger and longer.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "D",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:heavy|extreme"
+  ],
+  "hold": [
+   "starting-water-level∈high",
+   "storm-length=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "part",
+   "part",
+   "part",
+   "all"
+  ],
+  "missingHere": [
+   "rain-amount extreme",
+   "rain-amount extreme",
+   "rain-amount extreme"
+  ],
+  "reachHere": "in-part-only",
+  "inPageClaims": true,
+  "suggestEligible": false,
+  "triadsWithSign": [
+   "TR-F-05",
+   "TR-F-14",
+   "TR-F-15"
+  ],
+  "verdict": "reachable",
+  "reasons": [
+   "page offers it only in part (missing: rain-amount extreme; rain-amount extreme; rain-amount extreme)"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-032",
+  "words": "A flood can keep going after the rain stops.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "storm-length∈short"
+  ],
+  "offersHere": [
+   "all",
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-05"
+  ],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-033",
+  "words": "A flood can affect people whose buildings stay dry, by cutting off the roads they need.",
+  "nodeKind": "knowledge",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (knowledge 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-035",
+  "words": "Rain soaks into farmland, but on pavement it cannot soak in, so it runs off.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "cannot-show",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": "cannot-show",
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "cannot-show",
+  "reasons": [
+   "reveal cannot-show: Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps runoff stateable and askable only. No display shows rain soaking into far"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-036",
+  "words": "A levee makes the river bank higher, so the river has to rise more before the land behind it floods.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "cannot-show",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": "cannot-show",
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "cannot-show",
+  "reasons": [
+   "reveal cannot-show: Not posed as testable: the owner's ruling of 2026-12-05 (\"use option 3 for now\") keeps the levee claim stateable and askable only. A run shows the effect (ST-F-"
+  ]
+ },
+ {
+  "page": "open:present",
+  "statement": "ST-F-042",
+  "words": "After the rain stops, the water already on the land takes time to drain away, so the flood goes on for a while.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "mechanism",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "C",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [],
+  "offersHere": [
+   "all",
+   "all",
+   "all",
+   "all"
+  ],
+  "missingHere": [],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [],
+  "verdict": "reachable",
+  "reasons": []
+ },
+ {
+  "page": "open:future",
+  "statement": "ST-F-015",
+  "words": "The same storm makes the same flood on any map.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "D",
+  "comparison": "runs",
+  "vary": [
+   "time-period:past|present|future"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same"
+  ],
+  "offersHere": [
+   "part",
+   "part"
+  ],
+  "missingHere": [
+   "time-period past; present",
+   "time-period past; present"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-07",
+   "TR-F-08",
+   "TR-F-16"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period past; present; time-period past; present)",
+   "compares time periods (past vs present vs future): needs runs in every arm; this page has only future -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "open:future",
+  "statement": "ST-F-016",
+  "words": "Silver City is at more risk only because more people live there.",
+  "nodeKind": "misconception",
+  "claimRecord": false,
+  "claimKind": null,
+  "reveal": null,
+  "via": null,
+  "counterpart": null,
+  "seenEnough": null,
+  "comparison": null,
+  "vary": [],
+  "hold": [],
+  "offersHere": [],
+  "missingHere": [],
+  "reachHere": null,
+  "inPageClaims": false,
+  "suggestEligible": false,
+  "triadsWithSign": [],
+  "verdict": "no-claim-record",
+  "reasons": [
+   "no claim record (misconception 'about' statement): no seen-enough moment; posed only by a triad sign or the console"
+  ]
+ },
+ {
+  "page": "open:future",
+  "statement": "ST-F-027",
+  "words": "The same storm on the future map will flood Silver Metropolis worse than Silver City today.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "time-period:present|future"
+  ],
+  "hold": [
+   "rain-amount∈heavy",
+   "storm-length∈long",
+   "starting-water-level∈high"
+  ],
+  "offersHere": [
+   "part",
+   "part"
+  ],
+  "missingHere": [
+   "time-period present",
+   "time-period present"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-07",
+   "TR-F-08"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period present; time-period present)",
+   "compares time periods (present vs future): needs runs in every arm; this page has only future -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "open:future",
+  "statement": "ST-F-028",
+  "words": "Rain, the shape of the land, the ground and the water table all decide the flood together.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "whole",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:heavy|extreme",
+   "starting-water-level:low|high",
+   "time-period:present|future"
+  ],
+  "hold": [
+   "storm-length=same"
+  ],
+  "offersHere": [
+   "part",
+   "part"
+  ],
+  "missingHere": [
+   "time-period present",
+   "time-period present"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-16"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period present; time-period present)",
+   "compares time periods (present vs future): needs runs in every arm; this page has only future -> needs a run on another page (the record carries it) "
+  ]
+ },
+ {
+  "page": "open:future",
+  "statement": "ST-F-029",
+  "words": "With enough levees in the right places I can keep the city dry, even in extreme rain.",
+  "nodeKind": "misconception",
+  "claimRecord": true,
+  "claimKind": "condition",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "E",
+  "comparison": "within-run",
+  "vary": [],
+  "hold": [
+   "rain-amount∈extreme",
+   "storm-length∈long",
+   "starting-water-level∈medium",
+   "levees∈placed"
+  ],
+  "offersHere": [
+   "part",
+   "all"
+  ],
+  "missingHere": [
+   "levees at placed"
+  ],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-12",
+   "TR-F-14"
+  ],
+  "verdict": "reachable",
+  "reasons": [
+   "page offers it only in part (missing: levees at placed)"
+  ]
+ },
+ {
+  "page": "open:future",
+  "statement": "ST-F-030",
+  "words": "A levee that protects one place can mean more water farther down the river.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "effect",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "levees:none|placed"
+  ],
+  "hold": [
+   "rain-amount=same",
+   "storm-length=same",
+   "starting-water-level=same",
+   "time-period=same"
+  ],
+  "offersHere": [
+   "part",
+   "all"
+  ],
+  "missingHere": [
+   "levees placed"
+  ],
+  "reachHere": "in-full",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-11"
+  ],
+  "verdict": "reachable",
+  "reasons": [
+   "page offers it only in part (missing: levees placed)"
+  ]
+ },
+ {
+  "page": "open:future",
+  "statement": "ST-F-031",
+  "words": "Extreme rain and more pavement together make the city harder to protect.",
+  "nodeKind": "knowledge",
+  "claimRecord": true,
+  "claimKind": "interaction",
+  "reveal": "conditions",
+  "via": null,
+  "counterpart": null,
+  "seenEnough": "A",
+  "comparison": "runs",
+  "vary": [
+   "rain-amount:heavy|extreme",
+   "time-period:present|future"
+  ],
+  "hold": [
+   "levees∈placed",
+   "storm-length=same",
+   "starting-water-level=same"
+  ],
+  "offersHere": [
+   "part"
+  ],
+  "missingHere": [
+   "time-period present"
+  ],
+  "reachHere": "separate-page-piece",
+  "inPageClaims": true,
+  "suggestEligible": true,
+  "triadsWithSign": [
+   "TR-F-14"
+  ],
+  "verdict": "cross-page",
+  "reasons": [
+   "page offers it only in part (missing: time-period present)",
+   "compares time periods (present vs future): needs runs in every arm; this page has only future -> needs a run on another page (the record carries it) "
+  ]
+ }
+]
