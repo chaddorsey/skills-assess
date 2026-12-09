@@ -42,6 +42,8 @@ export * from "./statements/scaffold-wording-flood-questions";
 export * from "./statements/questions-flood";
 // Plan 020, unit NB1: the notebook's words (rows W-NB-*, generated).
 export * from "./statements/scaffold-wording-notebook";
+// Plan 020, unit CL1: the claim cards' words (rows W-CL-*, generated).
+export * from "./statements/scaffold-wording-claims";
 export * from "./statements/scaffold-wording-wildfire";
 // Plan 019, unit F3: the words of wildfire's glosses (rows W4-W-*, all draft).
 export * from "./statements/scaffold-wording-wildfire-glosses";

@@ -70,3 +70,33 @@ describe("linkedPieces (plan 016, unit L5)", () => {
     expect(linkedPieces(entries, FLOOD_LAB_LINKS).map((p) => [p.pair.mechanism, p.pair.effect])).toEqual([["ST-F-035", "ST-F-014"]]);
   });
 });
+
+// Plan 020, unit CL1 (claims as cards): each statement's versions are read as wordings, as an idea's are; a piece names
+// its statement; a change of form only ("Make this a Claim") is not a new wording, so it makes no second piece.
+describe("linkedPieces over claim cards (plan 020, unit CL1)", () => {
+  const claimVersion = (claim: string, form: "think" | "claim", text: string, previousSeq: number | null = null, version = 1) => ({ ...think(text, previousSeq, version), claim, form });
+  it("two statements on one page: one piece each, naming its statement; a form-only version makes no second piece", () => {
+    const entries = extend(fixture(), [
+      savedRun("lab-span-1", 7, "a2p5", "lab"), // 27
+      savedRun("flood-run-1", 3, "open"), // 28
+      claimVersion("claim-1", "think", "full ground floods the town"), // 29
+      attach("lab-span-1", 29), // 30
+      attach("flood-run-1", 29), // 31
+      claimVersion("claim-1", "claim", "full ground floods the town", 29, 2), // 32: Make this a Claim (form only)
+      claimVersion("claim-2", "claim", "wet ground makes more runoff"), // 33
+      attach("lab-span-1", 33), // 34
+      attach("flood-run-1", 33), // 35
+    ]);
+    const pieces = linkedPieces(entries, FLOOD_LAB_LINKS);
+    expect(pieces.map((p) => [p.seq, p.claim, p.pair.mechanism])).toEqual([
+      [29, "claim-1", "ST-F-034"],
+      [33, "claim-2", "ST-F-034"],
+    ]);
+  });
+  it("an idea without a claim (every record before CL1) has no `claim` key on its piece", () => {
+    const entries = extend(fixture(), [savedRun("lab-span-1", 7, "a2p5", "lab"), savedRun("flood-run-1", 3, "open"), think("x"), attach("lab-span-1", 29), attach("flood-run-1", 29)]);
+    const [p] = linkedPieces(entries, FLOOD_LAB_LINKS);
+    expect(p).toBeDefined();
+    expect("claim" in p!).toBe(false);
+  });
+});

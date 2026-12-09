@@ -4,6 +4,7 @@ import { contextLinkProblem, contextProblem } from "./context";
 import type { ContentLine } from "./content";
 import { noteLinkProblem, noteProblem } from "./note";
 import { questionProblem } from "./question";
+import { claimEntryLinkProblem, claimEntryProblem, thinkingClaimLinkProblem, thinkingClaimProblem } from "./claims";
 import { rationaleLinkProblem, rationaleProblem } from "./rationale";
 import { savedRunLinkProblem, savedRunProblem } from "./saved";
 import { statementLinkProblem, statementProblem } from "./statement";
@@ -91,6 +92,12 @@ export function parseExport(text: string): { entries: EvidenceEntry[]; content: 
     // Plan 020, CQ1: the central question (question.ts).
     const question = questionProblem(entry);
     if (question !== null) throw new Error(`line ${i + 1}: question-set entry refused: ${question}`);
+    // Plan 020, CL1: a version of a statement, and the claim-attached, claim-detached and sub-question entries
+    // (claims.ts). An entry written before CL1 holds none of them and reads as before.
+    const thinkingClaim = thinkingClaimProblem(entry) ?? thinkingClaimLinkProblem(entry, out);
+    if (thinkingClaim !== null) throw new Error(`line ${i + 1}: thinking entry refused: ${thinkingClaim}`);
+    const claimEntry = claimEntryProblem(entry) ?? claimEntryLinkProblem(entry, out);
+    if (claimEntry !== null) throw new Error(`line ${i + 1}: ${(entry as { kind: string }).kind} entry refused: ${claimEntry}`);
     // Plan 016, L3: a stream event's `frame` (the companion simulation's key; evidence/frames.ts). A `saved` entry's is
     // checked with the rest of it (saved.ts).
     if ((entry as { kind?: unknown }).kind === "student-event") {

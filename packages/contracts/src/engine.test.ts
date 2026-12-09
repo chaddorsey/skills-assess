@@ -207,13 +207,15 @@ describe("the other closed lists", () => {
     // `replay` no longer last. Every index above is unchanged.
     // Plan 019 unit N1 (2026-12-06): + `note` (a note on a saved item), before `rationale`, which stays last: 23 -> 24
     // kinds. Every index above is unchanged.
-    // Plan 020, the merge of units CQ1 and CX1 (2026-12-08; one named edit): + `question-set` (CQ1, the central
-    // question) and + `context` (CX1, the context slides), both before `note`, so `note` stays just before `rationale`,
-    // which stays last: 24 -> 26 kinds. Every index above is unchanged. Was, on cq1: [..., "replay", "question-set",
-    // "note", "rationale"] and length 25; on cx1: [..., "replay", "context", "note", "rationale"] and length 25.
-    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "replay", "question-set", "context", "note", "rationale"]);
+    // Plan 020, the merge of units CQ1, CX1 and CL1 (2026-12-08; one named edit): + `question-set` (CQ1, the central
+    // question), + `claim-attached`, `claim-detached`, `sub-question` (CL1, claims as cards) and + `context` (CX1, the
+    // context slides), all before `note`, so `note` stays just before `rationale`, which stays last: 24 -> 29 kinds.
+    // Every index above is unchanged. Was, on flood-engine (CQ1 + CX1): [..., "replay", "question-set", "context",
+    // "note", "rationale"] and length 26; on cl1 (CQ1 + CL1): [..., "replay", "question-set", "claim-attached",
+    // "claim-detached", "sub-question", "note", "rationale"] and length 28.
+    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "replay", "question-set", "claim-attached", "claim-detached", "sub-question", "context", "note", "rationale"]);
     expect(EVIDENCE_KINDS.at(-1)).toBe("rationale");
-    expect(EVIDENCE_KINDS).toHaveLength(26);
+    expect(EVIDENCE_KINDS).toHaveLength(29);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

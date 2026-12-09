@@ -71,6 +71,12 @@ export const EVIDENCE_KINDS = [
   // Added by plan 020, unit CQ1 (the central question): placed before
   // `note`, so `note` stays just before `rationale` and `rationale` last.
   "question-set",
+  // Added by plan 020, unit CL1 (claims as cards): placed after
+  // `question-set`, before `context` and `note`, so `context` stays just
+  // before `note`, `note` just before `rationale`, and `rationale` last.
+  "claim-attached",
+  "claim-detached",
+  "sub-question",
   // Added by plan 020, unit CX1 (the context slides, features/context.ts): placed after `question-set` and before
   // `note`, so `note` stays just before `rationale`, which stays last (evidence/note.test.ts pins both).
   "context",
@@ -230,7 +236,18 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   // words. Absent for free text and on every entry written before F1, so nothing older needs upgrading; any hand edit of
   // the text drops it, as it drops `frame`.
   readonly starter?: ThinkingStarter;
+  // Plan 020, unit CL1 (claims as cards; docs/completion/020-CL1.md): the statement this version belongs to
+  // (`claim-<n>`, unique in the record) and its form ("think": an "I think" statement, still investigating; "claim": an
+  // "I claim" statement). Both or neither; only on the `think` box. With `claim`, `version` and `previousSeq` count
+  // within that statement. Absent on every entry written before CL1 and on every entry written without notebook=1:
+  // such an entry reads as the page's single idea, exactly as before.
+  readonly claim?: string;
+  readonly form?: ClaimForm;
 }
+
+// Plan 020, unit CL1: the two forms of a student's statement (the owner's words, "I think" and "I claim").
+export const CLAIM_FORMS = ["think", "claim"] as const;
+export type ClaimForm = (typeof CLAIM_FORMS)[number];
 
 // Plan 019, unit F1: a sentence starter by id: a variable id, an outcome and a direction of the simulation's
 // starterVocabulary. Not `ThinkingFrame`, whose ids are wildfire's and are in the engine snapshot schema (section 8,
@@ -745,6 +762,43 @@ export interface QuestionSetEntry extends EntryBase {
   readonly text: string | null;
 }
 
+// ---- Claims attached to the question; sub-questions (plan 020, unit CL1) ---
+//
+// `claim-attached`: the student attached the "I claim" statement `claim` to the
+// page's central question (`target: "question"`) or to one of their own
+// sub-questions (`target: "subq-<n>"`). `thinkingSeq` is the statement's version
+// at that moment, and `runs` / `items` its evidence then: the runs its run slot
+// names (that version's `evidence` refs of kind run) and the saved items attached
+// to it (with their stance). Only a statement in the claim form with at least
+// one piece of evidence can be attached (evidence/claims.ts checks it).
+// `claim-detached`: the same fields; the student took it off that target.
+// What is attached now is a fold (evidence/claims.ts `attachedTargets`).
+//
+// `sub-question`: a sub-question the student wrote under the activity's
+// question (the owner: students "can add sub-questions as well as claims").
+// `subQuestion` is its id (`subq-<n>`, unique in the record); `text` one line,
+// trimmed, at most QUESTION_MAX_CHARS characters. The page is the entry's
+// `rung`. No assistance stamp on any of the three (as `question-set`).
+interface ClaimAttachBase extends EntryBase {
+  readonly claim: string;
+  readonly target: string;
+  readonly thinkingSeq: number;
+  readonly runs: readonly number[];
+  readonly items: readonly { readonly item: string; readonly stance: AttachmentStance }[];
+}
+export interface ClaimAttachedEntry extends ClaimAttachBase {
+  readonly kind: "claim-attached";
+}
+export interface ClaimDetachedEntry extends ClaimAttachBase {
+  readonly kind: "claim-detached";
+}
+export type ClaimAttachEntry = ClaimAttachedEntry | ClaimDetachedEntry;
+export interface SubQuestionEntry extends EntryBase {
+  readonly kind: "sub-question";
+  readonly subQuestion: string;
+  readonly text: string;
+}
+
 // ---- Replay (plan 005, unit V8; K11, K13, amendment 75) ---------------------
 //
 // The record gets ONLY these from a replay (K13; R14): that the student opened
@@ -826,6 +880,9 @@ export type EvidenceEntry =
   | AttachmentEntry
   | ReplayEntry
   | QuestionSetEntry
+  | ClaimAttachedEntry
+  | ClaimDetachedEntry
+  | SubQuestionEntry
   | NoteEntry
   | ContextEntry
   | RationaleEntry;

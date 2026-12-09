@@ -74,6 +74,9 @@ export interface LinkedPiece {
   readonly mechanismItems: readonly LinkedItem[];
   readonly effectItems: readonly LinkedItem[];
   readonly tiers: { readonly mechanism: "attested"; readonly effect: "attested"; readonly link: "attested" };
+  // Plan 020, unit CL1: the statement (`claim-<n>`) whose wording this idea piece is, when it is one of the notebook's
+  // claim cards; absent for an idea written without claim cards (every record before CL1), so those read as before.
+  readonly claim?: string;
 }
 
 const revealed = (map: ClaimMap, id: string): boolean => map.claims.some((c) => c.id === id && c.reveal.kind !== "cannot-show");
@@ -123,7 +126,11 @@ export function linkedPieces(entries0: readonly EvidenceEntry[], options: LinkOp
   };
   const out: LinkedPiece[] = [];
 
-  // Ideas: one piece per wording and pair.
+  // Ideas: one piece per wording and pair. Plan 020, unit CL1: a statement's wordings are read the same way (each version
+  // is a thinking entry and its attachments are tied to it by seq; evidence/saved.ts `wordingOf` folds a change of form
+  // into the wording before it), and its piece names the statement.
+  const claimOf = new Map<number, string>();
+  for (const e of entries) if (e.kind === "thinking" && e.claim !== undefined) claimOf.set(e.seq, e.claim);
   const wordings: number[] = [];
   for (const e of entries) {
     if (e.kind !== "thinking" || e.box !== "think") continue;
@@ -144,7 +151,8 @@ export function linkedPieces(entries0: readonly EvidenceEntry[], options: LinkOp
         return page !== null && pagesInFull(companion.map, pair.mechanism).includes(page);
       });
       if (mech.length === 0) continue;
-      out.push({ source: "idea", seq: w, statementId: null, pair, mechanismItems: mech, effectItems: host, tiers: ATTESTED });
+      const claim = claimOf.get(w);
+      out.push({ source: "idea", seq: w, statementId: null, pair, mechanismItems: mech, effectItems: host, tiers: ATTESTED, ...(claim !== undefined ? { claim } : {}) });
     }
   }
 

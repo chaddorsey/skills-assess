@@ -1,0 +1,374 @@
+// Plan 020, unit CL1, "claims as cards" (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, "Owner: a
+// saved claim becomes a card" and the owner's follow-ups; docs/completion/020-CL1.md). Pure: no clock, no DOM.
+//
+// What it holds:
+//  - the runtime checks of the record's CL1 fields and kinds (as note.ts and question.ts check theirs): a `thinking`
+//    entry's optional `claim` and `form`; the `claim-attached`, `claim-detached` and `sub-question` entries. A draft
+//    being appended (createRecord) and a record file being read (parseExport) are refused when malformed or unlinked;
+//  - the folds the notebook's claim cards read: the statements of a record (`claimsOf`), each statement's own view of
+//    the record (`claimView`, so the thinking box's pure functions and the attach control work per statement), its
+//    evidence, where it is attached, the sub-questions;
+//  - the plans the cards append: a new statement, an edit, "Still investigating", "Make this a Claim", attach and detach.
+//
+// A `thinking` entry with no `claim` is the page's single idea, exactly as before CL1: nothing here reads it as a
+// statement, and every reader that read it before reads it unchanged.
+import {
+  ATTACHMENT_STANCES,
+  CLAIM_FORMS,
+  QUESTION_MAX_CHARS,
+  type AttachmentStance,
+  type ClaimAttachEntry,
+  type ClaimForm,
+  type EvidenceDraft,
+  type EvidenceEntry,
+  type EvidenceRef,
+  type SubQuestionEntry,
+  type ThinkingEntry,
+  type ThinkingStarter,
+} from "@hazbot/contracts";
+import { attachmentsOf } from "./saved";
+
+export const CLAIM_ID = /^claim-[1-9]\d*$/;
+export const SUB_QUESTION_ID = /^subq-[1-9]\d*$/;
+// The central question as a target; any other target is a sub-question's id.
+export const QUESTION_TARGET = "question";
+
+type ThinkingDraft = Extract<EvidenceDraft, { kind: "thinking" }>;
+export type ClaimAttachDraft = Extract<EvidenceDraft, { kind: "claim-attached" | "claim-detached" }>;
+export type SubQuestionDraft = Extract<EvidenceDraft, { kind: "sub-question" }>;
+
+const isRecord = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === "object" && !Array.isArray(x);
+const isSeq = (x: unknown): x is number => typeof x === "number" && Number.isInteger(x) && x > 0;
+const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+// ---- Folds ----------------------------------------------------------------------------------------------------------
+
+const isClaimVersion = (e: EvidenceEntry): e is ThinkingEntry & { claim: string; form: ClaimForm } => e.kind === "thinking" && typeof e.claim === "string";
+
+// The versions of one statement, in record order.
+export function claimVersions(entries: readonly EvidenceEntry[], claim: string): (ThinkingEntry & { claim: string; form: ClaimForm })[] {
+  return entries.filter((e): e is ThinkingEntry & { claim: string; form: ClaimForm } => isClaimVersion(e) && e.claim === claim);
+}
+
+export interface ClaimCard {
+  readonly claim: string;
+  // The page its first version was written on.
+  readonly page: string | null;
+  readonly first: ThinkingEntry;
+  readonly latest: ThinkingEntry & { claim: string; form: ClaimForm };
+  readonly form: ClaimForm;
+  readonly versions: number;
+}
+
+// Every statement in the record, in the order each was first saved.
+export function claimsOf(entries: readonly EvidenceEntry[]): ClaimCard[] {
+  const by = new Map<string, { first: ThinkingEntry; latest: ThinkingEntry & { claim: string; form: ClaimForm }; versions: number }>();
+  for (const e of entries) {
+    if (!isClaimVersion(e)) continue;
+    const got = by.get(e.claim);
+    if (got) by.set(e.claim, { first: got.first, latest: e, versions: got.versions + 1 });
+    else by.set(e.claim, { first: e, latest: e, versions: 1 });
+  }
+  return [...by.entries()].map(([claim, x]) => ({ claim, page: x.first.rung, first: x.first, latest: x.latest, form: x.latest.form, versions: x.versions }));
+}
+
+const nextId = (ids: readonly string[], prefix: string): string => `${prefix}-${ids.reduce((m, id) => Math.max(m, Number(id.slice(prefix.length + 1)) || 0), 0) + 1}`;
+
+// The id a new statement takes: one more than the highest in the record (`claim-1` first).
+export function nextClaimId(entries: readonly EvidenceEntry[]): string {
+  return nextId(claimsOf(entries).map((c) => c.claim), "claim");
+}
+
+// The record as one statement sees it (as attach-control.ts `boxView` is a page's): that statement's versions and the
+// `attachment` entries tied to them; every other entry but other thinking versions and their attachments. The thinking
+// box's pure functions (features/thinking.ts `planSave`, `attachTarget`, `planAttach`, ...) then work per statement.
+export function claimView(entries: readonly EvidenceEntry[], claim: string): EvidenceEntry[] {
+  const mine = new Set(claimVersions(entries, claim).map((e) => e.seq));
+  return entries.filter((e) => (e.kind !== "thinking" && e.kind !== "attachment") || (e.kind === "thinking" ? mine.has(e.seq) : mine.has(e.thinkingSeq)));
+}
+
+export interface ClaimEvidence {
+  // The runs its run slot names (the latest version's evidence refs of kind run).
+  readonly runs: readonly number[];
+  // The saved items attached to it now.
+  readonly items: readonly { readonly item: string; readonly stance: AttachmentStance }[];
+}
+
+export function claimEvidence(entries: readonly EvidenceEntry[], claim: string): ClaimEvidence {
+  const vs = claimVersions(entries, claim);
+  const latest = vs[vs.length - 1];
+  if (!latest) return { runs: [], items: [] };
+  const runs = [...new Set(latest.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])))];
+  const items = attachmentsOf(entries, latest.seq).map((a) => ({ item: a.item, stance: a.stance }));
+  return { runs, items };
+}
+export const evidenceCount = (ev: ClaimEvidence): number => ev.runs.length + ev.items.length;
+
+// The targets a statement is attached to now, in the order attached.
+export function attachedTargets(entries: readonly EvidenceEntry[], claim: string): string[] {
+  const on: string[] = [];
+  for (const e of entries) {
+    if ((e.kind !== "claim-attached" && e.kind !== "claim-detached") || e.claim !== claim) continue;
+    const i = on.indexOf(e.target);
+    if (i >= 0) on.splice(i, 1);
+    if (e.kind === "claim-attached") on.push(e.target);
+  }
+  return on;
+}
+
+// The statements attached to `target` now, in the order attached.
+export function attachedTo(entries: readonly EvidenceEntry[], target: string): string[] {
+  const on: string[] = [];
+  for (const e of entries) {
+    if ((e.kind !== "claim-attached" && e.kind !== "claim-detached") || e.target !== target) continue;
+    const i = on.indexOf(e.claim);
+    if (i >= 0) on.splice(i, 1);
+    if (e.kind === "claim-attached") on.push(e.claim);
+  }
+  return on;
+}
+
+export interface SubQuestion {
+  readonly subQuestion: string;
+  readonly text: string;
+  readonly page: string | null;
+  readonly seq: number;
+}
+
+// The sub-questions in the record (each id's latest words; its page is its first entry's), in the order written.
+export function subQuestionsOf(entries: readonly EvidenceEntry[]): SubQuestion[] {
+  const by = new Map<string, SubQuestion>();
+  for (const e of entries) {
+    if (e.kind !== "sub-question") continue;
+    const got = by.get(e.subQuestion);
+    by.set(e.subQuestion, { subQuestion: e.subQuestion, text: e.text, page: got ? got.page : e.rung, seq: got ? got.seq : e.seq });
+  }
+  return [...by.values()];
+}
+
+export function nextSubQuestionId(entries: readonly EvidenceEntry[]): string {
+  return nextId(subQuestionsOf(entries).map((s) => s.subQuestion), "subq");
+}
+
+// ---- Plans ------------------------------------------------------------------------------------------------------------
+
+export interface ClaimContent {
+  readonly text: string;
+  readonly evidence: readonly EvidenceRef[];
+  readonly starter?: ThinkingStarter | null;
+}
+
+// Free text as a version keeps it (thinking.ts `normalise` for the think box: trimmed).
+const textOf = (raw: string): string => raw.trim();
+
+// A new statement from the words box: version 1 of a new id, in the claim form ("I claim"). Null for blank words.
+// Best guess (docs/completion/020-CL1.md): every new statement starts as "I claim", with or without a run; "Still
+// investigating" is what turns one with no evidence into "I think" (the owner's words: "I should be able to say "Still
+// investigating" on a claim I don't have a run for yet and have it turn into an "I think" statement").
+export function planNewClaim(entries: readonly EvidenceEntry[], c: ClaimContent): ThinkingDraft | null {
+  const text = textOf(c.text);
+  if (text === "") return null;
+  return {
+    kind: "thinking",
+    box: "think",
+    version: 1,
+    previousSeq: null,
+    text,
+    because: "",
+    frame: null,
+    evidence: c.evidence.map((e) => ({ ...e })),
+    ideaSource: "student",
+    kept: false,
+    ...(c.starter ? { starter: { variable: c.starter.variable, outcome: c.starter.outcome, direction: c.starter.direction } } : {}),
+    claim: nextClaimId(entries),
+    form: "claim",
+  };
+}
+
+const latestOf = (entries: readonly EvidenceEntry[], claim: string): (ThinkingEntry & { claim: string; form: ClaimForm }) | null => {
+  const vs = claimVersions(entries, claim);
+  return vs[vs.length - 1] ?? null;
+};
+
+const nextVersion = (latest: ThinkingEntry & { claim: string; form: ClaimForm }, over: Partial<Pick<ThinkingEntry, "text" | "evidence">> & { form?: ClaimForm }): ThinkingDraft => ({
+  kind: "thinking",
+  box: "think",
+  version: latest.version + 1,
+  previousSeq: latest.seq,
+  text: over.text ?? latest.text,
+  because: "",
+  frame: null,
+  evidence: (over.evidence ?? latest.evidence).map((e) => ({ ...e })),
+  ideaSource: "student",
+  kept: false,
+  // An edit by hand drops the starter (as the words box drops it); a change of form keeps it.
+  ...(latest.starter && over.text === undefined && over.evidence === undefined ? { starter: { ...latest.starter } } : {}),
+  claim: latest.claim,
+  form: over.form ?? latest.form,
+});
+
+// An edit in place: a new version of the same statement, in its form, when the words or the run slot changed.
+export function planClaimEdit(entries: readonly EvidenceEntry[], claim: string, c: ClaimContent): ThinkingDraft | null {
+  const latest = latestOf(entries, claim);
+  const text = textOf(c.text);
+  if (!latest || text === "") return null;
+  if (latest.text === text && same(latest.evidence, c.evidence)) return null;
+  return nextVersion(latest, { text, evidence: c.evidence });
+}
+
+// Whether a statement is attached anywhere now.
+const attachedAnywhere = (entries: readonly EvidenceEntry[], claim: string): boolean => attachedTargets(entries, claim).length > 0;
+
+// "Still investigating": offered on an "I claim" statement with no evidence yet (no run in its slot, nothing attached),
+// not attached anywhere. It makes a new version in the think form ("I think"), the words unchanged.
+export function canStillInvestigate(entries: readonly EvidenceEntry[], claim: string): boolean {
+  const latest = latestOf(entries, claim);
+  return latest !== null && latest.form === "claim" && evidenceCount(claimEvidence(entries, claim)) === 0 && !attachedAnywhere(entries, claim);
+}
+export function planStillInvestigating(entries: readonly EvidenceEntry[], claim: string): ThinkingDraft | null {
+  return canStillInvestigate(entries, claim) ? nextVersion(latestOf(entries, claim)!, { form: "think" }) : null;
+}
+
+// "Make this a Claim": offered on an "I think" statement as soon as it has evidence (the owner: "There should be a Make
+// this a Claim button as soon as evidence is attached, so it's a conscious act"). Only the press converts it; the
+// "I think" versions stay in the record as its earlier versions.
+export function canMakeClaim(entries: readonly EvidenceEntry[], claim: string): boolean {
+  const latest = latestOf(entries, claim);
+  return latest !== null && latest.form === "think" && evidenceCount(claimEvidence(entries, claim)) > 0;
+}
+export function planMakeClaim(entries: readonly EvidenceEntry[], claim: string): ThinkingDraft | null {
+  return canMakeClaim(entries, claim) ? nextVersion(latestOf(entries, claim)!, { form: "claim" }) : null;
+}
+
+// Whether a statement can be attached to `target`: in the claim form, with at least one piece of evidence (the owner:
+// "Only claims with at least one piece of evidence can be attached to the question"), not attached there already, and
+// the target the question or a sub-question in the record.
+export function canAttach(entries: readonly EvidenceEntry[], claim: string, target: string): boolean {
+  const latest = latestOf(entries, claim);
+  if (!latest || latest.form !== "claim") return false;
+  if (evidenceCount(claimEvidence(entries, claim)) === 0) return false;
+  if (attachedTargets(entries, claim).includes(target)) return false;
+  return target === QUESTION_TARGET || subQuestionsOf(entries).some((s) => s.subQuestion === target);
+}
+
+const attachDraft = (entries: readonly EvidenceEntry[], kind: "claim-attached" | "claim-detached", claim: string, target: string): ClaimAttachDraft => {
+  const ev = claimEvidence(entries, claim);
+  return { kind, claim, target, thinkingSeq: latestOf(entries, claim)!.seq, runs: [...ev.runs], items: ev.items.map((i) => ({ ...i })) } as ClaimAttachDraft;
+};
+export function planClaimAttach(entries: readonly EvidenceEntry[], claim: string, target: string): ClaimAttachDraft | null {
+  return canAttach(entries, claim, target) ? attachDraft(entries, "claim-attached", claim, target) : null;
+}
+// Detaching is allowed whenever it is attached there (the owner's Q-C1 answer: detach yes).
+export function planClaimDetach(entries: readonly EvidenceEntry[], claim: string, target: string): ClaimAttachDraft | null {
+  return latestOf(entries, claim) !== null && attachedTargets(entries, claim).includes(target) ? attachDraft(entries, "claim-detached", claim, target) : null;
+}
+
+// What the student typed for a sub-question, kept as the central question's typed text is (evidence/question.ts
+// `questionText`: one line, trimmed, at most QUESTION_MAX_CHARS characters); null when nothing is left.
+export function subQuestionText(raw: string): string | null {
+  const one = raw.replace(/\s+/g, " ").trim();
+  if (one === "") return null;
+  return [...one].slice(0, QUESTION_MAX_CHARS).join("").trim();
+}
+export function planSubQuestion(entries: readonly EvidenceEntry[], raw: string): SubQuestionDraft | null {
+  const text = subQuestionText(raw);
+  return text === null ? null : { kind: "sub-question", subQuestion: nextSubQuestionId(entries), text };
+}
+
+// ---- Checks ----------------------------------------------------------------------------------------------------------
+
+// A `thinking` entry's CL1 fields: both or neither; `claim` of the form claim-<n>; `form` one of CLAIM_FORMS; only on
+// the think box. Null for an entry without them (every entry written before CL1) and for any other kind.
+export function thinkingClaimProblem(x: unknown): string | null {
+  if (!isRecord(x) || x.kind !== "thinking") return null;
+  const has = "claim" in x;
+  const hasForm = "form" in x;
+  if (!has && !hasForm) return null;
+  if (!has) return "a form names no claim";
+  if (!hasForm) return "a claim has no form";
+  if (typeof x.claim !== "string" || !CLAIM_ID.test(x.claim)) return "claim is not claim-<n>";
+  if (!(CLAIM_FORMS as readonly unknown[]).includes(x.form)) return `form "${String(x.form)}" is not one of ${CLAIM_FORMS.join(", ")}`;
+  if (x.box !== "think") return "a claim is a version of the think box";
+  return null;
+}
+
+// Its links: the first version of a new id is version 1 with no previous; a later one follows that statement's latest.
+export function thinkingClaimLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
+  if (!isRecord(x) || x.kind !== "thinking" || typeof x.claim !== "string") return null;
+  const latest = latestOf(earlier, x.claim);
+  if (latest === null) return x.version === 1 && x.previousSeq === null ? null : `${x.claim} has no earlier version`;
+  if (x.previousSeq !== latest.seq || x.version !== latest.version + 1) return `a version of ${x.claim} does not follow its latest (#${latest.seq})`;
+  return null;
+}
+
+const ATTACH_KEYS = ["kind", "claim", "target", "thinkingSeq", "runs", "items"] as const;
+const SUB_KEYS = ["kind", "subQuestion", "text"] as const;
+const STAMPS = ["seq", "at", "rung"];
+
+const keyProblem = (x: Record<string, unknown>, keys: readonly string[], kind: string): string | null => {
+  const extra = Object.keys(x).find((k) => !keys.includes(k) && !STAMPS.includes(k));
+  if (extra !== undefined) return `field "${extra}" is not part of a ${kind} entry`;
+  const missing = keys.find((k) => !(k in x));
+  return missing !== undefined ? `field "${missing}" is missing` : null;
+};
+
+// A `claim-attached`, `claim-detached` or `sub-question` entry's shape. Null for any other kind.
+export function claimEntryProblem(x: unknown): string | null {
+  if (!isRecord(x)) return null;
+  if (x.kind === "claim-attached" || x.kind === "claim-detached") {
+    const k = keyProblem(x, ATTACH_KEYS, x.kind);
+    if (k !== null) return k;
+    if (typeof x.claim !== "string" || !CLAIM_ID.test(x.claim)) return "claim is not claim-<n>";
+    if (typeof x.target !== "string" || (x.target !== QUESTION_TARGET && !SUB_QUESTION_ID.test(x.target))) return `target is not "${QUESTION_TARGET}" or subq-<n>`;
+    if (!isSeq(x.thinkingSeq)) return "thinkingSeq is not a seq";
+    if (!Array.isArray(x.runs) || !x.runs.every((r) => Number.isInteger(r) && (r as number) > 0)) return "runs is not a list of run numbers";
+    if (!Array.isArray(x.items)) return "items is not a list";
+    for (const i of x.items) {
+      if (!isRecord(i) || Object.keys(i).length !== 2 || typeof i.item !== "string" || i.item === "" || !(ATTACHMENT_STANCES as readonly unknown[]).includes(i.stance)) return "an item is not {item, stance}";
+    }
+    return null;
+  }
+  if (x.kind === "sub-question") {
+    const k = keyProblem(x, SUB_KEYS, "sub-question");
+    if (k !== null) return k;
+    if (typeof x.subQuestion !== "string" || !SUB_QUESTION_ID.test(x.subQuestion)) return "subQuestion is not subq-<n>";
+    if (typeof x.text !== "string" || subQuestionText(x.text) !== x.text) return "text is not one trimmed, non-blank line";
+    if ([...x.text].length > QUESTION_MAX_CHARS) return `text is longer than ${QUESTION_MAX_CHARS} characters`;
+    return null;
+  }
+  return null;
+}
+
+// Its links: an attach names the statement's latest version and its evidence at that moment, and passes `canAttach`; a
+// detach names a statement attached to that target now, and its latest version and evidence.
+export function claimEntryLinkProblem(x: unknown, earlier: readonly EvidenceEntry[]): string | null {
+  if (!isRecord(x) || (x.kind !== "claim-attached" && x.kind !== "claim-detached")) return null;
+  const e = x as unknown as ClaimAttachEntry;
+  const latest = latestOf(earlier, e.claim);
+  if (latest === null) return `${e.claim} is not a statement in the record`;
+  if (e.thinkingSeq !== latest.seq) return `thinkingSeq is not ${e.claim}'s latest version (#${latest.seq})`;
+  const ev = claimEvidence(earlier, e.claim);
+  if (!same(ev.runs, e.runs) || !same(ev.items, e.items)) return `runs and items are not ${e.claim}'s evidence at that moment`;
+  if (e.kind === "claim-attached") {
+    if (latest.form !== "claim") return `${e.claim} is not in the claim form`;
+    if (evidenceCount(ev) === 0) return `${e.claim} has no evidence`;
+    if (attachedTargets(earlier, e.claim).includes(e.target)) return `${e.claim} is already attached to ${e.target}`;
+    if (e.target !== QUESTION_TARGET && !subQuestionsOf(earlier).some((s) => s.subQuestion === e.target)) return `${e.target} is not a sub-question in the record`;
+    return null;
+  }
+  return attachedTargets(earlier, e.claim).includes(e.target) ? null : `${e.claim} is not attached to ${e.target}`;
+}
+
+// A checked draft rebuilt in its fixed key order (evidence.ts), so the exported bytes do not depend on the draft.
+export function orderedClaimEntry(x: ClaimAttachDraft | SubQuestionDraft): object {
+  if (x.kind === "sub-question") return { kind: x.kind, subQuestion: x.subQuestion, text: x.text };
+  return { kind: x.kind, claim: x.claim, target: x.target, thinkingSeq: x.thinkingSeq, runs: [...x.runs], items: x.items.map((i) => ({ item: i.item, stance: i.stance })) };
+}
+
+// The statement's activity: the activity of the page its first version was written on (`activityOf` maps a page to
+// its activity, or to the page itself where the curriculum has none).
+export function claimActivity(card: Pick<ClaimCard, "page">, activityOf: (page: string) => string): string | null {
+  return card.page === null ? null : activityOf(card.page);
+}
+
+export type { SubQuestionEntry };

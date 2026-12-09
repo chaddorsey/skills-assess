@@ -122,6 +122,11 @@ export function actorOf(e: EvidenceEntry): RowActor {
     // Plan 020, CQ1: a question the student wrote or chose is the student's; an activity's, the page's.
     case "question-set":
       return e.source === "activity" ? "activity" : "student";
+    // Plan 020, CL1: attaching a statement to the question, detaching it, and writing a sub-question are the student's.
+    case "claim-attached":
+    case "claim-detached":
+    case "sub-question":
+      return "student";
     default:
       return "activity";
   }
@@ -246,7 +251,8 @@ export function summaryOf(e: EvidenceEntry): string {
     case "abandoned":
       return `run started at #${e.startedSeq} cut short`;
     case "thinking":
-      return `${e.box} v${e.version}${e.kept ? " kept" : ""}: "${clip(e.text, 50)}"`;
+      // Plan 020, CL1: a version of a statement names it and its form.
+      return `${e.claim !== undefined ? `${e.claim} (${e.form}) ` : ""}${e.box} v${e.version}${e.kept ? " kept" : ""}: "${clip(e.text, 50)}"`;
     case "elicitation":
       if (e.response === null) return `asked: "${clip(e.question, 50)}"`;
       return `answered: ${e.response.choice ?? (e.response.text ? "free text" : "dismissed")}`;
@@ -287,6 +293,12 @@ export function summaryOf(e: EvidenceEntry): string {
     // Plan 020, CQ1: the central question set: the activity named, or the student's words.
     case "question-set":
       return e.source === "written" ? `question (written): "${clip(e.text ?? "", 50)}"` : `question (${e.source}): ${e.activity}`;
+    // Plan 020, CL1: a statement attached to or detached from the question or a sub-question, with its evidence then.
+    case "claim-attached":
+    case "claim-detached":
+      return `${e.claim} ${e.kind === "claim-attached" ? "attached to" : "detached from"} ${e.target} (#${e.thinkingSeq}; ${e.runs.length} runs, ${e.items.length} items)`;
+    case "sub-question":
+      return `${e.subQuestion}: "${clip(e.text, 50)}"`;
     // Plan 019, N1: a note on a saved item, as written (as a reply to "Why?" is shown), or its removal.
     case "note":
       return e.text === null ? `note on ${e.item} removed` : `note on ${e.item}: "${clip(e.text, 50)}"`;
