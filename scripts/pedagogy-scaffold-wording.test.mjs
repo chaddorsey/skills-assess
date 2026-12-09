@@ -428,9 +428,10 @@ test('G2b: the run-label rows are 2 approved W15-W-* variants of the common W15 
 // title, sentence and control a draft; the central questions are CQ1's (the merge retired W-CX-q-a1 to a5); written to
 // their own table; every other table and the review sheet unchanged.
 import { CONTEXT_TS_OUT } from './pedagogy-scaffold-wording.mjs';
-test('CX1: the context rows are 52 drafts and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
+test('CX1: the context rows are 74 drafts (52 slide and control rows, 22 alt texts) and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
   const d = doc();
-  assert.equal(d.context.length, 52);
+  assert.equal(d.context.length, 74);
+  assert.equal(d.context.filter((r) => r.id.endsWith('-alt')).length, 22);
   assert.ok(d.context.every((r) => r.status === 'draft'));
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.questionWords]) assert.ok(list.every((r) => !r.id.startsWith('W-CX-')));
   const ts = read(CONTEXT_TS_OUT);

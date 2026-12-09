@@ -13,14 +13,19 @@ import type { ScaffoldWordRow } from "./statements/scaffold-wording-flood";
 //  - module: one of the module's own pictures (the owner, 2026-12-08: "The module's pictures are cleared for use in
 //    this context"), committed under apps/activity/public/context/;
 //  - model: a still of the simulation itself, captured once at the page's preset and committed;
-//  - clip: a frame already committed with the opening clip (apps/activity/public/opening/), with its credits.
-export const CONTEXT_PICTURE_SOURCES = ["module", "model", "clip"] as const;
+//  - clip: a frame already committed with the opening clip (apps/activity/public/opening/), with its credits;
+//  - open: an openly licensed or public-domain picture from elsewhere (the owner, 2026-12-08, for the slides the module
+//    could not supply), committed with its source, licence and any required attribution (`credit`).
+export const CONTEXT_PICTURE_SOURCES = ["module", "model", "clip", "open"] as const;
 export type ContextPictureSource = (typeof CONTEXT_PICTURE_SOURCES)[number];
 
 export interface ContextPicture {
   readonly source: ContextPictureSource;
   // Served paths (the page's public folder), shown side by side in this order (a pair: before and after).
   readonly images: readonly string[];
+  // The attribution line a licence requires (CC BY, CC BY-SA), shown small under the picture as fixed source text (not
+  // a wording row: it is the source's own credit, apps/activity/public/context/SOURCES.md). Absent: none required.
+  readonly credit?: string;
 }
 
 export interface ContextSlide {
@@ -32,6 +37,8 @@ export interface ContextSlide {
   // null: no picture. `needsPicture` then says what the review sheet names that is not held (shown nowhere).
   readonly picture: ContextPicture | null;
   readonly needsPicture?: string;
+  // The picture's alt text, a wording row id (W-CX-<slide>-alt); empty alt while its words may not be shown.
+  readonly alt?: string;
   // Shown only when the opening's clip is not in the same modal (the sheet's best guess for Activity 1, slide 1).
   readonly withoutClip?: boolean;
 }

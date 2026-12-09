@@ -7,14 +7,19 @@
 // curriculum's questions member (CQ1's FLOOD_QUESTIONS).
 //
 // Pictures are served from apps/activity/public/context/flood/ (sources in public/context/SOURCES.md) or the opening's
-// own folder. A slide whose picture the sheet names but we do not hold has `picture: null` and `needsPicture`.
+// own folder. Every slide with a picture names its alt text row (W-CX-<slide>-alt, a draft). The four pictures the
+// module could not supply are openly licensed (source "open"; downloading approved by the owner, 2026-12-08).
 import { FLOOD_CONTEXT_WORDS, type ContextDeck, type ContextPicture, type CurriculumContext } from "@hazbot/contracts";
 
 const D = "/context/flood/";
 const module_ = (...files: string[]): ContextPicture => ({ source: "module", images: files.map((f) => D + f) });
 const model = (...files: string[]): ContextPicture => ({ source: "model", images: files.map((f) => D + f) });
 
-const s = (page: string, n: number) => ({ id: `${page}-${n}`, title: `W-CX-${page}-${n}-title` });
+const s = (page: string, n: number) => ({ id: `${page}-${n}`, title: `W-CX-${page}-${n}-title`, alt: `W-CX-${page}-${n}-alt` });
+
+// The attribution lines the CC BY pictures' licences require (fixed source text, SOURCES.md).
+const NASA_LANDSAT = "Image: NASA Goddard Space Flight Center (Landsat 8), CC BY 2.0";
+const GRCA_TATAHATSO = "Photo: Grand Canyon National Park, CC BY 2.0";
 
 export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
   {
@@ -24,7 +29,9 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
     slides: [
       // Shown only when the opening clip is not in the same modal (the sheet's best guess for Activity 1).
       { ...s("a1p7", 1), sentences: ["W-CX-a1p7-1-body"], picture: { source: "clip", images: ["/opening/flood-opening.jpg"] }, withoutClip: true },
-      { ...s("a1p7", 2), sentences: ["W-CX-a1p7-2-body"], picture: null, needsPicture: "The Missouri River satellite pair, 2018 and 2019 (module CI-a1p3-22234, PAGES.md line 153): not held." },
+      // Openly licensed in place of the module's CI-a1p3-22234 (not held): the same reach of the Missouri River, March
+      // 2018 and March 16, 2019 (Landsat 8; SOURCES.md).
+      { ...s("a1p7", 2), sentences: ["W-CX-a1p7-2-body"], picture: { source: "open", images: [D + "missouri-2018-2019.jpg"], credit: NASA_LANDSAT } },
       { ...s("a1p7", 3), sentences: ["W-CX-a1p7-3-body"], picture: model("model-past-topo.jpg") },
       { ...s("a1p7", 4), sentences: ["W-CX-a1p7-4-body"], picture: model("model-past-3d.jpg") },
     ],
@@ -48,7 +55,7 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
     id: "flood-a2p6-card",
     kind: "page-card",
     page: "a2p6",
-    slides: [{ id: "a2p6-card", title: "W-CX-a2p6-card-title", sentences: ["W-CX-a2p6-card-body"], picture: model("model-gauges.jpg") }],
+    slides: [{ id: "a2p6-card", title: "W-CX-a2p6-card-title", alt: "W-CX-a2p6-card-alt", sentences: ["W-CX-a2p6-card-body"], picture: model("model-gauges.jpg") }],
     question: null,
   },
   {
@@ -56,7 +63,9 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "activity",
     page: "a3p4",
     slides: [
-      { ...s("a3p4", 1), sentences: ["W-CX-a3p4-1-body"], picture: null, needsPicture: "Kansas City then and now, 1869 drawing and 2007 photo (module CI-a3p1-22310 and CI-a3p1-22311, PAGES.md line 1057): not held." },
+      // Public domain in place of the module's CI-a3p1-22310 and -22311 (not held): Kansas City in 1869 (Library of
+      // Congress) and in 2008 (SOURCES.md).
+      { ...s("a3p4", 1), sentences: ["W-CX-a3p4-1-body"], picture: { source: "open", images: [D + "kansas-city-1869.jpg", D + "kansas-city-2008.jpg"] } },
       { ...s("a3p4", 2), sentences: ["W-CX-a3p4-2-body"], picture: model("model-past-street.jpg", "model-present-street.jpg") },
       { ...s("a3p4", 3), sentences: ["W-CX-a3p4-3-body", "W-CX-a3p4-3-word", "W12-permeability"], picture: model("model-present-permeability.jpg") },
     ],
@@ -70,7 +79,9 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
     slides: [
       // The sheet's best guess drops slide 1 (Living by the river), so the slides keep their numbers 2 to 5.
       { ...s("a4p5", 2), sentences: ["W-CX-a4p5-2-body"], picture: module_("inundation.jpg") },
-      { ...s("a4p5", 3), sentences: ["W-CX-a4p5-3-body"], picture: null, needsPicture: "Fast-moving flood water. The module's only footage is the iStock clip CI-a4p3-22351 (a commercial stock licence; the sheet: treat as unusable); the opening clip has no fast-water shot without its burned-in captions." },
+      // Openly licensed: a flash flood in Tatahatso Wash, Grand Canyon National Park (SOURCES.md); the module's only
+      // footage is an iStock clip (the sheet: treat as unusable).
+      { ...s("a4p5", 3), sentences: ["W-CX-a4p5-3-body"], picture: { source: "open", images: [D + "fast-water.jpg"], credit: GRCA_TATAHATSO } },
       { ...s("a4p5", 4), sentences: ["W4-levee-word", "W-CX-a4p5-4-body"], picture: module_("levee-concrete.jpg") },
       { ...s("a4p5", 5), sentences: ["W-CX-a4p5-5-body"], picture: model("model-present-street.jpg") },
     ],
@@ -83,7 +94,8 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
     page: "a5p2",
     slides: [
       { ...s("a5p2", 1), sentences: ["W-CX-a5p2-1-body"], picture: model("model-present-street.jpg") },
-      { ...s("a5p2", 2), sentences: ["W-CX-a5p2-2-body"], picture: null, needsPicture: "A heavy-rain photo (the sheet: needs a new image; no module picture shows it, and the climate graphs are held back by the owner's W5-warming ruling)." },
+      // CC0: a downpour on a river (SOURCES.md); no module picture shows heavy rain.
+      { ...s("a5p2", 2), sentences: ["W-CX-a5p2-2-body"], picture: { source: "open", images: [D + "heavy-rain.jpg"] } },
       { ...s("a5p2", 3), sentences: ["W-CX-a5p2-3-body"], picture: model("model-extreme-controls.jpg") },
     ],
     question: "a5",
@@ -93,7 +105,7 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
     id: "flood-a5p4-card",
     kind: "page-card",
     page: "a5p4",
-    slides: [{ id: "a5p4-card", title: "W-CX-a5p4-card-title", sentences: ["W-CX-a5p4-card-body"], picture: model("model-future-map.jpg") }],
+    slides: [{ id: "a5p4-card", title: "W-CX-a5p4-card-title", alt: "W-CX-a5p4-card-alt", sentences: ["W-CX-a5p4-card-body"], picture: model("model-future-map.jpg") }],
     question: null,
   },
   {

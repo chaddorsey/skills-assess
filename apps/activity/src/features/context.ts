@@ -70,6 +70,8 @@ export interface ResolvedSlide {
   readonly sentences: readonly Words[];
   readonly picture: ContextPicture | null;
   readonly needsPicture: string | null;
+  // The picture's alt text (a draft row), or null: then alt="".
+  readonly alt: Words | null;
 }
 
 // The deck as it may be shown here: the slides whose title may be shown (a `withoutClip` slide only when the clip is
@@ -83,13 +85,14 @@ export function resolveDeck(deck: ContextDeck, member: CurriculumContext, curric
     const title = w(s.title);
     if (title === null) continue;
     const sentences = s.sentences.map(w).filter((x): x is Words => x !== null);
-    out.push({ id: s.id, kind: "slide", title, sentences, picture: s.picture, needsPicture: s.needsPicture ?? null });
+    const alt = s.picture !== null && s.alt !== undefined ? w(s.alt) : null;
+    out.push({ id: s.id, kind: "slide", title, sentences, picture: s.picture, needsPicture: s.needsPicture ?? null, alt });
   }
   if (deck.question !== null) {
     // The activity's approved central question, from the curriculum's questions member (CQ1), shown as it is.
     const row = curriculum.questions?.rows.find((r) => r.activity === deck.question) ?? null;
     const q: Words | null = row !== null && row.status === "approved" ? { text: row.text, draft: false } : null;
-    if (q !== null) out.push({ id: `${deck.id}-question`, kind: "question", title: w(member.controls.questionTitle), sentences: [q], picture: null, needsPicture: null });
+    if (q !== null) out.push({ id: `${deck.id}-question`, kind: "question", title: w(member.controls.questionTitle), sentences: [q], picture: null, needsPicture: null, alt: null });
   }
   return out;
 }
@@ -194,9 +197,16 @@ function slideEl(s: ResolvedSlide, drafts: boolean): HTMLElement {
   if (s.title) sec.appendChild(wordsEl("h2", s.title, { class: "context-title" }));
   if (s.picture) {
     const fig = el("figure", { class: "context-picture", "data-source": s.picture.source, "data-images": String(s.picture.images.length) });
-    // alt="": the slide's sentences say what the picture shows; alt text would be new words, not yet drafted.
-    for (const src of s.picture.images) fig.appendChild(el("img", { src, alt: "", loading: "eager", decoding: "async" }));
+    // One alt text for the picture (a pair is described together, on its first image); a draft is marked as the other
+    // words are. No `decoding="async"`: a step shown at once must paint its picture with it (020-CX1.md, the empty
+    // Elkader boxes).
+    s.picture.images.forEach((src, i) => {
+      const img = el("img", { src, alt: i === 0 && s.alt ? (s.alt.draft ? `${s.alt.text} [draft]` : s.alt.text) : "", loading: "eager" });
+      if (i === 0 && s.alt?.draft) img.dataset.wording = "draft";
+      fig.appendChild(img);
+    });
     sec.appendChild(fig);
+    if (s.picture.credit) sec.appendChild(el("p", { class: "context-credit", "data-testid": "context-credit" }, s.picture.credit));
   } else if (s.needsPicture !== null) {
     // Marked for the owner's review only (drafts=1): no picture is held for this slide.
     const fig = el("figure", { class: "context-picture context-needs-picture", "data-needs-picture": s.needsPicture });

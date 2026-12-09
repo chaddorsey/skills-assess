@@ -95,7 +95,7 @@ describe("the member and its generated words", () => {
     const reused = new Set<string>();
     for (const d of FLOOD_CONTEXT_DECKS) {
       for (const s of d.slides) {
-        for (const id of [s.title, ...s.sentences]) {
+        for (const id of [s.title, ...s.sentences, ...(s.picture && s.alt ? [s.alt] : [])]) {
           const r = words(id);
           expect(r, id).toBeDefined();
           if (id.startsWith("W-CX-")) expect([id, r.status]).toEqual([id, "draft"]);
@@ -114,8 +114,10 @@ describe("the member and its generated words", () => {
     expect(words("W6-no-damage").text).toBe("It does not show damage to homes, roads or people.");
   });
 
-  it("has 52 rows, every one a draft (titles, sentences, controls); the questions are CQ1's", () => {
-    expect(FLOOD_CONTEXT_WORDS).toHaveLength(52);
+  it("has 74 rows, every one a draft (titles, sentences, controls, 22 alt texts); the questions are CQ1's", () => {
+    expect(FLOOD_CONTEXT_WORDS).toHaveLength(74);
+    expect(FLOOD_CONTEXT_WORDS.filter((r) => r.id.endsWith("-alt"))).toHaveLength(22);
+    expect(words("W-CX-a3p4-3-body").text).toBe("The colours show what covers the ground. Green is rural, like farms and fields. Yellow is suburban, and orange is urban, the city.");
     expect(FLOOD_CONTEXT_WORDS.every((r) => r.status === "draft")).toBe(true);
   });
 
@@ -126,8 +128,19 @@ describe("the member and its generated words", () => {
         else if (s.needsPicture) expect(s.needsPicture.length).toBeGreaterThan(10);
       }
     }
+    // The four the module could not supply are openly licensed now (the owner, 2026-12-08); none still needs one.
     const needs = FLOOD_CONTEXT_DECKS.flatMap((d) => d.slides.filter((s) => s.picture === null && s.needsPicture).map((s) => s.id));
-    expect(needs).toEqual(["a1p7-2", "a3p4-1", "a4p5-3", "a5p2-2"]);
+    expect(needs).toEqual([]);
+    const open = FLOOD_CONTEXT_DECKS.flatMap((d) => d.slides.filter((s) => s.picture?.source === "open").map((s) => [s.id, s.picture!.credit ?? null]));
+    expect(open).toEqual([
+      ["a1p7-2", "Image: NASA Goddard Space Flight Center (Landsat 8), CC BY 2.0"],
+      ["a3p4-1", null],
+      ["a4p5-3", "Photo: Grand Canyon National Park, CC BY 2.0"],
+      ["a5p2-2", null],
+    ]);
+    // Every picture has an alt text row, a draft; only the open page's third slide has no picture.
+    for (const d of FLOOD_CONTEXT_DECKS) for (const s of d.slides) if (s.picture) expect([s.id, words(s.alt!)?.status]).toEqual([s.id, "draft"]);
+    expect(FLOOD_CONTEXT_DECKS.flatMap((d) => d.slides.filter((s) => !s.picture).map((s) => s.id))).toEqual(["open-3"]);
   });
 
   it("shows nothing without drafts=1 while every slide word is a draft (only the approved question would remain)", () => {

@@ -29,8 +29,15 @@ async function bootTo(page: Page, url: string): Promise<void> {
 }
 async function shot(page: Page, name: string): Promise<void> {
   mkdirSync(SHOTS, { recursive: true });
-  // The pictures are lazy only in name: wait for every shown image to be decoded.
-  await page.waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>(".context-slide img")].every((i) => i.complete), null, { timeout: 30_000 });
+  // Every image of the step in view is loaded (complete, with a non-zero natural width) and decoded before the picture
+  // is taken (020-CX1.md: the Elkader boxes once came out empty, a screenshot taken before the decode).
+  await page.waitForFunction(
+    () => [...document.querySelectorAll<HTMLImageElement>(".context-slide:not([hidden]) img")].every((i) => i.complete && i.naturalWidth > 0),
+    null,
+    { timeout: 30_000 },
+  );
+  await page.evaluate(() => Promise.all([...document.querySelectorAll<HTMLImageElement>(".context-slide:not([hidden]) img")].map((i) => i.decode().catch(() => {}))));
+  await page.waitForTimeout(150);
   await page.screenshot({ path: join(SHOTS, `${name}.png`) });
 }
 const shownSlide = (page: Page) =>
