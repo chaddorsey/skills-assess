@@ -620,7 +620,7 @@ is a claim: the orchestrator re-runs the unit's tests before ticking.**
   - Gates N and F: exit codes and counts in the note (with the fallback list, if any, of section 6.2); gate
     P's two values in the note.
 
-### [ ] EC1 — sources and the curriculum inventory (Sonnet 5.5; no browser) · parallel with EC2
+### [x] EC1 — sources and the curriculum inventory (Sonnet 5.5; no browser) · parallel with EC2
 
 - **Files:** `docs/inputs/papers/horwitz-2013-evolution-readiness.txt` and a row in
   `docs/pedagogy/fetch-log.tsv`; `docs/sims/evolution-readiness/inputs/model-rules/<id>.md` (21);
