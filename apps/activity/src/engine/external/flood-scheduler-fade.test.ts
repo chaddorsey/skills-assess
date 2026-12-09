@@ -20,7 +20,7 @@ const think = (at: number, starter: ThinkingStarter | null, claim: string | null
   ({ seq: ++seq, at, rung: PAGE, kind: "thinking", box: "think", version: 1, previousSeq: null, text: "t", because: "", frame: null, evidence: [], ideaSource: "own", kept: false, assistance: "unaided", supportSeq: null, ...(starter ? { starter } : {}), ...(claim ? { claim, form } : {}) }) as unknown as EvidenceEntry;
 const cand = (row: "R-card" | "R-revisit" | "R-triad" | "R-display" | "R-prove", claim: string, e: EvidenceEntry): FloodCandidate => ({
   row,
-  situation: row === "R-card" ? "S7" : row === "R-revisit" ? "S9b" : row === "R-prove" ? "PW" : row === "R-display" ? "S4" : "T1",
+  situation: row === "R-card" ? "S7" : row === "R-revisit" ? "S9b" : row === "R-prove" ? "PW" : row === "R-display" ? "S4" : "S7",
   folded: null,
   move: row === "R-card" ? "pose:flood-card" : row === "R-revisit" ? "revisit-stance" : row === "R-prove" ? "pose:counterclaim" : row === "R-display" ? "attend:hazbot" : "pose:triad",
   claim,
