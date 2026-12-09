@@ -83,7 +83,7 @@ import type { Bridge, CaptureResult } from "@hazbot/sim-host";
 import type { EvidenceRecord } from "../evidence/record";
 import { openContentStore, saveItem, type ContentStore } from "../evidence/content";
 import { browserEngine } from "../evidence/digest";
-import { createRunTracker, deriveRunCores } from "../evidence/runs";
+import { createRunTracker, deriveRunCores, startedRunNumbers } from "../evidence/runs";
 import {
   REPLAY_PIECE_FORMAT,
   itemIdOf,
@@ -280,7 +280,11 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
   const lifecycle = runLifecycleOf(sim);
   const start = entries.find((e) => e.seq === saved.startedSeq);
   const completed = deriveRunCores(entries, lifecycle).find((r) => r.core.startedSeq === saved.startedSeq);
-  const runText = completed ? runTitle(completed.core.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
+  // Plan 020, unit PA4 (the owner's "3) number every started"): every started run's card is titled by its STARTED
+  // number (evidence/runs.ts `startedRunNumbers`), as the picker labels it, so a run stopped early has its own number
+  // too. Only a run the lifecycle did not open (no number) keeps the clock-time title.
+  const startedN = startedRunNumbers(entries, lifecycle).get(saved.startedSeq);
+  const runText = startedN !== undefined ? runTitle(startedN) : completed ? runTitle(completed.core.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
   const setup = member ? [...member.card.setup(start?.kind === "student-event" ? start.data : null)] : [];
   const hasState = state !== null && state !== undefined;
   const base = { item: saved.item, itemKind: saved.itemKind, page: saved.page, pageLabel: c.pageLabel(saved.page), setup, hasState };

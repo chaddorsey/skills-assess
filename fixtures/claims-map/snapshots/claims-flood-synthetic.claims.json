@@ -1085,33 +1085,6 @@
             "kind": "separate-page-run",
             "via": null,
             "run": {
-              "page": "a5p4",
-              "run": 3,
-              "startedSeq": 24,
-              "endedSeq": 25,
-              "assistance": "unaided",
-              "supportSeq": null
-            },
-            "arm": "future",
-            "values": [
-              {
-                "id": "rain-amount",
-                "value": "heavy"
-              },
-              {
-                "id": "starting-water-level",
-                "value": "high"
-              },
-              {
-                "id": "time-period",
-                "value": "future"
-              }
-            ]
-          },
-          {
-            "kind": "separate-page-run",
-            "via": null,
-            "run": {
               "page": "a4p5",
               "run": 1,
               "startedSeq": 32,

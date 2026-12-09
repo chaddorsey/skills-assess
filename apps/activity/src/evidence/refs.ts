@@ -7,7 +7,9 @@ import type { EvidenceRef } from "@hazbot/contracts";
 //  - `item` (the owner, 2026-12-07): a saved item by its id, which may be a companion simulation's run (the companion
 //    page's card). It is NOT a run number of the page's own simulation, so it is not read as one; a reader that wants
 //    saved items reads `refItem` (claims/linked.ts, the inspector);
-//  - `runPoint`, `graph`, `snapshot`: reserved, no fields; never filled yet.
+//  - `runPoint` (plan 020 PA4): an UNFINISHED run of the page's own simulation, by `startedSeq` and `atSeq`. It has no
+//    run number, so `refRun` reads none; a reader that wants it reads `refPoint`;
+//  - `graph`, `snapshot`: reserved, no fields; never filled yet.
 // On every record written before L6c (b) only `run` occurs, so these read exactly as the `kind === "run"` tests they
 // replace.
 
@@ -41,3 +43,7 @@ export const citedItems = (refs: readonly EvidenceRef[]): string[] => refs.flatM
   const i = refItem(r);
   return i === null ? [] : [i];
 });
+
+// Plan 020, unit PA4: the unfinished run a reference names (contracts engine.ts `runPoint`), or null.
+export const refPoint = (r: EvidenceRef): { readonly startedSeq: number; readonly atSeq: number } | null =>
+  r.kind === "runPoint" ? { startedSeq: r.startedSeq, atSeq: r.atSeq } : null;

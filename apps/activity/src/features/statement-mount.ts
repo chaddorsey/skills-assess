@@ -11,7 +11,8 @@
 //    reads the record through that member (whether a run is open, D8). Plan 019, unit F2b: a simulation with an engine
 //    may have a facts member too (wildfire's, read by the engine's card); its curriculum's `claims.engine` keeps it on
 //    the engine's card (curricula/parts.ts `engineFreeFacts`).
-import type { ClaimMap, Curriculum, CurriculumStatements, EvidenceEntry } from "@hazbot/contracts";
+import type { ClaimMap, Curriculum, CurriculumStatements, EvidenceEntry, SimRunLifecycle } from "@hazbot/contracts";
+import { shownCitedNumbers } from "../evidence/runs";
 import type { EvidenceRecord } from "../evidence/record";
 // The revisit rule (claims/stances.ts), through the pass-through features may import (claims/unchanged.test.ts).
 import { deriveRevisitsFrom, revisitBasisFrom, type RevisitLink, type RevisitMoment } from "../sims/flooding-model/facts/snapshot";
@@ -103,12 +104,17 @@ function pausedNow(entries: readonly EvidenceEntry[]): boolean {
 
 // What the brought-back card shows (the basis must hold): the earlier answer and its cited runs, and the new run as the
 // card's picker describes it.
-export function revisitViewOf<C extends string, H extends string>(entries: readonly EvidenceEntry[], id: string, page: string, rules: RevisitRules<C, H>, runChoices: (entries: readonly EvidenceEntry[]) => readonly RunChoice[]): RevisitView | null {
+// Plan 020, unit PA4: with `lifecycle`, the earlier answer's cited runs are given as the student sees them (their
+// started numbers, evidence/runs.ts `shownCitedNumbers`); without it, the record's numbers, as before.
+export function revisitViewOf<C extends string, H extends string>(entries: readonly EvidenceEntry[], id: string, page: string, rules: RevisitRules<C, H>, runChoices: (entries: readonly EvidenceEntry[]) => readonly RunChoice[], lifecycle?: SimRunLifecycle): RevisitView | null {
   const basis = revisitBasisFrom(entries, rules.moments(entries), id, page);
   if (basis === null) return null;
   const run = basis.moment.run;
   const newRun = run === null ? null : (runChoices(entries).find((c) => c.run === run && c.item === undefined) ?? null);
-  return { earlier: { response: basis.earlier.response, citedRuns: basis.earlier.citedRuns }, newRun };
+  const earlier = entries.find((e) => e.seq === basis.earlier.seq);
+  const refs = earlier !== undefined && "evidence" in earlier ? earlier.evidence : [];
+  const citedRuns = lifecycle === undefined ? basis.earlier.citedRuns : shownCitedNumbers(entries, refs, lifecycle);
+  return { earlier: { response: basis.earlier.response, citedRuns }, newRun };
 }
 
 // Every linked pair (claims/stances.ts, plan 018 I4's `deriveRevisits`, over the simulation's moments).

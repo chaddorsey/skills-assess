@@ -342,3 +342,66 @@ describe("time-period claims need every arm (015-F1, f5)", () => {
     expect(produced(st, "ST-F-015").map((p) => (p.kind === "separate-page-run" ? p.arm : null))).toEqual(["past", "present", "future"]);
   });
 });
+
+// Plan 020, unit PA4 (the owner's "4) check" of 2026-12-08, PA0 path audit finding 4): ST-F-015 holds rain, storm and
+// water the same across its time periods; the hold is checked across the runs of the comparison, whatever page each
+// run is on.
+describe("PA4: `same` holds across pages (ST-F-015)", () => {
+  type Storm = { readonly rain: string; readonly storm: number; readonly water: string };
+  const HLH: Storm = { rain: "heavy", storm: 3, water: "high" };
+  const record = (runs: readonly (readonly [string, string, Storm])[]) => {
+    const r = floodRecord("reveal-same-across-pages");
+    for (const [page, period, storm] of runs) {
+      r.setRung(page);
+      for (const e of new SyntheticStream().run({ ...storm, period } as Parameters<SyntheticStream["run"]>[0]).events as StreamEvent[]) r.appendStreamEvent(e);
+    }
+    const st = deriveClaimStates(r.entries(), FLOOD_CLAIM_MAP)!;
+    const starts = r.entries().filter((e) => e.kind === "student-event" && e.name === "SimulationStarted").map((e) => e.seq);
+    return { st, starts };
+  };
+  const limit = (st: ClaimEvidenceStates, id: string, what: string) => {
+    const h = st.claims.find((c) => c.id === id)!.produced;
+    if (!h.derivable) throw new Error(id);
+    return h.limits.find((l) => l.what === what);
+  };
+
+  it("past, present and future runs with three different storms: no piece of ST-F-015; a limit names all three runs", () => {
+    const { st, starts } = record([
+      ["a2p6", "past", { rain: "heavy", storm: 3, water: "medium" }],
+      ["a3p4", "present", HLH],
+      ["a5p4", "future", { rain: "medium", storm: 3, water: "high" }],
+    ]);
+    expect(produced(st, "ST-F-015")).toEqual([]);
+    expect(limit(st, "ST-F-015", "same holds across pages")?.seqs).toEqual(starts);
+  });
+
+  it("the same storm on all three maps: ST-F-015 lists all three, and no new limit", () => {
+    const { st } = record([
+      ["a1p7", "past", HLH],
+      ["a3p4", "present", HLH],
+      ["a5p4", "future", HLH],
+    ]);
+    expect(produced(st, "ST-F-015").map((p) => (p.kind === "separate-page-run" ? p.arm : null))).toEqual(["past", "present", "future"]);
+    expect(limit(st, "ST-F-015", "same holds across pages")).toBeUndefined();
+  });
+
+  it("a matching set plus one odd run: the matching three are listed, the odd run is named in the limit", () => {
+    const { st, starts } = record([
+      ["a1p7", "past", HLH],
+      ["a2p6", "past", { rain: "medium", storm: 3, water: "high" }],
+      ["a3p4", "present", HLH],
+      ["a5p4", "future", HLH],
+    ]);
+    expect(produced(st, "ST-F-015").map((p) => (p.kind === "separate-page-run" ? p.run.startedSeq : null))).toEqual([starts[0], starts[2], starts[3]]);
+    expect(limit(st, "ST-F-015", "same holds across pages")?.seqs).toEqual([starts[1]]);
+  });
+
+  it("ST-F-014 (value holds, no `same`) is unchanged by the rule", () => {
+    const { st } = record([
+      ["a1p7", "past", HLH],
+      ["a3p4", "present", HLH],
+    ]);
+    expect(produced(st, "ST-F-014")).toHaveLength(2);
+    expect(limit(st, "ST-F-014", "same holds across pages")).toBeUndefined();
+  });
+});

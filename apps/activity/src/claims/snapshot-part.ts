@@ -555,8 +555,19 @@ export function claimTiersPartSchema(): { readonly schema: Json; readonly defs: 
       exposedDerivable: bool,
       exposed: arr(ref("claimTiers-exposed")),
       attended: arr(obj({ exposed: ref("claimTiers-exposed"), signals: arr(ref("claimTiers-signal")) })),
-      attested: arr(obj({ ...answer, citedRun: run, citedStartedSeq: seq, exposed: arr(ref("claimTiers-exposed")) })),
-      mismatches: arr(obj({ ...answer, mismatch: { const: "cited does not match exposed" }, citedRun: run, citedStartedSeq: seqOrNull })),
+      // Plan 020, unit PA4: or an unfinished run cited (`unfinished`, its start and its cited point).
+      attested: arr({
+        anyOf: [
+          obj({ ...answer, citedRun: run, citedStartedSeq: seq, exposed: arr(ref("claimTiers-exposed")) }),
+          obj({ ...answer, unfinished: { const: true }, citedStartedSeq: seq, citedAtSeq: seq, exposed: arr(ref("claimTiers-exposed")) }),
+        ],
+      }),
+      mismatches: arr({
+        anyOf: [
+          obj({ ...answer, mismatch: { const: "cited does not match exposed" }, citedRun: run, citedStartedSeq: seqOrNull }),
+          obj({ ...answer, mismatch: { const: "cited does not match exposed" }, unfinished: { const: true }, citedStartedSeq: seq, citedAtSeq: seq }),
+        ],
+      }),
       statedNothingBehind: arr(obj({ ...answer, noEvidence: oneOf(NO_EVIDENCE_REASONS) })),
       position: obj({
         pageCanReveal: bool,
