@@ -203,3 +203,15 @@ Read by the orchestrator as (these supersede the best guesses above where they d
 - **Order:** S1 (speed) first, then the rest. The orchestrator runs S1, N1 (notebook shell) and the drafting of the
   five activity questions (a review sheet only) in parallel worktrees; R1 (run cards) follows N1 because both change
   the left column. Merges wait for the owner's go-ahead, since each reloads the demo server.
+
+## Owner's request: context before each activity (2026-12-08, verbatim)
+
+> Let's also check the inventory -- what additional context might students need for each activity that we're not
+> providing yet? This is context that goes beyond (and would be presented before) the tour of new affordances. It
+> would likely be in the same modal as the initial video and captions, but might take the form of pictures and words
+> or a brief set of slides the user clicks through that sets the stage / context for the activity.
+
+How the orchestrator reads it: unit CX0 does a gap analysis and drafts, per activity, a short set of context slides
+(pictures and words) shown before the affordance tour, in the opening modal. It is a review sheet only. Every word on
+it is a draft for the owner's approval. Pictures are named by source; the module's own pictures stay internal-testing
+only and are never committed, under the standing rule.
