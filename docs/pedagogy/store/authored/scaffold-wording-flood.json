@@ -2284,6 +2284,42 @@
       }
     }
   ],
+  "_aboutProve": "Plan 020, unit PW1 (docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md, last sections; docs/completion/020-PW1.md): the words of the \"Prove me wrong\" card at the bottom right of a flood page (apps/activity/src/features/prove.ts, prove=1 only), rows W-PW-*. The heading is the owner's own words, approved by the plan's verbatim direction; it holds a word of plan 010 design rule 4's list, let through only because `ownerWords` quotes the owner's sentence holding it exactly (scripts/pedagogy-scaffold-wording.mjs). The owner approved every row and every reused string's new place (plan 020, \"Owner's answers on PA4 and PW1\", verbatim: \"2) approve all\"); none is a draft. The card otherwise reuses approved strings in place (FLOOD_WORDS.save and .saved, W1-reply-label, W1-reply-placeholder, ATTACH_WORDS.open, .picker, .attach, .cancel, .detach, SAVED_RUNS_WORDS.empty, STATEMENT_CARD_WORDS.close and .chooseRunFirst), their new place confirmed by the same answer (docs/completion/020-PW1.md). Kept under their own key, not in rows, so the 88 rows, their counts and the review sheet stay as they are. Generated into packages/contracts/src/statements/scaffold-wording-flood-prove.ts (FLOOD_PROVE_WORDS).",
+  "prove": [
+    {
+      "id": "W-PW-heading",
+      "section": "W-PW",
+      "where": "The heading of the \"Prove me wrong\" card at the bottom right of a flood page, above the counterclaim's approved words; also the label of the card's collapsed tab.",
+      "a": "\"Prove me wrong:\"",
+      "b": "",
+      "source": "The owner's own words: plan 020, section \"Owner's direction on posing claims and Prove me wrong\" (2026-12-08, verbatim).",
+      "flag": "label",
+      "text": "Prove me wrong:",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "Owner's direction on posing claims and \"Prove me wrong\" (2026-12-08, verbatim): the owner's own heading"
+      },
+      "ownerWords": "These counterable claims should be headed with \"Prove me wrong:\" and have an open-response and evidence-attachment affordance pair."
+    },
+    {
+      "id": "W-PW-evidence-heading",
+      "section": "W-PW",
+      "where": "Above the saved runs the student has attached in the \"Prove me wrong\" card (the evidence half of the owner's \"open-response and evidence-attachment affordance pair\").",
+      "a": "\"Your evidence\"",
+      "b": "(no heading: the attached runs alone)",
+      "source": "Plan 020 PW1 best guess; \"evidence\" is the statement card's own word (\"Which run is your evidence?\", statement-words.ts pickRun).",
+      "flag": "label",
+      "text": "Your evidence",
+      "parts": [],
+      "status": "approved",
+      "approvedBy": {
+        "sheet": "docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md",
+        "answer": "Owner's answers on PA4 and PW1 (2026-12-08, verbatim): \"1) accept; 2) approve all; 3) fine; 4) keep\" (2 = approve all: W-PW-evidence-heading approved as drafted)"
+      }
+    }
+  ],
   "_aboutQuestionWords": "Plan 020, unit CQ1: the words of the central question's controls on the open flood page (rows W-CQ-*), under their own key, checked by W0's rules (ids unique across every list). W-CQ-write and W-CQ-choose-link are the owner's own words (approved, 2026-12-08); W-CQ-save reuses W1-save-button (place not yet confirmed); W-CQ-change is a draft. The questions themselves are not here: docs/pedagogy/store/authored/questions-flood.json. Generated into packages/contracts/src/statements/scaffold-wording-flood-questions.ts (FLOOD_QUESTION_WORDS).",
   "questionWords": [
     {

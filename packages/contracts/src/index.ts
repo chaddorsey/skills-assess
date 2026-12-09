@@ -36,6 +36,7 @@ export * from "./statements/scaffold-wording-lab-run-card";
 export * from "./statements/scaffold-wording-lab-choices";
 export * from "./statements/scaffold-wording-lab-link";
 export * from "./statements/scaffold-wording-flood-context";
+export * from "./statements/scaffold-wording-flood-prove";
 // Plan 020, unit CQ1: the central question's control words (rows W-CQ-*) and flood's five questions (generated).
 export * from "./statements/scaffold-wording-flood-questions";
 export * from "./statements/questions-flood";
