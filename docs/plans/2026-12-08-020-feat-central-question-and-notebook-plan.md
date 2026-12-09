@@ -1,0 +1,378 @@
+# Plan 020 — the central question, the notebook, richer run cards, faster flood runs (DRAFT, for the owner)
+
+Status: **DRAFT**, written 2026-12-08 by the orchestrator (Claude Opus 5.5) from the owner's request below. Nothing
+here is approved or built. Every "best guess" is open until the owner answers it; units start only after the owner's
+answers are recorded in this file. Branch `flood-engine`, worktree `/Users/chaddorsey/.hazbot-worktrees/engine`.
+
+## The owner's request (2026-12-08, verbatim)
+
+> OK -- there's a lot to make sense of here; we've built a lot of things. Now I'm going through the various elements
+> and will be talking through what I experience and what I'd like to experience. Let's take stock of my thoughts and
+> brainstorm together a bit and then plan for how we can leverage what we've built to revise things somewhat.
+>
+> First of all, the open exploration is our key target, but we're going to start by working through the activity
+> pages. The goal with the activity pages is to help nudge the learner toward the general goal of each section without
+> driving them directly toward it. This may involve thinking about how to frame each page, and also how to introduce
+> the affordances of each page or activity in a manner slightly different than we are right now. Let's start by
+> creating a new affordance -- the central question. We want to be able to hold a driving question front and center at
+> any given time. For activities, this will often be a question that the activity page itself poses. In open
+> exploration, the user will likely pose it. When the activity provides the question (or also when the user creates
+> it), there will be claims posed underneath the question. The question should stay at the top center of the screen.
+> The claims will be worked through in a "notebook" that will be at the left side of the screen, effectively the
+> drawer we have now, but with a lined notebook background to indicate that it's a working space. We'll use a
+> handwriting-like font in the notebook area to indicate that we're working through ideas, and the runs will appear as
+> icons on stylized Post-It note cards with curled corners and slight drop shadows.
+>
+> When it's shown as a sidebar, the notebook will have a tab for claims (the current interface for now) and a tab for
+> run post-it notes. The notebook will be expandable from the right to appear as a drawer extending across the screen.
+> When it appears as a full-width extension, the runs tab will have sorting and filtering affordances so the user can
+> examine the runs for patterns.
+>
+> As the user works out claims and supports them with evidence, they can "attach" them to the question. Only claims
+> with at least one piece of evidence can be attached to the question.
+>
+> We also want to modify run cards so they show a split-screen card with the main graph for each run next to an image
+> of the map at the flood peak. When the user clicks on a run card to highlight it and display the replay button,
+> mousing over the expanded card and moving left and right should flip through the other graphs for that card. Graph
+> thumbnails should all be shown with their full y axis visible so they are comparable to each other across cards.
+>
+> Also, the runs in flood are very slow. Can we double the speed of the simulation runs overall?
+>
+> That's a starting set for working through more. Can we plan how to approach these pieces while I explore further for
+> broader interface and engine thinking?
+
+## What already exists to build on (read from the code, 2026-12-08)
+
+| Need | What exists | Where |
+|---|---|---|
+| A left working column | flood's and the Lab's left column (`.surface-left`): the words box ("What I think", starters, run choice, Save, the collapsed attach control) and the saved-runs shelf | `features/flood-words.ts`, `features/words-box.ts`, `features/saved-runs.ts`, `index.html` |
+| Run cards | the saved-runs shelf: a card per saved run or paused moment, a picture captured at the run's end or pause (`bridge/capture.ts`), its settings, notes, a replay viewer | `features/saved-runs.ts`, `features/replay*.ts`, plan 005 V2, plan 018 RR1 |
+| Claims with evidence | statement cards (agree / disagree / wonder, citing runs), the words box's ideas with attachments; the linked-piece descriptor counts an idea with attached evidence | `features/statement.ts`, `flood-statement.ts`, `attach-control.ts`, `packages/reporting/src/linked.ts` |
+| Page framing | the opening (`opening=modal|beside`), page tours (`tour=1`), Next page, glosses, resources | plan 019 |
+| A question per page | not as an affordance. The curriculum's text has the module's guiding question ("How might river flood risks and impacts change over the next 100 years?", `docs/pedagogy/flooding-model/PAGES.md` line 111) and per-page prompts | PAGES.md |
+| Run speed | flood advances in fixed steps per animation frame: `speedMult` 2 x `timeStep` 5 = 0.5 simulated hours a frame; the state per tick is deterministic and independent of wall-clock | `docs/sims/flooding-model/INVENTORY.md` lines 96, 369–373 |
+
+## The pieces, with a design sketch, options and best guesses
+
+### A. The central question (new common affordance)
+
+- **What it is.** One driving question, shown top centre at all times, above the simulation. On an activity page the
+  page poses it; on the open page the student writes it (or picks one). Claims sit "underneath" it: the claims the
+  student is working on, and the ones attached to it (piece C).
+- **Common, not flood-only.** A curriculum member (`question`) read by a common feature, so wildfire and the Lab get it
+  by data (the owner's standing direction: features common across simulations through a generalized API).
+- **Words.** Each page's question is student-facing wording, so it is drafted on a review sheet for the owner's
+  approval (as statements were). Sources: the page's own text in PAGES.md and the module's guiding question.
+- **Nudging, not driving.** The question names the goal of the page ("What makes a flood bigger?") without naming the
+  answer or the procedure. The page's claims are offered under it as ideas to test, not as tasks.
+- Questions for the owner:
+  - Q-A1: one question per page, or one per activity (shared by its pages) with the module's guiding question above?
+    *Best guess:* one per activity, with the page able to override; the module question as a small line above.
+  - Q-A2: on activity pages, may the student edit or replace the page's question? *Best guess:* no on activity pages
+    (they may add their own sub-question in the notebook); yes on the open page.
+  - Q-A3: which claims appear under the question at the start: all of the page's statements, a few, or none until
+    the student meets them? *Best guess:* none at the start; a claim appears under the question when the student
+    first takes a stance on it or writes an idea, so the page does not hand over the answers' candidates up front.
+
+### B. The notebook (restyle and extend the left column)
+
+- **Sidebar form.** The left column becomes a notebook: lined-paper background, a handwriting-like font, two tabs:
+  **Claims** (today's words box and statement work) and **Runs** (saved runs as Post-it notes: curled corner, soft
+  shadow, slight rotation). Nothing it does today is removed.
+- **Expanded form.** A control on the notebook's right edge pulls it out as a drawer across the screen (the
+  simulation stays mounted behind it, so a run is not lost). In the Runs tab, expanded: sort (by when run, any
+  setting, peak flood area, days flooded) and filter (by setting values, by map, saved runs vs. moments, attached or
+  not), so a student can line up runs and look for patterns.
+- **The font.** It must be bundled (no network at run time) and openly licensed (OFL). Candidates: Patrick Hand,
+  Kalam, Gochi Hand. Getting the file is a download, which needs the owner's approval. Legibility for grades 6–8:
+  *best guess* handwriting font for headings, labels and the student's own writing, and a plain font for approved
+  statement words and long text, so reading load does not rise.
+- Questions for the owner:
+  - Q-B1: approve downloading one OFL handwriting font (named above) into the repo?
+  - Q-B2: handwriting for everything in the notebook, or headings and the student's writing only (best guess)?
+  - Q-B3: wildfire's thinking box column: become a notebook too (best guess: yes, same component), or flood first?
+
+### C. Attaching claims to the question
+
+- A claim can be attached to the question only when it has at least one piece of evidence: a statement answered with
+  a cited run, or an idea with an attached run. The control is disabled otherwise, with a short reason.
+- Attached claims show under the question (top centre, compact) and in the Claims tab.
+- **Record.** New entry kinds (`question-set`, `claim-attached`, `claim-detached`), so the record keeps what was
+  attached, when, and with which evidence. The replay's fixtures have none, so replay is unchanged; a reporting
+  descriptor for "attached a supported claim to the question" can follow later (needs the owner, plan 010 K3).
+- Question for the owner: Q-C1, can a student detach a claim, or attach a claim against the question ("this claim
+  is false")? *Best guess:* detach yes; the claim keeps its own stance (agree/disagree), so a refuted claim can be
+  attached as evidence of what does not happen.
+
+### D. Run cards: graph beside the map at the peak; flip through graphs
+
+- **Card face (split).** Left: the run's main graph (flood area over time). Right: the map at the moment of peak
+  flood area. Settings as small chips under it.
+- **Selected card.** Clicking highlights it and shows Replay. Moving the pointer left and right across the expanded
+  card flips through that run's other graphs (gauge 1, 2, 3 where the page has gauges), with a dot indicator; keyboard
+  arrows do the same.
+- **Comparable axes.** Every thumbnail of the same graph uses one fixed y range for the whole page (the model's own
+  maxima, not each run's), so cards compare at a glance.
+- **How the peak map is got.** Two options:
+  - (a) capture the map canvas while the run plays, each time flood area reaches a new maximum (keep the last), as a
+    small image; cheap to show, costs a capture during runs, works only for runs played in this page load;
+  - (b) render it on demand by replaying the run to the peak tick off screen (the replay is exact per tick;
+    INVENTORY 369–373); costs time per card, works for any run in the record.
+  - *Best guess:* (a) for live runs, (b) as the fallback for older runs.
+- **Graph data.** The flood-area and gauge series per run come from the record's facts (the flood facts fold) or
+  from the replay; no new logging is needed if the facts already hold them (to be measured in the unit).
+- Question for the owner: Q-D1, the same card in the Runs tab and in the statement card's run picker, or the rich card
+  only in the notebook? *Best guess:* rich card in the notebook; the picker keeps its compact line.
+
+### E. Faster flood runs
+
+- Today a frame advances 0.5 simulated hours. Two ways to double it:
+  - (a) set `speedMult` 4 through the simulation's own configuration (one frame = 1 simulated hour). If the
+    simulation is held back by drawing, this doubles speed; if it is held back by the physics, the frame rate drops
+    and the gain is smaller.
+  - (b) the host drives extra `sim.tick()` calls per frame.
+- Both keep the physics identical per tick. Things that read time per frame could change: pause precision (half an
+  hour to an hour), the time slider, "paused past the peak", the facts readers, the record's event times, and the
+  browser specs' waits (they would get shorter).
+- The unit **measures first** (simulated hours per wall-clock second today, and with each option, on the demo
+  machine), then builds the cheaper option that reaches 2x, and lists every time-reading place it checked.
+- The past student data (H2) and the replay read recorded records, not live runs, so neither should move; both are
+  measured.
+- Question for the owner: Q-E1, flood only, or every simulation (wildfire, the Lab)? *Best guess:* flood now; the
+  Lab next if it feels slow; wildfire left as is.
+
+### F. Framing pages and introducing affordances differently
+
+- The question (A) becomes the page's frame. The opening and page tours then introduce affordances *in service of
+  the question* ("to find out, you can change the rain…") rather than as a feature list.
+- This needs the owner's experience notes from the walk-through now under way; it is listed so the units above
+  leave room for it, and is not planned in detail yet.
+
+## Units (proposed order; each in its own worktree, gates as in plan 019)
+
+1. **S1 — speed.** Measure, choose (a) or (b), build behind no switch if exact, else behind `speed=2`. Gates: replay
+   and H2 unchanged; flood browser specs pass.
+2. **N1 — notebook shell.** Lined background, tabs (Claims / Runs), the expand drawer; today's contents moved in,
+   unchanged in behaviour. Font per Q-B1/Q-B2. Behind `notebook=1` until the owner approves it as the default.
+3. **R1 — run cards.** Split face, peak map (capture plus replay fallback), fixed axes, flip through graphs.
+4. **N2 — the expanded Runs tab.** Sort and filter.
+5. **Q1 — the central question.** Curriculum member, display, review sheet of drafted questions (PROPOSED until
+   approved), open-page authoring.
+6. **Q2 — attaching claims.** The evidence rule, the record entries, the display under the question.
+7. **F1 — framing pass.** After the owner's walk-through notes.
+
+S1 can start at once. N1 and R1 can run in parallel. Q1 needs the owner's answers to Q-A1 to Q-A3 and the drafted
+questions approved before it shows a question to a student.
+
+## Boundaries — do not
+
+- Change approved wording; every new student-facing word is drafted for approval.
+- Download a font or anything else without the owner's approval.
+- Move replay or H2 without the owner.
+- Remove what the left column does today; the notebook re-homes it.
+- Show levels or ratings to a student (plan 010).
+
+## Bail-outs (bail out and report — do not decide)
+
+- The speed change alters any recorded value replay or H2 reads.
+- A fixed graph axis needs a value no source gives (the model's maxima not readable).
+- The peak map cannot be captured without slowing a run visibly.
+
+## Owner's answers (2026-12-08, verbatim)
+
+> 1) Yes, one per activity -- pages may generate sub-claims (or may not be relevant at times, depending on the
+> situation); 2) Agreed, no for now, but can add sub-questions as well as claims, and can optionally attach claims to
+> sub-questions if they exist; 3) Claims are the student's to adopt and support with evidence -- only claims the
+> student attaches will show under the question; 4) Yes, and yes for those uses; 5) Flood for now; 6) Yes -- same
+> component.
+>
+> Start speed work and then the rest. I'll keep exploring and taking notes.
+
+Read by the orchestrator as (these supersede the best guesses above where they differ):
+- **Q-A1:** one question per ACTIVITY (flood has five: Go with the Flow, Here Comes the Flood, Permeability Problems,
+  Flood Hazards, Future Floods). A page does not override it; a page may generate sub-claims, or none, as the
+  situation needs.
+- **Q-A2:** students cannot edit the activity's question for now. They can add **sub-questions** and **claims** in the
+  notebook, and may optionally attach a claim to a sub-question when one exists (as well as to the main question).
+- **Q-A3:** claims are the student's to adopt and support. **Only claims the student attaches show under the
+  question.** Nothing is pre-filled under it.
+- **Q-B1, Q-B2:** download one OFL handwriting font into the repo (approved); use it for headings, labels and the
+  student's own writing only; approved wording and long text stay in the plain font.
+- **Q-E1:** speed: flood only, for now.
+- **Q-B3:** wildfire's thinking box becomes the notebook too, the same component (after flood).
+- **Order:** S1 (speed) first, then the rest. The orchestrator runs S1, N1 (notebook shell) and the drafting of the
+  five activity questions (a review sheet only) in parallel worktrees; R1 (run cards) follows N1 because both change
+  the left column. Merges wait for the owner's go-ahead, since each reloads the demo server.
+
+## Owner's request: context before each activity (2026-12-08, verbatim)
+
+> Let's also check the inventory -- what additional context might students need for each activity that we're not
+> providing yet? This is context that goes beyond (and would be presented before) the tour of new affordances. It
+> would likely be in the same modal as the initial video and captions, but might take the form of pictures and words
+> or a brief set of slides the user clicks through that sets the stage / context for the activity.
+
+How the orchestrator reads it: unit CX0 does a gap analysis and drafts, per activity, a short set of context slides
+(pictures and words) shown before the affordance tour, in the opening modal. It is a review sheet only. Every word on
+it is a draft for the owner's approval. Pictures are named by source; the module's own pictures stay internal-testing
+only and are never committed, under the standing rule.
+
+## Owner's direction on posing claims and "Prove me wrong" (2026-12-08, verbatim)
+
+> We should continue to push cards -- providing a list of claims to sort through becomes either overwhelming or an
+> invitation to cherry-pick. Ideally we will encourage the student to begin to make claims themselves in ways that
+> obviate the pushes increasingly. The claims the student makes and supports should focus on the current relevant
+> question (which may span multiple pages, but changes per activity for sure). Past claims should be available in a
+> collapsed expandable section (or a different tab if needed). The student should not see which claims are
+> misconceptions -- they should be engaged in both proving and disproving claims.
+>
+> We should also be in the practice of identifying counterclaims that can be posed at a point where the student has
+> sufficient evidence or experience to point to or generate evidence to disprove them. We want to start by posing
+> these in a separate card at the bottom right of the screen that we will eventually turn into a family-supported
+> feature. These counterable claims should be headed with "Prove me wrong:" and have an open-response and
+> evidence-attachment affordance pair.
+
+How the orchestrator reads it:
+- **No claim bank.** Pushed cards stay; the earlier idea of a claim bank to sort through is REJECTED (the owner:
+  overwhelming, or an invitation to cherry-pick).
+- **Fade the pushes.** Later work should let the student's own claims make pushes unnecessary. One route: a claim
+  the student writes with the sentence starter names a variable and a direction, so it can be matched to a claim on
+  the map without a model, and the push for that claim is suppressed.
+- **Claims follow the activity's question.** The notebook's current claims are the current activity's. Claims from
+  past activities sit in a collapsed section, or a separate tab if needed (NB and Q2 units).
+- **Misconceptions are never labelled to the student.** Students prove and disprove claims alike.
+- **New unit PW1, "Prove me wrong".**
+  - Counterclaims are posed in a separate card at the bottom right, headed with the owner's words "Prove me wrong:".
+  - The card pairs an open response with evidence attachment.
+  - A counterclaim is posed when the student has enough evidence or experience to point to, or to generate, evidence
+    against it.
+  - It is later to become a family feature.
+
+## Owner's direction on card motion and placement (2026-12-08, verbatim)
+
+> Prove me wrong cards should show up with a slight pulsing effect that degrades after about 7 seconds. Claim cards in
+> general should show up to the right of the notebook at upper-right of the screen (they may appear above the
+> simulation) and should appear with animated sparkle adornments, initially several in number and then fading to
+> alternating pulse-sparkles that continue until the card is taken up or dismissed.
+
+How the orchestrator reads it:
+- **"Prove me wrong" (PW1):** the card arrives with a slight pulse that fades away over about 7 s.
+- **Claim cards in general** (the pushed statement card, revisit and suggest; new unit CC1):
+  - **Placement:** the card appears to the right of the notebook, in the upper right of the screen, and may overlay the
+    simulation. It must not cover the central question at top centre.
+  - **Arrival:** several animated sparkles at first. These then fade to a few sparkles that pulse in turn, and keep
+    going until the student takes up or dismisses the card.
+  - **Reduced motion:** honour the reduced-motion setting with a static marker. This is a best guess.
+- **Order:** CC1 follows NB1, because both move the card out of or within the left column.
+- **Open reading:** "to the right of the notebook" and "upper-right of the screen" could mean two different places.
+  The best guess is the upper right of the screen, beside the notebook when it is wide. The owner is asked to confirm.
+
+**The owner's answer on placement (2026-12-08, verbatim):** "b -- the notebook stays where it is; the cards appear to the right of the notebook sidebar, at the top of that space but under the main question, yes."
+
+So in CC1 the claim cards sit just right of the notebook sidebar, at the top of that space (the top-left of the simulation area), beneath the central question. The notebook does not move.
+
+Owner, 2026-12-08, verbatim: "and merge yes" (merge CQ1 and CX1).
+
+## Path audit (unit PA0): the owner's go-ahead (2026-12-08, verbatim)
+
+> Go
+
+This answers the orchestrator's proposal, which followed the owner's report on a3p4: "I've run a number of things but don't see much interaction or posed suggestions … There are a lot of settings and options -- we need to start moving through, weeding out, and finding paths."
+
+PA0 produces a report and no code. For each flood page and each wildfire page it covers:
+- the intended path;
+- an automated play-through as a fresh student and as a continuing student;
+- what fires on that path, and what is held back and why;
+- dead spots, gaps against the page's central question, and noise.
+
+It also inventories every switch, sorted into product, testing and retire, and lists the drafts still waiting on the owner.
+
+**Owner, 2026-12-08, verbatim (added to PA0's scope):** "It may be that activities don't need all their pages -- in the review, look for places where pages might be combined and mechanisms we could leverage to allow that if such opportunities exist. (If not, say so.)"
+
+## Owner's answers on the path audit's fixes (2026-12-08, verbatim)
+
+> one card per run yes. Turn on the past/present for 2. Add a Present for 3. Let page claims go before repeats for 4.
+> And do 5's suggestions. Also agree on the combines and keep separates.
+
+These answer the preliminary PA0 fixes (branch `pa0`, `docs/completion/020-PA0-path-audit-table.md`). The orchestrator
+reads them as follows:
+
+- **Fix 1 (budget).** D4 becomes one card per RUN, no longer one per page visit. The two-moves rule and the quiet gap
+  still apply within each run.
+- **Fix 2 (a3p4).** Turn on the Past/Present time-period buttons, so the page can make the past-map comparison for
+  ST-F-014 and ST-F-015.
+- **Fix 3 (a5p4).** Add a Present button beside Future.
+- **Fix 4 (priority).** The page's own claims go before repeated claims from other pages, e.g. ST-F-042 on a2p1 and
+  a5p2.
+- **Fix 5 (switches).**
+  - Put `question=1` in flood's profile.
+  - Fold `facts` and `tiers` into `situations`, so they are implied.
+  - Retire `signs` and `certainty`.
+- **Combines.**
+  - Combine a4p5 with a4p7, and a5p4 with a5p5.
+  - Keep a2p1/a2p6, a1p7 and a3p4 separate.
+  - a5p2 + a5p4 was a conditional combine. Fix 3 instead gives a5p4 a Present button, so the best guess is that a5p2
+    stays separate. The owner is asked to confirm.
+- **Units.**
+  - PA1: budget and priority, in the engine.
+  - PA2: the page shapes for a3p4 and a5p4, and the switch cleanup.
+  - PA3: the combines, after PA2.
+- **Pins.** Replay and H2 are measured. A moved pin is reported with its diff for the owner. Nothing is re-pinned
+  without the owner.
+
+## Owner: a saved claim becomes a card (2026-12-08, verbatim)
+
+> Will the fixes running now address the fact that a claim made currently just sits on the page? When saved, it should
+> become a card and make way for a new claim to be created.
+
+The orchestrator's answer: none of the running units does this. NB1 re-homes the words box without changing its
+behaviour. Today the box holds ONE idea per page as a chain of versions; a `thinking` entry has no claim id. This
+becomes unit CL1, "claims as cards", built on NB1 and folded together with Q2 (attaching claims to the question):
+
+- **Save makes a card.** Saving turns the text into a claim card in the notebook's Claims tab, under the current
+  activity, and the box clears for a new claim.
+- **Editing a card is a new version of that claim.**
+- **The card carries:** its text in the handwriting font; its evidence (runs attached, including the "run that shows
+  it" slot); and attach to the question or a sub-question, allowed only with at least one piece of evidence.
+- **Record.** `thinking` entries gain an optional `claim` id (`claim-<n>`). An entry without one reads as the page's
+  single claim, as today, so replay and H2 are unchanged.
+- **Claims from past activities** go in a collapsed section, per the owner's earlier ruling.
+
+**Owner, 2026-12-08, verbatim (CL1):** "Yes -- edit in place. And I should be able to say "Still investigating" on a claim I don't have a run for yet and have it turn into an "I think" statement -- claims should be "I claim" statements. When I'm investigating something, it should be pinned at the top as an I think statement--literally with a visible pin as if on a cork board, and tilted at a slight angle to indicate that it's in process."
+
+How the orchestrator reads it for CL1:
+
+- **Editing.** A claim card is edited in place. Each edit adds a new version of the same claim.
+- **"I claim" and "I think".** A student's statement takes one of two forms.
+  - **"I claim …"** is a claim. It is the form that can carry evidence and be attached to the question or a
+    sub-question.
+  - **"Still investigating"** is a control on a statement that has no run yet. Using it turns the statement into an
+    **"I think …"** statement.
+- **Where "I think" sits.** It is pinned at the TOP of the Claims tab, with a visible pin, as if on a cork board, and
+  tilted slightly to show it is in process. Best guess: it becomes "I claim" when the student attaches a run to it
+  and chooses to claim it, and the "I think" history is kept as earlier versions.
+- **Approved words.** "Still investigating", "I think" and "I claim" are the owner's own words, so they are APPROVED.
+- **Record.** The stance form (think or claim) is added to the claim's version entry as an optional field. Records
+  without it read as today's.
+
+**Owner, 2026-12-08, verbatim (CL1):** "There should be a Make this a Claim button as soon as evidence is attached, so it's a conscious act."
+
+For CL1:
+- An "I think" statement becomes a claim only through a **"Make this a Claim"** button. That button appears as soon as evidence is attached.
+- Attaching evidence alone never converts the statement.
+- "Make this a Claim" is the owner's own wording, so it is APPROVED.
+
+**S1 paused (2026-12-08).** The owner, verbatim: "What if we pause the double run speed to give the others a chance to clear?"
+
+The orchestrator stopped the S1 agent. Its uncommitted work, 12 files, is left as it stands in worktree `s1`.
+
+At the stop, S1 had measured replay as matching the pin and was about to run H2 into `s1-root`. That last line of its output is unreviewed.
+
+To resume, continue the S1 agent with a message, or start a new S1 from the worktree's state.
+
+**Owner, 2026-12-08, verbatim (NB1 words and merge):** "go with my claims and runs and the draft for the other two and merge now"
+
+Approved wording:
+- **Tabs:** "My claims" and "My runs".
+- **Wide-view controls:** "Open the notebook wide" and "Put the notebook back at the side".
+
+NB1 merges once its tests reflect the approval.
