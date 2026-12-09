@@ -710,3 +710,14 @@ Owner:
   carries each item's page label (`features/saved-runs.ts`), but the runs a student made on a1p7–a2p6 were not
   inspected. No student data was read for this sheet.
 - No readability formula was run on the drafted sentences.
+
+## Owner's answers (2026-12-08, verbatim)
+
+> The module's pictures are cleared for use in this context -- they are already part of publicly available activities we own the rights to. Slides may use screenshots of the model where appropriate and useful. If we need additional pictures, we can use openly licensed photos, but ideally we will have most of what we need from the main activities themselves. slides before know/wonder for a1p7
+
+How the orchestrator reads it:
+- **The standing rule changes.** Until now, module pictures were "for internal testing only, never committed". That rule is LIFTED for these slides: the module's pictures may be committed and shown, because the owner owns the rights to the public activities.
+- **Model screenshots** may be used where useful.
+- **Extra pictures** must be openly licensed, and only where the activities have none.
+- **a1p7 order:** the clip, then the slides, then the know/wonder questions, then the question card, Start Exploring and the tour.
+- **Still open:** the slide WORDS remain drafts until the owner approves them (question 1 on this sheet was not answered). They show only with `drafts=1`, marked `[draft]`.
