@@ -99,7 +99,7 @@ requires. This is also the arrangement of the well-known "change my mind" pictur
   - `npx vitest run` and `npx tsc --noEmit` in `packages/stage` pass, existing tests UNEDITED.
   Completion note `docs/completion/021-T1.md` with the screenshots looked at (under
   `docs/completion/021-shots/`).
-- [ ] **T1b: polish** (Fable 5.2), on the weaknesses `docs/completion/021-T1.md` lists: the sibling
+- [x] **T1b: polish** (Fable 5.2; done at `8c58b50`, note `docs/completion/021-T1b.md`; re-run by the orchestrator: vitest 354 passed, `tsc` 0, and `table.spec.ts` 39 passed on the merged `20aff62`), on the weaknesses `docs/completion/021-T1.md` lists: the sibling
   looks at the sign as it places it and at the viewer at the end; the crocodile's snout through the bare
   table top (4.2-4.9 s); the cloth in flight (a flat pale rectangle); the carried sign over the head
   (5.6-5.9 s); the very wide folded panel beside a small sibling with a long sign. The walk keeps the
@@ -107,7 +107,7 @@ requires. This is also the arrangement of the well-known "change my mind" pictur
   this routine's defect. **Done when** `table.spec.ts` (27 tests, UNEDITED except additions), vitest and
   `tsc` pass, and `docs/completion/021-T1b.md` lists each item, the before and after shot, and whether
   it was fixed.
-- [ ] **T2: the action** (Opus 5.5). `changeMyMind` in `packages/contracts/src/actions.ts`
+- [x] **T2: the action** (Opus 5.5; done at `6ce5eab` on `change-my-mind-api`, note `docs/completion/021-T2.md`; re-run by the orchestrator on the merged tree, see T3). `changeMyMind` in `packages/contracts/src/actions.ts`
   (`Action`, `ACTION_TYPES`, `ACTION_SPECS`); realiser in `apps/activity/src/realisers/family.ts`;
   `FamilyOps.changeMyMind(sign, origin)` in `features/family.ts` calling `setUpTable`; the debug handle
   `window.__hazbot.family.changeMyMind(sibling, { statement } | { text })`, which dispatches the action
@@ -126,7 +126,15 @@ requires. This is also the arrangement of the well-known "change my mind" pictur
     the action completes and the record holds it;
   - existing fixtures unchanged (`HAZBOT_WRITE_FIXTURES=1`, then `git diff --exit-code -- fixtures/`).
   Completion note `docs/completion/021-T2.md`.
-- [ ] **T3: merge and verify** (orchestrator). Merge `change-my-mind-api` into `change-my-mind`; re-run
+- [x] **T3: merge and verify** (orchestrator). Merged at `5e6395f`, then `20aff62`; on `20aff62`,
+  2026-12-09: `tsc` exit 0 in `packages/contracts`, `stage`, `reporting`, `sim-host` and `apps/activity`;
+  vitest contracts 54 passed, stage 354 passed, activity 4054 passed (23 skipped);
+  `HAZBOT_WRITE_FIXTURES=1` then `git diff --exit-code -- fixtures/` exit 0; `table.spec.ts` 39 passed;
+  through `tools/e2e/run-queue.sh cmm-t3`: `change-my-mind-demo` 2 passed, and the existing `family`,
+  `family-actions`, `family-demo`, `family-c4`, `family-huddle`, `inspector-family` all passed;
+  `statement-family` reported its one test skipped (the spec skips itself; not a pass) (`/tmp/hazbot-e2e/e2e-cmm-t3-summary.txt`). Not run: `family-c2`, `family-pages`,
+  `family-pages-long` (their code paths are not touched). The simulation bundles
+  (`apps/activity/public/sim`, git-ignored) were copied from the main checkout. Merge `change-my-mind-api` into `change-my-mind`; re-run
   T1's and T2's checks on the merged tree; add "How to demo the table" to `docs/sims/README.md`.
 - [ ] **T4: an independent look** (Fable 5.2, fresh agent, given the code and the brief, not this
   session's opinions): watch the routine in the activity on wildfire and flood, list what reads badly,
@@ -164,6 +172,22 @@ hold. **T2:** tests show `changeMyMind` with `entrance: "inPlace"` refused for a
 and realised for one on it; script `change-my-mind-demo` uses `walkOn`, and a second script
 `change-my-mind-in-place` (familyEnter, then `changeMyMind` `inPlace`) exists and the same e2e file runs
 it.
+
+## Amendment 2 (the orchestrator's reading, 2026-12-09; the owner may overrule): census tests
+
+The boundary "do not edit an existing test to pass" is read as: no assertion about what existing things
+DO may change. Five existing test files hold a census of the vocabulary (how many action types, which
+are word-bearing, which are the family's, which scripts are authored); adding an action makes each
+census one larger, as plan 008's additions did. T2 changed exactly those lines and nothing else in
+existing tests, reviewed by the orchestrator in `git diff ea5b960 20aff62`:
+`packages/contracts/src/contracts.test.ts` (35 to 36 action types; the word-bearing list and type; the
+family slice 10 to 11), `apps/activity/src/actions/validate.test.ts` (one example per action type),
+`apps/activity/src/actions/dispatcher-family.test.ts` (ten family actions to eleven; `ALL` unchanged),
+`apps/activity/src/claims/moves.test.ts` (35 to 36, 10 to 11),
+`apps/activity/src/sims/wildfire-model/adapter.test.ts` (the authored scripts' list). Also at the merge:
+T2's own new `table-sign-length.test.ts` pinned `TABLE_SIGN_TEXT` at T0's 12 x 4; T1 had raised it to
+16 x 6 (so the chick's 160-character sign has margin), and the pin was updated to the merged value
+(`20aff62`); all 300 layouts still fit.
 
 ## Browser runs (the owner, 2026-12-09: "browser queues have been a big slowdown")
 
