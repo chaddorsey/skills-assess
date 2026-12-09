@@ -183,7 +183,8 @@ const windRun = async (w: World, mph: number, result = [FLAT_1, FLAT_2]) => {
 };
 
 describe("plan 020 WF1: the wind page (a2p4) in the engine", () => {
-  it("is active; on the intended path (wind 0, then 20 mph) it predicts, poses ST-W-008 after run 1, and points at the graph after run 2", async () => {
+  // Plan 020, WF2: ST-W-010 is now posed first on a2p4 (the page's order, policy/causal.ts STATEMENT_PAGE_ORDER); was ST-W-008.
+  it("is active; on the intended path (wind 0, then 20 mph) it predicts, poses ST-W-010 after run 1, and points at the graph after run 2", async () => {
     const w = load("a2p4");
     expect(w.engine.status()).toMatchObject({ page: "a2p4", active: true, note: "the causal policy is active on this page" });
     sparks(w);
@@ -192,8 +193,8 @@ describe("plan 020 WF1: the wind page (a2p4) in the engine", () => {
     expect(w.engine.trace().map((t) => [t.row, t.intent, t.result])).toEqual([[1, "predict", "started"]]);
     await windRun(w, 0);
     await untilPosed(w);
-    expect(w.posings().map((p) => p.statementId)).toEqual(["ST-W-008"]);
-    expect(w.ideaSupports()[0]).toMatchObject({ intent: "rival", target: "ST-W-008", decisionKey: `statement:${w.of("rung")[0]!.seq}` });
+    expect(w.posings().map((p) => p.statementId)).toEqual(["ST-W-010"]);
+    expect(w.ideaSupports()[0]).toMatchObject({ intent: "rival", target: "ST-W-010", decisionKey: `statement:${w.of("rung")[0]!.seq}` });
     // The student answers the card, then runs at 20 mph (the same sparks).
     w.region.querySelector<HTMLButtonElement>('[data-testid="statement-agree"]')?.click();
     await w.clock.advance(QUIET + 1_000);
@@ -210,7 +211,9 @@ describe("plan 020 WF1: the wind page (a2p4) in the engine", () => {
 });
 
 describe("plan 020 WF1: a continuing student's entry to a2p5 is traced", () => {
-  it("the statement posed at the entry is in the trace, keyed by the visit's rung entry, naming the run on a2p3 that allowed it", async () => {
+  // Plan 020, WF2: changed. Nothing is posed at the entry now; the posing waits for a run on a2p5 and is still keyed by
+  // the visit's rung entry, its reason naming both runs.
+  it("nothing is posed at the entry; after a run on a2p5 the posing is in the trace, keyed by the visit's rung entry, naming the run on a2p3 and the run here", async () => {
     const a = load("a2p3");
     sparks(a);
     await a.clock.advance(1_000);
@@ -223,11 +226,20 @@ describe("plan 020 WF1: a continuing student's entry to a2p5 is traced", () => {
     const entry = b.of("rung").at(-1)!;
     await b.clock.advance(QUIET + DEBOUNCE + 1_000);
     await untilPosed(b);
+    expect(b.posings().filter((p) => p.rung === "a2p5")).toEqual([]);
+    expect(b.engine.trace().some((x) => x.row === "statement")).toBe(false);
+    sparks(b);
+    await b.clock.advance(1_000);
+    b.ev("SimulationStarted", startPayload({ sparks: [SPARK_A, SPARK_B] }));
+    await b.clock.advance(60_000);
+    const here = b.ev("SimulationEnded", endPayload([FLAT_1, FLAT_2]));
+    await untilPosed(b);
     const posing = b.posings().find((p) => p.rung === "a2p5")!;
     expect(posing.statementId).toBe("ST-W-012");
     const t = b.engine.trace().find((x) => x.row === "statement")!;
     expect(t).toMatchObject({ page: "a2p5", key: `statement:${entry.seq}`, intent: "rival", target: "ST-W-012", triggerSeq: entry.seq, result: "started" });
     expect(t.why).toContain(`first completed run ended at seq ${end.seq} on a2p3`);
+    expect(t.why).toContain(`a run was completed on this page during this visit (seq ${here.seq}`);
     expect(b.ideaSupports().find((s) => s.rung === "a2p5")).toMatchObject({ decisionKey: t.key });
     // The trace is plain data.
     expect(JSON.parse(JSON.stringify(b.engine.trace()))).toEqual(b.engine.trace());

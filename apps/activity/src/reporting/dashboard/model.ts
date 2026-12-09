@@ -18,6 +18,7 @@ import {
   FRAMEWORKS,
   LINKED_PIECE_DESCRIPTOR,
   descriptorById,
+  draftDescriptorById,
   indicatorKey,
   recordedDescriptorById,
   redactNames,
@@ -47,6 +48,9 @@ import { DASHBOARD_LEARNER, runLive, type DashboardSim, type LiveResult } from "
 // ---- Words the page shows (researcher-facing labels, not student wording) ------------------------------------
 
 export const NEEDS_MODEL = "needs a model (K4 not answered)";
+// Plan 020, unit RP1: the draft list's note.
+export const DRAFT_NOTE =
+  "Proposed descriptors for plan 020's new evidence (the question, sub-questions, claim cards, the counterclaim card), on review sheet docs/pedagogy/review/reporting-020-evidence-2026-12-09.md. Not approved: each item bears on no indicator and no rule weighs it; \"proposed for\" names what the sheet proposes.";
 export const MEMORY_ONLY_NOTE =
   "The situations chooser's full decisions (suppressed and pending candidates, and why) are held only in the activity tab's memory (window.__hazbot.floodChooser.decisions()); this page cannot read them and the activity page writes nothing for it. Below is what the record holds: every move Hazbot made or had refused, with its decision key, and what came of it.";
 
@@ -193,6 +197,10 @@ export interface DashboardView {
   readonly linked: readonly ItemView[];
   // Items of a recorded descriptor: they bear on no indicator, are weighed by no rule, and are shown as recorded.
   readonly recorded: readonly ItemView[];
+  // Plan 020, unit RP1: items of a DRAFT descriptor (proposed on docs/pedagogy/review/reporting-020-evidence-2026-12-09.md,
+  // not approved): they bear on no indicator and are weighed by no rule; `proposed` names the indicators the review sheet
+  // proposes ("1.1", "3.2"), empty when it proposes none.
+  readonly draft: readonly { readonly item: ItemView; readonly proposed: readonly string[] }[];
   readonly claims: readonly ClaimView[] | null;
   readonly problems: readonly string[];
 }
@@ -200,7 +208,7 @@ export interface DashboardView {
 const LIFECYCLES: { readonly [S in DashboardSim]: SimRunLifecycle } = { "wildfire-model": wildfireRunLifecycle, "flooding-model": floodRunLifecycle };
 
 function itemView(item: EvidenceItem, bySeq: ReadonlyMap<number, EvidenceEntry>): ItemView {
-  const d = descriptorById(item.descriptor) ?? recordedDescriptorById(item.descriptor);
+  const d = descriptorById(item.descriptor) ?? recordedDescriptorById(item.descriptor) ?? draftDescriptorById(item.descriptor);
   const facets = Object.entries(item.facets ?? {}).map(([k, v]) => `${k}: ${v.join(", ")}`);
   return {
     id: item.id,
@@ -406,6 +414,10 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
         : "The causal policy's evaluation above is recomputed from the record by the inspector's own functions (fired keys rebuilt from the record, as after a reload). Below: every move Hazbot made or had refused, as the record holds it.",
     linked: items.filter((i) => i.descriptor === LINKED_PIECE_DESCRIPTOR),
     recorded: items.filter((i) => recordedDescriptorById(i.descriptor) !== undefined),
+    draft: items.flatMap((i) => {
+      const d = draftDescriptorById(i.descriptor);
+      return d === undefined ? [] : [{ item: i, proposed: d.proposed.map((b) => b.indicator) }];
+    }),
     claims: sim === "flooding-model" ? claimsOf(entries, live.pages.map((p) => p.page), problems) : null,
     problems,
   };

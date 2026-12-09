@@ -44,7 +44,7 @@ import { mountProve } from "./features/prove";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { mountOpenView } from "./features/open-statements";
-import { mountNotebook } from "./features/notebook";
+import { mountNotebook, notebookColumn } from "./features/notebook";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -240,8 +240,14 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // bridge (`bridge.capture`, V0's method). The page control's status line is
   // told when a finished run is not saved (B5). Debug: __hazbot.savedRuns.
   if (engine) {
+    // Plan 020, unit WF2 (the owner's answer 6, "Yes -- same component"): with notebook=1 (in no defaults profile), the
+    // thinking region goes into a left column built as flood's is, the shelf is mounted in it, and the notebook moves
+    // both into its Claims and Runs tabs (features/notebook.ts). Without the switch `notebookColumn` is null and the
+    // shelf is mounted exactly as before. Debug: __hazbot.notebook.
+    const nbColumn = notebookColumn({ root: surface.root, claims: surface.thinking, search });
     // Plan 005, V7: and the run hook (`bridge.run`, patch 0005), read at a save.
-    const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run });
+    const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, ...(nbColumn ? { host: nbColumn } : {}) });
+    if (nbColumn) mountNotebook({ column: nbColumn, claims: surface.thinking, shelf: nbColumn.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug });
     // Plan 016, unit L6c: a companion frame's runs join the shelf (features/companion.ts).
     if (savedRuns) companion?.attachShelf(savedRuns);
     const pageChange = mountPageChange(
