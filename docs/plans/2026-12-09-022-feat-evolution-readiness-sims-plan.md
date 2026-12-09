@@ -449,7 +449,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
   apps/activity/src/engine` is empty, and for `apps/activity/src/sims/flooding-model` shows only
   `adapter.test.ts` (P11's one line).
 
-### [ ] ER0 — pin, compile, inventory (Opus 5.5; no browser)
+### [x] ER0 — pin, compile, inventory (Opus 5.5; no browser)
 
 - **Files:** `upstream.lock.json` (entries `evolution-readiness` and `populations-js`, section 1's
   URLs and commits); `scripts/build-sim.mjs` (`NOT_A_SIMULATION` gains `populations-js`;

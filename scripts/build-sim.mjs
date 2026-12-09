@@ -6,7 +6,8 @@
 // Run `npm run upstream:sync -- <key>` first. Toolchain quirks are handled here through
 // environment variables and flags, never by editing upstream.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -18,7 +19,9 @@ const KEY_SHAPE = /^[a-z0-9-]+$/;
 // `lab-interactives-site` and `lab-framework` are pinned references for the Lab water model
 // (plan 016, unit L0): the two interactive definitions the shell carries verbatim, and the
 // Lab code whose messages and log payloads the shell reproduces (docs/sims/lab/INVENTORY.md).
-export const NOT_A_SIMULATION = ['coachmarks', 'lab-interactives-site', 'lab-framework'];
+// `populations-js` is the populations.js library source, pinned for reference only (plan 022, K1):
+// the Evolution Readiness models run on the built library committed in their own repository.
+export const NOT_A_SIMULATION = ['coachmarks', 'lab-interactives-site', 'lab-framework', 'populations-js'];
 
 // Plan 016, unit L0 (option A): the Lab water model has no install and no build. Its
 // CoffeeScript compiles in the browser and AgentScript is committed built, so the bundle is
@@ -48,10 +51,24 @@ export const LAB_STATIC = {
 // needed for the browser build (CBIO inventory section A.2, rows 1 and 2).
 // Its `build:webpack` does not empty dist/ (upstream's full `build` does, with lint), so
 // hashed bundles from an earlier build would be copied too; it asks for dist/ to be removed first.
+// Plan 022 (K4), unit ER0: the Evolution Readiness models need no Brunch, no Bower, no Jade.
+// The build compiles, with CoffeeScript 1.7.1 from the tool package `tools/populations-build/`
+// (its own package.json and lock; installed with `npm ci` there when its stamp is stale), exactly
+// the model, species and environment files the incarnations' pages load (the union of `scripts`
+// in the manifest; `models/hawk-rabbit-experiments` is loaded by no page and is not built), and
+// copies the clone's committed library `vendor.js` byte for byte to `js/vendor.js`.
+export const ER_COMPILE_COPY = {
+  tool: 'tools/populations-build',
+  manifest: 'apps/activity/src/sims/evolution-readiness/incarnations.json',
+  source: 'interactives',
+  vendor: { from: 'vendor.js', to: 'js/vendor.js' }
+};
+
 const DEFAULT_BUILD = { installArgs: ['ci'], buildArgs: ['run', 'build:webpack'], cleanDist: false };
 const BUILD_OPTIONS = {
   'connected-bio-spaces': { installArgs: ['ci', '--ignore-scripts'], cleanDist: true },
-  lab: { staticCopy: LAB_STATIC }
+  lab: { staticCopy: LAB_STATIC },
+  'evolution-readiness': { compileCopy: ER_COMPILE_COPY }
 };
 
 // The clone to build and the folder to write, for `key` (null or undefined: the default).
@@ -97,6 +114,54 @@ export const installStatic = (repoRoot, cloneDir, spec, outDir) => {
   return spec.fromClone.slice();
 };
 
+// The coffee files a compileCopy build compiles: every script the manifest's incarnations
+// load, each once, in first-seen order, as paths under the clone's `source` folder.
+export const compiledSources = (repoRoot, spec) => {
+  const manifest = JSON.parse(readFileSync(path.join(repoRoot, spec.manifest), 'utf8'));
+  const seen = [];
+  for (const inc of manifest.incarnations) {
+    for (const s of inc.scripts) {
+      const rel = s.replace(/\.js$/, '.coffee');
+      if (!seen.includes(rel)) seen.push(rel);
+    }
+  }
+  return seen;
+};
+
+// Builds a compileCopy bundle (ER_COMPILE_COPY's shape) into `outDir`, replacing it. Compiles
+// into a temporary folder first, so a failure writes nothing. `ensureTool` installs the tool
+// package when needed (the script passes one; tests pass a no-op). Returns the compiled paths.
+export const installCompiled = (repoRoot, cloneDir, spec, outDir, ensureTool = () => {}) => {
+  const rels = compiledSources(repoRoot, spec);
+  const missing = rels.filter((r) => !existsSync(path.join(cloneDir, spec.source, r)));
+  if (!existsSync(path.join(cloneDir, spec.vendor.from))) missing.push(spec.vendor.from);
+  if (missing.length) throw new Error(`missing in the clone: ${missing.join(', ')}`);
+  ensureTool();
+  const tmp = mkdtempSync(path.join(tmpdir(), 'hazbot-er-build-'));
+  try {
+    execFileSync(process.execPath, [path.join(repoRoot, spec.tool, 'compile.mjs'), path.join(cloneDir, spec.source), tmp, ...rels],
+      { stdio: ['ignore', 'inherit', 'inherit'] });
+    mkdirSync(path.join(tmp, path.dirname(spec.vendor.to)), { recursive: true });
+    cpSync(path.join(cloneDir, spec.vendor.from), path.join(tmp, spec.vendor.to));
+    rmSync(outDir, { recursive: true, force: true });
+    mkdirSync(path.dirname(outDir), { recursive: true });
+    cpSync(tmp, outDir, { recursive: true });
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+  return rels.map((r) => r.replace(/\.coffee$/, '.js'));
+};
+
+// Installs the tool package from its own lock when node_modules was not installed from it.
+const ensureToolInstalled = (toolDir) => () => {
+  const lockHash = createHash('sha256').update(readFileSync(path.join(toolDir, 'package-lock.json'))).digest('hex');
+  const stamp = path.join(toolDir, 'node_modules', '.hazbot-lock-hash');
+  if (existsSync(stamp) && readFileSync(stamp, 'utf8') === lockHash) return;
+  console.log(`[build-sim] npm ci (in ${toolDir})`);
+  execFileSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: toolDir, stdio: 'inherit' });
+  writeFileSync(stamp, lockHash);
+};
+
 export const installBundle = (dist, outDir) => {
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(path.dirname(outDir), { recursive: true });
@@ -110,7 +175,19 @@ const main = () => {
     console.error(`[build-sim] FAILED: ${target.message}`);
     process.exit(1);
   }
-  const { cloneDir, outDir, installArgs, buildArgs, cleanDist, staticCopy } = target;
+  const { cloneDir, outDir, installArgs, buildArgs, cleanDist, staticCopy, compileCopy } = target;
+
+  if (compileCopy) {
+    let built;
+    try {
+      built = installCompiled(repoRoot, cloneDir, compileCopy, outDir, ensureToolInstalled(path.join(repoRoot, compileCopy.tool)));
+    } catch (e) {
+      console.error(`[build-sim] FAILED: ${e.message}`);
+      process.exit(1);
+    }
+    console.log(`[build-sim] compiled ${built.length} file(s) and copied ${compileCopy.vendor.from} -> ${outDir} (no Brunch, no Bower)`);
+    return;
+  }
 
   if (staticCopy) {
     try {

@@ -1,0 +1,501 @@
+{
+  "about": "Plan 022 (K5), unit ER0. The 24 Evolution Readiness incarnations in the order of the plan, section 1.1. Each entry is derived from upstream/evolution-readiness/interactives/<page>.jade at the pin 867018e52db0fbb886c4e8dc91b96006390d94c6: scripts = the page file own +script(src=...) lines in order (the shared includes add js/vendor.js and the CDN hosts, which are not listed); domIds = the id attributes of the page <body> as Jade 1.11.0 renders it, in document order; label = the page label in interactives/index.jade, else interactives/sepa.jade, else the page id (labelSource says which); graph = the plan section 1.1 Graph column (none, bars or line). scripts/er-incarnations.test.mjs checks scripts and domIds against the Jade pages. The Jade pages are the source of truth.",
+  "pin": "867018e52db0fbb886c4e8dc91b96006390d94c6",
+  "incarnations": [
+    {
+      "id": "five-sunlight-one-plant",
+      "label": "1.1 Flowerpots with one plant (sunlight)",
+      "labelSource": "interactives/index.jade",
+      "page": "five-sunlight-one-plant",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/sunlight-flowerboxes.js",
+        "models/five-sunlight-one-plant.js"
+      ],
+      "domIds": [
+        "environment"
+      ],
+      "graph": "none"
+    },
+    {
+      "id": "five-sunlight-three-plants",
+      "label": "1.2 Flowerpots with three plants (sunlight)",
+      "labelSource": "interactives/index.jade",
+      "page": "five-sunlight-three-plants",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/sunlight-flowerboxes.js",
+        "models/five-sunlight-three-plants.js"
+      ],
+      "domIds": [
+        "environment"
+      ],
+      "graph": "none"
+    },
+    {
+      "id": "five-sunlight-three-plants-graph",
+      "label": "1.3 Flowerpots with graph (sunlight)",
+      "labelSource": "interactives/index.jade",
+      "page": "five-sunlight-three-plants-graph",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/sunlight-flowerboxes.js",
+        "models/five-sunlight-three-plants-graph.js"
+      ],
+      "domIds": [
+        "environment",
+        "make-graph",
+        "chart"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "five-water-three-plants",
+      "label": "1.4 Flowerpots with three plants (water)",
+      "labelSource": "interactives/index.jade",
+      "page": "five-water-three-plants",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/water-flowerboxes.js",
+        "models/five-water-three-plants.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment",
+        "chart"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "field-three-plants-breed-true",
+      "label": "2.1 Field, three plants, breed true",
+      "labelSource": "interactives/index.jade",
+      "page": "field-three-plants-breed-true",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/sunlight-field.js",
+        "models/field-three-plants-breed-true.js"
+      ],
+      "domIds": [
+        "environment",
+        "chart"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "three-sunlight",
+      "label": "2.2 Three flowerpots",
+      "labelSource": "interactives/index.jade",
+      "page": "three-sunlight",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/sunlight-3-flowerboxes.js",
+        "models/three-sunlight.js"
+      ],
+      "domIds": [
+        "environment"
+      ],
+      "graph": "none"
+    },
+    {
+      "id": "field-one-plant-one-sunlight",
+      "label": "2.25 Field, one sunlight with variation (sunlight)",
+      "labelSource": "interactives/index.jade",
+      "page": "field-one-plant-one-sunlight",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/sunlight-mountain.js",
+        "models/field-one-plant-one-sunlight.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment"
+      ],
+      "graph": "none"
+    },
+    {
+      "id": "field-one-plant-variation",
+      "label": "2.3 Field, one plant with variation (sunlight)",
+      "labelSource": "interactives/index.jade",
+      "page": "field-one-plant-variation",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/sunlight-field.js",
+        "models/field-one-plant-variation.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment",
+        "chart"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "field-water-one-plant-variation",
+      "label": "2.4 Field, one plant with variation (water)",
+      "labelSource": "interactives/index.jade",
+      "page": "field-water-one-plant-variation",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/water-field.js",
+        "models/field-water-one-plant-variation.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment",
+        "money",
+        "money-value",
+        "chart"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "rabbit-controllable",
+      "label": "3.1 Single rabbit (controllable)",
+      "labelSource": "interactives/index.jade",
+      "page": "rabbit-controllable",
+      "scripts": [
+        "species/fast-plants-thin.js",
+        "species/white-rabbits.js",
+        "environments/grass-field.js",
+        "models/rabbit-controllable.js"
+      ],
+      "domIds": [
+        "environment",
+        "side",
+        "time-value",
+        "up",
+        "left",
+        "right",
+        "down",
+        "hunger-slider",
+        "below",
+        "graph"
+      ],
+      "graph": "line"
+    },
+    {
+      "id": "rabbit-controllable-multi",
+      "label": "3.2 Rabbit population (controllable)",
+      "labelSource": "interactives/index.jade",
+      "page": "rabbit-controllable-multi",
+      "scripts": [
+        "species/fast-plants-thin.js",
+        "species/white-rabbits.js",
+        "environments/grass-field.js",
+        "models/rabbit-controllable-multi.js"
+      ],
+      "domIds": [
+        "environment",
+        "side",
+        "time-value",
+        "up",
+        "left",
+        "right",
+        "down",
+        "hunger-slider",
+        "below",
+        "graph"
+      ],
+      "graph": "line"
+    },
+    {
+      "id": "hawk-controllable",
+      "label": "3.3 Hawk and rabbits (controllable)",
+      "labelSource": "interactives/index.jade",
+      "page": "hawk-controllable",
+      "scripts": [
+        "species/fast-plants-roots.js",
+        "species/white-brown-rabbits.js",
+        "species/hawks.js",
+        "species/plus-one.js",
+        "environments/snow.js",
+        "models/hawk-controllable.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment",
+        "caught-value",
+        "graph"
+      ],
+      "graph": "line"
+    },
+    {
+      "id": "hawk-rabbit-evolution",
+      "label": "3.4 Hawks and rabbits in changing environment",
+      "labelSource": "interactives/index.jade",
+      "page": "hawk-rabbit-evolution",
+      "scripts": [
+        "species/fast-plants-roots.js",
+        "species/white-brown-rabbits.js",
+        "species/hawks.js",
+        "environments/snow.js",
+        "models/hawk-rabbit-evolution.js"
+      ],
+      "domIds": [
+        "environment",
+        "below",
+        "graph"
+      ],
+      "graph": "line"
+    },
+    {
+      "id": "mountain-sunlight-variation",
+      "label": "4.1 Plant variation with mountains",
+      "labelSource": "interactives/index.jade",
+      "page": "mountain-sunlight-variation",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/sunlight-mountain.js",
+        "models/mountain-sunlight-variation.js"
+      ],
+      "domIds": [
+        "environment",
+        "mountains5",
+        "mountains4",
+        "mountains3",
+        "mountains2",
+        "mountains1",
+        "chart-visibility",
+        "chart"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "mountain-sunlight-variation-chart",
+      "label": "4.1 Plant variation with mountains (with chart)",
+      "labelSource": "interactives/index.jade",
+      "page": "mountain-sunlight-variation-chart",
+      "scripts": [
+        "species/varied-plants.js",
+        "environments/sunlight-mountain.js",
+        "models/mountain-sunlight-variation.js"
+      ],
+      "domIds": [
+        "environment",
+        "mountains5",
+        "mountains4",
+        "mountains3",
+        "mountains2",
+        "mountains1",
+        "chart"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "grass-variation",
+      "label": "4.2 Variation in grass",
+      "labelSource": "interactives/index.jade",
+      "page": "grass-variation",
+      "scripts": [
+        "species/fast-plants-roots-clumping.js",
+        "environments/desert.js",
+        "models/grass-variation.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment",
+        "meta",
+        "water-level-container",
+        "water-level",
+        "water-level-indicator",
+        "timer",
+        "time",
+        "chart",
+        "modal-popup",
+        "modal-frame",
+        "water-level-select"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "grass-rabbits-variation",
+      "label": "4.3 Variation in rabbits and grass",
+      "labelSource": "interactives/index.jade",
+      "page": "grass-rabbits-variation",
+      "scripts": [
+        "species/fast-plants-roots-clumping.js",
+        "species/varied-rabbits.js",
+        "environments/desert.js",
+        "models/grass-rabbits-variation.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment"
+      ],
+      "graph": "none"
+    },
+    {
+      "id": "dam-plants-rabbits",
+      "label": "4.4 Dam model",
+      "labelSource": "interactives/index.jade",
+      "page": "dam-plants-rabbits",
+      "scripts": [
+        "species/fast-plants-roots.js",
+        "species/varied-rabbits.js",
+        "environments/dam.js",
+        "models/dam-plants-rabbits.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment",
+        "meta",
+        "year",
+        "controls",
+        "build-button",
+        "water-level-container",
+        "water-level",
+        "water-level-indicator",
+        "highlight",
+        "highlight-none",
+        "highlight-big",
+        "highlight-medium",
+        "highlight-small",
+        "chart1",
+        "chart2"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "dam-plants-rabbits-reverse",
+      "label": "4.5 Dam model (reverse)",
+      "labelSource": "interactives/index.jade",
+      "page": "dam-plants-rabbits-reverse",
+      "scripts": [
+        "species/fast-plants-roots.js",
+        "species/varied-rabbits.js",
+        "environments/dam.js",
+        "models/dam-plants-rabbits-reverse.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment",
+        "meta",
+        "year",
+        "controls",
+        "remove-button",
+        "water-level-container",
+        "water-level",
+        "water-level-indicator",
+        "highlight",
+        "highlight-none",
+        "highlight-big",
+        "highlight-medium",
+        "highlight-small",
+        "chart1",
+        "chart2"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "super-model-foxes-open",
+      "label": "4.6 Open model: grass, rabbits, hawks and foxes",
+      "labelSource": "interactives/index.jade",
+      "page": "super-model-foxes-open",
+      "scripts": [
+        "species/fast-plants-roots.js",
+        "species/white-brown-rabbits.js",
+        "species/hawks.js",
+        "species/foxes.js",
+        "environments/open.js",
+        "models/super-model-foxes-open.js"
+      ],
+      "domIds": [
+        "environment",
+        "graph-legend",
+        "graph"
+      ],
+      "graph": "line"
+    },
+    {
+      "id": "super-model-no-foxes",
+      "label": "4.7 Open model: grass, rabbits, hawks",
+      "labelSource": "interactives/index.jade",
+      "page": "super-model-no-foxes",
+      "scripts": [
+        "species/fast-plants-roots.js",
+        "species/white-brown-rabbits.js",
+        "species/hawks.js",
+        "environments/open.js",
+        "models/super-model-no-foxes.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment",
+        "graph-legend",
+        "graph"
+      ],
+      "graph": "line"
+    },
+    {
+      "id": "dam-plants",
+      "label": "Dam model (plants)",
+      "labelSource": "interactives/sepa.jade",
+      "page": "dam-plants",
+      "scripts": [
+        "species/fast-plants-roots.js",
+        "environments/dam.js",
+        "models/dam-plants.js"
+      ],
+      "domIds": [
+        "wrapper",
+        "environment",
+        "meta",
+        "year",
+        "controls",
+        "build-button",
+        "water-level-container",
+        "water-level",
+        "water-level-indicator",
+        "highlight",
+        "highlight-none",
+        "highlight-big",
+        "highlight-medium",
+        "highlight-small",
+        "chart1",
+        "chart2",
+        "fullscreen-button"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "hawk-rabbit-snow",
+      "label": "hawk-rabbit-snow",
+      "labelSource": "none: no upstream page names it; the page id is used",
+      "page": "hawk-rabbit-snow",
+      "scripts": [
+        "species/white-brown-rabbits.js",
+        "species/hawks.js",
+        "environments/snow.js",
+        "models/hawk-rabbit-snow.js"
+      ],
+      "domIds": [
+        "environment",
+        "meta",
+        "chart1"
+      ],
+      "graph": "bars"
+    },
+    {
+      "id": "hawk-rabbit-brown",
+      "label": "hawk-rabbit-brown",
+      "labelSource": "none: no upstream page names it; the page id is used",
+      "page": "hawk-rabbit-brown",
+      "scripts": [
+        "species/white-brown-rabbits.js",
+        "species/hawks.js",
+        "environments/snow.js",
+        "models/hawk-rabbit-brown.js"
+      ],
+      "domIds": [
+        "environment",
+        "meta",
+        "mountains5",
+        "mountains4",
+        "mountains1",
+        "chart1"
+      ],
+      "graph": "bars"
+    }
+  ]
+}

@@ -109,3 +109,24 @@ state that plan 016 names conditionally (`0001-expose-model.patch`) was NOT writ
 Superseded in part by plan 016, unit L6a (2026-12-07): its plan names `0002-seeded-draws.patch` (above). HEAD with the
 series (0001, 0002) applied: `fcf480883d400a2631a29cdb1b329eb6afddad9c` (two syncs on 2026-12-07 gave this sha both
 times; `docs/completion/016-L6.md`). No further patch is planned: if one seems needed, bail out and report.
+
+## evolution-readiness (populations-models, pin `867018e52db0fbb886c4e8dc91b96006390d94c6`)
+
+The Evolution Readiness simulations (plan 022, `docs/plans/2026-12-09-022-feat-evolution-readiness-sims-plan.md`;
+inventory `docs/sims/evolution-readiness/INVENTORY.md`). **No patch yet** (unit ER0, 2026-12-09). Two syncs on
+2026-12-09 gave HEAD `867018e52db0fbb886c4e8dc91b96006390d94c6` both times (the pin itself, 0 patches).
+
+Plan 022's K6 names the only three patches this series may hold; each is written in the unit named:
+
+| Patch | What | Unit |
+|---|---|---|
+| `0001-no-own-logging.patch` | Removes the `phone.post 'log'` calls and the second `iframePhone` initialisation from the three dam models; the shell logs every incarnation | ER2 |
+| `0002-redrawn-organisms.patch` | Image paths, scale, anchor, position, `animations`, `imageProperties` in the species files and the `imagePath`/`preload` lines of the models; no trait, def or rule change | ER6 |
+| `0003-redrawn-environments.patch` | `imgPath`, `winterImgPath` and background paths in the environment files and the `setBackground`/`preload` lines of the models; no grid, season, barrier or rule change | ER7 |
+
+`scripts/er-retained.test.mjs` (gate D) refuses any other file in `patches/evolution-readiness/`, and any line 0002 or
+0003 adds or removes under `interactives/models/` that contains neither `images/` nor `imagePath`. `vendor.js` is never
+patched. If another patch seems needed, bail out and report.
+
+The lock also pins `populations-js` (`concord-consortium/populations.js`, `604c76a026d185f57f4151dce77db85dc4061508`), a
+reference only: no patches, not built.

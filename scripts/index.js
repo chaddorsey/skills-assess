@@ -4,3 +4,6 @@
 import './check-no-notify.test.mjs';
 import './upstream-sync.test.mjs';
 import './build-sim.test.mjs';
+// Plan 022, unit ER0: the two Evolution Readiness tests (was: the three imports above only).
+import './er-incarnations.test.mjs';
+import './er-retained.test.mjs';
