@@ -203,8 +203,12 @@ first fix:
 - the hem stops well above the ground (about a third to a half of the table's height bare), so the
   folding legs and foot bars show below it.
 The brief's other terms, the timing, the exported names and `table.spec.ts`'s existing assertions hold.
-If an existing assertion (for example the cloth front at least 40 px tall on the chick) cannot hold with
-the short hem, that is reported to the owner as a decision, not edited.
+The owner, the same day: "It's okay to edit the test or spec if needed to conform to this request." So an
+assertion of `table.spec.ts` or `table-routine.test.ts` that the new look conflicts with (for example the
+cloth front at least 40 px tall, T1's metric) may be changed to the nearest check that still means
+something for the new look; every such edit is listed, old and new, in `docs/completion/021-T4.md`. The
+timing, board-right-of-body, inside-viewport, 14 px, pack, cancel and reduced-motion checks do not change,
+and no test outside those two files is edited.
 
 ## Browser runs (the owner, 2026-12-09: "browser queues have been a big slowdown")
 
