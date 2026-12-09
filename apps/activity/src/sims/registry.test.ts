@@ -25,11 +25,14 @@ describe("the simulation registry", () => {
 
   it("gives an unknown key a result naming the key and listing the known keys", () => {
     const found = simByKey("nope");
+    // Plan 022, unit ER2 (named edit, P11: "registry.test.ts (five keys)"): the Evolution Readiness key joins, before the
+    // Lab. Old values: known ["wildfire-model", "flooding-model", "connected-bio-spaces", "lab"]; message 'Unknown
+    // simulation "nope". Known simulations: wildfire-model, flooding-model, connected-bio-spaces, lab.'.
     expect(found).toEqual({
       ok: false,
       key: "nope",
-      known: ["wildfire-model", "flooding-model", "connected-bio-spaces", "lab"],
-      message: 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model, connected-bio-spaces, lab.',
+      known: ["wildfire-model", "flooding-model", "connected-bio-spaces", "evolution-readiness", "lab"],
+      message: 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model, connected-bio-spaces, evolution-readiness, lab.',
     });
   });
 

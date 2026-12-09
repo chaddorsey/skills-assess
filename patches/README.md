@@ -113,8 +113,16 @@ times; `docs/completion/016-L6.md`). No further patch is planned: if one seems n
 ## evolution-readiness (populations-models, pin `867018e52db0fbb886c4e8dc91b96006390d94c6`)
 
 The Evolution Readiness simulations (plan 022, `docs/plans/2026-12-09-022-feat-evolution-readiness-sims-plan.md`;
-inventory `docs/sims/evolution-readiness/INVENTORY.md`). **No patch yet** (unit ER0, 2026-12-09). Two syncs on
-2026-12-09 gave HEAD `867018e52db0fbb886c4e8dc91b96006390d94c6` both times (the pin itself, 0 patches).
+inventory `docs/sims/evolution-readiness/INVENTORY.md`). Unit ER0 (2026-12-09) wrote no patch: two syncs gave HEAD
+`867018e52db0fbb886c4e8dc91b96006390d94c6` both times (the pin itself, 0 patches).
+
+| Patch | What | Files |
+|---|---|---|
+| `0001-no-own-logging.patch` | Removes, from the three dam models, the block at the end of each `window.onload` that opened the iframe-phone endpoint a second time (`phone.initialize()` after the library's `ui/interactive` had) and posted `log` messages of its own ('Model Start', 'Model Stop', 'Model Reset' — twice each in the reverse model, which registered two sets of listeners —, 'Build Dam' / 'Remove Dam', 'Add Plants', 'Add Rabbits', 'Use Magnifying Glass' by toolbar position, 'Add Highlight', 'Remove Highlight') and wrote them to the console. Deletions only (113 lines); nothing else in the models changes. Our shell logs every incarnation with one vocabulary (plan 022 K8, `apps/activity/src/sims/evolution-readiness/shell/log.js`) | `interactives/models/dam-plants.coffee`, `dam-plants-rabbits.coffee`, `dam-plants-rabbits-reverse.coffee` |
+
+Unit ER2 (2026-12-09, `docs/completion/022-ER2.md`) wrote `0001`, formatted with `git format-patch -1 -N --no-stat
+--no-signature` from a commit made under the fixed identity and date, and renamed to its K6 name. HEAD with the series
+(0001) applied: `918501b30ab9db92c20282aabe6d675721a48317` (two syncs on 2026-12-09 gave this sha both times).
 
 Plan 022's K6 names the only three patches this series may hold; each is written in the unit named:
 

@@ -22,6 +22,8 @@ export * from "./sims/flood-levee-banks";
 export * from "./sims/connected-bio-spaces";
 export * from "./sims/lab";
 export * from "./sims/lab-facts";
+// Plan 022, unit ER2: the Evolution Readiness simulations' key, pages, events, anchors, regions and series.
+export * from "./sims/evolution-readiness";
 export * from "./sims/wildfire-page-table";
 export * from "./statements/wildfire";
 export * from "./statements/wildfire-nodes";

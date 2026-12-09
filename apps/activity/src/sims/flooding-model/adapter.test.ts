@@ -102,7 +102,7 @@ describe("the flood adapter", () => {
   it("is registered under its key, after wildfire", () => {
     expect(FLOOD_KEY).toBe("flooding-model");
     expect(floodAdapter.key).toBe(FLOOD_KEY);
-    expect(SIM_KEYS).toEqual(["wildfire-model", "flooding-model", "connected-bio-spaces", "lab"]);
+    expect(SIM_KEYS).toEqual(["wildfire-model", "flooding-model", "connected-bio-spaces", "evolution-readiness", "lab"]); // Plan 022, unit ER2 (P11 named edit); old value ["wildfire-model", "flooding-model", "connected-bio-spaces", "lab"]
     expect(simByKey("flooding-model")).toEqual({ ok: true, key: "flooding-model", adapter: floodAdapter });
   });
 
