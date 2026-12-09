@@ -102,17 +102,15 @@ interface FloodTierAnswer {
   readonly supportSeq: number | null;
 }
 
-export interface FloodTierAttested extends FloodTierAnswer {
-  readonly citedRun: number;
-  readonly citedStartedSeq: number;
-  readonly exposed: readonly FloodTierExposedPiece[];
-}
+// Plan 020, unit PA4 (the owner's answer of 2026-12-08, "2) agree - count and unfinished"): a cited run may be
+// UNFINISHED (an EvidenceRef `runPoint`), with no record number: `unfinished: true`, its start and the cited point.
+export type FloodTierAttested =
+  | (FloodTierAnswer & { readonly citedRun: number; readonly citedStartedSeq: number; readonly exposed: readonly FloodTierExposedPiece[] })
+  | (FloodTierAnswer & { readonly unfinished: true; readonly citedStartedSeq: number; readonly citedAtSeq: number; readonly exposed: readonly FloodTierExposedPiece[] });
 
-export interface FloodTierMismatch extends FloodTierAnswer {
-  readonly mismatch: "cited does not match exposed";
-  readonly citedRun: number;
-  readonly citedStartedSeq: number | null;
-}
+export type FloodTierMismatch =
+  | (FloodTierAnswer & { readonly mismatch: "cited does not match exposed"; readonly citedRun: number; readonly citedStartedSeq: number | null })
+  | (FloodTierAnswer & { readonly mismatch: "cited does not match exposed"; readonly unfinished: true; readonly citedStartedSeq: number; readonly citedAtSeq: number });
 
 export interface FloodTierStatedNothingBehind extends FloodTierAnswer {
   readonly noEvidence: NoEvidenceReason;

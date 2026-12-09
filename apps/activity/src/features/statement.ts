@@ -114,6 +114,7 @@ import type { FeatureContext } from "../main";
 import { createFamilyPoser, createTriadPoser, runOpen, signsOn, signWordsFor, triadsDebug, triadsOn, triadsShown, type FamilyDispatch, type FamilyPosing, type SignWordings, type TriadPoser } from "./statement-family";
 import { scaffoldWording, type WordingTable } from "./scaffold-words";
 import { runChoices as wildfireRunChoices } from "./thinking";
+import { wildfireRunLifecycle } from "../sims/wildfire-model/run-lifecycle";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_G15 as WG15, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
 import { pageSearch } from "../defaults";
 import { askOn, bearsOnRunsIn, mountStatementCard, revisitOn, revisitProblem, revisitsOf, revisitViewOf, statementsFor, type RevisitRules } from "./statement-mount";
@@ -123,6 +124,7 @@ import { curriculumFor } from "../curricula/index";
 // Unit F2b: the facts are read from the simulation's adapter (`adapter.facts`, S8), not imported; only their types are.
 import type { WildfireFactsMember, WildfireSeenEnoughCondition, WildfireSeenEnoughHow } from "../sims/wildfire-model/facts/index";
 import { resolveSim } from "../curricula/index";
+import { proveSupportSeqs } from "../evidence/prove";
 
 export type StatementDraft = Extract<EvidenceDraft, { kind: "statement" }>;
 // Plan 012, G15: `responses`, when a row has it, decides whether the card
@@ -307,7 +309,10 @@ export function restorablePosing(
   signWordings: SignWordings = WILDFIRE_SIGN_WORDINGS,
 ): StatementPosedEntry | null {
   let posing: StatementPosedEntry | null = null;
-  for (const e of entries) if (isPosing(e)) posing = e;
+  // Plan 020, unit PW1: a counterclaim put in the "Prove me wrong" card (evidence/prove.ts) is that card's, never this
+  // card's (a record without one reads exactly as before).
+  const prove = proveSupportSeqs(entries);
+  for (const e of entries) if (isPosing(e) && !(e.supportSeq !== null && prove.has(e.supportSeq))) posing = e;
   if (!posing) return null;
   const page = currentPage(entries);
   if (page === null || posing.rung !== page) return null;
@@ -357,6 +362,9 @@ export interface CardView {
   readonly runs: readonly number[];
   // Plan 016, unit L6c (b): the saved items the picker offers (a companion's runs), by id; absent when none.
   readonly items?: readonly string[];
+  // Plan 020, unit PA4: the unfinished run the picker offers (the run that raised the card), by the seq that opened it;
+  // absent when none.
+  readonly points?: readonly number[];
   // The line under the buttons, if any.
   readonly note: string | null;
 }
@@ -439,6 +447,11 @@ export interface StatementCardOptions {
   // Plan 019, unit F2: the wording table the card's W rows are read from (the page's curriculum's `wording`, or null
   // for none; the common table is read after it: features/scaffold-words.ts). Absent, the default table, as before.
   readonly wording?: WordingTable;
+  // Plan 020, unit PA4 (plan 018 D2, approved; the owner's answer of 2026-12-08: the picker "offers the paused or cut
+  // run that raised the card, labelled unfinished"): the unfinished run that raised the posing at `posedSeq`, as a
+  // choice with a `point` (its label the approved W15 row, its description empty), or null. The card adds it after the
+  // completed runs while it is returned. Absent (wildfire's card, the Lab's), exactly as before.
+  readonly unfinishedRun?: (entries: readonly EvidenceEntry[], posedSeq: number) => RunChoice | null;
 }
 
 export interface EvidenceChoicesOptions {
@@ -447,8 +460,8 @@ export interface EvidenceChoicesOptions {
   // Whether a run in this simulation can bear on the statement (M3: a claim record whose reveal is not cannot-show).
   readonly bearsOnRuns: (statementId: string) => boolean;
   // Plan 018 D2 (approved): unfinished runs that met a seen-enough moment, labelled W15, citable as `runPoint`.
-  // NOT YET: it needs unit F2's seen-enough moments, which are not built; nothing passes this, and the card ignores
-  // it (docs/completion/018-I2.md).
+  // NOT HERE: plan 020 PA4 built it as the card's own option `unfinishedRun` (StatementCardOptions), not under the
+  // evidence request (`ask=1`), because the owner's answer is about the picker itself. Nothing passes this.
   readonly unfinishedRuns?: never;
 }
 
@@ -499,7 +512,7 @@ function revisitLines(view: RevisitView, search: string, table: WordingTable | u
   }
   const after: HTMLElement[] = [];
   const nr = view.newRun;
-  const newRun = nr ? line("W3-new-run", "statement-revisit-new-run", (t) => t.replace("{n}", String(nr.run)).replace("{setup}", nr.description)) : null;
+  const newRun = nr ? line("W3-new-run", "statement-revisit-new-run", (t) => t.replace("{n}", String(nr.number ?? nr.run)).replace("{setup}", nr.description)) : null;
   if (newRun) after.push(newRun);
   const question = line("W3-question", "statement-revisit-question", (t) => t);
   if (question) after.push(question);
@@ -515,10 +528,17 @@ export interface RunChoice {
   // run on the companion page: features/flood-statement.ts `companionItemChoices`), and `run` is that simulation's own
   // ordinal, for its label only. Absent, the choice is cited as `{kind: "run", run}`, exactly as before.
   readonly item?: string;
+  // Plan 020, unit PA4: an UNFINISHED run (paused, or cut): present, the choice is cited as `{kind: "runPoint",
+  // startedSeq, atSeq}` (contracts engine.ts), and `run` is only the number in its label. Absent, as before.
+  readonly point?: { readonly startedSeq: number; readonly atSeq: number };
+  // Plan 020, unit PA4 ("3) number every started"): the number its label shows (the run's started number); absent,
+  // `run`. Read by the brought-back card's W3-new-run line.
+  readonly number?: number;
 }
 
 // Plan 016, unit L6c (b): a choice's value in the picker's selects: the run number as before, or `item:<id>`.
-export const choiceValue = (c: RunChoice): string => (c.item !== undefined ? `item:${c.item}` : String(c.run));
+// Plan 020, unit PA4: an unfinished run's is `point:<startedSeq>`.
+export const choiceValue = (c: RunChoice): string => (c.item !== undefined ? `item:${c.item}` : c.point !== undefined ? `point:${c.point.startedSeq}` : String(c.run));
 // A choice's option text: its label, a dash and its set-up line. Plan 019, unit G3b (the owner, 2026-12-08, hand-over
 // item 4 = B: "hide the dash in the Lab picker's 'Run 1 —' until the set-up words exist"): any choice with no set-up
 // line (an empty description: a Lab run, `memberRunChoices`, OL7; a companion item, L6c (b)) is its label alone, for
@@ -537,7 +557,13 @@ export function citationRefs(picks: readonly string[], available: readonly RunCh
     if (c === undefined) return null;
     if (seen.includes(p)) continue;
     seen.push(p);
-    out.push(c.item !== undefined ? { kind: "item", item: c.item } : { kind: "run", run: c.run });
+    out.push(
+      c.item !== undefined
+        ? { kind: "item", item: c.item }
+        : c.point !== undefined
+          ? { kind: "runPoint", startedSeq: c.point.startedSeq, atSeq: c.point.atSeq }
+          : { kind: "run", run: c.run },
+    );
   }
   return out.length > MAX_CITED_RUNS ? null : out;
 }
@@ -571,6 +597,10 @@ function certaintyControl(idPrefix: string, testPrefix: string): CertaintyContro
 
 // The card, in `region` (the thinking region). Appends to `record` only when
 // posing and when the student answers.
+// Plan 020, unit PA4: the events after which the card looks again at the unfinished run that raised it (a pause, and
+// every event that resets a simulation: flood's and wildfire's run lifecycles).
+const CUTS: ReadonlySet<string> = new Set(["SimulationStopped", "SimulationRestarted", "SimulationReloaded", "TopBarReloadButtonClicked"]);
+
 export function createStatementCard(
   region: HTMLElement,
   record: EvidenceRecord,
@@ -580,7 +610,14 @@ export function createStatementCard(
   let live: Live | null = null;
   // Plan 019, unit F2: the W rows from the option's table (absent: the default, as before).
   const wordsOf = (id: string, search: string) => wordsIn(id, search, options.wording);
-  const runChoices: (entries: readonly EvidenceEntry[]) => readonly RunChoice[] = options.runChoices ?? wildfireRunChoices;
+  const completedChoices: (entries: readonly EvidenceEntry[]) => readonly RunChoice[] = options.runChoices ?? wildfireRunChoices;
+  // Plan 020, unit PA4: the picker's choices for the card posed at `posedSeq`: the completed runs, then the unfinished
+  // run that raised it (options.unfinishedRun), when there is one. Without that option, exactly the completed runs.
+  const choicesFor = (entries: readonly EvidenceEntry[], posedSeq: number): readonly RunChoice[] => {
+    const done = completedChoices(entries);
+    const u = options.unfinishedRun?.(entries, posedSeq) ?? null;
+    return u === null ? done : [...done, u];
+  };
   // Plan 016, unit L6c (b): the picker's choices as last drawn (their values), so a save, an unsave or a companion's
   // event that changes them redraws the card (see the record's subscriber).
   let shownChoices: string | null = null;
@@ -597,6 +634,7 @@ export function createStatementCard(
   const show = (posing: StatementPosedEntry, words: string, responses: readonly StatementResponse[] | undefined, revisit?: RevisitView): void => {
     live?.root.remove();
     shownChoices = null;
+    const runChoices = (entries: readonly EvidenceEntry[]): readonly RunChoice[] => choicesFor(entries, posing.seq);
     const id = `statement-card-${posing.seq}`;
     const root = el("section", {
       class: "statement-card",
@@ -633,6 +671,20 @@ export function createStatementCard(
     cite.append(el("label", { for: selectId }, W.pickRun), runSelect);
     // Plan 010, C10: the optional second run, shown when two or more runs
     // have completed.
+    // Plan 020, unit PA4 (the coordinator, relaying the owner's styling note: long run labels are cut off in the closed
+    // select of the narrow left column): the chosen run's own option text, wrapped, under each select. Drawn only while
+    // a run is chosen, so a card with nothing chosen has exactly its old DOM. No new words: it is the option's text.
+    const chosenFirst = el("p", { class: "statement-card-chosen", "data-testid": "statement-run-chosen" });
+    const chosenSecond = el("p", { class: "statement-card-chosen", "data-testid": "statement-run-2-chosen" });
+    const showChosen = (select: HTMLSelectElement, line: HTMLElement): void => {
+      const text = select.value === "" ? "" : (select.selectedOptions[0]?.textContent ?? "");
+      if (text === "") {
+        line.remove();
+        return;
+      }
+      line.textContent = text;
+      if (line.previousElementSibling !== select) select.after(line);
+    };
     const secondId = `${id}-run-2`;
     const secondRow = el("div", { class: "statement-card-second", "data-testid": "statement-run-2-row", hidden: "" });
     const secondSelect = el("select", { id: secondId, "data-testid": "statement-run-2" });
@@ -749,6 +801,8 @@ export function createStatementCard(
     };
     const updateUseLabel = (): void => {
       useRun.textContent = secondSelect.value !== "" ? W10.useRuns : W.useRun;
+      showChosen(runSelect, chosenFirst);
+      showChosen(secondSelect, chosenSecond);
     };
 
     const state: Live = {
@@ -962,12 +1016,15 @@ export function createStatementCard(
     // Plan 016, unit L6c (b): a saved item (or its removal), or an event of a companion's frame (a Lab span completed),
     // can change the choices: the card is redrawn only when they did.
     if (live && (e.kind === "saved" || e.kind === "unsaved" || (e.kind === "student-event" && e.frame !== undefined))) {
-      if (runChoices(record.entries()).map(choiceValue).join("\n") !== shownChoices) live.update();
+      if (choicesFor(record.entries(), live.posing.seq).map(choiceValue).join("\n") !== shownChoices) live.update();
       return;
     }
     if (!live || e.kind !== "student-event") return;
     if (e.name === "SimulationStarted") live.discardFrame();
     else if (e.name === "SimulationEnded") live.update();
+    // Plan 020, unit PA4: a Restart, Reload or the top bar's reload can cut the run that raised the card (its entry in
+    // the picker then reads "ended early"); redrawn only when the choices changed.
+    else if (options.unfinishedRun !== undefined && CUTS.has(e.name) && choicesFor(record.entries(), live.posing.seq).map(choiceValue).join("\n") !== shownChoices) live.update();
   });
 
   // A reload brings back the latest posing on this page that has no answer yet.
@@ -995,7 +1052,7 @@ export function createStatementCard(
     },
     shown() {
       if (!live) return null;
-      const choices = runChoices(record.entries());
+      const choices = choicesFor(record.entries(), live.posing.seq);
       return {
         statementId: live.posing.statementId,
         posedSeq: live.posing.seq,
@@ -1004,9 +1061,11 @@ export function createStatementCard(
         citing: live.citing,
         answered: answersTo(record.entries(), live.posing.seq).length > 0,
         noRun: choices.length === 0,
-        runs: choices.flatMap((c) => (c.item === undefined ? [c.run] : [])),
+        runs: choices.flatMap((c) => (c.item === undefined && c.point === undefined ? [c.run] : [])),
         // Plan 016, unit L6c (b): only when the picker offers a saved item, so a card without one reads as before.
         ...(choices.some((c) => c.item !== undefined) ? { items: choices.flatMap((c) => (c.item !== undefined ? [c.item] : [])) } : {}),
+        // Plan 020, unit PA4: only when the picker offers an unfinished run, so every other card reads as before.
+        ...(choices.some((c) => c.point !== undefined) ? { points: choices.flatMap((c) => (c.point !== undefined ? [c.point.startedSeq] : [])) } : {}),
         note: live.note,
       };
     },
@@ -1147,7 +1206,7 @@ export function mountStatement(
       revisitWhyNot,
       revisit: (id: unknown, runRef: unknown) => {
         if (revisitWhyNot(id, runRef) !== null) return null;
-        const shown = revisitViewOf(record.entries(), id as string, currentPage(record.entries())!, rules, wildfireRunChoices);
+        const shown = revisitViewOf(record.entries(), id as string, currentPage(record.entries())!, rules, wildfireRunChoices, wildfireRunLifecycle);
         return shown === null ? null : card.poseRevisit(id as string, shown);
       },
       revisits: () => JSON.parse(JSON.stringify(revisitsOf(record.entries(), rules))) as unknown,

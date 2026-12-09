@@ -16,7 +16,8 @@
 // `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9) `dispute=`, a testing control (features/dispute-switch.ts);
 // and (plan 020, unit NB1) `notebook=`, the notebook shell (features/notebook.ts), until the owner approves it as the
 // default; and (plan 020, unit CX1) `context=`, the activity context slides (features/context.ts), until the owner
-// approves their words and mechanics.
+// approves their words and mechanics; and (plan 020, unit PW1) `prove=`, the "Prove me wrong" card
+// (features/prove-switch.ts), in no profile for now.
 //
 // Plan 020, unit PA2 (fix 5; the owner, 2026-12-08, verbatim: "And do 5's suggestions."; docs/completion/020-PA2.md):
 //  - `question=1` (plan 020 CQ1, the central question) is now in flood's profile. Was: "not in the profile ... until

@@ -38,7 +38,7 @@ import { createWildfireSituationsSource, type WildfireSituationsMember } from ".
 import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
-import { createFloodSituationsSource, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
+import { createFloodSituationsSource, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
 import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
 import { FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
@@ -580,6 +580,9 @@ export function mountSituations(
   // Plan 019, unit F5: the open view (features/open-statements.ts, open-statements=1 on the open page only), read by
   // the situations table's chooser; ignored by the recorded path. Absent: exactly as before.
   openView: OpenView | null = null,
+  // Plan 020, unit PW1: the "Prove me wrong" card (features/prove.ts, prove=1 only), read by the situations table's
+  // chooser; ignored by every other path. Absent: exactly as before.
+  prove: FloodProvePresenter | null = null,
 ): FloodChooser | null {
   // Plan 019, unit F2b: the facts member on a simulation whose curriculum names no engine (curricula/parts.ts
   // `engineFreeFacts`): wildfire's engine is its chooser (mountEngine), though it has a facts member.
@@ -608,7 +611,7 @@ export function mountSituations(
     }
     return mountRowsSituations(ctx, actions, search, floodStatement, curriculum!, situations.defaults, reader);
   }
-  if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView);
+  if (situations !== undefined && floodSituationsOn(search)) return mountFloodSituations(ctx, actions, page, search, floodStatement, resources, situations.defaults, ladder, openView, prove);
   if (!claimsOn(search)) return null;
   const model = modelParam(search);
   if (model.kind === "none") return null;
@@ -760,6 +763,8 @@ function mountFloodSituations(
   // Plan 019, unit F5: with the open view, every reader below reads the record through it (each map its own view page),
   // and the page is the view page of the map in view; writes still go to the record itself.
   openView: OpenView | null = null,
+  // Plan 020, unit PW1: the "Prove me wrong" card (prove=1 only).
+  prove: FloodProvePresenter | null = null,
 ): FloodChooser | null {
   const raw = actions.record;
   if (openView !== null) actions = { ...actions, record: openView.record(raw) };
@@ -830,6 +835,8 @@ function mountFloodSituations(
     // Plan 018, FT2: the triad rule, only with triads=1 and a family; a triad fits when the poser's lasting checks
     // pass on this page (the family's size, every sign in the table, the target a statement of the page).
     ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === pageNow() && fs.triads!.fits(triad) === null } : {}),
+    // Plan 020, PW1: counterclaims in the "Prove me wrong" card, only with prove=1.
+    ...(prove !== null ? { prove } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
@@ -849,3 +856,10 @@ function mountFloodSituations(
 }
 
 export const mountFloodChooser = mountSituations;
+
+// Plan 020, unit PW1: what the "Prove me wrong" card (features/prove.ts) reads of the flood external, through this file,
+// the one feature that mounts it (actions/import-graph.test.ts): the counterable claims of a page, and a card posing's
+// intent and rung.
+export { floodCounterable } from "../engine/external/flood-situations";
+export { FLOOD_POSING_RUNG, floodPosingIntent } from "../engine/external/flood";
+export type { FloodProvePresenter };

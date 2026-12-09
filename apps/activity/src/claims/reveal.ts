@@ -473,6 +473,45 @@ export function evaluateReveal(record: RecordRead, reveal: Extract<ClaimReveal, 
       return { unevaluable: null, pieces: [], limits };
     }
   }
+  // Plan 020, unit PA4 (the owner's answer of 2026-12-08, "4) check", on the PA0 path audit's finding 4: ST-F-015's
+  // "same" holds were not checked across pages): a claim that varies the time period with `same` holds keeps a
+  // separate-page piece only when the runs of the comparison it belongs to hold them the same, whatever page each run
+  // is on. A piece's run is kept when, among the separate-page pieces, the runs that hold every `same` item at its
+  // values (`holdOk`, as for a pair on one page) fall in every arm of the time-period factor. A `same` value is an
+  // equality, so those runs agree with one another too. Dropped pieces are named in a limit. Before PA4 each run was
+  // checked alone (`singleHoldsOk` passes `same`), so past, present and future runs with three different storms made
+  // ST-F-015's moment (docs/completion/020-PA0-path-audit.md, section 3.2). It runs after the f5 rule above, so a
+  // record with an arm unseen reads exactly as before; claims with no `same` hold, or that do not vary the time
+  // period, are exactly as before. When the pieces left no longer cover every arm, the heading has none (f5).
+  const sameHolds = reveal.hold.filter((h) => "same" in h);
+  const tpVary = reveal.vary.find((v) => v.id === "time-period");
+  if (readingFlags(sim).fixedPerPage.includes("time-period") && tpVary !== undefined && sameHolds.length > 0) {
+    const viewOf = new Map<number, RunView>(record.pages.flatMap((p) => p.runs.map((r) => [r.ref.startedSeq, r] as [number, RunView])));
+    const single = pieces.filter((p): p is Extract<ClaimRunPiece, { kind: "separate-page-run" }> => p.kind === "separate-page-run");
+    const armOfRun = (run: RunView): number | null => groupOf(tpVary.compare, valueOf(run, null, "time-period"));
+    const agree = (a: RunView, b: RunView): boolean => sameHolds.every((h) => holdOk(h, { run: a, zone: null }, { run: b, zone: null }));
+    const dropped: number[] = [];
+    for (const p of single) {
+      const a = viewOf.get(p.run.startedSeq)!;
+      const arms = new Set(single.map((q) => viewOf.get(q.run.startedSeq)!).filter((b) => agree(a, b)).map(armOfRun));
+      if (!tpVary.compare.every((_, g) => arms.has(g))) dropped.push(p.run.startedSeq);
+    }
+    if (dropped.length > 0) {
+      const gone = new Set(dropped);
+      for (let i = pieces.length - 1; i >= 0; i--) {
+        const p = pieces[i]!;
+        if (p.kind === "separate-page-run" && gone.has(p.run.startedSeq)) pieces.splice(i, 1);
+      }
+      limits.push({
+        what: "same holds across pages",
+        reason: `This claim holds ${sameHolds.map((h) => h.id).join(", ")} the same across its time periods. These runs have no run in every other time period that holds them at the same values, so they are not listed as pieces (plan 020 PA4, the owner's answer "4) check" of 2026-12-08); they are the runs started at these seqs.`,
+        seqs: [...gone].sort((x, y) => x - y),
+      });
+      const left = new Set(pieces.filter((p) => p.kind === "separate-page-run" || p.kind === "runs").flatMap((p) => (p.kind === "runs" ? p.runs.map((r) => r.startedSeq) : [p.run.startedSeq])).map((q) => armOfRun(viewOf.get(q)!)));
+      if (!tpVary.compare.every((_, g) => left.has(g))) return { unevaluable: null, pieces: [], limits };
+    }
+  }
+
   return { unevaluable: null, pieces: pieces.sort((x, y) => compareKeys(byKey(x), byKey(y))), limits };
 }
 
