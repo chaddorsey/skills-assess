@@ -55,6 +55,7 @@ import {
   planNewClaim,
   planStillInvestigating,
   planSubQuestion,
+  planTestClaim,
   questionHistory,
   subQuestionsOf,
   type ClaimCard,
@@ -180,9 +181,26 @@ export interface ClaimCardsOptions {
   readonly debug?: Record<string, unknown>;
 }
 
+// Plan 021, unit OX9 ("Test this"; docs/completion/021-OX9.md): the words of the new "I think" card "Test this" opens
+// (rows W-CT-*, all or nothing: features/claim-test.ts).
+export type ClaimTestWordId = "W-CT-test" | "W-CT-prompt" | "W-CT-from" | "W-CT-save" | "W-CT-cancel";
+export type ClaimTestWords = Readonly<Record<ClaimTestWordId, ClaimWord>>;
+// The answered statement taken up: its id (recorded as `from`) and its words as its card showed them (displayed beside
+// the box, never recorded).
+export interface TestFrom {
+  readonly statementId: string;
+  readonly words: string;
+}
+
 export interface ClaimCards {
   // The words box's Save: a new statement; true when one was appended.
   save(c: ClaimContent): boolean;
+  // Plan 021, unit OX9: opens the new "I think" card for `from` at the top of the pinned strip (an empty box, focused,
+  // the statement's words read only above it), replacing one already open for another statement; nothing is written
+  // until its Save. False (nothing opened) for a blank id.
+  test(from: TestFrom, words: ClaimTestWords): boolean;
+  // Plan 021, unit OX9: the statement id of the new "I think" card open now, or null.
+  testing(): string | null;
   // CQ1's question band: its `cq-attached` slot lists the claims attached to the question.
   bindQuestion(band: HTMLElement): void;
   refresh(): void;
@@ -516,6 +534,43 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   const views = new Map<string, CardView>();
   let band: HTMLElement | null = null;
 
+  // Plan 021, unit OX9: the new "I think" card "Test this" opens (not yet in the record), first in the pinned strip.
+  let pendingTest: { readonly from: string; readonly li: HTMLLIElement; readonly input: HTMLTextAreaElement } | null = null;
+  const makeTestCard = (from: TestFrom, TW: ClaimTestWords): { li: HTMLLIElement; input: HTMLTextAreaElement } => {
+    const li = el("li", { class: "claim-card claim-test-card", "data-testid": "claim-test-card", "data-form": "think", "data-from": from.statementId });
+    const formLabel = el("p", { class: "claim-form", "data-testid": "claim-form" }, shown(W["W-CL-think"]));
+    markDraft(formLabel, W["W-CL-think"]);
+    // The statement's words, read only, as a reference: displayed, never recorded.
+    const ref = el("div", { class: "claim-test-from", "data-testid": "claim-test-from" });
+    const refLabel = el("p", { class: "claim-test-from-label" }, shown(TW["W-CT-from"]));
+    markDraft(refLabel, TW["W-CT-from"]);
+    ref.append(refLabel, el("p", { class: "claim-test-from-words", "data-testid": "claim-test-from-words" }, from.words));
+    const input = el("textarea", { rows: "3", class: "claim-edit-text", "data-testid": "claim-test-text", placeholder: shown(TW["W-CT-prompt"]), "aria-label": TW["W-CT-prompt"].text });
+    const row = el("div", { class: "claim-actions" });
+    const save = button("claim-test-save", TW["W-CT-save"], "claim-button claim-primary");
+    const cancel = button("claim-test-cancel", TW["W-CT-cancel"], "claim-quiet");
+    row.append(save, cancel);
+    save.disabled = true;
+    input.addEventListener("input", () => {
+      save.disabled = input.value.trim() === "";
+    });
+    save.addEventListener("click", () => {
+      const d = planTestClaim(record.entries(), { text: input.value, from: from.statementId });
+      if (!d) return;
+      pendingTest = null;
+      record.append(d);
+      refresh();
+      views.get(d.claim!)?.li.querySelector<HTMLElement>('[data-testid="claim-edit"]')?.focus();
+    });
+    cancel.addEventListener("click", () => {
+      pendingTest = null;
+      refresh();
+      o.box.querySelector<HTMLElement>("textarea")?.focus();
+    });
+    li.append(el("span", { class: "claim-pin", "aria-hidden": "true" }), formLabel, ref, input, row);
+    return { li, input };
+  };
+
   const sync = (target: HTMLElement, items: readonly HTMLElement[]): void => {
     const now = [...target.children];
     if (now.length !== items.length || now.some((x, i) => x !== items[i])) target.replaceChildren(...items);
@@ -556,9 +611,9 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       }
       v.update(entries);
     }
-    sync(pinned, m.pinned.map((c) => views.get(c.claim)!.li));
+    sync(pinned, [...(pendingTest ? [pendingTest.li] : []), ...m.pinned.map((c) => views.get(c.claim)!.li)]);
     sync(list, m.claims.map((c) => views.get(c.claim)!.li));
-    pinned.hidden = m.pinned.length === 0;
+    pinned.hidden = m.pinned.length === 0 && pendingTest === null;
     fitPinned();
     list.hidden = m.claims.length === 0;
 
@@ -700,6 +755,17 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       band = b;
       renderUnderQuestion(record.entries());
     },
+    test: (from, TW) => {
+      if (from.statementId === "") return false;
+      if (pendingTest?.from !== from.statementId) {
+        pendingTest = { from: from.statementId, ...makeTestCard(from, TW) };
+        refresh();
+      }
+      pendingTest.input.focus();
+      pendingTest.li.scrollIntoView?.({ block: "nearest" });
+      return true;
+    },
+    testing: () => pendingTest?.from ?? null,
     refresh,
     status,
   };
@@ -891,6 +957,23 @@ export const CLAIM_CARDS_CSS = `
   width: 100%;
   background: rgba(255, 255, 255, 0.7);
   font: 400 18px/1.3 var(--nb-hand, cursive);
+}
+/* Plan 021, unit OX9: the statement's words beside the new "I think" card's box, read only (plain, not the hand). */
+.claim-test-from {
+  margin: 2px 0 6px;
+  padding: 4px 8px;
+  border-left: 3px solid rgba(138, 90, 26, 0.5);
+  background: rgba(255, 255, 255, 0.6);
+}
+.claim-test-from-label {
+  margin: 0;
+  font: 400 14px/1.2 var(--nb-hand, cursive);
+  color: #8a5a1a;
+}
+.claim-test-from-words {
+  margin: 2px 0 0;
+  font: italic 400 13px/1.35 system-ui, sans-serif;
+  color: #4a4238;
 }
 .claim-card .thinking-attached {
   margin-top: 4px;
