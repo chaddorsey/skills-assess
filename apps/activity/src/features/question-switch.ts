@@ -54,15 +54,17 @@ export const QUESTION_STYLE_ID = "central-question-style";
 // The thinking region took 39 px of it, and the words box's Save ended 17 px below the region's fold at 1440x900. The
 // shelf takes the loss instead: its floor (`--saved-min-height`, 230 px in index.html) is lowered by just enough for
 // Save to sit inside the region at 1440x900. The words box is unchanged. Without the band, nothing changes.
-// Plan 020, round 3, SHELF (the owner: "raise the limit a little"; docs/completion/020-SM1.md): 236, was 212. At 212
+// Plan 020, round 3, SHELF (the owner: "raise the limit a little"; docs/completion/020-SM1.md): 248, was 212. At 212
 // an opened run card did not fit the shelf's list (e2e/flood-saved-runs.spec.ts, flood a2p1 with the profile and
 // notebook= off: the first card's bottom 615.3 px against the list's 596 at 1440x900, 512.7 against 496 at 1280x800,
-// so 18.3 and 15.7 px over). The shelf sits at this floor at both sizes, so each px raises the list by one: 236 leaves
-// about 6 px (1440x900) and 8 px (1280x800). The cost: in this layout the words box's Save is again below the region's
-// fold at 1440x900 (by about 23 px; the region scrolls), as it already was at 1280x800. The layout exists only with the
+// so 18.3 and 15.7 px over). Each px the floor rises above the shelf's height moves the list's top (and the card) up one px. A first
+// try at 236 moved the card at 1440x900 only 13.1 px (615.3 -> 602.2, still 5.2 over): there the shelf was 223 px,
+// not at the old floor. So 248 (= 223 + 18.3 + about 7): about 6.8 px left at 1440x900 and about 20 px at 1280x800 (that
+// shelf was at 212). The cost: in this layout the words box's Save is again below the region's fold at 1440x900 (the
+// region scrolls), as it already was at 1280x800. The layout exists only with the
 // question band and NO notebook: flood's profile has notebook=1 since plan 021 OX5, where the shelf is a notebook tab
 // and this floor does not apply (features/notebook.ts `.notebook-page > .saved-runs`).
-export const QUESTION_BAND_SHELF_MIN_PX = 236;
+export const QUESTION_BAND_SHELF_MIN_PX = 248;
 
 export function reserveQuestionBand(root: HTMLElement): void {
   if (!document.getElementById(QUESTION_STYLE_ID)) {
