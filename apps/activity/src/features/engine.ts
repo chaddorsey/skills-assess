@@ -39,6 +39,7 @@ import { RECORDED_PROPOSALS } from "../engine/external/library";
 import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedProposer } from "../engine/external/recorded";
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
+import { fadeOn } from "../claims/fade";
 import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
 import { FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
@@ -839,6 +840,8 @@ function mountFloodSituations(
     ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === pageNow() && fs.triads!.fits(triad) === null } : {}),
     // Plan 020, PW1: counterclaims in the "Prove me wrong" card, only with prove=1.
     ...(prove !== null ? { prove } : {}),
+    // Plan 020, FD1: fading the pushes, only with fade=1 (claims/fade.ts; in no defaults profile).
+    ...(fadeOn(search) ? { fade: true } : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
