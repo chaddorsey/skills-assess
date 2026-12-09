@@ -212,6 +212,20 @@ export interface ClearPromptAction { readonly type: "clearPrompt" }
 // simulation, so it is not `operate`. The realiser refuses it while a run is
 // open, while a statement card waits for an answer, and on the last page.
 export interface NextPageAction { readonly type: "nextPage" }
+// Plan 020, unit FR2 (the owner's G-2 B, round 3: "As captions on tour steps (reverses the wordless-tour rulings; only 4
+// pages)"; docs/pedagogy/review/framing-flood-2026-12-09.md section 11 item 5): an approved wording row's words in a small
+// box beside an anchor, during a page tour. Never free text: `row` is a wording row id, and the words are the row's
+// (features/tour-captions.ts reads them; a page tour admits only rows of its page's caption table that are approved,
+// features/tour.ts `wordlessOnly`). The activity presents it (not Hazbot speaking). Tier `edit` ("change what the
+// surface says around the simulation"), so a model (edit off, DEFAULT_PERMISSIONS) may never propose words. It is not
+// realised through the dispatcher: the tour draws it itself and dispatches nothing, so no record entry is written; the
+// dispatcher refuses one (realisers/index.ts).
+export interface CaptionAction {
+  readonly type: "caption";
+  readonly presenter: "activity";
+  readonly anchor: AnyAnchorId;
+  readonly row: string;
+}
 
 // ---- The family (plan 008, unit A1; amendment 3) -----------------------------
 // The family never blocks, operates or changes the simulation: no family
@@ -294,6 +308,7 @@ export type Action =
   | SetPromptAction
   | ClearPromptAction
   | NextPageAction
+  | CaptionAction
   | FamilyEnterAction
   | FamilyLeaveAction
   | FamilyDeliberateAction
@@ -335,6 +350,7 @@ export const ACTION_TYPES = [
   "setPrompt",
   "clearPrompt",
   "nextPage",
+  "caption",
   "familyEnter",
   "familyLeave",
   "familyDeliberate",
@@ -369,6 +385,9 @@ export type ParamSpec =
   | { readonly kind: "enum"; readonly values: readonly string[] }
   // An idea id (G1): text of the form IDEA_ID_PATTERN; no table is consulted.
   | { readonly kind: "idea" }
+  // Plan 020, unit FR2: a wording row id, text of the form WORDING_ROW_ID_PATTERN (W1-why-prompt, W-FR-a1p7-aff-2); the
+  // form only, no table is consulted here (the page tour checks the row against its caption table).
+  | { readonly kind: "wordingRow" }
   // A list of `min` to `max` items, each an `of` (plan 008, amendment 4).
   // `unique`, when present, says no two items may be the same: `true`
   // compares whole items (a list of siblings); a field name compares that
@@ -455,6 +474,9 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
   clearPrompt: { tier: "edit", words: false, params: {} },
   // Plan 009, unit M5: the page change (edit the page, R16).
   nextPage: { tier: "edit", words: false, params: {} },
+  // Plan 020, unit FR2: a tour step's caption, an approved row's words (never free text).
+  // On one line, so scripts/pedagogy-surface.mjs reads its tier (it reads `<type>: { tier: "..."` only).
+  caption: { tier: "edit", words: true, params: { presenter: { kind: "enum", values: ["activity"] }, anchor: { kind: "anyAnchor" }, row: { kind: "wordingRow" } } },
 
   // The family (plan 008, amendment 3).
   familyEnter: { tier: "indicate", words: false, params: { siblings: SIBLING_LIST } },
@@ -489,6 +511,10 @@ export const ACTION_SPECS: { readonly [T in ActionType]: ActionSpec<T> } = {
     },
   },
 };
+
+// Plan 020, unit FR2: the form of a wording row id (the `wordingRow` parameter): W, then a section and a name, lower
+// case words and digits joined by hyphens (W1-why-prompt, W4-W-wind, W-FR-a1p7-aff-2, W-CX-open-2-body).
+export const WORDING_ROW_ID_PATTERN = /^W[0-9]*(-[A-Za-z0-9]+)+$/;
 
 // The longest a hold may last, whatever its own maximum says (OD2).
 export const HOLD_MAX_MS_LIMIT = 300_000;

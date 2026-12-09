@@ -50,6 +50,8 @@ export const contextOn = (search: string): boolean => new URLSearchParams(search
 export interface Words {
   readonly text: string;
   readonly draft: boolean;
+  // Plan 020, unit FR2: a framing line on the question card names its row (data-row, class context-frame).
+  readonly row?: string;
 }
 
 // A row's words: the member's own rows first (W-CX-*), then the curriculum's K5 table and the common table (an
@@ -75,17 +77,35 @@ export interface ResolvedSlide {
   readonly alt: Words | null;
 }
 
+// Plan 020, unit FR2: whether the page has a model tab (W-FR-open-aff-3, "try the Lab tab"): `companion=` names one or
+// more companions, each of the form <simulation>:<page> and each declared for this page by the curriculum's
+// `companions` member (the condition features/companion.ts `companionChoice` starts from). Pure.
+export function companionTabOn(search: string, curriculum: Pick<Curriculum, "companions">, page: string): boolean {
+  const value = new URLSearchParams(search).get("companion");
+  const declared = curriculum.companions?.pages[page] ?? [];
+  if (value === null || value === "" || declared.length === 0) return false;
+  return value.split(",").every((p) => {
+    const m = /^([^:,\s]+):([^:,\s]+)$/.exec(p);
+    return m !== null && declared.some((d) => d.sim === m[1] && d.page === m[2]);
+  });
+}
+
 // The deck as it may be shown here: the slides whose title may be shown (a `withoutClip` slide only when the clip is
 // not in the same modal), each with the sentences that may be shown; then the question card when the deck has a
 // question whose words may be shown.
-export function resolveDeck(deck: ContextDeck, member: CurriculumContext, curriculum: Pick<Curriculum, "wording" | "questions">, search: string, withClip: boolean): ResolvedSlide[] {
+// Plan 020, unit FR2: `page` is the page the deck is shown on (absent: the deck's own page). The question card carries,
+// after the question, that page's framing lines (the member's `framing.cards[page]`, G-1 A), each as its row allows;
+// a slide's `companionSentences` follow its sentences only where the page has a model tab (companionTabOn). Without
+// framing data or companion sentences (every deck before FR2), the slides are exactly as before.
+export function resolveDeck(deck: ContextDeck, member: CurriculumContext, curriculum: Pick<Curriculum, "wording" | "questions" | "companions">, search: string, withClip: boolean, page: string = deck.page): ResolvedSlide[] {
   const w = (id: string) => contextWords(id, search, member, curriculum);
   const out: ResolvedSlide[] = [];
   for (const s of deck.slides) {
     if (s.withoutClip === true && withClip) continue;
     const title = w(s.title);
     if (title === null) continue;
-    const sentences = s.sentences.map(w).filter((x): x is Words => x !== null);
+    const ids = s.companionSentences !== undefined && companionTabOn(search, curriculum, page) ? [...s.sentences, ...s.companionSentences] : s.sentences;
+    const sentences = ids.map(w).filter((x): x is Words => x !== null);
     const alt = s.picture !== null && s.alt !== undefined ? w(s.alt) : null;
     out.push({ id: s.id, kind: "slide", title, sentences, picture: s.picture, needsPicture: s.needsPicture ?? null, alt });
   }
@@ -93,7 +113,12 @@ export function resolveDeck(deck: ContextDeck, member: CurriculumContext, curric
     // The activity's approved central question, from the curriculum's questions member (CQ1), shown as it is.
     const row = curriculum.questions?.rows.find((r) => r.activity === deck.question) ?? null;
     const q: Words | null = row !== null && row.status === "approved" ? { text: row.text, draft: false } : null;
-    if (q !== null) out.push({ id: `${deck.id}-question`, kind: "question", title: w(member.controls.questionTitle), sentences: [q], picture: null, needsPicture: null, alt: null });
+    // Plan 020, unit FR2 (G-1 A): the page's framing lines under the question, each marked with its row.
+    const frames = (member.framing?.cards[page] ?? []).flatMap((id) => {
+      const f = w(id);
+      return f === null ? [] : [{ ...f, row: id }];
+    });
+    if (q !== null) out.push({ id: `${deck.id}-question`, kind: "question", title: w(member.controls.questionTitle), sentences: [q, ...frames], picture: null, needsPicture: null, alt: null });
   }
   return out;
 }
@@ -126,7 +151,7 @@ export function contextChoice(sim: string, page: string, entries: readonly Evide
   if (deck.kind === "open" && found.member.decks.some((d) => d.kind === "activity" && deckDismissed(entries, d.id))) {
     return { refused: `context=1: the open deck ${deck.id} is only for a student who has not done the activities (an activity deck is dismissed in this record)` };
   }
-  if (slideCount(resolveDeck(deck, found.member, found.curriculum, search, false)) === 0) {
+  if (slideCount(resolveDeck(deck, found.member, found.curriculum, search, false, page)) === 0) {
     return { refused: `context=1: no slide of ${deck.id} may be shown here (its words are drafts: drafts=1 shows them)` };
   }
   return { deck, ...found };
@@ -179,6 +204,12 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
 function wordsEl<K extends keyof HTMLElementTagNameMap>(tag: K, w: Words, attrs: Record<string, string> = {}): HTMLElementTagNameMap[K] {
   const e = el(tag, attrs, w.draft ? `${w.text} [draft]` : w.text);
   if (w.draft) e.dataset.wording = "draft";
+  // Plan 020, unit FR2: a framing line (its row named; only lines that carry one, so every other element is unchanged).
+  if (w.row !== undefined) {
+    e.dataset.row = w.row;
+    e.classList.add("context-frame");
+    e.dataset.testid = "context-frame";
+  }
   return e;
 }
 
@@ -376,7 +407,8 @@ export function prepareContextReopen(
     return null;
   }
   const { member, curriculum } = found;
-  const slides = resolveDeck(deck, member, curriculum, search, false);
+  // Plan 020, unit FR2: the question card carries this page's framing lines (was: the deck's own page's, i.e. none).
+  const slides = resolveDeck(deck, member, curriculum, search, false, page);
   const label = contextWords(member.controls.reopen, search, member, curriculum);
   if (slideCount(slides) === 0 || label === null) {
     ctx.debug.contextReopenRefused = `context=1: the re-open control's or ${deck.id}'s words may not be shown here (drafts=1 shows them)`;

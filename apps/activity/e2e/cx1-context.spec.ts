@@ -12,7 +12,7 @@
 // (b) a2p1 with context=1: Activity 2's slides open on slide 1; Start Exploring at once (a skip); the page is usable
 //     (no dialog open, the simulation frame is what is at the stage's centre); a reload does not show the deck again;
 //     the re-open control shows it again from slide 1.
-// (c) a2p6: the page card, once.
+// (c) a2p6: the page card, once. Named edit (plan 020, unit FR2): it ends on Activity 2's question card (G-4 A).
 // (d) the pictures for review: every deck's slides at 1440x900, and a1p7, a2p1 and a2p6 at 1280x800, into
 //     docs/completion/020-CX1-shots/.
 import { mkdirSync } from "node:fs";
@@ -174,8 +174,14 @@ test("(c) a2p6: the page card, once", async ({ page }) => {
     await expect(deck).toHaveAttribute("data-deck", "flood-a2p6-card");
     await expect(page.getByTestId("context-slide")).toContainText("Three gauges");
     await expect(page.getByTestId("context-slide")).not.toContainText("[draft]");
-    await expect(page.getByTestId("context-next")).toBeHidden();
+    // Named edit (plan 020, unit FR2, G-4 A, round 3): the page card now ends on Activity 2's question card, with a2p6's
+    // frame line, so it has two steps and Next shows on the first. Was: expect(context-next).toBeHidden().
+    await expect(page.getByTestId("context-dot")).toHaveCount(2);
+    await expect(page.getByTestId("context-next")).toBeVisible();
     await shot(page, `a2p6-card-${size}`);
+    await page.getByTestId("context-next").click();
+    await expect(page.getByTestId("context-question")).toContainText("What causes floods to be different sizes?");
+    await expect(page.getByTestId("context-frame")).toHaveText("Can the same storm make a small flood one time and a big flood another?");
     await page.getByTestId("context-start").click();
     await expect(deck).toHaveCount(0);
     await bootTo(page, "/?sim=flooding-model&page=a2p6&context=1");

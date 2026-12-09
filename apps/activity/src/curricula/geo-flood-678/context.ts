@@ -10,7 +10,7 @@
 // Pictures are served from apps/activity/public/context/flood/ (sources in public/context/SOURCES.md) or the opening's
 // own folder. Every slide with a picture names its alt text row (W-CX-<slide>-alt). The four pictures the
 // module could not supply are openly licensed (source "open"; downloading approved by the owner, 2026-12-08).
-import { FLOOD_CONTEXT_WORDS, type ContextDeck, type ContextPicture, type CurriculumContext } from "@hazbot/contracts";
+import { FLOOD_CONTEXT_WORDS, FLOOD_FRAMING_WORDS, type ContextDeck, type ContextFraming, type ContextPicture, type CurriculumContext } from "@hazbot/contracts";
 
 const D = "/context/flood/";
 const module_ = (...files: string[]): ContextPicture => ({ source: "module", images: files.map((f) => D + f) });
@@ -61,7 +61,9 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "page-card",
     page: "a2p6",
     slides: [{ id: "a2p6-card", title: "W-CX-a2p6-card-title", alt: "W-CX-a2p6-card-alt", sentences: ["W-CX-a2p6-card-body"], picture: model("model-gauges.jpg") }],
-    question: null,
+    // Plan 020, unit FR2 (G-4 A, round 3: "Page cards gain the activity's question card"): Activity 2's question card,
+    // with a2p6's frame line under it (FLOOD_FRAMING.cards). Was null.
+    question: "a2",
   },
   {
     id: "flood-a3",
@@ -116,7 +118,9 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "page-card",
     page: "a5p5",
     slides: [{ id: "a5p4-card", title: "W-CX-a5p4-card-title", alt: "W-CX-a5p4-card-alt", sentences: ["W-CX-a5p4-card-body"], picture: model("model-future-map.jpg") }],
-    question: null,
+    // Plan 020, unit FR2 (G-4 A, round 3): Activity 5's question card, with the combined page's lines under it
+    // (FLOOD_FRAMING.cards a5p5). Was null.
+    question: "a5",
   },
   {
     id: "flood-open",
@@ -126,15 +130,60 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
       { ...s("open", 1), sentences: ["W-CX-open-1-body"], picture: model("model-past-street.jpg", "model-present-street.jpg", "model-future-street.jpg") },
       // CX2 (the owner, 2026-12-09, on open-3: "Use this text on the previous slide"; the orchestrator's best guess):
       // open-3's sentences follow open-2's own, and the open-3 slide is gone (its title row is withdrawn).
-      { ...s("open", 2), sentences: ["W-CX-open-2-body", "W-CX-open-3-body", "W6-no-damage"], picture: model("model-controls.jpg") },
+      // Plan 020, unit FR2 (round 3: the owner approved the three lines on this slide, and W-CX-open-2-body's new words,
+      // "To explore your question, you can change ..."): W-FR-open-aff-1 and -2 after the slide's sentences, and
+      // W-FR-open-aff-3 ("try the Lab tab") only where companion= gives the page a Lab tab. Was sentences
+      // ["W-CX-open-2-body", "W-CX-open-3-body", "W6-no-damage"].
+      {
+        ...s("open", 2),
+        sentences: ["W-CX-open-2-body", "W-CX-open-3-body", "W6-no-damage", "W-FR-open-aff-1", "W-FR-open-aff-2"],
+        companionSentences: ["W-FR-open-aff-3"],
+        picture: model("model-controls.jpg"),
+      },
     ],
     question: null,
     reopenOn: ["open"],
   },
 ];
 
+// Plan 020, unit FR2 (docs/completion/020-FR2.md; plan 020, "Owner's decisions review, round 3 (2026-12-09,
+// verbatim)"; the F1 sheet docs/pedagogy/review/framing-flood-2026-12-09.md): the framing lines, every one an approved
+// W-FR-* row (FLOOD_FRAMING_WORDS).
+//  - cards (G-1 A): under the central question on the question card of the deck shown on the page, the page's frame,
+//    then its invitation line (G-3 A: a3p4's Past line; on a5p5 a5p4's Present line). The combined pages (plan 020 unit
+//    PA3) carry both pages' lines: a4p5 then a4p7's frame (H-a4 A); a5p5: a5p4's frame, a5p4's invitation line, then
+//    a5p5's frame (the order the round-3 answer lists them).
+//  - tourCaptions (G-2 B, the owner's change): each affordance line at the step of the page's tour that rings its
+//    control. Only the four pages with a tour (a1p7, a2p6, a4p5, a5p5) can have one, and only lines whose control a step
+//    rings. Approved but NOT shown, for want of such a step (listed in docs/completion/020-FR2.md): W-FR-a1p7-aff-1 (no
+//    step rings Start), W-FR-a2p6-aff-1 (Starting Water Level is not new on a2p6), W-FR-a4p5-aff-2 and W-FR-a4p7-aff-1
+//    (the a4p5 tour rings only Levees, which carries W-FR-a4p5-aff-1), and every affordance line of a2p1, a3p4 and a5p2
+//    (no tour) but a3p4's invitation line, which is on the card.
+export const FLOOD_FRAMING: ContextFraming = {
+  cards: {
+    a1p7: ["W-FR-a1p7-frame"],
+    a2p1: ["W-FR-a2p1-frame"],
+    a2p6: ["W-FR-a2p6-frame"],
+    a3p4: ["W-FR-a3p4-frame", "W-FR-a3p4-aff-1"],
+    a4p5: ["W-FR-a4p5-frame", "W-FR-a4p7-frame"],
+    a5p2: ["W-FR-a5p2-frame"],
+    a5p5: ["W-FR-a5p4-frame", "W-FR-a5p4-aff-1", "W-FR-a5p5-frame"],
+  },
+  tourCaptions: {
+    a1p7: [
+      { anchor: "maps-tab", row: "W-FR-a1p7-aff-3" },
+      { anchor: "time-slider", row: "W-FR-a1p7-aff-2" },
+    ],
+    a2p6: [{ anchor: "gauge-1-tab", row: "W-FR-a2p6-aff-2" }],
+    a4p5: [{ anchor: "levees-button", row: "W-FR-a4p5-aff-1" }],
+    a5p5: [{ anchor: "levees-button", row: "W-FR-a5p5-aff-1" }],
+  },
+};
+
 export const FLOOD_CONTEXT: CurriculumContext = {
   decks: FLOOD_CONTEXT_DECKS,
-  wording: FLOOD_CONTEXT_WORDS,
+  // Plan 020, unit FR2: and the framing rows (W-FR-*), read after the W-CX rows. Was FLOOD_CONTEXT_WORDS.
+  wording: [...FLOOD_CONTEXT_WORDS, ...FLOOD_FRAMING_WORDS],
+  framing: FLOOD_FRAMING,
   controls: { back: "W-CX-back", next: "W-CX-next", dot: "W-CX-dot", reopen: "W-CX-reopen", questionTitle: "W-CX-question-title" },
 };

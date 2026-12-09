@@ -333,6 +333,11 @@
      "tier": "edit",
      "works": true
     },
+    "caption": {
+     "tier": "edit",
+     "works": false,
+     "reason": "refused by the dispatcher: a caption is drawn only by a page tour (features/tour-captions.ts, tour=1)"
+    },
     "familyEnter": {
      "tier": "indicate",
      "works": true
@@ -624,6 +629,11 @@
     "nextPage": {
      "tier": "edit",
      "works": true
+    },
+    "caption": {
+     "tier": "edit",
+     "works": false,
+     "reason": "refused by the dispatcher: a caption is drawn only by a page tour (features/tour-captions.ts, tour=1)"
     },
     "familyEnter": {
      "tier": "indicate",
@@ -1044,6 +1054,11 @@
     "nextPage": {
      "tier": "edit",
      "works": true
+    },
+    "caption": {
+     "tier": "edit",
+     "works": false,
+     "reason": "refused by the dispatcher: a caption is drawn only by a page tour (features/tour-captions.ts, tour=1)"
     },
     "familyEnter": {
      "tier": "indicate",

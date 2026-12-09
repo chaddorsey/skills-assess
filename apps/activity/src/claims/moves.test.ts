@@ -58,9 +58,9 @@ describe("coverage of the code's moves", () => {
     expect(new Set(MOVES.map((m) => m.id)).size).toBe(MOVES.length);
     for (const n of MOVES_NOT_BUILT) expect(byId.has(n.id)).toBe(false);
   });
-  // Plan 021, unit T2: 36 (changeMyMind added to the vocabulary).
-  it("every action type (36) has its entry, with ACTION_SPECS' tier; every action named anywhere is in the vocabulary", () => {
-    expect(ACTION_TYPES).toHaveLength(36);
+  // Plan 021 T2 (changeMyMind) and plan 020 FR2 (caption) each added one: 37 (merge of fr2 into flood-engine).
+  it("every action type (37) has its entry, with ACTION_SPECS' tier; every action named anywhere is in the vocabulary", () => {
+    expect(ACTION_TYPES).toHaveLength(37);
     for (const t of ACTION_TYPES) expect(byId.get(`action:${t}`)?.tier).toBe(ACTION_SPECS[t].tier);
     for (const m of MOVES) for (const a of m.actions) expect(ACTION_TYPES as readonly string[]).toContain(a);
   });
@@ -134,6 +134,12 @@ describe("each entry's shape", () => {
       const sims = m.where.map((w) => w.sim);
       if (t === "operate") {
         expect(sims).toEqual([]);
+        continue;
+      }
+      // Named edit (plan 020, unit FR2): a caption is drawn only by flood's page tours (its caption table), never
+      // dispatched, so its entry names flood's four tour pages only.
+      if (t === "caption") {
+        expect(m.where).toEqual([{ sim: "flooding-model", pages: ["a1p7", "a2p6", "a4p5", "a5p5"] }]);
         continue;
       }
       const capable = (CAPABILITY_NEEDS[t] ?? []).every(floodHas) && !(floodReadOnlyCamera && (t === "view" || t === "restoreView"));
