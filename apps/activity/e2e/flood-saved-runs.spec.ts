@@ -140,6 +140,15 @@ async function boot(page: Page): Promise<FrameLocator> {
   await expect.poll(async () => (await liveFrame(page)).evaluate(() => !!(window as any).sim?.dataReady), { timeout: LOAD_MS, intervals: [1000] }).toBe(true);
   await expect(start).toBeEnabled({ timeout: LOAD_MS });
   await page.waitForFunction(() => !!(window as any).__hazbot?.savedRuns && (window as any).__hazbot.bridge.ready(), undefined, { timeout: LOAD_MS });
+  // Plan 020, named edit after CX2 (found in the wave-3 queue): context=1 is in flood's profile, so a page with a deck
+  // opens it for a fresh record and it covers the page. Dismiss it with Start Exploring, as defaults-on.spec.ts does.
+  {
+    const deck = page.getByTestId("context");
+    if (await deck.waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false)) {
+      await page.getByTestId("context-start").click();
+      await expect(deck).toHaveCount(0);
+    }
+  }
   await expect(page.getByTestId("surface")).toHaveAttribute("data-saved", "flood");
   await expect(page.locator(".saved-runs")).toBeVisible();
   await page.waitForTimeout(2_000);
