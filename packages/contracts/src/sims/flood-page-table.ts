@@ -260,16 +260,22 @@ export const FLOOD_PAGE_TABLE = [
   {
     id: "a4p5",
     title: "Levees",
-    asks: "Find which areas flood when the model is set for heavy rain, a long storm and a high starting water level; then place levees along the river (up to 10) to protect the hospital, run the model, and explain how the levees' location affected the hospital and the area across the river.",
+    // Plan 020, unit PA3: a4p5 is the combined page of a4p5 and a4p7 (a4p7 retired into it, FLOOD_RETIRED_PAGES), so
+    // its asks, sources, prescribed values and flags are the union of the two rows (a4p7's row below is kept unchanged,
+    // as the facts of the retired page that old records name). Was a4p5's own. The parameters are identical, so offered,
+    // levees and displays are unchanged.
+    asks: "Find which areas flood when the model is set for heavy rain, a long storm and a high starting water level; then place levees along the river (up to 10) to protect the hospital, run the model, and explain how the levees' location affected the hospital and the area across the river. Then (a4p7, combined here): run several experiments with Amount of Rain heavy, Storm Duration long and Starting Water Level medium, placing levees around the river (on one or both banks) to minimize flood damage risks.",
     askSources: [
       { ref: `${PAGES}:1655 (Text 165708)`, quote: "investigate which areas are prone to flood when the Flood Explorer is set for a heavy rain, long duration storm when the starting water level is high." },
       { ref: `${PAGES}:1663 (Text 161062)`, quote: "The Mayor of Silver City is planning to build levees to protect the hospital." },
+      { ref: `${PAGES}:1789 (Text 161066)`, quote: "Run several experiments with the Amount of Rain set to heavy, the Storm Duration to long, and the Starting Water Level at medium." },
+      { ref: `${PAGES}:1789 (Text 161066)`, quote: "Place levees around the river to minimize flood damage risks." },
     ],
     targets: ["levees"],
     prescribed: [
-      { setting: "rain-amount", values: ["heavy"], source: `${PAGES}:1655` },
-      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:1655` },
-      { setting: "starting-water-level", values: ["high"], source: `${PAGES}:1655` },
+      { setting: "rain-amount", values: ["heavy"], source: `${PAGES}:1655; ${PAGES}:1789` },
+      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:1655; ${PAGES}:1789` },
+      { setting: "starting-water-level", values: ["medium", "high"], source: `${PAGES}:1655 (high); ${PAGES}:1789 (medium)` },
     ],
     offered: {
       "rain-amount": ["light", "medium", "heavy"],
@@ -284,6 +290,8 @@ export const FLOOD_PAGE_TABLE = [
     inquiry: "mitigation",
     flags: [
       { kind: "note", field: "targets", text: "The page does not use the word vary for levees; it asks the student to place them. Levees are listed as the target because placing them is the page's investigation (the inquiry type is mitigation). The owner may rule it is not a target." },
+      { kind: "note", field: "targets", text: "As on a4p5, levees are listed as the target because the page asks for several experiments that place levees; the page does not say vary." },
+      { kind: "note", field: "prescribed", text: "Plan 020 unit PA3 (the owner, 2026-12-08: \"Also agree on the combines and keep separates\"): a4p7 (\"Can you protect everyone?\") is combined into this page, whose parameters are identical. The prescribed values are the union of the two pages' instruction runs: a4p5's heavy, long, high (PAGES.md:1655) and a4p7's heavy, long, medium (PAGES.md:1789); the starting water level lists both. a4p7's own row is kept as the retired page's facts." },
     ],
   },
   {
@@ -313,6 +321,7 @@ export const FLOOD_PAGE_TABLE = [
     inquiry: "mitigation",
     flags: [
       { kind: "note", field: "targets", text: "As on a4p5, levees are listed as the target because the page asks for several experiments that place levees; the page does not say vary." },
+      { kind: "note", field: "asks", text: "Plan 020 unit PA3: RETIRED. This page is combined into a4p5 (contracts FLOOD_RETIRED_PAGES) and is no longer served or in pages.json; the row is kept unchanged as the facts of the page that records written before PA3 name." },
     ],
   },
   {
@@ -372,6 +381,7 @@ export const FLOOD_PAGE_TABLE = [
     inquiry: "forecasting",
     flags: [
       { kind: "note", field: "comparesWith", text: "The page's comparison is with a given snapshot of Silver City now (D7). That picture is outside the record; no number from it is typed into this table." },
+      { kind: "note", field: "asks", text: "Plan 020 unit PA3: RETIRED. This page is combined into a5p5 (contracts FLOOD_RETIRED_PAGES; a5p5's URL, with this page's timePeriodButtons=true) and is no longer served or in pages.json; the row is kept unchanged as the facts of the page that records written before PA3 name." },
       { kind: "note", field: "offered", text: "Plan 020 unit PA2 (the owner, 2026-12-08: \"Add a Present for 3.\"): pages.json adds timePeriodButtons=true, so a Present button shows beside Future on the Maps tab (the Past button shows too; the simulation has no way to hide one button). The page opens on the future map (preset=future). This page's rainStrength [0.0025,0.005,0.0125,0.01] and permeabilityValues [0.009,0.0009,0.0001] are URL values, so they stay in force on the present map too (measured, docs/completion/020-PA2.md): the present map here is not a3p4's present map. Was: time period fixed to future by the preset." },
       { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): pages.json has extremeRain=true and no veryLongStorm; in the running simulation config.veryLongStorm was true (the upstream default, INV:85) and the storm menu offered Very Long (4 days)." },
       { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): this page's rainStrength=[0.0025,0.005,0.0125,0.01] applies on our page (config.rainStrength had these values; PAGES.md:2093's `&?rainStrength=...` is not what our page loads). So heavy (0.0125) raises the river more than extreme (0.01). Rain amount is still ordered by name, light < medium < heavy < extreme (D1; the owner's ruling, 011-F1.md review item 5)." },
@@ -380,22 +390,27 @@ export const FLOOD_PAGE_TABLE = [
   {
     id: "a5p5",
     title: "Future floods",
-    asks: "Place 10 levees on the future map to minimize the impacts of flooding for as many people as possible, with Amount of Rain extreme, Storm Duration long and Starting Water Level medium, run the model, and say whether the levees were effective for the most people.",
+    // Plan 020, unit PA3: a5p5 is the combined page of a5p4 and a5p5 (a5p4 retired into it, FLOOD_RETIRED_PAGES): its
+    // asks, sources, prescribed values and flags are the union of the two rows, a5p4's first (its page came first). The
+    // URL is a5p5's plus a5p4's timePeriodButtons=true, so every map is offered. a5p4's row below is kept unchanged.
+    asks: "(a5p4, combined here) Look at a given snapshot of a flood in Silver City (present map) for a heavy, long storm with a high starting water level; then run the Flood Explorer for the Silver Metropolis map (future) with the same conditions (rain heavy, storm long, water level high) and compare using the graphs. Then place 10 levees on the future map to minimize the impacts of flooding for as many people as possible, with Amount of Rain extreme, Storm Duration long and Starting Water Level medium, run the model, and say whether the levees were effective for the most people.",
     askSources: [
+      { ref: `${PAGES}:2031 (Text 161072)`, quote: "It shows a flood in Silver City for a heavy, long rainstorm with a high starting water level." },
+      { ref: `${PAGES}:2031 (Text 161072)`, quote: "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high." },
       { ref: `${PAGES}:2099 (Text 161075)`, quote: "Add 10 levees to minimize the impacts of flooding for as many people as possible. Set the Amount of Rain to extreme, the Storm Duration to long, and the Starting Water level to medium." },
     ],
     targets: ["levees"],
     prescribed: [
-      { setting: "rain-amount", values: ["extreme"], source: `${PAGES}:2099` },
-      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:2099` },
-      { setting: "starting-water-level", values: ["medium"], source: `${PAGES}:2099` },
+      { setting: "rain-amount", values: ["heavy", "extreme"], source: `${PAGES}:2031 (heavy); ${PAGES}:2099 (extreme)` },
+      { setting: "storm-length", values: ["long"], days: [3], source: `${PAGES}:2031; ${PAGES}:2099` },
+      { setting: "starting-water-level", values: ["medium", "high"], source: `${PAGES}:2031 (high); ${PAGES}:2099 (medium)` },
       { setting: "levees", values: [], leveeCount: 10, source: `${PAGES}:2099` },
     ],
     offered: {
       "rain-amount": ["light", "medium", "heavy", "extreme"],
       "storm-length": ["short", "medium", "long", "very long"],
       "starting-water-level": ["low", "medium", "high"],
-      "time-period": ["future"],
+      "time-period": ["past", "present", "future"],
     },
     leveesAvailable: true,
     leveesMax: 10,
@@ -404,6 +419,9 @@ export const FLOOD_PAGE_TABLE = [
     inquiry: "mitigation",
     flags: [
       { kind: "note", field: "targets", text: "The page asks the student to place 10 levees in one scenario; levees are listed as the target because placing them is the page's investigation. The number 10 is recorded in prescribed as a count; a run records levee positions, so the count compares with the number of positions at Start (plus any placed mid-run)." },
+      { kind: "note", field: "prescribed", text: "Plan 020 unit PA3 (the owner, 2026-12-08: \"Also agree on the combines and keep separates\"): a5p4 (\"Future problems\") is combined into this page. The prescribed values are the union of the two pages' instruction runs: a5p4's heavy, long, high on the future map (PAGES.md:2031) and a5p5's extreme, long, medium with 10 levees (PAGES.md:2099). a5p4's own row is kept as the retired page's facts." },
+      { kind: "note", field: "comparesWith", text: "Plan 020 unit PA3: a5p4's comparison was with a given snapshot of Silver City now (D7); on the combined page the Present button (PA2's timePeriodButtons=true, now on this URL) lets the student run the present map instead, so the combined page compares runs. The snapshot is still in a5p4's text, outside the record." },
+      { kind: "note", field: "offered", text: "Plan 020 unit PA3 (with PA2's fix 3, the owner: \"Add a Present for 3.\"): pages.json adds timePeriodButtons=true to this page's URL, as PA2 did on a5p4, so the Past / Present / Future buttons show on the Maps tab; the page opens on the future map (preset=future). This page's rainStrength and permeabilityValues are URL values and stay in force on every map, as measured on a5p4 (docs/completion/020-PA2.md). The URL's maxLevees 10 is in force on every map, as a5p4's maxLevees 0 was (PA2's measurement); where the simulation lets a levee be placed on the past and present maps was not measured by PA3. Was: time period fixed to future by the preset." },
       { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): pages.json has no veryLongStorm; in the running simulation config.veryLongStorm was true (the upstream default, INV:85) and the storm menu offered Very Long (4 days)." },
       { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): this page's rainStrength=[0.0025,0.005,0.0125,0.01] applies on our page (config.rainStrength had these values; PAGES.md:2119's `&?rainStrength=...` is not what our page loads). So heavy (0.0125) raises the river more than extreme (0.01). Rain amount is still ordered by name (D1; the owner's ruling, 011-F1.md review item 5)." },
     ],

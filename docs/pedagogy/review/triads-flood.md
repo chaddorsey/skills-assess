@@ -51,7 +51,7 @@ Serves claim records: ST-F-001, ST-F-002. Needs: G15 (the card's fourth answer, 
 - **Fits a student who shows interest by:** varied rain-amount (in the record); a Wonder on ST-F-001, ST-F-002 (in the record); words in an open answer, NEEDS A READER (human or model): my spot, house, river, live.
 - **Already holds:** has made a prediction, then run; has predicted where it would flood (the a1p7 row of the flood page table: the page compares the run with the prediction made on the previous page).
 - **Not yet:** ST-F-001 not yet answered.
-- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-001; the signs' statements are posed today on a1p7 (the table's pages).
+- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a5p2, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-001; the signs' statements are posed today on a1p7 (the table's pages).
 - **Basis of these conditions:** reading: a1p7 asks to compare the run with the prediction made on the previous page (flood page table).
 - **Systems (from G1's records):** S1: where water goes is space (G1).
 - **Flags:** ST-F-001 sign fit unmeasured; ST-F-002 sign fit unmeasured; PROP-F-O1 sign fit proposed: unmeasured.
@@ -77,7 +77,7 @@ Serves claim records: ST-F-004, ST-F-002.
 - **Fits a student who shows interest by:** varied rain-amount (in the record); a Wonder on ST-F-004 (in the record); words in an open answer, NEEDS A READER (human or model): where, which places, low, more rain.
 - **Already holds:** nothing required.
 - **Not yet:** ST-F-004 not yet answered.
-- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-004, ST-F-001; the signs' statements are posed today on a1p7 (the table's pages).
+- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a5p2, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-004, ST-F-001; the signs' statements are posed today on a1p7 (the table's pages).
 - **Basis of these conditions:** reading.
 - **Systems (from G1's records):** S3: an interaction claim (G1 S3 on ST-F-004). S1: rain (material) and place (space), G1.
 - **Flags:** ST-F-004 sign fit unmeasured; ST-F-001 sign fit unmeasured; ST-F-002 sign fit unmeasured; The target is unknown in the model; G3 lists the measurement that would settle it.
@@ -101,7 +101,7 @@ Serves claim records: ST-F-008, ST-F-005, ST-F-006.
 - **Fits a student who shows interest by:** varied storm-length (in the record); a Wonder on ST-F-008, ST-F-005, ST-F-006 (in the record); words in an open answer, NEEDS A READER (human or model): how long, longer, length, duration, days, keeps raining.
 - **Already holds:** has compared two runs that differ in one setting; has evidence about rain amount: runs that differ in Amount of Rain (no approved statement states rain amount's effect alone on a2p1; ST-F-026 is posed only on a5p2).
 - **Not yet:** ST-F-008 not yet answered; has not yet compared runs that differ in storm length.
-- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-008, ST-F-005, ST-F-006; the signs' statements are posed today on a2p1 (the table's pages).
+- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a5p2, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-008, ST-F-005, ST-F-006; the signs' statements are posed today on a2p1 (the table's pages).
 - **Basis of these conditions:** The owner's example (plan 012, G13): "a student may know something about floods and rain intensity, but not have looked at the combination of intensity and length". Flood TE:113 (single factors first, then together).
 - **Systems (from G1's records):** S3: the target is an interaction (G1 S3 on ST-F-008). S2: each rival is a condition claim ("even if"), refuted across conditions (G1 S2 on ST-F-005 and 006). S1: rain amount is a material and storm length is time (FLOOD_SETTING_DIMENSION), so the triad links two dimensions.
 - **Flags:** ST-F-008 sign fit unmeasured; ST-F-005 sign fit unmeasured; ST-F-006 sign fit unmeasured.
@@ -123,7 +123,7 @@ Serves claim records: ST-F-008, ST-F-005. Needs: G15 (the card's fourth answer, 
 - **Fits a student who shows interest by:** varied storm-length (in the record); a Wonder on ST-F-005 (in the record); words in an open answer, NEEDS A READER (human or model): rather, worse, storm, short.
 - **Already holds:** has compared two runs that differ in one setting; has evidence about rain amount.
 - **Not yet:** ST-F-008 not yet answered.
-- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-008, ST-F-005; the signs' statements are posed today on a2p1 (the table's pages).
+- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a5p2, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-008, ST-F-005; the signs' statements are posed today on a2p1 (the table's pages).
 - **Basis of these conditions:** reading.
 - **Systems (from G1's records):** S3: interaction (G1). S2: ST-F-005 is a condition claim (G1).
 - **Flags:** ST-F-008 sign fit unmeasured; ST-F-005 sign fit unmeasured; PROP-F-O3 sign fit proposed: unmeasured.
@@ -148,7 +148,7 @@ Without the target on a sign: For a student who has varied rain amount and storm
 - **Fits a student who shows interest by:** varied rain-amount, storm-length (in the record); words in an open answer, NEEDS A READER (human or model): both, together, depends.
 - **Already holds:** has compared two runs that differ in one setting; has compared runs that differ in rain amount and, separately, in storm length.
 - **Not yet:** ST-F-008 not yet answered.
-- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-005, ST-F-006; the signs' statements are posed today on a2p1 (the table's pages).
+- **Where:** a1p7, a2p1, a2p6, a3p4, a4p5, a5p2, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-005, ST-F-006; the signs' statements are posed today on a2p1 (the table's pages).
 - **Basis of these conditions:** reading.
 - **Systems (from G1's records):** S2: both rivals are condition claims (G1).
 - **Flags:** ST-F-005 sign fit unmeasured; ST-F-006 sign fit unmeasured; PROP-F-O3 sign fit proposed: unmeasured.
@@ -173,7 +173,7 @@ Serves claim records: ST-F-011, ST-F-010.
 - **Fits a student who shows interest by:** varied starting-water-level (in the record); a Wonder on ST-F-010, ST-F-011 (in the record); words in an open answer, NEEDS A READER (human or model): ground, wet, water table, already, gauge.
 - **Already holds:** has compared two runs that differ in one setting.
 - **Not yet:** ST-F-011 not yet answered; has read a gauge.
-- **Where:** a2p6, a3p4, a4p5, a4p7, a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-011, ST-F-010; the signs' statements are posed today on a2p1, a2p6 (the table's pages).
+- **Where:** a2p6, a3p4, a4p5, a5p2, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-011, ST-F-010; the signs' statements are posed today on a2p1, a2p6 (the table's pages).
 - **Basis of these conditions:** inventory 8.5: ST-F-011 needs the water level setting and the gauges (a2p6 adds both; stated).
 - **Systems (from G1's records):** S2: the target is a condition claim (G1 S2 on ST-F-011). S1: G1.
 - **Flags:** ST-F-011 sign fit unmeasured; ST-F-010 sign fit unmeasured; ST-F-007 sign fit unmeasured; The target is unknown in the model in its "smaller storm" part; G3 lists the measurement.
@@ -197,7 +197,7 @@ Serves claim records: ST-F-032, ST-F-009.
 - **Fits a student who shows interest by:** varied storm-length (in the record); a Wonder on ST-F-009 (in the record); words in an open answer, NEEDS A READER (human or model): stops, after, still, keeps going, days.
 - **Already holds:** has opened and read the graph.
 - **Not yet:** has seen a flood continue after the rain.
-- **Where:** a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-009, ST-F-026; in part only on a1p7 (ST-F-026: rain-amount extreme), a2p1 (ST-F-026: rain-amount extreme), a2p6 (ST-F-026: rain-amount extreme), a3p4 (ST-F-026: rain-amount extreme), a4p5 (ST-F-026: rain-amount extreme), a4p7 (ST-F-026: rain-amount extreme); the signs' statements are posed today on a1p7, a2p1, a5p2 (the table's pages).
+- **Where:** a5p2, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-009, ST-F-026; in part only on a1p7 (ST-F-026: rain-amount extreme), a2p1 (ST-F-026: rain-amount extreme), a2p6 (ST-F-026: rain-amount extreme), a3p4 (ST-F-026: rain-amount extreme), a4p5 (ST-F-026: rain-amount extreme), a4p7 (ST-F-026: rain-amount extreme); the signs' statements are posed today on a1p7, a2p1, a5p2 (the table's pages).
 - **Basis of these conditions:** inventory 8.5: ST-F-009 needs the time course (graph, time slider), inferred.
 - **Systems (from G1's records):** S4: change over time, not only the end state (G1 S4 on ST-F-009 and ST-F-026). S1: G1.
 - **Flags:** ST-F-032 sign fit unmeasured; ST-F-009 sign fit unmeasured; ST-F-026 sign fit unmeasured; The record cannot show a flood after the rain today (G1 flag on ST-F-009: run-data.ts keeps the flooded area only at the end of a run).
@@ -272,7 +272,7 @@ Serves claim records: ST-F-026.
 - **Fits a student who shows interest by:** varied rain-amount, storm-length (in the record); a Wonder on ST-F-026 (in the record); words in an open answer, NEEDS A READER (human or model): extreme, climate, longer, bigger.
 - **Already holds:** ST-F-008 (has evidence for it); has opened and read the graph.
 - **Not yet:** ST-F-026 not yet answered.
-- **Where:** a5p2, a5p4, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-026, ST-F-006, ST-F-009; in part only on a1p7 (ST-F-026: rain-amount extreme), a2p1 (ST-F-026: rain-amount extreme), a2p6 (ST-F-026: rain-amount extreme), a3p4 (ST-F-026: rain-amount extreme), a4p5 (ST-F-026: rain-amount extreme), a4p7 (ST-F-026: rain-amount extreme); the signs' statements are posed today on a1p7, a2p1, a5p2 (the table's pages).
+- **Where:** a5p2, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-026, ST-F-006, ST-F-009; in part only on a1p7 (ST-F-026: rain-amount extreme), a2p1 (ST-F-026: rain-amount extreme), a2p6 (ST-F-026: rain-amount extreme), a3p4 (ST-F-026: rain-amount extreme), a4p5 (ST-F-026: rain-amount extreme), a4p7 (ST-F-026: rain-amount extreme); the signs' statements are posed today on a1p7, a2p1, a5p2 (the table's pages).
 - **Basis of these conditions:** inventory 8.5: extreme rain from a5p2.
 - **Systems (from G1's records):** S4: "longer" is change over time (G1 S4 on ST-F-026 and ST-F-009). S2: ST-F-006 is a condition claim (G1).
 - **Flags:** ST-F-026 sign fit unmeasured; ST-F-006 sign fit unmeasured; ST-F-009 sign fit unmeasured; ST-F-006 and ST-F-009 do not compete with ST-F-026's node in the store; they are rivals of its two halves by reading; ST-F-026 names a warmer climate, which the model has no setting for (G1, G3 partCannotShow).
@@ -322,7 +322,7 @@ Serves claim records: ST-F-021.
 - **Fits a student who shows interest by:** varied levees (in the record); a Wonder on ST-F-021 (in the record); words in an open answer, NEEDS A READER (human or model): where, end, around, place.
 - **Already holds:** has placed levees and run.
 - **Not yet:** ST-F-021 not yet answered.
-- **Where:** a4p5, a4p7, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-021; in part only on a1p7 (ST-F-021: levees placed; placed at another place), a2p1 (ST-F-021: levees placed; placed at another place), a2p6 (ST-F-021: levees placed; placed at another place), a3p4 (ST-F-021: levees placed; placed at another place), a5p2 (ST-F-021: levees placed; placed at another place), a5p4 (ST-F-021: levees placed; placed at another place); the signs' statements are posed today on a4p5 (the table's pages).
+- **Where:** a4p5, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-021; in part only on a1p7 (ST-F-021: levees placed; placed at another place), a2p1 (ST-F-021: levees placed; placed at another place), a2p6 (ST-F-021: levees placed; placed at another place), a3p4 (ST-F-021: levees placed; placed at another place), a5p2 (ST-F-021: levees placed; placed at another place), a5p4 (ST-F-021: levees placed; placed at another place); the signs' statements are posed today on a4p5 (the table's pages).
 - **Basis of these conditions:** reading; G1 question 7: ST-F-021 sits on a practice node (K-LP-F-P5).
 - **Systems (from G1's records):** S1: placement is space (G1).
 - **Flags:** ST-F-021 sign fit unmeasured; PROP-F-R1 sign fit proposed: unmeasured; ST-F-019 sign fit unmeasured; Needs one proposal (PROP-F-R1).
@@ -399,7 +399,7 @@ Serves claim records: ST-F-023, ST-F-020.
 - **Fits a student who shows interest by:** varied levees (in the record); a Wonder on ST-F-020, ST-F-023 (in the record); words in an open answer, NEEDS A READER (human or model): other side, across, worse, levee.
 - **Already holds:** has placed levees and run.
 - **Not yet:** ST-F-023 not yet answered; has seen levees make the other bank worse.
-- **Where:** a4p5, a4p7, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-023, ST-F-020, ST-F-019; in part only on a2p6 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed), a3p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed), a5p2 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed), a5p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed); the signs' statements are posed today on a4p5, a4p7 (the table's pages).
+- **Where:** a4p5, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-023, ST-F-020, ST-F-019; in part only on a2p6 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed), a3p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed), a5p2 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed), a5p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank, ST-F-019: levees placed); the signs' statements are posed today on a4p5, a4p7 (the table's pages).
 - **Basis of these conditions:** inventory 8.5: ST-F-023 needs levees placed and a gauge read (tested_by, read as a prerequisite).
 - **Systems (from G1's records):** S1: levees and banks are space (G1).
 - **Flags:** ST-F-023 sign fit unmeasured; ST-F-020 sign fit unmeasured; ST-F-019 sign fit unmeasured.
@@ -421,7 +421,7 @@ Serves claim records: ST-F-023, ST-F-020. Needs: G15 (the card's fourth answer, 
 - **Fits a student who shows interest by:** varied levees (in the record); a Wonder on ST-F-020 (in the record); words in an open answer, NEEDS A READER (human or model): school, hospital, protect, most important.
 - **Already holds:** has placed levees and run.
 - **Not yet:** ST-F-023 not yet answered.
-- **Where:** a4p5, a4p7, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-023, ST-F-020; in part only on a2p6 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank), a3p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank), a5p2 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank), a5p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank); the signs' statements are posed today on a4p5, a4p7 (the table's pages).
+- **Where:** a4p5, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-023, ST-F-020; in part only on a2p6 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank), a3p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank), a5p2 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank), a5p4 (ST-F-023: levees placed on one bank, ST-F-020: levees placed on one bank); the signs' statements are posed today on a4p5, a4p7 (the table's pages).
 - **Basis of these conditions:** te:F:17966 and te:F:17971 (a4p5).
 - **Systems (from G1's records):** S1: G1.
 - **Flags:** ST-F-023 sign fit unmeasured; ST-F-020 sign fit unmeasured; PROP-F-O2 sign fit proposed: unmeasured.
@@ -445,7 +445,7 @@ Serves claim records: ST-F-030, ST-F-020. Needs: G15 (the card's fourth answer, 
 - **Fits a student who shows interest by:** varied levees (in the record); a Wonder on ST-F-024 (in the record); words in an open answer, NEEDS A READER (human or model): sure, wait, downstream, farther.
 - **Already holds:** ST-F-019 (has evidence for it); has placed levees and run.
 - **Not yet:** ST-F-030 not yet answered.
-- **Where:** a4p5, a4p7, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-030, ST-F-020; in part only on a2p6 (ST-F-030: levees placed, ST-F-020: levees placed on one bank), a3p4 (ST-F-030: levees placed, ST-F-020: levees placed on one bank), a5p2 (ST-F-030: levees placed, ST-F-020: levees placed on one bank), a5p4 (ST-F-030: levees placed, ST-F-020: levees placed on one bank); the signs' statements are posed today on a4p5, a4p7, a5p5 (the table's pages).
+- **Where:** a4p5, a5p5. From G3 (docs/pedagogy/store/authored/reveal-flood.json availableOn, offers all) for ST-F-030, ST-F-020; in part only on a2p6 (ST-F-030: levees placed, ST-F-020: levees placed on one bank), a3p4 (ST-F-030: levees placed, ST-F-020: levees placed on one bank), a5p2 (ST-F-030: levees placed, ST-F-020: levees placed on one bank), a5p4 (ST-F-030: levees placed, ST-F-020: levees placed on one bank); the signs' statements are posed today on a4p5, a4p7, a5p5 (the table's pages).
 - **Basis of these conditions:** reading.
 - **Systems (from G1's records):** S1: downstream is space (G1).
 - **Flags:** ST-F-030 sign fit unmeasured; ST-F-020 sign fit unmeasured; ST-F-024 sign fit unmeasured; ST-F-024 allows no agree on the card, so it cannot be both bolstered and refuted; ST-F-024 sits on a misconception node: the curriculum treats waiting for certainty as an idea to move past, so it is a decision, not a free preference. Whether the card's fourth answer ("this statement is an opinion") fits it is open.

@@ -74,6 +74,10 @@ export interface SimPages<P extends SimPage = SimPage> {
   // reader of the curriculum's pages sees exactly `list`. `query` is called on
   // it too, and reads only its `params`.
   readonly behindSwitch?: readonly SimSwitchedPage[];
+  // Plan 020, unit PA3: page ids no longer served, each -> the page in `list` that now serves it (a combined page).
+  // `page=<retired>` loads the survivor, and a reader that names a stored record's page (a saved run's label) reads
+  // the survivor's row. Absent: no page is retired.
+  readonly retired?: { readonly [retiredId: string]: string };
 }
 
 // Plan 018, unit P2: one page behind a switch (see `SimPages.behindSwitch`).

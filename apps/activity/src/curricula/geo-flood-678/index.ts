@@ -57,13 +57,20 @@ export const FLOOD_CURRICULUM_ID = "geo-flood-678";
 // Concord's own (sequence 678; the same order as contracts' FLOOD_PAGE_IDS, checked in features/page-change-flood.test.ts).
 // The open page is not in it, so it has no control. Read only with `nextpage=1` (features/page-change.ts), off by
 // default until DF3; the button's words are the existing, unreviewed PAGE_CHANGE_WORDS (the owner's: OD10).
-export const FLOOD_PAGE_ORDER = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"] as const;
+// Plan 020, unit PA3: a4p7 and a5p4 are retired into a4p5 and a5p5 (contracts FLOOD_RETIRED_PAGES), so the order is the
+// seven pages served (contracts FLOOD_LIVE_PAGE_IDS, pages.json). Was the nine of Concord's sequence.
+export const FLOOD_PAGE_ORDER = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5"] as const;
 
 export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
   id: FLOOD_CURRICULUM_ID,
   title: "GEO flood (Concord sequence 678)",
   // K1 (unit A2): the nine pages that embed the Flood Explorer. The Lab model's two pages are not among them yet
   // (plan 016 L5), so this curriculum does not reach the Lab model (curricula/index.ts `reaches`).
+  // Plan 020, unit PA3: kept as the nine ids a flood RECORD may carry (FLOOD_PAGE_IDS), so the claims reader
+  // (claims/runs.ts readRecord) still reads a record written on a retired page (a4p7, a5p4) as that page, unchanged.
+  // The pages served are `pageOrder` (seven, FLOOD_LIVE_PAGE_IDS) and the adapter's list; FLOOD_RETIRED_PAGES maps a
+  // retired id to the page that now serves it. Rejected: the seven here (an old record's retired-page runs would fall
+  // into pagesNotInTable and stop being read).
   pages: { ids: FLOOD_PAGE_IDS },
   // K2 (unit A3): the approved statements (contracts' generated tables, unchanged) and the sign wordings.
   statements: { table: FLOOD_STATEMENTS, ids: FLOOD_STATEMENT_IDS, signWordings: FLOOD_SIGN_WORDINGS },
@@ -95,7 +102,7 @@ export const floodCurriculum: Curriculum<FloodCurriculumParts> = {
     ruleChannelMoves: FLOOD_RULE_CHANNEL_MOVES,
   },
   // K13 (plan 019, unit F5; OD2, confirmed in 6a): the open page -> the curriculum pages that use each map, from
-  // pages.json's `preset` (past a1p7, a2p1, a2p6; present a3p4, a4p5, a4p7, a5p2; future a5p4, a5p5; checked against
+  // pages.json's `preset` (past a1p7, a2p1, a2p6; present a3p4, a4p5, a5p2; future a5p5 (PA3); checked against
   // pages.json in features/open-statements.test.ts). Read only with open-statements=1 (features/open-statements.ts).
   openPages: FLOOD_OPEN_PAGES,
   // K11 (unit A2): contracts' FLOOD_OPENING, unchanged (page a1p7; its captions and questions are the owner's).

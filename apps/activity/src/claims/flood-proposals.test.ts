@@ -50,7 +50,9 @@ describe("(b) with the option, on claims-flood-synthetic (visit a4p5): ST-F-008'
     expect(card.notNow).toContainEqual({ kind: "statement-not-on-page", statement: "ST-F-008", page: "a4p5" });
   });
   it("no item on any flood menu has the rule channel (every claim within reach, on every visit)", () => {
-    for (const page of ["a3p4", "a5p4", "a4p5"]) {
+    // Plan 020, unit PA3 (named edit; was a5p4, the record's own page): a5p4 is retired into a5p5 and no claim's
+    // availableOn names it now, so its menus are empty; the record's runs there are read on the page that serves it.
+    for (const page of ["a3p4", "a5p5", "a4p5"]) {
       const all = part(entries, page, part(entries, page, []).reach.withinReach, { floodProposals: true });
       expect(all.menus.length).toBeGreaterThan(0);
       for (const m of all.menus) for (const i of m.items) expect(i.channels, `${page} ${m.claim} ${i.move}`).not.toContain("rule");

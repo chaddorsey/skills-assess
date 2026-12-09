@@ -1,0 +1,622 @@
+/candidates/offer-first-run-P0/candidates | CHANGED | 1730 -> 1605
+/candidates/offer-first-run-P0/delivered | CHANGED | 503 -> 476
+/candidates/offer-first-run-P0/suppressed: no quiet moment before the student left | CHANGED | 42 -> 35
+/candidates/offer-first-run-P0/suppressed: student did it unaided first (a run started) | CHANGED | 1185 -> 1094
+/candidates/point-display-S4/candidates | CHANGED | 465 -> 433
+/candidates/point-display-S4/delivered | CHANGED | 305 -> 295
+/candidates/point-display-S4/suppressed: budget (two moves already this run) | CHANGED | 43 -> 33
+/candidates/point-display-S4/suppressed: budget (two moves already this visit) | REMOVED | 2
+/candidates/point-display-S4/suppressed: budget: the visit's cap of moves already reached | CHANGED | 17 -> 16
+/candidates/point-display-S4/suppressed: student did it unaided first (looked) | CHANGED | 86 -> 77
+/candidates/point-slider-S1/candidates | CHANGED | 687 -> 711
+/candidates/point-slider-S1/delivered | CHANGED | 125 -> 150
+/candidates/point-slider-S1/suppressed: no quiet moment before the student left | CHANGED | 49 -> 51
+/candidates/point-slider-S1/suppressed: student did it unaided first (a run started) | CHANGED | 510 -> 507
+/candidates/pose-card-S7/candidates | CHANGED | 888 -> 883
+/candidates/pose-card-S7/delivered | CHANGED | 266 -> 250
+/candidates/pose-card-S7/suppressed: budget (one card already this run) | CHANGED | 366 -> 347
+/candidates/pose-card-S7/suppressed: budget (one card already this visit) | CHANGED | 2 -> 10
+/candidates/pose-card-S7/suppressed: budget (two moves already this run) | CHANGED | 36 -> 49
+/candidates/pose-card-S7/suppressed: budget (two moves already this visit) | CHANGED | 1 -> 5
+/candidates/pose-card-S7/suppressed: budget: the visit's cap of moves already reached | CHANGED | 43 -> 41
+/candidates/pose-card-S7/suppressed: held: offered at the next entry | CHANGED | 145 -> 154
+/candidates/pose-card-S7/suppressed: no quiet moment before the student left | CHANGED | 29 -> 27
+/candidates/revisit-S9b/candidates | CHANGED | 537 -> 533
+/candidates/revisit-S9b/delivered | CHANGED | 322 -> 318
+/candidates/revisit-S9b/suppressed: budget (one card already this run) | CHANGED | 92 -> 87
+/candidates/revisit-S9b/suppressed: budget (two moves already this run) | CHANGED | 6 -> 9
+/candidates/revisit-S9b/suppressed: budget: the visit's cap of moves already reached | CHANGED | 17 -> 19
+/candidates/suggest-S2/candidates | CHANGED | 1114 -> 1186
+/candidates/suggest-S2/delivered | CHANGED | 409 -> 422
+/candidates/suggest-S2/suppressed: budget (one card already this run) | CHANGED | 309 -> 338
+/candidates/suggest-S2/suppressed: budget (one card already this visit) | ADDED | 6
+/candidates/suggest-S2/suppressed: budget (two moves already this run) | CHANGED | 22 -> 26
+/candidates/suggest-S2/suppressed: budget (two moves already this visit) | ADDED | 3
+/candidates/suggest-S2/suppressed: held: offered at the next entry | CHANGED | 330 -> 342
+/candidates/suggest-S2/suppressed: no quiet moment before the student left | CHANGED | 29 -> 34
+/candidatesPerVisit/hist/0 | CHANGED | 1252 -> 1291
+/candidatesPerVisit/hist/1 | CHANGED | 954 -> 917
+/candidatesPerVisit/hist/2 | CHANGED | 440 -> 442
+/candidatesPerVisit/hist/3 | CHANGED | 329 -> 306
+/candidatesPerVisit/hist/4 | CHANGED | 180 -> 202
+/candidatesPerVisit/hist/5 | CHANGED | 245 -> 242
+/candidatesPerVisit/sum | CHANGED | 5421 -> 5351
+/chooser/L1/offer-first-run-P0/new-move-claim-in-reach | CHANGED | 503 -> 476
+/chooser/L1/point-display-S4/accepted | CHANGED | 304 -> 294
+/chooser/L1/point-slider-S1/accepted | CHANGED | 125 -> 150
+/chooser/L1/pose-card-S7/accepted | CHANGED | 224 -> 214
+/chooser/L1/pose-card-S7/not-now:statement-not-on-page | CHANGED | 39 -> 33
+/chooser/L1/revisit-S9b/new-move-at-moment | CHANGED | 319 -> 315
+/chooser/L1/suggest-S2/new-move-claim-in-reach | CHANGED | 328 -> 335
+/chooser/L1/suggest-S2/not-within-reach: evidenced | CHANGED | 39 -> 43
+/chooser/L1/suggest-S2/not-within-reach: requires | CHANGED | 42 -> 44
+/chooser/L3/offer-first-run-P0/new-move-claim-in-reach | CHANGED | 503 -> 476
+/chooser/L3/point-display-S4/accepted | CHANGED | 304 -> 294
+/chooser/L3/point-slider-S1/accepted | CHANGED | 125 -> 150
+/chooser/L3/pose-card-S7/accepted | CHANGED | 224 -> 214
+/chooser/L3/pose-card-S7/not-now:statement-not-on-page | CHANGED | 39 -> 33
+/chooser/L3/revisit-S9b/new-move-at-moment | CHANGED | 319 -> 315
+/chooser/L3/suggest-S2/new-move-claim-in-reach | CHANGED | 298 -> 303
+/chooser/L3/suggest-S2/not-within-reach: evidenced | CHANGED | 73 -> 79
+/chooser/L3/suggest-S2/not-within-reach: requires | CHANGED | 38 -> 40
+/deliveredByClaim/point-display-S4/ST-F-001 | CHANGED | 130 -> 128
+/deliveredByClaim/point-display-S4/ST-F-019 | CHANGED | 21 -> 19
+/deliveredByClaim/point-display-S4/ST-F-021 | CHANGED | 34 -> 30
+/deliveredByClaim/point-display-S4/ST-F-027 | CHANGED | 1 -> 2
+/deliveredByClaim/point-display-S4/ST-F-028 | CHANGED | 2 -> 3
+/deliveredByClaim/point-display-S4/ST-F-029 | CHANGED | 27 -> 21
+/deliveredByClaim/point-display-S4/ST-F-030 | CHANGED | 1 -> 4
+/deliveredByClaim/point-display-S4/ST-F-031 | CHANGED | 4 -> 3
+/deliveredByClaim/pose-card-S7/ST-F-009 | CHANGED | 9 -> 8
+/deliveredByClaim/pose-card-S7/ST-F-021 | CHANGED | 22 -> 20
+/deliveredByClaim/pose-card-S7/ST-F-027 | CHANGED | 44 -> 56
+/deliveredByClaim/pose-card-S7/ST-F-028 | CHANGED | 4 -> 5
+/deliveredByClaim/pose-card-S7/ST-F-029 | CHANGED | 55 -> 30
+/deliveredByClaim/pose-card-S7/ST-F-031 | CHANGED | 6 -> 5
+/deliveredByClaim/revisit-S9b/ST-F-001 | CHANGED | 138 -> 135
+/deliveredByClaim/revisit-S9b/ST-F-021 | REMOVED | 1
+/deliveredByClaim/revisit-S9b/ST-F-023 | CHANGED | 7 -> 6
+/deliveredByClaim/revisit-S9b/ST-F-027 | ADDED | 7
+/deliveredByClaim/revisit-S9b/ST-F-030 | CHANGED | 13 -> 7
+/deliveredByClaim/suggest-S2/ST-F-014 | CHANGED | 23 -> 22
+/deliveredByClaim/suggest-S2/ST-F-019 | CHANGED | 65 -> 68
+/deliveredByClaim/suggest-S2/ST-F-023 | CHANGED | 7 -> 6
+/deliveredByClaim/suggest-S2/ST-F-030 | CHANGED | 34 -> 37
+/deliveredByClaim/suggest-S2/ST-F-033 | CHANGED | 18 -> 27
+/deliveredByKindClaimKind/offer-first-run-P0/no claim named | CHANGED | 503 -> 476
+/deliveredByKindClaimKind/point-display-S4/condition | CHANGED | 34 -> 29
+/deliveredByKindClaimKind/point-display-S4/effect | CHANGED | 160 -> 159
+/deliveredByKindClaimKind/point-display-S4/interaction | CHANGED | 75 -> 74
+/deliveredByKindClaimKind/point-display-S4/mechanism | CHANGED | 34 -> 30
+/deliveredByKindClaimKind/point-display-S4/whole | CHANGED | 2 -> 3
+/deliveredByKindClaimKind/point-slider-S1/no claim named | CHANGED | 125 -> 150
+/deliveredByKindClaimKind/pose-card-S7/condition | CHANGED | 181 -> 168
+/deliveredByKindClaimKind/pose-card-S7/interaction | CHANGED | 26 -> 25
+/deliveredByKindClaimKind/pose-card-S7/mechanism | CHANGED | 31 -> 28
+/deliveredByKindClaimKind/pose-card-S7/whole | CHANGED | 4 -> 5
+/deliveredByKindClaimKind/revisit-S9b/condition | CHANGED | 43 -> 50
+/deliveredByKindClaimKind/revisit-S9b/effect | CHANGED | 251 -> 241
+/deliveredByKindClaimKind/revisit-S9b/mechanism | REMOVED | 1
+/deliveredByKindClaimKind/suggest-S2/effect | CHANGED | 258 -> 262
+/deliveredByKindClaimKind/suggest-S2/mechanism | CHANGED | 36 -> 45
+/deliveredByKindPosition/offer-first-run-P0/no claim named | CHANGED | 503 -> 476
+/deliveredByKindPosition/point-display-S4/P4 | CHANGED | 262 -> 251
+/deliveredByKindPosition/point-display-S4/P5 | CHANGED | 41 -> 42
+/deliveredByKindPosition/point-slider-S1/no claim named | CHANGED | 125 -> 150
+/deliveredByKindPosition/pose-card-S7/P4 | CHANGED | 154 -> 149
+/deliveredByKindPosition/pose-card-S7/P5 | CHANGED | 112 -> 101
+/deliveredByKindPosition/revisit-S9b/P4 | CHANGED | 151 -> 152
+/deliveredByKindPosition/revisit-S9b/P5 | CHANGED | 165 -> 160
+/deliveredByKindPosition/suggest-S2/P2 | CHANGED | 281 -> 287
+/deliveredByKindPosition/suggest-S2/P3 | CHANGED | 90 -> 97
+/deliveredPerVisit/hist/0 | CHANGED | 2077 -> 2069
+/deliveredPerVisit/hist/1 | CHANGED | 904 -> 925
+/deliveredPerVisit/hist/2 | CHANGED | 277 -> 274
+/deliveredPerVisit/hist/3 | CHANGED | 96 -> 90
+/deliveredPerVisit/hist/4 | CHANGED | 46 -> 42
+/deliveredPerVisit/sum | CHANGED | 1930 -> 1911
+/deliveredPerVisitByPage/a5p4/hist/0 | REMOVED | 236
+/deliveredPerVisitByPage/a5p4/hist/1 | REMOVED | 72
+/deliveredPerVisitByPage/a5p4/hist/2 | REMOVED | 9
+/deliveredPerVisitByPage/a5p4/hist/3 | REMOVED | 1
+/deliveredPerVisitByPage/a5p4/max | REMOVED | 3
+/deliveredPerVisitByPage/a5p4/median | REMOVED | 0
+/deliveredPerVisitByPage/a5p4/n | REMOVED | 318
+/deliveredPerVisitByPage/a5p4/q1 | REMOVED | 0
+/deliveredPerVisitByPage/a5p4/q3 | REMOVED | 1
+/deliveredPerVisitByPage/a5p4/sum | REMOVED | 93
+/deliveredPerVisitByPage/a5p5/hist/0 | CHANGED | 222 -> 450
+/deliveredPerVisitByPage/a5p5/hist/1 | CHANGED | 89 -> 182
+/deliveredPerVisitByPage/a5p5/hist/2 | CHANGED | 38 -> 44
+/deliveredPerVisitByPage/a5p5/hist/3 | CHANGED | 19 -> 14
+/deliveredPerVisitByPage/a5p5/hist/4 | CHANGED | 8 -> 4
+/deliveredPerVisitByPage/a5p5/n | CHANGED | 376 -> 694
+/deliveredPerVisitByPage/a5p5/sum | CHANGED | 254 -> 328
+/evidence/nothingBehindIt|position|partly/P0 | CHANGED | 360 -> 356
+/evidence/nothingBehindIt|position|partly/P1 | CHANGED | 136 -> 140
+/evidence/nothingBehindIt|position|partly/P2 | CHANGED | 406 -> 398
+/evidence/nothingBehindIt|position|partly/P3 | CHANGED | 95 -> 104
+/evidence/partly/exposedBefore | CHANGED | 91 -> 90
+/evidence/partly/nothingBehindIt | CHANGED | 997 -> 998
+/h1/cardsDeliveredAtAPause/pastThePeak | CHANGED | 353 -> 350
+/h1/deliveredBySituation/P0 | CHANGED | 503 -> 476
+/h1/deliveredBySituation/S1 | CHANGED | 125 -> 150
+/h1/deliveredBySituation/S2 | CHANGED | 409 -> 422
+/h1/deliveredBySituation/S4 | CHANGED | 305 -> 295
+/h1/deliveredBySituation/S7 | CHANGED | 266 -> 250
+/h1/deliveredBySituation/S9b | CHANGED | 322 -> 318
+/h1/heldOfferedAtTheNextEntry | CHANGED | 96 -> 109
+/h1/heldToTheNextEntry | CHANGED | 556 -> 577
+/h1/s2/narrowAdded | CHANGED | 296 -> 292
+/h1/s2/narrowRemoved | CHANGED | 287 -> 283
+/h1/s2/pageTestOut/in-part-only | CHANGED | 313 -> 244
+/h1/signs/s7Candidates | CHANGED | 888 -> 883
+/h1/signs/s7Delivered | CHANGED | 266 -> 250
+/kindPaths/condition/followed (best P4) | CHANGED | 39 -> 44
+/kindPaths/condition/followed (best P5) | CHANGED | 93 -> 90
+/kindPaths/condition/left at P3 | CHANGED | 70 -> 68
+/kindPaths/effect/followed (best P4) | CHANGED | 46 -> 44
+/kindPaths/effect/followed (best P5) | CHANGED | 68 -> 70
+/kindPaths/interaction/followed (best P4) | CHANGED | 42 -> 47
+/kindPaths/interaction/followed (best P5) | CHANGED | 66 -> 61
+/kindPaths/mechanism/followed (best P4) | CHANGED | 39 -> 38
+/kindPaths/mechanism/followed (best P5) | CHANGED | 47 -> 44
+/kindPaths/mechanism/left at P3 | CHANGED | 129 -> 133
+/kindPaths/whole/followed (best P4) | CHANGED | 51 -> 68
+/kindPaths/whole/followed (best P5) | CHANGED | 6 -> 9
+/kindPaths/whole/left at P3 | CHANGED | 121 -> 101
+/pageClaims/a5p4 | REMOVED | ["ST-F-001", "ST-F-002", "ST-F-004", "ST-F-005", "ST-F-006", "ST-F-008", "ST-F-009", "ST-F-010", "ST-F-011", "ST-F-014", "ST-F-015", "ST-F-019", "ST-F-020", "ST-F-021", "ST-F-023", "ST-F-026", "ST-F-027", "ST-F-028", "ST-F-029", "ST-F-030", "ST-F-031", "ST-F-032"]
+/perStudent/delivered/hist/1 | CHANGED | 21 -> 19
+/perStudent/delivered/hist/2 | CHANGED | 25 -> 26
+/perStudent/delivered/hist/3 | CHANGED | 14 -> 11
+/perStudent/delivered/hist/5 | CHANGED | 172 -> 176
+/perStudent/delivered/max | CHANGED | 22 -> 21
+/perStudent/delivered/median | CHANGED | 5 -> 6
+/perStudent/delivered/sum | CHANGED | 1930 -> 1911
+/perStudent/situations/max | CHANGED | 253 -> 246
+/perStudent/situations/median | CHANGED | 24 -> 25
+/perStudent/situations/sum | CHANGED | 9300 -> 9313
+/periodClaimsWithArms | CHANGED | 209 -> 243
+/positionsAtExit/a5p2/ST-F-028/P2 | CHANGED | 41 -> 40
+/positionsAtExit/a5p2/ST-F-028/P4 | CHANGED | 2 -> 3
+/positionsAtExit/a5p4/ST-F-001/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-001/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-001/P2 | REMOVED | 82
+/positionsAtExit/a5p4/ST-F-001/P3 | REMOVED | 12
+/positionsAtExit/a5p4/ST-F-001/P4 | REMOVED | 4
+/positionsAtExit/a5p4/ST-F-002/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-002/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-002/P2 | REMOVED | 82
+/positionsAtExit/a5p4/ST-F-002/P3 | REMOVED | 12
+/positionsAtExit/a5p4/ST-F-002/P4 | REMOVED | 4
+/positionsAtExit/a5p4/ST-F-004/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-004/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-004/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-004/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-005/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-005/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-005/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-005/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-006/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-006/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-006/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-006/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-008/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-008/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-008/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-008/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-009/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-009/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-009/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-009/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-010/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-010/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-010/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-010/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-011/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-011/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-011/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-011/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-014/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-014/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-014/P2 | REMOVED | 83
+/positionsAtExit/a5p4/ST-F-014/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-014/P6 | REMOVED | 1
+/positionsAtExit/a5p4/ST-F-015/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-015/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-015/P2 | REMOVED | 74
+/positionsAtExit/a5p4/ST-F-015/P3 | REMOVED | 12
+/positionsAtExit/a5p4/ST-F-015/P4 | REMOVED | 12
+/positionsAtExit/a5p4/ST-F-019/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-019/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-019/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-019/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-020/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-020/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-020/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-020/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-021/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-021/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-021/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-021/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-023/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-023/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-023/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-023/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-026/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-026/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-026/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-026/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-027/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-027/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-027/P2 | REMOVED | 36
+/positionsAtExit/a5p4/ST-F-027/P3 | REMOVED | 10
+/positionsAtExit/a5p4/ST-F-027/P4 | REMOVED | 46
+/positionsAtExit/a5p4/ST-F-027/P5 | REMOVED | 3
+/positionsAtExit/a5p4/ST-F-027/P6 | REMOVED | 3
+/positionsAtExit/a5p4/ST-F-028/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-028/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-028/P2 | REMOVED | 36
+/positionsAtExit/a5p4/ST-F-028/P3 | REMOVED | 9
+/positionsAtExit/a5p4/ST-F-028/P4 | REMOVED | 50
+/positionsAtExit/a5p4/ST-F-028/P5 | REMOVED | 3
+/positionsAtExit/a5p4/ST-F-029/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-029/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-029/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-029/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-030/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-030/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-030/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-030/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-031/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-031/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-031/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-031/P3 | REMOVED | 14
+/positionsAtExit/a5p4/ST-F-032/P0 | REMOVED | 127
+/positionsAtExit/a5p4/ST-F-032/P1 | REMOVED | 25
+/positionsAtExit/a5p4/ST-F-032/P2 | REMOVED | 84
+/positionsAtExit/a5p4/ST-F-032/P3 | REMOVED | 14
+/positionsAtExit/a5p5/ST-F-001/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-001/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-001/P2 | CHANGED | 116 -> 90
+/positionsAtExit/a5p5/ST-F-001/P3 | CHANGED | 28 -> 63
+/positionsAtExit/a5p5/ST-F-001/P4 | CHANGED | 5 -> 7
+/positionsAtExit/a5p5/ST-F-002/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-002/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-002/P2 | CHANGED | 116 -> 90
+/positionsAtExit/a5p5/ST-F-002/P3 | CHANGED | 28 -> 63
+/positionsAtExit/a5p5/ST-F-002/P4 | CHANGED | 5 -> 7
+/positionsAtExit/a5p5/ST-F-004/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-004/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-004/P2 | CHANGED | 122 -> 96
+/positionsAtExit/a5p5/ST-F-004/P3 | CHANGED | 29 -> 66
+/positionsAtExit/a5p5/ST-F-005/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-005/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-005/P2 | CHANGED | 122 -> 96
+/positionsAtExit/a5p5/ST-F-005/P3 | CHANGED | 29 -> 66
+/positionsAtExit/a5p5/ST-F-006/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-006/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-006/P2 | CHANGED | 122 -> 96
+/positionsAtExit/a5p5/ST-F-006/P3 | CHANGED | 29 -> 66
+/positionsAtExit/a5p5/ST-F-008/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-008/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-008/P2 | CHANGED | 122 -> 96
+/positionsAtExit/a5p5/ST-F-008/P3 | CHANGED | 29 -> 66
+/positionsAtExit/a5p5/ST-F-009/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-009/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-009/P2 | CHANGED | 122 -> 96
+/positionsAtExit/a5p5/ST-F-009/P3 | CHANGED | 28 -> 66
+/positionsAtExit/a5p5/ST-F-009/P4 | REMOVED | 1
+/positionsAtExit/a5p5/ST-F-010/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-010/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-010/P2 | CHANGED | 121 -> 95
+/positionsAtExit/a5p5/ST-F-010/P3 | CHANGED | 29 -> 66
+/positionsAtExit/a5p5/ST-F-010/P4 | ADDED | 1
+/positionsAtExit/a5p5/ST-F-010/P5 | REMOVED | 1
+/positionsAtExit/a5p5/ST-F-011/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-011/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-011/P2 | CHANGED | 122 -> 96
+/positionsAtExit/a5p5/ST-F-011/P3 | CHANGED | 29 -> 66
+/positionsAtExit/a5p5/ST-F-014/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-014/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-014/P2 | CHANGED | 122 -> 95
+/positionsAtExit/a5p5/ST-F-014/P3 | CHANGED | 29 -> 66
+/positionsAtExit/a5p5/ST-F-014/P6 | ADDED | 1
+/positionsAtExit/a5p5/ST-F-015/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-015/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-015/P2 | CHANGED | 114 -> 85
+/positionsAtExit/a5p5/ST-F-015/P3 | CHANGED | 29 -> 59
+/positionsAtExit/a5p5/ST-F-015/P4 | CHANGED | 6 -> 16
+/positionsAtExit/a5p5/ST-F-019/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-019/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-019/P2 | CHANGED | 114 -> 92
+/positionsAtExit/a5p5/ST-F-019/P3 | CHANGED | 23 -> 58
+/positionsAtExit/a5p5/ST-F-019/P4 | CHANGED | 5 -> 4
+/positionsAtExit/a5p5/ST-F-019/P5 | CHANGED | 9 -> 8
+/positionsAtExit/a5p5/ST-F-020/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-020/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-020/P2 | CHANGED | 118 -> 95
+/positionsAtExit/a5p5/ST-F-020/P3 | CHANGED | 29 -> 63
+/positionsAtExit/a5p5/ST-F-021/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-021/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-021/P2 | CHANGED | 99 -> 91
+/positionsAtExit/a5p5/ST-F-021/P3 | CHANGED | 22 -> 50
+/positionsAtExit/a5p5/ST-F-021/P4 | CHANGED | 15 -> 10
+/positionsAtExit/a5p5/ST-F-021/P5 | CHANGED | 15 -> 11
+/positionsAtExit/a5p5/ST-F-023/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-023/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-023/P2 | CHANGED | 118 -> 95
+/positionsAtExit/a5p5/ST-F-023/P3 | CHANGED | 29 -> 63
+/positionsAtExit/a5p5/ST-F-026/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-026/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-026/P2 | CHANGED | 122 -> 96
+/positionsAtExit/a5p5/ST-F-026/P3 | CHANGED | 29 -> 66
+/positionsAtExit/a5p5/ST-F-027/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-027/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-027/P2 | CHANGED | 120 -> 63
+/positionsAtExit/a5p5/ST-F-027/P3 | CHANGED | 29 -> 27
+/positionsAtExit/a5p5/ST-F-027/P4 | CHANGED | 2 -> 64
+/positionsAtExit/a5p5/ST-F-027/P5 | ADDED | 5
+/positionsAtExit/a5p5/ST-F-027/P6 | ADDED | 3
+/positionsAtExit/a5p5/ST-F-028/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-028/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-028/P2 | CHANGED | 117 -> 60
+/positionsAtExit/a5p5/ST-F-028/P3 | CHANGED | 27 -> 25
+/positionsAtExit/a5p5/ST-F-028/P4 | CHANGED | 5 -> 69
+/positionsAtExit/a5p5/ST-F-028/P5 | CHANGED | 2 -> 8
+/positionsAtExit/a5p5/ST-F-029/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-029/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-029/P2 | CHANGED | 65 -> 83
+/positionsAtExit/a5p5/ST-F-029/P3 | CHANGED | 16 -> 34
+/positionsAtExit/a5p5/ST-F-029/P4 | CHANGED | 31 -> 18
+/positionsAtExit/a5p5/ST-F-029/P5 | CHANGED | 39 -> 27
+/positionsAtExit/a5p5/ST-F-030/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-030/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-030/P2 | CHANGED | 114 -> 92
+/positionsAtExit/a5p5/ST-F-030/P3 | CHANGED | 23 -> 58
+/positionsAtExit/a5p5/ST-F-030/P4 | CHANGED | 5 -> 4
+/positionsAtExit/a5p5/ST-F-030/P5 | CHANGED | 9 -> 8
+/positionsAtExit/a5p5/ST-F-031/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-031/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-031/P2 | CHANGED | 92 -> 83
+/positionsAtExit/a5p5/ST-F-031/P3 | CHANGED | 19 -> 44
+/positionsAtExit/a5p5/ST-F-031/P4 | CHANGED | 20 -> 22
+/positionsAtExit/a5p5/ST-F-031/P5 | CHANGED | 20 -> 13
+/positionsAtExit/a5p5/ST-F-032/P0 | CHANGED | 87 -> 92
+/positionsAtExit/a5p5/ST-F-032/P1 | CHANGED | 44 -> 38
+/positionsAtExit/a5p5/ST-F-032/P2 | CHANGED | 122 -> 96
+/positionsAtExit/a5p5/ST-F-032/P3 | CHANGED | 28 -> 66
+/positionsAtExit/a5p5/ST-F-032/P4 | REMOVED | 1
+/priorityDelivered/offer-first-run-P0/delivered | CHANGED | 458 -> 438
+/priorityDelivered/point-display-S4/delivered | CHANGED | 263 -> 249
+/priorityDelivered/point-slider-S1/delivered | CHANGED | 117 -> 132
+/priorityDelivered/pose-card-S7/delivered | CHANGED | 180 -> 166
+/priorityDelivered/revisit-S9b/delivered | CHANGED | 370 -> 372
+/priorityDelivered/suggest-S2/delivered | CHANGED | 325 -> 328
+/priorityPerVisit/hist/0 | CHANGED | 2066 -> 2077
+/priorityPerVisit/hist/1 | CHANGED | 955 -> 961
+/priorityPerVisit/hist/2 | CHANGED | 379 -> 362
+/priorityPerVisit/sum | CHANGED | 1713 -> 1685
+/s4Variant/proposed/fires | CHANGED | 1648 -> 1637
+/s4Variant/proposed/visits | CHANGED | 469 -> 463
+/s4Variant/refined/fires | CHANGED | 829 -> 780
+/s4Variant/refined/visits | CHANGED | 307 -> 288
+/seenHow/a5p2/cut | CHANGED | 12 -> 13
+/seenHow/a5p2/natural end | CHANGED | 63 -> 64
+/seenHow/a5p4/cut | REMOVED | 9
+/seenHow/a5p4/natural end | REMOVED | 222
+/seenHow/a5p5/cut | CHANGED | 174 -> 180
+/seenHow/a5p5/natural end | CHANGED | 177 -> 373
+/seenHow/a5p5/pause | CHANGED | 200 -> 127
+/situations/a5p2/S7/fires | CHANGED | 13 -> 15
+/situations/a5p2/S7/students | CHANGED | 6 -> 7
+/situations/a5p2/S7/visits | CHANGED | 6 -> 7
+/situations/a5p4/P0 (no run yet, after a first act)/fires | REMOVED | 129
+/situations/a5p4/P0 (no run yet, after a first act)/students | REMOVED | 129
+/situations/a5p4/P0 (no run yet, after a first act)/visits | REMOVED | 129
+/situations/a5p4/S1 (left open, acted on at return)/fires | REMOVED | 13
+/situations/a5p4/S1 (left open, acted on at return)/students | REMOVED | 8
+/situations/a5p4/S1 (left open, acted on at return)/visits | REMOVED | 13
+/situations/a5p4/S1/fires | REMOVED | 10
+/situations/a5p4/S1/students | REMOVED | 9
+/situations/a5p4/S1/visits | REMOVED | 9
+/situations/a5p4/S2/fires | REMOVED | 5
+/situations/a5p4/S2/students | REMOVED | 5
+/situations/a5p4/S2/visits | REMOVED | 5
+/situations/a5p4/S3/fires | REMOVED | 19
+/situations/a5p4/S3/students | REMOVED | 14
+/situations/a5p4/S3/visits | REMOVED | 19
+/situations/a5p4/S4/fires | REMOVED | 4
+/situations/a5p4/S4/students | REMOVED | 4
+/situations/a5p4/S4/visits | REMOVED | 4
+/situations/a5p4/S5/fires | REMOVED | 20
+/situations/a5p4/S5/students | REMOVED | 19
+/situations/a5p4/S5/visits | REMOVED | 19
+/situations/a5p4/S6/fires | REMOVED | 3
+/situations/a5p4/S6/students | REMOVED | 2
+/situations/a5p4/S6/visits | REMOVED | 2
+/situations/a5p4/S7/fires | REMOVED | 223
+/situations/a5p4/S7/students | REMOVED | 54
+/situations/a5p4/S7/visits | REMOVED | 55
+/situations/a5p4/S8/fires | REMOVED | 109
+/situations/a5p4/S8/students | REMOVED | 41
+/situations/a5p4/S8/visits | REMOVED | 41
+/situations/a5p4/S9b/fires | REMOVED | 4
+/situations/a5p4/S9b/students | REMOVED | 4
+/situations/a5p4/S9b/visits | REMOVED | 4
+/situations/a5p4/left a run open, not past the peak/fires | REMOVED | 42
+/situations/a5p4/left a run open, not past the peak/students | REMOVED | 30
+/situations/a5p4/left a run open, not past the peak/visits | REMOVED | 42
+/situations/a5p5/P0 (no run yet, after a first act)/fires | CHANGED | 233 -> 237
+/situations/a5p5/P0 (no run yet, after a first act)/students | CHANGED | 218 -> 216
+/situations/a5p5/P0 (no run yet, after a first act)/visits | CHANGED | 233 -> 237
+/situations/a5p5/S1 (left open, acted on at return)/fires | CHANGED | 11 -> 49
+/situations/a5p5/S1 (left open, acted on at return)/students | CHANGED | 7 -> 27
+/situations/a5p5/S1 (left open, acted on at return)/visits | CHANGED | 11 -> 49
+/situations/a5p5/S1/fires | CHANGED | 67 -> 74
+/situations/a5p5/S1/students | CHANGED | 47 -> 50
+/situations/a5p5/S1/visits | CHANGED | 48 -> 58
+/situations/a5p5/S2/fires | CHANGED | 274 -> 332
+/situations/a5p5/S2/students | CHANGED | 122 -> 137
+/situations/a5p5/S2/visits | CHANGED | 127 -> 175
+/situations/a5p5/S3/fires | CHANGED | 39 -> 106
+/situations/a5p5/S3/students | CHANGED | 29 -> 68
+/situations/a5p5/S3/visits | CHANGED | 39 -> 106
+/situations/a5p5/S4/fires | CHANGED | 185 -> 141
+/situations/a5p5/S4/students | CHANGED | 59 -> 44
+/situations/a5p5/S4/visits | CHANGED | 62 -> 47
+/situations/a5p5/S5/fires | CHANGED | 10 -> 33
+/situations/a5p5/S5/students | CHANGED | 8 -> 28
+/situations/a5p5/S5/visits | CHANGED | 8 -> 31
+/situations/a5p5/S6/fires | CHANGED | 4 -> 11
+/situations/a5p5/S6/students | CHANGED | 2 -> 7
+/situations/a5p5/S6/visits | CHANGED | 2 -> 7
+/situations/a5p5/S7/fires | CHANGED | 380 -> 565
+/situations/a5p5/S7/students | CHANGED | 85 -> 105
+/situations/a5p5/S7/visits | CHANGED | 90 -> 135
+/situations/a5p5/S8/fires | CHANGED | 78 -> 216
+/situations/a5p5/S8/students | CHANGED | 37 -> 77
+/situations/a5p5/S8/visits | CHANGED | 37 -> 89
+/situations/a5p5/S9/fires | ADDED | 1
+/situations/a5p5/S9/students | ADDED | 1
+/situations/a5p5/S9/visits | ADDED | 1
+/situations/a5p5/S9b/fires | CHANGED | 160 -> 101
+/situations/a5p5/S9b/students | CHANGED | 23 -> 28
+/situations/a5p5/S9b/visits | CHANGED | 26 -> 32
+/situations/a5p5/left a run open, not past the peak/fires | CHANGED | 73 -> 106
+/situations/a5p5/left a run open, not past the peak/students | CHANGED | 65 -> 73
+/situations/a5p5/left a run open, not past the peak/visits | CHANGED | 73 -> 106
+/situations/all/P0 (no run yet, after a first act)/fires | CHANGED | 1730 -> 1605
+/situations/all/P0 (no run yet, after a first act)/visits | CHANGED | 1730 -> 1605
+/situations/all/S1 (left open, acted on at return)/fires | CHANGED | 166 -> 191
+/situations/all/S1 (left open, acted on at return)/students | CHANGED | 83 -> 92
+/situations/all/S1 (left open, acted on at return)/visits | CHANGED | 166 -> 191
+/situations/all/S1/fires | CHANGED | 912 -> 909
+/situations/all/S1/students | CHANGED | 199 -> 198
+/situations/all/S1/visits | CHANGED | 525 -> 526
+/situations/all/S2/fires | CHANGED | 2244 -> 2297
+/situations/all/S2/visits | CHANGED | 983 -> 1026
+/situations/all/S3/fires | CHANGED | 483 -> 531
+/situations/all/S3/students | CHANGED | 209 -> 211
+/situations/all/S3/visits | CHANGED | 483 -> 531
+/situations/all/S4/fires | CHANGED | 647 -> 599
+/situations/all/S4/students | CHANGED | 153 -> 147
+/situations/all/S4/visits | CHANGED | 307 -> 288
+/situations/all/S5/fires | CHANGED | 349 -> 352
+/situations/all/S5/students | CHANGED | 137 -> 140
+/situations/all/S5/visits | CHANGED | 257 -> 261
+/situations/all/S6/fires | CHANGED | 102 -> 106
+/situations/all/S6/students | CHANGED | 70 -> 71
+/situations/all/S6/visits | CHANGED | 78 -> 81
+/situations/all/S7/fires | CHANGED | 1534 -> 1498
+/situations/all/S7/students | CHANGED | 166 -> 169
+/situations/all/S7/visits | CHANGED | 395 -> 386
+/situations/all/S8/fires | CHANGED | 1895 -> 1924
+/situations/all/S8/visits | CHANGED | 1055 -> 1066
+/situations/all/S9/fires | CHANGED | 30 -> 31
+/situations/all/S9/students | CHANGED | 12 -> 13
+/situations/all/S9/visits | CHANGED | 16 -> 17
+/situations/all/S9b/fires | CHANGED | 938 -> 875
+/situations/all/S9b/students | CHANGED | 163 -> 164
+/situations/all/S9b/visits | CHANGED | 443 -> 445
+/situations/all/left a run open, not past the peak/fires | CHANGED | 836 -> 827
+/situations/all/left a run open, not past the peak/visits | CHANGED | 836 -> 827
+/stanceCoverage/offPage | CHANGED | 2956 -> 2942
+/stanceCoverage/onPage | CHANGED | 1653 -> 1667
+/statedNothing/a5p4/ST-F-014 | REMOVED | 37
+/statedNothing/a5p4/ST-F-027 | REMOVED | 30
+/statedNothing/a5p5/ST-F-014 | CHANGED | 18 -> 55
+/statedNothing/a5p5/ST-F-019 | CHANGED | 16 -> 17
+/statedNothing/a5p5/ST-F-026 | CHANGED | 13 -> 14
+/statedNothing/a5p5/ST-F-027 | ADDED | 34
+/statedNothing/a5p5/ST-F-028 | CHANGED | 8 -> 9
+/statedNothing/a5p5/ST-F-031 | CHANGED | 10 -> 11
+/studentsPerPage/a5p4 | REMOVED | 250
+/studentsPerPage/a5p5 | CHANGED | 282 -> 292
+/triggers/a5p2/seen-enough/fires | CHANGED | 101 -> 103
+/triggers/a5p4/page-entered/fires | REMOVED | 318
+/triggers/a5p4/page-entered/students | REMOVED | 250
+/triggers/a5p4/page-entered/visits | REMOVED | 318
+/triggers/a5p4/page-left/fires | REMOVED | 318
+/triggers/a5p4/page-left/students | REMOVED | 250
+/triggers/a5p4/page-left/visits | REMOVED | 318
+/triggers/a5p4/paused-past-peak/fires | REMOVED | 54
+/triggers/a5p4/paused-past-peak/students | REMOVED | 38
+/triggers/a5p4/paused-past-peak/visits | REMOVED | 40
+/triggers/a5p4/returned/fires | REMOVED | 68
+/triggers/a5p4/returned/students | REMOVED | 36
+/triggers/a5p4/returned/visits | REMOVED | 68
+/triggers/a5p4/run-cut, a condition met/fires | REMOVED | 8
+/triggers/a5p4/run-cut, a condition met/students | REMOVED | 7
+/triggers/a5p4/run-cut, a condition met/visits | REMOVED | 7
+/triggers/a5p4/run-cut/fires | REMOVED | 18
+/triggers/a5p4/run-cut/students | REMOVED | 14
+/triggers/a5p4/run-cut/visits | REMOVED | 14
+/triggers/a5p4/run-ended/fires | REMOVED | 67
+/triggers/a5p4/run-ended/students | REMOVED | 65
+/triggers/a5p4/run-ended/visits | REMOVED | 65
+/triggers/a5p4/run-started/fires | REMOVED | 145
+/triggers/a5p4/run-started/students | REMOVED | 123
+/triggers/a5p4/run-started/visits | REMOVED | 123
+/triggers/a5p4/seen-enough/fires | REMOVED | 231
+/triggers/a5p4/seen-enough/students | REMOVED | 58
+/triggers/a5p4/seen-enough/visits | REMOVED | 59
+/triggers/a5p4/stance-given/fires | REMOVED | 120
+/triggers/a5p4/stance-given/students | REMOVED | 44
+/triggers/a5p4/stance-given/visits | REMOVED | 44
+/triggers/a5p5/page-entered/fires | CHANGED | 376 -> 694
+/triggers/a5p5/page-entered/students | CHANGED | 282 -> 292
+/triggers/a5p5/page-entered/visits | CHANGED | 376 -> 694
+/triggers/a5p5/page-left/fires | CHANGED | 376 -> 694
+/triggers/a5p5/page-left/students | CHANGED | 282 -> 292
+/triggers/a5p5/page-left/visits | CHANGED | 376 -> 694
+/triggers/a5p5/paused-past-peak/fires | CHANGED | 188 -> 212
+/triggers/a5p5/paused-past-peak/students | CHANGED | 86 -> 87
+/triggers/a5p5/paused-past-peak/visits | CHANGED | 90 -> 117
+/triggers/a5p5/returned/fires | CHANGED | 94 -> 402
+/triggers/a5p5/returned/students | CHANGED | 52 -> 246
+/triggers/a5p5/returned/visits | CHANGED | 94 -> 402
+/triggers/a5p5/run-cut, a condition met/fires | CHANGED | 149 -> 142
+/triggers/a5p5/run-cut, a condition met/students | CHANGED | 58 -> 61
+/triggers/a5p5/run-cut, a condition met/visits | CHANGED | 61 -> 66
+/triggers/a5p5/run-cut/students | CHANGED | 78 -> 77
+/triggers/a5p5/run-cut/visits | CHANGED | 81 -> 89
+/triggers/a5p5/run-ended/fires | CHANGED | 99 -> 143
+/triggers/a5p5/run-ended/students | CHANGED | 78 -> 103
+/triggers/a5p5/run-ended/visits | CHANGED | 80 -> 125
+/triggers/a5p5/run-started/fires | CHANGED | 438 -> 473
+/triggers/a5p5/run-started/students | CHANGED | 195 -> 200
+/triggers/a5p5/run-started/visits | CHANGED | 203 -> 270
+/triggers/a5p5/seen-enough/fires | CHANGED | 551 -> 680
+/triggers/a5p5/seen-enough/students | CHANGED | 85 -> 107
+/triggers/a5p5/seen-enough/visits | CHANGED | 90 -> 139
+/triggers/a5p5/stance-given/fires | CHANGED | 80 -> 236
+/triggers/a5p5/stance-given/students | CHANGED | 37 -> 82
+/triggers/a5p5/stance-given/visits | CHANGED | 37 -> 94
+/triggers/all/paused-past-peak/fires | CHANGED | 1659 -> 1629
+/triggers/all/paused-past-peak/visits | CHANGED | 821 -> 808
+/triggers/all/returned/fires | CHANGED | 885 -> 1125
+/triggers/all/returned/students | CHANGED | 204 -> 268
+/triggers/all/returned/visits | CHANGED | 885 -> 1125
+/triggers/all/run-cut, a condition met/fires | CHANGED | 1411 -> 1396
+/triggers/all/run-cut, a condition met/students | CHANGED | 204 -> 205
+/triggers/all/run-cut, a condition met/visits | CHANGED | 706 -> 704
+/triggers/all/run-cut/fires | CHANGED | 2323 -> 2305
+/triggers/all/run-cut/visits | CHANGED | 973 -> 967
+/triggers/all/run-ended/fires | CHANGED | 1071 -> 1048
+/triggers/all/run-ended/visits | CHANGED | 754 -> 734
+/triggers/all/run-started/fires | CHANGED | 4586 -> 4476
+/triggers/all/run-started/visits | CHANGED | 1849 -> 1793
+/triggers/all/seen-enough/fires | CHANGED | 2818 -> 2718
+/triggers/all/seen-enough/students | CHANGED | 189 -> 191
+/triggers/all/seen-enough/visits | CHANGED | 651 -> 641
+/triggers/all/stance-given/fires | CHANGED | 2176 -> 2212
+/triggers/all/stance-given/visits | CHANGED | 1187 -> 1200
+/visitsPerPage/a5p4 | REMOVED | 318
+/visitsPerPage/a5p5 | CHANGED | 376 -> 694
+/why/answers|partly/onSimulationPage | CHANGED | 870 -> 884
+/why/byPosition|partly/P0 | CHANGED | 369 -> 365
+/why/byPosition|partly/P1 | CHANGED | 138 -> 142
+/why/byPosition|partly/P2 | CHANGED | 433 -> 422
+/why/byPosition|partly/P3 | CHANGED | 97 -> 109
+/why/byPosition|partly/P5 | CHANGED | 13 -> 12

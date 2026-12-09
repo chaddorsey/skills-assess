@@ -3,7 +3,7 @@
 // a3p4, a4p5, a4p7, a5p2, a5p4, a5p5 (the flood curriculum's `pageOrder`), between runs only (by flood's own run
 // lifecycle, the facts member's `runOpen`), behind `nextpage=1`, with the existing words. The control is the one
 // wildfire has (features/page-change.ts); wildfire's own tests (page-change.test.ts) are unedited.
-import { FLOOD_PAGE_IDS } from "@hazbot/contracts";
+import { FLOOD_LIVE_PAGE_IDS, FLOOD_PAGE_IDS, FLOOD_RETIRED_PAGES } from "@hazbot/contracts";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createRecord, type EvidenceRecord } from "../evidence/record";
 import { createMemoryStore } from "../evidence/store";
@@ -42,10 +42,16 @@ beforeEach(() => {
 });
 
 describe("flood's page order (OD10)", () => {
-  it("is Concord's order, the flood curriculum's pageOrder, the nine curriculum pages; the open page is not in it", () => {
-    expect([...FLOOD_PAGE_ORDER]).toEqual(["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"]);
+  // Plan 020, unit PA3 (named edit; was the nine pages, equal to FLOOD_PAGE_IDS): a4p7 and a5p4 are retired into a4p5
+  // and a5p5 (FLOOD_RETIRED_PAGES), so the order is Concord's without them (FLOOD_LIVE_PAGE_IDS): Next page goes from
+  // a4p5 to a5p2 and from a5p2 to a5p5.
+  it("is Concord's order, the flood curriculum's pageOrder, the seven pages served (PA3); the open page is not in it", () => {
+    expect([...FLOOD_PAGE_ORDER]).toEqual(["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5"]);
     expect(curriculumOf("flooding-model")!.pageOrder).toBe(FLOOD_PAGE_ORDER);
-    expect([...FLOOD_PAGE_ORDER]).toEqual([...FLOOD_PAGE_IDS]);
+    expect([...FLOOD_PAGE_ORDER]).toEqual([...FLOOD_LIVE_PAGE_IDS]);
+    expect([...FLOOD_PAGE_ORDER]).toEqual(FLOOD_PAGE_IDS.filter((id) => !(id in FLOOD_RETIRED_PAGES)));
+    expect(nextPage("flooding-model", "a4p5")).toBe("a5p2");
+    expect(nextPage("flooding-model", "a5p2")).toBe("a5p5");
     for (const id of FLOOD_PAGE_ORDER) expect(floodAdapter.pages.list.some((p) => p.id === id), id).toBe(true);
     const pairs = FLOOD_PAGE_ORDER.slice(0, -1).map((p) => [p, nextPage("flooding-model", p)]);
     expect(pairs).toEqual(FLOOD_PAGE_ORDER.slice(0, -1).map((p, i) => [p, FLOOD_PAGE_ORDER[i + 1]]));

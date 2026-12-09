@@ -21,9 +21,17 @@
 //  - Not modelled: resource offers (R-resource), glosses, tours, the opening, the ladder's rungs after its first point.
 //    The browser half (apps/activity/e2e/pa0-path-audit.spec.ts) records those.
 // Writes tools/audit/out/paths-offline.json and prints a compact log.
+//
+// Plan 020, unit PA3 (the page combines; docs/completion/020-PA3.md, "Hazbot's budget"): a4p7 and a5p4 are retired into
+// a4p5 and a5p5 (contracts FLOOD_RETIRED_PAGES). PATHS is the seven pages served; a combined page's intended path is the
+// UNION of the two pages' (a4p5's runs then a4p7's; a5p4's then a5p5's), its extras likewise. The section `pa3:` also
+// plays each OLD separate path, alone, on the page that now serves it (PA3_SEPARATE), so a combined page's cards can be
+// compared with the two old pages' (the "before" counts are this file's output at flood-engine 880956d, before PA3). A
+// run's curve is looked up under its page, else under a page retired into it (curveOf), so a4p7's and a5p4's measured
+// curves still apply to their runs on the combined page. Was: the nine pages.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { it } from "vitest";
-import { FLOOD_CLAIM_MAP, FLOOD_LEVEE_BANKS, FLOOD_STATEMENTS, FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_LEVEE_BANKS, FLOOD_RETIRED_PAGES, FLOOD_STATEMENTS, FLOOD_TRIADS, type EvidenceEntry } from "@hazbot/contracts";
 import { createFloodScaffold, type FloodDecision } from "../../apps/activity/src/engine/external/flood-scheduler";
 import { LiveRecord, curveSeries } from "../../apps/activity/src/sims/flooding-model/seen-enough.testkit";
 import { onPage } from "../../apps/activity/src/curricula/open-pages";
@@ -76,23 +84,20 @@ export const PATHS: readonly PagePath[] = [
     intended: [{ rain: "heavy", storm: 3, water: "high", note: "PAGES.md 1217: heavy, long, high (the past run is a snapshot picture, not a run)" }],
     extra: [{ rain: "heavy", storm: 3, water: "medium", note: "variation: water medium" }],
   },
+  // PA3: the combined a4p5 (a4p7 retired into it): a4p5's intended runs, then a4p7's; the extras of both.
   {
     page: "a4p5",
     period: "present",
     intended: [
       { rain: "heavy", storm: 3, water: "high", note: "PAGES.md 1657: heavy, long, high, no levees" },
       { rain: "heavy", storm: 3, water: "high", levees: "bank0", note: "PAGES.md 1665, 1685: levees to protect the hospital (one bank)" },
+      { rain: "heavy", storm: 3, water: "medium", note: "(a4p7) PAGES.md 1791: heavy, long, medium, no levees" },
+      { rain: "heavy", storm: 3, water: "medium", levees: "bank1", note: "(a4p7) PAGES.md 1813: levees on the Retirement Village side" },
     ],
-    extra: [{ rain: "heavy", storm: 3, water: "high", levees: "bank0-other", note: "PAGES.md 1697: levees at another place" }],
-  },
-  {
-    page: "a4p7",
-    period: "present",
-    intended: [
-      { rain: "heavy", storm: 3, water: "medium", note: "PAGES.md 1791: heavy, long, medium, no levees" },
-      { rain: "heavy", storm: 3, water: "medium", levees: "bank1", note: "PAGES.md 1813: levees on the Retirement Village side" },
+    extra: [
+      { rain: "heavy", storm: 3, water: "high", levees: "bank0-other", note: "PAGES.md 1697: levees at another place" },
+      { rain: "heavy", storm: 3, water: "medium", levees: "both", note: "(a4p7) PAGES.md 1807: both sides" },
     ],
-    extra: [{ rain: "heavy", storm: 3, water: "medium", levees: "both", note: "PAGES.md 1807: both sides" }],
   },
   {
     page: "a5p2",
@@ -103,18 +108,31 @@ export const PATHS: readonly PagePath[] = [
     ],
     extra: [{ rain: "extreme", storm: 3, water: "high", note: "variation: extreme, long, high (storm held: ST-F-026's design)" }],
   },
-  {
-    page: "a5p4",
-    period: "future",
-    intended: [{ rain: "heavy", storm: 3, water: "high", note: "PAGES.md 2035: heavy, long, high (Silver City is a snapshot picture)" }],
-    extra: [{ rain: "extreme", storm: 3, water: "high", note: "variation: extreme rain (extremeRain=true on a5p4)" }],
-  },
+  // PA3: the combined a5p5 (a5p4 retired into it): a5p4's intended run, then a5p5's; the extras of both.
   {
     page: "a5p5",
     period: "future",
-    intended: [{ rain: "extreme", storm: 3, water: "medium", levees: "bank0", note: "PAGES.md 2105, 2123: extreme, long, medium, 10 levees" }],
-    extra: [{ rain: "extreme", storm: 3, water: "medium", note: "variation: the same with no levees (the comparison)" }],
+    intended: [
+      { rain: "heavy", storm: 3, water: "high", note: "(a5p4) PAGES.md 2035: heavy, long, high (Silver City is a snapshot picture)" },
+      { rain: "extreme", storm: 3, water: "medium", levees: "bank0", note: "PAGES.md 2105, 2123: extreme, long, medium, 10 levees" },
+    ],
+    extra: [
+      { rain: "extreme", storm: 3, water: "high", note: "(a5p4) variation: extreme rain (extremeRain=true)" },
+      { rain: "extreme", storm: 3, water: "medium", note: "variation: the same with no levees (the comparison)" },
+    ],
   },
+];
+
+// PA3: the four old separate paths (PA0's PATHS at 880956d, verbatim), each played alone on the page that now serves it.
+const A4P5_OLD: PagePath = { page: "a4p5", period: "present", intended: PATHS.find((p) => p.page === "a4p5")!.intended.slice(0, 2), extra: PATHS.find((p) => p.page === "a4p5")!.extra.slice(0, 1) };
+const A4P7_OLD: PagePath = { page: "a4p7", period: "present", intended: PATHS.find((p) => p.page === "a4p5")!.intended.slice(2), extra: PATHS.find((p) => p.page === "a4p5")!.extra.slice(1) };
+const A5P4_OLD: PagePath = { page: "a5p4", period: "future", intended: PATHS.find((p) => p.page === "a5p5")!.intended.slice(0, 1), extra: PATHS.find((p) => p.page === "a5p5")!.extra.slice(0, 1) };
+const A5P5_OLD: PagePath = { page: "a5p5", period: "future", intended: PATHS.find((p) => p.page === "a5p5")!.intended.slice(1), extra: PATHS.find((p) => p.page === "a5p5")!.extra.slice(1) };
+export const PA3_SEPARATE: readonly { readonly was: string; readonly on: string; readonly path: PagePath }[] = [
+  { was: "a4p5", on: "a4p5", path: A4P5_OLD },
+  { was: "a4p7", on: "a4p5", path: A4P7_OLD },
+  { was: "a5p4", on: "a5p5", path: A5P4_OLD },
+  { was: "a5p5", on: "a5p5", path: A5P5_OLD },
 ];
 
 // The open page: a student who uses the time-period buttons (each map is its own view page, open:<map>).
@@ -136,8 +154,11 @@ const MEASURED: Record<string, [number, number, number] | null> = {
   "a2p1|heavy|3|high": [81, 81, 1510], "a2p6|heavy|3|high": [47, 83, 1834], "a2p1|medium|1|medium": null,
 };
 const STOP: Record<number, number> = { 1: 48, 2: 72, 3: 96, 4: 120 };
+// PA3: the pages retired into `page` (a4p7 into a4p5, a5p4 into a5p5), whose measured curves are looked up after its own.
+const retiredInto = (page: string): string[] => Object.entries(FLOOD_RETIRED_PAGES as Readonly<Record<string, string>>).filter(([, to]) => to === page).map(([from]) => from);
 function curveOf(page: string, r: Run): { curve: { from: number; peakHour: number; until: number; peak: number } | null; source: string } {
-  const key = `${page.startsWith("open:") ? "a3p4" : page}|${r.rain}|${r.storm}|${r.water}`;
+  const host = page.startsWith("open:") ? "a3p4" : page;
+  const key = [host, ...retiredInto(host)].map((p) => `${p}|${r.rain}|${r.storm}|${r.water}`).find((k) => k in MEASURED) ?? `${host}|${r.rain}|${r.storm}|${r.water}`;
   if (key in MEASURED) {
     const m = MEASURED[key]!;
     if (m === null) return { curve: null, source: "measured: never floods" };
@@ -362,11 +383,20 @@ it("offline path audit", () => {
     out["fix:time-period-buttons:fresh:a3p4"] = summarise(s.log);
   }
   {
-    const s = new Student("a5p4", "pa0-fix-buttons-a5p4");
-    s.enter("a5p4");
+    // PA3 (was on a5p4, retired into a5p5): the combined a5p5 keeps a5p4's Present button.
+    const s = new Student("a5p5", "pa0-fix-buttons-a5p5");
+    s.enter("a5p5");
     s.run("present", { rain: "heavy", storm: 3, water: "high", note: "fix: the Present button, a5p4's snapshot storm" });
     s.run("future", { rain: "heavy", storm: 3, water: "high", note: "PAGES.md 2035" });
-    out["fix:time-period-buttons:fresh:a5p4"] = summarise(s.log);
+    out["fix:time-period-buttons:fresh:a5p5"] = summarise(s.log);
+  }
+  // PA3: each OLD separate path, alone, fresh, on the page that now serves it (intended, then intended + extra).
+  for (const sep of PA3_SEPARATE) {
+    for (const extra of [false, true]) {
+      const s = new Student(sep.on, `pa3-separate-${sep.was}-${extra}`);
+      playPage(s, { ...sep.path, page: sep.on }, extra);
+      out[`pa3:separate:${sep.was}-on-${sep.on}:${extra ? "intended+extra" : "intended"}`] = summarise(s.log);
+    }
   }
   // (3) a larger budget per visit (maxMoves 4, maxCards 2): what the intended paths would then deliver.
   for (const extra of [false]) {

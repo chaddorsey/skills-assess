@@ -587,7 +587,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   host.append(root);
 
   const pageLabel = (page: string | null): string => {
-    const p = ctx.sim.pages.list.find((x) => x.id === page) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
+    const p = ctx.sim.pages.list.find((x) => x.id === (ctx.sim.pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
     if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
     return page ?? "";
   };
@@ -851,7 +851,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
 
   // ---- Plan 020, RN1: the rich card's facts, the tools and the "none match" line
   const pageParamsOf = (page: string | null): Readonly<Record<string, string>> | null => {
-    const p = ctx.sim.pages.list.find((x) => x.id === page) as { params?: Readonly<Record<string, string>> } | undefined;
+    const p = ctx.sim.pages.list.find((x) => x.id === (ctx.sim.pages.retired?.[page ?? ""] ?? page)) as { params?: Readonly<Record<string, string>> } | undefined;
     return p?.params ?? null;
   };
   const faceFactsOf = (entries: readonly EvidenceEntry[], saved: SavedEntry): RunCardFaceFacts | null => {

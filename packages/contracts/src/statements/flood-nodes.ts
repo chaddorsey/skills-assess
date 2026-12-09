@@ -281,7 +281,7 @@ export const FLOOD_IDEA_NODES = [
     procedure: false,
     shownBy: [
       {
-        page: "a4p7",
+        page: "a4p5",
         observable: "explanation phrase in ev:F:a4p7:22367, ev:F:a5p5:22392: 'no problems', 'it helps everyone'; setup pattern: levees on one bank only and no look at the opposite bank",
         predicate: null,
         skipped: "no flood predicate is written yet: the observable is carried as text and is not evaluable from the record",
@@ -514,7 +514,7 @@ export const FLOOD_IDEA_NODES = [
     procedure: false,
     shownBy: [
       {
-        page: "a4p7",
+        page: "a4p5",
         observable: "explanation phrase in ev:F:a4p7:22370: 'not sure so we should wait', 'I don't know enough'; answer choice: the lowest certainty option on ev:F:a4p7:22369",
         predicate: null,
         skipped: "no flood predicate is written yet: the observable is carried as text and is not evaluable from the record",

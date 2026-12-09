@@ -24,7 +24,7 @@
    "row": "R-card",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -62,7 +62,7 @@
    "row": "R-card",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -79,8 +79,8 @@
    "at": "run medium/2d/medium [measured: never floods]",
    "row": "R-suggest",
    "claim": "ST-F-001",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "suggest-comparison"
   }
  ],
@@ -126,8 +126,8 @@
    "at": "run heavy/1d/medium [measured: never floods]",
    "row": "R-card",
    "claim": "ST-F-005",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
@@ -136,7 +136,7 @@
    "row": "R-card",
    "claim": "ST-F-008",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -145,7 +145,7 @@
    "row": "R-suggest",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "suggest-comparison"
   },
   {
@@ -153,18 +153,27 @@
    "at": "run heavy/2d/medium [measured]",
    "row": "R-revisit",
    "claim": "ST-F-042",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "revisit-stance"
   },
   {
    "page": "a2p1",
-   "at": "run light/3d/medium [measured: never floods]",
+   "at": "run heavy/2d/medium [measured]",
    "row": "R-card",
-   "claim": "ST-F-004",
+   "claim": "ST-F-013",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p1",
@@ -172,7 +181,16 @@
    "row": "R-card",
    "claim": "ST-F-006",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run light/3d/medium [measured: never floods]",
+   "row": "R-card",
+   "claim": "ST-F-004",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
@@ -181,7 +199,7 @@
    "row": "R-display",
    "claim": "ST-F-004",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   }
  ],
@@ -227,8 +245,8 @@
    "at": "run heavy/1d/medium [measured: never floods]",
    "row": "R-card",
    "claim": "ST-F-005",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
@@ -237,7 +255,7 @@
    "row": "R-card",
    "claim": "ST-F-008",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -246,7 +264,7 @@
    "row": "R-suggest",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "suggest-comparison"
   },
   {
@@ -254,18 +272,27 @@
    "at": "run heavy/2d/medium [measured]",
    "row": "R-revisit",
    "claim": "ST-F-042",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "revisit-stance"
   },
   {
    "page": "a2p1",
-   "at": "run light/3d/medium [measured: never floods]",
+   "at": "run heavy/2d/medium [measured]",
    "row": "R-card",
-   "claim": "ST-F-004",
+   "claim": "ST-F-013",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p1",
@@ -273,7 +300,16 @@
    "row": "R-card",
    "claim": "ST-F-006",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run light/3d/medium [measured: never floods]",
+   "row": "R-card",
+   "claim": "ST-F-004",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
@@ -282,7 +318,7 @@
    "row": "R-display",
    "claim": "ST-F-004",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   }
  ],
@@ -307,6 +343,24 @@
   },
   {
    "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a2p6",
    "at": "run heavy/2d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-011",
@@ -320,8 +374,17 @@
    "row": "R-card",
    "claim": "ST-F-034",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   }
  ],
  "fresh:a2p6:intended+extra": [
@@ -345,6 +408,24 @@
   },
   {
    "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a2p6",
    "at": "run heavy/2d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-011",
@@ -358,25 +439,25 @@
    "row": "R-card",
    "claim": "ST-F-034",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
    "page": "a2p6",
-   "at": "run medium/2d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-011",
+   "at": "run heavy/2d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-013",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "revisit-stance"
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   },
   {
    "page": "a2p6",
    "at": "run medium/2d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-004",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "outcome": "refused",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
@@ -403,10 +484,28 @@
    "page": "a3p4",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
-   "claim": "ST-F-042",
-   "outcome": "refused",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
    "why": null,
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   }
  ],
  "fresh:a3p4:intended+extra": [
@@ -423,18 +522,45 @@
    "page": "a3p4",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
-   "claim": "ST-F-042",
-   "outcome": "refused",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
    "why": null,
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/medium [rule]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "suggest-comparison"
   },
   {
    "page": "a3p4",
    "at": "run heavy/3d/medium [rule]",
    "row": "R-card",
    "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -442,8 +568,8 @@
    "at": "run heavy/3d/medium [rule]",
    "row": "R-card",
    "claim": "ST-F-010",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -470,6 +596,15 @@
    "page": "a4p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
    "claim": "ST-F-042",
    "outcome": "refused",
    "why": null,
@@ -477,6 +612,15 @@
   },
   {
    "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
    "at": "run heavy/3d/high/levees:bank0 [measured]",
    "row": "R-card",
    "claim": "ST-F-019",
@@ -490,7 +634,7 @@
    "row": "R-card",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -499,7 +643,7 @@
    "row": "R-card",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -508,7 +652,7 @@
    "row": "R-card",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -526,7 +670,7 @@
    "row": "R-display",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -535,7 +679,7 @@
    "row": "R-display",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -544,7 +688,53 @@
    "row": "R-display",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-triad",
+   "claim": "ST-F-019",
+   "triad": "TR-F-12",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:triad"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-019",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-010",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   }
  ],
@@ -562,6 +752,15 @@
    "page": "a4p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
    "claim": "ST-F-042",
    "outcome": "refused",
    "why": null,
@@ -569,6 +768,15 @@
   },
   {
    "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
    "at": "run heavy/3d/high/levees:bank0 [measured]",
    "row": "R-card",
    "claim": "ST-F-019",
@@ -582,7 +790,7 @@
    "row": "R-card",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -591,7 +799,7 @@
    "row": "R-card",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -600,7 +808,7 @@
    "row": "R-card",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -618,7 +826,7 @@
    "row": "R-display",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -627,7 +835,7 @@
    "row": "R-display",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -636,7 +844,53 @@
    "row": "R-display",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-triad",
+   "claim": "ST-F-019",
+   "triad": "TR-F-12",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:triad"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-019",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-010",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -645,26 +899,16 @@
    "row": "R-revisit",
    "claim": "ST-F-019",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "revisit-stance"
   },
   {
    "page": "a4p5",
    "at": "run heavy/3d/high/levees:bank0-other [measured]",
-   "row": "R-triad",
-   "claim": "ST-F-019",
-   "triad": "TR-F-12",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:triad"
-  },
-  {
-   "page": "a4p5",
-   "at": "run heavy/3d/high/levees:bank0-other [measured]",
    "row": "R-card",
    "claim": "ST-F-021",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
@@ -673,254 +917,7 @@
    "row": "R-display",
    "claim": "ST-F-021",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  }
- ],
- "fresh:a4p7:intended": [
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-display",
-   "claim": "ST-F-001",
-   "outcome": "delivered",
-   "why": null,
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-019",
-   "outcome": "refused",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-020",
-   "outcome": "delivered",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-019",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  }
- ],
- "fresh:a4p7:intended+extra": [
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-display",
-   "claim": "ST-F-001",
-   "outcome": "delivered",
-   "why": null,
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-019",
-   "outcome": "refused",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-020",
-   "outcome": "delivered",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-019",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:both [measured]",
-   "row": "R-card",
-   "claim": "ST-F-021",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:both [measured]",
-   "row": "R-suggest",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "suggest-comparison"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:both [measured]",
-   "row": "R-display",
-   "claim": "ST-F-021",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   }
  ],
@@ -938,19 +935,37 @@
    "page": "a5p2",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
-   "claim": "ST-F-042",
+   "claim": "ST-F-033",
    "outcome": "delivered",
    "why": null,
    "move": "pose:flood-card"
   },
   {
    "page": "a5p2",
-   "at": "run extreme/4d/high [measured]",
-   "row": "R-revisit",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "revisit-stance"
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p2",
+   "at": "run extreme/4d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "suggest-comparison"
   }
  ],
  "fresh:a5p2:intended+extra": [
@@ -967,75 +982,44 @@
    "page": "a5p2",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
-   "claim": "ST-F-042",
+   "claim": "ST-F-033",
    "outcome": "delivered",
    "why": null,
    "move": "pose:flood-card"
   },
   {
    "page": "a5p2",
-   "at": "run extreme/4d/high [measured]",
-   "row": "R-revisit",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "revisit-stance"
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p2",
+   "at": "run extreme/4d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "suggest-comparison"
   },
   {
    "page": "a5p2",
    "at": "run extreme/3d/high [rule]",
    "row": "R-card",
    "claim": "ST-F-026",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  }
- ],
- "fresh:a5p4:intended": [
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "pose:flood-card"
-  }
- ],
- "fresh:a5p4:intended+extra": [
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p4",
-   "at": "run extreme/3d/high [rule]",
-   "row": "R-card",
-   "claim": "ST-F-026",
-   "outcome": "refused",
+   "outcome": "delivered",
    "why": null,
    "move": "pose:flood-card"
   }
@@ -1043,12 +1027,21 @@
  "fresh:a5p5:intended": [
   {
    "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
    "claim": null,
    "outcome": "suppressed",
    "why": "did it unaided first (a run started)",
    "move": "offer-first-run"
+  },
+  {
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
   },
   {
    "page": "a5p5",
@@ -1057,15 +1050,6 @@
    "claim": "ST-F-029",
    "outcome": "delivered",
    "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-042",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
    "move": "pose:flood-card"
   },
   {
@@ -1081,7 +1065,7 @@
  "fresh:a5p5:intended+extra": [
   {
    "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
    "claim": null,
    "outcome": "suppressed",
@@ -1090,10 +1074,10 @@
   },
   {
    "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-card",
-   "claim": "ST-F-029",
-   "outcome": "delivered",
+   "claim": "ST-F-042",
+   "outcome": "refused",
    "why": null,
    "move": "pose:flood-card"
   },
@@ -1101,9 +1085,9 @@
    "page": "a5p5",
    "at": "run extreme/3d/medium/levees:bank0 [measured]",
    "row": "R-card",
-   "claim": "ST-F-042",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "claim": "ST-F-029",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
@@ -1117,56 +1101,65 @@
   },
   {
    "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-019",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
+   "at": "run extreme/3d/high [rule]",
    "row": "R-suggest",
    "claim": "ST-F-029",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "suggest-comparison"
   },
   {
    "page": "a5p5",
+   "at": "run extreme/3d/high [rule]",
+   "row": "R-card",
+   "claim": "ST-F-026",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-030",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-019",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
    "at": "run extreme/3d/medium [measured]",
    "row": "R-display",
    "claim": "ST-F-019",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -1175,7 +1168,7 @@
    "row": "R-display",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -1184,7 +1177,7 @@
    "row": "R-display",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -1193,7 +1186,7 @@
    "row": "R-display",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   }
  ],
@@ -1222,7 +1215,7 @@
    "row": "R-card",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -1242,15 +1235,6 @@
    "outcome": "suppressed",
    "why": "did it unaided first (a run started)",
    "move": "offer-first-run"
-  },
-  {
-   "page": "a2p1",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
   },
   {
    "page": "a2p1",
@@ -1275,8 +1259,8 @@
    "at": "run heavy/1d/medium [measured: never floods]",
    "row": "R-card",
    "claim": "ST-F-005",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
@@ -1285,7 +1269,7 @@
    "row": "R-card",
    "claim": "ST-F-008",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -1294,8 +1278,18 @@
    "row": "R-suggest",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "suggest-comparison"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-triad",
+   "claim": "ST-F-008",
+   "triad": "TR-F-03",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:triad"
   },
   {
    "page": "a2p1",
@@ -1303,17 +1297,26 @@
    "row": "R-revisit",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "revisit-stance"
   },
   {
    "page": "a2p1",
-   "at": "run light/3d/medium [measured: never floods]",
+   "at": "run heavy/2d/medium [measured]",
    "row": "R-card",
-   "claim": "ST-F-004",
+   "claim": "ST-F-013",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p1",
@@ -1321,7 +1324,16 @@
    "row": "R-card",
    "claim": "ST-F-006",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run light/3d/medium [measured: never floods]",
+   "row": "R-card",
+   "claim": "ST-F-004",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
@@ -1330,8 +1342,17 @@
    "row": "R-display",
    "claim": "ST-F-004",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
+  },
+  {
+   "page": "a2p1",
+   "at": "run medium/3d/medium [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-008",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "suggest-comparison"
   },
   {
    "page": "a2p6",
@@ -1350,6 +1371,33 @@
    "outcome": "refused",
    "why": null,
    "move": "revisit-stance"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/low [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-008",
+   "outcome": "refused",
+   "why": null,
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p6",
@@ -1366,12 +1414,66 @@
    "row": "R-card",
    "claim": "ST-F-034",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-first-run",
+   "claim": null,
+   "outcome": "suppressed",
+   "why": "did it unaided first (a run started)",
+   "move": "offer-first-run"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
    "page": "a3p4",
    "at": "run heavy/3d/high [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-042",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-011",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
    "claim": null,
    "outcome": "suppressed",
@@ -1379,7 +1481,7 @@
    "move": "offer-first-run"
   },
   {
-   "page": "a3p4",
+   "page": "a4p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
    "claim": "ST-F-042",
@@ -1388,40 +1490,13 @@
    "move": "revisit-stance"
   },
   {
-   "page": "a3p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-suggest",
-   "claim": "ST-F-011",
-   "outcome": "refused",
-   "why": null,
-   "move": "suggest-comparison"
-  },
-  {
    "page": "a4p5",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a4p5",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "refused",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
    "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p5",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-suggest",
-   "claim": "ST-F-011",
-   "outcome": "refused",
-   "why": null,
-   "move": "suggest-comparison"
+   "move": "attend:hazbot"
   },
   {
    "page": "a4p5",
@@ -1438,7 +1513,7 @@
    "row": "R-card",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -1447,7 +1522,7 @@
    "row": "R-card",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -1456,8 +1531,17 @@
    "row": "R-card",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   },
   {
    "page": "a4p5",
@@ -1474,7 +1558,7 @@
    "row": "R-display",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -1483,7 +1567,7 @@
    "row": "R-display",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -1492,22 +1576,58 @@
    "row": "R-display",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
-   "page": "a4p7",
-   "at": "enter a4p7",
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
    "row": "R-triad",
    "claim": "ST-F-019",
    "triad": "TR-F-12",
-   "outcome": "suppressed",
-   "why": "no quiet moment before the student left",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:triad"
   },
   {
-   "page": "a4p7",
+   "page": "a4p5",
    "at": "run heavy/3d/medium [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-019",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-010",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
    "claim": null,
    "outcome": "suppressed",
@@ -1515,115 +1635,43 @@
    "move": "offer-first-run"
   },
   {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-001",
-   "outcome": "refused",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
    "why": null,
    "move": "revisit-stance"
   },
   {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
    "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
   },
   {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p2",
+   "at": "run extreme/4d/high [measured]",
    "row": "R-suggest",
-   "claim": "ST-F-019",
-   "outcome": "refused",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
    "why": null,
    "move": "suggest-comparison"
   },
   {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-display",
-   "claim": "ST-F-001",
-   "outcome": "delivered",
-   "why": null,
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-019",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-020",
-   "outcome": "delivered",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-019",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a5p2",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
    "claim": null,
@@ -1632,85 +1680,50 @@
    "move": "offer-first-run"
   },
   {
-   "page": "a5p2",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
+   "row": "R-triad",
+   "claim": "ST-F-028",
+   "triad": "TR-F-16",
    "outcome": "delivered",
    "why": null,
-   "move": "revisit-stance"
+   "move": "pose:triad"
   },
   {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-015",
-   "outcome": "delivered",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-027",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-028",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
    "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-015",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
    "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
+  },
+  {
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   },
   {
    "page": "a5p5",
@@ -1728,7 +1741,7 @@
    "row": "R-card",
    "claim": "ST-F-029",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -1737,8 +1750,17 @@
    "row": "R-card",
    "claim": "ST-F-031",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-028",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   },
   {
    "page": "a5p5",
@@ -1762,15 +1784,6 @@
    "page": "open:past",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-015",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "open:past",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
    "claim": "ST-F-042",
    "outcome": "delivered",
    "why": null,
@@ -1779,20 +1792,19 @@
   {
    "page": "open:past",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-triad",
-   "claim": "ST-F-008",
-   "triad": "TR-F-03",
+   "row": "R-card",
+   "claim": "ST-F-014",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:triad"
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
   },
   {
    "page": "open:past",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
-   "claim": "ST-F-014",
+   "claim": "ST-F-015",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -1808,7 +1820,7 @@
    "page": "open:present",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-015",
+   "claim": "ST-F-033",
    "outcome": "delivered",
    "why": null,
    "move": "revisit-stance"
@@ -1817,20 +1829,10 @@
    "page": "open:present",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-042",
+   "claim": "ST-F-028",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
-  },
-  {
-   "page": "open:present",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-triad",
-   "claim": "ST-F-019",
-   "triad": "TR-F-12",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:triad"
   },
   {
    "page": "open:present",
@@ -1839,8 +1841,17 @@
    "claim": "ST-F-014",
    "triad": "TR-F-07",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:triad"
+  },
+  {
+   "page": "open:present",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-015",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
   },
   {
    "page": "open:present",
@@ -1848,17 +1859,17 @@
    "row": "R-card",
    "claim": "ST-F-027",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
    "page": "open:present",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-028",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   },
   {
    "page": "open:future",
@@ -1873,7 +1884,7 @@
    "page": "open:future",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-015",
+   "claim": "ST-F-028",
    "outcome": "delivered",
    "why": null,
    "move": "revisit-stance"
@@ -1884,7 +1895,7 @@
    "row": "R-revisit",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
   },
   {
@@ -1894,18 +1905,26 @@
    "claim": "ST-F-027",
    "triad": "TR-F-08",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:triad"
   },
   {
    "page": "open:future",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-triad",
-   "claim": "ST-F-028",
-   "triad": "TR-F-16",
+   "row": "R-card",
+   "claim": "ST-F-015",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:triad"
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "open:future",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   }
  ],
  "continuing:intended+extra": [
@@ -1933,7 +1952,7 @@
    "row": "R-card",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -1950,8 +1969,8 @@
    "at": "run medium/2d/medium [measured: never floods]",
    "row": "R-suggest",
    "claim": "ST-F-001",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "suggest-comparison"
   },
   {
@@ -1962,15 +1981,6 @@
    "outcome": "suppressed",
    "why": "did it unaided first (a run started)",
    "move": "offer-first-run"
-  },
-  {
-   "page": "a2p1",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
   },
   {
    "page": "a2p1",
@@ -1995,8 +2005,8 @@
    "at": "run heavy/1d/medium [measured: never floods]",
    "row": "R-card",
    "claim": "ST-F-005",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
@@ -2005,7 +2015,7 @@
    "row": "R-card",
    "claim": "ST-F-008",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -2014,8 +2024,18 @@
    "row": "R-suggest",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "suggest-comparison"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-triad",
+   "claim": "ST-F-008",
+   "triad": "TR-F-03",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:triad"
   },
   {
    "page": "a2p1",
@@ -2023,17 +2043,26 @@
    "row": "R-revisit",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "revisit-stance"
   },
   {
    "page": "a2p1",
-   "at": "run light/3d/medium [measured: never floods]",
+   "at": "run heavy/2d/medium [measured]",
    "row": "R-card",
-   "claim": "ST-F-004",
+   "claim": "ST-F-013",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p1",
@@ -2041,7 +2070,16 @@
    "row": "R-card",
    "claim": "ST-F-006",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run light/3d/medium [measured: never floods]",
+   "row": "R-card",
+   "claim": "ST-F-004",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
@@ -2050,8 +2088,17 @@
    "row": "R-display",
    "claim": "ST-F-004",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
+  },
+  {
+   "page": "a2p1",
+   "at": "run medium/3d/medium [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-008",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "suggest-comparison"
   },
   {
    "page": "a2p6",
@@ -2070,6 +2117,33 @@
    "outcome": "refused",
    "why": null,
    "move": "revisit-stance"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/low [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-008",
+   "outcome": "refused",
+   "why": null,
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p6",
@@ -2086,25 +2160,25 @@
    "row": "R-card",
    "claim": "ST-F-034",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
    "page": "a2p6",
-   "at": "run medium/2d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-011",
+   "at": "run heavy/2d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-013",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "revisit-stance"
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   },
   {
    "page": "a2p6",
    "at": "run medium/2d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-004",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "outcome": "refused",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
@@ -2128,10 +2202,19 @@
   {
    "page": "a3p4",
    "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
    "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
   },
   {
@@ -2139,7 +2222,25 @@
    "at": "run heavy/3d/high [measured]",
    "row": "R-suggest",
    "claim": "ST-F-011",
-   "outcome": "refused",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/medium [rule]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
    "why": null,
    "move": "suggest-comparison"
   },
@@ -2148,8 +2249,8 @@
    "at": "run heavy/3d/medium [rule]",
    "row": "R-revisit",
    "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
   },
   {
@@ -2157,8 +2258,8 @@
    "at": "run heavy/3d/medium [rule]",
    "row": "R-card",
    "claim": "ST-F-010",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -2191,51 +2292,60 @@
   {
    "page": "a4p5",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-suggest",
-   "claim": "ST-F-011",
-   "outcome": "refused",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
    "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "suggest-comparison"
   },
   {
    "page": "a4p5",
    "at": "run heavy/3d/high/levees:bank0 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-019",
-   "outcome": "delivered",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p5",
-   "at": "run heavy/3d/high/levees:bank0 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p5",
-   "at": "run heavy/3d/high/levees:bank0 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p5",
-   "at": "run heavy/3d/high/levees:bank0 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p5",
-   "at": "run heavy/3d/high/levees:bank0 [measured]",
    "row": "R-display",
    "claim": "ST-F-019",
    "outcome": "delivered",
@@ -2248,7 +2358,7 @@
    "row": "R-display",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -2257,7 +2367,7 @@
    "row": "R-display",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -2266,35 +2376,71 @@
    "row": "R-display",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
    "page": "a4p5",
-   "at": "run heavy/3d/high/levees:bank0-other [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-019",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p5",
-   "at": "run heavy/3d/high/levees:bank0-other [measured]",
+   "at": "run heavy/3d/medium [measured]",
    "row": "R-triad",
    "claim": "ST-F-019",
    "triad": "TR-F-12",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:triad"
   },
   {
    "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-019",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-010",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0-other [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-019",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a4p5",
    "at": "run heavy/3d/high/levees:bank0-other [measured]",
    "row": "R-card",
    "claim": "ST-F-021",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
@@ -2303,151 +2449,7 @@
    "row": "R-display",
    "claim": "ST-F-021",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-suggest",
-   "claim": "ST-F-019",
-   "outcome": "refused",
-   "why": null,
-   "move": "suggest-comparison"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-display",
-   "claim": "ST-F-001",
-   "outcome": "delivered",
-   "why": null,
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-019",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-020",
-   "outcome": "delivered",
-   "why": null,
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-019",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:both [measured]",
-   "row": "R-card",
-   "claim": "ST-F-021",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:both [measured]",
-   "row": "R-suggest",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "suggest-comparison"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:both [measured]",
-   "row": "R-display",
-   "claim": "ST-F-021",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -2463,22 +2465,49 @@
    "page": "a5p2",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-042",
+   "claim": "ST-F-033",
    "outcome": "delivered",
    "why": null,
    "move": "revisit-stance"
+  },
+  {
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-042",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p2",
+   "at": "run extreme/4d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "suggest-comparison"
   },
   {
    "page": "a5p2",
    "at": "run extreme/3d/high [rule]",
    "row": "R-card",
    "claim": "ST-F-026",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
    "claim": null,
@@ -2487,84 +2516,40 @@
    "move": "offer-first-run"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-015",
+   "row": "R-triad",
+   "claim": "ST-F-028",
+   "triad": "TR-F-16",
    "outcome": "delivered",
    "why": null,
-   "move": "pose:flood-card"
+   "move": "pose:triad"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-027",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-028",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p4",
-   "at": "run extreme/3d/high [rule]",
-   "row": "R-revisit",
-   "claim": "ST-F-015",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a5p4",
-   "at": "run extreme/3d/high [rule]",
-   "row": "R-card",
-   "claim": "ST-F-026",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
    "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-015",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
    "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
   },
   {
@@ -2583,7 +2568,7 @@
    "row": "R-card",
    "claim": "ST-F-029",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -2592,8 +2577,17 @@
    "row": "R-card",
    "claim": "ST-F-031",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-028",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   },
   {
    "page": "a5p5",
@@ -2606,56 +2600,74 @@
   },
   {
    "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
+   "at": "run extreme/3d/high [rule]",
    "row": "R-revisit",
-   "claim": "ST-F-019",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "claim": "ST-F-028",
+   "outcome": "delivered",
+   "why": null,
    "move": "revisit-stance"
   },
   {
    "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
-   "row": "R-card",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium [measured]",
+   "at": "run extreme/3d/high [rule]",
    "row": "R-suggest",
    "claim": "ST-F-031",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "suggest-comparison"
   },
   {
    "page": "a5p5",
+   "at": "run extreme/3d/high [rule]",
+   "row": "R-revisit",
+   "claim": "ST-F-026",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-019",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
    "at": "run extreme/3d/medium [measured]",
    "row": "R-display",
    "claim": "ST-F-019",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -2664,7 +2676,7 @@
    "row": "R-display",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -2673,7 +2685,7 @@
    "row": "R-display",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -2682,7 +2694,7 @@
    "row": "R-display",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -2693,15 +2705,6 @@
    "outcome": "suppressed",
    "why": "did it unaided first (a run started)",
    "move": "offer-first-run"
-  },
-  {
-   "page": "open:past",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-015",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
   },
   {
    "page": "open:past",
@@ -2717,9 +2720,9 @@
    "at": "run heavy/3d/high [measured]",
    "row": "R-triad",
    "claim": "ST-F-008",
-   "triad": "TR-F-03",
+   "triad": "TR-F-04",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:triad"
   },
   {
@@ -2728,8 +2731,27 @@
    "row": "R-card",
    "claim": "ST-F-014",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "open:past",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-015",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "open:present",
+   "at": "enter open:present",
+   "row": "R-triad",
+   "claim": "ST-F-008",
+   "triad": "TR-F-17",
+   "outcome": "suppressed",
+   "why": "no quiet moment before the student left",
+   "move": "pose:triad"
   },
   {
    "page": "open:present",
@@ -2744,7 +2766,7 @@
    "page": "open:present",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-015",
+   "claim": "ST-F-033",
    "outcome": "delivered",
    "why": null,
    "move": "revisit-stance"
@@ -2753,20 +2775,10 @@
    "page": "open:present",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-042",
+   "claim": "ST-F-028",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
-  },
-  {
-   "page": "open:present",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-triad",
-   "claim": "ST-F-019",
-   "triad": "TR-F-12",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:triad"
   },
   {
    "page": "open:present",
@@ -2775,8 +2787,17 @@
    "claim": "ST-F-014",
    "triad": "TR-F-07",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:triad"
+  },
+  {
+   "page": "open:present",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-015",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
   },
   {
    "page": "open:present",
@@ -2784,17 +2805,17 @@
    "row": "R-card",
    "claim": "ST-F-027",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
    "page": "open:present",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-028",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   },
   {
    "page": "open:future",
@@ -2809,7 +2830,7 @@
    "page": "open:future",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-015",
+   "claim": "ST-F-028",
    "outcome": "delivered",
    "why": null,
    "move": "revisit-stance"
@@ -2820,7 +2841,7 @@
    "row": "R-revisit",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
   },
   {
@@ -2830,18 +2851,26 @@
    "claim": "ST-F-027",
    "triad": "TR-F-08",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:triad"
   },
   {
    "page": "open:future",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-triad",
-   "claim": "ST-F-028",
-   "triad": "TR-F-16",
+   "row": "R-card",
+   "claim": "ST-F-015",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:triad"
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "open:future",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   }
  ],
  "fresh:open:intended": [
@@ -2875,21 +2904,30 @@
   {
    "page": "open:present",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
+   "row": "R-triad",
+   "claim": "ST-F-014",
+   "triad": "TR-F-07",
    "outcome": "delivered",
    "why": null,
-   "move": "revisit-stance"
+   "move": "pose:triad"
   },
   {
    "page": "open:present",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-triad",
-   "claim": "ST-F-014",
-   "triad": "TR-F-07",
+   "row": "R-card",
+   "claim": "ST-F-033",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:triad"
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "open:present",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   },
   {
    "page": "open:future",
@@ -2926,7 +2964,7 @@
    "claim": "ST-F-028",
    "triad": "TR-F-16",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:triad"
   },
   {
@@ -2935,8 +2973,26 @@
    "row": "R-card",
    "claim": "ST-F-015",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "open:future",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-027",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "open:future",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-014",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   }
  ],
  "fix:carry-past-run:continuing": [
@@ -2964,7 +3020,7 @@
    "row": "R-card",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -2979,20 +3035,20 @@
   {
    "page": "a1p7",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-010",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
+   "row": "R-suggest",
+   "claim": "ST-F-001",
+   "outcome": "delivered",
+   "why": null,
+   "move": "suggest-comparison"
   },
   {
    "page": "a1p7",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-suggest",
-   "claim": "ST-F-001",
+   "row": "R-card",
+   "claim": "ST-F-010",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "suggest-comparison"
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
   },
   {
    "page": "a2p1",
@@ -3002,15 +3058,6 @@
    "outcome": "suppressed",
    "why": "did it unaided first (a run started)",
    "move": "offer-first-run"
-  },
-  {
-   "page": "a2p1",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
   },
   {
    "page": "a2p1",
@@ -3035,8 +3082,8 @@
    "at": "run heavy/1d/medium [measured: never floods]",
    "row": "R-card",
    "claim": "ST-F-005",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
@@ -3045,7 +3092,7 @@
    "row": "R-card",
    "claim": "ST-F-008",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -3054,8 +3101,18 @@
    "row": "R-suggest",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: one card already this run",
    "move": "suggest-comparison"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-triad",
+   "claim": "ST-F-008",
+   "triad": "TR-F-03",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:triad"
   },
   {
    "page": "a2p1",
@@ -3063,17 +3120,26 @@
    "row": "R-revisit",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "revisit-stance"
   },
   {
    "page": "a2p1",
-   "at": "run light/3d/medium [measured: never floods]",
+   "at": "run heavy/2d/medium [measured]",
    "row": "R-card",
-   "claim": "ST-F-004",
+   "claim": "ST-F-013",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p1",
@@ -3081,7 +3147,16 @@
    "row": "R-card",
    "claim": "ST-F-006",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run light/3d/medium [measured: never floods]",
+   "row": "R-card",
+   "claim": "ST-F-004",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
@@ -3090,8 +3165,17 @@
    "row": "R-display",
    "claim": "ST-F-004",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
+  },
+  {
+   "page": "a2p1",
+   "at": "run medium/3d/medium [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-008",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "suggest-comparison"
   },
   {
    "page": "a2p6",
@@ -3110,6 +3194,33 @@
    "outcome": "refused",
    "why": null,
    "move": "revisit-stance"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/low [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-008",
+   "outcome": "refused",
+   "why": null,
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p6",
@@ -3126,8 +3237,17 @@
    "row": "R-card",
    "claim": "ST-F-034",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   },
   {
    "page": "a3p4",
@@ -3141,15 +3261,6 @@
   {
    "page": "a3p4",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a3p4",
-   "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-014",
    "outcome": "delivered",
@@ -3159,11 +3270,38 @@
   {
    "page": "a3p4",
    "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-042",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-suggest",
    "claim": "ST-F-011",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "suggest-comparison"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   },
   {
    "page": "a4p5",
@@ -3188,15 +3326,6 @@
    "page": "a4p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-014",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p5",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
    "claim": "ST-F-042",
    "outcome": "refused",
    "why": null,
@@ -3204,6 +3333,24 @@
   },
   {
    "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
    "at": "run heavy/3d/high/levees:bank0 [measured]",
    "row": "R-card",
    "claim": "ST-F-019",
@@ -3217,7 +3364,7 @@
    "row": "R-card",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -3226,8 +3373,17 @@
    "row": "R-card",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-014",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "revisit-stance"
   },
   {
    "page": "a4p5",
@@ -3235,7 +3391,7 @@
    "row": "R-card",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -3253,7 +3409,7 @@
    "row": "R-display",
    "claim": "ST-F-020",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -3262,7 +3418,7 @@
    "row": "R-display",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
@@ -3271,134 +3427,53 @@
    "row": "R-display",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: two moves already this run",
    "move": "attend:hazbot"
   },
   {
-   "page": "a4p7",
-   "at": "enter a4p7",
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
    "row": "R-triad",
    "claim": "ST-F-019",
    "triad": "TR-F-12",
-   "outcome": "suppressed",
-   "why": "no quiet moment before the student left",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:triad"
   },
   {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p7",
+   "page": "a4p5",
    "at": "run heavy/3d/medium [measured]",
    "row": "R-suggest",
    "claim": "ST-F-019",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "suggest-comparison"
   },
   {
-   "page": "a4p7",
+   "page": "a4p5",
    "at": "run heavy/3d/medium [measured]",
-   "row": "R-display",
-   "claim": "ST-F-001",
-   "outcome": "delivered",
-   "why": null,
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
    "row": "R-revisit",
-   "claim": "ST-F-019",
-   "outcome": "refused",
-   "why": null,
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "revisit-stance"
   },
   {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
    "row": "R-card",
-   "claim": "ST-F-020",
-   "outcome": "delivered",
-   "why": null,
+   "claim": "ST-F-010",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
    "row": "R-display",
-   "claim": "ST-F-019",
+   "claim": "ST-F-001",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -3429,7 +3504,25 @@
    "move": "revisit-stance"
   },
   {
-   "page": "a5p4",
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
    "claim": null,
@@ -3438,17 +3531,54 @@
    "move": "offer-first-run"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-triad",
+   "claim": "ST-F-028",
+   "triad": "TR-F-16",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:triad"
+  },
+  {
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-027",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-028",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
    "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-015",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
    "row": "R-triad",
    "claim": "ST-F-027",
    "triad": "TR-F-08",
@@ -3457,76 +3587,12 @@
    "move": "pose:triad"
   },
   {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-015",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-027",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-028",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-triad",
-   "claim": "ST-F-031",
-   "triad": "TR-F-14",
-   "outcome": "delivered",
-   "why": null,
-   "move": "pose:triad"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-015",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
    "page": "a5p5",
    "at": "run extreme/3d/medium/levees:bank0 [measured]",
    "row": "R-card",
    "claim": "ST-F-029",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -3535,16 +3601,16 @@
    "row": "R-card",
    "claim": "ST-F-031",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
    "page": "a5p5",
    "at": "run extreme/3d/medium/levees:bank0 [measured]",
    "row": "R-suggest",
-   "claim": "ST-F-027",
+   "claim": "ST-F-028",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "suggest-comparison"
   },
   {
@@ -3584,11 +3650,29 @@
    "outcome": "delivered",
    "why": null,
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   }
  ],
- "fix:time-period-buttons:fresh:a5p4": [
+ "fix:time-period-buttons:fresh:a5p5": [
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
    "claim": null,
@@ -3597,7 +3681,16 @@
    "move": "offer-first-run"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-042",
@@ -3606,7 +3699,16 @@
    "move": "pose:flood-card"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-027",
@@ -3615,13 +3717,715 @@
    "move": "pose:flood-card"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-028",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  }
+ ],
+ "pa3:separate:a4p5-on-a4p5:intended": [
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-first-run",
+   "claim": null,
+   "outcome": "suppressed",
+   "why": "did it unaided first (a run started)",
+   "move": "offer-first-run"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  }
+ ],
+ "pa3:separate:a4p5-on-a4p5:intended+extra": [
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-first-run",
+   "claim": null,
+   "outcome": "suppressed",
+   "why": "did it unaided first (a run started)",
+   "move": "offer-first-run"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0-other [measured]",
+   "row": "R-triad",
+   "claim": "ST-F-019",
+   "triad": "TR-F-12",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:triad"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0-other [measured]",
+   "row": "R-card",
+   "claim": "ST-F-021",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0-other [measured]",
+   "row": "R-display",
+   "claim": "ST-F-021",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
+  }
+ ],
+ "pa3:separate:a4p7-on-a4p5:intended": [
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-first-run",
+   "claim": null,
+   "outcome": "suppressed",
+   "why": "did it unaided first (a run started)",
+   "move": "offer-first-run"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-001",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-001",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  }
+ ],
+ "pa3:separate:a4p7-on-a4p5:intended+extra": [
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-first-run",
+   "claim": null,
+   "outcome": "suppressed",
+   "why": "did it unaided first (a run started)",
+   "move": "offer-first-run"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-001",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-001",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:bank1 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: two moves already this run",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:both [measured]",
+   "row": "R-triad",
+   "claim": "ST-F-019",
+   "triad": "TR-F-12",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:triad"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:both [measured]",
+   "row": "R-card",
+   "claim": "ST-F-021",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium/levees:both [measured]",
+   "row": "R-display",
+   "claim": "ST-F-021",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
+  }
+ ],
+ "pa3:separate:a5p4-on-a5p5:intended": [
+  {
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-first-run",
+   "claim": null,
+   "outcome": "suppressed",
+   "why": "did it unaided first (a run started)",
+   "move": "offer-first-run"
+  },
+  {
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  }
+ ],
+ "pa3:separate:a5p4-on-a5p5:intended+extra": [
+  {
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-first-run",
+   "claim": null,
+   "outcome": "suppressed",
+   "why": "did it unaided first (a run started)",
+   "move": "offer-first-run"
+  },
+  {
+   "page": "a5p5",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/high [rule]",
+   "row": "R-card",
+   "claim": "ST-F-026",
+   "outcome": "refused",
+   "why": null,
+   "move": "pose:flood-card"
+  }
+ ],
+ "pa3:separate:a5p5-on-a5p5:intended": [
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-first-run",
+   "claim": null,
+   "outcome": "suppressed",
+   "why": "did it unaided first (a run started)",
+   "move": "offer-first-run"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-029",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-029",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  }
+ ],
+ "pa3:separate:a5p5-on-a5p5:intended+extra": [
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-first-run",
+   "claim": null,
+   "outcome": "suppressed",
+   "why": "did it unaided first (a run started)",
+   "move": "offer-first-run"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-029",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-card",
+   "claim": "ST-F-042",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "row": "R-display",
+   "claim": "ST-F-029",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-030",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-029",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-019",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-019",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-020",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-023",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p5",
+   "at": "run extreme/3d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-030",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
   }
  ],
  "fix:budget-4-moves-2-cards:continuing": [
@@ -3673,24 +4477,6 @@
   {
    "page": "a2p1",
    "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a2p1",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "delivered",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a2p1",
-   "at": "run heavy/3d/medium [measured]",
    "row": "R-display",
    "claim": "ST-F-001",
    "outcome": "delivered",
@@ -3711,8 +4497,8 @@
    "at": "run heavy/1d/medium [measured: never floods]",
    "row": "R-card",
    "claim": "ST-F-008",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:flood-card"
   },
   {
@@ -3721,17 +4507,8 @@
    "row": "R-suggest",
    "claim": "ST-F-042",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "suggest-comparison"
-  },
-  {
-   "page": "a2p1",
-   "at": "run heavy/2d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-005",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "revisit-stance"
   },
   {
    "page": "a2p1",
@@ -3739,18 +4516,45 @@
    "row": "R-triad",
    "claim": "ST-F-008",
    "triad": "TR-F-03",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "outcome": "delivered",
+   "why": null,
    "move": "pose:triad"
   },
   {
    "page": "a2p1",
-   "at": "run light/3d/medium [measured: never floods]",
-   "row": "R-card",
-   "claim": "ST-F-004",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-008",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "suggest-comparison"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-042",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p1",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p1",
@@ -3758,25 +4562,25 @@
    "row": "R-card",
    "claim": "ST-F-006",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
    "page": "a2p1",
    "at": "run light/3d/medium [measured: never floods]",
-   "row": "R-suggest",
-   "claim": "ST-F-005",
+   "row": "R-card",
+   "claim": "ST-F-004",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "suggest-comparison"
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
   },
   {
    "page": "a2p1",
    "at": "run light/3d/medium [measured: never floods]",
    "row": "R-display",
    "claim": "ST-F-004",
-   "outcome": "delivered",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -3801,10 +4605,28 @@
    "page": "a2p6",
    "at": "run heavy/2d/low [measured]",
    "row": "R-suggest",
-   "claim": "ST-F-005",
+   "claim": "ST-F-008",
    "outcome": "refused",
    "why": null,
    "move": "suggest-comparison"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a2p6",
+   "at": "run heavy/2d/medium [measured]",
+   "row": "R-display",
+   "claim": "ST-F-013",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
   },
   {
    "page": "a2p6",
@@ -3825,6 +4647,15 @@
    "move": "pose:flood-card"
   },
   {
+   "page": "a2p6",
+   "at": "run heavy/2d/high [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-013",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "suggest-comparison"
+  },
+  {
    "page": "a3p4",
    "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
@@ -3832,6 +4663,15 @@
    "outcome": "suppressed",
    "why": "did it unaided first (a run started)",
    "move": "offer-first-run"
+  },
+  {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-card",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "pose:flood-card"
   },
   {
    "page": "a3p4",
@@ -3852,6 +4692,15 @@
    "move": "suggest-comparison"
   },
   {
+   "page": "a3p4",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
    "page": "a4p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
@@ -3872,11 +4721,11 @@
   {
    "page": "a4p5",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-suggest",
-   "claim": "ST-F-034",
-   "outcome": "refused",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
    "why": null,
-   "move": "suggest-comparison"
+   "move": "attend:hazbot"
   },
   {
    "page": "a4p5",
@@ -3902,7 +4751,7 @@
    "row": "R-card",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
@@ -3911,8 +4760,17 @@
    "row": "R-card",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/high/levees:bank0 [measured]",
+   "row": "R-suggest",
+   "claim": "ST-F-033",
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
+   "move": "suggest-comparison"
   },
   {
    "page": "a4p5",
@@ -3928,8 +4786,8 @@
    "at": "run heavy/3d/high/levees:bank0 [measured]",
    "row": "R-display",
    "claim": "ST-F-020",
-   "outcome": "delivered",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -3938,7 +4796,7 @@
    "row": "R-display",
    "claim": "ST-F-023",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
@@ -3947,135 +4805,72 @@
    "row": "R-display",
    "claim": "ST-F-030",
    "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
-   "page": "a4p7",
-   "at": "enter a4p7",
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
    "row": "R-triad",
    "claim": "ST-F-019",
    "triad": "TR-F-12",
    "outcome": "suppressed",
-   "why": "no quiet moment before the student left",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:triad"
   },
   {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-001",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a4p7",
+   "page": "a4p5",
    "at": "run heavy/3d/medium [measured]",
    "row": "R-suggest",
    "claim": "ST-F-020",
-   "outcome": "delivered",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "suggest-comparison"
   },
   {
-   "page": "a4p7",
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-revisit",
+   "claim": "ST-F-001",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a4p5",
+   "at": "run heavy/3d/medium [measured]",
+   "row": "R-card",
+   "claim": "ST-F-010",
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
+   "move": "pose:flood-card"
+  },
+  {
+   "page": "a4p5",
    "at": "run heavy/3d/medium [measured]",
    "row": "R-display",
    "claim": "ST-F-001",
-   "outcome": "delivered",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   },
   {
-   "page": "a4p7",
+   "page": "a4p5",
    "at": "run heavy/3d/medium/levees:bank1 [measured]",
    "row": "R-revisit",
    "claim": "ST-F-019",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "revisit-stance"
   },
   {
-   "page": "a4p7",
+   "page": "a4p5",
    "at": "run heavy/3d/medium/levees:bank1 [measured]",
    "row": "R-revisit",
    "claim": "ST-F-020",
-   "outcome": "delivered",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "revisit-stance"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-card",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: one card already this visit",
-   "move": "pose:flood-card"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-019",
-   "outcome": "delivered",
-   "why": null,
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-020",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-023",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
-  },
-  {
-   "page": "a4p7",
-   "at": "run heavy/3d/medium/levees:bank1 [measured]",
-   "row": "R-display",
-   "claim": "ST-F-030",
-   "outcome": "suppressed",
-   "why": "budget: two moves already this visit",
-   "move": "attend:hazbot"
   },
   {
    "page": "a5p2",
@@ -4090,13 +4885,31 @@
    "page": "a5p2",
    "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "revisit-stance"
+  },
+  {
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-revisit",
    "claim": "ST-F-042",
    "outcome": "delivered",
    "why": null,
    "move": "revisit-stance"
   },
   {
-   "page": "a5p4",
+   "page": "a5p2",
+   "at": "run heavy/3d/high [measured]",
+   "row": "R-display",
+   "claim": "ST-F-033",
+   "outcome": "delivered",
+   "why": null,
+   "move": "attend:hazbot"
+  },
+  {
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-first-run",
    "claim": null,
@@ -4105,25 +4918,17 @@
    "move": "offer-first-run"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a5p4",
-   "at": "run heavy/3d/high [measured]",
-   "row": "R-card",
-   "claim": "ST-F-015",
+   "row": "R-triad",
+   "claim": "ST-F-028",
+   "triad": "TR-F-16",
    "outcome": "delivered",
    "why": null,
-   "move": "pose:flood-card"
+   "move": "pose:triad"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-027",
@@ -4132,39 +4937,21 @@
    "move": "pose:flood-card"
   },
   {
-   "page": "a5p4",
+   "page": "a5p5",
    "at": "run heavy/3d/high [measured]",
    "row": "R-card",
    "claim": "ST-F-028",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: one card already this run",
    "move": "pose:flood-card"
   },
   {
    "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-first-run",
-   "claim": null,
-   "outcome": "suppressed",
-   "why": "did it unaided first (a run started)",
-   "move": "offer-first-run"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
-   "row": "R-revisit",
-   "claim": "ST-F-015",
-   "outcome": "refused",
-   "why": null,
-   "move": "revisit-stance"
-  },
-  {
-   "page": "a5p5",
-   "at": "run extreme/3d/medium/levees:bank0 [measured]",
+   "at": "run heavy/3d/high [measured]",
    "row": "R-revisit",
    "claim": "ST-F-042",
-   "outcome": "refused",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: one card already this run",
    "move": "revisit-stance"
   },
   {
@@ -4192,7 +4979,7 @@
    "row": "R-card",
    "claim": "ST-F-031",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "pose:flood-card"
   },
   {
@@ -4201,7 +4988,7 @@
    "row": "R-suggest",
    "claim": "ST-F-027",
    "outcome": "suppressed",
-   "why": "budget: one card already this visit",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "suggest-comparison"
   },
   {
@@ -4209,8 +4996,8 @@
    "at": "run extreme/3d/medium/levees:bank0 [measured]",
    "row": "R-display",
    "claim": "ST-F-029",
-   "outcome": "delivered",
-   "why": null,
+   "outcome": "suppressed",
+   "why": "budget: the visit's cap of moves already reached",
    "move": "attend:hazbot"
   }
  ]

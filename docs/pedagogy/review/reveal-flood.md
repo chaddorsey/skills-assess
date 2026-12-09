@@ -19,7 +19,7 @@ comparison is the counterpart's, the block points there.
 | Revealable (conditions written, own or the counterpart's) | 29 | |
 | Not showable in this simulation (cannotShow) | 4 | ST-F-035, ST-F-036, ST-F-043, ST-F-044 |
 | Unknown in the model (with what would settle it) | 10 | ST-F-004, ST-F-011, ST-F-028, ST-F-031, ST-F-034, ST-F-035, ST-F-036, ST-F-042, ST-F-043, ST-F-044 |
-| Revealable, but no page offers everything | 1 | ST-F-031 |
+| Revealable, but no page offers everything | 0 |  |
 
 **By page.** "All": the page offers every setting, value, tool and display the claim's comparison needs. "Part": it lacks
 exactly one of them; the claim's block says which.
@@ -31,10 +31,8 @@ exactly one of them; the claim's block says which.
 | a2p6 | past | 14 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-012, ST-F-013, ST-F-032, ST-F-034, ST-F-042 | 12 |
 | a3p4 | past, present, future | 20 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-012, ST-F-013, ST-F-014, ST-F-015, ST-F-016, ST-F-017, ST-F-027, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 7 |
 | a4p5 | present | 19 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-017, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 8 |
-| a4p7 | present | 19 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-017, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-030, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 8 |
 | a5p2 | present | 15 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-017, ST-F-026, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 13 |
-| a5p4 | past, present, future | 22 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-012, ST-F-013, ST-F-014, ST-F-015, ST-F-016, ST-F-017, ST-F-026, ST-F-027, ST-F-028, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 7 |
-| a5p5 | future | 19 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-026, ST-F-029, ST-F-030, ST-F-032, ST-F-034, ST-F-042 | 10 |
+| a5p5 | past, present, future | 29 | ST-F-001, ST-F-002, ST-F-004, ST-F-005, ST-F-006, ST-F-008, ST-F-009, ST-F-010, ST-F-011, ST-F-012, ST-F-013, ST-F-014, ST-F-015, ST-F-016, ST-F-017, ST-F-019, ST-F-020, ST-F-021, ST-F-023, ST-F-026, ST-F-027, ST-F-028, ST-F-029, ST-F-030, ST-F-031, ST-F-032, ST-F-033, ST-F-034, ST-F-042 | 0 |
 
 **Named places and times** (no id in the code; G1's question 8, the owner's ruling):
 
@@ -79,7 +77,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the order in which places go under water (display `time-slider`, at `along-the-river`)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-one-place-floods].tested_by[flooding-model], "look along the whole river"; data: docs/pedagogy/store/misconceptions.json nodes[MC-F-one-place-floods].tested_by[flooding-model], "drag the time slider to see the order"
 - **Runs or zones:** 1. One run that floods, read at several places.
-- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** B, past the peak and still flooded
 - Note: The source ran it on Silverton (the past map: a1p7, a2p1, a2p6). The other pages show other maps; the conditions do not name one.
 - Owner: approve | change:
@@ -104,7 +102,7 @@ exactly one of them; the claim's block says which.
 - **Read:** which places are under water in each run (display `map`, at `along-the-river`, `higher-ground`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:17861:1].expects, "They were all low-lying flat areas next to the river."
 - **Runs or zones:** 2. Two rain amounts, each read at places of different height and distance from the river.
-- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - **Would settle it (a measurement, not a prediction):** Run two storms that differ only in rain amount (storm length, starting level and map held); at the peak of the flooded area in each, record for a fixed list of places at different heights and distances from the river which are under water. (reading: The measurement the conditions above describe; it records places and states no result.)
 - **Flag:** G1: no source reports a run showing rain and the land deciding together where the water goes.
@@ -122,7 +120,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the flooded acres (display `graph`, outcome `flood-area`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-heavy-rain-always-floods].tested_by[flooding-model], "compare flooded acres on the graph"; data: docs/sims/flooding-model/INVENTORY.md line 310, "Graph tab: "Total Flood Area vs. Time""
 - **Runs or zones:** 3. Three storm lengths.
-- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - Note: Its counterpart is ST-F-008. Not pointed there: the tested_by holds the rain at heavy, a condition ST-F-008's comparison does not set.
 - Owner: approve | change:
@@ -139,7 +137,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the flooded acres (display `graph`, outcome `flood-area`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-long-storm-always-floods].tested_by[flooding-model], "compare the graphs"; data: docs/sims/flooding-model/INVENTORY.md line 310, "Graph tab: "Total Flood Area vs. Time""
 - **Runs or zones:** 3. Three rain amounts.
-- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - Note: Its counterpart is ST-F-008. Not pointed there: the tested_by holds a long storm, a condition ST-F-008's comparison does not set.
 - Owner: approve | change:
@@ -157,7 +155,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the flooded acres in each of the four runs (display `graph`, outcome `flood-area`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/flooding-model/PAGES.md line 407, "What is the maximum number of acres flooded during the storm?"; data: docs/sims/flooding-model/INVENTORY.md line 310, "Graph tab: "Total Flood Area vs. Time""
 - **Runs or zones:** 4. Each setting's effect read at both values of the other: 2 × 2.
-- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - Owner: approve | change:
 
@@ -174,7 +172,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the map at the end of the rain, set beside the graph (display `time-slider`, at `along-the-river`, when `rain-ends`: the moment the rain stops (the time display's background stops showing rain))
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "keep the run going and watch the flooded-acres line on the graph"; data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "drag the time slider to the end of the rain and compare the map with the graph"
 - **Runs or zones:** 1. One run, read before and after the rain ends.
-- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** C, flooded after the rain stopped
 - Note: Its true counterpart is ST-F-032 (approved 2026-12-03, plan 012 G2b; until then stated nowhere, G1's gap for G2). The conditions stay its own tested_by's, and ST-F-032's entry uses the same.
 - **Flag:** G1: the record cannot show it (run-data.ts keeps the flooded area only at the end of a run); the simulation's graph and time slider can. Reading it from a record waits on plan 011 F7.
@@ -196,7 +194,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the flooded acres (display `graph`, outcome `flood-area`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-start-water-irrelevant].tested_by[flooding-model], "compare the three gauges and the graph"; data: docs/sims/flooding-model/INVENTORY.md line 314, "a "River Stage vs. Time" chart on the right"; data: docs/sims/flooding-model/INVENTORY.md line 315, "plus a coloured flood-stage line"
 - **Runs or zones:** 3. Three starting levels.
-- **Offered in full on:** a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** E, past the peak with a gauge above its baseline
 - Note: Its counterpart is ST-F-011, a condition claim (a smaller storm); what tells this statement apart is the starting level's own effect, which its tested_by sets out.
 - Note: a2p6 prescribes heavy rain with a medium storm (PAGES.md:917), not the long storm of the tested_by.
@@ -216,7 +214,7 @@ exactly one of them; the claim's block says which.
 - **Read:** whether the river stage passes the flood-stage line (display `gauge1`, at `gauge-1`)
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:17907:1].expects, "The graph and simulator show my claim"; data: docs/sims/flooding-model/INVENTORY.md line 315, "plus a coloured flood-stage line"
 - **Runs or zones:** 4. The smaller storm and the larger at each of two starting levels: 2 × 2.
-- **Offered in full on:** a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
   - in part on a1p7 (past): missing display gauge1
   - in part on a2p1 (past): missing display gauge1
 - **Seen enough (plan 018 F1; the owner's answer D13):** E, past the peak with a gauge above its baseline
@@ -246,11 +244,9 @@ exactly one of them; the claim's block says which.
 - **Read:** the same near the edge of Silverton (display `gauge3`, at `gauge-3`)
   - basis: data: docs/pedagogy/flooding-model/PAGES.md line 963, "Remember to check the water level at all three gauges!"; data: docs/pedagogy/flooding-model/PAGES.md line 895, "Gauge 1 is located on undeveloped land"; data: docs/pedagogy/flooding-model/PAGES.md line 897, "Gauge 2 is located near the Hidden Valley Farm"; data: docs/pedagogy/flooding-model/PAGES.md line 899, "Gauge 3 is located near the edge of the City of Silverton"
 - **Runs or zones:** 1. One run, read at the three gauge sites.
-- **Offered in full on:** a2p6 (past), a3p4 (past, present, future), a5p4 (past, present, future)
+- **Offered in full on:** a2p6 (past), a3p4 (past, present, future), a5p5 (past, present, future)
   - in part on a4p5 (present): missing time-period at past
-  - in part on a4p7 (present): missing time-period at past
   - in part on a5p2 (present): missing time-period at past
-  - in part on a5p5 (future): missing time-period at past
 - **Seen enough (plan 018 F1; the owner's answer D13):** E, past the peak with a gauge above its baseline
 - **Part the simulation cannot show:** what there is to lose at each site: the simulation computes water, not damage (data: docs/pedagogy/flooding-model/PAGES.md line 965, "Consider both the likelihood of flooding and the damage flooding can cause in the area."; reading: What each site has to lose is in the page's text (PAGES.md lines 895-899), not in the run's outcome (INVENTORY.md lines 196-204).)
 - Note: Not measured (CG1 drafted it as settles, which the check allows only on an unknown claim; trueInModel is true, from tg:F:17910:1): at heavy rain, a medium storm and a medium starting level on the past map, record for each gauge whether its River Stage line passes the flood-stage line, and when.
@@ -270,14 +266,12 @@ exactly one of them; the claim's block says which.
 - **Read:** the Permeability layer of each map (where the land is built on and paved) (display `maps`)
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:17933:1].expects, "The flood covers more acres in the present."; data: docs/sims/flooding-model/INVENTORY.md line 298, "Street / Topographic / Permeability buttons"
 - **Runs or zones:** 2. One run on each map.
-- **Offered in full on:** a3p4 (past, present, future), a5p4 (past, present, future)
+- **Offered in full on:** a3p4 (past, present, future), a5p5 (past, present, future)
   - in part on a1p7 (past): missing time-period present
   - in part on a2p1 (past): missing time-period present
   - in part on a2p6 (past): missing time-period present
   - in part on a4p5 (present): missing time-period past
-  - in part on a4p7 (present): missing time-period past
   - in part on a5p2 (present): missing time-period past
-  - in part on a5p5 (future): missing time-period past; present
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - Note: a3p4 and a5p4 set the other map beside the run as a given picture (plan 011 F1: comparesWith a-given-picture); that picture is outside the record.
 - Note: Plan 020 unit PA2: a3p4 and a5p4 still set the given picture beside the run (the page text is unchanged); their Time Period buttons now let the student also run the other maps on the page, and those runs are in the record.
@@ -298,14 +292,12 @@ exactly one of them; the claim's block says which.
 - **Read:** the days with flooding on each map (display `graph`, outcome `flood-area`, when `days-flooded`: the span of days in a run during which the flooded area is above zero)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-flood-size-fixed-by-storm].tested_by[flooding-model], "compare acres and days flooded"; data: docs/sims/flooding-model/INVENTORY.md line 310, "Graph tab: "Total Flood Area vs. Time""
 - **Runs or zones:** 3. One run on each of the three maps.
-- **Offered in full on:** a3p4 (past, present, future), a5p4 (past, present, future)
+- **Offered in full on:** a3p4 (past, present, future), a5p5 (past, present, future)
   - in part on a1p7 (past): missing time-period present; future
   - in part on a2p1 (past): missing time-period present; future
   - in part on a2p6 (past): missing time-period present; future
   - in part on a4p5 (present): missing time-period past; future
-  - in part on a4p7 (present): missing time-period past; future
   - in part on a5p2 (present): missing time-period past; future
-  - in part on a5p5 (future): missing time-period past; present
 - **Seen enough (plan 018 F1; the owner's answer D13):** D, the flood came and went
 - Note: Its counterparts are ST-F-027 and ST-F-014. Not pointed there: its tested_by compares all three maps.
 - Note: a3p4 and a5p4 set the other map beside the run as a given picture (plan 011 F1: comparesWith a-given-picture); that picture is outside the record.
@@ -342,13 +334,12 @@ exactly one of them; the claim's block says which.
 - **Read:** whether water reaches the protected place (display `map`, at `protected-place`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:17969:1].expects, "From the snapshot, you can see that the levees blocked water from reaching the hospital."
 - **Runs or zones:** 2. A run without levees and one with them.
-- **Offered in full on:** a4p5 (present), a4p7 (present), a5p5 (future)
+- **Offered in full on:** a4p5 (present), a5p5 (past, present, future)
   - in part on a1p7 (past): missing levees placed
   - in part on a2p1 (past): missing levees placed
   - in part on a2p6 (past): missing levees placed
   - in part on a3p4 (past, present, future): missing levees placed
   - in part on a5p2 (present): missing levees placed
-  - in part on a5p4 (past, present, future): missing levees placed
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - Note: The source saw it with heavy rain, a long storm and a high starting level on a4p5.
 - Owner: approve | change:
@@ -366,11 +357,10 @@ exactly one of them; the claim's block says which.
 - **Read:** water on the far bank (display `map`, at `far-bank`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-levee-no-side-effect].tested_by[flooding-model], "compare gauge 1 and the far bank with a run without levees"
 - **Runs or zones:** 2. A run without levees and one with levees on one bank.
-- **Offered in full on:** a4p5 (present), a4p7 (present), a5p5 (future)
+- **Offered in full on:** a4p5 (present), a5p5 (past, present, future)
   - in part on a2p6 (past): missing levees placed on one bank
   - in part on a3p4 (past, present, future): missing levees placed on one bank
   - in part on a5p2 (present): missing levees placed on one bank
-  - in part on a5p4 (past, present, future): missing levees placed on one bank
 - **Seen enough (plan 018 F1; the owner's answer D13):** E, past the peak with a gauge above its baseline
 - Note: Its counterparts are ST-F-023 and ST-F-030. Not pointed there: its own tested_by names this comparison, with gauge 1.
 - Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The produced heading cannot be derived for this claim: a run records each levee's x, y and river-bank segment index, not which bank it is on (docs/completion/012-G6.md decision 4). Accepted; the entry is unchanged.
@@ -390,13 +380,12 @@ exactly one of them; the claim's block says which.
 - **Read:** the path the water takes as it reaches the protected place (display `time-slider`, at `protected-place`)
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:17969:1].expects, "or else it could go around and still reach the hospital"
 - **Runs or zones:** 2. Levees in one place, then in another, the storm the same.
-- **Offered in full on:** a4p5 (present), a4p7 (present), a5p5 (future)
+- **Offered in full on:** a4p5 (present), a5p5 (past, present, future)
   - in part on a1p7 (past): missing levees placed; placed at another place
   - in part on a2p1 (past): missing levees placed; placed at another place
   - in part on a2p6 (past): missing levees placed; placed at another place
   - in part on a3p4 (past, present, future): missing levees placed; placed at another place
   - in part on a5p2 (present): missing levees placed; placed at another place
-  - in part on a5p4 (past, present, future): missing levees placed; placed at another place
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - **Flag:** G1: its node K-LP-F-P5 is a practice, not this content.
 - Owner: approve | change:
@@ -413,13 +402,12 @@ exactly one of them; the claim's block says which.
 - **Read:** water on the far bank (display `map`, at `far-bank`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:17970:1].expects, "flooding across the river"
 - **Runs or zones:** 2. A run without levees and one with levees on one bank.
-- **Offered in full on:** a4p5 (present), a4p7 (present), a5p5 (future)
+- **Offered in full on:** a4p5 (present), a5p5 (past, present, future)
   - in part on a1p7 (past): missing levees placed on one bank
   - in part on a2p1 (past): missing levees placed on one bank
   - in part on a2p6 (past): missing levees placed on one bank
   - in part on a3p4 (past, present, future): missing levees placed on one bank
   - in part on a5p2 (present): missing levees placed on one bank
-  - in part on a5p4 (past, present, future): missing levees placed on one bank
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - Note: Amended 2026-12-03 (plan 012 G10b, docs/completion/012-G10b.md), an amendment to G3's entry on the owner's answer to the readings of units G6 and G7, verbatim: "Go with your recommendations on 1-6 above." The produced heading cannot be derived for this claim: a run records each levee's x, y and river-bank segment index, not which bank it is on (docs/completion/012-G6.md decision 4). Accepted; the entry is unchanged.
 - Note: Amended 2026-12-05 (plan 015 unit 015-F1, the owner's answer f6-levee-banks, "Build a table of which bank each levee position is on."): the produced heading is derived now. A run's levees are on one bank when each is a river-bank segment of packages/contracts/src/sims/flood-levee-banks.ts for the run's map and all share one bank; a levee the table does not hold is named in a limit. The conditions are unchanged.
@@ -438,21 +426,20 @@ exactly one of them; the claim's block says which.
 - **Read:** the days with flooding (display `graph`, outcome `flood-area`, when `days-flooded`: the span of days in a run during which the flooded area is above zero)
   - basis: data: docs/pedagogy/flooding-model/PAGES.md line 1913, "Record the maximum number of acres flooded"; data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:17990:1].expects, "In the extreme case, there is flooding for more than 11 days."
 - **Runs or zones:** 2. A heavy and an extreme storm.
-- **Offered in full on:** a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a5p2 (present), a5p5 (past, present, future)
   - in part on a1p7 (past): missing rain-amount extreme
   - in part on a2p1 (past): missing rain-amount extreme
   - in part on a2p6 (past): missing rain-amount extreme
   - in part on a3p4 (past, present, future): missing rain-amount extreme
   - in part on a4p5 (present): missing rain-amount extreme
-  - in part on a4p7 (present): missing rain-amount extreme
 - **The page's own instruction cannot reveal it (the owner's ruling of 2026-12-05):** a5p2: Following the page's instruction cannot meet the condition: its two runs change the storm length together with the rain (heavy and long, then extreme and very long), and the condition holds storm length the same. The page offers every value the condition needs, so a student who holds the storm length there can still reveal it. (data: docs/pedagogy/flooding-model/PAGES.md line 1911, "Set the Amount of Rain to heavy, the Storm Duration to long, and the Starting Water Level to high."; data: docs/pedagogy/flooding-model/PAGES.md line 1915, "Now, set the Amount of Rain to extreme, the Storm Duration to very long, and the Starting Water Level to high."; reading: The owner's answer f4-reveal-026 of 2026-12-05: record the page as unable to reveal the claim; do not loosen the condition (B3 proposal 1, docs/analysis/flood-data/B3-claims-map.md).)
-- **The page's own instruction cannot reveal it (the owner's ruling of 2026-12-05):** a5p4: The page offers every value the condition needs, but its rainStrength makes the condition's two arms run the other way: the page's URL sets rainStrength [0.0025,0.005,0.0125,0.01], indexed light, medium, heavy, extreme, so extreme (0.01) raises the river less than heavy (0.0125), as Concord authored it (docs/completion/020-PA4.md section 3, left under the owner's rule "if they are truly such in the original, leave it"). A heavy run against an extreme run here would show a smaller flood for the extreme storm, so the page is recorded as unable to reveal the claim; the condition is unchanged. (data: apps/activity/src/sims/flooding-model/pages.json a5p4 params.rainStrength, ""rainStrength": "[0.0025,0.005,0.0125,0.01]""; data: docs/completion/020-PA4.md section 3, "extreme is 0.01, which is weaker than heavy."; reading: Plan 020 unit CG2, 2026-12-09: CG1's finding 4.1 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md, section 4, best guess: record a5p4 and a5p5 in instructionCannotReveal), entered on the owner's standing instruction to proceed on best guesses; the owner has not answered, and a later answer wins (docs/completion/020-CG2.md).)
 - **The page's own instruction cannot reveal it (the owner's ruling of 2026-12-05):** a5p5: The page offers every value the condition needs, but its rainStrength makes the condition's two arms run the other way: the page's URL sets rainStrength [0.0025,0.005,0.0125,0.01], indexed light, medium, heavy, extreme, so extreme (0.01) raises the river less than heavy (0.0125), as Concord authored it (docs/completion/020-PA4.md section 3, left under the owner's rule "if they are truly such in the original, leave it"). A heavy run against an extreme run here would show a smaller flood for the extreme storm, so the page is recorded as unable to reveal the claim; the condition is unchanged. (data: apps/activity/src/sims/flooding-model/pages.json a5p5 params.rainStrength, ""rainStrength": "[0.0025,0.005,0.0125,0.01]""; data: docs/completion/020-PA4.md section 3, "extreme is 0.01, which is weaker than heavy."; reading: Plan 020 unit CG2, 2026-12-09: CG1's finding 4.1 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md, section 4, best guess: record a5p4 and a5p5 in instructionCannotReveal), entered on the owner's standing instruction to proceed on best guesses; the owner has not answered, and a later answer wins (docs/completion/020-CG2.md).)
 - **Seen enough (plan 018 F1; the owner's answer D13):** D, the flood came and went
 - **Part the simulation cannot show:** the warmer climate the storm comes from: the flood simulation has no climate model (data: docs/pedagogy/store/misconceptions.json nodes[MC-R-climate-only-warming-or-weird].tested_by[flooding-model], "the flood simulation has no climate or tectonic model")
 - Note: a5p2 changes rain and storm length together (heavy and long, then extreme and very long). Read as "a heavier storm" in both, that pair is the comparison; the conditions here hold storm length to isolate the rain.
 - Note: Amended 2026-12-05 (plan 015 unit 015-F1, the owner's answer f4-reveal-026): a5p2 is recorded in instructionCannotReveal; the conditions are unchanged (storm length still held the same).
 - Note: Amended 2026-12-09 (plan 020 unit CG2, CG1's finding 4.1, a best guess): a5p4 and a5p5 are recorded in instructionCannotReveal, where the page's rainStrength makes extreme weaker than heavy; the conditions are unchanged.
+- Note: Amended 2026-12-09 (plan 020 unit PA3, the page combines): a5p4 is retired into a5p5 (contracts FLOOD_RETIRED_PAGES), so a5p4's instructionCannotReveal entry is removed; a5p5's, with the same rainStrength, stands. availableOn on every entry is re-derived from pages.json (seven pages; a5p5 with timePeriodButtons=true).
 - Owner: approve | change:
 
 ### ST-F-027 · condition · knowledge · in the model: true
@@ -467,14 +454,12 @@ exactly one of them; the claim's block says which.
 - **Read:** the flooded acres on each map (display `graph`, outcome `flood-area`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:18001:1].expects, "the Silver Metropolis map experienced more acres flooded than Silver City"
 - **Runs or zones:** 2. One run on each map.
-- **Offered in full on:** a3p4 (past, present, future), a5p4 (past, present, future)
+- **Offered in full on:** a3p4 (past, present, future), a5p5 (past, present, future)
   - in part on a1p7 (past): missing time-period present; future
   - in part on a2p1 (past): missing time-period present; future
   - in part on a2p6 (past): missing time-period present; future
   - in part on a4p5 (present): missing time-period future
-  - in part on a4p7 (present): missing time-period future
   - in part on a5p2 (present): missing time-period future
-  - in part on a5p5 (future): missing time-period present
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - Note: a3p4 and a5p4 set the other map beside the run as a given picture (plan 011 F1: comparesWith a-given-picture); that picture is outside the record.
 - Note: Plan 020 unit PA2: a3p4 and a5p4 still set the given picture beside the run (the page text is unchanged); their Time Period buttons now let the student also run the other maps on the page, and those runs are in the record.
@@ -497,10 +482,9 @@ exactly one of them; the claim's block says which.
 - **Read:** which places are under water (display `map`, at `along-the-river`, `higher-ground`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/sims/flooding-model/INVENTORY.md line 310, "Graph tab: "Total Flood Area vs. Time""; reading: The shape of the land is read as places on the map.
 - **Runs or zones:** 8. Three settings at two levels each: each one's effect read at every combination of the others, 2 × 2 × 2.
-- **Offered in full on:** a5p4 (past, present, future)
+- **Offered in full on:** a5p5 (past, present, future)
   - in part on a3p4 (past, present, future): missing rain-amount extreme
   - in part on a5p2 (present): missing time-period future
-  - in part on a5p5 (future): missing time-period present
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - **Would settle it (a measurement, not a prediction):** With storm length held, run the eight combinations of rain (heavy, extreme), starting level (low, high) and map (present, future); record the peak flooded acres and the places under water in each, and compare each setting's change across the levels of the others. The shape of the land has no setting and is read as places on each map. (reading: The measurement the conditions above describe; it records acres and places and states no result.)
 - **Flag:** Plan 020 unit PA2 (the owner, 2026-12-08: "Turn on the past/present for 2. Add a Present for 3."): a3p4 and a5p4 offer every map through the simulation's own Time Period buttons (pages.json timePeriodButtons=true; a URL value wins over the preset), so the comparison can be run on either page. The other seven pages' presets fix their map (INVENTORY: "Time period only comes from the preset."); there the comparison needs runs on two pages. Was: "No page offers two time periods: each page's preset fixes its map."
@@ -522,11 +506,9 @@ exactly one of them; the claim's block says which.
 - **Read:** whether the protected places are under water (display `map`, at `protected-place`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-levees-stop-all].tested_by[flooding-model], "read all three gauges"; data: docs/sims/flooding-model/INVENTORY.md line 315, "plus a coloured flood-stage line"; data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:18002:1].expects, "no matter where they put the levees"
 - **Runs or zones:** 1. One run with every levee placed in extreme rain, read at every gauge and protected place; more placements test "in the right places".
-- **Offered in full on:** a5p5 (future)
+- **Offered in full on:** a5p5 (past, present, future)
   - in part on a4p5 (present): missing rain-amount at extreme
-  - in part on a4p7 (present): missing rain-amount at extreme
   - in part on a5p2 (present): missing levees at placed
-  - in part on a5p4 (past, present, future): missing levees at placed
 - **Seen enough (plan 018 F1; the owner's answer D13):** E, past the peak with a gauge above its baseline
 - Note: "All 10 levees": a run records levee positions, not a count (plan 011 F1).
 - Note: Its counterpart is ST-F-031 (unknown in the model). Not pointed there: its own tested_by names this reading.
@@ -544,13 +526,12 @@ exactly one of them; the claim's block says which.
 - **Read:** water on the land farther down the river (display `map`, at `downstream`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:18004:1].expects, "more water down river"
 - **Runs or zones:** 2. A run without levees and one with them.
-- **Offered in full on:** a4p5 (present), a4p7 (present), a5p5 (future)
+- **Offered in full on:** a4p5 (present), a5p5 (past, present, future)
   - in part on a1p7 (past): missing levees placed
   - in part on a2p1 (past): missing levees placed
   - in part on a2p6 (past): missing levees placed
   - in part on a3p4 (past, present, future): missing levees placed
   - in part on a5p2 (present): missing levees placed
-  - in part on a5p4 (past, present, future): missing levees placed
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - **Flag:** Whether any gauge sits down the river from the levees is not established (G1), so the read is on the map.
 - Owner: approve | change:
@@ -569,9 +550,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the flooded acres (display `graph`, outcome `flood-area`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/store/teacher-guidance.json entries[tg:F:18002:1].expects, "There is too much water and the ground is impermeable."
 - **Runs or zones:** 4. Two rain amounts on each of two maps, the levees in the same places: 2 × 2.
-- **Offered in full on:** no page
-  - in part on a5p4 (past, present, future): missing levees at placed
-  - in part on a5p5 (future): missing time-period present
+- **Offered in full on:** a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** A, past the flood's peak
 - **Would settle it (a measurement, not a prediction):** With the same levee positions, storm length and starting level, run heavy and extreme rain on the present map and on the future map; record the peak flooded acres and whether water reaches each protected place, and compare the change from heavy to extreme on the two maps. (reading: The measurement the conditions above describe; it records acres and places and states no result.)
 - Note: The same levee positions on two maps assume the river-bank segments match between maps; INVENTORY ran only the present map (its "Other-period runs" note).
@@ -591,7 +570,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the map at the end of the rain, set beside the graph (display `time-slider`, at `along-the-river`, when `rain-ends`: the moment the rain stops (the time display's background stops showing rain))
   - basis: data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "keep the run going and watch the flooded-acres line on the graph"; data: docs/pedagogy/store/misconceptions.json nodes[MC-F-floods-stop-with-rain].tested_by[flooding-model], "drag the time slider to the end of the rain and compare the map with the graph"
 - **Runs or zones:** 1. One run, read before and after the rain ends.
-- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** C, flooded after the rain stopped
 - Note: The conditions are its rival ST-F-009's tested_by: the time course after the rain ends. Claim record: true in the model since the edit of 2026-12-03 (plan 012 G13b), which took out the reason the approved sentence gave (water still flowing down the river from upstream); while it gave that reason the record was unknown and this entry carried a measurement that would settle it (three gauge tabs read after the rain ends), dropped with the edit.
 - Note: Measured on another branch, not counted as G1 evidence: plan 011 F6 (branch flood-facts, docs/completion/011-F6.md) read this run's time course on a1p7 (heavy rain, Long storm, medium level): flooded above 1 acre from day 2.5 to day 5.875 with a 3-day storm. One page, one set-up.
@@ -612,11 +591,10 @@ exactly one of them; the claim's block says which.
 - **Read:** the Places layer, which names the places the road links (display `maps`)
   - basis: data: docs/pedagogy/flooding-model/PAGES.md line 1281, "what happens along Route 8 shown in the bottom right corner of the map"; data: docs/pedagogy/store/misconceptions.json nodes[MC-F-only-flooded-places-affected].tested_by[flooding-model], "watch Route 8 and the other roads go under water"
 - **Runs or zones:** 1. One run that floods, read at a road and at the dry places it links.
-- **Offered in full on:** a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future)
+- **Offered in full on:** a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
   - in part on a1p7 (past): missing time-period at present
   - in part on a2p1 (past): missing time-period at present
   - in part on a2p6 (past): missing time-period at present
-  - in part on a5p5 (future): missing time-period at present
 - **Seen enough (plan 018 F1; the owner's answer D13):** B, past the peak and still flooded
 - **Part the simulation cannot show:** who is affected and how: the simulation computes water, not damage or who is cut off (data: docs/sims/flooding-model/INVENTORY.md line 195, "`SimulationStopped.data` = `{ outcome }`"; reading: The run's outcome (INVENTORY.md lines 196-204) records flood acres, gauge readings, cross-sections and levee water levels; nothing in it is damage or a person.)
 - Note: The storm is held by value: whether Route 8 goes under water in smaller storms is not measured.
@@ -639,7 +617,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the flooded acres (display `graph`, outcome `flood-area`, when `peak`: the moment in a run when the Total Flood Area vs. Time line is highest)
   - basis: data: docs/pedagogy/flooding-model/PAGES.md line 903, "In the cross-section view of each gauge, the blue colored area shows the water underground and the dark blue line is the top of the water table."; data: docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md Owner's answers on the five new claims (unit A2b), 2026-12-05, "2) yes - it's intended as a proxy for that"; data: docs/pedagogy/review/flood-new-claims-2026-12-05.md C2 (GAP-F-16): saturation, the mechanism under ST-F-011, "Read the flooded acres at the peak too."
 - **Runs or zones:** 2. A low and a high starting level, the storm the same.
-- **Offered in full on:** a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** water-table-at-surface, the water-table line at the top of the ground at a gauge
 - **Part the simulation cannot show:** rain failing to soak in: No display shows rain soaking in or failing to: the cross-section shows the water table only as a line, which the owner accepted on 2026-12-05 as the proxy for the ground being full (plan 015, option 3). (data: docs/pedagogy/store/misconceptions.json nodes[MC-F-groundwater-lake].tested_by[flooding-model], "flood simulation shows the water table only as a line in a gauge cross-section"; data: docs/plans/2026-12-05-015-feat-flood-data-informed-scaffolding-plan.md Owner's answers on the five new claims (unit A2b), 2026-12-05, "2) yes - it's intended as a proxy for that")
 - **Would settle it (a measurement, not a prediction):** With the storm and the map held, run at the low and at the high starting level. On each gauge tab, step the time slider through the run and record the day the water-table line in the cross-section reaches the top of the ground and the day water first lies on the land in the cross-section; record the peak flooded acres on the graph. (reading: The measurement the conditions above describe; it records days and acres and states no result.)
@@ -678,7 +656,7 @@ exactly one of them; the claim's block says which.
 - **Read:** the flooded-acres line from the moment the rain ends onward, as the water on the land drains away (display `graph`, outcome `flood-area`, when `after-rain-ends`: from the moment the rain stops to the end of the run)
   - basis: data: docs/pedagogy/review/flood-st-f-032-rewording-2026-12-05.md section 3, proposed record, "drain time through the graph's flooded-acres line after the rain ends"
 - **Runs or zones:** 1. One run, read after the rain ends.
-- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a4p7 (present), a5p2 (present), a5p4 (past, present, future), a5p5 (future)
+- **Offered in full on:** a1p7 (past), a2p1 (past), a2p6 (past), a3p4 (past, present, future), a4p5 (present), a5p2 (present), a5p5 (past, present, future)
 - **Seen enough (plan 018 F1; the owner's answer D13):** C, flooded after the rain stopped
 - **Would settle it (a measurement, not a prediction):** In one run, record the day the rain stops (the time display's background stops showing rain) and the day the flooded acres on the graph first fall back below 1 acre after it. (reading: The measurement the conditions above describe; it records days and acres and states no result.)
 - Note: Plan 018 unit 015-F2, 2026-12-05: the reason for ST-F-032, approved by the owner as the review sheet's Draft A. The conditions are the sheet's (section 3): drain time read through the graph's flooded-acres line after the rain ends, which ST-F-032's own conditions also read. No storm is held: any storm gives a time after the rain ends. The gauge cross-section's water-table line belongs to Draft B (saturated ground), which waits for the Lab water model (plan 016), and is not read here.

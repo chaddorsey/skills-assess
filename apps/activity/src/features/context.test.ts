@@ -68,7 +68,8 @@ describe("the member and its generated words", () => {
       ["flood-a3", "activity", "a3p4"],
       ["flood-a4", "activity", "a4p5"],
       ["flood-a5", "activity", "a5p2"],
-      ["flood-a5p4-card", "page-card", "a5p4"],
+      // Plan 020, unit PA3 (named edit; was page "a5p4"): a5p4 is retired into a5p5, so its card is put up there.
+      ["flood-a5p4-card", "page-card", "a5p5"],
       ["flood-open", "open", "open"],
     ]);
     for (const d of FLOOD_CONTEXT_DECKS) if (d.kind !== "open") expect(FLOOD_PAGE_ORDER).toContain(d.page);

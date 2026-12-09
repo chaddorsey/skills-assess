@@ -147,7 +147,7 @@ function titlesOf(sim: FeatureContext["sim"]): TitleContext {
   return {
     sim,
     pageLabel: (page) => {
-      const p = sim.pages.list.find((x) => x.id === page) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
+      const p = sim.pages.list.find((x) => x.id === (sim.pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
       if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
       return page ?? "";
     },

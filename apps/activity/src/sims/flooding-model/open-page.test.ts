@@ -2,7 +2,7 @@
 // `open=1`, is never the default page, and leaves the nine curriculum pages and
 // their list exactly as they were.
 import { describe, expect, it } from "vitest";
-import { FLOOD_OPEN_PAGE_ID, FLOOD_OPEN_PAGE_SWITCH, FLOOD_PAGE_IDS } from "@hazbot/contracts";
+import { FLOOD_LIVE_PAGE_IDS, FLOOD_OPEN_PAGE_ID, FLOOD_OPEN_PAGE_SWITCH } from "@hazbot/contracts";
 import { simByKey } from "../index";
 import { resolveFrame } from "../../sim-frame";
 import { FLOOD_OPEN_PAGE, FLOOD_PAGES, floodAdapter, floodQuery } from "./adapter";
@@ -21,7 +21,8 @@ describe("the open page is behind open=1 and nowhere else", () => {
     for (const search of ["?sim=flooding-model&page=open", "?sim=flooding-model&page=open&open=0", "?sim=flooding-model&page=open&open=true"]) {
       expect(resolveFrame(search, simByKey), search).toEqual({
         ok: false,
-        message: `Unknown page "open" for the simulation "flooding-model". Known pages: ${FLOOD_PAGE_IDS.join(", ")}.`,
+        // PA3 named edit: the known pages are the seven served (was FLOOD_PAGE_IDS, the nine).
+        message: `Unknown page "open" for the simulation "flooding-model". Known pages: ${FLOOD_LIVE_PAGE_IDS.join(", ")}.`,
       });
     }
   });
@@ -36,10 +37,11 @@ describe("the open page is behind open=1 and nowhere else", () => {
     }
   });
 
-  it("the nine pages are pages.json's, in order; the open page is only in behindSwitch", () => {
+  // Plan 020, unit PA3 (named edit; was "the nine pages" and FLOOD_PAGE_IDS): the seven pages served.
+  it("the seven pages are pages.json's, in order; the open page is only in behindSwitch", () => {
     expect(floodAdapter.pages.list).toBe(FLOOD_PAGES);
     expect(FLOOD_PAGES.map((p) => p.id)).toEqual(pages.map((p) => p.id));
-    expect(FLOOD_PAGES.map((p) => p.id)).toEqual([...FLOOD_PAGE_IDS]);
+    expect(FLOOD_PAGES.map((p) => p.id)).toEqual([...FLOOD_LIVE_PAGE_IDS]);
     expect(floodAdapter.pages.behindSwitch).toEqual([{ param: FLOOD_OPEN_PAGE_SWITCH, page: FLOOD_OPEN_PAGE }]);
     expect(FLOOD_OPEN_PAGE_SWITCH).toBe("open");
   });
