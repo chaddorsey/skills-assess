@@ -177,7 +177,9 @@ and realised for one on it; script `change-my-mind-demo` uses `walkOn`, and a se
 `change-my-mind-in-place` (familyEnter, then `changeMyMind` `inPlace`) exists and the same e2e file runs
 it.
 
-## Amendment 2 (the orchestrator's reading, 2026-12-09; the owner may overrule): census tests
+## Amendment 2 (the orchestrator's reading, 2026-12-09; APPROVED by the owner the same day): census tests
+
+**The owner, asked whether the five count-and-list edits below are approved: "Approve the edits."**
 
 The boundary "do not edit an existing test to pass" is read as: no assertion about what existing things
 DO may change. Five existing test files hold a census of the vocabulary (how many action types, which
