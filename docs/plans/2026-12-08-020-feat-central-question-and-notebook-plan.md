@@ -472,3 +472,27 @@ This approves the following, as listed in the orchestrator's message of 2026-12-
 1. **CL1 words.** The 16 W-CL drafts are approved. "The run that shows it" and "No run chosen yet" are confirmed for the card's edit form. New statements start as "I claim". A claim that loses all its evidence is detached from the question automatically.
 2. **RN1 words.** The 37 W-NB-rc drafts are approved, and the simulation's own gauge axes are kept.
 3. **The open page's question band.** W-CQ-change "Change question" is approved, and the place of W-CQ-save "Save" next to the question field is confirmed.
+
+## Waves for 2026-12-09 (the owner, verbatim: "We can put the open exploration design in this phase, yes." / "Proceed with these waves.")
+
+**Wave 1**, in parallel:
+- **OX1:** open exploration design.
+- **FD1:** fade the pushed cards as the student makes matching claims.
+- **CG1:** drafts that fill the content gaps (claim records and reveal rules).
+- **RP1:** reporting proposals for the new evidence.
+- **WF2:** wildfire follow-ups.
+- **CX2:** apply the owner's slide review notes.
+- **CC1:** resumed (card placement and sparkles).
+
+**Wave 2**, after the owner's answers:
+- build the approved records and descriptors;
+- PA3, page combines;
+- F1, framing drafts;
+- the open exploration build.
+
+**Wave 3:** one consolidated browser pass, then merge to main and update the handoff.
+
+**Rules for every unit:**
+- Unit and jsdom tests are the gate while building.
+- Browser specs run once, at the end, and only the ones the unit touched.
+- No more than 2 units use the browser queue at the same time.
