@@ -8,9 +8,9 @@
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const CLAIM_TEST_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-CT-test","status":"draft","text":"Test this","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CT-prompt","status":"draft","text":"Put this idea in your own words","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CT-from","status":"draft","text":"The card said:","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CT-save","status":"draft","text":"Save","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CT-cancel","status":"draft","text":"Cancel","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CT-test","status":"approved","text":"Test this","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CT-prompt","status":"approved","text":"Put this idea in your own words","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CT-from","status":"approved","text":"The card said:","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CT-save","status":"approved","text":"Save","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CT-cancel","status":"approved","text":"Cancel","parts":[],"statement":null,"placeConfirmed":false},
 ];

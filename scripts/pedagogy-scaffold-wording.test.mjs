@@ -453,15 +453,19 @@ test('CL1: the claim card rows are W-CL-*, all approved (four the owner\'s own w
 // `claimTest` (NOT `claimCards`, whose rows are all approved: a draft there would refuse the cards without drafts=1); all
 // five draft; checked by W0's rules, written to their own table; every other table and the review sheet unchanged.
 import { CLAIM_TEST_TS_OUT } from './pedagogy-scaffold-wording.mjs';
-test('OX9: the Test this rows are five draft W-CT-* under claimTest; claimCards stays all approved; their table is rowLine of each', () => {
+// Named edit (plan 020, "Owner's decisions review, round 3 (2026-12-09, verbatim)", item W-CT: W-CT-test, W-CT-prompt,
+// W-CT-from, W-CT-save and W-CT-cancel approved as drafted; was "five draft W-CT-*", every status 'draft'). The words are
+// unchanged; each row now carries an approvedBy naming plan 020's round 3.
+test('OX9: the Test this rows are five approved W-CT-* under claimTest (plan 020 round 3); claimCards stays all approved; their table is rowLine of each', () => {
   const d = doc();
   assert.deepEqual(d.claimTest.map((r) => [r.id, r.text, r.status]), [
-    ['W-CT-test', 'Test this', 'draft'],
-    ['W-CT-prompt', 'Put this idea in your own words', 'draft'],
-    ['W-CT-from', 'The card said:', 'draft'],
-    ['W-CT-save', 'Save', 'draft'],
-    ['W-CT-cancel', 'Cancel', 'draft'],
+    ['W-CT-test', 'Test this', 'approved'],
+    ['W-CT-prompt', 'Put this idea in your own words', 'approved'],
+    ['W-CT-from', 'The card said:', 'approved'],
+    ['W-CT-save', 'Save', 'approved'],
+    ['W-CT-cancel', 'Cancel', 'approved'],
   ]);
+  for (const r of d.claimTest) assert.match(r.approvedBy.answer, /round 3/, r.id);
   for (const r of d.claimCards) assert.equal(r.status, 'approved', r.id);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook, d.claimCards, d.questionWords, d.prove, d.context]) assert.ok(list.every((r) => !r.id.startsWith('W-CT-')));
   const ts = read(CLAIM_TEST_TS_OUT);
@@ -473,7 +477,9 @@ test('OX9: the Test this rows are five draft W-CT-* under claimTest; claimCards 
   mut((x) => { const r = x.claimTest[0]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-CT-test: a Test this row is withdrawn/);
   mut((x) => { x.claimTest[0].id = 'W-CT-Test'; }, /row id "W-CT-Test" is not W-CT-<name>/);
   mut((x) => { x.claimTest = {}; }, /claimTest is not a list/);
-  mut((x) => { x.claimTest[0].text = 'Try this'; }, /W-CT-test: text and parts are not what the draft cell holds/);
+  // Named edit (plan 020, round 3, item W-CT approved): the check compares a row's text with its draft cell only while the
+  // row is a draft, so this mutation is made on W-CT-test returned to draft (was: on the draft row as it stood).
+  mut((x) => { const r = x.claimTest[0]; r.status = 'draft'; delete r.approvedBy; r.text = 'Try this'; }, /W-CT-test: text and parts are not what the draft cell holds/);
   mut((x) => { x.claimTest.push({ ...x.claimCards[0] }); }, /row id W-CL-claim appears twice|is not W-CT-<name>/);
 });
 
