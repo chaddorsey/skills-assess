@@ -527,3 +527,23 @@ H2 moves from `2e0a44345d75a0e30c66e09d50363f484d166b5e` to **`646a7c5f983f7121f
 **Replay** is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
 
 **Open, the owner's call.** The E2 harness's hand-written `CLAIM_SEEN` table does not list the five new claims, so H2 counts stances on them as "no run here can show". Whether to add them is left to the owner.
+
+## Owner's decisions review, round 2 (2026-12-09, verbatim)
+
+> OK -- did the decisions review round 2 now. Decisions review: answers (untouched items = best guess)
+> W-wf-D2: CHANGED to "Change" — NOTE: "These two runs differ in more than one way. What do you think changed the fire?"
+>
+> Proceed.
+
+Every other item takes its best guess. How the orchestrator reads them:
+- **Reporting (RP-1 to RP-12).** Each draft descriptor is rated as proposed. RP-6 is split into two descriptors, so that it rates only after a run or after evidence against. Unfinished runs keep the same weight as finished ones. **RP-12:** write rule set 3 now, in one unit, and re-pin replay if every difference traces to the approved descriptors. That unit is RS3.
+- **Words.**
+  - W-CQ-earlier "Earlier questions": approved.
+  - The place of "On: <question>": confirmed.
+  - Moving a claim to a new question stays detach-then-attach.
+  - W-CX-a2p1-4-alt: approved.
+  - The wildfire engine words: D1 and D3 approved as drafted. D2 approved with the owner's wording: "These two runs differ in more than one way. What do you think changed the fire?"
+- **Fading.** Keep it as built, and put `fade=1` in flood's profile.
+- **Unused picture.** Delete the "rain controls" picture.
+- **Process.** RP1's review sheet is kept and merged. The owner settles the refusal-workaround question by accepting the file.
+- **Units.** RS3 builds rule set 3. AP2 applies the words, the profile change and the picture deletion, and wires the wildfire D1–D3 rows (WF2's follow-up F1).
