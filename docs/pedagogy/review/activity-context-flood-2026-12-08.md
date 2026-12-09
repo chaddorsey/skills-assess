@@ -738,3 +738,16 @@ The orchestrator reads the answers as follows.
 **Owner, 2026-12-09, verbatim (the wording review page):** "Did the context slides review -- all good with a few notes"
 
 The notes are in the owner's browser. The orchestrator asks for the page's "Copy my changes" text. Until then every row stays a draft.
+
+**The owner's changes from the review page, 2026-12-09, verbatim:**
+
+> Context slides review: changes (everything not listed is approved as written)
+> NOTE slide a2p1-2: Cut the image -- use the same image as the previous slide but this new text.
+> NOTE slide a2p1-4: Can we find a different slide here? Maybe a screenshot of the model map at high flood stage?
+> NOTE slide open-3: Use this text on the previous slide
+
+How the orchestrator applies them:
+- **Approved as written:** every W-CX row not named below (titles, sentences, alt texts and controls).
+- **a2p1-2:** its picture becomes a2p1-1's picture (`model-past-topo.jpg`). The text is unchanged. The alt text (W-CX-a2p1-2-alt) is set to a2p1-1's alt text, so it describes the picture actually shown.
+- **a2p1-4:** the graph picture is replaced by a new screenshot of the model's map at high flood stage. It is captured from the real simulation on the past map, with heavy rain, a long storm and high starting water, at the peak. The alt text is redrafted to match.
+- **open-3:** its sentences move onto open-2, after open-2's own sentence, and the open-3 slide is removed. This is a best guess: "use this text on the previous slide" could also mean replacing open-2's sentence. The owner may say otherwise.
