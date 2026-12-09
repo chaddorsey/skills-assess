@@ -233,7 +233,7 @@ export function checkTable(doc, readFile = readRoot) {
     }
   }
   // Plan 020, unit CX1: the context rows (W-CX-*), under their own key, checked as the starter rows are (ids unique
-  // across every list). A row is a draft until the owner's marks. The central questions are not here: a deck's last card
+  // across every list). A row is a draft until the owner's marks (CX2: approved, or withdrawn). The central questions are not here: a deck's last card
   // reads them from the curriculum's `questions` member (CQ1's FLOOD_QUESTIONS, scripts/pedagogy-questions.mjs); the
   // merge of CQ1 and CX1 retired the rows W-CX-q-a1 to W-CX-q-a5 that copied them (docs/completion/020-CX1.md).
   if (doc.context !== undefined) {
@@ -241,7 +241,9 @@ export function checkTable(doc, readFile = readRoot) {
     else {
       checkRows(doc.context, { idRe: CONTEXT_ID, idShape: 'W-CX-<name>', sections: new Set([CONTEXT_SECTION]), seen, statementWords, readFile, e });
       for (const r of doc.context) {
-        if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a context row is ${r.status}; CX1 drafts them, and only the owner's marks change a status`);
+        // Plan 020, unit CX2: a row the owner's review takes out (the open-3 slide's title) is withdrawn, kept so its id
+        // stays readable, as in rows; approved-reuse is still refused (a slide names a reused row by id instead).
+        if (![...DRAFT_OR_APPROVED, 'withdrawn'].includes(r.status)) e(`${r.id}: a context row is ${r.status}; CX1 drafts them, and only the owner's marks change a status`);
         if (/^W-CX-q-/.test(r.id)) e(`${r.id}: a central question is read from the curriculum's questions member, not copied here`);
       }
     }
@@ -588,7 +590,8 @@ export function renderContextTs(doc) {
     `// \`${AUTHORED}\` (its \`context\`). Do not edit by hand: change the authored table and rerun the script.`,
     '//',
     '// Plan 020, unit CX1: the words of the activity context slides, page cards and open-page orientation slides, and of',
-    '// the deck\'s controls, rows W-CX-*, all draft until the owner approves them, so shown only with drafts=1 and marked.',
+    '// the deck\'s controls, rows W-CX-*. Approved by the owner\'s review of 2026-12-09 (plan 020 unit CX2) except one draft',
+    '// (shown only with drafts=1, marked) and one withdrawn row (shown nowhere).',
     '// A deck\'s question card reads the curriculum\'s questions member (CQ1). The flood curriculum\'s context member names',
     '// this table (apps/activity/src/curricula/geo-flood-678/',
     '// context.ts); apps/activity/src/features/context.ts reads it through features/scaffold-words.ts.',

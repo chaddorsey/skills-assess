@@ -102,6 +102,8 @@ describe("mergeDefaults: precedence", () => {
       // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was: the list ending at nextpage).
       attach: "1",
       question: "1",
+      // Plan 020, unit CX2 (named edit; was: the list ending at question): the owner, 2026-12-09, "CX-on".
+      context: "1",
     });
     // Plan 019, unit DF3 (proposed named edit; was { engine: "causal", claims: "1", triads: "1", family: "1" }).
     expect(Object.fromEntries(DEFAULTS_PROFILE["wildfire-model"]!)).toEqual({
@@ -186,8 +188,9 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // was [...DF1_FLOOD, "starters", "open-statements", "nextpage"] and slice(-3) ["starters=1", "open-statements=1",
     // "nextpage=1"]): attach=1 appended after DF3's switches.
     // Plan 020, unit PA2 (named edit; was ending at "attach" / slice(-4)): question=1 appended (the owner's fix 5).
-    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage", "attach", "question"]);
-    expect(all("flooding-model").slice(-5)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1"]);
+    // Plan 020, unit CX2 (named edit; was ending at "question" / slice(-5)): context=1 appended (the owner, 2026-12-09, "CX-on").
+    expect(keys("flooding-model")).toEqual([...DF1_FLOOD, "starters", "open-statements", "nextpage", "attach", "question", "context"]);
+    expect(all("flooding-model").slice(-6)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1"]);
   });
   it("wildfire: DF2's switches, then ask, revisit, glosses, resources, starters, drafts; not open-statements, nextpage, situations", () => {
     // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts" / slice(-6) ending "drafts=1".
@@ -212,9 +215,10 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
   it("no test switch is in any profile: signs, tour, inspect (plan 018 DF1: signs=1 'TEST SWITCH, never default')", () => {
     for (const sim of Object.keys(DEFAULTS_PROFILE)) {
       // Plan 020, unit PA2 (named edit; was with "question" in this list for every profile): question=1 is now in
-      // flood's profile (the owner's fix 5), so it is checked only for wildfire and the Lab. NB1's notebook, CX1's
-      // context and PW1's prove stay in no profile (and FD1's fade).
-      for (const k of ["signs", "tour", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "companion", "sim", "page", "dispute", ...(sim === "flooding-model" ? [] : ["question"]), "notebook", "context", "prove", "fade"]) {
+      // flood's profile (the owner's fix 5), so it is checked only for wildfire and the Lab. NB1's notebook, PW1's prove
+      // and FD1's fade stay in no profile. Plan 020, unit CX2 (named edit; was with "context" for every profile):
+      // context=1 is now in flood's profile (the owner, 2026-12-09, "CX-on"), so it is checked only for wildfire and the Lab.
+      for (const k of ["signs", "tour", "inspect", "affordance", "model", "script", "opening", "certainty", "nextbutton", "companion", "sim", "page", "dispute", ...(sim === "flooding-model" ? [] : ["question", "context"]), "notebook", "prove", "fade"]) {
         expect([sim, k, keys(sim).includes(k)]).toEqual([sim, k, false]);
       }
     }

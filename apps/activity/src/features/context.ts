@@ -20,8 +20,9 @@
 // activity's deck from slide 1 with no clip and no questions; with question=1 it moves beside the central question
 // (plan 020 unit CQ1's band, `QuestionView.aside`; main.ts).
 //
-// Words: every title and sentence is a wording row (W-CX-*, all draft; or an approved row reused by id), shown only as
-// features/scaffold-words.ts allows: approved always; a draft only with drafts=1, marked "[draft]" and
+// Words: every title and sentence is a wording row (W-CX-*, approved by the owner on 2026-12-09, plan 020 unit CX2,
+// but for one draft alt text; or an approved row reused by id), shown only as features/scaffold-words.ts allows:
+// approved always; a draft only with drafts=1, marked "[draft]" and
 // data-wording="draft". A slide whose title may not be shown is left out; a deck with no slide left is not shown.
 //
 // The first half of the file is pure (no DOM) and is what most unit tests cover.
@@ -70,7 +71,7 @@ export interface ResolvedSlide {
   readonly sentences: readonly Words[];
   readonly picture: ContextPicture | null;
   readonly needsPicture: string | null;
-  // The picture's alt text (a draft row), or null: then alt="".
+  // The picture's alt text (its W-CX-<slide>-alt row), or null when that row may not be shown here: then alt="".
   readonly alt: Words | null;
 }
 
