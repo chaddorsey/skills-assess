@@ -734,3 +734,7 @@ The orchestrator reads the answers as follows.
 2. On A3 slide 3, use the colour words that match the model's key: "…and orange is urban, the city." The sentence stays a draft until the wording review.
 3. The owner wants a review page for the 52 draft slide words.
 4. Add alt text for the slide pictures. It is drafted, and reviewed with the rest.
+
+**Owner, 2026-12-09, verbatim (the wording review page):** "Did the context slides review -- all good with a few notes"
+
+The notes are in the owner's browser. The orchestrator asks for the page's "Copy my changes" text. Until then every row stays a draft.
