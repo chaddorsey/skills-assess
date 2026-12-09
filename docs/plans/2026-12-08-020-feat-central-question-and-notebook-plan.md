@@ -427,3 +427,7 @@ The second set answers the PW1 questions:
 3. **Corner overlap.** The 300 px card covering the simulation's corner is fine.
 4. **Rules.** The rules as built are kept: always a disagree; Save needs a run; Close collapses; once per student;
    never during an open run.
+
+**Owner, 2026-12-08, verbatim (standing permission):** "merge each as it finishes"
+
+From now on, each unit is merged into `flood-engine` as soon as it is green and merges cleanly. No separate go-ahead is needed, even though a merge reloads the demo server. The pins rule stands: replay and H2 must match their pins, or the change must fall inside the owner's re-pin condition.
