@@ -364,7 +364,11 @@ describe("statements and tours (amendment 12)", () => {
     expect(inWindow.length).toBeGreaterThan(0);
     expect(inWindow.filter((e) => e.kind === "statement")).toEqual([]);
     expect(inWindow.every((e) => e.kind === "action-dispatched" && e.source === "script" && !WORDS(e.action))).toBe(true);
-    // After it, by the existing rule, the row poses on this visit.
+    // After it, by the existing rule, the row poses on this visit. Plan 020, WF2: once a run has completed on this visit
+    // (the row no longer poses at a page's entry; the student's run would have stopped a playing tour).
+    expect(w.posings()).toHaveLength(1);
+    sparks(w);
+    await run(w);
     for (let t = 0; t < 600 && w.posings().length === 1; t++) await w.clock.advance(1_000);
     expect(w.posings()).toHaveLength(2);
     expect(w.posings()[1]!.seq).toBeGreaterThan(v.endSeq!);
@@ -379,6 +383,9 @@ describe("statements and tours (amendment 12)", () => {
     expect(w.posings()).toHaveLength(1);
     w.record.setRung("a2p5");
     await flush();
+    // Plan 020, WF2: a run on this visit first.
+    sparks(w);
+    await run(w);
     for (let t = 0; t < 540 && w.posings().length === 1; t++) await w.clock.advance(1_000);
     expect(w.posings()).toHaveLength(2);
   });

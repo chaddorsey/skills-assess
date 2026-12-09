@@ -181,9 +181,15 @@ describe("the statement row's rules (decideStatement)", () => {
     expect(decideOn(w.entries, "a2p5")).toEqual({ decision: null, why: "no run has been completed yet (amendment 11)" });
   });
 
-  it("a run completed on another page counts (any page, amendment 11)", () => {
+  // Plan 020, WF2: a run on another page still meets amendment 11, but the row now waits for a run completed on THIS page
+  // during this visit, so nothing is posed at the page's entry (was: ST-W-012 posed at a2p5's entry).
+  it("a run completed on another page meets amendment 11; the row then waits for a run on this page's visit (plan 020 WF2)", () => {
     const w = afterOneRun("a2p3", { sparks: [SPARK_A, SPARK_B] });
     w.enter("a2p5");
+    expect(decideOn(w.entries, "a2p5")).toEqual({ decision: null, why: "no run has been completed on this page during this visit (plan 020 WF2)" });
+    w.start();
+    expect(decideOn(w.entries, "a2p5").decision).toBeNull();
+    w.end();
     expect(decideOn(w.entries, "a2p5").decision?.statementId).toBe("ST-W-012");
   });
 
@@ -203,10 +209,14 @@ describe("the statement row's rules (decideStatement)", () => {
     w.start();
     w.end();
     expect(decideOn(w.entries, "a2p5").decision).toBeNull();
-    // A new visit (the page entered again): the knowledge statement, set beside the rival posed.
-    w.enter("a2p5");
+    // A new visit (the page entered again): the knowledge statement, set beside the rival posed. Plan 020, WF2: once a
+    // run has completed on this visit, not at the entry.
+    const visit = w.enter("a2p5");
+    expect(decideOn(w.entries, "a2p5").decision).toBeNull();
+    w.start();
+    w.end();
     const next = decideOn(w.entries, "a2p5").decision!;
-    expect([next.statementId, next.intent, next.beside, next.key]).toEqual(["ST-W-011", "compare", "ST-W-012", `statement:${w.entries.at(-1)!.seq}`]);
+    expect([next.statementId, next.intent, next.beside, next.key]).toEqual(["ST-W-011", "compare", "ST-W-012", `statement:${visit.seq}`]);
     // The key fired: nothing.
     expect(decideOn(w.entries, "a2p5", WILDFIRE_STATEMENT_POLICY, new Set([next.key])).decision).toBeNull();
   });
@@ -239,10 +249,14 @@ describe("the statement row's rules (decideStatement)", () => {
     expect([first.statementId, first.intent, first.paired]).toEqual(["ST-T-2", "rival", true]);
     w.pose("ST-T-2");
     w.enter("a2p5");
+    w.start(); // plan 020, WF2: a run on each visit
+    w.end();
     const second = decideOn(w.entries, "a2p5", table).decision!;
     expect([second.statementId, second.intent, second.beside]).toEqual(["ST-T-3", "compare", "ST-T-2"]);
     w.pose("ST-T-3");
     w.enter("a2p5");
+    w.start();
+    w.end();
     expect(decideOn(w.entries, "a2p5", table).decision!.statementId).toBe("ST-T-1");
     // With no pair on the page, the unpaired one is posed.
     const alone = { statements: [table.statements[0]!], nodes: [table.nodes[0]!] };
@@ -291,6 +305,12 @@ describe("procedure statements (plan 007, amendment 18)", () => {
   // MC-X-confounded-comparison). On a2p3 the procedure statements are ST-W-002 (K-LP-W-R1), ST-W-005 and
   // ST-X-001 (MC-X-confounded-comparison); ST-W-003 and ST-W-001 are not procedure.
   const confounded = () => afterOneRun("a2p3", CONFOUNDED);
+  // Plan 020, WF2: the row waits for a run completed on the page's current visit, so each new visit below makes one.
+  const enterAndRun = (w: ReturnType<typeof writer>, page: string) => {
+    w.enter(page);
+    w.start(CONFOUNDED);
+    w.end();
+  };
 
   it("a confounded set-up with no signal poses no procedure statement, but the non-procedure statement the ranking gives", () => {
     const w = confounded();
@@ -311,16 +331,16 @@ describe("procedure statements (plan 007, amendment 18)", () => {
     // with a framed prediction saved on it, walks on to the procedure statements.
     expect(decideOn(w.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-003", raised: false });
     w.pose("ST-W-003");
-    w.enter("a2p3");
+    enterAndRun(w, "a2p3");
     w.think(true);
     const next = decideOn(w.entries, "a2p3").decision!;
     expect([next.statementId, next.intent]).toEqual(["ST-W-001", "compare"]);
     w.pose("ST-W-001");
-    w.enter("a2p3");
+    enterAndRun(w, "a2p3");
     w.think(true);
     expect(decideOn(w.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-002", intent: "compare", raised: false });
     w.pose("ST-W-002");
-    w.enter("a2p3");
+    enterAndRun(w, "a2p3");
     expect(decideOn(w.entries, "a2p3").decision).toBeNull();
     w.think(true);
     expect(decideOn(w.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-005", intent: "rival", raised: false });
@@ -330,13 +350,13 @@ describe("procedure statements (plan 007, amendment 18)", () => {
     const w = confounded();
     for (const id of ["ST-W-003", "ST-W-001"]) {
       w.pose(id);
-      w.enter("a2p3");
+      enterAndRun(w, "a2p3");
     }
     // Left on a2p3: ST-W-002 (K-LP-W-R1), ST-W-005 and ST-X-001 (MC-X-confounded-comparison), all procedure.
     expect(decideOn(w.entries, "a2p3")).toEqual({ decision: null, why: "no statement on this page is poseable now" });
     // A framed prediction saved on an EARLIER visit does not count on this one.
     w.think(true);
-    w.enter("a2p3");
+    enterAndRun(w, "a2p3");
     expect(decideOn(w.entries, "a2p3").decision).toBeNull();
   });
 
@@ -350,20 +370,20 @@ describe("procedure statements (plan 007, amendment 18)", () => {
     // Procedure statements left; a wonder answer to ST-W-001's posing on this page, not followed by agree or disagree.
     const a = base();
     a.w.answer(a.posing, "wonder");
-    a.w.enter("a2p3");
+    enterAndRun(a.w, "a2p3");
     expect(decideOn(a.w.entries, "a2p3").decision).toMatchObject({ statementId: "ST-W-002", intent: "compare" });
     // The same wonder, then a disagree to the same posing: no signal, nothing posed.
     const b = base();
     b.w.answer(b.posing, "wonder");
     b.w.answer(b.posing, "disagree");
-    b.w.enter("a2p3");
+    enterAndRun(b.w, "a2p3");
     expect(decideOn(b.w.entries, "a2p3").decision).toBeNull();
     // A wonder to a statement posed on ANOTHER page is no signal here.
     const c = base();
     c.w.enter("a2p5");
     const elsewhere = c.w.pose("ST-W-012");
     c.w.answer(elsewhere, "wonder");
-    c.w.enter("a2p3");
+    enterAndRun(c.w, "a2p3");
     expect(decideOn(c.w.entries, "a2p3").decision).toBeNull();
   });
 

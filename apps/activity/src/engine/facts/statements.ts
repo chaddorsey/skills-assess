@@ -5,6 +5,9 @@
 // latest `rung` entry, as the ladder's budget counts visits), whether a
 // statement was posed on it, and every statement posed so far.
 //
+// Plan 020, unit WF2 (docs/completion/020-WF2.md): also the first run completed on THIS page during the current visit
+// (`completedThisVisitSeq`), which the statement row now waits for, so nothing is posed at a page's entry.
+//
 // Plan 007 amendment 18 (the owner's ruling S7): also whether the student has
 // signalled a wish to test, which a procedure statement needs. Either
 //  - a Wonder answer to a statement posed on THIS page (any visit) that no later
@@ -19,6 +22,7 @@ export function statementSignals(entries: readonly EvidenceEntry[], page: string
   const trackers = new Map<string, ReturnType<typeof createRunTracker>>();
   let firstCompletedRunSeq: number | null = null;
   let visitSeq: number | null = null;
+  let completedThisVisitSeq: number | null = null;
   let posedThisVisitSeq: number | null = null;
   const posed: string[] = [];
   // This page's posings, and per posing the latest wonder not followed by an agree or disagree.
@@ -26,14 +30,20 @@ export function statementSignals(entries: readonly EvidenceEntry[], page: string
   const standingWonder = new Map<number, number | null>();
   let framedThisVisitSeq: number | null = null;
   for (const e of entries) {
-    if (e.kind === "student-event" && firstCompletedRunSeq === null) {
+    if (e.kind === "student-event") {
       // Runs are tracked per page, as each page's facts track them.
       const key = e.rung ?? "";
       let t = trackers.get(key);
       if (!t) trackers.set(key, (t = createRunTracker()));
-      if (t.observe(e.name, e.data, e.seq).kind === "completed") firstCompletedRunSeq = e.seq;
+      if (t.observe(e.name, e.data, e.seq).kind === "completed") {
+        if (firstCompletedRunSeq === null) firstCompletedRunSeq = e.seq;
+        // Plan 020, unit WF2: a run completed on THIS page since the visit began (a record with no `rung` entry for the page
+        // is one visit).
+        if (page !== null && e.rung === page && completedThisVisitSeq === null) completedThisVisitSeq = e.seq;
+      }
     } else if (e.kind === "rung" && e.enteredRung === page) {
       visitSeq = e.seq;
+      completedThisVisitSeq = null;
       posedThisVisitSeq = null;
       framedThisVisitSeq = null;
     } else if (e.kind === "statement" && e.response === null) {
@@ -52,5 +62,5 @@ export function statementSignals(entries: readonly EvidenceEntry[], page: string
   }
   const signals = [...standingWonder.values(), framedThisVisitSeq].filter((x): x is number => x !== null);
   const wishToTestSeq = signals.length === 0 ? null : Math.max(...signals);
-  return { firstCompletedRunSeq, visitSeq, posedThisVisitSeq, posed, wishToTestSeq };
+  return { firstCompletedRunSeq, visitSeq, completedThisVisitSeq, posedThisVisitSeq, posed, wishToTestSeq };
 }
