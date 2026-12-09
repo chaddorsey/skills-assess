@@ -246,3 +246,22 @@ How the orchestrator reads it:
   - A counterclaim is posed when the student has enough evidence or experience to point to, or to generate, evidence
     against it.
   - It is later to become a family feature.
+
+## Owner's direction on card motion and placement (2026-12-08, verbatim)
+
+> Prove me wrong cards should show up with a slight pulsing effect that degrades after about 7 seconds. Claim cards in
+> general should show up to the right of the notebook at upper-right of the screen (they may appear above the
+> simulation) and should appear with animated sparkle adornments, initially several in number and then fading to
+> alternating pulse-sparkles that continue until the card is taken up or dismissed.
+
+How the orchestrator reads it:
+- **"Prove me wrong" (PW1):** the card arrives with a slight pulse that fades away over about 7 s.
+- **Claim cards in general** (the pushed statement card, revisit and suggest; new unit CC1):
+  - **Placement:** the card appears to the right of the notebook, in the upper right of the screen, and may overlay the
+    simulation. It must not cover the central question at top centre.
+  - **Arrival:** several animated sparkles at first. These then fade to a few sparkles that pulse in turn, and keep
+    going until the student takes up or dismisses the card.
+  - **Reduced motion:** honour the reduced-motion setting with a static marker. This is a best guess.
+- **Order:** CC1 follows NB1, because both move the card out of or within the left column.
+- **Open reading:** "to the right of the notebook" and "upper-right of the screen" could mean two different places.
+  The best guess is the upper right of the screen, beside the notebook when it is wide. The owner is asked to confirm.
