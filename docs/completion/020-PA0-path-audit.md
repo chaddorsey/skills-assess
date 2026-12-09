@@ -156,7 +156,38 @@ sign or by the console); four of a3p4's seven are such "about" statements.
 
 ## 5. Browser play (the owner's URL)
 
-BROWSER_RESULTS_PLACEHOLDER
+Played 2026-12-08/09 at commit `83f4824` plus the spec fixes in this commit, on port 5202 through `tools/e2e/run-queue.sh`.
+The URL was `defaults=on&question=1`. Data is in `tools/audit/out/browser-*.json`, and the pictures are in `tools/audit/out/shots/`
+(gitignored). A flood run took 13–22 s of wall time to reach the pause hour when the machine was quiet. It took more than 30 min
+when the load average was 50–60 (the first two attempts were killed for that).
+
+| Test | What was delivered (in order) | Confirms / contradicts |
+|---|---|---|
+| flood fresh a3p4 | Boot: the question band shows CQ-F-a3. Run heavy/long/high, paused past the peak: card ST-F-042 **refused** (not an a3p4 statement); one resource offer (Hazbot goes to the tray card and points); nothing else. Restart: nothing | **Confirms: silent** |
+| flood fresh a5p4 | The same: ST-F-042 refused; one resource offer | **Confirms: silent** |
+| flood continuing a1p7 → a3p4 (a1p7 heavy/long/MEDIUM, as its text says) | a1p7: card ST-F-001 delivered; ST-F-042 suppressed with "budget: one card already this visit"; resource offer. a3p4: ST-F-042 refused; nothing else | **Confirms: silent for the continuing student** |
+| flood continuing a1p7 heavy/long/HIGH → a3p4 (fix probe: carry a past run) | a1p7: card ST-F-042 (ST-F-001's hold is water medium, so it does not fire). a3p4: **card ST-F-014 delivered** (R-card:34); ST-F-042 suppressed with "one card" | **Confirms that the carry fix works in the real page** |
+| flood fresh a2p1 (runs heavy/long, heavy/short, heavy/medium) | Run 1: card ST-F-042 delivered; ST-F-001 refused; resource offer. Run 2 (heavy/short: no flood): nothing. Run 3: card ST-F-005 delivered | Run 1 confirms that the generic claim takes the card. Run 3 is **not** a budget contradiction: the record has a new `session` + `rung` entry after run 2 (the host page reloaded, most likely a Vite dependency-optimisation reload on a fresh dev server; seen in every first-on-server a2p1 attempt). So run 3 was a new visit with a fresh budget. In effect this is a live demonstration of fix 1: given a card, a2p1's own claim ST-F-005 comes. |
+| wildfire fresh a2p3 (drought zones; then drought and terrain changed together) | At the first spark: the prediction prompt climbs rungs 1, 2, then the ask (6). After the fair drought run: resource offer; row 4 "notice the graph" begins and climbs rungs 1–5 across the next run (opens the graph, highlights it). After the confounded run: row 3 "compare" (Setup). **No statement card (ST-W-001 never posed)** | thin |
+| wildfire fresh a2p4 (wind 0, then 20 mph) | **The causal policy is inactive on a2p4**: `engine.status()` reads "only the drought page (a2p3) and the terrain page (a2p5) are supported in this pass" (`apps/activity/src/engine/index.ts` line 654). Wildfire's profile has no `situations=1`. The only thing delivered was one resource offer | **silent** |
+| wildfire fresh a2p5 (spark at the bottom vs the top, mountain preset) | Prediction prompt (rungs 1, 2, 6); after the run, a resource offer and row 2 "elicit" ("run ended at the page's starting state and is not a fair test"). **a2p5's own instruction IS to run the preset zones with two sparks**, so row 2 misfires on the intended path. No ST-W-011 card | thin, with a misfire |
+| wildfire continuing a2p3 → a2p4 → a2p5 | a2p3 as fresh; a2p4 silent; a2p5: **ST-W-012 posed at page entry** (decision key `statement:58`, an earlier entry; origin not traced), then the prediction prompt and an open question | — |
+
+**New findings from the browser, not visible offline:**
+1. **A card posed at a pause past the peak cannot be supported with that run.** The card's citation step said "No run has
+   finished yet, so there is no run to point to" (picture `shots/flood-continuing-a1p7-a3p4-a1p7.png`). The paused run
+   is not completed, and after Restart it is a cut, so the run that raised the card is not in the picker. This is a
+   dead spot for Q2, where a claim needs evidence to attach.
+2. At a pause no R-display point is raised, because the pause counts as attention. Offline (natural ends) a point used the
+   visit's second move. So in the browser the card budget (one card) binds, not the moves budget.
+3. Every page booted with `openStatementsRefused` set, because `open-statements=1` is in the flood profile and is refused on every
+   curriculum page. That is harmless noise, but it is a profile switch that only the open page can use.
+4. Resource offers (R-resource) are the most frequent delivered move: one per visit on every page.
+
+Not played in the browser: a1p7, a2p6, a4p5, a4p7, a5p2 and a5p5 fresh, and "continuing all". They were queued but stopped to
+deliver this report; the levee runs need hand placement on the map, which the spec does not drive. Those pages rest on the
+offline play (section 3). The student's answer step in the spec did not complete (the response buttons were hidden once the
+card moved to its citation step), so no revisits were exercised in the browser.
 
 ## 6. Per page: verdict, dead spots, gaps against the question, noise, fixes
 
@@ -367,4 +398,9 @@ at this commit although the 07:21 inventory listed it: `levees` (stale inventory
 
 ## 10. What could not be played, and why
 
-BROWSER_LIMITS_PLACEHOLDER
+- Flood a1p7, a2p6, a4p5, a4p7, a5p2 and a5p5 (fresh) and the nine-page continuing play were not run in the browser: time and machine load. They are covered offline only.
+- Levee runs (a4p5, a4p7, a5p5) were not driven in the browser: they need levee placement on the map. Offline only.
+- The open page was not played in the browser. Offline only.
+- Wildfire runs are synthetic (posted through the bridge). The spark positions are the fixture's x/y with tpi set per the page's intent, and the burn acres were written by the spec.
+- Answering cards in the browser did not complete, so revisits are offline only.
+- The a2p1 browser play had a page reload mid-test, a dev-server artifact (section 5).

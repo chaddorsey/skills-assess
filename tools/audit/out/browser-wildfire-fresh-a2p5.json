@@ -1,0 +1,166 @@
+{
+ "test": "wildfire-fresh-a2p5",
+ "steps": [
+  {
+   "label": "boot a2p5",
+   "page": "a2p5",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "session",
+     1
+    ],
+    [
+     "rung",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "page": "a2p5",
+    "active": true,
+    "note": "the causal policy is active on this page",
+    "openQuestion": null,
+    "questionsAsked": 0
+   },
+   "ladder": null,
+   "ui": {
+    "question": null,
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "a2p5 spark bottom (zone 1) vs top (zone 2): sparks placed, +25 s",
+   "page": "a2p5",
+   "supports": [
+    {
+     "intent": "predict",
+     "target": "thinking-box",
+     "rung": 1,
+     "source": "rules",
+     "presenter": "hazbot",
+     "key": "1:3"
+    },
+    {
+     "intent": "predict",
+     "target": "thinking-box",
+     "rung": 2,
+     "source": "rules",
+     "presenter": "hazbot",
+     "key": "1:3"
+    },
+    {
+     "intent": "predict",
+     "target": "thinking-box",
+     "rung": 6,
+     "source": "rules",
+     "presenter": "activity",
+     "key": "1:3"
+    }
+   ],
+   "posed": [],
+   "answered": [],
+   "dispatched": [
+    "lookAt@thinking",
+    "moveTo@thinking",
+    "pointAt@thinking"
+   ],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SparkPlaced",
+     2
+    ],
+    [
+     "support",
+     3
+    ],
+    [
+     "action-dispatched",
+     3
+    ],
+    [
+     "uptake",
+     2
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "page": "a2p5",
+    "active": true,
+    "note": "the causal policy is active on this page",
+    "openQuestion": null,
+    "questionsAsked": 0
+   },
+   "ladder": null,
+   "ui": {
+    "question": null,
+    "card": null,
+    "tray": null,
+    "glossCount": 1
+   }
+  },
+  {
+   "label": "a2p5 spark bottom (zone 1) vs top (zone 2): ended, +35 s",
+   "page": "a2p5",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [
+    "lookAt@tray-card",
+    "moveTo@tray-card",
+    "pointAt@tray-card",
+    "goHome",
+    "goHome"
+   ],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationStarted",
+     1
+    ],
+    [
+     "ev:SimulationEnded",
+     1
+    ],
+    [
+     "action-dispatched",
+     5
+    ],
+    [
+     "uptake",
+     1
+    ]
+   ],
+   "decisions": [
+    {
+     "row": 2,
+     "claim": "thinking-box",
+     "move": "elicit",
+     "why": null,
+     "result": null
+    }
+   ],
+   "status": {
+    "page": "a2p5",
+    "active": true,
+    "note": "the causal policy is active on this page",
+    "openQuestion": null,
+    "questionsAsked": 0
+   },
+   "ladder": null,
+   "ui": {
+    "question": null,
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  }
+ ]
+}

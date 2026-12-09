@@ -18,9 +18,9 @@ Source and full reasoning: `docs/completion/020-PA0-path-audit.md` (where they d
 | a5p4 | CQ-F-a5 | future H/L/H vs present snapshot | **nothing** | card 015 (cross-page `same` not checked) | 015, 027, 028 cross-page; 016 no record; rainStrength quirk | silent / fine | Present button (or merge a5p2+a5p4) |
 | a5p5 | CQ-F-a5 | future X/L/M + 10 levees | card 029, point | triad TR-F-14 (031), point | 028, 031 cross-page | fine | budget |
 | open | own | past/present/future, same storm | card 042; revisit; triad TR-F-08 | revisit 015 per map | one card per map visit | fine | — |
-| wf a2p3 | — | drought zones | see section 5 of the report | | 002, 004, 005, X-001 no record | see report | |
-| wf a2p4 | — | wind 0 then 20 | see section 5 | | 007 cannot-show; 009 no record; 008 off-path | see report | |
-| wf a2p5 | — | spark bottom vs top | see section 5 | | X-003 no record | see report | |
+| wf a2p3 | — | drought zones | predict prompt; graph-notice ladder; compare (confounded run); no card | same | 001 never posed; 002, 004, 005, X-001 no record | thin | situations=1 on wildfire, or a policy card row |
+| wf a2p4 | — | wind 0 then 20 | resource offer only (causal policy inactive on a2p4) | same | everything | **silent** | activate the policy or situations on a2p4 |
+| wf a2p5 | — | spark bottom vs top | predict prompt; row 2 'not a fair test' (misfire) | ST-W-012 at entry | 011 not posed | thin | exempt a2p5's preset from row 2 |
 
 H heavy, M medium, L long (storm) / low (water, by position), X extreme, VL very long, S short. Statement numbers are
 ST-F-0nn / ST-W-0nn.

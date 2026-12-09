@@ -150,13 +150,21 @@ async function answerCard(page: Page, log: Log): Promise<void> {
 async function floodRun(page: Page, sim: FrameLocator, log: Log, run: { rain: string; storm: string; water: string }): Promise<void> {
   await slideTo(page, sim, "rain-intensity", run.rain);
   await pickStorm(page, sim, run.storm);
-  await slideTo(page, sim, "starting-water-level", run.water);
+  await slideTo(page, sim, "starting-water-level", run.water === "Medium" ? "Med" : run.water);
   const started = await count(page, "SimulationStarted");
   await clickCentre(page, sim.locator('[data-testid="start-stop-button"]'));
   await expect.poll(() => count(page, "SimulationStarted"), { timeout: 60_000, intervals: [250] }).toBe(started + 1);
   const t0 = Date.now();
   const pauseAt = STOP[run.storm]! + 18;
-  await floodFrame(page).waitForFunction((hr) => (window as any).stores.simulation.timeInHours >= hr, pauseAt, { polling: 250, timeout: 1_800_000 });
+  // Progress is written to the log once a minute (a loaded machine runs the model slowly; the rate is data).
+  for (;;) {
+    const hour = await floodFrame(page).evaluate(() => (window as any).stores.simulation.timeInHours as number);
+    log.steps.push({ label: `progress: hour ${hour} after ${Math.round((Date.now() - t0) / 1000)} s` });
+    save(log);
+    if (hour >= pauseAt) break;
+    if (Date.now() - t0 > 1_200_000) throw new Error(`the run did not reach hour ${pauseAt} in 20 min (hour ${hour})`);
+    await page.waitForTimeout(Math.min(60_000, Math.max(250, ((pauseAt - hour) / Math.max(hour, 1)) * (Date.now() - t0))));
+  }
   const stopped = await count(page, "SimulationStopped");
   await clickCentre(page, sim.locator('[data-testid="start-stop-button"]'));
   await expect.poll(() => count(page, "SimulationStopped"), { timeout: 30_000, intervals: [100] }).toBe(stopped + 1);
@@ -177,9 +185,20 @@ test.use({ viewport: { width: 1440, height: 900 } });
 type FloodStep = { rain: string; storm: string; water: string };
 async function playFloodPages(page: Page, log: Log, plan: readonly (readonly [string, readonly FloodStep[]])[]): Promise<void> {
   lastSeq = 0;
+  page.setDefaultTimeout(180_000);
   for (const [pageId, runs] of plan) {
     const sim = await bootFlood(page, pageId, log);
-    for (const r of runs) await floodRun(page, sim, log, r);
+    for (const r of runs) {
+      try {
+        await floodRun(page, sim, log, r);
+      } catch (e) {
+        mkdirSync(SHOTS, { recursive: true });
+        await page.screenshot({ path: new URL(`${log.test}-${pageId}-FAILED.png`, SHOTS).pathname }).catch(() => {});
+        log.steps.push({ label: `FAILED run ${JSON.stringify(r)} on ${pageId}: ${String(e).slice(0, 400)}` });
+        save(log);
+        throw e;
+      }
+    }
     mkdirSync(SHOTS, { recursive: true });
     await page.screenshot({ path: new URL(`${log.test}-${pageId}.png`, SHOTS).pathname });
   }
@@ -221,6 +240,32 @@ test("pa0 flood continuing a1p7high-a3p4", async ({ page }) => {
   test.setTimeout(3 * 3_600_000);
   const log = newLog("flood-continuing-a1p7high-a3p4");
   await playFloodPages(page, log, [["a1p7", [{ rain: "Heavy", storm: "Long", water: "High" }]], ["a3p4", A3P4]]);
+});
+
+// Every flood page's intended runs that need no levee (placing levees on the map by hand is not driven here; the levee
+// runs are covered offline, tools/audit/paths-offline.audit.ts).
+const NO_LEVEE: Record<string, readonly FloodStep[]> = {
+  a1p7: A1P7,
+  a2p1: [...A2P1, { rain: "Light", storm: "Long", water: "Medium" }, { rain: "Medium", storm: "Long", water: "Medium" }],
+  a2p6: [{ rain: "Heavy", storm: "Medium", water: "Low" }, { rain: "Heavy", storm: "Medium", water: "Medium" }, { rain: "Heavy", storm: "Medium", water: "High" }],
+  a3p4: A3P4,
+  a4p5: [{ rain: "Heavy", storm: "Long", water: "High" }],
+  a4p7: [{ rain: "Heavy", storm: "Long", water: "Medium" }],
+  a5p2: [{ rain: "Heavy", storm: "Long", water: "High" }, { rain: "Extreme", storm: "Very Long", water: "High" }],
+  a5p4: A5P4,
+  a5p5: [{ rain: "Extreme", storm: "Long", water: "Medium" }],
+};
+for (const p of ["a1p7", "a2p6", "a4p5", "a4p7", "a5p2", "a5p5"]) {
+  test(`pa0 flood fresh ${p}`, async ({ page }) => {
+    test.setTimeout(2 * 3_600_000);
+    const log = newLog(`flood-fresh-${p}`);
+    await playFloodPages(page, log, [[p, NO_LEVEE[p]!]]);
+  });
+}
+test("pa0 flood continuing all", async ({ page }) => {
+  test.setTimeout(6 * 3_600_000);
+  const log = newLog("flood-continuing-all");
+  await playFloodPages(page, log, ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"].map((p) => [p, NO_LEVEE[p]!] as const));
 });
 
 // ---- wildfire (synthetic runs through the real bridge)
