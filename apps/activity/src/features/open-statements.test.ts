@@ -150,10 +150,13 @@ describe("the switch (open-statements=1)", () => {
     expect(dbg(ctx).openStatements).toBeUndefined();
     expect(dbg(ctx).openStatementsRefused).toBeUndefined();
   });
-  it("refused on a curriculum page, with a stated reason", () => {
+  // Plan 020, unit PA2 (named edit; was "refused on a curriculum page, with a stated reason", expecting the refusal
+  // "open-statements=1 is refused: page a2p1 is not an open page of this simulation's curriculum"): read only on the open
+  // page (the owner: "agree -- only on open page"), so a curriculum page gets nothing and no refusal.
+  it("silent on a curriculum page: nothing created, no refusal", () => {
     const ctx = ctxFor();
     expect(mountOpenView(ctx, new LiveRecord("a2p1", "f5-a2p1").record, "a2p1", "past", ON.replace("page=open", "page=a2p1"))).toBeNull();
-    expect(dbg(ctx).openStatementsRefused).toBe("open-statements=1 is refused: page a2p1 is not an open page of this simulation's curriculum");
+    expect(dbg(ctx).openStatementsRefused).toBeUndefined();
     expect(dbg(ctx).openStatements).toBeUndefined();
   });
   it("on the open page: the debug handle reads the map in view", () => {

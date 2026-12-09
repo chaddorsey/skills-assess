@@ -245,7 +245,7 @@ export const FLOOD_PAGE_TABLE = [
       "rain-amount": ["light", "medium", "heavy"],
       "storm-length": ["short", "medium", "long"],
       "starting-water-level": ["low", "medium", "high"],
-      "time-period": ["present"],
+      "time-period": ["past", "present", "future"],
     },
     leveesAvailable: false,
     leveesMax: 0,
@@ -254,7 +254,7 @@ export const FLOOD_PAGE_TABLE = [
     inquiry: "causal",
     flags: [
       { kind: "note", field: "comparesWith", text: "The page's comparison is with a given snapshot of Silverton in the past (D7). That picture is outside the record; no number from it is typed into this table. The page's questions name its conditions as heavy, long, high (PAGES.md:1193, Text 161050)." },
-      { kind: "note", field: "offered", text: "Time period is fixed to present by the page's preset (INV:108-117: the present preset has no time-period buttons)." },
+      { kind: "note", field: "offered", text: "Plan 020 unit PA2 (the owner, 2026-12-08: \"Turn on the past/present for 2.\"): pages.json adds timePeriodButtons=true, so the simulation's own Past / Present / Future buttons show on the Maps tab (the URL wins over the present preset's timePeriodButtons: false, INV section 2) and the student can run the past map beside the present one; the Future button shows too (the simulation has no way to hide one button). The page opens on the present map (preset=present). The URL's permeabilityValues [0.004,0.002,0.0008] and maxLevees 0 stay in force on every map (measured, docs/completion/020-PA2.md). Was: time period fixed to present by the preset." },
     ],
   },
   {
@@ -363,7 +363,7 @@ export const FLOOD_PAGE_TABLE = [
       "rain-amount": ["light", "medium", "heavy", "extreme"],
       "storm-length": ["short", "medium", "long", "very long"],
       "starting-water-level": ["low", "medium", "high"],
-      "time-period": ["future"],
+      "time-period": ["past", "present", "future"],
     },
     leveesAvailable: false,
     leveesMax: 0,
@@ -372,6 +372,7 @@ export const FLOOD_PAGE_TABLE = [
     inquiry: "forecasting",
     flags: [
       { kind: "note", field: "comparesWith", text: "The page's comparison is with a given snapshot of Silver City now (D7). That picture is outside the record; no number from it is typed into this table." },
+      { kind: "note", field: "offered", text: "Plan 020 unit PA2 (the owner, 2026-12-08: \"Add a Present for 3.\"): pages.json adds timePeriodButtons=true, so a Present button shows beside Future on the Maps tab (the Past button shows too; the simulation has no way to hide one button). The page opens on the future map (preset=future). This page's rainStrength [0.0025,0.005,0.0125,0.01] and permeabilityValues [0.009,0.0009,0.0001] are URL values, so they stay in force on the present map too (measured, docs/completion/020-PA2.md): the present map here is not a3p4's present map. Was: time period fixed to future by the preset." },
       { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): pages.json has extremeRain=true and no veryLongStorm; in the running simulation config.veryLongStorm was true (the upstream default, INV:85) and the storm menu offered Very Long (4 days)." },
       { kind: "note", field: "offered", text: "Measured (docs/completion/011-F6.md, 6(a)): this page's rainStrength=[0.0025,0.005,0.0125,0.01] applies on our page (config.rainStrength had these values; PAGES.md:2093's `&?rainStrength=...` is not what our page loads). So heavy (0.0125) raises the river more than extreme (0.01). Rain amount is still ordered by name, light < medium < heavy < extreme (D1; the owner's ruling, 011-F1.md review item 5)." },
     ],

@@ -54,13 +54,20 @@ describe("the flood pages", () => {
     for (const p of list) expect(p.title).toBe(simPageTitles.get(p.id));
   });
 
+  // Plan 020, unit PA2 (named edit; was: every key of pages.json compared, with no exception): the owner's fixes 2
+  // and 3 ("Turn on the past/present for 2. Add a Present for 3.") add timePeriodButtons=true to a3p4 and a5p4, a
+  // deliberate departure from CURRICULUM.md's URLs; those keys are checked apart, every other key as before.
+  const PA2_ADDED: Readonly<Record<string, Readonly<Record<string, string>>>> = { a3p4: { timePeriodButtons: "true" }, a5p4: { timePeriodButtons: "true" } };
   it("each page id yields exactly CURRICULUM.md's key and value pairs", () => {
     for (const p of list) {
       const raw = exactUrls.get(p.id)!;
       // A browser's URL parser strips surrounding spaces and drops newlines.
       const href = new URL(raw.trim()).href;
-      expect(Object.keys(p.params), p.id).toEqual(keysOf(href));
-      for (const [key, value] of Object.entries(p.params)) expect(value, `${p.id} ${key}`).toBe(simReads(href, key));
+      const added = PA2_ADDED[p.id] ?? {};
+      for (const [key, value] of Object.entries(added)) expect((p.params as Record<string, string>)[key], `${p.id} ${key} (PA2)`).toBe(value);
+      const params = Object.entries(p.params).filter(([key]) => !(key in added));
+      expect(params.map(([key]) => key), p.id).toEqual(keysOf(href));
+      for (const [key, value] of params) expect(value, `${p.id} ${key}`).toBe(simReads(href, key));
     }
   });
 

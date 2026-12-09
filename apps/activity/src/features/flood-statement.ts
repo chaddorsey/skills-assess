@@ -129,8 +129,16 @@ export const FLOOD_STATEMENTS_PARAM = "statements";
 export const floodStatementsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_STATEMENTS_PARAM) === "1";
 
 // Plan 018, unit FS1: sibling signs on flood (TD4: one switch per feature, off by default; it needs `family=`).
+// Plan 020, unit PA2 (fix 5; the owner, 2026-12-08: "And do 5's suggestions."; the path audit, section 8: `signs=1`
+// "retire candidate ... superseded by `triads=1` (FT2)"): RETIRED. The switch is an inert no-op: `floodSignsOn` is
+// false for every URL, so the sibling-sign path (FS1: `bySibling`, `signPoseable`, pose:sibling-sign) is never
+// mounted. Its code is left in place, unreached, for a later removal; a URL that still names `signs=1` gets a stated
+// note on `window.__hazbot.signsRefused`. Was: `new URLSearchParams(search).get(FLOOD_SIGNS_PARAM) === "1"`.
 export const FLOOD_SIGNS_PARAM = "signs";
-export const floodSignsOn = (search: string): boolean => new URLSearchParams(search).get(FLOOD_SIGNS_PARAM) === "1";
+export const FLOOD_SIGNS_RETIRED = "signs=1 is retired (plan 020 PA2): the sibling sign is superseded by triads=1; the switch does nothing";
+export const floodSignsOn = (_search: string): boolean => false;
+// Whether the URL still names the retired switch (for the note only).
+export const floodSignsNamed = (search: string): boolean => new URLSearchParams(search).get(FLOOD_SIGNS_PARAM) === "1";
 
 // Plan 018, unit I2: the card's evidence request and "Why?" (TD4: one switch per feature, off by default).
 export const FLOOD_ASK_PARAM = "ask";
@@ -600,12 +608,12 @@ export function mountFloodStatement(
   }
   ctx.surface.root.dataset.statements = "flood";
   const ask = floodAskOn(search);
-  // Plan 018, FS1: sibling signs only with signs=1 and at least one sibling.
+  // Plan 018, FS1: sibling signs only with signs=1 and at least one sibling. Plan 020, unit PA2: signs=1 is retired
+  // (floodSignsOn is always false), so `signs` is always false; a URL naming it gets the retirement note.
   const signs = floodSignsOn(search) && family !== undefined && family.siblings.length > 0;
-  if (floodSignsOn(search) && !signs) {
-    const reason = "signs=1 is refused: it needs a family on the page (family=)";
-    ctx.debug.signsRefused = reason;
-    console.warn(reason);
+  if (floodSignsNamed(search)) {
+    ctx.debug.signsRefused = FLOOD_SIGNS_RETIRED;
+    console.warn(FLOOD_SIGNS_RETIRED);
   }
   // Plan 018, FT2: with triads=1 and a family, the card's table holds the approved proposals too (a triad's pick opens
   // the card for one); otherwise exactly FLOOD_STATEMENTS.
