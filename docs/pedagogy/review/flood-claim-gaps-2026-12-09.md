@@ -3,6 +3,14 @@
 **PROPOSED, NOT APPROVED.** Nothing on this sheet is in any store, table, fixture or schema. No claim record, reveal
 entry, claim kind, named place, triad entry or page row was written. Each item ends with a blank **Owner:** line.
 
+> **Correction, 2026-12-09 (plan 020 unit CG2, `docs/completion/020-CG2.md`).** The sentence above was true when CG1
+> wrote it and is no longer true. On the owner's standing instruction (plan 020, "Waves for 2026-12-09": work proceeds
+> on the best guess; a later answer wins), unit CG2 entered the best guesses of **CG-01, CG-02, CG-04, CG-11, CG-12**
+> and **finding 4.1** (ST-F-026 `instructionCannotReveal` + a5p4, a5p5) into the stores, as drafted, with three
+> recorded departures (CG-11's `settles` moved to a note; ST-F-016's counterpart statements reordered; the triad
+> `needs` text). **The Owner lines below are still blank: the owner has not answered.** CG-05 was not built (it needs
+> wording). Everything else on the sheet is unchanged.
+
 - **Written by:** the CG1 drafting agent (Claude Opus 5.5), 2026-12-09.
 - **Where:** worktree `/Users/chaddorsey/.hazbot-worktrees/cg1`, branch `cg1`, cut from `flood-engine` at `9826b09`.
 - **Governing doc:** `docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md`, section "Waves for

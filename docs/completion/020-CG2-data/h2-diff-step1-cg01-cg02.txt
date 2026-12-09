@@ -1,0 +1,88 @@
+/claimKinds/ST-F-017 | ADDED | "mechanism"
+/claimKinds/ST-F-033 | ADDED | "mechanism"
+/candidatesPerVisit/sum | CHANGED | 5443 -> 5433
+/candidatesPerVisit/hist/0 | CHANGED | 1253 -> 1252
+/candidatesPerVisit/hist/1 | CHANGED | 945 -> 951
+/candidatesPerVisit/hist/2 | CHANGED | 438 -> 440
+/candidatesPerVisit/hist/3 | CHANGED | 349 -> 329
+/candidatesPerVisit/hist/4 | CHANGED | 166 -> 182
+/candidatesPerVisit/hist/5 | CHANGED | 249 -> 246
+/deliveredPerVisit/sum | CHANGED | 1943 -> 1934
+/deliveredPerVisit/hist/0 | CHANGED | 2065 -> 2073
+/deliveredPerVisit/hist/1 | CHANGED | 915 -> 908
+/deliveredPerVisit/hist/2 | CHANGED | 278 -> 277
+/deliveredPerVisitByPage/a3p4/sum | CHANGED | 165 -> 166
+/deliveredPerVisitByPage/a3p4/hist/0 | CHANGED | 262 -> 261
+/deliveredPerVisitByPage/a3p4/hist/1 | CHANGED | 147 -> 148
+/deliveredPerVisitByPage/a5p2/sum | CHANGED | 100 -> 101
+/deliveredPerVisitByPage/a5p2/hist/1 | CHANGED | 67 -> 66
+/deliveredPerVisitByPage/a5p2/hist/2 | CHANGED | 15 -> 16
+/deliveredPerVisitByPage/a5p4/sum | CHANGED | 92 -> 93
+/deliveredPerVisitByPage/a5p4/hist/0 | CHANGED | 237 -> 236
+/deliveredPerVisitByPage/a5p4/hist/1 | CHANGED | 71 -> 72
+/deliveredPerVisitByPage/a5p5/sum | CHANGED | 266 -> 254
+/deliveredPerVisitByPage/a5p5/hist/0 | CHANGED | 212 -> 222
+/deliveredPerVisitByPage/a5p5/hist/1 | CHANGED | 97 -> 89
+/deliveredPerVisitByPage/a5p5/hist/2 | CHANGED | 40 -> 38
+/candidates/pose-card-S7/delivered | CHANGED | 263 -> 266
+/candidates/pose-card-S7/suppressed: budget (one card already this run) | CHANGED | 368 -> 366
+/candidates/pose-card-S7/suppressed: budget (two moves already this visit) | CHANGED | 2 -> 1
+/candidates/suggest-S2/candidates | CHANGED | 1136 -> 1126
+/candidates/suggest-S2/delivered | CHANGED | 425 -> 413
+/candidates/suggest-S2/suppressed: budget (one card already this run) | CHANGED | 314 -> 316
+/candidates/suggest-S2/suppressed: budget: the visit's cap of moves already reached | CHANGED | 16 -> 15
+/candidates/suggest-S2/suppressed: no quiet moment before the student left | CHANGED | 28 -> 29
+/chooser/L1/pose-card-S7/accepted | CHANGED | 223 -> 224
+/chooser/L1/pose-card-S7/not-now:statement-not-on-page | CHANGED | 37 -> 39
+/chooser/L1/suggest-S2/new-move-claim-in-reach | CHANGED | 336 -> 332
+/chooser/L1/suggest-S2/not-within-reach: evidenced | CHANGED | 35 -> 39
+/chooser/L1/suggest-S2/not-within-reach: requires | CHANGED | 54 -> 42
+/chooser/L3/pose-card-S7/accepted | CHANGED | 223 -> 224
+/chooser/L3/pose-card-S7/not-now:statement-not-on-page | CHANGED | 37 -> 39
+/chooser/L3/suggest-S2/new-move-claim-in-reach | CHANGED | 306 -> 302
+/chooser/L3/suggest-S2/not-within-reach: evidenced | CHANGED | 69 -> 73
+/chooser/L3/suggest-S2/not-within-reach: requires | CHANGED | 50 -> 38
+/deliveredByKindClaimKind/pose-card-S7/condition | CHANGED | 179 -> 181
+/deliveredByKindClaimKind/pose-card-S7/whole | CHANGED | 3 -> 4
+/deliveredByKindClaimKind/suggest-S2/condition | CHANGED | 61 -> 57
+/deliveredByKindClaimKind/suggest-S2/effect | CHANGED | 280 -> 259
+/deliveredByKindClaimKind/suggest-S2/interaction | CHANGED | 65 -> 61
+/deliveredByKindClaimKind/suggest-S2/mechanism | CHANGED | 19 -> 36
+/deliveredByKindPosition/pose-card-S7/P4 | CHANGED | 151 -> 154
+/deliveredByKindPosition/suggest-S2/P2 | CHANGED | 292 -> 285
+/deliveredByKindPosition/suggest-S2/P3 | CHANGED | 95 -> 90
+/deliveredByClaim/pose-card-S7/ST-F-015 | CHANGED | 2 -> 4
+/deliveredByClaim/pose-card-S7/ST-F-028 | CHANGED | 3 -> 4
+/deliveredByClaim/suggest-S2/ST-F-008 | CHANGED | 65 -> 61
+/deliveredByClaim/suggest-S2/ST-F-011 | CHANGED | 61 -> 57
+/deliveredByClaim/suggest-S2/ST-F-014 | CHANGED | 29 -> 23
+/deliveredByClaim/suggest-S2/ST-F-019 | CHANGED | 67 -> 65
+/deliveredByClaim/suggest-S2/ST-F-023 | CHANGED | 9 -> 7
+/deliveredByClaim/suggest-S2/ST-F-030 | CHANGED | 44 -> 34
+/deliveredByClaim/suggest-S2/ST-F-032 | CHANGED | 21 -> 20
+/deliveredByClaim/suggest-S2/ST-F-034 | CHANGED | 17 -> 16
+/deliveredByClaim/suggest-S2/ST-F-033 | ADDED | 18
+/perStudent/delivered/sum | CHANGED | 1943 -> 1934
+/perStudent/delivered/hist/2 | CHANGED | 26 -> 25
+/perStudent/delivered/hist/3 | CHANGED | 11 -> 14
+/perStudent/delivered/hist/4 | CHANGED | 24 -> 23
+/perStudent/delivered/hist/5 | CHANGED | 173 -> 172
+/perStudent/evidence/sum | CHANGED | 3845 -> 4060
+/perStudent/evidence/median | CHANGED | 13 -> 14
+/perStudent/evidence/q3 | CHANGED | 16 -> 17
+/perStudent/evidence/max | CHANGED | 30 -> 33
+/perStudent/evidence/hist/1 | CHANGED | 6 -> 5
+/perStudent/evidence/hist/2 | CHANGED | 6 -> 7
+/perStudent/evidence/hist/4 | CHANGED | 7 -> 6
+/perStudent/evidence/hist/5 | CHANGED | 269 -> 270
+/why/byKind|partly/mechanism | CHANGED | 361 -> 576
+/why/byKind|partly/no kind (an about statement) | CHANGED | 806 -> 591
+/evidence/byKind|partly/mechanism | CHANGED | 47 -> 262
+/evidence/partly/asked | CHANGED | 1106 -> 1321
+/evidence/partly/claimNoRunHereCanShow | CHANGED | 18 -> 233
+/h1/deliveredBySituation/S2 | CHANGED | 425 -> 413
+/h1/deliveredBySituation/S7 | CHANGED | 263 -> 266
+/h1/cardsDeliveredAtAPause/pastThePeak | CHANGED | 360 -> 355
+/h1/heldOfferedAtTheNextEntry | CHANGED | 94 -> 97
+/h1/noRunCanShowByClaim/partly/ST-F-033 | ADDED | 215
+/h1/signs/s7Delivered | CHANGED | 263 -> 266
