@@ -115,8 +115,12 @@ test("pa1 budget: two runs on a2p1 on one visit, each settling a different claim
   await pickStorm(page, sim, "Medium");
   await expect.poll(() => floodFrame(page).evaluate(() => (window as any).stores.simulation.rainDurationInDays), { timeout: 60_000 }).toBe(2);
   const p2 = await runAndPause(page, sim, 2, 82);
-  await expect.poll(async () => (await supports()).length, { timeout: 25_000, intervals: [250] }).toBe(2);
-  const s2 = (await supports())[1];
+  // Cards only: on the merged tree (flood-engine at 6d01600) run 2 also brings a third rules support (logged below), so
+  // the poll counts the card supports (was: every rules support, toBe(2)).
+  const cardSupports = async () => (await supports()).filter((e) => /^R-(card|revisit|suggest|triad):/.test(e.decisionKey ?? ""));
+  await expect.poll(async () => (await cardSupports()).length, { timeout: 25_000, intervals: [250] }).toBe(2);
+  console.log(`PA1 all rules supports: ${JSON.stringify(await supports())}`);
+  const s2 = (await cardSupports())[1];
   console.log(`PA1 run 2 support: ${JSON.stringify(s2)}, ${s2.at - p2.stop.at} ms after the pause`);
   const decisions = await h<any[]>(page, "floodChooser.decisions");
   console.log(`PA1 decisions: ${JSON.stringify(decisions)}`);
@@ -130,6 +134,6 @@ test("pa1 budget: two runs on a2p1 on one visit, each settling a different claim
   expect(decisions.filter((d) => /^R-revisit/.test(d.decisionKey))).toEqual([]);
   // Five more seconds: still exactly two.
   await page.waitForTimeout(5_000);
-  expect(await supports()).toHaveLength(2);
+  expect(await cardSupports()).toHaveLength(2);
   expect(errors).toEqual([]);
 });
