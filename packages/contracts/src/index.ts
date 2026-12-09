@@ -2,6 +2,7 @@ export * from "./actions";
 export * from "./family";
 export * from "./evidence";
 export * from "./opening";
+export * from "./context";
 export * from "./engine";
 export * from "./bridge";
 export * from "./shield";
@@ -34,6 +35,7 @@ export * from "./statements/scaffold-wording-lab-starters";
 export * from "./statements/scaffold-wording-lab-run-card";
 export * from "./statements/scaffold-wording-lab-choices";
 export * from "./statements/scaffold-wording-lab-link";
+export * from "./statements/scaffold-wording-flood-context";
 export * from "./statements/scaffold-wording-flood-prove";
 // Plan 020, unit CQ1: the central question's control words (rows W-CQ-*) and flood's five questions (generated).
 export * from "./statements/scaffold-wording-flood-questions";

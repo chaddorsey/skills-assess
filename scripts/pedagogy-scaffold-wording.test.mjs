@@ -481,3 +481,25 @@ test('G2b: the run-label rows are 2 approved W15-W-* variants of the common W15 
   mut((x) => { x.runLabels[0].id = 'W15-W-Stopped'; }, /row id "W15-W-Stopped" is not W15-W-<name>/);
   mut((x) => { x.runLabels = {}; }, /runLabels is not a list/);
 });
+
+// Plan 020, unit CX1: the words of the context slides (W-CX-*), under the document's own key `context`: every slide
+// title, sentence and control a draft; the central questions are CQ1's (the merge retired W-CX-q-a1 to a5); written to
+// their own table; every other table and the review sheet unchanged.
+import { CONTEXT_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('CX1: the context rows are 74 drafts (52 slide and control rows, 22 alt texts) and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
+  const d = doc();
+  assert.equal(d.context.length, 74);
+  assert.equal(d.context.filter((r) => r.id.endsWith('-alt')).length, 22);
+  assert.ok(d.context.every((r) => r.status === 'draft'));
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.questionWords]) assert.ok(list.every((r) => !r.id.startsWith('W-CX-')));
+  const ts = read(CONTEXT_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.context.map(rowLine));
+  for (const f of [TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-CX-'), f);
+  assert.equal(build().contextTs, ts);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { x.context.push({ ...x.context[0], id: 'W-CX-q-a1', a: '"Why?"', text: 'Why?' }); }, /W-CX-q-a1: a central question is read from the curriculum's questions member/);
+  mut((x) => { x.context[0].id = 'W-CX-Back'; }, /row id "W-CX-Back" is not W-CX-<name>/);
+  mut((x) => { x.context.push({ ...x.context[0] }); }, /row id W-CX-back appears twice/);
+  mut((x) => { x.context[5].text = 'Rivers, people'; }, /text and parts are not what the draft cell holds/);
+  mut((x) => { x.context = {}; }, /context is not a list/);
+});

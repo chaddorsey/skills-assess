@@ -431,3 +431,12 @@ The second set answers the PW1 questions:
 **Owner, 2026-12-08, verbatim (standing permission):** "merge each as it finishes"
 
 From now on, each unit is merged into `flood-engine` as soon as it is green and merges cleanly. No separate go-ahead is needed, even though a merge reloads the demo server. The pins rule stands: replay and H2 must match their pins, or the change must fall inside the owner's re-pin condition.
+
+**Owner, 2026-12-08, verbatim:** "wait on speed -- the rest can continue; use your best guesses to proceed."
+
+S1 (speed) stays paused. All other planned units go ahead on best guesses:
+- **RN1, now:** run cards and the wide Runs tab's sort and filter, together, since both are in the Runs tab.
+- **WF1, now:** the wildfire fixes.
+- **CC1:** card placement and sparkles, after CL1.
+- **PA3:** page combines, after PA1 and PA2 merge.
+- **F1:** the framing pass, which waits for the owner's notes.

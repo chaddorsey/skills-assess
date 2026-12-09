@@ -16,8 +16,9 @@
 // `opening=`, `tour=`, `affordance=`, `inspect=`, `certainty=`, `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9)
 // `dispute=`, a testing control (features/dispute-switch.ts); (plan 020, unit CQ1) `question=`, the central question
 // (features/question-switch.ts), until the owner puts it in a profile; (plan 020, unit NB1) `notebook=`, the notebook
-// shell (features/notebook.ts), until the owner approves it as the default; and (plan 020, unit PW1) `prove=`, the
-// "Prove me wrong" card (features/prove-switch.ts), in no profile for now.
+// shell (features/notebook.ts), until the owner approves it as the default; (plan 020, unit CX1) `context=`, the
+// activity context slides (features/context.ts), until the owner approves their words and mechanics; and (plan 020,
+// unit PW1) `prove=`, the "Prove me wrong" card (features/prove-switch.ts), in no profile for now.
 
 export const DEFAULTS_PARAM = "defaults";
 // The build-time value's name (Vite exposes `VITE_*` to the page as `import.meta.env.VITE_*`).

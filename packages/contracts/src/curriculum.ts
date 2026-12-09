@@ -13,6 +13,7 @@
 // The checklist for an N-th curriculum is plan 019 section 3.3 (K1 to K14); the member names below follow it.
 
 import type { OpeningContent } from "./opening";
+import type { CurriculumContext } from "./context";
 import type { AffordanceEntry, ClaimAffordances } from "./claims/claim-affordance";
 import type { ClaimMap } from "./claims/claim-state";
 import type { ClaimPaths, MoveEntry } from "./claims/claim-reach";
@@ -152,6 +153,8 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   readonly companions?: CurriculumCompanions;
   // K16 (plan 020, unit CQ1): the central questions, one per activity.
   readonly questions?: CurriculumQuestions;
+  // K17 (plan 020, unit CX1): the context slides (contracts context.ts): activity decks, page cards, the open deck.
+  readonly context?: CurriculumContext;
   // Plan 016, unit L5: the members whose content is PROPOSED, NOT APPROVED (the owner's to approve: a statement's pages,
   // triads, reveal entries, experiences and edges). A feature that would show any of them to a student mounts only with
   // `drafts=1` (apps/activity/src/features/scaffold-words.ts `draftsOn`), and otherwise refuses with a stated reason
@@ -174,7 +177,7 @@ export type CurriculumDraftPart = "claims.affordances" | "claims.claimAffordance
 // What `Curriculum.drafts` lists: a whole member, or one field of the claims member.
 export type CurriculumDraft = CurriculumMember | CurriculumDraftPart;
 
-// The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2, last). `curriculumParts` checks each one present.
+// The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2; K16 `questions`, plan 020 unit CQ1; K17 `context`, plan 020 unit CX1, last). `curriculumParts` checks each one present.
 export const CURRICULUM_MEMBERS = [
   "pages",
   "statements",
@@ -193,5 +196,7 @@ export const CURRICULUM_MEMBERS = [
   "companions",
   // Plan 020, unit CQ1: K16, the central questions.
   "questions",
+  // Plan 020, unit CX1: K17, the context slides.
+  "context",
 ] as const;
 export type CurriculumMember = (typeof CURRICULUM_MEMBERS)[number];
