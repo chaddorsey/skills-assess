@@ -26,6 +26,7 @@ import type {
 } from "./engine";
 import type { IdeaId, SiblingId } from "./family";
 import type { OpeningForm, OpeningId, OpeningQuestionId } from "./opening";
+import type { ContextTrigger } from "./context";
 import type { SimRunCore } from "./sim";
 import type { LabReadPoint, LabStateRead } from "./sims/lab-facts";
 
@@ -70,6 +71,9 @@ export const EVIDENCE_KINDS = [
   // Added by plan 020, unit CQ1 (the central question): placed before
   // `note`, so `note` stays just before `rationale` and `rationale` last.
   "question-set",
+  // Added by plan 020, unit CX1 (the context slides, features/context.ts): placed after `question-set` and before
+  // `note`, so `note` stays just before `rationale`, which stays last (evidence/note.test.ts pins both).
+  "context",
   // Added by plan 019, unit N1 (the owner's notes on run cards): placed
   // before `rationale`, which stays last as plan 019 section 6b requires.
   "note",
@@ -471,6 +475,32 @@ export interface OpeningDismissedEntry extends OpeningBase {
 }
 export type OpeningEntry = OpeningShownEntry | OpeningAnswerEntry | OpeningDismissedEntry;
 
+// Plan 020, unit CX1: an activity's context slides (contracts context.ts; apps/activity/src/features/context.ts), its own
+// kind, modelled on OpeningEntry. Only written with the page switch `context=1`, so a record made without it holds none
+// (and the replay fixtures hold none). Two phases, each one entry:
+//  - `shown`: the deck `deckId` was put up, in which form (the opening's forms), and why: `entry` (on entering its page,
+//    once per deck per record) or `reopen` (the student pressed the re-open control). Evidence of nothing the student
+//    did beyond the press.
+//  - `dismissed`: the student pressed "Start Exploring" (or closed the modal with Escape), or left the page with it up.
+//    `reached` is the highest slide number the student saw (1-based) of `of` slides shown, so a skip is readable
+//    (reached 1) from a read-through (reached = of). No field here is a score, a verdict or a rating.
+interface ContextBase extends EntryBase {
+  readonly kind: "context";
+  readonly deckId: string;
+}
+export interface ContextShownEntry extends ContextBase {
+  readonly phase: "shown";
+  readonly form: OpeningForm;
+  readonly trigger: ContextTrigger;
+}
+export interface ContextDismissedEntry extends ContextBase {
+  readonly phase: "dismissed";
+  readonly shownSeq: number;
+  readonly reached: number;
+  readonly of: number;
+}
+export type ContextEntry = ContextShownEntry | ContextDismissedEntry;
+
 // Plan 018, unit I1 (technical decision TD3; the owner's answers e2 and D12): the student's reply to the interface's
 // "Why?", its own kind, modelled on OpeningAnswerEntry. Written only when the student writes something: a skipped
 // "Why?" writes nothing. `stanceSeq` is the entry it follows: a statement answer (any response, a brought-back claim's
@@ -797,6 +827,7 @@ export type EvidenceEntry =
   | ReplayEntry
   | QuestionSetEntry
   | NoteEntry
+  | ContextEntry
   | RationaleEntry;
 
 // The fields the record fills in when a draft leaves them out: who caused a
