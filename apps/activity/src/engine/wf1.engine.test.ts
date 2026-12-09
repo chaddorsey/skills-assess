@@ -25,6 +25,7 @@ import schema from "./external/snapshot.schema.json";
 import { createExternal } from "./external/propose";
 import { checkSchema } from "./external/schema-check";
 import { createEngine, type Engine, type EngineOptions } from "./index";
+import { acrossRunWordsFor } from "../features/engine-words";
 import type { LadderDispatchOutcome } from "./ladder/index";
 import { WILDFIRE_STATEMENT_POLICY } from "./policy/causal";
 
@@ -206,6 +207,27 @@ describe("plan 020 WF1: the wind page (a2p4) in the engine", () => {
     expect(graph).toMatchObject({ intent: "notice", target: "graph-tab", result: "started" });
     expect(graph!.why).toContain("up to 5");
     // Rows 2 and 3 never acted on this page.
+    expect(w.engine.trace().some((t) => t.row === 2 || t.row === 3)).toBe(false);
+  });
+});
+
+// Plan 020, unit AP2 (added; docs/completion/020-AP2.md): the same path with the approved W-EN-W words given, as
+// features/engine.ts gives them (acrossRunWordsFor): row 4 climbs to rung 6 on a2p4, with D3 as its words.
+describe("plan 020 AP2: the wind page with the approved across-run words", () => {
+  it("on the intended path, row 4 points at the graph after run 2 up to rung 6, its ask D3", async () => {
+    const w = load("a2p4", undefined, { acrossRunWords: acrossRunWordsFor("?engine=causal") });
+    sparks(w);
+    await w.clock.advance(DEBOUNCE + 1_000);
+    await windRun(w, 0);
+    await untilPosed(w);
+    w.region.querySelector<HTMLButtonElement>('[data-testid="statement-agree"]')?.click();
+    await w.clock.advance(QUIET + 1_000);
+    sparks(w);
+    await windRun(w, 20, [RESULTS.WINDY, RESULTS.WINDY]);
+    await w.clock.advance(QUIET + DEBOUNCE + 1_000);
+    const graph = w.engine.trace().find((t) => t.row === 4);
+    expect(graph).toMatchObject({ intent: "notice", target: "graph-tab", result: "started" });
+    expect(graph!.why).toContain("up to 6");
     expect(w.engine.trace().some((t) => t.row === 2 || t.row === 3)).toBe(false);
   });
 });

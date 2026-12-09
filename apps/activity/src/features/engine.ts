@@ -33,6 +33,7 @@ import { draftMembersRefusal } from "./scaffold-words";
 import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
+import { acrossRunWordsFor } from "./engine-words";
 import { createExternal, type External } from "../engine/external/propose";
 import { createWildfireSituationsSource, type WildfireSituationsMember } from "../engine/external/wildfire-situations";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
@@ -304,6 +305,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // (situations=1) the policy keeps its prompts, hints and questions and only the table's cards pose statements.
     policy: model.kind === "none",
     ...(situationsHere ? { statementPosing: "external" as const } : {}),
+    // Plan 020, unit AP2 (WF2's F1): the approved W-EN-W words rows 2, 3 and 4 speak on a page compared across runs.
+    acrossRunWords: acrossRunWordsFor(pageSearch()),
     // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.
     busy: () => paused.open() || busy?.() === true,
   });
