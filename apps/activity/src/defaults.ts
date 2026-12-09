@@ -15,10 +15,10 @@
 // Not in the profile (unchanged behaviour): `model=`, `script=`, `opening=`, `tour=`, `affordance=`, `inspect=`,
 // `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9) `dispute=`, a testing control (features/dispute-switch.ts);
 // and (plan 020, unit NB1) `notebook=`, the notebook shell (features/notebook.ts), until the owner approves it as the
-// default; and (plan 020, unit CX1) `context=`, the activity context slides (features/context.ts), until the owner
-// approves their words and mechanics; and (plan 020, unit PW1) `prove=`, the "Prove me wrong" card
+// default; and (plan 020, unit PW1) `prove=`, the "Prove me wrong" card
 // (features/prove-switch.ts), in no profile for now; and (plan 020, unit FD1) `fade=`, fading the pushed cards as the
-// student makes matching claims (engine/external/flood-fade.ts), in no profile for now.
+// student makes matching claims (engine/external/flood-fade.ts), in no profile for now. (Plan 020, unit CX2: `context=`
+// is now in flood's profile; the owner, 2026-12-09, "CX-on".)
 //
 // Plan 020, unit PA2 (fix 5; the owner, 2026-12-08, verbatim: "And do 5's suggestions."; docs/completion/020-PA2.md):
 //  - `question=1` (plan 020 CQ1, the central question) is now in flood's profile. Was: "not in the profile ... until
@@ -29,6 +29,10 @@
 //    the URL names it. Was: in flood's, wildfire's and the Lab's profiles.
 //  - `signs=` and `certainty=` are retired (inert no-ops; features/flood-statement.ts FLOOD_SIGNS_PARAM,
 //    features/statement-family.ts SIGNS_PARAM, features/statement.ts CERTAINTY_PARAM). Was: "not in the profile".
+//
+// Plan 020, unit CX2 (the owner, 2026-12-09, decisions review: "CX-on: `context=1` goes into flood's profile" (plan 020, last section); every slide
+// word but one alt text is approved): `context=1`, the activity context slides (features/context.ts), is in flood's
+// profile. Was: "not in the profile ... until the owner approves their words and mechanics" (plan 020, unit CX1).
 
 export const DEFAULTS_PARAM = "defaults";
 // The build-time value's name (Vite exposes `VITE_*` to the page as `import.meta.env.VITE_*`).
@@ -69,6 +73,10 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // in flood's profile"): the central question band (features/question-switch.ts, plan 020 CQ1; the five questions
     // are approved). Appended after G5's switch, so the earlier order is kept. Not in wildfire's or the Lab's profile.
     ["question", "1"],
+    // Plan 020, unit CX2 (the owner, 2026-12-09: "CX-on: `context=1` goes into flood's profile"): the activity context
+    // slides (features/context.ts). Appended after PA2's switch, so the earlier order is kept. Not in wildfire's or the
+    // Lab's profile (neither curriculum has a context member).
+    ["context", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],

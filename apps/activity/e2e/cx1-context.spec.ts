@@ -1,5 +1,9 @@
 // Plan 020, unit CX1: the activity context slides (features/context.ts), behind `context=1` (in no profile), with
 // drafts=1 (every slide word is a draft). Synthetic runs only: no student record is read.
+// Named edit (plan 020 unit CX2): the owner's review of 2026-12-09 approved the slide words, so every URL here is
+// context=1 WITHOUT drafts=1 (was `&drafts=1` throughout), nothing is marked "[draft]", the open deck has 2 slides
+// (open-3's sentences are on open-2), and a2p1-4 shows the new map picture with an empty alt (its alt row is the one
+// draft).
 //
 // (a) flood a1p7 with context=1&opening=modal: the clip first; its Next leads to the slides (all clicked through:
 //     slides 2, 3, 4; slide 1 is left out with the clip); then know/wonder; then the question card; Start Exploring;
@@ -56,7 +60,7 @@ test("(a) a1p7 with the opening: clip, then every slide, then know/wonder, then 
     await page.context().clearCookies();
     await page.goto("/?sim=flooding-model&page=a1p7", { waitUntil: "commit" });
     await page.evaluate(() => localStorage.clear());
-    await bootTo(page, "/?sim=flooding-model&page=a1p7&opening=modal&context=1&drafts=1");
+    await bootTo(page, "/?sim=flooding-model&page=a1p7&opening=modal&context=1");
     const opening = page.getByTestId("opening");
     await expect(opening).toBeVisible({ timeout: LOAD_MS });
     await expect(opening).toHaveAttribute("data-context", "flood-a1");
@@ -79,7 +83,9 @@ test("(a) a1p7 with the opening: clip, then every slide, then know/wonder, then 
     // The first slide's picture is the openly licensed Landsat pair, with its CC BY credit and a draft alt text.
     await page.getByTestId("context-dot").first().click();
     await expect(page.locator('[data-slide="a1p7-2"] img')).toHaveAttribute("src", "/context/flood/missouri-2018-2019.jpg");
-    await expect(page.locator('[data-slide="a1p7-2"] img')).toHaveAttribute("alt", /Missouri River.*\[draft\]$/);
+    // Named edit (CX2): was /Missouri River.*\[draft\]$/; the alt text is approved now.
+    await expect(page.locator('[data-slide="a1p7-2"] img')).toHaveAttribute("alt", /Missouri River.*\.$/);
+    expect(await page.locator('[data-wording="draft"]').count()).toBe(0);
     await expect(page.locator('[data-slide="a1p7-2"] [data-testid="context-credit"]')).toHaveText("Image: NASA Goddard Space Flight Center (Landsat 8), CC BY 2.0");
     await page.getByTestId("context-dot").last().click();
     await expect(page.getByTestId("context-question")).toContainText("Why do some places along a river flood while others stay dry?");
@@ -98,7 +104,7 @@ test("(b) a2p1: Activity 2's slides, a skip, the page usable; a reload does not 
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.setViewportSize(SIZES.s1440);
-  const url = "/?sim=flooding-model&page=a2p1&context=1&drafts=1";
+  const url = "/?sim=flooding-model&page=a2p1&context=1";
   await bootTo(page, url);
   const deck = page.getByTestId("context");
   await expect(deck).toBeVisible({ timeout: LOAD_MS });
@@ -131,7 +137,7 @@ test("(b) a2p1: Activity 2's slides, a skip, the page usable; a reload does not 
   // The re-open control shows it again, from slide 1, then Next through it.
   const reopen = page.getByTestId("context-reopen");
   await expect(reopen).toBeVisible();
-  await expect(reopen).toHaveText("Introduction [draft]");
+  await expect(reopen).toHaveText("Introduction");
   await shot(page, "a2p1-reopen-control-1440");
   await reopen.click();
   await expect(deck).toBeVisible();
@@ -141,6 +147,10 @@ test("(b) a2p1: Activity 2's slides, a skip, the page usable; a reload does not 
     if (i < 5) await page.keyboard.press("ArrowRight");
   }
   expect(await shownSlide(page)).toBe("flood-a2-question");
+  // CX2: a2p1-2 shows a2p1-1's picture; a2p1-4 the past map near the flood's peak, with an empty alt (a draft row).
+  await expect(page.locator('[data-slide="a2p1-2"] img')).toHaveAttribute("src", "/context/flood/model-past-topo.jpg");
+  await expect(page.locator('[data-slide="a2p1-4"] img')).toHaveAttribute("src", "/context/flood/model-past-flood-peak.jpg");
+  await expect(page.locator('[data-slide="a2p1-4"] img')).toHaveAttribute("alt", "");
   await page.getByTestId("context-start").click();
   await expect(deck).toHaveCount(0);
   expect((await contextOf(page)).slice(-2).map((e) => [e.phase, e.phase === "shown" ? e.trigger : e.reached])).toEqual([
@@ -156,16 +166,17 @@ test("(c) a2p6: the page card, once", async ({ page }) => {
     await page.setViewportSize(vp);
     await page.goto("/?sim=flooding-model&page=a2p6", { waitUntil: "commit" });
     await page.evaluate(() => localStorage.clear());
-    await bootTo(page, "/?sim=flooding-model&page=a2p6&context=1&drafts=1");
+    await bootTo(page, "/?sim=flooding-model&page=a2p6&context=1");
     const deck = page.getByTestId("context");
     await expect(deck).toBeVisible({ timeout: LOAD_MS });
     await expect(deck).toHaveAttribute("data-deck", "flood-a2p6-card");
-    await expect(page.getByTestId("context-slide")).toContainText("Three gauges [draft]");
+    await expect(page.getByTestId("context-slide")).toContainText("Three gauges");
+    await expect(page.getByTestId("context-slide")).not.toContainText("[draft]");
     await expect(page.getByTestId("context-next")).toBeHidden();
     await shot(page, `a2p6-card-${size}`);
     await page.getByTestId("context-start").click();
     await expect(deck).toHaveCount(0);
-    await bootTo(page, "/?sim=flooding-model&page=a2p6&context=1&drafts=1");
+    await bootTo(page, "/?sim=flooding-model&page=a2p6&context=1");
     await page.waitForTimeout(3_000);
     expect(await page.getByTestId("context").count()).toBe(0);
   }
@@ -177,8 +188,14 @@ test("(d) the other decks' slides, for review (1440x900)", async ({ page }) => {
   for (const p of ["a3p4", "a4p5", "a5p2", "a5p4", "open"]) {
     await page.goto(`/?sim=flooding-model&page=${p}`, { waitUntil: "commit" });
     await page.evaluate(() => localStorage.clear());
-    await bootTo(page, `/?sim=flooding-model&page=${p}${p === "open" ? "&open=1" : ""}&context=1&drafts=1`);
+    await bootTo(page, `/?sim=flooding-model&page=${p}${p === "open" ? "&open=1" : ""}&context=1`);
     await expect(page.getByTestId("context")).toBeVisible({ timeout: LOAD_MS });
+    // CX2: the open deck has 2 slides (open-3's sentences follow open-2's own); it has no question card.
+    if (p === "open") {
+      await expect(page.getByTestId("context-dot")).toHaveCount(2);
+      await expect(page.locator('[data-slide="open-2"]')).toContainText("This model shows where water goes.");
+      await expect(page.locator('[data-slide="open-2"]')).toContainText("It does not show damage to homes, roads or people.");
+    }
     for (let i = 1; i <= 6; i++) {
       await shot(page, `${p}-${i}-${await shownSlide(page)}-1440`);
       if (!(await page.getByTestId("context-next").isVisible())) break;
@@ -195,7 +212,7 @@ test("(e) with question=1, the re-open control sits beside the central question 
     await page.setViewportSize(vp);
     await page.goto("/?sim=flooding-model&page=a2p1", { waitUntil: "commit" });
     await page.evaluate(() => localStorage.clear());
-    await bootTo(page, "/?sim=flooding-model&page=a2p1&context=1&drafts=1&question=1");
+    await bootTo(page, "/?sim=flooding-model&page=a2p1&context=1&question=1");
     await expect(page.getByTestId("context")).toBeVisible({ timeout: LOAD_MS });
     await page.getByTestId("context-start").click();
     const band = page.getByTestId("central-question");

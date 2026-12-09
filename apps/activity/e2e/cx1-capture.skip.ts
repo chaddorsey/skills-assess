@@ -51,19 +51,34 @@ test("past map, tilted 3D view (a1p7; one drag on the map, as a student tilts it
 });
 
 
-test("the Total Flood Area graph after one run (a2p1; Heavy rain, Long storm, then Start, to the run's end)", async ({ page }) => {
-  await load(page, "a2p1");
+// Plan 020, unit CX2 (the owner, 2026-12-09, on slide a2p1-4: "Maybe a screenshot of the model map at high flood
+// stage?"): replaces CX1's graph picture (model-graph-after-run.jpg, deleted; its step is in git history at 9826b09).
+// The past map at a2p1's parameters with startingWaterLevel=high; Amount of Rain set to Heavy and Storm Duration to
+// Long by the simulation's own controls; Start; the flood area read from the simulation's own dataset
+// (window.stores.floodAreaDataset.points, y in acres) every 200 ms, and the map cut the first time the area falls
+// below its largest value so far: at the peak, within one reading. The areas are printed for SOURCES.md.
+test("past map at high flood stage (a2p1 with startingWaterLevel=high; Heavy rain, Long storm, Start, cut at the peak)", async ({ page }) => {
+  await load(page, "a2p1", { startingWaterLevel: "high" });
   await page.getByText("Heavy", { exact: true }).click();
   await page.locator('[class*="stormDurationSelect"] [class*="MuiInputBase-root"]').click();
   await page.getByRole("option", { name: "Long", exact: true }).click();
   await page.getByRole("button", { name: /Start/ }).click();
   await page.waitForFunction(() => {
-    // The run's natural end: timeInDays reaches the run's length, 14 days (docs/sims/flooding-model/INVENTORY.md).
-    const s = (window as unknown as { sim?: { timeInDays?: number } }).sim;
-    return (s?.timeInDays ?? 0) >= 14;
-  }, null, { timeout: 600_000, polling: 1000 });
-  await page.waitForTimeout(1_500);
-  await shot(page, "model-graph-after-run.jpg", GRAPH);
+    const w = window as unknown as { stores?: { floodAreaDataset?: { points?: ({ y: number } | null)[] } }; __peak?: { max: number; at: number } };
+    const pts = (w.stores?.floodAreaDataset?.points ?? []).filter((p): p is { y: number } => p != null);
+    if (!pts.length) return false;
+    const now = pts[pts.length - 1]!.y;
+    const peak = (w.__peak ??= { max: 0, at: 0 });
+    if (now > peak.max) Object.assign(peak, { max: now, at: pts.length - 1 });
+    return peak.max > 0 && now < peak.max;
+  }, null, { timeout: 600_000, polling: 200 });
+  await shot(page, "model-past-flood-peak.jpg", MAP);
+  const read = await page.evaluate(() => {
+    const w = window as unknown as { stores: { floodAreaDataset: { points: ({ y: number } | null)[] } }; sim: { timeInHours: number }; __peak: { max: number; at: number } };
+    const pts = w.stores.floodAreaDataset.points.filter((p): p is { y: number } => p != null);
+    return { peakAcres: w.__peak.max, atAcres: pts[pts.length - 1]!.y, timeInHours: w.sim.timeInHours, points: pts.length };
+  });
+  console.log(`model-past-flood-peak.jpg: ${JSON.stringify(read)}`);
 });
 
 test("past map with the three gauges' markers (a2p6 as it loads)", async ({ page }) => {
