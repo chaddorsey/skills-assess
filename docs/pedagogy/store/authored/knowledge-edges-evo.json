@@ -2,5 +2,132 @@
  "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: edges among the K-LP-E- knowledge nodes. Merged into store/knowledge.json by scripts/pedagogy-graphs.mjs. Plan 023 unit EC3. Empty-but-valid since unit EC2, which registered the curriculum's shape. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
  "status": "PROPOSED",
  "sim": "evolution-readiness",
- "edges": []
+ "edges": [
+  {
+   "from": "K-LP-E-C2",
+   "type": "requires",
+   "to": "K-LP-E-C1",
+   "basis": "inferred",
+   "inferred_from": "a place can only give or fail to give what a living thing needs (C1)"
+  },
+  {
+   "from": "K-LP-E-C3",
+   "type": "requires",
+   "to": "K-LP-E-C2",
+   "basis": "inferred",
+   "inferred_from": "different kinds needing different things presupposes that places differ and a living thing does well only where its needs are met (C2)"
+  },
+  {
+   "from": "K-LP-E-C4",
+   "type": "requires",
+   "to": "K-LP-E-C3",
+   "basis": "inferred",
+   "inferred_from": "a hidden feature deciding where a plant lives is a case of kinds needing different things (C3)"
+  },
+  {
+   "from": "K-LP-E-C6",
+   "type": "requires",
+   "to": "K-LP-E-C5",
+   "basis": "inferred",
+   "inferred_from": "young being like their parents presupposes that living things have young (C5)"
+  },
+  {
+   "from": "K-LP-E-C7",
+   "type": "requires",
+   "to": "K-LP-E-C6",
+   "basis": "inferred",
+   "inferred_from": "a few young differing a little is stated against the rule that young are mostly like their parents (C6)"
+  },
+  {
+   "from": "K-LP-E-C9",
+   "type": "requires",
+   "to": "K-LP-E-C7",
+   "basis": "inferred",
+   "inferred_from": "the mix of builds can shift only if builds differ within the group (C7)"
+  },
+  {
+   "from": "K-LP-E-C9",
+   "type": "requires",
+   "to": "K-LP-E-C8",
+   "basis": "inferred",
+   "inferred_from": "the group changing over generations is told apart from one individual changing (C8)"
+  },
+  {
+   "from": "K-LP-E-C9",
+   "type": "requires",
+   "to": "K-LP-E-C5",
+   "basis": "inferred",
+   "inferred_from": "those that fit leaving more young presupposes the life cycle (C5)"
+  },
+  {
+   "from": "K-LP-E-C10",
+   "type": "requires",
+   "to": "K-LP-E-C9",
+   "basis": "inferred",
+   "inferred_from": "keeping up with a slow change is the shift of C9 happening fast enough"
+  },
+  {
+   "from": "K-LP-E-C12",
+   "type": "requires",
+   "to": "K-LP-E-C3",
+   "basis": "inferred",
+   "inferred_from": "which variety does well depending on the place builds on kinds needing different things (C3)"
+  },
+  {
+   "from": "K-LP-E-C12",
+   "type": "requires",
+   "to": "K-LP-E-C7",
+   "basis": "inferred",
+   "inferred_from": "varieties within a kind presuppose that living things of one kind differ (C7)"
+  },
+  {
+   "from": "K-LP-E-C13",
+   "type": "requires",
+   "to": "K-LP-E-C12",
+   "basis": "inferred",
+   "inferred_from": "a change passing from water to grass to rabbits chains two dependences of the kind C12 names"
+  },
+  {
+   "from": "K-LP-E-C14",
+   "type": "requires",
+   "to": "K-LP-E-C7",
+   "basis": "inferred",
+   "inferred_from": "one colour being caught less presupposes animals of one kind that differ (C7)"
+  },
+  {
+   "from": "K-LP-E-C14",
+   "type": "requires",
+   "to": "K-LP-E-C9",
+   "basis": "inferred",
+   "inferred_from": "more of the hard-to-see animals being left to have young is a case of C9"
+  },
+  {
+   "from": "K-LP-E-C15",
+   "type": "requires",
+   "to": "K-LP-E-C11",
+   "basis": "inferred",
+   "inferred_from": "kinds depending on each other builds on animals needing food and sharing it (C11)"
+  },
+  {
+   "from": "K-LP-E-C11",
+   "type": "requires",
+   "to": "K-LP-E-C1",
+   "basis": "inferred",
+   "inferred_from": "dying without food is a case of the needs of C1"
+  },
+  {
+   "from": "K-LP-E-R1",
+   "type": "requires",
+   "to": "K-LP-E-P2",
+   "basis": "inferred",
+   "inferred_from": "a pattern to predict from is found by counting many (P2)"
+  },
+  {
+   "from": "K-LP-E-R1",
+   "type": "requires",
+   "to": "K-LP-E-P1",
+   "basis": "inferred",
+   "inferred_from": "a pattern can be trusted when one thing was changed at a time (P1)"
+  }
+ ]
 }

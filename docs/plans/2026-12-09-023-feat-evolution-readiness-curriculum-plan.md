@@ -438,6 +438,10 @@ guesses made during the work are appended here (BG13 onward), with the unit that
 | BG20 | (orchestrator, after EC2) The curriculum's `questions` member is wired in EC8, which writes its wording rows; the rows are read through a cast or a new sibling type in a file of this plan's own, never by editing flood's generated type | BG16 | `023-EC2.md` | — |
 | BG21 | (EC1) The paper could not be fetched anonymously (the publisher served a "Client Challenge" page); the file is absent, the failed row is in `docs/pedagogy/fetch-log.tsv`, and every learning point is `basis: "inferred"`, `inferred_from` citing `docs/completion/023-PLANNING.md` section 3 | Plan's own fallback (EC1 "Done when") | `docs/completion/023-EC1.md` | When the owner saves the paper's text, learning points are re-based `verbatim` |
 | BG22 | (EC1) A model "message string" is a string literal passed to a message-box call (plus one conditional suffix in `five-sunlight-one-plant`); labels and axis titles are excluded; `mountain-sunlight-variation-chart` shares `mountain-sunlight-variation`'s model file and strings; the reconcile script matches by incarnation, activity and position | Needed to make `messages.json` and D12 checkable | `023-EC1.md` | `messages.json` and the verdict table gain rows |
+| BG23 | (EC3) `scripts/pedagogy-gaps.mjs` gains the short name `E` and the group `evolution-readiness`, and `docs/pedagogy/GAPS.md` is regenerated (a named edit to a shared script that section 7 did not list) | Check P8 needs `tested_by` with `needs` while `surface.json` has no Evolution Readiness entry; check P12 then needs each marker listed once, and the generator listed three modules only | `docs/completion/023-EC3.md` | The edit is reverted and `surface.json` gains an `evolution-readiness` entry in EC3 instead |
+| BG24 | (EC3) "Two statements on one node with the same relation" = same node and word overlap of at least 0.6, or the orchestrator's reading; a node may carry several statements when each is tested in a different living system | Section 2.1's point: the same general statement tested in two systems | `023-EC3.md`, `docs/completion/023-EC3/merge-parts.mjs` | Statements dropped; coverage re-checked |
+| BG25 | (EC3) No learning point for "runs differ by chance" (`MC-X-single-run` serves it); "classification of organisms" is folded into `LP-E-C3`, `LP-E-C4`; need-driven change is `LP-E-C9`'s rival and is not listed on a9p2 | No page sorts organisms; rabbits on a9p2 have mutation 0 | `023-EC3.md` | Learning points and `pages` lists |
+| BG26 | (EC3) Authors cite the pinned clone in `inferred_from` where `model-rules/` was thin; EC5 extends `model-rules/<id>.md` with the lines its claim records quote | D16 needs saved inputs for claim evidence; EC1's test checks every quotation against the clone | `023-EC3.md` | — |
 
 ## 6. The interface with plan 022
 
@@ -525,6 +529,8 @@ claims-paths-table,affordances,questions,scaffold-wording,situations,glosses,che
 `*.test.mjs`, and `scripts/index.js`. Rule for every one: the per-curriculum map or list gains an entry; the
 `ST-F-` and `ST-[WX]-` tests gain `ST-E-`; nothing is removed; **the 21 lines `pedagogy-check.mjs --list`
 prints today are printed unchanged and `ok`**, and new lines are added for the Evolution Readiness files.
+
+**Added during the work (BG23, EC3):** `scripts/pedagogy-gaps.mjs` (`SHORT` and `groups` gain `evolution-readiness`) and the regenerated `docs/pedagogy/GAPS.md`, `docs/pedagogy/CT-EVIDENCE-MATRIX.md`.
 
 **Tests that pin lists** (named edits, each only for its Evolution Readiness row or count):
 `apps/activity/src/curricula/curricula.test.ts`, `parts.test.ts`, `capabilities.test.ts`,
@@ -686,7 +692,7 @@ is a claim: the orchestrator re-runs the unit's tests before ticking.**
     not name it until EC9), asserted in `index.test.ts`.
   - Gates N, F, O (the additive test passes with nothing added), R1.
 
-### [ ] EC3 — learning points, misconceptions, statements, central questions (Fable 5.2, four authors; no browser) · parallel with EC7
+### [x] EC3 — learning points, misconceptions, statements, central questions (Fable 5.2, four authors; no browser) · parallel with EC7
 
 - **Who:** one Fable author per investigation, each in its own worktree, each writing only its own part
   files `authored/parts/statements-evo-i<n>.json`, `misconceptions-evo-i<n>.json`; author **d** (i4) also
