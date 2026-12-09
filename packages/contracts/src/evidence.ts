@@ -243,10 +243,14 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   // such an entry reads as the page's single idea, exactly as before.
   readonly claim?: string;
   readonly form?: ClaimForm;
-  // Plan 021, unit OX9 ("Test this" on pushed cards; docs/completion/021-OX9.md): the statement id of the answered
-  // pushed card the student took up to test (e.g. "ST-F-026"). Only on a statement's version 1, in the "think" form,
-  // written by "Test this". An id, never the statement's words (those stay in the statement table). Absent on every
-  // other entry, so every older record reads exactly as before.
+  // Plan 021, unit OX6 (OX-D8 best guess (b); docs/completion/021-OX6.md): on version 1 of a statement only, the past
+  // statement it was brought from with "Bring here" (`claim-<n>`, an earlier statement in the record). Such a version
+  // is in the `think` form with no evidence: the past statement's evidence does not come with it (OX-D9: runs from
+  // other pages are not evidence here). Absent on every other entry, which reads exactly as before.
+  // Plan 021, unit OX9 ("Test this" on pushed cards; docs/completion/021-OX9.md): or, on the same terms, the id of an
+  // approved statement the student answered on a pushed card and took up to test in their own words (e.g. "ST-F-026").
+  // An id, never the statement's words. A `claim-<n>` names a statement of the record; any other value a statement of
+  // the statement tables (apps/activity/src/evidence/claims.ts `fromProblem`).
   readonly from?: string;
 }
 

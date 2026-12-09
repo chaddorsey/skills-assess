@@ -248,19 +248,23 @@ describe('"Test this" (plan 021, OX9)', () => {
   it("refuses a malformed or unlinked from on append and on import", () => {
     const base = { kind: "thinking", box: "think", version: 1, previousSeq: null, text: "x", because: "", frame: null, evidence: [], ideaSource: "student", kept: false } as const;
     expect(() => r.append({ ...base, from: "ST-F-026" } as never)).toThrow(/from names no claim/);
-    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "" } as never)).toThrow(/from is not a statement id/);
-    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: 7 } as never)).toThrow(/from is not a statement id/);
-    expect(() => r.append({ ...base, claim: "claim-1", form: "claim", from: "ST-F-026" } as never)).toThrow(/only on an "I think"/);
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "" } as never)).toThrow(/from is not claim-<n>/);
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: 7 } as never)).toThrow(/from is not claim-<n>/);
+    // Not a statement of the approved tables (merged with OX6's `from: claim-<n>`: a value that is neither is refused).
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "ST-F-999" } as never)).toThrow(/from is not claim-<n>/);
+    expect(planTestClaim(r.entries(), { text: "x", from: "ST-F-999" })).toBeNull();
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "ST-F-026", evidence: [{ kind: "run", run: 1 }] } as never)).toThrow(/carries no evidence/);
+    expect(() => r.append({ ...base, claim: "claim-1", form: "claim", from: "ST-F-026" } as never)).toThrow(/in the think form/);
     // Not answered yet: a posing alone is not enough.
     const p = pose();
-    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "ST-F-026" } as never)).toThrow(/ST-F-026, which has no answer/);
+    expect(() => r.append({ ...base, claim: "claim-1", form: "think", from: "ST-F-026" } as never)).toThrow(/from: ST-F-026 has no answer in the record/);
     r.append(wonderDraft(p, "a"));
     const a = r.append({ ...base, claim: "claim-1", form: "think", from: "ST-F-026" } as never) as ThinkingEntry;
     expect(() => r.append({ ...base, version: 2, previousSeq: a.seq, claim: "claim-1", form: "think", from: "ST-F-026" } as never)).toThrow(/first version/);
     // Export and import: identical bytes; a tampered from is refused naming its line.
     const text = exportJsonl(r.entries());
     expect(exportJsonl(parseExport(text).entries)).toBe(text);
-    expect(() => parseExport(text.replace('"from":"ST-F-026"', '"from":"ST-F-005"'))).toThrow(/thinking entry refused: from names ST-F-005/);
+    expect(() => parseExport(text.replace('"from":"ST-F-026"', '"from":"ST-F-005"'))).toThrow(/thinking entry refused: from: ST-F-005 has no answer/);
   });
 
   it("a record with no from reads exactly as before: claimsOf, the checks and the export are unchanged", () => {
