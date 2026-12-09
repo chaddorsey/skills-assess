@@ -79,6 +79,17 @@
 //      - `floodOffer(page, { thinking: true })`: the thinking box. The dashboard (reporting/dashboard/pipeline.ts)
 //        passes it when the record holds a `thinking` entry on that page.
 //  The open page's box stays on with or without the switch (G2e).
+//
+// Plan 020, unit RS3 (the owner's decisions review, round 2, 2026-12-09: RP-1 to RP-12 at their best guesses on
+// docs/pedagogy/review/reporting-020-evidence-2026-12-09.md, whose "Offer" lines these are): three more switches,
+// passed through to the offer's optional fields as `thinking` is (absent: off, the default, what the replay uses, so
+// its offers are unchanged):
+//  - `question`: "fixed" when the page shows the activity's question, "open" when the student writes or chooses one
+//    (plan 020 CQ1, `question=1` and the curriculum's `questions` member);
+//  - `notebook`: claims as cards (plan 020 CL1, `notebook=1`);
+//  - `counterclaims`: the statements the counterclaim card can pose on the page (plan 020 PW1, `prove=1`; on the
+//    page, `floodCounterable(page)`, which this module does not import: it reaches the engine's situation table).
+//  The dashboard (reporting/dashboard/pipeline.ts `offerFor`) infers each from the record.
 
 import { FLOOD_OPEN_PAGE_ROW, FLOOD_STATEMENTS } from "@hazbot/contracts";
 import type { ActivityOffer, OfferDisplay, OfferedStatement } from "@hazbot/reporting";
@@ -122,6 +133,10 @@ export interface FloodOfferSwitches {
   readonly statements?: boolean;
   // `facts=1`'s words box is on the page (plan 011 F8; plan 019 G7, the owner's C1 (c)).
   readonly thinking?: boolean;
+  // Plan 020, RS3: the question (CQ1), the notebook (CL1) and the counterclaim card's statements (PW1).
+  readonly question?: "fixed" | "open";
+  readonly notebook?: boolean;
+  readonly counterclaims?: readonly string[];
 }
 
 // The curriculum pages whose statements `page` poses: an open page's (K13) every map's pages; any other page, itself.
@@ -161,5 +176,8 @@ export function floodOffer(page: string, switches: FloodOfferSwitches = {}): Act
     statements,
     competing,
     ...(p.companions !== undefined && p.companions.length > 0 ? { companions: p.companions } : {}),
+    ...(switches.question !== undefined ? { question: switches.question } : {}),
+    ...(switches.notebook === true ? { notebook: true } : {}),
+    ...(switches.counterclaims !== undefined && switches.counterclaims.length > 0 ? { counterclaims: [...switches.counterclaims] } : {}),
   };
 }
