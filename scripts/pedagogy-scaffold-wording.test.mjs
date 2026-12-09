@@ -361,6 +361,31 @@ test('L8: the ask:link rows are 1 draft W-LK-*, outside every other list; their 
   mut((x) => { x.labLink = {}; }, /labLink is not a list/);
 });
 
+// Plan 020, unit PW1: the words of the "Prove me wrong" card (W-PW-*), under the document's own key `prove`: the owner's
+// heading (approved, holding a word of design rule 4's list, let through only by `ownerWords`) and one draft; written to
+// their own table; every other table and the review sheet unchanged.
+import { PROVE_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('PW1: the prove rows are W-PW-*, outside every other list; their table is rowLine of each; a forbidden word passes only on an approved prove row whose ownerWords quote it', () => {
+  const d = doc();
+  assert.deepEqual(d.prove.map((r) => [r.id, r.status, r.section, r.text]), [['W-PW-heading', 'approved', 'W-PW', 'Prove me wrong:'], ['W-PW-evidence-heading', 'draft', 'W-PW', 'Your evidence']]);
+  assert.ok(d.prove[0].ownerWords.includes('"Prove me wrong:"'));
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink]) assert.ok(list.every((r) => !r.id.startsWith('W-PW-')));
+  const ts = read(PROVE_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.prove.map(rowLine));
+  for (const f of [TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-PW-'), f);
+  assert.equal(build().proveTs, ts);
+  assert.deepEqual(checkTable(d), []);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { delete x.prove[0].ownerWords; }, /W-PW-heading: forbidden word "wrong" in "Prove me wrong:"/);
+  mut((x) => { x.prove[0].ownerWords = 'The owner said something else.'; }, /W-PW-heading: forbidden word "wrong"/);
+  mut((x) => { x.prove[1].text = 'Show it is wrong'; x.prove[1].a = '"Show it is wrong"'; }, /W-PW-evidence-heading: forbidden word "wrong"/);
+  mut((x) => { x.prove[1].ownerWords = 'x'; }, /W-PW-evidence-heading: ownerWords on a row that is draft/);
+  mut((x) => { x.labLink[0].ownerWords = 'x'; }, /W-LK-ask-link: ownerWords on a row outside the prove list/);
+  mut((x) => { const r = x.prove[1]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-PW-evidence-heading: a Prove me wrong row is withdrawn/);
+  mut((x) => { x.prove[0].id = 'W-PW-Heading'; }, /row id "W-PW-Heading" is not W-PW-<name>/);
+  mut((x) => { x.prove = {}; }, /prove is not a list/);
+});
+
 // Plan 019, unit F3: the words of wildfire's glosses (W4-W-*), under the wildfire document's own key `glosses`: all draft
 // (the owner's alone), checked by W0's rules, written to their own table; the wildfire resource table unchanged.
 import { WILDFIRE_GLOSS_TS_OUT, renderWildfireGlossTs } from './pedagogy-scaffold-wording.mjs';
