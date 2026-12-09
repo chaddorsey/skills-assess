@@ -72,7 +72,7 @@ describe("plan 021, unit T2: every approved statement on the table's sign", () =
   it("the table sign's cell is a held sign's (0.5 GLB units), so its cell px are the measured ones", () => {
     expect(TABLE_SIGN_CELL).toBe(0.5);
     expect(SIGN_DEFAULTS.cellSize).toBe(0.5);
-    expect(TABLE_SIGN_TEXT).toEqual({ aspect: 2.4, maxCols: 12, maxRows: 4 });
+    expect(TABLE_SIGN_TEXT).toEqual({ aspect: 2.4, maxCols: 16, maxRows: 6 });
     expect(APPROVED_SIGN_WORDS.size).toBe(100);
   });
 

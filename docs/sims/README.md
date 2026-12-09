@@ -123,6 +123,35 @@ asks for it.
   with actor "a sibling" and their sign words, and each pick shows as
   "picked <sibling>'s sign: <text>" with its idea.
 
+## How to demo the table (added 2026-12-09, plan 021)
+
+One sibling sets up a folding table draped `CHANGE MY MIND`, stands a sign with words on it, and
+perches behind the table to the left of the sign. Plan:
+`docs/plans/2026-12-09-021-feat-change-my-mind-table-plan.md`.
+
+- **It needs the family.** `?family=1` (or the sibling named in `family=`). Without it the action is
+  recorded `action-rejected` ("this page has no family").
+- **The scripts, on wildfire.** `?family=1&script=change-my-mind-demo`: the chick walks on from the
+  right and sets its table up (about 7 s). `?family=1&script=change-my-mind-in-place`: the rabbit
+  enters as usual, then sets its table up where it stands (about 4 s).
+- **The action.** `changeMyMind { presenter: "sibling", sibling, idea, text, entrance }`, tier `edit`
+  (a model cannot dispatch it). `entrance` is `"walkOn"` (walk on from the right, or from where the
+  sibling stands, to the middle of the simulation) or `"inPlace"` (no walk; refused if the sibling is
+  not on the stage). A script line: `changeMyMind sibling chick ST-W-026 "<its sign words>" walkOn`.
+- **A specified sign or a custom message.** `idea` a statement id (`ST-…`, `PROP-…`): `text` must be
+  that statement's approved sign words, or the action is rejected and the reason quotes them. `idea`
+  a free id (`idea-<n>`): any text up to 400 characters.
+- **From the console.** `__hazbot.family.changeMyMind("rabbit", { statement: "ST-W-010" })` or
+  `__hazbot.family.changeMyMind("rabbit", { text: "Wind always makes a fire faster." }, { entrance: "inPlace" })`
+  builds the action (looking the statement's words up) and dispatches it as source `script`.
+  `__hazbot.family.tables()` reports each sibling's table (phase, rectangles, sign layout).
+- **Putting it away.** `familyLeave` packs the table up (0.6 s), then the sibling leaves as usual. A
+  second `changeMyMind` for the same sibling replaces its table.
+- **On the stage alone, to look at the motion.** `cd packages/stage && npx vite --config vite.config.ts`,
+  then `http://localhost:5174/table.html?character=rabbit&text=...`: buttons set up (both forms), pack,
+  cancel, reduced motion, and a scrubber for the routine's time.
+- **Not built:** the table's sign cannot be picked by the student (plan 021, "Rejected").
+
 ## State after plan 005 (added 2026-12-04)
 
 Plan 005 (`docs/plans/2026-11-30-005-feat-saved-runs-wildfire-plan.md`, branch `saved-runs`)
