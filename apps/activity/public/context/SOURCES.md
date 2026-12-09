@@ -42,7 +42,6 @@ above clears model screenshots for the slides.
 |---|---|---|---|
 | `flood/model-past-topo.jpg` | a1p7 | as it loads | map, x0 y22 640x698 |
 | `flood/model-past-3d.jpg` | a1p7 | one mouse drag up on the map (320,420 to 320,330), tilting the 3D view | map |
-| `flood/model-rain-controls.jpg` | a2p1 | as it loads | x282 y722 204x78 (scale 2). Not shown since plan 020 unit CX2 (slide a2p1-2 now shows `model-past-topo.jpg`, the owner, 2026-12-09); kept, not deleted |
 | `flood/model-gauges.jpg` | a2p6 | as it loads (the three gauge markers on the map) | map |
 | `flood/model-past-street.jpg` | a1p7 with `mapType=street` | as it loads | map |
 | `flood/model-present-street.jpg` | a4p5 | as it loads | map |
