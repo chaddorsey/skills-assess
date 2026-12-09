@@ -50,3 +50,37 @@ test('CQ1: the check refuses changed words, a second question for an activity, a
   mut((x) => { x.open.pages = ['a1p7']; }, /open page a1p7 is also an activity page/);
   mut((x) => { x.status = 'PROPOSED'; }, /not APPROVED/);
 });
+
+// Plan 021, unit OX3: the keyword table that pre-selects the variable chips under a written question (PROPOSED).
+import { VARIABLES_AUTHORED, VARIABLES_TS_OUT, checkVariables, renderVariablesTs, starterVariables } from './pedagogy-questions.mjs';
+
+const varsDoc = () => JSON.parse(read(VARIABLES_AUTHORED));
+
+test('OX3: the keyword table passes its checks, is PROPOSED, and its committed output is current; two runs give identical bytes', () => {
+  assert.deepEqual(checkVariables(varsDoc(), starterVariables()), []);
+  assert.equal(varsDoc().status, 'PROPOSED');
+  assert.equal(read(VARIABLES_TS_OUT), renderVariablesTs(varsDoc()));
+  assert.equal(build().varsTs, build().varsTs);
+  assert.equal(build().varsTs, read(VARIABLES_TS_OUT));
+});
+
+test('OX3: the variables are exactly the starter vocabulary, in its order', () => {
+  assert.deepEqual(starterVariables(), ['rain-amount', 'storm-length', 'starting-water-level', 'levees', 'time-period']);
+  assert.deepEqual(varsDoc().variables.map((v) => v.variable), starterVariables());
+});
+
+test('OX3: the check refuses a status, a missing or reordered variable, an empty stem list, a malformed stem, a repeated stem', () => {
+  const mut = (fn, re) => {
+    const x = varsDoc();
+    fn(x);
+    const errs = checkVariables(x, starterVariables());
+    assert.ok(errs.some((m) => re.test(m)), `${re} not in ${JSON.stringify(errs)}`);
+  };
+  mut((x) => { x.status = 'DRAFT'; }, /neither PROPOSED nor APPROVED/);
+  mut((x) => { x.variables.pop(); }, /not the starter vocabulary/);
+  mut((x) => { x.variables.reverse(); }, /not the starter vocabulary/);
+  mut((x) => { x.variables[0].stems = []; }, /rain-amount: no stems/);
+  mut((x) => { x.variables[0].stems.push('Rain'); }, /is not lower-case/);
+  mut((x) => { x.variables[0].stems.push('two  spaces'); }, /is not lower-case/);
+  mut((x) => { x.variables[3].stems.push('rain'); }, /stem "rain" appears twice/);
+});

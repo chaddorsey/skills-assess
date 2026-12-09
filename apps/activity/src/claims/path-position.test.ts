@@ -46,7 +46,10 @@ const positionOf = (entries: readonly EvidenceEntry[], page: string, id: string)
 // The claims a2p1 cannot reveal: their reveal (or their counterpart's) does not list a2p1.
 // Unit G4 (owner, 2026-12-08, P1 (a); docs/completion/019-G4.md; was without ST-F-044): + ST-F-044 (cannotShow).
 // Unit G4 (owner, 2026-12-08, P2 (a); was without ST-F-043): + ST-F-043 (cannotShow).
-const NOT_ON_A2P1 = ["ST-F-010", "ST-F-020", "ST-F-028", "ST-F-029", "ST-F-031", "ST-F-034", "ST-F-035", "ST-F-036", "ST-F-043", "ST-F-044"];
+// Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-11/12; docs/completion/020-CG2.md; was without ST-F-012 and
+// ST-F-013): ST-F-013 needs the three gauge tabs, which a2p1 does not have (not in its availableOn), and ST-F-012 reads
+// ST-F-013's reveal.
+const NOT_ON_A2P1 = ["ST-F-010", "ST-F-012", "ST-F-013", "ST-F-020", "ST-F-028", "ST-F-029", "ST-F-031", "ST-F-034", "ST-F-035", "ST-F-036", "ST-F-043", "ST-F-044"];
 
 describe("the claim tiers part of the tiers fixture (synthetic)", () => {
   it("equals the committed expected file exactly; identical on two derivations", () => {
@@ -72,8 +75,15 @@ describe("the claim tiers part of the tiers fixture (synthetic)", () => {
       "ST-F-009": "stated-nothing-behind (path P2)",
       "ST-F-010": "null",
       "ST-F-011": "P2",
+      // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses; docs/completion/020-CG2.md; was absent): ST-F-012 and
+      // ST-F-013 (interaction; not offered on a2p1: no gauge tabs) have no position; ST-F-016 reads ST-F-014's reveal
+      // and ST-F-017 reads ST-F-033's (both offered in part on a2p1), so P2 as ST-F-014.
+      "ST-F-012": "null",
+      "ST-F-013": "null",
       "ST-F-014": "P2",
       "ST-F-015": "P2",
+      "ST-F-016": "P2",
+      "ST-F-017": "P2",
       "ST-F-019": "P2",
       "ST-F-020": "null",
       "ST-F-021": "P2",
@@ -86,6 +96,8 @@ describe("the claim tiers part of the tiers fixture (synthetic)", () => {
       "ST-F-031": "null",
       // Agreed citing run 1, which holds nothing of it (a mismatch): nothing exposed anywhere.
       "ST-F-032": "stated-nothing-behind (path P2)",
+      // Unit CG2 (plan 020, 2026-12-09, CG-01; was absent): ST-F-033, offered in part on a2p1 (missing time-period present).
+      "ST-F-033": "P2",
       "ST-F-034": "null",
       "ST-F-035": "null",
       "ST-F-036": "null",

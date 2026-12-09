@@ -160,7 +160,8 @@ test("CL1: a statement becomes a card, is pinned as I think, gets a run, becomes
   const past = page.getByTestId("claim-past");
   await expect(past).toBeVisible();
   expect(await past.evaluate((d) => (d as HTMLDetailsElement).open)).toBe(false);
-  await expect(page.getByTestId("claim-past-summary")).toHaveText("Past activities [draft]");
+  // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): W-CL-past approved; was "Past activities [draft]".
+  await expect(page.getByTestId("claim-past-summary")).toHaveText("Past activities");
   await expect(page.locator('[data-testid="claim-list"] > *')).toHaveCount(0);
   await expect(page.locator('[data-testid="cq-attached"] > *')).toHaveCount(0);
   expect(await claims(page)).toMatchObject({ claims: [], pinned: [], past: ["claim-1"], underQuestion: [] });

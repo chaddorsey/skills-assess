@@ -40,6 +40,8 @@ export * from "./statements/scaffold-wording-flood-prove";
 // Plan 020, unit CQ1: the central question's control words (rows W-CQ-*) and flood's five questions (generated).
 export * from "./statements/scaffold-wording-flood-questions";
 export * from "./statements/questions-flood";
+// Plan 021, unit OX3: the keyword table that pre-selects the variable chips under a written question (generated; PROPOSED).
+export * from "./statements/question-variables-flood";
 // Plan 020, unit NB1: the notebook's words (rows W-NB-*, generated).
 export * from "./statements/scaffold-wording-notebook";
 // Plan 020, unit CL1: the claim cards' words (rows W-CL-*, generated).
@@ -48,6 +50,8 @@ export * from "./statements/scaffold-wording-wildfire";
 // Plan 019, unit F3: the words of wildfire's glosses (rows W4-W-*, all draft).
 export * from "./statements/scaffold-wording-wildfire-glosses";
 export * from "./statements/scaffold-wording-wildfire-run-labels";
+// Plan 020, unit WF2: draft words for the causal engine on the wind page (not wired).
+export * from "./statements/scaffold-wording-wildfire-engine";
 export * from "./statements/sign-wordings";
 export * from "./statements/triads";
 // Plan 016, unit L5: the Lab face's proposed triads (generated).

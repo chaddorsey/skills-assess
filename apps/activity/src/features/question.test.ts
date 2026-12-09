@@ -176,9 +176,11 @@ describe("the open page: write (the default) or choose", () => {
     expect(q("cq-text")!.hidden).toBe(true);
     expect(sets()).toHaveLength(0);
   });
-  it("Save (with drafts=1, marked [draft]: a reused word in a new place) or Enter records the student's own words", () => {
+  it("Save or Enter records the student's own words", () => {
     mount("open");
-    expect(q("cq-save")!.textContent).toBe("Save [draft]");
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): W-CQ-change is approved and W-CQ-save's place confirmed, so both show unmarked.
+    // Was: "Save [draft]" (a reused word in a new place, before the owner confirmed it).
+    expect(q("cq-save")!.textContent).toBe("Save");
     const input = q("cq-input") as HTMLInputElement;
     input.value = "  Does more   rain always mean a bigger flood? ";
     (q("cq-write") as HTMLFormElement).requestSubmit();
@@ -186,7 +188,8 @@ describe("the open page: write (the default) or choose", () => {
     expect(q("cq-text")!.textContent).toBe("Does more rain always mean a bigger flood?");
     expect(q("cq-text")!.hidden).toBe(false);
     expect(q("cq-write")!.hidden).toBe(true);
-    expect(q("cq-change")!.textContent).toBe("Change question [draft]");
+    // Was: "Change question [draft]".
+    expect(q("cq-change")!.textContent).toBe("Change question");
   });
   it("an empty field sets nothing", () => {
     const { view } = mount("open");
@@ -225,12 +228,14 @@ describe("the open page: write (the default) or choose", () => {
     expect(q("cq-text")!.textContent).toBe("Why does the river rise?");
     expect(q("cq-write")!.hidden).toBe(true);
   });
-  it("without drafts=1 the draft words are not shown: no Save button, no Change; Enter still sets it", () => {
+  it("without drafts=1 the approved Save and Change question are shown; Enter still sets it", () => {
     const { view } = mount("open", "?question=1");
-    expect(q("cq-save")).toBeNull();
-    expect(q("cq-change")).toBeNull();
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): W-CQ-change is approved and W-CQ-save's place confirmed, so both show unmarked.
+    // Was: both null without drafts=1 (they were a draft and an unconfirmed reuse).
+    expect(q("cq-save")!.textContent).toBe("Save");
     expect(q("cq-choose-link")!.textContent).toBe("Not sure? Choose a question to investigate");
     expect(view!.write("Why?")).toBe(true);
     expect(q("cq-text")!.textContent).toBe("Why?");
+    expect(q("cq-change")!.textContent).toBe("Change question");
   });
 });

@@ -424,12 +424,14 @@ test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; th
 // owner's own words, the rest draft; checked by W0's rules, written to their own table; every other table and the review
 // sheet unchanged.
 import { CLAIM_CARDS_TS_OUT } from './pedagogy-scaffold-wording.mjs';
-test('CL1: the claim card rows are W-CL-*, four approved (the owner\'s own words), the rest draft; their table is rowLine of each', () => {
+test('CL1: the claim card rows are W-CL-*, all approved (four the owner\'s own words, the rest 2026-12-09); their table is rowLine of each', () => {
   const d = doc();
-  const approved = d.claimCards.filter((r) => r.status === 'approved').map((r) => [r.id, r.text]);
-  assert.deepEqual(approved, [['W-CL-claim', 'I claim'], ['W-CL-think', 'I think'], ['W-CL-still', 'Still investigating'], ['W-CL-make-claim', 'Make this a Claim']]);
-  for (const r of d.claimCards.filter((x) => x.status === 'approved')) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md');
-  assert.ok(d.claimCards.filter((r) => r.status !== 'approved').every((r) => r.status === 'draft'));
+  // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): every W-CL row is now approved. Was: four
+  // approved (W-CL-claim, -think, -still, -make-claim, the owner's own words) and the other sixteen draft.
+  assert.deepEqual(d.claimCards.slice(0, 4).map((r) => [r.id, r.text]), [['W-CL-claim', 'I claim'], ['W-CL-think', 'I think'], ['W-CL-still', 'Still investigating'], ['W-CL-make-claim', 'Make this a Claim']]);
+  for (const r of d.claimCards) assert.equal(r.status, 'approved', r.id);
+  for (const r of d.claimCards) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md');
+  assert.ok(d.claimCards.slice(4).every((r) => /2026-12-09/.test(r.approvedBy.answer)));
   assert.equal(d.claimCards.length, 20);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook]) assert.ok(list.every((r) => !r.id.startsWith('W-CL-')));
   const ts = read(CLAIM_CARDS_TS_OUT);
@@ -441,7 +443,9 @@ test('CL1: the claim card rows are W-CL-*, four approved (the owner\'s own words
   mut((x) => { const r = x.claimCards[4]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-CL-edit: a claim card row is withdrawn/);
   mut((x) => { x.claimCards[0].id = 'W-CL-Claim'; }, /row id "W-CL-Claim" is not W-CL-<name>/);
   mut((x) => { x.claimCards = {}; }, /claimCards is not a list/);
-  mut((x) => { x.claimCards[4].text = 'Change'; }, /W-CL-edit: text and parts are not what the draft cell holds/);
+  // Named edit (2026-12-09): row 4 is approved now, so the draft-cell check is exercised on it put back to draft. Was:
+  // mut((x) => { x.claimCards[4].text = 'Change'; }, ...).
+  mut((x) => { const r = x.claimCards[4]; r.status = 'draft'; delete r.approvedBy; r.text = 'Change'; }, /W-CL-edit: text and parts are not what the draft cell holds/);
   mut((x) => { delete x.claimCards[0].approvedBy; }, /W-CL-claim: approved with no approvedBy/);
 });
 
@@ -512,11 +516,16 @@ test('G2b: the run-label rows are 2 approved W15-W-* variants of the common W15 
 // title, sentence and control a draft; the central questions are CQ1's (the merge retired W-CX-q-a1 to a5); written to
 // their own table; every other table and the review sheet unchanged.
 import { CONTEXT_TS_OUT } from './pedagogy-scaffold-wording.mjs';
-test('CX1: the context rows are 74 drafts (52 slide and control rows, 22 alt texts) and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
+test('CX1: the context rows are 74 (52 slide and control rows, 22 alt texts; CX2: all approved but one draft and one withdrawn) and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
   const d = doc();
   assert.equal(d.context.length, 74);
   assert.equal(d.context.filter((r) => r.id.endsWith('-alt')).length, 22);
-  assert.ok(d.context.every((r) => r.status === 'draft'));
+  // Named edit (plan 020 unit CX2, the owner's review of 2026-12-09): was assert.ok(d.context.every((r) => r.status === 'draft')).
+  assert.deepEqual(d.context.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-CX-open-3-title', 'withdrawn'], ['W-CX-a2p1-4-alt', 'draft']]);
+  for (const r of d.context.filter((x) => x.status === 'approved')) assert.equal(r.approvedBy.sheet, 'docs/pedagogy/review/activity-context-flood-2026-12-08.md', r.id);
+  for (const r of d.context.filter((x) => x.status === 'approved')) assert.match(r.approvedBy.answer, /Context slides review: changes \(everything not listed is approved as written\)/, r.id);
+  assert.equal(d.context.find((r) => r.id === 'W-CX-a2p1-2-alt').text, d.context.find((r) => r.id === 'W-CX-a2p1-1-alt').text);
+  assert.deepEqual(checkTable(d), []);
   for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.questionWords]) assert.ok(list.every((r) => !r.id.startsWith('W-CX-')));
   const ts = read(CONTEXT_TS_OUT);
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.context.map(rowLine));
@@ -526,20 +535,26 @@ test('CX1: the context rows are 74 drafts (52 slide and control rows, 22 alt tex
   mut((x) => { x.context.push({ ...x.context[0], id: 'W-CX-q-a1', a: '"Why?"', text: 'Why?' }); }, /W-CX-q-a1: a central question is read from the curriculum's questions member/);
   mut((x) => { x.context[0].id = 'W-CX-Back'; }, /row id "W-CX-Back" is not W-CX-<name>/);
   mut((x) => { x.context.push({ ...x.context[0] }); }, /row id W-CX-back appears twice/);
-  mut((x) => { x.context[5].text = 'Rivers, people'; }, /text and parts are not what the draft cell holds/);
+  // Named edit (CX2): was x.context[5] (now approved, whose text is the owner's); the check is on the one draft row.
+  mut((x) => { x.context.find((r) => r.id === 'W-CX-a2p1-4-alt').text = 'Rivers, people'; }, /text and parts are not what the draft cell holds/);
   mut((x) => { x.context = {}; }, /context is not a list/);
+  // CX2: a withdrawn context row is allowed (with its reason); approved-reuse is not.
+  mut((x) => { delete x.context.find((r) => r.id === 'W-CX-open-3-title').withdrawn; }, /W-CX-open-3-title: withdrawn with no answer and note/);
+  mut((x) => { x.context[0].status = 'approved-reuse'; delete x.context[0].approvedBy; }, /W-CX-back: a context row is approved-reuse/);
 });
 
 // Plan 020, unit RN1 (docs/completion/020-RN1.md): the run cards' and the wide Runs tab's words, rows W-NB-rc-*, under
 // the notebook's key (so the generator is unchanged): all drafts, each its draft cell's words, citing the owner's
 // words; in the notebook's table and in no other.
-test('RN1: the run-card rows are 37 drafts W-NB-rc-*, after the four notebook rows, in the notebook table only', () => {
+test('RN1: the run-card rows are 37 W-NB-rc-* (approved 2026-12-09), after the four notebook rows, in the notebook table only', () => {
   const d = doc();
   const rc = d.notebook.filter((r) => r.id.startsWith('W-NB-rc-'));
   assert.equal(rc.length, 37);
   assert.deepEqual(d.notebook.slice(0, 4).map((r) => r.id), ['W-NB-tab-claims', 'W-NB-tab-runs', 'W-NB-expand', 'W-NB-collapse']);
   for (const r of rc) {
-    assert.equal(r.status, 'draft', r.id);
+    // Named edit (the owner, 2026-12-09: "I approve 1-3 so you can continue."): was assert.equal(r.status, 'draft', r.id).
+    assert.equal(r.status, 'approved', r.id);
+    assert.match(r.approvedBy.answer, /2026-12-09/, r.id);
     assert.equal(r.section, 'W-NB', r.id);
     assert.equal(r.a, `"${r.text}"`, r.id);
     assert.match(r.source, /The owner, 2026-12-08, verbatim/, r.id);
@@ -548,4 +563,32 @@ test('RN1: the run-card rows are 37 drafts W-NB-rc-*, after the four notebook ro
   for (const r of rc) assert.ok(ts.includes(rowLine(r)), r.id);
   for (const f of [TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-NB-rc-'), f);
   assert.deepEqual(checkTable(d), []);
+});
+
+// Plan 020, unit WF2 (docs/completion/020-WF2.md): WF1's drafts D1-D3, the causal engine's words for rows 2, 3 and 4 on
+// the wind page (a2p4), under the wildfire document's own key `engineDrafts`: three drafts, their table and review line
+// generated, no other table changed, and the engine's own word rules checked (140 characters; amendment 47 on row 2).
+import { WILDFIRE_ENGINE_DRAFTS_TS_OUT, renderWildfireEngineDraftsSheet, renderWildfireEngineDraftsTs } from './pedagogy-scaffold-wording.mjs';
+test('WF2: the engine draft rows are 3 W-EN-W-* drafts (D1-D3), outside every other list; table and sheet generated; the check refuses an approved row, a long sentence, amendment 47 words on row 2, an unknown row and a bad id', () => {
+  const d = wdoc();
+  assert.deepEqual(d.engineDrafts.map((r) => [r.id, r.status, r.section, r.row, r.stands, r.text]), [
+    ['W-EN-W-row2-tell-a2p4', 'draft', 'W-EN-W', 2, 'WORDS.row2.nameGapTell.a2p4', 'Both runs had the same wind, so nothing about the wind could make the fires differ.'],
+    ['W-EN-W-row3-ask-runs', 'draft', 'W-EN-W', 3, 'WORDS.row3.compareAsk', 'These two runs differ in more than one way. Which difference do you think changed the fire?'],
+    ['W-EN-W-row4-ask-runs', 'draft', 'W-EN-W', 4, 'WORDS.row4.ask', "How does this graph differ from your last run's? What does that tell you about the wind?"],
+  ]);
+  assert.equal(renderWildfireEngineDraftsTs(d), read(WILDFIRE_ENGINE_DRAFTS_TS_OUT));
+  assert.equal(renderWildfireEngineDraftsSheet(d), read(d.engineDraftsSheet));
+  assert.equal(read(d.engineDraftsSheet).split('\n').filter((l) => l.startsWith('| W-EN-W-')).length, 3);
+  for (const f of [WILDFIRE_TS_OUT, WILDFIRE_RUN_LABELS_TS_OUT]) assert.ok(!read(f).includes('W-EN-W-'));
+  for (const list of [d.rows, d.glosses, d.runLabels]) assert.ok(list.every((r) => !r.id.startsWith('W-EN-W-')));
+  assert.deepEqual(checkWildfireTable(d), []);
+  const mut = (fn, re) => { const x = wdoc(); fn(x); assert.ok(checkWildfireTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { x.engineDrafts[0].status = 'approved'; x.engineDrafts[0].approvedBy = { sheet: 's.md', answer: 'a' }; }, /W-EN-W-row2-tell-a2p4: an engine draft row is approved/);
+  mut((x) => { const r = x.engineDrafts[1]; r.text = 'x'.repeat(141); r.a = `"${r.text}"`; }, /W-EN-W-row3-ask-runs: 141 characters/);
+  mut((x) => { const r = x.engineDrafts[0]; r.text = 'Both runs had the same wind, so you can compare the sparks.'; r.a = `"${r.text}"`; }, /"compare" in a row-2 sentence/);
+  mut((x) => { x.engineDrafts[2].row = 5; }, /W-EN-W-row4-ask-runs: row 5 is not 2, 3 or 4/);
+  mut((x) => { x.engineDrafts[2].stands = 'row4'; }, /W-EN-W-row4-ask-runs: stands does not name/);
+  mut((x) => { x.engineDrafts[0].id = 'W-EN-W-Row2'; }, /row id "W-EN-W-Row2" is not W-EN-W-<name>/);
+  mut((x) => { x.engineDrafts[0].text = 'other words'; }, /W-EN-W-row2-tell-a2p4: text and parts are not what the draft cell holds/);
+  mut((x) => { x.engineDrafts = {}; }, /engineDrafts is not a list/);
 });

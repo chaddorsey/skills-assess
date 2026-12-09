@@ -403,6 +403,104 @@
         }
       },
       {
+        "id": "ST-F-012",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [
+            {
+              "kind": "within-run",
+              "via": "ST-F-013",
+              "run": {
+                "page": "a2p1",
+                "run": 2,
+                "startedSeq": 7,
+                "endedSeq": 8,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          ],
+          "limits": [
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-F-013's comparison (seeCounterpart); the pieces are runs that meet ST-F-013's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "gauge opened from the map",
+              "reason": "Clicking a gauge marker on the map changes the side tab without logging SidePanelTabChanged (INVENTORY.md, real gap 1), so a gauge opened that way is not in the record.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-F-013",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [
+            {
+              "kind": "within-run",
+              "via": null,
+              "run": {
+                "page": "a2p1",
+                "run": 2,
+                "startedSeq": 7,
+                "endedSeq": 8,
+                "assistance": "unaided",
+                "supportSeq": null
+              },
+              "tools": []
+            }
+          ],
+          "limits": [
+            {
+              "what": "part cannot show: what there is to lose at each site",
+              "reason": "the simulation computes water, not damage",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "gauge opened from the map",
+              "reason": "Clicking a gauge marker on the map changes the side tab without logging SidePanelTabChanged (INVENTORY.md, real gap 1), so a gauge opened that way is not in the record.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
         "id": "ST-F-014",
         "predicted": {
           "derivable": true,
@@ -496,6 +594,101 @@
             {
               "what": "graph on screen at load",
               "reason": "The Total Flood Area graph is the active tab when every flood page loads (pages.json activeTab=graph), so it can be read with no event; only the student's return to the tab is recorded. A display counts only when the student's own event opened or moved it. What was on screen without such an event (the tab or map layer showing at load, the graph left open) is not in the record.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-F-016",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "time period",
+              "reason": "Every flood page fixes its time period (docs/sims/flooding-model/INVENTORY.md: \"Time period only comes from the preset.\"). By the owner's ruling 3 on G3 (docs/completion/012-G3.md), runs on two pages are never joined into one revealing comparison; each run in an arm of the design is listed alone as a separate-page piece. A `hold` with `same` cannot be checked on one run and is not.",
+              "seqs": []
+            },
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-F-014's comparison (seeCounterpart); the pieces are runs that meet ST-F-014's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [
+            {
+              "page": "a2p1",
+              "display": "graph",
+              "which": null,
+              "seq": 6,
+              "followsRun": 1,
+              "assistance": "unaided",
+              "supportSeq": null
+            }
+          ],
+          "limits": [
+            {
+              "what": "graph on screen at load",
+              "reason": "The Total Flood Area graph is the active tab when every flood page loads (pages.json activeTab=graph), so it can be read with no event; only the student's return to the tab is recorded. A display counts only when the student's own event opened or moved it. What was on screen without such an event (the tab or map layer showing at load, the graph left open) is not in the record.",
+              "seqs": []
+            },
+            {
+              "what": "map layer showing at load",
+              "reason": "The Maps tab's layer events (MapLayerChanged) are listed, each with the layer it names; a layer showing at load (a3p4 and a5p4 load the permeability layer, pages.json mapType) is read with no event.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-F-017",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "counterpart's conditions",
+              "reason": "G3 points this claim at ST-F-033's comparison (seeCounterpart); the pieces are runs that meet ST-F-033's conditions.",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "map layer showing at load",
+              "reason": "The Maps tab's layer events (MapLayerChanged) are listed, each with the layer it names; a layer showing at load (a3p4 and a5p4 load the permeability layer, pages.json mapType) is read with no event.",
+              "seqs": []
+            },
+            {
+              "what": "display map",
+              "reason": "The map on the left. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
               "seqs": []
             }
           ]
@@ -925,6 +1118,46 @@
             {
               "what": "graph on screen at load",
               "reason": "The Total Flood Area graph is the active tab when every flood page loads (pages.json activeTab=graph), so it can be read with no event; only the student's return to the tab is recorded. A display counts only when the student's own event opened or moved it. What was on screen without such an event (the tab or map layer showing at load, the graph left open) is not in the record.",
+              "seqs": []
+            }
+          ]
+        },
+        "stated": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        }
+      },
+      {
+        "id": "ST-F-033",
+        "predicted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": []
+        },
+        "produced": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "part cannot show: who is affected and how",
+              "reason": "the simulation computes water, not damage or who is cut off",
+              "seqs": []
+            }
+          ]
+        },
+        "consulted": {
+          "derivable": true,
+          "pieces": [],
+          "limits": [
+            {
+              "what": "map layer showing at load",
+              "reason": "The Maps tab's layer events (MapLayerChanged) are listed, each with the layer it names; a layer showing at load (a3p4 and a5p4 load the permeability layer, pages.json mapType) is read with no event.",
+              "seqs": []
+            },
+            {
+              "what": "display map",
+              "reason": "The map on the left. It is on screen whenever the page shows it; the student does not open it, and no event records looking at it.",
               "seqs": []
             }
           ]

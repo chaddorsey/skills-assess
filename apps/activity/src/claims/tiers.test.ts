@@ -53,7 +53,10 @@ describe("the tiers fixture (synthetic)", () => {
   it("only six claims have anything; every other claim's tiers are empty lists", () => {
     const t = deriveClaimTiers(load())!;
     const any = t.claims.filter((c) => c.exposed.length + c.attended.length + c.attested.length + c.mismatches.length + c.statedNothingBehind.length > 0);
-    expect(any.map((c) => c.id)).toEqual(["ST-F-001", "ST-F-002", "ST-F-005", "ST-F-009", "ST-F-032", "ST-F-042"]);
+    // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-11/12; docs/completion/020-CG2.md; was the six without
+    // ST-F-012 and ST-F-013): run 1 (heavy, medium storm, medium water, past) meets ST-F-013's within-run hold, so it and
+    // ST-F-012 (which reads ST-F-013's reveal) have exposed pieces. The test's title keeps its old count.
+    expect(any.map((c) => c.id)).toEqual(["ST-F-001", "ST-F-002", "ST-F-005", "ST-F-009", "ST-F-012", "ST-F-013", "ST-F-032", "ST-F-042"]);
   });
 
   it("exposed: produced pieces and seen-enough moments side by side, in the order they came to exist", () => {

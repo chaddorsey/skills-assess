@@ -21,6 +21,10 @@
 //    appears on an "I think" card as soon as it has evidence; only pressing it converts it.
 //  - Attached claims are listed compactly under the central question (CQ1's `cq-attached` slot), only those attached.
 //  - Statements and sub-questions from other activities sit in a collapsed "Past activities" section, read only.
+//  - Plan 021, unit OX2 (OX-D3 best guess (a); docs/completion/021-OX2.md): each attachment to the question and each
+//    sub-question belongs to the question in force at its seq (evidence/claims.ts `questionHistory`). The band and the
+//    tab's sub-questions show only the question in force; every earlier question of this activity, with its claims and
+//    sub-questions, sits in a collapsed "Earlier questions" section (row W-CQ-earlier, a draft), read only.
 //
 // Its words are rows W-CL-* (contracts CLAIM_CARD_WORDS): four approved (the owner's own), the rest drafts. All or
 // nothing: while a row may not be shown, the cards are refused (`__hazbot.claimCardsRefused`) and the words box stays as
@@ -28,7 +32,7 @@
 //
 // The record (evidence/claims.ts): `thinking` entries with `claim` and `form`; `claim-attached` / `claim-detached`;
 // `sub-question`. Debug: __hazbot.claims.
-import { CLAIM_CARD_WORDS, type EvidenceEntry, type EvidenceRef, type ScaffoldWordRow } from "@hazbot/contracts";
+import { CLAIM_CARD_WORDS, type EvidenceEntry, type EvidenceRef, type QuestionSetEntry, type ScaffoldWordRow } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import {
   QUESTION_TARGET,
@@ -41,14 +45,17 @@ import {
   claimEvidence,
   claimView,
   claimsOf,
+  earlierQuestionOf,
   evidenceCount,
   planClaimAttach,
   planClaimDetach,
+  planBareDetaches,
   planClaimEdit,
   planMakeClaim,
   planNewClaim,
   planStillInvestigating,
   planSubQuestion,
+  questionHistory,
   subQuestionsOf,
   type ClaimCard,
   type ClaimContent,
@@ -137,13 +144,13 @@ export function tabModel(entries: readonly EvidenceEntry[], page: string, activi
   };
 }
 
-// The statements shown under the central question on this page: those attached to it now, of this page's activity.
+// The statements shown under the central question on this page: those attached to it now, of this page's activity,
+// belonging to the question in force (plan 021, unit OX2: evidence/claims.ts `questionHistory`).
 export function underQuestion(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string): ClaimCard[] {
-  const here = activityOf(page);
   const by = new Map(claimsOf(entries).map((c) => [c.claim, c]));
-  return attachedTo(entries, QUESTION_TARGET)
-    .map((id) => by.get(id))
-    .filter((c): c is ClaimCard => c !== undefined && claimActivity(c, activityOf) === here);
+  return questionHistory(entries, page, activityOf)
+    .underQuestion.map((id) => by.get(id))
+    .filter((c): c is ClaimCard => c !== undefined);
 }
 
 // ---- DOM -------------------------------------------------------------------------------------------------------------
@@ -165,6 +172,11 @@ export interface ClaimCardsOptions {
   readonly question: boolean;
   // The attach control's titles, or null without attach=1 (cards then carry only their run slot as evidence).
   readonly attach: { readonly titles: TitleContext } | null;
+  // Plan 021, unit OX2: the words a question-set entry stands for (the student's, or the curriculum's approved question),
+  // and the "Earlier questions" summary's words (row W-CQ-earlier; null where it may not be shown: the section is then
+  // not shown, and the record and status are unchanged). Both optional: without them no earlier question is shown.
+  readonly questionText?: (q: QuestionSetEntry) => string | null;
+  readonly earlierWord?: ClaimWord | null;
   readonly debug?: Record<string, unknown>;
 }
 
@@ -183,7 +195,17 @@ export interface ClaimCardsStatus {
   readonly past: readonly string[];
   readonly underQuestion: readonly string[];
   readonly subQuestions: readonly { readonly id: string; readonly text: string; readonly claims: readonly string[] }[];
+  // Plan 021, unit OX2: the earlier questions of this activity, in the order first set, each with its claims and
+  // sub-questions (`text`: the question's words, or null when the curriculum names none).
+  readonly earlierQuestions: readonly EarlierQuestionStatus[];
   readonly cards: readonly { readonly claim: string; readonly form: string; readonly text: string; readonly runs: readonly number[]; readonly items: readonly string[]; readonly targets: readonly string[] }[];
+}
+
+export interface EarlierQuestionStatus {
+  readonly source: string;
+  readonly text: string | null;
+  readonly claims: readonly string[];
+  readonly subQuestions: readonly { readonly id: string; readonly text: string; readonly claims: readonly string[] }[];
 }
 
 export const CLAIM_CARDS_STYLE_ID = "claim-cards-style";
@@ -221,8 +243,16 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   markDraft(pastSummary, W["W-CL-past"]);
   const pastList = el("ul", { class: "claim-past-list", "data-testid": "claim-past-list" });
   past.append(pastSummary, pastList);
+  // Plan 021, unit OX2: the earlier questions, collapsed, read only (only with their summary's words shown here).
+  const earlier = el("details", { class: "claim-past claim-earlier", "data-testid": "claim-earlier" });
+  const earlierWord = o.earlierWord ?? null;
+  const earlierSummary = el("summary", { "data-testid": "claim-earlier-summary" }, earlierWord ? shown(earlierWord) : "");
+  if (earlierWord) markDraft(earlierSummary, earlierWord);
+  const earlierList = el("ul", { class: "claim-past-list", "data-testid": "claim-earlier-list" });
+  earlier.append(earlierSummary, earlierList);
+  earlier.hidden = true;
   o.region.insertBefore(pinned, o.box);
-  o.box.after(subqs, list, past);
+  o.box.after(subqs, list, earlier, past);
 
   // Sub-questions: the add control and the list, only with the central question on this page.
   const subqList = el("ul", { class: "claim-subq-list", "data-testid": "claim-subq-list" });
@@ -254,9 +284,17 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   } else subqs.hidden = true;
 
   const here = o.activityOf(o.page);
-  const currentSubqs = (entries: readonly EvidenceEntry[]) => subQuestionsOf(entries).filter((s) => s.page !== null && o.activityOf(s.page) === here);
-  const targetName = (entries: readonly EvidenceEntry[], target: string): string =>
-    target === QUESTION_TARGET ? shown(W["W-CL-on-question"]) : `${shown(W["W-CL-on"])} ${subQuestionsOf(entries).find((s) => s.subQuestion === target)?.text ?? target}`;
+  // Plan 021, unit OX2: this activity's sub-questions of the question in force.
+  const currentSubqs = (entries: readonly EvidenceEntry[]) => questionHistory(entries, o.page, o.activityOf).subQuestions;
+  const questionWords = (q: QuestionSetEntry): string | null => (o.questionText ? o.questionText(q) : null);
+  // A claim attached to an earlier question is marked "On: <that question>" (the approved W-CL-on and the question's own
+  // words); one attached to the question in force, "On the question", as before.
+  const targetName = (entries: readonly EvidenceEntry[], claim: string, target: string): string => {
+    if (target !== QUESTION_TARGET) return `${shown(W["W-CL-on"])} ${subQuestionsOf(entries).find((s) => s.subQuestion === target)?.text ?? target}`;
+    const q = earlierQuestionOf(entries, o.page, claim);
+    const words = q ? questionWords(q) : null;
+    return words === null ? shown(W["W-CL-on-question"]) : `${shown(W["W-CL-on"])} ${words}`;
+  };
   const chipsOf = (entries: readonly EvidenceEntry[], claim: string): HTMLElement => {
     const ev = claimEvidence(entries, claim);
     const ul = el("ul", { class: "claim-chips", "data-testid": "claim-chips", "aria-label": W["W-CL-evidence"].text });
@@ -423,7 +461,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
             const d = planClaimDetach(record.entries(), claim, t);
             if (d) record.append(d);
           });
-          m.append(el("span", {}, targetName(entries, t)), off);
+          m.append(el("span", {}, targetName(entries, claim, t)), off);
           return m;
         }),
       );
@@ -526,6 +564,33 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     );
     past.hidden = m.past.length + pastSubqs.length === 0;
 
+    // Plan 021, unit OX2: the earlier questions, each with its claims and sub-questions (and theirs), read only.
+    const groups = questionHistory(entries, o.page, o.activityOf).earlier;
+    const byClaim = new Map(claimsOf(entries).map((c) => [c.claim, c]));
+    const claimLine = (id: string): HTMLLIElement | null => {
+      const c = byClaim.get(id);
+      return c ? el("li", { class: "claim-subq-claim", "data-testid": "claim-earlier-claim", "data-claim": id }, `${shown(W["W-CL-claim"])} ${c.latest.text}`) : null;
+    };
+    earlierList.replaceChildren(
+      ...groups.map((g) => {
+        const li = el("li", { class: "claim-subq claim-card-past", "data-testid": "claim-earlier-question", "data-question-seq": String(g.question.seq) });
+        li.append(el("p", { class: "claim-subq-text", "data-testid": "claim-earlier-text" }, questionWords(g.question) ?? ""));
+        const claimsUl = el("ul", { class: "claim-subq-claims" });
+        claimsUl.append(...g.claims.map(claimLine).filter((x): x is HTMLLIElement => x !== null));
+        for (const s of g.subQuestions) {
+          const sub = el("li", { class: "claim-subq", "data-testid": "claim-earlier-subq", "data-subq": s.subQuestion });
+          sub.append(el("p", { class: "claim-subq-text" }, s.text));
+          const under = el("ul", { class: "claim-subq-claims" });
+          under.append(...s.claims.map(claimLine).filter((x): x is HTMLLIElement => x !== null));
+          if (under.children.length > 0) sub.append(under);
+          claimsUl.append(sub);
+        }
+        if (claimsUl.children.length > 0) li.append(claimsUl);
+        return li;
+      }),
+    );
+    earlier.hidden = earlierWord === null || groups.length === 0;
+
     renderUnderQuestion(entries);
   };
 
@@ -553,11 +618,19 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       e.kind === "claim-attached" ||
       e.kind === "claim-detached" ||
       e.kind === "sub-question" ||
+      e.kind === "question-set" ||
       e.kind === "saved" ||
       e.kind === "unsaved" ||
       (e.kind === "student-event" && e.name === "SimulationEnded")
     )
       refresh();
+    // The owner, 2026-12-09 (item 1): a claim left with no evidence is detached from every place it is attached to.
+    // After the entry that took the evidence away; each detach is its own entry, and once detached nothing repeats.
+    if (e.kind === "thinking" || e.kind === "attachment" || e.kind === "unsaved") {
+      queueMicrotask(() => {
+        for (const d of planBareDetaches(record.entries())) record.append(d);
+      });
+    }
   });
   refresh();
 
@@ -570,6 +643,12 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       past: m.past.map((c) => c.claim),
       underQuestion: underQuestion(entries, o.page, o.activityOf).map((c) => c.claim),
       subQuestions: subQuestionsOf(entries).map((s) => ({ id: s.subQuestion, text: s.text, claims: attachedTo(entries, s.subQuestion) })),
+      earlierQuestions: questionHistory(entries, o.page, o.activityOf).earlier.map((g) => ({
+        source: g.question.source,
+        text: questionWords(g.question),
+        claims: [...g.claims],
+        subQuestions: g.subQuestions.map((s) => ({ id: s.subQuestion, text: s.text, claims: [...s.claims] })),
+      })),
       cards: claimsOf(entries).map((c) => {
         const ev = claimEvidence(entries, c.claim);
         return { claim: c.claim, form: c.form, text: c.latest.text, runs: ev.runs, items: ev.items.map((i) => i.item), targets: attachedTargets(entries, c.claim) };

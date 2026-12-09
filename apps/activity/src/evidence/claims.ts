@@ -22,10 +22,12 @@ import {
   type EvidenceDraft,
   type EvidenceEntry,
   type EvidenceRef,
+  type QuestionSetEntry,
   type SubQuestionEntry,
   type ThinkingEntry,
   type ThinkingStarter,
 } from "@hazbot/contracts";
+import { questionBoundAt, questionKey, questionOf } from "./question";
 import { attachmentsOf } from "./saved";
 
 export const CLAIM_ID = /^claim-[1-9]\d*$/;
@@ -150,6 +152,101 @@ export function nextSubQuestionId(entries: readonly EvidenceEntry[]): string {
   return nextId(subQuestionsOf(entries).map((s) => s.subQuestion), "subq");
 }
 
+// ---- The question in force (plan 021, unit OX2; OX-D3 best guess (a); docs/completion/021-OX2.md) -------------------
+//
+// Each attachment to the question, and each sub-question, belongs to the question in force at its seq on its page
+// (evidence/question.ts `questionBoundAt`). The band shows only the claims of the question in force now; the earlier
+// questions keep theirs, with their sub-questions. Nothing is written: a question change leaves every attachment as it
+// was (rejected: detaching on a change, which writes entries the student did not make; a `question` field on
+// `claim-attached`, which the record's order already gives; plan 021 section 11).
+
+// The `claim-attached` entry (target the question) each claim attached to the question now stands on, in attach order.
+export function questionAttachments(entries: readonly EvidenceEntry[]): ClaimAttachEntry[] {
+  const by = new Map<string, ClaimAttachEntry>();
+  for (const e of entries) {
+    if ((e.kind !== "claim-attached" && e.kind !== "claim-detached") || e.target !== QUESTION_TARGET) continue;
+    by.delete(e.claim);
+    if (e.kind === "claim-attached") by.set(e.claim, e);
+  }
+  return [...by.values()];
+}
+
+export interface QuestionGroup {
+  // The question (its first entry in this activity's pages), and its key (evidence/question.ts `questionKey`).
+  readonly key: string;
+  readonly question: QuestionSetEntry;
+  // The claims attached to it now, in attach order.
+  readonly claims: readonly string[];
+  // Its sub-questions, each with the claims attached to it now.
+  readonly subQuestions: readonly (SubQuestion & { readonly claims: readonly string[] })[];
+}
+
+export interface QuestionHistory {
+  // The question in force on the page now (its latest question-set entry), or null.
+  readonly current: QuestionSetEntry | null;
+  // The claims of this page's activity attached to the question now and belonging to the question in force (all of
+  // them when no question is in force, or when an attachment's page never had a question).
+  readonly underQuestion: readonly string[];
+  // This activity's sub-questions belonging to the question in force (the same rule).
+  readonly subQuestions: readonly SubQuestion[];
+  // Every other question set on this activity's pages, in the order first set, with what belongs to it.
+  readonly earlier: readonly QuestionGroup[];
+}
+
+// The page's question history. `activityOf` maps a page to its activity, or to the page itself where the curriculum has
+// none (the open page is its own group, 020-CL1 item 7). On an activity page every entry is that activity's question, so
+// nothing is earlier and everything reads as before OX2.
+export function questionHistory(entries: readonly EvidenceEntry[], page: string, activityOf: (page: string) => string): QuestionHistory {
+  const here = activityOf(page);
+  const inGroup = (p: string | null): boolean => p !== null && activityOf(p) === here;
+  const current = questionOf(entries, page);
+  const now = questionKey(current);
+  const keyAt = (p: string | null, seq: number): string | null => questionKey(questionBoundAt(entries, p, seq));
+  const belongsNow = (k: string | null): boolean => now === null || k === null || k === now;
+  const claimPage = new Map(claimsOf(entries).map((c) => [c.claim, c.page]));
+
+  const attached = questionAttachments(entries)
+    .filter((a) => inGroup(claimPage.get(a.claim) ?? null))
+    .map((a) => ({ claim: a.claim, key: keyAt(a.rung, a.seq) }));
+  const subs = subQuestionsOf(entries)
+    .filter((s) => inGroup(s.page))
+    .map((s) => ({ s, key: keyAt(s.page, s.seq) }));
+
+  const earlier: QuestionGroup[] = [];
+  if (now !== null) {
+    const seen = new Set<string>([now]);
+    for (const e of entries) {
+      if (e.kind !== "question-set" || !inGroup(e.rung)) continue;
+      const k = questionKey(e)!;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      earlier.push({
+        key: k,
+        question: e,
+        claims: attached.filter((a) => a.key === k).map((a) => a.claim),
+        subQuestions: subs.filter((x) => x.key === k).map((x) => ({ ...x.s, claims: attachedTo(entries, x.s.subQuestion) })),
+      });
+    }
+  }
+  return {
+    current,
+    underQuestion: attached.filter((a) => belongsNow(a.key)).map((a) => a.claim),
+    subQuestions: subs.filter((x) => belongsNow(x.key)).map((x) => x.s),
+    earlier,
+  };
+}
+
+// The question a claim's attachment to the question belongs to, when that is not the question in force on `page` (the
+// card's mark then names it); null when it belongs to the question in force, or is not attached to the question.
+export function earlierQuestionOf(entries: readonly EvidenceEntry[], page: string, claim: string): QuestionSetEntry | null {
+  const a = questionAttachments(entries).find((x) => x.claim === claim);
+  if (!a) return null;
+  const now = questionKey(questionOf(entries, page));
+  const q = questionBoundAt(entries, a.rung, a.seq);
+  const k = questionKey(q);
+  return now === null || k === null || k === now ? null : q;
+}
+
 // ---- Plans ------------------------------------------------------------------------------------------------------------
 
 export interface ClaimContent {
@@ -261,6 +358,25 @@ export function planClaimAttach(entries: readonly EvidenceEntry[], claim: string
 // Detaching is allowed whenever it is attached there (the owner's Q-C1 answer: detach yes).
 export function planClaimDetach(entries: readonly EvidenceEntry[], claim: string, target: string): ClaimAttachDraft | null {
   return latestOf(entries, claim) !== null && attachedTargets(entries, claim).includes(target) ? attachDraft(entries, "claim-detached", claim, target) : null;
+}
+
+// The owner, 2026-12-09 ("I approve 1-3 so you can continue.", item 1: a claim that loses all its evidence is detached
+// from the question automatically; plan 020): one detach draft for every place a claim is attached to while it has no
+// evidence left (an edit that cleared its run slot, an attachment taken off, a saved item removed). Empty when every
+// attached claim still has evidence, so a caller can run it after any change without effect.
+export function planBareDetaches(entries: readonly EvidenceEntry[]): ClaimAttachDraft[] {
+  const claims = new Set<string>();
+  for (const e of entries) if (e.kind === "thinking" && typeof (e as { claim?: unknown }).claim === "string") claims.add((e as unknown as { claim: string }).claim);
+  const out: ClaimAttachDraft[] = [];
+  for (const claim of claims) {
+    const targets = attachedTargets(entries, claim);
+    if (targets.length === 0 || evidenceCount(claimEvidence(entries, claim)) > 0) continue;
+    for (const t of targets) {
+      const d = planClaimDetach(entries, claim, t);
+      if (d) out.push(d);
+    }
+  }
+  return out;
 }
 
 // What the student typed for a sub-question, kept as the central question's typed text is (evidence/question.ts

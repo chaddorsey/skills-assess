@@ -494,7 +494,7 @@ export function createEngine(opts: EngineOptions): Engine {
       intent: s.intent,
       target: s.statementId,
       triggerSeq: s.triggerSeq,
-      why: `${describeStatementDecision(s, signals, firstRunPage)}${triad !== null ? `; shown as triad ${triad}` : ""}`,
+      why: `${describeStatementDecision(s, signals, firstRunPage, page)}${triad !== null ? `; shown as triad ${triad}` : ""}`,
       result: started.ok ? "started" : waiting ? `waiting until ${(started as { until: number }).until}` : `refused: ${started.reason}`,
     });
     if (waiting) wakeAt((started as { until: number }).until);

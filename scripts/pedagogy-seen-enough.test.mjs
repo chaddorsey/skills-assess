@@ -28,7 +28,10 @@ test('the generated table\'s seenEnough equals the harness\'s CLAIM_SEEN for its
   // Amendment 2026-12-05 (F1), by the orchestrator: + ST-F-042, given ST-F-032's condition (its reveal reads the same
   // flooded-acres line after the rain ends); the harness's own table is not changed (it has no ST-F-042 stances).
   assert.equal(seen['ST-F-032'], 'C');
-  assert.deepEqual(got, { ...seen, 'ST-F-034': 'water-table-at-surface', 'ST-F-042': seen['ST-F-032'] });
+  // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-01, 02, 04, 11, 12, entered on the owner's standing instruction; docs/completion/020-CG2.md; was without the five): + ST-F-012 E, ST-F-013 E, ST-F-016 A, ST-F-017 B and ST-F-033 B, as CG1 drafted them
+  // (ST-F-013 as ST-F-011, the page's other gauge-read claim; ST-F-033 as ST-F-001, the other map-read within-run claim;
+  // each see-counterpart record its counterpart's). The harness's own table is not changed: it has no stances on them.
+  assert.deepEqual(got, { ...seen, 'ST-F-012': 'E', 'ST-F-013': 'E', 'ST-F-016': 'A', 'ST-F-017': 'B', 'ST-F-033': 'B', 'ST-F-034': 'water-table-at-surface', 'ST-F-042': seen['ST-F-032'] });
   // The committed table says the same (one record's line, as written).
   assert.match(read('packages/contracts/src/claims/claim-map.ts'), /"id":"ST-F-032"[^\n]*"seenEnough":"C"/);
   // Wildfire records carry no seenEnough.

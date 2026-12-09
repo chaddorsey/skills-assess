@@ -797,6 +797,16 @@ export interface StatementContext {
   readonly fired?: ReadonlySet<string>;
 }
 
+// Plan 020, unit WF2 (the orchestrator's best guess under the owner's "use your best guesses to proceed"; WF1's
+// observation: on a2p4 ST-W-010, "Wind helps a fire sometimes and not other times…", reads closer to the wind page than
+// ST-W-008, "…on a mountain… not because of the slope"): a page may list statements to be preferred, in this order,
+// among those the ranking (FRAMEWORK.md part 7: beside a posed rival, paired, raised) leaves tied. It is consulted
+// after those three and before the id, so it never overrides them. Page-level only: no id is renumbered and no other
+// page's order changes.
+export const STATEMENT_PAGE_ORDER: Readonly<Record<string, readonly string[]>> = {
+  a2p4: ["ST-W-010", "ST-W-008"],
+};
+
 export const STATEMENT_ROW = {
   name: "pose one approved statement whose test is possible here, after a completed run, once per page visit",
   source: "docs/pedagogy/FRAMEWORK.md part 7; plan 007 T5, owner decisions E5 and E6, amendments 11, 13 and 15",
@@ -810,6 +820,10 @@ function statementGate(facts: Facts, state: LearnerState, ctx: StatementContext)
   if (pageHeld(facts)) return "row 7 recorded a page-level hold-back";
   if (facts.inProgress !== null) return "a run is in progress";
   if (ctx.signals.firstCompletedRunSeq === null) return "no run has been completed yet (amendment 11)";
+  // Plan 020, unit WF2 (the orchestrator's best guess under the owner's "use your best guesses to proceed"; WF1 finding
+  // 3): nothing is posed at a page's entry; the row waits for a run completed on this page during this visit, as
+  // flood's cards come after a run on the page in view.
+  if (ctx.signals.completedThisVisitSeq === null) return "no run has been completed on this page during this visit (plan 020 WF2)";
   if (ctx.signals.posedThisVisitSeq !== null) return `a statement was already posed on this page visit (seq ${ctx.signals.posedThisVisitSeq})`;
   if (ctx.fired?.has(keyOf(ctx.signals))) return "already acted on for this page visit";
   return null;
@@ -871,11 +885,18 @@ function rankStatements(
       ranked.push({ p, beside: null, paired: p.partners.length > 0, raised: raisedNode(p.nodeId) });
     }
   }
-  const rank = (r: Ranked): [number, number, number] => [r.beside !== null ? 0 : 1, r.paired ? 0 : 1, r.raised ? 0 : 1];
+  // Plan 020, unit WF2: the page's own order (STATEMENT_PAGE_ORDER) breaks a tie before the id does; a page not listed,
+  // or a statement not in its list, keeps the id order exactly as before.
+  const order = STATEMENT_PAGE_ORDER[page] ?? [];
+  const pageRank = (id: string): number => {
+    const i = order.indexOf(id);
+    return i < 0 ? order.length : i;
+  };
+  const rank = (r: Ranked): [number, number, number, number] => [r.beside !== null ? 0 : 1, r.paired ? 0 : 1, r.raised ? 0 : 1, pageRank(r.p.statementId)];
   ranked.sort((a, b) => {
     const x = rank(a);
     const y = rank(b);
-    for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i]! - y[i]!;
+    for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i]! - y[i]!;
     return a.p.statementId < b.p.statementId ? -1 : a.p.statementId > b.p.statementId ? 1 : 0;
   });
   const triggerSeq = ctx.signals.visitSeq ?? 0;
@@ -901,14 +922,17 @@ function rankStatements(
 // a page's ENTRY (before any run on the page) is the row's rule, not a fault: amendment 11 waits for the record's first
 // completed run on ANY page, and a visit begins at the page's `rung` entry, whose seq is the key's number.
 // `firstRunPage` is the page of the entry `signals.firstCompletedRunSeq` (the caller reads it from the record).
-export function describeStatementDecision(d: StatementDecision, signals: StatementSignals, firstRunPage: string | null): string {
+export function describeStatementDecision(d: StatementDecision, signals: StatementSignals, firstRunPage: string | null, page: string | null = null): string {
+  const order = page !== null ? (STATEMENT_PAGE_ORDER[page] ?? []) : [];
   const first = signals.firstCompletedRunSeq;
   const why = [
     `${d.intent} ${d.statementId} (node ${d.nodeId})${d.beside !== null ? ` beside ${d.beside}` : ""}`,
     `the record's first completed run ended at seq ${first ?? "none"}${firstRunPage !== null ? ` on ${firstRunPage}` : ""} (amendment 11: a run on any page)`,
     `one posing per page visit: this visit began at the page's rung entry, seq ${d.triggerSeq} (key ${d.key})`,
-    `ranked first: ${d.beside !== null ? "completes a pair whose rival was posed" : d.paired ? "has a competing partner on the page" : "unpaired"}${d.raised ? ", raised by a shown-by item here" : ""}, then lowest id`,
+    `ranked first: ${d.beside !== null ? "completes a pair whose rival was posed" : d.paired ? "has a competing partner on the page" : "unpaired"}${d.raised ? ", raised by a shown-by item here" : ""}, ${order.length > 0 ? `, then the page's order (${order.join(", ")})` : ""}, then lowest id`,
   ];
+  // Plan 020, unit WF2: the run on this page that let the row pose (nothing is posed at a page's entry).
+  if (signals.completedThisVisitSeq !== null) why.splice(2, 0, `a run was completed on this page during this visit (seq ${signals.completedThisVisitSeq}; plan 020 WF2)`);
   if (signals.posed.length > 0) why.push(`posed before in the record (not again): ${signals.posed.join(", ")}`);
   return why.join("; ");
 }
@@ -950,6 +974,8 @@ export interface StatementSignals {
   readonly firstCompletedRunSeq: number | null;
   // The page's latest `rung` entry (the start of this visit), or null when the record has none.
   readonly visitSeq: number | null;
+  // Plan 020, unit WF2: the seq of the first run completed on this page since the visit began, or null.
+  readonly completedThisVisitSeq: number | null;
   // The seq of a statement posed on this page since the visit began, or null.
   readonly posedThisVisitSeq: number | null;
   // Every statement id posed in the record, in order, once each.

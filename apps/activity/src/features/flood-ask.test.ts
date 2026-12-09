@@ -51,7 +51,11 @@ describe("the switch and the claim rule", () => {
     expect(floodBearsOnRuns("ST-F-034")).toBe(true);
     expect(floodBearsOnRuns("ST-F-035")).toBe(false);
     expect(floodBearsOnRuns("ST-F-036")).toBe(false);
-    expect(floodBearsOnRuns("ST-F-012")).toBe(false);
+    // Unit CG2 (plan 020, 2026-12-09, CG1's best guess CG-12; docs/completion/020-CG2.md; was false, an about
+    // statement): ST-F-012 is now a misconception claim record that reads ST-F-013's reveal, so a run bears on it.
+    // ST-F-022 (still about: risk-and-consequence, CG-06 "stays") takes its place as the about example.
+    expect(floodBearsOnRuns("ST-F-012")).toBe(true);
+    expect(floodBearsOnRuns("ST-F-022")).toBe(false);
     expect(floodBearsOnRuns("ST-F-007")).toBe(false);
   });
 });

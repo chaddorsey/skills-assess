@@ -431,3 +431,126 @@ export type RecordedDescriptorId = (typeof RECORDED_DESCRIPTORS)[number]["id"];
 export function recordedDescriptorById(id: string): RecordedDescriptor | undefined {
   return (RECORDED_DESCRIPTORS as readonly RecordedDescriptor[]).find((d) => d.id === id);
 }
+
+// ---- Draft, proposed for the owner (plan 020, unit RP1) -----------------------
+// Descriptors of the evidence plan 020 added (the central question, sub-questions,
+// claims as cards, claims attached to the question, the counterclaim card), PROPOSED
+// on docs/pedagogy/review/reporting-020-evidence-2026-12-09.md and NOT APPROVED
+// (plan 010, K3: the owner approves the weighing rules). An item of one is
+// extracted so the dashboard can list it, but it bears on NO indicator: it is in
+// no packet, gives no indicator an opportunity, and no rule set names it, so every
+// rating stays exactly as rule set 2 gives it. `proposed` names the indicators the
+// review sheet proposes it bear on once approved; until then nothing reads it but
+// the dashboard's draft list. Kept out of DESCRIPTORS and RECORDED_DESCRIPTORS so
+// that every rule-facing list (the rule sets' check, the offers' needs, the replay's
+// descriptor table, the report file's descriptor list) is unchanged. An item of a
+// draft descriptor carries `draft: true` (items.ts, DraftItem).
+export interface DraftDescriptor {
+  readonly id: string;
+  readonly description: string;
+  readonly kind: EvidenceItemKind;
+  readonly bearsOn: readonly [];
+  // What the review sheet proposes; empty when it proposes the item stay recorded only.
+  readonly proposed: readonly IndicatorRef[];
+  readonly sims: readonly SimKey[];
+  readonly status: "draft";
+}
+
+export const DRAFT_DESCRIPTORS = [
+  {
+    id: "wrote-own-question",
+    description: "Wrote their own question to explore on a page with no fixed question (the words are not read).",
+    kind: "E5",
+    bearsOn: [],
+    proposed: [ct("1.1")],
+    sims: [F],
+    status: "draft",
+  },
+  {
+    id: "chose-a-question-to-investigate",
+    description: "Chose one of the activity questions to investigate from the list offered.",
+    kind: "E1",
+    bearsOn: [],
+    proposed: [],
+    sims: [F],
+    status: "draft",
+  },
+  {
+    id: "wrote-a-sub-question",
+    description: "Wrote a sub-question under the activity's question (the words are not read).",
+    kind: "E5",
+    bearsOn: [],
+    proposed: [ct("1.1")],
+    sims: [F],
+    status: "draft",
+  },
+  {
+    id: "attached-a-claim-with-evidence",
+    description: "Attached one of their own claims, with its evidence, to the question or to a sub-question (target, evidence and stance named on the item).",
+    kind: "E4",
+    bearsOn: [],
+    proposed: [ct("3.2"), ct("2.2")],
+    sims: [F],
+    status: "draft",
+  },
+  {
+    id: "attached-a-claim-resting-on-two-or-more-pieces",
+    description: "Attached one of their own claims to the question or a sub-question while it rested on two or more pieces of evidence.",
+    kind: "E4",
+    bearsOn: [],
+    proposed: [ct("2.1")],
+    sims: [F],
+    status: "draft",
+  },
+  {
+    id: "detached-a-claim",
+    description: "Took one of their own claims off the question or a sub-question (facet since names what came in between: a new version, a completed run, evidence attached against it; evidenceThen none when its last evidence had been removed).",
+    kind: "E6",
+    bearsOn: [],
+    proposed: [ct("1.3")],
+    sims: [F],
+    status: "draft",
+  },
+  {
+    id: "made-a-claim-after-investigating",
+    description: "Turned an \"I think\" of their own into an \"I claim\" (Make this a Claim) once it had evidence.",
+    kind: "E6",
+    bearsOn: [],
+    proposed: [ct("3.2"), ct("1.3")],
+    sims: [F],
+    status: "draft",
+  },
+  {
+    id: "marked-a-claim-still-investigating",
+    description: "Turned an \"I claim\" of their own with no evidence yet into an \"I think\" (Still investigating).",
+    kind: "E6",
+    bearsOn: [],
+    proposed: [ct("1.1")],
+    sims: [F],
+    status: "draft",
+  },
+  {
+    id: "revised-a-claim-after-new-evidence",
+    description: "Edited a claim of their own after new evidence came in since its previous version (facet after: a completed run, a piece attached).",
+    kind: "E6",
+    bearsOn: [],
+    proposed: [ct("1.3")],
+    sims: [F],
+    status: "draft",
+  },
+  {
+    id: "disagreed-with-a-counterclaim-citing-a-run",
+    description: "Answered a counterclaim put to them in the counterclaim card by disagreeing and citing a run (facet reason: given when they wrote one).",
+    kind: "E4",
+    bearsOn: [],
+    proposed: [ct("3.1")],
+    sims: [F],
+    status: "draft",
+  },
+] as const satisfies readonly DraftDescriptor[];
+
+export type DraftDescriptorId = (typeof DRAFT_DESCRIPTORS)[number]["id"];
+
+export function draftDescriptorById(id: string): DraftDescriptor | undefined {
+  return (DRAFT_DESCRIPTORS as readonly DraftDescriptor[]).find((d) => d.id === id);
+}

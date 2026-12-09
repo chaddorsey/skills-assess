@@ -2663,6 +2663,31 @@
       "claim": "ST-F-044",
       "reason": "A misconception claim record (mechanism) entered by plan 019 unit G4 (2026-12-08) under the owner's answer P1 (a); the Flood Explorer cannot show it (G3 cannotShow), and the Lab water model reveals it on a2p5 (reveal-lab.json). The owner approved no triad for it: the answer covered its Lab reveal entry and its posing as a statement (P3 (b)), not a sign.",
       "needs": "a triad drafted with it as a rival on the Lab's saturation triad TR-F-L1, and an owner decision."
+    },
+    {
+      "claim": "ST-F-012",
+      "reason": "A misconception claim record (interaction) entered by plan 020 unit CG2 (2026-12-09) on CG1's best guess CG-12; it reads ST-F-013's reveal (seeCounterpart). CG1 drafted no triad for it; the approved risk dispute (resources.ts risk-claims, W13) carries it as a position outside the triad bank.",
+      "needs": "a triad drafted for it and an owner decision."
+    },
+    {
+      "claim": "ST-F-013",
+      "reason": "A knowledge claim record (interaction) entered by plan 020 unit CG2 (2026-12-09) on CG1's best guess CG-11. CG1 drafted no triad for it; the approved risk dispute (resources.ts risk-claims, W13) carries it as a position outside the triad bank.",
+      "needs": "a triad drafted for it and an owner decision."
+    },
+    {
+      "claim": "ST-F-016",
+      "reason": "A misconception claim record (effect) entered by plan 020 unit CG2 (2026-12-09) on CG1's best guess CG-04; it reads ST-F-014's reveal (seeCounterpart). CG1 drafted no triad for it; the approved risk dispute (resources.ts risk-claims, W13) carries it as a position outside the triad bank.",
+      "needs": "a triad drafted for it and an owner decision."
+    },
+    {
+      "claim": "ST-F-017",
+      "reason": "A misconception claim record (mechanism) entered by plan 020 unit CG2 (2026-12-09) on CG1's best guess CG-02; it reads ST-F-033's reveal (seeCounterpart). CG1 drafted no triad for it.",
+      "needs": "a triad drafted for it and an owner decision."
+    },
+    {
+      "claim": "ST-F-033",
+      "reason": "A knowledge claim record (mechanism) entered by plan 020 unit CG2 (2026-12-09) on CG1's best guess CG-01; CG1 drafted no triad for it (its section 2, CG-01: \"No triad. It needs a noTriad entry, as 015-A2c gave ST-F-034.\"). Its rival ST-F-017 is its counterpart, so the card's Prove me wrong pair exists without a triad.",
+      "needs": "a triad drafted for it and an owner decision."
     }
   ],
   "labProposals": {

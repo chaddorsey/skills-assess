@@ -42,8 +42,7 @@ above clears model screenshots for the slides.
 |---|---|---|---|
 | `flood/model-past-topo.jpg` | a1p7 | as it loads | map, x0 y22 640x698 |
 | `flood/model-past-3d.jpg` | a1p7 | one mouse drag up on the map (320,420 to 320,330), tilting the 3D view | map |
-| `flood/model-rain-controls.jpg` | a2p1 | as it loads | x282 y722 204x78 (scale 2) |
-| `flood/model-graph-after-run.jpg` | a2p1 | Amount of Rain set to Heavy, Storm Duration to Long, Start, wait until `sim.timeInDays >= 14` | graph panel, x641 y70 639x650 |
+| `flood/model-rain-controls.jpg` | a2p1 | as it loads | x282 y722 204x78 (scale 2). Not shown since plan 020 unit CX2 (slide a2p1-2 now shows `model-past-topo.jpg`, the owner, 2026-12-09); kept, not deleted |
 | `flood/model-gauges.jpg` | a2p6 | as it loads (the three gauge markers on the map) | map |
 | `flood/model-past-street.jpg` | a1p7 with `mapType=street` | as it loads | map |
 | `flood/model-present-street.jpg` | a4p5 | as it loads | map |
@@ -52,6 +51,12 @@ above clears model screenshots for the slides.
 | `flood/model-future-map.jpg` | a5p4 | as it loads (permeability layer) | map |
 | `flood/model-future-street.jpg` | a5p5 | as it loads | map |
 | `flood/model-controls.jpg` | the open page | as it loads (the whole bottom bar) | x0 y722 1280x78 (scale 2) |
+| `flood/model-past-flood-peak.jpg` | a2p1 with `startingWaterLevel=high` | Captured 2026-12-09 (plan 020 unit CX2, once). Amount of Rain set to Heavy, Storm Duration to Long, Start; the flood area read from `window.stores.floodAreaDataset.points` every 200 ms and the map cut the first time the area fell below its largest value. The printed reading, taken just after the cut: peak 1,832.5 acres, 1,572.5 acres at hour 102 (103 points); the picture's own clock shows 4 days 5 hours (hour 101), so it is about one to two hours after the peak, with the water still spread wide beside the river near Hidden Valley Farms and south of Silverton. 640x698, sha1 `ebc514d8e4ef` | map |
+
+**Removed in plan 020 unit CX2:** `flood/model-graph-after-run.jpg` (the Total Flood Area graph after one run on a2p1;
+Heavy, Long, Start, to day 14; graph panel x641 y70 639x650). The owner, 2026-12-09, on slide a2p1-4: "Can we find a
+different slide here? Maybe a screenshot of the model map at high flood stage?" No other slide used it, so the file is
+deleted; it is in git history at 9826b09, and `model-past-flood-peak.jpg` takes its place.
 
 ## Openly licensed pictures (the four slides the module could not supply)
 

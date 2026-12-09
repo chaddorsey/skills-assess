@@ -465,3 +465,65 @@ The owner's conditional approval covers it ("approve the second H2 repin"; ST-F-
 Every other unit merged since measured H2 equal to its base: CQ1, NB1, CX1, PW1, RN1, WF1 and CL1.
 
 **Replay** is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
+
+**Owner, 2026-12-09, verbatim:** "I approve 1-3 so you can continue."
+
+This approves the following, as listed in the orchestrator's message of 2026-12-09:
+1. **CL1 words.** The 16 W-CL drafts are approved. "The run that shows it" and "No run chosen yet" are confirmed for the card's edit form. New statements start as "I claim". A claim that loses all its evidence is detached from the question automatically.
+2. **RN1 words.** The 37 W-NB-rc drafts are approved, and the simulation's own gauge axes are kept.
+3. **The open page's question band.** W-CQ-change "Change question" is approved, and the place of W-CQ-save "Save" next to the question field is confirmed.
+
+## Waves for 2026-12-09 (the owner, verbatim: "We can put the open exploration design in this phase, yes." / "Proceed with these waves.")
+
+**Wave 1**, in parallel:
+- **OX1:** open exploration design.
+- **FD1:** fade the pushed cards as the student makes matching claims.
+- **CG1:** drafts that fill the content gaps (claim records and reveal rules).
+- **RP1:** reporting proposals for the new evidence.
+- **WF2:** wildfire follow-ups.
+- **CX2:** apply the owner's slide review notes.
+- **CC1:** resumed (card placement and sparkles).
+
+**Wave 2**, after the owner's answers:
+- build the approved records and descriptors;
+- PA3, page combines;
+- F1, framing drafts;
+- the open exploration build.
+
+**Wave 3:** one consolidated browser pass, then merge to main and update the handoff.
+
+**Rules for every unit:**
+- Unit and jsdom tests are the gate while building.
+- Browser specs run once, at the end, and only the ones the unit touched.
+- No more than 2 units use the browser queue at the same time.
+
+**Owner, 2026-12-09, verbatim:** "Yes -- put anything you need my review or comment on into a single HTML page so I can ensure you don't get hung up waiting for me."
+
+**Standing practice from here on.**
+- Every open decision goes on one review page, https://claude.ai/artifact/CSfosFWixx7WLhLvFsztwh (scratchpad `review/index.html`), with the best guess pre-selected.
+- Work proceeds on the best guess. The owner's later answers win, and any unit built on a guess the owner changes is revised.
+- Two units start now on best guesses:
+  - **OX2**, the question in force (OX-D3 a);
+  - **CG2**, entering the claim-gap records CG-01, 02, 04 and 11/12, plus CG-F1, under the best guess of CG-H2: H2 is re-pinned once if every difference traces to those records.
+
+**Owner's decisions review, 2026-12-09.** Verbatim, recorded in plan 021's last section: every CG item and every "other" item takes its best guess.
+- CG-01, 02, 04, 11/12 and F1 are entered by CG2, with H2 re-pinned on the merged tree if every difference traces to those records.
+- CX-on: `context=1` goes into flood's profile.
+- SPEED stays paused.
+- CX-open3 stands as applied.
+
+## H2 re-pinned on the merged tree (2026-12-09, second)
+
+H2 moves from `2e0a44345d75a0e30c66e09d50363f484d166b5e` to **`646a7c5f983f7121fccd4192191aeafa0ca887f2`**, measured into `final-root` on flood-engine after the CG2 merge and the fade-table fix.
+
+**Why the re-pin is covered.** The owner's decisions review answered CG-H2 at its best guess: "Enter all approved records in one unit; re-pin H2 if every difference traces to those records". The new value is byte-equal to CG2's own measurement (`cg2-out`). CG2's decomposition (`docs/completion/020-CG2.md`, `020-CG2-data/`) traces all 115 differences to the five records:
+- **CG-01 and CG-02:** 88 differences.
+- **CG-04:** 6.
+- **CG-11 and CG-12:** the rest.
+- **CG-F1:** none.
+
+**Other units merged since the last pin.** Each measured H2 equal to its base: FD1, WF2, CX2, OX2, OX3 and RP1.
+
+**Replay** is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
+
+**Open, the owner's call.** The E2 harness's hand-written `CLAIM_SEEN` table does not list the five new claims, so H2 counts stances on them as "no run here can show". Whether to add them is left to the owner.

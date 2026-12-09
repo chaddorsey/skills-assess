@@ -625,6 +625,8 @@ describe("plan 018 FT2: the wildfire triad rule (engine/policy/causal.ts decideT
     await a.clock.advance(5 * 60_000);
     a.engine.dispose();
     const b = load("a2p5", { shared: { store: a.store, clock: a.clock }, search, siblings });
+    // Plan 020, WF2: the row waits for a run completed on this visit.
+    await run(b);
     for (let t = 0; t < 10 * 60_000 && b.ideaSupports().length < 2; t += 1_000) await b.clock.advance(1_000);
     await b.clock.advance(1_000);
     return { a, b };
@@ -720,6 +722,8 @@ describe("plan 019 F4c: triads=1 with statementPosing external (the situations t
     await a.clock.advance(5 * 60_000);
     a.engine.dispose();
     const b = load("a2p5", { shared: { store: a.store, clock: a.clock }, search: TRIADS, extra: OFF });
+    // Plan 020, WF2: a start (as the row) waits for a run completed on this visit.
+    await run(b);
     await b.clock.advance(QUIET + 1_000);
     // FT2's rule would choose TR-W-04 for ST-W-011 with this family (the case above with the policy posing).
     expect(decideTriad({ statementId: "ST-W-011" }, WILDFIRE_TRIADS, { fits: () => true, shown: new Set() })).toBe("TR-W-04");
@@ -762,6 +766,8 @@ describe("plan 019 F4d: with statementPosing external and triads=1, an outside r
     await a.clock.advance(5 * 60_000);
     a.engine.dispose();
     const b = load("a2p5", { shared: { store: a.store, clock: a.clock }, search: TRIADS, extra });
+    // Plan 020, WF2: a start (as the row) waits for a run completed on this visit.
+    await run(b);
     await b.clock.advance(QUIET + 1_000);
     const second = await startWhenFree(b, "ST-W-011", "compare", secondSource);
     return { a, b, first, second };
