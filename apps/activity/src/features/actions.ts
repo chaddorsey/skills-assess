@@ -97,6 +97,11 @@ interface SurfaceLayout extends SimLayout {
   // frame's height (features/family.ts, `slotsOver`'s `ground`). Absent
   // (wildfire, flood): 0.82. Connected Bio: 0.77, clear of its toolbar.
   readonly familyGround?: number;
+  // Plan 024, unit CM1 (CM-D9, the best guess for plan 021's Amendment 4 item 3): where a sibling's "Change my mind"
+  // table stands (features/family.ts `changeMyMind`), as fractions of the frame's width: `centre`, the set-up's centre,
+  // and `right`, the right-hand edge the whole set-up is kept left of (its `within`). Absent (wildfire, the Lab):
+  // centred on the frame and kept inside it, as plan 021 built. Flood: left of its graph panel.
+  readonly familyTable?: { readonly centre: number; readonly right: number };
 }
 
 export interface SurfaceTables {

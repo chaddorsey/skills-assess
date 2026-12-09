@@ -881,3 +881,7 @@ export const mountFloodChooser = mountSituations;
 export { floodCounterable } from "../engine/external/flood-situations";
 export { FLOOD_POSING_RUNG, floodPosingIntent } from "../engine/external/flood";
 export type { FloodProvePresenter };
+// Plan 024, unit CM1: what the "Change my mind" session (features/change-my-mind.ts) reads of the flood external, through
+// this file: the port and its rule responder, the proposal check, the recorded stand-in, and the runs' readings.
+export { CMM_MAX_REPLY_MOVES, CMM_RULE_RESPONDER, cmmMoveProblem, cmmRunReadings, cmmRunShows, recordedCmmResponder } from "../engine/external/cmm-responder";
+export type { CmmResponder, CmmRunReading, CmmSnapshot, CmmSnapshotTurn } from "../engine/external/cmm-responder";

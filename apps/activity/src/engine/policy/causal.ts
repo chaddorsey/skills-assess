@@ -150,8 +150,12 @@ export interface Decision {
 //    not change from the run before (fairTest.targetVaried === false), the only run its words describe.
 //  - row3Ask (W-EN-W-row3-ask-runs, D2): row 3's ask; row 3 then stops at rung 6 there (its rung-7 tell speaks of zones).
 //  - row4Ask (W-EN-W-row4-ask-runs, D3): row 4's rung-6 ask; the episode then climbs to rung 6 there.
+//  - row2Ask (W-EN-W-row2-ask-a2p4; plan 020 unit SM1, the owner's round 3, WF-a2p4; a DRAFT for the owner): row 2's
+//    rung-6 ask after "find-out", in place of WORDS.row2.nameGapAsk (which speaks of zones). Only where row 2 speaks
+//    (row2Tell given, the wind unchanged); without it row 2 asks the approved zone sentence, as AP2 left it.
 export interface AcrossRunWords {
   readonly row2Tell?: string;
+  readonly row2Ask?: string;
   readonly row3Ask?: string;
   readonly row4Ask?: string;
 }
@@ -308,7 +312,7 @@ export const ROWS: readonly PolicyRow[] = [
         return [
           decision(2, "nameGap", "setup-button", 6, answered, {
             ceiling: 7,
-            words: { ask: words.nameGapAsk, tell: acrossRuns(v) ? v.acrossRunWords.row2Tell! : nameGapTell(v.facts.rung) },
+            words: { ask: (acrossRuns(v) ? v.acrossRunWords.row2Ask : undefined) ?? words.nameGapAsk, tell: acrossRuns(v) ? v.acrossRunWords.row2Tell! : nameGapTell(v.facts.rung) },
             continues: true,
           }),
         ];

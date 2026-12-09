@@ -14,6 +14,9 @@ import { shownAs } from "./scaffold-words";
 
 export const ACROSS_RUN_WORD_ROWS = {
   row2Tell: "W-EN-W-row2-tell-a2p4",
+  // Plan 020 unit SM1 (the owner's round 3, WF-a2p4; docs/completion/020-SM1.md): row 2's ask in words about runs, a
+  // DRAFT for the owner: left out (rule above) until it is approved, so row 2 asks the approved zone sentence till then.
+  row2Ask: "W-EN-W-row2-ask-a2p4",
   row3Ask: "W-EN-W-row3-ask-runs",
   row4Ask: "W-EN-W-row4-ask-runs",
 } as const satisfies Readonly<Record<keyof AcrossRunWords, string>>;

@@ -13,4 +13,5 @@ export const WILDFIRE_ENGINE_DRAFT_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-EN-W-row2-tell-a2p4","status":"approved","text":"Both runs had the same wind, so nothing about the wind could make the fires differ.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-EN-W-row3-ask-runs","status":"approved","text":"These two runs differ in more than one way. What do you think changed the fire?","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-EN-W-row4-ask-runs","status":"approved","text":"How does this graph differ from your last run's? What does that tell you about the wind?","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-EN-W-row2-ask-a2p4","status":"draft","text":"Take a look at how each run was set up. What do you notice?","parts":[],"statement":null,"placeConfirmed":false},
 ];

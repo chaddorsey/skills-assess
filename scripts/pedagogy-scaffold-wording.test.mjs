@@ -483,6 +483,31 @@ test('OX9: the Test this rows are five approved W-CT-* under claimTest (plan 020
   mut((x) => { x.claimTest.push({ ...x.claimCards[0] }); }, /row id W-CL-claim appears twice|is not W-CT-<name>/);
 });
 
+// Plan 024, unit CM1: the words of the "Change my mind" panel and the sibling's moves (W-CM-*), under the document's own
+// key `changeMyMind`; all draft; one row W-CM-move-<move> per worded move of the closed menu, and none for another move;
+// written to their own table; every other table and the review sheet unchanged.
+import { CHANGE_MY_MIND_TS_OUT, CHANGE_MY_MIND_WORDED_MOVES } from './pedagogy-scaffold-wording.mjs';
+test('CM1: the Change my mind rows are draft W-CM-* under changeMyMind, one per worded move; their table is rowLine of each', () => {
+  const d = doc();
+  assert.deepEqual(CHANGE_MY_MIND_WORDED_MOVES, ['ask-for-run', 'ask-which', 'not-yet', 'reconsider', 'concede']);
+  assert.deepEqual(d.changeMyMind.filter((r) => r.id.startsWith('W-CM-move-')).map((r) => r.id), CHANGE_MY_MIND_WORDED_MOVES.map((m) => `W-CM-move-${m}`));
+  for (const r of d.changeMyMind) assert.equal(r.status, 'draft', r.id);
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook, d.claimCards, d.claimTest, d.questionWords, d.prove, d.context]) assert.ok(list.every((r) => !r.id.startsWith('W-CM-')));
+  const ts = read(CHANGE_MY_MIND_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.changeMyMind.map(rowLine));
+  for (const f of [TS_OUT, COMMON_TS_OUT, STARTERS_TS_OUT, CLAIM_CARDS_TS_OUT, CLAIM_TEST_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-CM-'), f);
+  assert.equal(build().changeMyMindTs, ts);
+  assert.deepEqual(checkTable(d), []);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { x.changeMyMind = {}; }, /changeMyMind is not a list/);
+  mut((x) => { x.changeMyMind[0].id = 'W-CM-Heading'; }, /row id "W-CM-Heading" is not W-CM-<name>/);
+  mut((x) => { const r = x.changeMyMind[0]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-CM-heading: a Change my mind row is withdrawn/);
+  mut((x) => { x.changeMyMind[1].text = 'Show me.'; }, /W-CM-move-ask-for-run: text and parts are not what the draft cell holds/);
+  mut((x) => { x.changeMyMind = x.changeMyMind.filter((r) => r.id !== 'W-CM-move-concede'); }, /W-CM-move-concede: the move concede has no word row/);
+  mut((x) => { x.changeMyMind.push({ ...x.changeMyMind[1], id: 'W-CM-move-close' }); }, /W-CM-move-close: close is not a worded move/);
+  mut((x) => { const r = x.changeMyMind[4]; r.a = '"That is wrong."'; r.text = 'That is wrong.'; }, /forbidden word "wrong"/);
+});
+
 // Plan 019, unit F3: the words of wildfire's glosses (W4-W-*), under the wildfire document's own key `glosses`: all draft
 // (the owner's alone), checked by W0's rules, written to their own table; the wildfire resource table unchanged.
 import { WILDFIRE_GLOSS_TS_OUT, renderWildfireGlossTs } from './pedagogy-scaffold-wording.mjs';
@@ -622,12 +647,18 @@ test('WF2: the engine draft rows are 3 W-EN-W-* rows (D1-D3; AP2: approved), out
     ['W-EN-W-row2-tell-a2p4', 'approved', 'W-EN-W', 2, 'WORDS.row2.nameGapTell.a2p4', 'Both runs had the same wind, so nothing about the wind could make the fires differ.'],
     ['W-EN-W-row3-ask-runs', 'approved', 'W-EN-W', 3, 'WORDS.row3.compareAsk', 'These two runs differ in more than one way. What do you think changed the fire?'],
     ['W-EN-W-row4-ask-runs', 'approved', 'W-EN-W', 4, 'WORDS.row4.ask', "How does this graph differ from your last run's? What does that tell you about the wind?"],
+    // Plan 020, round 3, WF-a2p4 (named edit; docs/completion/020-SM1.md; was the three rows above only): unit SM1's
+    // run-worded row-2 ask, a draft for the owner; the approvedBy and sheet-count checks below read the approved rows.
+    ['W-EN-W-row2-ask-a2p4', 'draft', 'W-EN-W', 2, 'WORDS.row2.nameGapAsk', 'Take a look at how each run was set up. What do you notice?'],
   ]);
-  for (const r of d.engineDrafts) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md', r.id);
+  assert.equal(d.engineDrafts[3].approvedBy, undefined);
+  // Plan 020, round 3, WF-a2p4 (named edit; was "for (const r of d.engineDrafts)"): the approved rows.
+  for (const r of d.engineDrafts.filter((x) => x.status === 'approved')) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md', r.id);
   assert.ok(d.engineDrafts[1].approvedBy.answer.includes('W-wf-D2: CHANGED to "Change"'));
   assert.equal(renderWildfireEngineDraftsTs(d), read(WILDFIRE_ENGINE_DRAFTS_TS_OUT));
   assert.equal(renderWildfireEngineDraftsSheet(d), read(d.engineDraftsSheet));
-  assert.equal(read(d.engineDraftsSheet).split('\n').filter((l) => l.startsWith('| W-EN-W-')).length, 3);
+  // Plan 020, round 3, WF-a2p4 (named edit; was 3): the sheet lists SM1's draft row too.
+  assert.equal(read(d.engineDraftsSheet).split('\n').filter((l) => l.startsWith('| W-EN-W-')).length, 4);
   for (const f of [WILDFIRE_TS_OUT, WILDFIRE_RUN_LABELS_TS_OUT]) assert.ok(!read(f).includes('W-EN-W-'));
   for (const list of [d.rows, d.glosses, d.runLabels]) assert.ok(list.every((r) => !r.id.startsWith('W-EN-W-')));
   assert.deepEqual(checkWildfireTable(d), []);

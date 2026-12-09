@@ -17,6 +17,7 @@ import {
   claimsAssociated,
   floodOpenClaimOrder,
   floodOpenMapSwitch,
+  heldClaims,
   hostEntries,
   openNoQuestionAt,
   openProveAllows,
@@ -247,30 +248,42 @@ describe("OX-D7: relevant counterclaims, plus tested claims associated with the 
     const detached = [...es, ...E([{ rung: "open", kind: "claim-detached", claim: "claim-1", target: "subq-1", thinkingSeq: 1, runs: [1], items: [] }])].map((e, i) => ({ ...e, seq: i + 1 }));
     expect(testedClaims(detached)).toEqual(["ST-F-020"]);
   });
-  it("associated: the same claim, a counterpart pair, a shared cause, or a shared non-null outcome", () => {
-    expect(claimsAssociated("ST-F-002", "ST-F-001")).toBe(true);
+  it("associated: the same claim or a shared cause (no longer a counterpart pair of the current set or a shared outcome)", () => {
+    // Plan 020, round 3, OX4-assoc (named edit; docs/completion/020-SM1.md): "associated" narrowed to a shared cause, or the
+    // counterpart of a claim the student holds. Was: 002~001 true (a counterpart
+    // pair) and 015~026 true (both flood-area, tangential).
+    expect(claimsAssociated("ST-F-002", "ST-F-001")).toBe(false);
     expect(claimsAssociated("ST-F-015", "ST-F-014")).toBe(true);
-    expect(claimsAssociated("ST-F-015", "ST-F-026")).toBe(true); // both flood-area (tangential, as the owner allows)
+    expect(claimsAssociated("ST-F-015", "ST-F-015")).toBe(true);
+    expect(claimsAssociated("ST-F-015", "ST-F-026")).toBe(false); // both flood-area only
     const levee = FLOOD_CLAIM_MAP.claims.find((c) => c.id === "ST-F-019")!;
     expect([levee.causes, levee.outcome]).toEqual([["levees"], null]);
     expect(claimsAssociated("ST-F-015", "ST-F-019")).toBe(false);
   });
-  it("on open:present with a levees question: (i) ST-F-020 is relevant; ST-F-015, tested on a3p4, is associated only through ST-F-029's flood-area outcome (tangential)", () => {
+  it("on open:present with a levees question: (i) ST-F-020 is relevant; ST-F-015, tested on a3p4, is no longer associated (it shared only ST-F-029's flood-area outcome)", () => {
+    // Plan 020, round 3, OX4-assoc (named edit; docs/completion/020-SM1.md): "associated" narrowed to a shared cause, or the
+    // counterpart of a claim the student holds. Was: revisit ["ST-F-015"],
+    // allowed ["ST-F-015", "ST-F-020"] and then ["ST-F-015"]: the claim the narrower rule now excludes.
     const es = E([citedAnswer("ST-F-015", "disagree"), written("Do levees help?", ["levees"])]);
     const pool = openProvePool(es, PRESENT, 99)!;
-    expect(pool.revisit).toEqual(["ST-F-015"]);
+    expect(pool.revisit).toEqual([]);
     const allowed = (stanced: Record<string, boolean>) => floodCounterable(PRESENT).filter((x) => openProveAllows(pool, x, stanced[x] === true));
-    expect(allowed({ "ST-F-015": true })).toEqual(["ST-F-015", "ST-F-020"]);
-    expect(allowed({ "ST-F-015": true, "ST-F-020": true })).toEqual(["ST-F-015"]);
+    expect(allowed({ "ST-F-015": true })).toEqual(["ST-F-020"]);
+    expect(allowed({ "ST-F-015": true, "ST-F-020": true })).toEqual([]);
     // An untested claim with no relevance is never raised: ST-F-016 and ST-F-017 (time-period) under a levees question.
     expect(allowed({})).not.toContain("ST-F-016");
   });
-  it("not associated: a tested claim and a current set with no shared cause and no shared outcome", () => {
-    // A chips confirmation naming levees only, read without ST-F-029: the association rule itself.
+  it("not associated: a tested claim and a current set with no shared cause (a shared outcome no longer counts)", () => {
+    // A chips confirmation naming levees only: the association rule itself.
+    // Plan 020, round 3, OX4-assoc (named edit; docs/completion/020-SM1.md): "associated" narrowed to a shared cause, or the
+    // counterpart of a claim the student holds. Was: 015~029 true (flood-area).
     for (const y of ["ST-F-019", "ST-F-020", "ST-F-021", "ST-F-023", "ST-F-030", "ST-F-036"]) expect(claimsAssociated("ST-F-015", y), y).toBe(false);
-    expect(claimsAssociated("ST-F-015", "ST-F-029")).toBe(true);
+    expect(claimsAssociated("ST-F-015", "ST-F-029")).toBe(false);
   });
-  it("on open:present with a rain question: ST-F-015, tested on a3p4, is associated (a shared outcome) and comes back despite its stance", () => {
+  it("on open:present with a rain question: ST-F-015, tested on a3p4, is associated (a shared cause, time-period, with ST-F-028 and ST-F-031) and comes back despite its stance", () => {
+    // Plan 020, round 3, OX4-assoc (named edit; docs/completion/020-SM1.md): "associated" narrowed to a shared cause, or the
+    // counterpart of a claim the student holds. Title only: was "(a shared
+    // outcome)"; the assertions are unchanged.
     const es = E([citedAnswer("ST-F-015", "disagree"), written("Does more rain make a bigger flood?", ["rain-amount"])]);
     const pool = openProvePool(es, PRESENT, 99)!;
     expect(pool.revisit).toEqual(["ST-F-015"]);
@@ -282,6 +295,43 @@ describe("OX-D7: relevant counterclaims, plus tested claims associated with the 
     expect(pool.current).toEqual([...new Set([...claimsOfVariables(["time-period"]), "ST-F-014", "ST-F-015", "ST-F-016", "ST-F-027"])].sort());
     expect(pool.revisit).toEqual(["ST-F-014", "ST-F-015", "ST-F-016", "ST-F-027"]);
     expect(floodCounterable(PRESENT).filter((x) => openProveAllows(pool, x, true))).toEqual(["ST-F-015", "ST-F-016"]);
+  });
+  // Plan 020, round 3, OX4-assoc (new cases): each half of the narrowed rule, and a claim it now excludes.
+  it("OX4-assoc (i) a shared cause: on open:past with a rain question, ST-F-010 (starting-water-level), tested on a2p1, comes back through ST-F-028 and ST-F-034", () => {
+    const es = E([citedAnswer("ST-F-010", "disagree", "a2p1"), { ...written("Does more rain make a bigger flood?", ["rain-amount"]), rung: "open:past" }]);
+    const pool = openProvePool(es, "open:past", 99)!;
+    expect(pool.relevant).not.toContain("ST-F-010");
+    expect(pool.revisit).toEqual(["ST-F-010"]);
+    expect(openProveAllows(pool, "ST-F-010", true)).toBe(true);
+  });
+  it("OX4-assoc excluded: on open:past with a storm-length question, ST-F-010 (no shared cause; was associated through the flood-area outcome) is not raised", () => {
+    const es = E([citedAnswer("ST-F-010", "disagree", "a2p1"), { ...written("Does a longer storm make a bigger flood?", ["storm-length"]), rung: "open:past" }]);
+    const pool = openProvePool(es, "open:past", 99)!;
+    expect(pool.current.some((y) => FLOOD_CLAIM_MAP.claims.find((c) => c.id === y)?.outcome === "flood-area")).toBe(true);
+    expect(pool.revisit).toEqual([]);
+    expect(openProveAllows(pool, "ST-F-010", true)).toBe(false);
+  });
+  it("OX4-assoc (ii) a counterpart of a claim the student holds: under a levees question, ST-F-016 comes back when the student agreed with ST-F-014", () => {
+    const base = [citedAnswer("ST-F-016", "disagree"), written("Do levees help?", ["levees"])];
+    const holds = openProvePool(E([citedAnswer("ST-F-014", "agree"), ...base]), PRESENT, 99)!;
+    expect(heldClaims(E([citedAnswer("ST-F-014", "agree"), ...base]))).toEqual(["ST-F-014"]);
+    expect(holds.held).toEqual(["ST-F-014"]);
+    expect(holds.revisit).toEqual(["ST-F-016"]);
+    expect(openProveAllows(holds, "ST-F-016", true)).toBe(true);
+    // Not held: no answer to ST-F-014, a "wonder", or an agree later changed to disagree.
+    const wonder = { rung: "a3p4", kind: "statement", statementId: "ST-F-014", posedSeq: 0, response: "wonder", evidence: [], prediction: { text: "x" }, assistance: "prompted-content", supportSeq: null };
+    for (const pre of [[], [wonder], [citedAnswer("ST-F-014", "agree"), citedAnswer("ST-F-014", "disagree")]]) {
+      const pool = openProvePool(E([...pre, ...base]), PRESENT, 99)!;
+      expect(pool.held).toEqual([]);
+      expect(pool.revisit).toEqual([]);
+    }
+  });
+  it("OX4-assoc (ii) held through FD1: a claim of the student's own (time-period increase) holds ST-F-014 and ST-F-027 (\"same\"), not ST-F-015 or ST-F-016 (\"opposite\")", () => {
+    const es = E([written("Do levees help?", ["levees"]), think("claim-1", { variable: "time-period", outcome: "flooded-area", direction: "increase" }), attach("claim-1", "subq-1")]);
+    const pool = openProvePool(es, PRESENT, 99)!;
+    expect(pool.held).toEqual(["ST-F-014", "ST-F-027"]);
+    // Tested (FD1, same or opposite): 014, 015, 016, 027; none shares a cause with the levee claims; 016 is 014's counterpart.
+    expect(pool.revisit).toEqual(["ST-F-016"]);
   });
   it("with no question and no claims: every counterable claim of the map with no stance (PW1's rule), nothing revisited", () => {
     const pool = openProvePool(E([citedAnswer("ST-F-015", "disagree")]), PRESENT, 99)!;

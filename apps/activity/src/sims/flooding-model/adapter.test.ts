@@ -143,7 +143,9 @@ describe("the flood adapter", () => {
   });
 
   it("has an empty layout and vocabulary until S9 fills them, and every layout id is in the vocabulary (K3)", () => {
-    expect(floodAdapter.layout).toEqual({ barControls: Object.keys(FLOOD_BAR_ANCHORS), panel: { slides: false, panelAnchor: "side-panel", tabAnchor: null }, reachPoints: true, reachControls: true, standAboveBar: true });
+    // Plan 024, unit CM1 (CM-D9; a named edit): + `familyTable` (where the "Change my mind" table stands: centred at a
+    // quarter of the frame's width, kept left of its middle, clear of the graph panel). Was the same object without it.
+    expect(floodAdapter.layout).toEqual({ barControls: Object.keys(FLOOD_BAR_ANCHORS), panel: { slides: false, panelAnchor: "side-panel", tabAnchor: null }, reachPoints: true, reachControls: true, standAboveBar: true, familyTable: { centre: 0.25, right: 0.5 } });
     expect(floodAdapter.vocabulary).toEqual({ anchors: FLOOD_ANCHORS, regions: ["gauge-1", "gauge-2", "gauge-3", "river-at-gauge-1", "river-at-gauge-2", "river-at-gauge-3", "poi-general-store", "poi-brookside-university", "poi-retirement-village", "poi-bend-elementary", "poi-grocery-store", "poi-hospital", "poi-airport", "poi-3d-movie-theater", "poi-silver-high-school", "poi-riverdale-mall", "poi-amusement-park"], graphSeries: ["flood-area"] });
     const ids = [...floodAdapter.layout.barControls];
     for (const id of ids) expect(Object.keys(floodAdapter.vocabulary.anchors)).toContain(id);

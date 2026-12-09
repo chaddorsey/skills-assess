@@ -206,8 +206,10 @@ describe("activity pages: nothing changes", () => {
     expect(w.cards!.status().earlierQuestions).toEqual([]);
   });
 
-  it("no new evidence kind (EVIDENCE_KINDS has its base length, 29)", () => {
-    expect(EVIDENCE_KINDS).toHaveLength(29);
+  // Plan 024, unit CM1 (CM-D8; a named edit): the base length is 30 since CM1 added `cmm-turn` (a "Change my mind" turn,
+  // written only under cmm=1). Was: "has its base length, 29" and `toHaveLength(29)`.
+  it("no new evidence kind (EVIDENCE_KINDS has its base length, 30)", () => {
+    expect(EVIDENCE_KINDS).toHaveLength(30);
   });
 });
 

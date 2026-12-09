@@ -42,6 +42,7 @@ import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
 import { loadDispute, withDisputeFamily } from "./features/dispute-switch";
 import { loadQuestion, questionOn, questionPlace, reserveQuestionBand } from "./features/question-switch";
 import { mountProve } from "./features/prove";
+import { counterclaimFrame, mountChangeMyMind } from "./features/change-my-mind";
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { withPageTargets } from "./features/page-anchors";
@@ -316,7 +317,14 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // statements=1) on a flood page (features/prove.ts); the situations table's chooser poses counterclaims in it (row
   // R-prove) when situations=1 mounts. Without the switch nothing of it exists. Debug: __hazbot.prove.
   // Plan 021, unit OX4 (gap G9): on the open page, with the open view, the card reads each map as its own page.
-  const prove = mountProve(ctx, actions.record, page.id, search, openView !== null ? { view: openView } : {});
+  // Plan 024, unit CM1 (CM-D2): with cmm=1 a family sibling poses the counterclaim at its "Change my mind" table and
+  // the student argues back in a panel (features/change-my-mind.ts); the PW1 card is then NOT mounted (cmm=1 wins over
+  // prove=1, features/cmm-switch.ts `counterclaimFrame`). Without cmm=1 the line below it runs exactly as before.
+  // Debug: __hazbot.cmm, __hazbot.cmmRefused.
+  const prove =
+    counterclaimFrame(search) === "cmm"
+      ? mountChangeMyMind(ctx, actions.record, page.id, search, { ...(family ? { family } : {}), dispatch: (request) => actions.dispatcher.dispatch(request), ...(openView !== null ? { view: openView } : {}) })
+      : mountProve(ctx, actions.record, page.id, search, openView !== null ? { view: openView } : {});
   const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView, prove);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
