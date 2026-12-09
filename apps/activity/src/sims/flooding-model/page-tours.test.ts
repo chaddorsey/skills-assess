@@ -7,7 +7,7 @@
 // 3a B, each page's tour is only what is new against the page before it in FLOOD_PAGE_ORDER, a page with nothing new
 // has no tour; APPROVED.
 import { readFileSync } from "node:fs";
-import { ACTION_SPECS, FLOOD_AFFORDANCES, FLOOD_PAGE_IDS, type Action, type Target } from "@hazbot/contracts";
+import { ACTION_SPECS, FLOOD_AFFORDANCES, FLOOD_LIVE_PAGE_IDS, FLOOD_PAGE_IDS, type Action, type Target } from "@hazbot/contracts";
 import { FLOOD_PAGE_ORDER } from "../../curricula/geo-flood-678/index";
 import { describe, expect, it } from "vitest";
 import { createValidator } from "../../actions/validate";
@@ -45,7 +45,10 @@ describe("flood's page tours (plan 019, F6; OD11)", () => {
   // Unit M2 (owner's G2 marks, 2026-12-07; was: "one per curriculum page", keys FLOOD_PAGE_IDS.map(tourScriptName), and
   // FLOOD_PAGE_TOURS_STATUS "PROPOSED"): one per page with something new (3a B), APPROVED.
   it("one per page with something new against the page before (a1p7, a2p6, a4p5, a5p5), named tour-<page>, beside flood's two existing scripts (unchanged); none for the other five pages or the open page", () => {
-    expect(FLOOD_PAGE_ORDER).toEqual(FLOOD_PAGE_IDS);
+    // Plan 020, unit PA3 (named edit; was toEqual(FLOOD_PAGE_IDS)): a4p7 and a5p4 are retired into a4p5 and a5p5, so the
+    // order is the seven pages served. The four tours, and what each points at, are unchanged: a5p5's page before is
+    // now a5p2 (was a5p4), and against either the levee button is the one new control.
+    expect(FLOOD_PAGE_ORDER).toEqual(FLOOD_LIVE_PAGE_IDS);
     expect(Object.keys(FLOOD_PAGE_TOURS)).toEqual(TOURED.map(tourScriptName));
     expect(floodAdapter.scripts).toBe(floodScripts);
     // Plan 021, unit OX5 (named edit; was toEqual(["tour", "claims-demo", ...TOURED.map(tourScriptName)]) and "open" in
@@ -59,7 +62,8 @@ describe("flood's page tours (plan 019, F6; OD11)", () => {
   });
 
   it("the page before each page is the previous one in FLOOD_PAGE_ORDER; a1p7 has none", () => {
-    expect(FLOOD_PAGE_ORDER.map((p) => floodPageBefore(p))).toEqual([null, "a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4"]);
+    // PA3 named edit (was [..., "a4p5", "a4p7", "a5p2", "a5p4"] over the nine): the seven pages served.
+    expect(FLOOD_PAGE_ORDER.map((p) => floodPageBefore(p))).toEqual([null, "a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2"]);
     expect(floodPageBefore("open")).toBeNull();
   });
 
@@ -85,7 +89,7 @@ describe("flood's page tours (plan 019, F6; OD11)", () => {
   // Unit M2 (owner's G2 marks, 2026-12-07, 3a B; was: the affordances on the page, on every page): the affordances on the
   // page and not on the page before.
   it("each is exactly the approved affordance tours new on its page, in the table's order, joined with one goHome at the end", () => {
-    for (const page of FLOOD_PAGE_IDS) {
+    for (const page of FLOOD_PAGE_ORDER) { // PA3 named edit: was FLOOD_PAGE_IDS (the retired pages have no tour, no page before)
       const name = tourScriptName(page);
       const parts = floodPageTourParts(page);
       const before = floodPageBefore(page);
@@ -108,8 +112,9 @@ describe("flood's page tours (plan 019, F6; OD11)", () => {
   it("what each page tour points at is pinned: what is new against the page before", () => {
     for (const page of TOURED) expect(stops(tourScriptName(page)), page).toEqual(PINNED[page]);
     // The rule against F6's per-page sets: each tour's stops are the page's stops not on the page before.
-    for (const [i, page] of FLOOD_PAGE_IDS.entries()) {
-      const before = i === 0 ? [] : HAS[FLOOD_PAGE_IDS[i - 1]!]!;
+    // PA3 named edit (was over FLOOD_PAGE_IDS, the nine): over the order of the seven pages served.
+    for (const [i, page] of FLOOD_PAGE_ORDER.entries()) {
+      const before = i === 0 ? [] : HAS[FLOOD_PAGE_ORDER[i - 1]!]!;
       const fresh = HAS[page]!.filter((t) => !before.includes(t));
       if (fresh.length === 0) expect(Object.hasOwn(FLOOD_PAGE_TOURS, tourScriptName(page)), page).toBe(false);
       else expect(stops(tourScriptName(page)), page).toEqual(fresh);
@@ -121,6 +126,7 @@ describe("flood's page tours (plan 019, F6; OD11)", () => {
   it("the owner's sheet is APPROVED, has one row per page with the owner's mark B, and the general questions answered", () => {
     expect(SHEET).toMatch(/\*\*Status: APPROVED\*\*/);
     expect(SHEET).not.toMatch(/\*\*Status: PROPOSED\.\*\*/);
+    // The approved sheet (2026-12-07) has a row for each of Concord's nine pages; PA3 does not edit an approved sheet.
     for (const [i, page] of FLOOD_PAGE_IDS.entries()) {
       const row = SHEET.split("\n").find((l) => l.startsWith(`| ${i + 1} | **${page}** (\`tour-${page}\`)`));
       expect(row, page).toBeDefined();

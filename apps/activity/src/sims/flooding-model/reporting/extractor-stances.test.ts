@@ -248,7 +248,11 @@ describe("opportunity (conditions 2 and 3, beyond the replay)", () => {
   it("with statements=1, the indicators that gain an opportunity (listed in docs/completion/018-R1.md)", () => {
     const gained = (o: ActivityOffer) => opportunity(o, true).filter((k) => !opportunity(o, false).includes(k));
     expect(gained(floodOffer("a2p1", { statements: true }))).toEqual(["critical-thinking/3.2"]);
-    expect(gained(floodOffer("a4p5", { statements: true }))).toEqual(["critical-thinking/3.2", "systems-reasoning/S6"]);
+    // Plan 020, unit PA3 (named edit; was ["critical-thinking/3.2", "systems-reasoning/S6"]): a4p5 now also poses a4p7's
+    // statements (the union), and with them systems-reasoning/S6 already has an opportunity without the four rows, so
+    // only critical-thinking/3.2 is gained.
+    expect(gained(floodOffer("a4p5", { statements: true }))).toEqual(["critical-thinking/3.2"]);
+    expect(opportunity(floodOffer("a4p5", { statements: true }), false)).toContain("systems-reasoning/S6");
   });
 });
 

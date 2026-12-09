@@ -160,6 +160,8 @@ export function buildNodes(statementRows, misconceptions, knowledge, rungIds, ki
       .filter((e) => e.type === 'shown-by' && e.from === nodeId)
       .map((e) => ({ page: (flood ? floodPageOf : rungOf)(e.page, rungIds), observable: e.observable }))
       .filter((e) => e.page !== null)
+      // Plan 020, unit PA3: a retired page's edge reads as its survivor's (floodPageOf), so two edges may now coincide.
+      .filter((e, i, all) => all.findIndex((x) => x.page === e.page && x.observable === e.observable) === i)
       // Flood has no predicates in code: every edge is carried as text and marked not evaluable.
       .map((e) => (flood ? { page: e.page, observable: e.observable, predicate: null, skipped: FLOOD_NOT_EVALUABLE } : shownByRow(nodeId, e.page, e.observable)))
       .sort((a, b) => (a.page !== b.page ? (a.page < b.page ? -1 : 1) : a.observable < b.observable ? -1 : a.observable > b.observable ? 1 : 0));

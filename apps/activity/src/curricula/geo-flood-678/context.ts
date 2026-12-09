@@ -91,7 +91,8 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
       { ...s("a4p5", 5), sentences: ["W-CX-a4p5-5-body"], picture: model("model-present-street.jpg") },
     ],
     question: "a4",
-    reopenOn: ["a4p5", "a4p7"],
+    // Plan 020, unit PA3: a4p7 is retired into a4p5 (contracts FLOOD_RETIRED_PAGES). Was ["a4p5", "a4p7"].
+    reopenOn: ["a4p5"],
   },
   {
     id: "flood-a5",
@@ -104,12 +105,16 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
       { ...s("a5p2", 3), sentences: ["W-CX-a5p2-3-body"], picture: model("model-extreme-controls.jpg") },
     ],
     question: "a5",
-    reopenOn: ["a5p2", "a5p4", "a5p5"],
+    // Plan 020, unit PA3: a5p4 is retired into a5p5. Was ["a5p2", "a5p4", "a5p5"].
+    reopenOn: ["a5p2", "a5p5"],
   },
   {
+    // Plan 020, unit PA3: a5p4 is retired into a5p5 (one URL serves both, opening on the future map), so a5p4's card
+    // (Silver Metropolis, the future map) is put up on entering a5p5, which had no deck. The deck id and its word rows
+    // keep their a5p4 names, so a `dismissed` entry already in a record still matches. Was page "a5p4".
     id: "flood-a5p4-card",
     kind: "page-card",
-    page: "a5p4",
+    page: "a5p5",
     slides: [{ id: "a5p4-card", title: "W-CX-a5p4-card-title", alt: "W-CX-a5p4-card-alt", sentences: ["W-CX-a5p4-card-body"], picture: model("model-future-map.jpg") }],
     question: null,
   },

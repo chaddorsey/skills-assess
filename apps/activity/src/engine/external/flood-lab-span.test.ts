@@ -30,7 +30,8 @@ type Clock = { t: number; course: (seq: number, s: unknown) => void };
 // same with levees on the Retirement Village bank, whose natural end raises four cards. With `lab`, a Lab span follows
 // run 2's end: StartedModel 2 s after it, StoppedModel and ReloadedModel (Reset: the span completed) 60 s later.
 function a4p7(lab: "none" | "span" | "flood-run"): { entries: EvidenceEntry[]; span: { from: number; to: number } | null } {
-  const r = new LiveRecord("a4p7", lab === "none" ? "ox5-plain" : `ox5-${lab}`);
+  // Plan 020, unit PA3 (named edit; was the record on a4p7): a4p7 is retired into a4p5, so its path is played there.
+  const r = new LiveRecord("a4p5", lab === "none" ? "ox5-plain" : `ox5-${lab}`);
   r.record.addFrame("lab", labRunLifecycle);
   const clock = r as unknown as Clock;
   const labEv = (name: string): EvidenceEntry => r.record.appendStreamEvent({ name, data: {}, at: clock.t } as StreamEvent, "lab")!;
@@ -95,10 +96,12 @@ describe("plan 021 OX5: a Lab span is not a run for flood's per-run budget (meas
 
   it("the budget: run 2's four cards are decided exactly as without the Lab span: one delivered, three 'budget: one card already this run'", () => {
     const plain = show(run2Cards(a4p7("none").entries));
+    // PA3 (named edit; was "ST-F-023 delivered" first, own on a4p7 before the repeats): on the combined a4p5 the four
+    // are all the page's own, so they keep the order raised (flood-scheduler-per-run.test.ts, the same named edit).
     expect(plain).toEqual([
-      "ST-F-023 delivered",
-      "ST-F-019 suppressed: budget: one card already this run",
+      "ST-F-019 delivered",
       "ST-F-020 suppressed: budget: one card already this run",
+      "ST-F-023 suppressed: budget: one card already this run",
       "ST-F-030 suppressed: budget: one card already this run",
     ]);
     expect(show(run2Cards(a4p7("span").entries))).toEqual(plain);

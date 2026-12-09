@@ -499,7 +499,7 @@ export function mountThinking(ctx: FeatureContext, record: EvidenceRecord): Thin
 
   // ---- the attachments, drawn from the record
   const pageLabel = (page: string | null): string => {
-    const p = ctx.sim.pages.list.find((x) => x.id === page) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
+    const p = ctx.sim.pages.list.find((x) => x.id === (ctx.sim.pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
     if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
     return page ?? "";
   };

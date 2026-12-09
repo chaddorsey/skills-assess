@@ -11,8 +11,6 @@ export const FLOOD_LOAD_TABS: Readonly<Record<string, string>> = {
   a2p6: "graph",
   a3p4: "graph",
   a4p5: "graph",
-  a4p7: "graph",
   a5p2: "graph",
-  a5p4: "graph",
   a5p5: "graph",
 };

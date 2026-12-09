@@ -45,8 +45,10 @@ describe("flood's offers for the seven other curriculum pages (unit G7)", () => 
     expect(floodOffer("a5p5")).toEqual(expected("a5p5", true, true));
   });
 
+  // Plan 020, unit PA3 (named edit; was the nine pages): a4p7 and a5p4 are retired into a4p5 and a5p5 and leave
+  // pages.json; their offers stay (each retired page's own, above), so an old record still reports.
   it("every page of pages.json has an offer, read from its own tabs and maxLevees by C8's rule", () => {
-    expect(pages.map((p) => p.id)).toEqual(["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"]);
+    expect(pages.map((p) => p.id)).toEqual(["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5"]);
     for (const p of pages) {
       const o = floodOffer(p.id);
       const gauges = /gauge\d/.test(p.params.tabs);
@@ -72,14 +74,19 @@ describe("flood's offers for the seven other curriculum pages (unit G7)", () => 
     expect(on("a2p6").competing).toEqual([["ST-F-010", "ST-F-011"], ["ST-F-010", "ST-F-034"], ["ST-F-012", "ST-F-013"]]);
     expect(ids("a3p4")).toEqual(["ST-F-014", "ST-F-015 MC", "ST-F-016 MC", "ST-F-017 MC", "ST-F-018", "ST-F-033", "ST-F-035"]);
     expect(on("a3p4").competing).toEqual([["ST-F-014", "ST-F-015"], ["ST-F-015", "ST-F-035"], ["ST-F-017", "ST-F-033"]]);
-    expect(ids("a4p7")).toEqual(["ST-F-018", "ST-F-020 MC", "ST-F-023", "ST-F-024 MC", "ST-F-025"]);
-    expect(on("a4p7").competing).toEqual([["ST-F-018", "ST-F-024"], ["ST-F-020", "ST-F-023"]]);
+    // Plan 020, unit PA3 (named edit; was a4p7's own five statements and two pairs): a4p7 is retired into a4p5, and a
+    // retired page's statements are its survivor's, the union of the two pages' (a4p5's ST-F-019, 021, 022, 036 added).
+    expect(ids("a4p7")).toEqual(["ST-F-018", "ST-F-019", "ST-F-020 MC", "ST-F-021", "ST-F-022", "ST-F-023", "ST-F-024 MC", "ST-F-025", "ST-F-036"]);
+    expect(on("a4p7").competing).toEqual([["ST-F-018", "ST-F-024"], ["ST-F-019", "ST-F-020"], ["ST-F-020", "ST-F-023"], ["ST-F-020", "ST-F-036"]]);
     expect(ids("a5p2")).toEqual(["ST-F-009 MC", "ST-F-017 MC", "ST-F-022", "ST-F-026", "ST-F-032", "ST-F-033", "ST-F-042"]);
     expect(on("a5p2").competing).toEqual([["ST-F-009", "ST-F-032"], ["ST-F-009", "ST-F-042"], ["ST-F-017", "ST-F-022"], ["ST-F-017", "ST-F-033"]]);
-    expect(ids("a5p4")).toEqual(["ST-F-015 MC", "ST-F-016 MC", "ST-F-027", "ST-F-028"]);
-    expect(on("a5p4").competing).toEqual([["ST-F-015", "ST-F-027"]]);
-    expect(ids("a5p5")).toEqual(["ST-F-028", "ST-F-029 MC", "ST-F-030", "ST-F-031"]);
-    expect(on("a5p5").competing).toEqual([["ST-F-029", "ST-F-031"]]);
+    // Plan 020, unit PA3 (named edit; was a5p4's four and a5p5's four, one pair each): a5p4 is retired into a5p5, so
+    // both name the union (ST-F-028 was on both) and both pairs.
+    const a5Union = ["ST-F-015 MC", "ST-F-016 MC", "ST-F-027", "ST-F-028", "ST-F-029 MC", "ST-F-030", "ST-F-031"];
+    expect(ids("a5p4")).toEqual(a5Union);
+    expect(on("a5p4").competing).toEqual([["ST-F-015", "ST-F-027"], ["ST-F-029", "ST-F-031"]]);
+    expect(ids("a5p5")).toEqual(a5Union);
+    expect(on("a5p5").competing).toEqual([["ST-F-015", "ST-F-027"], ["ST-F-029", "ST-F-031"]]);
     for (const page of G7_PAGES) {
       const { statements: _a, competing: _b, ...restOn } = on(page);
       const { statements: _c, competing: _d, ...restOff } = floodOffer(page);

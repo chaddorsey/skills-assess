@@ -1,9 +1,9 @@
-// Plan 004, unit S3: the flood adapter, its nine curriculum pages, and the
+// Plan 004, unit S3: the flood adapter, its curriculum pages (nine; seven after plan 020 PA3), and the
 // registry entry. The page table is checked against
 // `docs/sims/flooding-model/CURRICULUM.md`, read here, never copied.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FLOOD_ANCHORS, FLOOD_BAR_ANCHORS, FLOOD_KEY, FLOOD_PAGE_IDS } from "@hazbot/contracts";
+import { FLOOD_ANCHORS, FLOOD_BAR_ANCHORS, FLOOD_KEY, FLOOD_LIVE_PAGE_IDS, FLOOD_PAGE_IDS, FLOOD_RETIRED_PAGES } from "@hazbot/contracts";
 import { simByKey, SIM_KEYS } from "../index";
 import { resolveFrame } from "../../sim-frame";
 import { floodAdapter, floodQuery } from "./adapter";
@@ -46,18 +46,26 @@ function keysOf(href: string): string[] {
 describe("the flood pages", () => {
   const list = floodAdapter.pages.list;
 
-  it("are the nine embedding pages of sequence 678, in the curriculum's order", () => {
+  // Plan 020, unit PA3 (named edit; was: the nine pages, list equal to CURRICULUM.md's and FLOOD_PAGE_IDS): a4p7 and a5p4
+  // are retired into a4p5 and a5p5 (FLOOD_RETIRED_PAGES), so the list is the seven pages served, in the curriculum's
+  // order: CURRICULUM.md's nine without the retired two.
+  it("are the seven embedding pages of sequence 678 served after PA3's combines, in the curriculum's order", () => {
     expect(simPageTitles.size).toBe(9);
     expect(exactUrls.size).toBe(9);
-    expect(list.map((p) => p.id)).toEqual([...simPageTitles.keys()]);
-    expect(list.map((p) => p.id)).toEqual([...FLOOD_PAGE_IDS]);
+    expect([...FLOOD_PAGE_IDS]).toEqual([...simPageTitles.keys()]);
+    expect(list.map((p) => p.id)).toEqual([...simPageTitles.keys()].filter((id) => !(id in FLOOD_RETIRED_PAGES)));
+    expect(list.map((p) => p.id)).toEqual([...FLOOD_LIVE_PAGE_IDS]);
     for (const p of list) expect(p.title).toBe(simPageTitles.get(p.id));
+    expect(FLOOD_RETIRED_PAGES).toEqual({ a4p7: "a4p5", a5p4: "a5p5" });
+    expect(floodAdapter.pages.retired).toBe(FLOOD_RETIRED_PAGES);
   });
 
   // Plan 020, unit PA2 (named edit; was: every key of pages.json compared, with no exception): the owner's fixes 2
   // and 3 ("Turn on the past/present for 2. Add a Present for 3.") add timePeriodButtons=true to a3p4 and a5p4, a
   // deliberate departure from CURRICULUM.md's URLs; those keys are checked apart, every other key as before.
-  const PA2_ADDED: Readonly<Record<string, Readonly<Record<string, string>>>> = { a3p4: { timePeriodButtons: "true" }, a5p4: { timePeriodButtons: "true" } };
+  // Plan 020, unit PA3 (named edit; was a3p4 and a5p4): a5p4 is retired into a5p5, whose URL carries a5p4's
+  // timePeriodButtons=true (the combined page keeps fix 3's Present button).
+  const PA2_ADDED: Readonly<Record<string, Readonly<Record<string, string>>>> = { a3p4: { timePeriodButtons: "true" }, a5p5: { timePeriodButtons: "true" } };
   it("each page id yields exactly CURRICULUM.md's key and value pairs", () => {
     for (const p of list) {
       const raw = exactUrls.get(p.id)!;
@@ -79,9 +87,11 @@ describe("the flood pages", () => {
     expect(by("a4p5").maxLevees).toBe("10");
     expect(by("a5p2")).not.toHaveProperty("view3d");
     expect(by("a5p2")).not.toHaveProperty("extremeRain");
-    expect(by("a5p4")).toMatchObject({ preset: "future", mapType: "perm", rainStrength: "[0.0025,0.005,0.0125,0.01]" });
-    // Eight of the nine set view3d=true; A5P2 leaves it unset.
-    expect(list.filter((p) => p.params.view3d === "true").map((p) => p.id)).toEqual(FLOOD_PAGE_IDS.filter((id) => id !== "a5p2"));
+    // Plan 020, unit PA3 (named edit; was a5p4's preset future, mapType perm and rainStrength): a5p4 is retired into
+    // a5p5, which keeps its own street map and has the same preset and rainStrength.
+    expect(by("a5p5")).toMatchObject({ preset: "future", mapType: "street", maxLevees: "10", rainStrength: "[0.0025,0.005,0.0125,0.01]", timePeriodButtons: "true" });
+    // Six of the seven set view3d=true; A5P2 leaves it unset (PA3 named edit; was eight of the nine).
+    expect(list.filter((p) => p.params.view3d === "true").map((p) => p.id)).toEqual(FLOOD_LIVE_PAGE_IDS.filter((id) => id !== "a5p2"));
   });
 
   it("builds a query the simulation reads back to the same values, with no newline or bare space", () => {
@@ -113,7 +123,17 @@ describe("the flood adapter", () => {
     const d = resolveFrame("?sim=flooding-model", simByKey);
     expect(d.ok && d.page.id).toBe("a1p7");
     const bad = resolveFrame("?sim=flooding-model&page=a2p3", simByKey);
-    expect(bad).toEqual({ ok: false, message: `Unknown page "a2p3" for the simulation "flooding-model". Known pages: ${FLOOD_PAGE_IDS.join(", ")}.` });
+    // PA3 named edit: the known pages are the seven served (was FLOOD_PAGE_IDS, the nine).
+    expect(bad).toEqual({ ok: false, message: `Unknown page "a2p3" for the simulation "flooding-model". Known pages: ${FLOOD_LIVE_PAGE_IDS.join(", ")}.` });
+  });
+
+  // Plan 020, unit PA3: a retired page id loads the page that now serves it (SimPages.retired), with that page's query.
+  it("resolves a retired page id (a4p7, a5p4) to its survivor (a4p5, a5p5)", () => {
+    for (const [retired, survivor] of Object.entries(FLOOD_RETIRED_PAGES)) {
+      const r = resolveFrame(`?sim=flooding-model&page=${retired}`, simByKey);
+      expect(r.ok && r.page.id, retired).toBe(survivor);
+      expect(r.ok && r.params, retired).toBe(floodQuery(floodAdapter.pages.list.find((p) => p.id === survivor)!));
+    }
   });
 
   it("supplies none of the capabilities S9 does not build (K7: absent, not stubbed)", () => {

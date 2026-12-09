@@ -174,13 +174,16 @@ describe("hand-written: flood, the synthetic record (ends on a4p5)", () => {
   });
   // Plan 020, unit PA2 (named edit; was this case on a5p4 with `inFullOn: []`): a5p4 and a3p4 now show the Time
   // Period buttons, so a5p4 reveals ST-F-027 in full; a5p5 (future, buttons off) is the page that offers one period.
-  it("on a5p5, ST-F-027 (time period) is a separate-page piece: the page offers one time period", () => {
+  // Plan 020, unit PA3 (named edit; was: on a5p5 a separate-page piece missing "time-period present", inFullOn a3p4 and
+  // a5p4; on a5p4 in full): a5p4 is retired into a5p5, whose URL now has a5p4's Time Period buttons, so a5p5 reveals
+  // ST-F-027 in full, and a5p4 is in no claim's availableOn (not offered there).
+  it("on a5p5 (plan 020 PA3: the combined page, with a5p4's Time Period buttons), ST-F-027 is revealed in full", () => {
     const on = reachOf("flooding-model", fixture("claims-flood-synthetic").entries(), "a5p5");
-    expect(claim(on, "ST-F-027").page).toMatchObject({ reveals: "separate-page-piece", missing: ["time-period present"], inFullOn: ["a3p4", "a5p4"] });
+    expect(claim(on, "ST-F-027").page).toMatchObject({ reveals: "in-full", missing: [], inFullOn: ["a3p4", "a5p5"] });
   });
-  it("on a5p4 (plan 020 PA2: Time Period buttons), ST-F-027 is revealed in full", () => {
+  it("on a5p4 (retired by PA3), ST-F-027 is not offered", () => {
     const on = reachOf("flooding-model", fixture("claims-flood-synthetic").entries(), "a5p4");
-    expect(claim(on, "ST-F-027").page).toMatchObject({ reveals: "in-full", missing: [], inFullOn: ["a3p4", "a5p4"] });
+    expect(claim(on, "ST-F-027").page).toMatchObject({ reveals: "not-offered", inFullOn: ["a3p4", "a5p5"] });
   });
 });
 
@@ -227,9 +230,11 @@ describe("an any-of group is satisfied by either route", () => {
     const exp = deriveExperiences(entries, FLOOD_CLAIM_MAP)!;
     const at = () => claim(deriveClaimsWithinReach(FLOOD_CLAIM_MAP, FLOOD_CLAIM_PATHS, states, exp, "a5p5"), "ST-F-028");
     expect(at().anyOf[0]!.routes.find((r) => r.route === "each-factor-first")!.edges.filter((e) => e.status !== "observed").map((e) => e.to)).toEqual(["ST-F-008", "ST-F-011"]);
-    expect(at()).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["connections-first"] }], page: { reveals: "separate-page-piece" } });
+    // Plan 020, unit PA3 (named edit; was page { reveals: "separate-page-piece" } twice): a5p5 now has a5p4's Time
+    // Period buttons, so it reveals ST-F-028 in full (CG-15: ST-F-028 and ST-F-031 become reachable there).
+    expect(at()).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["connections-first"] }], page: { reveals: "in-full" } });
     states = withClaimStated(withClaimStated(states, "ST-F-008"), "ST-F-011");
-    expect(at()).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["each-factor-first", "connections-first"] }], page: { reveals: "separate-page-piece" } });
+    expect(at()).toMatchObject({ inReach: true, anyOf: [{ completeRoutes: ["each-factor-first", "connections-first"] }], page: { reveals: "in-full" } });
   });
 });
 
@@ -271,13 +276,16 @@ describe("ST-F-026 on a5p2: the page's instruction cannot reveal it (015-F1, f4)
   const entries = fixture("flood-facts-synthetic-a5p2-unknown-days-open-run").entries();
   it("on a5p2 the page fact is instruction-cannot-reveal and the claim is out of reach for that reason alone", () => {
     const c = claim(reachOf("flooding-model", entries, "a5p2"), "ST-F-026");
-    expect(c.page).toMatchObject({ page: "a5p2", reveals: "instruction-cannot-reveal", inFullOn: ["a5p2", "a5p4", "a5p5"] });
+    // PA3 named edit (was inFullOn a5p2, a5p4, a5p5): a5p4 is retired into a5p5.
+    expect(c.page).toMatchObject({ page: "a5p2", reveals: "instruction-cannot-reveal", inFullOn: ["a5p2", "a5p5"] });
     expect(c.outOfReachBecause).toEqual([{ kind: "page", reveals: "instruction-cannot-reveal" }]);
   });
   // Unit CG2 (plan 020, 2026-12-09, CG1's finding 4.1, a best guess; docs/completion/020-CG2.md; was "on a5p4 the same
   // record leaves it in full", reveals "in-full"): a5p4 and a5p5 are now recorded in instructionCannotReveal too (their
   // rainStrength makes extreme weaker than heavy), so a5p4 is instruction-cannot-reveal as a5p2 is; inFullOn is unchanged.
-  it("on a5p4 the same record is instruction-cannot-reveal too (CG2: extreme is weaker than heavy there)", () => {
-    expect(claim(reachOf("flooding-model", entries, "a5p4"), "ST-F-026").page.reveals).toBe("instruction-cannot-reveal");
+  // Plan 020, unit PA3 (named edit; was on a5p4): a5p4 is retired into a5p5, whose instructionCannotReveal entry (the
+  // same rainStrength) stands; a5p4's was removed.
+  it("on a5p5 the same record is instruction-cannot-reveal too (CG2: extreme is weaker than heavy there)", () => {
+    expect(claim(reachOf("flooding-model", entries, "a5p5"), "ST-F-026").page.reveals).toBe("instruction-cannot-reveal");
   });
 });

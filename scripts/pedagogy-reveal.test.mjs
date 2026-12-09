@@ -108,14 +108,18 @@ test('availability is what the tables give: literal pages for claims that need a
   assert.deepEqual(fullOn(w, 'ST-W-024'), ['a3p4', 'a3p5', 'a4p6', 'a5p5']); // burn index
   assert.deepEqual(fullOn(w, 'ST-W-021'), ['a3p3', 'a3p4', 'a3p5', 'a4p4', 'a4p6', 'a5p5']); // Forest With Suppression
   assert.deepEqual(entry(w, 'ST-W-037').availableOn.filter((a) => a.offers === 'part').map((a) => [a.page, a.missing]), [['a4p4', ['drought Severe Drought']], ['a4p6', ['drought Severe Drought']]]);
-  assert.deepEqual(fullOn(f, 'ST-F-010'), ['a2p6', 'a3p4', 'a4p5', 'a4p7', 'a5p2', 'a5p4', 'a5p5']); // gauges
-  assert.deepEqual(fullOn(f, 'ST-F-019'), ['a4p5', 'a4p7', 'a5p5']); // levees
+  // Plan 020, unit PA3 (named edit; was with a4p7 and a5p4 in the lists below): a4p7 and a5p4 are retired into a4p5 and
+  // a5p5 (contracts FLOOD_RETIRED_PAGES) and leave pages.json; a5p5 gains a5p4's timePeriodButtons=true.
+  assert.deepEqual(fullOn(f, 'ST-F-010'), ['a2p6', 'a3p4', 'a4p5', 'a5p2', 'a5p5']); // gauges
+  assert.deepEqual(fullOn(f, 'ST-F-019'), ['a4p5', 'a5p5']); // levees
   assert.deepEqual(fullOn(f, 'ST-F-029'), ['a5p5']); // extreme rain and levees
   // Plan 020, unit PA2 (named edit; was all five claims with fullOn [] "no page offers two maps"): a3p4 and a5p4 show the
   // Time Period buttons (pages.json timePeriodButtons=true), so they offer every map.
-  for (const id of ['ST-F-014', 'ST-F-015', 'ST-F-027']) assert.deepEqual(fullOn(f, id), ['a3p4', 'a5p4'], `${id}: the two pages with the buttons`);
-  assert.deepEqual(fullOn(f, 'ST-F-028'), ['a5p4']); // extreme rain and every map (a3p4 has no extreme rain: part)
-  assert.deepEqual(fullOn(f, 'ST-F-031'), []); // levees on the future map beside another map: no page offers both
+  // PA3 (named edit; was a3p4 and a5p4; ST-F-028 a5p4; ST-F-031 none): the buttons are now on a3p4 and a5p5, and a5p5
+  // also has levees, so it reveals ST-F-031 in full (CG-15: "ST-F-028 and ST-F-031 then become reachable there").
+  for (const id of ['ST-F-014', 'ST-F-015', 'ST-F-027']) assert.deepEqual(fullOn(f, id), ['a3p4', 'a5p5'], `${id}: the two pages with the buttons`);
+  assert.deepEqual(fullOn(f, 'ST-F-028'), ['a5p5']); // extreme rain and every map (a3p4 has no extreme rain: part)
+  assert.deepEqual(fullOn(f, 'ST-F-031'), ['a5p5']); // levees on the future map beside another map: the combined a5p5
   const d = docOf(W);
   entry(d, 'ST-W-037').availableOn.push({ page: 'a2p3', offers: 'all' });
   has(checkReveal(d, ctxW), /ST-W-037 availableOn differs from the page tables/);
@@ -183,9 +187,11 @@ test('summary counts and the claims no page can reveal', () => {
   // a5p4 ST-F-028) in full.
   // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-01, 02, 04, 11, 12, entered on the owner's standing instruction; docs/completion/020-CG2.md; was [24, 4, 10, 1]): revealable 24 -> 29, ST-F-012, 013, 016, 017 and 033 (two within-run conditions, three
   // see-counterpart; none unknown).
-  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [29, 4, 10, 1]);
+  // Plan 020, unit PA3 (named edit; was [29, 4, 10, 1] and nowhere ['ST-F-031']): the combined a5p5 (levees and the Time
+  // Period buttons) reveals ST-F-031 in full, so nowhere 1 -> 0.
+  assert.deepEqual([sf.revealable.length, sf.cannot.length, sf.unknown.length, sf.nowhere.length], [29, 4, 10, 0]);
   assert.deepEqual(sf.cannot, ['ST-F-035', 'ST-F-036', 'ST-F-043', 'ST-F-044']);
-  assert.deepEqual(sf.nowhere, ['ST-F-031']);
+  assert.deepEqual(sf.nowhere, []);
 });
 
 test('a true claim needs conditions or cannotShow; an unknown claim needs settles; a known one has none', () => {
@@ -261,18 +267,23 @@ test('flood offers are derived from pages.json and the documented defaults', () 
   assert.deepEqual(p.get('a5p2').values['storm-length'], ['short', 'medium', 'long', 'very long']); // default veryLongStorm true
   // Plan 020, unit PA2 (named edit; was a5p4 ['future'] and timePeriod 'present' for a3p4, 'future' for a5p4): pages.json
   // timePeriodButtons=true on a3p4 and a5p4 offers every map; a5p5 still offers only its preset's.
-  assert.deepEqual(p.get('a5p4').values['time-period'], ['past', 'present', 'future']);
+  // Plan 020, unit PA3 (named edit; was a5p4 every map, a5p5 ['future'], and nine pages): a5p4 and a4p7 are retired and
+  // leave pages.json; a5p5 has a5p4's timePeriodButtons=true, so it offers every map.
+  assert.equal(p.has('a5p4') || p.has('a4p7'), false);
   assert.deepEqual(p.get('a3p4').values['time-period'], ['past', 'present', 'future']);
-  assert.deepEqual(p.get('a5p5').values['time-period'], ['future']);
+  assert.deepEqual(p.get('a5p5').values['time-period'], ['past', 'present', 'future']);
   assert.equal(p.get('a4p5').leveesMax, 10);
-  assert.deepEqual([...p.values()].map((x) => x.timePeriod), ['past', 'past', 'past', 'past, present, future', 'present', 'present', 'present', 'past, present, future', 'future']);
+  assert.equal(p.get('a5p5').leveesMax, 10);
+  assert.deepEqual([...p.values()].map((x) => x.timePeriod), ['past', 'past', 'past', 'past, present, future', 'present', 'present', 'past, present, future']);
 });
 
 const floodTable = path.join(ROOT, FLOOD_TABLE_FILE);
 test('the flood derivation agrees with FLOOD_PAGE_TABLE', { skip: existsSync(floodTable) ? false : `${FLOOD_TABLE_FILE} is on branch flood-facts, not on this branch; until the branches meet the offers come from pages.json and the INVENTORY defaults` }, async () => {
   const { FLOOD_PAGE_TABLE } = await import(pathToFileURL(floodTable).href);
   const mine = new Map(pagesOf(F).map((x) => [x.id, x]));
-  for (const row of FLOOD_PAGE_TABLE) {
+  // Plan 020, unit PA3 (named edit; was every row): the retired pages' rows (a4p7, a5p4) are kept in the table as the
+  // facts of the pages old records name, but they are not in pages.json, so there is nothing to derive for them.
+  for (const row of FLOOD_PAGE_TABLE.filter((r) => mine.has(r.id))) {
     const m = mine.get(row.id);
     for (const s of ['rain-amount', 'storm-length', 'starting-water-level', 'time-period']) assert.deepEqual(m.values[s], [...row.offered[s]], `${row.id} ${s}`);
     assert.equal(m.leveesMax, row.leveesMax, `${row.id} leveesMax`);
@@ -355,7 +366,8 @@ test('f4: ST-F-026 records a5p2 as a page whose instruction cannot reveal it, an
   const x = entry(docOf(F), 'ST-F-026');
   // Unit CG2 (plan 020, 2026-12-09, CG1's finding 4.1, a best guess; docs/completion/020-CG2.md; was ['a5p2']): + a5p4 and
   // a5p5, whose rainStrength makes extreme (0.01) weaker than heavy (0.0125).
-  assert.deepEqual(x.instructionCannotReveal.map((c) => c.page), ['a5p2', 'a5p4', 'a5p5']);
+  // Plan 020, unit PA3 (named edit; was ['a5p2', 'a5p4', 'a5p5']): a5p4 is retired into a5p5; its entry is removed.
+  assert.deepEqual(x.instructionCannotReveal.map((c) => c.page), ['a5p2', 'a5p5']);
   assert.ok(x.hold.some((h) => h.setting === 'storm-length' && h.same === true));
   assert.deepEqual(x.vary.map((v) => [v.setting, v.compare, !!v.together]), [['rain-amount', [['heavy'], ['extreme']], false]]);
   assert.ok(fullOn(docOf(F), 'ST-F-026').includes('a5p2'));

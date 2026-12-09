@@ -347,23 +347,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -492,23 +482,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -640,23 +620,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -785,23 +755,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -938,23 +898,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -1067,23 +1017,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -1217,23 +1157,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -1384,23 +1314,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -1547,14 +1467,6 @@
      ]
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "part",
-     "missing": [
-      "time-period at past"
-     ]
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -1563,17 +1475,9 @@
      ]
     },
     {
-     "page": "a5p4",
+     "page": "a5p5",
      "timePeriod": "past, present, future",
      "offers": "all"
-    },
-    {
-     "page": "a5p5",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period at past"
-     ]
     }
    ],
    "partCannotShow": {
@@ -1745,14 +1649,6 @@
      ]
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "part",
-     "missing": [
-      "time-period past"
-     ]
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -1761,17 +1657,9 @@
      ]
     },
     {
-     "page": "a5p4",
+     "page": "a5p5",
      "timePeriod": "past, present, future",
      "offers": "all"
-    },
-    {
-     "page": "a5p5",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period past; present"
-     ]
     }
    ],
    "basis": {
@@ -1916,14 +1804,6 @@
      ]
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "part",
-     "missing": [
-      "time-period past; future"
-     ]
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -1932,17 +1812,9 @@
      ]
     },
     {
-     "page": "a5p4",
+     "page": "a5p5",
      "timePeriod": "past, present, future",
      "offers": "all"
-    },
-    {
-     "page": "a5p5",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period past; present"
-     ]
     }
    ],
    "basis": {
@@ -2099,11 +1971,6 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -2112,16 +1979,8 @@
      ]
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "part",
-     "missing": [
-      "levees placed"
-     ]
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -2242,11 +2101,6 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -2255,16 +2109,8 @@
      ]
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "part",
-     "missing": [
-      "levees placed on one bank"
-     ]
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -2405,11 +2251,6 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -2418,16 +2259,8 @@
      ]
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "part",
-     "missing": [
-      "levees placed; placed at another place"
-     ]
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -2557,11 +2390,6 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -2570,16 +2398,8 @@
      ]
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "part",
-     "missing": [
-      "levees placed on one bank"
-     ]
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -2715,26 +2535,13 @@
      ]
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "part",
-     "missing": [
-      "rain-amount extreme"
-     ]
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -2801,7 +2608,8 @@
    "notes": [
     "a5p2 changes rain and storm length together (heavy and long, then extreme and very long). Read as \"a heavier storm\" in both, that pair is the comparison; the conditions here hold storm length to isolate the rain.",
     "Amended 2026-12-05 (plan 015 unit 015-F1, the owner's answer f4-reveal-026): a5p2 is recorded in instructionCannotReveal; the conditions are unchanged (storm length still held the same).",
-    "Amended 2026-12-09 (plan 020 unit CG2, CG1's finding 4.1, a best guess): a5p4 and a5p5 are recorded in instructionCannotReveal, where the page's rainStrength makes extreme weaker than heavy; the conditions are unchanged."
+    "Amended 2026-12-09 (plan 020 unit CG2, CG1's finding 4.1, a best guess): a5p4 and a5p5 are recorded in instructionCannotReveal, where the page's rainStrength makes extreme weaker than heavy; the conditions are unchanged.",
+    "Amended 2026-12-09 (plan 020 unit PA3, the page combines): a5p4 is retired into a5p5 (contracts FLOOD_RETIRED_PAGES), so a5p4's instructionCannotReveal entry is removed; a5p5's, with the same rainStrength, stands. availableOn on every entry is re-derived from pages.json (seven pages; a5p5 with timePeriodButtons=true)."
    ],
    "instructionCannotReveal": [
     {
@@ -2823,28 +2631,6 @@
       {
        "kind": "reading",
        "reason": "The owner's answer f4-reveal-026 of 2026-12-05: record the page as unable to reveal the claim; do not loosen the condition (B3 proposal 1, docs/analysis/flood-data/B3-claims-map.md)."
-      }
-     ]
-    },
-    {
-     "page": "a5p4",
-     "why": "The page offers every value the condition needs, but its rainStrength makes the condition's two arms run the other way: the page's URL sets rainStrength [0.0025,0.005,0.0125,0.01], indexed light, medium, heavy, extreme, so extreme (0.01) raises the river less than heavy (0.0125), as Concord authored it (docs/completion/020-PA4.md section 3, left under the owner's rule \"if they are truly such in the original, leave it\"). A heavy run against an extreme run here would show a smaller flood for the extreme storm, so the page is recorded as unable to reveal the claim; the condition is unchanged.",
-     "basis": [
-      {
-       "kind": "data",
-       "file": "apps/activity/src/sims/flooding-model/pages.json",
-       "key": "a5p4 params.rainStrength",
-       "quote": "\"rainStrength\": \"[0.0025,0.005,0.0125,0.01]\""
-      },
-      {
-       "kind": "data",
-       "file": "docs/completion/020-PA4.md",
-       "key": "section 3",
-       "quote": "extreme is 0.01, which is weaker than heavy."
-      },
-      {
-       "kind": "reading",
-       "reason": "Plan 020 unit CG2, 2026-12-09: CG1's finding 4.1 (docs/pedagogy/review/flood-claim-gaps-2026-12-09.md, section 4, best guess: record a5p4 and a5p5 in instructionCannotReveal), entered on the owner's standing instruction to proceed on best guesses; the owner has not answered, and a later answer wins (docs/completion/020-CG2.md)."
       }
      ]
     },
@@ -2958,14 +2744,6 @@
      ]
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "part",
-     "missing": [
-      "time-period future"
-     ]
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -2974,17 +2752,9 @@
      ]
     },
     {
-     "page": "a5p4",
+     "page": "a5p5",
      "timePeriod": "past, present, future",
      "offers": "all"
-    },
-    {
-     "page": "a5p5",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period present"
-     ]
     }
    ],
    "basis": {
@@ -3116,17 +2886,9 @@
      ]
     },
     {
-     "page": "a5p4",
+     "page": "a5p5",
      "timePeriod": "past, present, future",
      "offers": "all"
-    },
-    {
-     "page": "a5p5",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period present"
-     ]
     }
    ],
    "settles": {
@@ -3263,14 +3025,6 @@
      ]
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "part",
-     "missing": [
-      "rain-amount at extreme"
-     ]
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -3279,16 +3033,8 @@
      ]
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "part",
-     "missing": [
-      "levees at placed"
-     ]
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -3427,11 +3173,6 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "part",
@@ -3440,16 +3181,8 @@
      ]
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "part",
-     "missing": [
-      "levees placed"
-     ]
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -3557,20 +3290,9 @@
    "minimumRunsReason": "Two rain amounts on each of two maps, the levees in the same places: 2 × 2.",
    "availableOn": [
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "part",
-     "missing": [
-      "levees at placed"
-     ]
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period present"
-     ]
+     "timePeriod": "past, present, future",
+     "offers": "all"
     }
    ],
    "settles": {
@@ -3689,23 +3411,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -3844,27 +3556,14 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
+     "page": "a5p5",
      "timePeriod": "past, present, future",
      "offers": "all"
-    },
-    {
-     "page": "a5p5",
-     "timePeriod": "future",
-     "offers": "part",
-     "missing": [
-      "time-period at present"
-     ]
     }
    ],
    "partCannotShow": {
@@ -4017,23 +3716,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
@@ -4238,23 +3927,13 @@
      "offers": "all"
     },
     {
-     "page": "a4p7",
-     "timePeriod": "present",
-     "offers": "all"
-    },
-    {
      "page": "a5p2",
      "timePeriod": "present",
      "offers": "all"
     },
     {
-     "page": "a5p4",
-     "timePeriod": "past, present, future",
-     "offers": "all"
-    },
-    {
      "page": "a5p5",
-     "timePeriod": "future",
+     "timePeriod": "past, present, future",
      "offers": "all"
     }
    ],
