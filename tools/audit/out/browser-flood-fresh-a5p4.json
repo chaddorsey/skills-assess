@@ -1,0 +1,376 @@
+{
+ "test": "flood-fresh-a5p4",
+ "steps": [
+  {
+   "label": "boot a5p4 (refusals: {\"openStatementsRefused\":\"open-statements=1 is refused: page a5p4 is not an open page of this simulation's curriculum\"})",
+   "page": "a5p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [],
+   "rejected": [],
+   "kinds": [
+    [
+     "session",
+     1
+    ],
+    [
+     "rung",
+     1
+    ],
+    [
+     "question-set",
+     1
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 0,
+    "refused": 0,
+    "suppressed": 0,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "How might flood risk for Silver City's people change in the next 100 years?",
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  },
+  {
+   "label": "progress: hour 1 after 0 s"
+  },
+  {
+   "label": "progress: hour 76 after 10 s"
+  },
+  {
+   "label": "progress: hour 116 after 15 s"
+  },
+  {
+   "label": "run Heavy/Long/High: paused at hour >= 114 (17 s wall), +25 s",
+   "page": "a5p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [
+    "lookAt@tray-card",
+    "moveTo@tray-card"
+   ],
+   "rejected": [
+    "pick-not-available: pose:flood-card for ST-F-042 cannot be used now: statement-not-on-page"
+   ],
+   "kinds": [
+    [
+     "ev:SimulationMouseEnter",
+     2
+    ],
+    [
+     "ev:RainIntensityUpdated",
+     1
+    ],
+    [
+     "ev:StormDurationUpdated",
+     1
+    ],
+    [
+     "ev:StartingWaterLevelUpdated",
+     1
+    ],
+    [
+     "ev:SimulationStarted",
+     1
+    ],
+    [
+     "ev:SimulationStopped",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "action-rejected",
+     1
+    ],
+    [
+     "action-dispatched",
+     2
+    ]
+   ],
+   "decisions": [
+    {
+     "row": "R-first-run",
+     "claim": null,
+     "move": "offer-first-run",
+     "outcome": "suppressed",
+     "why": "did it unaided first (a run started)",
+     "result": null
+    },
+    {
+     "row": "R-card",
+     "claim": "ST-F-042",
+     "move": "pose:flood-card",
+     "outcome": "refused",
+     "why": null,
+     "result": "pick-not-available: pose:flood-card for ST-F-042 cannot be used now: statement-not-on-page"
+    },
+    {
+     "row": "R-resource",
+     "claim": null,
+     "move": "usher:resource",
+     "outcome": "delivered",
+     "why": null,
+     "result": null
+    }
+   ],
+   "status": {
+    "source": "situations",
+    "delivered": 1,
+    "refused": 1,
+    "suppressed": 1,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": true,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "How might flood risk for Silver City's people change in the next 100 years?",
+    "card": null,
+    "tray": null,
+    "glossCount": 1
+   }
+  },
+  {
+   "label": "run Heavy/Long/High: Restart (cut), +25 s",
+   "page": "a5p4",
+   "supports": [],
+   "posed": [],
+   "answered": [],
+   "dispatched": [
+    "pointAt@tray-card",
+    "goHome"
+   ],
+   "rejected": [],
+   "kinds": [
+    [
+     "ev:SimulationEnded",
+     1
+    ],
+    [
+     "abandoned",
+     1
+    ],
+    [
+     "time-course",
+     1
+    ],
+    [
+     "ev:SimulationRestarted",
+     1
+    ],
+    [
+     "action-dispatched",
+     2
+    ]
+   ],
+   "decisions": [],
+   "status": {
+    "source": "situations",
+    "delivered": 1,
+    "refused": 1,
+    "suppressed": 1,
+    "pending": 0
+   },
+   "ladder": {
+    "open": null,
+    "last": null,
+    "runInProgress": false,
+    "budget": {
+     "started": 0,
+     "remaining": 6,
+     "lastEndedAt": null
+    },
+    "targets": {
+     "flood-rain-amount": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-storm-length": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-starting-water-level": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-levees": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-graph": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge1": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge2": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-gauge3": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-maps": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     },
+     "flood-time-slider": {
+      "lastRung": null,
+      "lastNeededSeq": null,
+      "fadeStart": null
+     }
+    }
+   },
+   "ui": {
+    "question": "How might flood risk for Silver City's people change in the next 100 years?",
+    "card": null,
+    "tray": null,
+    "glossCount": 0
+   }
+  }
+ ]
+}
