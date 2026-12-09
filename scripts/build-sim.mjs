@@ -6,7 +6,7 @@
 // Run `npm run upstream:sync -- <key>` first. Toolchain quirks are handled here through
 // environment variables and flags, never by editing upstream.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,11 +64,24 @@ export const ER_COMPILE_COPY = {
   vendor: { from: 'vendor.js', to: 'js/vendor.js' }
 };
 
+// Plan 022 (K5), unit ER1: our shell (apps/activity/src/sims/evolution-readiness/shell/, its
+// index.html the bundle's page; tests are not copied). For the "before" pictures, IN ER1 TO ER5
+// ONLY, the look is upstream's: the clone's `interactives/assets/images/` is copied to `images/`
+// (the path the models name), and the original stylesheet, which `master` does not hold, is
+// extracted from the 2018 `gh-pages` deploy commit to `css/upstream.css` (fetched anonymously
+// through the clone when the object is absent). ER5 drops `upstreamCss`; ER6 and ER7 stop copying
+// the images. Nothing upstream is copied into the repository itself: the bundle is git-ignored.
+export const ER_SHELL = {
+  fromRepo: 'apps/activity/src/sims/evolution-readiness/shell',
+  upstreamImages: { from: 'interactives/assets/images', to: 'images' },
+  upstreamCss: { commit: '706e1eb8594d68e1750519fbd0562a656f3675d8', path: 'css/vendor.css', to: 'css/upstream.css' }
+};
+
 const DEFAULT_BUILD = { installArgs: ['ci'], buildArgs: ['run', 'build:webpack'], cleanDist: false };
 const BUILD_OPTIONS = {
   'connected-bio-spaces': { installArgs: ['ci', '--ignore-scripts'], cleanDist: true },
   lab: { staticCopy: LAB_STATIC },
-  'evolution-readiness': { compileCopy: ER_COMPILE_COPY }
+  'evolution-readiness': { compileCopy: ER_COMPILE_COPY, shell: ER_SHELL }
 };
 
 // The clone to build and the folder to write, for `key` (null or undefined: the default).
@@ -152,6 +165,54 @@ export const installCompiled = (repoRoot, cloneDir, spec, outDir, ensureTool = (
   return rels.map((r) => r.replace(/\.coffee$/, '.js'));
 };
 
+// Adds the Evolution Readiness shell (ER_SHELL's shape) to a compiled bundle in `outDir`: the
+// shell's files but its tests and type declarations, then, when the spec names them, the clone's
+// images and the extracted stylesheet. Returns the files written. Throws (writing nothing more)
+// when the shell has no index.html, the images are missing, or the stylesheet cannot be read.
+export const installErShell = (repoRoot, cloneDir, spec, outDir, fetchCommit = fetchIntoClone) => {
+  const shell = path.join(repoRoot, spec.fromRepo);
+  if (!existsSync(path.join(shell, 'index.html'))) throw new Error(`missing in the repo: ${spec.fromRepo}/index.html`);
+  let css = null;
+  if (spec.upstreamCss) {
+    const { commit, path: file } = spec.upstreamCss;
+    const show = () => execFileSync('git', ['-C', cloneDir, 'show', `${commit}:${file}`], { stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+    try {
+      css = show();
+    } catch {
+      fetchCommit(cloneDir, commit);
+      css = show();
+    }
+  }
+  if (spec.upstreamImages && !existsSync(path.join(cloneDir, spec.upstreamImages.from))) {
+    throw new Error(`missing in the clone: ${spec.upstreamImages.from}`);
+  }
+  const written = [];
+  const notTest = (src) => !/\.test\.ts$|\.d\.ts$/.test(src);
+  cpSync(shell, outDir, { recursive: true, filter: notTest });
+  written.push(...readdirSync(shell).filter((f) => notTest(f)));
+  if (spec.upstreamImages) {
+    const to = path.join(outDir, spec.upstreamImages.to);
+    cpSync(path.join(cloneDir, spec.upstreamImages.from), to, { recursive: true, filter: (src) => path.basename(src) !== '.DS_Store' });
+    written.push(spec.upstreamImages.to + '/');
+  }
+  if (css) {
+    mkdirSync(path.dirname(path.join(outDir, spec.upstreamCss.to)), { recursive: true });
+    writeFileSync(path.join(outDir, spec.upstreamCss.to), css);
+    written.push(spec.upstreamCss.to);
+  }
+  return written;
+};
+
+// An anonymous, read-only fetch of one commit of the clone's own origin (a public repository;
+// push URLs stay disabled by upstream-sync).
+const fetchIntoClone = (cloneDir, commit) => {
+  console.log(`[build-sim] fetching ${commit} into ${cloneDir}`);
+  execFileSync('git', ['-C', cloneDir, '-c', 'credential.helper=', 'fetch', '--quiet', 'origin', commit], {
+    stdio: ['ignore', 'inherit', 'inherit'],
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }
+  });
+};
+
 // Installs the tool package from its own lock when node_modules was not installed from it.
 const ensureToolInstalled = (toolDir) => () => {
   const lockHash = createHash('sha256').update(readFileSync(path.join(toolDir, 'package-lock.json'))).digest('hex');
@@ -175,7 +236,7 @@ const main = () => {
     console.error(`[build-sim] FAILED: ${target.message}`);
     process.exit(1);
   }
-  const { cloneDir, outDir, installArgs, buildArgs, cleanDist, staticCopy, compileCopy } = target;
+  const { cloneDir, outDir, installArgs, buildArgs, cleanDist, staticCopy, compileCopy, shell } = target;
 
   if (compileCopy) {
     let built;
@@ -186,6 +247,18 @@ const main = () => {
       process.exit(1);
     }
     console.log(`[build-sim] compiled ${built.length} file(s) and copied ${compileCopy.vendor.from} -> ${outDir} (no Brunch, no Bower)`);
+    if (shell) {
+      let added;
+      try {
+        added = installErShell(repoRoot, cloneDir, shell, outDir);
+      } catch (e) {
+        // A bundle without its page is no bundle: remove it rather than leave half of one.
+        rmSync(outDir, { recursive: true, force: true });
+        console.error(`[build-sim] FAILED: ${e.message}`);
+        process.exit(1);
+      }
+      console.log(`[build-sim] added the shell -> ${outDir}: ${added.join(', ')}`);
+    }
     return;
   }
 

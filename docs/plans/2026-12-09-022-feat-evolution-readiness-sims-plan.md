@@ -487,7 +487,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     incarnations; Controls; Graphs; Messages; Species and traits; Environments; Images; Events;
     State; Randomness; Licences; Seams; Not verified.
 
-### [ ] ER1 — the shell, first boot, the "before" pictures (Opus 5.5; one browser run)
+### [x] ER1 — the shell, first boot, the "before" pictures (Opus 5.5; one browser run)
 
 - **Files:** `apps/activity/src/sims/evolution-readiness/shell/{index.html,shell.js,shell.css,
   charts.js,markup.js}`, `shell/markup.test.ts`, `shell/charts.test.ts`; `scripts/build-sim.mjs`
