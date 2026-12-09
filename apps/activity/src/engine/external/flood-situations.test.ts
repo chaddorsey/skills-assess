@@ -26,7 +26,10 @@ import {
 import { HEAVY_LONG, LiveRecord, curveSeries, idle, prefixOf, stance } from "./flood-situations.testkit";
 
 const LONG = curveSeries(HEAVY_LONG, 337);
-const run = (entries: readonly EvidenceEntry[], opts: FloodScaffoldDriverOptions = {}) => replayFloodScaffold(entries, opts);
+// Plan 020, unit PA1: these cases are plan 018's rows, so they run with `revisitAfterRuns: 0` (plan 018's revisit: at
+// the first moment after the answer). The default spacing (one other run between) is tested in
+// flood-scheduler-per-run.test.ts. Was `replayFloodScaffold(entries, opts)`.
+const run = (entries: readonly EvidenceEntry[], opts: FloodScaffoldDriverOptions = {}) => replayFloodScaffold(entries, { revisitAfterRuns: 0, ...opts });
 const cand = (c: FloodCandidate) => `${c.row} ${c.claim ?? "-"} @${c.triggerSeq}${c.folded ? ` folded ${c.folded}` : ""}`;
 const dec = (r: ReturnType<typeof run>) => r.decisions.map((d) => `${d.decisionKey} ${d.candidate.claim ?? "-"} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
 const delivered = (r: ReturnType<typeof run>) => r.decisions.filter((d) => d.outcome === "delivered").map((d) => d.decisionKey);
@@ -341,8 +344,8 @@ describe("the owner's decisions D3 to D10 are options", () => {
   it("defaults: the recommendations, D3 (a), D7 read as a rule with sibling signs preferred", () => {
     expect(FLOOD_SCAFFOLD_DEFAULTS).toEqual({
       d3: "moment",
-      // Plan 020, unit PA1: per "run" (was absent: per visit).
-      d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false, per: "run" },
+      // Plan 020, unit PA1: per "run" and a visit cap of 4 (was absent: per visit, no cap).
+      d4: { maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false, per: "run", maxVisitMoves: 4 },
       d5: "priority",
       d6: "run-can-bear",
       d7: { side: "knowledge", signs: "preferred" },

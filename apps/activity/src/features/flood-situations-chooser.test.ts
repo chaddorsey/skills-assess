@@ -81,7 +81,7 @@ const lastAt = (r: LiveRecord) => r.entries().at(-1)!.at;
 // The page: the real card (statements=1, opening=beside so a card may be posed before a completed run: plan 007
 // amendment 19, as flood-ask.spec.ts and flood-revisit.spec.ts do), the real flood external with the situations'
 // switches and D8, and the source on a hand-run clock.
-function mount(r: LiveRecord, search: string, sourceOpts: { refusedUsesBudget?: boolean } = {}) {
+function mount(r: LiveRecord, search: string, sourceOpts: { refusedUsesBudget?: boolean; scaffold?: { revisitAfterRuns?: number } } = {}) {
   const ctx = ctxFor();
   const card = mountFloodStatement(ctx, r.record, PAGE, search)!;
   const { actions, requests } = gate(r.record);
@@ -271,7 +271,10 @@ describe("the same, through mountFloodChooser (window.setTimeout and Date.now, f
 describe("a revisit posed by the rules carries its situation in decisionKey (row R-revisit)", () => {
   it("a stance on ST-F-042, then the run paused past the peak: the support's decisionKey is R-revisit:<pause read>", () => {
     const r = new LiveRecord(PAGE, "s2-revisit");
-    const m = mount(r, `${ON}&opening=beside&revisit=1`);
+    // Plan 020, unit PA1: plan 018's revisit timing (revisitAfterRuns 0: the run right after the answer may bring it
+    // back); the default spacing would hold this revisit until another run has started and ended. Was `mount(r, ...)`
+    // without the scaffold option.
+    const m = mount(r, `${ON}&opening=beside&revisit=1`, { scaffold: { revisitAfterRuns: 0 } });
     stance(r, "ST-F-042", "agree");
     m.c.to(lastAt(r));
     r.start({ storm: 3 });
@@ -293,7 +296,10 @@ describe("a revisit posed by the rules carries its situation in decisionKey (row
   });
   it("without revisit=1 the revisit pick is refused by the page (one action-rejected), and the card goes to the next candidate", () => {
     const r = new LiveRecord(PAGE, "s2-revisit-off");
-    const m = mount(r, `${ON}&opening=beside`);
+    // Plan 020, unit PA1: plan 018's revisit timing (revisitAfterRuns 0: the run right after the answer may bring it
+    // back); the default spacing would hold this revisit until another run has started and ended. Was `mount(r, ...)`
+    // without the scaffold option.
+    const m = mount(r, `${ON}&opening=beside`, { scaffold: { revisitAfterRuns: 0 } });
     stance(r, "ST-F-042", "agree");
     m.c.to(lastAt(r));
     r.start({ storm: 3 });

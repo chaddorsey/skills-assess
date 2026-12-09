@@ -218,9 +218,15 @@ test("every flood switch on, drafts=1, a2p1: a paused Heavy 3-day run raises R-c
   expect(slider[0].decisionKey).toBe(`R-slider:${cut2.seq}`);
   const decisions1 = await h<any[]>(page, "floodChooser.decisions");
   console.log(`X1 v1 decisions: ${JSON.stringify(decisions1)}`);
+  // Plan 020, unit PA1 (D4 per run, the owner: "3) yes -- per run and four"): run 2 (the early cut) has a budget of
+  // its own, so R-suggest is no longer suppressed by run 1's card. Was:
+  //   ["R-first-run", "did it unaided first (a run started)"],
+  //   ["R-suggest", "budget: one card already this visit"],
+  // NOT RUN IN PA1 (docs/completion/020-PA1.md, "Browser"): the delivered R-suggest is a further support in V1, and
+  // the revisit spacing (one other finished run between an answer and its revisit) holds V3's revisit, so V1's
+  // support count and steps 7 to 9 are expected to need rework when this spec is next run.
   expect(decisions1.filter((d) => d.outcome === "suppressed").map((d) => [d.row, d.why])).toEqual([
     ["R-first-run", "did it unaided first (a run started)"],
-    ["R-suggest", "budget: one card already this visit"],
   ]);
 
   // ---------------------------------------------------------------- V2: the student reloads the page (a new visit)

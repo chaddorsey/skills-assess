@@ -144,6 +144,10 @@
 //    run 2, D8, and then competes with run 2's candidates for run 2's one card). Unchanged: quietMs (the quiet
 //    interval runs within a run as before), no card during a run (D8), the hold to the next entry, maxResources (per
 //    VISIT), promptsCount (it uses a move of the current run), refusals costing nothing.
+//  - THE VISIT CAP (the owner's follow-up, "3) yes -- per run and four"): with D4 `maxVisitMoves` (flood's default 4),
+//    a visit delivers at most that many engine moves in all, counted as maxMoves counts them (usesMoves; a stance under
+//    promptsCount too), whatever the runs. It is checked first: "budget: the visit's cap of moves already reached". It
+//    is reset only at `page-entered`.
 //  - FIX 4, OWN CLAIMS BEFORE REPEATS. With the option `claimOrder` (createFloodScaffold gives flood-situations.ts
 //    floodClaimOrder unless `ownClaimsFirst: false`; wildfire's and the Lab's schedulers give none), in D5's
 //    "priority" order, among the candidates due at one time, the CARDS come first (as the rows' priorities already
@@ -172,6 +176,8 @@ export type FloodSuppression =
   // Plan 020, unit PA1: the same with D4 per "run".
   | "budget: two moves already this run"
   | "budget: one card already this run"
+  // Plan 020, unit PA1: D4 maxVisitMoves (flood: 4) reached on this visit.
+  | "budget: the visit's cap of moves already reached"
   | "did it unaided first (a run started)"
   | "did it unaided first (looked)"
   | "no quiet moment before the student left"
@@ -286,6 +292,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   let page: string | null = null;
   let lastAct = 0;
   let delivered = 0;
+  // Plan 020, unit PA1: the visit's moves, for D4 maxVisitMoves (reset only at page-entered).
+  let visitMoves = 0;
+  const maxVisitMoves = dec.d4.maxVisitMoves ?? Infinity;
   let cards = 0;
   let resources = 0;
   let pend: Pending[] = [];
@@ -372,6 +381,7 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
         page = f.page;
         lastAct = e.at;
         delivered = 0;
+        visitMoves = 0;
         cards = 0;
         resources = 0;
         inRun = false;
@@ -402,7 +412,11 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
       }
       if (wasBlocked && !blockedPage(p)) r.unblockedAt = e.at;
       // D4's alternative: an interface prompt uses one of the visit's moves.
-      if (dec.d4.promptsCount) delivered += fired.filter((f) => f.trigger === "stance-given").length;
+      if (dec.d4.promptsCount) {
+        const n = fired.filter((f) => f.trigger === "stance-given").length;
+        delivered += n;
+        visitMoves += n;
+      }
     }
     if (isFloodStudentAct(e)) lastAct = Math.max(lastAct, e.at);
     add(candidates);
@@ -437,14 +451,18 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
     const taken = new Set<Pending>();
     for (const { x, t } of due) {
       taken.add(x);
-      if (usesMoves(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", movesFull(), t));
+      if (usesMoves(x.c) && visitMoves >= maxVisitMoves) out.push(decide(x.c, "suppressed", "budget: the visit's cap of moves already reached", t));
+      else if (usesMoves(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", movesFull(), t));
       else if (x.c.card && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", cardsFull(), t));
       else if (isResource(x.c) && resources >= maxResources) out.push(decide(x.c, "suppressed", "budget: one resource offer already this visit", t));
       else {
         const carried = carry === undefined ? true : carry(x.c, key(x.c));
         if (carried !== true) {
           if (refusedUsesBudget) {
-            if (usesMoves(x.c)) delivered++;
+            if (usesMoves(x.c)) {
+              delivered++;
+              visitMoves++;
+            }
             if (x.c.card) cards++;
             if (isResource(x.c)) resources++;
           }
@@ -455,7 +473,10 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
             out.push({ ...decide(x.c, "refused", null, t), heldUntil: carried.retryAt });
           } else out.push(decide(x.c, "refused", null, t));
         } else {
-          if (usesMoves(x.c)) delivered++;
+          if (usesMoves(x.c)) {
+            delivered++;
+            visitMoves++;
+          }
           if (x.c.card) cards++;
           if (isResource(x.c)) resources++;
           // Plan 019, unit F4c: a card delivered drops the hold.

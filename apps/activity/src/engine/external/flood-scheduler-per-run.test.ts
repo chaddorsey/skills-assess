@@ -10,7 +10,7 @@ import { FLOOD_SCAFFOLD_DEFAULTS, floodClaimIsRepeat, floodClaimOrder, type Floo
 import type { FloodTriggerFired } from "./flood-triggers";
 import { WILDFIRE_SCAFFOLD_DEFAULTS } from "../../curricula/wildfire-830/situations";
 import { labFace } from "../../curricula/geo-flood-678/lab";
-import { LiveRecord, curveSeries } from "./flood-situations.testkit";
+import { HEAVY_LONG, LiveRecord, curveSeries, idle, prefixOf, stance } from "./flood-situations.testkit";
 
 const Q = 20_000;
 let seq = 0;
@@ -48,7 +48,7 @@ function visit(decisions: Parameters<typeof createFloodScheduler>[0] = {}, opts:
 
 describe("D4 per run (fix 1)", () => {
   it("flood's default is per run; wildfire and the Lab keep per visit", () => {
-    expect(FLOOD_SCAFFOLD_DEFAULTS.d4).toEqual({ maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false, per: "run" });
+    expect(FLOOD_SCAFFOLD_DEFAULTS.d4).toEqual({ maxMoves: 2, maxCards: 1, quietMs: 20_000, promptsCount: false, per: "run", maxVisitMoves: 4 });
     expect(WILDFIRE_SCAFFOLD_DEFAULTS.d4.per).toBe("visit");
     expect(labFace.situations!.defaults.d4.per).toBe("visit");
     expect({ ...labFace.situations!.defaults, d4: { ...labFace.situations!.defaults.d4, per: "run" } }).toEqual(FLOOD_SCAFFOLD_DEFAULTS);
@@ -248,5 +248,70 @@ describe("the scaffold (createFloodScaffold's defaults: per run, own claims firs
     const delivered = (x: ReturnType<typeof replayFloodScaffold>) => x.decisions.filter((d) => d.candidate.card && d.outcome === "delivered").length;
     expect(delivered(replayFloodScaffold(es))).toBe(2);
     expect(delivered(replayFloodScaffold(es, { decisions: { d4: { per: "visit" } } }))).toBe(1);
+  });
+});
+
+describe("the visit cap (D4 maxVisitMoves 4; the owner: \"3) yes -- per run and four\")", () => {
+  it("at most 4 moves a visit, whatever the runs; a re-entry starts a new count", () => {
+    PAGE = "a2p1";
+    const { s, observe, start, end } = visit();
+    const both = (n: number, at: number) => {
+      start(at);
+      const e = end(at + 60_000, (x) => [card(["ST-F-005", "ST-F-006", "ST-F-008"][n]!, x), display("ST-F-009", x)]);
+      return show(s.deliver(e.at + Q));
+    };
+    expect(both(0, 10_000)).toEqual(["R-card ST-F-005 delivered", "R-display ST-F-009 delivered"]);
+    expect(both(1, 100_000)).toEqual(["R-card ST-F-006 delivered", "R-display ST-F-009 delivered"]);
+    expect(both(2, 200_000)).toEqual(["R-card ST-F-008 suppressed: budget: the visit's cap of moves already reached", "R-display ST-F-009 suppressed: budget: the visit's cap of moves already reached"]);
+    const r = rung(400_000);
+    observe(r, [{ trigger: "page-left", seq: r.seq, page: PAGE } as FloodTriggerFired, { trigger: "page-entered", seq: r.seq, page: PAGE, visit: 2 } as FloodTriggerFired]);
+    expect(both(2, 410_000)).toEqual(["R-card ST-F-008 delivered", "R-display ST-F-009 delivered"]);
+  });
+
+  it("without maxVisitMoves (absent: no cap) the third run delivers", () => {
+    PAGE = "a2p1";
+    const { s, start, end } = visit({ d4: { maxVisitMoves: Infinity } });
+    for (const [i, at] of [10_000, 100_000, 200_000].entries()) {
+      start(at);
+      const e = end(at + 60_000, (x) => [card(["ST-F-005", "ST-F-006", "ST-F-008"][i]!, x), display("ST-F-009", x)]);
+      expect(show(s.deliver(e.at + Q))).toEqual([`R-card ${["ST-F-005", "ST-F-006", "ST-F-008"][i]} delivered`, "R-display ST-F-009 delivered"]);
+    }
+  });
+});
+
+describe("the revisit spacing (the owner: \"1) yes\"; FloodSituationsOptions.revisitAfterRuns, default 1)", () => {
+  // a2p1: an answer on ST-F-042; run 1 (Heavy, Long) paused past the peak, then Restart; run 2 the same, paused past
+  // the peak. Each pause makes ST-F-042's moment.
+  const record = (): EvidenceEntry[] => {
+    const r = new LiveRecord("a2p1", "pa1-spacing");
+    r.tab("graph");
+    stance(r, "ST-F-042", "agree");
+    r.start({ storm: 3 }).pause(101, HEAVY_LONG_SERIES);
+    idle(r, 30_000);
+    r.cut("restart", 101, prefixOf(HEAVY_LONG_SERIES, 102));
+    idle(r, 30_000);
+    r.start({ storm: 3 }).pause(101, HEAVY_LONG_SERIES);
+    idle(r, 30_000).tab("maps");
+    return r.entries();
+  };
+  const HEAVY_LONG_SERIES = curveSeries(HEAVY_LONG, 337);
+  const starts = (es: readonly EvidenceEntry[]) => es.filter((e) => e.kind === "student-event" && e.name === "SimulationStarted").map((e) => e.seq);
+  const revisits = (x: ReturnType<typeof replayFloodScaffold>) => x.candidates.filter((c) => c.row === "R-revisit").map((c) => `${c.claim}@${c.triggerSeq}`);
+
+  it("not at run 1 (the first run after the answer), but at run 2 (run 1 started and was cut after the answer)", () => {
+    const es = record();
+    const [, run2] = starts(es);
+    const out = replayFloodScaffold(es);
+    expect(revisits(out)).toHaveLength(1);
+    expect(out.candidates.find((c) => c.row === "R-revisit")!.triggerSeq).toBeGreaterThan(run2!);
+  });
+
+  it("revisitAfterRuns 0 (plan 018's rule): the revisit comes at run 1", () => {
+    const es = record();
+    const [run1, run2] = starts(es);
+    const out = replayFloodScaffold(es, { revisitAfterRuns: 0 });
+    const first = out.candidates.find((c) => c.row === "R-revisit")!;
+    expect(first.triggerSeq).toBeGreaterThan(run1!);
+    expect(first.triggerSeq).toBeLessThan(run2!);
   });
 });

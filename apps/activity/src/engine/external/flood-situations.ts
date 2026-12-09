@@ -252,6 +252,11 @@ export interface FloodSituationsOptions {
   // Plan 018 FT2: the triads the record shows were put up (default: features/statement-family.ts's reading,
   // `floodTriadsShown`).
   readonly triadsShown?: (entries: readonly EvidenceEntry[]) => ReadonlySet<string>;
+  // Plan 020, unit PA1 (the owner, 2026-12-08: "1) yes", the revisit spacing; docs/completion/020-PA1.md): R-revisit
+  // brings a claim back only when at least this many OTHER runs have started after the student's latest answer to it
+  // and have ended or been cut ("other": not the run that made the revisit's moment). Default 1; 0 is plan 018's rule
+  // (a revisit at the first moment after the answer).
+  readonly revisitAfterRuns?: number;
 }
 
 // Plan 018 FT2: the triads the record shows were put up: an `action-dispatched` showSigns whose ideas are exactly a
@@ -474,6 +479,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
   const signals = new Map<number, Signal[]>(); // run startedSeq -> the student's attention events
   let pending: PendingClose | null = null;
   const runSettings = new Map<string, unknown[][]>(); // page -> each run's [rain, storm, water]
+  // Plan 020, unit PA1: the start seqs of the runs that have ended or been cut (any page), for the revisit spacing.
+  const revisitAfterRuns = opts.revisitAfterRuns ?? 1;
+  const closedRuns: number[] = [];
 
   const make = (row: FloodSituationRow, claim: string | null, e: EvidenceEntry, p: string, extra: Partial<FloodCandidate> = {}): FloodCandidate => ({
     row: row.id,
@@ -552,7 +560,10 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         sig.some((s) => (s.name === "SidePanelTabChanged" && s.value !== null && disp.includes(s.value)) || (s.name === "MapLayerChanged" && disp.includes("maps")) || s.name === "TimeSliderChanged");
       return { proposed, refined: proposed || disp.includes(showing) };
     };
-    const revisit = (m: FloodSeenEnoughMoment, response: string) => {
+    const revisit = (m: FloodSeenEnoughMoment, response: string, stanceSeq: number) => {
+      // Plan 020, unit PA1: the revisit spacing (see FloodSituationsOptions.revisitAfterRuns). Not raised: no fact,
+      // no candidate (the claim's card is not raised either: the student has answered it).
+      if (closedRuns.filter((r) => r > stanceSeq && r !== m.startedSeq).length < revisitAfterRuns) return;
       const contradicted = (!isMisconception(m.claim) && response === "disagree") || (isMisconception(m.claim) && response === "agree");
       if (contradicted) facts.push({ fact: "S9", seq: e.seq, page: p, claim: m.claim });
       add(out, make(rowOf("R-revisit"), m.claim, e, p, { folded: contradicted ? "S9" : null, moment: { claim: m.claim } }));
@@ -586,7 +597,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
           const st = latestStance(x.claim);
           if (st) {
             stanced = true;
-            revisit(x, st.response);
+            revisit(x, st.response, st.seq);
           }
         }
         if (!stanced && !latestStance(m.claim) && !latestStance(cp)) card(pairCardClaim(m.claim, cp, p, dec.d7.side), m);
@@ -594,7 +605,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         continue;
       }
       const st = latestStance(m.claim);
-      if (st) revisit(m, st.response);
+      if (st) revisit(m, st.response, st.seq);
       else card(m.claim, m);
       if (!attended(m).refined) point(m.claim, m);
     }
@@ -674,6 +685,7 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
         } else if (f.trigger === "run-ended" || f.trigger === "run-cut") {
           const startedSeq = f.trigger === "run-cut" ? f.startedSeq : openRun.get(p);
           openRun.delete(p);
+          if (startedSeq !== undefined) closedRuns.push(startedSeq);
           if (startedSeq !== undefined) pending = { kind: f.trigger, seq: e.seq, at: e.at, page: p, startedSeq };
         } else if (f.trigger === "stance-given" && f.source === "statement") {
           const row = factsOf(seen, p).claimTiers.claims.find((r) => r.id === f.statementId);
