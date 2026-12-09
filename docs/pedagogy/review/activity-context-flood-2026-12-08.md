@@ -721,3 +721,16 @@ How the orchestrator reads it:
 - **Extra pictures** must be openly licensed, and only where the activities have none.
 - **a1p7 order:** the clip, then the slides, then the know/wonder questions, then the question card, Start Exploring and the tour.
 - **Still open:** the slide WORDS remain drafts until the owner approves them (question 1 on this sheet was not answered). They show only with `drafts=1`, marked `[draft]`.
+
+**Owner, 2026-12-08, verbatim, on the four CX1 follow-ups:** "1) yes; 2) go with the fix; 3) sure; 4) sure"
+
+The orchestrator reads the answers as follows.
+
+1. Find openly licensed pictures for the four slides that lack one. Downloading them is approved. Each one's source and licence are recorded. No request names the project or the owner.
+   - A1 slide 2: the Missouri River in a normal year and in a flood year.
+   - A3 slide 1: Kansas City in 1869 and 2007.
+   - A4 "Fast water".
+   - A5 "Storms beyond normal".
+2. On A3 slide 3, use the colour words that match the model's key: "…and orange is urban, the city." The sentence stays a draft until the wording review.
+3. The owner wants a review page for the 52 draft slide words.
+4. Add alt text for the slide pictures. It is drafted, and reviewed with the rest.
