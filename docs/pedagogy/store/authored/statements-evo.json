@@ -1,0 +1,6 @@
+{
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: statements ST-E-<nnn>, each tied to one node, pages lesson:E:<page id>. Merged into store/statements.json by scripts/pedagogy-graphs.mjs. Plan 023 units EC3 (drafted) and EC4 (reviewed by an agent, still PROPOSED). Empty-but-valid since unit EC2, which registered the curriculum's shape. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
+ "status": "PROPOSED",
+ "sim": "evolution-readiness",
+ "statements": []
+}

@@ -30,7 +30,9 @@ import { NO_ASK, buildRows, splitRow, defaultSheet, parseModuleArgs } from './pe
 
 export const DEFAULT_OUT = path.join(STORE, 'approved-statements.json');
 export const DEFAULT_OUT_FLOOD = path.join(STORE, 'approved-statements-flood.json');
-export const defaultOut = (mod = 'wildfire') => (mod === 'flood' ? DEFAULT_OUT_FLOOD : DEFAULT_OUT);
+// Plan 023, unit EC2: the owner's decisions on Evolution Readiness's sheet (`--module evo`) go to a file of their own.
+export const DEFAULT_OUT_EVO = path.join(STORE, 'approved-statements-evo.json');
+export const defaultOut = (mod = 'wildfire') => (mod === 'flood' ? DEFAULT_OUT_FLOOD : mod === 'evo' ? DEFAULT_OUT_EVO : DEFAULT_OUT);
 export const DECISIONS = ['approve', 'edit', 'drop'];
 export const REVIEW_DIR = path.join(ROOT, 'docs', 'pedagogy', 'review');
 // The default addenda of a module, in name order (none is an empty list).

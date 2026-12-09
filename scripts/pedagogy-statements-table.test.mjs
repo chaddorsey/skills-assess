@@ -98,3 +98,43 @@ test('a statement listing "opinion, cannot test" gets `opinion` in its responses
   const listing = [...committed.matchAll(/id: "([^"]+)",[^}]*?responses: \[[^\]]*"opinion"\]/g)].map((m) => m[1]);
   assert.deepEqual(listing, ['ST-W-046']);
 });
+
+// Plan 023, unit EC2: `--module evo`: ST-E- rows, every one `proposed` (D3), pages from the Evolution Readiness page
+// table, written to evolution.ts as EVO_PROPOSED_STATEMENTS; the committed file is what the generator writes.
+const evo = await import('./pedagogy-statements-table.mjs');
+const evoStatements = {
+  statements: [
+    { id: 'ST-E-001', text: 'A plant with big leaves can live where there is little light.', knowledge: 'K-LP-E-C1', pages: ['lesson:E:a1p2', 'lesson:E:a1p3', 'lesson:F:a1p7'], responses: ['agree and support', 'disagree and refute', 'wonder and test'] },
+    { id: 'ST-E-002', text: 'All plants of one kind are the same.', misconception: 'MC-E-all-the-same', pages: ['lesson:E:a2p2', 'lesson:E:a99p1'], responses: ['agree and support', 'disagree and refute', 'wonder and test'] },
+    { id: 'ST-F-001', text: 'not this module', knowledge: 'K-LP-F-C2', pages: [], responses: ['wonder and test'] },
+  ],
+};
+const evoProposed = (decision = 'proposed') => ({ rows: [
+  { id: 'ST-E-002', decision, original: 'All plants of one kind are the same.', reviewer: 'agent (Claude Opus 5.5)' },
+  { id: 'ST-E-001', decision: 'proposed', original: 'A plant with big leaves can live where there is little light.', reviewer: 'agent (Claude Opus 5.5)' },
+  { id: 'ST-F-001', decision: 'approve', original: 'not this module', reviewer: 'x' },
+] });
+const evoIds = new Set(['a1p2', 'a1p3', 'a2p2']);
+
+test('evo: proposed ST-E- rows only, sorted, pages mapped to the page table (other modules and unknown pages left out)', () => {
+  const rows = evo.buildTable(evoProposed(), evoStatements, evoIds, 'evo');
+  assert.deepEqual(rows.map((r) => [r.id, r.nodeKind, r.pages]), [['ST-E-001', 'knowledge', ['a1p2', 'a1p3']], ['ST-E-002', 'misconception', ['a2p2']]]);
+  const ts = evo.renderEvo(rows);
+  assert.match(ts, /export const EVO_PROPOSED_STATEMENTS = \[/);
+  assert.match(ts, /PROPOSED, NOT APPROVED/);
+  assert.equal(ts, evo.renderEvo(evo.buildTable(evoProposed(), evoStatements, evoIds, 'evo')));
+});
+
+test('evo: an approve or edit row is an error (plan 023 D3), and so is an original that differs from the store', () => {
+  for (const d of ['approve', 'edit', 'drop', '']) assert.throws(() => evo.buildTable(evoProposed(d), evoStatements, evoIds, 'evo'), /is not "proposed"/);
+  const p = evoProposed();
+  p.rows[1].original = 'changed';
+  assert.throws(() => evo.buildTable(p, evoStatements, evoIds, 'evo'), /differs from statements\.json/);
+});
+
+test('evo: the committed evolution.ts is what the generator writes; with no proposed file the table is empty', async () => {
+  const want = await evo.generate(evo.EVO_PROPOSED, DEFAULT_STATEMENTS, 'evo');
+  assert.equal(readFileSync(evo.EVO_OUT, 'utf8'), want);
+  assert.equal(await evo.generate(path.join(tmp(), 'absent.json'), DEFAULT_STATEMENTS, 'evo'), evo.renderEvo([]));
+  assert.ok(evo.MODULES.includes('evo'));
+});

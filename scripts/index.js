@@ -7,3 +7,6 @@ import './build-sim.test.mjs';
 // Plan 022, unit ER0: the two Evolution Readiness tests (was: the three imports above only).
 import './er-incarnations.test.mjs';
 import './er-retained.test.mjs';
+// Plan 023, unit EC2: the reading check and gate O's additive check (was: the five imports above only).
+import './pedagogy-reading.test.mjs';
+import './er-additive.test.mjs';

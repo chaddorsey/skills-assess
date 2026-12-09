@@ -84,3 +84,45 @@ test('OX3: the check refuses a status, a missing or reordered variable, an empty
   mut((x) => { x.variables[0].stems.push('two  spaces'); }, /is not lower-case/);
   mut((x) => { x.variables[3].stems.push('rain'); }, /stem "rain" appears twice/);
 });
+
+// Plan 023, unit EC2 (decision D8): Evolution Readiness's questions, PROPOSED, one per investigation of the page table.
+const evoMod = await import('./pedagogy-questions.mjs');
+const evoDoc = () => JSON.parse(read(evoMod.EVO_AUTHORED));
+const fullEvo = () => ({
+  status: 'PROPOSED',
+  questions: ['i1', 'i2', 'i3', 'i4'].map((i) => ({
+    id: `CQ-E-${i}`, activity: i, text: `Question ${i}?`, status: 'proposed',
+    pages: evoMod.ER_PAGE_TABLE_FOR_TESTS.filter((r) => r.investigation === i).map((r) => r.id),
+  })),
+  open: { pages: ['a10p1', 'a10p2'] },
+});
+
+test('CQ-E: the authored file passes its checks, is PROPOSED, and questions-evo.ts is what the generator writes (twice, identical bytes)', () => {
+  assert.deepEqual(evoMod.checkEvoQuestions(evoDoc()), []);
+  assert.equal(evoDoc().status, 'PROPOSED');
+  assert.equal(evoMod.buildEvo().ts, read(evoMod.EVO_TS_OUT));
+  assert.equal(evoMod.buildEvo().ts, evoMod.buildEvo().ts);
+  assert.deepEqual(checkCommitted(), []);
+});
+
+test('CQ-E: four proposed rows on the page table\'s investigations pass; the 19 ordered pages each in one; open is a10p1, a10p2', () => {
+  const d = fullEvo();
+  assert.deepEqual(evoMod.checkEvoQuestions(d), []);
+  const pages = d.questions.flatMap((q) => q.pages);
+  assert.equal(pages.length, 19);
+  assert.equal(new Set(pages).size, 19);
+  const ts = evoMod.renderEvoTs(d);
+  assert.match(ts, /"CQ-E-i4"/);
+  assert.match(ts, /EVO_QUESTION_OPEN_PAGES: readonly string\[\] = \["a10p1","a10p2"\]/);
+});
+
+test('CQ-E: approved status, a missing investigation, wrong pages, a forbidden word and approvedBy each fail', () => {
+  const bad = (f) => { const d = fullEvo(); f(d); return evoMod.checkEvoQuestions(d); };
+  assert.match(bad((d) => { d.status = 'APPROVED'; }).join('\n'), /not PROPOSED/);
+  assert.match(bad((d) => { d.questions[0].status = 'approved'; }).join('\n'), /is not proposed/);
+  assert.match(bad((d) => { d.questions.pop(); }).join('\n'), /3 questions/);
+  assert.match(bad((d) => { d.questions[1].pages = d.questions[1].pages.slice(1); }).join('\n'), /are not the page table's pages of i2/);
+  assert.match(bad((d) => { d.questions[2].text = 'Which rabbit is wrong?'; }).join('\n'), /forbidden word "wrong"/);
+  assert.match(bad((d) => { d.questions[3].approvedBy = { sheet: 'x', answer: 'y' }; }).join('\n'), /approvedBy/);
+  assert.match(bad((d) => { d.open.pages = ['a10p1']; }).join('\n'), /open pages/);
+});

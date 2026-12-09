@@ -120,3 +120,33 @@ test('P12: a needs marker listed twice, or not at all, fails', async () => {
   assert.deepEqual([...markers].sort(), ['needs:x', 'needs:y']);
   assert.equal(checkGaps('`needs:x` `needs:x`', markers).length, 2);
 });
+
+// Plan 023, unit EC2: the Evolution Readiness lines E1 (every store PROPOSED, nothing approved by the owner) and E2
+// (ids, pages in the page table, the reading bar of D9). The 21 lines before them are unchanged.
+test('E1: a PROPOSED store passes; an approved mark anywhere in it fails', async () => {
+  const { checkEvoStore } = await import('./pedagogy-check.mjs');
+  const ok = { _about: 'x', status: 'PROPOSED', claims: [{ id: 'ST-E-001', reviewed_by_owner: false }], triads: [{ approved: false }], rows: [{ status: 'draft' }] };
+  assert.deepEqual(checkEvoStore('claims-evo.json', ok), []);
+  const bad = (f) => { const d = structuredClone(ok); f(d); return checkEvoStore('claims-evo.json', d).join('\n'); };
+  assert.match(bad((d) => { d.status = 'APPROVED'; }), /not PROPOSED/);
+  assert.match(bad((d) => { d.claims[0].reviewed_by_owner = true; }), /\.claims\[0\]\.reviewed_by_owner is true/);
+  assert.match(bad((d) => { d.triads[0].approved = true; }), /\.triads\[0\]\.approved is true/);
+  assert.match(bad((d) => { d.rows[0].status = 'approved'; }), /\.rows\[0\]\.status is "approved"/);
+  assert.match(bad((d) => { d.rows[0].decision = 'approve'; }), /decision is "approve"/);
+  assert.match(bad((d) => { d.claims[0].approvedBy = 'x'; }), /only the owner approves/);
+  assert.match(bad((d) => { delete d._about; }), /no _about/);
+});
+
+test('E2: ST-E ids, lesson:E: pages of the page table, and the reading bar', async () => {
+  const { checkEvoReading } = await import('./pedagogy-check.mjs');
+  const st = (text, pages = ['lesson:E:a1p1'], id = 'ST-E-001') => ({ statements: [{ id, text, pages }] });
+  assert.deepEqual(checkEvoReading({ statements: [] }, { questions: [] }), []);
+  assert.deepEqual(checkEvoReading(st('A plant needs light.'), { questions: [{ text: 'Why does a plant grow well here?' }] }), []);
+  assert.match(checkEvoReading(st('A plant needs light.', ['lesson:E:a11p1']), { questions: [] }).join('\n'), /is not lesson:E:/);
+  assert.match(checkEvoReading(st('A plant needs light.', ['a1p1']), { questions: [] }).join('\n'), /is not lesson:E:/);
+  assert.match(checkEvoReading(st('A plant needs light.', [], 'ST-E-1'), { questions: [] }).join('\n'), /is not ST-E-<nnn>/);
+  const long = `${Array.from({ length: 26 }, () => 'cat').join(' ')}.`;
+  assert.match(checkEvoReading(st(long), { questions: [] }).join('\n'), /26 words/);
+  assert.match(checkEvoReading(st('Photosynthesis transforms sunlight.'), { questions: [] }).join('\n'), /mean readability index/);
+  assert.match(checkEvoReading({ statements: [] }, { questions: [{ text: long }] }).join('\n'), /questions-evo\.json: 26 words/);
+});

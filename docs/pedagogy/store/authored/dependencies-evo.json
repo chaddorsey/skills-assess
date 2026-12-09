@@ -1,0 +1,13 @@
+{
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: which claims need which first; experiences; prerequisites. Plan 023 unit EC5. Empty-but-valid since unit EC2, which registered the curriculum's shape. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
+ "status": "PROPOSED",
+ "sim": "evolution-readiness",
+ "reviewed_by_owner": false,
+ "experiences": [],
+ "skills": [],
+ "anyOf": [],
+ "edges": [],
+ "prerequisites": [],
+ "needs": [],
+ "learningPointEdges": []
+}
