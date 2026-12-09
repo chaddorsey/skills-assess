@@ -1,0 +1,211 @@
+{
+ "_about": "Plan 023, unit EC3, author b: the general statements of investigation i2 \"Parents and young\" (pages a2p1, a2p2, a3p1, a3p2, a5p2) of Evolution Readiness. A part file: the orchestrator merges the four parts into statements-evo.json and numbers the ids ST-E-001 onward in page order; the TMP ids here are temporary. Every statement is true or false in the model, settled by the model rules named in inferred_from, never by outside biology. PROPOSED: no statement here has been seen or approved by the owner. The page sequence is PROVISIONAL (plan 023 D11).",
+ "status": "PROPOSED",
+ "statements": [
+  {
+   "id": "TMP-i2-01",
+   "text": "All the plants die in winter. Their kind lives on through the seeds they drop.",
+   "knowledge": "K-LP-E-C5",
+   "pages": [
+    "lesson:E:a2p1",
+    "lesson:E:a3p1",
+    "lesson:E:a3p2",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. The species is an annual (fixtures/evolution-readiness/species.json, varied-plants: IS_ANNUAL true, CAN_SEED true); the field environments stop protecting plants in fall and winter halves health each step (upstream/evolution-readiness/interactives/environments/sunlight-field.coffee, sunlight-mountain.coffee, water-field.coffee; upstream/evolution-readiness/vendor.js, BasicPlant.prototype.step); a seed dropped in fall waits for spring. On a2p1 the model's one message, shown at the first winter, says the same (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md, lines 61-68; not quoted in the statement). Test: run through a winter and watch the field empty and refill in spring."
+  },
+  {
+   "id": "TMP-i2-02",
+   "text": "A plant that makes no flower leaves no young for the next year.",
+   "knowledge": "K-LP-E-C5",
+   "pages": [
+    "lesson:E:a2p1",
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. Only a plant with flowers makes seeds (upstream/evolution-readiness/vendor.js, BasicPlant.prototype.step: createSeeds runs only when 'has flowers'), and a wilted plant cannot flower (rule \"No withered plant can flower\" in upstream/evolution-readiness/interactives/environments/sunlight-field.coffee). a2p1: a seed pack planted in the wrong light is gone the next spring (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md). a2p2: a seed planted in the wrong box brings the model's own verdict that it will not flower or drop seeds (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 93-97 and 163-172). a3p2: the same rule, in a field with light 1 to 10 (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md)."
+  },
+  {
+   "id": "TMP-i2-03",
+   "text": "Most young plants have the same leaf size as their parent.",
+   "knowledge": "K-LP-E-C6",
+   "pages": [
+    "lesson:E:a2p1",
+    "lesson:E:a2p2",
+    "lesson:E:a3p1",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model; the information tool shows \"Leaf Size\". a2p1: the chance of a changed young is 0, so every young matches (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md, line 17). a2p2: four of the six scripted young have the parent's leaf size 5; the six are made by the script, not bred (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, \"What it cannot show\"). a3p2: the chance of a changed leaf size is a fixed 0.3 (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md, line 17). a3p1: the model file sets no chance, so the species value 0.2 holds (fixtures/evolution-readiness/species.json, varied-plants CHANCE_OF_MUTATION; docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-one-sunlight.md does not mention it). Mechanism: each young is a copy of its parent, and each changeable feature then has a fixed chance of moving one step up or down, the direction by a coin flip (upstream/evolution-readiness/vendor.js, Agent.prototype._mutate and Trait.prototype._mutateValueFromRange; the chance is a fixed constant the student cannot change, plan 023 BG9)."
+  },
+  {
+   "id": "TMP-i2-04",
+   "text": "A few young plants have leaves a bit bigger or smaller than their parent's.",
+   "knowledge": "K-LP-E-C7",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. a2p2: the script gives the size-5 plant six young of leaf sizes 5, 5, 5, 5, 4 and 6, and the model then asks whether all the plants have the same leaf size (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, \"What the model switches on\" and lines 193-197; the six are scripted, not bred). a3p2: each young is a copy of its parent, and each changeable feature then has a fixed chance of moving one step up or down, the direction by a coin flip (upstream/evolution-readiness/vendor.js, Agent.prototype._mutate and Trait.prototype._mutateValueFromRange; the chance is a fixed constant the student cannot change, plan 023 BG9); here the chance is 0.3 and only leaf size can change (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md, line 17). Test: look at the young with the information tool; on a3p2 the bar chart of flowering plants by leaf size gains bars beside 5."
+  },
+  {
+   "id": "TMP-i2-05",
+   "text": "All the young of one plant are just like each other.",
+   "misconception": "MC-E-one-kind-all-same",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. a2p2: the six young have leaf sizes 5, 5, 5, 5, 4 and 6, and two of them wilt where the other four are healthy (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 193-197). a3p2: a fixed 0.3 chance that a young plant's leaf size differs by one step (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md, line 17). a5p2: the same 0.3 chance for root size, which shows only in the information tool (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md, line 17). The idea is the strand \"Variation, misconception\" of plan 023 section 2.2."
+  },
+  {
+   "id": "TMP-i2-06",
+   "text": "A plant in the wrong light changes its leaf size to fit.",
+   "misconception": "MC-E-individual-changes-to-fit",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model: no rule changes a plant's 'size' after it is made; only health changes with light (upstream/evolution-readiness/interactives/environments/sunlight-3-flowerboxes.coffee and sunlight-field.coffee, the health rules). a2p2: the two wilted young keep leaf sizes 4 and 6 in the wrong box, and keep them when carried to another box, where they turn healthy (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 202-219); the information tool before and after shows it. a3p2: a wilted plant stays wilted and its leaf size reads the same all season. The idea is the strand \"Individual vs population\" of plan 023 section 2.2 (BG8: the lifetime-change idea in plain words)."
+  },
+  {
+   "id": "TMP-i2-07",
+   "text": "A plant keeps the same leaf size all its life.",
+   "knowledge": "K-LP-E-C8",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model: leaf size is set when the plant is made (planted from the seed pack, or copied from the parent with a chance of one step of change) and no rule alters it afterwards (upstream/evolution-readiness/vendor.js, Agent.prototype.createOffspring; no 'size' assignment in the environments' rules). a2p2: read a plant with the information tool, carry it to another box, read it again (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md: INFO and CARRY tools). a3p2: read one plant in spring and again in fall (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md: INFO tool)."
+  },
+  {
+   "id": "TMP-i2-08",
+   "text": "Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted.",
+   "knowledge": "K-LP-E-C9",
+   "pages": [
+    "lesson:E:a3p2",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model's behaviour. a3p2: the pack's plants (leaf size 5) flower only in the band of light 6; young whose leaf size is one step off flower in the next band, and so on down and up the field over the years; the bar chart of flowering plants by leaf size widens from one bar (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md; health rule in upstream/evolution-readiness/interactives/environments/sunlight-field.coffee). a5p2: the pack's plants (root size 1) flower only at the dry edge; young with roots one step bigger flower one step wetter; the chart is by root size (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md; upstream/evolution-readiness/interactives/environments/water-field.coffee). The chance of a changed young is a fixed 0.3 on both pages (BG9), and young land 10 to 40 units from the parent (upstream/evolution-readiness/vendor.js, defaultProperties of models/agent), so the spread takes many years."
+  },
+  {
+   "id": "TMP-i2-09",
+   "text": "Young plants get the leaf size they need for the spot where they grow.",
+   "misconception": "MC-E-young-get-what-they-need",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. a2p2: the two young that differ (leaf sizes 4 and 6) come up in the parent's box, where they wilt; they are healthy only after the student carries them to another box (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 193-219; the six are scripted). a3p2: each young is a copy of its parent, and each changeable feature then has a fixed chance of moving one step up or down, the direction by a coin flip (upstream/evolution-readiness/vendor.js, Agent.prototype._mutate and Trait.prototype._mutateValueFromRange; the chance is a fixed constant the student cannot change, plan 023 BG9); so a young plant in the middle of its parent's band is as likely to be changed as one at the edge, and a change is as likely to point away from the nearby light as toward it. Test on a3p2: use the information tool on wilted young near healthy plants. The idea is the strand \"Need-driven change\" of plan 023 section 2.2, put on this investigation's pages."
+  },
+  {
+   "id": "TMP-i2-10",
+   "text": "A young plant that differs from its parent can grow well where the parent would wilt.",
+   "knowledge": "K-LP-E-C9",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. a2p2: the young of leaf size 4 is healthy in the box of light 7 and the one of size 6 in the box of light 5; a size-5 plant in either of those boxes gets the model's wrong-light verdict (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 93-97 and 210-219; health rule in upstream/evolution-readiness/interactives/environments/sunlight-3-flowerboxes.coffee: best where 11 minus leaf size equals the light). a3p2: the same rule across light 1 to 10 (upstream/evolution-readiness/interactives/environments/sunlight-field.coffee). a5p2: health depends on root size against water, so a young plant with roots one step bigger flowers one step wetter, where its root-1 parent would wilt (upstream/evolution-readiness/interactives/environments/water-field.coffee)."
+  },
+  {
+   "id": "TMP-i2-11",
+   "text": "Roots can decide where a plant grows well, even when the leaves look the same.",
+   "knowledge": "K-LP-E-C4",
+   "pages": [
+    "lesson:E:a5p2",
+    "lesson:E:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. a5p2: every plant has leaf size 5 and leaf size cannot change; health depends only on root size against the water of the spot, and roots show only in the information tool (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md, line 17 and \"What the model switches on\"; upstream/evolution-readiness/interactives/environments/water-field.coffee, rule \"Health depends on root size and water\"). a5p1 (investigation i1): three seed packs with the same leaf size 5 and root sizes 1, 5 and 10 each flower in a different box (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md)."
+  }
+ ]
+}

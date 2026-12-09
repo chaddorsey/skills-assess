@@ -1,0 +1,99 @@
+{
+ "_about": "Plan 023, unit EC3, author b: the misconception nodes and their competes-with edges for investigation i2 \"Parents and young\" of Evolution Readiness. A part file: the orchestrator merges the four parts into misconceptions-evo.json and knowledge-edges-evo.json. Each node cites entries of docs/pedagogy/misconceptions/natural-selection.md; the sources there studied older students, so nothing here is evidence about fourth graders. PROPOSED: not seen or approved by the owner.",
+ "status": "PROPOSED",
+ "nodes": [
+  {
+   "id": "MC-E-one-kind-all-same",
+   "text": "All the plants of one kind, or all the young of one plant, are the same as each other (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-05"
+   ],
+   "module": "evolution-readiness",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-05 Claim",
+   "prevalence": "for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2",
+    "lesson:E:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "the information tool on a2p2, a3p2 and a5p2 and the bar chart of a3p2; no surface.json entry for evolution-readiness yet",
+     "experiment": "a2p2: when the six young appear, read each with the information tool: leaf sizes 5, 5, 5, 5, 4 and 6, and two are wilted. a3p2: plant the one seed pack, run several years, and read the bar chart of flowering plants by leaf size: more than one bar. a5p2: read \"Root Size\" of plants in different parts of the field after several years."
+    }
+   ]
+  },
+  {
+   "id": "MC-E-individual-changes-to-fit",
+   "text": "A single plant changes its own build (its leaf size, its roots) during its life to suit the place where it grows (our wording; the node id is author a's, reused here for the leaf-size form on a2p2 and a3p2, and the merge unites the pages)",
+   "origin": "literature",
+   "literature": [
+    "MN-02",
+    "MN-01",
+    "MN-03"
+   ],
+   "module": "evolution-readiness",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-02 Claim; MN-01 Claim; MN-03 Claim",
+   "prevalence": "for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "the information tool on a2p2 and a3p2 and the carry tool on a2p2; no surface.json entry for evolution-readiness yet",
+     "experiment": "a2p2: read a wilted young plant with the information tool, carry it to another flowerbox, and read it again: the leaf size is the same, only its health differs. a3p2: read one wilted plant in spring and again in fall: same leaf size, still wilted."
+    }
+   ]
+  },
+  {
+   "id": "MC-E-young-get-what-they-need",
+   "text": "Young plants come with the build they need for the place where they grow; a difference from the parent appears because it is needed (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-01",
+    "MN-04"
+   ],
+   "module": "evolution-readiness",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-01 Claim; MN-04 Claim",
+   "prevalence": "for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "the scripted six young and the carry tool on a2p2, the information tool on a3p2; no surface.json entry for evolution-readiness yet",
+     "experiment": "a2p2: the two young that differ from the parent appear in the parent's own flowerbox and wilt there; they are healthy only after being carried to another box. a3p2: after a few years use the information tool on wilted young standing among healthy plants: their leaf size is one step off in a direction the spot does not suit. The chance of a changed young is a fixed constant of the model (0.3), the same everywhere in the field."
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "MC-E-one-kind-all-same",
+   "type": "competes-with",
+   "to": "K-LP-E-C7"
+  },
+  {
+   "from": "MC-E-individual-changes-to-fit",
+   "type": "competes-with",
+   "to": "K-LP-E-C8"
+  },
+  {
+   "from": "MC-E-young-get-what-they-need",
+   "type": "competes-with",
+   "to": "K-LP-E-C9"
+  }
+ ]
+}
