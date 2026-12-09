@@ -465,3 +465,10 @@ The owner's conditional approval covers it ("approve the second H2 repin"; ST-F-
 Every other unit merged since measured H2 equal to its base: CQ1, NB1, CX1, PW1, RN1, WF1 and CL1.
 
 **Replay** is unchanged at `2ba4fae3a1b18c37aed4e1cd2f452ecf7708ea18`.
+
+**Owner, 2026-12-09, verbatim:** "I approve 1-3 so you can continue."
+
+This approves the following, as listed in the orchestrator's message of 2026-12-09:
+1. **CL1 words.** The 16 W-CL drafts are approved. "The run that shows it" and "No run chosen yet" are confirmed for the card's edit form. New statements start as "I claim". A claim that loses all its evidence is detached from the question automatically.
+2. **RN1 words.** The 37 W-NB-rc drafts are approved, and the simulation's own gauge axes are kept.
+3. **The open page's question band.** W-CQ-change "Change question" is approved, and the place of W-CQ-save "Save" next to the question field is confirmed.
