@@ -40,6 +40,8 @@ import { curriculumFor, resolveSim } from "../curricula/index";
 import { engineFreeFacts } from "../curricula/parts";
 import { mountWordsBox, starterOffer, type WordsBox } from "./words-box";
 import { attachOn, type TitleContext } from "./attach-control";
+import { claimCardsState, mountClaimCards, type ClaimCards } from "./claim-cards";
+import { questionOn, questionPlace } from "./question-switch";
 
 
 // Student-facing wording of the box. Approved as written by the owner,
@@ -59,6 +61,8 @@ export const FLOOD_WORDS = {
 
 export interface FloodWords extends WordsBox {
   thinking(): FloodThinkingFact;
+  // Plan 020, unit CL1: the claim cards, with notebook=1 (features/claim-cards.ts); null otherwise.
+  readonly cards: ClaimCards | null;
 }
 
 export function mountFloodWords(
@@ -77,6 +81,12 @@ export function mountFloodWords(
   // Plan 019, unit F1: the starter, from the members (null without starters=1, or when a row is not shown here).
   const vocabulary = adapter.starterVocabulary ?? null;
   const starters = curriculumFor(ctx.sim)?.starters as StarterWording | undefined;
+  // Plan 020, unit CL1: with notebook=1 (and every card word shown here), each saved statement becomes a card in the
+  // notebook's "My claims" tab and the box clears (features/claim-cards.ts). The cards are mounted after the box, and
+  // the box's Save reaches them through `cardsRef`. Otherwise (refused: `__hazbot.claimCardsRefused`) the box is as before.
+  const cardState = claimCardsState(search);
+  if ("refused" in cardState && cardState.refused !== null) ctx.debug.claimCardsRefused = cardState.refused;
+  let cardsRef: ClaimCards | null = null;
   const box = mountWordsBox(ctx, record, page, {
     name: "flood-words",
     words: FLOOD_WORDS,
@@ -84,11 +94,34 @@ export function mountFloodWords(
     starter: starterOffer(vocabulary, starters ?? null, search),
     vocabulary,
     attach: attachOn(search) ? { titles: titlesOf(ctx.sim) } : null,
+    cards: "words" in cardState ? { save: (c) => cardsRef?.save(c) ?? false } : null,
   });
+  if ("words" in cardState) {
+    const curriculum = curriculumFor(ctx.sim);
+    const member = curriculum?.questions;
+    const boxEl = ctx.surface.thinking.querySelector<HTMLElement>(':scope > [data-testid="flood-words"]');
+    if (boxEl) {
+      cardsRef = mountClaimCards({
+        record,
+        page,
+        search,
+        region: ctx.surface.thinking,
+        box: boxEl,
+        words: cardState.words,
+        boxWords: FLOOD_WORDS,
+        runChoices: floodRunChoices,
+        activityOf: (p) => member?.pages[p] ?? p,
+        question: questionOn(search) && questionPlace(member, curriculum?.id ?? null, page).kind !== "none",
+        attach: attachOn(search) ? { titles: titlesOf(ctx.sim) } : null,
+        debug: ctx.debug,
+      });
+    }
+  }
 
   const feature: FloodWords = {
     ...box,
     thinking: () => floodThinkingFact(record.entries(), page),
+    cards: cardsRef,
   };
   ctx.debug.floodWords = {
     values: () => feature.values(),

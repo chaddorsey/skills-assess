@@ -157,6 +157,11 @@ export interface WordsBoxOptions {
   readonly vocabulary: StarterVocabulary | null;
   // Plan 019, unit G3b: the attach control, or absent/null for none (the box is then exactly as before).
   readonly attach?: { readonly titles: TitleContext } | null;
+  // Plan 020, unit CL1 (claims as cards; features/claim-cards.ts): with `cards`, Save makes the words a new statement
+  // (`save` appends it and returns true) and the box clears for the next one; the box starts empty (no version is
+  // restored into it), has no attach control of its own (each card has one), and leaving it does not save (a half-written
+  // statement would otherwise become a card). Absent or null: the box is exactly as before.
+  readonly cards?: { readonly save: (c: { readonly text: string; readonly evidence: readonly EvidenceRef[]; readonly starter: ThinkingStarter | null }) => boolean } | null;
 }
 
 export interface WordsBox {
@@ -225,7 +230,8 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
     const run = chosenRun();
     return { text: area.value, because: "", frame: null, evidence: run === null ? [] : [{ kind: "run", run }] };
   };
-  const control = opts.attach
+  const cards = opts.cards ?? null;
+  const control = opts.attach && !cards
     ? createAttachControl({
         name,
         record,
@@ -258,6 +264,24 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
     return planWordsSave(pageEntries(), { text: area.value, evidence: run === null ? [] : [{ kind: "run", run }], starter });
   };
   const doSave = (explicit: boolean): void => {
+    if (cards) {
+      if (!explicit) return;
+      const run = chosenRun();
+      if (!area.value.trim()) {
+        status.textContent = W.nothingYet;
+        return;
+      }
+      if (cards.save({ text: area.value, evidence: run === null ? [] : [{ kind: "run", run }], starter })) {
+        // The box clears for the next statement (the owner: "When saved, it should become a card and make way for a new
+        // claim to be created").
+        area.value = "";
+        runSel.value = "";
+        starter = null;
+        if (sel) for (const s of Object.values(sel)) s.value = "";
+        status.textContent = W.saved;
+      }
+      return;
+    }
     const draft = plan();
     // Plan 019, unit G3b (amendment 76): with attachments, a new version waits for the student's answer.
     if (control?.holdSave(draft !== null)) return;
@@ -303,7 +327,7 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
 
   // Restore this page's latest version from the record.
   refreshRuns();
-  const latest = latestVersions(pageEntries()).think;
+  const latest = cards ? null : latestVersions(pageEntries()).think;
   if (latest) {
     area.value = latest.text;
     const ref = latest.evidence.find((x) => x.kind === "run");

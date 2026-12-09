@@ -153,6 +153,20 @@ describe("RN1 pure: sort and filter", () => {
     ] as unknown as EvidenceEntry[];
     expect([...itemsInClaims(entries, new Map([[1, 3], [2, 12]]), shelfItems)].sort()).toEqual(["run:s1:12", "run:s1:22", "run:s1:3"]);
   });
+  // Plan 020, unit CL1: an item attached to two claim cards and detached from one is still in a claim.
+  it("CL1: a detach from one claim card leaves the item in a claim when another claim card still has it", () => {
+    const shelfItems = [saved({ seq: 10, startedSeq: 3 })];
+    const entries = [
+      { kind: "thinking", seq: 60, claim: "claim-1", evidence: [] },
+      { kind: "thinking", seq: 61, claim: "claim-2", evidence: [] },
+      { kind: "attachment", seq: 62, item: "run:s1:3", op: "attach", thinkingSeq: 60 },
+      { kind: "attachment", seq: 63, item: "run:s1:3", op: "attach", thinkingSeq: 61 },
+      { kind: "attachment", seq: 64, item: "run:s1:3", op: "detach", thinkingSeq: 60 },
+    ] as unknown as EvidenceEntry[];
+    expect([...itemsInClaims(entries, new Map(), shelfItems)]).toEqual(["run:s1:3"]);
+    const both = [...entries, { kind: "attachment", seq: 65, item: "run:s1:3", op: "detach", thinkingSeq: 61 }] as unknown as EvidenceEntry[];
+    expect([...itemsInClaims(both, new Map(), shelfItems)]).toEqual([]);
+  });
 });
 
 describe("RN1: when the rich cards are drawn", () => {

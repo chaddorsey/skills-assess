@@ -18,8 +18,9 @@ beforeEach(() => {
 
 describe("the question-set entry (plan 020, CQ1)", () => {
   it("is its own kind, before note; note stays just before rationale, which stays last", () => {
-    // The merge of CQ1 and CX1 (2026-12-08): `context` (CX1) sits between `question-set` and `note` (was: note - 1).
-    expect(EVIDENCE_KINDS.indexOf("question-set")).toBe(EVIDENCE_KINDS.indexOf("note") - 2);
+    // The merges of CQ1, CX1 and CL1 (2026-12-08): CL1's `claim-attached`, `claim-detached`, `sub-question`, then
+    // CX1's `context`, sit between `question-set` and `note` (was: note - 1 on cq1; note - 2 after CX1; note - 4 on cl1).
+    expect(EVIDENCE_KINDS.indexOf("question-set")).toBe(EVIDENCE_KINDS.indexOf("note") - 5);
     expect(EVIDENCE_KINDS.indexOf("context")).toBe(EVIDENCE_KINDS.indexOf("note") - 1);
     expect(EVIDENCE_KINDS.indexOf("note")).toBe(EVIDENCE_KINDS.indexOf("rationale") - 1);
     expect(EVIDENCE_KINDS.at(-1)).toBe("rationale");
