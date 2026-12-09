@@ -287,3 +287,34 @@ PA0 produces a report and no code. For each flood page and each wildfire page it
 It also inventories every switch, sorted into product, testing and retire, and lists the drafts still waiting on the owner.
 
 **Owner, 2026-12-08, verbatim (added to PA0's scope):** "It may be that activities don't need all their pages -- in the review, look for places where pages might be combined and mechanisms we could leverage to allow that if such opportunities exist. (If not, say so.)"
+
+## Owner's answers on the path audit's fixes (2026-12-08, verbatim)
+
+> one card per run yes. Turn on the past/present for 2. Add a Present for 3. Let page claims go before repeats for 4.
+> And do 5's suggestions. Also agree on the combines and keep separates.
+
+These answer the preliminary PA0 fixes (branch `pa0`, `docs/completion/020-PA0-path-audit-table.md`). The orchestrator
+reads them as follows:
+
+- **Fix 1 (budget).** D4 becomes one card per RUN, no longer one per page visit. The two-moves rule and the quiet gap
+  still apply within each run.
+- **Fix 2 (a3p4).** Turn on the Past/Present time-period buttons, so the page can make the past-map comparison for
+  ST-F-014 and ST-F-015.
+- **Fix 3 (a5p4).** Add a Present button beside Future.
+- **Fix 4 (priority).** The page's own claims go before repeated claims from other pages, e.g. ST-F-042 on a2p1 and
+  a5p2.
+- **Fix 5 (switches).**
+  - Put `question=1` in flood's profile.
+  - Fold `facts` and `tiers` into `situations`, so they are implied.
+  - Retire `signs` and `certainty`.
+- **Combines.**
+  - Combine a4p5 with a4p7, and a5p4 with a5p5.
+  - Keep a2p1/a2p6, a1p7 and a3p4 separate.
+  - a5p2 + a5p4 was a conditional combine. Fix 3 instead gives a5p4 a Present button, so the best guess is that a5p2
+    stays separate. The owner is asked to confirm.
+- **Units.**
+  - PA1: budget and priority, in the engine.
+  - PA2: the page shapes for a3p4 and a5p4, and the switch cleanup.
+  - PA3: the combines, after PA2.
+- **Pins.** Replay and H2 are measured. A moved pin is reported with its diff for the owner. Nothing is re-pinned
+  without the owner.
