@@ -247,7 +247,10 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     const nbColumn = notebookColumn({ root: surface.root, claims: surface.thinking, search });
     // Plan 005, V7: and the run hook (`bridge.run`, patch 0005), read at a save.
     const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, ...(nbColumn ? { host: nbColumn } : {}) });
-    if (nbColumn) mountNotebook({ column: nbColumn, claims: surface.thinking, shelf: nbColumn.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug });
+    const wildfireNotebook = nbColumn ? mountNotebook({ column: nbColumn, claims: surface.thinking, shelf: nbColumn.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug }) : null;
+    // Plan 020, unit CC1: the same dock as flood's (below) for the engine's statement card, when the notebook is mounted.
+    const wildfireCard = (statementPoser as StatementPoser | null)?.card ?? null;
+    if (nbColumn && wildfireCard) mountClaimDock({ search, notebook: wildfireNotebook, column: nbColumn, root: surface.root, simSlot: surface.simSlot, card: wildfireCard, debug });
     // Plan 016, unit L6c: a companion frame's runs join the shelf (features/companion.ts).
     if (savedRuns) companion?.attachShelf(savedRuns);
     const pageChange = mountPageChange(

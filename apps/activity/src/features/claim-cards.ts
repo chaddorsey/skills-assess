@@ -730,6 +730,7 @@ export const CLAIM_CARDS_CSS = `
 /* "I think": pinned to a strip of cork at the top of the tab, each card tilted, with a drawn pin. */
 .claim-pinned {
   display: grid;
+  box-sizing: border-box;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;

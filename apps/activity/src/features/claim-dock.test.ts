@@ -8,7 +8,7 @@ import { createRecord, type EvidenceRecord } from "../evidence/record";
 import { createMemoryStore } from "../evidence/store";
 import { createStatementCard, type StatementCard } from "./statement";
 import { CLAIM_DOCK_CSS, CLAIM_DOCK_STYLE_ID, DOCK, SPARKLE, dockPlacement, mountClaimDock, sparkleNext, sparkleStart, type DockGeometry } from "./claim-dock";
-import { pinnedMaxHeight, PINNED_MIN_PX } from "./claim-cards";
+import { CLAIM_CARDS_CSS, pinnedMaxHeight, PINNED_MIN_PX } from "./claim-cards";
 
 const box = (left: number, top: number, right: number, bottom: number) => ({ left, top, right, bottom });
 // As measured at 1280x800 with question=1 and notebook=1 (020-CQ1.md: band (484, 6, 312x21), frame (300, 74, 960x644)).
@@ -75,6 +75,13 @@ describe("pinnedMaxHeight (CL1's open item 5)", () => {
     // Tab 382 px; the box ends 380 px down with the strip at 190 px: the strip may have 192 px.
     expect(pinnedMaxHeight({ regionHeight: 382, boxBottom: 380, pinnedHeight: 190 })).toBe(192);
     expect(pinnedMaxHeight({ regionHeight: 382, boxBottom: 560, pinnedHeight: 190 })).toBe(PINNED_MIN_PX);
+  });
+  it("the max height is the strip's whole box (border-box), so its padding is inside it", () => {
+    // The browser run at db8989c measured the strip at 167 px under a 141 px max-height: content-box added its 26 px of
+    // padding. The formula is in border-box pixels (the strip's measured height).
+    const rule = CLAIM_CARDS_CSS.slice(CLAIM_CARDS_CSS.indexOf(".claim-pinned {"), CLAIM_CARDS_CSS.indexOf("}", CLAIM_CARDS_CSS.indexOf(".claim-pinned {")));
+    expect(rule).toContain("box-sizing: border-box;");
+    expect(rule).toContain("overflow-y: auto;");
   });
 });
 
