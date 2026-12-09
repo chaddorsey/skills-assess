@@ -372,6 +372,10 @@
     "siblingPointAt": {
      "tier": "indicate",
      "works": true
+    },
+    "changeMyMind": {
+     "tier": null,
+     "works": true
     }
    }
   },
@@ -659,6 +663,10 @@
     },
     "siblingPointAt": {
      "tier": "indicate",
+     "works": true
+    },
+    "changeMyMind": {
+     "tier": null,
      "works": true
     }
    }
@@ -1075,6 +1083,10 @@
     },
     "siblingPointAt": {
      "tier": "indicate",
+     "works": true
+    },
+    "changeMyMind": {
+     "tier": null,
      "works": true
     }
    }
