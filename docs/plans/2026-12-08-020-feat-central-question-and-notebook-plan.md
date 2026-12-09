@@ -368,3 +368,11 @@ The orchestrator stopped the S1 agent. Its uncommitted work, 12 files, is left a
 At the stop, S1 had measured replay as matching the pin and was about to run H2 into `s1-root`. That last line of its output is unreviewed.
 
 To resume, continue the S1 agent with a message, or start a new S1 from the worktree's state.
+
+**Owner, 2026-12-08, verbatim (NB1 words and merge):** "go with my claims and runs and the draft for the other two and merge now"
+
+Approved wording:
+- **Tabs:** "My claims" and "My runs".
+- **Wide-view controls:** "Open the notebook wide" and "Put the notebook back at the side".
+
+NB1 merges once its tests reflect the approval.
