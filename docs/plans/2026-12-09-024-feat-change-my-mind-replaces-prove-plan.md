@@ -137,3 +137,54 @@ An honest failure is a written reason with evidence in the unit's completion not
 - CMM's table items.
 
 `cmm=1` stays out of every profile until the W-CM words are approved. Without `drafts=1`, a refused `cmm=1` would turn counterclaims off.
+
+## Owner's decisions review, round 4 (2026-12-09, verbatim)
+
+> done with decisions review:
+> Decisions review: answers (untouched items = best guess)
+> CM-Q3: CHANGED to "Yes, with a review step" — NOTE: yes fully without review - standards will be policed separately; no gating in our code
+> CM-reload: CHANGED to "Brings the table and chat back"
+> FR-tour: CHANGED to "Add tour=1 to flood's default settings"
+> FR-a4p7: CHANGED to "Put it on the Levees caption"
+
+Every other item takes its best guess. The items are on the decisions page (`review/index.html`, round 4). The orchestrator reads them as follows.
+
+**Change my mind**
+- **W-CM: approved.** Every W-CM row is approved as drafted:
+  - the heading "Change my mind";
+  - "Show me a run that changes my mind.", "Which part of that run shows it?", "I'm not convinced yet.", "Hmm. That run makes me think again." and "OK, you changed my mind!";
+  - the bubble names "You", "Chick", "Crocodile" and "Rabbit";
+  - "Send".
+- **CM-Q2: swap now.** In flood's profile, `prove=1` is replaced by `cmm=1` as soon as the words are approved. That is now.
+- **CM-Q3, the owner's change: a model may write the sibling's chat words fully, with no review step and no gating in our code.** The owner: "standards will be policed separately".
+  - Consequence: CM-D5's "No free text from the sibling" and the boundary against a model writing words no longer hold for the CHAT replies of a model responder. Unit CM2 widens the `CmmResponder` port so a responder may return its own words with a move. The rule responder keeps the approved menu words.
+  - The orchestrator's reading of scope: the TABLE SIGN still shows the claim's approved sign words. The sign is the claim itself, and CM-Q3 asked about the sibling's replies. If the owner means the sign too, that is a later change.
+  - No model is connected and no model API is called (plan 017 stays on hold).
+- **CM-Q5: best guess.** A concession citing a run counts as RP-10. Chat turns are recorded but not rated.
+- **CM-reload, the owner's change.** A reload during a session brings the table and the chat back.
+- **CM-close, CM-panel, CM-emote and CMM-table: best guesses.**
+  - CM-close: Close records only the turns unless a run was cited.
+  - CM-panel: the panel overlays the graph's lower-right, as built.
+  - CM-emote: `react-positive`.
+  - CMM-table: as built.
+
+**Framing (plan 020, FR2)**
+- **FR-tour, the owner's change.** Add `tour=1` to flood's default profile.
+- **FR-a4p7, the owner's change.** "To try another plan, press Restart and move your levees." becomes a second caption on the combined a4p5 tour's Levees step.
+- **FR-unshown: leave.** The other lines without a tour step stay unshown.
+- **FR-a5p5: keep** the order of the lines on the a5p5 card.
+
+**Smaller items**
+- **WF-a2p4: approve draft A**, "Take a look at how each run was set up. What do you notice?" (row `W-EN-W-row2-ask-a2p4`).
+- **SHELF-cost: accept.** The words box's Save sits below the fold in the no-notebook layout at 1440x900.
+
+**Units**
+- **AP4**, approvals and profile:
+  - the W-CM and W-EN-W-row2-ask-a2p4 approvals;
+  - the profile: `prove=1` → `cmm=1`, plus `tour=1`;
+  - the FR-a4p7 caption;
+  - named test edits;
+  - a browser sweep of every spec that loads `defaults=on`.
+- **CM2**, Change my mind:
+  - reload restores the session;
+  - the responder port takes model-written words, with no gating.
