@@ -632,3 +632,23 @@ Every other item takes its best guess. The round-3 items are on the decisions pa
 ## H2 re-pinned to 3fd1b93b (2026-12-09)
 
 **H2 is re-pinned to `3fd1b93b86407ea30d937dfc3a98ff34dbd2f6fd`** (owner, round 3, PA3-H2). It was measured on flood-engine at `5b667ff`, which equals PA3's measurement in `pa3-root`. The decomposition is in `docs/completion/020-PA3.md`. The previous pin was `646a7c5f…`.
+
+## RS4 merged; H2 re-pinned to cdd032f3 under the owner's CLAIM_SEEN condition (2026-12-09)
+
+**H2 is re-pinned to `cdd032f38a140ade9ff38dda8ef67aef774323b3`.** This uses the owner's round-3 condition for CLAIM_SEEN: re-pin if every difference traces to the five new entries.
+- **Measured** on flood-engine after the RS4 merge, with change-my-mind (CM0) already merged.
+- **Gates:** every gate passes. Activity vitest 4291 passed, 23 skipped. Stage 357. test:scripts 313 pass.
+- **Replay** is unchanged at `63b903c0…`.
+- **RS4's decomposition** (`docs/completion/020-RS4.md`, `020-RS4-data/`) added the five entries one at a time:
+
+  | Entry | sha1 | Differences |
+  |---|---|---|
+  | ST-F-033 | `020da7cf` | 273 |
+  | ST-F-017 | `a78623d4` | 34 |
+  | ST-F-016 | `1f2b3eb8` | 30 |
+  | ST-F-013 | `1eecf04a` | 263 |
+  | ST-F-012 | `cdd032f3` | 25 |
+
+  Each of the 412 differences from the pin appears at exactly one single-entry step.
+- RS4's Part A (the RS3 limits) moved neither pin.
+- The previous pin was `3fd1b93b…`.
