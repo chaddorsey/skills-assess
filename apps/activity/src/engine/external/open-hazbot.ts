@@ -18,12 +18,17 @@
 //           has no stance on it; or
 //      (ii) the student has already TESTED it (a stance on it citing evidence, any page; or a claim of their own,
 //           attached now to the question or a sub-question, whose sentence starter FD1's matcher matches to it, "same"
-//           or "opposite") and it is ASSOCIATED with the current question or claims: it shares a cause (a variable) or
-//           a non-null outcome with a claim of the current set, or it is that claim's counterpart, or that claim. The
-//           current set is the relevant claims (which already hold the claims of the student's own attached claims'
-//           variables, OX3's widening) plus the claims FD1 matches to the student's own claims attached to the
-//           question in force. Such a claim is raised whatever the student's stance on it (revisiting it is the
-//           point: "revisiting former claims can reinforce understanding").
+//           or "opposite") and it is ASSOCIATED with the current question or claims. Plan 020, round 3, OX4-assoc (the
+//           owner: "narrow 'associated' to claims sharing a cause, or counterparts of claims the student holds";
+//           docs/completion/020-SM1.md): it is a claim of the current set or shares a CAUSE (a setting id of the
+//           claim map's `causes`) with one (`claimsAssociated`); or it is the COUNTERPART (the claim map's
+//           `see-counterpart` pair, either direction) of a claim the student HOLDS (`heldClaims`: their latest answer
+//           to it is "agree", or FD1 matches it "same" to a claim of their own attached now). Was (OX4): also a shared
+//           non-null outcome, or a counterpart of a claim of the current set. The current set is the relevant claims
+//           (which already hold the claims of the student's own attached claims' variables, OX3's widening) plus the
+//           claims FD1 matches to the student's own claims attached to the question in force. Such a claim is raised
+//           whatever the student's stance on it (revisiting it is the point: "revisiting former claims can reinforce
+//           understanding").
 //    PW1's other rules are unchanged: once per student, one per (view-page) visit, never during a run, never before a
 //    run's close, after the card's quiet gap.
 //  - THE QUESTION POINT (OX-D2 (b)): at a run's start on a view page, when no question is in force on the host.
@@ -109,15 +114,30 @@ export function testedClaims(entries: readonly EvidenceEntry[]): string[] {
   return [...out].sort();
 }
 
-// Whether claim `x` is associated with claim `y` in the claim map: the same claim, a counterpart pair, a shared cause,
-// or a shared non-null outcome.
+// Whether claim `x` is associated with claim `y` of the current set in the claim map: the same claim, or a shared cause.
+// Plan 020, round 3, OX4-assoc: was also a counterpart pair or a shared non-null outcome (almost every flood claim has
+// the outcome `flood-area`, so that half made nearly every tested claim associated). Counterparts are now read against
+// the claims the student holds (`heldClaims`), not the current set.
 export function claimsAssociated(x: string, y: string): boolean {
-  if (x === y || counterpartOf(x) === y) return true;
+  if (x === y) return true;
   const a = claimRecord(x);
   const b = claimRecord(y);
   if (a === undefined || b === undefined) return false;
-  if (a.causes.some((c) => b.causes.includes(c))) return true;
-  return a.outcome !== null && a.outcome === b.outcome;
+  return a.causes.some((c) => b.causes.includes(c));
+}
+
+// Plan 020, round 3, OX4-assoc: the claims the student HOLDS: a claim whose latest statement answer (any page, citing
+// evidence or not; a posing, response null, is not an answer) is "agree"; or a claim FD1's matcher matches "same" to a claim of their own attached now (to the
+// question or any sub-question). Sorted. Not held: a claim they disagreed with (that is not holding its counterpart:
+// the pairs are knowledge and misconception, and disagreeing with one is not stating the other) and an "opposite" match.
+export function heldClaims(entries: readonly EvidenceEntry[]): string[] {
+  const latest = new Map<string, string>();
+  for (const e of entries) if (e.kind === "statement" && e.response !== null) latest.set(e.statementId, e.response);
+  const out = new Set([...latest].filter(([, r]) => r === "agree").map(([c]) => c));
+  const mine = attachedNow(entries);
+  const theirs = entries.filter((e) => e.kind === "thinking" && e.claim !== undefined && mine.has(e.claim));
+  for (const s of heldStarters(theirs)) for (const m of matchStarter(s)) if (m.kind === "same") out.add(m.claim);
+  return [...out].sort();
 }
 
 export interface OpenProvePool {
@@ -125,7 +145,9 @@ export interface OpenProvePool {
   readonly relevant: readonly string[] | null;
   // The current set (relevant claims and the claims matched to the student's own claims on the question in force).
   readonly current: readonly string[];
-  // The tested claims associated with the current set.
+  // The claims the student holds (heldClaims; plan 020, round 3, OX4-assoc).
+  readonly held: readonly string[];
+  // The tested claims associated with the current set (a member or a shared cause), or counterparts of a held claim.
   readonly revisit: readonly string[];
 }
 
@@ -145,8 +167,9 @@ export function openProvePool(entries: readonly EvidenceEntry[], page: string, s
     else if (key === null || questionKey(questionBoundAt(before, host, e.seq)) === key) onQuestion.add(e.claim);
   }
   const current = [...new Set([...(relevant ?? []), ...matchedClaims(before, onQuestion)])].sort();
-  const revisit = testedClaims(before).filter((x) => current.some((y) => claimsAssociated(x, y)));
-  return { relevant, current, revisit };
+  const held = heldClaims(before);
+  const revisit = testedClaims(before).filter((x) => current.some((y) => claimsAssociated(x, y)) || held.some((h) => counterpartOf(h) === x));
+  return { relevant, current, held, revisit };
 }
 
 // Whether counterclaim `x` may be raised on the view page under the pool, given whether the student has a stance on it:
