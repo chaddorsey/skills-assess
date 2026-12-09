@@ -53,6 +53,29 @@ above clears model screenshots for the slides.
 | `flood/model-future-street.jpg` | a5p5 | as it loads | map |
 | `flood/model-controls.jpg` | the open page | as it loads (the whole bottom bar) | x0 y722 1280x78 (scale 2) |
 
+## Openly licensed pictures (the four slides the module could not supply)
+
+The owner, 2026-12-08, verbatim ("1) yes"; the review sheet's "Owner, 2026-12-08, verbatim, on the four CX1
+follow-ups", item 1): downloading openly licensed or public-domain pictures is approved for the four slides that had
+none. Each was found on Wikimedia Commons with plain `curl` (its search and image-information API; no custom identity),
+its licence read from the file's Commons metadata on 2026-12-08, looked at, and re-encoded as JPEG with ffmpeg (command
+given). A CC BY picture shows its attribution line small under it (`credit` in
+`apps/activity/src/curricula/geo-flood-678/context.ts`; fixed source text, not a wording row).
+
+| File | Slide | Source page | Author | Licence | Attribution shown | sha1 of the download | How made |
+|---|---|---|---|---|---|---|---|
+| `flood/missouri-2018-2019.jpg` | A1 slide 2 | https://commons.wikimedia.org/wiki/File:Historic_floods_have_inundated_Nebraska_(40463013783).jpg (from https://www.flickr.com/photos/gsfc/40463013783/) | NASA Goddard Space Flight Center; Landsat 8 OLI false colour, the Missouri, Platte and Elkhorn Rivers, March 2018 (left) and March 16, 2019 (right) | CC BY 2.0 | "Image: NASA Goddard Space Flight Center (Landsat 8), CC BY 2.0" | `3d3a77d807a6` | `ffmpeg -i <original 700x742> -q:v 3` |
+| `flood/kansas-city-1869.jpg` | A3 slide 1 (left) | https://commons.wikimedia.org/wiki/File:Bird%27s_eye_view_of_Kansas_City,_Missouri._Jan%27y._1869._LOC_73693480.jpg (Library of Congress 73693480) | A. Ruger, drawn; A. C. Christy, photographed; Merchant's Lithographing Co. (1869) | Public domain | none required | `172b51564edf` (the 1280 px Commons thumbnail) | `-vf "crop=1280:870:0:0,scale=800:-1" -q:v 4` (the title cartouche and library stamp cut off) |
+| `flood/kansas-city-2008.jpg` | A3 slide 1 (right) | https://commons.wikimedia.org/wiki/File:Kansas_City_MO_Skyline_14July2008.jpg | User:Charvex (Wikimedia Commons), 14 July 2008 | Public domain (released by the author) | none required | `31773b872550` (1280 px thumbnail) | `-vf scale=800:-1 -q:v 4` |
+| `flood/fast-water.jpg` | A4 slide 3 | https://commons.wikimedia.org/wiki/File:Tathatso_Wash_during_a_Flash_Flood_Event-July_2018_(51313687358).jpg | Grand Canyon National Park (Flickr), Tatahatso Wash during a flash flood, July 2018 | CC BY 2.0 | "Photo: Grand Canyon National Park, CC BY 2.0" | `82d48b95c43b` (1280 px thumbnail) | `-vf scale=960:-1 -q:v 4` |
+| `flood/heavy-rain.jpg` | A5 slide 2 | https://commons.wikimedia.org/wiki/File:Downpour_on_a_river_(Unsplash).jpg | Christopher (Unsplash user kismet) | CC0 | none required | `2fc8cb8c317c` (1280 px thumbnail) | `-vf scale=960:-1 -q:v 4` |
+
+Looked at and not used: the MODIS overview "Flooding in Midwest (MODIS 2019-03-25)" (PD; too small a scale to see a
+river's edge), Sentinel-2 "2019 Midwestern U.S. floods" (CC BY 2.0; one date, no normal year), "View From Inner Canyon
+During Bright Angel Flash Flood" (PD; mist, no water in view), "Flash Flood in Chepstow" (CC BY-SA 2.0; a child in the
+picture), a NARA farmer in a downpour (PD; the rain barely shows), "Rain shaft 1" (CC BY-SA 2.5; a distant shower, not
+a downpour).
+
 ## The opening clip's poster
 
 `/opening/flood-opening.jpg` (Activity 1, slide 1, shown only when the clip is not in the modal): committed with the
