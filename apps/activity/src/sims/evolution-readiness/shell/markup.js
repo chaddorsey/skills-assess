@@ -1064,10 +1064,13 @@
   // The toolbar of each page: [data-testid, word] per button, in the library's order (ui/toolbar
   // in vendor.js): play and pause (one is hidden at a time), then each add button, followed by
   // its remove button where the model asks for one, then the tool buttons, then reset. Read from
-  // the `new Interactive` options of interactives/models/<model>.coffee at the pin. The testids
-  // of add buttons are `add-<n>` (n from 1, the name ER2's log gives them) and `remove-<n>` for
-  // the remove button of add button n. The words are chrome, not model text: several add
-  // buttons of one page may share a word (the picture tells them apart, as upstream's did).
+  // the `new Interactive` options of interactives/models/<model>.coffee at the pin. An add
+  // button's testid is `add-<its word, in lower case, spaces as hyphens>` (`add-rabbits`,
+  // `add-seeds-x`), with `-<n>` (n from 1) appended only where one page has several add buttons
+  // with the same word (`add-seeds-1`); its remove button's is the same with `remove-`. (ER2's
+  // log names the button `add-<n>` by position in `OrganismsAdded`; that is the event's data,
+  // not this id.) The words are chrome, not model text: several add buttons of one page may
+  // share a word (the picture tells them apart, as upstream's did).
   var PLAY = [["play", "Play"], ["pause", "Pause"]];
   var RESET = [["reset", "Reset"]];
   var INFO = ["info", "Info"];
@@ -1075,9 +1078,16 @@
 
   function adds(words, withRemove) {
     var out = [];
+    var total = {};
+    var seen = {};
+    var slugs = words.map(function (w) { return w.toLowerCase().replace(/[^a-z0-9]+/g, "-"); });
+    slugs.forEach(function (g) { total[g] = (total[g] || 0) + 1; });
     for (var i = 0; i < words.length; i++) {
-      out.push(["add-" + (i + 1), words[i]]);
-      if (withRemove) out.push(["remove-" + (i + 1), "Remove"]);
+      var g = slugs[i];
+      seen[g] = (seen[g] || 0) + 1;
+      var name = total[g] > 1 ? g + "-" + seen[g] : g;
+      out.push(["add-" + name, words[i]]);
+      if (withRemove) out.push(["remove-" + name, "Remove"]);
     }
     return out;
   }

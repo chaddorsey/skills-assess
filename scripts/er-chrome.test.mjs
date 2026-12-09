@@ -161,7 +161,7 @@ test('the shell links tokens.css and shell.css and not the upstream stylesheet',
 });
 
 // The buttons the library builds from a model's `new Interactive` options (ui/toolbar in
-// vendor.js): play, pause, each add button (then its remove button), the tools, reset.
+// vendor.js): play, pause, each add button (then its remove button), the tools, reset; by kind.
 const expectedToolbar = (coffee) => {
   const lines = coffee.split('\n');
   const from = lines.findIndex((l) => l.includes('new Interactive'));
@@ -170,13 +170,10 @@ const expectedToolbar = (coffee) => {
   const block = lines.slice(from, to).map((l) => l.replace(/#.*$/, ''));
   assert.ok(!block.some((l) => /playButton:\s*false|resetButton:\s*false/.test(l)), 'a model without play or reset');
   const ids = ['play', 'pause'];
-  let adds = 0;
   const tools = [];
   for (const l of block) {
-    if (/^\s*species:/.test(l)) {
-      adds += 1;
-      ids.push(`add-${adds}`);
-    } else if (/showRemoveButton:\s*true/.test(l)) ids.push(`remove-${adds}`);
+    if (/^\s*species:/.test(l)) ids.push('add');
+    else if (/showRemoveButton:\s*true/.test(l)) ids.push('remove');
     else if (/ToolButton\.INFO_TOOL/.test(l)) tools.push('info');
     else if (/ToolButton\.CARRY_TOOL/.test(l)) tools.push('carry');
   }
@@ -186,7 +183,7 @@ const expectedToolbar = (coffee) => {
 test('expectedToolbar reads an Interactive block', () => {
   const coffee = ['@interactive = new Interactive', '  addOrganismButtons: [', '    {', '      species: plantSpecies', '      showRemoveButton: true', '    }', '    {', '      species: rabbitSpecies', '    }', '  ]',
     '  toolButtons: [', '    { type: ToolButton.INFO_TOOL }', '  ]', "document.getElementById('environment').appendChild @interactive.getEnvironmentPane()"].join('\n');
-  assert.deepEqual(expectedToolbar(coffee), ['play', 'pause', 'add-1', 'remove-1', 'add-2', 'info', 'reset']);
+  assert.deepEqual(expectedToolbar(coffee), ['play', 'pause', 'add', 'remove', 'add', 'info', 'reset']);
 });
 
 test("TOOLBARS names, for each incarnation, the buttons its model's Interactive builds, in order",
@@ -197,6 +194,10 @@ test("TOOLBARS names, for each incarnation, the buttons its model's Interactive 
     for (const inc of manifest) {
       const model = inc.scripts.find((s) => s.startsWith('models/')).replace(/\.js$/, '.coffee');
       const want = expectedToolbar(readFileSync(path.join(CLONE, 'interactives', model), 'utf8'));
-      assert.deepEqual(er.toolbar(inc.id).map((b) => b.testid), want, inc.id);
+      // An add button is `add-<name>` and its remove button `remove-<the same name>` (markup.js).
+      const ids = er.toolbar(inc.id).map((b) => b.testid);
+      assert.deepEqual(ids.map((t) => t.replace(/^(add|remove)-.*$/, '$1')), want, inc.id);
+      assert.equal(new Set(ids).size, ids.length, `${inc.id}: every toolbar testid once`);
+      ids.forEach((t, i) => { if (t.startsWith('remove-')) assert.equal(ids[i - 1], `add-${t.slice(7)}`, inc.id); });
     }
   });

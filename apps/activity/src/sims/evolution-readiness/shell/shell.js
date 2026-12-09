@@ -12,7 +12,7 @@
 // What else the shell does (upstream's pages did some of it in their includes):
 //  - a `data-testid` and a word on every toolbar button the library builds (ui/toolbar in
 //    vendor.js: div.toolbar > div.button > div.<kind> or an <img>), set when the library builds
-//    its toolbar. ER1 tagged play, pause and reset; ER5 tags every button (`add-<n>`,
+//    its toolbar. ER1 tagged play, pause and reset; ER5 tags every button (`add-<name>`,
 //    `remove-<n>`, `info`, `carry`) and appends `span.er-label` with the word markup.js's
 //    TOOLBARS gives that button. Nothing else about the buttons changes: no role, no handler.
 //  - ER5: fits the page to the window (fitFrame below). This REPLACES upstream's
@@ -45,14 +45,19 @@
   var GLYPH_TESTIDS = { play: "play", pause: "pause", reset: "reset", "info-tool": "info", "carry-tool": "carry" };
   var FALLBACK_WORDS = { play: "Play", pause: "Pause", reset: "Reset", info: "Info", carry: "Carry", add: "Add", remove: "Remove" };
   var words = {};
-  (window.ErMarkup.toolbar ? window.ErMarkup.toolbar(page.id) : []).forEach(function (b) { words[b.testid] = b.label; });
+  // The names of the page's add buttons, in order (markup.js TOOLBARS): `add-<name>`, `remove-<name>`.
+  var addNames = [];
+  (window.ErMarkup.toolbar ? window.ErMarkup.toolbar(page.id) : []).forEach(function (b) {
+    words[b.testid] = b.label;
+    if (b.testid.indexOf("add-") === 0) addNames.push(b.testid.slice(4));
+  });
 
   function buttonTestid(button, counts) {
-    if (button.classList.contains("no-button")) return "remove-" + Math.max(1, counts.add);
+    if (button.classList.contains("no-button")) return "remove-" + (addNames[Math.max(1, counts.add) - 1] || Math.max(1, counts.add));
     for (var c = button.firstElementChild; c; c = c.nextElementSibling) {
       if (c.tagName === "IMG") {
         counts.add += 1;
-        return "add-" + counts.add;
+        return "add-" + (addNames[counts.add - 1] || counts.add);
       }
       for (var kind in GLYPH_TESTIDS) {
         if (c.classList.contains(kind)) return GLYPH_TESTIDS[kind];
@@ -74,7 +79,7 @@
         if (!button.querySelector(":scope > .er-label")) {
           var label = document.createElement("span");
           label.className = "er-label";
-          label.textContent = words[testid] || FALLBACK_WORDS[testid.replace(/-\d+$/, "")] || testid;
+          label.textContent = words[testid] || FALLBACK_WORDS[testid.split("-")[0]] || testid;
           button.appendChild(label);
         }
       }

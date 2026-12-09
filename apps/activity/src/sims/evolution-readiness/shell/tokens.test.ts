@@ -25,7 +25,7 @@ const TOKENS: Readonly<Record<string, string>> = {
   "--er-panel-light": "#fff8e6",
   "--er-button": "#ffecc0",
   "--er-button-hover": "#ffd56d",
-  "--er-button-on": "#d49600",
+  "--er-button-on": "#c08700", // plan 022 section 13: the owner's decision (7.2 had #d49600: 2.57 with white)
   "--er-icon": "#ebb93e",
   "--er-label": "#6d4d00",
   "--er-text": "#434e56",

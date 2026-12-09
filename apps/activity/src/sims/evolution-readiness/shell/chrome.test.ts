@@ -56,7 +56,7 @@ const loadMarkup = (): ErMarkup => {
   return win.ErMarkup!;
 };
 
-const TESTID = /^(play|pause|reset|info|carry|add-[1-9]|remove-[1-9])$/;
+const TESTID = /^(play|pause|reset|info|carry|(add|remove)-[a-z0-9]+(-[a-z0-9]+)*)$/;
 
 describe("markup.js: the toolbar table", () => {
   const er = loadMarkup();
