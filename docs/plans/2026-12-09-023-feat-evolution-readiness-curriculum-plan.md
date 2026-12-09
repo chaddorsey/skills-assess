@@ -601,7 +601,7 @@ is a claim: the orchestrator re-runs the unit's tests before ticking.**
 - **R1.** `node scripts/check-no-notify.mjs` (in N), and `grep -rIl -E "concord(qa)?\.org" -- <every file
   the unit added or changed outside docs/>` prints nothing.
 
-### [ ] EC0 — base, inputs, baseline (Fable 5.2, the orchestrator; no browser)
+### [x] EC0 — base, inputs, baseline (Fable 5.2, the orchestrator; no browser)
 
 - **Does:** merges `evolution-readiness` by section 6.2's rule; syncs the pinned clone
   (`npm run upstream:sync -- evolution-readiness`: an anonymous clone of a public github.com repository, push
