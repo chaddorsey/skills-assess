@@ -102,3 +102,38 @@ the bottom right of the screen that we will eventually turn into a family-suppor
 - the table and the panel cannot both fit 1280 x 800 with an approved statement at 14 px.
 
 An honest failure is a written reason with evidence in the unit's completion note, never a loosened metric.
+
+## Progress (2026-12-09)
+
+**CM0 done.** `change-my-mind` was merged into flood-engine (`ec0e6f9`, fast-forwarded at `6ab396c`). The surface inventory was regenerated for `changeMyMind`, and every gate passes. Replay was unchanged at `63b903c0…`.
+
+**CM1 done and merged** (`3bf5d175`). Its record is `docs/completion/024-CM1.md`.
+- **Merge conflicts.** CM1 and FR2 each added a words table to the wording generator and the contracts index; the merge keeps both.
+- **Measured on the merged tree:**
+  - tsc 0 in all five packages;
+  - activity vitest 4350 passed, 23 skipped;
+  - contracts 55, sim-host 206, stage 357, reporting 183;
+  - test:scripts 315 pass;
+  - replay `63b903c0…` and H2 `cdd032f3…`, both equal to the pins.
+- **Browser** (queue `postcm`), every spec passed:
+
+  | Spec | Passed |
+  |---|---|
+  | cm1-change-my-mind | 2 |
+  | pw1-prove | 3 |
+  | flood-saved-runs | 2 |
+  | ox4-open-hazbot | 1 |
+  | wf1-wildfire | 3 |
+  | fr2-framing | 4 |
+  | defaults-on | 7 |
+  | family-actions | 2 |
+
+**Open, on the decisions page (round 4).** Best guesses are in force:
+- the `W-CM-*` words (CM-Q1);
+- the profile swap (CM-Q2);
+- model words (CM-Q3);
+- reporting (CM-Q5);
+- CM1's choices: reload, Close without a run, panel overlap, the emote;
+- CMM's table items.
+
+`cmm=1` stays out of every profile until the W-CM words are approved. Without `drafts=1`, a refused `cmm=1` would turn counterclaims off.
