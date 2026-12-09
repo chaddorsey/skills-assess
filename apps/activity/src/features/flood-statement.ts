@@ -98,7 +98,7 @@
 //    draft row W-CH-lab-run) and cited as `{kind: "item", item}`. A companion whose label may not be shown (a draft
 //    without drafts=1) offers nothing. Without a companion the picker is flood's, unchanged.
 import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type ClaimMap, type Curriculum, type EvidenceEntry, type SimRunLifecycle } from "@hazbot/contracts";
-import { deriveRunCores } from "../evidence/runs";
+import { deriveRunCores, shownCitedNumbers, startedRunNumbers } from "../evidence/runs";
 import { setupsOf, setupView } from "../evidence/frames";
 import { shelf } from "../evidence/saved";
 import { runLifecycleOf, runRecordOf, type RunsSim } from "./run-record";
@@ -166,10 +166,14 @@ const setupLine = (run: Parameters<typeof floodRunData.format>[0]): string =>
     .join(", ");
 
 // The completed flood runs in the record, as the card's picker offers them.
+// Plan 020, unit PA4 ("3) number every started"): each label shows the run's STARTED number (evidence/runs.ts
+// `startedRunNumbers`), so a cut run never shares a number with a completed one; `run` stays the record's number.
 export function floodRunChoices(entries: readonly EvidenceEntry[]): RunChoice[] {
+  const started = startedRunNumbers(entries, floodRunLifecycle);
   return deriveRunCores(entries, floodRunLifecycle).map(({ core, start, end }) => {
     const run = floodRunData.record(core, floodRunData.readSetup(start.data), floodRunData.readOutcome(end.data));
-    return { run: core.run, label: runLabel(core.run), description: setupLine(run) };
+    const number = started.get(core.startedSeq) ?? core.run;
+    return { run: core.run, label: runLabel(number), description: setupLine(run), number };
   });
 }
 
@@ -185,16 +189,16 @@ export function floodRunChoices(entries: readonly EvidenceEntry[]): RunChoice[] 
 //  - it was cut (Restart, Reload, the top bar's reload, a load of the page): "ended early" (W15-ended-early), at the
 //    entry that ended it; the day is that entry's `outcome.timeInDays`, or, when it carries none (a load), the pause's.
 // No run open at the posing, or no pause of it before the posing (the debug handle can pose while a run is running):
-// null. `n` is the number the run would have had: one more than the runs completed before it started (so a paused run
-// that then completes keeps its number; a cut run shares it with the next run to complete; see
-// docs/completion/020-PA4.md). `length` is the run's `simulationLength`; the day is given to one decimal place;
+// null. `n` is the run's STARTED number (the owner's "3) number every started"; evidence/runs.ts
+// `startedRunNumbers`): the runs started before it, plus one. So a paused run that then completes keeps its number, and
+// a cut run never shares one with a completed run. `length` is the run's `simulationLength`; the day is given to one decimal place;
 // `setup` is the completed runs' set-up line. The words are the approved rows W15-stopped and W15-ended-early, through
 // the page's curriculum (scaffold-words.ts `unfinishedRunLabel`); when they may not be shown, null. Entries of a
 // companion's frame are not read.
 export function floodUnfinishedRun(search: string, curriculum: Pick<Curriculum, "wording" | "wordingVariants">): (entries: readonly EvidenceEntry[], posedSeq: number) => RunChoice | null {
   return (entries, posedSeq) => {
     const tracker = floodRunLifecycle.create();
-    let completed = 0;
+    let started = 0;
     let n = 0;
     let open: number | null = null;
     let start: Extract<EvidenceEntry, { kind: "student-event" }> | null = null;
@@ -216,12 +220,12 @@ export function floodUnfinishedRun(search: string, curriculum: Pick<Curriculum, 
       if (e.kind !== "student-event" || e.frame !== undefined) continue;
       const t = tracker.observe(e.name, e.data, e.seq);
       if (e.seq < posedSeq) {
-        if (t.kind === "completed") completed++;
         if (t.kind === "started") {
           open = t.startedSeq;
           start = e;
           stop = null;
-          n = completed + 1;
+          started++;
+          n = started;
         }
         if ((t.kind === "completed" || t.kind === "abandoned") && t.startedSeq === open) {
           open = null;
@@ -249,7 +253,7 @@ export function floodUnfinishedRun(search: string, curriculum: Pick<Curriculum, 
     // The day to one decimal place (the record's `timeInDays` is a fraction of a day: 101 hours is 4.2083...).
     const w = unfinishedRunLabel(kind, { n, at: Math.round(at * 10) / 10, length: setup.simulationLength, setup: setupLine(record) }, search, curriculum);
     if (w === null) return null;
-    return { run: n, label: w.draft ? `${w.text} [draft]` : w.text, description: "", point: { startedSeq: start.seq, atSeq: (end ?? stop).seq } };
+    return { run: n, number: n, label: w.draft ? `${w.text} [draft]` : w.text, description: "", point: { startedSeq: start.seq, atSeq: (end ?? stop).seq } };
   };
 }
 
@@ -463,7 +467,14 @@ export function floodPoseProblem(entries: readonly EvidenceEntry[], id: unknown,
 // run's label only. No set-up line: a description in words would be student-facing text the owner has not approved
 // (OL7, the Lab's card lines, are the owner's alone).
 export function memberRunChoices(runLifecycle: SimRunLifecycle): (entries: readonly EvidenceEntry[]) => RunChoice[] {
-  return (entries) => deriveRunCores(entries, runLifecycle).map(({ core }) => ({ run: core.run, label: runLabel(core.run), description: "" }));
+  // Plan 020, unit PA4: the label shows the started number, as flood's.
+  return (entries) => {
+    const started = startedRunNumbers(entries, runLifecycle);
+    return deriveRunCores(entries, runLifecycle).map(({ core }) => {
+      const number = started.get(core.startedSeq) ?? core.run;
+      return { run: core.run, label: runLabel(number), description: "", number };
+    });
+  };
 }
 
 // Plan 018, unit FT2 (the owner's answer 1 of 2026-12-06): why a triad's sign other than its target may not be opened
@@ -503,7 +514,11 @@ export function floodRevisitView(entries: readonly EvidenceEntry[], id: string, 
   if (basis === null) return null;
   const run = basis.moment.run;
   const newRun = run === null ? null : (floodRunChoices(entries).find((c) => c.run === run) ?? null);
-  return { earlier: { response: basis.earlier.response, citedRuns: basis.earlier.citedRuns }, newRun };
+  // Plan 020, unit PA4: the earlier answer's cited runs as the student sees them: their started numbers, an unfinished
+  // run's (runPoint) too.
+  const earlier = entries.find((e) => e.seq === basis.earlier.seq);
+  const refs = earlier !== undefined && "evidence" in earlier ? earlier.evidence : [];
+  return { earlier: { response: basis.earlier.response, citedRuns: shownCitedNumbers(entries, refs, floodRunLifecycle) }, newRun };
 }
 
 // The idea state of flood page `page`: plan 007's `ideas`, with the flood table.

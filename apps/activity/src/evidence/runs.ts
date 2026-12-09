@@ -1,4 +1,4 @@
-import type { EvidenceEntry, SimRunCore, SimRunData, SimRunLifecycle, SimRunTracker } from "@hazbot/contracts";
+import type { EvidenceEntry, EvidenceRef, SimRunCore, SimRunData, SimRunLifecycle, SimRunTracker } from "@hazbot/contracts";
 
 // Runs (plan 004, K5, K6). Two parts:
 //  - WILDFIRE's run tracker, `createRunTracker`, which stays here because the
@@ -135,4 +135,44 @@ export function deriveRunsWith<Setup, Outcome, Run>(
   return deriveRunCores(entries, lifecycle).map(({ core, start, end }) =>
     runData.record(core, runData.readSetup(start.data), runData.readOutcome(end.data)),
   );
+}
+
+// Plan 020, unit PA4 (the owner's answer of 2026-12-08, "3) number every started"): the number every STARTED run shows
+// in the picker and the run labels, by the seq of the entry that opened it: 1, 2, 3 ... in order of starting, over the
+// whole record, fed exactly as `deriveRunCores` feeds its tracker. A cut run keeps its own number, so it never shares one
+// with the next run to complete. The record's `run` references are NOT renumbered: they stay the completed run's
+// ordinal (`deriveRunCores`' `core.run`), which every reader of the record (reporting, the claims, replay, H2) reads.
+// Only the words a student sees use this number. With no cut run the two numberings are the same.
+export function startedRunNumbers(entries: readonly EvidenceEntry[], lifecycle: SimRunLifecycle | null | undefined): Map<number, number> {
+  const out = new Map<number, number>();
+  if (!lifecycle) return out;
+  const tracker = lifecycle.create();
+  for (const e of entries) {
+    if (e.kind === "session") tracker.observeSession?.(e.seq);
+    if (e.kind !== "student-event") continue;
+    const t = tracker.observe(e.name, e.data, e.seq);
+    if (t.kind === "started") out.set(t.startedSeq, out.size + 1);
+  }
+  return out;
+}
+
+// Plan 020, unit PA4: the shown number of each completed run, by its record number (`core.run`).
+export function shownNumbersOfCompleted(entries: readonly EvidenceEntry[], lifecycle: SimRunLifecycle | null | undefined): Map<number, number> {
+  const started = startedRunNumbers(entries, lifecycle);
+  return new Map(deriveRunCores(entries, lifecycle).map(({ core }) => [core.run, started.get(core.startedSeq) ?? core.run]));
+}
+
+// Plan 020, unit PA4: the shown numbers of the runs an answer cites, in order: a `run` by its completed run's started
+// number, a `runPoint` (an unfinished run) by its own started number. Other references show none.
+export function shownCitedNumbers(entries: readonly EvidenceEntry[], refs: readonly EvidenceRef[], lifecycle: SimRunLifecycle | null | undefined): number[] {
+  const started = startedRunNumbers(entries, lifecycle);
+  const completed = shownNumbersOfCompleted(entries, lifecycle);
+  return refs.flatMap((r) => {
+    if (r.kind === "run") return [completed.get(r.run) ?? r.run];
+    if (r.kind === "runPoint") {
+      const n = started.get(r.startedSeq);
+      return n === undefined ? [] : [n];
+    }
+    return [];
+  });
 }

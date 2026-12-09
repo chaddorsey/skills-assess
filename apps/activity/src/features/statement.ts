@@ -114,6 +114,7 @@ import type { FeatureContext } from "../main";
 import { createFamilyPoser, createTriadPoser, runOpen, signsOn, signWordsFor, triadsDebug, triadsOn, triadsShown, type FamilyDispatch, type FamilyPosing, type SignWordings, type TriadPoser } from "./statement-family";
 import { scaffoldWording, type WordingTable } from "./scaffold-words";
 import { runChoices as wildfireRunChoices } from "./thinking";
+import { wildfireRunLifecycle } from "../sims/wildfire-model/run-lifecycle";
 import { STATEMENT_CARD_WORDS as W, STATEMENT_CARD_WORDS_G15 as WG15, STATEMENT_CARD_WORDS_UNREVIEWED as W10 } from "./statement-words";
 import { pageSearch } from "../defaults";
 import { askOn, bearsOnRunsIn, mountStatementCard, revisitOn, revisitProblem, revisitsOf, revisitViewOf, statementsFor, type RevisitRules } from "./statement-mount";
@@ -502,7 +503,7 @@ function revisitLines(view: RevisitView, search: string, table: WordingTable | u
   }
   const after: HTMLElement[] = [];
   const nr = view.newRun;
-  const newRun = nr ? line("W3-new-run", "statement-revisit-new-run", (t) => t.replace("{n}", String(nr.run)).replace("{setup}", nr.description)) : null;
+  const newRun = nr ? line("W3-new-run", "statement-revisit-new-run", (t) => t.replace("{n}", String(nr.number ?? nr.run)).replace("{setup}", nr.description)) : null;
   if (newRun) after.push(newRun);
   const question = line("W3-question", "statement-revisit-question", (t) => t);
   if (question) after.push(question);
@@ -521,6 +522,9 @@ export interface RunChoice {
   // Plan 020, unit PA4: an UNFINISHED run (paused, or cut): present, the choice is cited as `{kind: "runPoint",
   // startedSeq, atSeq}` (contracts engine.ts), and `run` is only the number in its label. Absent, as before.
   readonly point?: { readonly startedSeq: number; readonly atSeq: number };
+  // Plan 020, unit PA4 ("3) number every started"): the number its label shows (the run's started number); absent,
+  // `run`. Read by the brought-back card's W3-new-run line.
+  readonly number?: number;
 }
 
 // Plan 016, unit L6c (b): a choice's value in the picker's selects: the run number as before, or `item:<id>`.
@@ -658,6 +662,20 @@ export function createStatementCard(
     cite.append(el("label", { for: selectId }, W.pickRun), runSelect);
     // Plan 010, C10: the optional second run, shown when two or more runs
     // have completed.
+    // Plan 020, unit PA4 (the coordinator, relaying the owner's styling note: long run labels are cut off in the closed
+    // select of the narrow left column): the chosen run's own option text, wrapped, under each select. Drawn only while
+    // a run is chosen, so a card with nothing chosen has exactly its old DOM. No new words: it is the option's text.
+    const chosenFirst = el("p", { class: "statement-card-chosen", "data-testid": "statement-run-chosen" });
+    const chosenSecond = el("p", { class: "statement-card-chosen", "data-testid": "statement-run-2-chosen" });
+    const showChosen = (select: HTMLSelectElement, line: HTMLElement): void => {
+      const text = select.value === "" ? "" : (select.selectedOptions[0]?.textContent ?? "");
+      if (text === "") {
+        line.remove();
+        return;
+      }
+      line.textContent = text;
+      if (line.previousElementSibling !== select) select.after(line);
+    };
     const secondId = `${id}-run-2`;
     const secondRow = el("div", { class: "statement-card-second", "data-testid": "statement-run-2-row", hidden: "" });
     const secondSelect = el("select", { id: secondId, "data-testid": "statement-run-2" });
@@ -774,6 +792,8 @@ export function createStatementCard(
     };
     const updateUseLabel = (): void => {
       useRun.textContent = secondSelect.value !== "" ? W10.useRuns : W.useRun;
+      showChosen(runSelect, chosenFirst);
+      showChosen(secondSelect, chosenSecond);
     };
 
     const state: Live = {
@@ -1177,7 +1197,7 @@ export function mountStatement(
       revisitWhyNot,
       revisit: (id: unknown, runRef: unknown) => {
         if (revisitWhyNot(id, runRef) !== null) return null;
-        const shown = revisitViewOf(record.entries(), id as string, currentPage(record.entries())!, rules, wildfireRunChoices);
+        const shown = revisitViewOf(record.entries(), id as string, currentPage(record.entries())!, rules, wildfireRunChoices, wildfireRunLifecycle);
         return shown === null ? null : card.poseRevisit(id as string, shown);
       },
       revisits: () => JSON.parse(JSON.stringify(revisitsOf(record.entries(), rules))) as unknown,

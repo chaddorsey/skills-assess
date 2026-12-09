@@ -141,3 +141,59 @@ describe("PA4: the record's checks on a runPoint", () => {
     expect(() => r.record.append(answer([{ kind: "runPoint" }]))).toThrow(/without startedSeq and atSeq/);
   });
 });
+
+// The owner's answers of 2026-12-08 after PA4 (plan 020, last section): "2) agree - count and unfinished; 3) number
+// every started".
+describe("PA4 follow-up: every started run has its own number", () => {
+  it("a cut run that raised a card, then a completed run: the picker reads Run 1 (ended early) and Run 2, never two Run 1s or two Run 2s", () => {
+    const { r } = posedAtPause("pa4-numbers");
+    r.cut("restart", 130);
+    r.start({ storm: 3 }).end(LONG);
+    expect(options()).toEqual([
+      ["", expect.any(String)],
+      // The completed run keeps its record number (1) as the cited value, and shows its started number (2).
+      ["1", `Run 2 — ${SETUP}`],
+      [`point:${seqOf(r, "SimulationStarted")}`, `Run 1, ended at day 5.4 of 14: ${SETUP}`],
+    ]);
+  });
+
+  it("choosing a run shows its whole label, wrapped, under the closed select; nothing chosen, no line", () => {
+    const { r } = posedAtPause("pa4-chosen");
+    click("statement-agree");
+    expect(app.querySelector("[data-testid=statement-run-chosen]")).toBeNull();
+    const select = app.querySelector<HTMLSelectElement>("[data-testid=statement-run]")!;
+    select.value = `point:${seqOf(r, "SimulationStarted")}`;
+    select.dispatchEvent(new Event("change"));
+    expect(app.querySelector("[data-testid=statement-run-chosen]")!.textContent).toBe(`Run 1, stopped at day 4.2 of 14: ${SETUP}`);
+  });
+});
+
+describe("PA4 follow-up: reporting counts an unfinished run cited, and marks it", () => {
+  it("an agree citing the paused run: cited-runs-for-a-statement with the facet runs: unfinished", async () => {
+    const { r } = posedAtPause("pa4-report");
+    click("statement-agree");
+    const select = app.querySelector<HTMLSelectElement>("[data-testid=statement-run]")!;
+    select.value = `point:${seqOf(r, "SimulationStarted")}`;
+    click("statement-use-run");
+    const { floodExtractor } = await import("../sims/flooding-model/reporting/extractor");
+    const { readRecord } = await import("@hazbot/reporting");
+    const items = floodExtractor.extract(readRecord(r.entries(), "pa4-report", { sim: "flooding-model", page: PAGE }, { "pa4-report": "learner-1" }));
+    const cited = items.filter((i) => i.descriptor === "cited-runs-for-a-statement");
+    expect(cited).toHaveLength(1);
+    expect(cited[0]!.facets).toEqual({ runs: ["unfinished"] });
+    expect(cited[0]!.seqs).toContain(seqOf(r, "SimulationStarted"));
+    expect(cited[0]!.seqs).toContain(seqOf(r, "SimulationStopped"));
+  });
+
+  it("the claim tiers read it: attested (the paused run met ST-F-042's moment) and marked unfinished", async () => {
+    const { r } = posedAtPause("pa4-tiers");
+    click("statement-agree");
+    const select = app.querySelector<HTMLSelectElement>("[data-testid=statement-run]")!;
+    select.value = `point:${seqOf(r, "SimulationStarted")}`;
+    click("statement-use-run");
+    const { deriveClaimTiers } = await import("../claims/tiers");
+    const t = deriveClaimTiers(r.entries()) as unknown as { claims: { id: string; attested: unknown[]; mismatches: unknown[] }[] };
+    const row = t.claims.find((c) => c.id === ST)!;
+    expect([...row.attested, ...row.mismatches]).toEqual([expect.objectContaining({ unfinished: true, citedStartedSeq: seqOf(r, "SimulationStarted"), citedAtSeq: seqOf(r, "SimulationStopped") })]);
+  });
+});

@@ -4700,125 +4700,256 @@
         "attested": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": [
-              "page",
-              "seq",
-              "posedSeq",
-              "response",
-              "assistance",
-              "supportSeq",
-              "citedRun",
-              "citedStartedSeq",
-              "exposed"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "page": {
-                "type": "string",
-                "maxLength": 280
-              },
-              "seq": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "posedSeq": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "response": {
-                "enum": [
-                  "agree",
-                  "disagree"
-                ]
-              },
-              "assistance": {
-                "$ref": "#/$defs/claims-assistance"
-              },
-              "supportSeq": {
-                "type": [
-                  "integer",
-                  "null"
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "page",
+                  "seq",
+                  "posedSeq",
+                  "response",
+                  "assistance",
+                  "supportSeq",
+                  "citedRun",
+                  "citedStartedSeq",
+                  "exposed"
                 ],
-                "minimum": 1
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "posedSeq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "response": {
+                    "enum": [
+                      "agree",
+                      "disagree"
+                    ]
+                  },
+                  "assistance": {
+                    "$ref": "#/$defs/claims-assistance"
+                  },
+                  "supportSeq": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  },
+                  "citedRun": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "citedStartedSeq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "exposed": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/claimTiers-exposed"
+                    }
+                  }
+                }
               },
-              "citedRun": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "citedStartedSeq": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "exposed": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/claimTiers-exposed"
+              {
+                "type": "object",
+                "required": [
+                  "page",
+                  "seq",
+                  "posedSeq",
+                  "response",
+                  "assistance",
+                  "supportSeq",
+                  "unfinished",
+                  "citedStartedSeq",
+                  "citedAtSeq",
+                  "exposed"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "posedSeq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "response": {
+                    "enum": [
+                      "agree",
+                      "disagree"
+                    ]
+                  },
+                  "assistance": {
+                    "$ref": "#/$defs/claims-assistance"
+                  },
+                  "supportSeq": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  },
+                  "unfinished": {
+                    "const": true
+                  },
+                  "citedStartedSeq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "citedAtSeq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "exposed": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/claimTiers-exposed"
+                    }
+                  }
                 }
               }
-            }
+            ]
           }
         },
         "mismatches": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": [
-              "page",
-              "seq",
-              "posedSeq",
-              "response",
-              "assistance",
-              "supportSeq",
-              "mismatch",
-              "citedRun",
-              "citedStartedSeq"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "page": {
-                "type": "string",
-                "maxLength": 280
-              },
-              "seq": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "posedSeq": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "response": {
-                "enum": [
-                  "agree",
-                  "disagree"
-                ]
-              },
-              "assistance": {
-                "$ref": "#/$defs/claims-assistance"
-              },
-              "supportSeq": {
-                "type": [
-                  "integer",
-                  "null"
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "page",
+                  "seq",
+                  "posedSeq",
+                  "response",
+                  "assistance",
+                  "supportSeq",
+                  "mismatch",
+                  "citedRun",
+                  "citedStartedSeq"
                 ],
-                "minimum": 1
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "posedSeq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "response": {
+                    "enum": [
+                      "agree",
+                      "disagree"
+                    ]
+                  },
+                  "assistance": {
+                    "$ref": "#/$defs/claims-assistance"
+                  },
+                  "supportSeq": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  },
+                  "mismatch": {
+                    "const": "cited does not match exposed"
+                  },
+                  "citedRun": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "citedStartedSeq": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  }
+                }
               },
-              "mismatch": {
-                "const": "cited does not match exposed"
-              },
-              "citedRun": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "citedStartedSeq": {
-                "type": [
-                  "integer",
-                  "null"
+              {
+                "type": "object",
+                "required": [
+                  "page",
+                  "seq",
+                  "posedSeq",
+                  "response",
+                  "assistance",
+                  "supportSeq",
+                  "mismatch",
+                  "unfinished",
+                  "citedStartedSeq",
+                  "citedAtSeq"
                 ],
-                "minimum": 1
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "posedSeq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "response": {
+                    "enum": [
+                      "agree",
+                      "disagree"
+                    ]
+                  },
+                  "assistance": {
+                    "$ref": "#/$defs/claims-assistance"
+                  },
+                  "supportSeq": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  },
+                  "mismatch": {
+                    "const": "cited does not match exposed"
+                  },
+                  "unfinished": {
+                    "const": true
+                  },
+                  "citedStartedSeq": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "citedAtSeq": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
               }
-            }
+            ]
           }
         },
         "statedNothingBehind": {

@@ -178,7 +178,8 @@ describe("pure: a card", () => {
       kindLabel: W.stoppedEarly,
       burned: W.noEndState,
       graph: null,
-      title: "Run started 10:42",
+      // Plan 020, unit PA4 (named edit; the owner's "3) number every started"): was "Run started 10:42".
+      title: "Run 1",
     });
     ev("SimulationEnded", RESTART_END);
     ev("SimulationRestarted");
@@ -190,7 +191,7 @@ describe("pure: a card", () => {
     const start = ev("SimulationStarted", STARTED);
     const stop = ev("SimulationStopped", STOPPED);
     const m = cardModel(record.entries(), appendSaved(start.seq, stop.seq), null, CTX);
-    expect(m).toMatchObject({ itemKind: "moment", status: "moment", kindLabel: W.moment, title: "Moment in run started 10:42", burned: "Burned 150 acres by the pause", graph: { endHour: 3 } });
+    expect(m).toMatchObject({ itemKind: "moment", status: "moment", kindLabel: W.moment, title: "Moment in run 1" /* PA4 named edit: was "Moment in run started 10:42" */, burned: "Burned 150 acres by the pause", graph: { endHour: 3 } });
     ev("SimulationStarted", STARTED);
     ev("SimulationEnded", ENDED);
     expect(cardModel(record.entries(), savedOf(`moment:s1:${start.seq}:${stop.seq}`), null, CTX).title).toBe("Moment in run 1");
