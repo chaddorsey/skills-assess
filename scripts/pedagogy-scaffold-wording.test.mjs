@@ -390,6 +390,31 @@ test('NB1: the notebook rows are 4 approved W-NB-*, outside every other list; th
   mut((x) => { delete x.notebook[0].approvedBy; }, /W-NB-tab-claims: approved with no approvedBy/);
 });
 
+// Plan 020, unit CL1: the claim cards' words (W-CL-*), under the document's own key `claimCards`: four approved in the
+// owner's own words, the rest draft; checked by W0's rules, written to their own table; every other table and the review
+// sheet unchanged.
+import { CLAIM_CARDS_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+test('CL1: the claim card rows are W-CL-*, four approved (the owner\'s own words), the rest draft; their table is rowLine of each', () => {
+  const d = doc();
+  const approved = d.claimCards.filter((r) => r.status === 'approved').map((r) => [r.id, r.text]);
+  assert.deepEqual(approved, [['W-CL-claim', 'I claim'], ['W-CL-think', 'I think'], ['W-CL-still', 'Still investigating'], ['W-CL-make-claim', 'Make this a Claim']]);
+  for (const r of d.claimCards.filter((x) => x.status === 'approved')) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md');
+  assert.ok(d.claimCards.filter((r) => r.status !== 'approved').every((r) => r.status === 'draft'));
+  assert.equal(d.claimCards.length, 20);
+  for (const list of [d.rows, d.starters, d.companions, d.labStarters, d.labRunCard, d.labChoices, d.labLink, d.notebook]) assert.ok(list.every((r) => !r.id.startsWith('W-CL-')));
+  const ts = read(CLAIM_CARDS_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.claimCards.map(rowLine));
+  for (const f of [TS_OUT, COMMON_TS_OUT, STARTERS_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-CL-'), f);
+  assert.equal(build().claimCardsTs, ts);
+  assert.deepEqual(checkTable(d), []);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  mut((x) => { const r = x.claimCards[4]; r.status = 'withdrawn'; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-CL-edit: a claim card row is withdrawn/);
+  mut((x) => { x.claimCards[0].id = 'W-CL-Claim'; }, /row id "W-CL-Claim" is not W-CL-<name>/);
+  mut((x) => { x.claimCards = {}; }, /claimCards is not a list/);
+  mut((x) => { x.claimCards[4].text = 'Change'; }, /W-CL-edit: text and parts are not what the draft cell holds/);
+  mut((x) => { delete x.claimCards[0].approvedBy; }, /W-CL-claim: approved with no approvedBy/);
+});
+
 // Plan 019, unit F3: the words of wildfire's glosses (W4-W-*), under the wildfire document's own key `glosses`: all draft
 // (the owner's alone), checked by W0's rules, written to their own table; the wildfire resource table unchanged.
 import { WILDFIRE_GLOSS_TS_OUT, renderWildfireGlossTs } from './pedagogy-scaffold-wording.mjs';
