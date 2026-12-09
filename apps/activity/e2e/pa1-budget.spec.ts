@@ -7,9 +7,9 @@
 //     (Wonder: no run has finished, so Agree and Disagree are disabled).
 //  2. Restart; Heavy rain, Medium (2-day) storm, paused past hour 72 (the cohort's measured peak for this key,
 //     docs/analysis/flood-data/B1-replay.md): within 25 s a SECOND rules support, R-card for ST-F-005, a claim of
-//     a2p1's own (pages: a2p1), delivered ahead of the revisit of ST-F-042 (a repeat: pages a1p7, a2p1, a5p2), which
-//     is suppressed "budget: one card already this run". Per visit (plan 018's D4) this second card was suppressed
-//     "budget: one card already this visit".
+//     a2p1's own (pages: a2p1). No revisit of ST-F-042 is raised (the revisit spacing: no other run has started and
+//     finished since the answer). Per visit (plan 018's D4) this second card was suppressed "budget: one card already
+//     this visit".
 // The synthetic expectation of the same two runs: src/engine/external/flood-scheduler-per-run.test.ts and the PA1
 // exploration recorded in the completion note.
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
@@ -123,10 +123,11 @@ test("pa1 budget: two runs on a2p1 on one visit, each settling a different claim
   expect(s2).toMatchObject({ target: "ST-F-005", decisionKey: `R-card:${p2.read.seq}` });
   await expect(page.getByTestId("statement-card")).toHaveAttribute("data-statement", "ST-F-005");
   await page.getByTestId("statement-card").screenshot({ path: new URL("02-run2-card-ST-F-005.png", SHOTS).pathname });
-  // The repeat (the revisit of ST-F-042) was due with it and took no card: one card per run.
+  // One card in run 2, and no revisit of ST-F-042: the revisit spacing holds it (run 1 started before the answer, so no
+  // other run has started and finished since).
   const run2 = decisions.filter((d) => d.at >= p2.stop.at);
   expect(run2.filter((d) => d.outcome === "delivered" && /^R-(card|revisit|suggest|triad)/.test(d.decisionKey)).map((d) => d.claim)).toEqual(["ST-F-005"]);
-  expect(run2.filter((d) => d.claim === "ST-F-042" && d.outcome === "suppressed").map((d) => d.why)).toContain("budget: one card already this run");
+  expect(decisions.filter((d) => /^R-revisit/.test(d.decisionKey))).toEqual([]);
   // Five more seconds: still exactly two.
   await page.waitForTimeout(5_000);
   expect(await supports()).toHaveLength(2);
