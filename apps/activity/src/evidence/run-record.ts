@@ -4,6 +4,7 @@
 // a member lives under sims/ and nothing under sims/ may import features/
 // (actions/import-graph.test.ts, "nothing under sims/ realises an action").
 import type { SimRunRead } from "@hazbot/contracts";
+import type { RunCardFace } from "./run-card-face";
 import type { Reproducibility } from "./saved";
 
 // The fields every stored `replay` piece has beside the simulation's record
@@ -103,6 +104,9 @@ export interface SimRunCard<Outcome = unknown> {
   // from that page's own "Run n". Null when its words may not be shown there (a draft without drafts=1); absent, a
   // saved run of this simulation is never offered on another simulation's card.
   choiceLabel?(n: number): string | null;
+  // Plan 020, unit RN1 (optional): the rich card face (evidence/run-card-face.ts), drawn only behind notebook=1 and when
+  // its words may be shown (features/run-cards.ts). Absent: the card is as before.
+  readonly face?: RunCardFace;
 }
 
 export interface SimRunRecord<Read extends SimRunRead = any, Piece extends RunPiece = any, Rec extends { readonly ticks: number } = any> {
