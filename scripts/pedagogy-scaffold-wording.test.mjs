@@ -622,12 +622,18 @@ test('WF2: the engine draft rows are 3 W-EN-W-* rows (D1-D3; AP2: approved), out
     ['W-EN-W-row2-tell-a2p4', 'approved', 'W-EN-W', 2, 'WORDS.row2.nameGapTell.a2p4', 'Both runs had the same wind, so nothing about the wind could make the fires differ.'],
     ['W-EN-W-row3-ask-runs', 'approved', 'W-EN-W', 3, 'WORDS.row3.compareAsk', 'These two runs differ in more than one way. What do you think changed the fire?'],
     ['W-EN-W-row4-ask-runs', 'approved', 'W-EN-W', 4, 'WORDS.row4.ask', "How does this graph differ from your last run's? What does that tell you about the wind?"],
+    // Plan 020, round 3, WF-a2p4 (named edit; docs/completion/020-SM1.md; was the three rows above only): unit SM1's
+    // run-worded row-2 ask, a draft for the owner; the approvedBy and sheet-count checks below read the approved rows.
+    ['W-EN-W-row2-ask-a2p4', 'draft', 'W-EN-W', 2, 'WORDS.row2.nameGapAsk', 'Take a look at how each run was set up. What do you notice?'],
   ]);
-  for (const r of d.engineDrafts) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md', r.id);
+  assert.equal(d.engineDrafts[3].approvedBy, undefined);
+  // Plan 020, round 3, WF-a2p4 (named edit; was "for (const r of d.engineDrafts)"): the approved rows.
+  for (const r of d.engineDrafts.filter((x) => x.status === 'approved')) assert.equal(r.approvedBy.sheet, 'docs/plans/2026-12-08-020-feat-central-question-and-notebook-plan.md', r.id);
   assert.ok(d.engineDrafts[1].approvedBy.answer.includes('W-wf-D2: CHANGED to "Change"'));
   assert.equal(renderWildfireEngineDraftsTs(d), read(WILDFIRE_ENGINE_DRAFTS_TS_OUT));
   assert.equal(renderWildfireEngineDraftsSheet(d), read(d.engineDraftsSheet));
-  assert.equal(read(d.engineDraftsSheet).split('\n').filter((l) => l.startsWith('| W-EN-W-')).length, 3);
+  // Plan 020, round 3, WF-a2p4 (named edit; was 3): the sheet lists SM1's draft row too.
+  assert.equal(read(d.engineDraftsSheet).split('\n').filter((l) => l.startsWith('| W-EN-W-')).length, 4);
   for (const f of [WILDFIRE_TS_OUT, WILDFIRE_RUN_LABELS_TS_OUT]) assert.ok(!read(f).includes('W-EN-W-'));
   for (const list of [d.rows, d.glosses, d.runLabels]) assert.ok(list.every((r) => !r.id.startsWith('W-EN-W-')));
   assert.deepEqual(checkWildfireTable(d), []);
