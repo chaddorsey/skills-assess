@@ -9,6 +9,7 @@ import { append, h, type Child } from "../../features/inspector/dom";
 import { elapsed } from "../../features/inspector/model";
 import { DASHBOARD_SIMS, type DashboardSim } from "./pipeline";
 import { CRITICAL_THINKING_RUBRIC } from "@hazbot/contracts";
+import { FORM_WORDS, INQUIRY_NOTE, REVISION_WORDS, SOURCE_WORDS, type InquiryClaim, type InquiryQuestion, type InquiryView } from "./inquiry";
 import { DRAFT_NOTE, NEEDS_MODEL, STATUS_WORDS, type DashboardView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
 import {
   buildGlance,
@@ -237,6 +238,148 @@ function systemsBand(g: Glance, selected: string | null): HTMLElement[] {
       ),
     ),
   ];
+}
+
+// ---- The Inquiry section (plan 021, unit OX7; OX-D15 (a); docs/completion/021-OX7.md) --------------------------
+// Display only: cards in neutral ink and lines (as the systems band), never a level, a ladder or a ramp colour.
+
+const plural = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;
+const quoted = (s: string): string => `“${s}”`;
+
+function inquiryClaim(c: InquiryClaim, firstAt: number | null): HTMLElement {
+  const evidence = [...c.runs.map((r) => `run ${r}`), ...c.items.map((i) => `saved item ${i.item} (${i.stance})`)];
+  return h(
+    "li",
+    { class: "inq-claim", "data-testid": "dash-inq-claim", "data-claim": c.claim, "data-form": c.form },
+    h("div", { class: "inq-claim-head" }, h("span", { class: "mono inq-id" }, c.claim), h("span", { class: "inq-tag" }, FORM_WORDS[c.form]), h("span", { class: "muted" }, `page ${c.page ?? "—"}`)),
+    h("p", { class: "inq-text", "data-testid": "dash-inq-claim-text" }, quoted(c.text)),
+    h("p", { class: "inq-line", "data-testid": "dash-inq-forms" }, h("span", { class: "k" }, "Form: "), c.forms.map((f) => FORM_WORDS[f]).join(" → ")),
+    h("p", { class: "inq-line", "data-testid": "dash-inq-evidence" }, h("span", { class: "k" }, "Evidence now: "), evidence.length ? evidence.join(" · ") : "none"),
+    h(
+      "ol",
+      { class: "inq-versions" },
+      ...c.versions.map((v, i) =>
+        h(
+          "li",
+          { "data-testid": "dash-inq-version", "data-seq": v.seq, "data-form": v.form },
+          h("b", {}, `v${i + 1}`),
+          ` #${v.seq} ${clock(v.at)} (+${elapsed(v.at - (firstAt ?? v.at))}) · ${FORM_WORDS[v.form]}${v.kept ? " (kept)" : ""} · ${quoted(v.text)}${v.evidence.length ? ` · ${v.evidence.join(", ")}` : ""}`,
+        ),
+      ),
+    ),
+  );
+}
+
+function inquiryClaims(cs: readonly InquiryClaim[], firstAt: number | null): HTMLElement {
+  return cs.length === 0 ? h("p", { class: "muted inq-none" }, "No claim attached.") : h("ul", { class: "inq-claims" }, ...cs.map((c) => inquiryClaim(c, firstAt)));
+}
+
+function questionWords(q: InquiryQuestion): string {
+  if (q.source === "none") return `No question recorded on page ${q.page ?? "—"}`;
+  if (q.source === "written") return quoted(q.text ?? "");
+  return `Activity ${q.activity ?? "?"}${q.approved !== null ? `: ${quoted(q.approved)}` : ""}`;
+}
+
+function inquiryQuestion(q: InquiryQuestion, n: number, firstAt: number | null): HTMLElement {
+  return h(
+    "article",
+    { class: "inq-card", "data-testid": "dash-inq-question", "data-source": q.source, "data-page": q.page ?? "", "data-seqs": q.seqs.join(",") },
+    h(
+      "div",
+      { class: "inq-head" },
+      h("span", { class: "inq-n" }, `Q${n}`),
+      h("span", { class: "inq-tag", "data-testid": "dash-inq-source" }, SOURCE_WORDS[q.source]),
+      h("span", { class: "muted" }, `page ${q.page ?? "—"}${q.seqs.length ? ` · set at ${q.seqs.map((s) => `#${s}`).join(", ")}` : ""}${q.at !== null ? ` · ${clock(q.at)} (+${elapsed(q.at - (firstAt ?? q.at))})` : ""}`),
+    ),
+    h("p", { class: "inq-q", "data-testid": "dash-inq-question-text" }, questionWords(q)),
+    q.variables !== null
+      ? h("p", { class: "inq-line", "data-testid": "dash-inq-variables" }, h("span", { class: "k" }, "Variables confirmed: "), ...(q.variables.length ? q.variables.map((v) => h("span", { class: "inq-chip" }, v)) : ["none"]))
+      : "",
+    h("h4", {}, `Claims attached to the question · ${q.claims.length}`),
+    inquiryClaims(q.claims, firstAt),
+    h("h4", {}, `Sub-questions · ${q.subQuestions.length}`),
+    q.subQuestions.length === 0
+      ? h("p", { class: "muted inq-none" }, "None.")
+      : h(
+          "div",
+          { class: "inq-subs" },
+          ...q.subQuestions.map((s) =>
+            h(
+              "section",
+              { class: "inq-sub", "data-testid": "dash-inq-subq", "data-subq": s.id },
+              h("div", { class: "inq-head" }, h("span", { class: "mono inq-id" }, s.id), h("span", { class: "muted" }, `page ${s.page ?? "—"} · #${s.seq}`)),
+              h("p", { class: "inq-subtext", "data-testid": "dash-inq-subq-text" }, quoted(s.text)),
+              inquiryClaims(s.claims, firstAt),
+            ),
+          ),
+        ),
+  );
+}
+
+function inquirySection(iq: InquiryView, firstAt: number | null): HTMLElement[] {
+  const out: HTMLElement[] = [h("h2", { class: "band-title" }, "Inquiry"), h("p", { class: "note", "data-testid": "dash-inquiry-note" }, INQUIRY_NOTE)];
+  out.push(h("h3", {}, `Questions, in record order · ${iq.questions.length}`));
+  out.push(iq.questions.length === 0 ? h("p", { class: "muted", "data-testid": "dash-inq-no-question" }, "No question in the record.") : h("div", { class: "inq-list" }, ...iq.questions.map((q, i) => inquiryQuestion(q, i + 1, firstAt))));
+  if (iq.unattached.length > 0) {
+    out.push(h("h3", {}, `Claims attached to nothing now · ${iq.unattached.length}`));
+    out.push(h("div", { class: "inq-card", "data-testid": "dash-inq-unattached" }, inquiryClaims(iq.unattached, firstAt)));
+  }
+  out.push(h("h3", {}, `"Prove me wrong": the counterclaims and the answers · ${iq.refutations.length}`));
+  out.push(
+    iq.refutations.length === 0
+      ? h("p", { class: "muted", "data-testid": "dash-inq-no-refutation" }, "None in the record.")
+      : h(
+          "ul",
+          { class: "inq-plain" },
+          ...iq.refutations.map((r) =>
+            h(
+              "li",
+              { class: "inq-card", "data-testid": "dash-inq-refutation", "data-statement": r.statement, "data-seq": r.posedSeq },
+              h("div", { class: "inq-head" }, h("span", { class: "mono inq-id" }, r.statement), h("span", { class: "muted" }, `posed #${r.posedSeq} · page ${r.page ?? "—"} · ${clock(r.at)}`)),
+              h("p", { class: "inq-text" }, quoted(r.words)),
+              r.answers.length === 0
+                ? h("p", { class: "muted inq-none" }, "Not answered.")
+                : h(
+                    "ul",
+                    { class: "inq-answers" },
+                    ...r.answers.map((a) =>
+                      h(
+                        "li",
+                        { "data-testid": "dash-inq-answer", "data-response": a.response, "data-seq": a.seq },
+                        h("span", { class: "inq-tag" }, a.response),
+                        ` #${a.seq} · ${a.evidence.length ? `cites ${a.evidence.join(", ")}` : a.noEvidence !== null ? `no evidence (${a.noEvidence})` : "cites nothing"}`,
+                        a.reason !== null ? h("div", { "data-testid": "dash-inq-reason" }, `Reason (names withheld): ${quoted(a.reason)}`) : "",
+                      ),
+                    ),
+                  ),
+            ),
+          ),
+        ),
+  );
+  out.push(h("h3", {}, `Revisions · ${iq.revisions.length}`));
+  out.push(
+    iq.revisions.length === 0
+      ? h("p", { class: "muted", "data-testid": "dash-inq-no-revision" }, "None in the record.")
+      : h(
+          "ul",
+          { class: "inq-plain inq-revisions" },
+          ...iq.revisions.map((r) =>
+            h(
+              "li",
+              { "data-testid": "dash-inq-revision", "data-kind": r.kind, "data-claim": r.claim, "data-seq": r.seq },
+              h("span", { class: "mono inq-id" }, r.claim),
+              " ",
+              h("span", { class: "inq-tag" }, REVISION_WORDS[r.kind]),
+              ` #${r.seq}${r.fromSeq !== null ? ` (from #${r.fromSeq})` : ""} · page ${r.page ?? "—"}`,
+              r.target !== null ? ` · from ${r.target}` : "",
+              r.kept ? " · wording kept" : "",
+              ` · between: ${r.runsBetween.length ? `run${r.runsBetween.length === 1 ? "" : "s"} ${r.runsBetween.join(", ")} completed` : "no run completed"}; ${plural(r.itemsAttachedBetween, "saved item")} attached`,
+              r.before !== null && r.after !== null ? h("div", { class: "inq-diff" }, h("div", {}, `before: ${quoted(r.before)}`), h("div", {}, `after: ${quoted(r.after)}`)) : "",
+            ),
+          ),
+        ),
+  );
+  return out;
 }
 
 // ---- The evidence panel ---------------------------------------------------------------------------------------
@@ -481,6 +624,8 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
   const g = buildGlance(v);
   if (g.framework) out.push(h("section", { class: "band", "data-testid": "dash-glance" }, ...ctBand(g, v, st.selected)));
   out.push(h("section", { class: "band band-sys" }, ...systemsBand(g, st.selected)));
+  // Plan 021, unit OX7: the Inquiry section, when the record holds a question, a claim or a counterclaim.
+  if (v.inquiry.any) out.push(h("section", { class: "band inquiry", "data-testid": "dash-inquiry" }, ...inquirySection(v.inquiry, v.header.firstAt)));
 
   out.push(h("h2", {}, "Indicators that need the learner's words"));
   out.push(h("p", { class: "note" }, `These levels are not given by the rules: they need text read, and so a model. Each is marked "${NEEDS_MODEL}". None is guessed.`));

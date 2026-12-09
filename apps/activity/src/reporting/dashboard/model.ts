@@ -44,6 +44,8 @@ import { buildFloodSnapshot } from "../../sims/flooding-model/facts/snapshot";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 import { wildfireRunLifecycle } from "../../sims/wildfire-model/run-lifecycle";
 import { DASHBOARD_LEARNER, runLive, type DashboardSim, type LiveResult } from "./pipeline";
+import { curriculumOf } from "../../curricula/index";
+import { inquiryView, type InquiryView } from "./inquiry";
 
 // ---- Words the page shows (researcher-facing labels, not student wording) ------------------------------------
 
@@ -202,6 +204,8 @@ export interface DashboardView {
   // proposes ("1.1", "3.2"), empty when it proposes none.
   readonly draft: readonly { readonly item: ItemView; readonly proposed: readonly string[] }[];
   readonly claims: readonly ClaimView[] | null;
+  // Plan 021, unit OX7 (OX-D15 (a)): the Inquiry section, display only (./inquiry.ts). No level, no rating.
+  readonly inquiry: InquiryView;
   readonly problems: readonly string[];
 }
 
@@ -368,6 +372,18 @@ function claimsOf(entries: readonly EvidenceEntry[], pages: readonly string[], p
     });
 }
 
+// Plan 021, unit OX7: the Inquiry section for any simulation, with its curriculum's page -> activity map and approved
+// question words when it has them (contracts curriculum.ts `CurriculumQuestions`); without them each page is its own
+// group and an activity's question is shown by its id.
+function inquiryOfRecord(entries: readonly EvidenceEntry[], sim: DashboardSim, runs: readonly { run: number; page: string | null; endedSeq: number }[]): InquiryView {
+  const q = curriculumOf(sim)?.questions;
+  return inquiryView(entries, {
+    activityOf: (p) => q?.pages[p] ?? p,
+    questionWords: (a) => q?.rows.find((r) => r.activity === a)?.text ?? null,
+    runs,
+  });
+}
+
 export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: DashboardSim, rs: CtRuleSet, now: number): DashboardView {
   const entries = rawEntries.map(upgradeEntry);
   const live = runLive(entries, sim, rs);
@@ -419,6 +435,7 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
       return d === undefined ? [] : [{ item: i, proposed: d.proposed.map((b) => b.indicator) }];
     }),
     claims: sim === "flooding-model" ? claimsOf(entries, live.pages.map((p) => p.page), problems) : null,
+    inquiry: inquiryOfRecord(entries, sim, runs.runs.map((r) => ({ run: r.core.run, page: r.core.rung, endedSeq: r.core.endedSeq }))),
     problems,
   };
 }
