@@ -360,3 +360,11 @@ For CL1:
 - An "I think" statement becomes a claim only through a **"Make this a Claim"** button. That button appears as soon as evidence is attached.
 - Attaching evidence alone never converts the statement.
 - "Make this a Claim" is the owner's own wording, so it is APPROVED.
+
+**S1 paused (2026-12-08).** The owner, verbatim: "What if we pause the double run speed to give the others a chance to clear?"
+
+The orchestrator stopped the S1 agent. Its uncommitted work, 12 files, is left as it stands in worktree `s1`.
+
+At the stop, S1 had measured replay as matching the pin and was about to run H2 into `s1-root`. That last line of its output is unreviewed.
+
+To resume, continue the S1 agent with a message, or start a new S1 from the worktree's state.
