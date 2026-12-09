@@ -212,8 +212,9 @@ describe("the statement row's rules (decideStatement)", () => {
   });
 
   it("silent on a page that is not causal, and after row 7's page-level hold-back", () => {
-    const w = afterOneRun("a2p4", { sparks: [SPARK_A, SPARK_B] });
-    expect(decideOn(w.entries, "a2p4").decision).toBeNull();
+    // Plan 020, WF1: a2p4 is causal now; a3p2 is not.
+    const w = afterOneRun("a3p2", { sparks: [SPARK_A, SPARK_B] });
+    expect(decideOn(w.entries, "a3p2").decision).toBeNull();
     const v = afterOneRun();
     v.support("holdBack", "thinking-box", 0);
     expect(decideOn(v.entries, "a2p5").decision).toBeNull();

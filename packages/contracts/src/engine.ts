@@ -307,6 +307,11 @@ export const FRAME_VARIABLES = [
 ] as const;
 export type FrameVariable = (typeof FRAME_VARIABLES)[number];
 
+// Plan 020, unit WF1 (docs/completion/020-WF1.md): the variables one run cannot test, because each is one value for
+// the whole map; a page with one as its target compares RUNS (the wind page, a2p4). Read by the facts' fair test
+// (apps/activity/src/engine/facts/compare.ts) and the causal policy's rows 2–4.
+export const ACROSS_RUN_TARGETS: readonly FrameVariable[] = ["wind-speed"];
+
 export const FRAME_OUTCOMES = ["spread", "burned-area", "intensity"] as const;
 export type FrameOutcome = (typeof FRAME_OUTCOMES)[number];
 

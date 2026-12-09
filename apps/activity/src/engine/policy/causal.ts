@@ -40,6 +40,7 @@ import {
   type SupportFact,
   WILDFIRE_IDEA_NODES,
   WILDFIRE_STATEMENTS,
+  ACROSS_RUN_TARGETS,
 } from "@hazbot/contracts";
 import { SOMETHING_ELSE, WORDS, nameGapTell, type QuestionWords } from "./words";
 
@@ -192,6 +193,20 @@ const lapsed = (v: View, q: QuestionSignal): boolean => q.answeredSeq === null &
 const seriesOf = (run: RunFacts): GraphSeries => GRAPH_SERIES[run.outcome.mostBurnedZone ?? 0] ?? "zone1";
 const bigEnough = (run: RunFacts): boolean => run.outcome.zones.some((z) => z.burnedAcres >= GRAPH_WORTH_SHOWING_ACRES);
 
+// Plan 020, unit WF1 (docs/completion/020-WF1.md): the page's target is compared between RUNS (wind, a2p4), not
+// between the zones of one run. Rows 2 and 3 are silent there and row 4 stays wordless: their approved words speak of
+// "each zone" / "your two zones" (WORDS.row2.nameGapTell has no a2p4 entry). Drafts for those words are in the note.
+const acrossRuns = (v: View): boolean => v.facts.targetVariable !== null && ACROSS_RUN_TARGETS.includes(v.facts.targetVariable);
+
+// Plan 020, WF1, finding 2: on a page whose target is not a zone variable (the terrain page, a2p5: spark position),
+// the zones are SUPPOSED to stay at the page's starting state; "at the starting state" is the page's intended set-up,
+// not "ran the defaults". So row 2 does not fire on the page's FIRST completed run when that run has one spark in each
+// zone (the shape of the page's instruction: "In Zone 1, place a spark...; In Zone 2, place a spark..."). It still
+// fires on a later run at the starting state that is not a fair test (the student has seen a run and the sparks are
+// still not one at the top and one at the bottom), and on a first run without one spark per zone.
+const intendedFirstRun = (v: View, run: RunFacts): boolean =>
+  v.facts.targetVariable === "spark-position" && run.run === 1 && run.setup.oneSparkPerZone;
+
 // Plan amendment 53 (from the offline replay, docs/completion/E9.md).
 export const ROW_3_MAX_FIRINGS = 2;
 
@@ -231,6 +246,8 @@ export const ROWS: readonly PolicyRow[] = [
     when(v) {
       const run = v.latest;
       if (!run || run.atStartingState !== true || run.fairTest.fair !== false) return [];
+      // Plan 020, WF1: not on a page compared across runs (no words), nor on the terrain page's intended first run.
+      if (acrossRuns(v) || intendedFirstRun(v, run)) return [];
       const words = WORDS.row2;
       const q = questionAbout(v, words.question.text, run);
       if (q === null) {
@@ -288,6 +305,8 @@ export const ROWS: readonly PolicyRow[] = [
     when(v) {
       const run = v.latest;
       if (!run || run.fairTest.targetVaried !== true || run.fairTest.alsoVaried.length === 0) return [];
+      // Plan 020, WF1: its words are about two zones; a page compared across runs has none for it.
+      if (acrossRuns(v)) return [];
       const compared = supportAfter(v.facts, "compare", "setup-button", run.endedSeq);
       if (compared === null) {
         // Plan amendment 53: at most twice on the page; after that the row is silent.
@@ -320,11 +339,14 @@ export const ROWS: readonly PolicyRow[] = [
       const run = v.latest;
       if (!run || run.fairTest.fair !== true || !bigEnough(run)) return [];
       if (v.facts.view.graph.firstByStudentSeq !== null) return [];
+      // Plan 020, WF1: on a page compared across runs the episode stops at rung 5 (light the line): its rung-6
+      // words ask about "the two zones".
+      const wordless = acrossRuns(v);
       return [
         decision(4, "notice", "graph-tab", 1, run.endedSeq, {
-          ceiling: 6,
+          ceiling: wordless ? 5 : 6,
           series: seriesOf(run),
-          words: { ask: WORDS.row4.ask },
+          ...(wordless ? {} : { words: { ask: WORDS.row4.ask } }),
           followUp: "one episode: tab (1-3), open the graph (4), light the line (5), ask about the lines (6)",
         }),
       ];
@@ -552,6 +574,8 @@ const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
     if (!run) return LATEST(v);
     if (run.atStartingState !== true) return run.atStartingState === null ? "the page has no starting state to compare with" : `run ${run.run} is not at the page's starting state`;
     if (run.fairTest.fair !== false) return run.fairTest.fair === null ? `whether run ${run.run} is fair is undetermined` : `run ${run.run} is a fair test`;
+    if (acrossRuns(v)) return `the page's variable (${v.facts.targetVariable}) is compared between runs; row 2 has no words for it (plan 020 WF1)`;
+    if (intendedFirstRun(v, run)) return `run ${run.run} is the page's intended first run (its zones as the page set them, one spark in each zone; plan 020 WF1)`;
     return questionWhy(v, WORDS.row2.question.text, run);
   },
   3(v) {
@@ -559,6 +583,7 @@ const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
     if (!run) return LATEST(v);
     if (run.fairTest.targetVaried !== true) return `run ${run.run}'s zones do not differ on the page's variable (${run.fairTest.target ?? "none"})`;
     if (run.fairTest.alsoVaried.length === 0) return `run ${run.run} varied the page's variable and nothing else`;
+    if (acrossRuns(v)) return `the page's variable (${v.facts.targetVariable}) is compared between runs; row 3's words are about two zones (plan 020 WF1)`;
     const compared = supportAfter(v.facts, "compare", "setup-button", run.endedSeq);
     if (compared === null) {
       const n = v.facts.supports.filter((s) => s.intent === "compare").length;
@@ -630,7 +655,7 @@ export function explain(facts: Facts, state: LearnerState, ctx: PolicyContext): 
   const causal = state.inquiry === "causal";
   const held = causal ? facts.supports.find((s) => s.intent === "holdBack" && s.target === "thinking-box") : undefined;
   const gate = !causal
-    ? `the page (${facts.rung ?? "none"}) is not a causal page; the policy reads only a2p3 and a2p5`
+    ? `the page (${facts.rung ?? "none"}) is not a causal page; the policy reads only a2p3, a2p4 and a2p5`
     : held
       ? `row 7 recorded a page-level hold-back (support seq ${held.supportSeq}); the policy is silent for the rest of the page`
       : null;
@@ -870,6 +895,22 @@ function rankStatements(
       key: keyOf(ctx.signals),
     })),
   };
+}
+
+// Plan 020, unit WF1, finding 3: why the row posed this statement now, in words, for the engine's trace. The posing at
+// a page's ENTRY (before any run on the page) is the row's rule, not a fault: amendment 11 waits for the record's first
+// completed run on ANY page, and a visit begins at the page's `rung` entry, whose seq is the key's number.
+// `firstRunPage` is the page of the entry `signals.firstCompletedRunSeq` (the caller reads it from the record).
+export function describeStatementDecision(d: StatementDecision, signals: StatementSignals, firstRunPage: string | null): string {
+  const first = signals.firstCompletedRunSeq;
+  const why = [
+    `${d.intent} ${d.statementId} (node ${d.nodeId})${d.beside !== null ? ` beside ${d.beside}` : ""}`,
+    `the record's first completed run ended at seq ${first ?? "none"}${firstRunPage !== null ? ` on ${firstRunPage}` : ""} (amendment 11: a run on any page)`,
+    `one posing per page visit: this visit began at the page's rung entry, seq ${d.triggerSeq} (key ${d.key})`,
+    `ranked first: ${d.beside !== null ? "completes a pair whose rival was posed" : d.paired ? "has a competing partner on the page" : "unpaired"}${d.raised ? ", raised by a shown-by item here" : ""}, then lowest id`,
+  ];
+  if (signals.posed.length > 0) why.push(`posed before in the record (not again): ${signals.posed.join(", ")}`);
+  return why.join("; ");
 }
 
 export function decideStatement(facts: Facts, state: LearnerState, ctx: StatementContext): StatementDecision | null {

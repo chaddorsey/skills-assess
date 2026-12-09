@@ -358,6 +358,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     ladder: () => plain(e.ladder()),
     decisions: () => plain(e.decisions()),
     fired: () => plain(e.fired()),
+    // Plan 020, WF1: every decision the engine acted on, with why (the statement row's included).
+    trace: () => plain(e.trace()),
     card: () => plain(card.shown()),
     // Unit E8: what an outside model reads, how it answers, and the recorded stand-in.
     snapshot: () => external.snapshot(),
