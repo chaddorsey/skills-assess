@@ -547,3 +547,7 @@ Every other item takes its best guess. How the orchestrator reads them:
 - **Unused picture.** Delete the "rain controls" picture.
 - **Process.** RP1's review sheet is kept and merged. The owner settles the refusal-workaround question by accepting the file.
 - **Units.** RS3 builds rule set 3. AP2 applies the words, the profile change and the picture deletion, and wires the wildfire D1–D3 rows (WF2's follow-up F1).
+
+**Owner, 2026-12-09, verbatim:** "Yes, please." This approves starting two units now:
+- **PA3**, the page combines (a4p5+a4p7, a5p4+a5p5), approved earlier as "agree on the combines and keep separates".
+- **F1**, the framing pass: drafts for the owner's review.
