@@ -1,0 +1,11 @@
+{"name":"ModelLoaded","data":{"model":"hawk-rabbit-evolution","seed":121,"build":"er/867018e+1+022-ER2"},"at":1796953400000}
+{"name":"OrganismsAdded","data":{"species":"fast plants","count":45,"button":"add-1"},"at":1796953402200}
+{"name":"OrganismsAdded","data":{"species":"fast plants","count":45,"button":"add-1"},"at":1796953402800}
+{"name":"OrganismsAdded","data":{"species":"rabbits","count":30,"button":"add-2"},"at":1796953404200}
+{"name":"OrganismsAdded","data":{"species":"hawks","count":2,"button":"add-3"},"at":1796953405700}
+{"name":"ModelStarted","data":{},"at":1796953407200}
+{"name":"MessageShown","data":{"text":"All the snow is gone. Look at the graph.<br/>How many white and brown rabbits are left in the field?"},"at":1796953497200}
+{"name":"MessageClosed","data":{},"at":1796953502200}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796953503700}
+{"name":"ToolSelected","data":{"tool":"info"},"at":1796953505200}
+{"name":"AgentInspected","data":{"species":"rabbits","properties":{"age":200,"color":"brown"}},"at":1796953507000}

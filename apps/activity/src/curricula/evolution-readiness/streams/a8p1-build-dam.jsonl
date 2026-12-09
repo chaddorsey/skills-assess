@@ -1,0 +1,10 @@
+{"name":"ModelLoaded","data":{"model":"dam-plants-rabbits","seed":119,"build":"er/867018e+1+022-ER2"},"at":1796953200000}
+{"name":"OrganismsAdded","data":{"species":"fast plants","count":140,"button":"add-1"},"at":1796953202400}
+{"name":"OrganismsAdded","data":{"species":"rabbits","count":40,"button":"add-2"},"at":1796953204000}
+{"name":"ControlChanged","data":{"id":"build-button","value":"Build Dam"},"at":1796953206500}
+{"name":"ModelStarted","data":{},"at":1796953208000}
+{"name":"ControlChanged","data":{"id":"highlight-big","value":true},"at":1796953238000}
+{"name":"ControlChanged","data":{"id":"highlight-small","value":true},"at":1796953253000}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796953313000}
+{"name":"ToolSelected","data":{"tool":"info"},"at":1796953314400}
+{"name":"AgentInspected","data":{"species":"rabbits","properties":{"age":300,"size":3}},"at":1796953316200}

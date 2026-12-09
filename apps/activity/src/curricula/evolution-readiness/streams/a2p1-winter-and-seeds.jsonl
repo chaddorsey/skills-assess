@@ -1,0 +1,11 @@
+{"name":"ModelLoaded","data":{"model":"field-three-plants-breed-true","seed":106,"build":"er/867018e+1+022-ER2"},"at":1796951000000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796951002200}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-2"},"at":1796951003100}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-3"},"at":1796951004000}
+{"name":"ModelStarted","data":{},"at":1796951005500}
+{"name":"MessageShown","data":{"text":"Winter has come and snow has fallen. <br/><br/>\n                      All your plants have died. Boo hoo! <br/><br/>\n                      But if they've flowered and dropped seeds maybe baby plants will grow.<br/>\n                      Click 'OK' and let's see what happens."},"at":1796951045500}
+{"name":"MessageClosed","data":{},"at":1796951050500}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796951080500}
+{"name":"ToolSelected","data":{"tool":"info"},"at":1796951082000}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":1,"has flowers":true,"root size":5,"size":1}},"at":1796951083800}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":1,"has flowers":false,"root size":5,"size":1}},"at":1796951085300}

@@ -5,10 +5,12 @@
 //  - edit 2: the 21 curriculum pages appended after plan 022's 24 (`{id, title, sourceActivity, sourcePage: null,
 //    embedRef: null, params: {model}}`, none removed);
 //  - edit 1: this plan's members after plan 022's (`curriculum` now; `facts`, `starterVocabulary`, `scripts` as units
-//    EC7 and EC9 add them, in sims/evolution-readiness/curriculum-members.ts).
+//    EC7 and EC9 add them, in sims/evolution-readiness/curriculum-members.ts). Unit EC7: `...erCurriculumMembers`
+//    (`facts`, `starterVocabulary`) spread after `curriculum`.
 // Nothing at run time imports this file; the registry (sims/index.ts) is unchanged until EC9.
 import { ER_PAGE_TABLE, type ErPage, type SimAdapter } from "@hazbot/contracts";
 import { erAdapter, type ErParts } from "../../sims/evolution-readiness/adapter";
+import { erCurriculumMembers } from "../../sims/evolution-readiness/curriculum-members";
 import { erCurriculum } from "./index";
 
 // An appended page row, as section 6.3 edit 2 writes it into pages.json.
@@ -33,4 +35,5 @@ export const erAttachedAdapter: SimAdapter<ErParts> = {
   ...erAdapter,
   pages: { ...erAdapter.pages, list: [...erAdapter.pages.list, ...ER_CURRICULUM_PAGES] },
   curriculum: erCurriculum,
+  ...erCurriculumMembers,
 };

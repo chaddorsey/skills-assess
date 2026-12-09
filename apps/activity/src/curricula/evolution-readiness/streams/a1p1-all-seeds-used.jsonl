@@ -1,0 +1,9 @@
+{"name":"ModelLoaded","data":{"model":"five-sunlight-one-plant","seed":102,"build":"er/867018e+1+022-ER2"},"at":1796950100000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":5,"button":"add-1"},"at":1796950101100}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":5,"button":"add-1"},"at":1796950102200}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":5,"button":"add-1"},"at":1796950103300}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":5,"button":"add-1"},"at":1796950104400}
+{"name":"MessageShown","data":{"text":"You ran out of seeds! <br/><br/> Each seed packet only has 20 seeds. <br/>\n                      Press play to start the model and watch your plants grow"},"at":1796950104800}
+{"name":"MessageClosed","data":{},"at":1796950107300}
+{"name":"ModelStarted","data":{},"at":1796950108500}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796950138500}

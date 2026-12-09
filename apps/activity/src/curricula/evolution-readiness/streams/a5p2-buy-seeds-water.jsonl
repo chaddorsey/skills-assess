@@ -1,0 +1,16 @@
+{"name":"ModelLoaded","data":{"model":"field-water-one-plant-variation","seed":110,"build":"er/867018e+1+022-ER2"},"at":1796951400000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796951402000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796951402900}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796951403800}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796951404700}
+{"name":"ModelStarted","data":{},"at":1796951406200}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796951454200}
+{"name":"ToolSelected","data":{"tool":"info"},"at":1796951455700}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":0.5,"has flowers":false,"root size":3,"size":5}},"at":1796951457400}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":1,"has flowers":true,"root size":6,"size":5}},"at":1796951459000}
+{"name":"ToolSelected","data":{"tool":"none"},"at":1796951460000}
+{"name":"ModelReset","data":{},"at":1796951463000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796951465000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796951465900}
+{"name":"ModelStarted","data":{},"at":1796951467100}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796951517100}

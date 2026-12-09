@@ -1,0 +1,10 @@
+{"name":"ModelLoaded","data":{"model":"five-sunlight-three-plants-graph","seed":104,"build":"er/867018e+1+022-ER2"},"at":1796950300000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796950302000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-2"},"at":1796950302900}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-3"},"at":1796950303800}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796950304700}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-2"},"at":1796950305600}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-3"},"at":1796950306500}
+{"name":"ModelStarted","data":{},"at":1796950308000}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796950340000}
+{"name":"ControlChanged","data":{"id":"make-graph","value":"Make graph"},"at":1796950342500}
