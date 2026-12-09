@@ -14,6 +14,7 @@ import {
   TABLE_SIGN_CELL,
   TABLE_SIGN_TEXT,
   TABLE_TIMING,
+  clothInFlight,
   phaseAt,
   walkProgress,
 } from "./table-routine";
@@ -109,6 +110,66 @@ describe("the cloth and the sign", () => {
       expect(layout.lines.join(" ").replace(/- /g, "")).toBe(text);
       // the board, and so the table, stays well inside a 1280 px page
       expect(layout.cols * cellPx).toBeLessThan(700);
+    }
+  });
+});
+
+describe("the thrown cloth's shape (unit T1b): a pure function of its progress", () => {
+  const grid = (k: number) => {
+    const out: { u: number; v: number; y: number; z: number }[] = [];
+    for (let i = 0; i <= 20; i++)
+      for (let j = 0; j <= 10; j++) {
+        const [y, z] = clothInFlight(i / 10 - 1, j / 10, k);
+        out.push({ u: i / 10 - 1, v: j / 10, y, z });
+      }
+    return out;
+  };
+
+  it("landed (k = 1) it lies flat at its full width", () => {
+    for (const p of grid(1)) {
+      expect(Math.abs(p.y)).toBeLessThan(1e-9);
+      expect(p.z).toBeCloseTo(p.u, 9);
+    }
+    // and beyond 1 it stays so
+    expect(clothInFlight(0.5, 0.5, 1.5)).toEqual(clothInFlight(0.5, 0.5, 1));
+  });
+
+  it("thrown (k = 0) it is a bundle at the hands: narrow, a little above the table", () => {
+    const g = grid(0);
+    expect(Math.max(...g.map((p) => Math.abs(p.z)))).toBeLessThanOrEqual(0.13);
+    expect(Math.min(...g.map((p) => p.y))).toBeGreaterThan(0);
+    expect(Math.max(...g.map((p) => p.y))).toBeLessThan(0.3);
+  });
+
+  it("in the air it rises well above the table, spreads steadily, and is not a flat sheet", () => {
+    const peak = (k: number) => Math.max(...grid(k).map((p) => p.y));
+    expect(peak(0.35)).toBeGreaterThan(0.5); // GLB units above the table top
+    expect(peak(0.35)).toBeGreaterThan(peak(0.1));
+    expect(peak(0.35)).toBeGreaterThan(peak(0.8));
+    // the leading edge goes up and over: higher than the held edge early, lower late
+    expect(clothInFlight(0, 0, 0.35)[0]).toBeGreaterThan(clothInFlight(0, 1, 0.35)[0]);
+    expect(clothInFlight(0, 0, 0.9)[0]).toBeLessThan(clothInFlight(0, 1, 0.9)[0]);
+    // the width only grows
+    let w = 0;
+    for (let k = 0; k <= 1.0001; k += 0.05) {
+      const now = Math.max(...grid(k).map((p) => Math.abs(p.z)));
+      expect(now).toBeGreaterThanOrEqual(w - 0.06); // (the ripple along the edge: 5%)
+      w = Math.max(w, now);
+    }
+    // not flat: across the leading edge mid-flight the height varies by more than 0.1
+    const lead = grid(0.4).filter((p) => p.v === 0).map((p) => p.y);
+    expect(Math.max(...lead) - Math.min(...lead)).toBeGreaterThan(0.1);
+  });
+
+  it("is continuous in time: in one 60 Hz frame of its 0.4 s flight no point moves more than 0.15 up or down, or 0.2 of the half-width sideways", () => {
+    const dk = 1 / 60 / 0.4;
+    for (let k = 0; k < 1; k += dk) {
+      const a = grid(k);
+      const b = grid(k + dk);
+      for (let i = 0; i < a.length; i++) {
+        expect(Math.abs(a[i]!.y - b[i]!.y)).toBeLessThan(0.15);
+        expect(Math.abs(a[i]!.z - b[i]!.z)).toBeLessThan(0.2);
+      }
     }
   });
 });

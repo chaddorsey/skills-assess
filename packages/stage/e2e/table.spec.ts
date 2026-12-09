@@ -376,5 +376,140 @@ for (const id of CHARACTERS) {
       expect(Math.abs(run.footEnd.x - run.spot.x)).toBeLessThanOrEqual(2);
       expect(Math.abs(run.footEnd.y - run.spot.y)).toBeLessThanOrEqual(2);
     });
+
+    // ---- unit T1b (polish): docs/completion/021-T1b.md. Added tests; nothing above is changed.
+    test("T1b gaze: it looks at the table as it opens, at the sign as it places it, and at the viewer at the end; under reduced motion at the viewer", async () => {
+      const r = await page.evaluate(async () => {
+        const t = (window as Handle).__tableTest;
+        const { character } = await t.ready;
+        await t.fresh();
+        const at = async (x: number, entrance: "walkOn" | "inPlace") => {
+          const s = await t.at(x, undefined, entrance);
+          return { look: s.lookingAt as { x: number; y: number } | null, rects: s.rects() };
+        };
+        const out = { walk: await at(1.5, "walkOn"), table: await at(3.7, "walkOn"), sign: await at(6.0, "walkOn"), end: await at(7.0, "walkOn"), inPlaceSign: await at(3.0, "inPlace"), inPlaceEnd: await at(4.0, "inPlace") };
+        await t.fresh();
+        character.setReducedMotion(true);
+        const s = await t.start(undefined, "walkOn");
+        t.tick(1);
+        const reduced = s.lookingAt;
+        character.setReducedMotion(false);
+        return { ...out, reduced };
+      });
+      const inside = (p: { x: number; y: number } | null, rect: Rect | null, what: string) => {
+        expect(p, `${what}: it looks somewhere`).not.toBeNull();
+        expect(rect, `${what}: shown`).not.toBeNull();
+        expect(p!.x, `${what}: x`).toBeGreaterThanOrEqual(rect!.x);
+        expect(p!.x, `${what}: x`).toBeLessThanOrEqual(right(rect!));
+        expect(p!.y, `${what}: y`).toBeGreaterThanOrEqual(rect!.y);
+        expect(p!.y, `${what}: y`).toBeLessThanOrEqual(bottom(rect!));
+      };
+      expect(r.walk.look, "walking on: the routine does not hold the gaze").toBeNull();
+      inside(r.table.look, r.table.rects.table, "at 3.7 s, the table");
+      inside(r.sign.look, r.sign.rects.sign, "at 6.0 s, the sign");
+      expect(r.end.look, "at 7.0 s: at the viewer").toBeNull();
+      inside(r.inPlaceSign.look, r.inPlaceSign.rects.sign, "in place at 3.0 s, the sign");
+      expect(r.inPlaceEnd.look, "in place at 4.0 s: at the viewer").toBeNull();
+      expect(r.reduced, "reduced motion: at the viewer").toBeNull();
+    });
+
+    test("T1b depth: from the table's appearing to the sign phase, the whole table is in front of the character's foremost point", async () => {
+      const r = await page.evaluate(async () => {
+        const t = (window as Handle).__tableTest;
+        const { character } = await t.ready;
+        await t.fresh();
+        let clear = Infinity;
+        let when = 0;
+        let seen = 0;
+        for (let x = 3.3; x <= 5.5; x += 0.05) {
+          const s = await t.at(x, undefined, "walkOn");
+          const body = s.group.getObjectByName("table_body");
+          if (!body.visible) continue;
+          seen++;
+          s.group.updateMatrixWorld(true);
+          character.model.updateMatrixWorld(true);
+          const box = new t.THREE.Box3().setFromObject(body);
+          // world +X is toward the viewer
+          const front = Math.max(...t.posedVertices(character.model, t.bodyMaterials(character)).map((v: { x: number }) => v.x));
+          const d = (box.min.x - front) / s.group.scale.x; // GLB units
+          if (d < clear) {
+            clear = d;
+            when = x;
+          }
+        }
+        return { clear, when, seen };
+      });
+      expect(r.seen).toBeGreaterThanOrEqual(40);
+      expect(r.clear, `the least distance between table and character, GLB units (at ${r.when.toFixed(2)} s)`).toBeGreaterThan(0);
+    });
+
+    test("T1b cloth and sign in the air: the thrown cloth is a billowing shape, not a bar; the carried sign's near edge is beyond the character's widest point", async () => {
+      const r = await page.evaluate(async () => {
+        const t = (window as Handle).__tableTest;
+        const { character } = await t.ready;
+        await t.fresh();
+        // the cloth, mid-flight: its outline's height on screen at each of 9 places across its width
+        const s1 = await t.at(4.86, undefined, "walkOn");
+        const flying = s1.group.getObjectByName("table_cloth_flying");
+        const pos = flying.children[0].geometry.attributes.position;
+        const cols = new Map<number, { lo: number; hi: number }>();
+        s1.group.updateMatrixWorld(true);
+        const v = new t.THREE.Vector3();
+        let x0 = Infinity;
+        let x1 = -Infinity;
+        const pts: { x: number; y: number }[] = [];
+        for (let i = 0; i < pos.count; i++) {
+          const p = t.stage.screenFromWorld(v.fromBufferAttribute(pos, i).applyMatrix4(flying.matrixWorld));
+          pts.push(p);
+          x0 = Math.min(x0, p.x);
+          x1 = Math.max(x1, p.x);
+        }
+        for (const p of pts) {
+          const k = Math.min(8, Math.floor(((p.x - x0) / (x1 - x0)) * 9));
+          const c = cols.get(k) ?? { lo: Infinity, hi: -Infinity };
+          c.lo = Math.min(c.lo, p.y);
+          c.hi = Math.max(c.hi, p.y);
+          cols.set(k, c);
+        }
+        const tops = [...cols.entries()].sort((a, b) => a[0] - b[0]).map(([, c]) => c.lo);
+        const heights = [...cols.values()].map((c) => c.hi - c.lo);
+        const flight = { visible: flying.visible, clothRect: s1.rects().cloth, width: x1 - x0, tops, tallest: Math.max(...heights) };
+        const s2 = await t.at(5.3, undefined, "walkOn");
+        const landed = { visible: s2.group.getObjectByName("table_cloth_flying").visible, clothRect: s2.rects().cloth };
+        // the carried sign
+        const b = character.manifest.bounds;
+        const half = Math.max(Math.abs(b.min[2]), Math.abs(b.max[2])) * character.screenUnitPixels;
+        let carry = Infinity;
+        for (let x = 5.56; x <= 6.0; x += 0.04) {
+          const s = await t.at(x, undefined, "walkOn");
+          carry = Math.min(carry, s.rects().sign.x - (s.spot.x + half));
+        }
+        return { flight, landed, carry };
+      });
+      expect(r.flight.visible, "at 4.86 s the cloth is in the air").toBe(true);
+      expect(r.flight.clothRect, "and not yet on the table").toBeNull();
+      expect(r.flight.width).toBeGreaterThan(100);
+      expect(r.flight.tallest, "its tallest part, px").toBeGreaterThanOrEqual(12);
+      expect(Math.max(...r.flight.tops) - Math.min(...r.flight.tops), "its top edge is not level: highest to lowest of 9 places across, px").toBeGreaterThanOrEqual(6);
+      expect(r.landed.visible, "at 5.3 s it has landed").toBe(false);
+      expect(r.landed.clothRect).not.toBeNull();
+      expect(r.carry, "the carried board's left edge past the character's widest point, px (5.56 - 6.0 s)").toBeGreaterThanOrEqual(0);
+    });
+
+    test("T1b long sign: the folded table appears no wider than 1.8 GLB units and ends at its full length", async () => {
+      const r = await page.evaluate(async (text) => {
+        const t = (window as Handle).__tableTest;
+        const { character } = await t.ready;
+        await t.fresh();
+        const s1 = await t.at(3.45, text, "walkOn");
+        const folded = s1.rects().table.w;
+        const s2 = await t.at(7.0, text, "walkOn");
+        return { folded, end: s2.rects().table.w, width: s2.width, px: character.screenUnitPixels, bodyW: (await t.bodyRect()).w };
+      }, TEXT_160);
+      expect(r.width, "the long sign's table, GLB units").toBeGreaterThan(3.6);
+      expect(r.folded, "the folded table at 3.45 s, px").toBeLessThanOrEqual(1.8 * r.px * 1.15); // its pop overshoots by about 10%
+      expect(r.folded).toBeGreaterThan(40);
+      expect(Math.abs(r.end - r.width * r.px), "the table at the end is its full length, px").toBeLessThanOrEqual(1);
+    });
   });
 }

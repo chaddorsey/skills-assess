@@ -31,9 +31,23 @@
 // least 40 px tall on the chick (49 px per unit), and the characters are
 // mostly head. So "perching" is a hop UP onto an unseen stool behind the
 // table, which brings head, shoulders and hands above the cloth; everything
-// below the table top is hidden by the cloth from then on. The table is deep
-// (its front 1.3 units ahead of the character) so the crocodile's snout and
-// the chick's beak stay behind the cloth.
+// below the table top is hidden by the cloth from then on.
+//
+// Polish (unit T1b, docs/completion/021-T1b.md):
+// - The whole table stands in front of the character (x 1.4 .. 2.1; the
+//   crocodile's snout reaches 1.09), so nothing of any character passes
+//   through it. The hands and the sign's grip work nearer the body: from the
+//   front, the only view, they are seen at the table's edge and the board's.
+// - The gaze: at the table as it appears and opens, at the cloth as it flies,
+//   at the sign as it is placed, at the viewer at the end (`lookingAt`). Once
+//   the set-up is done the routine sets the gaze no more: it is the caller's.
+// - The cloth in the air is its own mesh, posed by `clothInFlight` (a pure
+//   function of its progress): flung up and over, ballooning, spreading from
+//   a bundle, shaded by its folds, with a darker line round its edge.
+// - The carried sign is held beyond the character's widest point and above
+//   the table, its far end up, and comes level as it is set down.
+// - A long table (a long sign) appears no wider than FOLDED_MAX and grows to
+//   its length as it opens.
 //
 // Coordinates: the props live in a group at the character's spot, in the
 // character's GLB units and glTF axes (+X toward the viewer, +Y up, +Z the
@@ -66,14 +80,17 @@ const TOP_Y_MIN = 0.6; // the top's mid-plane height: this, or what CLOTH_MIN_PX
 const TOP_Y_MAX = 1.0;
 const TOP_T = 0.04; // the top's thickness
 const DEPTH = 0.7; // front to back
-const TABLE_X = 0.95; // the top's centre, front-back: the table spans x 0.6 .. 1.3
+// The top's centre, front-back: the table spans x 1.4 .. 2.1, wholly in front of every character (the
+// crocodile's snout reaches x 1.09). T1 had it at 0.6 .. 1.3, and the crocodile's snout passed through the bare top.
+const TABLE_X = 1.75;
+const APRON = 0.05; // a rail under each long edge: from the front the bare table is a bar, not a hairline
 const LEG_R = 0.026;
 const CLOTH_T = 0.01;
 const HEM_UNDER = 0.02; // the hem hangs this far below the ground line (the feet's meshes reach 0.017 below it)
 const CLOTH_OVER = 0.04; // the cloth's overhang past the top's edges
 const SIGN_THICK = 0.03;
 const SIGN_TILT = THREE.MathUtils.degToRad(7); // the board leans back
-const SIGN_X = 1.0; // the board's foot, front-back (ahead of every snout)
+const SIGN_X = TABLE_X + 0.05; // the board's foot, front-back: on the table
 const SIGN_GAP = 0.2; // between the character's widest point and the board's left edge
 const SIGN_SHOVE = 0.1; // how far the sign slides after it is set down
 const RIGHT_MARGIN = 0.25; // table past the board's right edge
@@ -81,14 +98,17 @@ const LEFT_MARGIN = 0.25; // table past the character's widest point, to the vie
 const MIN_WIDTH = 3.6; // the cloth's words need room
 const HIPS_Y = 0.345; // the shared skeleton's hips (assets/family/skeleton.json)
 const PERCH_UNDER = 0.05; // perched, the hips are this far below the table's top: seen from the waist up
-const STAND_X = 1.22; // where the folded table stands on its edge, front-back
+const STAND_X = 1.55; // where the folded table stands on its edge, front-back (as it is tipped flat, nothing of it comes nearer than x 1.2)
+const FOLDED_MAX = 1.8; // the folded table appears no wider than this; a longer table grows to its length as it opens
 const TOSS = 0.16; // how far above its place the table is tossed as it is tipped flat
 const HAND_X = 0.27; // how far forward the hands work (the arm is 0.39 long)
 
 // ---- the beats, seconds into their phase
 const TABLE_AT = 0.24; // the folded table appears
 const LAND = 1.62; // it lands on its legs
-const CLOTH_AT = 1.7; // the cloth is thrown
+const FLY: readonly [number, number] = [1.68, 2.08]; // the cloth is in the air: thrown from the hands, it billows and settles
+const UNROLL: readonly [number, number] = [2.02, 2.42]; // the drape unrolls down the front
+const CARRY_OUT = 0.14; // the carried sign's near edge is this far beyond the character's widest point
 const SIGN_AT = 0.04; // the sign appears in the hand
 const HOP: readonly [number, number] = [0.26, 0.7]; // the hop onto the perch (it lands as the "perch" phase begins)
 const SHOVE: readonly [number, number] = [0.74, 0.98]; // the sign slides to its place
@@ -300,6 +320,37 @@ function canvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingContext2
   return t;
 }
 
+// the cloth in the air: a grid (across the width, front edge to back edge) posed each frame by TableSetup.fly
+const FLY_U = 30;
+const FLY_V = 10;
+const FLY_LIGHT = new THREE.Color("#f8f6f0"); // its top face
+const FLY_SHADE = new THREE.Color("#d2cfc8"); // its underside, and the hollows of its folds
+const FLY_EDGE = 0x7d8594; // the line round its edge
+const FLY_EDGE_W = 0.022;
+
+/**
+ * The thrown cloth's shape at k (0 thrown .. 1 landed), a pure function: where the point (u, v) of the cloth is,
+ * as [height above the table's top, sideways position as a fraction of the half-width from the cloth's own centre].
+ * u: -1 .. 1 across the width; v: 0 the leading edge (it lands at the table's front) .. 1 the trailing edge (the
+ * hands hold it). The leading edge is flung up and over and comes down in front; the middle balloons; the cloth
+ * spreads sideways from a bundle; ripples run along it and die as it lands. At k = 1 it lies flat (height 0, full width).
+ */
+export function clothInFlight(u: number, v: number, k: number, bundle = 0.12): readonly [number, number] {
+  const x = clamp01(k);
+  const calm = 1 - smooth(span(x, 0.55, 1)); // 1 in the air, 0 landed
+  const lead = 0.14 * (1 - smooth(span(x, 0.35, 0.8))) + 0.52 * easeOut(span(x, 0, 0.42)) * (1 - smooth(span(x, 0.36, 0.84)));
+  const trail = (0.14 + 0.1 * Math.sin(Math.PI * span(x, 0, 0.5))) * (1 - smooth(span(x, 0.5, 1)));
+  const air = Math.sin(Math.PI * x);
+  const dome = 0.3 * air * Math.sin(Math.PI * v) * (1 - 0.55 * u * u);
+  const lag = -0.2 * air * u * u * (1 - v) ** 1.5; // the leading corners trail behind the middle
+  const ripple = (0.032 * Math.sin(7 * u + 11 * x + 3 * v) + 0.02 * Math.sin(13 * u - 9 * x + 5 * v)) * calm * (0.4 + 0.6 * span(x, 0, 0.2));
+  const y = lerp(lead, trail, v) + dome + lag + ripple;
+  const open = easeOut(span(x, 0, 0.7));
+  const held = 1 - 0.4 * v * (1 - smooth(span(x, 0.25, 0.8))); // the held edge is gathered in the hands
+  const flare = 1 + 0.05 * Math.sin(5 * v + 9 * x) * calm;
+  return [y, u * lerp(bundle, 1, open) * held * flare];
+}
+
 type Puff = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>; rim: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> | null; dir: THREE.Vector3; at: "table" | "sign" | "pack"; size: number };
 
 // ----------------------------------------------------------------- the set-up
@@ -343,6 +394,10 @@ export class TableSetup implements CharacterRoutine {
   private drapeLen = -1;
   private dropH = 0;
   private roll!: THREE.Mesh;
+  private readonly flying = new THREE.Group(); // the cloth in the air (it is the `cloth` group once landed)
+  private flyGeo!: THREE.BufferGeometry;
+  private edgeGeo!: THREE.BufferGeometry;
+  private flyK = -1;
   private readonly sign = new THREE.Group(); // origin: the board's bottom-left, on the table
   private readonly puffs: Puff[] = [];
   private readonly materials: THREE.Material[] = [];
@@ -354,6 +409,9 @@ export class TableSetup implements CharacterRoutine {
   private readonly sidestep: boolean; // in place, but the set-up had to be moved to fit
   private readonly zLeft: number; // the table's left end (viewer's left), z
   private readonly zSignLeft: number; // the board's left edge, z
+  private readonly half: number; // the character's widest point from its middle, z
+  private readonly folded: number; // the table's length when it appears, as a fraction of its full length (1 unless the sign is long)
+  private gazing = false; // the routine has the character's gaze
   /** The table top's mid-plane height, GLB units: taller for a small character, so the cloth is CLOTH_MIN_PX tall. */
   readonly topY: number;
   private readonly topSurface: number; // the top's upper face (the cloth lies on it)
@@ -385,11 +443,13 @@ export class TableSetup implements CharacterRoutine {
     // widths: the character's widest point decides where the board may start
     const b = character.manifest.bounds;
     const half = Math.max(Math.abs(b.min[2]!), Math.abs(b.max[2]!));
+    this.half = half;
     this.zLeft = half + LEFT_MARGIN;
     const natural = this.zLeft + half + SIGN_GAP + this.board.width + RIGHT_MARGIN;
     this.width = Math.max(MIN_WIDTH, natural);
     // a short sign on the minimum table stands a little further along, not hard against the character
     this.zSignLeft = -(half + SIGN_GAP) - Math.min(0.3, (this.width - natural) / 2);
+    this.folded = Math.min(1, (2 * FOLDED_MAX) / this.width);
 
     // where the character stands. With the walk on: the set-up (the table's
     // left end to its right end) centred on opts.centre. In place: where it
@@ -463,6 +523,16 @@ export class TableSetup implements CharacterRoutine {
     this.halfB.position.set(0, TOP_T / 2, 0); // hinged at the top surface: it folds over onto the left half
     this.halfB.add(bMesh);
     this.tableBody.add(this.halfB);
+    // a rail under each long edge of each half
+    const railGeo = new THREE.BoxGeometry(0.03, APRON, W / 2 - 0.02);
+    for (const sx of [-1, 1]) {
+      const a = new THREE.Mesh(railGeo, rim);
+      a.position.set(sx * (DEPTH / 2 - 0.015), -TOP_T / 2 - APRON / 2, W / 4);
+      this.tableBody.add(a);
+      const b2 = new THREE.Mesh(railGeo, rim);
+      b2.position.set(sx * (DEPTH / 2 - 0.015), -TOP_T - APRON / 2, -W / 4);
+      this.halfB.add(b2);
+    }
     // legs: a U-frame near each outer end, hinged under the top
     const legLen = this.topY - TOP_T / 2 - LEG_R;
     const legGeo = new THREE.CylinderGeometry(LEG_R, LEG_R, legLen, 8);
@@ -486,6 +556,7 @@ export class TableSetup implements CharacterRoutine {
     };
     frame(this.tableBody, W / 2 - 0.16, -TOP_T / 2 - LEG_R, Math.PI / 2); // folds toward the seam (-z)
     frame(this.halfB, -W / 2 + 0.16, -TOP_T - LEG_R, -Math.PI / 2); // in halfB's frame: folds toward +z
+    this.tableBody.name = "table_body";
     this.group.add(this.tableBody);
 
     // the cloth: a sheet over the top and a drape down the front, painted.
@@ -522,6 +593,41 @@ export class TableSetup implements CharacterRoutine {
     this.cloth.add(this.drape);
     this.cloth.position.set(TABLE_X, this.topSurface, this.zLeft - W / 2);
     this.group.add(this.cloth);
+
+    // the cloth in the air: a grid posed each frame (fly), shaded by its folds, with a darker line round its edge
+    {
+      const n = (FLY_U + 1) * (FLY_V + 1);
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+      g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+      const idx: number[] = [];
+      for (let j = 0; j < FLY_V; j++)
+        for (let i = 0; i < FLY_U; i++) {
+          const a = j * (FLY_U + 1) + i;
+          idx.push(a, a + 1, a + FLY_U + 1, a + 1, a + FLY_U + 2, a + FLY_U + 1);
+        }
+      g.setIndex(idx);
+      this.flyGeo = g;
+      const sheetMesh = new THREE.Mesh(g, this.mat(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+      sheetMesh.frustumCulled = false;
+      const m = 2 * (FLY_U + FLY_V); // the points round the edge
+      const e = new THREE.BufferGeometry();
+      e.setAttribute("position", new THREE.BufferAttribute(new Float32Array(m * 2 * 3), 3));
+      const eidx: number[] = [];
+      for (let i = 0; i < m; i++) {
+        const a = 2 * i;
+        const b2 = 2 * ((i + 1) % m);
+        eidx.push(a, a + 1, b2, a + 1, b2 + 1, b2);
+      }
+      e.setIndex(eidx);
+      this.edgeGeo = e;
+      const edgeMesh = new THREE.Mesh(e, this.mat(new THREE.MeshBasicMaterial({ color: FLY_EDGE, side: THREE.DoubleSide })));
+      edgeMesh.frustumCulled = false;
+      this.flying.add(sheetMesh, edgeMesh);
+      this.flying.name = "table_cloth_flying";
+      this.flying.visible = false;
+      this.group.add(this.flying);
+    }
 
     // the sign: a board leaning back on the table, the words on its front
     const { width: bw, height: bh } = this.board;
@@ -596,6 +702,89 @@ export class TableSetup implements CharacterRoutine {
       if (bone.position.equals(s.p1)) bone.position.copy(s.p0);
     }
     this.touched.clear();
+  }
+
+  /**
+   * Pose the cloth in the air at k (0 thrown .. 1 landed): clothInFlight gives each point's height and sideways
+   * place; front to back it already spans the table. It is seen from the front only, so what shows is its outline
+   * (height against width), its shading (the underside where it rises toward the viewer, the hollows of its
+   * ripples) and the line round its edge.
+   */
+  private fly(k: number, lift: number): void {
+    if (Math.abs(k - this.flyK) < 1e-6) return;
+    this.flyK = k;
+    const W = this.width;
+    const dW = W + 2 * CLOTH_OVER;
+    const seam = this.zLeft - W / 2;
+    const zc = lerp(0, seam, easeOut(span(k, 0, 0.7)));
+    const bundle = Math.min(0.3, 0.7 / dW);
+    const y0 = this.topSurface + CLOTH_T + lift;
+    const xFront = TABLE_X + DEPTH / 2 + CLOTH_OVER + 0.02;
+    const xBack = TABLE_X - DEPTH / 2 - CLOTH_OVER;
+    const pos = this.flyGeo.attributes.position as THREE.BufferAttribute;
+    const col = this.flyGeo.attributes.color as THREE.BufferAttribute;
+    const at = (i: number, j: number) => j * (FLY_U + 1) + i;
+    const ys: number[] = [];
+    const zs: number[] = [];
+    for (let j = 0; j <= FLY_V; j++)
+      for (let i = 0; i <= FLY_U; i++) {
+        const [y, z] = clothInFlight((2 * i) / FLY_U - 1, j / FLY_V, k, bundle);
+        ys.push(y0 + y);
+        zs.push(zc - z * (dW / 2)); // u = -1 is the viewer's left (+z)
+        pos.setXYZ(at(i, j), lerp(xFront, xBack, j / FLY_V), y0 + y, zc - z * (dW / 2));
+      }
+    const c = new THREE.Color();
+    for (let j = 0; j <= FLY_V; j++)
+      for (let i = 0; i <= FLY_U; i++) {
+        // rising toward the viewer: its underside shows; and the side of each ripple away from the light
+        const dv = (ys[at(i, Math.max(0, j - 1))]! - ys[at(i, Math.min(FLY_V, j + 1))]!) / ((xFront - xBack) * (2 / FLY_V));
+        const i0 = Math.max(0, i - 1);
+        const i1 = Math.min(FLY_U, i + 1);
+        const du = (ys[at(i1, j)]! - ys[at(i0, j)]!) / Math.max(1e-4, Math.abs(zs[at(i1, j)]! - zs[at(i0, j)]!));
+        const shade = clamp01(0.75 * smooth(clamp01(dv * 1.4 + 0.15)) + 0.3 * clamp01(du * 0.5 + 0.1) + 0.12 * (j / FLY_V));
+        c.copy(FLY_LIGHT).lerp(FLY_SHADE, shade);
+        col.setXYZ(at(i, j), c.r, c.g, c.b);
+      }
+    pos.needsUpdate = true;
+    col.needsUpdate = true;
+    // the edge: a ribbon round the outline as seen from the front (in y and z), a hair behind the cloth
+    const ring: number[] = [];
+    for (let i = 0; i <= FLY_U; i++) ring.push(at(i, 0));
+    for (let j = 1; j <= FLY_V; j++) ring.push(at(FLY_U, j));
+    for (let i = FLY_U - 1; i >= 0; i--) ring.push(at(i, FLY_V));
+    for (let j = FLY_V - 1; j >= 1; j--) ring.push(at(0, j));
+    const ep = this.edgeGeo.attributes.position as THREE.BufferAttribute;
+    const m = ring.length;
+    let cy = 0;
+    let cz = 0;
+    for (const r of ring) {
+      cy += ys[r]! / m;
+      cz += zs[r]! / m;
+    }
+    for (let n = 0; n < m; n++) {
+      const a = ring[(n + m - 1) % m]!;
+      const b = ring[(n + 1) % m]!;
+      const r = ring[n]!;
+      // the outline's normal in the picture plane, turned outward
+      let ny = -(zs[b]! - zs[a]!);
+      let nz = ys[b]! - ys[a]!;
+      const len = Math.hypot(ny, nz);
+      if (len < 1e-6) {
+        ny = ys[r]! - cy;
+        nz = zs[r]! - cz;
+      }
+      const l2 = Math.hypot(ny, nz) || 1;
+      ny /= l2;
+      nz /= l2;
+      if (ny * (ys[r]! - cy) + nz * (zs[r]! - cz) < 0) {
+        ny = -ny;
+        nz = -nz;
+      }
+      const x = pos.getX(r) - 0.004;
+      ep.setXYZ(2 * n, x, ys[r]! - ny * FLY_EDGE_W * 0.3, zs[r]! - nz * FLY_EDGE_W * 0.3);
+      ep.setXYZ(2 * n + 1, x, ys[r]! + ny * FLY_EDGE_W, zs[r]! + nz * FLY_EDGE_W);
+    }
+    ep.needsUpdate = true;
   }
 
   /** Unroll the drape to `len` (0..dropH) below the table's edge: what is still rolled up is gathered at the hem. */
@@ -679,26 +868,29 @@ export class TableSetup implements CharacterRoutine {
     const thump = 0.03 * wobble(span(tr, LAND, LAND + 0.32), 1.5);
     const shrink = Math.max(1e-4, 1 - gone);
     const tableScale = Math.max(1e-4, appear) * shrink;
+    // a long table (a long sign) appears FOLDED_MAX wide and grows to its length as it opens, from its left end
+    const long = lerp(this.folded, 1, smooth(span(tr, 0.5, 1.12)));
+    const seamNow = this.zLeft - (W / 2) * long;
     this.tableBody.position.set(
       lerp(STAND_X, TABLE_X, tip),
       lerp(DEPTH / 2 + 0.012, this.topY, tip) + TOSS * Math.sin((Math.PI / 2) * tip) * (1 - drop) + thump + 0.35 * gone,
-      seam + (W / 4) * (1 - Math.min(1, appear)), // it pops from the folded panel's centre
+      seamNow + (W / 4) * long * (1 - Math.min(1, appear)), // it pops from the folded panel's centre
     );
     this.tableBody.rotation.set(0.07 * wobble(span(tr, TABLE_AT, TABLE_AT + 0.5), 1.5), 0, -(Math.PI / 2) * (1 - tip));
-    this.tableBody.scale.setScalar(tableScale);
+    this.tableBody.scale.set(tableScale, tableScale, tableScale * long);
     this.tableBody.visible = tr >= TABLE_AT && gone < 1;
     this.halfB.rotation.x = Math.PI * (1 - unfold);
     for (const l of this.legs) l.pivot.rotation.x = l.fold * (1 - legs);
 
-    // ---- the cloth: thrown from the hands, it spreads as it falls, then the drape unrolls
-    const fall = span(tr, CLOTH_AT, CLOTH_AT + 0.3);
-    const unroll = easeOut(span(tr, CLOTH_AT + 0.24, CLOTH_AT + 0.62));
-    const spread = easeOut(fall);
-    this.cloth.visible = tr >= CLOTH_AT && gone < 1;
-    this.cloth.position.set(TABLE_X, this.topSurface + thump + 0.5 * (1 - fall) ** 2 + 0.18 * Math.sin(Math.PI * fall) + 0.35 * gone, lerp(0, seam, spread));
-    this.cloth.rotation.z = -1.0 * (1 - smooth(fall)); // its top turned to the viewer while it flies
-    this.cloth.scale.set(shrink, shrink, lerp(0.08, 1, spread) * shrink);
-    const hem = Math.min(this.dropH, this.dropH * (0.06 + 0.94 * unroll) * (1 + 0.035 * wobble(span(tr, CLOTH_AT + 0.6, CLOTH_AT + 0.95), 1.5)));
+    // ---- the cloth: thrown from the hands, it billows up and over, spreads and settles; then the drape unrolls
+    const fall = span(tr, FLY[0], FLY[1]);
+    const unroll = easeOut(span(tr, UNROLL[0], UNROLL[1]));
+    this.flying.visible = fall > 0 && fall < 1 && !packing;
+    if (this.flying.visible) this.fly(fall, thump);
+    this.cloth.visible = fall >= 1 && gone < 1;
+    this.cloth.position.set(TABLE_X, this.topSurface + thump + 0.35 * gone, seam);
+    this.cloth.scale.setScalar(shrink);
+    const hem = Math.min(this.dropH, this.dropH * (0.06 + 0.94 * unroll) * (1 + 0.035 * wobble(span(tr, UNROLL[1] - 0.04, UNROLL[1] + 0.3), 1.5)));
     this.unrollTo(hem);
     const rollR = 0.07 * (1 - unroll);
     this.roll.visible = rollR > 0.002;
@@ -712,25 +904,28 @@ export class TableSetup implements CharacterRoutine {
     const home = new THREE.Vector3(SIGN_X, signTop, this.zSignLeft); // the board's bottom-left corner, placed
     const setDown = home.clone().setZ(home.z + SIGN_SHOVE);
     // carried: at the hand, out to the side of the body, wherever the hop has it
-    const carried = new THREE.Vector3(SIGN_X, SHOULDER_Y + rootY + 0.16 - gripUp, -(SHOULDER_Z + 0.44));
+    // (clear of the head: beyond the character's widest point; and above the table, so the cloth does not hide it)
+    const carried = new THREE.Vector3(SIGN_X, Math.max(SHOULDER_Y + 0.08 - gripUp, signTop + 0.05) + rootY, -(this.half + CARRY_OUT));
+    const carried0 = carried.clone();
     const place = smooth(span(sr, HOP[1] - 0.2, HOP[1] + 0.02));
     const shove = easeOut(span(sr, SHOVE[0], SHOVE[1]));
     const origin = carried.lerp(setDown, place).lerp(home, shove);
     origin.y += 0.1 * Math.sin(Math.PI * place) + 0.35 * gone;
-    const grow = lerp(0.3, 1, smooth(span(sr, SIGN_AT + 0.1, HOP[1] - 0.05))) * backOut(span(sr, SIGN_AT, SIGN_AT + 0.2));
+    const grow = lerp(0.35, 1, smooth(span(sr, SIGN_AT + 0.08, HOP[0] + 0.2))) * backOut(span(sr, SIGN_AT, SIGN_AT + 0.2));
     const s = Math.max(1e-4, grow * shrink);
     // while it is small it is held by the same point of its edge
     this.sign.position.set(origin.x, origin.y + gripUp * (1 - grow), origin.z);
     this.sign.scale.setScalar(s);
     const rock = wobble(span(sr, HOP[1], HOP[1] + 0.45), 1.5);
-    this.sign.rotation.set(-0.3 * (1 - place) * smooth(span(sr, SIGN_AT, SIGN_AT + 0.3)) - 0.07 * rock, 0, -0.05 * wobble(span(sr, SHOVE[1] - 0.05, SHOVE[1] + 0.3), 1.5));
+    // carried, its far end is held up (a little: its near top corner must stay clear of the head); set down, it comes level
+    this.sign.rotation.set(Math.min(0.26, 0.13 / bh) * (1 - place) * smooth(span(sr, SIGN_AT, SIGN_AT + 0.3)) - 0.07 * rock, 0, -0.05 * wobble(span(sr, SHOVE[1] - 0.05, SHOVE[1] + 0.3), 1.5));
     this.sign.visible = sr >= SIGN_AT && gone < 1;
     const grip = new THREE.Vector3(HAND_X, this.sign.position.y + gripUp * grow, this.sign.position.z + 0.05);
 
     // ---- puffs
     const puffAt = {
-      table: { k: span(tr, TABLE_AT - 0.04, TABLE_AT + 0.46), o: new THREE.Vector3(STAND_X + 0.15, DEPTH / 2, seam + W / 4), r: new THREE.Vector3(1, 0.7, Math.min(1.6, W / 4 + 0.2)) },
-      sign: { k: span(sr, SIGN_AT - 0.04, SIGN_AT + 0.4), o: new THREE.Vector3(SIGN_X + 0.1, SHOULDER_Y + 0.2, -(SHOULDER_Z + 0.5)), r: new THREE.Vector3(1, 0.5, 0.5) },
+      table: { k: span(tr, TABLE_AT - 0.04, TABLE_AT + 0.46), o: new THREE.Vector3(STAND_X + 0.15, DEPTH / 2, this.zLeft - (W / 4) * this.folded), r: new THREE.Vector3(1, 0.7, Math.min(1.6, (W / 4) * this.folded + 0.2)) },
+      sign: { k: span(sr, SIGN_AT - 0.04, SIGN_AT + 0.4), o: new THREE.Vector3(SIGN_X + 0.1, carried0.y + gripUp, carried0.z - 0.08), r: new THREE.Vector3(1, 0.5, 0.5) },
       pack: { k: packing ? span(this.packT, 0.12, PACK_SECONDS) : 0, o: new THREE.Vector3(STAND_X + 0.15, this.topY * 0.8, seam), r: new THREE.Vector3(1, 0.8, Math.min(2.2, W / 3)) },
     };
     for (const p of this.puffs) {
@@ -772,14 +967,14 @@ export class TableSetup implements CharacterRoutine {
     const body = this.tableBody;
     const a = body.rotation.z;
     const backEdgeY = body.position.y + (DEPTH / 2) * Math.sin(-a) + (TOP_T / 2) * Math.cos(a); // the edge nearest the character, its top
-    const fling = Math.sin(Math.PI * span(tr, LAND + 0.02, CLOTH_AT + 0.22)); // up and over, throwing the cloth
+    const fling = Math.sin(Math.PI * span(tr, LAND, FLY[0] + 0.3)); // up and over, throwing the cloth
     const restY = this.topSurface + CLOTH_T + 0.12;
     for (const [i, h] of arms.entries()) {
       const side = h === "L" ? -1 : 1;
       const rest = new THREE.Vector3(HAND_X + 0.04, restY, side * 0.44);
       // the table phase: steady its top edge, follow it as it tips, throw the cloth
-      let p = new THREE.Vector3(HAND_X + 0.06 * fling, backEdgeY + 0.035 + 0.24 * fling, side * (0.2 + 0.16 * fling));
-      let wt = smooth(span(tr, TABLE_AT - 0.2, TABLE_AT + 0.06)) * (1 - smooth(span(tr, CLOTH_AT + 0.3, CLOTH_AT + 0.62)));
+      let p = new THREE.Vector3(HAND_X + 0.06 * fling, backEdgeY + 0.035 + 0.24 * fling, side * (0.3 + 0.1 * fling));
+      let wt = smooth(span(tr, TABLE_AT - 0.2, TABLE_AT + 0.06)) * (1 - smooth(span(tr, FLY[0] + 0.32, FLY[0] + 0.64)));
       if (h === "L" && sr >= 0) {
         // the sign: carry it, set it down, shove it, then come to rest on the table
         const k = smooth(span(sr, SHOVE[1] + 0.05, SHOVE[1] + 0.4));
@@ -807,6 +1002,31 @@ export class TableSetup implements CharacterRoutine {
     }
     all.forEach((b, i) => this.touched.set(b, { ...before[i]!, q1: b.quaternion.clone(), p1: b.position.clone() }));
 
+    // ---- the gaze: at the table as it appears and opens, at the cloth as it flies, at the sign as it is
+    // placed; at the viewer in between, and at the end (then the gaze is handed back: the routine sets it no more)
+    let look: THREE.Vector3 | null = null;
+    if (packing) look = new THREE.Vector3(TABLE_X, this.topY + 0.35 * gone, seam * 0.5);
+    else if (c.reducedMotion || t >= this.seconds) look = null;
+    else if (sr >= SIGN_AT - 0.04) {
+      if (sr < SHOVE[1] + 0.1) look = new THREE.Vector3(SIGN_X, this.sign.position.y + (bh / 2) * s, this.sign.position.z - (this.board.width / 2) * s);
+    } else if (tr >= FLY[0]) {
+      if (tr < UNROLL[1] - 0.1) look = new THREE.Vector3(TABLE_X, this.topSurface + clothInFlight(0, 0, fall)[0] - hem * 0.5 * unroll, lerp(0, seam * 0.6, easeOut(fall)));
+    } else if (tr >= TABLE_AT - 0.1) {
+      // the folded panel in front of it; the half that swings open; then the whole table as it is tipped flat
+      const zLook = lerp(lerp(this.zLeft - (W / 4) * long, seamNow - (W / 4) * long, clamp01(unfold)), seamNow * 0.6, tip);
+      look = new THREE.Vector3(TABLE_X, this.tableBody.position.y, zLook);
+    }
+    if (look) {
+      const p = c.stage.screenFromWorld(this.local(look));
+      c.lookAt(p.x, p.y);
+      this.gazing = true;
+      this.lookingAt = p;
+    } else {
+      if (this.gazing) c.clearGaze();
+      this.gazing = false;
+      this.lookingAt = null;
+    }
+
     // ---- milestones
     if (!this.reported && t >= this.seconds && !packing) {
       this.reported = true;
@@ -815,6 +1035,8 @@ export class TableSetup implements CharacterRoutine {
     if (this.packT >= PACK_SECONDS) this.finish(true);
   }
   private settledBase = false;
+  /** Where the routine has the character looking now, viewport px; null: at the viewer (the routine does not hold the gaze). */
+  lookingAt: ScreenPoint | null = null;
   private reported = false;
 
   // ------------------------------------------------------------- state
@@ -878,6 +1100,9 @@ export class TableSetup implements CharacterRoutine {
     // stand where the feet are (the perch came off with untouch; the lean here)
     c.root.position.copy(this.from).lerp(this.spotWorld, this.progress(this.t));
     c.root.rotation.x = 0;
+    if (this.gazing) c.clearGaze();
+    this.gazing = false;
+    this.lookingAt = null;
     if (c.actions.travel) c.actions.travel.timeScale = 1;
     this.group.parent?.remove(this.group);
     for (const m of this.materials) m.dispose();
