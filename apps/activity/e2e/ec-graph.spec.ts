@@ -83,6 +83,20 @@ async function run(page: Page, ms: number, starts: number): Promise<void> {
   await waitForStudent(page, "ModelStopped", starts);
 }
 
+// The student adds organisms: for each add button, a press on it, then presses on the field (a button that adds at once
+// ignores them; one that waits for a place takes them), so the charts have something to draw.
+async function populate(page: Page, buttons: readonly string[]): Promise<void> {
+  const sim = page.frameLocator(SIM);
+  const field = sim.locator("#environment canvas").first();
+  const box = await field.boundingBox();
+  for (const id of buttons) {
+    for (const [fx, fy] of [[0.2, 0.3], [0.45, 0.65], [0.7, 0.4], [0.3, 0.8], [0.8, 0.75]] as const) {
+      await sim.locator(`[data-testid="${id}"]`).click();
+      await field.click({ position: { x: box!.width * fx, y: box!.height * fy } });
+    }
+  }
+}
+
 // Hazbot's actions between `before` and now added no student-event and none is Hazbot's.
 async function pressedNothing(page: Page, before: number): Promise<void> {
   const events = await studentEvents(page);
@@ -93,7 +107,8 @@ async function pressedNothing(page: Page, before: number): Promise<void> {
 test("a9p2 (hawk-rabbit-evolution, line chart): open, highlight whole and steepest, follow a run, clear; close and range refused", async ({ page }) => {
   test.setTimeout(900_000);
   await boot(page, "a9p2", "hawk-rabbit-evolution");
-  await run(page, 6_000, 1);
+  await populate(page, ["add-grass", "add-rabbits"]);
+  await run(page, 10_000, 1);
   const before = (await studentEvents(page)).length;
   const state = await runState(page);
 
@@ -157,12 +172,7 @@ test("a4p1 (mountain-sunlight-variation): openGraph presses Show Graph once; hig
   await boot(page, "a4p1", "mountain-sunlight-variation");
   // The student plants seeds across the field (the Seeds button, then presses on the field), then runs the model, so
   // the chart has bars to mark.
-  const field = page.frameLocator(SIM).locator("#environment canvas").first();
-  const box = await field.boundingBox();
-  for (const [fx, fy] of [[0.2, 0.3], [0.4, 0.6], [0.6, 0.4], [0.8, 0.7], [0.3, 0.8], [0.7, 0.2]] as const) {
-    await page.frameLocator(SIM).locator('[data-testid="add-seeds"]').click();
-    await field.click({ position: { x: box!.width * fx, y: box!.height * fy } });
-  }
+  await populate(page, ["add-seeds"]);
   await run(page, 8_000, 1);
   const before = (await studentEvents(page)).length;
   const state = await runState(page);
@@ -205,7 +215,8 @@ test("a4p1 (mountain-sunlight-variation): openGraph presses Show Graph once; hig
 test("a8p1 (dam-plants-rabbits, two bar charts): highlight rabbits marks both halves", async ({ page }) => {
   test.setTimeout(900_000);
   await boot(page, "a8p1", "dam-plants-rabbits");
-  await run(page, 6_000, 1);
+  await populate(page, ["add-grass", "add-rabbits"]);
+  await run(page, 10_000, 1);
   const before = (await studentEvents(page)).length;
   const state = await runState(page);
   const hl = await dispatch(page, { type: "highlightGraph", series: "rabbits", stretch: "whole" });
