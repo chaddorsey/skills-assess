@@ -28,7 +28,7 @@ Statements by claim kind, per simulation. A statement is counted under every sim
 | Wildfire | 12 | 6 | 2 | 11 | 0 | 23 | 54 |
 | Flood | 11 | 6 | 5 | 8 | 1 | 11 | 42 |
 | Connected Bio | 9 | 5 | 0 | 22 | 2 | 17 | 55 |
-| All statements (each once) | 57 | 30 | 9 | 51 | 5 | 48 | 200 |
+| All statements (each once) | 56 | 30 | 9 | 51 | 5 | 48 | 199 |
 
 **Unclassified: 48 statement(s) fit none of the five kinds.** They are not forced into one. This is a bail-out of goal one, for the owner to rule on.
 
