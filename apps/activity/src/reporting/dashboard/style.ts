@@ -193,6 +193,14 @@ ul.items > li { border-top: 1px solid var(--line); padding: 6px 0; }
 .st-not-applicable { color: var(--muted); }
 .empty { padding: 20px; background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; }
 
+/* Plan 028, unit DB: Evolution Readiness's first version. A section not measured for it is a dashed box in muted ink
+   with its reason: never empty, never a level colour. Used only on the Evolution Readiness dashboard. */
+.evo-draft { background: var(--warn-wash); border: 1px solid var(--warn); border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: 15px; max-width: 980px; }
+.not-measured { background: var(--surface); border: 1.5px dashed var(--line-strong); border-radius: 10px; padding: 10px 14px; margin: 8px 0 12px; }
+.not-measured .nm-title { font-weight: 700; margin: 0 0 2px; }
+.not-measured .nm-reason { color: var(--muted); font-size: 14px; margin: 0; max-width: 980px; }
+.evo-unweighed { color: var(--muted); font-style: italic; }
+
 /* The evidence panel: a right-side drawer on wide screens, a full-width sheet under 900 px. */
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: var(--drawer-w); background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; z-index: 10; }
 .drawer[hidden] { display: none; }
