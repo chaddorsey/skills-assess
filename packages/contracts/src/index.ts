@@ -80,3 +80,6 @@ export * from "./claims/claim-kinds";
 export * from "./sims/evolution-readiness-page-table";
 export * from "./statements/evolution";
 export * from "./statements/questions-evo";
+// Plan 023, unit EC8: Evolution Readiness's interface wording rows and its question keyword table (generated; PROPOSED).
+export * from "./statements/scaffold-words-evo";
+export * from "./statements/question-variables-evo";

@@ -578,10 +578,16 @@ add('G14 affordances-wildfire.json and affordances-flood.json: every G3 item has
 // The curriculum's authored stores (plan 023 D2), every one PROPOSED (D3): only the owner approves, and no store of
 // this curriculum may say otherwise. Later units fill the lists; the lines stay.
 export const EVO_STORES = ['lesson-evolution-readiness', 'misconceptions-evo', 'knowledge-edges-evo', 'statements-evo', 'claims-evo', 'reveal-evo',
-  'dependencies-evo', 'gaps-evo', 'triads-evo', 'affordances-evo', 'questions-evo', 'question-variables-evo', 'scaffold-wording-evo'].map((n) => `${n}.json`);
+  'dependencies-evo', 'gaps-evo', 'triads-evo', 'affordances-evo', 'questions-evo', 'question-variables-evo', 'scaffold-wording-evo',
+  // Plan 023, unit EC8: the glosses store (was: the list ended at 'scaffold-wording-evo').
+  'glosses-evo'].map((n) => `${n}.json`);
 // The reading bar of plan 023 D9 (fixed from wildfire's and flood's tables at 30e055d; scripts/pedagogy-reading.test.mjs).
 export const EVO_READING_BAR = { maxWords: 25, maxChars: 118, maxMean: 4.74 };
 const { checkList: readingCheck } = await import('./pedagogy-reading.mjs');
+// Plan 023, unit EC8: the three generators whose Evolution Readiness checks line E8 runs.
+const scaffoldWording = await import('./pedagogy-scaffold-wording.mjs');
+const glossesScript = await import('./pedagogy-glosses.mjs');
+const questionsScript = await import('./pedagogy-questions.mjs');
 const { ER_PAGE_TABLE } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
 
 // E1: one store's document. Errors name the file and the path of the offending field.
@@ -638,6 +644,13 @@ add('E1 lesson-evolution-readiness.json and the -evo.json stores: each present a
   if (has(STORE, 'proposed-statements-evo.json')) errs.push(...checkEvoStore('proposed-statements-evo.json', readJson(path.join(STORE, 'proposed-statements-evo.json'))));
   return errs;
 });
+
+// Plan 023, unit EC8: the words of the scaffolding (a new line; each generator's own checks, and its outputs current).
+add('E8 scaffold-wording-evo.json, question-variables-evo.json and glosses-evo.json: every row a draft and within the reading bar of plan 023 D9; the chips and the keyword table are the starter variables; one context deck per investigation and one for the open pages; a gloss if and only if its word occurs; the generated tables and sheets are current', () => has(STORE, 'authored', 'glosses-evo.json'), () => [
+  ...scaffoldWording.checkEvoCommitted(),
+  ...glossesScript.checkEvoCommitted(),
+  ...questionsScript.checkCommitted().filter((x) => x.startsWith('EC8: ')),
+]);
 
 add('E2 statements-evo.json and questions-evo.json: ids, pages in the Evolution Readiness page table, and the reading bar of plan 023 D9 (each at most 25 words and 118 characters; the statements\' mean index at most 4.74)', () => has(STORE, 'authored', 'statements-evo.json'), () =>
   checkEvoReading(readJson(path.join(STORE, 'authored', 'statements-evo.json')),
