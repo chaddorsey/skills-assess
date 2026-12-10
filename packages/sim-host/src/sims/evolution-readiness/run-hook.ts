@@ -45,6 +45,9 @@ export interface ErRunStart {
   // lacks (shell/record.js diffState: season, date, cells, the model's flags), plain data the replayer lays over its
   // own Reset. Passed through as it came.
   readonly leftover?: unknown;
+  // Plan 027, unit AR3 (optional; an episode that began at a Reset): the library's cached second Gaussian draw when
+  // the Reset was pressed (shell/record.js `start.gaussian`), which the replayer puts back before its own Reset.
+  readonly gaussian?: number;
 }
 
 // One recorded student input (shell/record.js `inputs`).
@@ -152,9 +155,11 @@ function toStart(x: unknown): ErRunStart | null | undefined {
   }
   const settings = toSettings(x.settings);
   if (!settings) return undefined;
-  if (x.leftover === undefined) return { via: x.via, rng, settings };
+  if (x.gaussian !== undefined && (typeof x.gaussian !== "number" || !Number.isFinite(x.gaussian))) return undefined;
+  const gaussian = typeof x.gaussian === "number" ? { gaussian: x.gaussian } : {};
+  if (x.leftover === undefined) return { via: x.via, rng, settings, ...gaussian };
   if (!isObj(x.leftover)) return undefined;
-  return { via: x.via, rng, settings, leftover: JSON.parse(JSON.stringify(x.leftover)) };
+  return { via: x.via, rng, settings, leftover: JSON.parse(JSON.stringify(x.leftover)), ...gaussian };
 }
 
 function toInput(x: unknown): ErRunInput | null {

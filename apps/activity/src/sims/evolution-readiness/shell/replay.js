@@ -46,6 +46,8 @@
 //        draws). With `start.leftover` (record.js: what the live Reset left behind that a fresh page lacks), the fresh
 //        page's state (record.js snapshotState, taken by this load before its Reset) is put back after the
 //        synthesized Reset and `leftover` laid over it.
+//        Plan 027, unit AR3: with `start.gaussian` (record.js: the library's cached second Gaussian draw at the Reset
+//        press), `ExtMath`'s cache is set to it before the synthesized Reset (`options.setGaussian`).
 //    In every case the state hash (record.js's FNV-1a over every organism and both generator states) must then equal
 //    the record's `startHash`, else `load` answers why ("... is not the record's ...") and the replay is not used.
 //  - `advance(to, budgetMs)` -> `{ticks, firstDifference: {tick, recorded, replayed} | null, reason: string | null}`.
@@ -673,6 +675,12 @@
         if (env._isRunning) env._isRunning = false;
         applySettings(r.start.settings);
         rng.restore(r.start.rng);
+        // Plan 027, unit AR3: the library's cached second Gaussian draw as the Reset press found it (record.js header,
+        // `start.gaussian`), put back before the Reset so that the Reset's own draws and the episode's go as recorded.
+        // A record without one (none was cached, or a record from before plan 027): the fresh page's, which is none.
+        if (typeof r.start.gaussian === "number") {
+          if (typeof options.setGaussian !== "function" || options.setGaussian(r.start.gaussian) !== true) return "the record carries the library's cached Gaussian draw and this replay page cannot put it back";
+        }
         if (!pressReset()) return "the replay page has no Reset button";
         // The Reset press's draws are the record's own, so the generators stay where they went. An older record
         // without `leftover`: left as the synthesized Reset made it.
@@ -968,6 +976,13 @@
       getModel: function () { return win.model || null; },
       snapshotState: win.ErRecord.snapshotState,
       restoreState: win.ErRecord.restoreState,
+      setGaussian: function (next) {
+        var E = win.ExtMath;
+        if (!E) return false;
+        E._nextNextGaussian = next;
+        E._haveNextNextGaussian = true;
+        return true;
+      },
       reload: function () { win.location.reload(); },
       roots: function () {
         return [getEnv(), win.model || null, win.ExtMath || null, win.ErCharts ? win.ErCharts.store : null];

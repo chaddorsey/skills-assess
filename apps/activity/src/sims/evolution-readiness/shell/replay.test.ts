@@ -166,6 +166,8 @@ interface Page {
   rec: Recorder | null;
   // The stand-in model object (window.model): a counter its steps keep and a Reset does not clear.
   model: { steps: number; label: string };
+  // The stand-in for the library's Gaussian cache (ExtMath._haveNextNextGaussian / _nextNextGaussian).
+  gauss: { have: boolean; next: number };
   // run.js's hook object for this page (its tick count).
   run: any;
 }
@@ -177,7 +179,10 @@ let cleanups: (() => void)[] = [];
 // wrapped preload callback does). `record`: a recorder is attached (synthetic events stand for trusted presses, as in
 // record.test.ts); otherwise the page is a replay page (synthetic events are not presses: only asInput makes a draw an
 // input's). `resetPlacesLikeStartUp`: the model's Reset places what its start-up placed (else: one fixed organism).
-function makePage(seed: number, o: { record?: boolean; resetPlacesLikeStartUp?: boolean; resetRestoresCells?: boolean } = {}): Page {
+// `gaussian` (plan 027, AR3): every step also makes one Gaussian call the way the library's ExtMath.randomGaussianJava
+// does (two numbers from two uniform draws, the second kept in `page.gauss` for the next call), and the Reset restores
+// the cells and the model's counter, so that the kept number is the only thing a Reset leaves behind.
+function makePage(seed: number, o: { record?: boolean; resetPlacesLikeStartUp?: boolean; resetRestoresCells?: boolean; gaussian?: boolean } = {}): Page {
   cleanups.forEach((f) => f());
   cleanups = [];
   document.body.innerHTML = PAGE;
@@ -186,7 +191,16 @@ function makePage(seed: number, o: { record?: boolean; resetPlacesLikeStartUp?: 
     (b as HTMLElement).getBoundingClientRect = () => ({ x: 100, y: 0, left: 100, top: 0, width: 40, height: 20, right: 140, bottom: 20, toJSON() {} }) as DOMRect;
   }
   const gen = ErRandom.create({ seed, browserRandom: () => 0.5 });
-  const page = { gen, seen: [] as Seen[], starts: 0, timers: 0, rec: null as Recorder | null, model: { steps: 0, label: "m" } } as Page;
+  const page = { gen, seen: [] as Seen[], starts: 0, timers: 0, rec: null as Recorder | null, model: { steps: 0, label: "m" }, gauss: { have: false, next: 0 } } as Page;
+  const gaussian = (): number => {
+    if (page.gauss.have) {
+      page.gauss.have = false;
+      return page.gauss.next;
+    }
+    const v1 = gen.random();
+    page.gauss = { have: true, next: gen.random() };
+    return v1;
+  };
   const Events = { dispatchEvent: (name: string) => { if (name === "start") page.starts += 1; } };
   function Environment(this: Env) {}
   (Environment as any).EVENTS = { START: "start" };
@@ -194,6 +208,7 @@ function makePage(seed: number, o: { record?: boolean; resetPlacesLikeStartUp?: 
     for (const a of this.agents) a.loc = { x: a.loc.x + gen.random(), y: a.loc.y + (this.rain === "2" ? 2 : 1) };
     // The cells' food is eaten and, as in the library, not restored by a Reset; the model's counter steers the
     // first organism every 3rd step and is not cleared by a Reset either (as `_plantsExist`, `numRabbits` are not).
+    if (o.gaussian && this.agents[0]) this.agents[0].loc = { x: this.agents[0].loc.x, y: this.agents[0].loc.y + gaussian() };
     this.cells[0]![0]!.food -= 1;
     page.model.steps += 1;
     if (page.model.steps % 3 === 0 && this.agents[0]) this.agents[0].loc = { x: this.agents[0].loc.x + 5, y: this.agents[0].loc.y };
@@ -255,7 +270,8 @@ function makePage(seed: number, o: { record?: boolean; resetPlacesLikeStartUp?: 
     env.agents = [];
     if (o.resetPlacesLikeStartUp !== false) place();
     else env.agents.push(agent("grass", 1, 1));
-    if (o.resetRestoresCells) env.cells[0]![0]!.food = 100;
+    if (o.resetRestoresCells || o.gaussian) env.cells[0]![0]!.food = 100;
+    if (o.gaussian) page.model.steps = 0;
     document.dispatchEvent(new CustomEvent("environment-reset"));
   });
   $("#field-canvas").addEventListener("click", (e) => {
@@ -290,6 +306,7 @@ function makePage(seed: number, o: { record?: boolean; resetPlacesLikeStartUp?: 
       seed: () => seed,
       build: () => BUILD,
       getModel: () => page.model,
+      gaussian: () => page.gauss,
     });
     rec.attach();
     run.onBeforeStep(rec.beforeStep);
@@ -320,6 +337,10 @@ function replayerOf(page: Page, o: { seed?: number; now?: () => number; checkpoi
     getModel: () => page.model,
     snapshotState: ErRecord.snapshotState,
     restoreState: ErRecord.restoreState,
+    setGaussian: (next: number) => {
+      page.gauss = { have: true, next };
+      return true;
+    },
     run: page.run,
     checkpoints: o.checkpoints,
     reload: o.reload,
@@ -570,6 +591,55 @@ describe("shell/replay.js (plan 025, RP3)", () => {
     const old = { ...second, start: { ...second.start, leftover: undefined } };
     const r2 = replayer(makePage(7));
     expect(await r2.load(old)).toMatch(/after the synthesized Reset \(hash \d+\) is not the record's/);
+  });
+
+  it("plan 027: the library's cached Gaussian draw at the Reset press is the record's `start.gaussian`, put back before the replay's Reset; without it the replay is one draw out of step", async () => {
+    const page0 = makePage(7, { record: true, gaussian: true });
+    click($('[data-testid="play"]'));
+    stepN(page0, 7); // an odd number of Gaussian calls: one number is kept
+    expect(page0.gauss.have).toBe(true);
+    const kept = page0.gauss.next;
+    click($('[data-testid="reset"]'));
+    click($('[data-testid="play"]'));
+    stepN(page0, 21);
+    const second = page0.rec!.record() as ErRecordShape & { start: { gaussian?: number; leftover?: unknown } };
+    expect(second.start.via).toBe("reset");
+    expect(second.start.gaussian).toBe(kept);
+    expect(second.start.leftover).toBeUndefined(); // nothing else is left: the kept number is outside `leftover`
+    const page = makePage(7, { gaussian: true });
+    const r = replayer(page);
+    expect(await r.load(second)).toBeNull();
+    expect(r.advance(21, Infinity)).toEqual({ ticks: 21, firstDifference: null, reason: null });
+    expect(r.read().hashes).toEqual(second.hashes);
+    // The record as plan 025 wrote it (no `gaussian`): the start's hash is equal and the first compared hash is not.
+    const { gaussian: _dropped, ...startBefore } = second.start;
+    const r2 = replayer(makePage(7, { gaussian: true }));
+    expect(await r2.load({ ...second, start: startBefore })).toBeNull();
+    expect(r2.advance(21, Infinity)).toMatchObject({ ticks: 10, firstDifference: { tick: 10, recorded: second.hashes[0] } });
+    // An even number of calls keeps nothing, and the record says nothing.
+    const page1 = makePage(7, { record: true, gaussian: true });
+    click($('[data-testid="play"]'));
+    stepN(page1, 8);
+    click($('[data-testid="reset"]'));
+    const even = page1.rec!.record() as ErRecordShape & { start: { gaussian?: number } };
+    expect("gaussian" in even.start).toBe(false);
+  });
+
+  it("plan 027: a record of the shape plan 025 saved (an after-Reset start with `leftover` and no `gaussian`) still loads and replays", async () => {
+    const page0 = makePage(7, { record: true });
+    click($('[data-testid="play"]'));
+    stepN(page0, 7);
+    click($('[data-testid="reset"]'));
+    click($('[data-testid="play"]'));
+    stepN(page0, 12);
+    const made = page0.rec!.record();
+    // Exactly the keys of an er-record/1 record of plan 025, nothing of plan 027's.
+    expect(Object.keys(made).sort()).toEqual(["build", "episode", "format", "hashEvery", "hashes", "inputs", "model", "running", "seed", "speed", "start", "startHash", "ticks"]);
+    expect(Object.keys(made.start).sort()).toEqual(["leftover", "rng", "settings", "via"]);
+    expect(made.format).toBe("er-record/1");
+    const r = replayer(makePage(7));
+    expect(await r.load(JSON.parse(JSON.stringify(made)))).toBeNull();
+    expect(r.advance(12, Infinity)).toEqual({ ticks: 12, firstDifference: null, reason: null });
   });
 
   it("BG9: a used page refuses another load with a reason (no in-page rewind); a fresh page loads; reloadPage turns ready false and reloads", async () => {
