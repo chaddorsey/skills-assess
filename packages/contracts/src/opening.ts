@@ -16,7 +16,8 @@
 export const OPENING_FORMS = ["modal", "beside"] as const;
 export type OpeningForm = (typeof OPENING_FORMS)[number];
 
-export const OPENING_IDS = ["wildfire-opening", "flood-opening"] as const;
+// Plan 028, unit OP (docs/completion/028-OP.md): "evo-opening" appended last, so the two existing ids keep their places.
+export const OPENING_IDS = ["wildfire-opening", "flood-opening", "evo-opening"] as const;
 export type OpeningId = (typeof OPENING_IDS)[number];
 
 // `know`: "What do you know about … and what causes them?"; `wonder`: "What
@@ -168,6 +169,34 @@ export const FLOOD_OPENING = {
   ],
 } as const satisfies OpeningContent;
 
+// Evolution Readiness: plan 028, unit OP (docs/completion/028-OP.md). Activity 1 page 1 ("Flowerpots with one plant
+// (sunlight)"), the first page of the first activity and the simulation's default page
+// (apps/activity/src/sims/evolution-readiness/pages.json). The captions and the two questions are the owner's exact
+// words, approved on 2026-12-10 (docs/completion/028-OWNER-ANSWERS-2026-12-10.md, rows D-opening-captions,
+// D-opening-know, D-opening-wonder: "approve as drafted"); like wildfire's and flood's they are fixed, not wording-table
+// rows, and need no drafts=1. The clip and its poster are NOT yet on disk: the footage awaits the owner's look at each
+// candidate (D-opening-footage; docs/completion/028-OP-candidates.md), so `credits` is empty until the clip is built,
+// and the clip's `error` handler (features/opening.ts buildOpening) takes the student straight to the questions.
+export const EVO_OPENING = {
+  id: "evo-opening",
+  sim: "evolution-readiness",
+  page: "a1p1",
+  clip: {
+    src: "/opening/evo-opening.mp4",
+    poster: "/opening/evo-opening.jpg",
+    captions: [
+      "Plants and animals live almost everywhere on Earth.",
+      "Some do well in one place and poorly in another.",
+      "You may have noticed this where you live.",
+    ],
+  },
+  questions: [
+    { id: "know", text: "What do you know about how plants and animals survive in the places they live?" },
+    { id: "wonder", text: "What are some things you wonder about or would like to know about how living things survive when a place changes?" },
+  ],
+  credits: [],
+} as const satisfies OpeningContent;
+
 // Plan 018, unit I3 (the owner's answer c5: the opening names the river town and the coming storm): an opening's
 // scenario caption, as the id of a row of the flood scaffolding wording table (FLOOD_SCAFFOLD_WORDS, W7). Its words
 // come only through features/scaffold-words.ts (TD5): shown when the row is approved, or marked as a draft with
@@ -182,6 +211,8 @@ export const OPENING_SCENARIO_CAPTIONS: { readonly [id in OpeningId]?: string } 
 export const OPENINGS: { readonly [sim: string]: OpeningContent } = {
   "wildfire-model": WILDFIRE_OPENING,
   "flooding-model": FLOOD_OPENING,
+  // Plan 028, unit OP.
+  "evolution-readiness": EVO_OPENING,
 };
 
 // The opening's other words (C11: "Start Exploring" is the owner's; the rest
