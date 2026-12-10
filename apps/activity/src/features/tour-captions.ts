@@ -20,6 +20,12 @@
 // How long. A caption shows from its step until the next caption, or the tour's end (finished, stopped by the
 // student's act, the page left), whichever comes first. One at a time.
 //
+// Plan 024, round 4, FR-a4p7 (unit AP4; docs/completion/024-AP4.md): a page's table may give one anchor two rows (a4p5's
+// Levees step: W-FR-a4p5-aff-1, then W-FR-a4p7-aff-1). Both lines go after that first `pulse`, in table order, and a
+// caption for the anchor already captioned adds its words to the box showing (a second paragraph) instead of replacing
+// it: one box, two approved rows, read together for the step. Was: one caption per anchor (the first in the table), and
+// every show replaced the box.
+//
 // Where. Beside its anchor and never over any anchor, placed exactly as a gloss is (`placeGloss`, `simBands`); it
 // follows its anchor (polled as the gloss is) and ends when its anchor is gone; with no free place it is not shown
 // (logged).
@@ -54,10 +60,11 @@ export function withCaptions(text: string, captions: readonly { readonly anchor:
     out.push(l);
     const m = /^pulse\s+(\S+)$/.exec(l.trim());
     if (m === null || placed.has(m[1]!)) continue;
-    const c = captions.find((x) => x.anchor === m[1]);
-    if (c === undefined) continue;
-    placed.add(c.anchor);
-    out.push(`caption activity ${c.anchor} ${c.row}`);
+    // Plan 024, round 4, FR-a4p7 (unit AP4; was the first caption of the anchor only): every caption of the anchor.
+    const cs = captions.filter((x) => x.anchor === m[1]);
+    if (cs.length === 0) continue;
+    placed.add(m[1]!);
+    for (const c of cs) out.push(`caption activity ${c.anchor} ${c.row}`);
   }
   return out.join("\n");
 }
@@ -95,7 +102,8 @@ export type CaptionLogLine =
 export interface CaptionBox {
   show(anchor: string, row: string): void;
   clear(why: string): void;
-  showing(): { readonly row: string; readonly anchor: string; readonly rect: Rect } | null;
+  // Plan 024, round 4, FR-a4p7 (unit AP4): `rows`, every row the box shows (`row` is its first). Was without `rows`.
+  showing(): { readonly row: string; readonly rows: readonly string[]; readonly anchor: string; readonly rect: Rect } | null;
   log(): CaptionLogLine[];
 }
 
@@ -130,17 +138,40 @@ export function createCaptionBox(
   const overlaps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
   const grow = (r: Rect, d: number): Rect => ({ x: r.x - d, y: r.y - d, width: r.width + 2 * d, height: r.height + 2 * d });
 
-  let showing: { row: string; anchor: string; element: HTMLElement; rect: Rect; anchorRect: Rect; timer: number } | null = null;
+  let showing: { row: string; rows: string[]; anchor: string; element: HTMLElement; rect: Rect; anchorRect: Rect; timer: number } | null = null;
   const clear = (why: string): void => {
     if (showing === null) return;
     window.clearInterval(showing.timer);
     showing.element.remove();
-    log.push({ row: showing.row, ended: why });
+    // Plan 024, round 4, FR-a4p7 (unit AP4; was one line for showing.row): one ended line per row shown, in order.
+    for (const row of showing.rows) log.push({ row, ended: why });
     showing = null;
   };
   const show = (anchor: string, row: string): void => {
-    clear("the next caption");
     const r = rows.find((w) => w.id === row);
+    // Plan 024, round 4, FR-a4p7 (unit AP4): a second row for the anchor already captioned (the same step) is added to
+    // the box showing, re-placed for its new size; with no free place for the larger box, the added line is taken back
+    // and not shown (logged), and the first stays as it was.
+    if (showing !== null && showing.anchor === anchor && r !== undefined && r.status === "approved" && typeof r.text === "string") {
+      const s = showing;
+      const p = document.createElement("p");
+      Object.assign(p.style, { margin: "4px 0 0 0" });
+      p.textContent = r.text;
+      p.dataset.row = row;
+      s.element.appendChild(p);
+      const box = s.element.getBoundingClientRect();
+      const at = placeGloss(s.anchorRect, { width: box.width, height: box.height }, obstacles(), frameBox());
+      if (at === null) {
+        p.remove();
+        return void log.push({ row, anchor, shown: false, why: `no free place beside ${anchor} for a second line` });
+      }
+      Object.assign(s.element.style, { left: `${at.x}px`, top: `${at.y}px` });
+      s.rect = at;
+      s.rows.push(row);
+      s.element.dataset.rows = s.rows.join(" ");
+      return void log.push({ row, anchor, shown: true, rect: at });
+    }
+    clear("the next caption");
     // Approved rows only (never a draft, never free text): the tour admits no other, so this is a guard.
     if (r === undefined || r.status !== "approved" || typeof r.text !== "string") return void log.push({ row, anchor, shown: false, why: "the row is not an approved row" });
     const target = bridge.anchorRect(anchor);
@@ -171,6 +202,8 @@ export function createCaptionBox(
     const p = document.createElement("p");
     p.style.margin = "0";
     p.textContent = r.text;
+    p.dataset.row = row; // Plan 024, round 4, FR-a4p7 (unit AP4): each line names its row
+    element.dataset.rows = row; // Plan 024, round 4, FR-a4p7 (unit AP4): every row the box shows, in order
     element.appendChild(p);
     (opts.host ?? document.body).appendChild(element);
     const box = element.getBoundingClientRect();
@@ -180,7 +213,7 @@ export function createCaptionBox(
       return void log.push({ row, anchor, shown: false, why: `no free place beside ${anchor}` });
     }
     Object.assign(element.style, { left: `${at.x}px`, top: `${at.y}px`, visibility: "visible" });
-    const s = { row, anchor, element, rect: at, anchorRect: target.rect, timer: 0 };
+    const s = { row, rows: [row], anchor, element, rect: at, anchorRect: target.rect, timer: 0 };
     showing = s;
     log.push({ row, anchor, shown: true, rect: at });
     s.timer = window.setInterval(() => {
@@ -201,7 +234,7 @@ export function createCaptionBox(
   return {
     show,
     clear,
-    showing: () => (showing === null ? null : { row: showing.row, anchor: showing.anchor, rect: { ...showing.rect } }),
+    showing: () => (showing === null ? null : { row: showing.row, rows: [...showing.rows], anchor: showing.anchor, rect: { ...showing.rect } }),
     log: () => JSON.parse(JSON.stringify(log)) as CaptionLogLine[],
   };
 }

@@ -2,21 +2,21 @@
 // `docs/pedagogy/store/authored/scaffold-wording-flood.json` (its `changeMyMind`). Do not edit by hand: change the authored table and rerun the script.
 //
 // Plan 024, unit CM1: the words of the "Change my mind" panel (apps/activity/src/features/change-my-mind.ts) and of
-// the sibling's moves (one row W-CM-move-<move> per worded move of the closed menu), rows W-CM-*, all draft (shown
-// only with drafts=1 and marked). The panel reads them all or nothing.
+// the sibling's moves (one row W-CM-move-<move> per worded move of the closed menu), rows W-CM-*, draft or approved (a
+// draft is shown only with drafts=1 and marked; plan 024 unit AP4 approved every row). The panel reads them all or nothing.
 
 import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 
 export const CHANGE_MY_MIND_WORDS: readonly ScaffoldWordRow[] = [
-  {"id":"W-CM-heading","status":"draft","text":"Change my mind","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-move-ask-for-run","status":"draft","text":"Show me a run that changes my mind.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-move-ask-which","status":"draft","text":"Which part of that run shows it?","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-move-not-yet","status":"draft","text":"I'm not convinced yet.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-move-reconsider","status":"draft","text":"Hmm. That run makes me think again.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-move-concede","status":"draft","text":"OK, you changed my mind!","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-you","status":"draft","text":"You","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-name-chick","status":"draft","text":"Chick","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-name-crocodile","status":"draft","text":"Crocodile","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-name-rabbit","status":"draft","text":"Rabbit","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CM-send","status":"draft","text":"Send","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-heading","status":"approved","text":"Change my mind","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-move-ask-for-run","status":"approved","text":"Show me a run that changes my mind.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-move-ask-which","status":"approved","text":"Which part of that run shows it?","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-move-not-yet","status":"approved","text":"I'm not convinced yet.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-move-reconsider","status":"approved","text":"Hmm. That run makes me think again.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-move-concede","status":"approved","text":"OK, you changed my mind!","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-you","status":"approved","text":"You","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-name-chick","status":"approved","text":"Chick","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-name-crocodile","status":"approved","text":"Crocodile","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-name-rabbit","status":"approved","text":"Rabbit","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CM-send","status":"approved","text":"Send","parts":[],"statement":null,"placeConfirmed":false},
 ];

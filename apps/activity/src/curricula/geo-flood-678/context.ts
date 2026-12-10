@@ -156,9 +156,14 @@ export const FLOOD_CONTEXT_DECKS: readonly ContextDeck[] = [
 //  - tourCaptions (G-2 B, the owner's change): each affordance line at the step of the page's tour that rings its
 //    control. Only the four pages with a tour (a1p7, a2p6, a4p5, a5p5) can have one, and only lines whose control a step
 //    rings. Approved but NOT shown, for want of such a step (listed in docs/completion/020-FR2.md): W-FR-a1p7-aff-1 (no
-//    step rings Start), W-FR-a2p6-aff-1 (Starting Water Level is not new on a2p6), W-FR-a4p5-aff-2 and W-FR-a4p7-aff-1
-//    (the a4p5 tour rings only Levees, which carries W-FR-a4p5-aff-1), and every affordance line of a2p1, a3p4 and a5p2
-//    (no tour) but a3p4's invitation line, which is on the card.
+//    step rings Start), W-FR-a2p6-aff-1 (Starting Water Level is not new on a2p6), W-FR-a4p5-aff-2 (the a4p5 tour rings
+//    only Levees), and every affordance line of a2p1, a3p4 and a5p2 (no tour) but a3p4's invitation line, which is on
+//    the card.
+//  - Plan 024, round 4, FR-a4p7 (unit AP4; the owner, 2026-12-09, verbatim: "FR-a4p7: CHANGED to \"Put it on the Levees
+//    caption\""; docs/completion/024-AP4.md): W-FR-a4p7-aff-1 ("To try another plan, press Restart and move your
+//    levees.") is a SECOND caption on the combined a4p5 tour's Levees step, after W-FR-a4p5-aff-1: two rows on one
+//    anchor are drawn together in the one caption box, in table order (features/tour-captions.ts). Was: listed above as
+//    not shown ("the a4p5 tour rings only Levees, which carries W-FR-a4p5-aff-1").
 export const FLOOD_FRAMING: ContextFraming = {
   cards: {
     a1p7: ["W-FR-a1p7-frame"],
@@ -175,7 +180,11 @@ export const FLOOD_FRAMING: ContextFraming = {
       { anchor: "time-slider", row: "W-FR-a1p7-aff-2" },
     ],
     a2p6: [{ anchor: "gauge-1-tab", row: "W-FR-a2p6-aff-2" }],
-    a4p5: [{ anchor: "levees-button", row: "W-FR-a4p5-aff-1" }],
+    // Plan 024, round 4, FR-a4p7 (unit AP4; was [W-FR-a4p5-aff-1 alone]): a4p7's line second, on the same Levees step.
+    a4p5: [
+      { anchor: "levees-button", row: "W-FR-a4p5-aff-1" },
+      { anchor: "levees-button", row: "W-FR-a4p7-aff-1" },
+    ],
     a5p5: [{ anchor: "levees-button", row: "W-FR-a5p5-aff-1" }],
   },
 };

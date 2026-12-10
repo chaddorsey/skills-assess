@@ -28,7 +28,8 @@ describe("the caption table (G-2 B)", () => {
     expect(placed).toEqual({
       a1p7: ["W-FR-a1p7-aff-3", "W-FR-a1p7-aff-2"],
       a2p6: ["W-FR-a2p6-aff-2"],
-      a4p5: ["W-FR-a4p5-aff-1"],
+      // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was ["W-FR-a4p5-aff-1"]): a4p7's line second on the Levees step.
+      a4p5: ["W-FR-a4p5-aff-1", "W-FR-a4p7-aff-1"],
       a5p5: ["W-FR-a5p5-aff-1"],
     });
   });
@@ -37,7 +38,9 @@ describe("the caption table (G-2 B)", () => {
     const inTable = new Set(Object.values(FLOOD_FRAMING.tourCaptions).flatMap((c) => c.map((x) => x.row)));
     const onCards = new Set(Object.values(FLOOD_FRAMING.cards).flat());
     const notShown = FLOOD_FRAMING_WORDS.filter((r) => r.status === "approved" && /-aff-\d$/.test(r.id) && !r.id.startsWith("W-FR-open-") && !inTable.has(r.id) && !onCards.has(r.id)).map((r) => r.id);
-    expect(notShown).toEqual(["W-FR-a1p7-aff-1", "W-FR-a2p1-aff-1", "W-FR-a2p1-aff-2", "W-FR-a2p6-aff-1", "W-FR-a3p4-aff-3", "W-FR-a4p5-aff-2", "W-FR-a4p7-aff-1", "W-FR-a5p2-aff-1"]);
+    // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was with "W-FR-a4p7-aff-1" after "W-FR-a4p5-aff-2"): it is now a
+    // caption on a4p5's Levees step. FR-unshown (round 4: "leave"): the rest stay unshown.
+    expect(notShown).toEqual(["W-FR-a1p7-aff-1", "W-FR-a2p1-aff-1", "W-FR-a2p1-aff-2", "W-FR-a2p6-aff-1", "W-FR-a3p4-aff-3", "W-FR-a4p5-aff-2", "W-FR-a5p2-aff-1"]);
     // Pages without a tour get no caption.
     for (const page of ["a2p1", "a3p4", "a5p2", "open"]) expect(FLOOD_FRAMING.tourCaptions[page], page).toBeUndefined();
   });
@@ -56,7 +59,9 @@ describe("the tour text with captions (tour=1 only)", () => {
       expect(t.split("\n").filter((l) => !added.includes(l)).join("\n"), name).toBe(floodScripts[name]);
       expect(added.every((l) => /^caption activity \S+ W-FR-[a-z0-9-]+$/.test(l)), name).toBe(true);
     }
-    expect(scripts["tour-a4p5"]).toContain("pulse levees-button\ncaption activity levees-button W-FR-a4p5-aff-1\nwait 3s");
+    // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was "...W-FR-a4p5-aff-1\nwait 3s"): both rows, in table order.
+    expect(scripts["tour-a4p5"]).toContain("pulse levees-button\ncaption activity levees-button W-FR-a4p5-aff-1\ncaption activity levees-button W-FR-a4p7-aff-1\nwait 3s");
+    expect(scripts["tour-a5p5"]!.match(/caption/g)).toHaveLength(1); // Plan 024, round 4, FR-a4p7 (unit AP4, added): a5p5 unchanged
     expect(scripts["tour-a1p7"]).toContain("pulse maps-tab\ncaption activity maps-tab W-FR-a1p7-aff-3\n");
     expect(scripts["tour-a1p7"]).toContain("pulse time-slider\ncaption activity time-slider W-FR-a1p7-aff-2\n");
     expect(scripts["tour-a2p6"]!.match(/caption/g)).toHaveLength(1);
@@ -76,9 +81,19 @@ describe("the tour text with captions (tour=1 only)", () => {
 
   it("a draft or withdrawn row is never captioned; a member without framing changes nothing", () => {
     const draft = { ...FLOOD_CONTEXT, wording: FLOOD_CONTEXT.wording.map((r) => (r.id === "W-FR-a4p5-aff-1" ? { ...r, status: "draft" as const } : r)) };
-    expect(approvedCaptions(draft, "a4p5")).toEqual([]);
-    expect(captionedTours(floodScripts, draft).scripts["tour-a4p5"]).toBe(floodScripts["tour-a4p5"]);
-    expect(approvedCaptions(FLOOD_CONTEXT, "a4p5")).toEqual([{ anchor: "levees-button", row: "W-FR-a4p5-aff-1", text: text("W-FR-a4p5-aff-1") }]);
+    // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was: approvedCaptions(draft) [] and the draft's tour the
+    // simulation's own): with a4p5's first row a draft, only a4p7's row is left, alone on the Levees step.
+    expect(approvedCaptions(draft, "a4p5")).toEqual([{ anchor: "levees-button", row: "W-FR-a4p7-aff-1", text: text("W-FR-a4p7-aff-1") }]);
+    expect(captionedTours(floodScripts, draft).scripts["tour-a4p5"]).toBe(floodScripts["tour-a4p5"]!.replace("pulse levees-button\n", "pulse levees-button\ncaption activity levees-button W-FR-a4p7-aff-1\n"));
+    const bothDraft = { ...FLOOD_CONTEXT, wording: FLOOD_CONTEXT.wording.map((r) => (r.id === "W-FR-a4p5-aff-1" || r.id === "W-FR-a4p7-aff-1" ? { ...r, status: "draft" as const } : r)) };
+    expect(approvedCaptions(bothDraft, "a4p5")).toEqual([]);
+    expect(captionedTours(floodScripts, bothDraft).scripts["tour-a4p5"]).toBe(floodScripts["tour-a4p5"]);
+    // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was the a4p5 row alone).
+    expect(approvedCaptions(FLOOD_CONTEXT, "a4p5")).toEqual([
+      { anchor: "levees-button", row: "W-FR-a4p5-aff-1", text: text("W-FR-a4p5-aff-1") },
+      { anchor: "levees-button", row: "W-FR-a4p7-aff-1", text: text("W-FR-a4p7-aff-1") },
+    ]);
+    expect(text("W-FR-a4p7-aff-1")).toBe("To try another plan, press Restart and move your levees.");
     const none = captionedTours(floodScripts, { ...FLOOD_CONTEXT, framing: undefined });
     expect(none.scripts).toBe(floodScripts);
     expect(captionedTours(floodScripts, null).scripts).toBe(floodScripts);
@@ -87,7 +102,7 @@ describe("the tour text with captions (tour=1 only)", () => {
 
   it("free text never passes the tour's check: a say, or a caption whose row is not the page's", () => {
     const base = FLOOD_PAGE_TOURS["tour-a4p5"]!;
-    const rows = new Set(["W-FR-a4p5-aff-1"]);
+    const rows = new Set(["W-FR-a4p5-aff-1", "W-FR-a4p7-aff-1"]); // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was the a4p5 row alone)
     for (const extra of ['say hazbot "To protect a place, press Levees."', "caption activity levees-button W-FR-a5p5-aff-1"]) {
       const r = parseScript(`${base}\n${extra}\n`, floodAdapter.vocabulary);
       expect(r.ok, extra).toBe(true);
@@ -130,11 +145,13 @@ describe("the tour draws its captions and dispatches nothing for them", () => {
     for (let i = 0; i < 5000; i++) await Promise.resolve();
   };
 
-  it("a4p5: the caption shows at the Levees step and is cleared when the tour finishes; no request is a caption", async () => {
+  // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was the a4p5 row's show alone): the two rows of the Levees step,
+  // in table order (the box adds the second to the first, tour-captions-box.test.ts).
+  it("a4p5: the two captions show at the Levees step and are cleared when the tour finishes; no request is a caption", async () => {
     const h = harness("a4p5");
     await settle();
     expect(h.tour.status().visits.map((v) => v.end)).toEqual(["finished"]);
-    expect(h.log).toEqual(["show levees-button W-FR-a4p5-aff-1", "clear the tour finished"]);
+    expect(h.log).toEqual(["show levees-button W-FR-a4p5-aff-1", "show levees-button W-FR-a4p7-aff-1", "clear the tour finished"]);
     expect(h.dispatched.map((r) => r.action.type)).toEqual(["lookAt", "pointAt", "pulse", "clearPulse", "goHome"]);
     expect(h.dispatched.some((r) => r.action.type === "caption")).toBe(false);
   });
