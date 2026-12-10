@@ -1,4 +1,4 @@
-From d295bb612126928a44670e05c7d0494788509c13 Mon Sep 17 00:00:00 2001
+From 7c73e06d9e86f95d515dbe96d3613063cf90abf4 Mon Sep 17 00:00:00 2001
 From: hazbot patches <hazbot-patches@invalid>
 Date: Thu, 1 Jan 2026 00:00:00 +0000
 Subject: [PATCH] species and models: our redrawn organisms
@@ -15,6 +15,8 @@ only the `imagePath` of the add buttons and the paths in the preload
 lists.
 
 No trait, def, rule, `useIf` or message changes.
+grass-rabbits-variation, which does not pass its rabbit species to the
+preloader, names the rabbits' three atlases in its own preload list.
 
 diff --git a/interactives/models/dam-plants-rabbits.coffee b/interactives/models/dam-plants-rabbits.coffee
 index c5d7e4c..83d7022 100644
@@ -336,7 +338,7 @@ index f54fa45..0bb5eb3 100644
  
  window.onload = ->
 diff --git a/interactives/models/grass-rabbits-variation.coffee b/interactives/models/grass-rabbits-variation.coffee
-index 2d24641..a186392 100644
+index 2d24641..edf1697 100644
 --- a/interactives/models/grass-rabbits-variation.coffee
 +++ b/interactives/models/grass-rabbits-variation.coffee
 @@ -25,21 +25,21 @@ window.model =
@@ -364,6 +366,16 @@ index 2d24641..a186392 100644
            traits: [
              new Trait {name: "roots", default:3 }
            ]
+@@ -93,6 +93,9 @@ window.model =
+ 
+ 
+   preload: [
++    "images/agents/rabbit-small.json",
++    "images/agents/rabbit-medium.json",
++    "images/agents/rabbit-big.json",
+     "images/environments/grass.jpg"
+   ]
+ 
 diff --git a/interactives/models/grass-variation.coffee b/interactives/models/grass-variation.coffee
 index 38ad698..cd59955 100644
 --- a/interactives/models/grass-variation.coffee
