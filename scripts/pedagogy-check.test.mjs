@@ -169,3 +169,22 @@ test('EC5: the 21 old lines print as EC2 saved them; G1, G3, G2, G4, G6 and G8 l
   want.forEach((w, i) => assert.ok(evo[i].startsWith(w), `${evo[i]} starts with ${w}`));
   assert.match(r.stdout, /pedagogy-check: \d+ check\(s\) passed, 0 skipped/);
 });
+
+// Plan 023, unit EC6: one new line, G13 naming triads-evo.json, ok; the old G13 line (wildfire and flood) is among the
+// 21 that print as EC2 saved them, and the line count grows by one for it.
+test('EC6: a G13 line names triads-evo.json, ok, after the old G13 line, which is unchanged', async () => {
+  const { readFileSync } = await import('node:fs');
+  const r = spawnSync('node', [CHECK, '--list'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const lines = r.stdout.split('\n');
+  const ec2 = readFileSync(path.join(path.dirname(CHECK), '..', 'docs', 'completion', '023-EC2.md'), 'utf8').split('\n');
+  const start = ec2.indexOf('ok   P0 register covers every scanned URL');
+  assert.deepEqual(lines.slice(0, 21), ec2.slice(start, start + 21));
+  const g13 = lines.filter((l) => /^\S+\s+G13 /.test(l));
+  assert.equal(g13.length, 2);
+  assert.ok(g13[0].startsWith('ok   G13 triads-wildfire.json and triads-flood.json:'), g13[0]);
+  assert.ok(lines.indexOf(g13[0]) < 21);
+  assert.ok(g13[1].startsWith('ok   G13 triads-evo.json:'), g13[1]);
+  assert.match(g13[1], /every claim record served by a triad or given a reason/);
+  assert.match(g13[1], /triads-evo\.ts and sign-wordings-evo\.ts are what the generators write/);
+});

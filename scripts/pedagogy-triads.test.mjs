@@ -445,3 +445,134 @@ test('an owner-approved leadsTo is kept verbatim, whatever its length', () => {
   find(d2, 'TR-F-05').positions.find((x) => x.statement === 'ST-F-026').leadsToApproval = { date: '2026-12-04' };
   has(checkTriads(d2, ctxF), /leadsToApproval has no date, by or how/);
 });
+
+// ---- Plan 023, unit EC6: Evolution Readiness's triads and sign wordings (triads-evo.json) ------------------------------
+// The ST-F- and ST-[WX]- cases above, for ST-E-: the same checkTriads through the curriculum's own context, and the
+// rules only Evolution Readiness has (checkEvoTriads).
+test('evo: the repository file passes; 26 triads serve all 44 claim records; SIMS is still wildfire and flood', async () => {
+  const { EVO_TRIADS, loadEvoContext, checkEvoTriads } = await import('./pedagogy-triads.mjs');
+  assert.deepEqual(Object.keys(SIMS), [W, F]);
+  const ctx = loadEvoContext();
+  const doc = JSON.parse(readRoot(EVO_TRIADS.triads));
+  assert.deepEqual(checkEvoTriads(doc, ctx), []);
+  assert.equal(ctx.claims.size, 44);
+  assert.equal(ctx.table.size, 49);
+  assert.equal(ctx.pages.length, 21);
+  assert.equal(ctx.settings.length, 12);
+  assert.equal(doc.triads.length, 26);
+  assert.deepEqual(doc.noTriad, []);
+  assert.deepEqual([...new Set(doc.triads.flatMap((t) => t.serves))].sort(), [...ctx.claims.keys()].sort());
+  assert.equal(doc.status, 'PROPOSED');
+  assert.ok(doc.triads.every((t) => t.approved === false));
+  for (const t of doc.triads) {
+    const st = t.positions.map((p) => p.stance);
+    assert.equal(st.filter((x) => x === 'target').length, 1, t.id);
+    assert.ok(st.includes('against'), t.id);
+    assert.ok(st.every((x) => ['target', 'against', 'beside', 'untestable'].includes(x)), t.id);
+  }
+  assert.deepEqual(doc.signWordings.map((w) => [w.id, w.for]), [['SW-E-030', 'ST-E-030'], ['SW-E-035', 'ST-E-035'], ['SW-E-036', 'ST-E-036'], ['SW-E-039', 'ST-E-039'], ['SW-E-043', 'ST-E-043']]);
+  for (const w of [...doc.signWordings, ...doc.proposals]) assert.deepEqual(firstPersonIn(w.words), [], w.id);
+});
+
+test('evo: the check catches an unserved claim, a copied wording, a wrong truth, all-true signs, the first person and a mechanism with no record', async () => {
+  const { EVO_TRIADS, loadEvoContext, checkEvoTriads } = await import('./pedagogy-triads.mjs');
+  const ctx = loadEvoContext();
+  const fresh = () => JSON.parse(readRoot(EVO_TRIADS.triads));
+  const tr = (d, id) => d.triads.find((t) => t.id === id);
+  const sign = (d, id, st) => tr(d, id).positions.find((p) => p.statement === st);
+
+  let d = fresh();
+  for (const t of d.triads) t.serves = t.serves.filter((x) => x !== 'ST-E-040');
+  has(checkEvoTriads(d, ctx), /G13 evo: claim record ST-E-040 has no triad and no stated reason/);
+
+  d = fresh();
+  tr(d, 'TR-E-01').notes.push(ctx.table.get('ST-E-001').words);
+  has(checkEvoTriads(d, ctx), /the wording of ST-E-001 is copied into the file; refer to it by id/);
+
+  d = fresh();
+  sign(d, 'TR-E-01', 'ST-E-004').truth = true;
+  has(checkEvoTriads(d, ctx), /TR-E-01: sign 2: ST-E-004 truth true differs from G1's record \(false\)/);
+
+  d = fresh(); // ST-E-001, 002 and 005 are all true in the model
+  tr(d, 'TR-E-01').positions[1] = { ...sign(d, 'TR-E-01', 'ST-E-002'), statement: 'ST-E-005', reveal: 'ST-E-005' };
+  has(checkEvoTriads(d, ctx), /TR-E-01: all three statements are true in the model/);
+
+  d = fresh();
+  d.signWordings[0].words = 'When my rabbit eats grass, that grass is gone.';
+  has(checkEvoTriads(d, ctx), /sign wording SW-E-030: words are in the first person \(my\)/);
+
+  d = fresh(); // ST-E-032 names a mechanism and is false in the model
+  delete sign(d, 'TR-E-20', 'ST-E-032').mechanism;
+  has(checkEvoTriads(d, ctx), /TR-E-20: sign 2: ST-E-032 names a mechanism: the sign must say how a run settles it/);
+
+  d = fresh();
+  tr(d, 'TR-E-19').fits.pages.push('a6p2'); // ST-E-028's reveal entry is offered on a6p1 only
+  has(checkEvoTriads(d, ctx), /TR-E-19: fits.pages has a6p2, but G3 does not list it as offering all of ST-E-028/);
+
+  d = fresh();
+  tr(d, 'TR-E-19').fits.pages = ['a2p9'];
+  has(checkEvoTriads(d, ctx), /fits.pages names "a2p9", not a evo page/);
+});
+
+test('evo: the rules of plan 023 D3 and D9: nothing approved, a target a rival and a companion, the reading bar, no "evolve" or "adapt"', async () => {
+  const { EVO_TRIADS, EVO_SIGN_BAR, loadEvoContext, checkEvoTriads } = await import('./pedagogy-triads.mjs');
+  assert.deepEqual(EVO_SIGN_BAR, { maxWords: 25, maxChars: 118 });
+  const ctx = loadEvoContext();
+  const fresh = () => JSON.parse(readRoot(EVO_TRIADS.triads));
+
+  let d = fresh();
+  d.triads[0].approved = true;
+  has(checkEvoTriads(d, ctx), /TR-E-01: "approved" must be false/);
+  d = fresh();
+  delete d.triads[3].approved;
+  has(checkEvoTriads(d, ctx), /TR-E-04: "approved" must be false/);
+  d = fresh();
+  d.status = 'APPROVED';
+  has(checkEvoTriads(d, ctx), /status is "APPROVED", not PROPOSED/);
+  d = fresh();
+  d.reviewed_by_owner = true;
+  has(checkEvoTriads(d, ctx), /reviewed_by_owner must be false/);
+
+  d = fresh(); // the rival made a second companion: ST-E-002 is true, so it may stand beside
+  const t = d.triads.find((x) => x.id === 'TR-E-26');
+  Object.assign(t.positions[1], { statement: 'ST-E-030', stance: 'beside', truth: true, endsAt: 'confirms-target', reveal: 'ST-E-030', signWords: { source: 'signWording', id: 'SW-E-030' } });
+  has(checkEvoTriads(d, ctx), /TR-E-26: wants a rival \(a sign with stance against\)/);
+
+  d = fresh();
+  d.signWordings[0].approved = true;
+  has(checkEvoTriads(d, ctx), /SW-E-030: "approved" must be false/);
+  d = fresh();
+  d.signWordings[0].words = Array.from({ length: 26 }, () => 'grass').join(' ') + '.';
+  has(checkEvoTriads(d, ctx), /SW-E-030: 26 words, more than 25/);
+  d = fresh();
+  d.signWordings[0].words = `${'a'.repeat(119)}.`;
+  has(checkEvoTriads(d, ctx), /SW-E-030: 120 characters, more than 118/);
+  d = fresh();
+  d.signWordings[0].words = 'A rabbit adapts when the grass is gone.';
+  has(checkEvoTriads(d, ctx), /SW-E-030: the words say "adapts"/);
+  d = fresh();
+  d.proposals[0].words = 'The plants evolve to live through the winter.';
+  has(checkEvoTriads(d, ctx), /PROP-E-R1: the words say "evolve"/);
+  d = fresh();
+  d.signWordings[0].id = 'SW-E-031';
+  for (const x of d.triads) for (const p of x.positions) if (p.signWords.id === 'SW-E-030') p.signWords.id = 'SW-E-031';
+  has(checkEvoTriads(d, ctx), /SW-E-031: the sign wording of ST-E-030 is named SW-E-030/);
+});
+
+test('evo: the sheet is written twice to identical bytes, equals the committed sheet, and says PROPOSED; the other sheets keep their bytes', async () => {
+  const { EVO_TRIADS } = await import('./pedagogy-triads.mjs');
+  const a = mkdtempSync(path.join(tmpdir(), 'triads-evo-a-')), b = mkdtempSync(path.join(tmpdir(), 'triads-evo-b-'));
+  assert.deepEqual(run({ outDir: a }).errors, []);
+  assert.deepEqual(run({ outDir: b }).errors, []);
+  const name = path.basename(EVO_TRIADS.sheet);
+  const sheet = readFileSync(path.join(a, name), 'utf8');
+  assert.equal(sheet, readFileSync(path.join(b, name), 'utf8'));
+  assert.equal(sheet, readRoot(EVO_TRIADS.sheet));
+  assert.match(sheet, /^# Family dispute triads: Evolution Readiness \(plan 023, unit EC6\)\n/);
+  assert.match(sheet, /Everything here is PROPOSED, NOT APPROVED \(plan 023 D3\)/);
+  assert.match(sheet, /Not reviewed by the owner\./);
+  assert.equal((sheet.match(/^Owner: keep \| change: \| drop$/gm) || []).length, 26);
+  assert.ok(!/^Owner: (keep|drop)$/m.test(sheet));
+  for (const s of Object.values(SIMS)) assert.equal(readFileSync(path.join(a, path.basename(s.sheet)), 'utf8'), readRoot(s.sheet));
+  assert.equal(readFileSync(path.join(a, path.basename(MAPPING_SHEET)), 'utf8'), readRoot(MAPPING_SHEET));
+});

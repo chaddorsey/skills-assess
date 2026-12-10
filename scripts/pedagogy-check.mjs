@@ -671,6 +671,17 @@ add('G4 dependencies-evo.json: the learning-point edges carried to claims, every
 add('G6 claim-map-evo.ts: the generated Evolution Readiness claims map is what the generator writes from claims-, reveal- and dependencies-evo.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-map-evo.ts'), () => G6.checkEvoCommitted());
 add('G8 claim-paths-evo.ts: the generated Evolution Readiness paths table is what the generator writes from dependencies-, triads- and claims-evo.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-paths-evo.ts'), () => G8.checkEvoCommitted());
 
+// Plan 023, unit EC6: the family's triads and sign wordings of Evolution Readiness (one new line; the lines above are
+// unchanged). The old G13 line iterates G13.SIMS, which Evolution Readiness does not join; this line runs checkTriads
+// through the curriculum's own context, the rules only it has, and the two generated tables' currency.
+const G13T = await import('./pedagogy-triads-table.mjs');
+const G13S = await import('./pedagogy-sign-wordings-table.mjs');
+add('G13 triads-evo.json: every claim record served by a triad or given a reason; each triad a target, a rival and a companion, "approved" false; statement ids in the table and never copied; the disagree rule; truth as G1; no sign in the first person; the mechanism rule; sign wordings and proposals PROPOSED, within the reading bar of plan 023 D9, shown to no student; triads-evo.ts and sign-wordings-evo.ts are what the generators write', () => has(STORE, 'authored', 'triads-evo.json'), () => [
+  ...G13.checkEvoTriads(readJson(path.join(ROOT, G13.EVO_TRIADS.triads)), G13.loadEvoContext()),
+  ...G13T.checkEvoCommitted(),
+  ...G13S.checkEvoCommitted(),
+]);
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {

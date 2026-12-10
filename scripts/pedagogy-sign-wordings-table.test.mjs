@@ -88,3 +88,44 @@ test('the generator fails on bad data: an unknown statement, the first person, t
 test('the rows the generator builds today render to the committed file', () => {
   assert.equal(render(build()), readFileSync(DEFAULT_OUT, 'utf8'));
 });
+
+// ---- Plan 023, unit EC6: Evolution Readiness's sign wordings (sign-wordings-evo.ts) ------------------------------------
+test('evo: sign-wordings-evo.ts is what the generator writes (two runs, identical bytes); sign-wordings.ts is unchanged by it', async () => {
+  const { EVO_TRIADS } = await import('./pedagogy-triads.mjs');
+  const { EVO_OUT, buildEvo, renderEvo, checkEvoCommitted } = await import('./pedagogy-sign-wordings-table.mjs');
+  const d = mkdtempSync(path.join(tmpdir(), 'sign-wordings-evo-'));
+  run(path.join(d, 'a.ts'));
+  run(path.join(d, 'b.ts'));
+  const a = readFileSync(path.join(d, 'a.evo.ts'), 'utf8');
+  assert.equal(a, readFileSync(path.join(d, 'b.evo.ts'), 'utf8'));
+  assert.equal(a, readFileSync(EVO_OUT, 'utf8'));
+  assert.deepEqual(readFileSync(path.join(d, 'a.ts')), readFileSync(DEFAULT_OUT));
+  assert.deepEqual(checkEvoCommitted(), []);
+  assert.match(a, /PROPOSED, NOT APPROVED \(plan 023 D3/);
+  const rows = buildEvo();
+  assert.equal(renderEvo(rows), a);
+  const doc = JSON.parse(read(EVO_TRIADS.triads));
+  assert.deepEqual(rows.map((r) => [r.id, r.words, r.from]), doc.signWordings.map((w) => [w.for, w.words, w.id]));
+  assert.deepEqual(rows.map((r) => r.id), ['ST-E-030', 'ST-E-035', 'ST-E-036', 'ST-E-039', 'ST-E-043']);
+  const cards = tableRows(read(EVO_TRIADS.table));
+  for (const r of rows) {
+    assert.deepEqual(firstPersonIn(r.words), [], r.id);
+    assert.notEqual(r.words, cards.get(r.id).words);
+    assert.ok(r.words.split(/\s+/).length <= 25 && r.words.length <= 118, r.id);
+  }
+});
+
+test('evo: an approved entry, the first person, the card wording, a statement outside the table and a second wording are refused', async () => {
+  const { EVO_TRIADS } = await import('./pedagogy-triads.mjs');
+  const { buildEvoSignWordings } = await import('./pedagogy-sign-wordings-table.mjs');
+  const cards = tableRows(read(EVO_TRIADS.table));
+  const w = (over = {}) => ({ id: 'SW-E-030', for: 'ST-E-030', words: 'When a rabbit eats grass, that grass is gone.', approved: false, ...over });
+  assert.deepEqual(buildEvoSignWordings({ signWordings: [w()] }, cards), [{ id: 'ST-E-030', words: 'When a rabbit eats grass, that grass is gone.', from: 'SW-E-030' }]);
+  assert.throws(() => buildEvoSignWordings({ signWordings: [w({ approved: true })] }, cards), /SW-E-030: "approved" is not false/);
+  assert.throws(() => buildEvoSignWordings({ signWordings: [w({ words: 'When my rabbit eats, the grass is gone.' })] }, cards), /first person \(my\)/);
+  assert.throws(() => buildEvoSignWordings({ signWordings: [w({ words: cards.get('ST-E-030').words })] }, cards), /identical to ST-E-030's card wording/);
+  assert.throws(() => buildEvoSignWordings({ signWordings: [w({ for: 'ST-F-002' })] }, cards), /ST-F-002 is not in the statement table/);
+  assert.throws(() => buildEvoSignWordings({ signWordings: [w(), w({ id: 'SW-E-A1' })] }, cards), /a second sign wording for ST-E-030/);
+  // A sign wording for a proposal is not a statement's: left out.
+  assert.deepEqual(buildEvoSignWordings({ signWordings: [w({ for: 'PROP-E-R1' })] }, cards), []);
+});

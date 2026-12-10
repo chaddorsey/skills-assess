@@ -99,7 +99,10 @@ export function edgesOf(short, deps, claimIds, awaiting = AWAITING_REVIEW) {
 
 const ids = (xs) => (Array.isArray(xs) ? xs.map(String) : []);
 
-export function triadsOf(short, triads) {
+// Plan 023, unit EC6 (was: triadsOf(short, triads), every sign wording required approved): `opts.proposedSignWordings`
+// lets a file whose every wording is PROPOSED (triads-evo.json, plan 023 D3) name its sign wordings; only buildEvoPaths
+// passes it, so wildfire's, flood's and the Lab's tables are built as before.
+export function triadsOf(short, triads, opts = {}) {
   const sw = new Map((triads.signWordings || []).map((w) => [w.id, w]));
   return (triads.triads || []).map((t) => {
     const positions = t.positions.map((p, i) => {
@@ -111,7 +114,7 @@ export function triadsOf(short, triads) {
       if (src === 'table') (signWords = 'table'), (wordsInTable = !p.proposed);
       else if (src === 'signWording') {
         const w = sw.get(p.signWords.id);
-        if (!w || w.approved !== true) throw new Error(`${short} triad ${t.id} position ${i}: sign wording ${p.signWords.id} is not approved`);
+        if (!w || (w.approved !== true && !opts.proposedSignWordings)) throw new Error(`${short} triad ${t.id} position ${i}: sign wording ${p.signWords.id} is not approved`);
         (signWords = 'sign-wording'), (wordsInTable = !p.proposed);
       } else if (src === 'proposal') (signWords = 'proposal'), (wordsInTable = false);
       else throw new Error(`${short} triad ${t.id} position ${i}: signWords source ${src}`);
@@ -394,7 +397,7 @@ export function buildEvoPaths(readFile = readRoot) {
   const claimIds = new Set(claims.claims.map((c) => c.id));
   const { edges, anyOf } = edgesOf(short, deps, claimIds, {});
   if (edges.some((e) => e.gates)) throw new Error(`${short}: an edge gates (every Evolution Readiness edge is order-only until the owner reviews it)`);
-  return { sim, edges, anyOf, triads: triadsOf(short, triads), noTriad: (triads.noTriad || []).map((n) => String(n.claim)), experienceMapping: experienceMappingOf(short, triads, deps) };
+  return { sim, edges, anyOf, triads: triadsOf(short, triads, { proposedSignWordings: true }), noTriad: (triads.noTriad || []).map((n) => String(n.claim)), experienceMapping: experienceMappingOf(short, triads, deps) };
 }
 
 export function renderEvo(paths) {
