@@ -1031,7 +1031,7 @@
   },
   {
    "id": "ST-E-010",
-   "text": "All the plants die in winter. Their kind lives on through the seeds they drop.",
+   "text": "Almost all the plants die in winter. Their kind lives on through the seeds they drop.",
    "knowledge": "K-LP-E-C5",
    "pages": [
     "lesson:E:a2p1",
@@ -1049,7 +1049,8 @@
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
    "inferred_from": "True in the model. The species is an annual (fixtures/evolution-readiness/species.json, varied-plants: IS_ANNUAL true, CAN_SEED true); the field environments stop protecting plants in fall and winter halves health each step (upstream/evolution-readiness/interactives/environments/sunlight-field.coffee, sunlight-mountain.coffee, water-field.coffee; upstream/evolution-readiness/vendor.js, BasicPlant.prototype.step); a seed dropped in fall waits for spring. On a2p1 the model's one message, shown at the first winter, says the same (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md, lines 61-68; not quoted in the statement). Test: run through a winter and watch the field empty and refill in spring.",
    "author": "i2",
-   "part_id": "TMP-i2-01"
+   "part_id": "TMP-i2-01",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
   },
   {
    "id": "ST-E-011",
@@ -1318,7 +1319,7 @@
   },
   {
    "id": "ST-E-024",
-   "text": "One plant or animal keeps the body it was born with. The group is what changes over many years.",
+   "text": "One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.",
    "knowledge": "K-LP-E-C8",
    "pages": [
     "lesson:E:a4p1",
@@ -1336,7 +1337,8 @@
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
    "inferred_from": "Activities 4, 8 and 9 (a4p1, a4p2, a8p1, a9p2): the same claim in three living systems. True in the models: a trait is set at birth and no rule changes leaf size, root size, rabbit size or colour afterwards (docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md: change comes by mutation of young; docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md: rules set survival and growth by water and roots, not the roots themselves; docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md: the rule sets a rabbit's chance of being seen from its colour, not its colour). Test: inspect one plant or rabbit with the information tool before and after the change, and compare with the chart of the whole group. In a9p2 the model silently adds rabbits (plan 023 BG9), which changes the group's counts but no single rabbit.",
    "author": "i4",
-   "part_id": "TMP-i4-04"
+   "part_id": "TMP-i4-04",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
   },
   {
    "id": "ST-E-025",
@@ -1365,8 +1367,7 @@
    "text": "A plant in the wrong box changes its roots to fit that box.",
    "misconception": "MC-E-individual-changes-to-fit",
    "pages": [
-    "lesson:E:a5p1",
-    "lesson:E:a5p2"
+    "lesson:E:a5p1"
    ],
    "responses": [
     "agree and support",
@@ -1378,7 +1379,8 @@
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
    "inferred_from": "Plan 023 section 2.2, strand \"Individual vs population\" (MN-02, with the need of MN-01), in the form a5p1 can test with the information tool. False in the model: nothing sets a living plant's `root size` (see TMP-i1-06); a wilted plant left in the wrong box stays wilted or dies (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, the \"wilted\" messages, lines 151-163). On a5p2 a young plant's root size can differ from its parent's by a fixed chance (0.3), but no plant's own root size changes (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md).",
    "author": "i1",
-   "part_id": "TMP-i1-11"
+   "part_id": "TMP-i1-11",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
   },
   {
    "id": "ST-E-027",
@@ -1405,8 +1407,7 @@
    "text": "A rabbit that goes too long without grass to eat will die.",
    "knowledge": "K-LP-E-C1",
    "pages": [
-    "lesson:E:a6p1",
-    "lesson:E:a6p2"
+    "lesson:E:a6p1"
    ],
    "responses": [
     "agree and support",
@@ -1418,7 +1419,8 @@
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
    "inferred_from": "Strand \"Food\" (plan 023 section 2.2). Settled by the model rule quoted in docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md (\"Hunger = round(100 - energy) ... above 99 the rabbit dies\"; rabbit-controllable.coffee lines 144-147) and by the model's own end messages in docs/sims/evolution-readiness/inputs/messages.json for rabbit-controllable and rabbit-controllable-multi (the model stops with a message when the rabbit has died for lack of food, or after 30 s alive on a6p1). Test: steer the rabbit away from grass and watch the hunger bar; then steer it to grass.",
    "author": "i3",
-   "part_id": "TMP-i3-01"
+   "part_id": "TMP-i3-01",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
   },
   {
    "id": "ST-E-029",
@@ -1653,27 +1655,6 @@
    "part_id": "TMP-i4-07"
   },
   {
-   "id": "ST-E-041",
-   "text": "What happened in one test can help tell what will happen in the next one.",
-   "knowledge": "K-LP-E-R1",
-   "pages": [
-    "lesson:E:a8p2",
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
-   ],
-   "responses": [
-    "agree and support",
-    "disagree and refute",
-    "wonder and test"
-   ],
-   "poser": "family",
-   "basis": "inferred",
-   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 8 (a8p2) and the open pages (a10p1, a10p2). On a8p2 the student can predict, from what building the dam did on a8p1, what removing it will do, and then watch (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md; the lesson file types a8p2 as forecasting). On a10p1 and a10p2 a result with hawks removed can be used to predict a run with foxes or rabbits removed (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md). Settled by whether a prediction written before a run matches the chart or graph after it; runs differ by chance, so a match is likely, not certain.",
-   "author": "i4",
-   "part_id": "TMP-i4-15"
-  },
-  {
    "id": "ST-E-042",
    "text": "On snow, a hawk catches brown rabbits more easily than white rabbits.",
    "knowledge": "K-LP-E-C14",
@@ -1773,7 +1754,6 @@
    "text": "A field keeps itself in balance, so no kind of animal there dies out.",
    "misconception": "MC-E-field-keeps-balance",
    "pages": [
-    "lesson:E:a9p2",
     "lesson:E:a10p1",
     "lesson:E:a10p2"
    ],
@@ -1787,7 +1767,8 @@
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
    "inferred_from": "Activities 9 and 10 (a9p2, a10p1, a10p2); plan 023 section 2.2, strand \"For the good of the kind\". False in the models: a kind can die out, and the models say so (docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 168-177 and 209-216: all the rabbits, all the animals, or all the hawks die; docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md and docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md: an end message follows a kind dying out that the student did not remove). Test: add rabbits with no grass, or hawks with no rabbits, or remove the rabbits from under the hawks. Model mechanism differs (plan 023 BG9): hidden rules and silent top-ups do hold numbers steady in many runs, so the idea looks true until a food is taken away.",
    "author": "i4",
-   "part_id": "TMP-i4-12"
+   "part_id": "TMP-i4-12",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
   },
   {
    "id": "ST-E-048",
