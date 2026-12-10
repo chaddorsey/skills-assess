@@ -651,7 +651,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
   - Browser: `er-shell` UNEDITED, writing `docs/completion/022-ER7-shots/`; on
     `hawk-rabbit-evolution` the spec's existing 404 check covers `snow-1 … snow-9`.
 
-### [ ] ER8 — graphs (Fable 5.2; one browser run)
+### [x] ER8 — graphs (Fable 5.2; one browser run)
 
 - **Files:** `shell/charts.js`, `shell/charts.css`, `shell/charts.test.ts`, `shell/tokens.css`
   (series colours, appended: `--er-series-<name>` for each name in `ER_GRAPH_SERIES`).
