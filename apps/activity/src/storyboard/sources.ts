@@ -17,13 +17,15 @@ import { shelf } from "../evidence/saved";
 import { RUN_CARD_WORD_IDS, peakKey, runCardWords, seriesPaths, tickLabel, xOf, yOf, type PlotBox } from "../features/run-cards";
 import { runLifecycleOf, runRecordOf, type RunsSim } from "../features/run-record";
 import { cardModel, runEndOf, savedPageLabel, type ShelfStory } from "../features/saved-runs";
-import type { ClaimSource, RunSource, RunView, StorySources, StoryWords } from "./types";
+import type { ClaimSource, RunSource, RunView, StorySources, StoryWords, ViewId } from "./types";
 import { ADD_WORDS } from "./add-button";
+import { MOMENT_WORDS, momentViewId, readMoments, storeMoment } from "./moments";
 
 // The unit's words until SB-E enters them in the wording store as draft rows (W-SB-*). Everything else shown here is
 // an approved word reused in its own sense: the face's graph labels, units and chips, and the pictures' captions.
 export const SOURCE_WORDS: StoryWords = {
   ...ADD_WORDS,
+  ...MOMENT_WORDS,
   "W-SB-stat-peak": "Highest",
   "W-SB-stat-peak-at": "at hour",
   // Amendment 1: the shown word for one step of a flood run's timeline (no approved row says "Hour").
@@ -53,6 +55,10 @@ export interface StorySourcesOptions {
   // Amendment 1: the simulation's views of one run (default `floodStoryViews`, built on the run-card face only).
   // SB-F adds wildfire's and the Lab's providers, and moment pictures from the replay.
   readonly views?: StoryViewsProvider;
+  // SB-F (Amendment 1, SB-D16): given, a replay this starts shows "Create a card from this moment" while paused; a
+  // press stores the picture (storyboard/moments.ts) and calls this with the item, the moment (the run's own time
+  // step: flood's hour) and the new view's id (`picture:moment:<step>`, now among the run's views).
+  readonly onCreateFromMoment?: (c: { item: string; moment: number; view: ViewId }) => void;
 }
 
 // Amendment 1: the seam a simulation supplies its views through. Given what the sources read of one saved item, it
@@ -62,7 +68,8 @@ export interface StoryViewsInput {
   // The face's facts, or null (no face, or its words may not be shown here).
   readonly facts: RunCardFaceFacts | null;
   // The stored pictures (content store), null where none.
-  readonly pictures: { readonly peak: string | null; readonly end: string | null };
+  // SB-F: `moments`, the pictures a replay took at a moment, ascending by step (storyboard/moments.ts).
+  readonly pictures: { readonly peak: string | null; readonly end: string | null; readonly moments?: readonly MomentPicture[] };
   // Whether the item is a run that ended by itself (its own picture is then "At the end", else "At the pause").
   readonly finished: boolean;
   // The face's words (approved rows W-NB-rc-*), or null when they may not be shown.
@@ -71,6 +78,7 @@ export interface StoryViewsInput {
   readonly word: (id: string) => string;
   readonly doc?: Document;
 }
+export interface MomentPicture { readonly step: number; readonly src: string }
 export type StoryViewsProvider = (input: StoryViewsInput) => { readonly views: readonly RunView[]; readonly timeline?: { readonly steps: number; readonly unit: string } };
 
 // The run's length in hours: the longest series' last hour, else the face's fixed x axis.
@@ -93,8 +101,19 @@ export function floodStoryViews(input: StoryViewsInput): ReturnType<StoryViewsPr
     if (saved.itemKind === "run") pic("picture:peak", pictures.peak, "W-NB-rc-pic-peak");
     pic("picture:end", pictures.end, input.finished ? "W-NB-rc-pic-end" : "W-NB-rc-pic-pause");
   }
+  views.push(...momentViews(pictures.moments ?? [], input.word, doc));
   const steps = facts ? timelineSteps(facts) : null;
   return steps !== null && steps > 0 ? { views, timeline: { steps, unit: input.word("W-SB-moment-unit") } } : { views };
+}
+
+// SB-F: one view per moment picture, `picture:moment:<step>`, labelled with the moment ("Hour 36"); any provider may
+// append these (a picture taken by the replay is the simulation's model as it stood, whatever the simulation).
+export function momentViews(moments: readonly MomentPicture[], word: (id: string) => string, doc?: Document): RunView[] {
+  return moments.map((m) => {
+    const id = momentViewId(m.step);
+    const label = `${word("W-SB-moment-unit")} ${m.step}`;
+    return { id, label, render: (host: HTMLElement) => void renderPicture(host, m.src, label, `moment:${m.step}`, doc ?? host.ownerDocument) };
+  });
 }
 
 // ---- Pure ----------------------------------------------------------------------------------------------------------
@@ -249,7 +268,7 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
   const pageLabel = (page: string | null): string => savedPageLabel(o.sim.pages, page);
 
   // Pictures, read once per item from the content store; a read that lands tells the subscribers.
-  const pictures = new Map<string, { peak: string | null; end: string | null }>();
+  const pictures = new Map<string, { peak: string | null; end: string | null; moments: MomentPicture[] }>();
   const loading = new Set<string>();
   const listeners = new Set<() => void>();
   let queued = false;
@@ -266,9 +285,9 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
     const content = o.shelf?.content;
     if (!content || pictures.has(item) || loading.has(item)) return;
     loading.add(item);
-    void Promise.all([content.get(peakKey(item), "picture"), content.get(item, "picture")])
-      .then(([peak, end]) => pictures.set(item, { peak: str(peak), end: str(end) }))
-      .catch(() => pictures.set(item, { peak: null, end: null }))
+    void Promise.all([content.get(peakKey(item), "picture"), content.get(item, "picture"), readMoments(content, item)])
+      .then(([peak, end, moments]) => pictures.set(item, { peak: str(peak), end: str(end), moments }))
+      .catch(() => pictures.set(item, { peak: null, end: null, moments: [] }))
       .finally(() => {
         loading.delete(item);
         notify();
@@ -289,7 +308,7 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
       }
     }
     load(saved.item);
-    const pics = pictures.get(saved.item) ?? { peak: null, end: null };
+    const pics = pictures.get(saved.item) ?? { peak: null, end: null, moments: [] };
     const shown = viewsOf({ saved, facts, pictures: pics, finished: model.status === "finished", faceWord: faceWords ? faceWords.word : null, word, ...(o.doc ? { doc: o.doc } : {}) });
     return {
       item: saved.item,
@@ -336,7 +355,32 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
       const saved = onShelf(entries).find((s) => s.item === item);
       if (!saved || saved.page !== o.page || !o.shelf?.canReplay(item)) return;
       o.onBeforeReplay?.();
-      o.shelf.replay(item);
+      const shelf = o.shelf;
+      const made = o.onCreateFromMoment;
+      if (!made) {
+        shelf.replay(item);
+        return;
+      }
+      // SB-F: "Create a card from this moment": the picture kept, the item's pictures read again, then the card.
+      shelf.replay(item, {
+        moment: {
+          label: word("W-SB-create-from-moment"),
+          failed: word("W-SB-moment-failed"),
+          create: async ({ step, picture }) => {
+            try {
+              await storeMoment(shelf.content, item, step, picture);
+            } catch {
+              return false;
+            }
+            // Known at once (the card is inserted now), not after a read.
+            const had = pictures.get(item);
+            if (had) pictures.set(item, { ...had, moments: [...had.moments.filter((m) => m.step !== step), { step, src: picture }].sort((x, y) => x.step - y.step) });
+            notify();
+            made({ item, moment: step, view: momentViewId(step) });
+            return true;
+          },
+        },
+      });
     },
     subscribe(fn) {
       listeners.add(fn);
