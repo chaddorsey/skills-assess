@@ -1,0 +1,193 @@
+// @vitest-environment jsdom
+// Plan 025, unit SB-D (docs/completion/025-SBD.md): the storyboard's sources (storyboard/sources.ts) over a flood record
+// and the real shelf (features/saved-runs.ts), as features/run-cards.test.ts mounts it.
+import type { EvidenceEntry, SavedEntry, SimPage, ThinkingEntry } from "@hazbot/contracts";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createMemoryContent, type ContentStore } from "../evidence/content";
+import { planNewClaim } from "../evidence/claims";
+import { createRecord, type EvidenceRecord } from "../evidence/record";
+import type { EvidenceStore } from "../evidence/store";
+import { timeCourseDraft } from "../evidence/time-course";
+import { FLOOD_PAGES, floodAdapter } from "../sims/flooding-model/adapter";
+import { floodRunRecord } from "../sims/flooding-model/run-record";
+import { floodRunCardFace } from "../sims/flooding-model/run-card-face";
+import type { FeatureContext } from "../main";
+import { peakKey } from "../features/run-cards";
+import { mountSavedRuns, type CapturePort, type ShelfStory } from "../features/saved-runs";
+import { createStorySources, renderGraph, runStats, seriesPeak, SOURCE_WORDS, statValue } from "./sources";
+
+let clock = 1_000;
+let record: EvidenceRecord;
+const store = (): EvidenceStore => ({ persisted: true, load: () => [], append: () => undefined });
+const ev = (name: string, data: unknown = {}) => record.appendStreamEvent({ name, data, at: clock })!;
+const settle = async (): Promise<void> => {
+  for (let i = 0; i < 8; i++) await new Promise((r) => setTimeout(r, 0));
+};
+const STARTED = (rain: string) => ({ rainIntensity: rain, stormDuration: 3, startingWaterLevel: "medium", simulationLength: 14, presetName: "past", activeTimePeriod: "past", levees: [] });
+const series = (peak: number, n = 40) => ({
+  points: n,
+  holes: 0,
+  nonFinite: 0,
+  area: Array.from({ length: n }, (_, h) => Math.round(peak * Math.sin((Math.PI * h) / (n - 1)) * 1000) / 1000),
+  gauges: [0, 1, 2].map((g) => Array.from({ length: n }, (_, h) => 5 + g + h / 10)),
+});
+const sim = { ...floodAdapter, runRecord: { ...floodRunRecord, card: { ...floodRunRecord.card, face: floodRunCardFace } }, pages: { list: FLOOD_PAGES as readonly SimPage[], query: floodAdapter.pages.query } };
+
+beforeEach(() => {
+  document.body.replaceChildren();
+  clock = 1_000;
+  record = createRecord({ store: store(), now: () => (clock += 1000), sessionId: "s1" });
+  record.setRung("a2p6");
+});
+
+function mountShelf(search = "notebook=1"): { story: ShelfStory; content: ContentStore } {
+  const root = document.createElement("main");
+  document.body.append(root);
+  const nb = document.createElement("section");
+  nb.className = "notebook";
+  root.append(nb);
+  let shots = 0;
+  const capture: CapturePort = { register: () => true, take: async () => ({ ok: true, picture: `data:image/jpeg;base64,SHOT${++shots}`, width: 480, height: 318, differing: 0.6 }) };
+  const ctx = { sim, surface: { root, thinking: root }, frame: document.createElement("iframe"), host: { subscribeState: () => () => undefined, subscribeHello: () => () => undefined }, debug: {} } as unknown as FeatureContext;
+  const content = createMemoryContent("flooding-model");
+  const feature = mountSavedRuns(ctx, record, capture, { content, search, host: nb })!;
+  return { story: feature.story, content };
+}
+
+async function pausedRun(rain: string, peak: number): Promise<string> {
+  const start = ev("SimulationStarted", STARTED(rain));
+  const stop = ev("SimulationStopped", {});
+  record.append(timeCourseDraft(stop.seq, series(peak), "pause"));
+  await settle();
+  document.querySelector<HTMLButtonElement>('[data-testid="saved-runs-save-run"]')!.click();
+  await settle();
+  document.querySelector<HTMLInputElement>('[data-testid="saved-card-note-input"]')?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  await settle();
+  ev("SimulationEnded", { reason: "SimulationRestarted" });
+  ev("SimulationRestarted");
+  await settle();
+  return `run:s1:${start.seq}`;
+}
+
+const newClaim = (text: string): ThinkingEntry => record.append(planNewClaim(record.entries(), { text, evidence: [] })!) as ThinkingEntry;
+
+describe("SB-D pure", () => {
+  it("the peak of a series and its hour; values in words", () => {
+    expect(seriesPeak([null, 1, 5, 5, 2])).toEqual({ value: 5, hour: 2 });
+    expect(seriesPeak([null, null])).toBeNull();
+    expect(seriesPeak(null)).toBeNull();
+    expect(statValue(1799.6)).toBe("1800");
+    expect(statValue(13.64)).toBe("13.6");
+    expect(statValue(15)).toBe("15");
+  });
+  it("stats: each chip as label/value, then each graph's highest value, unit and hour (approved words + W-SB-* defaults)", () => {
+    const facts = {
+      graphs: [{ id: "area", label: "Flood area", unit: "acres", yMax: 3400, yTicks: [0, 1700, 3400], xMaxHours: 336, series: [0, 900, 1800.2, 1000], stage: null }],
+      chips: [{ id: "rain", text: "Rain: heavy" }],
+      sort: {},
+      filter: {},
+    };
+    const w = (id: string) => SOURCE_WORDS[id]!;
+    expect(runStats(facts, w)).toEqual([
+      { label: "Rain", value: "heavy" },
+      { label: "Flood area", value: "Highest 1800 acres at hour 2" },
+    ]);
+  });
+  it("a graph fills its host: a viewBox of the host's size, fixed axes, ticks, the line and the stage", () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const svg = renderGraph(host, { id: "gauge1", label: "Gauge 1", unit: "feet", yMax: 34, yTicks: [0, 17, 34], xMaxHours: 336, series: [1, 2, 40], stage: { value: 13.6, color: "#FF9900" } });
+    expect(host.firstElementChild).toBe(svg);
+    expect(svg.getAttribute("viewBox")).toBe("0 0 320 200");
+    expect(svg.style.width).toBe("100%");
+    expect([...svg.querySelectorAll('[data-testid="story-graph-tick"]')].map((t) => t.textContent)).toEqual(["0", "17", "34"]);
+    expect(svg.querySelector('[data-testid="story-graph-unit"]')!.textContent).toBe("feet");
+    expect(svg.querySelector('[data-testid="story-graph-stage"]')!.getAttribute("stroke")).toBe("#FF9900");
+    expect(svg.querySelectorAll('[data-testid="story-graph-line"]').length).toBe(1);
+  });
+});
+
+describe("SB-D sources over a flood record and the shelf", () => {
+  it("runs: every saved item, its label, chips, stats, views in order (graphs, then the pictures), never replayable here without a reproducible save", async () => {
+    const { story, content } = mountShelf();
+    const heavy = await pausedRun("heavy", 1800);
+    const light = await pausedRun("light", 120);
+    await content.put(peakKey(heavy), "picture", "data:image/jpeg;base64,PEAK");
+    const s = createStorySources({ record, sim, page: "a2p6", search: "notebook=1", shelf: story });
+    const fired = vi.fn();
+    s.subscribe(fired);
+    expect(s.runs().map((r) => r.item)).toEqual([light, heavy]);
+    await settle();
+    expect(fired).toHaveBeenCalled();
+    const r = s.run(heavy)!;
+    expect(r.label).toBe("Run 1, Activity 2, page 6");
+    expect(r.chips.map((c) => c.text)).toEqual(["Rain: heavy", "Storm: long", "Water: medium", "Map: past"]);
+    expect(r.stats[0]).toEqual({ label: "Rain", value: "heavy" });
+    expect(r.stats.find((x) => x.label === "Flood area")!.value).toBe("Highest 1799 acres at hour 19");
+    expect(r.views.map((v) => v.id)).toEqual(["graph:area", "graph:gauge1", "graph:gauge2", "graph:gauge3", "picture:peak", "picture:end"]);
+    expect(r.views.map((v) => v.label).slice(-2)).toEqual(["At the peak", "At the pause"]);
+    expect(r.canReplay).toBe(false);
+    const host = document.createElement("div");
+    r.views.at(-2)!.render(host);
+    const img = host.querySelector("img")!;
+    expect(img.getAttribute("src")).toBe("data:image/jpeg;base64,PEAK");
+    expect(img.alt).toBe("At the peak");
+    expect(img.style.objectFit).toBe("cover");
+    // The light run has no picture at the peak: its views skip it.
+    expect(s.run(light)!.views.map((v) => v.id)).not.toContain("picture:peak");
+    expect(s.run("run:s1:999")).toBeNull();
+  }, 15_000);
+
+  it("claims: every statement of every page, latest version, its cited saved items, where in words; the record is never written", async () => {
+    const { story } = mountShelf();
+    const item = await pausedRun("heavy", 1800);
+    record.setRung("a1p7");
+    const old = newClaim("Rain matters");
+    record.setRung("a2p6");
+    const mine = newClaim("More rain, more flooding");
+    record.append({ kind: "attachment", op: "attach", item, stance: "supports", thinkingSeq: mine.seq } as never);
+    record.append(planNewClaim(record.entries(), { text: "   ", evidence: [] }) ?? ({ kind: "session" } as never));
+    const n = record.entries().length;
+    const s = createStorySources({ record, sim, page: "a2p6", search: "notebook=1", shelf: story });
+    const cs = s.claims();
+    expect(cs.map((c) => c.ref)).toEqual([mine.claim, old.claim]);
+    expect(s.claim(mine.claim!)).toEqual({ ref: mine.claim, text: "More rain, more flooding", state: "claim", runs: [item], where: "Activity 2, page 6" });
+    expect(s.claim(old.claim!)!.where).toBe("Activity 1, page 7");
+    expect(s.claim("claim-99")).toBeNull();
+    s.runs();
+    await settle();
+    expect(record.entries().length).toBe(n);
+  }, 15_000);
+
+  it("replay: only a run of this page that the shelf can replay; onBeforeReplay first, then the shelf's own replay", async () => {
+    const { story } = mountShelf();
+    const item = await pausedRun("heavy", 1800);
+    const order: string[] = [];
+    const shelf: ShelfStory = { content: story.content, canReplay: () => true, replay: (i) => (order.push(`replay ${i}`), true) };
+    const here = createStorySources({ record, sim, page: "a2p6", search: "notebook=1", shelf, onBeforeReplay: () => order.push("slide out") });
+    expect(here.run(item)!.canReplay).toBe(true);
+    here.replay(item);
+    expect(order).toEqual(["slide out", `replay ${item}`]);
+    const elsewhere = createStorySources({ record, sim, page: "a2p1", search: "notebook=1", shelf, onBeforeReplay: () => order.push("slide out") });
+    expect(elsewhere.run(item)!.canReplay).toBe(false);
+    elsewhere.replay(item);
+    expect(order.length).toBe(2);
+  }, 15_000);
+
+  it("subscribe: one call per burst of record changes; unsubscribed, none", async () => {
+    mountShelf();
+    const s = createStorySources({ record, sim, page: "a2p6", search: "notebook=1" });
+    const fn = vi.fn();
+    const off = s.subscribe(fn);
+    newClaim("a");
+    newClaim("b");
+    await Promise.resolve();
+    expect(fn).toHaveBeenCalledTimes(1);
+    off();
+    newClaim("c");
+    await Promise.resolve();
+    expect(fn).toHaveBeenCalledTimes(1);
+    const entries: readonly EvidenceEntry[] = record.entries();
+    expect(entries.filter((e) => (e as SavedEntry).kind === "saved").length).toBe(0);
+  });
+});

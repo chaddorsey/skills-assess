@@ -1,0 +1,299 @@
+// Plan 025, unit SB-D (docs/plans/2026-12-10-025-feat-storyboard-plan.md, SB-D1, D7, D12, D13;
+// docs/completion/025-SBD.md): the storyboard's sources (storyboard/types.ts `StorySources`), read from what the page
+// already has: the evidence record (READ only; nothing here appends), the curriculum's pages, the simulation's run-card
+// face (evidence/run-card-face.ts), the content store's pictures and the shelf's replay (features/saved-runs.ts
+// `ShelfStory`). It names no simulation (SB-D13): a curriculum whose simulation has no face has runs with no views.
+//
+// References:
+//  - a claim's `ref` is its statement id, `claim-<n>` (evidence/claims.ts; unique in the record, the same on every
+//    page of the curriculum, kept across edits: the latest version is read);
+//  - a run's `item` is the saved item's id (evidence/saved.ts `itemIdOf`: `run:<session>:<startedSeq>` for a run,
+//    `moment:<session>:<startedSeq>:<pausedSeq>` for a moment), the id the shelf and the content store use.
+import type { EvidenceEntry, SavedEntry, ScaffoldWordRow } from "@hazbot/contracts";
+import { claimEvidence, claimsOf } from "../evidence/claims";
+import type { RunCardFace, RunCardFaceFacts, RunCardGraph } from "../evidence/run-card-face";
+import { deriveRunCores } from "../evidence/runs";
+import { shelf } from "../evidence/saved";
+import { RUN_CARD_WORD_IDS, peakKey, runCardWords, seriesPaths, tickLabel, yOf, type PlotBox } from "../features/run-cards";
+import { runLifecycleOf, runRecordOf, type RunsSim } from "../features/run-record";
+import { cardModel, runEndOf, savedPageLabel, type ShelfStory } from "../features/saved-runs";
+import type { ClaimSource, RunSource, RunView, StorySources, StoryWords } from "./types";
+import { ADD_WORDS } from "./add-button";
+
+// The unit's words until SB-E enters them in the wording store as draft rows (W-SB-*). Everything else shown here is
+// an approved word reused in its own sense: the face's graph labels, units and chips, and the pictures' captions.
+export const SOURCE_WORDS: StoryWords = {
+  ...ADD_WORDS,
+  "W-SB-stat-peak": "Highest",
+  "W-SB-stat-peak-at": "at hour",
+};
+
+export interface StorySourcesOptions {
+  // The evidence record (read only).
+  readonly record: { entries(): readonly EvidenceEntry[]; subscribe(listener: (entry: EvidenceEntry) => void): () => void };
+  // The page's simulation (FeatureContext `sim`): its pages (the labels, each page's params), its `runRecord` member
+  // (the face) and its run lifecycle (the run numbers a claim cites).
+  readonly sim: RunsSim & { readonly pages: { readonly list: readonly unknown[]; readonly retired?: Readonly<Record<string, string>> } };
+  // The page open now (its id): only its runs can be replayed (SB-D12).
+  readonly page: string;
+  // The page's search (which face words may be shown).
+  readonly search: string;
+  // The shelf's read (features/saved-runs.ts `SavedRuns.story`): the pictures and the replay. Absent: no pictures, no
+  // replay.
+  readonly shelf?: ShelfStory | null;
+  // Called first by `replay` (the shell slides out).
+  readonly onBeforeReplay?: () => void;
+  // A shown word by id for the W-SB-* words (default SOURCE_WORDS).
+  readonly word?: (id: string) => string;
+  // The wording rows of the face's words (default contracts NOTEBOOK_WORDS); a test passes its own.
+  readonly rows?: readonly ScaffoldWordRow[];
+  readonly doc?: Document;
+}
+
+// ---- Pure ----------------------------------------------------------------------------------------------------------
+
+// A value in words: whole above 100, else to one decimal (a trailing ".0" dropped).
+export const statValue = (v: number): string => (Math.abs(v) >= 100 ? String(Math.round(v)) : tickLabel(Math.round(v * 10) / 10));
+
+// The highest value of a series and the first hour it is reached, or null with no finite value.
+export function seriesPeak(series: readonly (number | null)[] | null): { readonly value: number; readonly hour: number } | null {
+  if (!series) return null;
+  let best: { value: number; hour: number } | null = null;
+  series.forEach((v, hour) => {
+    if (v !== null && Number.isFinite(v) && (best === null || v > best.value)) best = { value: v, hour };
+  });
+  return best;
+}
+
+// The stats of a run: each chip as label/value ("Rain: heavy" -> Rain | heavy), then per graph its peak
+// ("Flood area" | "Highest 1800 acres at hour 20").
+export function runStats(facts: RunCardFaceFacts, word: (id: string) => string): { label: string; value: string }[] {
+  const out: { label: string; value: string }[] = [];
+  for (const c of facts.chips) {
+    const i = c.text.indexOf(": ");
+    out.push(i > 0 ? { label: c.text.slice(0, i), value: c.text.slice(i + 2) } : { label: c.text, value: "" });
+  }
+  for (const g of facts.graphs) {
+    const p = seriesPeak(g.series);
+    if (p) out.push({ label: g.label, value: `${word("W-SB-stat-peak")} ${statValue(p.value)} ${g.unit} ${word("W-SB-stat-peak-at")} ${p.hour}` });
+  }
+  return out;
+}
+
+// The saved items a statement cites, in order: its run slot's runs (by the record's run number, as the claim cards'
+// chips read them) then its attached items; only items on the shelf, each once.
+export function claimItems(entries: readonly EvidenceEntry[], claim: string, onShelf: readonly SavedEntry[], sim: RunsSim): string[] {
+  const ev = claimEvidence(entries, claim);
+  const out: string[] = [];
+  const push = (item: string | undefined): void => {
+    if (item !== undefined && !out.includes(item) && onShelf.some((s) => s.item === item)) out.push(item);
+  };
+  if (ev.runs.length > 0) {
+    const starts = new Map(deriveRunCores(entries, runLifecycleOf(sim)).map((r) => [r.core.run, r.core.startedSeq]));
+    for (const n of ev.runs) {
+      const start = starts.get(n);
+      push(onShelf.find((s) => s.itemKind === "run" && s.startedSeq === start)?.item);
+    }
+  }
+  for (const i of ev.items) push(i.item);
+  return out;
+}
+
+// ---- DOM: a graph that fills its host ------------------------------------------------------------------------------
+
+const SVG = "http://www.w3.org/2000/svg";
+
+// Draws the graph on its FIXED axes (features/run-cards.ts `seriesPaths`, `yOf`, as the run card's thumbnail) into an
+// SVG whose viewBox is the host's own size in px, so lines and words are crisp at any size; redrawn when the host is
+// resized.
+export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = host.ownerDocument): SVGSVGElement {
+  const svg = doc.createElementNS(SVG, "svg");
+  const attr = (n: Element, a: Record<string, string>): void => {
+    for (const [k, v] of Object.entries(a)) n.setAttribute(k, v);
+  };
+  attr(svg, { class: "story-graph", role: "img", "aria-label": g.label, "data-testid": "story-graph", "data-graph": g.id, "data-y-max": String(g.yMax), preserveAspectRatio: "none" });
+  svg.style.display = "block";
+  svg.style.width = "100%";
+  svg.style.height = "100%";
+  const draw = (): void => {
+    const w = Math.max(120, Math.round(host.clientWidth || 320));
+    const h = Math.max(80, Math.round(host.clientHeight || 200));
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.replaceChildren();
+    const font = Math.max(10, Math.min(14, Math.round(h / 16)));
+    const box: PlotBox = { x: font * 3.4, y: font * 1.8, w: w - font * 3.4 - 10, h: h - font * 1.8 - 10 };
+    const add = (tag: string, a: Record<string, string>, text?: string): void => {
+      const n = doc.createElementNS(SVG, tag);
+      attr(n, a);
+      if (text !== undefined) n.textContent = text;
+      svg.append(n);
+    };
+    add("rect", { x: String(box.x), y: String(box.y), width: String(box.w), height: String(box.h), fill: "#fff" });
+    for (const t of g.yTicks) {
+      const y = yOf(t, g.yMax, box).toFixed(1);
+      add("line", { x1: String(box.x - 4), x2: String(box.x + box.w), y1: y, y2: y, stroke: t === 0 ? "#5a5147" : "rgba(90,81,71,0.22)", "stroke-width": t === 0 ? "1.2" : "1" });
+      add("text", { x: String(box.x - 6), y, "text-anchor": "end", "dominant-baseline": "middle", "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#3c352d", "data-testid": "story-graph-tick" }, tickLabel(t));
+    }
+    add("line", { x1: String(box.x), x2: String(box.x), y1: String(box.y), y2: String(box.y + box.h), stroke: "#5a5147", "stroke-width": "1.2" });
+    add("text", { x: String(box.x), y: String(box.y - font * 0.6), "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#6b6157", "data-testid": "story-graph-unit" }, g.unit);
+    if (g.stage) {
+      const y = yOf(g.stage.value, g.yMax, box).toFixed(1);
+      add("line", { x1: String(box.x), x2: String(box.x + box.w), y1: y, y2: y, stroke: g.stage.color, "stroke-width": "1.5", "stroke-dasharray": "6 4", "data-testid": "story-graph-stage" });
+    }
+    if (g.series) for (const p of seriesPaths(g.series, g.yMax, g.xMaxHours, box).paths) add("polyline", { points: p, fill: "none", stroke: "#2f7fd1", "stroke-width": "2.5", "stroke-linejoin": "round", "data-testid": "story-graph-line" });
+  };
+  draw();
+  host.replaceChildren(svg);
+  const RO = (doc.defaultView as (Window & { ResizeObserver?: typeof ResizeObserver }) | null)?.ResizeObserver;
+  if (RO) {
+    let last = `${host.clientWidth}x${host.clientHeight}`;
+    const ro = new RO(() => {
+      if (!svg.isConnected) return ro.disconnect();
+      const now = `${host.clientWidth}x${host.clientHeight}`;
+      if (now === last) return;
+      last = now;
+      draw();
+    });
+    ro.observe(host);
+  }
+  return svg;
+}
+
+// A picture that fills its host (object-fit: cover), cropped to the terrain as the run card's map is.
+export function renderPicture(host: HTMLElement, src: string, alt: string, which: string, doc: Document = host.ownerDocument): HTMLImageElement {
+  const img = doc.createElement("img");
+  img.src = src;
+  img.alt = alt;
+  img.dataset.testid = "story-picture";
+  img.dataset.picture = which;
+  img.draggable = false;
+  img.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-view-box:inset(17% 7% 11% 7%);";
+  host.replaceChildren(img);
+  return img;
+}
+
+// ---- The sources ---------------------------------------------------------------------------------------------------
+
+const WATCHED: ReadonlySet<string> = new Set(["thinking", "attachment", "saved", "unsaved", "time-course", "student-event", "session", "rung", "replay", "claim-attached", "claim-detached"]);
+
+export function createStorySources(o: StorySourcesOptions): StorySources {
+  const word = o.word ?? ((id: string) => SOURCE_WORDS[id] ?? id);
+  const member = runRecordOf(o.sim);
+  const face: RunCardFace | null = member?.card.face ?? null;
+  const faceWords = face ? runCardWords(o.search, [...RUN_CARD_WORD_IDS, ...face.wordIds], o.rows) : null;
+  const pageParams = (page: string | null): Readonly<Record<string, string>> | null => {
+    const id = o.sim.pages.retired?.[page ?? ""] ?? page;
+    return (o.sim.pages.list.find((x) => (x as { id?: unknown }).id === id) as { params?: Readonly<Record<string, string>> } | undefined)?.params ?? null;
+  };
+  const pageLabel = (page: string | null): string => savedPageLabel(o.sim.pages, page);
+
+  // Pictures, read once per item from the content store; a read that lands tells the subscribers.
+  const pictures = new Map<string, { peak: string | null; end: string | null }>();
+  const loading = new Set<string>();
+  const listeners = new Set<() => void>();
+  let queued = false;
+  const notify = (): void => {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      for (const fn of [...listeners]) fn();
+    });
+  };
+  const str = (x: { value: unknown } | null): string | null => (typeof x?.value === "string" ? x.value : null);
+  const load = (item: string): void => {
+    const content = o.shelf?.content;
+    if (!content || pictures.has(item) || loading.has(item)) return;
+    loading.add(item);
+    void Promise.all([content.get(peakKey(item), "picture"), content.get(item, "picture")])
+      .then(([peak, end]) => pictures.set(item, { peak: str(peak), end: str(end) }))
+      .catch(() => pictures.set(item, { peak: null, end: null }))
+      .finally(() => {
+        loading.delete(item);
+        notify();
+      });
+  };
+
+  const onShelf = (entries: readonly EvidenceEntry[]): SavedEntry[] => [...shelf(entries)].reverse().filter((s) => s.frame === undefined);
+
+  const runOf = (entries: readonly EvidenceEntry[], saved: SavedEntry): RunSource => {
+    const model = cardModel(entries, saved, null, { loadSeq: 0, liveStartedSeq: null, pageLabel, timeOf: (at) => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), sim: o.sim });
+    let facts: RunCardFaceFacts | null = null;
+    if (face && faceWords) {
+      const end = saved.itemKind === "run" ? runEndOf(entries, saved.startedSeq, runLifecycleOf(o.sim)) : null;
+      try {
+        facts = face.facts({ entries, saved, endSeq: end && end.kind !== "open" ? end.endSeq : null, pageParams: pageParams(saved.page), word: faceWords.word });
+      } catch {
+        facts = null;
+      }
+    }
+    load(saved.item);
+    const pics = pictures.get(saved.item) ?? { peak: null, end: null };
+    const views: RunView[] = (facts?.graphs ?? []).map((g) => ({ id: `graph:${g.id}`, label: g.label, render: (host: HTMLElement) => void renderGraph(host, g, o.doc) }));
+    if (faceWords) {
+      // The item's own picture is "At the end" for a run that ended by itself, else "At the pause" (as the run card).
+      const endWord = model.status === "finished" ? "W-NB-rc-pic-end" : "W-NB-rc-pic-pause";
+      const pic = (id: string, src: string | null, wordId: string): void => {
+        if (src) views.push({ id, label: faceWords.word(wordId), render: (host) => void renderPicture(host, src, faceWords.word(wordId), id.slice(8), o.doc) });
+      };
+      if (saved.itemKind === "run") pic("picture:peak", pics.peak, "W-NB-rc-pic-peak");
+      pic("picture:end", pics.end, endWord);
+    }
+    return {
+      item: saved.item,
+      label: model.pageLabel ? `${model.title}, ${model.pageLabel}` : model.title,
+      chips: facts ? facts.chips.map((c) => ({ id: c.id, text: c.text })) : [],
+      stats: facts ? runStats(facts, word) : [],
+      views,
+      canReplay: saved.page === o.page && (o.shelf?.canReplay(saved.item) ?? false),
+    };
+  };
+
+  const claimOf = (entries: readonly EvidenceEntry[], items: readonly SavedEntry[], c: ReturnType<typeof claimsOf>[number]): ClaimSource => ({
+    ref: c.claim,
+    text: c.latest.text,
+    state: c.form === "think" ? "think" : "claim",
+    runs: claimItems(entries, c.claim, items, o.sim),
+    where: c.page === null ? "" : pageLabel(c.page),
+  });
+  const allClaims = (): ClaimSource[] => {
+    const entries = o.record.entries();
+    const items = onShelf(entries);
+    // Newest first, as the notebook lists them; a statement emptied of its words is left out.
+    return claimsOf(entries)
+      .reverse()
+      .filter((c) => c.latest.text.trim() !== "")
+      .map((c) => claimOf(entries, items, c));
+  };
+
+  return {
+    claims: allClaims,
+    claim: (ref) => allClaims().find((c) => c.ref === ref) ?? null,
+    runs() {
+      const entries = o.record.entries();
+      return onShelf(entries).map((s) => runOf(entries, s));
+    },
+    run(item) {
+      const entries = o.record.entries();
+      const saved = onShelf(entries).find((s) => s.item === item);
+      return saved ? runOf(entries, saved) : null;
+    },
+    replay(item) {
+      const entries = o.record.entries();
+      const saved = onShelf(entries).find((s) => s.item === item);
+      if (!saved || saved.page !== o.page || !o.shelf?.canReplay(item)) return;
+      o.onBeforeReplay?.();
+      o.shelf.replay(item);
+    },
+    subscribe(fn) {
+      listeners.add(fn);
+      const off = o.record.subscribe((e) => {
+        if (WATCHED.has(e.kind)) notify();
+      });
+      return () => {
+        listeners.delete(fn);
+        off();
+      };
+    },
+  };
+}
