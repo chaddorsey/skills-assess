@@ -611,7 +611,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
   - Browser: `er-shell` passes UNEDITED and writes `docs/completion/022-ER5-shots/<id>.png` (24);
     the completion note lists, per incarnation, what was looked at and changed (7.5).
 
-### [ ] ER6 — organisms and their animation (Fable 5.2; one browser run) · parallel with ER7
+### [x] ER6 — organisms and their animation (Fable 5.2; one browser run) · parallel with ER7
 
 - **Files:** `assets/evolution-readiness/art/*.svg` and `art.json` (groups A and B);
   `scripts/er-art.mjs`, `scripts/er-art.test.mjs`, `scripts/index.js`; `tools/populations-build/`
