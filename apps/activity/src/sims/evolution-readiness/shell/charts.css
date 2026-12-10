@@ -1,0 +1,87 @@
+/* Plan 022, unit ER8: the layout and type of our charts (shell/charts.js).
+
+   Plan 022, 7.2 "Graphs": white ground, a grid of 10 % black, 12 px axis titles, the legend
+   under the plot with 29 px swatches, 2 px lines, flat bars, Ubuntu. Series colours are NOT
+   here: every mark is painted by charts.js with `var(--er-series-<name>)` (charts-tokens.css
+   now, tokens.css after the rebase). The two base tokens used below are ER5's; the fallbacks
+   are their values in plan 022, 7.2, for the time before tokens.css exists.
+
+   Loaded after shell.css (charts.js appends the link), so these rules replace the plain
+   `.er-chart` rules ER1 left in shell.css; those can be deleted at the rebase. */
+
+.er-chart {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  font-family: Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+}
+
+.er-chart .er-ground {
+  fill: var(--er-white, #ffffff);
+}
+
+.er-chart text {
+  fill: var(--er-text, #434e56);
+  stroke: none;
+}
+
+.er-chart .er-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.er-chart .er-axis-title {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.er-chart .er-tick {
+  font-size: 11px;
+}
+
+.er-chart .er-legend-label {
+  font-size: 12px;
+}
+
+.er-chart .er-grid {
+  stroke: rgba(0, 0, 0, 0.1);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.er-chart .er-axis {
+  stroke: var(--er-text, #434e56);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+/* Flat bars: no stroke, no radius, no shadow. */
+.er-chart .er-bar,
+.er-chart .er-legend-swatch {
+  stroke: none;
+  shape-rendering: crispEdges;
+}
+
+/* The pale tone of a series colour (one use: the "Sandy" bar of hawk-rabbit-brown, a pale
+   brown). Checked as a two-step ramp with the validator's --ordinal mode; see the note. */
+.er-chart [data-tone="light"] {
+  fill-opacity: 0.5;
+}
+
+/* 2 px lines. Round joins make every sample a 1 px-radius point of the line's own colour. */
+.er-chart .er-line,
+.er-chart .er-legend-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* The newest sample of each line, ringed in the ground colour so crossing lines stay apart. */
+.er-chart .er-point,
+.er-chart .er-legend-point {
+  stroke: var(--er-white, #ffffff);
+  stroke-width: 1;
+}
