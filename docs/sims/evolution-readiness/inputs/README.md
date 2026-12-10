@@ -15,6 +15,11 @@ marked `PROVISIONAL` everywhere (`../curriculum-provisional.json`, `../CURRICULU
 Also read if present: activity-level exports (`concord-activity-<n>.json`), a teacher guide as PDF or text,
 and saved pages.
 
+With activity-level exports only (no sequence), add `ACTIVITY-ORDER.json` (`{"order": [<activity id>, ...], "source": ...}`)
+so each export is numbered by its place in the real unit rather than guessed (plan 028 TE; the real Evolution
+Readiness unit is ten activities in a portal collection, not a sequence, and is on disk in that form since 2026-12-10,
+`docs/completion/028-TE.md`).
+
 Then run `node scripts/er-curriculum-reconcile.mjs`. It compares the export with
 `../curriculum-provisional.json` and prints, per activity and page, `same`, `moved`, `missing` or `new`,
 writes `../RECONCILE.md`, and exits 0 if every row is `same`, 3 otherwise. With no export it prints `ABSENT`
