@@ -1,0 +1,1735 @@
+{
+ "format": "er-art/1",
+ "ids": [
+  {
+   "id": "rabbit-white",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 105,
+   "h": 82,
+   "frames": [
+    {
+     "name": "stop",
+     "n": 1
+    },
+    {
+     "name": "walk",
+     "n": 5
+    }
+   ],
+   "params": {
+    "fur": "#fbfbf8",
+    "shade": "#cfd3d6",
+    "belly": "#ffffff"
+   }
+  },
+  {
+   "id": "rabbit-brown",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 105,
+   "h": 82,
+   "frames": [
+    {
+     "name": "stop",
+     "n": 1
+    },
+    {
+     "name": "walk",
+     "n": 5
+    }
+   ],
+   "params": {
+    "fur": "#b98a5e",
+    "shade": "#8a5f3c",
+    "belly": "#f3e3cf"
+   }
+  },
+  {
+   "id": "hawk",
+   "group": "agents",
+   "source": "hawk.svg",
+   "w": 272,
+   "h": 134,
+   "frames": [
+    {
+     "name": "soar",
+     "n": 4
+    },
+    {
+     "name": "strike",
+     "n": 1
+    }
+   ],
+   "params": {
+    "body": "#a9673c",
+    "wing": "#8a4f2c",
+    "tip": "#5c3320",
+    "head": "#c98a57"
+   }
+  },
+  {
+   "id": "fox",
+   "group": "agents",
+   "source": "fox.svg",
+   "w": 132,
+   "h": 82,
+   "frames": [
+    {
+     "name": "stop",
+     "n": 1
+    },
+    {
+     "name": "walk",
+     "n": 5
+    }
+   ],
+   "params": {
+    "fur": "#e8792b",
+    "shade": "#b9541a",
+    "belly": "#fff4e6",
+    "sock": "#4a3228"
+   }
+  },
+  {
+   "id": "rabbit-small",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 100,
+   "h": 78,
+   "frames": [
+    {
+     "name": "stop",
+     "n": 1
+    },
+    {
+     "name": "walk",
+     "n": 5
+    }
+   ],
+   "params": {
+    "fur": "#d2a777",
+    "shade": "#a57a4c",
+    "belly": "#f6e7d2",
+    "build": 1
+   }
+  },
+  {
+   "id": "rabbit-small-glow",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 130,
+   "h": 108,
+   "params": {
+    "fur": "#d2a777",
+    "shade": "#a57a4c",
+    "belly": "#f6e7d2",
+    "build": 1,
+    "glow": true,
+    "pad": 12
+   }
+  },
+  {
+   "id": "rabbit-medium",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 125,
+   "h": 100,
+   "frames": [
+    {
+     "name": "stop",
+     "n": 1
+    },
+    {
+     "name": "walk",
+     "n": 5
+    }
+   ],
+   "params": {
+    "fur": "#d2a777",
+    "shade": "#a57a4c",
+    "belly": "#f6e7d2",
+    "build": 2
+   }
+  },
+  {
+   "id": "rabbit-medium-glow",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 155,
+   "h": 130,
+   "params": {
+    "fur": "#d2a777",
+    "shade": "#a57a4c",
+    "belly": "#f6e7d2",
+    "build": 2,
+    "glow": true,
+    "pad": 12
+   }
+  },
+  {
+   "id": "rabbit-big",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 134,
+   "h": 121,
+   "frames": [
+    {
+     "name": "stop",
+     "n": 1
+    },
+    {
+     "name": "walk",
+     "n": 5
+    }
+   ],
+   "params": {
+    "fur": "#d2a777",
+    "shade": "#a57a4c",
+    "belly": "#f6e7d2",
+    "build": 3
+   }
+  },
+  {
+   "id": "rabbit-big-glow",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 164,
+   "h": 151,
+   "params": {
+    "fur": "#d2a777",
+    "shade": "#a57a4c",
+    "belly": "#f6e7d2",
+    "build": 3,
+    "glow": true,
+    "pad": 12
+   }
+  },
+  {
+   "id": "rabbit-fast",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 105,
+   "h": 82,
+   "frames": [
+    {
+     "name": "stop",
+     "n": 1
+    },
+    {
+     "name": "walk",
+     "n": 5
+    }
+   ],
+   "params": {
+    "fur": "#fbfbf8",
+    "shade": "#cfd3d6",
+    "belly": "#ffffff",
+    "fast": true
+   }
+  },
+  {
+   "id": "rabbit-selected",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 105,
+   "h": 82,
+   "frames": [
+    {
+     "name": "stop",
+     "n": 1
+    },
+    {
+     "name": "walk",
+     "n": 5
+    }
+   ],
+   "params": {
+    "fur": "#fbfbf8",
+    "shade": "#cfd3d6",
+    "belly": "#ffffff",
+    "ring": "#d64045"
+   }
+  },
+  {
+   "id": "bubble-food",
+   "group": "agents",
+   "source": "bubble.svg",
+   "w": 87,
+   "h": 80,
+   "params": {
+    "kind": "food"
+   }
+  },
+  {
+   "id": "bubble-fear",
+   "group": "agents",
+   "source": "bubble.svg",
+   "w": 87,
+   "h": 80,
+   "params": {
+    "kind": "fear"
+   }
+  },
+  {
+   "id": "bubble-love",
+   "group": "agents",
+   "source": "bubble.svg",
+   "w": 87,
+   "h": 80,
+   "params": {
+    "kind": "love"
+   }
+  },
+  {
+   "id": "plus-one",
+   "group": "agents",
+   "source": "plus-one.svg",
+   "w": 154,
+   "h": 93
+  },
+  {
+   "id": "grass-small",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 32,
+   "h": 23,
+   "params": {
+    "w": 32,
+    "h": 23,
+    "blades": 3,
+    "tone": "green"
+   }
+  },
+  {
+   "id": "grass-small-dry",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 32,
+   "h": 23,
+   "params": {
+    "w": 32,
+    "h": 23,
+    "blades": 3,
+    "tone": "dry"
+   }
+  },
+  {
+   "id": "grass-small-glow",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 32,
+   "h": 23,
+   "params": {
+    "w": 32,
+    "h": 23,
+    "blades": 3,
+    "glow": true
+   }
+  },
+  {
+   "id": "grass-medium",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 39,
+   "h": 38,
+   "params": {
+    "w": 39,
+    "h": 38,
+    "blades": 5,
+    "tone": "green"
+   }
+  },
+  {
+   "id": "grass-medium-dry",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 39,
+   "h": 38,
+   "params": {
+    "w": 39,
+    "h": 38,
+    "blades": 5,
+    "tone": "dry"
+   }
+  },
+  {
+   "id": "grass-medium-glow",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 39,
+   "h": 38,
+   "params": {
+    "w": 39,
+    "h": 38,
+    "blades": 5,
+    "glow": true
+   }
+  },
+  {
+   "id": "grass-tall",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 39,
+   "h": 60,
+   "params": {
+    "w": 39,
+    "h": 60,
+    "blades": 5,
+    "tone": "green"
+   }
+  },
+  {
+   "id": "grass-tall-dry",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 39,
+   "h": 60,
+   "params": {
+    "w": 39,
+    "h": 60,
+    "blades": 5,
+    "tone": "dry"
+   }
+  },
+  {
+   "id": "grass-tall-glow",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 39,
+   "h": 60,
+   "params": {
+    "w": 39,
+    "h": 60,
+    "blades": 5,
+    "glow": true
+   }
+  },
+  {
+   "id": "grass-clump-small",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 50,
+   "h": 95,
+   "params": {
+    "w": 50,
+    "h": 95,
+    "blades": 7,
+    "tone": "green",
+    "clump": true,
+    "top": 62
+   }
+  },
+  {
+   "id": "grass-clump-small-dry",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 50,
+   "h": 95,
+   "params": {
+    "w": 50,
+    "h": 95,
+    "blades": 7,
+    "tone": "dry",
+    "clump": true,
+    "top": 62
+   }
+  },
+  {
+   "id": "grass-clump-medium",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 50,
+   "h": 95,
+   "params": {
+    "w": 50,
+    "h": 95,
+    "blades": 7,
+    "tone": "green",
+    "clump": true,
+    "top": 38
+   }
+  },
+  {
+   "id": "grass-clump-medium-dry",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 50,
+   "h": 95,
+   "params": {
+    "w": 50,
+    "h": 95,
+    "blades": 7,
+    "tone": "dry",
+    "clump": true,
+    "top": 38
+   }
+  },
+  {
+   "id": "grass-clump-tall",
+   "group": "agents",
+   "source": "grass.svg",
+   "w": 50,
+   "h": 95,
+   "params": {
+    "w": 50,
+    "h": 95,
+    "blades": 7,
+    "tone": "green",
+    "clump": true,
+    "top": 4
+   }
+  },
+  {
+   "id": "leaves-1",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 1
+   }
+  },
+  {
+   "id": "leaves-2",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 2
+   }
+  },
+  {
+   "id": "leaves-3",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 3
+   }
+  },
+  {
+   "id": "leaves-4",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 4
+   }
+  },
+  {
+   "id": "leaves-5",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 5
+   }
+  },
+  {
+   "id": "leaves-6",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 6
+   }
+  },
+  {
+   "id": "leaves-7",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 7
+   }
+  },
+  {
+   "id": "leaves-8",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 8
+   }
+  },
+  {
+   "id": "leaves-9",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 9
+   }
+  },
+  {
+   "id": "leaves-10",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 10
+   }
+  },
+  {
+   "id": "leaves-wilted-1",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 1,
+    "wilted": true
+   }
+  },
+  {
+   "id": "leaves-wilted-2",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 2,
+    "wilted": true
+   }
+  },
+  {
+   "id": "leaves-wilted-3",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 3,
+    "wilted": true
+   }
+  },
+  {
+   "id": "leaves-wilted-4",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 4,
+    "wilted": true
+   }
+  },
+  {
+   "id": "leaves-wilted-5",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 5,
+    "wilted": true
+   }
+  },
+  {
+   "id": "leaves-wilted-6",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 6,
+    "wilted": true
+   }
+  },
+  {
+   "id": "leaves-wilted-7",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 7,
+    "wilted": true
+   }
+  },
+  {
+   "id": "leaves-wilted-8",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 8,
+    "wilted": true
+   }
+  },
+  {
+   "id": "leaves-wilted-9",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 9,
+    "wilted": true
+   }
+  },
+  {
+   "id": "leaves-wilted-10",
+   "group": "agents",
+   "source": "leaves.svg",
+   "w": 232,
+   "h": 177,
+   "params": {
+    "size": 10,
+    "wilted": true
+   }
+  },
+  {
+   "id": "roots-1",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 1
+   }
+  },
+  {
+   "id": "roots-2",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 2
+   }
+  },
+  {
+   "id": "roots-3",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 3
+   }
+  },
+  {
+   "id": "roots-4",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 4
+   }
+  },
+  {
+   "id": "roots-5",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 5
+   }
+  },
+  {
+   "id": "roots-6",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 6
+   }
+  },
+  {
+   "id": "roots-7",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 7
+   }
+  },
+  {
+   "id": "roots-8",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 8
+   }
+  },
+  {
+   "id": "roots-9",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 9
+   }
+  },
+  {
+   "id": "roots-10",
+   "group": "agents",
+   "source": "roots.svg",
+   "w": 214,
+   "h": 120,
+   "params": {
+    "size": 10
+   }
+  },
+  {
+   "id": "flower-1",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#5b6fe0",
+    "deep": "#2f3fa8",
+    "line": "#2f3fa8"
+   }
+  },
+  {
+   "id": "flower-2",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#6f62dc",
+    "deep": "#3f33a6",
+    "line": "#3f33a6"
+   }
+  },
+  {
+   "id": "flower-3",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#8a58d6",
+    "deep": "#5529a0",
+    "line": "#5529a0"
+   }
+  },
+  {
+   "id": "flower-4",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#a551cb",
+    "deep": "#6d2494",
+    "line": "#6d2494"
+   }
+  },
+  {
+   "id": "flower-5",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#bf4cb8",
+    "deep": "#842283",
+    "line": "#842283"
+   }
+  },
+  {
+   "id": "flower-6",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#d44b9c",
+    "deep": "#96236b",
+    "line": "#96236b"
+   }
+  },
+  {
+   "id": "flower-7",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#e34f7d",
+    "deep": "#a2274f",
+    "line": "#a2274f"
+   }
+  },
+  {
+   "id": "flower-8",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#ec5a5f",
+    "deep": "#a92d33",
+    "line": "#a92d33"
+   }
+  },
+  {
+   "id": "flower-9",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#f0733f",
+    "deep": "#ab431c",
+    "line": "#ab431c"
+   }
+  },
+  {
+   "id": "flower-10",
+   "group": "agents",
+   "source": "flower.svg",
+   "w": 76,
+   "h": 76,
+   "params": {
+    "petal": "#f29a2e",
+    "deep": "#a8620c",
+    "line": "#a8620c"
+   }
+  },
+  {
+   "id": "seed",
+   "group": "agents",
+   "source": "seed.svg",
+   "w": 40,
+   "h": 36
+  },
+  {
+   "id": "seedpack-2",
+   "group": "agents",
+   "source": "seedpack.svg",
+   "w": 150,
+   "h": 186,
+   "params": {
+    "label": "2",
+    "petal": "#6f62dc",
+    "deep": "#3f33a6",
+    "band": "#3f33a6"
+   }
+  },
+  {
+   "id": "seedpack-6",
+   "group": "agents",
+   "source": "seedpack.svg",
+   "w": 150,
+   "h": 186,
+   "params": {
+    "label": "6",
+    "petal": "#d44b9c",
+    "deep": "#96236b",
+    "band": "#96236b"
+   }
+  },
+  {
+   "id": "seedpack-10",
+   "group": "agents",
+   "source": "seedpack.svg",
+   "w": 150,
+   "h": 186,
+   "params": {
+    "label": "10",
+    "petal": "#f29a2e",
+    "deep": "#a8620c",
+    "band": "#a8620c"
+   }
+  },
+  {
+   "id": "seedpack-x",
+   "group": "agents",
+   "source": "seedpack.svg",
+   "w": 150,
+   "h": 186,
+   "params": {
+    "label": "x",
+    "petal": "#4fb3d9",
+    "deep": "#1f6f8f",
+    "band": "#1f6f8f"
+   }
+  },
+  {
+   "id": "seedpack-y",
+   "group": "agents",
+   "source": "seedpack.svg",
+   "w": 150,
+   "h": 186,
+   "params": {
+    "label": "y",
+    "petal": "#f2c94c",
+    "deep": "#a67c00",
+    "band": "#a67c00"
+   }
+  },
+  {
+   "id": "seedpack-z",
+   "group": "agents",
+   "source": "seedpack.svg",
+   "w": 150,
+   "h": 186,
+   "params": {
+    "label": "z",
+    "petal": "#7cc242",
+    "deep": "#2c5e22",
+    "band": "#2c5e22"
+   }
+  },
+  {
+   "id": "button-grass-a",
+   "group": "agents",
+   "source": "button-grass.svg",
+   "w": 100,
+   "h": 190,
+   "params": {
+    "letter": "A",
+    "top": 44
+   }
+  },
+  {
+   "id": "button-grass-b",
+   "group": "agents",
+   "source": "button-grass.svg",
+   "w": 100,
+   "h": 190,
+   "params": {
+    "letter": "B",
+    "top": 26
+   }
+  },
+  {
+   "id": "button-grass-c",
+   "group": "agents",
+   "source": "button-grass.svg",
+   "w": 100,
+   "h": 190,
+   "params": {
+    "letter": "C",
+    "top": 5
+   }
+  },
+  {
+   "id": "button-rabbit-white",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 105,
+   "h": 82,
+   "params": {
+    "fur": "#fbfbf8",
+    "shade": "#cfd3d6",
+    "belly": "#ffffff"
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
+   "id": "button-rabbit-brown",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 105,
+   "h": 82,
+   "params": {
+    "fur": "#b98a5e",
+    "shade": "#8a5f3c",
+    "belly": "#f3e3cf"
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
+   "id": "button-rabbit-small",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 100,
+   "h": 78,
+   "params": {
+    "fur": "#d2a777",
+    "shade": "#a57a4c",
+    "belly": "#f6e7d2",
+    "build": 1
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
+   "id": "button-hawk",
+   "group": "agents",
+   "source": "hawk.svg",
+   "w": 272,
+   "h": 134,
+   "params": {
+    "body": "#a9673c",
+    "wing": "#8a4f2c",
+    "tip": "#5c3320",
+    "head": "#c98a57"
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
+   "id": "button-fox",
+   "group": "agents",
+   "source": "fox.svg",
+   "w": 132,
+   "h": 82,
+   "params": {
+    "fur": "#e8792b",
+    "shade": "#b9541a",
+    "belly": "#fff4e6",
+    "sock": "#4a3228"
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
+   "id": "snow-0",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 0,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "snow-1",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 1,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "snow-2",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 2,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "snow-3",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 3,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "snow-4",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 4,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "snow-5",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 5,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "snow-6",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 6,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "snow-7",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 7,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "snow-8",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 8,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "snow-9",
+   "source": "snow.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "melt": 9,
+    "seed": 31
+   },
+   "group": "environments"
+  },
+  {
+   "id": "grass-field",
+   "source": "field.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "w": 450,
+    "h": 450,
+    "ground": [
+     "#2f8f3e",
+     "#267a35"
+    ],
+    "marks": "tufts",
+    "mark": [
+     "#1c5e28",
+     "#4fae4a"
+    ],
+    "count": 90,
+    "seed": 5
+   },
+   "group": "environments"
+  },
+  {
+   "id": "open-field",
+   "source": "field.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "w": 500,
+    "h": 500,
+    "ground": [
+     "#8fca62",
+     "#7fbd55"
+    ],
+    "marks": "tufts",
+    "mark": [
+     "#4e8f35",
+     "#b3dd86"
+    ],
+    "count": 90,
+    "seed": 9
+   },
+   "group": "environments"
+  },
+  {
+   "id": "desert",
+   "source": "field.svg",
+   "w": 450,
+   "h": 450,
+   "params": {
+    "w": 450,
+    "h": 450,
+    "ground": [
+     "#c98a4f",
+     "#b87440"
+    ],
+    "marks": "pebbles",
+    "mark": [
+     "#8a5226",
+     "#e0ab73"
+    ],
+    "count": 110,
+    "seed": 14
+   },
+   "group": "environments"
+  },
+  {
+   "id": "mountains-1",
+   "source": "mountains.svg",
+   "w": 600,
+   "h": 520,
+   "params": {
+    "height": 0
+   },
+   "group": "environments"
+  },
+  {
+   "id": "mountains-2",
+   "source": "mountains.svg",
+   "w": 600,
+   "h": 520,
+   "params": {
+    "height": 1
+   },
+   "group": "environments"
+  },
+  {
+   "id": "mountains-3",
+   "source": "mountains.svg",
+   "w": 600,
+   "h": 520,
+   "params": {
+    "height": 2
+   },
+   "group": "environments"
+  },
+  {
+   "id": "mountains-4",
+   "source": "mountains.svg",
+   "w": 600,
+   "h": 520,
+   "params": {
+    "height": 3
+   },
+   "group": "environments"
+  },
+  {
+   "id": "mountains-5",
+   "source": "mountains.svg",
+   "w": 600,
+   "h": 520,
+   "params": {
+    "height": 4
+   },
+   "group": "environments"
+  },
+  {
+   "id": "sun-boxes-5",
+   "source": "light-boxes.svg",
+   "w": 580,
+   "h": 520,
+   "params": {
+    "w": 580,
+    "h": 520,
+    "left": 95,
+    "right": 540,
+    "bands": [
+     [
+      60,
+      105
+     ],
+     [
+      155,
+      200
+     ],
+     [
+      245,
+      295
+     ],
+     [
+      340,
+      390
+     ],
+     [
+      430,
+      470
+     ]
+    ],
+    "light": [
+     10,
+     8,
+     6,
+     4,
+     2
+    ]
+   },
+   "group": "environments"
+  },
+  {
+   "id": "sun-boxes-3",
+   "source": "light-boxes.svg",
+   "w": 580,
+   "h": 490,
+   "params": {
+    "w": 580,
+    "h": 490,
+    "left": 95,
+    "right": 545,
+    "bands": [
+     [
+      65,
+      130
+     ],
+     [
+      200,
+      260
+     ],
+     [
+      330,
+      400
+     ]
+    ],
+    "light": [
+     10,
+     6,
+     2
+    ]
+   },
+   "group": "environments"
+  },
+  {
+   "id": "sun-field-10",
+   "source": "light-field.svg",
+   "w": 600,
+   "h": 700,
+   "params": {
+    "seed": 3
+   },
+   "group": "environments"
+  },
+  {
+   "id": "water-boxes-5",
+   "source": "water-boxes.svg",
+   "w": 520,
+   "h": 580,
+   "params": {
+    "cols": [
+     [
+      18,
+      100
+     ],
+     [
+      118,
+      200
+     ],
+     [
+      218,
+      300
+     ],
+     [
+      318,
+      400
+     ],
+     [
+      418,
+      500
+     ]
+    ],
+    "top": 35,
+    "bottom": 465,
+    "water": [
+     0.1,
+     0.25,
+     0.5,
+     0.75,
+     1
+    ]
+   },
+   "group": "environments"
+  },
+  {
+   "id": "water-field-10",
+   "source": "water-field.svg",
+   "w": 700,
+   "h": 740,
+   "params": {
+    "seed": 4
+   },
+   "group": "environments"
+  },
+  {
+   "id": "winter-overlay",
+   "source": "winter-overlay.svg",
+   "w": 350,
+   "h": 370,
+   "params": {
+    "seed": 8
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-0",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.0,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-1",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.1,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-2",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.2,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-3",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.3,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-4",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.4,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-5",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.5,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-6",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.6,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-7",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.7,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-8",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.8,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-9",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.9,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-10",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 1.0,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-0",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 1.0,
+    "dam": true,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-1",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.9,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-2",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.8,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-3",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.7,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-4",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.6,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-5",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.5,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-6",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.4,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-7",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.30000000000000004,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-8",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.19999999999999996,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-9",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.09999999999999998,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  },
+  {
+   "id": "dam-rv-10",
+   "source": "dam.svg",
+   "w": 500,
+   "h": 500,
+   "params": {
+    "dry": 0.0,
+    "dam": false,
+    "seed": 12
+   },
+   "group": "environments"
+  }
+ ],
+ "about": "Plan 022 (K12, section 7.3): every art id, its source, parameters, pixel size and frames. group agents = 7.3 A and B (80 ids) plus the entries marked `extra`; group environments = 7.3 C (46 ids). Rendered by scripts/er-art.mjs."
+}

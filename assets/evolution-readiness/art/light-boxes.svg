@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{W}} {{H}}">
+<!--er
+// Flowerboxes one above another, each with its own light. Params: w, h, bands ([top, bottom] of
+// each box's soil, from the environment's barriers), left, right (the soil's x range), light (the
+// model's sunlight value per box, 2 .. 10).
+// A sun mark: level 0 (dim) .. 1 (full). Brighter suns are yellower and have longer rays.
+const sun = (x, y, r, level) => {
+  const rays = [];
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * 2 * PI, r0 = r + 3, r1 = r + 3 + (2 + 7 * level);
+    rays.push(`M${(x + cos(a) * r0).toFixed(1)} ${(y + sin(a) * r0).toFixed(1)}L${(x + cos(a) * r1).toFixed(1)} ${(y + sin(a) * r1).toFixed(1)}`);
+  }
+  const mix = (a, b) => Math.round(a + (b - a) * level);
+  const fill = `rgb(${mix(236, 255)},${mix(232, 205)},${mix(214, 40)})`;
+  return `<path d="${rays.join("")}" stroke="#d49600" stroke-width="2.6" stroke-linecap="round" opacity="${(0.35 + 0.65 * level).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#a87400" stroke-width="2"/>`;
+};
+const W = p.w, H = p.h;
+let boxes = "";
+p.bands.forEach(([t, b], i) => {
+  const lv = (p.light[i] - 2) / 8, dark = (1 - lv) * 0.6;
+  boxes += `<rect x="${p.left - 9}" y="${t - 9}" width="${p.right - p.left + 18}" height="${b - t + 32}" rx="5" fill="#c8674a" stroke="#6e2f1e" stroke-width="2.4"/>`
+    + `<rect x="${p.left - 9}" y="${b + 6}" width="${p.right - p.left + 18}" height="17" rx="4" fill="#a94f36" stroke="#6e2f1e" stroke-width="2.4"/>`
+    + `<rect x="${p.left}" y="${t}" width="${p.right - p.left}" height="${b - t}" fill="#7a4a22" stroke="#4a2a12" stroke-width="2"/>`
+    + `<path d="M${p.left + 14} ${t + 9}h30m40 6h46m60 -4h36m50 7h42m-300 ${b - t - 24}h38m70 -5h50m64 4h30" stroke="#5c3616" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>`
+    + `<rect x="${p.left - 10.2}" y="${t - 10.2}" width="${p.right - p.left + 20.4}" height="${b - t + 34.4}" rx="5" fill="#1d1206" opacity="${dark.toFixed(2)}"/>`
+    + sun(p.left / 2 - 4, (t + b) / 2 + 2, 13, lv);
+});
+-->
+  <rect width="{{W}}" height="{{H}}" fill="#fff8e6"/>
+  <rect x="{{p.left - 22}}" y="0" width="{{W}}" height="{{H}}" fill="#dde2e5"/>
+  {{boxes}}
+</svg>

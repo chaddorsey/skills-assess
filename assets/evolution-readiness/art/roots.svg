@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 240">
+<!--er
+// Roots, hanging from the top centre. Params: size (1..10): 1 is a deep, narrow taproot, 10 a wide,
+// shallow mat.
+const k = (p.size - 1) / 9;
+const depth = 226 - 150 * k, spread = 26 + 180 * k;
+const cx = 214;
+const N = 4;
+let d = "";
+for (let i = 0; i < N; i++) {
+  const y0 = 6 + depth * 0.62 * (i / N);
+  const reach = max(34, spread * (1 - 0.15 * i));
+  const drop = 24 + 40 * (1 - k) + 5 * i;
+  const y1 = min(234, y0 + drop);
+  for (const s of [-1, 1]) {
+    const x1 = cx + s * reach;
+    d += `M${cx} ${y0.toFixed(1)} Q${(cx + s * reach * 0.6).toFixed(1)} ${(y0 + drop * 0.1).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)} `;
+    // a rootlet hanging from each lateral
+    for (const u of [0.62]) {
+      const rx = cx + s * reach * u, ry = y0 + drop * (0.1 + 0.5 * u * u);
+      d += `M${rx.toFixed(1)} ${ry.toFixed(1)} q${(s * 5).toFixed(1)} ${(10 + 8 * u).toFixed(1)} ${(s * 2).toFixed(1)} ${min(234 - ry, 20 + 14 * u).toFixed(1)} `;
+    }
+  }
+}
+const tap = `M${cx - 13} 0 Q${cx - 6} ${(depth * 0.6).toFixed(1)} ${cx} ${depth.toFixed(1)} Q${cx + 6} ${(depth * 0.6).toFixed(1)} ${cx + 13} 0 Z`;
+-->
+  <g fill="none" stroke-linecap="round">
+    <path d="{{d}}" stroke="#5a3a1c" stroke-width="9"/>
+    <path d="{{d}}" stroke="#c98f52" stroke-width="4"/>
+  </g>
+  <path d="{{tap}}" fill="#c98f52" stroke="#5a3a1c" stroke-width="4" stroke-linejoin="round"/>
+</svg>

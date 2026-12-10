@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="{{vb}}">
+<!--er
+// A rabbit, side view, facing right. Params: fur, shade, belly, line (outline colour), build
+// (1 small, 2 medium, 3 big: a rounder body and longer ears), glow (true: only a halo is drawn, for
+// the glow layer under the rabbit), ring (a colour: the "selected" rabbit's ring), fast (true: a
+// leaner rabbit with swept ears and speed marks).
+// Animations: stop (1 frame, sitting) and walk (5 frames, one hop).
+const pad = p.pad || 0;
+const vb = `${-pad} ${-pad} ${105 + 2 * pad} ${82 + 2 * pad}`;
+const build = p.build || 1;
+const fat = [0, 0, 2, 4.5][build];
+const walking = anim === "walk";
+// One hop: 0 crouch, 1 push off, 2 airborne stretched, 3 reaching, 4 landing.
+const HOP = [
+  { lift: 0, tilt: 0, hind: 0, fore: 0, ear: 0, stretch: 0 },
+  { lift: 3, tilt: -9, hind: 38, fore: -22, ear: 10, stretch: 3 },
+  { lift: 7, tilt: -4, hind: 62, fore: -48, ear: 22, stretch: 6 },
+  { lift: 5, tilt: 7, hind: 30, fore: -30, ear: 16, stretch: 4 },
+  { lift: 1, tilt: 6, hind: -8, fore: 6, ear: 4, stretch: 0 },
+];
+const pose = walking ? HOP[f] : HOP[0];
+const lean = p.fast ? 1 : 0;
+const lift = pose.lift, tilt = pose.tilt - lean * 4, hind = pose.hind, fore = pose.fore;
+const ear = pose.ear + lean * 26, stretch = pose.stretch + lean * 4;
+const shadowW = 30 - lift * 0.9;
+const line = p.line || "#3b3a3a";
+const sw = 2.2;
+-->
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{p.fur}}"/>
+      <stop offset="1" stop-color="{{p.shade}}"/>
+    </linearGradient>
+    <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <g display="{{p.glow ? 'inline' : 'none'}}" filter="url(#halo)">
+    <ellipse cx="50" cy="48" rx="{{40 + fat}}" ry="{{28 + fat}}" fill="#ffe14d" opacity="0.95"/>
+    <ellipse cx="78" cy="26" rx="20" ry="24" fill="#ffe14d" opacity="0.95"/>
+  </g>
+  <g display="{{p.glow ? 'none' : 'inline'}}">
+    <ellipse cx="52" cy="75" rx="{{shadowW}}" ry="4.5" fill="#000" opacity="0.2"/>
+    <ellipse display="{{p.ring ? 'inline' : 'none'}}" cx="52" cy="74" rx="38" ry="7" fill="none" stroke="{{p.ring || '#000'}}" stroke-width="3"/>
+    <g display="{{p.fast ? 'inline' : 'none'}}" stroke="{{line}}" stroke-width="2" stroke-linecap="round" opacity="0.55">
+      <path d="M4 34h13M1 46h11M6 58h10"/>
+    </g>
+    <g transform="translate(6.3 9.4) scale(0.88)"><g transform="translate(0 {{-lift}}) rotate({{tilt}} 48 56)">
+      <!-- far hind foot -->
+      <g transform="rotate({{hind * 0.8}} 34 62)">
+        <ellipse cx="38" cy="70" rx="13" ry="4.6" fill="{{p.shade}}" stroke="{{line}}" stroke-width="{{sw}}"/>
+      </g>
+      <!-- far fore leg -->
+      <g transform="rotate({{fore * 0.8}} 68 56)">
+        <rect x="66" y="52" width="7.5" height="20" rx="3.7" fill="{{p.shade}}" stroke="{{line}}" stroke-width="{{sw}}"/>
+      </g>
+      <!-- tail -->
+      <circle cx="{{17 - stretch * 0.5}}" cy="47" r="7.5" fill="{{p.belly}}" stroke="{{line}}" stroke-width="{{sw}}"/>
+      <!-- body -->
+      <ellipse cx="46" cy="{{51 - fat * 0.4}}" rx="{{28 + stretch * 0.6 + fat * 0.5}}" ry="{{19 + fat - stretch * 0.5}}" fill="url(#fur)" stroke="{{line}}" stroke-width="{{sw}}"/>
+      <!-- haunch -->
+      <path d="M22 56a15 {{15 + fat * 0.6}} 0 0 1 27 -9" fill="none" stroke="{{line}}" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+      <!-- near hind foot -->
+      <g transform="rotate({{hind}} 32 62)">
+        <ellipse cx="36" cy="71.5" rx="14" ry="5" fill="{{p.fur}}" stroke="{{line}}" stroke-width="{{sw}}"/>
+      </g>
+      <!-- near fore leg -->
+      <g transform="rotate({{fore}} 62 56)">
+        <rect x="59" y="52" width="8" height="21" rx="4" fill="{{p.fur}}" stroke="{{line}}" stroke-width="{{sw}}"/>
+      </g>
+      <!-- head and ears -->
+      <g transform="translate({{stretch * 0.7}} 0)">
+        <g transform="rotate({{-18 - ear}} 72 28)">
+          <ellipse cx="70" cy="{{16 - build}}" rx="5" ry="{{12 + build}}" fill="{{p.shade}}" stroke="{{line}}" stroke-width="{{sw}}"/>
+        </g>
+        <ellipse cx="78" cy="36" rx="15" ry="12.5" fill="url(#fur)" stroke="{{line}}" stroke-width="{{sw}}"/>
+        <g transform="rotate({{-2 - ear}} 78 28)">
+          <ellipse cx="77" cy="{{15 - build}}" rx="5.4" ry="{{13 + build}}" fill="{{p.fur}}" stroke="{{line}}" stroke-width="{{sw}}"/>
+          <ellipse cx="77" cy="{{16 - build}}" rx="2.2" ry="{{8.5 + build}}" fill="#f2a9b4" opacity="0.85"/>
+        </g>
+        <circle cx="83.5" cy="33" r="2.6" fill="#26282b"/>
+        <circle cx="84.3" cy="32.2" r="0.8" fill="#fff"/>
+        <ellipse cx="92.6" cy="37.5" rx="1.9" ry="1.5" fill="#e98a98"/>
+        <ellipse cx="84" cy="41" rx="6" ry="4" fill="{{p.belly}}" opacity="0.7"/>
+      </g>
+    </g></g>
+  </g>
+</svg>

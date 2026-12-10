@@ -119,10 +119,15 @@ inventory `docs/sims/evolution-readiness/INVENTORY.md`). Unit ER0 (2026-12-09) w
 | Patch | What | Files |
 |---|---|---|
 | `0001-no-own-logging.patch` | Removes, from the three dam models, the block at the end of each `window.onload` that opened the iframe-phone endpoint a second time (`phone.initialize()` after the library's `ui/interactive` had) and posted `log` messages of its own ('Model Start', 'Model Stop', 'Model Reset' — twice each in the reverse model, which registered two sets of listeners —, 'Build Dam' / 'Remove Dam', 'Add Plants', 'Add Rabbits', 'Use Magnifying Glass' by toolbar position, 'Add Highlight', 'Remove Highlight') and wrote them to the console. Deletions only (113 lines); nothing else in the models changes. Our shell logs every incarnation with one vocabulary (plan 022 K8, `apps/activity/src/sims/evolution-readiness/shell/log.js`) | `interactives/models/dam-plants.coffee`, `dam-plants-rabbits.coffee`, `dam-plants-rabbits-reverse.coffee` |
+| `0002-redrawn-organisms.patch` | Every organism image is one of ours (plan 022 K12; `assets/evolution-readiness/sprites/`, copied by the build to `images/agents/`). In the ten species files: image `path`, `scale`, `anchor`, `position`; `animations` for the rabbits, the fox and the hawk (atlas frames `<art id>-<animation>-<i>`); `imageProperties` (the side-view animals flip to face the way they move, the hawk turns). In the models: the add buttons' `imagePath` and the paths in the `preload` lists (and three paths added to `grass-rabbits-variation`'s list: the rabbits' atlases, which that model, not passing its rabbit species to the preloader, never loaded), nothing else. No trait, def, rule, `useIf` or message changes; gate D's dumps of the species are byte-identical | `interactives/species/*.coffee` (10), `interactives/models/*.coffee` (20) |
 
 Unit ER2 (2026-12-09, `docs/completion/022-ER2.md`) wrote `0001`, formatted with `git format-patch -1 -N --no-stat
 --no-signature` from a commit made under the fixed identity and date, and renamed to its K6 name. HEAD with the series
 (0001) applied: `918501b30ab9db92c20282aabe6d675721a48317` (two syncs on 2026-12-09 gave this sha both times).
+
+Unit ER6 (2026-12-09, `docs/completion/022-ER6.md`) wrote `0002` the same way. HEAD with the series (0001, 0002)
+applied: `7c73e06d9e86f95d515dbe96d3613063cf90abf4` (two syncs on 2026-12-09 gave this sha both times). The shell's
+build string counts the patches (`shell/log.js` `PATCH_COUNT`, now 2).
 
 Plan 022's K6 names the only three patches this series may hold; each is written in the unit named:
 

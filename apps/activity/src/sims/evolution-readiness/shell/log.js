@@ -36,7 +36,7 @@
   // the pin to upstream.lock.json and the count to patches/evolution-readiness/; a unit that adds a
   // patch changes PATCH_COUNT here.
   var PIN = "867018e";
-  var PATCH_COUNT = 1;
+  var PATCH_COUNT = 2; // ER6 added 0002 (was 1); the fixtures captured before it keep "+1": they are records, compared with nothing live
   var SHELL_VERSION = "022-ER2";
   var BUILD = "er/" + PIN + "+" + PATCH_COUNT + "+" + SHELL_VERSION;
 
