@@ -60,3 +60,6 @@ export {
   type ErRunStart,
   type PackedErRunRecord,
 } from "./run-hook";
+// Plan 028, unit GR: the graph control over the shell's `window.hazbotGraph.highlight` and the model's own "Show Graph"
+// button (reverses plan 022 K11's "Graph control, highlight: absent").
+export { ER_CHART_TOGGLE, ER_GRAPH_ALWAYS_SHOWN, erGraphControl, erGraphHighlight, erGraphHighlighted, erGraphOpen, type ErGraphControl } from "./graph-control";

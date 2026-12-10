@@ -54,6 +54,7 @@ import {
   setGraphOpen,
   setGraphRange,
   type GraphRangeOutcome,
+  type GraphRead,
   type GraphTabOutcome,
   type SimGraphReader,
 } from "./graph";
@@ -144,6 +145,9 @@ export interface Bridge {
     // it is not already in that state. See GraphTabOutcome.
     open(): GraphTabOutcome;
     close(): GraphTabOutcome;
+    // Plan 028, unit GR: what the simulation logs after `open` / `close`
+    // pressed (null: nothing); absent: wildfire's ChartTabShown / ChartTabHidden.
+    readonly echoes?: { readonly open: string; readonly close: string } | null;
     // UNIT E11 ADDITION (plan amendment 58): the graph's own "Show All Data"
     // / "Show Recent Data" control — what range it says is shown and where it
     // is (null when not in the document), and pressing it, only when the
@@ -199,7 +203,26 @@ export interface BridgeSim {
   readonly runCapture?: unknown;
   // Plan 018, unit RR1: checked by `bridgeParts` (its shape only).
   readonly runRecord?: unknown;
+  // Plan 028, unit GR: read only when it is a graph controller (`isGraphController`); any other value (wildfire's
+  // patch descriptor `{patch, hook}`) leaves the graph port as it was.
+  readonly graphControl?: unknown;
 }
+
+// Plan 028, unit GR: a simulation's own graph control (Evolution Readiness's, `../sims/evolution-readiness/
+// graph-control.ts`). When the adapter's `graphControl` member is one, the graph port opens, closes and highlights
+// through it instead of through wildfire's tab press and patch 0003's hook; `echoes` is what the realiser expects the
+// simulation to log after a press (null: nothing).
+export interface SimGraphController {
+  open(reach: ReachIn, read: GraphRead, want: boolean): GraphTabOutcome;
+  highlight(reach: ReachIn, spec: GraphHighlightSpec | null): boolean;
+  highlighted?(reach: ReachIn): GraphHighlightSpec | null;
+  readonly echoes: { readonly open: string; readonly close: string } | null;
+}
+
+export const isGraphController = (x: unknown): x is SimGraphController => {
+  const c = x as Record<string, unknown> | null;
+  return !!c && typeof c === "object" && typeof c.open === "function" && typeof c.highlight === "function" && (c.echoes === null || (typeof c.echoes === "object" && c.echoes !== undefined));
+};
 
 // A replay instance in a frame of its own (plan 005, V7; K13).
 export interface Replayer {
@@ -292,6 +315,8 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
   };
   const limits = camera?.limits ?? null;
   const graphRead = (): GraphSnapshot | null => parts.graphRead?.read(reach) ?? null;
+  // Plan 028, unit GR: the simulation's own graph control, when its adapter has one (Evolution Readiness).
+  const graphControl = isGraphController(sim.graphControl) ? sim.graphControl : null;
   const anchorOf = (id: string): AnchorLocator | undefined =>
     Object.hasOwn(parts.anchors, id) ? parts.anchors[id] : undefined;
   const blocking = createBlocking(reach);
@@ -370,9 +395,10 @@ export function createBridge(iframe: HTMLIFrameElement, sim: BridgeSim): Bridge 
     },
     graph: {
       read: graphRead,
-      highlight: (spec) => setGraphHighlight(reach, spec),
-      open: () => setGraphOpen(reach, graphRead, true),
-      close: () => setGraphOpen(reach, graphRead, false),
+      highlight: (spec) => (graphControl ? graphControl.highlight(reach, spec) : setGraphHighlight(reach, spec)),
+      open: () => (graphControl ? graphControl.open(reach, graphRead, true) : setGraphOpen(reach, graphRead, true)),
+      close: () => (graphControl ? graphControl.open(reach, graphRead, false) : setGraphOpen(reach, graphRead, false)),
+      ...(graphControl ? { echoes: graphControl.echoes } : {}),
       range: () => readGraphRange(reach),
       setRange: (range) => setGraphRange(reach, graphRead, range),
     },

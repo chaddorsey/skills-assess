@@ -18,12 +18,17 @@
 // `@hazbot/sim-host/sims/evolution-readiness` by way of `./layout.ts` (`erSurface`); the layout's
 // `reachControls`; and the toolbar's add, remove and tool buttons as anchors (contracts ER_ANCHORS).
 // Absent (plan 004 K7: absent, not stubbed), so the page refuses every action that needs one, naming
-// it: graphControl, highlight, camera (never: plan 022 K11; so `openGraph` is refused); predicates, engine, facts, curriculum,
+// it: highlight, camera (never: plan 022 K11); predicates, engine, facts, curriculum,
 // starterVocabulary, scripts (the parallel session's, plan 022 section 6). Plan 025, unit RP6 (was: "runCapture,
 // runRecord (not in plan 022, K11)." in this Absent list): both are present now, see below.
 // Present since plan 025, unit RP6 (K9): runCapture (sim-host's `erRunHook`: the shell's episode record,
 // `window.hazbotRun.record()`, and in a replay frame `window.hazbotReplay`) and runRecord (`./run-record.ts`,
 // `erRunRecord`, with its replay view `./replay-view.ts`): saved runs, the shelf and the replay viewer.
+// Plan 028, unit GR (the owner's D-graph = yes, 2026-12-10; was "graphControl, highlight, camera (never: plan 022 K11;
+// so `openGraph` is refused)" in the Absent list above): graphControl is present (`./graph-control.ts`,
+// `erGraphControlMember`): openGraph, closeGraph, highlightGraph and clearGraphHighlight act on the shell's charts on
+// the pages whose model draws one, and are refused, saying why, on the pages whose model draws none; setGraphRange is
+// refused on every page (no range control). The region `highlight` and `camera` stay absent (K11).
 
 import { ER_ANCHORS, ER_GRAPH_SERIES, ER_KEY, ER_REGION_NAMES, ER_STUDENT_ACTS, type ErPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary } from "@hazbot/contracts";
 import data from "./pages.json";
@@ -36,6 +41,8 @@ import { erCurriculumMembers } from "./curriculum-members";
 // Plan 025, unit RP6: the run hook and the saved-runs member.
 import { erRunHook } from "@hazbot/sim-host/sims/evolution-readiness";
 import { erRunRecord } from "./run-record";
+// Plan 028, unit GR: the graph control.
+import { erGraphControlMember } from "./graph-control";
 
 export { ER_KEY };
 
@@ -80,6 +87,8 @@ export const erAdapter: SimAdapter<ErParts> = {
   // `./shell/replay.js`; sim-host's `erRunHook`); the member reads its record (`./run-record.ts`).
   runCapture: erRunHook,
   runRecord: erRunRecord,
+  // Plan 028, unit GR: Hazbot opens, closes and highlights the graph (reverses plan 022 K11's "absent").
+  graphControl: erGraphControlMember,
   // Plan 023, unit EC9 (plan 023 section 6.3, edit 1): after plan 022's members.
   ...erCurriculumMembers,
 };
