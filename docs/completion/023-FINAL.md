@@ -1,11 +1,11 @@
 # 023-FINAL — the close of plan 023 (Evolution Readiness curriculum)
 
-QUEUE: OPEN
+QUEUE: PASSED
 
 Written 2026-12-09 by the orchestrator (Claude Fable 5.2) in `/Users/chaddorsey/.hazbot-worktrees/evo-curr`, branch
-`evolution-readiness-curriculum`, at `cfc6762e feat(023): EC11 — the owner's page (generator, switches, index.html), its test, README 'State after plan 023'` (the commit before this note). The plan,
-`docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md`, governs. **Nothing is merged into `main` or into `evolution-readiness`; nothing was pushed; no remote
-exists. Nothing is approved by the owner: every statement, question, claim, triad, wording row, context deck, tour and
+`evolution-readiness-curriculum`, at `3b08e844 merge: main (58e16bbf) into evolution-readiness-curriculum (three conflicts, both sides kept: replay.ts, pedagogy-scaffold-wording.mjs and its test)` (the commit before this note). The plan,
+`docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md`, governs. **Merged into `main` on 2026-12-09 at the owner's word ("let's merge into main"; see "The merge into `main`" below);
+nothing was pushed; no remote exists. Nothing is approved by the owner: every statement, question, claim, triad, wording row, context deck, tour and
 affordance is PROPOSED and shows only with `drafts=1`. The page sequence is PROVISIONAL.** The owner's page is
 `docs/completion/023-review/index.html`.
 
@@ -31,17 +31,28 @@ Q1 status file (`e2e-ec-q1-status.txt`) as it stands: `2026-12-09T20:28:59 DONE`
 `git diff ce5e2194 HEAD` over those four spec files is empty):
 
 ```
-(empty: the run had not started when this note was written)
+group:ec-pages+ec-question+ec-statements+ec-open+ec-tours+er-boots+sim-boots+flood-boots+lab-boots exit=0 start=20:30 waited=116s dur=114s commit=fa533592 renderer=default warm=0 workers=1 load=11.49 -> 8.41 ::   35 passed (1.9m);
+DONE
 ```
 
-Q2 status file (`e2e-ec-q2-status.txt`) as it stands: `2026-12-09T20:29:42 waiting to run group:ec-pages+ec-question+ec-statements+ec-open+ec-tours+er-boots+sim-boots+flood-boots+lab-boots since 20:28:38 (60s): the 1-minute load average is 21.58 (above 20)`
-
-**Not yet passed when this note was written:** Q2 the group of nine (`ec-pages ec-question ec-statements ec-open ec-tours er-boots sim-boots flood-boots lab-boots`). `QUEUE: OPEN` closes the goal (plan section 8, EC11). To read the outcome later: the two summary files above end with a `DONE` line when their runs finish; a line with `exit=0` is a pass.
+Q2 status file (`e2e-ec-q2-status.txt`) as it stands: `2026-12-09T20:32:35 DONE`
 
 The bundles under `apps/activity/public/sim/` (ignored by git) were copied from plan 022's worktree
 `/Users/chaddorsey/.hazbot-worktrees/evo` at `ce5e2194`, where they were built from the patched upstream clones; this
 worktree's own `upstream/evolution-readiness` clone lacks plan 022's later patches, and syncing it would have meant a
 network fetch this plan avoids.
+
+## The merge into `main` (after the close, at the owner's word)
+
+The goal closed with `QUEUE: OPEN` at `fa533592`; Q2 then finished (35 passed), so this note now says PASSED. The owner
+then said: "remove the ec-4 through ec-10 worktrees and let's merge into main". `main` (`58e16bbf`, 138 commits past
+this branch's base) was merged into this branch first: three conflicts, both sides kept
+(`apps/activity/src/sims/reporting-replay/replay.ts`, `scripts/pedagogy-scaffold-wording.mjs` and its test). On that
+tree: gate N all 19 steps exit 0 (activity 4911 passed, 23 skipped; scripts 449 pass, 0 fail, 2 skipped); gate F
+diff empty; replay sha1 `63b903c0bc9c6e8f52d9b4518267c2f6a187923a` and H2
+`cdd032f38a140ade9ff38dda8ef67aef774323b3`, both equal to `main`'s own recorded values (the `flood-engine` merge moved
+them from EC0's; the gate table below is the pre-merge tree's). `scripts/er-additive.test.mjs` now compares with
+`58e16bbf` (the line "Additive base" in `023-QUEUE.md`). **No browser run was made on the tree merged with `main`.**
 
 ## Units
 
@@ -177,4 +188,3 @@ model's message strings.
   (`evo-statements.md`, `central-questions-evo.md`, `triads-evo.md`, `affordance-tours-evo.md`, and the claim sheets).
 - When an export arrives: put it in `docs/sims/evolution-readiness/inputs/` and run
   `node scripts/er-curriculum-reconcile.mjs`.
-- Merging into `main` is the owner's.

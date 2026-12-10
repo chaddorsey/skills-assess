@@ -46,6 +46,10 @@ export const stripEvoLines = (text) => text.split('\n').filter((l) => !/"(ST-E-|
 
 export function baseCommit() {
   if (process.env.ER_ADDITIVE_BASE) return process.env.ER_ADDITIVE_BASE;
+  // At the merge with main (2026-12-09; main had moved 138 commits and changed surface.json for other curricula): a later
+  // base, when docs/completion/023-QUEUE.md names one (`**Additive base = \`<sha>\`**`), stands in for B0.
+  const later = /\*\*Additive base = `([0-9a-f]{7,40})`\*\*/.exec(readFileSync(path.join(ROOT, 'docs', 'completion', '023-QUEUE.md'), 'utf8'));
+  if (later) return later[1];
   const m = /\*\*B0 = `([0-9a-f]{7,40})`\*\*/.exec(readFileSync(path.join(ROOT, 'docs', 'completion', '023-EC0.md'), 'utf8'));
   if (!m) throw new Error('docs/completion/023-EC0.md names no B0');
   return m[1];
