@@ -1231,6 +1231,21 @@ export function evoStrings(doc) {
   return EVO_LISTS.flatMap(([key]) => (doc[key] ?? []).flatMap((r) => [r.text, ...(r.parts ?? [])].filter((x) => typeof x === 'string')));
 }
 
+// Plan 026, unit S2 (plan 023 D3 kept: only the owner's marks change a status; this is how a mark is shown). An
+// Evolution Readiness row may be `approved` only with the owner's mark on record: `approvedBy.sheet` is a file under
+// docs/completion/ that exists and names the row ("row <id>:"), and `approvedBy.answer` names it too. Null when the
+// mark is there; else why not. scripts/pedagogy-check.mjs line E1 applies the same rule.
+export function evoOwnerApproval(r, readFile = readRoot) {
+  const by = r?.approvedBy;
+  if (!r || typeof r.id !== 'string' || !by || typeof by.sheet !== 'string' || typeof by.answer !== 'string') return 'no approvedBy naming the sheet and the answer';
+  if (!/^docs\/completion\/[\w.-]+\.md$/.test(by.sheet)) return `its sheet "${by.sheet}" is not a file of docs/completion/`;
+  if (!by.answer.includes(`row ${r.id}:`)) return `its answer does not name "row ${r.id}:"`;
+  let text;
+  try { text = readFile(by.sheet); } catch { return `its sheet ${by.sheet} is not there`; }
+  if (typeof text !== 'string' || !text.includes(`row ${r.id}:`)) return `its sheet ${by.sheet} does not name "row ${r.id}:"`;
+  return null;
+}
+
 export function checkEvoTable(doc, readFile = readRoot) {
   const errs = [];
   const e = (m) => errs.push(`EC8: ${m}`);
@@ -1243,7 +1258,11 @@ export function checkEvoTable(doc, readFile = readRoot) {
     if (!Array.isArray(doc[key])) { e(`${key} is not a list`); continue; }
     checkRows(doc[key], { idRe, idShape, sections: section === null ? sections : new Set([section]), seen, statementWords: () => new Map(), readFile, e });
     for (const r of doc[key]) {
-      if (r.status !== 'draft') e(`${r.id}: status "${r.status}" is not draft (plan 023 D3: only the owner's marks change a status)`);
+      // Plan 026, unit S2 (the owner's decision of 2026-12-10, "a; yes": docs/completion/026-S2.md): a row is a draft,
+      // or approved with the owner's mark on record (evoOwnerApproval). Old value:
+      // `if (r.status !== 'draft') e(... is not draft ...)` (plan 023 D3, when no row had the owner's mark).
+      if (r.status === 'approved') { const why = evoOwnerApproval(r, readFile); if (why) e(`${r.id}: status "approved" without the owner's mark: ${why} (plan 023 D3: only the owner's marks change a status)`); }
+      else if (r.status !== 'draft') e(`${r.id}: status "${r.status}" is not draft (plan 023 D3: only the owner's marks change a status)`);
       if (r.statement !== undefined || r.reuses !== undefined) e(`${r.id}: an Evolution Readiness row reuses nothing and names no statement`);
     }
   }

@@ -132,11 +132,15 @@
    "where": "The film of a saved Evolution Readiness run (the replay viewer): the position line under the scrubber, and the scrubber's spoken value. {time} is the model time at the tick shown and {total} the model time at the last tick, each as minutes and seconds (m:ss, whole seconds rounded down; 54.5 ms a tick, plan 025 K13). The shared words are \"Hour {h} of {H}\" (features/replay.ts positionWords), which read \"Hour 0 of 0\" for a run of under a minute.",
    "a": "\"{time} of {total}\"",
    "b": "\"{time} / {total}\"",
-   "source": "Plan 026 D5. The owner said \"approve the wording\" of this row on 2026-12-10 (docs/completion/026-OWNER-ANSWERS-2026-12-10.md). It is still a draft here: this curriculum's checks (plan 023 D3) refuse any approved row, and changing them is the owner's decision (docs/completion/026-S2.md).",
+   "source": "Plan 026 D5. The owner's mark of 2026-12-10 (docs/completion/026-OWNER-ANSWERS-2026-12-10.md); it covers this row only.",
    "flag": "label",
    "text": "{time} of {total}",
    "parts": [],
-   "status": "draft"
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/026-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W16-film-time: choice a, \"{time} of {total}\" (asked as \"0:12 of 0:33\"; answered \"approve the wording\")"
+   }
   }
  ],
  "_aboutStarters": "The curriculum's K6 `starters` member (EVO_STARTER_WORDS, prefix W-ST-): the box's six lines, then one row for every id of ER_STARTER_VOCABULARY (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts: 12 variables, 7 outcomes, 3 directions) and for no other id (wording-cover.test.ts).",

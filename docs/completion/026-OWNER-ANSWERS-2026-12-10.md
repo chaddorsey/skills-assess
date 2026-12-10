@@ -28,3 +28,21 @@ and every other row of `docs/pedagogy/store/authored/scaffold-wording-evo.json` 
 `drafts=1`. The session told the owner of this reading when it committed the plans ("I read this narrowly, as
 approving the film clock row only … If you meant to approve more than that row, tell me"); the owner started the goal
 for plan 026 without changing it.
+
+## The second question and answer, the same day (how an approved row is held)
+
+Writing the row as approved failed this curriculum's guards (plan 023 D3: two scripts and two tests refused any
+approved row; `docs/completion/026-S2.md`). The session bailed out and asked:
+
+> May I edit `scripts/pedagogy-scaffold-wording.mjs`, `scripts/pedagogy-check.mjs`,
+> `scripts/pedagogy-scaffold-wording.test.mjs` and
+> `apps/activity/src/curricula/evolution-readiness/wording-cover.test.ts` so that an Evolution Readiness wording row
+> can be approved when it names a sheet recording your words (option a)?
+
+The owner's answer:
+
+> "a; yes"
+
+So: an Evolution Readiness wording row may be `approved` when its `approvedBy.sheet` is a file under
+`docs/completion/` that exists and names the row as "row <id>:", and its `approvedBy.answer` names it too. Every
+other part of plan 023 D3 stands. This file is such a sheet, for row W16-film-time: and for no other row.

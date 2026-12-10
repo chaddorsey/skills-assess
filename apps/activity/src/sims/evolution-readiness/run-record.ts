@@ -287,9 +287,8 @@ export function erCardTitle(info: { readonly n: number | null; readonly kind: "r
   return w.replace(/\{(n|time)\}/g, (_, k: string) => (k === "n" ? String(info.n) : erClock((tick as number) * ER_MS_PER_TICK)));
 }
 
-// The film's position (plan 026 D4, D5): "{time} of {total}" (W16-film-time), both "m:ss" from model
-// minutes. The row is a draft in the store (docs/completion/026-S2.md says why), so without drafts=1 this is null and
-// the shared "Hour h of H" stands; once the row is approved the same code shows it everywhere, unmarked.
+// The film's position (plan 026 D4, D5): "{time} of {total}" (W16-film-time, approved by the owner on
+// 2026-12-10: docs/completion/026-OWNER-ANSWERS-2026-12-10.md), both "m:ss" from model minutes.
 export function erPositionWords(minutesAt: number, minutesLast: number, search: string = pageSearch()): string | null {
   const w = rowWords("W16-film-time", search);
   if (w === null) return null;

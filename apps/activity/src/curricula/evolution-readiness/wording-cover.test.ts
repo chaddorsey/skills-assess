@@ -88,10 +88,15 @@ const ids = (rows: readonly ScaffoldWordRow[]): string[] => rows.map((r) => r.id
 const COMMON = new Set([...ids(COMMON_SCAFFOLD_WORDS), ...ids(NOTEBOOK_WORDS), ...ids(CLAIM_CARD_WORDS)]);
 const VARIABLES = ER_STARTER_VOCABULARY.variables.map((v) => v.id);
 
-describe("every row is a draft (plan 023 D3)", () => {
-  it("no row of any list has a status other than draft, a statement, or a confirmed place", () => {
+// Plan 026, unit S2 (the owner's decision of 2026-12-10; was: every row a draft): the rows the owner has approved, by
+// id (each names its sheet in the store; scripts/pedagogy-scaffold-wording.mjs evoOwnerApproval checks it). Every
+// other row is a draft.
+const OWNER_APPROVED: readonly string[] = ["W16-film-time"];
+describe("every row is a draft (plan 023 D3), but those the owner has approved", () => {
+  it("no row of any list has a status other than draft (or approved, in the list above), a statement, or a confirmed place", () => {
     expect(ALL_ROWS.length).toBeGreaterThan(90);
-    for (const r of ALL_ROWS) expect([r.id, r.status, r.statement, r.placeConfirmed]).toEqual([r.id, "draft", null, false]);
+    for (const r of ALL_ROWS) expect([r.id, r.status, r.statement, r.placeConfirmed]).toEqual([r.id, OWNER_APPROVED.includes(r.id) ? "approved" : "draft", null, false]);
+    expect(ids(ALL_ROWS.filter((r) => r.status !== "draft"))).toEqual(OWNER_APPROVED);
     expect(new Set(ids(ALL_ROWS)).size).toBe(ALL_ROWS.length);
   });
   it("the members the curriculum names are these tables, and each is in drafts", () => {

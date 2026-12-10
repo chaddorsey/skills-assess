@@ -253,12 +253,12 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   const { last, check } = await openViewer(page, saved);
   console.log("RP8-CHECK", JSON.stringify(check));
   expect(check).toMatchObject({ op: "checked", item: saved.item, tick: last, result: "exact" });
-  // Plan 026, unit S2: the film's position is minutes and seconds (was "Hour 0 of 0"). The row W16-film-time is a
-  // draft (docs/completion/026-S2.md), so it carries the draft mark here; approved, the mark goes.
+  // Plan 026, unit S2: the film's position is minutes and seconds (was "Hour 0 of 0"); the row W16-film-time is
+  // approved by the owner, so it carries no draft mark.
   const positionText = await page.getByTestId("replay-position").textContent();
   console.log("S4-FILM-POSITION", JSON.stringify(positionText));
-  expect(positionText).toMatch(/^\d+:\d\d of \d+:\d\d \[draft\]$/);
-  expect(positionText!.split(" of ")[0]).toBe(positionText!.split(" of ")[1]!.replace(" [draft]", ""));
+  expect(positionText).toMatch(/^\d+:\d\d of \d+:\d\d$/);
+  expect(positionText!.split(" of ")[0]).toBe(positionText!.split(" of ")[1]);
   // The record's length is the live episode's tick count at the save (the model may complete the step in flight after
   // the stop is logged), and the live model has not stepped since.
   expect(last).toBe(await tickOf(frame));

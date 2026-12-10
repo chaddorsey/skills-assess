@@ -421,21 +421,18 @@ describe("the card's lines (BG2) and the replay view", () => {
       expect(flood.title).toBe("Moment in run 1");
     });
 
-    // The plan's S2 asks for the row to be `approved` and its words shown with and without drafts=1. That is NOT met:
-    // the row is a draft (docs/completion/026-S2.md, a bail-out: this curriculum's checks refuse an approved row and
-    // changing them is the owner's decision). This test holds what is built: the hook, the clock, and the draft rule.
-    // When the row is approved, `rowWords` shows it unmarked on every page and the two marked lines below change.
-    it("S2: the film's position is minutes and seconds; the row is a draft, so it shows only with drafts=1", () => {
-      expect(EVO_SCAFFOLD_WORDS.find((w) => w.id === "W16-film-time")?.status).toBe("draft");
-      expect(erPositionWords(0.2, 0.55, "?drafts=1")).toBe("0:12 of 0:33 [draft]");
-      // The plan's own example: 0.545 minutes is 32.7 s, rounded down.
-      expect(erPositionWords(0.2, 0.545, "?drafts=1")).toBe("0:12 of 0:32 [draft]");
-      expect(erPositionWords(0, 0, "?drafts=1")).toBe("0:00 of 0:00 [draft]");
-      expect(erPositionWords(1.5, 10, "?drafts=1")).toBe("1:30 of 10:00 [draft]");
-      // Without drafts=1: null, so features/replay.ts keeps the shared "Hour h of H".
-      expect(erPositionWords(0.2, 0.55, "")).toBeNull();
-      expect(erRunRecord.positionWords!(0.2, 0.55)).toBeNull();
-      expect(EVO_SCAFFOLD_WORDS.filter((w) => w.status !== "draft")).toEqual([]);
+    it("S2: the film's position is minutes and seconds, an approved row: shown with and without drafts=1", () => {
+      expect(EVO_SCAFFOLD_WORDS.find((w) => w.id === "W16-film-time")?.status).toBe("approved");
+      for (const search of ["?drafts=1", ""]) {
+        expect(erPositionWords(0.2, 0.55, search)).toBe("0:12 of 0:33");
+        // The plan's own example: 0.545 minutes is 32.7 s, rounded down (docs/completion/026-S0.md).
+        expect(erPositionWords(0.2, 0.545, search)).toBe("0:12 of 0:32");
+        expect(erPositionWords(0, 0, search)).toBe("0:00 of 0:00");
+        expect(erPositionWords(1.5, 10, search)).toBe("1:30 of 10:00");
+      }
+      expect(erRunRecord.positionWords!(0.2, 0.55)).toBe("0:12 of 0:33");
+      // Every other row of this curriculum is still a draft (the owner's approval covers this row only).
+      expect(EVO_SCAFFOLD_WORDS.filter((w) => w.status !== "draft").map((w) => w.id)).toEqual(["W16-film-time"]);
     });
   });
 });

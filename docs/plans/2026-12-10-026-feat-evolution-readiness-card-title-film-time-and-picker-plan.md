@@ -1,8 +1,8 @@
 # Plan 026 — Evolution Readiness: the saved card's title, the film's clock, and the statement card's stale choices
 
 **Status: accepted by the owner on 2026-12-10 ("commit both plans and write /goal statements for them … approve the
-wording"). **Execution, 2026-12-10: S0, S1, S3 and S4 are done; S2 is built but bailed out on its "approved" metric
-(`docs/completion/026-S2.md`); S5 and S6 are not started.** The goal statement is `docs/GOAL-EVOLUTION-READINESS-SHARED-EDITS.md`.** Written by the session that executed plan 025,
+wording"). **Execution, 2026-12-10: see the ticks in section 6 and `docs/completion/026-FINAL.md`; S2 bailed out once and the
+owner answered (`docs/completion/026-S2.md`).** The goal statement is `docs/GOAL-EVOLUTION-READINESS-SHARED-EDITS.md`.** Written by the session that executed plan 025,
 from that plan's notes and the code on `main` at `d47e8552` (the merge of plan 025). Every claim below names the file
 it was read from; line numbers are those of `d47e8552` and will drift.
 
@@ -103,6 +103,7 @@ apps/activity/public/sim` before the first build.
 | `apps/activity/src/features/saved-runs.ts` | `cardModel`: the title lines (290, 303) ask `member.card.title` first | S1 |
 | `apps/activity/src/features/replay.ts` | Line 565: ask `member.positionWords` first | S2 |
 | `apps/activity/src/features/statement.ts` | The subscriber's last branch (D6) | S3 |
+| `scripts/pedagogy-scaffold-wording.mjs`, `scripts/pedagogy-check.mjs`, their two test files, `apps/activity/src/curricula/evolution-readiness/wording-cover.test.ts` | **Added 2026-12-10 by the owner's answer "a; yes"** (`docs/completion/026-S2.md`): an Evolution Readiness row may be `approved` when `approvedBy.sheet` is a file under `docs/completion/` that exists and names the row (`evoOwnerApproval`). Old value: any approved row refused | S2 |
 | `packages/sim-host/src/bridge/index.ts` | None expected: `isRunRecordMember` does not reject extra members (read 2026-12-10). If it refuses, that is a bail-out | — |
 
 This plan's own files: everything under `apps/activity/src/sims/evolution-readiness/`,
@@ -131,12 +132,11 @@ box here; commit by path on the branch. Re-run a subagent's tests before ticking
   a member with no `title` gives "Moment in run 1". `apps/activity/src/features/saved-runs*.test.ts` (five files)
   pass UNEDITED.
 
-### [ ] S2 — the film's clock
+### [x] S2 — the film's clock
 
-**NOT TICKED — bailed out 2026-12-10, `docs/completion/026-S2.md`.** The hook and the clock are built and tested with
-the row as a draft. The row cannot be `approved`: plan 023 D3's guards (two scripts and two tests, none in section 5)
-refuse any approved row of this curriculum, and changing them is the owner's decision (a) or (b) in that note. S5 and
-S6 wait for it.
+**Bailed out and answered, 2026-12-10 (`docs/completion/026-S2.md`).** Plan 023 D3's guards refused any approved row
+of this curriculum; the owner answered "a; yes": a row may be approved when it names a sheet under `docs/completion/`
+that records the owner's words. The guard edits are in section 5.
 
 - **Done when:** the row `W16-film-time` is in `scaffold-wording-evo.json` with status `approved` (D5) and the
   generated table and review page are regenerated (`pedagogy-scaffold-wording --check` exits 0); a test asserts

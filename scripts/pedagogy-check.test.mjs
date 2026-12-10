@@ -135,6 +135,16 @@ test('E1: a PROPOSED store passes; an approved mark anywhere in it fails', async
   assert.match(bad((d) => { d.rows[0].decision = 'approve'; }), /decision is "approve"/);
   assert.match(bad((d) => { d.claims[0].approvedBy = 'x'; }), /only the owner approves/);
   assert.match(bad((d) => { delete d._about; }), /no _about/);
+  // Plan 026, unit S2: with a reader of the repository's files, a row approved with the owner's mark on record (a sheet
+  // under docs/completion/ that exists and names the row) is the one exception; without the mark it is still a problem.
+  const { readFileSync } = await import('node:fs');
+  const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const sheet = 'docs/completion/026-OWNER-ANSWERS-2026-12-10.md';
+  const row = (id, by) => ({ ...ok, rows: [{ id, status: 'approved', approvedBy: by }] });
+  assert.deepEqual(checkEvoStore('scaffold-wording-evo.json', row('W16-film-time', { sheet, answer: 'row W16-film-time: choice a' }), read), []);
+  assert.match(checkEvoStore('scaffold-wording-evo.json', row('W16-film-time', { sheet, answer: 'row W16-film-time: choice a' })).join('\n'), /only the owner approves/);
+  assert.match(checkEvoStore('scaffold-wording-evo.json', row('W16-title-run', { sheet, answer: 'row W16-title-run: choice a' }), read).join('\n'), /\.rows\[0\]\.status is "approved"/);
+  assert.match(checkEvoStore('scaffold-wording-evo.json', row('W16-film-time', { sheet: 'x', answer: 'row W16-film-time: a' }), read).join('\n'), /only the owner approves/);
 });
 
 test('E2: ST-E ids, lesson:E: pages of the page table, and the reading bar', async () => {
