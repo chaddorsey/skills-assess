@@ -129,7 +129,12 @@ describe("existing outputs are byte-identical whether or not the claim folds ran
     // "engine/external/lab-situations-reader.ts -> claims/lab-situations"): the Lab face's situations rows (plan 016 L8)
     // get a page mount; their reader hands unit L8's pure readers (claims/lab-situations.ts) to the common scheduler, so
     // it is the one module outside src/claims that imports them (docs/completion/019-G2d.md).
+    // Plan 023, unit EC9 (was the list below without the two `er-situations-reader.ts` lines): Evolution Readiness's
+    // situations reader holds its card to the face's claims part with the moment check, as the Lab's does through
+    // claims/lab-situations.ts (docs/completion/023-EC9.md).
     expect(hits.sort()).toEqual([
+      "engine/external/er-situations-reader.ts -> claims/pick",
+      "engine/external/er-situations-reader.ts -> claims/snapshot-part",
       "engine/external/lab-situations-reader.ts -> claims/lab-situations",
       "engine/external/propose.ts -> claims/pick",
       "engine/external/propose.ts -> claims/snapshot-part",

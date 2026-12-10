@@ -620,15 +620,238 @@ export function checkCommitted(readFile = readRoot) {
   return errs;
 }
 
+// ---- Plan 023, unit EC9: Evolution Readiness's tours ------------------------------------------------------------------
+// Evolution Readiness is NOT in SIMS (wildfire's and flood's table and sheet keep their bytes), nor the Lab's block: it
+// has its own authored file (affordances-evo.json, PROPOSED), its own generated table (claim-affordances-evo.ts:
+// EVO_AFFORDANCES, EVO_CLAIM_AFFORDANCES and the page tours EVO_PAGE_TOURS, played as S10 scripts `tour-<page>` from
+// apps/activity/src/sims/evolution-readiness/scripts.ts) and its own sheet (affordance-tours-evo.md), checked by a NEW
+// pedagogy-check line (G14 naming affordances-evo.json) so the old G14 line's text is unchanged. Beyond checkAffordances
+// (run with the 21 curriculum pages as the simulation's pages), the file is checked for: PROPOSED and not reviewed (or
+// APPROVED and reviewed); every tour target an anchor of contracts ER_ANCHORS that the incarnation of EVERY page the
+// entry lists draws (apps/activity/src/sims/evolution-readiness/layout.ts ER_ANCHORS_BY_MODEL, read through
+// scripts/pedagogy-reveal.mjs `evoPages`), or the region `field` (every incarnation has it: sim-host's
+// sims/evolution-readiness/regions.ts) of ER_REGION_NAMES; no entry carries `needs` (the plan allows `"022 ER4"` only
+// while the merged adapter lacks `regions` or `graphRead`; it has both since ER4's merge); one page tour per curriculum
+// page, in the page table's order, named `tour-<page>`, each on its own page's targets and ending `clearPulse`,
+// `goHome`; a general row has row, question and bestGuess; every option list has a best guess among its options.
+// Each edit is marked `Plan 023, unit EC9`; nothing above this block changed.
+export const EVO = { sim: 'evolution-readiness', short: 'evo', title: 'Evolution Readiness', tableName: 'EVO_AFFORDANCES', claimsName: 'EVO_CLAIM_AFFORDANCES' };
+export const EVO_OUT = path.join(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-affordances-evo.ts');
+export const EVO_SHEET_OUT = path.join(ROOT, 'docs', 'pedagogy', 'review', 'affordance-tours-evo.md');
+const { ER_ANCHORS: EVO_ANCHORS, ER_REGION_NAMES: EVO_REGION_NAMES } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness.ts')).href);
+const { ER_CURRICULUM_PAGE_IDS: EVO_PAGE_IDS } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness-page-table.ts')).href);
+const { evoPages: evoRevealPages } = await import('./pedagogy-reveal.mjs');
+// Plan 023, unit EC9: the 21 curriculum pages, for checkAffordances (a new key; the three above unchanged).
+PAGE_IDS['evolution-readiness'] = [...EVO_PAGE_IDS];
+// The one region every Evolution Readiness incarnation has (regions.ts: "field: the whole canvas, on every incarnation").
+export const EVO_TOUR_REGIONS = ['field'];
+
+// A step's target on an Evolution Readiness page: `anchor:<id>` or `region:<name>:<n>`, or a pulse's anchor.
+function evoStepTarget(line) {
+  let m = /^(?:lookAt|pointAt) anchor:([a-z0-9-]+)$/.exec(line);
+  if (m) return { kind: 'anchor', id: m[1] };
+  m = /^(?:lookAt|pointAt) region:([a-z0-9-]+):\d+$/.exec(line);
+  if (m) return { kind: 'region', name: m[1] };
+  m = /^pulse ([a-z0-9-]+)$/.exec(line);
+  if (m) return { kind: 'anchor', id: m[1] };
+  return null;
+}
+
+// The steps of one tour, against every page it plays on.
+function checkEvoSteps(where, tour, pages, controlsOf, errs) {
+  if (!Array.isArray(tour) || tour.length === 0) return errs.push(`EC9 evo ${where}: no tour`);
+  for (const line of tour) {
+    if (parseStep(line) === null) errs.push(`EC9 evo ${where}: step ${JSON.stringify(line)} is not lookAt, pointAt, pulse, clearPulse, goHome or a wait`);
+    const t = evoStepTarget(line);
+    if (t === null) continue;
+    if (t.kind === 'anchor') {
+      if (!Object.hasOwn(EVO_ANCHORS, t.id)) errs.push(`EC9 evo ${where}: ${t.id} is not in ER_ANCHORS`);
+      for (const p of pages) if (!(controlsOf.get(p) ?? []).includes(t.id)) errs.push(`EC9 evo ${where}: ${t.id} is not drawn on ${p} (ER_ANCHORS_BY_MODEL of its incarnation)`);
+    } else {
+      if (!EVO_REGION_NAMES.includes(t.name)) errs.push(`EC9 evo ${where}: region ${t.name} is not in ER_REGION_NAMES`);
+      if (!EVO_TOUR_REGIONS.includes(t.name)) errs.push(`EC9 evo ${where}: region ${t.name} is not on every incarnation (only ${EVO_TOUR_REGIONS.join(', ')} is)`);
+    }
+  }
+  if (tour.slice(-2).join(' | ') !== 'clearPulse | goHome') errs.push(`EC9 evo ${where}: the tour does not end clearPulse, goHome`);
+}
+
+function checkEvoOptions(where, x, errs) {
+  const ids = Array.isArray(x.options) ? x.options.map((o) => o.id) : [];
+  if (ids.length < 2 || !x.options.every((o) => typeof o.id === 'string' && typeof o.what === 'string' && o.what !== '')) errs.push(`EC9 evo ${where}: needs at least two options, each with an id and what`);
+  if (!ids.includes(x.bestGuess)) errs.push(`EC9 evo ${where}: the best guess ${JSON.stringify(x.bestGuess)} is not one of its options`);
+  if (typeof x.bestGuessWhy !== 'string' || x.bestGuessWhy === '') errs.push(`EC9 evo ${where}: no reason for the best guess`);
+}
+
+export function checkEvo(file, reveal, readFile = readRoot) {
+  const errs = checkAffordances(EVO.sim, file, reveal);
+  const proposed = file.status === 'PROPOSED' && file.reviewed_by_owner === false;
+  const approved = file.status === 'APPROVED' && file.reviewed_by_owner === true;
+  if (!proposed && !approved) errs.push(`EC9 evo: status ${file.status}, reviewed_by_owner ${file.reviewed_by_owner}: want PROPOSED and false, or APPROVED and true`);
+  const controlsOf = new Map(evoRevealPages(reveal, readFile).map((p) => [p.page, p.controls]));
+  for (const a of file.affordances) {
+    if (Array.isArray(a.tour)) checkEvoSteps(a.id, a.tour, a.pages, controlsOf, errs);
+    if ('needs' in a) errs.push(`EC9 evo ${a.id}: needs ${JSON.stringify(a.needs)}; the merged adapter has regions and graphRead (plan 022 ER4), so no entry carries needs`);
+    checkEvoOptions(a.id, a, errs);
+  }
+  const pageTours = Array.isArray(file.pageTours) ? file.pageTours : [];
+  if (JSON.stringify(pageTours.map((t) => t.page)) !== JSON.stringify([...EVO_PAGE_IDS])) errs.push(`EC9 evo: page tours for ${pageTours.map((t) => t.page).join(', ') || 'no page'}; want one per curriculum page, in the page table's order (${EVO_PAGE_IDS.join(', ')})`);
+  for (const t of pageTours) {
+    if (t.script !== `tour-${t.page}`) errs.push(`EC9 evo page tour ${t.page}: script ${t.script}, want tour-${t.page}`);
+    checkEvoSteps(`page tour ${t.page}`, t.tour, [t.page], controlsOf, errs);
+    if (typeof t.plain !== 'string' || t.plain === '') errs.push(`EC9 evo page tour ${t.page}: no plain words`);
+    checkEvoOptions(`page tour ${t.page}`, t, errs);
+  }
+  for (const g of file.general ?? []) if (!g.row || !g.question || !g.bestGuess) errs.push(`EC9 evo: general ${g.row ?? '?'} needs row, question and bestGuess`);
+  return errs;
+}
+
+export function buildEvo(readFile = readRoot) {
+  const f = inputsOf(EVO.short);
+  const file = JSON.parse(readFile(f.affordances));
+  const reveal = JSON.parse(readFile(f.reveal));
+  const errs = checkEvo(file, reveal, readFile);
+  if (errs.length > 0) throw new Error(errs.join('\n'));
+  const ids = file.affordances.map((a) => a.id);
+  const table = file.affordances.map((a) => ({
+    id: a.id,
+    kind: a.kind,
+    targets: a.targets.map(parseTarget),
+    pages: [...a.pages],
+    tour: Array.isArray(a.tour) ? `${a.tour.join('\n')}\n` : null,
+    use: useOut(a.use),
+  }));
+  return { ...EVO, file, table, claims: deriveClaimAffordances(reveal, ids) };
+}
+
+export function renderEvo(b) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-affordances.mjs` from `docs/pedagogy/store/authored/affordances-evo.json`',
+    `// (plan 023 EC9, evo ${b.file.status}) and \`reveal-evo.json\` (plan 023 EC5, PROPOSED). Do not edit by hand: change the inputs and rerun.`,
+    '//',
+    "// Plan 023, unit EC9: Evolution Readiness's affordances (G14's shape, ./claim-affordance.ts), the DERIVED table from",
+    "// each claim to the affordances its path needs, and the 21 curriculum pages' wordless tours (S10 scripts, by script",
+    '// name; apps/activity/src/sims/evolution-readiness/scripts.ts). Ids, targets and script lines only; nothing shown to a',
+    '// student. PROPOSED (plan 023 D3): the owner reviews docs/pedagogy/review/affordance-tours-evo.md.',
+    '',
+    'import type { AffordanceEntry, ClaimAffordances } from "./claim-affordance";',
+    '',
+    `export const ${b.tableName}: readonly AffordanceEntry[] = [`,
+  ];
+  for (const a of b.table) L.push(`  ${JSON.stringify(a)},`);
+  L.push('];', '');
+  L.push(`export const ${b.claimsName}: readonly ClaimAffordances[] = [`);
+  for (const c of b.claims) L.push(`  ${JSON.stringify(c)},`);
+  L.push('];', '');
+  L.push('export const EVO_PAGE_TOURS: { readonly [script: string]: string } = {');
+  for (const t of b.file.pageTours) L.push(`  ${JSON.stringify(t.script)}: ${JSON.stringify(`${t.tour.join('\n')}\n`)},`);
+  L.push('};', '');
+  return L.join('\n');
+}
+
+export function renderEvoSheet(b) {
+  const f = b.file;
+  const L = [
+    "# Evolution Readiness's tours (plan 023, unit EC9): what Hazbot looks at, points at and rings",
+    '',
+    '**Status: PROPOSED.** Not reviewed by the owner. Generated by `node scripts/pedagogy-affordances.mjs` from',
+    '`docs/pedagogy/store/authored/affordances-evo.json`; do not edit this file (the script rewrites it). Each row is one',
+    "tour, with its options and the agent's best guess. Mark each row in the last column (`approve`, a letter from the",
+    'options, or `change:` with what to change), and answer the general questions at the end. The sequence of pages is',
+    'PROVISIONAL (no Concord export; plan 023 section 1.2).',
+    '',
+    'What a tour is (as on the approved sheet `affordance-tours.md`): Hazbot, without words, looks at a control or a place',
+    'in the model, points at it and, where it is a control, makes a ring pulse on it; then the ring is cleared and Hazbot',
+    'goes back home. It never presses anything, never holds the student back and never covers anything. No tour here has',
+    'a word. An affordance tour plays when a chooser picks it (today the page address `affordance=<id>`, with `drafts=1`);',
+    'a page tour plays when the page is entered with `tour=1`.',
+    '',
+    `## Affordance tours (${f.affordances.length})`,
+    '',
+    'An affordance is a setting or display that an Evolution Readiness reveal condition names (`reveal-evo.json`, unit EC5, PROPOSED).',
+    '',
+    '| # | Affordance | Looks at | Points at | Rings | Pages | Claims that need it | Record shows use by | Options | Best guess | Owner (approve \\| letter \\| change:) |',
+    '|---|---|---|---|---|---|---|---|---|---|---|',
+  ];
+  const opts = (x) => x.options.map((o) => `${o.id}: ${o.what}`).join(' ');
+  const guess = (x) => `**${x.bestGuess}**. ${x.bestGuessWhy}`;
+  let n = 0;
+  for (const a of f.affordances) {
+    n += 1;
+    const need = b.claims.filter((c) => c.needs.some((x) => x.affordance === a.id)).map((c) => c.claim.replace(/^ST-E-/, ''));
+    const pages = a.pages.length === EVO_PAGE_IDS.length ? 'all 21 pages' : a.pages.length > 0 ? a.pages.join(', ') : '(none)';
+    const use = a.use.kind === 'student-event' ? `${a.use.event}${a.use.dataKey ? ` (${a.use.dataKey})` : ''}` : `cannot tell: ${a.use.reason}`;
+    const looks = a.plain ? a.plain.looks : `(no tour) ${a.noTour}`;
+    L.push(`| ${n} | **${cell(a.id)}**: ${cell(a.name)} | ${cell(looks)} | ${cell(a.plain ? a.plain.points : '')} | ${cell(a.plain ? a.plain.pulses : '')} | ${cell(pages)} | ${need.length ? cell(need.join(', ')) : '(none)'} | ${cell(use)} | ${cell(opts(a))} | ${cell(guess(a))} | |`);
+  }
+  L.push('');
+  const notes = f.affordances.filter((a) => a.notes.length > 0);
+  if (notes.length > 0) {
+    L.push('Notes:', '');
+    for (const a of notes) for (const x of a.notes) L.push(`- **${a.id}**: ${x}`);
+    L.push('');
+  }
+  L.push(`## Page tours (${f.pageTours.length})`, '', "Each plays once when its page is entered with `tour=1`, and stops at the student's first act on the model.", '');
+  L.push('| # | Page | What Hazbot does | Why | Options | Best guess | Owner (approve \\| letter \\| change:) |', '|---|---|---|---|---|---|---|');
+  for (const t of f.pageTours) {
+    n += 1;
+    L.push(`| ${n} | **${t.page}** (\`${t.script}\`) | ${cell(t.plain)} | ${cell(t.basis)} | ${cell(opts(t))} | ${cell(guess(t))} | |`);
+  }
+  L.push('');
+  L.push('## The tour scripts', '');
+  for (const a of f.affordances) if (Array.isArray(a.tour)) L.push(`- **${a.id}**: \`${a.tour.join('; ')}\``);
+  for (const t of f.pageTours) L.push(`- **${t.script}**: \`${t.tour.join('; ')}\``);
+  L.push('');
+  L.push('## General questions', '');
+  f.general.forEach((g, i) => L.push(`${i + 1}. **${g.row}**: ${g.question} Best guess: ${g.bestGuess}. Owner: `));
+  L.push('');
+  return L.join('\n');
+}
+
+export function runEvo(out = EVO_OUT, sheet = EVO_SHEET_OUT, readFile = readRoot) {
+  const b = buildEvo(readFile);
+  mkdirSync(path.dirname(out), { recursive: true });
+  writeFileSync(out, renderEvo(b));
+  mkdirSync(path.dirname(sheet), { recursive: true });
+  writeFileSync(sheet, renderEvoSheet(b));
+  return [out, sheet];
+}
+
+// For pedagogy-check's new G14 line (affordances-evo.json): the file passes its checks, and both outputs are current.
+export function checkEvoCommitted(readFile = readRoot) {
+  let b;
+  try {
+    b = buildEvo(readFile);
+  } catch (e) {
+    return e.message.split('\n');
+  }
+  const errs = [];
+  for (const [file, want] of [
+    [EVO_OUT, renderEvo(b)],
+    [EVO_SHEET_OUT, renderEvoSheet(b)],
+  ]) {
+    let have = null;
+    try {
+      have = readFile(path.relative(ROOT, file));
+    } catch {
+      errs.push(`G14 evo: ${path.relative(ROOT, file)} is missing (run node scripts/pedagogy-affordances.mjs)`);
+      continue;
+    }
+    if (have !== want) errs.push(`G14 evo: ${path.relative(ROOT, file)} differs from what the generator writes (rerun node scripts/pedagogy-affordances.mjs)`);
+  }
+  return errs;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     if (process.argv.includes('--check')) {
-      const errs = checkCommitted();
+      // Plan 023, unit EC9: and Evolution Readiness's (was `const errs = checkCommitted();`).
+      const errs = [...checkCommitted(), ...checkEvoCommitted()];
       for (const e of errs) console.error(e);
       if (errs.length > 0) process.exit(1);
       console.log('pedagogy-affordances: check passed');
     } else {
-      for (const f of [...run(), ...runLab()]) console.log(`wrote ${path.relative(ROOT, f)}`);
+      // Plan 023, unit EC9: and Evolution Readiness's two outputs (was `[...run(), ...runLab()]`).
+      for (const f of [...run(), ...runLab(), ...runEvo()]) console.log(`wrote ${path.relative(ROOT, f)}`);
     }
   } catch (e) {
     console.error(`pedagogy-affordances: ${e.message}`);

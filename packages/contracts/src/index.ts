@@ -89,3 +89,5 @@ export * from "./statements/question-variables-evo";
 // Plan 023, unit EC6 (BG19): Evolution Readiness's triads and sign wordings (generated; PROPOSED, read only with drafts=1).
 export * from "./statements/triads-evo";
 export * from "./statements/sign-wordings-evo";
+// Plan 023, unit EC9: Evolution Readiness's affordances, claim -> affordances table and page tours (PROPOSED).
+export * from "./claims/claim-affordances-evo";
