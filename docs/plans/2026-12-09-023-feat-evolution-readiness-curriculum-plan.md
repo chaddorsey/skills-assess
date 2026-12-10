@@ -447,6 +447,9 @@ guesses made during the work are appended here (BG13 onward), with the unit that
 | BG29 | (EC7) The starter vocabulary has 12 setting ids and 7 outcomes (the 27 verdicts grouped under 5, plus 2 state outcomes); verdict ids are one per distinct meaning, prompts and trailing parts of multi-part messages map to `none` | A starter names an outcome a student can say | `023-EC7.md` | EC8's starter rows |
 | BG30 | (EC7) Streams quote `messages.json` strings verbatim, so `a9p1-hunt-twice` shows the "caught" message with its `#{…}` placeholders unfilled and `a6p2-more-rabbits` only the first part of a four-part message; the verdict matcher also reads the filled-in, joined text | The streams metric requires verbatim strings | `023-EC7.md` | Streams re-captured once ER3 is merged |
 | BG31 | (EC7) `er-fold` has `facts: null` (as the Lab's set); one branch each was needed in `claims/runs.ts` (`erPage`), `claims/experiences.ts` (`ER_READERS`, `EXP-E-ran`) and `claims/state.ts` (graph display), each marked `Plan 023, unit EC7` | Section 7 allows exactly these | `023-EC7.md` | — |
+| BG32 | (EC4; the reviewer's note calls it BG27) For a central question, rubric line 2 means "the model on its pages can answer it, with the rules named" | A question is not true or false | `docs/completion/023-EC4.md` | Questions re-reviewed |
+| BG33 | (EC4; the note's BG28) A row fails rubric line 2 on a page where the model's hidden population controller makes a misconception true (`ST-E-047` on a9p2) or makes a knowledge claim false for organisms it keeps immortal (`ST-E-028` on a6p2); the fix is to remove that page from the row's `pages` | Truth is the model's, per page | `023-EC4.md` | Pages restored; the claim record flags the page instead |
+| BG34 | (EC4; the note's BG29) `docs/pedagogy/review/central-questions-evo.md` is written by hand in the flood sheet's form (no generator writes it); `ST-E-041` was dropped by the author after round 1 and ids are not renumbered (49 statements, `ST-E-001` … `ST-E-050` without 041) | No generator; stable ids | `023-EC4.md` | — |
 
 ## 6. The interface with plan 022
 
@@ -760,7 +763,7 @@ is a claim: the orchestrator re-runs the unit's tests before ticking.**
     UNEDITED.
   - Gates N, F, O, R1.
 
-### [ ] EC4 — the independent review (Opus 5.5, reviewer; Fable 5.2 rewrites; no browser)
+### [x] EC4 — the independent review (Opus 5.5, reviewer; Fable 5.2 rewrites; no browser)
 
 - **Rubric, per statement and per question** (the reviewer records `pass` or `fail` for each line, with a
   reason for a fail): (1) one idea, testable by something a student can do on a listed page; (2) true or
