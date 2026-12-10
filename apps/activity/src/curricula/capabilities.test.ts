@@ -426,6 +426,15 @@ export const afterEC9EvolutionReadiness: Capabilities = {
   wording: ON,
 };
 
+// Plan 025, unit RP6 (named edit, plan 025 section 6: "capabilities.test.ts and the pins plan 023 BG12 lists: the
+// Evolution Readiness row: `saved-runs` becomes available"; was `afterEC9EvolutionReadiness` in the two tests below):
+// RP6 declares `runCapture` and `runRecord` (apps/activity/src/sims/evolution-readiness/run-record.ts), so the row is
+// `afterEC9EvolutionReadiness` except saved-runs, which was no("runRecord") and is ON.
+export const afterRP6EvolutionReadiness: Capabilities = {
+  ...afterEC9EvolutionReadiness,
+  "saved-runs": ON,
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -466,15 +475,18 @@ describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
   it("pins today's statuses for lab", () => pinsToday(3));
   // Plan 022, unit ER2 (named edit, P11; was: no test): the Evolution Readiness row, status and missing.
   // Plan 023, unit EC9 (named row; was `afterER2EvolutionReadiness` in both lines): `afterEC9EvolutionReadiness`.
+  // Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness` in both lines): `afterRP6EvolutionReadiness`.
   it("pins today's statuses for evolution-readiness", () => {
-    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterEC9EvolutionReadiness]);
-    expect(Object.keys(afterEC9EvolutionReadiness)).toEqual([...FEATURES]);
+    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterRP6EvolutionReadiness]);
+    expect(Object.keys(afterRP6EvolutionReadiness)).toEqual([...FEATURES]);
   });
   // Plan 023, unit EC9: the row pinned feature by feature (the "Done when" line: each feature on, or off with its
-  // missing list).
-  it("evolution-readiness after EC9, row by row", () => {
+  // missing list). Plan 025, unit RP6 (named edit; was `afterEC9EvolutionReadiness[f]` and the title "evolution-readiness
+  // after EC9, row by row"): `afterRP6EvolutionReadiness[f]`; and saved-runs is available (RP6's "Done when").
+  it("evolution-readiness after RP6, row by row", () => {
     const now = capabilitiesOf(SIMS["evolution-readiness"]!);
-    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterEC9EvolutionReadiness[f]]);
+    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterRP6EvolutionReadiness[f]]);
+    expect(now["saved-runs"]).toEqual(ON);
   });
 
   it("the table after the retrofit has today's statuses (the retrofit changes no behaviour)", () => {

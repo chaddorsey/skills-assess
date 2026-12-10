@@ -1,0 +1,67 @@
+From a85ed7897928aaa8131f97b1cc20c9a593dc3b6e Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] hawk-controllable: the two timers count model steps, not
+ milliseconds
+
+The hawk model used two setTimeout calls: 200 ms after a strike the
+hawk's wings went back to 0, and 1000 ms after a catch the "+1" agent
+died. Wall-clock timers do not advance with the model, so under an exact
+replay (plan 025 K8, which steps the model without the browser's clock) a
+strike's wings and a "+1" would end at moments unrelated to the recorded
+steps. The owner allowed this patch exception on 2026-12-10 for
+determinism under replay.
+
+Both are now counts of completed model steps, decremented in an
+Environment.EVENTS.STEP listener: the wings return to 0 four steps after
+a strike, and a "+1" agent dies eighteen steps after it was created. A
+new strike during the four steps restarts the count (the old code's
+earlier timer would also have reset the wings; restarting is the simplest
+deterministic equivalent). The existing RESET listener clears both, so a
+reset leaves nothing pending. Nothing else in the model changes.
+
+diff --git a/interactives/models/hawk-controllable.coffee b/interactives/models/hawk-controllable.coffee
+index 009b3c0..5a252ef 100644
+--- a/interactives/models/hawk-controllable.coffee
++++ b/interactives/models/hawk-controllable.coffee
+@@ -138,16 +138,26 @@ window.model =
+         @hawk.setLocation {x: evt.envX, y: evt.envY}
+         @hawk.set 'wings', 1
+         @_tryToEat()
+-        setTimeout =>
+-          @hawk.set 'wings', 0
+-        , 200
++        @_wingsSteps = 4
+ 
+       mousemove: (evt)=>
+         @hawk.setLocation {x: evt.envX, y: evt.envY}
+     @env.setState 'hawk-follow-mouse'
+ 
++    @_wingsSteps = 0
++    @_plusOnes = []
++    Events.addEventListener Environment.EVENTS.STEP, =>
++      if @_wingsSteps > 0 and --@_wingsSteps is 0
++        @hawk.set 'wings', 0
++      remaining = []
++      for p in @_plusOnes
++        if --p.steps is 0 then p.agent.die() else remaining.push p
++      @_plusOnes = remaining
++
+     caughtElem = document.getElementById('caught-value')
+     Events.addEventListener Environment.EVENTS.RESET, =>
++      @_wingsSteps = 0
++      @_plusOnes = []
+       @env.setState 'hawk-follow-mouse'
+       @numEaten = 0
+       @brownEaten = 0
+@@ -175,9 +185,7 @@ window.model =
+     plus = @plusOne.createAgent()
+     plus.setLocation @hawk.getLocation()
+     @env.addAgent plus
+-    setTimeout ->
+-      plus.die()
+-    , 1000
++    @_plusOnes.push {agent: plus, steps: 18}
+ 
+   _numRabbits: ->
+     count = 0

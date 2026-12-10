@@ -19,8 +19,11 @@
 // `reachControls`; and the toolbar's add, remove and tool buttons as anchors (contracts ER_ANCHORS).
 // Absent (plan 004 K7: absent, not stubbed), so the page refuses every action that needs one, naming
 // it: graphControl, highlight, camera (never: plan 022 K11; so `openGraph` is refused); predicates, engine, facts, curriculum,
-// starterVocabulary, scripts (the parallel session's, plan 022 section 6); runCapture, runRecord
-// (not in plan 022, K11).
+// starterVocabulary, scripts (the parallel session's, plan 022 section 6). Plan 025, unit RP6 (was: "runCapture,
+// runRecord (not in plan 022, K11)." in this Absent list): both are present now, see below.
+// Present since plan 025, unit RP6 (K9): runCapture (sim-host's `erRunHook`: the shell's episode record,
+// `window.hazbotRun.record()`, and in a replay frame `window.hazbotReplay`) and runRecord (`./run-record.ts`,
+// `erRunRecord`, with its replay view `./replay-view.ts`): saved runs, the shelf and the replay viewer.
 
 import { ER_ANCHORS, ER_GRAPH_SERIES, ER_KEY, ER_REGION_NAMES, ER_STUDENT_ACTS, type ErPage, type SimAdapter, type SimLayout, type SimParts, type SimVocabulary } from "@hazbot/contracts";
 import data from "./pages.json";
@@ -30,6 +33,9 @@ import { erRunData } from "./run-data";
 import { erRunPhases } from "./run-phase";
 // Plan 023, unit EC9 (plan 023 section 6.3, edit 1): the curriculum session's members (curriculum, facts, starterVocabulary, scripts).
 import { erCurriculumMembers } from "./curriculum-members";
+// Plan 025, unit RP6: the run hook and the saved-runs member.
+import { erRunHook } from "@hazbot/sim-host/sims/evolution-readiness";
+import { erRunRecord } from "./run-record";
 
 export { ER_KEY };
 
@@ -70,6 +76,10 @@ export const erAdapter: SimAdapter<ErParts> = {
   runPhase: erRunPhases,
   // Plan 022, unit ER3: the shell's events that are the student acting on the simulation (contracts ER_STUDENT_ACTS).
   studentActs: ER_STUDENT_ACTS,
+  // Plan 025, unit RP6 (K9): saved runs and replay. The run hook is the shell's (`./shell/run.js`, `./shell/record.js`,
+  // `./shell/replay.js`; sim-host's `erRunHook`); the member reads its record (`./run-record.ts`).
+  runCapture: erRunHook,
+  runRecord: erRunRecord,
   // Plan 023, unit EC9 (plan 023 section 6.3, edit 1): after plan 022's members.
   ...erCurriculumMembers,
 };

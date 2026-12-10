@@ -23,8 +23,13 @@
 //  - from the browser's own otherwise (jQuery, iframe-phone, pixi, the rest of a model's window.onload).
 // A step inside a handler draws from the model's; a handler's event dispatched inside a step stays the model's.
 //
-// `window.hazbotRandom {seed, state(), restore(st)}`: `state()` is `{model, input}` (the two generators' 32-bit
-// states); `restore(state())` repeats the next draws.
+// `window.hazbotRandom {seed, state(), restore(st), asInput(fn)}`: `state()` is `{model, input}` (the two generators'
+// 32-bit states); `restore(state())` repeats the next draws. Plan 025 (K6), unit RP1: `asInput(fn)` runs `fn` (and
+// returns what it returns) with `Math.random` drawing from the INPUT generator, exactly as a trusted press's handlers
+// do (a step inside `fn` still draws from the model's). The replayer (RP3) dispatches a synthesized event inside it
+// when `ErRandom.isPress(type, target)` says a trusted event of that type on that target would have been a press, so
+// that a replay draws what the record drew. `ErRandom.PRESS_TYPES` and `ErRandom.STUDENT_TARGETS` are the two lists
+// `isPress` reads.
 //
 // `create(options)` makes the generators without installing anything, for shell/random.test.ts.
 (function (root) {
@@ -102,6 +107,14 @@
     return null;
   }
 
+  // Plan 025, unit RP1: true iff a TRUSTED event of `type` dispatched on `target` would make the input generator
+  // active (listenForPresses below): its type is a press type and the target is, or is inside, a student target.
+  function isPress(type, target) {
+    if (PRESS_TYPES.indexOf(type) < 0) return false;
+    if (target && target.nodeType === 3) target = target.parentElement;
+    return Boolean(target && target.nodeType === 1 && closest(target, STUDENT_TARGETS));
+  }
+
   // Wraps Environment.prototype.step (once) so that a step draws from the model's generator.
   function wrapStep(Environment, gen) {
     var proto = Environment && Environment.prototype;
@@ -134,7 +147,7 @@
       win.addEventListener(type, function (e) {
         if (e.isTrusted !== true && !acceptSynthetic) return;
         var target = e.target && e.target.nodeType === 1 ? e.target : null;
-        if (!target || !closest(target, STUDENT_TARGETS)) return;
+        if (!target || !isPress(type, target)) return;
         gen.beginPress(e);
       }, true);
     });
@@ -173,10 +186,15 @@
       // No such module: the model's start-up then draws from the browser, as before.
     }
     listenForPresses(win, gen, Boolean(options && options.acceptSynthetic));
-    win.hazbotRandom = { seed: seed, state: gen.state, restore: gen.restore };
+    win.hazbotRandom = {
+      seed: seed,
+      state: gen.state,
+      restore: gen.restore,
+      asInput: function (fn) { return gen.inInput(fn, null, []); }
+    };
     return gen;
   }
 
-  root.ErRandom = { create: create, install: install, wrapStep: wrapStep, wrapPreload: wrapPreload, listenForPresses: listenForPresses, seedOf: seedOf, next: next };
+  root.ErRandom = { PRESS_TYPES: PRESS_TYPES.slice(), STUDENT_TARGETS: STUDENT_TARGETS, isPress: isPress, create: create, install: install, wrapStep: wrapStep, wrapPreload: wrapPreload, listenForPresses: listenForPresses, seedOf: seedOf, next: next };
   if (root.document && root.ErShell) root.ErRandom.generators = install(root);
 })(window);

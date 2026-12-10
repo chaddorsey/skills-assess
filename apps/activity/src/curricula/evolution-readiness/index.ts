@@ -114,7 +114,21 @@ export function erQuestionsShownAt(search: string | null): boolean {
 const LOADED_AT: string | null = (globalThis as { location?: { search?: unknown } }).location?.search === undefined ? null : String((globalThis as { location: { search: unknown } }).location.search);
 export const ER_QUESTIONS_SHOWN: boolean = erQuestionsShownAt(LOADED_AT);
 
-export const erCurriculum: Curriculum = {
+// Plan 025, unit RP7 (K13): a model step is 54.5 ms of model time (the same constant as
+// sims/evolution-readiness/run-record.ts ER_MS_PER_TICK, restated here so this data module imports no simulation
+// member; members.test.ts holds the two equal). The picker's label: W16-title-stopped ("Run {n}, stopped at {time}"),
+// or W16-stopped-no-time for a Stop whose entry carries no tick. The shape is declared here, structurally equal to
+// features/flood-statement.ts `CurriculumStopPoint` (which reads it with `stopPointOf`): this data module imports no
+// feature, and the contracts `Curriculum` type is not changed (plan 025 section 6 names flood-statement.ts only).
+export interface ErStopPoint {
+  readonly msPerTick: number;
+  readonly rows: { readonly timed: string; readonly untimed: string };
+}
+export const ER_STOP_POINT: ErStopPoint = { msPerTick: 54.5, rows: { timed: "W16-title-stopped", untimed: "W16-stopped-no-time" } };
+
+// Plan 025, unit RP7 (was `: Curriculum`): the curriculum with its own property `statementAcceptsStopPoint`; still
+// assignable to `Curriculum` wherever the app reads it.
+export const erCurriculum: Curriculum & { readonly statementAcceptsStopPoint: ErStopPoint } = {
   id: ER_CURRICULUM_ID,
   // D11: the title says the sequence is provisional.
   title: "Evolution Readiness (PROVISIONAL sequence; no Concord export)",
@@ -152,4 +166,9 @@ export const erCurriculum: Curriculum = {
   // read by engine/external/er-situations-reader.ts (registered in engine/external/situation-readers.ts).
   situations: { defaults: ER_SCAFFOLD_DEFAULTS, rows: ER_SITUATION_ROWS },
   drafts: ER_DRAFT_MEMBERS,
+  // Plan 025, unit RP7 (K4, K13; was absent): the statement card accepts the open run's stop point (the run as far as
+  // the student's latest Stop) where plan 007 amendment 11 asks for a completed run, and offers it in the picker cited
+  // as a `runPoint` (features/flood-statement.ts `memberStopPointRun`). This replaces plan 023 BG43's workaround (Pause,
+  // then Reset, in e2e/ec-statements.spec.ts). The labels are W16 draft rows (K14; shown only with drafts=1).
+  statementAcceptsStopPoint: ER_STOP_POINT,
 };

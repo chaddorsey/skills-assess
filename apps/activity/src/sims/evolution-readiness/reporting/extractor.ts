@@ -63,6 +63,8 @@ import {
 import { deriveRunCores } from "../../../evidence/runs";
 import { attachmentsOf } from "../../../evidence/saved";
 import { upgradeEntry } from "../../../evidence/upgrade";
+import { deriveErFacts } from "../facts/fold";
+import { countInterventions, type ErInterventionClass } from "../facts/interventions";
 import { readSettings, type ErSettingValue } from "../facts/settings";
 import { createErRunTracker, erRunLifecycle } from "../run-lifecycle";
 import { ER_SETTING_IDS, erDimensionOf } from "./dimensions";
@@ -175,6 +177,26 @@ function extract(record: RecordRead): EvidenceItem[] {
   drafts.push(...notebookDrafts(entries, { page, runs, attachmentsAt: attachmentsOf }));
 
   return itemsFromDrafts(record, drafts);
+}
+
+// Plan 025 RP9 (K10): per run of the page, how many student inputs fell in it, in total and by class (the facts fold's
+// `interventions`, ../facts/interventions.ts). Additive: the shared `Extractor` returns evidence items only
+// (packages/reporting interfaces.ts), which have no field for it, so it is a second reader of the same record; the
+// items `extract` returns are unchanged. Runs are the fold's (every run started, paused or completed), numbered as the
+// fold numbers them.
+export interface ErRunInterventions {
+  readonly run: number;
+  readonly interventions: number;
+  readonly byClass: Readonly<Record<ErInterventionClass, number>>;
+}
+
+export function erRunInterventions(record: RecordRead): ErRunInterventions[] {
+  const page = record.activity.page;
+  const facts = deriveErFacts(record.entries.map(upgradeEntry), page);
+  return facts.runs.map((r) => {
+    const c = countInterventions(facts.interventions.filter((i) => i.run === r.run));
+    return { run: r.run, interventions: c.total, byClass: c.byClass };
+  });
 }
 
 export const erExtractor: Extractor = { sim: ER_SIM, extract };

@@ -63,8 +63,10 @@ export function sessionAt(entries: readonly EvidenceEntry[], seq: number): strin
 // A run's start and pause, by each simulation's own event names: flood's and wildfire's `SimulationStarted` and
 // `SimulationStopped`; the Lab's span start and pause, `StartedModel` and `StoppedModel` (plan 016, unit L6a; the Lab's
 // run phase, sims/lab/run-phase.ts, opens a span at a `StartedModel` the span tracker starts it at).
-const START_NAMES: ReadonlySet<string> = new Set(["SimulationStarted", "StartedModel"]);
-const STOP_NAMES: ReadonlySet<string> = new Set(["SimulationStopped", "StoppedModel"]);
+// Plan 025, unit RP8 (the owner's decision of 2026-12-10, recorded in docs/completion/025-RP8.md): Evolution
+// Readiness's `ModelStarted` and `ModelStopped` (contracts `ER_EVENTS`; plan 022 K8). No other simulation logs them.
+const START_NAMES: ReadonlySet<string> = new Set(["SimulationStarted", "StartedModel", "ModelStarted"]);
+const STOP_NAMES: ReadonlySet<string> = new Set(["SimulationStopped", "StoppedModel", "ModelStopped"]);
 const isStart = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && START_NAMES.has(e.name);
 const isStop = (e: EvidenceEntry | undefined): boolean => e?.kind === "student-event" && STOP_NAMES.has(e.name);
 

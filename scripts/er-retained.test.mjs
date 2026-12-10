@@ -34,7 +34,10 @@ const PATCHES = path.join(REPO, 'patches', KEY);
 // 2026-12-10, at the owner's word ("fix the rabbit move() call"): a fourth patch, 0004-rabbit-arrow-move.patch, beyond
 // plan 022 K6's three (was: the three names only). It changes one line in each of the two steered rabbit models: the
 // arrow press calls move with the speed the handler sets, where upstream's bare move() made the library throw.
-const K6_PATCHES = ['0001-no-own-logging.patch', '0002-redrawn-organisms.patch', '0003-redrawn-environments.patch', '0004-rabbit-arrow-move.patch'];
+// 2026-12-10, plan 025 K8 / unit RP2 (the owner allowed the exception for determinism under replay): a fifth,
+// 0005-hawk-timers-by-step.patch. It changes only interactives/models/hawk-controllable.coffee: the model's two
+// setTimeout calls (wings back to 0 after a strike, the "+1" agent's death) become counts of model steps.
+const K6_PATCHES = ['0001-no-own-logging.patch', '0002-redrawn-organisms.patch', '0003-redrawn-environments.patch', '0004-rabbit-arrow-move.patch', '0005-hawk-timers-by-step.patch'];
 const WRITE = process.env.HAZBOT_ER_WRITE_RETAINED === '1';
 
 // The compiler, if installed; otherwise the reason part 1 skips.

@@ -196,6 +196,8 @@ What this establishes, and its limits:
 | BG5 | Hashes are taken every 10 ticks, an FNV hash over every organism's species, position and primitive properties, plus the two generator states | The Lab hashes every tick on a far smaller state; section 1.2 shows a full read is cheap, but every tick would grow the record without helping the film | The interval changes |
 | BG6 | `attach=1` and the notebook switch are added to this curriculum's review URLs; no defaults profile is added | Plan 023 D15 | — |
 | BG7 | The speed slider's value is recorded as a viewing fact, not an input; a replay plays at the viewer's pace | It changes the delay between steps, not what a step does (`shell/run.js` leaves it out of the state for that reason) | It becomes an input |
+| BG8 | (Added in execution, 2026-12-10, RP0.) An episode that begins at a Reset is recorded with `start {via: "reset", rng, settings}`: the two generator states and the controls' settings as the Reset press found them. The replayer loads fresh, applies the settings, restores the generator states and synthesizes the Reset press, then checks `startHash`. RP4 measures this per incarnation as `afterReset: exact` or `none`; a save from an after-reset episode on a `none` is `reproducible: false` | `shell/random.js` never re-seeds at Reset, so the seed alone reproduces only the first episode of a load (K2 says the unit is the episode but not how a later one starts). Replaying every earlier episode to reach the Reset would be exact but its cost grows with the session | The replayer replays the session's earlier episodes instead |
+| BG9 | (Added in execution, 2026-12-10, after RP4.) Going back in the film is a fresh page: when the viewer loads a record into a replay page that has already been used, our host hook (`erRunHook.replay.load`, `packages/sim-host/src/sims/evolution-readiness/run-hook.ts`) reloads the replay frame, waits for it to be ready, and loads the record there. The in-page rewind RP3 built is removed | RP4 measured the in-page rewind `none` on up to 10 of 24 models (a Reset does not restore a fresh page's state), and the shared viewer ends in "failed" when a `load` is refused; a fresh load replays exactly on all 24. The edit is in this plan's own file; `features/replay.ts` is untouched | A backward seek is refused on the models whose in-page rewind is not exact, unless they have checkpoints |
 
 ## 6. Named edits outside this plan's own files
 
@@ -210,6 +212,8 @@ stores and tables, `patches/evolution-readiness/`, and new specs `apps/activity/
 | `apps/activity/src/features/flood-statement.ts` | For a simulation whose curriculum asks for it (a member flag, not a simulation key), `firstRunRefusesBy` accepts a run with a stop point, and the run choices include the open run "as far as the stop" through the existing `unfinishedRun` option | RP7 |
 | `apps/activity/src/curricula/capabilities.test.ts` and the pins plan 023 BG12 lists | The Evolution Readiness row: `saved-runs` becomes available | RP6 |
 | `scripts/er-retained.test.mjs`, `patches/README.md` | The fifth patch named | RP2 |
+| `apps/activity/src/evidence/saved.ts` | **Added 2026-12-10 by the owner's answer "1-yes"** to RP8's bail-out (`docs/completion/025-RP8.md`): `START_NAMES` gains `"ModelStarted"`, `STOP_NAMES` gains `"ModelStopped"` (old values: `["SimulationStarted", "StartedModel"]`, `["SimulationStopped", "StoppedModel"]`). Without it `itemOf()` is null for every run of this simulation | RP8 |
+| `apps/activity/src/features/saved-runs.ts` | **Added 2026-12-10 by the owner's answer "2-state"**: in `save()`, a moment's `state` piece is `momentStateOf(member, <stop entry's data>)` (old value: `null` for every moment); new exported `momentStateOf`, which reads the member's optional `momentState` structurally. Only `erRunRecord` has one, so no other simulation's moments change. No layout change | RP8 |
 | `apps/activity/src/main.ts` | None expected: the shelf mounts for an engine-free simulation with `runRecord` and `runPhase` in the flood column, which is this curriculum's. If the mount condition refuses, that is a finding for the unit's note and a bail-out (section 8), not an edit | RP6 |
 
 ## 7. Units
@@ -265,7 +269,7 @@ On `main` at `444f07c3` (2026-12-10) these gave replay sha1 `63b903c0bc9c6e8f52d
 
 The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
 
-### [ ] RP0 — base and pins
+### [x] RP0 — base and pins
 
 - **Done when:** the branch exists; `docs/completion/025-RP0.md` records `main`'s commit, gate N and gate F at exit
   0, the replay sha1 and flood H2 printed by `npm run replay` and the H2 test (the values to hold for the whole
@@ -273,7 +277,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   `npm run upstream:sync -- evolution-readiness` then `npm run build:sim -- evolution-readiness`, with
   `[upstream-sync] HEAD 7aa3c86aa1ec838da24beac4142c51866a7515e3`.
 
-### [ ] RP1 — the recorder, and ticks in the log
+### [x] RP1 — the recorder, and ticks in the log
 
 - **Files:** `shell/record.js` (new; loaded after `run.js`), `shell/run.js`, `shell/log.js`, `shell/random.js`
   (`asInput`), `shell/*.test.ts`, contracts `ER_EVENTS`.
@@ -286,7 +290,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   thirteen events. `apps/activity/src/sims/evolution-readiness/facts/fold.test.ts` passes on plan 022's three
   captured streams UNEDITED (they have no `tick`).
 
-### [ ] RP2 — the hawk's timers by step
+### [x] RP2 — the hawk's timers by step
 
 - **Files:** `patches/evolution-readiness/0005-hawk-timers-by-step.patch`, `patches/README.md`,
   `scripts/er-retained.test.mjs`, `shell/log.js` (`PATCH_COUNT` 5),
@@ -295,7 +299,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   `grep -c setTimeout upstream/evolution-readiness/interactives/models/hawk-controllable.coffee` prints 0;
   `node --test scripts/er-retained.test.mjs scripts/er-curriculum-reconcile.test.mjs` exits 0.
 
-### [ ] RP3 — the replayer
+### [x] RP3 — the replayer
 
 - **Files:** `shell/replay.js` (new), `shell/shell.js` (`replayMode=true`: the record's seed, no logging, controls
   that would change the run disabled), `shell/replay.test.ts`.
@@ -307,7 +311,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   before the step after their tick; a hash that differs stops the advance and reports the tick; `advance` returns
   within its budget and resumes.
 
-### [ ] RP4 — the determinism gate, all 24 incarnations (browser; awaited)
+### [x] RP4 — the determinism gate, all 24 incarnations (browser; awaited)
 
 - **Files:** `apps/activity/e2e/er-replay.spec.ts` (new), `apps/activity/e2e/er-replay-inputs.ts` (one scripted
   sequence per incarnation: its setup presses, Start, at least two inputs while running that use each control the
@@ -323,7 +327,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
 - **Regression check, not a bar:** the seven models of section 1.3 are `exact`. If one is not, that is a defect in
   RP1 or RP3: fix it before ticking.
 
-### [ ] RP5 — checkpoints (browser; awaited; may end with none)
+### [x] RP5 — checkpoints (browser; awaited; may end with none)
 
 - **Files:** `shell/replay.js` (`checkpoint()`, `restore(cp)`), `e2e/er-replay-checkpoints.spec.ts`.
 - **Done when:** for each `exact` incarnation the spec records one of two results in `replay-matrix.json`:
@@ -331,7 +335,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   `checkpoints: false`; the hook offers the pair only where true. `docs/completion/025-RP5.md` holds, per
   incarnation, the measured milliseconds to advance from tick 0 to tick 600 with no checkpoint.
 
-### [ ] RP6 — the host's hook and the adapter's members
+### [x] RP6 — the host's hook and the adapter's members
 
 - **Files:** `packages/sim-host/src/sims/evolution-readiness/run-hook.ts` (`erRunHook`, `ErRunRecord`, pack and
   unpack), `apps/activity/src/sims/evolution-readiness/run-record.ts` (`erRunRecord`: `reproducibility` from
@@ -341,7 +345,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   `capabilitiesOf` gives `saved-runs` available for `evolution-readiness`; a packed record unpacks to deep-equal;
   `run-record.test.ts` builds a piece from plan 022's captured streams' runs.
 
-### [ ] RP7 — the stop point on the statement card
+### [x] RP7 — the stop point on the statement card
 
 - **Files:** `features/flood-statement.ts` (section 6), `curricula/evolution-readiness/index.ts` (the flag),
   `scaffold-wording-evo.json` (draft rows: the stop-point label by K13, the card's setup and outcome lines, BG1,
@@ -350,7 +354,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   its choices hold one item whose reference is `{kind: "runPoint"}`; flood's and the Lab's statement tests pass
   UNEDITED; `ec-statements.spec.ts` passes through the queue with its Reset press removed.
 
-### [ ] RP8 — save, attach, film (browser; awaited)
+### [x] RP8 — save, attach, film (browser; awaited)
 
 - **Files:** `e2e/ec-evidence.spec.ts` (new), the state reading at a stop (BG3; in `shell/log.js` or the host's
   hook), review URLs in `docs/completion/023-review/switches.json`.
@@ -361,7 +365,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   backward land on the asked tick, and the `replay` entry of op `checked` says `exact`. On one `none` incarnation, if
   RP4 found any: Save writes `reproducible: false` and the viewer is not offered.
 
-### [ ] RP9 — interventions in the fold and the reporting extractor
+### [x] RP9 — interventions in the fold and the reporting extractor
 
 - **Files:** `sims/evolution-readiness/facts/` (`interventions.ts`, `fold.ts`),
   `sims/evolution-readiness/reporting/extractor.ts`, their tests.
@@ -369,13 +373,13 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   from its `phase` and name; a stream without `phase` classifies by the fold's own run spans; the extractor's tests
   pass on plan 023's 24 streams with an `interventions` count per run.
 
-### [ ] RP10 — close
+### [x] RP10 — close
 
 - **Done when:** gates N and F at exit 0; the replay sha1 and flood H2 equal RP0's; `docs/sims/README.md` has a
   section "State after plan 025"; `docs/completion/025-FINAL.md` lists every unit's tick, the replay matrix, every
   best guess, every `none` and why, and what was not verified. Nothing is pushed.
 
-### [ ] RP11 — merge into `main` (added 2026-12-10 at the owner's word: "add merging to main")
+### [x] RP11 — merge into `main` (added 2026-12-10 at the owner's word: "add merging to main")
 
 - **Steps:** in the worktree, merge `main` into `evolution-readiness-replay` (conflicts: keep both sides' work);
   run gates N and F there; run `npm run replay` and the flood H2 test and compare with the values a clean checkout of

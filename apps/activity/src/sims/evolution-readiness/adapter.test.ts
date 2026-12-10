@@ -12,7 +12,8 @@ import { resolveFrame, simUrl } from "../../sim-frame";
 import { surfaceTables } from "../../features/actions";
 import { erAdapter, erQuery, ER_PAGES } from "./adapter";
 import { erLayout, ER_ANCHORS_BY_MODEL, ER_TOOLBAR_BY_MODEL } from "./layout";
-import { erGraphRead, erRegionLocator } from "@hazbot/sim-host/sims/evolution-readiness";
+import { erGraphRead, erRegionLocator, erRunHook } from "@hazbot/sim-host/sims/evolution-readiness";
+import { erRunRecord } from "./run-record";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../../../../..");
@@ -95,13 +96,18 @@ describe("the Evolution Readiness adapter", () => {
     // "runRecord"]` here and `["runCapture", "graphControl", "scripts", "starterVocabulary", "marks"]` below): facts,
     // curriculum, scripts and starterVocabulary are present since EC9 (curriculum-members.ts), asserted here.
     for (const name of ["facts", "curriculum", "scripts", "starterVocabulary"] as const) expect(erAdapter[name], name).toBeDefined();
-    const absent = ["camera", "highlight", "predicates", "engine", "runRecord"] as const;
+    // Plan 025, unit RP6 (was: `["camera", "highlight", "predicates", "engine", "runRecord"]` here and
+    // `["runCapture", "graphControl", "marks"]` below): runCapture and runRecord are present since RP6
+    // (sim-host's erRunHook, ./run-record.ts erRunRecord), asserted here.
+    expect(erAdapter.runCapture).toBe(erRunHook);
+    expect(erAdapter.runRecord).toBe(erRunRecord);
+    const absent = ["camera", "highlight", "predicates", "engine"] as const;
     for (const name of absent) {
       expect(name in erAdapter, name).toBe(false);
       expect(erAdapter[name], name).toBeUndefined();
     }
     // Also absent at ER2: the members ER3 and ER4 add, and those plan 022 never builds.
-    for (const name of ["runCapture", "graphControl", "marks"] as const) {
+    for (const name of ["graphControl", "marks"] as const) {
       expect(name in erAdapter, name).toBe(false);
     }
   });

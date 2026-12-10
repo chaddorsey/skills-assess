@@ -12,6 +12,12 @@
        shell.js wrote (the library and the incarnation's scripts), before the models' window.onload. -->
   <script src="random.js"></script>
   <script src="run.js"></script>
+  <!-- Plan 025, unit RP1: the episode recorder (record.js; window.hazbotRun.record()), right after run.js. -->
+  <script src="record.js"></script>
+  <!-- Plan 025, unit RP3: the replayer (replay.js; window.hazbotReplay), only with ?replayMode=true, after record.js.
+       Unit RP5: replay-checkpoints.js first, the models whose checkpoints are proven. -->
+  <script src="replay-checkpoints.js"></script>
+  <script src="replay.js"></script>
   <!-- Plan 022, unit ER6: the organisms' animations (motion.js); wraps the library's agent view, as the two above wrap. -->
   <script src="motion.js"></script>
 </head>

@@ -25,7 +25,7 @@ import { erStreamFiles, erStreamRecord, type ErStreamFile } from "../../../curri
 import { deriveRunCores, startedRunNumbers } from "../../../evidence/runs";
 import { ruleSetFile } from "../../reporting-replay/fixtures";
 import { erRunLifecycle } from "../run-lifecycle";
-import { ER_SIM, erExtractor } from "./extractor";
+import { ER_SIM, erExtractor, erRunInterventions } from "./extractor";
 import { erOffer } from "./offers";
 
 const SESSION = "er-stream";
@@ -106,6 +106,38 @@ describe("the Evolution Readiness extractor over the 21 pages' streams, each ext
       }
     });
   }
+
+  it("reports an `interventions` count (a number) for every run of all 24 streams, equal to the sum of its classes", () => {
+    expect(FILES).toHaveLength(24);
+    for (const f of FILES) {
+      const runs = erRunInterventions(recordOf(extended(f).entries, f.page));
+      expect(runs.length, f.file).toBeGreaterThan(0);
+      for (const r of runs) {
+        expect(typeof r.interventions, f.file).toBe("number");
+        expect(Object.values(r.byClass).reduce((a, b) => a + b, 0), f.file).toBe(r.interventions);
+      }
+    }
+  });
+
+  it("counts a hand-checked stream exactly: one run, 2 setup, 1 tool, 1 steer, 1 intervention, 1 paused-change (the speed slider and messages left out)", () => {
+    const line = (name: string, data: Record<string, unknown>, at: number): string => JSON.stringify({ name, data, at }) + "\n";
+    const page = "hawk-rabbit-evolution";
+    const t =
+      line("ModelLoaded", { model: page, seed: 7, build: "b", tick: 0, phase: "setup" }, 1) +
+      line("OrganismsAdded", { species: "rabbits", count: 2, button: "add-1", tick: 0, phase: "setup" }, 2) +
+      line("OrganismsAdded", { species: "hawks", count: 1, button: "add-2", tick: 0, phase: "setup" }, 3) +
+      line("ControlChanged", { id: "speed-slider", value: 2, tick: 0, phase: "setup" }, 4) +
+      line("ModelStarted", { tick: 0, phase: "setup" }, 5) +
+      line("ToolSelected", { tool: "inspect", tick: 2, phase: "running" }, 6) +
+      line("FieldPressed", { x: 1, y: 1, tick: 3, phase: "running" }, 7) +
+      line("OrganismsRemoved", { species: "rabbits", tick: 4, phase: "running" }, 8) +
+      line("ModelStopped", { by: "student", tick: 5, phase: "running" }, 9) +
+      line("AgentCarried", { species: "hawks", from: { x: 1, y: 1 }, to: { x: 2, y: 2 }, tick: 5, phase: "paused" }, 10) +
+      line("MessageShown", { text: "x", tick: 5, phase: "paused" }, 11);
+    expect(erRunInterventions(recordOf(erStreamRecord(t, page), page))).toEqual([
+      { run: 1, interventions: 6, byClass: { tool: 1, steer: 1, setup: 2, intervention: 1, "paused-change": 1 } },
+    ]);
+  });
 
   it("yields, over the 24 extended streams, items of statements, runs and displays (pinned counts)", () => {
     const fired: Record<string, number> = {};

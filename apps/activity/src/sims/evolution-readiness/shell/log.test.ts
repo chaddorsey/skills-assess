@@ -65,6 +65,8 @@ const fire = (type: string, detail: unknown = {}): void => {
 
 let posts: Post[];
 let env: FakeEnv;
+// Plan 025 (K10), unit RP1: the tick the logger reads (getTick), as run.js's hook would give it.
+let tick: number;
 let logger: Logger;
 
 // The page: a toolbar as ui/toolbar builds it (play, pause, an add button with a picture, a remove button, the
@@ -96,12 +98,14 @@ const click = (el: Element, init: MouseEventInit = {}): void => {
 beforeEach(() => {
   document.body.innerHTML = PAGE;
   posts = [];
+  tick = 0;
   env = { currentState: "None", carriedAgent: null, getAgentAt: () => null };
   logger = ErLog.create({
     window,
     model: "hawk-rabbit-evolution",
     seed: "7",
     acceptSynthetic: true,
+    getTick: () => tick,
     getEnv: () => env,
     post: (action: string, data: Record<string, unknown>) => posts.push({ action, data }),
   });
@@ -158,15 +162,15 @@ const names = (): string[] => posts.map((p) => p.action);
 describe("the plan's three (plan 022, ER2 Done when)", () => {
   it("environment-start gives one ModelStarted", () => {
     fire("environment-start");
-    expect(posts).toEqual([{ action: "ModelStarted", data: {} }]);
+    expect(posts).toEqual([{ action: "ModelStarted", data: { tick: 0, phase: "setup" } }]);
   });
 
   it("a stop not preceded by a press of play or pause gives ModelStopped {by: \"model\"}", () => {
     fire("environment-start");
     fire("environment-stop");
     expect(posts).toEqual([
-      { action: "ModelStarted", data: {} },
-      { action: "ModelStopped", data: { by: "model" } },
+      { action: "ModelStarted", data: { tick: 0, phase: "setup" } },
+      { action: "ModelStopped", data: { by: "model", tick: 0, phase: "running" } },
     ]);
   });
 
@@ -184,8 +188,8 @@ describe("presses", () => {
     click($('[data-testid="play"]'));
     click($('[data-testid="pause"]'));
     expect(posts).toEqual([
-      { action: "ModelStarted", data: {} },
-      { action: "ModelStopped", data: { by: "student" } },
+      { action: "ModelStarted", data: { tick: 0, phase: "setup" } },
+      { action: "ModelStopped", data: { by: "student", tick: 0, phase: "running" } },
     ]);
   });
 
@@ -195,19 +199,21 @@ describe("presses", () => {
     click($('[data-testid="play"]'));
     click($('[data-testid="reset"]'));
     expect(names()).toEqual(["ModelStarted", "ModelStopped", "ModelReset"]);
-    expect(posts[1]!.data).toEqual({ by: "student" });
+    expect(posts[1]!.data).toEqual({ by: "student", tick: 0, phase: "running" });
+    // The Reset press stopped the model first, so the phase just before the reset is "paused".
+    expect(posts[2]!.data).toEqual({ tick: 0, phase: "paused" });
   });
 
   it("a scatter add button: one OrganismsAdded with the species, the count and the button", () => {
     click($("#add-grass"));
-    expect(posts).toEqual([{ action: "OrganismsAdded", data: { species: "fast plants", count: 3, button: "add-1" } }]);
+    expect(posts).toEqual([{ action: "OrganismsAdded", data: { species: "fast plants", count: 3, button: "add-1", tick: 0, phase: "setup" } }]);
   });
 
   it("a modal add button, then a click on the field: OrganismsAdded for that click, naming the button", () => {
     click($("#add-rabbit"));
     expect(posts).toEqual([]);
     click($("#field"), { clientX: 30, clientY: 40 });
-    expect(posts).toEqual([{ action: "OrganismsAdded", data: { species: "rabbits", count: 1, button: "add-2" } }]);
+    expect(posts).toEqual([{ action: "OrganismsAdded", data: { species: "rabbits", count: 1, button: "add-2", tick: 0, phase: "setup" } }]);
   });
 
   it("a script's click inside a press belongs to the press; a script's click outside one is no press", () => {
@@ -226,9 +232,9 @@ describe("presses", () => {
       click($('[data-testid="pause"]'));
       click($("#add-grass"));
       expect(posts).toEqual([
-        { action: "ModelStarted", data: {} },
-        { action: "ModelStopped", data: { by: "model" } },
-        { action: "ModelStarted", data: {} },
+        { action: "ModelStarted", data: { tick: 0, phase: "setup" } },
+        { action: "ModelStopped", data: { by: "model", tick: 0, phase: "running" } },
+        { action: "ModelStarted", data: { tick: 0, phase: "paused" } },
       ]);
     } finally {
       strict.detach();
@@ -237,7 +243,7 @@ describe("presses", () => {
 
   it("a remove button: OrganismsRemoved with the species", () => {
     click($("#remove-rabbit"));
-    expect(posts).toEqual([{ action: "OrganismsRemoved", data: { species: "rabbits" } }]);
+    expect(posts).toEqual([{ action: "OrganismsRemoved", data: { species: "rabbits", tick: 0, phase: "setup" } }]);
   });
 
   it("the tools: ToolSelected info, then carry, then none on Reset; the same tool again logs nothing", () => {
@@ -246,21 +252,23 @@ describe("presses", () => {
     click($("#carry"));
     click($('[data-testid="reset"]'));
     expect(posts.filter((p) => p.action === "ToolSelected")).toEqual([
-      { action: "ToolSelected", data: { tool: "info" } },
-      { action: "ToolSelected", data: { tool: "carry" } },
-      { action: "ToolSelected", data: { tool: "none" } },
+      { action: "ToolSelected", data: { tool: "info", tick: 0, phase: "setup" } },
+      { action: "ToolSelected", data: { tool: "carry", tick: 0, phase: "setup" } },
+      { action: "ToolSelected", data: { tool: "none", tick: 0, phase: "setup" } },
     ]);
   });
 
-  it("the info tool on an organism: AgentInspected with its species and plain properties; on empty ground nothing", () => {
+  it("the info tool on an organism: AgentInspected with its species and plain properties; on empty ground no AgentInspected (FieldPressed, plan 025)", () => {
     const a = agent("rabbits", 30, 40, { color: "white", size: 2, "is immortal": false, prey: { x: 1 }, age: NaN });
     env.getAgentAt = (x, y) => (x === 30 && y === 40 ? a : null);
     click($("#info"));
     posts = [];
     click($("#field"), { clientX: 5, clientY: 5 });
-    expect(posts).toEqual([]);
+    // Plan 025 (K10): a press on the field that posted nothing else is a FieldPressed.
+    expect(posts).toEqual([{ action: "FieldPressed", data: { x: 5, y: 5, tick: 0, phase: "setup" } }]);
+    posts = [];
     click($("#field"), { clientX: 30, clientY: 40 });
-    expect(posts).toEqual([{ action: "AgentInspected", data: { species: "rabbits", properties: { color: "white", size: 2, "is immortal": false, age: null } } }]);
+    expect(posts).toEqual([{ action: "AgentInspected", data: { species: "rabbits", properties: { color: "white", size: 2, "is immortal": false, age: null }, tick: 0, phase: "setup" } }]);
   });
 
   it("the carry tool: AgentCarried from where it was picked up to where it was dropped; the drop adds no organisms", () => {
@@ -270,22 +278,22 @@ describe("presses", () => {
     posts = [];
     $("#field").dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: 30, clientY: 40 }));
     $("#field").dispatchEvent(new MouseEvent("mouseup", { bubbles: true, clientX: 200.4, clientY: 99.6 }));
-    expect(posts).toEqual([{ action: "AgentCarried", data: { species: "varied plants", from: { x: 30, y: 40 }, to: { x: 200, y: 100 } } }]);
+    expect(posts).toEqual([{ action: "AgentCarried", data: { species: "varied plants", from: { x: 30, y: 40 }, to: { x: 200, y: 100 }, tick: 0, phase: "setup" } }]);
   });
 
   it("a page button: exactly one ControlChanged with its data-testid and label, before what it causes", () => {
     $("#build-button").addEventListener("click", () => fire("environment-start"));
     click($("#build-button"));
     expect(posts).toEqual([
-      { action: "ControlChanged", data: { id: "build-button", value: "Build Dam" } },
-      { action: "ModelStarted", data: {} },
+      { action: "ControlChanged", data: { id: "build-button", value: "Build Dam", tick: 0, phase: "setup" } },
+      { action: "ModelStarted", data: { tick: 0, phase: "setup" } },
     ]);
   });
 
   it("a radio pressed: ControlChanged when it becomes checked", () => {
     click($("#highlight-big"));
     expect(($("#highlight-big") as HTMLInputElement).checked).toBe(true);
-    expect(posts).toEqual([{ action: "ControlChanged", data: { id: "highlight-big", value: true } }]);
+    expect(posts).toEqual([{ action: "ControlChanged", data: { id: "highlight-big", value: true, tick: 0, phase: "setup" } }]);
   });
 
   it("a radio a model clicks inside the student's Reset (as the dam models do) is not the student's; nor a change with no press on it", () => {
@@ -304,7 +312,7 @@ describe("presses", () => {
     posts = [];
     ($("#speed-slider") as HTMLInputElement).value = "80";
     $("#environment").dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
-    expect(posts).toEqual([{ action: "ControlChanged", data: { id: "speed-slider", value: 80 } }]);
+    expect(posts).toEqual([{ action: "ControlChanged", data: { id: "speed-slider", value: 80, tick: 0, phase: "setup" } }]);
   });
 });
 
@@ -322,15 +330,15 @@ describe("messages, load, vocabulary", () => {
     await new Promise((r) => setTimeout(r, 0));
     click(ok);
     expect(posts).toEqual([
-      { action: "MessageShown", data: { text: "All the snow is gone. Look at the graph.\nHow many white and brown rabbits are left in the field?" } },
-      { action: "MessageClosed", data: {} },
+      { action: "MessageShown", data: { text: "All the snow is gone. Look at the graph.\nHow many white and brown rabbits are left in the field?", tick: 0, phase: "setup" } },
+      { action: "MessageClosed", data: { tick: 0, phase: "setup" } },
     ]);
   });
 
   it("ModelLoaded once, with the model, the seed as a number and the build", () => {
     logger.loaded();
     logger.loaded();
-    expect(posts).toEqual([{ action: "ModelLoaded", data: { model: "hawk-rabbit-evolution", seed: 7, build: ErLog.BUILD } }]);
+    expect(posts).toEqual([{ action: "ModelLoaded", data: { model: "hawk-rabbit-evolution", seed: 7, build: ErLog.BUILD, tick: 0, phase: "setup" } }]);
   });
 
   it("build names the lock's pin (7) and the number of patches in patches/evolution-readiness/", () => {
@@ -352,5 +360,191 @@ describe("messages, load, vocabulary", () => {
     click($('[data-testid="reset"]'));
     expect(posts.length).toBeGreaterThan(5);
     for (const p of posts) expect(ER_EVENTS as readonly string[]).toContain(p.action);
+  });
+});
+
+// Plan 025 (K10), unit RP1: `tick` and `phase` on every event; FieldPressed.
+describe("tick and phase (plan 025, K10)", () => {
+  it("all thirteen events carry the tick and the phase by the header's rules", async () => {
+    // As run.js: its listener on `document` zeroes the tick on a reset before log.js's own listener there runs (here a
+    // capture listener at the target, which runs first); log.js reads the tick before the reset on `window`.
+    const zero = () => (tick = 0);
+    document.addEventListener("environment-reset", zero, true);
+    try {
+      const a = agent("rabbits", 30, 40, { color: "white" });
+      env.getAgentAt = (x, y) => (x === 30 && y === 40 ? a : null);
+      logger.loaded();
+      click($("#add-grass"));
+      click($("#remove-rabbit"));
+      click($("#build-button"));
+      click($('[data-testid="play"]'));
+      tick = 12;
+      click($("#info"));
+      click($("#field"), { clientX: 30, clientY: 40 });
+      click($("#carry"));
+      $("#field").dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: 30, clientY: 40 }));
+      $("#field").dispatchEvent(new MouseEvent("mouseup", { bubbles: true, clientX: 60, clientY: 70 }));
+      const box = document.createElement("div");
+      box.className = "message-box";
+      box.textContent = "Look";
+      const ok = document.createElement("div");
+      ok.className = "button";
+      ok.addEventListener("click", () => box.remove());
+      box.appendChild(ok);
+      $("#environment").appendChild(box);
+      await new Promise((r) => setTimeout(r, 0));
+      click(ok);
+      tick = 20;
+      click($('[data-testid="pause"]'));
+      click($("#field"), { clientX: 100.4, clientY: 50.6 });
+      click($('[data-testid="reset"]'));
+      fire("environment-start");
+      tick = 5;
+      fire("environment-stop");
+      expect(posts).toEqual([
+        { action: "ModelLoaded", data: { model: "hawk-rabbit-evolution", seed: 7, build: ErLog.BUILD, tick: 0, phase: "setup" } },
+        { action: "OrganismsAdded", data: { species: "fast plants", count: 3, button: "add-1", tick: 0, phase: "setup" } },
+        { action: "OrganismsRemoved", data: { species: "rabbits", tick: 0, phase: "setup" } },
+        { action: "ControlChanged", data: { id: "build-button", value: "Build Dam", tick: 0, phase: "setup" } },
+        { action: "ModelStarted", data: { tick: 0, phase: "setup" } },
+        { action: "ToolSelected", data: { tool: "info", tick: 12, phase: "running" } },
+        { action: "AgentInspected", data: { species: "rabbits", properties: { color: "white" }, tick: 12, phase: "running" } },
+        { action: "ToolSelected", data: { tool: "carry", tick: 12, phase: "running" } },
+        { action: "AgentCarried", data: { species: "rabbits", from: { x: 30, y: 40 }, to: { x: 60, y: 70 }, tick: 12, phase: "running" } },
+        { action: "MessageShown", data: { text: "Look", tick: 12, phase: "running" } },
+        { action: "MessageClosed", data: { tick: 12, phase: "running" } },
+        { action: "ModelStopped", data: { by: "student", tick: 20, phase: "running" } },
+        { action: "FieldPressed", data: { x: 100, y: 51, tick: 20, phase: "paused" } },
+        { action: "ModelReset", data: { tick: 20, phase: "paused" } },
+        { action: "ToolSelected", data: { tool: "none", tick: 0, phase: "setup" } },
+        { action: "ModelStarted", data: { tick: 0, phase: "setup" } },
+        { action: "ModelStopped", data: { by: "model", tick: 5, phase: "running" } },
+      ]);
+      expect(new Set(names())).toEqual(new Set(ER_EVENTS));
+      expect(ER_EVENTS).toHaveLength(13);
+      for (const p of posts) {
+        expect(typeof p.data.tick, p.action).toBe("number");
+        expect(["setup", "running", "paused"], p.action).toContain(p.data.phase);
+      }
+    } finally {
+      document.removeEventListener("environment-reset", zero, true);
+    }
+  });
+
+  it("FieldPressed: the hawk's strike (a click or a touchstart on the field that posts nothing else), rounded environment coordinates", () => {
+    $("#field").addEventListener("touchstart", (e) => {
+      Object.assign(e, { envX: 7.6, envY: 8.2 });
+    });
+    click($('[data-testid="play"]'));
+    tick = 3;
+    click($("#field"), { clientX: 12.5, clientY: 40.49 });
+    $("#field").dispatchEvent(new Event("touchstart", { bubbles: true }));
+    expect(posts.slice(1)).toEqual([
+      { action: "FieldPressed", data: { x: 13, y: 40, tick: 3, phase: "running" } },
+      { action: "FieldPressed", data: { x: 8, y: 8, tick: 3, phase: "running" } },
+    ]);
+  });
+
+  it("no FieldPressed for a field press that posted another event, for a mousedown or mouseup, or off the field", () => {
+    click($("#add-rabbit"));
+    click($("#field"), { clientX: 30, clientY: 40 }); // adds a rabbit: OrganismsAdded only
+    $("#field").dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: 1, clientY: 1 }));
+    $("#field").dispatchEvent(new MouseEvent("mouseup", { bubbles: true, clientX: 1, clientY: 1 }));
+    click($("#environment"));
+    expect(names()).toEqual(["OrganismsAdded"]);
+  });
+
+  // Plan 025, unit RP3: the browser's click after a carry drop is the drag's end, not a FieldPressed; a later click on
+  // empty ground with the carry tool still is one.
+  it("no FieldPressed for the click that follows a carry drop; a later field click is one", () => {
+    const a = agent("varied plants", 30, 40);
+    env.getAgentAt = (x, y) => (x === 30 && y === 40 ? a : null);
+    click($("#carry"));
+    posts = [];
+    $("#field").dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: 30, clientY: 40 }));
+    $("#field").dispatchEvent(new MouseEvent("mouseup", { bubbles: true, clientX: 200, clientY: 100 }));
+    click($("#field"), { clientX: 200, clientY: 100 });
+    expect(names()).toEqual(["AgentCarried"]);
+    $("#field").dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: 5, clientY: 5 }));
+    $("#field").dispatchEvent(new MouseEvent("mouseup", { bubbles: true, clientX: 5, clientY: 5 }));
+    click($("#field"), { clientX: 5, clientY: 5 });
+    expect(posts.slice(1)).toEqual([{ action: "FieldPressed", data: { x: 5, y: 5, tick: 0, phase: "setup" } }]);
+  });
+});
+
+// Plan 025 (BG3), unit RP8: a state reading on ModelStarted, ModelStopped and ModelReset; for a reset, the reading
+// taken on entry to the library's Environment.prototype.reset (`beforeReset`, called by the wrapper `wrapReset`), i.e.
+// before the field is cleared. Without `getState` (every case above) no event carries `state`.
+describe("plan 025 BG3: a state reading at every start, stop and reset", () => {
+  interface StatefulLogger extends Logger {
+    beforeReset(): void;
+  }
+  type WrapReset = (win: unknown, logger: { beforeReset(): void }) => boolean;
+  let field: number;
+  let stateful: StatefulLogger;
+  const reading = () => ({ model: "hawk-rabbit-evolution", date: tick, season: null, running: false, counts: { rabbits: { total: field, by: {} } }, settings: { "highlight-big": false } });
+
+  beforeEach(() => {
+    logger.detach();
+    field = 4;
+    stateful = ErLog.create({
+      window,
+      model: "hawk-rabbit-evolution",
+      seed: "7",
+      acceptSynthetic: true,
+      getTick: () => tick,
+      getEnv: () => env,
+      getState: reading,
+      post: (action: string, data: Record<string, unknown>) => posts.push({ action, data }),
+    }) as StatefulLogger;
+    stateful.attach();
+    logger = stateful;
+  });
+
+  it("Play, Pause (student) and a model's stop each carry the state at that moment", () => {
+    click($('[data-testid="play"]'));
+    tick = 30;
+    field = 9;
+    click($('[data-testid="pause"]'));
+    click($('[data-testid="play"]'));
+    field = 2;
+    fire("environment-stop");
+    expect(posts.map((p) => [p.action, p.data.by ?? null, (p.data.state as any)?.counts.rabbits.total])).toEqual([
+      ["ModelStarted", null, 4],
+      ["ModelStopped", "student", 9],
+      ["ModelStarted", null, 9],
+      ["ModelStopped", "model", 2],
+    ]);
+    expect(posts[1]!.data).toEqual({ by: "student", tick: 30, phase: "running", state: { ...reading(), counts: { rabbits: { total: 9, by: {} } }, date: 30 } });
+  });
+
+  it("ModelReset carries the reading taken on entry to the library's reset, before the field is cleared", () => {
+    // A stand-in for the library's Environment.prototype.reset: stop, clear the field, dispatch environment-reset.
+    class Environment {
+      reset(): string {
+        fire("environment-stop");
+        field = 0;
+        fire("environment-reset");
+        return "done";
+      }
+    }
+    const win = { require: (name: string) => (name === "models/environment" ? { prototype: Environment.prototype } : null) };
+    const wrapReset = (ErLog as unknown as { wrapReset: WrapReset }).wrapReset;
+    expect(wrapReset(win, stateful)).toBe(true);
+    // Once only.
+    expect(wrapReset(win, stateful)).toBe(false);
+    const envObj = new Environment();
+    click($('[data-testid="play"]'));
+    field = 7;
+    expect(envObj.reset()).toBe("done");
+    expect(posts.map((p) => [p.action, (p.data.state as any)?.counts.rabbits.total])).toEqual([
+      ["ModelStarted", 4],
+      ["ModelStopped", 7],
+      ["ModelReset", 7],
+    ]);
+    // A reset that did not come through the method has no reading taken before it: no `state`.
+    posts = [];
+    fire("environment-reset");
+    expect(posts).toEqual([{ action: "ModelReset", data: { tick: 0, phase: "setup" } }]);
   });
 });

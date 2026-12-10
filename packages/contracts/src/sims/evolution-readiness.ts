@@ -79,8 +79,19 @@ export interface ErPage extends SimPage {
 //                                            value), the speed slider (its number)
 //   MessageShown {text}                      the model shows a message box (text: its words)
 //   MessageClosed {}                         the student presses a message box's Ok
+//   FieldPressed {x, y}                      a click (or touchstart) on the field that posted no other
+//                                            event (the hawk's strike); environment coordinates, rounded
 // Nothing per step, per offspring or per pointer move is logged; births, deaths and a model's
 // silent top-ups are state (K10, ER3).
+// Plan 025, unit RP1 (K10): every event's data may also carry `tick` (number: completed model steps
+// since the load or the last reset) and `phase` ("setup" | "running" | "paused"; ModelStarted carries
+// the phase before the start, ModelStopped "running", ModelReset the tick and phase before the reset,
+// ModelLoaded 0 and "setup"; shell/log.js documents the rules). Both are additive and optional: a
+// stream without them stays valid. FieldPressed was appended to ER_EVENTS, which held twelve events
+// before (ModelLoaded … MessageClosed, the same order).
+// Plan 025, unit RP8 (BG3): ModelStarted, ModelStopped and ModelReset data may also carry `state`, the shell's
+// `hazbotRun.modelState()` at that point ({format, model, date, season, counts, settings, running}; a reset's is read
+// before the library clears the field). Additive and optional, as `tick` and `phase` are.
 export const ER_EVENTS = [
   "ModelLoaded",
   "ModelStarted",
@@ -94,6 +105,7 @@ export const ER_EVENTS = [
   "ControlChanged",
   "MessageShown",
   "MessageClosed",
+  "FieldPressed", // Plan 025, unit RP1 (was twelve events, ending at MessageClosed)
 ] as const;
 export type ErEventName = (typeof ER_EVENTS)[number];
 

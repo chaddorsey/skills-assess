@@ -6,8 +6,9 @@
 //  - ended: the tracker completed the run (`ModelStopped {by: "model"}`, `ModelReset`) or abandoned it (a
 //    `ModelLoaded` while a run was open).
 //  - idle: a `ModelReset` with no run open, a handshake, a page change, a page load.
-// The save window is `SimRunPhase`'s (contracts sim.ts; B5). Nothing can be saved on this simulation (no `runRecord`,
-// K11), but the phase is what the page shows and what a later plan's saved runs would use.
+// The save window is `SimRunPhase`'s (contracts sim.ts; B5). Plan 025, unit RP6 (was: "Nothing can be saved on this
+// simulation (no `runRecord`, K11), but the phase is what the page shows and what a later plan's saved runs would
+// use."): with the adapter's `runRecord` (./run-record.ts) the shelf saves inside this window.
 
 import type { SimRunPhase, SimRunPhases, SimRunPhaseTracker, SimRunTransition } from "@hazbot/contracts";
 import { createErRunTracker } from "./run-lifecycle";

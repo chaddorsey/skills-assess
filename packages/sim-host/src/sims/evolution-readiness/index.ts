@@ -44,3 +44,19 @@ export {
   type ErEnvironmentId,
   type ErPlace,
 } from "./regions";
+// Plan 025, unit RP6: the run hook (the shell's hazbotRun.record() and hazbotReplay) the adapter carries as `runCapture`.
+export {
+  ER_RECORD_FORMAT,
+  erHashCount,
+  erRunHook,
+  packErRun,
+  toErRunRead,
+  toErRunRecord,
+  unpackErRun,
+  type ErReplayOwnRead,
+  type ErRunInput,
+  type ErRunRead,
+  type ErRunRecord,
+  type ErRunStart,
+  type PackedErRunRecord,
+} from "./run-hook";

@@ -145,6 +145,17 @@ file; no other rule, trait or image changes. HEAD with the series (0001 to 0004)
 K6's "only three" below is plan 022's rule as written; this patch is the one exception, and
 `scripts/er-retained.test.mjs` names it.
 
+**A fifth patch, added 2026-12-10 (plan 025 K8, unit RP2; the owner allowed the exception for determinism under replay):**
+`0005-hawk-timers-by-step.patch`. In `interactives/models/hawk-controllable.coffee` the model's two `setTimeout` calls
+(the hawk's wings back to 0 200 ms after a strike; the "+1" agent's `die()` 1000 ms after a catch) are now counts of
+completed model steps, decremented in an `Environment.EVENTS.STEP` listener: 4 steps and 18 steps. The model's RESET
+listener clears both, so a reset leaves nothing pending; a new strike during the 4 steps restarts the count (the old
+code's earlier timer would also have reset the wings). Wall-clock timers do not advance with the model, so under an
+exact replay they would end at moments unrelated to the recorded steps. No other rule, trait or image changes; after it
+the model holds no `setTimeout`. HEAD with the series (0001 to 0005) applied:
+`a85ed7897928aaa8131f97b1cc20c9a593dc3b6e` (two syncs on 2026-12-10 gave this sha both times); `PATCH_COUNT` is 5.
+`scripts/er-retained.test.mjs` names it as the second exception to K6's three.
+
 Plan 022's K6 names the only three patches this series may hold; each is written in the unit named:
 
 | Patch | What | Unit |
