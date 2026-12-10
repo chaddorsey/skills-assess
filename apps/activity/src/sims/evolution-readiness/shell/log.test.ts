@@ -471,3 +471,80 @@ describe("tick and phase (plan 025, K10)", () => {
     expect(posts.slice(1)).toEqual([{ action: "FieldPressed", data: { x: 5, y: 5, tick: 0, phase: "setup" } }]);
   });
 });
+
+// Plan 025 (BG3), unit RP8: a state reading on ModelStarted, ModelStopped and ModelReset; for a reset, the reading
+// taken on entry to the library's Environment.prototype.reset (`beforeReset`, called by the wrapper `wrapReset`), i.e.
+// before the field is cleared. Without `getState` (every case above) no event carries `state`.
+describe("plan 025 BG3: a state reading at every start, stop and reset", () => {
+  interface StatefulLogger extends Logger {
+    beforeReset(): void;
+  }
+  type WrapReset = (win: unknown, logger: { beforeReset(): void }) => boolean;
+  let field: number;
+  let stateful: StatefulLogger;
+  const reading = () => ({ model: "hawk-rabbit-evolution", date: tick, season: null, running: false, counts: { rabbits: { total: field, by: {} } }, settings: { "highlight-big": false } });
+
+  beforeEach(() => {
+    logger.detach();
+    field = 4;
+    stateful = ErLog.create({
+      window,
+      model: "hawk-rabbit-evolution",
+      seed: "7",
+      acceptSynthetic: true,
+      getTick: () => tick,
+      getEnv: () => env,
+      getState: reading,
+      post: (action: string, data: Record<string, unknown>) => posts.push({ action, data }),
+    }) as StatefulLogger;
+    stateful.attach();
+    logger = stateful;
+  });
+
+  it("Play, Pause (student) and a model's stop each carry the state at that moment", () => {
+    click($('[data-testid="play"]'));
+    tick = 30;
+    field = 9;
+    click($('[data-testid="pause"]'));
+    click($('[data-testid="play"]'));
+    field = 2;
+    fire("environment-stop");
+    expect(posts.map((p) => [p.action, p.data.by ?? null, (p.data.state as any)?.counts.rabbits.total])).toEqual([
+      ["ModelStarted", null, 4],
+      ["ModelStopped", "student", 9],
+      ["ModelStarted", null, 9],
+      ["ModelStopped", "model", 2],
+    ]);
+    expect(posts[1]!.data).toEqual({ by: "student", tick: 30, phase: "running", state: { ...reading(), counts: { rabbits: { total: 9, by: {} } }, date: 30 } });
+  });
+
+  it("ModelReset carries the reading taken on entry to the library's reset, before the field is cleared", () => {
+    // A stand-in for the library's Environment.prototype.reset: stop, clear the field, dispatch environment-reset.
+    class Environment {
+      reset(): string {
+        fire("environment-stop");
+        field = 0;
+        fire("environment-reset");
+        return "done";
+      }
+    }
+    const win = { require: (name: string) => (name === "models/environment" ? { prototype: Environment.prototype } : null) };
+    const wrapReset = (ErLog as unknown as { wrapReset: WrapReset }).wrapReset;
+    expect(wrapReset(win, stateful)).toBe(true);
+    // Once only.
+    expect(wrapReset(win, stateful)).toBe(false);
+    const envObj = new Environment();
+    click($('[data-testid="play"]'));
+    field = 7;
+    expect(envObj.reset()).toBe("done");
+    expect(posts.map((p) => [p.action, (p.data.state as any)?.counts.rabbits.total])).toEqual([
+      ["ModelStarted", 4],
+      ["ModelStopped", 7],
+      ["ModelReset", 7],
+    ]);
+    // A reset that did not come through the method has no reading taken before it: no `state`.
+    posts = [];
+    fire("environment-reset");
+    expect(posts).toEqual([{ action: "ModelReset", data: { tick: 0, phase: "setup" } }]);
+  });
+});

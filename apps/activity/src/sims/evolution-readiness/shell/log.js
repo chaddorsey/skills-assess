@@ -42,6 +42,17 @@
 //  ControlChanged, ModelStarted, …): the hawk's strike, and any other press on the field that changed nothing logged.
 //  SHELL_VERSION stays "022-ER2" (fixtures pin it).
 //
+// Plan 025 (BG3, BG2), unit RP8: a state reading. `ModelStarted`, `ModelStopped` (student or model) and `ModelReset`
+// data also carry `state`, the shell's `hazbotRun.modelState()` (run.js: `{model, date, season, running, counts,
+// settings}`, about 400 bytes) at that moment, so a run's card can say what was on the field and the controls' values
+// at the first Start (BG2's setup line, features/saved-runs.ts reads the run's ModelStarted data) and what was on the
+// field at each stop (its outcome line reads the stop's data; run-record.ts `erReadingOf`). For `ModelReset` it is the
+// state BEFORE the reset: the library's `Environment.prototype.reset` stops the model, removes every agent and sets the
+// date to 0 BEFORE it dispatches `environment-reset`, so `install` wraps that method (once) and the logger reads the
+// state on entry (`beforeReset`); a reset that did not come through the method carries no `state`. ModelStopped's
+// reading is taken when `environment-stop` is dispatched, which `reset` does first, before any agent is removed.
+// Additive: with no `options.getState` (shell/log.test.ts's older cases) no event carries `state`. Nothing per step.
+//
 // `create(options)` makes a logger without installing it, for shell/log.test.ts (jsdom, synthetic
 // events: `acceptSynthetic: true` lets an untrusted event that is not inside another stand for a
 // trusted press). `options.getTick () -> number` gives the tick (0 without it); `install` reads
@@ -142,6 +153,9 @@
     var getEnv = options.getEnv || function () { return win.model && win.model.env ? win.model.env : null; };
     var acceptSynthetic = Boolean(options.acceptSynthetic);
     var getTick = options.getTick || function () { return 0; };
+    // Plan 025 (BG3), unit RP8: the state reading, or null (no `state` field) without the option.
+    var getState = typeof options.getState === "function" ? options.getState : null;
+    var resetState = null;
 
     var running = false;
     var press = null;
@@ -167,6 +181,33 @@
 
     function phaseNow() {
       return running ? "running" : started ? "paused" : "setup";
+    }
+
+    // Plan 025 (BG3): `data` with `state` added when there is a reading (never throws: a failed read adds nothing).
+    function withState(data, state) {
+      if (state === undefined) {
+        if (!getState) return data;
+        try {
+          state = getState();
+        } catch (e) {
+          state = null;
+        }
+      }
+      if (state === null || state === undefined || typeof state !== "object") return data;
+      var out = {};
+      Object.keys(data).forEach(function (k) { out[k] = data[k]; });
+      out.state = state;
+      return out;
+    }
+
+    // Called by the reset wrapper (install) on entry to Environment.prototype.reset, before the field is cleared.
+    function readBeforeReset() {
+      if (!getState) return;
+      try {
+        resetState = getState();
+      } catch (e) {
+        resetState = null;
+      }
     }
 
     // `stamp`: {tick, phase} to use instead of the current ones.
@@ -352,13 +393,13 @@
       var stamp = { tick: tickNow(), phase: phaseNow() };
       running = true;
       started = true;
-      log("ModelStarted", {}, stamp);
+      log("ModelStarted", withState({}), stamp);
     }
 
     function onStop() {
       if (!running) return;
       running = false;
-      log("ModelStopped", { by: press ? "student" : "model" }, { tick: tickNow(), phase: "running" });
+      log("ModelStopped", withState({ by: press ? "student" : "model" }), { tick: tickNow(), phase: "running" });
     }
 
     // Capture on `window`: before any listener on `document` (run.js's, which zeroes the tick) sees the reset.
@@ -369,11 +410,14 @@
     function onReset() {
       var stamp = beforeReset || { tick: tickNow(), phase: phaseNow() };
       beforeReset = null;
+      // Plan 025 (BG3): the reading taken on entry to the library's reset (null: none, no `state`).
+      var state = resetState;
+      resetState = null;
       running = false;
       started = false;
       carrying = null;
       afterDrop = false;
-      log("ModelReset", {}, stamp);
+      log("ModelReset", getState ? withState({}, state) : {}, stamp);
     }
 
     function onAdded(e) {
@@ -439,7 +483,7 @@
       observer = null;
     }
 
-    return { attach: attach, detach: detach, loaded: loaded, whenLoaded: whenLoaded };
+    return { attach: attach, detach: detach, loaded: loaded, whenLoaded: whenLoaded, beforeReset: readBeforeReset };
   }
 
   // The page's logger: only on a page whose model is known (the shell wrote the library), through the
@@ -455,13 +499,36 @@
       model: shell.model,
       seed: shell.seed,
       getTick: function () { return win.hazbotRun && typeof win.hazbotRun.current === "function" ? win.hazbotRun.current().tick : 0; },
+      // Plan 025 (BG3), unit RP8: the state reading at a start, a stop and (taken on entry to the library's reset) a reset.
+      getState: function () { return win.hazbotRun && typeof win.hazbotRun.modelState === "function" ? win.hazbotRun.modelState() : null; },
       post: function (action, data) { endpoint.post("log", { action: action, data: data }); }
     });
     logger.attach();
     logger.whenLoaded();
+    wrapReset(win, logger);
     return logger;
   }
 
-  root.ErLog = { BUILD: BUILD, PIN: PIN, PATCH_COUNT: PATCH_COUNT, SHELL_VERSION: SHELL_VERSION, create: create, install: install };
+  // Plan 025 (BG3), unit RP8: wraps the library's Environment.prototype.reset (once) so that the logger reads the state
+  // before the method clears the field. The method's behaviour is unchanged (same arguments, same return).
+  function wrapReset(win, logger) {
+    var Environment;
+    try {
+      Environment = typeof win.require === "function" ? win.require("models/environment") : null;
+    } catch (e) {
+      return false;
+    }
+    var proto = Environment && Environment.prototype;
+    if (!proto || typeof proto.reset !== "function" || proto.reset.__erLogged) return false;
+    var reset = proto.reset;
+    proto.reset = function () {
+      logger.beforeReset();
+      return reset.apply(this, arguments);
+    };
+    proto.reset.__erLogged = true;
+    return true;
+  }
+
+  root.ErLog = { BUILD: BUILD, PIN: PIN, PATCH_COUNT: PATCH_COUNT, SHELL_VERSION: SHELL_VERSION, create: create, install: install, wrapReset: wrapReset };
   if (root.document && root.ErShell) root.ErLog.logger = install(root);
 })(window);

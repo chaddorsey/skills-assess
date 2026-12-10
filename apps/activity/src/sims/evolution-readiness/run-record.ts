@@ -232,10 +232,9 @@ function rowWords(id: string, search: string): string | null {
 }
 
 // A state reading carried in an entry's data: the data itself when it is one (a saved `state` piece), else its
-// `state` field (BG3: unit RP8 writes a reading at every stop; where it puts it is RP8's). Counts by species and the
-// controls' settings; null when the data carries none. The shell logs ModelStarted with `{tick, phase}` and
-// ModelStopped / ModelReset with `{by, tick, phase}` / `{tick, phase}` today (./shell/log.js), so on today's
-// streams no card line is shown.
+// `state` field (BG3, unit RP8: ./shell/log.js adds `state`, the shell's `hazbotRun.modelState()`, to ModelStarted,
+// ModelStopped and ModelReset; a reset's is read before the library clears the field). Counts by species and the
+// controls' settings; null when the data carries none (a stream captured before RP8: no card line is shown).
 export interface ErReading {
   readonly counts: readonly (readonly [string, number])[];
   readonly settings: readonly (readonly [string, string | boolean])[] | null;
