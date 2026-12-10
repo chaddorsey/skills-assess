@@ -84,3 +84,23 @@ tsc ×5 exit 0; vitest contracts 53, reporting 156, sim-host 221, activity 288 f
 fixtures diff empty; gate D passes; the "other simulations untouched" diff is the one line of
 `flooding-model/adapter.test.ts`. The browser run above was on `53e905fc`; the only code-side
 change after it is the seven flags and the `about` text in `incarnations.json`.
+
+## Merged into `main` (2026-12-10, on the owner's instruction)
+
+`evolution-readiness` at `70f909e3` was merged into `main` (then `efa595bf`, 134 commits past the
+branch point `30e055d`) with no conflict: merge commit `c69bb223`, made in the main checkout
+`/Users/chaddorsey/Dropbox/dev/hazbot`, which was clean before and after. Before merging, a trial
+merge in a throwaway worktree passed the gates (activity 308 files / 4592 passed / 23 skipped / 0
+failed). On `c69bb223` itself, from the worktree `/Users/chaddorsey/.hazbot-worktrees/evo`
+fast-forwarded to it, with the five bundles rebuilt from the lock: gates A, C, D exit 0, and
+
+`PORT=5381 GROUP=1 tools/e2e/run-queue.sh ermain er-shell er-contract er-boots er-seeded er-seeded-start er-actions sim-boots flood-boots cbio-boots lab-boots upstream-contract`
+
+```
+group:er-shell+er-contract+er-boots+er-seeded+er-seeded-start+er-actions+sim-boots+flood-boots+cbio-boots+lab-boots+upstream-contract exit=0 start=20:47 waited=0s dur=346s commit=c69bb223 … 50 passed (5.8m)
+```
+
+Not merged, and not this work's to merge: `evolution-readiness-curriculum` (plan 023), which stands
+on this branch at `ce5e2194`. It lacks the two follow-up commits (they merge into it cleanly) and
+conflicts with `main` in `scripts/pedagogy-scaffold-wording.mjs` and its test (measured with
+`git merge-tree` against `main` at `efa595bf`).
