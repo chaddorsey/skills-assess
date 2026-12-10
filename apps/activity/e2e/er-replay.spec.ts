@@ -6,25 +6,30 @@
 //     digest of `hazbotRun.modelState()` (`ErRun.sha256(ErRun.canonical(...))`).
 //  2. REPLAY A. A fresh load of `?model=<id>&seed=7&replayMode=true`: `hazbotReplay.load(record)`, then `advance` to
 //     `record.ticks` in 25 ms slices with a yield between; its `firstDifference`, `read()` and final digest.
-//     REWIND, on the same instance: `load(record)` again (what the shared viewer's backward seek does), advance again.
+//     REWIND (plan 025, BG9: what the host does when the shared viewer goes back with no checkpoint): on the same
+//     frame, `hazbotReplay.reloadPage()`, wait for the NEW instance (another `id`, `ready()`, not `used()`), then
+//     `load(record)` there and advance to the end again. (RP4 measured the in-page rewind RP3 built, a second `load` on
+//     the same instance; that rewind is removed, and a load on a used page is refused.)
 //  3. REPLAY B. Step 2 in another fresh load.
 //     `replay` is "exact" iff both loads returned null, neither replay has a firstDifference or a reason, both reached
 //     record.ticks, the two `read()`s are equal, and both final digests equal the recording's. Otherwise "none", with
 //     `firstDifference` the first differing tick ({tick, recorded, replayed}) or the reason string.
-//     `rewind` is "exact" iff the second load on instance A returned null and gave A's read() and digest again.
+//     `rewind` is "exact" iff the load into the reloaded page returned null and gave A's read() and digest again.
 //  4. AFTER A RESET (BG8). Back on the recording page (still open in its own tab): Reset, the script's second episode,
 //     its record and digest; replayed in a fresh load. `afterReset` "exact" or "none" by the same rule (one replay).
 //
 // The measured matrix is compared with fixtures/evolution-readiness/replay-matrix.json: the spec passes when the
 // first-episode verdict on disk (`replay`, per id) equals the measured one, so a "none" is a recorded result, not a
-// failing test. `rewind` and `afterReset` are measured and written but not compared: whether they are exact depends on
-// what the recorded episode left behind that a Reset does not clear (the cells' `num agents` bookkeeping, which goes
-// negative, their `food`, the season, a model's own flags, the info tool's popup), and that differs from run to run
-// (measured: hawk-controllable's afterReset was "none" in one run and "exact" in the next). The replayer refuses such
-// a start at load (its startHash check), so a save is never replayed wrong; the matrix records what one run measured.
+// failing test. `rewind` and `afterReset` are measured and written but not compared: whether an after-Reset episode is
+// exact depends on what the recorded episode left behind that a Reset does not clear (the cells' `num agents`
+// bookkeeping, which goes negative, their `food`, the season, a model's own flags, the info tool's popup), and that
+// differs from run to run (measured: hawk-controllable's afterReset was "none" in one run and "exact" in the next).
+// The replayer refuses such a start at load (its startHash check), so a save is never replayed wrong; the matrix
+// records what one run measured. Each line `[er-replay] <id> {...}` of the log is one id's measurement.
 // `ticks`, `inputs` and the first differing tick are measurements of the run that wrote the file too: real presses
-// land on whatever tick the wall clock gives. With HAZBOT_ER_REPLAY_WRITE=1 the spec writes the measured entries into the file instead (merged by id:
-// a run of some ids with --grep keeps the others). HAZBOT_ER_REPLAY_OUT=<path> also writes this run's measured matrix
+// land on whatever tick the wall clock gives. With HAZBOT_ER_REPLAY_WRITE=1 the spec writes the measured entries into the file instead (merged by id
+// and field: a run of some ids with --grep keeps the others, and the fields another spec writes, er-replay-checkpoints'
+// `checkpoints`, stay). HAZBOT_ER_REPLAY_OUT=<path> also writes this run's measured matrix
 // there (diagnostics). No vitest test writes the file.
 //
 // The frames are loaded in the minimal host page er-seeded.spec.ts uses (its header says why: iframe-phone needs a
@@ -34,7 +39,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Frame, Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
-import { ER_REPLAY_INPUTS, press, runSteps, tick } from "./er-replay-inputs";
+import { ER_REPLAY_INPUTS, MATRIX_ABOUT, press, reloadReplay, runSteps, tick } from "./er-replay-inputs";
 
 const REPO = fileURLToPath(new URL("../../../", import.meta.url));
 const MATRIX = path.join(REPO, "fixtures", "evolution-readiness", "replay-matrix.json");
@@ -99,6 +104,7 @@ const recordSrc = (id: string) => `/sim/evolution-readiness/index.html?model=${i
 const replaySrc = (id: string) => `/sim/evolution-readiness/index.html?model=${id}&seed=${SEED}&replayMode=true`;
 const RECORD_READY = `Boolean(window.model && window.model.env && window.hazbotRun && window.hazbotRun.record && document.querySelector('.toolbar [data-testid="play"]') && document.querySelector('.toolbar [data-testid="reset"]'))`;
 const REPLAY_READY = `Boolean(window.hazbotReplay && window.hazbotReplay.ready())`;
+
 
 // Waits until the step counter stays put between two reads (the library's run loop steps once more after a Stop).
 async function settle(f: Frame): Promise<void> {
@@ -226,8 +232,10 @@ test.describe("er-replay: the determinism gate (plan 025, RP4)", () => {
       trace("replay page A ready");
       const a = await replayIn(fa, first.record);
       trace(`replay A at ${a.ticks}`);
+      // BG9: going back is a fresh page (the frame reloaded, as the host's hook does).
+      const reloadMs = await reloadReplay(fa, BOOT_MS);
       const rewound = await replayIn(fa, first.record);
-      trace(`rewind at ${rewound.ticks}`);
+      trace(`rewind (reloaded in ${reloadMs} ms) at ${rewound.ticks}`);
       const fb = await open(replayPage, replaySrc(id), REPLAY_READY);
       const b = await replayIn(fb, first.record);
       trace(`replay B at ${b.ticks}`);
@@ -277,12 +285,12 @@ test.describe("er-replay: the determinism gate (plan 025, RP4)", () => {
     }
     if (!WRITE || Object.keys(measured).length === 0) return;
     const disk = readMatrix();
-    const merged: Record<string, Entry> = { ...(disk?.incarnations ?? {}), ...measured };
+    const merged: Record<string, Entry> = { ...(disk?.incarnations ?? {}) };
+    for (const [id, e] of Object.entries(measured)) merged[id] = { ...(merged[id] ?? {}), ...e };
     const ordered: Record<string, Entry> = {};
     for (const id of IDS) if (merged[id]) ordered[id] = merged[id]!;
     const out: Matrix = {
-      about:
-        "Plan 025, unit RP4: the determinism gate, written by apps/activity/e2e/er-replay.spec.ts with HAZBOT_ER_REPLAY_WRITE=1 (the spec's header gives the method). Per incarnation: replay (two replays of a seed-7 recording with real presses, each in a fresh load: every 10th-tick hash, the final modelState digest and the two replays' reads equal), rewind (load again on the same replay instance and replay again: equal), afterReset (BG8: the episode after a Reset, replayed in a fresh load). firstDifference / rewindDifference / afterResetDifference: null, the first differing hash {tick, recorded, replayed}, or the reason. ticks, inputs, afterResetTicks, afterResetInputs are measurements of the writing run (real presses land within a tick of the intended one); the spec compares only the three verdicts.",
+      about: MATRIX_ABOUT,
       format: MATRIX_FORMAT,
       seed: SEED,
       build: measuredBuild ?? disk?.build ?? null,

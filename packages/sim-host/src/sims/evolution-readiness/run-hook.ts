@@ -1,7 +1,7 @@
 // The Evolution Readiness run hook (plan 025, unit RP6; K9): the shell's `window.hazbotRun` (the episode record of
 // `record()` and the model state of `modelState()`; apps/activity/src/sims/evolution-readiness/shell/run.js and
 // shell/record.js) and, in a replay frame opened with `replayMode=true`, `window.hazbotReplay` (ready, load, advance,
-// and the checkpoint pair where unit RP5 offers it), reached only through `ReachIn.global` (../../bridge/reach-in.ts),
+// and the checkpoint pair where unit RP5 offers it; a load on a used replay page reloads the frame first, BG9), reached only through `ReachIn.global` (../../bridge/reach-in.ts),
 // with everything copied into plain data in this realm and shape-checked. The hook is the shell's, not a patch (plan
 // 022 K6, plan 025 K9). Modelled on the Lab's (../lab/run-hook.ts).
 //
@@ -112,6 +112,10 @@ interface LiveRunHook {
   modelState(): unknown;
 }
 interface LiveReplayHook {
+  // Plan 025, BG9: the instance's own id, whether it has been used, and the reload of its page.
+  id?: unknown;
+  used?: () => unknown;
+  reloadPage?: () => unknown;
   ready(): unknown;
   load(record: unknown): Promise<unknown>;
   advance(to: number, budgetMs: number): unknown;
@@ -244,6 +248,65 @@ export function unpackErRun(p: PackedErRunRecord): ErRunRecord | null {
   return toErRunRecord({ ...p, hashes });
 }
 
+// ---- Going back is a fresh page (plan 025, BG9) ------------------------------------------
+
+// How long a load waits for the reloaded replay page, at most. Below the shared viewer's own bound on a load
+// (apps/activity/src/features/replay.ts `RECORD_LOAD_LIMIT_MS`, 120 000 ms, which this package cannot import), so that
+// this hook answers with its own reason before the viewer gives up with its generic one.
+export const ER_RELOAD_LIMIT_MS = 60_000;
+// How often it looks for the new instance.
+export const ER_RELOAD_POLL_MS = 50;
+
+const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+
+// The load of `erRunHook.replay` (BG9). A replay page takes one record: the shell's replayer refuses a load on a page
+// that has been used (shell/replay.js `used()`; the in-page rewind RP3 built was not exact on every model, RP4). So
+// when the instance is used (the shared viewer's backward seek with no usable checkpoint loads the record again on
+// the same frame, features/replay.ts `driveTo`), the replay frame's own document is reloaded through its own global
+// (`hazbotReplay.reloadPage()`: only reach-in.ts touches the frame's window, and `reach.global` resolves it afresh on
+// every call), and the record is loaded into the NEW instance once there is one: a `hazbotReplay` that is not the old
+// object, has another `id`, is `ready()` and not `used()`. The wait is bounded by `limitMs`; past it, a reason. While
+// the page reloads the hook's `ready` reads false (the old instance says so from the reload on; then there is no
+// global until the new page's replay.js runs).
+export function erReplayLoad(o: { readonly limitMs?: number; readonly pollMs?: number } = {}): SimRunHook["replay"]["load"] {
+  const limitMs = o.limitMs ?? ER_RELOAD_LIMIT_MS;
+  const pollMs = o.pollMs ?? ER_RELOAD_POLL_MS;
+  const freshInstance = async (reach: Parameters<SimRunHook["replay"]["load"]>[0], old: LiveReplayHook): Promise<LiveReplayHook | string> => {
+    if (typeof old.reloadPage !== "function") return "the replay page has been used and cannot be reloaded";
+    const oldId = old.id;
+    old.reloadPage();
+    const t0 = Date.now();
+    while (Date.now() - t0 < limitMs) {
+      await sleep(pollMs);
+      const g = reach.global<LiveReplayHook>("hazbotReplay", "no-replay-hook");
+      if (!g.ok) continue;
+      const v = g.value;
+      try {
+        if (v !== old && v.id !== oldId && typeof v.used === "function" && v.ready() === true && v.used() === false) return v;
+      } catch {
+        // The page is changing under us: look again.
+      }
+    }
+    return `the replay page did not come back ready within ${limitMs} ms of its reload`;
+  };
+  return async (reach, record) => {
+    const h = reach.global<LiveReplayHook>("hazbotReplay", "no-replay-hook");
+    if (!h.ok) return `the replay instance cannot be reached: ${h.reason}`;
+    try {
+      let target = h.value;
+      if (typeof target.used === "function" && target.used() === true) {
+        const fresh = await freshInstance(reach, target);
+        if (typeof fresh === "string") return fresh;
+        target = fresh;
+      }
+      const answer = await target.load(plain(record));
+      return answer === null || answer === undefined ? null : String(answer);
+    } catch (error) {
+      return `the replay instance failed to load the record: ${String((error as Error)?.message ?? error)}`;
+    }
+  };
+}
+
 // ---- The hook ----------------------------------------------------------------------------
 
 const fail = (): Reach<never> => ({ ok: false, reason: "no-run-hook" });
@@ -307,16 +370,8 @@ export const erRunHook: SimRunHook = {
         return { ok: false, reason: "no-replay-hook" };
       }
     },
-    async load(reach, record) {
-      const h = reach.global<LiveReplayHook>("hazbotReplay", "no-replay-hook");
-      if (!h.ok) return `the replay instance cannot be reached: ${h.reason}`;
-      try {
-        const answer = await h.value.load(plain(record));
-        return answer === null || answer === undefined ? null : String(answer);
-      } catch (error) {
-        return `the replay instance failed to load the record: ${String((error as Error)?.message ?? error)}`;
-      }
-    },
+    // BG9: on a used page, through a reload of the replay frame (erReplayLoad above).
+    load: erReplayLoad(),
     advance(reach, to, budgetMs) {
       const h = reach.global<LiveReplayHook>("hazbotReplay", "no-replay-hook");
       if (!h.ok) return h;
@@ -331,9 +386,11 @@ export const erRunHook: SimRunHook = {
         return { ok: false, reason: "no-replay-hook" };
       }
     },
-    // Plan 019, unit N2's pair through the shell's replay global. Unit RP5 decides whether `hazbotReplay` offers
-    // `checkpoint()` and `restore(cp)`; where it does not, `checkpoint` reads null and the viewer reloads the record
-    // and advances from tick 0 (plan 025 K12).
+    // Plan 019, unit N2's pair through the shell's replay global. Plan 025, unit RP5: the page offers `checkpoint()`
+    // and `restore(cp)` on `hazbotReplay` only for a model whose checkpoints are proven (the shell's
+    // replay-checkpoints.js, held to incarnations.json's `replayCheckpoints`); elsewhere `checkpoint` reads null, the
+    // viewer keeps none, and a backward seek loads the record again (into a reloaded page, BG9) and advances from
+    // tick 0 (plan 025 K12).
     ...replayCheckpoints("hazbotReplay"),
   },
 };

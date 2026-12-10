@@ -8,8 +8,9 @@
 // that differs stops the advance and reports the tick; `advance` returns within its budget and resumes. Also: the
 // running flag is set per input; the change/input skip rule; `load` refuses a wrong model, seed, build or format; a
 // record made by shell/record.js replays with every hash equal (first episode, and an episode that began at a Reset,
-// BG8); `load` again on the same instance goes back to tick 0 exactly or refuses with a reason; the wrapped `start`
-// runs no loop.
+// BG8); the wrapped `start` runs no loop. BG9 (RP5): a used page refuses a second `load` (the in-page rewind is
+// gone; the host reloads the frame); `reloadPage` turns `ready` false and reloads. RP5: the checkpoint pair (offered
+// only with `checkpoints: true`): a restore gives back the straight advance's hashes and final state, in place.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -59,7 +60,12 @@ interface Progress {
   reason: string | null;
 }
 interface ReplayApi {
+  id: string;
   ready(): boolean;
+  used(): boolean;
+  reloadPage(): null;
+  checkpoint?(): { ticks: number; bytes: number } | null;
+  restore?(cp: unknown): string | null;
   load(r: unknown): Promise<string | null>;
   advance(to: number, budgetMs: number): Progress;
   ticks(): number;
@@ -84,7 +90,9 @@ const w = window as unknown as {
     restoreState(env: unknown, model: unknown, fresh: unknown, leftover: unknown): void;
   };
   ErReplay: {
-    create(o: unknown): { attach(): void; detach(): void; api: ReplayApi };
+    create(o: unknown): { attach(): void; detach(): void; api: ReplayApi; probe: { checkpoint(): unknown; restore(cp: unknown): string | null; whyNot(): string | null } };
+    snapshotGraph(roots: unknown[], isOpaque: ((v: unknown) => boolean) | null, win: unknown, limit?: number): { records: unknown[]; objects: number; bytes: number } | { reason: string };
+    restoreGraph(records: unknown[]): void;
     wrapStart(E: unknown, Events: unknown): boolean;
     fieldPage(v: number, origin: number, scale: number): { page: number; exact: boolean };
   };
@@ -159,6 +167,8 @@ interface Page {
   rec: Recorder | null;
   // The stand-in model object (window.model): a counter its steps keep and a Reset does not clear.
   model: { steps: number; label: string };
+  // run.js's hook object for this page (its tick count).
+  run: any;
 }
 
 const $ = (sel: string): HTMLElement => document.querySelector(sel)!;
@@ -203,6 +213,7 @@ function makePage(seed: number, o: { record?: boolean; resetPlacesLikeStartUp?: 
   ErRandom.wrapStep(Environment, gen);
   const run = ErRun.create({ document, model: MODEL, seed: () => seed, getEnv: () => page.env, build: () => BUILD });
   ErRun.wrapStep(Environment, run);
+  page.run = run;
   const onReset = () => run.reset();
   document.addEventListener("environment-reset", onReset);
   cleanups.push(() => document.removeEventListener("environment-reset", onReset));
@@ -291,7 +302,11 @@ function makePage(seed: number, o: { record?: boolean; resetPlacesLikeStartUp?: 
   return page;
 }
 
-function replayer(page: Page, o: { seed?: number; now?: () => number; startState?: Rng } = {}): ReplayApi {
+function replayer(page: Page, o: { seed?: number; now?: () => number; checkpoints?: boolean; reload?: () => void } = {}): ReplayApi {
+  return replayerOf(page, o).api;
+}
+
+function replayerOf(page: Page, o: { seed?: number; now?: () => number; checkpoints?: boolean; reload?: () => void } = {}) {
   const seed = o.seed ?? 7;
   const r = ErReplay.create({
     window,
@@ -300,17 +315,19 @@ function replayer(page: Page, o: { seed?: number; now?: () => number; startState
     build: () => BUILD,
     getEnv: () => page.env,
     rng: { state: page.gen.state, restore: page.gen.restore, asInput: (fn: () => unknown) => page.gen.inInput(fn, null, []) },
-    startState: o.startState ?? { model: seed | 0, input: (seed ^ 0x9e3779b9) | 0 },
     isPress: ErRandom.isPress,
     hash: () => ErRecord.hashState(page.env, page.gen.state()),
     now: o.now,
     getModel: () => page.model,
     snapshotState: ErRecord.snapshotState,
     restoreState: ErRecord.restoreState,
+    run: page.run,
+    checkpoints: o.checkpoints,
+    reload: o.reload,
   });
   r.attach();
   cleanups.push(() => r.detach());
-  return r.api;
+  return r;
 }
 
 afterEach(() => {
@@ -556,24 +573,129 @@ describe("shell/replay.js (plan 025, RP3)", () => {
     expect(await r2.load(old)).toMatch(/after the synthesized Reset \(hash \d+\) is not the record's/);
   });
 
-  it("load again on the same instance goes back to tick 0 exactly (the cells put back as the fresh page had them) where the model's Reset re-places its start-up; else it refuses", async () => {
+  it("BG9: a used page refuses another load with a reason (no in-page rewind); a fresh page loads; reloadPage turns ready false and reloads", async () => {
     const rec = recordOne();
     const page = makePage(7);
-    const r = replayer(page);
+    let reloads = 0;
+    const r = replayer(page, { reload: () => (reloads += 1) });
+    expect(r.id).toMatch(/^er-replay-/);
+    expect(r.used()).toBe(false);
     expect(await r.load(rec)).toBeNull();
+    // A load alone makes the page used.
+    expect(r.used()).toBe(true);
+    expect(await r.load(rec)).toMatch(/has been used .*fresh page/);
     r.advance(40, Infinity);
     const once = r.read();
+    expect(await r.load(rec)).toMatch(/has been used/);
+    // The refusal leaves the replay where it was.
+    expect(r.ticks()).toBe(40);
+    expect(r.read()).toEqual(once);
+    // A refused record on a fresh page does not use it.
+    const fresh = replayer(makePage(7));
+    expect(await fresh.load({ ...rec, model: "other" })).toMatch(/model "other"/);
+    expect(fresh.used()).toBe(false);
+    expect(await fresh.load(rec)).toBeNull();
+    expect(fresh.advance(40, Infinity)).toEqual({ ticks: 40, firstDifference: null, reason: null });
+    expect(fresh.read().hashes).toEqual(once.hashes);
+    // Going away: not ready from the call on, and the frame's own reload was asked for once.
+    expect(r.ready()).toBe(true);
+    expect(r.reloadPage()).toBeNull();
+    expect(reloads).toBe(1);
+    expect(r.ready()).toBe(false);
+    // Each instance has its own id.
+    expect(fresh.id).not.toBe(r.id);
+  });
+
+  it("RP5: the pair is on the api only with checkpoints: true; the probe has it always", () => {
+    const page = makePage(7);
+    expect(replayer(page).checkpoint).toBeUndefined();
+    expect(replayer(page).restore).toBeUndefined();
+    const on = replayerOf(page, { checkpoints: true });
+    expect(on.api.checkpoint).toBeTypeOf("function");
+    expect(on.api.restore).toBeTypeOf("function");
+    expect(replayerOf(page).probe.checkpoint).toBeTypeOf("function");
+    // No record loaded: no checkpoint, and why.
+    expect(on.api.checkpoint!()).toBeNull();
+    expect(on.probe.whyNot()).toMatch(/no loaded replay/);
+  });
+
+  it("RP5: restore at tick 20 then advance to 40 gives the straight advance's hashes, final state, run.js tick and read; the objects are the same ones, in order", async () => {
+    const rec = recordOne();
+    const page = makePage(7);
+    const r = replayer(page, { checkpoints: true });
     expect(await r.load(rec)).toBeNull();
-    expect(r.ticks()).toBe(0);
+    expect(r.advance(20, Infinity).ticks).toBe(20);
+    const agentsAt20 = page.env.agents.slice();
+    const cp = r.checkpoint!() as { ticks: number; bytes: number };
+    expect(cp.ticks).toBe(20);
+    expect(cp.bytes).toBeGreaterThan(0);
     expect(r.advance(40, Infinity)).toEqual({ ticks: 40, firstDifference: null, reason: null });
-    expect(r.read().hashes).toEqual(once.hashes);
-    // A model whose Reset does not repeat its start-up placement cannot be rewound: the hash says so.
-    const other = makePage(7, { resetPlacesLikeStartUp: false });
-    const r2 = replayer(other);
-    expect(await r2.load(rec)).toBeNull();
-    r2.advance(10, Infinity);
-    expect(await r2.load(rec)).toMatch(/after going back to the start \(a Reset\) \(hash \d+\) is not the record's/);
-    expect(r2.advance(40, Infinity).ticks).toBe(0);
+    const straight = r.read();
+    const straightHash = ErRecord.hashState(page.env, page.gen.state());
+    const straightTick = page.run.hook.current().tick;
+    expect(straight.hashes).toEqual(rec.hashes);
+    expect(r.restore!(cp)).toBeNull();
+    expect(r.ticks()).toBe(20);
+    expect(page.run.hook.current().tick).toBe(20);
+    expect(page.env.agents).toEqual(agentsAt20);
+    page.env.agents.forEach((a, i) => expect(a).toBe(agentsAt20[i]));
+    expect(r.advance(40, Infinity)).toEqual({ ticks: 40, firstDifference: null, reason: null });
+    expect(r.read()).toEqual(straight);
+    expect(ErRecord.hashState(page.env, page.gen.state())).toBe(straightHash);
+    expect(page.run.hook.current().tick).toBe(straightTick);
+    // Restored twice: the same again.
+    expect(r.restore!(cp)).toBeNull();
+    expect(r.advance(40, Infinity).ticks).toBe(40);
+    expect(r.read()).toEqual(straight);
+  });
+
+  it("RP5: a checkpoint of another instance, or of an earlier load, is refused; state outside the roots shows in the hash check", async () => {
+    const rec = recordOne();
+    const page = makePage(7);
+    const r = replayer(page, { checkpoints: true });
+    expect(await r.load(rec)).toBeNull();
+    r.advance(10, Infinity);
+    const cp = r.checkpoint!();
+    const other = replayer(makePage(7), { checkpoints: true });
+    expect(await other.load(rec)).toBeNull();
+    expect(other.restore!(cp)).toMatch(/another replay page/);
+    expect(r.restore!({ ticks: 3 })).toMatch(/not a checkpoint/);
+    // State a restore does not put back (here: a checkpoint tampered to carry the generators' state of tick 30) shows
+    // in the hash check after the restore.
+    r.advance(30, Infinity);
+    const rng = page.gen.state();
+    const broken = { ...(cp as object), rng };
+    expect(r.restore!(broken)).toMatch(/not the one it was taken with/);
+  });
+
+  it("RP5: snapshotGraph/restoreGraph put objects back in place: added keys deleted, arrays' length and order, shared references kept; opaque objects not walked", () => {
+    const shared = { n: 1 };
+    const fn = () => 1;
+    const el = document.createElement("div");
+    const a: any = { x: 1, list: [shared, { m: 2 }], also: shared, fn, el };
+    a.list.named = "kept";
+    const snap = ErReplay.snapshotGraph([a], null, window) as { records: unknown[] };
+    a.x = 5;
+    a.added = true;
+    a.list.push({ m: 3 });
+    a.list.reverse();
+    shared.n = 9;
+    a.also = { n: 1 };
+    (el as any).foo = "bar";
+    ErReplay.restoreGraph(snap.records);
+    expect(a.x).toBe(1);
+    expect("added" in a).toBe(false);
+    expect(a.list.length).toBe(2);
+    expect(a.list[0]).toBe(shared);
+    expect(a.list.named).toBe("kept");
+    expect(a.also).toBe(shared);
+    expect(shared.n).toBe(1);
+    expect(a.fn).toBe(fn);
+    expect(a.el).toBe(el);
+    // A DOM node is kept by reference only: its own properties are not touched.
+    expect((el as any).foo).toBe("bar");
+    expect(ErReplay.snapshotGraph([{ m: new Map() }], null, window)).toEqual({ reason: expect.stringMatching(/Map/) });
+    expect(ErReplay.snapshotGraph([{ a: [1, 2, 3] }], null, window, 1)).toEqual({ reason: expect.stringMatching(/more than 1 objects/) });
   });
 
   it("in a replay page a trusted event on a control is stopped before the model's handlers; the replayer's own pass", async () => {

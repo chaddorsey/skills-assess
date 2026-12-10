@@ -319,3 +319,37 @@ export async function runSteps(page: Page, f: Frame, steps: readonly Step[]): Pr
   }
 }
 
+
+// ---- shared by er-replay.spec.ts and er-replay-checkpoints.spec.ts ------------------------------------------------
+
+// fixtures/evolution-readiness/replay-matrix.json's `about` (both specs write the file, each its own fields).
+export const MATRIX_ABOUT =
+  "Plan 025, units RP4 and RP5: the determinism gate and the checkpoints, written by apps/activity/e2e/er-replay.spec.ts (HAZBOT_ER_REPLAY_WRITE=1) and apps/activity/e2e/er-replay-checkpoints.spec.ts (HAZBOT_ER_CHECKPOINTS_WRITE=1), each merging its own fields by id (the specs' headers give the methods). Per incarnation: replay (two replays of a seed-7 recording with real presses, each in a fresh load: every 10th-tick hash, the final modelState digest and the two replays' reads equal), rewind (BG9: the replay frame reloaded through hazbotReplay.reloadPage(), the record loaded into the new instance and replayed again: equal), afterReset (BG8: the episode after a Reset, replayed in a fresh load), checkpoints (RP5: in a fresh replay page, advance to 60, checkpoint, advance to 120, restore, advance to 120 again: restore accepted and the hashes and the digest at 120 equal the straight advance's and the record's). firstDifference / rewindDifference / afterResetDifference / checkpointsDifference: null, the first differing hash {tick, recorded, replayed}, or the reason. ticks, inputs, afterResetTicks, afterResetInputs, checkpointTicks, checkpointBytes are measurements of the writing run (real presses land within a tick of the intended one); er-replay compares only `replay`, er-replay-checkpoints only `checkpoints`.";
+
+// BG9, as the host's hook does it (packages/sim-host/src/sims/evolution-readiness/run-hook.ts, erReplayLoad): the
+// frame's own reload, then a NEW instance, ready and unused. Returns the milliseconds from the reload call to then.
+export async function reloadReplay(f: Frame, timeoutMs: number): Promise<number> {
+  const t0 = Date.now();
+  const old = await f.evaluate(() => {
+    const R = (window as any).hazbotReplay;
+    const id = R.id;
+    R.reloadPage();
+    return id as string;
+  });
+  for (let i = 0; i < 5; i++) {
+    try {
+      await f.waitForFunction(
+        (oldId: string) => {
+          const R = (window as any).hazbotReplay;
+          return Boolean(R && R.id !== oldId && R.ready() === true && R.used() === false);
+        },
+        old,
+        { timeout: timeoutMs, polling: 25 },
+      );
+      return Date.now() - t0;
+    } catch (e) {
+      if (i === 4 || !/context|navigat|destroyed/i.test(String(e))) throw e;
+    }
+  }
+  return Date.now() - t0;
+}

@@ -4,7 +4,10 @@
 // A classic script, loaded by index.html right after record.js. It does something only in a frame opened with
 // `replayMode=true` (shell.js: `ErShell.replayMode`); there it puts on the page
 //
-//   window.hazbotReplay = {ready(), load(record), advance(to, budgetMs), ticks(), read()}
+//   window.hazbotReplay = {id, ready(), used(), load(record), advance(to, budgetMs), ticks(), read(), reloadPage()
+//                          [, checkpoint(), restore(cp)]}
+//
+// (plan 025: `id`, `used`, `reloadPage` are BG9's; the checkpoint pair is unit RP5's, offered only where proven.)
 //
 // and changes the page so that only the replayer moves the model:
 //  - the library's run loop never runs: `Environment.prototype.start` is wrapped to set `_isRunning = true` and
@@ -21,29 +24,30 @@
 //  - log.js posts nothing and record.js records nothing (both check `ErShell.replayMode` at install).
 //
 // The API (the host's contract: packages/sim-host/src/bridge/run.ts, `SimRunHook.replay`):
-//  - `ready()`: true once the model's environment, its view and the toolbar's Reset button exist.
+//  - `id`: this instance's own id (random, chosen at install), so that the host, waiting for the page it reloaded,
+//    never takes the old instance for the new one (BG9).
+//  - `ready()`: true once the model's environment, its view and the toolbar's Reset button exist; false from the
+//    moment `reloadPage()` is called (the page is going away).
+//  - `used()` (BG9): true once a record has been loaded, or the replay advanced or an input applied, in this page. A
+//    used page takes no other record: going back in the film is a fresh page.
+//  - `reloadPage()` (BG9): `ready()` turns false and the frame's own document is reloaded (`location.reload()`). The
+//    host's hook (packages/sim-host/src/sims/evolution-readiness/run-hook.ts, `erRunHook.replay.load`) calls it when
+//    the page is used, and waits for a NEW instance (another `id`, `ready()`, not `used()`) to load the record into.
 //  - `load(record)` -> Promise<null | reason>. The record is shell/record.js's `{format: "er-record/1", model, seed,
 //    build, start: {via, rng, settings}, inputs, ticks, hashEvery, hashes, startHash, ...}`. Refused (a reason
 //    string) when the format, the model (this page's), the seed (this page's `hazbotRandom.seed`: the host opens the
-//    frame with `seed=<record.seed>`) or the build (ErLog.BUILD) differs, or the record is malformed. Then it brings
-//    the page to the record's tick 0:
-//      via "load", on a fresh instance: nothing to do (the page IS a fresh load with the seed);
+//    frame with `seed=<record.seed>`) or the build (ErLog.BUILD) differs, when the record is malformed, or when the
+//    page is `used()`. (BG9: RP3 built an in-page rewind here, a synthesized Reset with the fresh page's snapshot put
+//    back; RP4 measured it `none` on up to 10 of the 24 models, while a fresh page replays all 24 exactly. It is
+//    removed: a load on a used page is refused with a reason, never faked.) Then it brings the page to tick 0:
+//      via "load": nothing to do (the page IS a fresh load with the seed);
 //      via "reset" (BG8): the controls are set to `start.settings`, the generators restored to `start.rng`, and the
 //        Reset press is synthesized (a click on the toolbar's Reset, inside `hazbotRandom.asInput`, as a trusted press
-//        draws);
-//      on an instance that has already loaded and advanced (the shared viewer's backward seek, features/replay.ts
-//        `driveTo`, calls `load` again on the SAME instance): a rewind. via "reset" is the BG8 path above. via "load":
-//        the controls are set to `start.settings`, the generators are set to {model: anything, input: the model
-//        generator's state at page start-up} and the Reset press is synthesized inside `asInput`, so that a model
-//        whose reset re-runs its start-up placement draws what the start-up drew; then the generators are restored to
-//        `start.rng`, and the state a Reset leaves behind (record.js snapshotState: the season, the date, the cells'
-//        primitive properties, the model object's primitive flags) is put back as the fresh page had it (taken at
-//        the first load; a Reset does not clear the cells' `num agents` or `food`, nor a model's own flags).
-//      via "reset" with `start.leftover` (record.js: what the live Reset left behind that a fresh page lacks): after
-//        the synthesized Reset the same fresh state is put back and `leftover` laid over it.
+//        draws). With `start.leftover` (record.js: what the live Reset left behind that a fresh page lacks), the fresh
+//        page's state (record.js snapshotState, taken by this load before its Reset) is put back after the
+//        synthesized Reset and `leftover` laid over it.
 //    In every case the state hash (record.js's FNV-1a over every organism and both generator states) must then equal
-//    the record's `startHash`, else `load` answers why ("... is not the record's ...") and the replay is not used. A
-//    rewind is therefore exact as far as the hash sees, or refused: never faked.
+//    the record's `startHash`, else `load` answers why ("... is not the record's ...") and the replay is not used.
 //  - `advance(to, budgetMs)` -> `{ticks, firstDifference: {tick, recorded, replayed} | null, reason: string | null}`.
 //    `to` is clamped to `record.ticks`. For each tick: every input whose `tick` equals the current tick is applied in
 //    recorded order, THEN the environment steps; it stops when `ticks === to`, when `budgetMs` is used (always at
@@ -73,6 +77,33 @@
 //  - `read()`: this instance's own record of what it did: `{format, model, seed, build, ticks, hashEvery, hashes,
 //    startHash, inputs (the inputs applied, each as recorded plus `skipped: true` for one the skip rule skipped),
 //    firstDifference, reason}`, plain data, for the saved-runs member's sameRecord check.
+//  - `checkpoint()` -> `{ticks, bytes, ...}` | null and `restore(cp)` -> null | reason (plan 025, unit RP5; plan 019
+//    N2's pair, which the host reaches through sim-host's `replayCheckpoints("hazbotReplay")`). ONE generic snapshot,
+//    no per-model code (snapshotGraph below): every object reachable from the roots — the environment, the model
+//    object (`window.model`), the library's `ExtMath` (its cached second Gaussian draw) and the charts' store
+//    (`ErCharts.store`, plain data) — is walked, and each one's own enumerable data properties are kept (the value,
+//    or a reference to the live object it holds); arrays keep their length too. Not walked, kept by reference only:
+//    functions, the window and DOM nodes, events, jQuery objects, PIXI's objects and the library's two views
+//    (`views/agent-view`, `views/environment-view`): the picture, not the model. Every organism is therefore kept
+//    whole (its `_props`, `_x/_y`, `_viewLayer`, `isDead`, `bred`, `age` and any reference to another organism, a
+//    mate, a prey or the carried one), as are the cells, `date`, `season`, `_isRunning`, `carriedAgent`, the UI state
+//    (`currentState`, the info and carry tools' state objects), `defaultTraits`, the barriers, the add buttons'
+//    counts and the model object's own flags and counters. Also kept: the page's own controls (an input's or select's
+//    checked or value, put back with no event), both generator states, the replayer's position
+//    (tick, next input, its own hashes and inputs) and run.js's tick count. `restore(cp)` puts every kept object's
+//    properties back IN PLACE (the same objects: references between them hold, and the organisms keep their array
+//    order), deletes the own properties added since, brings the picture along (an organism no longer in the field is
+//    taken off the stage, the winter picture and the barriers redrawn, the field redrawn; the line charts' drawing
+//    is dropped so that their next sample draws them whole from the restored store), and then checks that the state
+//    hash is the one the checkpoint was taken with (else a reason). What it cannot keep is said here: a model's own
+//    closure variables (none is known to hold state), DOM the model made (an open message box, the info popup), and
+//    timers. Where that matters a model's restore does not replay the hashes of a straight advance, and the matrix
+//    (fixtures/evolution-readiness/replay-matrix.json, er-replay-checkpoints.spec.ts) says `checkpoints: false`.
+//    A checkpoint belongs to one instance and one load: another's is refused.
+//    The pair is on `hazbotReplay` only for a model whose `checkpoints` is proven (`window.ErReplayCheckpoints[model]
+//    === true`, shell/replay-checkpoints.js, held to incarnations.json's `replayCheckpoints` by replay-matrix.test.ts);
+//    elsewhere the host finds no `checkpoint` function and keeps none (the viewer then loads the record again, BG9).
+//    `ErReplay.replay.probe` holds the pair on every replay page, for the spec that measures it.
 //
 // `create(options)` makes a replayer without installing anything, for shell/replay.test.ts.
 (function (root) {
@@ -140,19 +171,118 @@
     return null;
   }
 
+  // ---- the generic snapshot (RP5) ---------------------------------------------------------------------------------
+
+  // The most objects one checkpoint walks; past it the checkpoint is refused (the page is not what this was built for).
+  var GRAPH_LIMIT = 400000;
+
+  // Kept by reference and never walked, whatever `isOpaque` adds: functions, the window, DOM nodes, events, jQuery.
+  function baseOpaque(v, win) {
+    if (typeof v === "function") return true;
+    if (win && (v === win || v === win.document)) return true;
+    try {
+      if (v.window === v) return true;
+      if (typeof v.nodeType === "number" && typeof v.nodeName === "string") return true;
+      if (typeof v.jquery === "string") return true;
+      if (win && typeof win.Event === "function" && v instanceof win.Event) return true;
+    } catch (e) {
+      return true;
+    }
+    var tag = Object.prototype.toString.call(v);
+    return tag === "[object Date]" || tag === "[object RegExp]" || tag === "[object Promise]" || tag === "[object WeakMap]" || tag === "[object WeakSet]";
+  }
+
+  // Walks every object reachable from `roots` through own enumerable data properties, keeping, for each, its property
+  // names and values (a value that is an object is the live object itself). -> {records, objects, bytes} or {reason}.
+  function snapshotGraph(roots, isOpaque, win, limit) {
+    var max = limit || GRAPH_LIMIT;
+    var seen = new Map();
+    var records = [];
+    var slots = 0;
+    var stack = roots.filter(function (r) { return r && typeof r === "object"; });
+    while (stack.length) {
+      var o = stack.pop();
+      if (seen.has(o)) continue;
+      seen.set(o, true);
+      if (baseOpaque(o, win) || (isOpaque && isOpaque(o))) continue;
+      var tag = Object.prototype.toString.call(o);
+      if (tag === "[object Map]" || tag === "[object Set]") return { reason: "the model holds a " + tag.slice(8, -1) + ", which this snapshot does not keep" };
+      if (ArrayBuffer.isView(o)) {
+        if (typeof o.slice === "function") records.push({ o: o, typed: o.slice() });
+        slots += o.length || 0;
+        continue;
+      }
+      if (Object.isFrozen(o)) continue;
+      var names = Object.keys(o);
+      var k = [];
+      var v = [];
+      for (var i = 0; i < names.length; i++) {
+        var d = Object.getOwnPropertyDescriptor(o, names[i]);
+        if (!d || !("value" in d) || !d.writable) continue;
+        k.push(names[i]);
+        v.push(d.value);
+        if (d.value && typeof d.value === "object" && !seen.has(d.value)) stack.push(d.value);
+      }
+      records.push({ o: o, k: k, v: v, len: Array.isArray(o) ? o.length : -1 });
+      slots += k.length;
+      if (records.length > max) return { reason: "the model's state is more than " + max + " objects" };
+    }
+    return { records: records, objects: records.length, bytes: records.length * 48 + slots * 16 };
+  }
+
+  // Puts every kept object's properties back in place: own enumerable data properties added since are deleted, an
+  // array's length set, then every kept property set to its kept value.
+  function restoreGraph(records) {
+    for (var r = 0; r < records.length; r++) {
+      var rec = records[r];
+      var o = rec.o;
+      if (rec.typed) {
+        o.set(rec.typed);
+        continue;
+      }
+      var keep = Object.create(null);
+      for (var i = 0; i < rec.k.length; i++) keep[rec.k[i]] = true;
+      if (rec.len >= 0) o.length = rec.len;
+      var now = Object.keys(o);
+      for (var j = 0; j < now.length; j++) {
+        if (keep[now[j]]) continue;
+        var d = Object.getOwnPropertyDescriptor(o, now[j]);
+        if (d && "value" in d && d.configurable) delete o[now[j]];
+      }
+      for (var n = 0; n < rec.k.length; n++) {
+        if (o[rec.k[n]] !== rec.v[n]) o[rec.k[n]] = rec.v[n];
+      }
+    }
+  }
+
+  function newId(win) {
+    try {
+      var a = new win.Uint32Array(2);
+      win.crypto.getRandomValues(a);
+      return "er-replay-" + a[0].toString(36) + a[1].toString(36);
+    } catch (e) {
+      return "er-replay-" + Date.now().toString(36) + "-" + String(Math.floor((win && win.performance ? win.performance.now() : 0) * 1000));
+    }
+  }
+
   // options: {window, model, seed () -> number|null, build () -> string|null, getEnv () -> Environment|null,
-  //           rng: {state () -> {model, input}, restore (st), asInput (fn)}, startState: {model, input} (the
-  //           generators at page start-up), isPress (type, el) -> boolean, hash () -> uint32, now () -> ms,
-  //           getModel () -> window.model|null, snapshotState, restoreState (record.js's)}
+  //           rng: {state () -> {model, input}, restore (st), asInput (fn)}, isPress (type, el) -> boolean,
+  //           hash () -> uint32, now () -> ms, getModel () -> window.model|null, snapshotState, restoreState
+  //           (record.js's); BG9: id (string), reload () (the frame's own reload); RP5: roots () -> [object] (the
+  //           snapshot's roots), isOpaque (v) -> boolean (more objects kept by reference only), run: {position (),
+  //           setPosition (p)} (run.js's tick count), checkpoints: boolean (the pair goes on the api)}
   function create(options) {
     var win = options.window;
     var doc = win.document;
     var getEnv = options.getEnv;
     var rng = options.rng;
     var now = options.now || function () { return Date.now(); };
+    var id = options.id || newId(win);
 
     var record = null;
-    var used = false; // the page has left its fresh start (a load that pressed Reset, a step or an applied input)
+    var used = false; // BG9: a record was loaded, a step taken or an input applied in this page
+    var reloading = false; // BG9: reloadPage() was called
+    var loads = 0; // the loads accepted in this page (a checkpoint belongs to one)
     var applied = 0; // index of the next record input
     var own = null;
     var firstDifference = null;
@@ -160,7 +290,6 @@
     var dispatching = 0; // > 0 while the replayer dispatches an event
     var autoFired = []; // [{el, type}]: input/change events the browser fired during the current press's dispatch
     var listeners = [];
-    var fresh = null; // record.js snapshotState of the fresh page, taken at the first load
     var getModel = options.getModel || function () { return null; };
 
     function listen(target, type, fn, capture) {
@@ -173,8 +302,16 @@
     }
 
     function ready() {
+      if (reloading) return false;
       var env = getEnv();
       return Boolean(env && fieldView(env) && doc.querySelector('.toolbar [data-testid="reset"]'));
+    }
+
+    // BG9: the frame's own document is reloaded; this instance is never ready again.
+    function reloadPage() {
+      reloading = true;
+      if (typeof options.reload === "function") options.reload();
+      return null;
     }
 
     // ---- dispatching ------------------------------------------------------------------------------------------------
@@ -375,35 +512,32 @@
       return true;
     }
 
+    // A fresh page to the record's tick 0 (see the header); null, or why not.
     function toStart(r) {
       var env = getEnv();
       if (!env) return "the replay page's model has no environment";
-      if (r.start.via === "reset" || used) {
-        used = true;
+      if (r.start.via === "reset") {
+        // The fresh page's state a Reset does not clear (record.js snapshotState), taken before the Reset.
+        var fresh = options.snapshotState(env, getModel());
         autoFired = [];
         if (env._isRunning) env._isRunning = false;
         applySettings(r.start.settings);
-        if (r.start.via === "reset") rng.restore(r.start.rng);
-        else rng.restore({ model: r.start.rng.model, input: options.startState.model });
+        rng.restore(r.start.rng);
         if (!pressReset()) return "the replay page has no Reset button";
-        // The state a Reset leaves behind (record.js snapshotState: season, date, cells, the model's flags): a load's
-        // start is the fresh page's; a reset's start is the fresh page's with the record's `leftover` laid over it
-        // (an older record without `leftover`: left as the synthesized Reset made it).
-        if (r.start.via === "load") options.restoreState(env, getModel(), fresh, null);
-        else if (isObj(r.start.leftover)) options.restoreState(env, getModel(), fresh, r.start.leftover);
-        // A load's start: the generators as the fresh load had them (the Reset's draws stood in for the start-up's).
-        // A reset's start: the Reset press's draws are the record's own, so the generators stay where they went.
-        if (r.start.via === "load") rng.restore(r.start.rng);
+        // The Reset press's draws are the record's own, so the generators stay where they went. An older record
+        // without `leftover`: left as the synthesized Reset made it.
+        if (isObj(r.start.leftover)) options.restoreState(env, getModel(), fresh, r.start.leftover);
       }
       var h = options.hash();
       if (h !== r.startHash) {
-        var what = r.start.via === "reset" ? "after the synthesized Reset" : used ? "after going back to the start (a Reset)" : "on load";
+        var what = r.start.via === "reset" ? "after the synthesized Reset" : "on load";
         return "the replay's state at tick 0 " + what + " (hash " + h + ") is not the record's (" + r.startHash + ")";
       }
       return null;
     }
 
     function load(r) {
+      if (used) return Promise.resolve("this replay page has been used (a record was loaded or advanced here): a record loads only into a fresh page (reloadPage())");
       var bad = validRecord(r);
       if (bad) return Promise.resolve(bad);
       if (r.format !== FORMAT) return Promise.resolve("the record's format is " + JSON.stringify(r.format) + ", not " + FORMAT);
@@ -417,7 +551,7 @@
       firstDifference = null;
       reason = null;
       applied = 0;
-      if (!used && !fresh && getEnv()) fresh = options.snapshotState(getEnv(), getModel());
+      used = true;
       var why = toStart(r);
       own = { ticks: 0, hashes: [], inputs: [], startHash: options.hash() };
       if (why) {
@@ -425,7 +559,119 @@
         return Promise.resolve(why);
       }
       record = copy(r);
+      loads += 1;
       return Promise.resolve(null);
+    }
+
+    // ---- checkpoints (RP5; see the header) ---------------------------------------------------------------------------
+
+    var lastCheckpointReason = null;
+
+    function checkpoint() {
+      lastCheckpointReason = null;
+      var env = getEnv();
+      if (!record || !own || firstDifference || reason || !env) {
+        lastCheckpointReason = "no loaded replay that is still exact";
+        return null;
+      }
+      var roots = typeof options.roots === "function" ? options.roots() : [env, getModel()];
+      var snap = snapshotGraph(roots, options.isOpaque, win);
+      if (snap.reason) {
+        lastCheckpointReason = snap.reason;
+        return null;
+      }
+      var view = env.getView && env.getView();
+      return {
+        ticks: own.ticks,
+        bytes: snap.bytes,
+        objects: snap.objects,
+        instance: id,
+        load: loads,
+        hash: options.hash(),
+        graph: snap.records,
+        rng: rng.state(),
+        replayer: { applied: applied, hashes: own.hashes.slice(), inputs: copy(own.inputs) },
+        run: options.run && typeof options.run.position === "function" ? options.run.position() : null,
+        view: view ? { showingWinter: view.showingWinter, showingBarriers: view.showingBarriers } : null,
+        controls: readControls()
+      };
+    }
+
+    // The page's own controls (every input and select with a data-testid: a radio's or checkbox's `checked`, else its
+    // `value`), kept and put back silently (no event): a handler reads them, and the browser fires a radio's change
+    // only when its click changes it (the skip rule).
+    function readControls() {
+      var out = [];
+      var els = doc.querySelectorAll("input[data-testid], select[data-testid]");
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        out.push({ el: el, checked: Boolean(el.checked), value: String(el.value != null ? el.value : "") });
+      }
+      return out;
+    }
+
+    function restoreControls(list) {
+      (list || []).forEach(function (c) {
+        if (c.el.type === "radio" || c.el.type === "checkbox") {
+          if (Boolean(c.el.checked) !== c.checked) c.el.checked = c.checked;
+        } else if (String(c.el.value) !== c.value) c.el.value = c.value;
+      });
+    }
+
+    // Brings the picture to the restored model: organisms that were drawn and are no longer where they were drawn
+    // (in the field, or carried) are taken off the stage (the next redraw puts each where it now is), the winter
+    // picture and the barriers as they were, the line charts' drawing dropped (their next sample draws them whole).
+    function restoreView(env, drawnAgents, drawnCarried, was) {
+      var view = env.getView && env.getView();
+      if (!view) return;
+      try {
+        var nowIn = new Set(env.agents);
+        drawnAgents.forEach(function (a) {
+          if (!nowIn.has(a) && typeof view.removeAgent === "function") view.removeAgent(a);
+        });
+        if (drawnCarried && drawnCarried !== env.carriedAgent && typeof view.removeCarriedAgent === "function") view.removeCarriedAgent(drawnCarried);
+        if (was) {
+          if (was.showingWinter !== view.showingWinter) {
+            if (was.showingWinter && typeof view.addWinterImage === "function") view.addWinterImage();
+            else if (!was.showingWinter && typeof view.removeWinterImage === "function") view.removeWinterImage();
+          }
+          view.showingBarriers = was.showingBarriers;
+        }
+        if (view.barrierGraphics && typeof view.rerenderBarriers === "function") view.rerenderBarriers();
+      } catch (e) {
+        // The picture only.
+      }
+      var lines = doc.querySelectorAll("polyline.er-line");
+      for (var i = 0; i < lines.length; i++) lines[i].parentNode.removeChild(lines[i]);
+      syncView(env);
+    }
+
+    function restore(cp) {
+      if (!isObj(cp) || !Array.isArray(cp.graph) || !isObj(cp.replayer)) return "not a checkpoint of this replayer";
+      if (cp.instance !== id) return "the checkpoint was taken in another replay page";
+      if (!record || cp.load !== loads) return "the checkpoint was taken before the record now loaded was loaded";
+      var env = getEnv();
+      if (!env) return "the replay page's model has no environment";
+      var drawnAgents = env.agents.slice();
+      var drawnCarried = env.carriedAgent || null;
+      restoreGraph(cp.graph);
+      rng.restore(cp.rng);
+      applied = cp.replayer.applied;
+      own.ticks = cp.ticks;
+      own.hashes = cp.replayer.hashes.slice();
+      own.inputs = copy(cp.replayer.inputs);
+      firstDifference = null;
+      reason = null;
+      autoFired = [];
+      if (cp.run && options.run && typeof options.run.setPosition === "function") options.run.setPosition(cp.run);
+      restoreControls(cp.controls);
+      restoreView(getEnv(), drawnAgents, drawnCarried, cp.view);
+      var h = options.hash();
+      if (h !== cp.hash) {
+        reason = "the state restored from the checkpoint at tick " + cp.ticks + " (hash " + h + ") is not the one it was taken with (" + cp.hash + ")";
+        return reason;
+      }
+      return null;
     }
 
     function progress() {
@@ -487,16 +733,27 @@
       listeners = [];
     }
 
+    var api = {
+      id: id,
+      ready: ready,
+      used: function () { return used; },
+      load: load,
+      advance: advance,
+      ticks: function () { return own ? own.ticks : 0; },
+      read: read,
+      reloadPage: reloadPage
+    };
+    if (options.checkpoints === true) {
+      api.checkpoint = checkpoint;
+      api.restore = restore;
+    }
     return {
       attach: attach,
       detach: detach,
-      api: {
-        ready: ready,
-        load: load,
-        advance: advance,
-        ticks: function () { return own ? own.ticks : 0; },
-        read: read
-      }
+      api: api,
+      // The pair on every page, for the spec that measures it (er-replay-checkpoints.spec.ts), with why the last
+      // checkpoint was not given.
+      probe: { checkpoint: checkpoint, restore: restore, whyNot: function () { return lastCheckpointReason; } }
     };
   }
 
@@ -512,6 +769,30 @@
     return true;
   }
 
+  // The picture's objects, kept by reference by a checkpoint: anything whose prototype chain holds the prototype of
+  // one of PIXI's classes, or of the library's two views.
+  function libraryViews(win) {
+    var protos = new Set();
+    var add = function (C) {
+      if (typeof C === "function" && C.prototype && C.prototype !== Object.prototype && C.prototype !== Function.prototype) protos.add(C.prototype);
+    };
+    try {
+      add(win.require("views/agent-view"));
+      add(win.require("views/environment-view"));
+    } catch (e) {
+      // No such module: nothing to add.
+    }
+    if (win.PIXI && typeof win.PIXI === "object") Object.keys(win.PIXI).forEach(function (k) { add(win.PIXI[k]); });
+    return function (v) {
+      var p = Object.getPrototypeOf(v);
+      for (var depth = 0; p && p !== Object.prototype && depth < 12; depth++) {
+        if (protos.has(p)) return true;
+        p = Object.getPrototypeOf(p);
+      }
+      return false;
+    };
+  }
+
   function install(win) {
     var shell = win.ErShell;
     if (!shell || !shell.ok || !shell.replayMode || typeof win.require !== "function" || !win.hazbotRandom) return null;
@@ -524,7 +805,6 @@
     }
     wrapStart(Environment, Events);
     var hr = win.hazbotRandom;
-    var startState = hr.state();
     var getEnv = function () { return win.model && win.model.env ? win.model.env : null; };
     var replay = create({
       window: win,
@@ -533,12 +813,18 @@
       build: function () { return win.ErLog ? win.ErLog.BUILD : null; },
       getEnv: getEnv,
       rng: hr,
-      startState: startState,
       isPress: function (type, el) { return win.ErRandom ? win.ErRandom.isPress(type, el) : false; },
       hash: function () { return win.ErRecord.hashState(getEnv(), hr.state()); },
       getModel: function () { return win.model || null; },
       snapshotState: win.ErRecord.snapshotState,
-      restoreState: win.ErRecord.restoreState
+      restoreState: win.ErRecord.restoreState,
+      reload: function () { win.location.reload(); },
+      roots: function () {
+        return [getEnv(), win.model || null, win.ExtMath || null, win.ErCharts ? win.ErCharts.store : null];
+      },
+      isOpaque: libraryViews(win),
+      run: win.ErRun && win.ErRun.run && typeof win.ErRun.run.position === "function" ? win.ErRun.run : null,
+      checkpoints: Boolean(win.ErReplayCheckpoints && win.ErReplayCheckpoints[shell.model] === true)
     });
     replay.attach();
     win.document.documentElement.setAttribute("data-er-replay", "true");
@@ -546,6 +832,6 @@
     return replay;
   }
 
-  root.ErReplay = { FORMAT: FORMAT, GUARDED: GUARDED, VIEWING: VIEWING, create: create, install: install, wrapStart: wrapStart, fieldPage: fieldPage };
+  root.ErReplay = { FORMAT: FORMAT, GUARDED: GUARDED, VIEWING: VIEWING, create: create, install: install, wrapStart: wrapStart, fieldPage: fieldPage, snapshotGraph: snapshotGraph, restoreGraph: restoreGraph };
   if (root.document && root.ErShell) root.ErReplay.replay = install(root);
 })(window);

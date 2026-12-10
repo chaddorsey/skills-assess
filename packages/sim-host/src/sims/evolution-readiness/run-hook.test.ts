@@ -6,7 +6,7 @@ import type { Reach, ReachIn } from "../../bridge/reach-in";
 import { bridgeRunHook } from "../../bridge/index";
 import { isRunHook } from "../../bridge/run";
 import { ER_RUN_HOOK_FORMAT, type ErModelState } from "./read";
-import { ER_RECORD_FORMAT, erHashCount, erRunHook, packErRun, toErRunRead, toErRunRecord, unpackErRun, type ErRunRecord } from "./run-hook";
+import { ER_RECORD_FORMAT, ER_RELOAD_LIMIT_MS, erHashCount, erReplayLoad, erRunHook, packErRun, toErRunRead, toErRunRecord, unpackErRun, type ErRunRecord } from "./run-hook";
 import * as folder from "./index";
 
 const state: ErModelState = {
@@ -169,5 +169,125 @@ describe("the hook through ReachIn", () => {
   it("a replay global without the checkpoint pair (RP5 not built, or not offered) gives no checkpoint", () => {
     const hazbotReplay = { ready: () => true, load: async () => null, advance: (to: number) => ({ ticks: to, firstDifference: null }), ticks: () => 0 };
     expect(erRunHook.replay.checkpoint!(fakeReach({ hazbotReplay }))).toEqual({ ok: true, value: null });
+  });
+
+  // Plan 025, BG9: going back is a fresh page. A fake frame whose `hazbotReplay` global is swapped for a new instance
+  // some polls after the old one's reloadPage() (as the frame's document reloads), with no global in between.
+  describe("BG9: a load on a used replay page reloads the frame and loads into the new instance", () => {
+    interface Inst {
+      id: string;
+      usedNow: boolean;
+      readyNow: boolean;
+      loaded: unknown[];
+      reloads: number;
+      ready(): boolean;
+      used(): boolean;
+      load(r: unknown): Promise<string | null>;
+      reloadPage(): null;
+      advance(): unknown;
+      ticks(): number;
+    }
+    const inst = (id: string, used: boolean, onReload?: () => void): Inst => {
+      const i: Inst = {
+        id,
+        usedNow: used,
+        readyNow: true,
+        loaded: [],
+        reloads: 0,
+        ready: () => i.readyNow,
+        used: () => i.usedNow,
+        load: async (r) => {
+          if (i.usedNow) return "this replay page has been used";
+          i.loaded.push(r);
+          i.usedNow = true;
+          return null;
+        },
+        reloadPage: () => {
+          i.reloads += 1;
+          i.readyNow = false;
+          onReload?.();
+          return null;
+        },
+        advance: () => ({ ticks: 0, firstDifference: null }),
+        ticks: () => 0,
+      };
+      return i;
+    };
+    // A frame: `globals.hazbotReplay` is read afresh on every call, as reach-in.ts resolves the window every call.
+    const frame = (first: Inst, next: () => Inst, gapPolls: number, notReadyPolls = 0) => {
+      const globals: Record<string, unknown> = { hazbotReplay: first };
+      let polls = -1;
+      let fresh: Inst | null = null;
+      const reach = {
+        global: <T>(name: string, missing: string): Reach<T> => {
+          if (polls >= 0) {
+            polls += 1;
+            if (polls <= gapPolls) delete globals.hazbotReplay;
+            else {
+              if (!fresh) {
+                fresh = next();
+                fresh.readyNow = false;
+              }
+              fresh.readyNow = polls > gapPolls + notReadyPolls;
+              globals.hazbotReplay = fresh;
+            }
+          }
+          return globals[name] ? { ok: true, value: globals[name] as T } : { ok: false, reason: missing as never };
+        },
+      } as unknown as ReachIn;
+      return { reach, startPolling: () => (polls = 0), fresh: () => fresh };
+    };
+
+    it("is bounded below the shared viewer's own load limit (120 000 ms)", () => {
+      expect(ER_RELOAD_LIMIT_MS).toBeLessThan(120_000);
+    });
+
+    it("a fresh instance loads directly, with no reload", async () => {
+      const a = inst("a", false);
+      const f = frame(a, () => inst("b", false), 0);
+      expect(await erReplayLoad({ pollMs: 1, limitMs: 500 })(f.reach, record)).toBeNull();
+      expect(a.reloads).toBe(0);
+      expect(a.loaded).toEqual([record]);
+    });
+
+    it("a used instance: reloadPage, then (no global, then a new one not yet ready) the record goes into the new instance", async () => {
+      let f: ReturnType<typeof frame>;
+      const a = inst("a", true, () => f.startPolling());
+      f = frame(a, () => inst("b", false), 3, 2);
+      // The hook's ready reads false from the reload on.
+      expect(await erReplayLoad({ pollMs: 1, limitMs: 2000 })(f.reach, record)).toBeNull();
+      expect(a.reloads).toBe(1);
+      expect(a.loaded).toEqual([]);
+      expect(f.fresh()!.loaded).toEqual([record]);
+      expect(f.fresh()!.loaded[0]).not.toBe(record);
+      expect(erRunHook.replay.ready(f.reach)).toEqual({ ok: true, value: true });
+    });
+
+    it("never takes the old instance (or one with its id) for the new one: a page that never comes back is a reason, within the bound", async () => {
+      // The global stays the old object, which reads ready again after its reload call: still not taken.
+      const a = inst("a", true, () => (a.readyNow = true));
+      const f = frame(a, () => a, 0);
+      const t0 = Date.now();
+      expect(await erReplayLoad({ pollMs: 1, limitMs: 60 })(f.reach, record)).toMatch(/did not come back ready within 60 ms/);
+      expect(Date.now() - t0).toBeLessThan(1000);
+      // Another object with the old id: not taken either.
+      let g: ReturnType<typeof frame>;
+      const c = inst("c", true, () => g.startPolling());
+      g = frame(c, () => inst("c", false), 0);
+      expect(await erReplayLoad({ pollMs: 1, limitMs: 60 })(g.reach, record)).toMatch(/did not come back ready/);
+      expect(g.fresh()!.loaded).toEqual([]);
+      // A new instance that is itself used: not taken.
+      let h: ReturnType<typeof frame>;
+      const d = inst("d", true, () => h.startPolling());
+      h = frame(d, () => inst("e", true), 0);
+      expect(await erReplayLoad({ pollMs: 1, limitMs: 60 })(h.reach, record)).toMatch(/did not come back ready/);
+    });
+
+    it("a used instance without reloadPage (an older shell) is a reason, not a load", async () => {
+      const a = inst("a", true);
+      const { reloadPage: _x, ...noReload } = a;
+      const f = frame(noReload as Inst, () => inst("b", false), 0);
+      expect(await erReplayLoad({ pollMs: 1, limitMs: 60 })(f.reach, record)).toMatch(/cannot be reloaded/);
+    });
   });
 });

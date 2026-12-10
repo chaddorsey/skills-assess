@@ -1,5 +1,5 @@
 {
-  "about": "Plan 025, unit RP4: the determinism gate, written by apps/activity/e2e/er-replay.spec.ts with HAZBOT_ER_REPLAY_WRITE=1 (the spec's header gives the method). Per incarnation: replay (two replays of a seed-7 recording with real presses, each in a fresh load: every 10th-tick hash, the final modelState digest and the two replays' reads equal), rewind (load again on the same replay instance and replay again: equal), afterReset (BG8: the episode after a Reset, replayed in a fresh load). firstDifference / rewindDifference / afterResetDifference: null, the first differing hash {tick, recorded, replayed}, or the reason. ticks, inputs, afterResetTicks, afterResetInputs are measurements of the writing run (real presses land within a tick of the intended one); the spec compares only the three verdicts.",
+  "about": "Plan 025, units RP4 and RP5: the determinism gate and the checkpoints, written by apps/activity/e2e/er-replay.spec.ts (HAZBOT_ER_REPLAY_WRITE=1) and apps/activity/e2e/er-replay-checkpoints.spec.ts (HAZBOT_ER_CHECKPOINTS_WRITE=1), each merging its own fields by id (the specs' headers give the methods). Per incarnation: replay (two replays of a seed-7 recording with real presses, each in a fresh load: every 10th-tick hash, the final modelState digest and the two replays' reads equal), rewind (BG9: the replay frame reloaded through hazbotReplay.reloadPage(), the record loaded into the new instance and replayed again: equal), afterReset (BG8: the episode after a Reset, replayed in a fresh load), checkpoints (RP5: in a fresh replay page, advance to 60, checkpoint, advance to 120, restore, advance to 120 again: restore accepted and the hashes and the digest at 120 equal the straight advance's and the record's). firstDifference / rewindDifference / afterResetDifference / checkpointsDifference: null, the first differing hash {tick, recorded, replayed}, or the reason. ticks, inputs, afterResetTicks, afterResetInputs, checkpointTicks, checkpointBytes are measurements of the writing run (real presses land within a tick of the intended one); er-replay compares only `replay`, er-replay-checkpoints only `checkpoints`.",
   "format": "er-replay-matrix/1",
   "seed": 7,
   "build": "er/867018e+5+022-ER2",
@@ -11,10 +11,17 @@
       "rewindDifference": null,
       "afterReset": "exact",
       "afterResetDifference": null,
-      "ticks": 205,
+      "ticks": 204,
       "inputs": 36,
       "afterResetTicks": 65,
-      "afterResetInputs": 15
+      "afterResetInputs": 15,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 526560,
+      "checkpointObjects": 3418,
+      "longTicks": 606,
+      "advanceTicks": 600,
+      "advanceMs": 132
     },
     "five-sunlight-three-plants": {
       "replay": "exact",
@@ -23,10 +30,17 @@
       "rewindDifference": null,
       "afterReset": "exact",
       "afterResetDifference": null,
-      "ticks": 203,
+      "ticks": 205,
       "inputs": 33,
-      "afterResetTicks": 66,
-      "afterResetInputs": 18
+      "afterResetTicks": 61,
+      "afterResetInputs": 18,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 528256,
+      "checkpointObjects": 3429,
+      "longTicks": 605,
+      "advanceTicks": 600,
+      "advanceMs": 129
     },
     "five-sunlight-three-plants-graph": {
       "replay": "exact",
@@ -37,8 +51,15 @@
       "afterResetDifference": null,
       "ticks": 205,
       "inputs": 33,
-      "afterResetTicks": 66,
-      "afterResetInputs": 15
+      "afterResetTicks": 65,
+      "afterResetInputs": 15,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 531728,
+      "checkpointObjects": 3458,
+      "longTicks": 601,
+      "advanceTicks": 600,
+      "advanceMs": 130
     },
     "five-water-three-plants": {
       "replay": "exact",
@@ -48,25 +69,39 @@
       "afterReset": "none",
       "afterResetDifference": {
         "tick": 10,
-        "recorded": 653251708,
-        "replayed": 3597557110
+        "recorded": 318106629,
+        "replayed": 1670261633
       },
-      "ticks": 206,
+      "ticks": 205,
       "inputs": 54,
       "afterResetTicks": 63,
-      "afterResetInputs": 18
+      "afterResetInputs": 18,
+      "checkpoints": false,
+      "checkpointsDifference": "input at tick 93 (mousedown): its target [id=\"environment\"] > div:nth-child(1) > div:nth-child(3) > div:nth-child(1) is not on the page",
+      "checkpointBytes": 534240,
+      "checkpointObjects": 3467,
+      "longTicks": 609,
+      "advanceTicks": 600,
+      "advanceMs": 260
     },
     "field-three-plants-breed-true": {
       "replay": "exact",
       "firstDifference": null,
-      "rewind": "none",
-      "rewindDifference": "input at tick 75 (mousedown): its target [id=\"environment\"] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page",
+      "rewind": "exact",
+      "rewindDifference": null,
       "afterReset": "exact",
       "afterResetDifference": null,
       "ticks": 201,
       "inputs": 45,
-      "afterResetTicks": 66,
-      "afterResetInputs": 18
+      "afterResetTicks": 65,
+      "afterResetInputs": 18,
+      "checkpoints": false,
+      "checkpointsDifference": "input at tick 75 (mousedown): its target [id=\"environment\"] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page",
+      "checkpointBytes": 723680,
+      "checkpointObjects": 4637,
+      "longTicks": 605,
+      "advanceTicks": 600,
+      "advanceMs": 198
     },
     "three-sunlight": {
       "replay": "exact",
@@ -78,7 +113,14 @@
       "ticks": 205,
       "inputs": 39,
       "afterResetTicks": 63,
-      "afterResetInputs": 18
+      "afterResetInputs": 18,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 498592,
+      "checkpointObjects": 3238,
+      "longTicks": 602,
+      "advanceTicks": 600,
+      "advanceMs": 124
     },
     "field-one-plant-one-sunlight": {
       "replay": "exact",
@@ -90,7 +132,14 @@
       "ticks": 203,
       "inputs": 33,
       "afterResetTicks": 61,
-      "afterResetInputs": 18
+      "afterResetInputs": 18,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 543984,
+      "checkpointObjects": 3509,
+      "longTicks": 604,
+      "advanceTicks": 600,
+      "advanceMs": 145
     },
     "field-one-plant-variation": {
       "replay": "exact",
@@ -99,10 +148,17 @@
       "rewindDifference": null,
       "afterReset": "none",
       "afterResetDifference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page",
-      "ticks": 213,
+      "ticks": 203,
       "inputs": 36,
       "afterResetTicks": 65,
-      "afterResetInputs": 18
+      "afterResetInputs": 18,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 721152,
+      "checkpointObjects": 4623,
+      "longTicks": 606,
+      "advanceTicks": 600,
+      "advanceMs": 227
     },
     "field-water-one-plant-variation": {
       "replay": "exact",
@@ -111,10 +167,17 @@
       "rewindDifference": null,
       "afterReset": "none",
       "afterResetDifference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page",
-      "ticks": 203,
+      "ticks": 202,
       "inputs": 36,
-      "afterResetTicks": 64,
-      "afterResetInputs": 15
+      "afterResetTicks": 65,
+      "afterResetInputs": 15,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 880912,
+      "checkpointObjects": 5627,
+      "longTicks": 609,
+      "advanceTicks": 600,
+      "advanceMs": 279
     },
     "rabbit-controllable": {
       "replay": "exact",
@@ -126,7 +189,14 @@
       "ticks": 200,
       "inputs": 33,
       "afterResetTicks": 66,
-      "afterResetInputs": 15
+      "afterResetInputs": 15,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 335968,
+      "checkpointObjects": 2344,
+      "longTicks": 203,
+      "advanceTicks": 203,
+      "advanceMs": 50
     },
     "rabbit-controllable-multi": {
       "replay": "exact",
@@ -135,10 +205,17 @@
       "rewindDifference": null,
       "afterReset": "exact",
       "afterResetDifference": null,
-      "ticks": 204,
+      "ticks": 203,
       "inputs": 36,
       "afterResetTicks": 65,
-      "afterResetInputs": 15
+      "afterResetInputs": 15,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 369104,
+      "checkpointObjects": 2488,
+      "longTicks": 295,
+      "advanceTicks": 295,
+      "advanceMs": 83
     },
     "hawk-controllable": {
       "replay": "exact",
@@ -147,10 +224,17 @@
       "rewindDifference": null,
       "afterReset": "exact",
       "afterResetDifference": null,
-      "ticks": 209,
+      "ticks": 203,
       "inputs": 24,
-      "afterResetTicks": 65,
-      "afterResetInputs": 12
+      "afterResetTicks": 64,
+      "afterResetInputs": 12,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 700176,
+      "checkpointObjects": 4651,
+      "longTicks": 369,
+      "advanceTicks": 369,
+      "advanceMs": 420
     },
     "hawk-rabbit-evolution": {
       "replay": "exact",
@@ -159,10 +243,17 @@
       "rewindDifference": null,
       "afterReset": "exact",
       "afterResetDifference": null,
-      "ticks": 204,
+      "ticks": 205,
       "inputs": 33,
       "afterResetTicks": 1,
-      "afterResetInputs": 15
+      "afterResetInputs": 15,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 445216,
+      "checkpointObjects": 3076,
+      "longTicks": 609,
+      "advanceTicks": 600,
+      "advanceMs": 292
     },
     "mountain-sunlight-variation": {
       "replay": "exact",
@@ -173,8 +264,15 @@
       "afterResetDifference": null,
       "ticks": 205,
       "inputs": 43,
-      "afterResetTicks": 65,
-      "afterResetInputs": 19
+      "afterResetTicks": 66,
+      "afterResetInputs": 19,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 563648,
+      "checkpointObjects": 3646,
+      "longTicks": 611,
+      "advanceTicks": 600,
+      "advanceMs": 165
     },
     "mountain-sunlight-variation-chart": {
       "replay": "exact",
@@ -186,7 +284,14 @@
       "ticks": 204,
       "inputs": 37,
       "afterResetTicks": 65,
-      "afterResetInputs": 19
+      "afterResetInputs": 19,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 563696,
+      "checkpointObjects": 3646,
+      "longTicks": 605,
+      "advanceTicks": 600,
+      "advanceMs": 186
     },
     "grass-variation": {
       "replay": "exact",
@@ -198,39 +303,60 @@
       "ticks": 211,
       "inputs": 31,
       "afterResetTicks": 64,
-      "afterResetInputs": 19
+      "afterResetInputs": 19,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 396512,
+      "checkpointObjects": 2446,
+      "longTicks": 605,
+      "advanceTicks": 600,
+      "advanceMs": 271
     },
     "grass-rabbits-variation": {
       "replay": "exact",
       "firstDifference": null,
       "rewind": "exact",
       "rewindDifference": null,
-      "afterReset": "exact",
-      "afterResetDifference": null,
-      "ticks": 204,
+      "afterReset": "none",
+      "afterResetDifference": {
+        "tick": 10,
+        "recorded": 2761595520,
+        "replayed": 1082923016
+      },
+      "ticks": 205,
       "inputs": 21,
-      "afterResetTicks": 66,
-      "afterResetInputs": 12
+      "afterResetTicks": 61,
+      "afterResetInputs": 12,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 361104,
+      "checkpointObjects": 2329,
+      "longTicks": 605,
+      "advanceTicks": 600,
+      "advanceMs": 93
     },
     "dam-plants-rabbits": {
       "replay": "exact",
       "firstDifference": null,
-      "rewind": "none",
-      "rewindDifference": {
-        "tick": 10,
-        "recorded": 3955231640,
-        "replayed": 2494163341
-      },
+      "rewind": "exact",
+      "rewindDifference": null,
       "afterReset": "none",
       "afterResetDifference": {
         "tick": 10,
-        "recorded": 690515633,
-        "replayed": 789142610
+        "recorded": 3692622631,
+        "replayed": 3532609468
       },
-      "ticks": 202,
+      "ticks": 203,
       "inputs": 45,
-      "afterResetTicks": 61,
-      "afterResetInputs": 20
+      "afterResetTicks": 62,
+      "afterResetInputs": 20,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 4687888,
+      "checkpointObjects": 44675,
+      "longTicks": 609,
+      "advanceTicks": 600,
+      "advanceMs": 4991
     },
     "dam-plants-rabbits-reverse": {
       "replay": "exact",
@@ -241,8 +367,15 @@
       "afterResetDifference": null,
       "ticks": 202,
       "inputs": 36,
-      "afterResetTicks": 63,
-      "afterResetInputs": 14
+      "afterResetTicks": 64,
+      "afterResetInputs": 14,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 3813952,
+      "checkpointObjects": 34714,
+      "longTicks": 604,
+      "advanceTicks": 600,
+      "advanceMs": 3558
     },
     "super-model-foxes-open": {
       "replay": "exact",
@@ -251,30 +384,36 @@
       "rewindDifference": null,
       "afterReset": "exact",
       "afterResetDifference": null,
-      "ticks": 207,
+      "ticks": 203,
       "inputs": 42,
-      "afterResetTicks": 63,
-      "afterResetInputs": 18
+      "afterResetTicks": 61,
+      "afterResetInputs": 18,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 37536048,
+      "checkpointObjects": 385059,
+      "longTicks": 604,
+      "advanceTicks": 600,
+      "advanceMs": 2076
     },
     "super-model-no-foxes": {
       "replay": "exact",
       "firstDifference": null,
-      "rewind": "none",
-      "rewindDifference": {
-        "tick": 10,
-        "recorded": 2292547971,
-        "replayed": 2446235177
-      },
-      "afterReset": "none",
-      "afterResetDifference": {
-        "tick": 10,
-        "recorded": 3804827478,
-        "replayed": 967492698
-      },
-      "ticks": 201,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 205,
       "inputs": 36,
       "afterResetTicks": 63,
-      "afterResetInputs": 18
+      "afterResetInputs": 18,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 894144,
+      "checkpointObjects": 7361,
+      "longTicks": 602,
+      "advanceTicks": 600,
+      "advanceMs": 319
     },
     "dam-plants": {
       "replay": "exact",
@@ -286,31 +425,52 @@
       "ticks": 204,
       "inputs": 39,
       "afterResetTicks": 64,
-      "afterResetInputs": 12
+      "afterResetInputs": 12,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 1003216,
+      "checkpointObjects": 5104,
+      "longTicks": 611,
+      "advanceTicks": 600,
+      "advanceMs": 609
     },
     "hawk-rabbit-snow": {
       "replay": "exact",
       "firstDifference": null,
-      "rewind": "none",
-      "rewindDifference": "the replay's state at tick 0 after going back to the start (a Reset) (hash 2450722201) is not the record's (1412577466)",
+      "rewind": "exact",
+      "rewindDifference": null,
       "afterReset": "exact",
       "afterResetDifference": null,
-      "ticks": 202,
+      "ticks": 203,
       "inputs": 27,
       "afterResetTicks": 1,
-      "afterResetInputs": 12
+      "afterResetInputs": 12,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 358160,
+      "checkpointObjects": 2483,
+      "longTicks": 611,
+      "advanceTicks": 600,
+      "advanceMs": 196
     },
     "hawk-rabbit-brown": {
       "replay": "exact",
       "firstDifference": null,
-      "rewind": "none",
-      "rewindDifference": "the replay's state at tick 0 after going back to the start (a Reset) (hash 2450722201) is not the record's (1412577466)",
+      "rewind": "exact",
+      "rewindDifference": null,
       "afterReset": "exact",
       "afterResetDifference": null,
-      "ticks": 203,
+      "ticks": 204,
       "inputs": 42,
       "afterResetTicks": 1,
-      "afterResetInputs": 17
+      "afterResetInputs": 17,
+      "checkpoints": true,
+      "checkpointsDifference": null,
+      "checkpointBytes": 359776,
+      "checkpointObjects": 2474,
+      "longTicks": 603,
+      "advanceTicks": 600,
+      "advanceMs": 205
     }
   }
 }

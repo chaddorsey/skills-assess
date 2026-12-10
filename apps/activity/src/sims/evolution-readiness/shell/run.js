@@ -23,6 +23,8 @@
 //    recorder's listeners: `onBeforeStep(fn)` before each step, `onStep(fn(tick))` after it, once the tick has been
 //    counted (and the digest taken): step completes -> tick++ -> listeners (record.js hashes there).
 //    `format`, `current()`, `modelState()` and `digests()` are unchanged (fixtures pin the digests).
+//  - Plan 025, unit RP5: `ErRun.run.position()` / `setPosition(p)` (the installed object, not `hazbotRun`): the tick
+//    count and the digests, kept and put back by the replayer's checkpoint (shell/replay.js).
 //
 // `create(options)` makes the hook without installing it, for shell/run.test.ts.
 (function (root) {
@@ -217,7 +219,14 @@
       reset: reset,
       onStep: function (fn) { stepListeners.push(fn); },
       onBeforeStep: function (fn) { beforeListeners.push(fn); },
-      setRecorder: function (r) { recorder = r; }
+      setRecorder: function (r) { recorder = r; },
+      // Plan 025, unit RP5: the tick count and the digests taken, as plain data, and put back (the replayer's
+      // checkpoint; not on `hazbotRun`).
+      position: function () { return { tick: tick, digests: JSON.parse(JSON.stringify(digests)) }; },
+      setPosition: function (p) {
+        tick = p.tick;
+        digests = JSON.parse(JSON.stringify(p.digests || {}));
+      }
     };
   }
 

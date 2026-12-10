@@ -325,7 +325,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
 - **Regression check, not a bar:** the seven models of section 1.3 are `exact`. If one is not, that is a defect in
   RP1 or RP3: fix it before ticking.
 
-### [ ] RP5 — checkpoints (browser; awaited; may end with none)
+### [x] RP5 — checkpoints (browser; awaited; may end with none)
 
 - **Files:** `shell/replay.js` (`checkpoint()`, `restore(cp)`), `e2e/er-replay-checkpoints.spec.ts`.
 - **Done when:** for each `exact` incarnation the spec records one of two results in `replay-matrix.json`:
