@@ -451,6 +451,7 @@ guesses made during the work are appended here (BG13 onward), with the unit that
 | BG33 | (EC4; the note's BG28) A row fails rubric line 2 on a page where the model's hidden population controller makes a misconception true (`ST-E-047` on a9p2) or makes a knowledge claim false for organisms it keeps immortal (`ST-E-028` on a6p2); the fix is to remove that page from the row's `pages` | Truth is the model's, per page | `023-EC4.md` | Pages restored; the claim record flags the page instead |
 | BG34 | (EC4; the note's BG29) `docs/pedagogy/review/central-questions-evo.md` is written by hand in the flood sheet's form (no generator writes it); `ST-E-041` was dropped by the author after round 1 and ids are not renumbered (49 statements, `ST-E-001` … `ST-E-050` without 041) | No generator; stable ids | `023-EC4.md` | — |
 | BG35 | (orchestrator) EC8 and EC10 are started once their dependencies of section 11 are met (EC4 and EC7 for EC8; EC7 for EC10), beside EC5, on the session-2 merge `ccc32da4`; EC6 and EC9 wait for EC5. The "immediately before EC9" merge is made again only if `evolution-readiness` has moved past `1394bfd8` by then | Section 11's dependency graph; the owner's "maximize capability and efficiency" | `docs/completion/023-QUEUE.md` | — |
+| BG36 | (EC10; the note's EC10-1 to EC10-6) The extractor uses only existing descriptors; completed runs follow plan 022's lifecycle and a run only paused is a pause item citable as a `runPoint`; setting dimensions are materials (organisms, seed type, rain), space (carrying, mountain, dam, steering), time (speed); no two statements compete (no node table with `competesWith`); the offer lists all 12 settings on every page; "the shared scorer" of the metric is `scorer.ts` (request builder and recorded scorer). `OFFERS` and `descriptors.ts` do not get the key (section 4), so an Evolution Readiness record can be extracted and scored but not weighed (`rate()` throws) or replayed (`replay()` stops at `OFFERS`); a test pins this | Section 4 and section 7 keep `descriptors.ts` and the dashboard closed | `docs/completion/023-EC10.md` | A later plan registers descriptors and offers; the pinning test then fails by design |
 
 ## 6. The interface with plan 022
 
@@ -883,7 +884,7 @@ fold, all stores PROPOSED and checked. Session 2 starts from the goal statement 
     `npx tsc --noEmit` covers them. **Queue submission Q1 is made (section 9) and not awaited.**
   - Gates N, F, O, P, R1.
 
-### [ ] EC10 — the reporting extractor (Opus 5.5; no browser) · parallel with EC9
+### [x] EC10 — the reporting extractor (Opus 5.5; no browser) · parallel with EC9
 
 - **Files:** `apps/activity/src/sims/evolution-readiness/reporting/{extractor.ts,dimensions.ts,offers.ts}`
   and tests; `apps/activity/src/sims/reporting-replay/replay.ts` (one entry) and its test's named row.
