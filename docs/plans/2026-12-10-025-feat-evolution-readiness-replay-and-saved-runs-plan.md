@@ -196,6 +196,7 @@ What this establishes, and its limits:
 | BG5 | Hashes are taken every 10 ticks, an FNV hash over every organism's species, position and primitive properties, plus the two generator states | The Lab hashes every tick on a far smaller state; section 1.2 shows a full read is cheap, but every tick would grow the record without helping the film | The interval changes |
 | BG6 | `attach=1` and the notebook switch are added to this curriculum's review URLs; no defaults profile is added | Plan 023 D15 | — |
 | BG7 | The speed slider's value is recorded as a viewing fact, not an input; a replay plays at the viewer's pace | It changes the delay between steps, not what a step does (`shell/run.js` leaves it out of the state for that reason) | It becomes an input |
+| BG8 | (Added in execution, 2026-12-10, RP0.) An episode that begins at a Reset is recorded with `start {via: "reset", rng, settings}`: the two generator states and the controls' settings as the Reset press found them. The replayer loads fresh, applies the settings, restores the generator states and synthesizes the Reset press, then checks `startHash`. RP4 measures this per incarnation as `afterReset: exact` or `none`; a save from an after-reset episode on a `none` is `reproducible: false` | `shell/random.js` never re-seeds at Reset, so the seed alone reproduces only the first episode of a load (K2 says the unit is the episode but not how a later one starts). Replaying every earlier episode to reach the Reset would be exact but its cost grows with the session | The replayer replays the session's earlier episodes instead |
 
 ## 6. Named edits outside this plan's own files
 
@@ -265,7 +266,7 @@ On `main` at `444f07c3` (2026-12-10) these gave replay sha1 `63b903c0bc9c6e8f52d
 
 The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
 
-### [ ] RP0 — base and pins
+### [x] RP0 — base and pins
 
 - **Done when:** the branch exists; `docs/completion/025-RP0.md` records `main`'s commit, gate N and gate F at exit
   0, the replay sha1 and flood H2 printed by `npm run replay` and the H2 test (the values to hold for the whole
