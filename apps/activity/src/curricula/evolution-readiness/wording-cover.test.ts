@@ -130,10 +130,11 @@ describe("flood's row ids at B0 (0007ba9) are covered: the same id here, or a co
   // over every row): the K5 list also holds the five W16-* draft rows of a saved run's card and titles (plan 025 BG1,
   // BG2, K14), which stand in for no common row (they are read by sims/evolution-readiness/run-record.ts, or, the two
   // titles, by nothing yet). The W15 rows are checked as before.
+  // Plan 026, unit S2 (was the list without "W16-film-time"): the film's position words (run-record.ts erPositionWords).
   // Plan 025, unit RP7 (was the list without "W16-stopped-no-time"): the picker's stop-point label reads
   // W16-title-stopped, or W16-stopped-no-time for a Stop with no tick (features/flood-statement.ts memberStopPointRun).
   it("the curriculum's own K5 rows stand in for common rows only (the two that count days); the W16 rows are a saved run's card", () => {
-    expect(ids(EVO_SCAFFOLD_WORDS)).toEqual(["W15-stopped", "W15-ended-early", "W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-title-stopped", "W16-stopped-no-time", "W16-title-run"]);
+    expect(ids(EVO_SCAFFOLD_WORDS)).toEqual(["W15-stopped", "W15-ended-early", "W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-title-stopped", "W16-stopped-no-time", "W16-title-run", "W16-film-time"]);
     for (const r of EVO_SCAFFOLD_WORDS.filter((x) => x.id.startsWith("W16-"))) expect([r.id, COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id)]).toEqual([r.id, false]);
     for (const r of EVO_SCAFFOLD_WORDS.filter((x) => x.id.startsWith("W15-"))) {
       expect(COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id)).toBe(true);

@@ -617,9 +617,11 @@ function certaintyControl(idPrefix: string, testPrefix: string): CertaintyContro
 
 // The card, in `region` (the thinking region). Appends to `record` only when
 // posing and when the student answers.
-// Plan 020, unit PA4: the events after which the card looks again at the unfinished run that raised it (a pause, and
-// every event that resets a simulation: flood's and wildfire's run lifecycles).
-const CUTS: ReadonlySet<string> = new Set(["SimulationStopped", "SimulationRestarted", "SimulationReloaded", "TopBarReloadButtonClicked"]);
+// Plan 020, unit PA4: the card looks again at the unfinished run that raised it after an event that can cut it.
+// Plan 026, unit S3: that was a list of flood's and wildfire's event names (old value: `CUTS = new Set(["SimulationStopped",
+// "SimulationRestarted", "SimulationReloaded", "TopBarReloadButtonClicked"])`), so a simulation with other names (a
+// Reset logged as another event) left a stale choice drawn. Now any student event of the page's own frame is such an
+// event; the card is still redrawn only when its choices changed (the subscriber's guard), so nothing else moves.
 
 export function createStatementCard(
   region: HTMLElement,
@@ -1066,7 +1068,7 @@ export function createStatementCard(
     else if (e.name === "SimulationEnded") live.update();
     // Plan 020, unit PA4: a Restart, Reload or the top bar's reload can cut the run that raised the card (its entry in
     // the picker then reads "ended early"); redrawn only when the choices changed.
-    else if (options.unfinishedRun !== undefined && CUTS.has(e.name) && choicesFor(record.entries(), live.posing.seq).map(choiceValue).join("\n") !== shownChoices) live.update();
+    else if (options.unfinishedRun !== undefined && choicesFor(record.entries(), live.posing.seq).map(choiceValue).join("\n") !== shownChoices) live.update();
   });
 
   // A reload brings back the latest posing on this page that has no answer yet.

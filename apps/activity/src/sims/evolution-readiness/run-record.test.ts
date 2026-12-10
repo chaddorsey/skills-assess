@@ -19,7 +19,8 @@ import { isRunRecordMember } from "@hazbot/sim-host";
 import { ER_RECORD_FORMAT, type ErModelState, type ErRunRead, type ErRunRecord } from "@hazbot/sim-host/sims/evolution-readiness";
 import { describe, expect, it } from "vitest";
 import { NOT_REPRODUCIBLE, REPLAY_PIECE_FORMAT, itemOf } from "../../evidence/saved";
-import { momentStateOf } from "../../features/saved-runs";
+import { stopPointTime } from "../../features/flood-statement";
+import { cardModel, momentStateOf } from "../../features/saved-runs";
 import type { RunFacts, RunPieceCommon } from "../../evidence/run-record";
 import { erStreamRecord } from "../../curricula/evolution-readiness/streams.testkit";
 import incarnations from "./incarnations.json";
@@ -29,6 +30,9 @@ import {
   ER_MS_PER_TICK,
   ER_NOT_REPRODUCIBLE,
   erCardSetup,
+  erCardTitle,
+  erClock,
+  erPositionWords,
   erContinues,
   erDigestOf,
   erOutcomeWords,
@@ -361,5 +365,77 @@ describe("the card's lines (BG2) and the replay view", () => {
     const { momentState: _m, ...other } = erRunRecord;
     expect(momentStateOf(other, (entries[2] as { data?: unknown }).data)).toBeNull();
     expect(momentStateOf(null, {})).toBeNull();
+  });
+  // Plan 026, units S1 and S2 (docs/completion/026-S0.md corrects two example figures of the plan: tick 55 reads "0:02"
+  // and 0.545 minutes reads "0:32" by the rule; tick 56 and 0.55 minutes give the strings the plan quotes).
+  describe("plan 026: the card's own title (S1) and the film's clock (S2)", () => {
+    const at = { at: 0, rung: "a10p1" };
+    const stream = (stopData: unknown): EvidenceEntry[] =>
+      [
+        { kind: "session", seq: 1, sessionId: "s1", ...at },
+        { kind: "student-event", seq: 2, name: "ModelStarted", data: { tick: 0, phase: "setup" }, ...at },
+        { kind: "student-event", seq: 3, name: "ModelStopped", data: stopData, ...at },
+      ] as unknown as EvidenceEntry[];
+    const moment = { kind: "saved", seq: 4, item: "moment:s1:2:3", itemKind: "moment", sessionId: "s1", startedSeq: 2, pausedSeq: 3, page: "a10p1", pieces: ["picture"], reproducible: true, reason: null, ...at } as never;
+    const context = (sim: unknown) => ({ loadSeq: 1, liveStartedSeq: 2, pageLabel: () => "", timeOf: () => "10:42", sim: sim as never });
+    const withSearch = <T>(search: string, f: () => T): T => {
+      const was = window.location.search;
+      window.history.replaceState(null, "", `${window.location.pathname}${search}`);
+      try {
+        return f();
+      } finally {
+        window.history.replaceState(null, "", `${window.location.pathname}${was}`);
+      }
+    };
+    const titleOf = (search: string, stopData: unknown, sim: unknown = { key: "evolution-readiness" }): string =>
+      withSearch(search, () => cardModel(stream(stopData), moment, null, context(sim)).title);
+
+    it("S1: through cardModel, a paused save is titled by the member with drafts=1, and by the shared words without", () => {
+      expect(titleOf("?drafts=1", { by: "student", tick: 56, phase: "running" })).toBe("Run 1, stopped at 0:03 [draft]");
+      // The plan's own example tick: 55 x 54.5 ms = 2997.5 ms, whole seconds rounded down.
+      expect(titleOf("?drafts=1", { by: "student", tick: 55, phase: "running" })).toBe("Run 1, stopped at 0:02 [draft]");
+      // A stop with no tick (a stream logged before plan 025 RP1).
+      expect(titleOf("?drafts=1", { by: "student" })).toBe("Run 1, stopped [draft]");
+      // Without drafts=1 none of this curriculum's draft words is shown: the shared title.
+      expect(titleOf("", { by: "student", tick: 56, phase: "running" })).toBe("Moment in run 1");
+      expect(titleOf("", { by: "student", tick: 55, phase: "running" })).toBe("Moment in run 1");
+    });
+
+    it("S1: the time is the statement card's for the same stop; a member with no `title` keeps the shared title", () => {
+      for (let tick = 0; tick <= 2000; tick++) expect([tick, erClock(tick * ER_MS_PER_TICK)]).toEqual([tick, stopPointTime(tick, ER_MS_PER_TICK)]);
+      expect(erCardTitle({ n: 1, kind: "moment", stopData: { tick: 1200 } }, "?drafts=1")).toBe("Run 1, stopped at 1:05 [draft]");
+      expect(erCardTitle({ n: 2, kind: "run", stopData: null }, "?drafts=1")).toBe("Run 2 [draft]");
+      expect(erCardTitle({ n: null, kind: "moment", stopData: { tick: 56 } }, "?drafts=1")).toBeNull();
+      expect(erCardTitle({ n: 1, kind: "moment", stopData: { tick: 56 } }, "")).toBeNull();
+      // Flood's member has no `title` (the default simulation here): the shared words, with drafts=1 too.
+      const flood = cardModel(
+        [
+          { kind: "session", seq: 1, sessionId: "s1", ...at },
+          { kind: "student-event", seq: 2, name: "SimulationStarted", data: {}, ...at },
+          { kind: "student-event", seq: 3, name: "SimulationStopped", data: {}, ...at },
+        ] as unknown as EvidenceEntry[],
+        moment,
+        null,
+        context({ key: "flooding-model" }),
+      );
+      expect(flood.title).toBe("Moment in run 1");
+    });
+
+    // The plan's S2 asks for the row to be `approved` and its words shown with and without drafts=1. That is NOT met:
+    // the row is a draft (docs/completion/026-S2.md, a bail-out: this curriculum's checks refuse an approved row and
+    // changing them is the owner's decision). This test holds what is built: the hook, the clock, and the draft rule.
+    // When the row is approved, `rowWords` shows it unmarked on every page and the two marked lines below change.
+    it("S2: the film's position is minutes and seconds; the row is a draft, so it shows only with drafts=1", () => {
+      expect(EVO_SCAFFOLD_WORDS.find((w) => w.id === "W16-film-time")?.status).toBe("draft");
+      expect(erPositionWords(0.2, 0.55, "?drafts=1")).toBe("0:12 of 0:33 [draft]");
+      // The plan's own example: 0.545 minutes is 32.7 s, rounded down.
+      expect(erPositionWords(0.2, 0.545, "?drafts=1")).toBe("0:12 of 0:32 [draft]");
+      expect(erPositionWords(0, 0, "?drafts=1")).toBe("0:00 of 0:00 [draft]");
+      expect(erPositionWords(1.5, 10, "?drafts=1")).toBe("1:30 of 10:00 [draft]");
+      // Without drafts=1: null, so features/replay.ts keeps the shared "Hour h of H".
+      expect(erPositionWords(0.2, 0.55, "")).toBeNull();
+      expect(erRunRecord.positionWords!(0.2, 0.55)).toBeNull();
+      expect(EVO_SCAFFOLD_WORDS.filter((w) => w.status !== "draft")).toEqual([]);
+    });
   });
 });

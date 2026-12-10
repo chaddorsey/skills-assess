@@ -3,7 +3,7 @@
 **Generated** by `node scripts/pedagogy-scaffold-wording.mjs` from `docs/pedagogy/store/authored/scaffold-wording-evo.json` (plan 023, unit EC8). Do not
 edit by hand: the owner's marks are entered in the authored table and the sheet is generated again.
 
-**Status: PROPOSED.** 109 rows, every one a **draft**: no student sees these words. They show only with `drafts=1`, each
+**Status: PROPOSED.** 110 rows, every one a **draft**: no student sees these words. They show only with `drafts=1`, each
 marked "[draft]". Written for grade 4 (plan 023 section 2.3): every string is at most 25 words and 118 characters, and
 none uses the words species, offspring, extinct, environment, population, trait, predator or prey.
 
@@ -12,7 +12,7 @@ exact words, **drop**, or a question. A row left blank stays a draft.
 
 ---
 
-## The curriculum's own rows (K5 `wording`): `rows` (EVO_SCAFFOLD_WORDS, 8 rows)
+## The curriculum's own rows (K5 `wording`): `rows` (EVO_SCAFFOLD_WORDS, 9 rows)
 
 The curriculum's K5 `wording` member (EVO_SCAFFOLD_WORDS). The situations rows pose statement cards, whose words are the common rows W1-*, W2-* and W3-* (scaffold-wording-common.json: "Why?", "Skip", "None of these", "What do you think now?" and the rest; approved, and plain enough for grade 4), so they are not repeated here. Only the two common rows that say "day {d}" have a row of this curriculum's own.
 
@@ -26,6 +26,7 @@ The curriculum's K5 `wording` member (EVO_SCAFFOLD_WORDS). The situations rows p
 | W16-title-stopped | The title of a run saved while it was paused, on the shelf (BG1; the store's kind is moment); and, since plan 025 unit RP7, the evidence picker's label for the open run as far as the student's latest Stop of it (K4; cited as a runPoint). {time} is the elapsed model time at the stop, the Stop's tick times 54.5 ms, as minutes and seconds written m:ss, e.g. 1:05 (K13). As a title: not read yet (see the section). | "Run {n}, stopped at {time}" | "Run {n}, paused at {time}" | Plan 025 BG1. The shared title is "Moment in run {n}" (features/saved-runs.ts momentTitle): the word moment on a student's only way to save a run would mislead. | title | draft | |
 | W16-stopped-no-time | The evidence picker's label for the open run as far as the student's latest Stop of it (plan 025 RP7, K4), when the Stop's entry carries no tick (a stream logged before plan 025 RP1), so no time can be shown. | "Run {n}, stopped" | "Run {n}, up to the stop" | Plan 025 RP7. W16-title-stopped without its time: the same words, so the two labels read alike. | label | draft | |
 | W16-title-run | The title of a run saved after Reset or after the model stopped it, on the shelf (BG1; the store's kind is run). Not read yet: see the section. | "Run {n}" | "Run {n}, ended" | Plan 025 BG1. The same words as the shared title (features/saved-runs.ts runTitle). | title | draft | |
+| W16-film-time | The film of a saved Evolution Readiness run (the replay viewer): the position line under the scrubber, and the scrubber's spoken value. {time} is the model time at the tick shown and {total} the model time at the last tick, each as minutes and seconds (m:ss, whole seconds rounded down; 54.5 ms a tick, plan 025 K13). The shared words are "Hour {h} of {H}" (features/replay.ts positionWords), which read "Hour 0 of 0" for a run of under a minute. | "{time} of {total}" | "{time} / {total}" | Plan 026 D5. The owner said "approve the wording" of this row on 2026-12-10 (docs/completion/026-OWNER-ANSWERS-2026-12-10.md). It is still a draft here: this curriculum's checks (plan 023 D3) refuse any approved row, and changing them is the owner's decision (docs/completion/026-S2.md). | label | draft | |
 
 ---
 
