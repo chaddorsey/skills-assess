@@ -73,6 +73,16 @@ test("cg2 a3p4: the page's own run (heavy / long / high, present) poses ST-F-033
   await expect.poll(() => floodFrame(page).evaluate(() => !!(window as any).sim?.dataReady), { timeout: LOAD_MS, intervals: [1000] }).toBe(true);
   await expect(start).toBeEnabled({ timeout: LOAD_MS });
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
+  // Plan 024 unit AP4's sweep (named edit; found in queue ap4, not caused by AP4): context=1 has been in flood's profile
+  // since plan 020 CX2, so a3p4's deck is up on entry for a fresh record and intercepts the bar's clicks. Dismissed with
+  // Start Exploring, as pa2-pages.spec.ts and pa0-path-audit.spec.ts do. Was: no dismissal.
+  {
+    const deck = page.getByTestId("context");
+    if (await deck.waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false)) {
+      await page.getByTestId("context-start").click();
+      await expect(deck).toHaveCount(0);
+    }
+  }
   expect(await page.evaluate(() => (window as any).__hazbot.situationsRefused ?? null)).toBeNull();
   expect(await page.evaluate(() => (window as any).__hazbot.floodChooserRefused ?? null)).toBeNull();
   expect(await floodFrame(page).evaluate(() => (window as any).stores.simulation.config.timePeriod)).toBe("present");

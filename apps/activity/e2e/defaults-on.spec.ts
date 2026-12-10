@@ -37,10 +37,13 @@ const FLOOD_ADDED = [
   "context=1",
   // Plan 021, unit OX5 (named edit; OX-D1 (a); was: the list ending at "context=1", after the merge with CX2): notebook,
   // prove and the Lab companion.
-  "notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2",
+  // Plan 024, round 4, CM-Q2 (unit AP4, named edit; was "prove=1"): cmm=1 replaces it in place.
+  "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2",
   // Plan 020, unit AP2 (named edit; was: the list ending at "companion=lab:a2p5,lab:a3p2"): the owner's round 2, 2026-12-09,
   // "put `fade=1` in flood's profile".
   "fade=1",
+  // Plan 024, round 4, FR-tour (unit AP4, named edit; was: the list ending at "fade=1"): "Add tour=1 to flood's default settings".
+  "tour=1",
 ];
 // Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
 // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts=1".
@@ -226,7 +229,8 @@ test("DF3: flood A2P1 with the whole profile: the starter is shown and Save is i
   // Plan 021, unit OX5 (named edit; was slice(-6) ending "context=1", after the merge with CX2): notebook, prove and
   // companion appended.
   // Plan 020, unit AP2 (named edit; was slice(-9) ending "companion=lab:a2p5,lab:a3p2"): fade=1 appended (the owner's round 2).
-  expect(defaults.added.slice(-10)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "prove=1", "companion=lab:a2p5,lab:a3p2", "fade=1"]);
+  // Plan 024, round 4, CM-Q2 and FR-tour (unit AP4, named edit; was slice(-10) with "prove=1" and ending "fade=1").
+  expect(defaults.added.slice(-11)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1"]);
   // Plan 020, unit CX2 (named addition): Activity 2's context slides open on entry; dismissed before Save is measured.
   await dismissContext(page, "flood-a2");
   const starter = page.getByTestId("flood-words-starter");

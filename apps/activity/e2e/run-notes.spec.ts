@@ -60,7 +60,9 @@ async function liveFrame(page: Page): Promise<Frame> {
 
 const FLOOD: SimCase = {
   name: "flood",
-  url: "/?sim=flooding-model&page=a2p1&defaults=on",
+  // Plan 024 unit AP4's sweep (named edit; not caused by AP4; was "...&defaults=on"): `notebook=` (off) is named, as
+  // flood-saved-runs.spec.ts names it since plan 021 OX5 put notebook=1 in flood's profile (the shelf is then a tab).
+  url: "/?sim=flooding-model&page=a2p1&defaults=on&notebook=",
   drafts: true,
   startButton: "start-stop-button",
   async ready() {},
@@ -99,6 +101,13 @@ async function boot(page: Page, c: SimCase): Promise<FrameLocator> {
   if (c.name === "flood") {
     await expect.poll(async () => (await liveFrame(page)).evaluate(() => !!(window as any).sim?.dataReady), { timeout: LOAD_MS, intervals: [1000] }).toBe(true);
     await expect(sim.locator(`[data-testid="${c.startButton}"]`)).toBeEnabled({ timeout: LOAD_MS });
+    // Plan 024 unit AP4's sweep (named edit; not caused by AP4): context=1 (plan 020 CX2) puts a2p1's deck up on entry
+    // for a fresh record; dismissed with Start Exploring, as pa2-pages.spec.ts does. Was: no dismissal.
+    const deck = page.getByTestId("context");
+    if (await deck.waitFor({ state: "visible", timeout: 30_000 }).then(() => true, () => false)) {
+      await page.getByTestId("context-start").click();
+      await expect(deck).toHaveCount(0);
+    }
   } else {
     await h(page, "hazbotReady");
   }

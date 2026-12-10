@@ -34,6 +34,10 @@
 //  - `signs=` and `certainty=` are retired (inert no-ops; features/flood-statement.ts FLOOD_SIGNS_PARAM,
 //    features/statement-family.ts SIGNS_PARAM, features/statement.ts CERTAINTY_PARAM). Was: "not in the profile".
 //
+// Plan 024, unit AP4 (the owner's decisions review, round 4, 2026-12-09; docs/completion/024-AP4.md): `tour=1` is now
+// in flood's profile (FR-tour) and `cmm=1` replaces `prove=1` there (CM-Q2). Was: `tour=` in the "Not in the profile"
+// list above, for every simulation; it stays out of wildfire's and the Lab's.
+//
 // Plan 020, unit CX2 (the owner, 2026-12-09, decisions review: "CX-on: `context=1` goes into flood's profile" (plan 020, last section); every slide
 // word but one alt text is approved): `context=1`, the activity context slides (features/context.ts), is in flood's
 // profile. Was: "not in the profile ... until the owner approves their words and mechanics" (plan 020, unit CX1).
@@ -88,12 +92,22 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // open page) and silent on every other page (as PA2 made open-statements). Appended after CX2's context=1, so the
     // earlier order is kept. Was: notebook, prove and companion in no profile. Not in wildfire's or the Lab's profile.
     ["notebook", "1"],
-    ["prove", "1"],
+    // Plan 024, round 4, CM-Q2 (unit AP4; the owner's best guess "swap now", the W-CM words approved; docs/completion/
+    // 024-AP4.md): "Change my mind" (cmm=1, features/change-my-mind.ts) in place of "Prove me wrong" (prove=1), in the
+    // same position. Was: ["prove", "1"]. prove=1 still works when the URL names it (CM-D2: the PW1 card stays as the
+    // fallback); cmm=1 wins over it (features/cmm-switch.ts counterclaimFrame).
+    ["cmm", "1"],
     ["companion", "lab:a2p5,lab:a3p2"],
     // Plan 020, unit AP2 (the owner's round 2, 2026-12-09: "put `fade=1` in flood's profile"): fading the pushed cards as
     // the student makes matching claims (engine/external/flood-fade.ts, plan 020 FD1). Appended after OX5's switches, so
     // the earlier order is kept. Not in wildfire's or the Lab's profile (the fade table is flood's).
     ["fade", "1"],
+    // Plan 024, round 4, FR-tour (unit AP4; the owner, 2026-12-09, verbatim: "FR-tour: CHANGED to \"Add tour=1 to flood's
+    // default settings\""; docs/completion/024-AP4.md): the wordless page tours (features/tour.ts, tour-mount.ts) with
+    // their approved captions (plan 020 FR2) play on entering a flood page that has one (a1p7, a2p6, a4p5, a5p5, open),
+    // after the context deck is dismissed (the tour waits on the opening, main.ts). Appended after AP2's fade=1, so the
+    // earlier order is kept. Not in wildfire's or the Lab's profile.
+    ["tour", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],

@@ -168,7 +168,19 @@ test("flood A2P1, defaults on: three points of one run, from a checkpoint and fr
   await page.setViewportSize({ width: 1440, height: 900 });
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto("/?sim=flooding-model&page=a2p1&defaults=on", { waitUntil: "commit" });
+  // Plan 024 unit AP4's sweep (named edit; not caused by AP4; was "...&defaults=on"): `notebook=` (off) is named, as
+  // flood-saved-runs.spec.ts names it since plan 021 OX5 put notebook=1 in flood's profile: with the notebook the shelf
+  // is in its "My runs" tab and `.saved-runs` is hidden on entry.
+  await page.goto("/?sim=flooding-model&page=a2p1&defaults=on&notebook=", { waitUntil: "commit" });
+  // Plan 024 unit AP4's sweep (named edit; not caused by AP4): context=1 (plan 020 CX2) puts a2p1's deck up on entry
+  // for a fresh record; dismissed with Start Exploring, as pa2-pages.spec.ts does. Was: no dismissal.
+  {
+    const deck = page.getByTestId("context");
+    if (await deck.waitFor({ state: "visible", timeout: 600_000 }).then(() => true, () => false)) {
+      await page.getByTestId("context-start").click();
+      await expect(deck).toHaveCount(0);
+    }
+  }
   const sim = page.frameLocator(SIM);
   const start = sim.locator('[data-testid="start-stop-button"]');
   await expect(start).toBeEnabled({ timeout: LOAD_MS });

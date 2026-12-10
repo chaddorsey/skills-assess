@@ -60,14 +60,13 @@ const q = <T extends Element = HTMLElement>(id: string): T => app.querySelector<
 describe("the switch", () => {
   // Plan 021, unit OX5 (named edit; OX-D1 (a); was "prove=1 only; in no defaults profile", every profile without
   // `prove`): in flood's profile; wildfire's and the Lab's still do not list it.
-  it("prove=1 only; in flood's defaults profile only", () => {
+  // Plan 024, round 4, CM-Q2 (unit AP4, named edit; was "in flood's defaults profile only" with flood's ["prove", "1"]):
+  // cmm=1 replaces prove=1 in flood's profile, so prove=1 is in no profile; the switch still works when the URL names it.
+  it("prove=1 only; in no defaults profile (plan 024 AP4: cmm=1 took its place in flood's)", () => {
     expect(PROVE_PARAM).toBe("prove");
     expect(proveOn("?prove=1")).toBe(true);
     for (const s of ["", "?prove=0", "?prove=true", "?Prove=1"]) expect(proveOn(s), s).toBe(false);
-    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) {
-      if (sim === "flooding-model") expect(rows.filter(([k]) => k === "prove")).toEqual([["prove", "1"]]);
-      else expect(rows.map(([k]) => k), sim).not.toContain("prove");
-    }
+    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k), sim).not.toContain("prove");
   });
 
   it("without it: nothing mounted, no element, no style, no debug key; the document is byte-identical", () => {

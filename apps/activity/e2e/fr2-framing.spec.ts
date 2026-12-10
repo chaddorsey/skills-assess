@@ -81,14 +81,17 @@ test("(a) a2p1, context=1: the question card shows the owner's frame under Activ
   expect(errors).toEqual([]);
 });
 
-test("(b) a4p5, tour=1: the Levees step shows its caption; the tour plays to its end; nothing rejected, nothing written for it", async ({ page }) => {
+test("(b) a4p5, tour=1: the Levees step shows its captions (plan 024 AP4: two lines); the tour plays to its end; nothing rejected, nothing written for it", async ({ page }) => {
   test.setTimeout(LOAD_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await fresh(page, "/?sim=flooding-model&page=a4p5&tour=1");
   const caption = page.getByTestId("tour-caption");
   await expect(caption).toBeVisible({ timeout: LOAD_MS });
-  await expect(caption).toHaveText("To protect a place, press Levees, then click a river bank.");
+  // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was toHaveText of the a4p5 line alone): the box holds two lines,
+  // a4p5's then a4p7's (the owner: "Put it on the Levees caption"); data-row is still the first row, data-rows both.
+  await expect(caption.locator("p")).toHaveText(["To protect a place, press Levees, then click a river bank.", "To try another plan, press Restart and move your levees."]);
+  await expect(caption).toHaveAttribute("data-rows", "W-FR-a4p5-aff-1 W-FR-a4p7-aff-1");
   await expect(caption).toHaveAttribute("data-row", "W-FR-a4p5-aff-1");
   await expect(caption).toHaveAttribute("data-anchor", "levees-button");
   expect(await caption.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe("none");
@@ -103,8 +106,11 @@ test("(b) a4p5, tour=1: the Levees step shows its caption; the tour plays to its
   const log = await page.evaluate(() => (window as any).__hazbot.tour.captions());
   note("caption log", log);
   expect(log.map((l: any) => ("shown" in l ? [l.row, l.shown] : [l.row, l.ended]))).toEqual([
+    // Plan 024, round 4, FR-a4p7 (unit AP4, named edit; was the a4p5 row's two lines alone): both rows shown, both ended.
     ["W-FR-a4p5-aff-1", true],
+    ["W-FR-a4p7-aff-1", true],
     ["W-FR-a4p5-aff-1", "the tour finished"],
+    ["W-FR-a4p7-aff-1", "the tour finished"],
   ]);
   const rec = await record(page);
   expect(rec.filter((e) => e.kind === "action-rejected")).toEqual([]);

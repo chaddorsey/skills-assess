@@ -4,7 +4,7 @@
 // its counterpart.
 import { describe, expect, it } from "vitest";
 import { CMM_MOVES, type CmmMove } from "@hazbot/contracts";
-import { CMM_MAX_REPLY_MOVES, CMM_RULE_RESPONDER, cmmMoveProblem, cmmRunReadings, cmmRunShows, recordedCmmResponder, type CmmRunReading, type CmmSnapshot, type CmmSnapshotTurn } from "./cmm-responder";
+import { CMM_MAX_REPLY_MOVES, CMM_RULE_RESPONDER, cmmMoveProblem, cmmReplyParts, cmmRunReadings, cmmRunShows, recordedCmmResponder, type CmmRunReading, type CmmSnapshot, type CmmSnapshotTurn } from "./cmm-responder";
 import { floodCounterclaimsAt } from "./flood-situations";
 import { HEAVY_LONG, LiveRecord, curveSeries } from "./flood-situations.testkit";
 
@@ -160,5 +160,43 @@ describe("the recorded stand-in (a model responder is tested through recordings)
     const byRules = drive(CMM_RULE_RESPONDER, true);
     expect(byRules).toEqual(["ask-for-run", "not-yet", "ask-for-run", "reconsider", "concede"]);
     expect(drive(recordedCmmResponder(recording), false)).toEqual(byRules);
+  });
+});
+
+// Plan 024, unit CM2 (round 4, CM-Q3: a model may write the sibling's chat words; "no gating in our code"): the widened
+// port. A reply is a move, or {move, text}; the move is checked, the text only for its type.
+describe("plan 024 CM2, round 4, CM-Q3: a reply with the responder's own words", () => {
+  it("cmmReplyParts: a bare move, {move}, {move, text}; text passed through untouched; only its type is checked", () => {
+    expect(cmmReplyParts("not-yet")).toEqual({ move: "not-yet", text: null });
+    expect(cmmReplyParts({ move: "not-yet" })).toEqual({ move: "not-yet", text: null });
+    const odd = "  Any words at all,\nhowever long: " + "z".repeat(4000);
+    expect(cmmReplyParts({ move: "concede", text: odd })).toEqual({ move: "concede", text: odd });
+    expect(cmmReplyParts({ move: "concede", text: "" })).toEqual({ move: "concede", text: "" });
+    expect(cmmReplyParts({ move: "concede", text: 3 })).toEqual({ problem: "a reply's text is a string when present" });
+    expect(cmmReplyParts({ text: "hi" })).toEqual({ problem: "a reply is a move, or {move, text}" });
+    // The move of a reply goes through the same proposal check; its words never reach it.
+    expect(cmmMoveProblem(snap(), (cmmReplyParts({ move: "You are right!", text: "x" }) as { move: unknown }).move)).toMatch(/is not a move of the menu/);
+    expect(cmmMoveProblem(snap(), (cmmReplyParts({ move: "ask-which", text: "Anything a model writes." }) as { move: unknown }).move)).toBeNull();
+  });
+
+  it("the rule responder never gives words: every reply in every rules session is a bare move or none", () => {
+    const sessions = [
+      [student(null, [RUN(1)])],
+      [student("Floods keep going.")],
+      [student(null, [RUN(2)]), student(null, [RUN(1)]), student("See the graph.")],
+      [student("Look at run 2.", [RUN(2)])],
+    ];
+    for (const s of sessions) for (const m of play("ST-F-009", s)) expect(typeof m).toBe("string");
+  });
+
+  it("a recorded stand-in with words replays {move, text} exactly as recorded; without words, a bare move", () => {
+    const s0 = snap();
+    const s1 = snap({ who: "sibling", move: "ask-for-run", text: "Got a run?", runs: [] }, student("hi"));
+    const rec = recordedCmmResponder([
+      { snapshot: s0, move: "ask-for-run", text: "Got a run?" },
+      { snapshot: s1, move: "ask-which" },
+    ]);
+    expect(rec.respond(s0)).toEqual({ move: "ask-for-run", text: "Got a run?" });
+    expect(rec.respond(s1)).toBe("ask-which");
   });
 });
