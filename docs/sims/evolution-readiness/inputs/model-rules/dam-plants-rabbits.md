@@ -38,7 +38,7 @@ env           = require 'environments/dam'
       addOrganismButtons: [
         {
           species: plantSpecies
-          imagePath: "images/agents/grass/medgrass.png"
+          imagePath: "images/agents/grass-medium.png"
           traits: [
             new Trait {name: "population size modifier", default: 0.0, float: true}
             new Trait {name: "roots", possibleValues: [1,2,3] }
@@ -48,7 +48,7 @@ env           = require 'environments/dam'
         }
         {
           species: rabbitSpecies
-          imagePath: "images/agents/rabbits/smallbunny.png"
+          imagePath: "images/agents/button-rabbit-small.png"
           traits: [
             new Trait {name: "age", possibleValues: [3,50,100]}
           ]

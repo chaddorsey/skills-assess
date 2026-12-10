@@ -37,21 +37,21 @@ env           = require 'environments/desert'
       addOrganismButtons: [
         {
           species: plantSpecies
-          imagePath: "images/agents/grass/smallgrass-2.png"
+          imagePath: "images/agents/button-grass-a.png"
           traits: [
             new Trait {name: "roots", default: 1 }
           ]
         }
         {
           species: plantSpecies
-          imagePath: "images/agents/grass/medgrass-2.png"
+          imagePath: "images/agents/button-grass-b.png"
           traits: [
             new Trait {name: "roots", default: 2 }
           ]
         }
         {
           species: plantSpecies
-          imagePath: "images/agents/grass/tallgrass-2.png"
+          imagePath: "images/agents/button-grass-c.png"
           traits: [
             new Trait {name: "roots", default:3 }
           ]

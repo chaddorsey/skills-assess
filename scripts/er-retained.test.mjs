@@ -31,7 +31,10 @@ const CLONE = path.join(REPO, 'upstream', KEY);
 const INTERACTIVES = path.join(CLONE, 'interactives');
 const FIXTURES = path.join(REPO, 'fixtures', KEY);
 const PATCHES = path.join(REPO, 'patches', KEY);
-const K6_PATCHES = ['0001-no-own-logging.patch', '0002-redrawn-organisms.patch', '0003-redrawn-environments.patch'];
+// 2026-12-10, at the owner's word ("fix the rabbit move() call"): a fourth patch, 0004-rabbit-arrow-move.patch, beyond
+// plan 022 K6's three (was: the three names only). It changes one line in each of the two steered rabbit models: the
+// arrow press calls move with the speed the handler sets, where upstream's bare move() made the library throw.
+const K6_PATCHES = ['0001-no-own-logging.patch', '0002-redrawn-organisms.patch', '0003-redrawn-environments.patch', '0004-rabbit-arrow-move.patch'];
 const WRITE = process.env.HAZBOT_ER_WRITE_RETAINED === '1';
 
 // The compiler, if installed; otherwise the reason part 1 skips.

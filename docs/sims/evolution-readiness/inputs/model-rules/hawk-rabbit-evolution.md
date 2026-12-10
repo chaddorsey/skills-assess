@@ -40,14 +40,14 @@ env           = require 'environments/snow'
       addOrganismButtons: [
         {
           species: plantSpecies
-          imagePath: "images/agents/grass/tallgrass.png"
+          imagePath: "images/agents/grass-tall.png"
           traits: [          ]
           limit: 180
           scatter: 45
         }
         {
           species: rabbitSpecies
-          imagePath: "images/agents/rabbits/rabbit2.png"
+          imagePath: "images/agents/button-rabbit-white.png"
           traits: [
             new Trait {name: "mating desire bonus", default: -20}
             new Trait {name: "hunger bonus", default: -10}
@@ -59,7 +59,7 @@ env           = require 'environments/snow'
         }
         {
           species: hawkSpecies
-          imagePath: "images/agents/hawks/hawk.png"
+          imagePath: "images/agents/button-hawk.png"
           traits: [
             new Trait {name: "mating desire bonus", default: -10}
           ]

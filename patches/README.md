@@ -134,6 +134,17 @@ Unit ER7 (2026-12-09, `docs/completion/022-ER7.md`) wrote `0003` the same way. H
 0003) applied: `3a035201093a679076fad25cb6ef3052e15519f9` (two syncs on 2026-12-09 gave this sha both times);
 `PATCH_COUNT` is 3.
 
+**A fourth patch, added 2026-12-10 at the owner's word ("fix the rabbit move() call and test it"):**
+`0004-rabbit-arrow-move.patch`. In `interactives/models/rabbit-controllable.coffee` and
+`rabbit-controllable-multi.coffee` the arrow-press handler set the rabbit's speed to 20 and then called `@rabbit.move()`
+with no argument; the pinned library's `BasicAnimal.move(speed)` throws `invalid speed` unless given a number, so every
+arrow press during a run raised the library's error box over the controls and the rabbit did not move (seen by the
+owner on a6p1, reproduced in a browser). The handler now calls `@rabbit.move @rabbit.get('speed')`. One line in each
+file; no other rule, trait or image changes. HEAD with the series (0001 to 0004) applied:
+`7aa3c86aa1ec838da24beac4142c51866a7515e3` (two syncs on 2026-12-10 gave this sha both times); `PATCH_COUNT` is 4.
+K6's "only three" below is plan 022's rule as written; this patch is the one exception, and
+`scripts/er-retained.test.mjs` names it.
+
 Plan 022's K6 names the only three patches this series may hold; each is written in the unit named:
 
 | Patch | What | Unit |

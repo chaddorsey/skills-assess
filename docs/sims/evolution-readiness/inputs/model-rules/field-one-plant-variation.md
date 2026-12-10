@@ -41,7 +41,7 @@ env          = require 'environments/sunlight-field'
       addOrganismButtons: [
         {
           species: plantSpecies
-          imagePath: "images/agents/varied-plants/buttons/seedpack_6.png"
+          imagePath: "images/agents/seedpack-6.png"
           traits: [
             new Trait {name: "size", default: 5}
             new Trait {name: "root size", default: 5}

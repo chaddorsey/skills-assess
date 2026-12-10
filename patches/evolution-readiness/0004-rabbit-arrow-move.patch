@@ -1,0 +1,39 @@
+From 7aa3c86aa1ec838da24beac4142c51866a7515e3 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] rabbit models: an arrow press moves the rabbit at its speed
+
+The two steered rabbit models (rabbit-controllable and
+rabbit-controllable-multi) set the rabbit's speed to 20 on an arrow
+press and then called move() with no argument. The library's
+BasicAnimal.move(speed) throws 'invalid speed' unless it is given a
+number, so every arrow press during a run raised the library's error
+box over the controls and the rabbit did not move. The handler now
+passes the speed it has just set.
+
+diff --git a/interactives/models/rabbit-controllable-multi.coffee b/interactives/models/rabbit-controllable-multi.coffee
+index 2708c43..2fcd80b 100644
+--- a/interactives/models/rabbit-controllable-multi.coffee
++++ b/interactives/models/rabbit-controllable-multi.coffee
+@@ -100,7 +100,7 @@ window.model =
+       @rabbit.set 'direction', direction
+       if @env._isRunning
+         @rabbit.set 'speed', 20
+-        @rabbit.move()
++        @rabbit.move @rabbit.get('speed')
+         @rabbit.set 'speed', 0
+       return false
+ 
+diff --git a/interactives/models/rabbit-controllable.coffee b/interactives/models/rabbit-controllable.coffee
+index cfbe139..9e9050c 100644
+--- a/interactives/models/rabbit-controllable.coffee
++++ b/interactives/models/rabbit-controllable.coffee
+@@ -98,7 +98,7 @@ window.model =
+       @rabbit.set 'direction', direction
+       if @env._isRunning
+         @rabbit.set 'speed', 20
+-        @rabbit.move()
++        @rabbit.move @rabbit.get('speed')
+         @rabbit.set 'speed', 0
+       return false
+ 

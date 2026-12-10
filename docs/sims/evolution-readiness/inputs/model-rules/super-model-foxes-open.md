@@ -40,7 +40,7 @@ env           = require 'environments/open'
       addOrganismButtons: [
         {
           species: plantSpecies
-          imagePath: "images/agents/grass/tallgrass.png"
+          imagePath: "images/agents/grass-tall.png"
           traits: [
             new Trait {name: 'resource consumption rate', default: 2}
           ]
@@ -50,7 +50,7 @@ env           = require 'environments/open'
         }
         {
           species: rabbitSpecies
-          imagePath: "images/agents/rabbits/rabbit2.png"
+          imagePath: "images/agents/button-rabbit-white.png"
           traits: [
             new Trait {name: "mating desire bonus", default: -20}
             new Trait {name: "hunger bonus", default: -10}
@@ -70,7 +70,7 @@ env           = require 'environments/open'
         }
         {
           species: hawkSpecies
-          imagePath: "images/agents/hawks/hawk.png"
+          imagePath: "images/agents/button-hawk.png"
           traits: [
             new Trait {name: "min offspring", default: 2}
             new Trait {name: "max offspring", default: 4}

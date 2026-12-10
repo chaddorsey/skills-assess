@@ -38,7 +38,7 @@ env          = require 'environments/water-flowerboxes'
       addOrganismButtons: [
         {
           species: plantSpecies
-          imagePath: "images/agents/varied-plants/buttons/seedpack_x.png"
+          imagePath: "images/agents/seedpack-x.png"
           traits: [
             new Trait {name: "root size", default: 1}
             new Trait {name: "size", default: 5}
@@ -46,7 +46,7 @@ env          = require 'environments/water-flowerboxes'
         }
         {
           species: plantSpecies
-          imagePath: "images/agents/varied-plants/buttons/seedpack_y.png"
+          imagePath: "images/agents/seedpack-y.png"
           traits: [
             new Trait {name: "root size", default: 5}
             new Trait {name: "size", default: 5}
@@ -54,7 +54,7 @@ env          = require 'environments/water-flowerboxes'
         }
         {
           species: plantSpecies
-          imagePath: "images/agents/varied-plants/buttons/seedpack_z.png"
+          imagePath: "images/agents/seedpack-z.png"
           traits: [
             new Trait {name: "root size", default: 10}
             new Trait {name: "size", default: 5}
