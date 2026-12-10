@@ -44,19 +44,26 @@ import { buildFloodSnapshot } from "../../sims/flooding-model/facts/snapshot";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 import { wildfireRunLifecycle } from "../../sims/wildfire-model/run-lifecycle";
 import { DASHBOARD_LEARNER, runLive, type DashboardSim, type LiveResult } from "./pipeline";
+import { curriculumOf } from "../../curricula/index";
+import { inquiryView, type InquiryView } from "./inquiry";
 
 // ---- Words the page shows (researcher-facing labels, not student wording) ------------------------------------
 
 export const NEEDS_MODEL = "needs a model (K4 not answered)";
-// Plan 020, unit RP1: the draft list's note.
+// Plan 020, unit RP1: the draft list's note. Unit RS3: plan 020's drafts were approved (the owner's decisions review,
+// round 2, 2026-12-09), so the list is empty until the next proposal; the note says so.
 export const DRAFT_NOTE =
-  "Proposed descriptors for plan 020's new evidence (the question, sub-questions, claim cards, the counterclaim card), on review sheet docs/pedagogy/review/reporting-020-evidence-2026-12-09.md. Not approved: each item bears on no indicator and no rule weighs it; \"proposed for\" names what the sheet proposes.";
+  "Proposed descriptors not yet approved by the owner: each item bears on no indicator and no rule weighs it; \"proposed for\" names what its review sheet proposes. Plan 020's (docs/pedagogy/review/reporting-020-evidence-2026-12-09.md) were approved on 2026-12-09 and are weighed by rule set 3.";
 export const MEMORY_ONLY_NOTE =
   "The situations chooser's full decisions (suppressed and pending candidates, and why) are held only in the activity tab's memory (window.__hazbot.floodChooser.decisions()); this page cannot read them and the activity page writes nothing for it. Below is what the record holds: every move Hazbot made or had refused, with its decision key, and what came of it.";
 
-// "reviewed rules, not approved by the owner", read from the rule set's own status.
-export function ruleSetWords(status: CtRuleSet["status"]): string {
-  return status === "approved" ? "approved rules" : `${status} rules, not approved by the owner`;
+// "reviewed rules, not approved by the owner", read from the rule set's own status. Plan 020, unit RS3: a set that
+// records rules the owner approved within it (rule set 3's `approved`) says how many and when:
+// "reviewed rules (12 approved by the owner on 2026-12-09, the others not)".
+export function ruleSetWords(status: CtRuleSet["status"], approved?: CtRuleSet["approved"]): string {
+  if (status === "approved") return "approved rules";
+  if (approved !== undefined) return `${status} rules (${approved.rules.length} approved by the owner on ${approved.on}, the others not)`;
+  return `${status} rules, not approved by the owner`;
 }
 
 const clip = (s: string, n: number): string => (s.length <= n ? s : `${s.slice(0, n - 1)}…`);
@@ -202,6 +209,8 @@ export interface DashboardView {
   // proposes ("1.1", "3.2"), empty when it proposes none.
   readonly draft: readonly { readonly item: ItemView; readonly proposed: readonly string[] }[];
   readonly claims: readonly ClaimView[] | null;
+  // Plan 021, unit OX7 (OX-D15 (a)): the Inquiry section, display only (./inquiry.ts). No level, no rating.
+  readonly inquiry: InquiryView;
   readonly problems: readonly string[];
 }
 
@@ -368,6 +377,18 @@ function claimsOf(entries: readonly EvidenceEntry[], pages: readonly string[], p
     });
 }
 
+// Plan 021, unit OX7: the Inquiry section for any simulation, with its curriculum's page -> activity map and approved
+// question words when it has them (contracts curriculum.ts `CurriculumQuestions`); without them each page is its own
+// group and an activity's question is shown by its id.
+function inquiryOfRecord(entries: readonly EvidenceEntry[], sim: DashboardSim, runs: readonly { run: number; page: string | null; endedSeq: number }[]): InquiryView {
+  const q = curriculumOf(sim)?.questions;
+  return inquiryView(entries, {
+    activityOf: (p) => q?.pages[p] ?? p,
+    questionWords: (a) => q?.rows.find((r) => r.activity === a)?.text ?? null,
+    runs,
+  });
+}
+
 export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: DashboardSim, rs: CtRuleSet, now: number): DashboardView {
   const entries = rawEntries.map(upgradeEntry);
   const live = runLive(entries, sim, rs);
@@ -395,7 +416,7 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
       completedRuns: runs.runs.length,
       runOpen: runs.inProgress,
       runsCutShort: runs.abandoned.length,
-      ruleSet: { id: rs.id, version: rs.version, status: rs.status, words: ruleSetWords(rs.status) },
+      ruleSet: { id: rs.id, version: rs.version, status: rs.status, words: ruleSetWords(rs.status, rs.approved) },
       learner: DASHBOARD_LEARNER,
     },
     pages: live.pages.map((p) => ({
@@ -419,6 +440,7 @@ export function buildDashboard(rawEntries: readonly EvidenceEntry[], sim: Dashbo
       return d === undefined ? [] : [{ item: i, proposed: d.proposed.map((b) => b.indicator) }];
     }),
     claims: sim === "flooding-model" ? claimsOf(entries, live.pages.map((p) => p.page), problems) : null,
+    inquiry: inquiryOfRecord(entries, sim, runs.runs.map((r) => ({ run: r.core.run, page: r.core.rung, endedSeq: r.core.endedSeq }))),
     problems,
   };
 }

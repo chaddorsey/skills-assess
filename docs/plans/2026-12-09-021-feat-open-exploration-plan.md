@@ -453,6 +453,13 @@ exit 0 each; tsc `--noEmit` exit 0 in `packages/contracts`, `packages/reporting`
     deep-equal the sorted unions of 020-PW1's per-page table over each map's pages: past
     `["ST-F-002","ST-F-005","ST-F-006","ST-F-009","ST-F-010"]`, present `["ST-F-009","ST-F-015","ST-F-020"]`, future
     `["ST-F-015","ST-F-029"]` (a difference is a bail-out, section 10; PW1's rule is not changed);
+    **Correction (2026-12-09, after OX4; accepted by the coordinator):** the lists above predate unit CG2 (merged at
+    `95cced2`), which added the misconception claim records ST-F-012 (a2p6), ST-F-016 (a3p4, a5p4) and ST-F-017 (a3p4,
+    a5p2) to PW1's per-page table (named edit in `engine/external/flood-prove.test.ts`). The union rule is unchanged;
+    measured on the merged tree (`engine/external/open-hazbot.test.ts`): past
+    `["ST-F-002","ST-F-005","ST-F-006","ST-F-009","ST-F-010","ST-F-012"]`, present
+    `["ST-F-009","ST-F-015","ST-F-016","ST-F-017","ST-F-020"]`, future `["ST-F-015","ST-F-016","ST-F-029"]`
+    (`docs/completion/021-OX4.md`). These are the lists in force;
   - `tools/audit/paths-offline.audit.ts` rerun: the a1p7…a5p5 rows of `tools/audit/out/paths-offline.json` are
     byte-identical to the base's; the open rows are reported in the note;
   - unit tests on synthetic open records (stated for the best guesses; a different answer changes only the expected

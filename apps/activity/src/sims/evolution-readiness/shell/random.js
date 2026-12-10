@@ -15,7 +15,12 @@
 //    the canvas and its message boxes) or a page control (button, input, select, `[data-testid]`), for as long as that
 //    event is being dispatched (its `eventPhase` is not NONE): a scatter add button's positions and an added
 //    organism's trait draws;
-//  - from the browser's own otherwise (jQuery, iframe-phone, pixi, a model's window.onload).
+//  - from the model's while a model starts up: the callback a model's window.onload gives the library's preloader
+//    (`helpers.preload(sources, callback)`), which builds the Interactive and, in seven incarnations, places the
+//    starting organisms (`model.run()`: `env.randomLocation()` and the species' trait draws). Added 2026-12-10 by the
+//    owner's decision (plan 022 section 13): K9 had left these draws to the browser, and those seven incarnations were
+//    not reproducible under a seed;
+//  - from the browser's own otherwise (jQuery, iframe-phone, pixi, the rest of a model's window.onload).
 // A step inside a handler draws from the model's; a handler's event dispatched inside a step stays the model's.
 //
 // `window.hazbotRandom {seed, state(), restore(st)}`: `state()` is `{model, input}` (the two generators' 32-bit
@@ -107,6 +112,22 @@
     return true;
   }
 
+  // Wraps the library's preloader (once) so that the callback a model gives it, its start-up, draws from the model's
+  // generator. The preloader's own work (loading pictures) is not wrapped.
+  function wrapPreload(helpers, gen) {
+    if (!helpers || typeof helpers.preload !== "function" || helpers.preload.__erSeeded) return false;
+    var preload = helpers.preload;
+    helpers.preload = function (sources, callback) {
+      var args = Array.prototype.slice.call(arguments);
+      if (typeof callback === "function") {
+        args[1] = function () { return gen.inStep(callback, this, arguments); };
+      }
+      return preload.apply(this, args);
+    };
+    helpers.preload.__erSeeded = true;
+    return true;
+  }
+
   // options.acceptSynthetic: let an untrusted event stand for a press (shell/random.test.ts, jsdom).
   function listenForPresses(win, gen, acceptSynthetic) {
     PRESS_TYPES.forEach(function (type) {
@@ -146,11 +167,16 @@
     var gen = create({ seed: seed, browserRandom: function () { return browserRandom.call(win.Math); } });
     win.Math.random = gen.random;
     wrapStep(Environment, gen);
+    try {
+      wrapPreload(win.require("helpers"), gen);
+    } catch (e) {
+      // No such module: the model's start-up then draws from the browser, as before.
+    }
     listenForPresses(win, gen, Boolean(options && options.acceptSynthetic));
     win.hazbotRandom = { seed: seed, state: gen.state, restore: gen.restore };
     return gen;
   }
 
-  root.ErRandom = { create: create, install: install, wrapStep: wrapStep, listenForPresses: listenForPresses, seedOf: seedOf, next: next };
+  root.ErRandom = { create: create, install: install, wrapStep: wrapStep, wrapPreload: wrapPreload, listenForPresses: listenForPresses, seedOf: seedOf, next: next };
   if (root.document && root.ErShell) root.ErRandom.generators = install(root);
 })(window);

@@ -141,6 +141,25 @@ export interface Decision {
   readonly key: string;
 }
 
+// Plan 020, unit AP2 (WF2's follow-up F1; docs/completion/020-AP2.md): the words rows 2, 3 and 4 speak on a page whose
+// target is compared between RUNS (acrossRuns: the wind page, a2p4), where WORDS' sentences speak of zones. They are
+// the wildfire table's W-EN-W rows (contracts WILDFIRE_ENGINE_DRAFT_WORDS, approved by the owner's round 2), given by
+// the page (features/engine-words.ts) only where their status allows them. A sentence left out keeps that row exactly
+// as WF1 left it on such a page: row 2 and row 3 silent, row 4 wordless at rung 5.
+//  - row2Tell (W-EN-W-row2-tell-a2p4, D1): row 2's tell; given it, row 2 speaks there, but only on a run whose target did
+//    not change from the run before (fairTest.targetVaried === false), the only run its words describe.
+//  - row3Ask (W-EN-W-row3-ask-runs, D2): row 3's ask; row 3 then stops at rung 6 there (its rung-7 tell speaks of zones).
+//  - row4Ask (W-EN-W-row4-ask-runs, D3): row 4's rung-6 ask; the episode then climbs to rung 6 there.
+//  - row2Ask (W-EN-W-row2-ask-a2p4; plan 020 unit SM1, the owner's round 3, WF-a2p4; a DRAFT for the owner): row 2's
+//    rung-6 ask after "find-out", in place of WORDS.row2.nameGapAsk (which speaks of zones). Only where row 2 speaks
+//    (row2Tell given, the wind unchanged); without it row 2 asks the approved zone sentence, as AP2 left it.
+export interface AcrossRunWords {
+  readonly row2Tell?: string;
+  readonly row2Ask?: string;
+  readonly row3Ask?: string;
+  readonly row4Ask?: string;
+}
+
 export interface PolicyContext {
   // Milliseconds, the record's clock.
   readonly now: number;
@@ -149,6 +168,8 @@ export interface PolicyContext {
   readonly signals: PolicySignals;
   // Default ENGINE_TIMING.elicitTimeoutMs.
   readonly elicitTimeoutMs?: number;
+  // Plan 020, unit AP2: absent (every caller before AP2), the rows are exactly as before.
+  readonly acrossRunWords?: AcrossRunWords;
 }
 
 interface View {
@@ -159,6 +180,8 @@ interface View {
   readonly timeoutMs: number;
   // The latest completed run, or null; null also while a run is in progress.
   readonly latest: RunFacts | null;
+  // Plan 020, unit AP2: PolicyContext.acrossRunWords, or {}.
+  readonly acrossRunWords: AcrossRunWords;
 }
 
 export interface PolicyRow {
@@ -197,6 +220,9 @@ const bigEnough = (run: RunFacts): boolean => run.outcome.zones.some((z) => z.bu
 // between the zones of one run. Rows 2 and 3 are silent there and row 4 stays wordless: their approved words speak of
 // "each zone" / "your two zones" (WORDS.row2.nameGapTell has no a2p4 entry). Drafts for those words are in the note.
 const acrossRuns = (v: View): boolean => v.facts.targetVariable !== null && ACROSS_RUN_TARGETS.includes(v.facts.targetVariable);
+// Plan 020, unit AP2 (WF2's F1): on such a page, row 2 speaks only with its across-run tell and only on a run whose
+// target did not change from the run before (D1's words: "Both runs had the same wind…").
+const row2AcrossRuns = (v: View, run: RunFacts): boolean => v.acrossRunWords.row2Tell !== undefined && run.fairTest.targetVaried === false;
 
 // Plan 020, WF1, finding 2: on a page whose target is not a zone variable (the terrain page, a2p5: spark position),
 // the zones are SUPPOSED to stay at the page's starting state; "at the starting state" is the page's intended set-up,
@@ -247,7 +273,8 @@ export const ROWS: readonly PolicyRow[] = [
       const run = v.latest;
       if (!run || run.atStartingState !== true || run.fairTest.fair !== false) return [];
       // Plan 020, WF1: not on a page compared across runs (no words), nor on the terrain page's intended first run.
-      if (acrossRuns(v) || intendedFirstRun(v, run)) return [];
+      // Plan 020, AP2: on a page compared across runs, with its across-run tell, on a run that kept the target unchanged.
+      if ((acrossRuns(v) && !row2AcrossRuns(v, run)) || intendedFirstRun(v, run)) return [];
       const words = WORDS.row2;
       const q = questionAbout(v, words.question.text, run);
       if (q === null) {
@@ -285,7 +312,7 @@ export const ROWS: readonly PolicyRow[] = [
         return [
           decision(2, "nameGap", "setup-button", 6, answered, {
             ceiling: 7,
-            words: { ask: words.nameGapAsk, tell: nameGapTell(v.facts.rung) },
+            words: { ask: (acrossRuns(v) ? v.acrossRunWords.row2Ask : undefined) ?? words.nameGapAsk, tell: acrossRuns(v) ? v.acrossRunWords.row2Tell! : nameGapTell(v.facts.rung) },
             continues: true,
           }),
         ];
@@ -306,7 +333,9 @@ export const ROWS: readonly PolicyRow[] = [
       const run = v.latest;
       if (!run || run.fairTest.targetVaried !== true || run.fairTest.alsoVaried.length === 0) return [];
       // Plan 020, WF1: its words are about two zones; a page compared across runs has none for it.
-      if (acrossRuns(v)) return [];
+      // Plan 020, AP2: unless the page gives its across-run ask (D2); then the row stops at rung 6 there.
+      const across = acrossRuns(v);
+      if (across && v.acrossRunWords.row3Ask === undefined) return [];
       const compared = supportAfter(v.facts, "compare", "setup-button", run.endedSeq);
       if (compared === null) {
         // Plan amendment 53: at most twice on the page; after that the row is silent.
@@ -314,11 +343,12 @@ export const ROWS: readonly PolicyRow[] = [
         return [
           decision(3, "compare", "setup-button", 6, run.endedSeq, {
             ceiling: 6,
-            words: { ask: WORDS.row3.compareAsk },
-            followUp: "reason (rung 7) if the question times out",
+            words: { ask: across ? v.acrossRunWords.row3Ask! : WORDS.row3.compareAsk },
+            followUp: across ? "none: stops at rung 6 on a page compared across runs (its rung-7 tell speaks of zones)" : "reason (rung 7) if the question times out",
           }),
         ];
       }
+      if (across) return [];
       if (compared.outcome !== "timed-out" || compared.uptakeSeq === null) return [];
       // The telling is part of the question's intervention (amendment 53): `continues`.
       return [
@@ -340,13 +370,14 @@ export const ROWS: readonly PolicyRow[] = [
       if (!run || run.fairTest.fair !== true || !bigEnough(run)) return [];
       if (v.facts.view.graph.firstByStudentSeq !== null) return [];
       // Plan 020, WF1: on a page compared across runs the episode stops at rung 5 (light the line): its rung-6
-      // words ask about "the two zones".
-      const wordless = acrossRuns(v);
+      // words ask about "the two zones". Plan 020, AP2: unless the page gives its across-run ask (D3).
+      const ask = acrossRuns(v) ? v.acrossRunWords.row4Ask : WORDS.row4.ask;
+      const wordless = ask === undefined;
       return [
         decision(4, "notice", "graph-tab", 1, run.endedSeq, {
           ceiling: wordless ? 5 : 6,
           series: seriesOf(run),
-          ...(wordless ? {} : { words: { ask: WORDS.row4.ask } }),
+          ...(wordless ? {} : { words: { ask } }),
           followUp: "one episode: tab (1-3), open the graph (4), light the line (5), ask about the lines (6)",
         }),
       ];
@@ -457,6 +488,7 @@ const viewOf = (facts: Facts, state: LearnerState, ctx: PolicyContext): View => 
   now: ctx.now,
   timeoutMs: ctx.elicitTimeoutMs ?? ENGINE_TIMING.elicitTimeoutMs,
   latest: facts.inProgress === null ? (facts.runs.at(-1) ?? null) : null,
+  acrossRunWords: ctx.acrossRunWords ?? {},
 });
 
 // Every decision the rows produce now, in row order, whether or not acted on.
@@ -574,7 +606,9 @@ const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
     if (!run) return LATEST(v);
     if (run.atStartingState !== true) return run.atStartingState === null ? "the page has no starting state to compare with" : `run ${run.run} is not at the page's starting state`;
     if (run.fairTest.fair !== false) return run.fairTest.fair === null ? `whether run ${run.run} is fair is undetermined` : `run ${run.run} is a fair test`;
-    if (acrossRuns(v)) return `the page's variable (${v.facts.targetVariable}) is compared between runs; row 2 has no words for it (plan 020 WF1)`;
+    if (acrossRuns(v) && v.acrossRunWords.row2Tell === undefined) return `the page's variable (${v.facts.targetVariable}) is compared between runs; row 2 has no words for it (plan 020 WF1)`;
+    if (acrossRuns(v) && !row2AcrossRuns(v, run))
+      return `the page's variable (${v.facts.targetVariable}) is compared between runs, and run ${run.run} ${run.fairTest.targetVaried === true ? "changed it" : "has no run before it to compare with"} from the run before; row 2's words fit only a run that kept it unchanged (plan 020 AP2)`;
     if (intendedFirstRun(v, run)) return `run ${run.run} is the page's intended first run (its zones as the page set them, one spark in each zone; plan 020 WF1)`;
     return questionWhy(v, WORDS.row2.question.text, run);
   },
@@ -583,12 +617,13 @@ const WHY_NOT: { readonly [R in RowNumber]: (v: View) => string | null } = {
     if (!run) return LATEST(v);
     if (run.fairTest.targetVaried !== true) return `run ${run.run}'s zones do not differ on the page's variable (${run.fairTest.target ?? "none"})`;
     if (run.fairTest.alsoVaried.length === 0) return `run ${run.run} varied the page's variable and nothing else`;
-    if (acrossRuns(v)) return `the page's variable (${v.facts.targetVariable}) is compared between runs; row 3's words are about two zones (plan 020 WF1)`;
+    if (acrossRuns(v) && v.acrossRunWords.row3Ask === undefined) return `the page's variable (${v.facts.targetVariable}) is compared between runs; row 3's words are about two zones (plan 020 WF1)`;
     const compared = supportAfter(v.facts, "compare", "setup-button", run.endedSeq);
     if (compared === null) {
       const n = v.facts.supports.filter((s) => s.intent === "compare").length;
       return n >= ROW_3_MAX_FIRINGS ? `already asked to compare ${n} times on this page (at most ${ROW_3_MAX_FIRINGS}, amendment 53)` : null;
     }
+    if (acrossRuns(v)) return `the compare question about run ${run.run} (support seq ${compared.supportSeq}) was asked; on a page compared between runs the row stops at rung 6 (plan 020 AP2)`;
     if (compared.outcome !== "timed-out" || compared.uptakeSeq === null)
       return `the compare question about run ${run.run} (support seq ${compared.supportSeq}) ${compared.outcome === null ? "is still open" : `ended ${compared.outcome}`}; the reason is told only after it times out`;
     return null;

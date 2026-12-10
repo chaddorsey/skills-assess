@@ -2,6 +2,10 @@
   "id": "ct-rules",
   "version": 2,
   "status": "reviewed",
+  "supersededBy": {
+    "id": "ct-rules",
+    "version": 3
+  },
   "framework": "critical-thinking",
   "reviewed": {
     "by": "owner",

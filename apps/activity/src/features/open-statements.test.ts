@@ -10,7 +10,7 @@
 // SYNTHETIC records (unit F2's LiveRecord), the real flood card and the real chooser (mountFloodChooser), a gate that
 // records what it is given, and faked timers (as flood-situations-chooser.test.ts "through mountFloodChooser").
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { FLOOD_PAGE_IDS, FLOOD_STATEMENTS, type ActionRequest, type EvidenceEntry } from "@hazbot/contracts";
+import { FLOOD_LIVE_PAGE_IDS, FLOOD_PAGE_IDS, FLOOD_STATEMENTS, type ActionRequest, type EvidenceEntry } from "@hazbot/contracts";
 import type { EvidenceRecord } from "../evidence/record";
 import { HEAVY_LONG, LiveRecord, curveSeries } from "../engine/external/flood-situations.testkit";
 import { floodAdapter } from "../sims/flooding-model/adapter";
@@ -30,7 +30,8 @@ const LONG = curveSeries(HEAVY_LONG, 337);
 const BASE = "?sim=flooding-model&page=open&open=1&claims=1&statements=1&facts=1&tiers=1&situations=1";
 const ON = `${BASE}&open-statements=1`;
 const PRESET = openPageJson.params.preset;
-const MAPS = { past: ["a1p7", "a2p1", "a2p6"], present: ["a3p4", "a4p5", "a4p7", "a5p2"], future: ["a5p4", "a5p5"] };
+// Plan 020, unit PA3 (named edit; was present with a4p7 and future with a5p4): the retired pages leave the lists.
+const MAPS = { past: ["a1p7", "a2p1", "a2p6"], present: ["a3p4", "a4p5", "a5p2"], future: ["a5p5"] };
 const pagesOfStatement = (id: string): readonly string[] => (FLOOD_STATEMENTS as readonly { id: string; pages: readonly string[] }[]).find((s) => s.id === id)!.pages;
 
 let app: HTMLElement;
@@ -63,7 +64,7 @@ describe("the open-pages member (K13) and the view pages", () => {
     for (const p of pagesJson as { id: string; params: { preset: string } }[]) (byPreset[p.params.preset] ??= []).push(p.id);
     expect(byPreset).toEqual(MAPS);
     expect(floodCurriculum.openPages).toEqual({ open: { maps: MAPS } });
-    expect(Object.values(MAPS).flat().sort()).toEqual([...FLOOD_PAGE_IDS].sort());
+    expect(Object.values(MAPS).flat().sort()).toEqual([...FLOOD_LIVE_PAGE_IDS].sort()); // PA3 named edit: was FLOOD_PAGE_IDS
   });
   it("a view page names its host and map; it stands for the map's pages", () => {
     expect(openViewPage("open", "past")).toBe("open:past");
@@ -82,8 +83,9 @@ describe("the open-pages member (K13) and the view pages", () => {
   });
   it("on a view page, a list is on it when it names any page of its map", () => {
     expect(onPage(["a2p6"], "open:past")).toBe(true);
-    expect(onPage(["a3p4", "a5p4"], "open:past")).toBe(false);
-    expect(onPage(["a3p4", "a5p4"], "open:future")).toBe(true);
+    // PA3 named edit (was a5p4, retired into a5p5): ST-F-014's pages are now a3p4 and a5p5.
+    expect(onPage(["a3p4", "a5p5"], "open:past")).toBe(false);
+    expect(onPage(["a3p4", "a5p5"], "open:future")).toBe(true);
     expect(onPage(["open:past"], "open:past")).toBe(true);
   });
 });
@@ -235,7 +237,7 @@ describe("the synthetic expectation for e2e/flood-open-statements.spec.ts", () =
     expect([...past, ...present, ...future].map(posedLine)).toEqual([
       "ST-F-042 [a1p7,a2p1,a5p2] rung open",
       "ST-F-014 [a3p4] rung open",
-      "ST-F-027 [a5p4] rung open",
+      "ST-F-027 [a5p5] rung open", // PA3 named edit: was [a5p4] (a5p4 retired into a5p5)
     ]);
     expect(pagesOfStatement(past[0].statementId).some((p) => MAPS.past.includes(p))).toBe(true);
     expect(pagesOfStatement(future[0].statementId).some((p) => MAPS.future.includes(p))).toBe(true);

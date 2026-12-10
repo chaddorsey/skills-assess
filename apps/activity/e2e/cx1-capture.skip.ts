@@ -118,10 +118,9 @@ test("future map, street layer (a5p5 as it loads)", async ({ page }) => {
 test.describe("controls, at device scale 2", () => {
   test.use({ deviceScaleFactor: 2 });
 
-  test("the Amount of Rain and Storm Duration controls (a2p1)", async ({ page }) => {
-    await load(page, "a2p1");
-    await shot(page, "model-rain-controls.jpg", { x: 282, y: 722, width: 204, height: 78 });
-  });
+  // Plan 020, unit AP2: the capture of model-rain-controls.jpg (a2p1, x282 y722 204x78) is removed with the picture (the
+  // orchestrator's reading of the owner's round 2, 2026-12-09: Delete the "rain controls" picture; no slide had shown
+  // it since CX2).
 
   test("the rain controls with Extreme and the Storm Duration list open, Very Long showing (a5p2)", async ({ page }) => {
     await load(page, "a5p2");

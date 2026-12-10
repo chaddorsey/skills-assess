@@ -41,9 +41,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -72,9 +70,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -113,9 +109,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -151,9 +145,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -182,9 +174,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -223,9 +213,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -254,9 +242,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -283,9 +269,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -322,9 +306,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -357,7 +339,7 @@
           "inFullOn": [
             "a2p6",
             "a3p4",
-            "a5p4"
+            "a5p5"
           ]
         },
         "outOfReachBecause": [
@@ -389,7 +371,7 @@
           "inFullOn": [
             "a2p6",
             "a3p4",
-            "a5p4"
+            "a5p5"
           ]
         },
         "outOfReachBecause": [
@@ -432,7 +414,7 @@
           ],
           "inFullOn": [
             "a3p4",
-            "a5p4"
+            "a5p5"
           ]
         },
         "outOfReachBecause": []
@@ -458,7 +440,7 @@
           ],
           "inFullOn": [
             "a3p4",
-            "a5p4"
+            "a5p5"
           ]
         },
         "outOfReachBecause": []
@@ -484,7 +466,7 @@
           ],
           "inFullOn": [
             "a3p4",
-            "a5p4"
+            "a5p5"
           ]
         },
         "outOfReachBecause": []
@@ -511,9 +493,8 @@
           "inFullOn": [
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4"
+            "a5p5"
           ]
         },
         "outOfReachBecause": [
@@ -554,7 +535,6 @@
           ],
           "inFullOn": [
             "a4p5",
-            "a4p7",
             "a5p5"
           ]
         },
@@ -596,7 +576,6 @@
           ],
           "inFullOn": [
             "a4p5",
-            "a4p7",
             "a5p5"
           ]
         },
@@ -644,7 +623,6 @@
           ],
           "inFullOn": [
             "a4p5",
-            "a4p7",
             "a5p5"
           ]
         },
@@ -692,7 +670,6 @@
           ],
           "inFullOn": [
             "a4p5",
-            "a4p7",
             "a5p5"
           ]
         },
@@ -740,7 +717,6 @@
           ],
           "inFullOn": [
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -801,7 +777,7 @@
           ],
           "inFullOn": [
             "a3p4",
-            "a5p4"
+            "a5p5"
           ]
         },
         "outOfReachBecause": [
@@ -906,7 +882,7 @@
           "via": null,
           "missing": [],
           "inFullOn": [
-            "a5p4"
+            "a5p5"
           ]
         },
         "outOfReachBecause": [
@@ -1001,7 +977,6 @@
           ],
           "inFullOn": [
             "a4p5",
-            "a4p7",
             "a5p5"
           ]
         },
@@ -1054,7 +1029,9 @@
           "reveals": "not-offered",
           "via": null,
           "missing": [],
-          "inFullOn": []
+          "inFullOn": [
+            "a5p5"
+          ]
         },
         "outOfReachBecause": [
           {
@@ -1098,9 +1075,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -1128,9 +1103,8 @@
           "inFullOn": [
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4"
+            "a5p5"
           ]
         },
         "outOfReachBecause": [
@@ -1200,9 +1174,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },
@@ -1339,9 +1311,7 @@
             "a2p6",
             "a3p4",
             "a4p5",
-            "a4p7",
             "a5p2",
-            "a5p4",
             "a5p5"
           ]
         },

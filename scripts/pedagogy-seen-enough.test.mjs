@@ -20,9 +20,16 @@ function claimSeen() {
   return Object.fromEntries([...m[1].matchAll(/"(ST-F-\d{3})": "([A-E])"/g)].map((x) => [x[1], x[2]]));
 }
 
-test('the generated table\'s seenEnough equals the harness\'s CLAIM_SEEN for its 22 claims, plus ST-F-034 and ST-F-042 (= ST-F-032\'s); no other record has one', () => {
+// Named edit, plan 020, decisions review round 3 (2026-12-09), item CLAIM_SEEN ("add the five claims"; unit RS4,
+// docs/completion/020-RS4.md): the harness's table now holds the five claims CG2 entered, so it has 27 entries and the
+// five are no longer added here; was
+//   test('... for its 22 claims, plus ST-F-034 and ST-F-042 (= ST-F-032\'s); no other record has one', ...
+//   assert.equal(Object.keys(seen).length, 22);
+//   assert.deepEqual(got, { ...seen, 'ST-F-034': 'water-table-at-surface', 'ST-F-042': seen['ST-F-032'] });
+test('the generated table\'s seenEnough equals the harness\'s CLAIM_SEEN for its 27 claims, plus ST-F-034 and ST-F-042 (= ST-F-032\'s); no other record has one', () => {
   const seen = claimSeen();
-  assert.equal(Object.keys(seen).length, 22);
+  assert.equal(Object.keys(seen).length, 27);
+  for (const [c, g] of Object.entries({ 'ST-F-012': 'E', 'ST-F-013': 'E', 'ST-F-016': 'A', 'ST-F-017': 'B', 'ST-F-033': 'B' })) assert.equal(seen[c], g, c);
   const map = build().find((t) => t.sim === F).map;
   const got = Object.fromEntries(map.claims.filter((c) => c.seenEnough !== undefined).map((c) => [c.id, c.seenEnough]));
   // Amendment 2026-12-05 (F1), by the orchestrator: + ST-F-042, given ST-F-032's condition (its reveal reads the same
@@ -30,8 +37,8 @@ test('the generated table\'s seenEnough equals the harness\'s CLAIM_SEEN for its
   assert.equal(seen['ST-F-032'], 'C');
   // Unit CG2 (plan 020, 2026-12-09, CG1's best guesses CG-01, 02, 04, 11, 12, entered on the owner's standing instruction; docs/completion/020-CG2.md; was without the five): + ST-F-012 E, ST-F-013 E, ST-F-016 A, ST-F-017 B and ST-F-033 B, as CG1 drafted them
   // (ST-F-013 as ST-F-011, the page's other gauge-read claim; ST-F-033 as ST-F-001, the other map-read within-run claim;
-  // each see-counterpart record its counterpart's). The harness's own table is not changed: it has no stances on them.
-  assert.deepEqual(got, { ...seen, 'ST-F-012': 'E', 'ST-F-013': 'E', 'ST-F-016': 'A', 'ST-F-017': 'B', 'ST-F-033': 'B', 'ST-F-034': 'water-table-at-surface', 'ST-F-042': seen['ST-F-032'] });
+  // each see-counterpart record its counterpart's). The harness's own table was not changed by CG2; RS4 added the five to it.
+  assert.deepEqual(got, { ...seen, 'ST-F-034': 'water-table-at-surface', 'ST-F-042': seen['ST-F-032'] });
   // The committed table says the same (one record's line, as written).
   assert.match(read('packages/contracts/src/claims/claim-map.ts'), /"id":"ST-F-032"[^\n]*"seenEnough":"C"/);
   // Wildfire records carry no seenEnough.

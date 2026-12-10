@@ -37,7 +37,7 @@ import { citedItems, citedRunNumbers } from "../../evidence/refs";
 import { deriveFacts } from "../../engine/facts/index";
 import { deriveSavedFacts, type AttachmentFacts } from "../../engine/facts/saved";
 import { deriveState, mergeAcrossPages } from "../../engine/state/index";
-import { candidates, explain, firedFromRecord, policySignals, type PolicyExplanation, type PolicySignals } from "../../engine/policy/causal";
+import { candidates, explain, firedFromRecord, policySignals, type AcrossRunWords, type PolicyExplanation, type PolicySignals } from "../../engine/policy/causal";
 import { inquiryOf } from "../../engine/state/pages";
 import type { LadderState } from "../../engine/ladder/index";
 import { presenterOf } from "../../engine/ladder/assist";
@@ -62,6 +62,8 @@ export const ACTOR_LABEL: { readonly [A in RowActor]: string } = { student: "stu
 // The family's actions (plan 008, A1): done by the siblings, not Hazbot.
 const FAMILY_ACTIONS = new Set([
   "familyEnter", "familyLeave", "familyDeliberate", "showSigns", "changeSign", "lowerSigns", "raiseSign", "siblingReact", "siblingLookAt", "siblingPointAt",
+  // Plan 021, unit T2: the table set-up.
+  "changeMyMind",
 ]);
 
 // Actions the activity (our page) performs in its own name; every other
@@ -127,6 +129,9 @@ export function actorOf(e: EvidenceEntry): RowActor {
     case "claim-detached":
     case "sub-question":
       return "student";
+    // Plan 024, CM1: a "Change my mind" turn is the student's or the sibling's at the table.
+    case "cmm-turn":
+      return e.who === "student" ? "student" : "sibling";
     default:
       return "activity";
   }
@@ -299,6 +304,12 @@ export function summaryOf(e: EvidenceEntry): string {
       return `${e.claim} ${e.kind === "claim-attached" ? "attached to" : "detached from"} ${e.target} (#${e.thinkingSeq}; ${e.runs.length} runs, ${e.items.length} items)`;
     case "sub-question":
       return `${e.subQuestion}: "${clip(e.text, 50)}"`;
+    // Plan 024, CM1: a "Change my mind" turn: the sibling's move, or the student's text and runs. CM2 (round 4, CM-Q3):
+    // a sibling turn whose responder wrote its own words shows them too, clipped as the student's are.
+    case "cmm-turn":
+      return e.who === "student"
+        ? `change my mind ${e.statementId} (#${e.posedSeq}) student${e.move !== null ? ` ${e.move}` : ""}${e.text !== null ? `: "${clip(e.text, 50)}"` : ""}${e.cited.length > 0 ? ` (${e.cited.length} cited)` : ""}`
+        : `change my mind ${e.statementId} (#${e.posedSeq}) ${e.who}: ${e.move}${e.said !== undefined ? ` (own words): "${clip(e.said, 50)}"` : ""}`;
     // Plan 019, N1: a note on a saved item, as written (as a reply to "Why?" is shown), or its removal.
     case "note":
       return e.text === null ? `note on ${e.item} removed` : `note on ${e.item}: "${clip(e.text, 50)}"`;
@@ -633,18 +644,20 @@ export interface Explained {
 
 // The explanation at `now` over `entries`; `fired` the engine's live set when
 // known, else rebuilt from the record (firedFromRecord, as after a reload).
-export function explainAt(entries: readonly EvidenceEntry[], now: number, liveFired: readonly string[] | null): Explained {
+// Plan 020, unit AP2: `acrossRunWords`, the words the live engine was given for a page compared across runs
+// (features/engine-words.ts); absent, the explanation is exactly as before.
+export function explainAt(entries: readonly EvidenceEntry[], now: number, liveFired: readonly string[] | null, acrossRunWords?: AcrossRunWords): Explained {
   const d = derive(entries);
-  const base = { now, signals: d.signals, elicitTimeoutMs: ENGINE_TIMING.elicitTimeoutMs };
+  const base = { now, signals: d.signals, elicitTimeoutMs: ENGINE_TIMING.elicitTimeoutMs, ...(acrossRunWords ? { acrossRunWords } : {}) };
   const fired = liveFired ?? (d.causal ? firedFromRecord(entries, d.page, candidates(d.facts, d.state, base)) : []);
   return { explanation: explain(d.facts, d.state, { ...base, fired: new Set(fired) }), fired: [...fired], firedFrom: liveFired ? "live" : "record", at: now };
 }
 
 // The evaluation the engine made just before it wrote entry `seq`.
-export function explainBefore(entries: readonly EvidenceEntry[], seq: number): Explained | null {
+export function explainBefore(entries: readonly EvidenceEntry[], seq: number, acrossRunWords?: AcrossRunWords): Explained | null {
   const i = entries.findIndex((e) => e.seq === seq);
   if (i <= 0) return null;
-  return explainAt(entries.slice(0, i), entries[i]!.at, null);
+  return explainAt(entries.slice(0, i), entries[i]!.at, null, acrossRunWords);
 }
 
 // ---- The ladder, from the record (a loaded file has no live ladder) --------------------------

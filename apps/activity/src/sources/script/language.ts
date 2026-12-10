@@ -64,6 +64,7 @@ import {
   GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
   IDEA_ID_PATTERN,
+  WORDING_ROW_ID_PATTERN,
   PAGE_PREDICATE_NAMES,
   SURFACE_IDS,
   TEXT_MAX_LENGTH,
@@ -330,6 +331,11 @@ function parseParam(lang: Lang, spec: ParamSpec, name: string, tok: Token): Pars
       return IDEA_ID_PATTERN.test(tok.text)
         ? good(tok.text)
         : bad(`${name} must be an idea id such as ST-W-001 or idea-1, got ${JSON.stringify(tok.text)}`);
+    // Plan 020, unit FR2: a wording row id (the form only; `caption`'s row). Never quoted text.
+    case "wordingRow":
+      return WORDING_ROW_ID_PATTERN.test(tok.text)
+        ? good(tok.text)
+        : bad(`${name} must be a wording row id such as W-FR-a1p7-aff-2, got ${JSON.stringify(tok.text)}`);
   }
 }
 
@@ -622,6 +628,8 @@ function paramSchema(lang: Lang, spec: ParamSpec): Json {
     // Plan 008, amendment 4. A list's `unique` on a record field (each sign's
     // sibling) has no JSON Schema keyword; the validator enforces it.
     case "idea": return { type: "string", pattern: IDEA_ID_PATTERN.source };
+    // Plan 020, unit FR2.
+    case "wordingRow": return { type: "string", pattern: WORDING_ROW_ID_PATTERN.source };
     case "list":
       return {
         type: "array",

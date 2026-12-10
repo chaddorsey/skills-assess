@@ -5,7 +5,7 @@
 //    second run, then Disagree citing that run (as e2e/statement.spec.ts does);
 //  - A2P3: a run with the preset's own set-up, then a run after zone 2's drought is
 //    raised one step (the simulation's own terrain panel), nothing else changed.
-// Each page's evidence record is read, then the extractor, packets, rule set version 2 and
+// Each page's evidence record is read, then the extractor, packets, rule set version 3 (plan 020, RS3) and
 // report assembly (the offline replay's own function) are run over the two records as ONE
 // learner; the three pages are written to a temporary directory by scripts/ct-pages.mjs and
 // the class view, the learner card and the systems page are loaded in the browser.
@@ -281,11 +281,11 @@ test("two wildfire pages, one learner: a report, three pages, and every rating t
   await pageB.close();
   await contextB.close();
 
-  // ---- the report: extractor, packets, rule set 2, assembly, over the two records as one learner
+  // ---- the report: extractor, packets, rule set 3, assembly, over the two records as one learner
   const sessionOf = (entries: any[]): string => entries.find((e) => e.kind === "session").sessionId;
   const records = new Map<string, any[]>([[sessionOf(entriesA), entriesA], [sessionOf(entriesB), entriesB]]);
   expect(records.size).toBe(2);
-  const ruleSet = readCtRuleSet(JSON.parse(readFileSync(new URL("../../../packages/reporting/rules/ct-rules-2.json", import.meta.url), "utf8")));
+  const ruleSet = readCtRuleSet(JSON.parse(readFileSync(new URL("../../../packages/reporting/rules/ct-rules-3.json", import.meta.url), "utf8")));
   const inputs = [
     { source: "e2e a2p5", sim: "wildfire-model", page: "a2p5", learner: LEARNER, sessionId: sessionOf(entriesA), entries: entriesA },
     { source: "e2e a2p3", sim: "wildfire-model", page: "a2p3", learner: LEARNER, sessionId: sessionOf(entriesB), entries: entriesB },
@@ -305,7 +305,7 @@ test("two wildfire pages, one learner: a report, three pages, and every rating t
   for (const r of ratings) {
     expect(r).not.toBeNull();
     expect(r.rule).toMatch(/\S/);
-    expect(r.ruleSet).toEqual({ id: "ct-rules", version: 2 });
+    expect(r.ruleSet).toEqual({ id: "ct-rules", version: 3 });
     for (const id of r.basis) expect(itemIds.has(id), `${r.indicator} rests on item ${id}`).toBe(true);
     if (r.state === "level") expect(r.basis.length).toBeGreaterThanOrEqual(1);
   }
@@ -368,6 +368,10 @@ test("two wildfire pages, one learner: a report, three pages, and every rating t
   expect(await checkShownItems(viewer)).toBeGreaterThan(0);
   const cardText = await viewer.locator("main").innerText();
   expect(cardText).toContain("reviewed rules");
+  // Plan 020, unit RS4 (decisions review round 3, 2026-12-09, item RS3-limits; an addition): the report file carries rule
+  // set 3's `approved` record, and the card says it.
+  expect(file.ruleSet.approved?.rules).toHaveLength(12);
+  expect(cardText).toContain("reviewed rules (12 approved by the owner on 2026-12-09, the others not)");
   for (const r of file.rules) expect(cardText, "the rule id is reference detail, not the label").not.toContain(r.id);
   // the verbatim descriptor of each level shown
   const blocks = await viewer.locator(".desc").evaluateAll((els) => els.map((e) => ({ part: e.querySelector(".desc-part")!.textContent!, text: e.querySelector(".desc-text")!.textContent! })));
@@ -379,7 +383,7 @@ test("two wildfire pages, one learner: a report, three pages, and every rating t
   // the reference detail holds a rule id and the rule set version
   const refs = await viewer.locator("details.ref div").allTextContents();
   expect(refs.some((t) => /^Rule: \S+/.test(t))).toBe(true);
-  expect(refs.some((t) => t === "Rule set: ct-rules version 2 (reviewed)")).toBe(true);
+  expect(refs.some((t) => t === "Rule set: ct-rules version 3 (reviewed)")).toBe(true);
   await viewer.getByRole("link", { name: /Class overview/ }).first().click();
   await expect(viewer).toHaveURL(/class-view\.html$/);
 

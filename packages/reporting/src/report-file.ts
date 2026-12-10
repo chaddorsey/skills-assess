@@ -8,7 +8,9 @@
 // inputs give the same bytes (`reportFileText`): no clock time, a fixed key order.
 //
 //   format            "hazbot-ct-report/1"
-//   ruleSet           { id, version, status, reviewed? }  the set the report was rated under
+//   ruleSet           { id, version, status, reviewed?, approved? }  the set the report was rated under; `approved`
+//                     (plan 020, RS4) is the set's own record of the rules the owner approved within it (rules.ts
+//                     RuleSetApproval), copied whole, absent when the set has none (an addition: the format stays /1)
 //   frameworks        both frameworks: id, name, hasLevels, levels, indicators (id, name)
 //   evidenceKinds     E1 .. E15 with their names
 //   descriptors       every item descriptor: id, description (one line), kind
@@ -37,7 +39,7 @@ export interface ReportFileRule {
 
 export interface ReportFile {
   readonly format: typeof REPORT_FILE_FORMAT;
-  readonly ruleSet: { readonly id: string; readonly version: number; readonly status: string; readonly reviewed?: unknown };
+  readonly ruleSet: { readonly id: string; readonly version: number; readonly status: string; readonly reviewed?: unknown; readonly approved?: CtRuleSet["approved"] };
   readonly frameworks: readonly {
     readonly id: string;
     readonly name: string;
@@ -87,6 +89,7 @@ export function reportFile(report: Report, profile: readonly ProfileEntry[], rul
       version: ruleSet.version,
       status: ruleSet.status,
       ...(ruleSet.reviewed !== undefined ? { reviewed: ruleSet.reviewed } : {}),
+      ...(ruleSet.approved !== undefined ? { approved: ruleSet.approved } : {}),
     },
     frameworks: FRAMEWORKS.map((f) => ({
       id: f.id,

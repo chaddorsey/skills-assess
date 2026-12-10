@@ -99,6 +99,13 @@ async function boot(page: Page, pageId: string): Promise<FrameLocator> {
   await expect.poll(() => floodFrame(page).evaluate(() => !!(window as any).sim?.dataReady), { timeout: LOAD_MS, intervals: [1000] }).toBe(true);
   await expect(start).toBeEnabled({ timeout: LOAD_MS });
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
+  // Plan 020, named edit after CX2 (found in PA3's queue): context=1 is in flood's profile, so a page with a deck opens it
+  // for a fresh record and it covers the Maps tab. Dismiss it with Start Exploring, as defaults-on.spec.ts does.
+  const deck = page.getByTestId("context");
+  if (await deck.waitFor({ state: "visible", timeout: 5_000 }).then(() => true, () => false)) {
+    await page.getByTestId("context-start").click();
+    await expect(deck).toHaveCount(0);
+  }
   return sim;
 }
 
@@ -187,12 +194,15 @@ test("pa2 a3p4: Past/Present buttons; heavy/long/high on the past map then the p
   expect(due, JSON.stringify({ posed, decs })).toBe(true);
 });
 
-test("pa2 a5p4: a Present button beside Future switches the map; the page's rainStrength and permeability stay", async ({ page }) => {
+// Plan 020, unit PA3 (named edit; was boot "a5p4" and maxLevees 0 at load and on the present map): a5p4 is retired into
+// a5p5 (contracts FLOOD_RETIRED_PAGES), whose URL carries a5p4's timePeriodButtons=true and its own maxLevees=10; the
+// combined page is booted, and the retired id's alias is checked in e2e/pa3-combined.spec.ts.
+test("pa2 a5p4 (now a5p5, PA3): a Present button beside Future switches the map; the page's rainStrength and permeability stay", async ({ page }) => {
   test.setTimeout(LOAD_MS + 3_600_000);
-  const sim = await boot(page, "a5p4");
+  const sim = await boot(page, "a5p5");
   const atLoad = await config(page);
   note("config at load", atLoad);
-  expect(atLoad).toMatchObject({ timePeriod: "future", timePeriodButtons: true, rainStrength: [0.0025, 0.005, 0.0125, 0.01], permeabilityValues: [0.009, 0.0009, 0.0001], maxLevees: 0 });
+  expect(atLoad).toMatchObject({ timePeriod: "future", timePeriodButtons: true, rainStrength: [0.0025, 0.005, 0.0125, 0.01], permeabilityValues: [0.009, 0.0009, 0.0001], maxLevees: 10 });
 
   await openMapsTab(page, sim);
   await expect(sim.getByText("Present", { exact: true })).toBeVisible();
@@ -200,7 +210,7 @@ test("pa2 a5p4: a Present button beside Future switches the map; the page's rain
   await switchMap(page, sim, "Present", "present");
   const onPresent = await config(page);
   note("config on the present map", onPresent);
-  expect(onPresent).toMatchObject({ timePeriod: "present", rainStrength: [0.0025, 0.005, 0.0125, 0.01], permeabilityValues: [0.009, 0.0009, 0.0001], maxLevees: 0 });
+  expect(onPresent).toMatchObject({ timePeriod: "present", rainStrength: [0.0025, 0.005, 0.0125, 0.01], permeabilityValues: [0.009, 0.0009, 0.0001], maxLevees: 10 }); // PA3: was 0 (a5p4)
   expect(onPresent.permeability).toContain("present");
   await page.screenshot({ path: new URL("03-a5p4-present.png", SHOTS).pathname });
 

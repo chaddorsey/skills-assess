@@ -116,9 +116,12 @@ export function mountFloodWords(
         attach: attachOn(search) ? { titles: titlesOf(ctx.sim) } : null,
         // Plan 021, unit OX2: a question-set entry's words (the student's own, or the curriculum's approved question;
         // as features/question.ts `questionWords`, not imported so the question module stays loaded on demand), and
-        // the "Earlier questions" words (row W-CQ-earlier, a draft: null without drafts=1).
+        // the "Earlier questions" words (row W-CQ-earlier, approved: plan 020 unit AP2).
         questionText: (q) => (q.source === "written" ? q.text : (member?.rows.find((r) => r.activity === q.activity)?.text ?? null)),
         earlierWord: member ? scaffoldWording("W-CQ-earlier", search, member.wording.rows) : null,
+        // Plan 021, unit OX6 (OX-D8 (b)): "Bring here" on a past card, on the open page only (row W-CQ-bring-here, a
+        // draft: null without drafts=1, and then past cards are as before).
+        bringWord: member && member.open.includes(page) ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows) : null,
         debug: ctx.debug,
       });
     }
@@ -144,7 +147,7 @@ function titlesOf(sim: FeatureContext["sim"]): TitleContext {
   return {
     sim,
     pageLabel: (page) => {
-      const p = sim.pages.list.find((x) => x.id === page) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
+      const p = sim.pages.list.find((x) => x.id === (sim.pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
       if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
       return page ?? "";
     },

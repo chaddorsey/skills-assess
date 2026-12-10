@@ -520,3 +520,14 @@ describe("saved items and attachments in the inspector (plan 005, V4)", () => {
     expect(JSON.stringify(savedView(savedFile))).not.toMatch(/score|correct|wrong|level|quality/i);
   });
 });
+
+// Plan 024, unit CM2 (round 4, CM-Q3): a sibling's "Change my mind" turn with its responder's own words shows them,
+// clipped as a student's are; a turn without them shows the move alone, as CM1 built.
+describe("plan 024 CM2: the cmm-turn summary", () => {
+  it("the move, then the own words when there are any", () => {
+    const base = { seq: 9, at: 0, rung: "a2p1", kind: "cmm-turn", posedSeq: 4, statementId: "ST-F-009", who: "chick", move: "not-yet", text: null, cited: [] } as const;
+    expect(summaryOf(base as unknown as EvidenceEntry)).toBe("change my mind ST-F-009 (#4) chick: not-yet");
+    expect(summaryOf({ ...base, said: "I am not sure yet." } as unknown as EvidenceEntry)).toBe('change my mind ST-F-009 (#4) chick: not-yet (own words): "I am not sure yet."');
+    expect(summaryOf({ ...base, said: "w".repeat(80) } as unknown as EvidenceEntry)).toBe(`change my mind ST-F-009 (#4) chick: not-yet (own words): "${"w".repeat(49)}…"`);
+  });
+});

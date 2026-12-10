@@ -129,7 +129,7 @@ export const FLOOD_STATEMENTS = [
     words: "The same storm makes the same flood on any map.",
     nodeId: "MC-F-flood-size-fixed-by-storm",
     nodeKind: "misconception",
-    pages: ["a3p4", "a5p4"],
+    pages: ["a3p4", "a5p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -137,7 +137,7 @@ export const FLOOD_STATEMENTS = [
     words: "Silver City is at more risk only because more people live there.",
     nodeId: "MC-R-risk-is-people-only",
     nodeKind: "misconception",
-    pages: ["a3p4", "a5p4"],
+    pages: ["a3p4", "a5p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -153,7 +153,7 @@ export const FLOOD_STATEMENTS = [
     words: "I can say how sure I am and then explain why using what the model showed.",
     nodeId: "K-LP-F-R2",
     nodeKind: "knowledge",
-    pages: ["a3p4", "a4p7"],
+    pages: ["a3p4", "a4p5"],
     responses: ["agree", "wonder"],
   },
   {
@@ -169,7 +169,7 @@ export const FLOOD_STATEMENTS = [
     words: "A levee only helps; it cannot make things worse anywhere else.",
     nodeId: "MC-F-levee-no-side-effect",
     nodeKind: "misconception",
-    pages: ["a4p5", "a4p7"],
+    pages: ["a4p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -193,7 +193,7 @@ export const FLOOD_STATEMENTS = [
     words: "Protecting one side of the river can push more water onto the other side.",
     nodeId: "K-LP-F-R6",
     nodeKind: "knowledge",
-    pages: ["a4p7"],
+    pages: ["a4p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -201,7 +201,7 @@ export const FLOOD_STATEMENTS = [
     words: "If I cannot be completely sure the levees work, it is better to wait than to build them.",
     nodeId: "MC-R-wait-for-certainty",
     nodeKind: "misconception",
-    pages: ["a4p7"],
+    pages: ["a4p5"],
     responses: ["disagree", "wonder", "opinion"],
   },
   {
@@ -209,7 +209,7 @@ export const FLOOD_STATEMENTS = [
     words: "I can be fairly sure about what the model shows and still not sure about a real flood.",
     nodeId: "K-LP-F-C5",
     nodeKind: "knowledge",
-    pages: ["a4p7"],
+    pages: ["a4p5"],
     responses: ["agree", "wonder"],
   },
   {
@@ -225,7 +225,7 @@ export const FLOOD_STATEMENTS = [
     words: "The same storm on the future map will flood Silver Metropolis worse than Silver City today.",
     nodeId: "K-LP-F-R4",
     nodeKind: "knowledge",
-    pages: ["a5p4"],
+    pages: ["a5p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {
@@ -233,7 +233,7 @@ export const FLOOD_STATEMENTS = [
     words: "Rain, the shape of the land, the ground and the water table all decide the flood together.",
     nodeId: "K-LP-F-R5",
     nodeKind: "knowledge",
-    pages: ["a5p4", "a5p5"],
+    pages: ["a5p5"],
     responses: ["agree", "disagree", "wonder"],
   },
   {

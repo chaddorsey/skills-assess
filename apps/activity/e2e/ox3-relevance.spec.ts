@@ -2,9 +2,9 @@
 // a written question on the open flood page, in a browser. The spec plays the student (types, presses Enter, clicks a
 // chip and Save) and reads the record through __hazbot.record().
 //
-//  1. The open page with drafts=1 (the chip rows are a draft prompt and approved-reuse words whose place is not yet
-//     confirmed): writing "Do levees make floods worse downstream?" shows the chips, "levees" pressed (the PROPOSED
-//     keyword table); the student also presses "the amount of rain" and Save; the newest `question-set` entry is the
+//  1. The open page with drafts=1 (the chip rows are approved-reuse words whose place is not yet confirmed; the prompt
+//     W-CQ-vars-prompt is approved with the owner's text, plan 020 round 3): writing "Do levees make floods worse
+//     downstream?" shows the chips, "levees" pressed (the keyword table, APPROVED in plan 020 round 3); the student also presses "the amount of rain" and Save; the newest `question-set` entry is the
 //     same question with `variables: ["rain-amount", "levees"]`, and the panel closes. Picture 01, 02.
 //
 // Pictures to docs/completion/021-OX3-shots/ (synthetic only).
@@ -36,7 +36,9 @@ test("1. the open page: write a question, see the chips pre-selected, confirm; t
 
   const vars = page.getByTestId("cq-vars");
   await expect(vars).toBeVisible();
-  await expect(page.getByTestId("cq-vars-prompt")).toHaveText("What will you change to find out? [draft]");
+  // Named edit (plan 020, "Owner's decisions review, round 3 (2026-12-09, verbatim)", item W-CQ-vars-prompt: approved
+  // with the owner's text): the owner's words, unmarked (was the draft "What will you change to find out? [draft]").
+  await expect(page.getByTestId("cq-vars-prompt")).toHaveText("What will you do to investigate?");
   const chip = (v: string) => page.locator(`[data-testid="cq-var"][data-variable="${v}"]`);
   await expect(page.getByTestId("cq-var")).toHaveCount(5);
   for (const v of ["rain-amount", "storm-length", "starting-water-level", "time-period"]) await expect(chip(v)).toHaveAttribute("aria-pressed", "false");

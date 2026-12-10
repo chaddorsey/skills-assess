@@ -35,6 +35,15 @@ const FLOOD_ADDED = [
   "question=1",
   // Plan 020, unit CX2 (named edit; was: the list ending at "question=1"): the owner, 2026-12-09, "CX-on: `context=1` goes into flood's profile".
   "context=1",
+  // Plan 021, unit OX5 (named edit; OX-D1 (a); was: the list ending at "context=1", after the merge with CX2): notebook,
+  // prove and the Lab companion.
+  // Plan 024, round 4, CM-Q2 (unit AP4, named edit; was "prove=1"): cmm=1 replaces it in place.
+  "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2",
+  // Plan 020, unit AP2 (named edit; was: the list ending at "companion=lab:a2p5,lab:a3p2"): the owner's round 2, 2026-12-09,
+  // "put `fade=1` in flood's profile".
+  "fade=1",
+  // Plan 024, round 4, FR-tour (unit AP4, named edit; was: the list ending at "fade=1"): "Add tour=1 to flood's default settings".
+  "tour=1",
 ];
 // Plan 019, unit DF3 (proposed named edit; was ["engine=causal", "claims=1", "triads=1", "family=1"]).
 // Plan 020, unit PA2 (named edit): drafts=1 is out of every profile (the owner: "Can be off, actually"). Was ending "drafts=1".
@@ -217,7 +226,11 @@ test("DF3: flood A2P1 with the whole profile: the starter is shown and Save is i
   // Unit G5 (owner, 2026-12-08: "Re: the farther-above question collapse until a student opens it, then turn it on by default."; was slice(-3) ["starters=1", "open-statements=1", "nextpage=1"]).
   // Plan 020, unit PA2 (named edit; was slice(-4) ending "attach=1"): question=1 appended to flood's profile.
   // Plan 020, unit CX2 (named edit; was slice(-5) ending "question=1"): context=1 appended to flood's profile.
-  expect(defaults.added.slice(-6)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1"]);
+  // Plan 021, unit OX5 (named edit; was slice(-6) ending "context=1", after the merge with CX2): notebook, prove and
+  // companion appended.
+  // Plan 020, unit AP2 (named edit; was slice(-9) ending "companion=lab:a2p5,lab:a3p2"): fade=1 appended (the owner's round 2).
+  // Plan 024, round 4, CM-Q2 and FR-tour (unit AP4, named edit; was slice(-10) with "prove=1" and ending "fade=1").
+  expect(defaults.added.slice(-11)).toEqual(["starters=1", "open-statements=1", "nextpage=1", "attach=1", "question=1", "context=1", "notebook=1", "cmm=1", "companion=lab:a2p5,lab:a3p2", "fade=1", "tour=1"]);
   // Plan 020, unit CX2 (named addition): Activity 2's context slides open on entry; dismissed before Save is measured.
   await dismissContext(page, "flood-a2");
   const starter = page.getByTestId("flood-words-starter");
@@ -278,4 +291,48 @@ test("DF3: the open flood page with the profile on: open-statements mounts; no e
   expect(seen.errors).toEqual([]);
   test.info().annotations.push({ type: "console-errors", description: JSON.stringify(seen.consoleErrors) });
   await page.screenshot({ path: new URL("05-flood-open-defaults-on.png", DF3_SHOTS).pathname });
+});
+
+// ---- Plan 021, unit OX5 (added case; docs/completion/021-OX5.md): OX-D1 (a) and OX-D10 (a). The open flood page with the
+// dev server's profile shows the notebook, the question field and the Lab tab row (both setups), with no `*Refused` key;
+// no Lab frame before a press (the frame is created on the first press). Pictures to docs/completion/021-OX5-shots/.
+const OX5_SHOTS = new URL("../../../docs/completion/021-OX5-shots/", import.meta.url);
+test("OX5: the open flood page with the profile on: notebook, question field, Lab tab row; no refusal, nothing rejected", async ({ page }) => {
+  test.setTimeout(LOAD_MS + 120_000);
+  const seen = watch(page);
+  await page.goto("/?sim=flooding-model&page=open&defaults=on", { waitUntil: "commit" });
+  await page.waitForFunction(() => !!(window as any).__hazbot?.openStatements && !!(window as any).__hazbot?.notebook && !!(window as any).__hazbot?.companion && !!(window as any).__hazbot?.question, undefined, { timeout: LOAD_MS });
+  await page.waitForTimeout(SETTLE_MS);
+  // After the merge with CX2 (context=1 in flood's profile): the open page's orientation slides are up on entry for a
+  // fresh record; dismissed first, as CX2's DF3 open-page case does.
+  await dismissContext(page, "flood-open");
+  const defaults = await page.evaluate(() => (window as any).__hazbot.defaults);
+  expect(defaults).toMatchObject({ on: true, source: "url", added: FLOOD_ADDED });
+  await expect(page.getByTestId("notebook")).toBeVisible();
+  await expect(page.getByTestId("central-question")).toBeVisible();
+  await expect(page.getByTestId("cq-input")).toBeVisible();
+  await expect(page.getByTestId("companion-tab")).toHaveText(["Town model", "Water close-up: water table", "Water close-up: farm and pavement"]);
+  await expect(page.locator('[data-testid="companion-tab"][data-wording]')).toHaveCount(0);
+  const companion = await page.evaluate(() => (window as any).__hazbot.companion());
+  expect(companion).toMatchObject({ shown: "host", blocked: false });
+  expect(companion.frames.map((f: any) => [f.tab, f.created])).toEqual([["host", true], ["lab:a2p5", false], ["lab:a3p2", false]]);
+  // Geometry at 1440x900: the notebook, the question band and the tab row each inside the window; the notebook clear of
+  // the simulation's slot.
+  const vp = page.viewportSize()!;
+  const boxes: Record<string, { x: number; y: number; width: number; height: number }> = {};
+  for (const id of ["notebook", "central-question", "companion-tabs", "sim-slot"]) boxes[id] = (await page.getByTestId(id).boundingBox())!;
+  for (const id of ["notebook", "central-question", "companion-tabs"]) {
+    const b = boxes[id]!;
+    expect([id, b.x >= 0 && b.y >= 0 && b.x + b.width <= vp.width && b.y + b.height <= vp.height], id).toEqual([id, true]);
+  }
+  const n = boxes.notebook!;
+  const sl = boxes["sim-slot"]!;
+  expect(n.x + n.width <= sl.x || sl.x + sl.width <= n.x, "the notebook beside the simulation").toBe(true);
+  test.info().annotations.push({ type: "boxes", description: JSON.stringify(boxes) });
+  expect(await refusals(page)).toEqual({});
+  const rec = await record(page);
+  expect(rec.filter((e) => e.kind === "action-rejected")).toEqual([]);
+  expect(seen.errors).toEqual([]);
+  test.info().annotations.push({ type: "console-errors", description: JSON.stringify(seen.consoleErrors) });
+  await page.screenshot({ path: new URL("01-flood-open-profile.png", OX5_SHOTS).pathname });
 });

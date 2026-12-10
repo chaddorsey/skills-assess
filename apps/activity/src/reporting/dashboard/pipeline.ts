@@ -21,9 +21,9 @@
 // Pure: no DOM, no clock, no storage. Its output is a function of the entries and the rule set.
 
 import type { EvidenceEntry } from "@hazbot/contracts";
-import { rate, readRecord, type ActivityOffer, type CtRuleSet, type EvidenceItem, type Extractor, type ProfileEntry, type Rating, type RecordRead } from "@hazbot/reporting";
+import { COUNTERCLAIM_KEY_PREFIX, rate, readRecord, type ActivityOffer, type CtRuleSet, type EvidenceItem, type Extractor, type ProfileEntry, type Rating, type RecordRead } from "@hazbot/reporting";
 import { floodExtractor, FLOOD_SIM } from "../../sims/flooding-model/reporting/extractor";
-import { floodOffer } from "../../sims/flooding-model/reporting/offers";
+import { floodOffer, type FloodOfferSwitches } from "../../sims/flooding-model/reporting/offers";
 import { wildfireExtractor, WILDFIRE_SIM } from "../../sims/wildfire-model/reporting/extractor";
 import { wildfireOffer } from "../../sims/wildfire-model/reporting/offers";
 
@@ -44,11 +44,67 @@ const EXTRACTORS: Readonly<Record<DashboardSim, Extractor>> = { [WILDFIRE_SIM]: 
 // on when the record holds a `thinking` entry on that page.
 // Wildfire's offer is the replay's (the page as recorded with `engine=causal`).
 export function offerFor(sim: DashboardSim, page: string, entries: readonly EvidenceEntry[]): ActivityOffer {
-  if (sim === FLOOD_SIM) {
-    const on = (kind: EvidenceEntry["kind"]) => entries.some((e) => e.kind === kind && e.rung === page);
-    return floodOffer(page, { statements: on("statement"), thinking: on("thinking") });
-  }
+  if (sim === FLOOD_SIM) return floodOffer(page, floodSwitchesOf(page, entries));
   return wildfireOffer(page);
+}
+
+// Plan 020, unit RS4 (the owner's "RS3-limits: fix both as a small unit", decisions review round 3, 2026-12-09;
+// docs/completion/020-RS4.md): the flood page switches the record shows, as one function, so that the offline replay
+// (sims/reporting-replay/replay.ts) reads a record exactly as the dashboard does.
+export function floodSwitchesOf(page: string, entries: readonly EvidenceEntry[]): FloodOfferSwitches {
+  const on = (kind: EvidenceEntry["kind"]) => entries.some((e) => e.kind === kind && e.rung === page);
+  return { statements: on("statement"), thinking: on("thinking"), ...plan020Switches(page, entries) };
+}
+
+// Plan 020, unit RS4: the switches of several records on one page, as one offer (the replay keeps one offer per
+// activity): a switch is on when any record shows it; the question is "open" when any record's is, else "fixed" when
+// any record's is; the counterclaims are the union, sorted. Absent stays absent, so records with no switch on (every
+// replay fixture) give exactly `floodOffer(page)`.
+export function mergeFloodSwitches(all: readonly FloodOfferSwitches[]): FloodOfferSwitches {
+  const any = (k: "statements" | "thinking" | "notebook") => all.some((s) => s[k] === true);
+  const question = all.some((s) => s.question === "open") ? "open" : all.some((s) => s.question === "fixed") ? "fixed" : undefined;
+  const counterclaims = [...new Set(all.flatMap((s) => s.counterclaims ?? []))].sort();
+  return {
+    ...(any("statements") ? { statements: true } : {}),
+    ...(any("thinking") ? { thinking: true } : {}),
+    ...(question !== undefined ? { question } : {}),
+    ...(any("notebook") ? { notebook: true } : {}),
+    ...(counterclaims.length > 0 ? { counterclaims } : {}),
+  };
+}
+
+// Plan 020, unit RS3 (the owner's decisions review, round 2, 2026-12-09; the "dashboard" proposal on
+// docs/pedagogy/review/reporting-020-evidence-2026-12-09.md): the question, notebook and counterclaim switches, which
+// the record does not name either, guessed from the record as `statements` is:
+//  - question: "open" when a `question-set` on the page was written or chosen by the student; else "fixed" when any
+//    `question-set` (the page's own question), `sub-question` or claim attach/detach is on the page; else none;
+//  - notebook: when a `thinking` entry with `claim` (a claim card), a `sub-question` or a claim attach/detach is on it;
+//  - counterclaims: the statements posed on the page by a support whose key starts `R-prove:` (the counterclaim card).
+// Every replay fixture and every record written before plan 020 holds none of these, so their offers are unchanged.
+export function plan020Switches(page: string, entries: readonly EvidenceEntry[]): { question?: "fixed" | "open"; notebook?: boolean; counterclaims?: string[] } {
+  const here = entries.filter((e) => e.rung === page);
+  const notebookKinds = here.some((e) => e.kind === "sub-question" || e.kind === "claim-attached" || e.kind === "claim-detached");
+  const question = here.some((e) => e.kind === "question-set" && (e.source === "written" || e.source === "chosen"))
+    ? "open"
+    : here.some((e) => e.kind === "question-set") || notebookKinds
+      ? "fixed"
+      : undefined;
+  const notebook = notebookKinds || here.some((e) => e.kind === "thinking" && typeof e.claim === "string");
+  const bySeq = new Map(entries.map((e) => [e.seq, e]));
+  const counterclaims = [
+    ...new Set(
+      here.flatMap((e) => {
+        if (e.kind !== "statement" || e.response !== null || e.supportSeq === null) return [];
+        const sup = bySeq.get(e.supportSeq);
+        return sup?.kind === "support" && typeof sup.decisionKey === "string" && sup.decisionKey.startsWith(COUNTERCLAIM_KEY_PREFIX) ? [e.statementId] : [];
+      }),
+    ),
+  ].sort();
+  return {
+    ...(question !== undefined ? { question } : {}),
+    ...(notebook ? { notebook: true } : {}),
+    ...(counterclaims.length > 0 ? { counterclaims } : {}),
+  };
 }
 
 // The pages a record has entries on, in order of first appearance.

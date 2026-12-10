@@ -132,6 +132,32 @@ a { color: var(--accent); }
 .sys.st-no-opportunity { border-style: dashed; }
 .sys.st-opportunity-unknown .sys-count, .sys.st-not-yet-seen .sys-count, .sys.st-no-opportunity .sys-count { color: var(--muted); }
 
+/* The Inquiry section (plan 021, unit OX7): display only, neutral ink and lines (as the systems band); no ramp colour,
+   no ladder, no level chip. Cards for questions, sub-questions and claims show the hierarchy by nesting and indent. */
+.inq-list { display: grid; gap: 14px; }
+.inq-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 14px; }
+.inq-head, .inq-claim-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.inq-n { font-family: var(--mono); font-weight: 700; font-size: 17px; }
+.inq-id { font-weight: 700; }
+.inq-tag { display: inline-block; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 13px; color: var(--ink); background: transparent; white-space: nowrap; }
+.inq-chip { display: inline-block; padding: 0 9px; margin: 0 6px 2px 0; border: 1px solid var(--line-strong); border-radius: 10px; font-family: var(--mono); font-size: 13px; }
+.inq-q { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 6px 0 4px; }
+.inq-card h4 { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 12px 0 6px; }
+.inq-line { margin: 2px 0; font-size: 15px; }
+.inq-line .k { color: var(--muted); }
+.inq-text, .inq-subtext { margin: 4px 0; font-size: 16px; }
+.inq-subtext { font-weight: 600; }
+.inq-none { margin: 2px 0; font-size: 14px; }
+ul.inq-claims, ul.inq-plain, ul.inq-answers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+li.inq-claim { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--line-strong); border-radius: 8px; padding: 8px 12px; }
+.inq-subs { display: grid; gap: 10px; }
+.inq-sub { margin-left: 18px; padding: 8px 0 4px 14px; border-left: 2px solid var(--line); }
+ol.inq-versions { margin: 6px 0 0; padding-left: 0; list-style: none; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+ol.inq-versions b { color: var(--ink); }
+ul.inq-answers > li { font-size: 15px; }
+ul.inq-revisions > li { border-top: 1px solid var(--line); padding: 6px 0; font-size: 15px; }
+.inq-diff { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
 ul.needs { list-style: none; padding: 0; margin: 0; }
 ul.needs > li { padding: 4px 0; font-size: 15px; }
 

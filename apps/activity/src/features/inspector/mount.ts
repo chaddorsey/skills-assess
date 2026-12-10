@@ -50,6 +50,7 @@ import {
 import { INSPECTOR_CSS } from "./style";
 import { renderGenericRuns, renderIdeas, renderLadder, renderLearner, renderPolicy, renderRecord, renderRuns, type ViewCtx } from "./views";
 import { pageSearch } from "../../defaults";
+import { acrossRunWordsFor } from "../engine-words";
 
 export interface InspectorDeps {
   readonly record: {
@@ -414,7 +415,9 @@ export function mountInspector(deps: InspectorDeps): Inspector {
         const auto = evalChoice === "auto";
         const selected = auto ? defaultEvaluation(es) : evalChoice === "now" ? "now" : (points.find((p) => p.seq === evalChoice)?.seq ?? "now");
         const live = engineOn() ? deps.engine!.fired() : null;
-        const explained = es.length === 0 ? null : selected === "now" ? explainAt(es, ctx.now, live) : explainBefore(es, selected);
+        // Plan 020, unit AP2: the words the live engine has on a page compared across runs (features/engine-words.ts).
+        const words = acrossRunWordsFor(pageSearch());
+        const explained = es.length === 0 ? null : selected === "now" ? explainAt(es, ctx.now, live, words) : explainBefore(es, selected, words);
         renderPolicy(panel, ctx, {
           points,
           selected,

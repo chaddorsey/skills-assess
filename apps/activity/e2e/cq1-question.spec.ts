@@ -95,7 +95,8 @@ test("2. flood A5P4 shows Activity 5's question", async ({ page }) => {
   await bootFlood(page, FLOOD("a5p4"));
   await expect(page.getByTestId("cq-text")).toHaveText(A5);
   expect(await underBand(page)).toEqual([]);
-  expect(await sets(page)).toEqual([expect.objectContaining({ source: "activity", activity: "a5", rung: "a5p4" })]);
+  // Plan 020, unit PA3 (named edit; was rung "a5p4"): a5p4 is retired into a5p5, so page=a5p4 loads a5p5 (the alias).
+  expect(await sets(page)).toEqual([expect.objectContaining({ source: "activity", activity: "a5", rung: "a5p5" })]);
   await page.screenshot({ path: new URL("03-flood-a5p4-1440x900.png", SHOTS).pathname });
 });
 

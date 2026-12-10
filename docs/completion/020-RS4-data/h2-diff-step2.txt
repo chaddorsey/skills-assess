@@ -1,0 +1,35 @@
+34 differences
+/pageClaims/a1p7 | LIST | -[] +['ST-F-017']
+/pageClaims/a2p1 | LIST | -[] +['ST-F-017']
+/pageClaims/a2p6 | LIST | -[] +['ST-F-017']
+/pageClaims/a3p4 | LIST | -[] +['ST-F-017']
+/pageClaims/a4p5 | LIST | -[] +['ST-F-017']
+/pageClaims/a5p2 | LIST | -[] +['ST-F-017']
+/pageClaims/a5p5 | LIST | -[] +['ST-F-017']
+/triggers/a3p4/seen-enough/fires | CHANGED | 117 -> 190
+/triggers/a4p5/seen-enough/fires | CHANGED | 834 -> 912
+/triggers/a5p2/seen-enough/fires | CHANGED | 256 -> 409
+/triggers/all/seen-enough/fires | CHANGED | 3056 -> 3360
+/seenHow/a3p4/pause | CHANGED | 19 -> 34
+/seenHow/a3p4/natural end | CHANGED | 86 -> 142
+/seenHow/a3p4/cut | CHANGED | 12 -> 14
+/seenHow/a4p5/cut | CHANGED | 231 -> 242
+/seenHow/a4p5/pause | CHANGED | 437 -> 470
+/seenHow/a4p5/natural end | CHANGED | 166 -> 200
+/seenHow/a5p2/pause | CHANGED | 93 -> 158
+/seenHow/a5p2/natural end | CHANGED | 141 -> 218
+/seenHow/a5p2/cut | CHANGED | 22 -> 33
+/s4Variant/proposed/fires | CHANGED | 1804 -> 1979
+/s4Variant/refined/fires | CHANGED | 919 -> 1094
+/deliveredByKindClaimKind/point-display-S4/effect | CHANGED | 143 -> 141
+/deliveredByKindClaimKind/point-display-S4/mechanism | CHANGED | 163 -> 165
+/deliveredByClaim/point-display-S4/ST-F-020 | CHANGED | 3 -> 2
+/deliveredByClaim/point-display-S4/ST-F-030 | CHANGED | 4 -> 3
+/deliveredByClaim/point-display-S4/ST-F-033 | CHANGED | 131 -> 133
+/positionsAtExit/a1p7/ST-F-017 | ADDED | {"P0": 40, "P1": 70, "P2": 103, "P3": 71}
+/positionsAtExit/a2p1/ST-F-017 | ADDED | {"P0": 64, "P1": 62, "P2": 156, "P3": 9}
+/positionsAtExit/a2p6/ST-F-017 | ADDED | {"P0": 71, "P1": 62, "P2": 143, "P3": 5}
+/positionsAtExit/a3p4/ST-F-017 | ADDED | {"P0": 142, "P1": 21, "P2": 37, "P3": 18, "P4": 42, "P5": 21}
+/positionsAtExit/a4p5/ST-F-017 | ADDED | {"P0": 67, "P1": 36, "P2": 109, "P3": 20, "P4": 28, "P5": 35}
+/positionsAtExit/a5p2/ST-F-017 | ADDED | {"P0": 70, "P1": 11, "P2": 25, "P3": 52, "P4": 65, "P5": 61}
+/positionsAtExit/a5p5/ST-F-017 | ADDED | {"P0": 92, "P1": 38, "P2": 96, "P3": 66}

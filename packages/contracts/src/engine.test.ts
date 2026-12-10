@@ -213,9 +213,12 @@ describe("the other closed lists", () => {
     // Every index above is unchanged. Was, on flood-engine (CQ1 + CX1): [..., "replay", "question-set", "context",
     // "note", "rationale"] and length 26; on cl1 (CQ1 + CL1): [..., "replay", "question-set", "claim-attached",
     // "claim-detached", "sub-question", "note", "rationale"] and length 28.
-    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "replay", "question-set", "claim-attached", "claim-detached", "sub-question", "context", "note", "rationale"]);
+    // Plan 024, unit CM1 (CM-D8; a named edit): + `cmm-turn` (one turn of a "Change my mind" session), after
+    // `replay` and before `question-set`, so the run from `question-set` to `rationale` is unbroken: 29 -> 30 kinds.
+    // Every index above is unchanged. Was: [..., "replay", "question-set", ...] and length 29.
+    expect(EVIDENCE_KINDS.slice(18)).toEqual(["saved", "unsaved", "attachment", "replay", "cmm-turn", "question-set", "claim-attached", "claim-detached", "sub-question", "context", "note", "rationale"]);
     expect(EVIDENCE_KINDS.at(-1)).toBe("rationale");
-    expect(EVIDENCE_KINDS).toHaveLength(29);
+    expect(EVIDENCE_KINDS).toHaveLength(30);
     expect(engine.ENGINE_TIMING).toEqual({ debounceMs: 250, elicitTimeoutMs: 45_000 });
     expect(engine.GRAPH_WORTH_SHOWING_ACRES).toBe(6000);
   });

@@ -89,7 +89,9 @@ describe("OX2's completion metric: a question changed on the open page", () => {
     expect(kinds(r, "claim-detached")).toHaveLength(0);
   });
 
-  it("the Earlier questions section: collapsed, the draft words, the question with its claim; claim-1's mark names it", () => {
+  // Named edit (plan 020 unit AP2): W-CQ-earlier is approved (the owner's round 2, 2026-12-09); was "the draft words",
+  // "Earlier questions [draft]" and dataset.wording "draft".
+  it("the Earlier questions section: collapsed, the approved words, the question with its claim; claim-1's mark names it", () => {
     const r = newRecord("open");
     run(r);
     written(r, WRITTEN);
@@ -101,8 +103,8 @@ describe("OX2's completion metric: a question changed on the open page", () => {
     const earlier = tid("claim-earlier") as HTMLDetailsElement;
     expect(earlier.hidden).toBe(false);
     expect(earlier.open).toBe(false);
-    expect(tid("claim-earlier-summary").textContent).toBe("Earlier questions [draft]");
-    expect(tid("claim-earlier-summary").dataset.wording).toBe("draft");
+    expect(tid("claim-earlier-summary").textContent).toBe("Earlier questions");
+    expect(tid("claim-earlier-summary").dataset.wording).toBeUndefined();
     expect(qa('[data-testid="claim-earlier-text"]').map((x) => x.textContent)).toEqual([WRITTEN]);
     expect(qa('[data-testid="claim-earlier-claim"]').map((x) => x.dataset.claim)).toEqual(["claim-1"]);
     expect(qa('[data-testid="claim-earlier"] button')).toEqual([]);
@@ -111,7 +113,9 @@ describe("OX2's completion metric: a question changed on the open page", () => {
     expect(tid("claim-detach", card("claim-1"))).not.toBeNull();
   });
 
-  it("without drafts=1 the section is not shown (its row is a draft); the status still reports the history", () => {
+  // Named edit (plan 020 unit AP2): W-CQ-earlier is approved (the owner's round 2), so without drafts=1 the section is
+  // shown, unmarked; was "is not shown (its row is a draft)" and expect(...hidden).toBe(true).
+  it("without drafts=1 the section is shown, unmarked (its row is approved, AP2); the status still reports the history", () => {
     const r = newRecord("open");
     run(r);
     written(r, WRITTEN);
@@ -119,7 +123,8 @@ describe("OX2's completion metric: a question changed on the open page", () => {
     write("Rain makes it flood more.", "1");
     tid("claim-attach-question", card("claim-1")).click();
     chosen(r, "a3");
-    expect(tid("claim-earlier").hidden).toBe(true);
+    expect(tid("claim-earlier").hidden).toBe(false);
+    expect(tid("claim-earlier-summary").textContent).toBe("Earlier questions");
     expect(w.cards!.status().earlierQuestions).toEqual([{ source: "written", text: WRITTEN, claims: ["claim-1"], subQuestions: [] }]);
   });
 
@@ -201,8 +206,10 @@ describe("activity pages: nothing changes", () => {
     expect(w.cards!.status().earlierQuestions).toEqual([]);
   });
 
-  it("no new evidence kind (EVIDENCE_KINDS has its base length, 29)", () => {
-    expect(EVIDENCE_KINDS).toHaveLength(29);
+  // Plan 024, unit CM1 (CM-D8; a named edit): the base length is 30 since CM1 added `cmm-turn` (a "Change my mind" turn,
+  // written only under cmm=1). Was: "has its base length, 29" and `toHaveLength(29)`.
+  it("no new evidence kind (EVIDENCE_KINDS has its base length, 30)", () => {
+    expect(EVIDENCE_KINDS).toHaveLength(30);
   });
 });
 

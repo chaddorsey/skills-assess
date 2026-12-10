@@ -14,11 +14,15 @@
 //
 // Not in the profile (unchanged behaviour): `model=`, `script=`, `opening=`, `tour=`, `affordance=`, `inspect=`,
 // `nextbutton=`, `sim=`, `page=`; and (plan 019, unit G9) `dispute=`, a testing control (features/dispute-switch.ts);
-// and (plan 020, unit NB1) `notebook=`, the notebook shell (features/notebook.ts), until the owner approves it as the
-// default; and (plan 020, unit PW1) `prove=`, the "Prove me wrong" card
-// (features/prove-switch.ts), in no profile for now; and (plan 020, unit FD1) `fade=`, fading the pushed cards as the
-// student makes matching claims (engine/external/flood-fade.ts), in no profile for now. (Plan 020, unit CX2: `context=`
-// is now in flood's profile; the owner, 2026-12-09, "CX-on".)
+// (Plan 020, unit CX2: `context=` is now in flood's profile; the owner, 2026-12-09, "CX-on".)
+// Plan 020, unit AP2 (the owner's decisions review, round 2, 2026-12-09, plan 020's last section: "Fading. Keep it as
+// built, and put `fade=1` in flood's profile."): `fade=1` (plan 020 FD1, engine/external/flood-fade.ts) is in flood's
+// profile, last. Was: "(plan 020, unit FD1) `fade=`, fading the pushed cards as the student makes matching claims
+// (engine/external/flood-fade.ts), in no profile for now" in this list.
+// Plan 021, unit OX5 (OX-D1 (a)): `notebook=1`, `prove=1` and `companion=lab:a2p5,lab:a3p2` are now in flood's profile
+// (below). Was: "(plan 020, unit NB1) `notebook=` ... until the owner approves it as the default" and "(plan 020, unit
+// PW1) `prove=` ... in no profile for now" in this list; `companion=` was "never in a defaults profile" (plan 016 6b.7,
+// features/companion.ts).
 //
 // Plan 020, unit PA2 (fix 5; the owner, 2026-12-08, verbatim: "And do 5's suggestions."; docs/completion/020-PA2.md):
 //  - `question=1` (plan 020 CQ1, the central question) is now in flood's profile. Was: "not in the profile ... until
@@ -29,6 +33,10 @@
 //    the URL names it. Was: in flood's, wildfire's and the Lab's profiles.
 //  - `signs=` and `certainty=` are retired (inert no-ops; features/flood-statement.ts FLOOD_SIGNS_PARAM,
 //    features/statement-family.ts SIGNS_PARAM, features/statement.ts CERTAINTY_PARAM). Was: "not in the profile".
+//
+// Plan 024, unit AP4 (the owner's decisions review, round 4, 2026-12-09; docs/completion/024-AP4.md): `tour=1` is now
+// in flood's profile (FR-tour) and `cmm=1` replaces `prove=1` there (CM-Q2). Was: `tour=` in the "Not in the profile"
+// list above, for every simulation; it stays out of wildfire's and the Lab's.
 //
 // Plan 020, unit CX2 (the owner, 2026-12-09, decisions review: "CX-on: `context=1` goes into flood's profile" (plan 020, last section); every slide
 // word but one alt text is approved): `context=1`, the activity context slides (features/context.ts), is in flood's
@@ -77,6 +85,29 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // slides (features/context.ts). Appended after PA2's switch, so the earlier order is kept. Not in wildfire's or the
     // Lab's profile (neither curriculum has a context member).
     ["context", "1"],
+    // Plan 021, unit OX5 (OX-D1 (a) and OX-D10 (a), the owner's best guesses, 2026-12-09: "All other OX decisions take
+    // their best guess"; docs/completion/021-OX5.md): the notebook (features/notebook.ts, plan 020 NB1; its words
+    // approved) and "Prove me wrong" (features/prove.ts, plan 020 PW1) on every flood page; and the Lab companion's two
+    // setups (features/companion.ts), read ONLY on a page whose curriculum declares a companion for it (today flood's
+    // open page) and silent on every other page (as PA2 made open-statements). Appended after CX2's context=1, so the
+    // earlier order is kept. Was: notebook, prove and companion in no profile. Not in wildfire's or the Lab's profile.
+    ["notebook", "1"],
+    // Plan 024, round 4, CM-Q2 (unit AP4; the owner's best guess "swap now", the W-CM words approved; docs/completion/
+    // 024-AP4.md): "Change my mind" (cmm=1, features/change-my-mind.ts) in place of "Prove me wrong" (prove=1), in the
+    // same position. Was: ["prove", "1"]. prove=1 still works when the URL names it (CM-D2: the PW1 card stays as the
+    // fallback); cmm=1 wins over it (features/cmm-switch.ts counterclaimFrame).
+    ["cmm", "1"],
+    ["companion", "lab:a2p5,lab:a3p2"],
+    // Plan 020, unit AP2 (the owner's round 2, 2026-12-09: "put `fade=1` in flood's profile"): fading the pushed cards as
+    // the student makes matching claims (engine/external/flood-fade.ts, plan 020 FD1). Appended after OX5's switches, so
+    // the earlier order is kept. Not in wildfire's or the Lab's profile (the fade table is flood's).
+    ["fade", "1"],
+    // Plan 024, round 4, FR-tour (unit AP4; the owner, 2026-12-09, verbatim: "FR-tour: CHANGED to \"Add tour=1 to flood's
+    // default settings\""; docs/completion/024-AP4.md): the wordless page tours (features/tour.ts, tour-mount.ts) with
+    // their approved captions (plan 020 FR2) play on entering a flood page that has one (a1p7, a2p6, a4p5, a5p5, open),
+    // after the context deck is dismissed (the tour waits on the opening, main.ts). Appended after AP2's fade=1, so the
+    // earlier order is kept. Not in wildfire's or the Lab's profile.
+    ["tour", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],

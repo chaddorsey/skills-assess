@@ -3,7 +3,8 @@
 //   node scripts/reporting-rules-doc.mjs                                   both versions (below)
 //   node scripts/reporting-rules-doc.mjs <rules.json> [ct-rubric.json] [out.md]
 // Defaults: packages/reporting/rules/ct-rules-<n>.json and docs/pedagogy/store/authored/ct-rubric.json ->
-// docs/pedagogy/CT-RULES-<n>.md, for n = 1 (the draft, superseded) and 2 (made from the owner's review). One table per indicator: each rule's level, the rubric cell(s) it implements
+// docs/pedagogy/CT-RULES-<n>.md, for n = 1 (the draft, superseded), 2 (made from the owner's review, superseded) and 3
+// (plan 020, RS3: rule set 2 plus the rules the owner approved on 2026-12-09, marked as such). One table per indicator: each rule's level, the rubric cell(s) it implements
 // with the progression's descriptor verbatim beside it, the evidence that counts, how many distinct pieces,
 // any assistance condition, and the rule's reason; then the levels not ruled and why. Fails (exit 1) if a
 // rule cites a cell the rubric does not have or names an unknown indicator. Output bytes depend on the
@@ -16,7 +17,7 @@ import { flatten, DEFAULT_INPUT as RUBRIC_IN } from './pedagogy-ct-rubric.mjs';
 
 export const rulesFile = (n) => path.join(ROOT, 'packages', 'reporting', 'rules', `ct-rules-${n}.json`);
 export const docFile = (n) => path.join(ROOT, 'docs', 'pedagogy', `CT-RULES-${n}.md`);
-export const VERSIONS = [1, 2];
+export const VERSIONS = [1, 2, 3];
 export const DEFAULT_RULES = rulesFile(1);
 export const DEFAULT_RUBRIC = RUBRIC_IN;
 export const DEFAULT_OUT = docFile(1);
@@ -51,6 +52,14 @@ export function render(rules, rubric, inputs) {
         : ` Reviewed by the ${rules.reviewed.by} on ${rules.reviewed.on}; the answers are in ${code(rules.reviewed.answers)}.`
     }`,
     '',
+    ...(rules.approved
+      ? [
+          `**Approved rules.** The ${rules.approved.rules.length} rules marked **Approved ${rules.approved.on}** below were approved by the ${rules.approved.by} on ${rules.approved.on} (${rules.approved.answers}); the rest keep the set's status. The ${rules.approved.by}'s answer, verbatim:`,
+          '',
+          ...rules.approved.answer.split('\n').map((l) => (l === '' ? '>' : `> ${l}`)),
+          '',
+        ]
+      : []),
     ...(rules.supersededBy ? [`**Superseded** by ${code(rules.supersededBy.id)} version ${rules.supersededBy.version}. Kept as written; ratings made under it are never placed on one timeline with another version's.`, ''] : []),
     rules.about,
     '',
@@ -97,7 +106,8 @@ export function render(rules, rubric, inputs) {
         const assist = r.assistance
           ? `only ${r.assistance.states.join(', ')}`
           : rules.assistanceCeiling ? `any (ceiling applies above ${rules.assistanceCeiling.level})` : 'any';
-        L.push(`| ${code(r.id)} | ${r.level} | ${cells} | ${ev} | ${pieces} | ${assist} | ${esc(r.reason)} |`);
+        const approved = rules.approved && rules.approved.rules.includes(r.id) ? `**Approved ${rules.approved.on}.** ` : '';
+        L.push(`| ${code(r.id)} | ${r.level} | ${cells} | ${ev} | ${pieces} | ${assist} | ${approved}${esc(r.reason)} |`);
       }
       L.push('');
     }

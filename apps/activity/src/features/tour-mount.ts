@@ -13,29 +13,46 @@
 // resolved, so the opening comes first and the tour after it (the owner's Q7).
 // Without it (the opening's switch off) the wait is exactly as before.
 import type { Bridge } from "@hazbot/sim-host";
-import type { Target } from "@hazbot/contracts";
+import type { SimVocabulary, Target } from "@hazbot/contracts";
 import type { FeatureContext } from "../main";
 import { parseScript } from "../sources/script/language";
 import type { Actions } from "./actions";
 import { createTour, tourOn, type Tour } from "./tour";
 import { checkReady, placed, READY_POLL_MS, startReady, tourTargets, type ReadyVerdict } from "./tour-ready";
 import { pageSearch } from "../defaults";
+import { curriculumFor } from "../curricula/index";
+import { captionedTours, createCaptionBox } from "./tour-captions";
 
 export function mountTour(
   ctx: FeatureContext,
   actions: Pick<Actions, "record" | "dispatcher" | "hazbotReady" | "locate" | "frameBox">,
-  bridge: Pick<Bridge, "ready">,
+  // Plan 020, unit FR2: `anchorRect`, when given (main.ts gives the page's bridge), places a tour caption
+  // (features/tour-captions.ts); without it no caption is drawn. Was Pick<Bridge, "ready">.
+  bridge: Pick<Bridge, "ready"> & Partial<Pick<Bridge, "anchorRect">>,
   loading: () => boolean,
   onIdle: () => void,
   search: string = pageSearch(),
   after?: Promise<void>,
+  // Plan 021, unit OX5: the page's vocabulary as the dispatcher has it (with the page anchors, features/page-anchors.ts,
+  // and a companion's anchors when there is one), so a tour may name our page's controls (`tour-open`). Absent: the
+  // simulation's own, as before.
+  pageVocabulary?: SimVocabulary,
 ): Tour | null {
   if (!tourOn(search)) return null;
-  const scripts = ctx.sim.scripts ?? {};
-  if (!Object.keys(scripts).some((n) => n.startsWith("tour-"))) {
+  if (pageVocabulary) ctx = { ...ctx, sim: { ...ctx.sim, vocabulary: pageVocabulary } };
+  const simScripts = ctx.sim.scripts ?? {};
+  if (!Object.keys(simScripts).some((n) => n.startsWith("tour-"))) {
     ctx.debug.tourRefused = `tour=1 is refused: the simulation "${ctx.sim.key}" has no tour scripts`;
     return null;
   }
+  // Plan 020, unit FR2 (the owner's G-2 B, round 3): the page tours with their approved captions, from the curriculum's
+  // context member (`framing.tourCaptions`). A curriculum without one: the scripts exactly as before, and no caption.
+  const member = curriculumFor(ctx.sim)?.context ?? null;
+  const captioned = captionedTours(simScripts, member);
+  const anchorRect = bridge.anchorRect?.bind(bridge);
+  const captionBox = member?.framing !== undefined && anchorRect !== undefined ? createCaptionBox(ctx, { anchorRect }, member.wording) : null;
+  // No box (no caption table, or no way to place one): the scripts exactly as the simulation has them.
+  const scripts = captionBox ? captioned.scripts : simScripts;
   // How each wait ended (for the debug handle): the script, the verdict, and
   // how long it waited.
   const readiness: Readiness[] = [];
@@ -52,8 +69,13 @@ export function mountTour(
     cancelOwner: (owner) => actions.dispatcher.cancelOwner(owner),
     ready,
     onIdle,
+    ...(captionBox ? { captions: { rows: captioned.rows, show: captionBox.show, clear: captionBox.clear } } : {}),
   });
-  ctx.debug.tour = { status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown };
+  ctx.debug.tour = {
+    status: () => JSON.parse(JSON.stringify({ ...tour.status(), readiness })) as unknown,
+    // Plan 020, unit FR2: the captions shown, not shown (and why) and ended, and the one showing now.
+    ...(captionBox ? { captions: () => captionBox.log(), captionShowing: () => captionBox.showing() } : {}),
+  };
   return tour;
 }
 

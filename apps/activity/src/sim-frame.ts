@@ -125,7 +125,11 @@ export function resolveFrame(search: string, lookup: (key?: string | null) => Si
   if (!sim.ok) return { ok: false, message: sim.message };
   const { adapter } = sim;
   const list = adapter.pages.list;
-  const wanted = q.get("page");
+  const asked = q.get("page");
+  // Plan 020, unit PA3: a retired page id (one half of a combined page) loads the page that now serves it
+  // (SimPages.retired; flood's is contracts FLOOD_RETIRED_PAGES), so an old link keeps working and the record is
+  // written under the surviving id.
+  const wanted = asked !== null && adapter.pages.retired?.[asked] !== undefined ? adapter.pages.retired[asked]! : asked;
   // Plan 018, unit P2: a page behind a switch exists only with `<param>=1`.
   const page =
     wanted === null

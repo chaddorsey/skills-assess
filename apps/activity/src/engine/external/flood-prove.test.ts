@@ -16,7 +16,8 @@ const PROVE = { provePoseable: () => true } as const;
 const run = (entries: readonly EvidenceEntry[], opts: FloodScaffoldDriverOptions = {}) => replayFloodScaffold(entries, opts);
 const cand = (c: FloodCandidate) => `${c.row} ${c.claim ?? "-"} @${c.triggerSeq}`;
 const dec = (r: ReturnType<typeof run>) => r.decisions.map((d) => `${d.decisionKey} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
-const PAGES = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"];
+// Plan 020, unit PA3 (named edit; was the nine pages): the seven pages served (a4p7 and a5p4 retired into a4p5, a5p5).
+const PAGES = ["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5"];
 
 // a2p1: a Heavy, 3-day run paused past the peak (moments for ST-F-001 and ST-F-042: R-card ST-F-042 delivered), cut;
 // then a Heavy, 1-day run (one setting apart) paused at hour 101 (moments for ST-F-005, ST-F-008, ST-F-009, ST-F-032;
@@ -54,11 +55,11 @@ describe("the counterable set", () => {
       // (a3p4, a5p2).
       a2p6: ["ST-F-010", "ST-F-012"],
       a3p4: ["ST-F-015", "ST-F-016", "ST-F-017"],
+      // PA3 (named edit; was a4p7 ["ST-F-020"], a5p4 ["ST-F-015", "ST-F-016"], a5p5 ["ST-F-029"]): the retired pages'
+      // sets join their survivors' (a4p7's was a4p5's already).
       a4p5: ["ST-F-020"],
-      a4p7: ["ST-F-020"],
       a5p2: ["ST-F-009", "ST-F-017"],
-      a5p4: ["ST-F-015", "ST-F-016"],
-      a5p5: ["ST-F-029"],
+      a5p5: ["ST-F-015", "ST-F-016", "ST-F-029"],
     });
     expect(floodCounterpart("ST-F-002")).toBe("ST-F-001");
   });

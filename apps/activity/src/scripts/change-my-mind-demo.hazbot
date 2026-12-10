@@ -1,0 +1,13 @@
+# Plan 021, unit T2: "Change my mind", driven by a script. Load it on wildfire with
+#   ?family=1&script=change-my-mind-demo
+# The chick walks on from the right, produces and unfolds a folding table, throws
+# a cloth painted CHANGE MY MIND over it, sets a sign on the table and perches
+# behind it, to the left of the sign (about seven seconds). The sign holds an
+# approved statement in its approved sign words (ST-W-026); the realiser refuses
+# a statement id with any other words. A custom message uses a free id instead,
+# e.g.  changeMyMind sibling chick idea-1 "Wind beats slope" walkOn
+# The last word is the entrance (plan 021 amendment 1): walkOn here; inPlace sets
+# up where an on-stage sibling stands (see change-my-mind-in-place).
+# The chick stays at its table; familyLeave packs the table up and takes it off.
+
+changeMyMind sibling chick ST-W-026 "A bigger fire is always a hotter fire." walkOn

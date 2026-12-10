@@ -18,7 +18,7 @@
         "values": [
           "heavy"
         ],
-        "source": "docs/pedagogy/flooding-model/PAGES.md:1655"
+        "source": "docs/pedagogy/flooding-model/PAGES.md:1655; docs/pedagogy/flooding-model/PAGES.md:1789"
       },
       {
         "setting": "storm-length",
@@ -28,14 +28,15 @@
         "days": [
           3
         ],
-        "source": "docs/pedagogy/flooding-model/PAGES.md:1655"
+        "source": "docs/pedagogy/flooding-model/PAGES.md:1655; docs/pedagogy/flooding-model/PAGES.md:1789"
       },
       {
         "setting": "starting-water-level",
         "values": [
+          "medium",
           "high"
         ],
-        "source": "docs/pedagogy/flooding-model/PAGES.md:1655"
+        "source": "docs/pedagogy/flooding-model/PAGES.md:1655 (high); docs/pedagogy/flooding-model/PAGES.md:1789 (medium)"
       }
     ],
     "offered": {
@@ -74,6 +75,17 @@
         "kind": "note",
         "field": "targets",
         "text": "The page does not use the word vary for levees; it asks the student to place them. Levees are listed as the target because placing them is the page's investigation (the inquiry type is mitigation). The owner may rule it is not a target."
+      },
+      {
+        "kind": "note",
+        "field": "targets",
+        "text": "As on a4p5, levees are listed as the target because the page asks for several experiments that place levees; the page does not say vary."
+      },
+      {
+        "kind": "note",
+        "field": "prescribed",
+        "text": "Plan 020 unit PA3 (the owner, 2026-12-08: \"Also agree on the combines and keep separates\"): a4p7 (\"Can you protect everyone?\") is combined into this page, whose parameters are identical. The prescribed values are the union of the two pages' instruction runs: a4p5's heavy, long, h",
+        "textTruncated": true
       }
     ]
   },
@@ -431,6 +443,7 @@
               {
                 "setting": "starting-water-level",
                 "prescribedValues": [
+                  "medium",
                   "high"
                 ],
                 "ran": "high",
@@ -464,6 +477,7 @@
               {
                 "setting": "starting-water-level",
                 "prescribedValues": [
+                  "medium",
                   "high"
                 ],
                 "ran": "high",
@@ -497,6 +511,7 @@
               {
                 "setting": "starting-water-level",
                 "prescribedValues": [
+                  "medium",
                   "high"
                 ],
                 "ran": "high",
@@ -654,6 +669,21 @@
   },
   "statements": [
     {
+      "id": "ST-F-018",
+      "nodeId": "K-LP-F-R2",
+      "nodeKind": "knowledge",
+      "claim": null,
+      "about": "certainty-and-decision",
+      "responses": [
+        "agree",
+        "wonder"
+      ],
+      "posed": false,
+      "answered": false,
+      "posedSeqs": [],
+      "answers": []
+    },
+    {
       "id": "ST-F-019",
       "nodeId": "K-LP-F-C7",
       "nodeKind": "knowledge",
@@ -717,6 +747,53 @@
       "answers": []
     },
     {
+      "id": "ST-F-023",
+      "nodeId": "K-LP-F-R6",
+      "nodeKind": "knowledge",
+      "claim": "effect",
+      "about": null,
+      "responses": [
+        "agree",
+        "disagree",
+        "wonder"
+      ],
+      "posed": false,
+      "answered": false,
+      "posedSeqs": [],
+      "answers": []
+    },
+    {
+      "id": "ST-F-024",
+      "nodeId": "MC-R-wait-for-certainty",
+      "nodeKind": "misconception",
+      "claim": null,
+      "about": "certainty-and-decision",
+      "responses": [
+        "disagree",
+        "wonder",
+        "opinion"
+      ],
+      "posed": false,
+      "answered": false,
+      "posedSeqs": [],
+      "answers": []
+    },
+    {
+      "id": "ST-F-025",
+      "nodeId": "K-LP-F-C5",
+      "nodeKind": "knowledge",
+      "claim": null,
+      "about": "model-limits",
+      "responses": [
+        "agree",
+        "wonder"
+      ],
+      "posed": false,
+      "answered": false,
+      "posedSeqs": [],
+      "answers": []
+    },
+    {
       "id": "ST-F-036",
       "nodeId": "K-LP-F-C7",
       "nodeKind": "knowledge",
@@ -739,6 +816,7 @@
     "posingAwaitingAnswer": null
   },
   "truncatedPaths": [
-    "$.pageRow.asks"
+    "$.pageRow.asks",
+    "$.pageRow.flags[2].text"
   ]
 }

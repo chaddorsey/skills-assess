@@ -68,6 +68,10 @@ export const EVIDENCE_KINDS = [
   "attachment",
   // Added by plan 005, unit V8 (K3, K13; owner's answer B1).
   "replay",
+  // Added by plan 024, unit CM1 (CM-D8): one turn of a "Change my mind" session. Placed after `replay` and before
+  // `question-set`, so the run from `question-set` to `note` (question-set, claim-attached, claim-detached,
+  // sub-question, context, note) is unbroken, `note` stays just before `rationale`, and `rationale` last.
+  "cmm-turn",
   // Added by plan 020, unit CQ1 (the central question): placed before
   // `note`, so `note` stays just before `rationale` and `rationale` last.
   "question-set",
@@ -243,6 +247,15 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
   // such an entry reads as the page's single idea, exactly as before.
   readonly claim?: string;
   readonly form?: ClaimForm;
+  // Plan 021, unit OX6 (OX-D8 best guess (b); docs/completion/021-OX6.md): on version 1 of a statement only, the past
+  // statement it was brought from with "Bring here" (`claim-<n>`, an earlier statement in the record). Such a version
+  // is in the `think` form with no evidence: the past statement's evidence does not come with it (OX-D9: runs from
+  // other pages are not evidence here). Absent on every other entry, which reads exactly as before.
+  // Plan 021, unit OX9 ("Test this" on pushed cards; docs/completion/021-OX9.md): or, on the same terms, the id of an
+  // approved statement the student answered on a pushed card and took up to test in their own words (e.g. "ST-F-026").
+  // An id, never the statement's words. A `claim-<n>` names a statement of the record; any other value a statement of
+  // the statement tables (apps/activity/src/evidence/claims.ts `fromProblem`).
+  readonly from?: string;
 }
 
 // Plan 020, unit CL1: the two forms of a student's statement (the owner's words, "I think" and "I claim").
@@ -517,6 +530,44 @@ export interface ContextDismissedEntry extends ContextBase {
   readonly of: number;
 }
 export type ContextEntry = ContextShownEntry | ContextDismissedEntry;
+
+// ---- "Change my mind" turns (plan 024, unit CM1; CM-D8) ---------------------
+//
+// One turn of a "Change my mind" session (apps/activity/src/features/change-my-mind.ts, only with the page switch
+// `cmm=1`): a family sibling holds a counterclaim at its table and the student argues back in a conversation panel.
+// `posedSeq` names the session's posing: the counterclaim's statement posing (response null) whose support carries the
+// decision key "R-prove:<seq>:<claim>" (PW1's mark, unchanged; apps/activity/src/evidence/prove.ts). `statementId` is
+// that posing's statement.
+//  - A STUDENT turn (`who: "student"`): `text` the student's own words, trimmed, at most CMM_TEXT_MAX_CHARS
+//    characters, or null; `cited` the saved runs attached to the turn, in order, at most CMM_MAX_CITED (a run of the
+//    page's simulation by its number `{kind: "run", run}`, a companion's saved run as `{kind: "item", item}`, as PW1
+//    cites them); `move` null, or "close" when the student closed the session. A turn says something: text, a cited
+//    run, or the close.
+//  - A SIBLING turn (`who`: the sibling at the table): `move` one of CMM_MOVES, chosen by a responder from the closed
+//    menu (CM-D5); `text` null and `cited` empty. When the responder gave only the move, the sibling's words are not
+//    recorded: they are the move's approved word row, looked up by the move.
+//    Plan 024, unit CM2 (the owner's round-4 answer CM-Q3: a model may write the sibling's chat words, "fully without
+//    review - standards will be policed separately; no gating in our code"): when the responder gave words of its own
+//    with the move, they are kept verbatim in the optional `said`, after `cited`, so replay and reporting read what the
+//    student saw. Only its type is checked (a string, on a sibling turn); its content is never filtered or cut. A
+//    turn without words of its own has no `said` key at all (its bytes are CM1's).
+// No assistance stamp; no field is a score, a verdict or a rating. The student's text is kept and never judged.
+// Written only under `cmm=1`: a record made without it holds none, and reads (and replays) exactly as before.
+export const CMM_MOVES = ["ask-for-run", "ask-which", "not-yet", "reconsider", "concede", "close"] as const;
+export type CmmMove = (typeof CMM_MOVES)[number];
+export const CMM_TEXT_MAX_CHARS = 500;
+export const CMM_MAX_CITED = 2;
+export interface CmmTurnEntry extends EntryBase {
+  readonly kind: "cmm-turn";
+  readonly posedSeq: number;
+  readonly statementId: string;
+  readonly who: "student" | SiblingId;
+  readonly move: CmmMove | null;
+  readonly text: string | null;
+  readonly cited: readonly EvidenceRef[];
+  // Plan 024, CM2: a sibling turn's own words, verbatim, when the responder wrote them (see above). Absent otherwise.
+  readonly said?: string;
+}
 
 // Plan 018, unit I1 (technical decision TD3; the owner's answers e2 and D12): the student's reply to the interface's
 // "Why?", its own kind, modelled on OpeningAnswerEntry. Written only when the student writes something: a skipped
@@ -891,6 +942,8 @@ export type EvidenceEntry =
   | ClaimAttachedEntry
   | ClaimDetachedEntry
   | SubQuestionEntry
+  // Plan 024, unit CM1.
+  | CmmTurnEntry
   | NoteEntry
   | ContextEntry
   | RationaleEntry;

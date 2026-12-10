@@ -16,6 +16,7 @@ import {
   GRAPH_STRETCHES,
   HOLD_MAX_MS_LIMIT,
   IDEA_ID_PATTERN,
+  WORDING_ROW_ID_PATTERN,
   SOURCES,
   SURFACE_IDS,
   TARGET_KINDS,
@@ -204,6 +205,12 @@ export function createValidator(vocabulary: SimVocabulary): Validator {
       case "idea":
         if (typeof x !== "string" || !IDEA_ID_PATTERN.test(x)) {
           return reject("invalid-parameter", `${where} must be an idea id such as ST-W-001 or idea-1, got ${show(x)}`);
+        }
+        return ok(x);
+      // Plan 020, unit FR2: the form only; no table is consulted (a page tour checks the row, features/tour.ts).
+      case "wordingRow":
+        if (typeof x !== "string" || !WORDING_ROW_ID_PATTERN.test(x)) {
+          return reject("invalid-parameter", `${where} must be a wording row id such as W-FR-a1p7-aff-2, got ${show(x)}`);
         }
         return ok(x);
       case "list":

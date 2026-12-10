@@ -34,10 +34,14 @@ describe("companion: the switch and the declaration", () => {
   });
 
   it("is refused: on a page whose curriculum declares no companion (a2p6), without drafts=1 (the labels are drafts), for an undeclared setup, on a curriculum without the member", () => {
-    expect(companionChoice("?sim=flooding-model&page=a2p6&drafts=1&companion=lab:a2p5", flood, "a2p6", lookup)).toEqual({
-      ok: false,
-      reason: 'the page "a2p6" of the simulation "flooding-model" hosts no companion (its curriculum declares none for it)',
-    });
+    // Plan 021, unit OX5 (named edit; OX-D1 (a): read only on a page that hosts a companion, silent elsewhere; was
+    // toEqual({ ok: false, reason: 'the page "a2p6" of the simulation "flooding-model" hosts no companion (its
+    // curriculum declares none for it)' })): null, nothing created and no reason, even for a malformed value.
+    expect(companionChoice("?sim=flooding-model&page=a2p6&drafts=1&companion=lab:a2p5", flood, "a2p6", lookup)).toBeNull();
+    expect(companionChoice("?sim=flooding-model&page=a2p1&companion=lab:a2p5,lab:a3p2", flood, "a2p1", lookup)).toBeNull();
+    expect(companionChoice("?sim=flooding-model&page=a2p1&companion=nonsense", flood, "a2p1", lookup)).toBeNull();
+    // On the open page a malformed value is still refused.
+    expect(companionChoice(`${OPEN}&companion=nonsense`, flood, "open", lookup)).toMatchObject({ ok: false, reason: expect.stringContaining("each companion is <simulation>:<page>") });
     // Unit M2 (owner's G2 marks, 2026-12-07, 5=A: the 45 draft rows approved; was: without drafts=1 refused, { ok: false, reason: "the words of
     // W-CO-tab-flooding-model are not approved (a draft shows only with drafts=1)" }): the labels are approved, so the
     // switch is offered without drafts=1, its words unmarked.
@@ -45,7 +49,9 @@ describe("companion: the switch and the declaration", () => {
     expect(plain?.ok).toBe(true);
     if (plain?.ok) expect(plain.tabs.map((t) => [t.words.text, t.words.draft])).toEqual([["Town model", false], ["Water close-up: water table", false]]);
     expect(companionChoice(`${OPEN}&drafts=1&companion=lab:a9p9`, flood, "open", lookup)).toMatchObject({ ok: false, reason: expect.stringContaining("does not host lab:a9p9") });
-    expect(companionChoice("?sim=lab&page=a2p5&drafts=1&companion=lab:a3p2", lab, "a2p5", lookup)).toMatchObject({ ok: false, reason: expect.stringContaining("hosts no companion") });
+    // Plan 021, unit OX5 (named edit; was toMatchObject({ ok: false, reason: expect.stringContaining("hosts no companion") })):
+    // the Lab's page hosts none, so the switch is silent there too.
+    expect(companionChoice("?sim=lab&page=a2p5&drafts=1&companion=lab:a3p2", lab, "a2p5", lookup)).toBeNull();
     expect(companionChoice(OPEN, flood, "open", lookup)).toBeNull();
   });
 });

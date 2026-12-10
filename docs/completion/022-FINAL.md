@@ -114,3 +114,9 @@ bug: `grass-rabbits-variation` did not preload the rabbits' atlases; `022-ER6.md
 Side worktrees `evo-er5`, `evo-er6`, `evo-er7`, `evo-er8`, `evo-er8b` (branches `er5-chrome`,
 `er6-organisms`, `er7-environments`, `er8-graphs`, `er8`) are merged or superseded and may be
 removed; they were left in place.
+
+## After this note (2026-12-10)
+
+`docs/completion/022-FOLLOWUP.md` supersedes three things above: item 1 (the seven incarnations are
+now reproducible: a model's start-up is seeded, by the owner's decision), item 4 (the open models
+name their series once) and the closing paragraph (the side worktrees are removed).

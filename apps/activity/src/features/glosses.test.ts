@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Plan 018, unit P3 (docs/completion/018-P3.md): glosses and keys at first use (answers c1, d2, d3, d4), behind
 // glosses=1, words only through the wording table (TD5).
-import { FLOOD_ANCHORS, FLOOD_SCAFFOLD_WORDS, type AnchorLookup, type EvidenceEntry, type FloodSeenEnoughMoment, type Rect } from "@hazbot/contracts";
+import { FLOOD_ANCHORS, FLOOD_FRAMING_WORDS, FLOOD_SCAFFOLD_WORDS, type AnchorLookup, type EvidenceEntry, type FloodSeenEnoughMoment, type Rect } from "@hazbot/contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildFloodSnapshot } from "../sims/flooding-model/facts/snapshot";
 import { curveSeries, HEAVY_LONG, LiveRecord, prefixOf, type Curve } from "../sims/flooding-model/seen-enough.testkit";
@@ -173,11 +173,14 @@ describe("what: words only through the wording table (TD5)", () => {
   // Plan 018 unit W1: changed by the owner's wording marks (docs/completion/018-W1-marks.md): the rows are approved (was: "every row used is a draft today ... marked a draft", status "draft",
   // l.draft true).
   it("every row used is approved; with drafts=1 each line is the row's own words, not marked", () => {
-    const byId = new Map(FLOOD_SCAFFOLD_WORDS.map((r) => [r.id, r]));
+    // Named edit (plan 020, unit FR2): the invitations' rows are flood's framing rows (FLOOD_FRAMING_WORDS), read with
+    // the flood table's. Was new Map(FLOOD_SCAFFOLD_WORDS.map(...)).
+    const byId = new Map([...FLOOD_SCAFFOLD_WORDS, ...FLOOD_FRAMING_WORDS].map((r) => [r.id, r]));
     const rows = [...new Set(FLOOD_GLOSSES.flatMap((g) => g.lines.map((l) => l.row)))];
     // Unit W1m (owner's W1 marks; was … "W4-levee-tool", "W4-read-graph", "W4-flood-size", …): W4-read-graph is the key
     // under the graph now (features/marks.ts), not a line of the graph gloss.
-    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain"]);
+    // Named edit (plan 020, unit FR2): the two invitations' rows, last (was the list ending "W10-floodplain").
+    expect(rows).toEqual(["W4-amount-of-rain", "W4-extreme", "W4-storm-duration", "W4-starting-water-level", "W4-levee-word", "W4-levee-tool", "W4-flood-size", "W4-graph-hover", "W4-river-stage", "W4-cross-section", "W4-topographic", "W12-permeability", "W4-map-title", "W10-floodplain", "W-FR-a3p4-aff-1", "W-FR-a5p4-aff-1"]);
     for (const id of rows) expect(byId.get(id)!.status).toBe("approved");
     for (const g of FLOOD_GLOSSES) {
       const lines = glossLines(g, g.id === "map-title" ? "future" : null, "?glosses=1&drafts=1");
@@ -371,6 +374,26 @@ describe("the page: mountGlosses", () => {
     expect(r.entries().every((e) => e.kind === "rung" || e.kind === "session" || e.kind === "student-event")).toBe(true);
   });
 
+  // Plan 020, unit FR2 (G-3 A): the a3p4 invitation, beside the Maps tab, after a present-map run ends by itself; gone
+  // at the student's next act; writes nothing; not there without glosses=1.
+  it("FR2: the a3p4 invitation shows beside the Maps tab after a present-map run ends, and is gone at the next act", () => {
+    const { r, h } = mount("?glosses=1", "a3p4");
+    r.start({ period: "present" });
+    r.ev("SimulationEnded", { reason: "ByItself", outcome: { activeTimePeriod: "present" } });
+    expect(boxes().map((b) => [b.dataset.gloss, b.dataset.anchor, b.textContent])).toEqual([["invite-past", "maps-tab", "To compare, open the Maps tab and press Past to run the same storm on Silverton."]]);
+    expect(boxes()[0]!.style.pointerEvents).toBe("none");
+    for (const a of Object.values(rects)) expect(rectGap(h!.showing()!.rect, a)).toBeGreaterThanOrEqual(GLOSS_CLEARANCE_PX);
+    r.ev("SidePanelTabChanged", { value: "maps" });
+    expect(boxes().map((b) => b.dataset.gloss)).not.toContain("invite-past");
+    expect(r.entries().every((e) => e.kind === "rung" || e.kind === "session" || e.kind === "student-event")).toBe(true);
+    document.body.innerHTML = "";
+    const off = mount("", "a3p4");
+    expect(off.h).toBeNull();
+    off.r.start({ period: "present" });
+    off.r.ev("SimulationEnded", { reason: "ByItself", outcome: { activeTimePeriod: "present" } });
+    expect(boxes()).toHaveLength(0);
+  });
+
   it("the box follows its anchor and ends when the anchor is gone", () => {
     const { r, h } = mount("?glosses=1&drafts=1");
     r.ev("StartingWaterLevelUpdated", { value: "High" });
@@ -393,5 +416,66 @@ describe("the page: mountGlosses", () => {
     r.ev("AddRemoveLeveeModeEnabled");
     expect(boxes()).toHaveLength(0);
     expect(h!.log()).toEqual([{ glosses: ["levee"], seq: seqOf(r), anchor: "levees-button", shown: false, why: "anchor levees-button is not on screen" }]);
+  });
+});
+
+// Plan 020, unit FR2 (G-3 A, round 3; the F1 sheet docs/pedagogy/review/framing-flood-2026-12-09.md section 10): the
+// invitations, a gloss trigger kind of their own (`runEnded`). I-a3p4: after a3p4's first run on the present map that
+// ends by itself, when the record holds no past-map run on a3p4, the Past line beside the Maps tab. I-a5p4 on a5p5 (a5p4
+// is retired into it): after a future-map run, when no present-map run, the Present line. Once per visit; it is shown
+// alone (the graph-end gloss due at the same end waits for the next natural end); it ends at the next act; nothing is
+// written.
+describe("the invitations (plan 020, unit FR2)", () => {
+  const PAST = "To compare, open the Maps tab and press Past to run the same storm on Silverton.";
+  const PRESENT = "To compare, open the Maps tab and press Present to run the same storm on Silver City today.";
+  const end = (r: LiveRecord) => r.ev("SimulationEnded", { reason: "ByItself", outcome: { activeTimePeriod: (r as unknown as { setup: { period?: string } }).setup.period ?? "past" } });
+  const ids = (r: LiveRecord, page: string) => glossesDue(r.entries(), page, FLOOD_GLOSSES, none).map((d) => [d.gloss, d.anchor]);
+
+  it("the table: two runEnded glosses beside the Maps tab, each an approved W-FR row, the line the card also shows", () => {
+    const inv = FLOOD_GLOSSES.filter((g) => "runEnded" in g.when);
+    expect(inv.map((g) => [g.id, g.anchor, g.lines, g.when])).toEqual([
+      ["invite-past", "maps-tab", [{ row: "W-FR-a3p4-aff-1" }], { runEnded: { period: "present", unlessRunOn: "past", pages: ["a3p4"] } }],
+      ["invite-present", "maps-tab", [{ row: "W-FR-a5p4-aff-1" }], { runEnded: { period: "future", unlessRunOn: "present", pages: ["a5p5"] } }],
+    ]);
+    expect(glossLines(inv[0]!, null, "?glosses=1").map((l) => [l.text, l.draft])).toEqual([[PAST, false]]);
+    expect(glossLines(inv[1]!, null, "?glosses=1").map((l) => [l.text, l.draft])).toEqual([[PRESENT, false]]);
+  });
+
+  it("a3p4: due at the first present-map run that ends by itself, alone (graph-end waits), once per visit", () => {
+    const r = new LiveRecord("a3p4", "fr2-a3p4");
+    r.start({ period: "present" });
+    end(r);
+    r.start({ period: "present" });
+    end(r);
+    expect(ids(r, "a3p4")).toEqual([["graph", "graph-tab"], ["invite-past", "maps-tab"], ["graph-end", "graph-tab"]]);
+  });
+
+  it("a3p4: not due after a cut, nor on a past-map run, nor once the record holds a past-map run on a3p4, nor on another page", () => {
+    const cut = new LiveRecord("a3p4", "fr2-cut");
+    cut.start({ period: "present" }).cut("restart", 100);
+    expect(ids(cut, "a3p4").map(([g]) => g)).not.toContain("invite-past");
+    const past = new LiveRecord("a3p4", "fr2-past");
+    past.start({ period: "past" });
+    end(past);
+    past.start({ period: "present" });
+    end(past);
+    expect(ids(past, "a3p4").map(([g]) => g)).not.toContain("invite-past");
+    const other = new LiveRecord("a2p1", "fr2-other");
+    other.start({ period: "present" });
+    end(other);
+    expect(ids(other, "a2p1").map(([g]) => g)).toEqual(["graph", "graph-end"]);
+  });
+
+  it("a5p5: due at a future-map run's natural end unless a present-map run is in the record", () => {
+    const r = new LiveRecord("a5p5", "fr2-a5p5");
+    r.start({ period: "future" });
+    end(r);
+    expect(ids(r, "a5p5").map(([g]) => g)).toEqual(["graph", "invite-present"]);
+    const done = new LiveRecord("a5p5", "fr2-a5p5-done");
+    done.start({ period: "present" });
+    end(done);
+    done.start({ period: "future" });
+    end(done);
+    expect(ids(done, "a5p5").map(([g]) => g)).not.toContain("invite-present");
   });
 });

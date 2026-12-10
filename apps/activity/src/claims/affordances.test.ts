@@ -24,6 +24,7 @@ import {
   FLOOD_CLAIM_MAP,
   FLOOD_CLAIM_PATHS,
   FLOOD_PAGE_TABLE,
+  FLOOD_RETIRED_PAGES,
   MOVES,
   WILDFIRE_AFFORDANCES,
   WILDFIRE_ANCHORS,
@@ -185,10 +186,14 @@ function floodPlacesOnEntry(row: (typeof FLOOD_PAGE_TABLE)[number]): string[] {
   // Plan 020, unit PA2 (named edit; was `expect(periods, ...one time period).toHaveLength(1)` and `periods[0]`): a3p4
   // and a5p4 offer every map through their Time Period buttons (pages.json timePeriodButtons=true), but each opens on
   // its preset's map, so the map on entry is pages.json's `preset`; every other page still offers exactly that one.
+  // Plan 020, unit PA3 (named edit; was the row's own pages.json entry): a retired page (a4p7, a5p4) is no longer in
+  // pages.json; it is read through the page that now serves it (FLOOD_RETIRED_PAGES), whose preset is the retired
+  // page's own (present for a4p7 and a4p5, future for a5p4 and a5p5).
+  const pageOf = (id: string) => FLOOD_PAGES.find((p) => p.id === ((FLOOD_RETIRED_PAGES as Readonly<Record<string, string>>)[id] ?? id))!;
   const periods = row.offered["time-period"];
-  const preset = (FLOOD_PAGES.find((p) => p.id === row.id)!.params as Record<string, string>).preset!;
+  const preset = (pageOf(row.id).params as Record<string, string>).preset!;
   expect(periods as readonly string[], `${row.id}: the preset's map is offered`).toContain(preset);
-  if (periods.length !== 1) expect((FLOOD_PAGES.find((p) => p.id === row.id)!.params as Record<string, string>).timePeriodButtons, row.id).toBe("true");
+  if (periods.length !== 1) expect((pageOf(row.id).params as Record<string, string>).timePeriodButtons, row.id).toBe("true");
   const period = preset;
   const crossSections = SILVER_CITY_RIVER_GAUGES.map((riverGauge) => ({ riverGauge }));
   const config = { tabs: [], modelWidth: 8000, modelHeight: 8000, crossSections, pointsOfInterestImg: `data/${period}-maps/${period}_map_03_point_of_interest_labels.png` };

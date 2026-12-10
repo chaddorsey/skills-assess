@@ -33,6 +33,7 @@ import { draftMembersRefusal } from "./scaffold-words";
 import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
+import { acrossRunWordsFor } from "./engine-words";
 import { createExternal, type External } from "../engine/external/propose";
 import { createWildfireSituationsSource, type WildfireSituationsMember } from "../engine/external/wildfire-situations";
 import { RECORDED_PROPOSALS } from "../engine/external/library";
@@ -40,6 +41,10 @@ import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedPro
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
 import { fadeOn } from "../engine/external/flood-fade";
+// Plan 021, unit OX4.
+import { floodOpenMapSwitch } from "../engine/external/open-hazbot";
+import { questionOn, questionPlace } from "./question-switch";
+import { createQuestionPoint } from "./question-point";
 import { FLOOD_SCAFFOLD_DEFAULTS, FLOOD_SITUATION_ROWS, type FloodScaffoldDecisions } from "../engine/external/flood-situations";
 import { FLOOD_LADDER_TARGET_TABLE } from "../engine/ladder/flood-targets";
 import { revisitBasis } from "../sims/flooding-model/facts/snapshot";
@@ -304,6 +309,8 @@ export function mountEngine(ctx: FeatureContext, actions: Actions, statements: S
     // (situations=1) the policy keeps its prompts, hints and questions and only the table's cards pose statements.
     policy: model.kind === "none",
     ...(situationsHere ? { statementPosing: "external" as const } : {}),
+    // Plan 020, unit AP2 (WF2's F1): the approved W-EN-W words rows 2, 3 and 4 speak on a page compared across runs.
+    acrossRunWords: acrossRunWordsFor(pageSearch()),
     // Plan 009, M2: the wordless tour; plan 005, V8: the replay viewer.
     busy: () => paused.open() || busy?.() === true,
   });
@@ -840,8 +847,14 @@ function mountFloodSituations(
     ...(fs.triads ? { triadPoseable: (p: string, triad: string) => p === pageNow() && fs.triads!.fits(triad) === null } : {}),
     // Plan 020, PW1: counterclaims in the "Prove me wrong" card, only with prove=1.
     ...(prove !== null ? { prove } : {}),
-    // Plan 020, FD1: fading the pushes, only with fade=1 (engine/external/flood-fade.ts; in no defaults profile).
+    // Plan 020, FD1: fading the pushes, only with fade=1 (engine/external/flood-fade.ts; in flood's defaults profile since plan 020 AP2).
     ...(fadeOn(search) ? { fade: true } : {}),
+    // Plan 021, OX4 (OX-D6 (c)): on the open page's view, a map switch continues the host's visit (the cap counts per
+    // question in force within it); (OX-D2 (b)) with question=1 and the band on the page, the wordless point at it.
+    ...(openView !== null ? { continuesVisit: (e: EvidenceEntry) => floodOpenMapSwitch(raw.entries(), e), companionSpans: true } : {}),
+    ...(openView !== null && questionOn(search) && questionPlace(curriculumFor(ctx.sim)?.questions, curriculumFor(ctx.sim)?.id ?? null, openView.host).kind !== "none"
+      ? { questionPoint: createQuestionPoint(document, (request) => actions.dispatcher.dispatch(request as never)) }
+      : {}),
   });
   ctx.debug.floodChooser = {
     snapshot: (menusFor?: readonly string[]) => external.snapshot(menusFor),
@@ -868,3 +881,7 @@ export const mountFloodChooser = mountSituations;
 export { floodCounterable } from "../engine/external/flood-situations";
 export { FLOOD_POSING_RUNG, floodPosingIntent } from "../engine/external/flood";
 export type { FloodProvePresenter };
+// Plan 024, unit CM1: what the "Change my mind" session (features/change-my-mind.ts) reads of the flood external, through
+// this file: the port and its rule responder, the proposal check, the recorded stand-in, and the runs' readings.
+export { CMM_MAX_REPLY_MOVES, CMM_RULE_RESPONDER, cmmMoveProblem, cmmReplyParts, cmmRunReadings, cmmRunShows, recordedCmmResponder } from "../engine/external/cmm-responder";
+export type { CmmMoveResponder, CmmReply, CmmResponder, CmmRunReading, CmmSnapshot, CmmSnapshotTurn } from "../engine/external/cmm-responder";

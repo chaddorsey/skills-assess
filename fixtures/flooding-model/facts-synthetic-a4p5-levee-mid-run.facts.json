@@ -368,6 +368,7 @@
             {
               "setting": "starting-water-level",
               "prescribedValues": [
+                "medium",
                 "high"
               ],
               "ran": "high",
@@ -401,6 +402,7 @@
             {
               "setting": "starting-water-level",
               "prescribedValues": [
+                "medium",
                 "high"
               ],
               "ran": "high",
@@ -434,6 +436,7 @@
             {
               "setting": "starting-water-level",
               "prescribedValues": [
+                "medium",
                 "high"
               ],
               "ran": "high",

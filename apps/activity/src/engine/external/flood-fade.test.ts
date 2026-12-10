@@ -97,11 +97,13 @@ describe("FD1 holdings: the starters the student holds now", () => {
 });
 
 describe("FD1 switch", () => {
-  it("fade=1, in no defaults profile", () => {
+  // Named edit (plan 020 unit AP2, the owner's round 2: "put `fade=1` in flood's profile"): was "fade=1, in no defaults
+  // profile", with every profile asserted not to contain "fade".
+  it("fade=1, in flood's defaults profile only", () => {
     expect(FADE_PARAM).toBe("fade");
     expect(fadeOn("?fade=1")).toBe(true);
     expect(fadeOn("?fade=0")).toBe(false);
     expect(fadeOn("")).toBe(false);
-    for (const rows of Object.values(DEFAULTS_PROFILE)) expect(rows.map(([k]) => k)).not.toContain("fade");
+    for (const [sim, rows] of Object.entries(DEFAULTS_PROFILE)) expect([sim, rows.some(([k, v]) => k === "fade" && v === "1")]).toEqual([sim, sim === "flooding-model"]);
   });
 });

@@ -58,8 +58,9 @@ describe("coverage of the code's moves", () => {
     expect(new Set(MOVES.map((m) => m.id)).size).toBe(MOVES.length);
     for (const n of MOVES_NOT_BUILT) expect(byId.has(n.id)).toBe(false);
   });
-  it("every action type (35) has its entry, with ACTION_SPECS' tier; every action named anywhere is in the vocabulary", () => {
-    expect(ACTION_TYPES).toHaveLength(35);
+  // Plan 021 T2 (changeMyMind) and plan 020 FR2 (caption) each added one: 37 (merge of fr2 into flood-engine).
+  it("every action type (37) has its entry, with ACTION_SPECS' tier; every action named anywhere is in the vocabulary", () => {
+    expect(ACTION_TYPES).toHaveLength(37);
     for (const t of ACTION_TYPES) expect(byId.get(`action:${t}`)?.tier).toBe(ACTION_SPECS[t].tier);
     for (const m of MOVES) for (const a of m.actions) expect(ACTION_TYPES as readonly string[]).toContain(a);
   });
@@ -80,7 +81,8 @@ describe("coverage of the code's moves", () => {
   });
   it("every family action (a sibling or siblings parameter) has a sibling entry and is used by a family move", () => {
     const family = ACTION_TYPES.filter((t) => Object.keys(ACTION_SPECS[t].params).some((p) => p === "sibling" || p === "siblings" || p === "signs"));
-    expect(family).toHaveLength(10);
+    // Plan 021, unit T2: eleven (changeMyMind added; it is used by the move script:change-my-mind-demo).
+    expect(family).toHaveLength(11);
     for (const t of family) {
       expect(byId.get(`action:${t}`)?.who).toBe("sibling");
       expect(MOVES.some((m) => m.kind !== "action" && m.actions.includes(t)) || ["lowerSigns", "raiseSign", "changeSign"].includes(t)).toBe(true);
@@ -99,7 +101,9 @@ describe("coverage of the code's moves", () => {
     // Unit M2 (owner's G2 marks, 2026-12-07; was ["tour", "claims-demo", "tour-a1p7", "tour-a2p1", "tour-a2p6",
     // "tour-a3p4", "tour-a4p5", "tour-a4p7", "tour-a5p2", "tour-a5p4", "tour-a5p5"]): 3a B, only the pages with something
     // new against the page before have a tour; APPROVED.
-    expect(Object.keys(floodAdapter.scripts ?? {})).toEqual(["tour", "claims-demo", "tour-a1p7", "tour-a2p6", "tour-a4p5", "tour-a5p5"]);
+    // Plan 021, unit OX5 (named edit; was ending "tour-a5p5"): + "tour-open" (OX-D14 (a)), behind tour=1; whether it gets a
+    // `tour:open` move in claim-moves.ts is open, as for flood's other page tours.
+    expect(Object.keys(floodAdapter.scripts ?? {})).toEqual(["tour", "claims-demo", "tour-a1p7", "tour-a2p6", "tour-a4p5", "tour-a5p5", "tour-open"]);
   });
 });
 
@@ -130,6 +134,12 @@ describe("each entry's shape", () => {
       const sims = m.where.map((w) => w.sim);
       if (t === "operate") {
         expect(sims).toEqual([]);
+        continue;
+      }
+      // Named edit (plan 020, unit FR2): a caption is drawn only by flood's page tours (its caption table), never
+      // dispatched, so its entry names flood's four tour pages only.
+      if (t === "caption") {
+        expect(m.where).toEqual([{ sim: "flooding-model", pages: ["a1p7", "a2p6", "a4p5", "a5p5"] }]);
         continue;
       }
       const capable = (CAPABILITY_NEEDS[t] ?? []).every(floodHas) && !(floodReadOnlyCamera && (t === "view" || t === "restoreView"));

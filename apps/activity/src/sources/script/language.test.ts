@@ -242,6 +242,8 @@ function samples(type: ActionType): Action[] {
       case "enum": return [...spec.values];
       // Plan 008, unit A1: the family's kinds.
       case "idea": return ["ST-W-001", "idea-12"];
+      // Plan 020, unit FR2 (named edit: a new parameter kind, `caption`'s row; was no case for it).
+      case "wordingRow": return ["W-FR-a1p7-aff-2", "W1-why-prompt"];
       case "record": {
         let recs: Record<string, unknown>[] = [{}];
         for (const [n, f] of Object.entries(spec.fields)) recs = recs.flatMap((r) => variants(f).map((v) => ({ ...r, [n]: v })));

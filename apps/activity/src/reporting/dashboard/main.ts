@@ -7,7 +7,8 @@
 // missed, and re-runs the reporting pipeline over the whole record whenever it changed. It writes nothing, appends
 // nothing and dispatches nothing; it makes no network request.
 import { readCtRuleSet } from "@hazbot/reporting";
-import rulesJson from "../../../../../packages/reporting/rules/ct-rules-2.json";
+// Plan 020, unit RS3: rule set 3 (rule set 2 plus the rules the owner approved on 2026-12-09).
+import rulesJson from "../../../../../packages/reporting/rules/ct-rules-3.json";
 import { evidencePrefix } from "../../evidence/store";
 import { buildDashboard } from "./model";
 import { isDashboardSim } from "./pipeline";

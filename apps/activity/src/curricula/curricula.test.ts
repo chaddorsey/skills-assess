@@ -27,9 +27,11 @@ describe("the curricula against the tables they replaced", () => {
 
   // Plan 019, unit F6 (orchestrator-named edit, 2026-12-07). Was: it("only wildfire's curriculum has a page order, ...")
   // with flood's pageOrder toBeUndefined(). F6 gives flood the nine-page order (PROPOSED, behind nextpage=1).
-  it("wildfire's page order is Concord's a2p3, a2p4, a2p5; flood's is its nine pages; Connected Bio has none", () => {
+  // Plan 020, unit PA3 (named edit; was flood's nine pages): a4p7 and a5p4 are retired into a4p5 and a5p5
+  // (contracts FLOOD_RETIRED_PAGES), so flood's order is the seven pages served.
+  it("wildfire's page order is Concord's a2p3, a2p4, a2p5; flood's is its seven pages served (PA3); Connected Bio has none", () => {
     expect(curriculumOf("wildfire-model")!.pageOrder).toEqual(["a2p3", "a2p4", "a2p5"]);
-    expect(curriculumOf("flooding-model")!.pageOrder).toEqual(["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a4p7", "a5p2", "a5p4", "a5p5"]);
+    expect(curriculumOf("flooding-model")!.pageOrder).toEqual(["a1p7", "a2p1", "a2p6", "a3p4", "a4p5", "a5p2", "a5p5"]);
     expect(curriculumOf("connected-bio-spaces")!.pageOrder).toBeUndefined();
   });
 

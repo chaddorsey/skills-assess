@@ -15,6 +15,7 @@ import type {
 import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
 import { contextLinkProblem, contextProblem, orderedContext } from "./context";
+import { cmmTurnLinkProblem, cmmTurnProblem, orderedCmmTurn } from "./cmm";
 import { noteLinkProblem, noteProblem, orderedNote } from "./note";
 import { orderedQuestion, questionProblem } from "./question";
 import { claimEntryLinkProblem, claimEntryProblem, orderedClaimEntry, thinkingClaimLinkProblem, thinkingClaimProblem } from "./claims";
@@ -239,6 +240,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = contextProblem(draft) ?? contextLinkProblem(draft, log);
       if (problem !== null) throw new Error(`context entry refused: ${problem}`);
       return orderedContext(draft);
+    }
+    if (draft.kind === "cmm-turn") {
+      // Plan 024, CM1: a "Change my mind" turn, malformed or naming no counterclaim posing of its statement, is refused
+      // before it takes a seq (cmm.ts). No assistance stamp.
+      const problem = cmmTurnProblem(draft) ?? cmmTurnLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`cmm-turn entry refused: ${problem}`);
+      return orderedCmmTurn(draft);
     }
     if (draft.kind === "rationale") {
       // Plan 018, I1: a malformed reply to "Why?", or one following no stance or opening answer (or the wrong

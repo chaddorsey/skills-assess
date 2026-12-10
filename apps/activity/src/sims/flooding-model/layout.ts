@@ -51,6 +51,11 @@ export interface FloodLayout extends SimLayout {
   // over `reachControls` for bar controls; `reachControls` still applies to
   // flood's other controls (its tabs).
   readonly standAboveBar: true;
+  // Plan 024, unit CM1 (CM-D9; plan 021's Amendment 4 item 3: "centred, it covers the lower-left of flood's graph
+  // panel"): the "Change my mind" table stands in the frame's left half, centred at a quarter of its width, and the
+  // whole set-up (sibling, table, sign) is kept left of the frame's middle, where flood's side panel (the graph) begins
+  // (the panel is a fixed right half, FLOOD section 5). A constant: the owner may change it (CM-Q4).
+  readonly familyTable: { readonly centre: number; readonly right: number };
 }
 
 export const floodLayout: FloodLayout = {
@@ -59,6 +64,7 @@ export const floodLayout: FloodLayout = {
   reachPoints: true,
   reachControls: true,
   standAboveBar: true,
+  familyTable: { centre: 0.25, right: 0.5 },
 };
 
 export interface FloodSurface {

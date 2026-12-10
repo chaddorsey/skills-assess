@@ -268,7 +268,9 @@ test("6. the Lab A2P5 (its profile, triads=1): refused before a completed run; a
   test.setTimeout(LOAD_MS + 240_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(LAB, { waitUntil: "commit" });
+  // Named edit (plan 024, AP4's finding 3): the Lab's profile no longer carries drafts=1 (since PA2), and the Lab's
+  // triads are proposed, shown only with drafts=1; this test is about the dispute button, so it asks for drafts itself.
+  await page.goto(`${LAB}&drafts=1`, { waitUntil: "commit" });
   await expect(page.frameLocator(SIM).locator("#interactive")).toHaveAttribute("data-connected", "1", { timeout: LOAD_MS });
   await expect(button(page)).toBeVisible({ timeout: 60_000 });
   await page.waitForFunction(() => !!(window as any).__hazbot?.triads || !!(window as any).__hazbot?.triadsRefused, undefined, { timeout: 600_000 });

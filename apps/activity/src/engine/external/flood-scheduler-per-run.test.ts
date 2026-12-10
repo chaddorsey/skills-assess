@@ -152,9 +152,15 @@ describe("the page's own claims before repeats (fix 4)", () => {
     expect(floodClaimIsRepeat("ST-F-042", "a5p2")).toBe(true);
     expect(floodClaimIsRepeat("ST-F-005", "a2p1")).toBe(false);
     expect(floodClaimIsRepeat("ST-F-001", "a2p1")).toBe(false);
-    expect(floodClaimIsRepeat("ST-F-020", "a4p7")).toBe(true);
-    expect(floodClaimIsRepeat("ST-F-015", "a5p4")).toBe(true);
-    expect([floodClaimOrder("ST-F-042", "a1p7"), floodClaimOrder("ST-F-005", "a2p1"), floodClaimOrder("ST-F-023", "a4p7")]).toEqual([0, 0, 0]);
+    // Plan 020, unit PA3 (named edit; was ST-F-020 a repeat on a4p7, ST-F-015 a repeat on a5p4, ST-F-023 own on a4p7):
+    // a4p7 and a5p4 are retired into a4p5 and a5p5, and the statements' pages name the survivor. ST-F-020 (a4p5, a4p7)
+    // is now a4p5's alone, so own there; ST-F-015 (a3p4, a5p5) is a repeat on a5p5; ST-F-023 is own on a4p5; a retired
+    // id is no statement's page, so nothing is the page's there.
+    expect(floodClaimIsRepeat("ST-F-020", "a4p5")).toBe(false);
+    expect(floodClaimIsRepeat("ST-F-015", "a5p5")).toBe(true);
+    expect(floodClaimIsRepeat("ST-F-020", "a4p7")).toBe(false);
+    expect([floodClaimOrder("ST-F-042", "a1p7"), floodClaimOrder("ST-F-005", "a2p1"), floodClaimOrder("ST-F-023", "a4p5"), floodClaimOrder("ST-F-020", "a4p5")]).toEqual([0, 0, 0, 0]);
+    expect(floodClaimOrder("ST-F-023", "a4p7")).toBe(1);
     expect([floodClaimOrder("ST-F-042", "a2p1"), floodClaimOrder("ST-F-001", "a2p1"), floodClaimOrder("ST-F-999", "a2p1")]).toEqual([1, 1, 1]);
     // A page not in the activity order (the open page's views): no reordering.
     expect([floodClaimOrder("ST-F-042", "open:past"), floodClaimOrder("ST-F-001", "open:present")]).toEqual([0, 0]);
@@ -205,8 +211,10 @@ describe("the scaffold (createFloodScaffold's defaults: per run, own claims firs
   // heavy / long / medium with no levees, run 2 the same with levees on the Retirement Village bank. Run 2's natural
   // end raises cards for ST-F-019 (a4p5 only: not a4p7's), ST-F-020 (a4p5, a4p7: a repeat), ST-F-023 (a4p7: own) and
   // ST-F-030 (a5p5: not a4p7's), in that order.
+  // Plan 020, unit PA3 (named edit; was the record on a4p7): a4p7 is retired into a4p5, so a4p7's instruction runs
+  // (heavy, long, medium; no levees, then levees on the other bank) are played on the combined page a4p5.
   const a4p7 = (): EvidenceEntry[] => {
-    const r = new LiveRecord("a4p7", "pa1-scaffold");
+    const r = new LiveRecord("a4p5", "pa1-scaffold");
     const map = FLOOD_LEVEE_BANKS.find((m) => m.period === "present")!;
     const bank1 = map.segments.filter((x) => x.bank !== map.segments[0]!.bank).slice(0, 3).map((x) => ({ x: x.cellX / map.gridWidth, y: x.cellY / map.gridHeight, segmentIndex: x.segmentIndex }));
     const series = curveSeries({ from: 64, peakHour: 95, until: 162, peak: 1393 }, 337);
@@ -227,12 +235,15 @@ describe("the scaffold (createFloodScaffold's defaults: per run, own claims firs
     return x.decisions.filter((d) => d.candidate.card && d.candidate.triggerSeq > start2).map((d) => `${d.candidate.claim} ${d.outcome}${d.why ? `: ${d.why}` : ""}`);
   };
 
+  // PA3 (named edit; was on a4p7, where ST-F-023 was own and ST-F-019, 020, 030 repeats, so ST-F-023 went first by
+  // default): on the combined a4p5 all four are the page's own claims, so the default keeps the order raised, as
+  // ownClaimsFirst: false does. Own-before-repeat itself is pinned on a2p1 and a5p2 above.
   it("replayFloodScaffold orders the page's own claim first by default; ownClaimsFirst: false keeps the order raised", () => {
     const es = a4p7();
     expect(runTwoCards(replayFloodScaffold(es), es)).toEqual([
-      "ST-F-023 delivered",
-      "ST-F-019 suppressed: budget: one card already this run",
+      "ST-F-019 delivered",
       "ST-F-020 suppressed: budget: one card already this run",
+      "ST-F-023 suppressed: budget: one card already this run",
       "ST-F-030 suppressed: budget: one card already this run",
     ]);
     expect(runTwoCards(replayFloodScaffold(es, { ownClaimsFirst: false }), es)).toEqual([

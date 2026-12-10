@@ -712,29 +712,12 @@ body {
   min-height: 254px;
 }
 
-/* The open models' legend, a row of words over the graph. The four colours are upstream's page
-   colours, as fallbacks until ER8 defines the series tokens. */
+/* The open models had a row of coloured words over the graph (upstream's `#graph-legend`). It was
+   removed from the two pages on 2026-12-10 (the owner's instruction): since ER8 every chart draws
+   its own legend, in the series tokens' colours, and the pages named their series twice. The
+   element stays in the two pages, empty and `hidden`. */
 #graph-legend {
-  display: flex;
-  gap: 14px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-#graph-legend .grass {
-  color: var(--er-series-grass, #00aa00);
-}
-
-#graph-legend .rabbit {
-  color: var(--er-series-rabbits, #9999bb);
-}
-
-#graph-legend .hawk {
-  color: var(--er-series-hawks, #a31f05);
-}
-
-#graph-legend .fox {
-  color: var(--er-series-foxes, #deb709);
+  display: none;
 }
 
 .er-chart {
