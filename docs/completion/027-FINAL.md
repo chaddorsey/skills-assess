@@ -151,3 +151,10 @@ No id is `none` in `replay` or `replayRewind`. `replayCheckpoints` is false on `
 - A record made by this branch loaded by code from before it: an older replayer ignores `start.gaussian` and would
   replay such a record inexactly where the draw matters. Records saved under plan 025 load and replay on this branch.
 - No student-facing wording was added or approved; draft content is shown only with `drafts=1`.
+
+## `main` moved while this plan ran
+
+At the close, `main` in `/Users/chaddorsey/Dropbox/dev/hazbot` is at `0576e4bc` (the merge of
+`evolution-readiness-shared-edits`, plan 026), not at `22c8193e` where this branch was made. That merge was not made
+by this plan's work. Nothing here was measured against `0576e4bc`: the merge of `evolution-readiness-after-reset` into
+`main` has not been tried, conflicts were not checked, and the gates and browser runs above are of this branch alone.
