@@ -811,6 +811,11 @@ export const CLAIM_CARDS_CSS = `
   margin: 0;
   padding: 0;
 }
+/* NB2 (owner's report 2026-12-10): one column that is the list's own width, never its widest item's min-content, so
+   nothing in the notebook is ever wider than its page (a grid item's automatic minimum is its min-content width). */
+.claim-pinned, .claim-list, .claim-past-list, .claim-subq-list, .claim-subq-claims, .claim-marks, .claim-edit {
+  grid-template-columns: minmax(0, 1fr);
+}
 .claim-pinned[hidden], .claim-list[hidden], .claim-past[hidden], .claim-subqs[hidden], .claim-chips[hidden], .claim-marks[hidden],
 .claim-card [hidden], .claim-subqs [hidden] {
   display: none !important;
@@ -914,8 +919,13 @@ export const CLAIM_CARDS_CSS = `
   display: flex;
   align-items: baseline;
   gap: 6px;
+  overflow-wrap: anywhere;
   font: 400 13px/1.3 var(--nb-hand, cursive);
   color: #1a5fb4;
+}
+/* NB2: the student's words beside a Detach wrap anywhere; the button's own word does not. */
+.claim-mark > button, .claim-subq-claim > button {
+  overflow-wrap: normal;
 }
 .claim-actions, .claim-attach-row {
   display: flex;
@@ -959,11 +969,14 @@ export const CLAIM_CARDS_CSS = `
 }
 .claim-attach-label {
   display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
   align-items: center;
   gap: 4px;
   font: 400 14px/1.2 var(--nb-hand, cursive);
 }
 .claim-attach-target, .claim-edit-run {
+  min-width: 0;
   max-width: 100%;
   font: 400 12.5px/1.3 system-ui, sans-serif;
 }
@@ -1020,6 +1033,7 @@ export const CLAIM_CARDS_CSS = `
 }
 .claim-subq {
   padding: 4px 8px;
+  overflow-wrap: anywhere;
   border-left: 3px solid #1a5fb4;
   background: rgba(26, 95, 180, 0.05);
 }
