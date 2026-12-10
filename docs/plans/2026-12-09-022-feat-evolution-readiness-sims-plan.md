@@ -570,7 +570,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     with the first differing tick and the draw site; the incarnation is listed `reproducible: false`
     in `incarnations.json`; later units do not depend on it (gate D is what guards the models).
 
-### [ ] ER4 — graph read, regions, pointing (Opus 5.5; one browser run) · parallel with ER5
+### [x] ER4 — graph read, regions, pointing (Opus 5.5; one browser run) · parallel with ER5
 
 - **Files:** `packages/contracts/src/sims/evolution-readiness.ts` (`ER_REGION_NAMES`,
   `ER_GRAPH_SERIES`), `packages/contracts/src/actions.ts`; `packages/sim-host/src/sims/
