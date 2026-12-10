@@ -667,7 +667,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     output is in the note.
   - Browser: `er-shell` and `er-actions` pass UNEDITED; shots in `docs/completion/022-ER8-shots/`.
 
-### [ ] ER9 — sheets and documents (Sonnet 5.5; no browser)
+### [x] ER9 — sheets and documents (Sonnet 5.5; no browser)
 
 - **Files:** `docs/completion/022-sheets/index.html` and its images (made by `scripts/er-sheets.mjs`
   from `022-ER1-shots/`, `022-ER8-shots/` and the sprites); `docs/sims/README.md` (a section "State
