@@ -196,7 +196,9 @@ test("cmm=1 on a2p1 (1440 x 900): a reload during a session brings the table bac
   if (!conceded) await page.getByTestId("cmm-close").click();
   await expect(page.getByTestId("cmm-panel")).toHaveCount(0, { timeout: 60_000 });
   await expect.poll(async () => (await tables(page)).every((t) => t === null), { timeout: 60_000, intervals: [500] }).toBe(true);
-  expect(await h<any>(page, "cmm.status")).toBeNull();
+  // Plan 024, CM2 follow-up (2026-12-09, named edit): the table goes when its pack-up ends, but the session ends only
+  // when the sibling's leave (pack-up, then the chick's fade-out) completes, so the status is polled, not read once.
+  await expect.poll(async () => (await h<any>(page, "cmm.status")) === null, { timeout: 60_000, intervals: [250] }).toBe(true);
   await page.screenshot({ path: new URL("03-a2p1-1440-finished.png", SHOTS).pathname });
   const final = await record(page);
   const turns = final.filter((e) => e.kind === "cmm-turn" && e.posedSeq === status.posedSeq);
