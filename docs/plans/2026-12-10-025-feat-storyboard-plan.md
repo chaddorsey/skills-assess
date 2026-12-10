@@ -133,3 +133,34 @@ need a record entry.
 - **SB-Q2.** Should storyboard edits be written to the record for reporting? Best guess: later.
 - **SB-Q3.** Replay of a run from another page (SB-D12). Best guess: disabled for now.
 - **SB-Q4.** Put `storyboard=1` in flood's profile once the words are approved. Best guess: yes.
+
+## Amendment 1 (the owner, 2026-12-10): every simulation's views, and a card captures a moment
+
+The owner, verbatim:
+
+> Those are good guesses -- note that we want this for wildfire and evolution readiness too, so the views an artifact
+> card can show need to encompass them as well. For wildfire, it may be the map and the graph. For evolution
+> readiness, it may be any of a number of graphs, or all the graphs in a multi-view, or the model view. For Flood, it
+> may also be a Lab model. The artifact card view can come from any point in the run, so there needs to be an
+> affordance to skim the run and select the moment the artifact card will capture -- if it doesn't make sense to add
+> that skimming in the run cards as they sit in the notebook, we can add an affordance to replays that are triggered
+> from notebook run cards that allows the user to "Create a card from this moment" when the replay is paused.
+
+The best guesses are confirmed ("Those are good guesses"). What changes:
+
+- **SB-D15. Views come from the simulation, never from the storyboard.** A simulation gives its runs' views through one
+  provider (a `storyViews` member beside its run-card face): a list of `RunView`s per saved item. The storyboard
+  names no view kind. Providers to build:
+  - **flood:** the graphs (area, gauges) and the map pictures;
+  - **flood's Lab companion runs:** the Lab model picture and its graph;
+  - **wildfire:** the map picture and the graph;
+  - **evolution readiness:** each graph, "all graphs" as one multi-view, and the model view. That simulation is built in another session (plans 022 and 023, branch `evolution-readiness`); this plan documents the provider interface so it can supply one.
+- **SB-D16. A card captures a moment.** `ArtifactBlock.moment` (types.ts) is in the run's own time steps.
+  - **Graphs** mark the moment (a line and the value there). A slider on the artifact card skims the run for graph views (`RunSource.timeline`).
+  - **Model and map pictures at an arbitrary moment come from the replay** (the owner's second option). A replay started from a storyboard run card shows **"Create a card from this moment"** while paused. It takes the picture of the model as it stands (the same mechanism as the pictures at the peak and at the end), keeps it in the content store, and adds an artifact card at that moment to the page the run card is on. The storyboard then slides back in.
+  - Rejected: skimming the model inside the run card itself. The model's pictures exist only where the simulation is running or replaying.
+- **Contract:** `ArtifactBlock.moment?`, `RunView.render(host, at?)`, `RunSource.timeline?` (all optional, additive).
+- **Units:**
+  - SB-B and SB-D take the additive fields now.
+  - **SB-F** (after A–D merge, beside SB-E): the provider member and flood's, Lab's and wildfire's providers; the moment slider; "Create a card from this moment" in the replay.
+- **Words added:** "Create a card from this moment" (the owner's own words), and the moment label.

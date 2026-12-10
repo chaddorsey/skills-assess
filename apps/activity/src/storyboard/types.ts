@@ -35,6 +35,9 @@ export interface ArtifactBlock {
   readonly views: readonly [ViewId] | readonly [ViewId, ViewId];
   readonly flipped: boolean;
   readonly annotations: readonly (readonly Shape[])[];
+  // Plan 025 amendment 1: the moment of the run the card captures, in the run's own time steps (flood: hours from
+  // the start), or absent/null for the whole run (graphs whole; pictures at the peak / the end).
+  readonly moment?: number | null;
 }
 export type CardBlock = ClaimBlock | RunBlock | ArtifactBlock;
 export type Block = TextBlock | CardBlock;
@@ -55,7 +58,9 @@ export interface ClaimSource {
   // Where it was made, in shown words ("Activity 5, page 5"), or "".
   readonly where: string;
 }
-export interface RunView { readonly id: ViewId; readonly label: string; render(host: HTMLElement): void }
+// `render` draws the view to fill `host`. Amendment 1: with `at` (a moment, in the run's time steps) a graph marks
+// that moment (a vertical line and the value there); a view that cannot show a moment ignores it.
+export interface RunView { readonly id: ViewId; readonly label: string; render(host: HTMLElement, at?: number | null): void }
 export interface RunSource {
   readonly item: string;
   // "Run 5, Activity 5, page 5".
@@ -66,6 +71,9 @@ export interface RunSource {
   // Every primary visual of the run, main graph first. `render` draws it to fill `host` (any size, no fixed px).
   readonly views: readonly RunView[];
   readonly canReplay: boolean;
+  // Amendment 1: the run's length in its time steps and the shown word for one ("hour"), for a moment's label and a
+  // skimming control; absent when the run has no timeline to skim.
+  readonly timeline?: { readonly steps: number; readonly unit: string };
 }
 export interface StorySources {
   claims(): readonly ClaimSource[];
