@@ -14,6 +14,9 @@ export const MOMENT_WORDS: StoryWords = {
   // The owner's own words (Amendment 1).
   "W-SB-create-from-moment": "Create a card from this moment",
   "W-SB-moment-failed": "The picture could not be taken. Try again.",
+  // The item's own picture of a simulation with no run-card face (storyboard/views.ts: wildfire's map; the Lab's model).
+  "W-SB-view-map": "Map",
+  "W-SB-view-model": "Model",
 };
 
 export const momentKey = (item: string, step: number): string => `${item}#moment:${step}`;

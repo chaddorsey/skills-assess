@@ -15,7 +15,7 @@ import type { RunCardFace, RunCardFaceFacts, RunCardGraph } from "../evidence/ru
 import { deriveRunCores } from "../evidence/runs";
 import { shelf } from "../evidence/saved";
 import { RUN_CARD_WORD_IDS, peakKey, runCardWords, seriesPaths, tickLabel, xOf, yOf, type PlotBox } from "../features/run-cards";
-import { runLifecycleOf, runRecordOf, type RunsSim } from "../features/run-record";
+import { runLifecycleOf, runRecordOf, type Graph, type RunsSim } from "../features/run-record";
 import { cardModel, runEndOf, savedPageLabel, type ShelfStory } from "../features/saved-runs";
 import type { ClaimSource, RunSource, RunView, StorySources, StoryWords, ViewId } from "./types";
 import { ADD_WORDS } from "./add-button";
@@ -59,6 +59,10 @@ export interface StorySourcesOptions {
   // press stores the picture (storyboard/moments.ts) and calls this with the item, the moment (the run's own time
   // step: flood's hour) and the new view's id (`picture:moment:<step>`, now among the run's views).
   readonly onCreateFromMoment?: (c: { item: string; moment: number; view: ViewId }) => void;
+  // SB-F: the views of a companion frame's items, by the frame (its simulation's key, `saved.frame`): an item saved in
+  // a frame with a provider here is among `runs()` (SB-D left every frame item out); one without stays out. Flood's
+  // curriculum gives `{ lab: labStoryViews }` (storyboard/views.ts). The page's own face is never read for them.
+  readonly frameViews?: Readonly<Record<string, StoryViewsProvider>>;
 }
 
 // Amendment 1: the seam a simulation supplies its views through. Given what the sources read of one saved item, it
@@ -70,6 +74,9 @@ export interface StoryViewsInput {
   // The stored pictures (content store), null where none.
   // SB-F: `moments`, the pictures a replay took at a moment, ascending by step (storyboard/moments.ts).
   readonly pictures: { readonly peak: string | null; readonly end: string | null; readonly moments?: readonly MomentPicture[] };
+  // SB-F: the shelf card's own graph (features/saved-runs.ts `cardModel`: its simulation's `card.outcome.graph`;
+  // wildfire's area burned per zone), or null; read with no end state (the sources never read the `state` piece).
+  readonly cardGraph?: Graph | null;
   // Whether the item is a run that ended by itself (its own picture is then "At the end", else "At the pause").
   readonly finished: boolean;
   // The face's words (approved rows W-NB-rc-*), or null when they may not be shown.
@@ -294,12 +301,13 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
       });
   };
 
-  const onShelf = (entries: readonly EvidenceEntry[]): SavedEntry[] => [...shelf(entries)].reverse().filter((s) => s.frame === undefined);
+  const frameViews = o.frameViews ?? {};
+  const onShelf = (entries: readonly EvidenceEntry[]): SavedEntry[] => [...shelf(entries)].reverse().filter((s) => s.frame === undefined || Object.hasOwn(frameViews, s.frame));
 
   const runOf = (entries: readonly EvidenceEntry[], saved: SavedEntry): RunSource => {
     const model = cardModel(entries, saved, null, { loadSeq: 0, liveStartedSeq: null, pageLabel, timeOf: (at) => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), sim: o.sim });
     let facts: RunCardFaceFacts | null = null;
-    if (face && faceWords) {
+    if (face && faceWords && saved.frame === undefined) {
       const end = saved.itemKind === "run" ? runEndOf(entries, saved.startedSeq, runLifecycleOf(o.sim)) : null;
       try {
         facts = face.facts({ entries, saved, endSeq: end && end.kind !== "open" ? end.endSeq : null, pageParams: pageParams(saved.page), word: faceWords.word });
@@ -309,7 +317,8 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
     }
     load(saved.item);
     const pics = pictures.get(saved.item) ?? { peak: null, end: null, moments: [] };
-    const shown = viewsOf({ saved, facts, pictures: pics, finished: model.status === "finished", faceWord: faceWords ? faceWords.word : null, word, ...(o.doc ? { doc: o.doc } : {}) });
+    const provider = saved.frame !== undefined ? frameViews[saved.frame]! : viewsOf;
+    const shown = provider({ saved, facts, cardGraph: model.graph, pictures: pics, finished: model.status === "finished", faceWord: faceWords ? faceWords.word : null, word, ...(o.doc ? { doc: o.doc } : {}) });
     return {
       item: saved.item,
       label: model.pageLabel ? `${model.title}, ${model.pageLabel}` : model.title,

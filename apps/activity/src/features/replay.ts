@@ -78,7 +78,7 @@
 // The first half of the file is pure (no DOM, no clock) and is what the unit
 // tests cover; the mounted half follows.
 import type { EvidenceDraft, EvidenceEntry, ReplayCheckedEntry, ReplayResult, SavedEntry } from "@hazbot/contracts";
-import { createCapture, createReachIn, type Bridge, type Replayer, type ReplayCheckpoint } from "@hazbot/sim-host";
+import type { Bridge, Replayer, ReplayCheckpoint } from "@hazbot/sim-host";
 import type { ContentStore } from "../evidence/content";
 import { browserEngine, sameEngine, type BrowserEngine } from "../evidence/digest";
 import { createReplayFrame } from "../sim-frame";
@@ -469,8 +469,11 @@ export interface ReplayOpenOptions {
 
 // The default capture of a replay frame: sim-host's `createCapture` (one frame callback of the iframe's own
 // requestAnimationFrame, copied and encoded inside it; K7, V0's method) over the replay frame, registered at the press
-// (the replay frame has no LARA host and so says no hello).
-export function captureReplayFrame(frame: HTMLIFrameElement): Promise<string | null> {
+// (the replay frame has no LARA host and so says no hello). Loaded at the press: the package's index also loads the
+// LARA host, which needs a window, and this module runs in node too (the replay script, the unit tests). The press's
+// task continues here after the import; `take` is still called from a task, never from a frame callback.
+export async function captureReplayFrame(frame: HTMLIFrameElement): Promise<string | null> {
+  const { createCapture, createReachIn } = await import("@hazbot/sim-host");
   const capture = createCapture(createReachIn(frame));
   capture.register();
   return capture.take().then(
