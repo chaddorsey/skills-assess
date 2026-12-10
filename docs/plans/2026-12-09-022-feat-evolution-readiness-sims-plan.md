@@ -677,7 +677,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
   art group; `docs/sims/README.md` names the key, the two lock entries, the three patches, the shell,
   the art folder and what is absent (K11); gates.
 
-### [ ] ER10 — close (Fable 5.2, the orchestrator; the one full browser run)
+### [x] ER10 — close (Fable 5.2, the orchestrator; the one full browser run)
 
 - **Done when:** on the final commit, one queue run with `GROUP=1` of `er-shell`, `er-contract`,
   `er-boots`, `er-seeded`, `er-actions`, and UNEDITED `sim-boots`, `flood-boots`, `cbio-boots`,
