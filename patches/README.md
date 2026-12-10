@@ -120,6 +120,7 @@ inventory `docs/sims/evolution-readiness/INVENTORY.md`). Unit ER0 (2026-12-09) w
 |---|---|---|
 | `0001-no-own-logging.patch` | Removes, from the three dam models, the block at the end of each `window.onload` that opened the iframe-phone endpoint a second time (`phone.initialize()` after the library's `ui/interactive` had) and posted `log` messages of its own ('Model Start', 'Model Stop', 'Model Reset' — twice each in the reverse model, which registered two sets of listeners —, 'Build Dam' / 'Remove Dam', 'Add Plants', 'Add Rabbits', 'Use Magnifying Glass' by toolbar position, 'Add Highlight', 'Remove Highlight') and wrote them to the console. Deletions only (113 lines); nothing else in the models changes. Our shell logs every incarnation with one vocabulary (plan 022 K8, `apps/activity/src/sims/evolution-readiness/shell/log.js`) | `interactives/models/dam-plants.coffee`, `dam-plants-rabbits.coffee`, `dam-plants-rabbits-reverse.coffee` |
 | `0002-redrawn-organisms.patch` | Every organism image is one of ours (plan 022 K12; `assets/evolution-readiness/sprites/`, copied by the build to `images/agents/`). In the ten species files: image `path`, `scale`, `anchor`, `position`; `animations` for the rabbits, the fox and the hawk (atlas frames `<art id>-<animation>-<i>`); `imageProperties` (the side-view animals flip to face the way they move, the hawk turns). In the models: the add buttons' `imagePath` and the paths in the `preload` lists (and three paths added to `grass-rabbits-variation`'s list: the rabbits' atlases, which that model, not passing its rabbit species to the preloader, never loaded), nothing else. No trait, def, rule, `useIf` or message changes; gate D's dumps of the species are byte-identical | `interactives/species/*.coffee` (10), `interactives/models/*.coffee` (20) |
+| `0003-redrawn-environments.patch` | Every background is one of ours (plan 022 K12; `assets/evolution-readiness/sprites/`, copied by the build to `images/environments/`). In the environment files: `imgPath` and `winterImgPath`. In the models: the paths in the `preload` lists and in the `setBackground` and `_updateMountains` calls (`dam-<year>`, `dam-rv-<year>`, `snow-<n>`, `mountains-<n>`). No grid, season, barrier, rule or message changes; gate D's dumps of the environments are byte-identical | `interactives/environments/*.coffee` (11), `interactives/models/*.coffee` (10) |
 
 Unit ER2 (2026-12-09, `docs/completion/022-ER2.md`) wrote `0001`, formatted with `git format-patch -1 -N --no-stat
 --no-signature` from a commit made under the fixed identity and date, and renamed to its K6 name. HEAD with the series
@@ -128,6 +129,10 @@ Unit ER2 (2026-12-09, `docs/completion/022-ER2.md`) wrote `0001`, formatted with
 Unit ER6 (2026-12-09, `docs/completion/022-ER6.md`) wrote `0002` the same way. HEAD with the series (0001, 0002)
 applied: `7c73e06d9e86f95d515dbe96d3613063cf90abf4` (two syncs on 2026-12-09 gave this sha both times). The shell's
 build string counts the patches (`shell/log.js` `PATCH_COUNT`, now 2).
+
+Unit ER7 (2026-12-09, `docs/completion/022-ER7.md`) wrote `0003` the same way. HEAD with the series (0001, 0002,
+0003) applied: `3d1096499a461a430cf62ca8c4d4340c7c436adc` (two syncs on 2026-12-09 gave this sha both times);
+`PATCH_COUNT` is 3.
 
 Plan 022's K6 names the only three patches this series may hold; each is written in the unit named:
 

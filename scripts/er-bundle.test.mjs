@@ -40,7 +40,11 @@ const noUpstream = (under) => {
 const allExist = (re) => {
   const found = strings(['.js'], re);
   assert.ok(found.length > 0, 'no such string in the bundle at all');
-  const missing = found.filter(({ s }) => !/[#{+]/.test(s) && !existsSync(path.join(BUNDLE, s))).map(({ s, in: f }) => `${s} (in ${f})`);
+  // A string with no extension is the start of a path a model completes (`"images/environments/dam-" + n + ".png"`):
+  // some bundle file must begin with it.
+  const files = walk(BUNDLE).map((p) => path.relative(BUNDLE, p));
+  const there = (s) => (/\.[a-z]+$/.test(s) ? existsSync(path.join(BUNDLE, s)) : files.some((f) => f.startsWith(s)));
+  const missing = found.filter(({ s }) => !there(s)).map(({ s, in: f }) => `${s} (in ${f})`);
   assert.deepEqual([...new Set(missing)], []);
 };
 
@@ -52,3 +56,13 @@ test('the list of upstream images has 131 entries, some under each of agents/, e
 
 test('ER6: no bundle file is an upstream agent image', { skip }, () => noUpstream('agents/'));
 test('ER6: every images/agents/… string in the bundle\'s .js files names a file in the bundle', { skip }, () => allExist(/images\/agents\/[^"']+/g));
+
+// Plan 022, unit ER7.
+test('ER7: no bundle file is an upstream environment image', { skip }, () => noUpstream('environments/'));
+test('ER7: every images/environments/… string in the bundle\'s .js files names a file in the bundle', { skip }, () => allExist(/images\/environments\/[^"']+/g));
+test('ER7: the bundle\'s images/ holds exactly what sprites.json lists, each under its group', { skip }, () => {
+  const index = JSON.parse(readFileSync(path.join(REPO, 'assets', 'evolution-readiness', 'sprites', 'sprites.json'), 'utf8'));
+  const want = Object.entries(index.files).map(([f, e]) => path.join(e.group, f)).sort();
+  const have = walk(path.join(BUNDLE, 'images')).map((p) => path.relative(path.join(BUNDLE, 'images'), p)).sort();
+  assert.deepEqual(have, want);
+});
