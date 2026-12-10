@@ -763,6 +763,14 @@ test('EC8: the check refuses an approved row, a row over the reading bar, a forb
   assert.match(bad((d) => { d.contextDecks[2].page = 'a7p1'; }), /is not i3's first page/);
   assert.match(bad((d) => { d.contextDecks[0].slides[0].sentences.push('W-CX-nope'); }), /W-CX-nope is not a context row/);
   assert.match(bad((d) => { d.contextDecks[0].slides.pop(); }), /is shown by no slide/);
+  // Plan 028, unit PIC: a slide's picture is a model still on disk under /context/evolution-readiness/, with its own
+  // alt row and no needsPicture; a slide without one names what it needs.
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.source = 'open'; }), /picture source "open" is not "model"/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.images = ['/context/evolution-readiness/no-such.jpg']; }), /no-such.jpg is not in apps\/activity\/public/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.images = ['/context/flood/model-gauges.jpg']; }), /is not \/context\/evolution-readiness\/<name>.jpg/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].needsPicture = 'x'; }), /a picture is held, so no needsPicture/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].alt = 'W-CX-i1-2-alt'; }), /alt "W-CX-i1-2-alt" is not W-CX-i1-1-alt/);
+  assert.match(bad((d) => { const s = d.contextDecks[0].slides[0]; s.picture = null; delete s.alt; }), /no picture and no needsPicture/);
   assert.match(bad((d) => { d.rows[0].text = 'Something else'; }), /text and parts are not what the draft cell holds/);
 });
 

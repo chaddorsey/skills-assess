@@ -222,13 +222,21 @@ describe("context: one deck per investigation and one for the open pages", () =>
     expect(open.reopenOn).toEqual([...ER_OPEN_PAGE_IDS]);
     expect(new Set(ER_CONTEXT_DECKS.map((d) => d.page)).size).toBe(5);
   });
-  it("every slide's title and sentences are context rows, each shown once; every context row is shown or is a control", () => {
+  it("every slide's title, sentences and alt text are context rows, each shown once; every slide has a model still; every context row is shown or is a control", () => {
     const rows = new Set(ids(EVO_CONTEXT_WORDS));
-    const shown = ER_CONTEXT_DECKS.flatMap((d) => d.slides.flatMap((s) => [s.title, ...s.sentences]));
+    // Plan 028, unit PIC: each slide's alt text row (W-CX-<slide>-alt) is shown too, as its picture's alt.
+    const shown = ER_CONTEXT_DECKS.flatMap((d) => d.slides.flatMap((s) => [s.title, ...s.sentences, ...(s.alt ? [s.alt] : [])]));
     for (const id of shown) expect([id, rows.has(id)]).toEqual([id, true]);
     expect(new Set(shown).size).toBe(shown.length);
     expect([...shown, ...Object.values(ER_CONTEXT.controls)].sort()).toEqual([...rows].sort());
-    for (const d of ER_CONTEXT_DECKS) for (const s of d.slides) expect([s.id, s.picture, s.sentences.length > 0]).toEqual([s.id, null, true]);
+    // Plan 028, unit PIC (was: every slide's picture null): every slide holds a still of the model, under
+    // /context/evolution-readiness/, with its own alt row and no needsPicture.
+    for (const d of ER_CONTEXT_DECKS) {
+      for (const s of d.slides) {
+        expect([s.id, s.picture?.source, s.alt, s.needsPicture, s.sentences.length > 0]).toEqual([s.id, "model", `W-CX-${s.id}-alt`, undefined, true]);
+        for (const src of s.picture!.images) expect(src).toMatch(/^\/context\/evolution-readiness\/[a-z0-9-]+\.jpg$/);
+      }
+    }
   });
 });
 

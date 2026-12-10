@@ -744,7 +744,7 @@
    "status": "draft"
   }
  ],
- "_aboutContext": "The words of the context slides (EVO_CONTEXT_WORDS): the five controls, then each slide's title and sentences. `contextDecks` says which slide shows which rows; context.ts is generated from it.",
+ "_aboutContext": "The words of the context slides (EVO_CONTEXT_WORDS): the five controls, then each slide's title and sentences. `contextDecks` says which slide shows which rows; context.ts is generated from it. Plan 028, unit PIC: after each slide's sentences, the alt text of its picture (W-CX-<slide>-alt; read by screen readers, not shown).",
  "context": [
   {
    "id": "W-CX-back",
@@ -843,6 +843,18 @@
    "status": "draft"
   },
   {
+   "id": "W-CX-i1-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i1-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 1.",
+   "a": "\"Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
    "id": "W-CX-i1-2-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 2, its title.",
@@ -875,6 +887,18 @@
    "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
    "flag": "sentence",
    "text": "Seeds from different packs can grow into different plants.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i1-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 2.",
+   "a": "\"Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.",
    "parts": [],
    "status": "draft"
   },
@@ -915,6 +939,18 @@
    "status": "draft"
   },
   {
+   "id": "W-CX-i1-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i1-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 3.",
+   "a": "\"Five flower boxes with three small plants in each. Some plants are green and some are turning brown.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "Five flower boxes with three small plants in each. Some plants are green and some are turning brown.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
    "id": "W-CX-i1-4-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 4, its title.",
@@ -935,6 +971,18 @@
    "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
    "flag": "sentence",
    "text": "On a later page, the boxes get different amounts of water.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i1-4-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i1-4 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i1 (page a1p1), slide 4.",
+   "a": "\"Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.",
    "parts": [],
    "status": "draft"
   },
@@ -975,6 +1023,18 @@
    "status": "draft"
   },
   {
+   "id": "W-CX-i2-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i2-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 1.",
+   "a": "\"A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
    "id": "W-CX-i2-2-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 2, its title.",
@@ -1007,6 +1067,18 @@
    "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
    "flag": "sentence",
    "text": "Watch what the plants do in each season.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i2-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i2-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 2.",
+   "a": "\"Left: the field in summer, with three plants in flower. Right: the field in winter, with snow falling.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "Left: the field in summer, with three plants in flower. Right: the field in winter, with snow falling.",
    "parts": [],
    "status": "draft"
   },
@@ -1047,6 +1119,18 @@
    "status": "draft"
   },
   {
+   "id": "W-CX-i2-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i2-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i2 (page a2p1), slide 3.",
+   "a": "\"Left: two plants with seeds dropped next to them. Right: next summer, new young plants grow where the seeds fell.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "Left: two plants with seeds dropped next to them. Right: next summer, new young plants grow where the seeds fell.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
    "id": "W-CX-i3-1-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 1, its title.",
@@ -1079,6 +1163,18 @@
    "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
    "flag": "sentence",
    "text": "You move the rabbit with the arrow buttons.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i3-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 1.",
+   "a": "\"A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.",
    "parts": [],
    "status": "draft"
   },
@@ -1119,6 +1215,18 @@
    "status": "draft"
   },
   {
+   "id": "W-CX-i3-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i3-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 2.",
+   "a": "\"Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
    "id": "W-CX-i3-3-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 3, its title.",
@@ -1151,6 +1259,18 @@
    "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
    "flag": "sentence",
    "text": "On one page, you are a hawk that hunts rabbits.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i3-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i3-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i3 (page a6p1), slide 3.",
+   "a": "\"A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.",
    "parts": [],
    "status": "draft"
   },
@@ -1191,6 +1311,18 @@
    "status": "draft"
   },
   {
+   "id": "W-CX-i4-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i4-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 1.",
+   "a": "\"A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
    "id": "W-CX-i4-2-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 2, its title.",
@@ -1227,6 +1359,18 @@
    "status": "draft"
   },
   {
+   "id": "W-CX-i4-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i4-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 2.",
+   "a": "\"A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
    "id": "W-CX-i4-3-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 3, its title.",
@@ -1259,6 +1403,18 @@
    "source": "Drafted for plan 023, unit EC8 (Claude Fable 5.2) from docs/sims/evolution-readiness/CURRICULUM.md sections 1 and 1a (what each model has); it says what is on the page, never which statement holds.",
    "flag": "sentence",
    "text": "Watch what happens to the living things as the years go by.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
+   "id": "W-CX-i4-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide i4-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 3.",
+   "a": "\"A snowy field with grass, rabbits and hawks. Beside it, a graph counts the white rabbits and the brown rabbits.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "A snowy field with grass, rabbits and hawks. Beside it, a graph counts the white rabbits and the brown rabbits.",
    "parts": [],
    "status": "draft"
   },
@@ -1311,6 +1467,18 @@
    "status": "draft"
   },
   {
+   "id": "W-CX-open-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide open-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-open (page a10p1), slide 1.",
+   "a": "\"A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
    "id": "W-CX-open-2-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 2, its title.",
@@ -1347,6 +1515,18 @@
    "status": "draft"
   },
   {
+   "id": "W-CX-open-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide open-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-open (page a10p1), slide 2.",
+   "a": "\"A question at the top of the page. Under it, a box asks what you will change, with choices to pick.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "A question at the top of the page. Under it, a box asks what you will change, with choices to pick.",
+   "parts": [],
+   "status": "draft"
+  },
+  {
    "id": "W-CX-open-3-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-open (page a10p1), slide 3, its title.",
@@ -1369,9 +1549,21 @@
    "text": "A graph shows how many there are of each kind as time goes by.",
    "parts": [],
    "status": "draft"
+  },
+  {
+   "id": "W-CX-open-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide open-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-open (page a10p1), slide 3.",
+   "a": "\"A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.\"",
+   "b": "",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "flag": "label",
+   "text": "A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.",
+   "parts": [],
+   "status": "draft"
   }
  ],
- "_aboutContextDecks": "One deck per investigation (plan 023 section 2.1), on the investigation's first page in the page order, re-openable on all its pages, ending on its central question once that is approved; and one deck for the two open pages (on a10p1; re-openable on both). No picture is held (picture null; needsPicture says what a still would show, to the owner only).",
+ "_aboutContextDecks": "One deck per investigation (plan 023 section 2.1), on the investigation's first page in the page order, re-openable on all its pages, ending on its central question once that is approved; and one deck for the two open pages (on a10p1; re-openable on both). Plan 028, unit PIC (was: \"No picture is held (picture null; needsPicture says what a still would show, to the owner only).\"): every slide holds a still of the model (source \"model\", served from apps/activity/public/context/evolution-readiness/; how each was made: apps/activity/public/context/SOURCES.md) and names its alt text row W-CX-<slide>-alt, a draft like the rest. A slide with no picture would have picture null and a needsPicture.",
  "contextDecks": [
   {
    "id": "er-i1",
@@ -1388,41 +1580,61 @@
     {
      "id": "i1-1",
      "title": "W-CX-i1-1-title",
+     "alt": "W-CX-i1-1-alt",
      "sentences": [
       "W-CX-i1-1-body-1",
       "W-CX-i1-1-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the greenhouse model with its five boxes"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i1-1.jpg"
+      ]
+     }
     },
     {
      "id": "i1-2",
      "title": "W-CX-i1-2-title",
+     "alt": "W-CX-i1-2-alt",
      "sentences": [
       "W-CX-i1-2-body-1",
       "W-CX-i1-2-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the seed packs beside the boxes"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i1-2.jpg"
+      ]
+     }
     },
     {
      "id": "i1-3",
      "title": "W-CX-i1-3-title",
+     "alt": "W-CX-i1-3-alt",
      "sentences": [
       "W-CX-i1-3-body-1",
       "W-CX-i1-3-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of plants growing in the boxes"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i1-3.jpg"
+      ]
+     }
     },
     {
      "id": "i1-4",
      "title": "W-CX-i1-4-title",
+     "alt": "W-CX-i1-4-alt",
      "sentences": [
       "W-CX-i1-4-body-1"
      ],
-     "picture": null,
-     "needsPicture": "a still of the five water boxes"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i1-4.jpg"
+      ]
+     }
     }
    ]
   },
@@ -1442,32 +1654,49 @@
     {
      "id": "i2-1",
      "title": "W-CX-i2-1-title",
+     "alt": "W-CX-i2-1-alt",
      "sentences": [
       "W-CX-i2-1-body-1",
       "W-CX-i2-1-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the field model"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i2-1.jpg"
+      ]
+     }
     },
     {
      "id": "i2-2",
      "title": "W-CX-i2-2-title",
+     "alt": "W-CX-i2-2-alt",
      "sentences": [
       "W-CX-i2-2-body-1",
       "W-CX-i2-2-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the field in winter"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i2-2-summer.jpg",
+       "/context/evolution-readiness/i2-2-winter.jpg"
+      ]
+     }
     },
     {
      "id": "i2-3",
      "title": "W-CX-i2-3-title",
+     "alt": "W-CX-i2-3-alt",
      "sentences": [
       "W-CX-i2-3-body-1",
       "W-CX-i2-3-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of a plant with young plants near it"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i2-3-parent.jpg",
+       "/context/evolution-readiness/i2-3-young.jpg"
+      ]
+     }
     }
    ]
   },
@@ -1487,32 +1716,47 @@
     {
      "id": "i3-1",
      "title": "W-CX-i3-1-title",
+     "alt": "W-CX-i3-1-alt",
      "sentences": [
       "W-CX-i3-1-body-1",
       "W-CX-i3-1-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the rabbit model with its arrow buttons"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i3-1.jpg"
+      ]
+     }
     },
     {
      "id": "i3-2",
      "title": "W-CX-i3-2-title",
+     "alt": "W-CX-i3-2-alt",
      "sentences": [
       "W-CX-i3-2-body-1",
       "W-CX-i3-2-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the hunger bar"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i3-2.jpg"
+      ]
+     }
     },
     {
      "id": "i3-3",
      "title": "W-CX-i3-3-title",
+     "alt": "W-CX-i3-3-alt",
      "sentences": [
       "W-CX-i3-3-body-1",
       "W-CX-i3-3-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the hawk model"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i3-3.jpg"
+      ]
+     }
     }
    ]
   },
@@ -1532,32 +1776,47 @@
     {
      "id": "i4-1",
      "title": "W-CX-i4-1-title",
+     "alt": "W-CX-i4-1-alt",
      "sentences": [
       "W-CX-i4-1-body-1",
       "W-CX-i4-1-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the mountain model"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i4-1.jpg"
+      ]
+     }
     },
     {
      "id": "i4-2",
      "title": "W-CX-i4-2-title",
+     "alt": "W-CX-i4-2-alt",
      "sentences": [
       "W-CX-i4-2-body-1",
       "W-CX-i4-2-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the dam model"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i4-2.jpg"
+      ]
+     }
     },
     {
      "id": "i4-3",
      "title": "W-CX-i4-3-title",
+     "alt": "W-CX-i4-3-alt",
      "sentences": [
       "W-CX-i4-3-body-1",
       "W-CX-i4-3-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the snow model with its graph"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/i4-3.jpg"
+      ]
+     }
     }
    ]
   },
@@ -1574,32 +1833,47 @@
     {
      "id": "open-1",
      "title": "W-CX-open-1-title",
+     "alt": "W-CX-open-1-alt",
      "sentences": [
       "W-CX-open-1-body-1",
       "W-CX-open-1-body-2",
       "W-CX-open-1-body-3"
      ],
-     "picture": null,
-     "needsPicture": "a still of the open model with its add and remove buttons"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/open-1.jpg"
+      ]
+     }
     },
     {
      "id": "open-2",
      "title": "W-CX-open-2-title",
+     "alt": "W-CX-open-2-alt",
      "sentences": [
       "W-CX-open-2-body-1",
       "W-CX-open-2-body-2"
      ],
-     "picture": null,
-     "needsPicture": "a still of the question band"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/open-2.jpg"
+      ]
+     }
     },
     {
      "id": "open-3",
      "title": "W-CX-open-3-title",
+     "alt": "W-CX-open-3-alt",
      "sentences": [
       "W-CX-open-3-body-1"
      ],
-     "picture": null,
-     "needsPicture": "a still of the open model's graph"
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/open-3.jpg"
+      ]
+     }
     }
    ]
   }

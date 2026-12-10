@@ -105,7 +105,7 @@
 // Plan 023, unit EC8 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md, "EC8 — the words of the
 // scaffolding"): also the Evolution Readiness wording, a document of its own (the section "Plan 023, unit EC8" at the
 // end of this file). Flood's, wildfire's and the common tables and sheets above are written exactly as before.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
@@ -1225,6 +1225,10 @@ export const EVO_LISTS = [
 ];
 const { ER_PAGE_TABLE: EVO_PAGE_TABLE, ER_INVESTIGATION_IDS: EVO_INVESTIGATIONS, ER_PAGE_ORDER: EVO_PAGE_ORDER, ER_OPEN_PAGE_IDS: EVO_OPEN_PAGES } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
 const { checkList: evoReading } = await import('./pedagogy-reading.mjs');
+// Plan 028, unit PIC: a slide's still is served from apps/activity/public/context/evolution-readiness/ (sources in
+// apps/activity/public/context/SOURCES.md; captured by apps/activity/e2e/er-context-capture.skip.ts).
+export const EVO_PICTURE_PATH = /^\/context\/evolution-readiness\/[a-z0-9-]+\.jpg$/;
+const evoPictureExists = (src) => existsSync(path.join(ROOT, 'apps/activity/public', src));
 
 // Every string a student could read, in the document's order (each row's text, then its parts).
 export function evoStrings(doc) {
@@ -1311,8 +1315,32 @@ export function checkEvoTable(doc, readFile = readRoot) {
         if (shown.has(id)) e(`${d.id} ${s.id}: ${id} is shown twice (or is a control)`);
         shown.add(id);
       }
-      if (s.picture !== null) e(`${d.id} ${s.id}: a picture (none is held; picture is null)`);
-      if (typeof s.needsPicture !== 'string' || !s.needsPicture) e(`${d.id} ${s.id}: no needsPicture`);
+      // Plan 028, unit PIC (was: `if (s.picture !== null) e(... a picture (none is held; picture is null))` and
+      // needsPicture always required): a slide holds a model still (flood's form, geo-flood-678/context.ts: source
+      // "model", served paths under /context/evolution-readiness/, files on disk, an alt row W-CX-<slide>-alt shown by
+      // no other slide, and no needsPicture), or none (picture null and a needsPicture saying what it would show).
+      if (s.picture === null) {
+        if (typeof s.needsPicture !== 'string' || !s.needsPicture) e(`${d.id} ${s.id}: no picture and no needsPicture`);
+        if (s.alt !== undefined) e(`${d.id} ${s.id}: an alt row but no picture`);
+      } else {
+        const p = s.picture;
+        if (!p || typeof p !== 'object' || p.source !== 'model') e(`${d.id} ${s.id}: picture source "${p?.source}" is not "model" (Evolution Readiness art is our own redraw, plan 022 K12)`);
+        const images = Array.isArray(p?.images) ? p.images : [];
+        if (!images.length || images.length > 2) e(`${d.id} ${s.id}: a picture has one or two images, not ${images.length}`);
+        for (const src of images) {
+          if (typeof src !== 'string' || !EVO_PICTURE_PATH.test(src)) e(`${d.id} ${s.id}: image "${src}" is not /context/evolution-readiness/<name>.jpg`);
+          else if (!evoPictureExists(src)) e(`${d.id} ${s.id}: image ${src} is not in apps/activity/public`);
+        }
+        if (p && Object.keys(p).some((k) => k !== 'source' && k !== 'images')) e(`${d.id} ${s.id}: picture has keys other than source and images (a model still needs no credit)`);
+        if (s.needsPicture !== undefined) e(`${d.id} ${s.id}: a picture is held, so no needsPicture`);
+        const alt = `W-CX-${s.id}-alt`;
+        if (s.alt !== alt) e(`${d.id} ${s.id}: alt "${s.alt}" is not ${alt}`);
+        else {
+          if (!contextIds.has(alt)) e(`${d.id} ${s.id}: ${alt} is not a context row`);
+          if (shown.has(alt)) e(`${d.id} ${s.id}: ${alt} is shown twice (or is a control)`);
+          shown.add(alt);
+        }
+      }
     }
   }
   for (const inv of EVO_INVESTIGATIONS) {
@@ -1352,8 +1380,11 @@ export function renderEvoContextTs(doc) {
     '// features/context.ts only with context=1. One deck per investigation (on its first page in the page order,',
     '// re-openable on all its pages) and one for the two open pages. Every title and sentence is a row of',
     '// EVO_CONTEXT_WORDS (W-CX-*), every one a draft (plan 023 D3): no slide shows without drafts=1. A deck\'s last card is',
-    '// its investigation\'s central question, which features/context.ts shows only once the question is approved. No',
-    '// picture is held: `needsPicture` says what a still would show (to the owner only, with drafts=1).',
+    '// its investigation\'s central question, which features/context.ts shows only once the question is approved.',
+    '// Plan 028, unit PIC: a slide\'s picture is a still of the model (source "model"; our own redraw, plan 022 K12),',
+    '// served from apps/activity/public/context/evolution-readiness/ (sources in public/context/SOURCES.md), with its alt',
+    '// text row W-CX-<slide>-alt, a draft like every other row. A slide with no picture would name, in `needsPicture`,',
+    '// what a still would show (to the owner only, with drafts=1).',
     '// Data only: this file imports contracts and nothing else.',
     'import { EVO_CONTEXT_WORDS, type ContextDeck, type CurriculumContext } from "@hazbot/contracts";',
     '',
@@ -1361,7 +1392,12 @@ export function renderEvoContextTs(doc) {
   ];
   for (const d of doc.contextDecks) {
     L.push('  {', `    id: ${JSON.stringify(d.id)},`, `    kind: ${JSON.stringify(d.kind)},`, `    page: ${JSON.stringify(d.page)},`, '    slides: [');
-    for (const s of d.slides) L.push(`      ${JSON.stringify({ id: s.id, title: s.title, sentences: s.sentences, picture: null, needsPicture: s.needsPicture })},`);
+    for (const s of d.slides) {
+      const slide = s.picture === null
+        ? { id: s.id, title: s.title, sentences: s.sentences, picture: null, needsPicture: s.needsPicture }
+        : { id: s.id, title: s.title, alt: s.alt, sentences: s.sentences, picture: { source: s.picture.source, images: s.picture.images } };
+      L.push(`      ${JSON.stringify(slide)},`);
+    }
     L.push('    ],', `    question: ${JSON.stringify(d.question)},`, `    reopenOn: ${JSON.stringify(d.reopenOn)},`, '  },');
   }
   L.push('];', '', 'export const ER_CONTEXT: CurriculumContext = {', '  decks: ER_CONTEXT_DECKS,', '  wording: EVO_CONTEXT_WORDS,', `  controls: ${JSON.stringify(EVO_CONTEXT_CONTROLS)},`, '};', '');
@@ -1418,7 +1454,8 @@ export function renderEvoContextSheet(doc) {
     '',
     '**Status: PROPOSED.** Every word is a **draft**: the slides show only with `context=1&drafts=1`, each line marked',
     '"[draft]". A deck is short background a fourth grader reads before the pages. It says what is on the page; it never',
-    'says which statements hold. No picture is held: each slide names the still it would need.',
+    'says which statements hold. Each slide\'s picture is a still of the model (plan 028, unit PIC; how each was made:',
+    '`apps/activity/public/context/SOURCES.md`, "Evolution Readiness"); its alt text is a draft row like the others.',
     '',
     '**How to answer.** On each `- **Owner:**` line write **approve**, **edit:** followed by the exact words (name the',
     'row), **drop** (the slide), or a question. A line left blank stays a draft.',
@@ -1437,7 +1474,9 @@ export function renderEvoContextSheet(doc) {
     for (const s of d.slides) {
       L.push(`### Slide ${s.id}: ${byId.get(s.title).text}`, '', `- \`${s.title}\`: ${byId.get(s.title).a}`);
       for (const id of s.sentences) L.push(`- \`${id}\`: ${byId.get(id).a}`);
-      L.push(`- **Picture:** none held. Needs: ${s.needsPicture}.`, '- **Owner:**', '');
+      if (s.picture === null) L.push(`- **Picture:** none held. Needs: ${s.needsPicture}.`);
+      else L.push(`- **Picture:** ${s.picture.images.map((src) => `\`${src}\``).join(' and ')} (a still of the model).`, `- \`${s.alt}\` (alt text): ${byId.get(s.alt).a}`);
+      L.push('- **Owner:**', '');
     }
   }
   return L.join('\n');
