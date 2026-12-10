@@ -158,3 +158,35 @@ At the close, `main` in `/Users/chaddorsey/Dropbox/dev/hazbot` is at `0576e4bc` 
 `evolution-readiness-shared-edits`, plan 026), not at `22c8193e` where this branch was made. That merge was not made
 by this plan's work. Nothing here was measured against `0576e4bc`: the merge of `evolution-readiness-after-reset` into
 `main` has not been tried, conflicts were not checked, and the gates and browser runs above are of this branch alone.
+
+## Owner's answer (2026-12-10, after the close) and the state it leaves
+
+The owner answered the question under "Remaining `none`": **yes, the shell also removes an open model message box
+at a Reset**, and the branch may be merged into `main`. (The same two answers are rows `D-027-message-box` and
+`D-merge-027` of plan 028, `docs/completion/028-OWNER-ANSWERS-2026-12-10.md` in `/Users/chaddorsey/Dropbox/dev/hazbot`.)
+
+**Done, commit `ae7d94b2`:** `apps/activity/src/sims/evolution-readiness/shell/record.js` gained
+`closeMessageBoxes(doc)` (removes every `.message-box`; the box's Ok callback is not called, because in some models
+it restarts the run) and `watchReset` calls it at every `environment-reset`, on recording and replay pages alike.
+`shell/record.test.ts` has two new tests and one changed assertion; with the old `record.js` those three fail
+(`Tests 3 failed | 13 passed (16)`), with the new one the shell's tests pass (`Test Files 14 passed, Tests 257 passed`).
+No model shows a message from its own Reset listener (checked in the built `models/*.js`), so nothing a Reset itself
+shows is removed. The sim bundle was rebuilt (`npm run build:sim -- evolution-readiness`).
+
+**Not done, and not to be assumed:**
+
+- **No browser run has measured `ae7d94b2`.** `fixtures/evolution-readiness/after-reset-matrix.json` still holds
+  AR4's counts (measured at `7cc0af74`), and `incarnations.json` still has `field-three-plants-breed-true` at
+  `replayAfterReset: "none"` (19 of 20). It must stay `none` until a 20-run measurement says 20 of 20. Because the
+  change touches every model that shows a message box (18 of the 24 built models call `showMessage`), the honest
+  re-measurement is all 24: `HAZBOT_ER_AR_WRITE=1 PORT=5392 tools/e2e/run-queue.sh <label> er-replay-after-reset`,
+  then `er-replay` (with `HAZBOT_ER_REPLAY_WRITE=1`) and `er-replay-checkpoints`.
+- If that model reaches 20 of 20, no id is `none` after a Reset, and test 3 of `apps/activity/e2e/ec-evidence.spec.ts`
+  (a2p1: "after a Reset the save is not reproducible") must change to expect `reproducible: true`; the
+  not-reproducible path then has no model in the browser and stays covered by `run-record.test.ts`.
+- The gates and the pins were not re-run at `ae7d94b2`.
+- The merge into `main` was not made by plan 027's session. Commit `7d5e4272` ("merge: main into
+  evolution-readiness-after-reset (plan 028 M27)") was made in this worktree by plan 028's unit M27, which owns the
+  merge and the queue run for this fix; `ae7d94b2` was committed on top of it by plan 027's session ten minutes later,
+  before that session saw M27 was at work here. Plan 027's session stopped at that point so that two sessions do not
+  measure and write the same fixtures at once.
