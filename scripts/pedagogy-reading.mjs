@@ -19,6 +19,7 @@
 //    holds strings or records with a `text`, `words` or `wording` field (every list present is read, in that order);
 //    plan 023, unit EC8: also a wording document's lists `starters`, `questionWords`, `notebook`, `claimCards`,
 //    `prove`, `context` and `glosses`, and each wording row's `parts`;
+//    plan 023, unit EC6: also a triad file's `signWordings` and `proposals` (their `words`);
 //  - `.ts`: every `words: "<string literal>"` (the generated statement tables, e.g. packages/contracts/src/statements/
 //    wildfire.ts and flood.ts);
 //  - anything else: one string per non-empty line.
@@ -69,7 +70,8 @@ export function checkList(strings, bar = {}) {
 
 // Plan 023, unit EC8: a scaffold wording document's other lists (was: the first five keys), so the check reads every
 // student-facing string of docs/pedagogy/store/authored/scaffold-wording-evo.json; and a wording row's `parts`.
-const LIST_KEYS = ['statements', 'questions', 'rows', 'wordings', 'strings', 'starters', 'questionWords', 'notebook', 'claimCards', 'prove', 'context', 'glosses'];
+// Plan 023, unit EC6 (was: the list ended at 'glosses'): a triad file's sign wordings and proposals.
+const LIST_KEYS = ['statements', 'questions', 'rows', 'wordings', 'strings', 'starters', 'questionWords', 'notebook', 'claimCards', 'prove', 'context', 'glosses', 'signWordings', 'proposals'];
 const textOf = (x) => (typeof x === 'string' ? x : x && typeof x === 'object' ? (x.text ?? x.words ?? x.wording ?? null) : null);
 const partsOf = (x) => (x && typeof x === 'object' && Array.isArray(x.parts) ? x.parts.filter((p) => typeof p === 'string') : []);
 

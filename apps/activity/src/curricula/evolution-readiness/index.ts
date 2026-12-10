@@ -15,7 +15,7 @@
 //    scripts/pedagogy-questions.mjs; CQ-E-i1 to CQ-E-i4, open pages a10p1 and a10p2; with the question controls'
 //    wording rows).
 //  - EC5: `claims` (the PROPOSED claims map and paths, reading "er-fold").
-//  - Later: EC6 `triads` and `statements.signWordings`; EC9 `situations`. No
+//  - EC6: `triads` (EVO_TRIADS) and `statements.signWordings` (EVO_SIGN_WORDINGS). Later: EC9 `situations`. No
 //    engine, opening, resources, ladder, `openPages` (D7) or companions (plan 023 section 4).
 //
 // `drafts` (D3): every content member is PROPOSED, NOT APPROVED, by the repo's own mechanism: a feature that would show
@@ -44,7 +44,9 @@ import {
   EVO_QUESTION_WORDS,
   EVO_QUESTIONS,
   EVO_SCAFFOLD_WORDS,
+  EVO_SIGN_WORDINGS,
   EVO_STARTER_WORDS,
+  EVO_TRIADS,
   type CentralQuestionRow,
   type Curriculum,
   type CurriculumDraft,
@@ -66,7 +68,12 @@ export const erCurriculum: Curriculum = {
   // K12: "Next page" follows the paper's order of activities; a10p1 and a10p2 (open exploration) stand alone.
   pageOrder: [...ER_PAGE_ORDER],
   // K2: the PROPOSED statements (in `drafts`), words and pages as the generated table has them.
-  statements: { table: EVO_PROPOSED_STATEMENTS, ids: EVO_PROPOSED_STATEMENT_IDS, signWordings: {} },
+  // Plan 023, unit EC6 (was `signWordings: {}`): the PROPOSED sign wordings (contracts EVO_SIGN_WORDINGS, generated from
+  // triads-evo.json): what a sibling's sign reads for a statement whose card wording the fit check cannot place.
+  statements: { table: EVO_PROPOSED_STATEMENTS, ids: EVO_PROPOSED_STATEMENT_IDS, signWordings: EVO_SIGN_WORDINGS },
+  // K3 (plan 023, unit EC6): the PROPOSED triad bank (in `drafts`): a target claim, a rival and a companion per triad,
+  // "approved" false on every one (contracts EVO_TRIADS, generated from triads-evo.json).
+  triads: EVO_TRIADS,
   // K4 (plan 023, unit EC5): the PROPOSED claims map and paths (in `drafts`), generated from claims-, reveal-,
   // dependencies- and triads-evo.json, read with the "er-fold" set (claims/curriculum.ts CLAIMS_READINGS). No
   // affordances until unit EC9.
