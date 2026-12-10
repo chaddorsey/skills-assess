@@ -86,6 +86,10 @@
 // answer and note; a draft row's text or parts are not what its draft cell holds; a forbidden word of plan 010 design
 // rule 4 (with fair and confounded, packages/reporting/src/boundaries.test.ts) is in any string a student could see.
 // Output bytes depend on the input only.
+//
+// Plan 023, unit EC8 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md, "EC8 — the words of the
+// scaffolding"): also the Evolution Readiness wording, a document of its own (the section "Plan 023, unit EC8" at the
+// end of this file). Flood's, wildfire's and the common tables and sheets above are written exactly as before.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -988,7 +992,13 @@ export function run(readFile = readRoot, root = ROOT) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
   }
-  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, QUESTION_WORDS_TS_OUT, NOTEBOOK_TS_OUT, CONTEXT_TS_OUT, PROVE_TS_OUT, CLAIM_CARDS_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f)];
+  // Plan 023, unit EC8: and Evolution Readiness's four outputs (was: the list below without `...evoOut`).
+  const evoOut = evoOutputs(buildEvo(readFile));
+  for (const [f, t] of evoOut) {
+    mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
+    writeFileSync(path.join(root, f), t);
+  }
+  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, QUESTION_WORDS_TS_OUT, NOTEBOOK_TS_OUT, CONTEXT_TS_OUT, PROVE_TS_OUT, CLAIM_CARDS_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f), ...evoOut.map(([f]) => f)];
 }
 
 export function checkCommitted(readFile = readRoot) {
@@ -1003,6 +1013,273 @@ export function checkCommitted(readFile = readRoot) {
     let have = null;
     try { have = readFile(f); } catch { /* missing */ }
     if (have !== t) errs.push(`W0: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
+  }
+  // Plan 023, unit EC8: Evolution Readiness's outputs (was: `return errs;` here).
+  return [...errs, ...checkEvoCommitted(readFile)];
+}
+
+// ---- Plan 023, unit EC8: the Evolution Readiness wording -----------------------------------------------------------
+//
+// Input (read, never written): docs/pedagogy/store/authored/scaffold-wording-evo.json (PROPOSED; every row a draft:
+// plan 023 D3). Its lists, each checked by W0's row rules (checkRows), ids unique across all of them:
+//   rows (W<n>-*, the curriculum's K5 table), starters (W-ST-*), questionWords (W-CQ-*), notebook (W-NB-*), claimCards
+//   (W-CL-*), prove (W-PW-*), context (W-CX-*), glosses (W4-E-*); and contextDecks, which says which context rows each
+//   slide of each deck shows.
+// Outputs:
+//  - packages/contracts/src/statements/scaffold-words-evo.ts: EVO_SCAFFOLD_WORDS, EVO_STARTER_WORDS,
+//    EVO_QUESTION_WORDS, EVO_NOTEBOOK_WORDS, EVO_CLAIM_CARD_WORDS, EVO_PROVE_WORDS, EVO_CONTEXT_WORDS, EVO_GLOSS_WORDS,
+//    each row written by rowLine;
+//  - apps/activity/src/curricula/evolution-readiness/context.ts: ER_CONTEXT_DECKS and ER_CONTEXT, the curriculum's
+//    `context` member (K17), from contextDecks;
+//  - the two owner's sheets the document names (`sheet`: every row with its where, draft, alternative, source and a
+//    blank for the owner; `contextSheet`: the decks, slide by slide, as a student would read them).
+// Fails (every problem named) if: the status is not PROPOSED; a row is not a draft (D3: only the owner's marks change a
+// status), or fails a W0 row rule (id form, section, draft cell = text, a forbidden word); a string is over the
+// reading bar of plan 023 D9 (25 words, 118 characters); the chip rows W-CQ-vars-<id> are not exactly the starter
+// variables, in order; a deck's page, question or reopen page is not the page table's; there is not exactly one
+// activity deck per investigation, on its first page in the page order, and one open deck on an open page; a slide
+// names a row that is not a context row, or a context row is shown by no slide and is no control; a sheet is not
+// under docs/pedagogy/review/.
+export const EVO_AUTHORED = 'docs/pedagogy/store/authored/scaffold-wording-evo.json';
+export const EVO_TS_OUT = 'packages/contracts/src/statements/scaffold-words-evo.ts';
+export const EVO_CONTEXT_TS_OUT = 'apps/activity/src/curricula/evolution-readiness/context.ts';
+export const EVO_GLOSS_ID = /^W4-E-[a-z0-9-]+$/;
+export const EVO_GLOSS_SECTION = 'W4-E';
+export const EVO_READING_BAR = { maxWords: 25, maxChars: 118 };
+export const EVO_CONTEXT_CONTROLS = { back: 'W-CX-back', next: 'W-CX-next', dot: 'W-CX-dot', reopen: 'W-CX-reopen', questionTitle: 'W-CX-question-title' };
+// list key -> [exported table, id form, its words, the list's one section (null: the document's `sections`)]
+export const EVO_LISTS = [
+  ['rows', 'EVO_SCAFFOLD_WORDS', /^W\d+-[a-z0-9-]+$/, 'W<n>-<name>', null],
+  ['starters', 'EVO_STARTER_WORDS', STARTER_ID, 'W-ST-<name>', STARTER_SECTION],
+  ['questionWords', 'EVO_QUESTION_WORDS', QUESTION_WORD_ID, 'W-CQ-<name>', QUESTION_WORD_SECTION],
+  ['notebook', 'EVO_NOTEBOOK_WORDS', NOTEBOOK_ID, 'W-NB-<name>', NOTEBOOK_SECTION],
+  ['claimCards', 'EVO_CLAIM_CARD_WORDS', CLAIM_CARD_ID, 'W-CL-<name>', CLAIM_CARD_SECTION],
+  ['prove', 'EVO_PROVE_WORDS', PROVE_ID, 'W-PW-<name>', PROVE_SECTION],
+  ['context', 'EVO_CONTEXT_WORDS', CONTEXT_ID, 'W-CX-<name>', CONTEXT_SECTION],
+  ['glosses', 'EVO_GLOSS_WORDS', EVO_GLOSS_ID, 'W4-E-<name>', EVO_GLOSS_SECTION],
+];
+const { ER_PAGE_TABLE: EVO_PAGE_TABLE, ER_INVESTIGATION_IDS: EVO_INVESTIGATIONS, ER_PAGE_ORDER: EVO_PAGE_ORDER, ER_OPEN_PAGE_IDS: EVO_OPEN_PAGES } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
+const { checkList: evoReading } = await import('./pedagogy-reading.mjs');
+
+// Every string a student could read, in the document's order (each row's text, then its parts).
+export function evoStrings(doc) {
+  return EVO_LISTS.flatMap(([key]) => (doc[key] ?? []).flatMap((r) => [r.text, ...(r.parts ?? [])].filter((x) => typeof x === 'string')));
+}
+
+export function checkEvoTable(doc, readFile = readRoot) {
+  const errs = [];
+  const e = (m) => errs.push(`EC8: ${m}`);
+  if (doc.status !== 'PROPOSED') e(`status is "${doc.status}", not PROPOSED (plan 023 D3)`);
+  if (doc.sim !== 'evolution-readiness') e(`sim "${doc.sim}" is not evolution-readiness`);
+  const sections = new Set((doc.sections || []).map((s) => s.id));
+  for (const id of sections) if (!/^W\d+$/.test(id)) e(`section id "${id}"`);
+  const seen = new Set();
+  for (const [key, , idRe, idShape, section] of EVO_LISTS) {
+    if (!Array.isArray(doc[key])) { e(`${key} is not a list`); continue; }
+    checkRows(doc[key], { idRe, idShape, sections: section === null ? sections : new Set([section]), seen, statementWords: () => new Map(), readFile, e });
+    for (const r of doc[key]) {
+      if (r.status !== 'draft') e(`${r.id}: status "${r.status}" is not draft (plan 023 D3: only the owner's marks change a status)`);
+      if (r.statement !== undefined || r.reuses !== undefined) e(`${r.id}: an Evolution Readiness row reuses nothing and names no statement`);
+    }
+  }
+  for (const x of evoReading(evoStrings(doc), EVO_READING_BAR).errs) e(`reading bar (plan 023 D9): ${x}`);
+  // The chips: one row per starter variable, in the starters' order.
+  const ids = (key, prefix) => (Array.isArray(doc[key]) ? doc[key] : []).map((r) => String(r.id)).filter((id) => id.startsWith(prefix)).map((id) => id.slice(prefix.length));
+  const chips = ids('questionWords', 'W-CQ-vars-').filter((id) => id !== 'prompt' && id !== 'save');
+  if (JSON.stringify(chips) !== JSON.stringify(ids('starters', 'W-ST-variable-'))) e(`the chip rows W-CQ-vars-<id> ${JSON.stringify(chips)} are not the starter variables ${JSON.stringify(ids('starters', 'W-ST-variable-'))}, in order`);
+  for (const k of ['sheet', 'contextSheet']) if (typeof doc[k] !== 'string' || !doc[k].startsWith('docs/pedagogy/review/') || !doc[k].endsWith('.md')) e(`${k} "${doc[k]}" is not a .md file under docs/pedagogy/review/`);
+  if (doc.sheet === doc.contextSheet) e('sheet and contextSheet are one file');
+  // The decks.
+  const contextIds = new Set((Array.isArray(doc.context) ? doc.context : []).map((r) => r.id));
+  for (const id of Object.values(EVO_CONTEXT_CONTROLS)) if (!contextIds.has(id)) e(`context has no control row ${id}`);
+  const pagesOf = (inv) => EVO_PAGE_TABLE.filter((r) => r.investigation === inv).map((r) => r.id);
+  const firstOf = (inv) => EVO_PAGE_ORDER.find((p) => pagesOf(inv).includes(p));
+  const shown = new Set(Object.values(EVO_CONTEXT_CONTROLS));
+  const deckIds = new Set();
+  const pages = new Set();
+  const decks = Array.isArray(doc.contextDecks) ? doc.contextDecks : [];
+  if (!Array.isArray(doc.contextDecks)) e('contextDecks is not a list');
+  for (const d of decks) {
+    if (typeof d.id !== 'string' || !/^er-[a-z0-9-]+$/.test(d.id)) e(`deck id "${d.id}" is not er-<name>`);
+    if (deckIds.has(d.id)) e(`deck ${d.id} appears twice`);
+    deckIds.add(d.id);
+    if (pages.has(d.page)) e(`${d.id}: page ${d.page} has two decks (features/context.ts shows the first only)`);
+    pages.add(d.page);
+    if (d.kind === 'activity') {
+      if (!EVO_INVESTIGATIONS.includes(d.question)) e(`${d.id}: question "${d.question}" is not an investigation`);
+      else {
+        if (d.page !== firstOf(d.question)) e(`${d.id}: page ${d.page} is not ${d.question}'s first page in the page order (${firstOf(d.question)})`);
+        if (JSON.stringify(d.reopenOn) !== JSON.stringify(pagesOf(d.question))) e(`${d.id}: reopenOn ${JSON.stringify(d.reopenOn)} is not ${d.question}'s pages ${JSON.stringify(pagesOf(d.question))}`);
+      }
+    } else if (d.kind === 'open') {
+      if (d.question !== null) e(`${d.id}: an open deck has no question`);
+      if (!EVO_OPEN_PAGES.includes(d.page)) e(`${d.id}: page ${d.page} is not an open page`);
+      if (JSON.stringify(d.reopenOn) !== JSON.stringify([...EVO_OPEN_PAGES])) e(`${d.id}: reopenOn ${JSON.stringify(d.reopenOn)} is not the open pages ${JSON.stringify(EVO_OPEN_PAGES)}`);
+    } else e(`${d.id}: kind "${d.kind}" is neither activity nor open`);
+    if (!Array.isArray(d.slides) || !d.slides.length) e(`${d.id}: no slides`);
+    const slideIds = new Set();
+    for (const s of d.slides ?? []) {
+      if (typeof s.id !== 'string' || !s.id || slideIds.has(s.id)) e(`${d.id}: slide id "${s.id}" is empty or repeated`);
+      slideIds.add(s.id);
+      if (!Array.isArray(s.sentences) || !s.sentences.length) e(`${d.id} ${s.id}: no sentences`);
+      for (const id of [s.title, ...(s.sentences ?? [])]) {
+        if (!contextIds.has(id)) e(`${d.id} ${s.id}: ${id} is not a context row`);
+        if (shown.has(id)) e(`${d.id} ${s.id}: ${id} is shown twice (or is a control)`);
+        shown.add(id);
+      }
+      if (s.picture !== null) e(`${d.id} ${s.id}: a picture (none is held; picture is null)`);
+      if (typeof s.needsPicture !== 'string' || !s.needsPicture) e(`${d.id} ${s.id}: no needsPicture`);
+    }
+  }
+  for (const inv of EVO_INVESTIGATIONS) {
+    const n = decks.filter((d) => d.kind === 'activity' && d.question === inv).length;
+    if (n !== 1) e(`${n} decks for investigation ${inv}; want one`);
+  }
+  const open = decks.filter((d) => d.kind === 'open').length;
+  if (open !== 1) e(`${open} open decks; want one for the open pages`);
+  for (const id of contextIds) if (!shown.has(id)) e(`context row ${id} is shown by no slide and is no control`);
+  return errs;
+}
+
+export function renderEvoTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${EVO_AUTHORED}\`. Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 023, unit EC8: the interface wording rows of the Evolution Readiness curriculum, by list. PROPOSED, NOT APPROVED',
+    '// (plan 023 D3): every row is a draft, so apps/activity/src/features/scaffold-words.ts shows its words only with',
+    '// drafts=1, marked "[draft]". apps/activity/src/curricula/evolution-readiness/index.ts names these tables.',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+  ];
+  for (const [key, name] of EVO_LISTS) {
+    L.push('', `// The authored document's \`${key}\`.`, `export const ${name}: readonly ScaffoldWordRow[] = [`, ...(doc[key] ?? []).map(rowLine), '];');
+  }
+  L.push('');
+  return L.join('\n');
+}
+
+export function renderEvoContextTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${EVO_AUTHORED}\` (its \`contextDecks\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 023, unit EC8: the Evolution Readiness curriculum\'s context member (K17; contracts context.ts), read by',
+    '// features/context.ts only with context=1. One deck per investigation (on its first page in the page order,',
+    '// re-openable on all its pages) and one for the two open pages. Every title and sentence is a row of',
+    '// EVO_CONTEXT_WORDS (W-CX-*), every one a draft (plan 023 D3): no slide shows without drafts=1. A deck\'s last card is',
+    '// its investigation\'s central question, which features/context.ts shows only once the question is approved. No',
+    '// picture is held: `needsPicture` says what a still would show (to the owner only, with drafts=1).',
+    '// Data only: this file imports contracts and nothing else.',
+    'import { EVO_CONTEXT_WORDS, type ContextDeck, type CurriculumContext } from "@hazbot/contracts";',
+    '',
+    'export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [',
+  ];
+  for (const d of doc.contextDecks) {
+    L.push('  {', `    id: ${JSON.stringify(d.id)},`, `    kind: ${JSON.stringify(d.kind)},`, `    page: ${JSON.stringify(d.page)},`, '    slides: [');
+    for (const s of d.slides) L.push(`      ${JSON.stringify({ id: s.id, title: s.title, sentences: s.sentences, picture: null, needsPicture: s.needsPicture })},`);
+    L.push('    ],', `    question: ${JSON.stringify(d.question)},`, `    reopenOn: ${JSON.stringify(d.reopenOn)},`, '  },');
+  }
+  L.push('];', '', 'export const ER_CONTEXT: CurriculumContext = {', '  decks: ER_CONTEXT_DECKS,', '  wording: EVO_CONTEXT_WORDS,', `  controls: ${JSON.stringify(EVO_CONTEXT_CONTROLS)},`, '};', '');
+  return L.join('\n');
+}
+
+const evoCell = (s) => String(s ?? '').replace(/\|/g, '\\|');
+const EVO_LIST_TITLES = {
+  rows: 'The curriculum\'s own rows (K5 `wording`)',
+  starters: 'The sentence starter (K6 `starters`)',
+  questionWords: 'The central question\'s controls on the open pages (K16 `questions.wording`)',
+  notebook: 'The notebook',
+  claimCards: 'The claim cards',
+  prove: 'The card that poses a claim to test against',
+  context: 'The context slides (K17 `context`)',
+  glosses: 'The glosses (K7 `glosses`)',
+};
+const EVO_ABOUT = { rows: '_aboutRows', starters: '_aboutStarters', questionWords: '_aboutQuestionWords', notebook: '_aboutNotebook', claimCards: '_aboutClaimCards', prove: '_aboutProve', context: '_aboutContext', glosses: '_aboutGlosses' };
+
+export function renderEvoSheet(doc) {
+  const n = EVO_LISTS.reduce((a, [key]) => a + doc[key].length, 0);
+  const L = [
+    `# Evolution Readiness scaffolding wording: review sheet, generated ${doc.date}`,
+    '',
+    `**Generated** by \`node scripts/pedagogy-scaffold-wording.mjs\` from \`${EVO_AUTHORED}\` (plan 023, unit EC8). Do not`,
+    'edit by hand: the owner\'s marks are entered in the authored table and the sheet is generated again.',
+    '',
+    `**Status: PROPOSED.** ${n} rows, every one a **draft**: no student sees these words. They show only with \`drafts=1\`, each`,
+    'marked "[draft]". Written for grade 4 (plan 023 section 2.3): every string is at most 25 words and 118 characters, and',
+    'none uses the words species, offspring, extinct, environment, population, trait, predator or prey.',
+    '',
+    '**How to answer.** In each row\'s last column write one of: **approve A**, **approve B**, **edit:** followed by the',
+    'exact words, **drop**, or a question. A row left blank stays a draft.',
+    '',
+  ];
+  for (const [key, name] of EVO_LISTS) {
+    L.push('---', '', `## ${EVO_LIST_TITLES[key]}: \`${key}\` (${name}, ${doc[key].length} rows)`, '', doc[EVO_ABOUT[key]] ?? '', '');
+    if (!doc[key].length) continue;
+    L.push("| Id | Where and when | Draft (A) | Alternative (B) | Source | Flag | Status | Owner's answer |", '|---|---|---|---|---|---|---|---|');
+    for (const r of doc[key]) L.push(`| ${[r.id, r.where, r.a, r.b, r.source, r.flag, r.status].map(evoCell).join(' | ')} | |`);
+    L.push('');
+  }
+  return L.join('\n');
+}
+
+export function renderEvoContextSheet(doc) {
+  const byId = new Map(doc.context.map((r) => [r.id, r]));
+  const L = [
+    `# Evolution Readiness context slides: review sheet, generated ${doc.date}`,
+    '',
+    `**Generated** by \`node scripts/pedagogy-scaffold-wording.mjs\` from \`${EVO_AUTHORED}\` (its \`contextDecks\` and`,
+    '`context` rows; plan 023, unit EC8). Do not edit by hand: the owner\'s marks are entered in the authored table and the',
+    'sheet is generated again.',
+    '',
+    '**Status: PROPOSED.** Every word is a **draft**: the slides show only with `context=1&drafts=1`, each line marked',
+    '"[draft]". A deck is short background a fourth grader reads before the pages. It says what is on the page; it never',
+    'says which statements hold. No picture is held: each slide names the still it would need.',
+    '',
+    '**How to answer.** On each `- **Owner:**` line write **approve**, **edit:** followed by the exact words (name the',
+    'row), **drop** (the slide), or a question. A line left blank stays a draft.',
+    '',
+    '## The controls',
+    '',
+    '| Control | Row | Draft |',
+    '|---|---|---|',
+    ...Object.entries(EVO_CONTEXT_CONTROLS).map(([k, id]) => `| ${k} | ${id} | ${evoCell(byId.get(id).a)} |`),
+    '',
+  ];
+  for (const d of doc.contextDecks) {
+    L.push('---', '', `## ${d.id}: ${d.kind === 'open' ? 'the open pages' : `investigation ${d.question}`}`, '');
+    L.push(`- **Shown on:** page \`${d.page}\`, once per student; re-opened from ${d.reopenOn.map((p) => `\`${p}\``).join(', ')}.`);
+    L.push(d.question === null ? '- **Last card:** none (the student writes or chooses the question).' : `- **Last card:** the central question \`CQ-E-${d.question}\`, under "Our question" (shown only once the question is approved).`, '');
+    for (const s of d.slides) {
+      L.push(`### Slide ${s.id}: ${byId.get(s.title).text}`, '', `- \`${s.title}\`: ${byId.get(s.title).a}`);
+      for (const id of s.sentences) L.push(`- \`${id}\`: ${byId.get(id).a}`);
+      L.push(`- **Picture:** none held. Needs: ${s.needsPicture}.`, '- **Owner:**', '');
+    }
+  }
+  return L.join('\n');
+}
+
+export function buildEvo(readFile = readRoot) {
+  const doc = JSON.parse(readFile(EVO_AUTHORED));
+  const errs = checkEvoTable(doc, readFile);
+  if (errs.length) throw new Error(errs.join('\n'));
+  return { doc, ts: renderEvoTs(doc), contextTs: renderEvoContextTs(doc), sheet: renderEvoSheet(doc), contextSheet: renderEvoContextSheet(doc) };
+}
+
+export const evoOutputs = (out) => [[EVO_TS_OUT, out.ts], [EVO_CONTEXT_TS_OUT, out.contextTs], [out.doc.sheet, out.sheet], [out.doc.contextSheet, out.contextSheet]];
+
+export function checkEvoCommitted(readFile = readRoot) {
+  let out;
+  try {
+    out = buildEvo(readFile);
+  } catch (err) {
+    return String(err.message).split('\n');
+  }
+  const errs = [];
+  for (const [f, t] of evoOutputs(out)) {
+    let have = null;
+    try { have = readFile(f); } catch { /* missing */ }
+    if (have !== t) errs.push(`EC8: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
   }
   return errs;
 }

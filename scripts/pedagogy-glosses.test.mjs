@@ -62,3 +62,48 @@ test('F3: the generated table names the authored file and imports only a type', 
   assert.ok(ts.includes(AUTHORED));
   assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('import')), ['import type { GlossSpec } from "../geo-flood-678/glosses";']);
 });
+
+// Plan 023, unit EC8: the Evolution Readiness glosses (wildfire's tests above are unchanged).
+const evoG = await import('./pedagogy-glosses.mjs');
+
+test('EC8: glosses-evo.json passes its checks, is PROPOSED and unreviewed, and its outputs are what the generator writes', () => {
+  const input = evoG.loadEvo();
+  assert.deepEqual(evoG.checkEvoGlosses(input), []);
+  assert.equal(input.doc.status, 'PROPOSED');
+  assert.equal(input.doc.reviewed_by_owner, false);
+  assert.deepEqual(input.doc.words.map((w) => w.word), ['species', 'offspring', 'extinct', 'environment', 'population', 'trait', 'predator', 'prey']);
+  assert.equal(read(evoG.EVO_TS_OUT), evoG.renderEvoTs(input));
+  assert.equal(read(input.doc.sheet), evoG.renderEvoSheet(input));
+  assert.equal(evoG.buildEvo().ts, evoG.buildEvo().ts);
+  assert.deepEqual(evoG.checkEvoCommitted(), []);
+});
+
+test('EC8: as counted, none of the eight words occurs in the 49 statements, the 4 questions or a wording row, so there is no gloss', () => {
+  const input = evoG.loadEvo();
+  assert.equal(input.statements.statements.length, 49);
+  assert.equal(input.questions.questions.length, 4);
+  for (const w of evoG.EVO_GLOSS_WORDS_LIST) assert.deepEqual(evoG.evoOccurrences(w, input), [], w);
+  assert.deepEqual(input.doc.glosses, []);
+  assert.match(evoG.renderEvoTs(input), /export const ER_GLOSSES: readonly GlossSpec\[\] = \[\n\];/);
+});
+
+test('EC8: a gloss if and only if its word occurs: a word used with no gloss fails, a gloss for an unused word fails, and a gloss for a used word passes', () => {
+  const gloss = { id: 'species', word: 'species', rows: ['W4-E-species'], anchor: 'play', when: { event: 'ModelStarted' }, bestGuess: 'A' };
+  const row = { id: 'W4-E-species', section: 'W4-E', where: 'x', a: '"Species: one kind of plant or animal."', b: '', source: 's', flag: 'gloss', text: 'Species: one kind of plant or animal.', parts: [], status: 'draft' };
+  const mut = (f) => { const x = structuredClone(evoG.loadEvo()); f(x); return evoG.checkEvoGlosses(x).join('\n'); };
+  // Used, not glossed (in a statement, in a question, in a wording row; a plural counts).
+  assert.match(mut((x) => { x.statements.statements[0].text = 'Each species needs light.'; }), /"species" occurs 1 time\(s\) \(first: ST-E-001\) and has no gloss/);
+  assert.match(mut((x) => { x.questions.questions[0].text = 'Which predators live here?'; }), /"predator" occurs 1 time/);
+  assert.match(mut((x) => { x.wording.context[6].text = 'Some kinds go extinct.'; }), /"extinct" occurs 1 time/);
+  // Glossed, not used.
+  assert.match(mut((x) => { x.doc.glosses.push(gloss); x.wording.glosses.push(row); }), /"species" has a gloss and occurs in no statement, question or wording row/);
+  // Used and glossed: passes; the gloss's own row is not what makes the word occur.
+  assert.equal(mut((x) => { x.doc.glosses.push(gloss); x.wording.glosses.push(row); x.statements.statements[0].text = 'Each species needs light.'; }), '');
+  // The other rules.
+  assert.match(mut((x) => { x.doc.glosses.push({ ...gloss, word: 'niche' }); x.wording.glosses.push(row); }), /word "niche" is not on the plan's list/);
+  assert.match(mut((x) => { x.doc.glosses.push({ ...gloss, anchor: 'rain-intensity' }); x.wording.glosses.push(row); x.statements.statements[0].text = 'A species.'; }), /anchor rain-intensity is not an Evolution Readiness anchor/);
+  assert.match(mut((x) => { x.doc.glosses.push({ ...gloss, when: { event: 'SimulationStarted' } }); x.wording.glosses.push(row); x.statements.statements[0].text = 'A species.'; }), /is not an Evolution Readiness event/);
+  assert.match(mut((x) => { x.wording.glosses.push(row); }), /row W4-E-species is used by no gloss/);
+  assert.match(mut((x) => { x.doc.reviewed_by_owner = true; }), /PROPOSED with false/);
+  assert.match(mut((x) => { x.doc.words.pop(); }), /are not the plan's list/);
+});

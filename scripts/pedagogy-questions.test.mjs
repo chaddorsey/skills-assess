@@ -126,3 +126,27 @@ test('CQ-E: approved status, a missing investigation, wrong pages, a forbidden w
   assert.match(bad((d) => { d.questions[3].approvedBy = { sheet: 'x', answer: 'y' }; }).join('\n'), /approvedBy/);
   assert.match(bad((d) => { d.open.pages = ['a10p1']; }).join('\n'), /open pages/);
 });
+
+// Plan 023, unit EC8: Evolution Readiness's keyword table.
+test('EC8: question-variables-evo.json passes its checks, is PROPOSED, has one entry per starter variable, and its output is what the generator writes', () => {
+  const vars = JSON.parse(read(evoMod.EVO_VARIABLES_AUTHORED));
+  const vocabulary = evoMod.evoStarterVariables();
+  assert.deepEqual(vocabulary, ['plants', 'rabbits', 'hawks', 'foxes', 'removed', 'seed-type', 'place', 'mountain-height', 'rain', 'dam', 'speed', 'steering']);
+  assert.deepEqual(evoMod.checkEvoVariables(vars, vocabulary), []);
+  assert.equal(vars.status, 'PROPOSED');
+  assert.deepEqual(vars.variables.map((v) => v.variable), vocabulary);
+  for (const v of vars.variables) for (const s of v.stems) assert.match(s, /^[a-z0-9]+( [a-z0-9]+)*$/);
+  assert.equal(evoMod.buildEvo().varsTs, read(evoMod.EVO_VARIABLES_TS_OUT));
+  assert.equal(evoMod.buildEvo().varsTs, evoMod.buildEvo().varsTs);
+  assert.match(read(evoMod.EVO_VARIABLES_TS_OUT), /status: "PROPOSED"/);
+  assert.deepEqual(checkCommitted(), []);
+});
+
+test('EC8: the keyword table\'s check refuses an APPROVED status, a missing variable, an upper-case stem and a stem used twice', () => {
+  const vocabulary = evoMod.evoStarterVariables();
+  const bad = (f) => { const d = JSON.parse(read(evoMod.EVO_VARIABLES_AUTHORED)); f(d); return evoMod.checkEvoVariables(d, vocabulary).join('\n'); };
+  assert.match(bad((d) => { d.status = 'APPROVED'; }), /EC8: status is "APPROVED", not PROPOSED/);
+  assert.match(bad((d) => { d.variables.pop(); }), /are not the starter vocabulary/);
+  assert.match(bad((d) => { d.variables[0].stems.push('Grass seed'); }), /is not lower-case words/);
+  assert.match(bad((d) => { d.variables[1].stems.push('fox'); }), /stem "fox" appears twice/);
+});

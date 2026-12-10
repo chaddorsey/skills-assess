@@ -17,6 +17,8 @@
 // What a file may be:
 //  - `.json`: an array of strings; or an object whose `statements`, `questions`, `rows`, `wordings` or `strings` list
 //    holds strings or records with a `text`, `words` or `wording` field (every list present is read, in that order);
+//    plan 023, unit EC8: also a wording document's lists `starters`, `questionWords`, `notebook`, `claimCards`,
+//    `prove`, `context` and `glosses`, and each wording row's `parts`;
 //  - `.ts`: every `words: "<string literal>"` (the generated statement tables, e.g. packages/contracts/src/statements/
 //    wildfire.ts and flood.ts);
 //  - anything else: one string per non-empty line.
@@ -65,8 +67,11 @@ export function checkList(strings, bar = {}) {
   return { ...m, errs };
 }
 
-const LIST_KEYS = ['statements', 'questions', 'rows', 'wordings', 'strings'];
+// Plan 023, unit EC8: a scaffold wording document's other lists (was: the first five keys), so the check reads every
+// student-facing string of docs/pedagogy/store/authored/scaffold-wording-evo.json; and a wording row's `parts`.
+const LIST_KEYS = ['statements', 'questions', 'rows', 'wordings', 'strings', 'starters', 'questionWords', 'notebook', 'claimCards', 'prove', 'context', 'glosses'];
 const textOf = (x) => (typeof x === 'string' ? x : x && typeof x === 'object' ? (x.text ?? x.words ?? x.wording ?? null) : null);
+const partsOf = (x) => (x && typeof x === 'object' && Array.isArray(x.parts) ? x.parts.filter((p) => typeof p === 'string') : []);
 
 // The strings of one file's text (see the header). Throws when a JSON file holds no list.
 export function stringsOf(name, text) {
@@ -76,7 +81,7 @@ export function stringsOf(name, text) {
     if (Array.isArray(j)) return j.map(textOf).filter((s) => typeof s === 'string');
     const lists = LIST_KEYS.filter((k) => Array.isArray(j?.[k]));
     if (!lists.length) throw new Error(`${name}: no list of strings (an array, or ${LIST_KEYS.join(', ')})`);
-    return lists.flatMap((k) => j[k].map(textOf).filter((s) => typeof s === 'string'));
+    return lists.flatMap((k) => j[k].flatMap((x) => [textOf(x), ...partsOf(x)]).filter((s) => typeof s === 'string'));
   }
   return text.split('\n').map((l) => l.trim()).filter(Boolean);
 }

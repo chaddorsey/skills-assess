@@ -1,6 +1,126 @@
 {
- "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: the keyword table that pre-selects the variable chips under a written question on the open pages; one entry per starter variable. Plan 023 unit EC8. Empty-but-valid since unit EC2, which registered the curriculum's shape. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), unit EC8: the keyword table that PRE-SELECTS the variable chips under a question the student wrote on an open page of Evolution Readiness (a10p1, a10p2); plan 021 OX3's mechanism, as flood's question-variables-flood.json. PROPOSED, NOT APPROVED (plan 023 D3): the owner reviews it. Never shown to a student: it only decides which of the twelve chips start pressed; the student confirms or changes them. Generated into packages/contracts/src/statements/question-variables-evo.ts by `node scripts/pedagogy-questions.mjs`; never edit that file by hand.",
  "status": "PROPOSED",
  "sim": "evolution-readiness",
- "variables": []
+ "date": "2026-12-09",
+ "rule": "The question is lower-cased and split into words at every character that is not a letter or a digit. A one-word stem matches a word that BEGINS with the stem. A stem of several words matches that many consecutive words, each beginning with its part. A variable is named when any of its stems matches. The set is returned in the order of `variables` (the starter vocabulary's order). No fuzzy matching, no spelling correction, no model. (apps/activity/src/evidence/question-variables.ts, unchanged.)",
+ "vocabulary": "The variable ids are exactly the starter vocabulary's (apps/activity/src/sims/evolution-readiness/starter-vocabulary.ts; rows W-ST-variable-<id> of scaffold-wording-evo.json `starters`), in its order.",
+ "variables": [
+  {
+   "variable": "plants",
+   "stems": [
+    "plant",
+    "grass",
+    "flower"
+   ],
+   "why": "\"plant\" also matches \"plants\" and \"planting\". Grass is the plant of the animal pages."
+  },
+  {
+   "variable": "rabbits",
+   "stems": [
+    "rabbit",
+    "bunn"
+   ],
+   "why": "\"bunn\" matches \"bunny\" and \"bunnies\"."
+  },
+  {
+   "variable": "hawks",
+   "stems": [
+    "hawk",
+    "bird"
+   ],
+   "why": "The hawk is the only bird in these models."
+  },
+  {
+   "variable": "foxes",
+   "stems": [
+    "fox"
+   ],
+   "why": "Matches \"fox\" and \"foxes\"."
+  },
+  {
+   "variable": "removed",
+   "stems": [
+    "remov",
+    "take away",
+    "took away",
+    "taking away",
+    "without",
+    "gone"
+   ],
+   "why": "How a student says a kind is taken out. \"take away\" also matches \"takes away\" and \"taken away\"."
+  },
+  {
+   "variable": "seed-type",
+   "stems": [
+    "seed",
+    "pack"
+   ],
+   "why": "The seed packs. A question about \"kinds of plants\" names plants, and the student adds this chip."
+  },
+  {
+   "variable": "place",
+   "stems": [
+    "box",
+    "spot",
+    "move",
+    "moving",
+    "carr",
+    "light",
+    "sun",
+    "shade"
+   ],
+   "why": "Where a plant grows is how a student changes its light: the boxes and the field differ in light from place to place. \"carr\" matches \"carry\" and \"carried\". \"where\" and \"place\" are left out: they are in many questions that are not about moving a plant."
+  },
+  {
+   "variable": "mountain-height",
+   "stems": [
+    "mountain",
+    "tall",
+    "height",
+    "high",
+    "hill"
+   ],
+   "why": "The mountain height buttons."
+  },
+  {
+   "variable": "rain",
+   "stems": [
+    "rain",
+    "wet",
+    "storm",
+    "water"
+   ],
+   "why": "\"water\" is read as rain; a question about the dam names the dam through \"dam\" or \"river\"."
+  },
+  {
+   "variable": "dam",
+   "stems": [
+    "dam",
+    "river",
+    "build",
+    "dries",
+    "dried"
+   ],
+   "why": "\"dam\" also matches \"damage\" and \"damp\"; the student confirms the chips. \"dry\" alone is left out: a dry year is rain."
+  },
+  {
+   "variable": "speed",
+   "stems": [
+    "speed",
+    "slider"
+   ],
+   "why": "The model's speed slider. \"fast\" and \"slow\" are left out: a student uses them for how quickly a place changes, which is the mountains."
+  },
+  {
+   "variable": "steering",
+   "stems": [
+    "steer",
+    "arrow",
+    "turn",
+    "direction"
+   ],
+   "why": "The arrow buttons that move the rabbit."
+  }
+ ]
 }
