@@ -1,0 +1,342 @@
+// @vitest-environment jsdom
+// Plan 025, unit RP6: the Evolution Readiness saved-runs member (./run-record.ts) and its replay view
+// (./replay-view.ts). jsdom: `@hazbot/sim-host`'s bridge index reads `window` when it is imported.
+//
+//  - the member's shape (`isRunRecordMember`, the check the bridge applies);
+//  - a piece built from the runs of plan 022's three captured streams (fixtures/evolution-readiness/log-stream-*.jsonl,
+//    read unedited): each run's stop point paired with the episode record the shell would hold for it (the stream's
+//    model, seed 7, ticks from the wall-clock span at K13's 54.5 ms a step, the student's inputs before the Start at
+//    tick 0), packed and unpacked deep-equal;
+//  - reproducibility: K11 (incarnations.json `replay`), BG8 (`replayAfterReset` for an episode begun at a Reset) and the
+//    Lab's checks adapted;
+//  - the replay query (the record's seed), the digest (without `running`), continuation, model time (K13), the
+//    replay instance's own record, and the card's lines (BG2; draft rows, K14).
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { EVO_SCAFFOLD_WORDS, type EvidenceEntry } from "@hazbot/contracts";
+import { isRunRecordMember } from "@hazbot/sim-host";
+import { ER_RECORD_FORMAT, type ErModelState, type ErRunRead, type ErRunRecord } from "@hazbot/sim-host/sims/evolution-readiness";
+import { describe, expect, it } from "vitest";
+import { NOT_REPRODUCIBLE, REPLAY_PIECE_FORMAT } from "../../evidence/saved";
+import type { RunFacts, RunPieceCommon } from "../../evidence/run-record";
+import { erStreamRecord } from "../../curricula/evolution-readiness/streams.testkit";
+import incarnations from "./incarnations.json";
+import { ER_ANCHORS_BY_MODEL } from "./layout";
+import { createErPhase } from "./run-phase";
+import {
+  ER_MS_PER_TICK,
+  ER_NOT_REPRODUCIBLE,
+  erCardSetup,
+  erContinues,
+  erDigestOf,
+  erOutcomeWords,
+  erReadingOf,
+  erReplayQuery,
+  erReplayStatus,
+  erReproducibility,
+  erRunRecord,
+  erSameRecord,
+  erStateText,
+  isErReplayPiece,
+  type ErReplayPiece,
+  type ErReplayStatus,
+} from "./run-record";
+import { ER_REPLAY_MODE, ER_RUN_CHANGING, ER_VIEWING, erReplayView } from "./replay-view";
+
+// The repository root, five folders up (jsdom's URL is not a file URL, so a path is built, as ./adapter.test.ts does).
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
+const fixture = (name: string): string => readFileSync(path.join(REPO, "fixtures/evolution-readiness", name), "utf8");
+const BUILD = "er/867018e+5+022-ER2";
+const EXACT: () => ErReplayStatus = () => ({ replay: "exact", afterReset: "exact" });
+const common = (digest: string): RunPieceCommon => ({ pieceFormat: REPLAY_PIECE_FORMAT, params: "", build: BUILD, digest, engine: { family: "chromium", major: 130 } });
+
+const stateOf = (model: string, counts: Record<string, number>, running = false): ErModelState => ({
+  model,
+  date: 0,
+  season: null,
+  running,
+  counts: Object.fromEntries(Object.entries(counts).map(([k, n]) => [k, { total: n, by: {} }])),
+  settings: {},
+});
+
+// The runs of a stream as the adapter's phase sees them: each run's start entry and its first stop (the stop point).
+function stopPoints(entries: readonly EvidenceEntry[]): { start: EvidenceEntry; stop: EvidenceEntry }[] {
+  const phase = createErPhase();
+  const out: { start: EvidenceEntry; stop: EvidenceEntry }[] = [];
+  for (const e of entries) {
+    if (e.kind !== "student-event") continue;
+    const before = phase.current;
+    const after = phase.observe(e.name, e.data, e.seq);
+    const stopped = (after.phase === "paused" && before.phase === "running") || (after.phase === "ended" && before.phase !== "ended");
+    if (stopped && after.startedSeq !== null) out.push({ start: entries.find((x) => x.seq === after.startedSeq)!, stop: e });
+  }
+  return out;
+}
+
+// The record the shell would hold at a stop point of a captured stream (see the header).
+function recordAt(entries: readonly EvidenceEntry[], p: { start: EvidenceEntry; stop: EvidenceEntry }): ErRunRecord {
+  const loaded = entries.find((e) => e.kind === "student-event" && e.name === "ModelLoaded") as { data: { model: string } };
+  const ticks = Math.floor((p.stop.at - p.start.at) / ER_MS_PER_TICK);
+  const before = entries.filter((e) => e.kind === "student-event" && e.seq < p.start.seq && e.name !== "ModelLoaded");
+  return {
+    format: ER_RECORD_FORMAT,
+    model: loaded.data.model,
+    seed: 7,
+    build: BUILD,
+    episode: 0,
+    start: { via: "load", rng: { model: 7, input: 7 ^ 0x9e3779b9 }, settings: {} },
+    inputs: [
+      ...before.map(() => ({ tick: 0, type: "click", target: '[data-testid="add-seeds"]', x: 0.5, y: 0.5, running: false })),
+      { tick: 0, type: "click", target: '[data-testid="play"]', x: 0.5, y: 0.5, running: false },
+      { tick: ticks, type: "click", target: '[data-testid="pause"]', x: 0.5, y: 0.5, running: true },
+    ],
+    ticks,
+    hashEvery: 10,
+    hashes: Array.from({ length: Math.floor(ticks / 10) }, (_, i) => (Math.imul(i + 1, 2654435761) >>> 0)),
+    startHash: 2166136261,
+    running: false,
+    speed: 50,
+  };
+}
+
+describe("the member's shape", () => {
+  it("is a saved-runs member with a replay view, as the bridge checks it", () => {
+    expect(isRunRecordMember(erRunRecord)).toBe(true);
+    expect(erRunRecord.replayView).toBe(erReplayView);
+    expect(erRunRecord.card.outcome).toBeDefined();
+  });
+});
+
+describe("plan 022's three captured streams: a piece from each run's stop point", () => {
+  const streams = [
+    ["log-stream-hawk-rabbit-evolution.jsonl", "hawk-rabbit-evolution", 1],
+    ["log-stream-five-sunlight-one-plant.jsonl", "five-sunlight-one-plant", 1],
+    ["log-stream-dam-plants-rabbits.jsonl", "dam-plants-rabbits", 0],
+  ] as const;
+  for (const [file, model, runs] of streams) {
+    it(`${file}: ${runs} run(s); each stop point's record packs into a piece that unpacks deep-equal`, async () => {
+      const entries = erStreamRecord(fixture(file), model);
+      const points = stopPoints(entries);
+      expect(points.length).toBe(runs);
+      for (const p of points) {
+        const record = recordAt(entries, p);
+        const read: ErRunRead = { ...record, state: stateOf(model, { "varied plants": 3 }) };
+        const digest = await erDigestOf(read.state);
+        const params = `model=${model}`;
+        const facts: RunFacts<ErRunRead> = { run: read, started: (p.start as { data?: unknown }).data, params, build: BUILD, digest };
+        expect(erReproducibility(facts, EXACT)).toEqual({ reproducible: true, reason: null });
+        const piece = erRunRecord.piece(read, { ...common(digest), params });
+        expect(isErReplayPiece(piece)).toBe(true);
+        expect(erRunRecord.isPiece(piece)).toBe(true);
+        expect(typeof piece.hashes).toBe("string");
+        expect(erRunRecord.unpack(piece)).toEqual(record);
+        expect(erRunRecord.unpack(JSON.parse(JSON.stringify(piece)) as ErReplayPiece)).toEqual(record);
+        expect(erRunRecord.replayQuery(piece.params, piece)).toBe(`model=${model}&seed=7`);
+        expect(erRunRecord.continues(piece, piece)).toBe(true);
+        expect(erRunRecord.tickMinutes(record)).toHaveLength(record.ticks + 1);
+      }
+    });
+  }
+  it("the hawk run's stop point is 555 ticks after its start (30283 ms at 54.5 ms a step)", () => {
+    const entries = erStreamRecord(fixture("log-stream-hawk-rabbit-evolution.jsonl"), "hawk-rabbit-evolution");
+    expect(recordAt(entries, stopPoints(entries)[0]!).ticks).toBe(555);
+  });
+});
+
+describe("reproducibility (K11, BG8, then the Lab's checks adapted)", () => {
+  const model = "super-model-no-foxes";
+  const base: ErRunRecord = {
+    format: ER_RECORD_FORMAT,
+    model,
+    seed: 7,
+    build: BUILD,
+    episode: 0,
+    start: { via: "load", rng: { model: 7, input: 1 }, settings: {} },
+    inputs: [{ tick: 0, type: "click", target: '[data-testid="play"]', running: false }],
+    ticks: 25,
+    hashEvery: 10,
+    hashes: [1, 2],
+    startHash: 3,
+    running: false,
+    speed: null,
+  };
+  const read: ErRunRead = { ...base, state: stateOf(model, { rabbits: 4 }) };
+  const DIGEST = "a".repeat(64);
+  const f = (over: Partial<RunFacts<ErRunRead>> = {}, run: Partial<ErRunRead> = {}): RunFacts<ErRunRead> => ({
+    run: { ...read, ...run },
+    started: { tick: 0, phase: "setup" },
+    params: `model=${model}`,
+    build: BUILD,
+    digest: DIGEST,
+    ...over,
+  });
+  const r = (facts: RunFacts<ErRunRead>, status: () => ErReplayStatus = EXACT) => erReproducibility(facts, status).reason;
+
+  it("no hook, no run", () => {
+    expect(r(f({ run: "no-hook" }))).toBe(NOT_REPRODUCIBLE.noHook);
+    expect(r(f({ run: null }))).toBe(NOT_REPRODUCIBLE.noRecord);
+  });
+
+  it("K11: the incarnation's replay must be exact; not measured and none are told apart", () => {
+    expect(r(f(), () => ({ replay: null, afterReset: null }))).toBe(ER_NOT_REPRODUCIBLE.notMeasured);
+    expect(r(f(), () => ({ replay: "none", afterReset: null }))).toBe(ER_NOT_REPRODUCIBLE.none);
+    expect(r(f(), () => ({ replay: "exact", afterReset: null }))).toBeNull();
+  });
+
+  it("BG8: an episode begun at a Reset also needs replayAfterReset exact", () => {
+    const reset = { start: { via: "reset" as const, rng: { model: 1, input: 2 }, settings: {} }, episode: 1 };
+    expect(r(f({}, reset), () => ({ replay: "exact", afterReset: null }))).toBe(ER_NOT_REPRODUCIBLE.afterResetNotMeasured);
+    expect(r(f({}, reset), () => ({ replay: "exact", afterReset: "none" }))).toBe(ER_NOT_REPRODUCIBLE.afterResetNone);
+    expect(r(f({}, reset), EXACT)).toBeNull();
+  });
+
+  it("the live manifest: what incarnations.json says today, read by the member with no change when RP4 adds `replay`", () => {
+    const manifest = (incarnations as unknown as { incarnations: Record<string, unknown>[] }).incarnations;
+    for (const i of manifest) {
+      const id = i.id as string;
+      const status = erReplayStatus(id);
+      const want = i.replay === "exact" ? null : i.replay === "none" ? ER_NOT_REPRODUCIBLE.none : ER_NOT_REPRODUCIBLE.notMeasured;
+      expect([id, status.replay === null ? undefined : status.replay]).toEqual([id, i.replay === "exact" || i.replay === "none" ? i.replay : undefined]);
+      expect([id, erRunRecord.reproducibility(f({ params: `model=${id}` }, { model: id })).reason]).toEqual([id, want]);
+    }
+    expect(erReplayStatus("no-such-model")).toEqual({ replay: null, afterReset: null });
+  });
+
+  it("seed, other run, steps, inputs, params, build, digest: the first that applies", () => {
+    expect(r(f({}, { seed: null }))).toBe(NOT_REPRODUCIBLE.seeds);
+    expect(r(f({ params: "model=grass-variation" }))).toBe(NOT_REPRODUCIBLE.otherRun);
+    expect(r(f({ started: { tick: 26, phase: "setup" } }))).toBe(NOT_REPRODUCIBLE.otherRun);
+    expect(r(f({ started: {} }))).toBeNull();
+    expect(r(f({}, { hashes: [1] }))).toBe(NOT_REPRODUCIBLE.steps);
+    expect(r(f({}, { hashes: [1, 2, 3] }))).toBe(NOT_REPRODUCIBLE.steps);
+    expect(r(f({}, { ticks: 29 }))).toBeNull();
+    expect(r(f({}, { ticks: 30 }))).toBe(NOT_REPRODUCIBLE.steps);
+    expect(r(f({}, { start: null }))).toBe(NOT_REPRODUCIBLE.steps);
+    expect(r(f({}, { startHash: null }))).toBe(NOT_REPRODUCIBLE.steps);
+    expect(r(f({}, { inputs: [{ tick: 26, type: "click", target: "field", running: true }] }))).toBe(NOT_REPRODUCIBLE.inputs);
+    expect(r(f({}, { inputs: [{ tick: 25, type: "click", target: "field", running: true }] }))).toBeNull();
+    expect(r(f({ params: null }))).toBe(NOT_REPRODUCIBLE.params);
+    expect(r(f({ build: null }))).toBe(NOT_REPRODUCIBLE.build);
+    expect(r(f({ digest: null }))).toBe(NOT_REPRODUCIBLE.state);
+    expect(r(f({ digest: "xyz" }))).toBe(NOT_REPRODUCIBLE.state);
+  });
+});
+
+describe("the replay query, the digest, continuation, model time, the instance's own record", () => {
+  it("the frame opens with the record's seed: set, or replaced, never doubled; the view appends replayMode=true", () => {
+    expect(erReplayQuery("model=grass-variation", { seed: 7 })).toBe("model=grass-variation&seed=7");
+    expect(erReplayQuery("model=grass-variation&seed=99", { seed: 4294967295 })).toBe("model=grass-variation&seed=4294967295");
+    expect(erReplayView.query(erReplayQuery("model=grass-variation", { seed: 7 }))).toBe(`model=grass-variation&seed=7&${ER_REPLAY_MODE}`);
+    expect(erReplayView.query("")).toBe(ER_REPLAY_MODE);
+  });
+
+  it("the digest is sha-256 of the canonical state without `running`; any count, setting or date changes it", async () => {
+    const s = stateOf("grass-variation", { grass: 10, rabbits: 2 });
+    const d = await erDigestOf(s);
+    expect(d).toMatch(/^[0-9a-f]{64}$/);
+    expect(await erDigestOf({ ...s, running: true })).toBe(d);
+    expect(await erDigestOf({ ...s, counts: { ...s.counts, rabbits: { total: 3, by: {} } } })).not.toBe(d);
+    expect(await erDigestOf({ ...s, settings: { "water-level-select": "Most" } })).not.toBe(d);
+    expect(await erDigestOf({ ...s, date: 1 })).not.toBe(d);
+    // Key order does not matter (canonical JSON).
+    expect(await erDigestOf({ settings: {}, counts: { rabbits: { by: {}, total: 2 }, grass: { total: 10, by: {} } }, season: null, date: 0, running: false, model: "grass-variation" })).toBe(d);
+    expect(erStateText(s)).not.toContain("running");
+    await expect(erDigestOf({})).rejects.toThrow();
+    expect(await erRunRecord.digest(s)).toBe(d);
+  });
+
+  const rec = (ticks: number, inputs: ErRunRecord["inputs"]): ErRunRecord => ({
+    format: ER_RECORD_FORMAT,
+    model: "hawk-controllable",
+    seed: 7,
+    build: BUILD,
+    episode: 0,
+    start: { via: "load", rng: null, settings: {} },
+    inputs,
+    ticks,
+    hashEvery: 10,
+    hashes: Array.from({ length: Math.floor(ticks / 10) }, (_, i) => i + 1),
+    startHash: 5,
+    running: true,
+    speed: null,
+  });
+  const pieceOf = (r: ErRunRecord): ErReplayPiece => erRunRecord.piece({ ...r, state: stateOf(r.model, {}) }, { ...common("b".repeat(64)), params: `model=${r.model}` });
+  const move = (tick: number, x: number) => ({ tick, type: "mousemove", target: "field", x, y: 1, running: true });
+
+  it("continues: the same start and a prefix of inputs and hashes; a move of the last tick may be replaced (K7)", () => {
+    const was = pieceOf(rec(30, [move(30, 1)]));
+    expect(erContinues(was, pieceOf(rec(45, [move(30, 1), move(44, 2)])))).toBe(true);
+    expect(erContinues(was, pieceOf(rec(45, [move(30, 9), move(44, 2)])))).toBe(true);
+    expect(erContinues(pieceOf(rec(30, [move(29, 1), move(30, 1)])), pieceOf(rec(45, [move(29, 9), move(30, 1)])))).toBe(false);
+    expect(erContinues(was, pieceOf({ ...rec(45, [move(30, 1)]), hashes: [1, 2, 9, 4] }))).toBe(false);
+    expect(erContinues(was, pieceOf({ ...rec(45, [move(30, 1)]), startHash: 6 }))).toBe(false);
+    expect(erContinues(was, pieceOf({ ...rec(45, [move(30, 1)]), episode: 1 }))).toBe(false);
+    expect(erContinues(was, pieceOf({ ...rec(45, [move(30, 1)]), seed: 8 }))).toBe(false);
+    expect(erContinues(pieceOf(rec(45, [])), pieceOf(rec(30, [])))).toBe(false);
+  });
+
+  it("K13: model time is 54.5 ms a tick, in minutes", () => {
+    const t = erRunRecord.tickMinutes(rec(1100, []));
+    expect(t).toHaveLength(1101);
+    expect(t[0]).toBe(0);
+    expect(t[1]).toBeCloseTo(54.5 / 60000, 12);
+    expect(t[1100]).toBeCloseTo(0.999166, 5);
+  });
+
+  it("sameRecord: the replay instance's own read (hazbotReplay.read) did what the record says", () => {
+    const r = rec(30, [{ tick: 0, type: "click", target: '[data-testid="mountains5"]', running: false }, { tick: 0, type: "change", target: '[data-testid="mountains5"]', value: true, running: false }]);
+    const own = { format: ER_RECORD_FORMAT, model: r.model, seed: 7, build: BUILD, ticks: 30, hashEvery: 10, hashes: [1, 2, 3], startHash: 5, inputs: [r.inputs[0], { ...r.inputs[1], skipped: true }], firstDifference: null, reason: null, state: {} };
+    expect(erSameRecord(own, r)).toBe(true);
+    expect(erRunRecord.sameRecord(own, r)).toBe(true);
+    expect(erSameRecord({ ...own, ticks: 29 }, r)).toBe(false);
+    expect(erSameRecord({ ...own, hashes: [1, 2, 4] }, r)).toBe(false);
+    expect(erSameRecord({ ...own, firstDifference: { tick: 20, recorded: 2, replayed: 4 } }, r)).toBe(false);
+    expect(erSameRecord({ ...own, reason: "a target did not resolve" }, r)).toBe(false);
+    expect(erSameRecord({ ...own, inputs: [] }, r)).toBe(false);
+    expect(erSameRecord(null, r)).toBe(false);
+  });
+
+  it("checkFacts: the model, the date and the counts by species", () => {
+    expect(erRunRecord.checkFacts(stateOf("grass-variation", { grass: 10 }))).toEqual({ model: "grass-variation", date: 0, counts: { grass: 10 } });
+    expect(erRunRecord.checkFacts(null)).toEqual({ model: null, date: null, counts: null });
+  });
+});
+
+describe("the card's lines (BG2) and the replay view", () => {
+  const reading = { counts: { rabbits: { total: 12, by: {} }, hawks: { total: 2, by: {} } }, settings: { mountains1: true, mountains5: false, "water-level-select": "Most" } };
+
+  it("the rows are this curriculum's drafts (K14)", () => {
+    for (const id of ["W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-title-stopped", "W16-title-run"]) {
+      expect([id, EVO_SCAFFOLD_WORDS.find((r) => r.id === id)?.status]).toEqual([id, "draft"]);
+    }
+  });
+
+  it("a reading in the data gives the setup and outcome lines with drafts=1, marked [draft]; none without", () => {
+    expect(erCardSetup({ tick: 0, phase: "setup", state: reading }, "?drafts=1")).toEqual([
+      "At the start: 2 hawks, 12 rabbits [draft]",
+      "Settings at the start: mountains1, water-level-select Most [draft]",
+    ]);
+    expect(erCardSetup({ tick: 0, phase: "setup", state: reading }, "")).toEqual([]);
+    expect(erCardSetup({ tick: 0, phase: "setup" }, "?drafts=1")).toEqual([]);
+    const o = erReadingOf({ by: "student", tick: 40, phase: "running", ...reading });
+    expect(o).not.toBeNull();
+    expect(erOutcomeWords(o!, "?drafts=1")).toBe("At the stop: 2 hawks, 12 rabbits [draft]");
+    expect(erOutcomeWords(o!, "")).toBe("");
+    // A saved `state` piece (the model state itself) is a reading too.
+    expect(erReadingOf(stateOf("grass-variation", { grass: 3 }))?.counts).toEqual([["grass", 3]]);
+    // Today's stop data carries none.
+    expect(erReadingOf({ by: "student", tick: 40, phase: "running" })).toBeNull();
+    expect(erRunRecord.card.outcome!.graph(o)).toBeNull();
+  });
+
+  it("the replay view: viewing and run-changing controls by the page's test ids; the display is the model's anchors", () => {
+    expect(ER_VIEWING.map((c) => c.id)).toEqual(["chart-visibility", "fullscreen-button"]);
+    const changing = ER_RUN_CHANGING.map((c) => c.id);
+    for (const id of ["play", "pause", "reset", "add-rabbits", "info", "carry", "up", "mountains1", "make-graph", "speed-slider", "field"]) expect(changing).toContain(id);
+    for (const c of ER_VIEWING) expect(changing).not.toContain(c.id);
+    const d = erReplayView.display({ model: "dam-plants-rabbits" } as ErRunRead, null);
+    expect(d?.controls.shown).toEqual([...ER_ANCHORS_BY_MODEL["dam-plants-rabbits"]]);
+    expect(d?.settings).toEqual({ model: "dam-plants-rabbits" });
+  });
+});

@@ -332,7 +332,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   `checkpoints: false`; the hook offers the pair only where true. `docs/completion/025-RP5.md` holds, per
   incarnation, the measured milliseconds to advance from tick 0 to tick 600 with no checkpoint.
 
-### [ ] RP6 — the host's hook and the adapter's members
+### [x] RP6 — the host's hook and the adapter's members
 
 - **Files:** `packages/sim-host/src/sims/evolution-readiness/run-hook.ts` (`erRunHook`, `ErRunRecord`, pack and
   unpack), `apps/activity/src/sims/evolution-readiness/run-record.ts` (`erRunRecord`: `reproducibility` from
@@ -362,7 +362,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   backward land on the asked tick, and the `replay` entry of op `checked` says `exact`. On one `none` incarnation, if
   RP4 found any: Save writes `reproducible: false` and the viewer is not offered.
 
-### [ ] RP9 — interventions in the fold and the reporting extractor
+### [x] RP9 — interventions in the fold and the reporting extractor
 
 - **Files:** `sims/evolution-readiness/facts/` (`interventions.ts`, `fold.ts`),
   `sims/evolution-readiness/reporting/extractor.ts`, their tests.

@@ -11,6 +11,11 @@ import type { ScaffoldWordRow } from "./scaffold-wording-flood";
 export const EVO_SCAFFOLD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W15-stopped","status":"draft","text":"Run {n}, stopped early: {setup}","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W15-ended-early","status":"draft","text":"Run {n}, ended early: {setup}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W16-start-field","status":"draft","text":"At the start: {counts}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W16-start-settings","status":"draft","text":"Settings at the start: {settings}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W16-stop-counts","status":"draft","text":"At the stop: {counts}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W16-title-stopped","status":"draft","text":"Run {n}, stopped at {time}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W16-title-run","status":"draft","text":"Run {n}","parts":[],"statement":null,"placeConfirmed":false},
 ];
 
 // The authored document's `starters`.
