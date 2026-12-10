@@ -15,7 +15,7 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
 
 const SIM = '[data-testid="sim-frame"]';
-const FLOOD_FRAME = "flooding-model";
+const FLOOD_FRAME = "/sim/flooding-model/index.html";
 const LOAD_MS = 900_000;
 const STEP_MS = 60_000;
 const SHOTS = new URL("../../../docs/completion/024-NB2-shots/", import.meta.url);
