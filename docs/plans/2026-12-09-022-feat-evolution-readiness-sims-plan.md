@@ -850,3 +850,25 @@ on it. An honest failure is a written reason with evidence, never a loosened met
   `carry`, `add-<word>`, `remove-<word>`; ER4 appended them to `ER_ANCHORS`. (c) The plan's "one
   live browser" step has no tool in `tools/e2e/` (only `run-queue.sh`); looking is done through the
   unit's queue run with `HAZBOT_ER_SHOTS`, and a second look is one of the plan's four re-runs.
+- **2026-12-09, at ER6, ER7 and ER8 (orchestrator).** (a) Corrects (a) of the ER5 note above in one
+  respect: the `build` string's **patch count** does change. `shell/log.test.ts` (ER2's, unedited)
+  requires `ErLog.PATCH_COUNT` to equal the number of `.patch` files in
+  `patches/evolution-readiness/`, and `log.js` says "a unit that adds a patch changes PATCH_COUNT
+  here"; with 0002 the test failed at 1 (measured in `evo-er6`: 1 failed of 4306). It is 2 after
+  ER6 and 3 after ER7 (`er/867018e+3+022-ER2`). The fixtures captured by ER2 and ER3 keep `+1`:
+  they are records written on request (`HAZBOT_ER_FIXTURE_DIR`) and no test compares them with a
+  live build string (checked: `er-boots` asserts only `typeof build`, `er-seeded` writes it).
+  (b) **Backgrounds are drawn at the environment's own size, columns × 10 by rows × 10, not "times
+  2"** as ER7's Done-when says. The library shows the background at its natural size
+  (`vendor.js`, `views/environment-view`: `new PIXI.Sprite(texture)` at 0,0 with no scale), so a
+  picture twice the size would show its top-left quarter. `er-art.test.mjs` asserts 1×; the winter
+  overlay is tiled by the library and exempt. (c) ER7 was built on ER6's branch (`er7-environments`
+  on `er6-organisms`), each with its own worktree and its own browser run: both edit
+  `scripts/build-sim.mjs`, `scripts/er-bundle.test.mjs` and `shell/log.js`. (d) **The series tokens
+  live in `shell/charts-tokens.css`, not appended to `shell/tokens.css`** as ER8's file list says:
+  ER5's `tokens.test.ts` holds `tokens.css` to exactly the 13 names of 7.2 and is not a named edit.
+  `charts.js` links `charts-tokens.css` and `charts.css`. (e) `--er-series-white-rabbits` is
+  `#6289c9` (the blue-grey of the ER8-draft note above). (f) Rejected: giving the hawk and the
+  rabbits `AnimatedAgent` as their class to get the library's own animation: that is a change to a
+  species' class (K6 forbids it) and `AnimatedAgent.getMovement` reads a `currentMovement` nothing
+  sets. The shell's `motion.js` plays the sequences instead.
