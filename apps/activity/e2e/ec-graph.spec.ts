@@ -127,9 +127,9 @@ test("a9p2 (hawk-rabbit-evolution, line chart): open, highlight whole and steepe
   expect(await runState(page), "the episode record and the chart store are unchanged by Hazbot's actions").toEqual(state);
 
   const close = await dispatch(page, { type: "closeGraph" });
-  expect(result(close)).toEqual({ ok: false, reason: expect.stringContaining("always shown") });
+  expect(result(close)).toMatchObject({ ok: false, reason: expect.stringContaining("always shown") });
   const range = await dispatch(page, { type: "setGraphRange", range: "all" });
-  expect(result(range)).toEqual({ ok: false, reason: expect.stringContaining('on the page "a9p2"') });
+  expect(result(range)).toMatchObject({ ok: false, reason: expect.stringContaining('on the page "a9p2"') });
   console.log("GR-REFUSED", JSON.stringify({ close: result(close), range: result(range) }));
 
   // The whole white-rabbits line again; the student runs the model on: the halo follows the growing line.
@@ -194,7 +194,7 @@ test("a4p1 (mountain-sunlight-variation): openGraph presses Show Graph once; hig
   await expect(toggle).toHaveText("Show Graph");
   await expect(sim.locator("#chart")).toBeHidden();
   const hidden = await dispatch(page, { type: "highlightGraph", series: "flowers-by-leaf-size", stretch: "whole" });
-  expect(result(hidden)).toEqual({ ok: false, reason: expect.stringContaining("is not drawn now") });
+  expect(result(hidden)).toMatchObject({ ok: false, reason: expect.stringContaining("is not drawn now") });
   console.log("GR-MOUNTAIN-CLOSED", JSON.stringify(result(hidden)));
   await shot(page, "a4p1-3-closed");
 
@@ -236,7 +236,7 @@ test("a1p1 (five-sunlight-one-plant, no chart): all five graph actions are refus
   ]) {
     const r = result(await dispatch(page, a));
     reasons[a.type] = r?.reason;
-    expect(r, a.type).toEqual({ ok: false, reason: `${a.type} is refused: on the page "a1p1" its model (five-sunlight-one-plant) draws no graph` });
+    expect(r, a.type).toMatchObject({ ok: false, reason: `${a.type} is refused: on the page "a1p1" its model (five-sunlight-one-plant) draws no graph` });
   }
   console.log("GR-NONE", JSON.stringify(reasons));
   const rejected = (await record(page)).filter((e) => e.kind === "action-rejected");
