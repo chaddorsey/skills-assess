@@ -331,9 +331,23 @@ proven in a browser, so their queue runs are awaited.
   section "State after plan 025"; `docs/completion/025-FINAL.md` lists every unit's tick, the replay matrix, every
   best guess, every `none` and why, and what was not verified. Nothing is pushed.
 
+### [ ] RP11 — merge into `main` (added 2026-12-10 at the owner's word: "add merging to main")
+
+- **Steps:** in the worktree, merge `main` into `evolution-readiness-replay` (conflicts: keep both sides' work);
+  run gates N and F there; run `npm run replay` and the flood H2 test and compare with the values a clean checkout of
+  that `main` commit gives (they are `main`'s own, which may have moved since RP0). Then, only if
+  `git -C /Users/chaddorsey/Dropbox/dev/hazbot status --short` prints nothing and that checkout is on `main`:
+  `git -C /Users/chaddorsey/Dropbox/dev/hazbot merge --no-ff evolution-readiness-replay`. That merge commit is the one
+  commit this plan makes in that checkout.
+- **Done when:** `git merge-base --is-ancestor evolution-readiness-replay main` exits 0;
+  `git diff --stat main evolution-readiness-replay` prints nothing; `docs/completion/025-FINAL.md` (committed on the
+  branch before the merge) records the merged tree's gate N and F results and the two pins. Nothing is pushed.
+- **Bail out and report:** the `main` checkout is not clean or not on `main`; or gates N or F fail on the tree merged
+  with `main` after one fix attempt; or the replay sha1 or flood H2 on the merged tree differ from `main`'s own.
+
 ## 8. Boundaries and bail-outs
 
-**Do not:** push, add a remote, or contact Concord; patch `vendor.js`; change wildfire's, flood's or the Lab's run
+**Do not:** push, add a remote, or contact Concord; merge into `main` before RP11; patch `vendor.js`; change wildfire's, flood's or the Lab's run
 records, hooks, statements, tables or fixtures; change the layout of `features/replay.ts` or `features/saved-runs.ts`;
 mark any wording approved; show this curriculum's content without `drafts=1`; run `playwright test` except through
 `tools/e2e/run-queue.sh`.
