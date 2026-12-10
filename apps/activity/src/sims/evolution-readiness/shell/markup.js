@@ -24,6 +24,11 @@
 //    and since ER6 the bundle holds no upstream picture; the two declarations were removed at
 //    ER10's bundle check (every image string in the bundle names a sprite of ours).
 //
+// 2026-12-10 (the owner's instruction, docs/completion/022-FOLLOWUP.md): the two open-model pages'
+// `#graph-legend` is kept as an element (upstream's page has it; `domIds` in incarnations.json names
+// it) but is empty and `hidden`: its row of coloured words named the series a second time, above
+// the legend every chart draws since ER8.
+//
 // Unit ER5 (the chrome; docs/completion/022-ER5-draft.md). Nothing in PAGES changed. What did:
 //  - STYLESHEETS (was ["css/upstream.css", "shell.css"]): upstream's stylesheet is gone from the
 //    bundle; the look is tokens.css and shell.css, the type Ubuntu from Google Fonts (plan 7.2).
@@ -868,7 +873,7 @@
         "  height: 300px;",
         "}"
       ].join("\n"),
-      body: "<div id=\"environment\"></div><div id=\"graph-legend\"><div class=\"grass\">Grass</div><div class=\"rabbit\">Rabbits</div><div class=\"hawk\">Hawks</div><div class=\"fox\">Foxes</div></div><div id=\"graph\"></div>"
+      body: "<div id=\"environment\"></div><div id=\"graph-legend\" hidden></div><div id=\"graph\"></div>"
     },
     {
       id: "super-model-no-foxes",
@@ -896,7 +901,7 @@
         "  height: 300px;",
         "}"
       ].join("\n"),
-      body: "<div id=\"wrapper\"><div id=\"environment\"></div><div id=\"graph-legend\"><div class=\"grass\">■ Grass</div><div class=\"rabbit\">■ Rabbits</div><div class=\"hawk\">■ Hawks</div></div><div id=\"graph\"></div></div>"
+      body: "<div id=\"wrapper\"><div id=\"environment\"></div><div id=\"graph-legend\" hidden></div><div id=\"graph\"></div></div>"
     },
     {
       id: "dam-plants",

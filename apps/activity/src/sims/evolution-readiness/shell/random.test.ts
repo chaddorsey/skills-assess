@@ -20,6 +20,7 @@ interface Generators {
   restore(st: { model: number; input: number }): void;
 }
 interface ErRandomApi {
+  wrapPreload(helpers: unknown, gen: unknown): boolean;
   install(win: unknown, options?: { acceptSynthetic?: boolean }): Generators | null;
 }
 
@@ -164,5 +165,62 @@ describe("shell/random.js (plan 022 K9)", () => {
     expect(ErRandom.install(p.win)).toBeNull();
     expect(p.win.hazbotRandom).toBeUndefined();
     expect(p.win.Math.random()).toBe(BROWSER);
+  });
+});
+
+// Added 2026-12-10 (the owner's decision, plan 022 section 13): a model's start-up draws from the model's generator.
+describe("shell/random.js: a model's start-up (the preloader's callback)", () => {
+  function helpersPage(seed: string) {
+    const p = page(seed);
+    const calls: unknown[][] = [];
+    let held: ((...a: unknown[]) => unknown) | null = null;
+    const helpers = {
+      // As the library's: loads, then calls back later (here: when the test says so).
+      preload(sources: unknown, callback: (...a: unknown[]) => unknown) {
+        calls.push([sources, p.win.Math.random()]); // the preloader's own draw
+        held = callback;
+        return "loading";
+      },
+    };
+    const require = p.win.require;
+    p.win.require = (name: string) => (name === "helpers" ? (helpers as never) : require(name));
+    return { ...p, helpers, calls, finish: (...a: unknown[]) => held!(...a) };
+  }
+
+  it("the callback's draws are the model's, from the seed's first draw on; the preloader's own are the browser's", () => {
+    const p = helpersPage("7");
+    const gen = ErRandom.install(p.win, { acceptSynthetic: true })!;
+    const start: number[] = [];
+    const sources = [{}];
+    expect(p.helpers.preload(sources, () => { start.push(p.win.Math.random(), p.win.Math.random()); return "started"; })).toBe("loading");
+    expect(p.calls).toEqual([[sources, BROWSER]]);
+    expect(gen.state().model).toBe(7); // nothing drawn from the model's generator yet
+    expect(p.finish()).toBe("started");
+    const ref = mulberry32(7);
+    expect(start).toEqual([ref(), ref()]);
+    // The first step goes on from there, and a draw after the callback is the browser's again.
+    expect(p.win.Math.random()).toBe(BROWSER);
+    p.setDraws(1);
+    p.env.step();
+    expect(p.drawn).toEqual([ref()]);
+  });
+
+  it("is wrapped once, passes arguments and `this` through, and leaves a call with no callback alone", () => {
+    const p = helpersPage("7");
+    const gen = ErRandom.install(p.win, { acceptSynthetic: true })!;
+    expect(ErRandom.wrapPreload(p.helpers, gen)).toBe(false);
+    const seen: unknown[] = [];
+    p.helpers.preload([], function (this: unknown, ...a: unknown[]) { seen.push(this, ...a); });
+    const self = {};
+    (p.finish as any).call(self, 1, 2);
+    expect(seen.slice(1)).toEqual([1, 2]);
+    expect(() => (p.helpers.preload as any)([])).not.toThrow();
+    expect(ErRandom.wrapPreload(null, gen)).toBe(false);
+    expect(ErRandom.wrapPreload({}, gen)).toBe(false);
+  });
+
+  it("a page whose library has no helpers module installs as before", () => {
+    const p = page("7");
+    expect(ErRandom.install(p.win, { acceptSynthetic: true })).not.toBeNull();
   });
 });
