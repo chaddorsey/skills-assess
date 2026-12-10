@@ -924,6 +924,9 @@ fold, all stores PROPOSED and checked. Session 2 starts from the goal statement 
   - `023-FINAL.md` lists: every unit with its tick; every `awaiting 022 ER<n>` item; every best guess;
     what was left out by section 4; anything that failed honestly. **Nothing is merged into `main`.**
 
+**After the close (2026-12-09):** `scripts/er-additive.test.mjs`, named in gate O and in sections 6.1 and 8, was
+retired 2026-12-09 after the merge into `main`, at the owner's word: its job (proving plan 023 only added records to the shared stores) ended at the merge, and a fixed base commit fails on the next legitimate change to another curriculum's stores. Gate O's other half (no file of another curriculum differs) needs no test file.
+
 ## 9. Browser runs (`tools/e2e/README.md` governs; restated)
 
 Browser testing cannot block this plan, by construction:

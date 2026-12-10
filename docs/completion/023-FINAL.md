@@ -51,8 +51,9 @@ this branch's base) was merged into this branch first: three conflicts, both sid
 tree: gate N all 19 steps exit 0 (activity 4911 passed, 23 skipped; scripts 449 pass, 0 fail, 2 skipped); gate F
 diff empty; replay sha1 `63b903c0bc9c6e8f52d9b4518267c2f6a187923a` and H2
 `cdd032f38a140ade9ff38dda8ef67aef774323b3`, both equal to `main`'s own recorded values (the `flood-engine` merge moved
-them from EC0's; the gate table below is the pre-merge tree's). `scripts/er-additive.test.mjs` now compares with
-`58e16bbf` (the line "Additive base" in `023-QUEUE.md`). **No browser run was made on the tree merged with `main`.**
+them from EC0's; the gate table below is the pre-merge tree's). `scripts/er-additive.test.mjs` passed against
+`58e16bbf` at the merge (`495f2568`) and was then retired 2026-12-09 after the merge into `main`, at the owner's word: its job (proving plan 023 only added records to the shared stores) ended at the merge, and a fixed base commit fails on the next legitimate change to another curriculum's stores.
+**No browser run was made on the tree merged with `main`.**
 
 ## Units
 

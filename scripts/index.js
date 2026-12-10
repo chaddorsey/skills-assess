@@ -9,9 +9,9 @@ import './er-incarnations.test.mjs';
 import './er-retained.test.mjs';
 // Plan 023, unit EC1: the Evolution Readiness curriculum inventory and its reconcile script.
 import './er-curriculum-reconcile.test.mjs';
-// Plan 023, unit EC2: the reading check and gate O's additive check (was: the five imports above only).
+// Plan 023, unit EC2: the reading check (was: the five imports above only). Gate O's additive check,
+// er-additive.test.mjs, was imported here until it was retired after the merge into main (docs/completion/023-FINAL.md).
 import './pedagogy-reading.test.mjs';
-import './er-additive.test.mjs';
 // Plan 022, unit ER5: the chrome's files and the sheet maker (was: the five imports above only).
 import './er-chrome.test.mjs';
 import './er-sheets.test.mjs';

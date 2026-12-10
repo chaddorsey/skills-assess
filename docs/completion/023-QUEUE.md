@@ -16,9 +16,8 @@
 `scripts/pedagogy-scaffold-wording.mjs` and its test. Gate P's pins are now `main`'s own (the `flood-engine` merge
 moved them; they are not EC0's any more).
 
-**Additive base = `58e16bbf`** — `scripts/er-additive.test.mjs` compares the other curricula's stores with this
-commit instead of B0, because `main` changed `docs/pedagogy/store/surface.json` for other curricula after B0. A later
-plan that changes those stores must move this line (or retire the test).
+`scripts/er-additive.test.mjs` (gate O's additive check) was first re-based on `58e16bbf` for this merge, then
+**retired 2026-12-09 after the merge into `main`, at the owner's word: its job (proving plan 023 only added records to the shared stores) ended at the merge, and a fixed base commit fails on the next legitimate change to another curriculum's stores**. The file is in git history up to `495f2568`.
 
 ## Queue submissions (plan section 9; exactly two, Q1 at EC9 and Q2 at EC11)
 
