@@ -1,0 +1,8 @@
+{"name":"ModelLoaded","data":{"model":"field-one-plant-one-sunlight","seed":108,"build":"er/867018e+1+022-ER2"},"at":1796951200000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":8,"button":"add-1"},"at":1796951202400}
+{"name":"ModelStarted","data":{},"at":1796951203900}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796951248900}
+{"name":"ToolSelected","data":{"tool":"info"},"at":1796951250400}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":1,"has flowers":true,"root size":5,"size":5}},"at":1796951252200}
+{"name":"ModelStarted","data":{},"at":1796951253400}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796951293400}

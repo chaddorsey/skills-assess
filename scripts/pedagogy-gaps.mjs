@@ -26,10 +26,12 @@ export function occurrences() {
   }
   return occ;
 }
-const SHORT = { 'wildfire-model': 'W', 'flooding-model': 'F', 'connected-bio-spaces': 'C' };
+// Plan 023, unit EC3 (best guess BG23): `evolution-readiness` gains a short name and a group (was: three entries
+// and three groups; markers of a fourth module were counted in the first line but listed under no heading).
+const SHORT = { 'wildfire-model': 'W', 'flooding-model': 'F', 'connected-bio-spaces': 'C', 'evolution-readiness': 'E' };
 export function block() {
   const occ = occurrences();
-  const groups = [['wildfire-model'], ['flooding-model'], ['connected-bio-spaces']];
+  const groups = [['wildfire-model'], ['flooding-model'], ['connected-bio-spaces'], ['evolution-readiness']];
   const lines = [`${occ.size} distinct markers. Each is listed once, under the simulation it occurs in most (several occur in more than one; the "Where" column lists all).`, ''];
   const primary = (o) => [...o.mods].sort()[0] ?? 'all';
   for (const [g] of [...groups, ['all']]) {

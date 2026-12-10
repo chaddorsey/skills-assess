@@ -206,3 +206,27 @@ predicates, engine, facts, curriculum, statements, tours and starter vocabulary 
 starting agents with draws that K9 leaves to the browser's own `Math.random` (`docs/completion/022-ER3.md`; plan
 section 13, "after ER3"). Drawing from the model's generator while `window.onload` runs would very likely fix it with
 no patch and no model change, but that is a fourth context added to K9's three, and K9 is a decision.
+
+## State after plan 023 (added 2026-12-09)
+
+Plan 023 (`docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md`, branch
+`evolution-readiness-curriculum`, which holds plan 022's branch merged at `ce5e2194`) added the Evolution Readiness
+**curriculum** on the wildfire and flood pattern. Everything it wrote is **PROPOSED, NOT APPROVED** and the page
+sequence is **PROVISIONAL** (no Concord export is on this machine: `docs/sims/evolution-readiness/inputs/STATE.json`
+says `ABSENT`). Nothing is merged into `main`. The owner's page is `docs/completion/023-review/index.html`; the close
+is `docs/completion/023-FINAL.md`.
+
+| What | Path | State on 2026-12-09 |
+|---|---|---|
+| Pages | `apps/activity/src/sims/evolution-readiness/pages.json` (45: plan 022's 24 model pages, then 21 curriculum pages `a1p1` … `a10p2`); table `packages/contracts/src/sims/evolution-readiness-page-table.ts`; sequence `docs/sims/evolution-readiness/curriculum-provisional.json` (10 activities, four investigations `i1` … `i4`, open exploration on `a10p1`, `a10p2`) | Reconstructed from the published paper's activity list; `node scripts/er-curriculum-reconcile.mjs` diffs it against an export placed in `inputs/` |
+| Curriculum object | `apps/activity/src/curricula/evolution-readiness/index.ts` (`evolution-readiness-000`), attached to the adapter through `sims/evolution-readiness/curriculum-members.ts` | Members: pages, statements (49), triads (26), claims (44, reading `er-fold`), wording, starters, glosses (none), questions (4; keyed `a101` … `a104`, plan 023 BG39), context, situations (one row). Every content member is in `drafts`: shown only with `drafts=1`. The questions member and the page tours are present only when the address carries `drafts=1` (BG40, BG44) |
+| Authored stores | `docs/pedagogy/store/authored/*-evo.json`, `lesson-evolution-readiness.json`, `docs/pedagogy/store/proposed-statements-evo.json` | Generated tables are files of their own in `packages/contracts/src/` (`statements/evolution.ts`, `questions-evo.ts`, `scaffold-words-evo.ts`, `question-variables-evo.ts`, `triads-evo.ts`, `sign-wordings-evo.ts`, `claims/claim-map-evo.ts`, `claim-paths-evo.ts`, `claim-affordances-evo.ts`); no flood, wildfire, Connected Bio or Lab table changed (`scripts/er-additive.test.mjs`) |
+| Facts | `apps/activity/src/sims/evolution-readiness/facts/` (fold over the event stream), streams in `apps/activity/src/curricula/evolution-readiness/streams/` | Tested on plan 022's three captured streams unedited and on 21 synthetic ones |
+| Situations reader | `apps/activity/src/engine/external/er-situations-reader.ts` | One statement card each time a run closes. The reader counts a pause as closing a run; the live card waits for a completed run (plan 023 BG43) |
+| Reporting | `apps/activity/src/sims/evolution-readiness/reporting/` | Records are extracted and scored; not in the teacher dashboard, not weighed or replayed (plan 023 section 4, BG36) |
+| Review URL | `/?sim=evolution-readiness&page=<id>&drafts=1&…` (the 21 URLs are on the owner's page) | No defaults profile (D15): the URL carries every switch |
+| Browser specs | `apps/activity/e2e/ec-{pages,question,statements,open,tours}.spec.ts` | Run only through `tools/e2e/run-queue.sh`; results in `docs/completion/023-FINAL.md` |
+
+**Not built, by decision (plan 023 section 4):** an engine, the opening, resource cards, the ladder, `openPages`,
+companions, a defaults profile, Teacher Edition stores, the dashboard registration, curriculum pages for `dam-plants`,
+`hawk-rabbit-snow` and `hawk-rabbit-brown`.

@@ -120,3 +120,71 @@ test('P12: a needs marker listed twice, or not at all, fails', async () => {
   assert.deepEqual([...markers].sort(), ['needs:x', 'needs:y']);
   assert.equal(checkGaps('`needs:x` `needs:x`', markers).length, 2);
 });
+
+// Plan 023, unit EC2: the Evolution Readiness lines E1 (every store PROPOSED, nothing approved by the owner) and E2
+// (ids, pages in the page table, the reading bar of D9). The 21 lines before them are unchanged.
+test('E1: a PROPOSED store passes; an approved mark anywhere in it fails', async () => {
+  const { checkEvoStore } = await import('./pedagogy-check.mjs');
+  const ok = { _about: 'x', status: 'PROPOSED', claims: [{ id: 'ST-E-001', reviewed_by_owner: false }], triads: [{ approved: false }], rows: [{ status: 'draft' }] };
+  assert.deepEqual(checkEvoStore('claims-evo.json', ok), []);
+  const bad = (f) => { const d = structuredClone(ok); f(d); return checkEvoStore('claims-evo.json', d).join('\n'); };
+  assert.match(bad((d) => { d.status = 'APPROVED'; }), /not PROPOSED/);
+  assert.match(bad((d) => { d.claims[0].reviewed_by_owner = true; }), /\.claims\[0\]\.reviewed_by_owner is true/);
+  assert.match(bad((d) => { d.triads[0].approved = true; }), /\.triads\[0\]\.approved is true/);
+  assert.match(bad((d) => { d.rows[0].status = 'approved'; }), /\.rows\[0\]\.status is "approved"/);
+  assert.match(bad((d) => { d.rows[0].decision = 'approve'; }), /decision is "approve"/);
+  assert.match(bad((d) => { d.claims[0].approvedBy = 'x'; }), /only the owner approves/);
+  assert.match(bad((d) => { delete d._about; }), /no _about/);
+});
+
+test('E2: ST-E ids, lesson:E: pages of the page table, and the reading bar', async () => {
+  const { checkEvoReading } = await import('./pedagogy-check.mjs');
+  const st = (text, pages = ['lesson:E:a1p1'], id = 'ST-E-001') => ({ statements: [{ id, text, pages }] });
+  assert.deepEqual(checkEvoReading({ statements: [] }, { questions: [] }), []);
+  assert.deepEqual(checkEvoReading(st('A plant needs light.'), { questions: [{ text: 'Why does a plant grow well here?' }] }), []);
+  assert.match(checkEvoReading(st('A plant needs light.', ['lesson:E:a11p1']), { questions: [] }).join('\n'), /is not lesson:E:/);
+  assert.match(checkEvoReading(st('A plant needs light.', ['a1p1']), { questions: [] }).join('\n'), /is not lesson:E:/);
+  assert.match(checkEvoReading(st('A plant needs light.', [], 'ST-E-1'), { questions: [] }).join('\n'), /is not ST-E-<nnn>/);
+  const long = `${Array.from({ length: 26 }, () => 'cat').join(' ')}.`;
+  assert.match(checkEvoReading(st(long), { questions: [] }).join('\n'), /26 words/);
+  assert.match(checkEvoReading(st('Photosynthesis transforms sunlight.'), { questions: [] }).join('\n'), /mean readability index/);
+  assert.match(checkEvoReading({ statements: [] }, { questions: [{ text: long }] }).join('\n'), /questions-evo\.json: 26 words/);
+});
+
+// Plan 023, unit EC5: six new lines name the -evo files, after the 23 lines before them, which print unchanged (the
+// first 21 equal the block docs/completion/023-EC2.md saved before EC2's first edit).
+test('EC5: the 21 old lines print as EC2 saved them; G1, G3, G2, G4, G6 and G8 lines name the -evo files, ok', async () => {
+  const { readFileSync } = await import('node:fs');
+  const r = spawnSync('node', [CHECK, '--list'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const lines = r.stdout.split('\n');
+  const ec2 = readFileSync(path.join(path.dirname(CHECK), '..', 'docs', 'completion', '023-EC2.md'), 'utf8').split('\n');
+  const start = ec2.indexOf('ok   P0 register covers every scanned URL');
+  assert.deepEqual(lines.slice(0, 21), ec2.slice(start, start + 21));
+  // Orchestrator, at the merge of EC5 after EC8 (was: lines.slice(23, 29), and 29 checks): EC8 added the line E8, so the
+  // six lines are found by their names, in order, wherever later units' lines put them.
+  const evo = lines.filter((l) => /^ok   G\d+ [a-z-]+-evo\.(json|ts):/.test(l)).slice(0, 6);
+  const want = ['ok   G1 claims-evo.json:', 'ok   G3 reveal-evo.json:', 'ok   G2 gaps-evo.json:', 'ok   G4 dependencies-evo.json:', 'ok   G6 claim-map-evo.ts:', 'ok   G8 claim-paths-evo.ts:'];
+  assert.equal(evo.length, want.length);
+  want.forEach((w, i) => assert.ok(evo[i].startsWith(w), `${evo[i]} starts with ${w}`));
+  assert.match(r.stdout, /pedagogy-check: \d+ check\(s\) passed, 0 skipped/);
+});
+
+// Plan 023, unit EC6: one new line, G13 naming triads-evo.json, ok; the old G13 line (wildfire and flood) is among the
+// 21 that print as EC2 saved them, and the line count grows by one for it.
+test('EC6: a G13 line names triads-evo.json, ok, after the old G13 line, which is unchanged', async () => {
+  const { readFileSync } = await import('node:fs');
+  const r = spawnSync('node', [CHECK, '--list'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const lines = r.stdout.split('\n');
+  const ec2 = readFileSync(path.join(path.dirname(CHECK), '..', 'docs', 'completion', '023-EC2.md'), 'utf8').split('\n');
+  const start = ec2.indexOf('ok   P0 register covers every scanned URL');
+  assert.deepEqual(lines.slice(0, 21), ec2.slice(start, start + 21));
+  const g13 = lines.filter((l) => /^\S+\s+G13 /.test(l));
+  assert.equal(g13.length, 2);
+  assert.ok(g13[0].startsWith('ok   G13 triads-wildfire.json and triads-flood.json:'), g13[0]);
+  assert.ok(lines.indexOf(g13[0]) < 21);
+  assert.ok(g13[1].startsWith('ok   G13 triads-evo.json:'), g13[1]);
+  assert.match(g13[1], /every claim record served by a triad or given a reason/);
+  assert.match(g13[1], /triads-evo\.ts and sign-wordings-evo\.ts are what the generators write/);
+});

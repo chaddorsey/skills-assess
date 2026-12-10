@@ -1,0 +1,148 @@
+{
+ "_about": "Plan 023, unit EC3, author c: the PROPOSED misconception nodes (MC-E-...) and their competes-with edges for investigation i3 \"Eat and be eaten\" (pages a6p1, a6p2, a7p1, a7p2, a9p1). A part file: the orchestrator merges the four parts into authored/misconceptions-evo.json and knowledge-edges-evo.json. `literature` cites entry ids of docs/pedagogy/misconceptions/natural-selection.md; a node with none is `basis: \"inferred\"` with `inferred_from`. The i3 statements also use the existing cross-cutting node MC-X-single-run, which is not redefined here. Nothing here is approved by the owner (plan 023 D3).",
+ "status": "PROPOSED",
+ "nodes": [
+  {
+   "id": "MC-E-one-meal-lasts",
+   "text": "Once an animal has eaten it stays fed; hunger is not something that keeps coming back (our wording)",
+   "module": "evolution-readiness",
+   "origin": "lesson",
+   "literature": [],
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "locator": "page a6p1, a6p2 (activity 6, The Virtual Ecosystem)",
+   "inferred_from": "No literature entry in docs/pedagogy/misconceptions/. A lesson-specific rival to LP-E-C1 drawn from what pages a6p1 and a6p2 show: a hunger bar that climbs again after every meal (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md).",
+   "pages": [
+    "lesson:E:a6p1",
+    "lesson:E:a6p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "the hunger bar of a6p1 and a6p2 (model state; no surface.json entry for evolution-readiness yet)",
+     "experiment": "On a6p1 or a6p2 the student steers the rabbit to grass, lets it eat, then keeps it away from grass and watches the hunger bar rise again until the food bubble shows"
+    }
+   ]
+  },
+  {
+   "id": "MC-E-animals-share-fairly",
+   "text": "Animals of one kind share their food and leave enough for each other, so none of them goes short (our wording)",
+   "module": "evolution-readiness",
+   "origin": "literature",
+   "literature": [
+    "MN-08"
+   ],
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-08 Claim (members of a species work together instead of competing for scarce resources); CINS \"Limited survival\" distractors 5A, 5C, 15A as that entry reports them",
+   "pages": [
+    "lesson:E:a6p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "the plants graph, the hunger bar and the end message of a6p2; no surface.json entry for evolution-readiness yet",
+     "experiment": "On a6p2 the student keeps the steered rabbit alive as a new rabbit joins every 10 s, and watches whether the others leave grass near it, the plants graph and the hunger bar"
+    }
+   ]
+  },
+  {
+   "id": "MC-E-one-kind-all-alike",
+   "text": "All plants of one kind are the same, so whatever the place does to one it does to all of them alike (our wording)",
+   "module": "evolution-readiness",
+   "origin": "literature",
+   "literature": [
+    "MN-05"
+   ],
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-05 Claim (all members of a species are basically the same; variation is unimportant to survival)",
+   "pages": [
+    "lesson:E:a7p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "the rain-level choice and the bar chart of grass by kind on a7p1; no surface.json entry for evolution-readiness yet",
+     "experiment": "On a7p1 the student plants grass under Medium or Least rain and compares the chart's three bars (Small, Medium, Big); under Most rain the three do equally well, so one run with Most rain cannot refute it"
+    }
+   ]
+  },
+  {
+   "id": "MC-E-biggest-eats-all",
+   "text": "The biggest animal is the best off: it can eat whatever the smaller ones eat and more (our wording)",
+   "module": "evolution-readiness",
+   "origin": "literature",
+   "literature": [
+    "MN-06"
+   ],
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-06 Claim (the fittest are the strongest, fastest, healthiest or largest)",
+   "pages": [
+    "lesson:E:a7p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "the three grass buttons A, B, C and the three rabbits of a7p2 (no chart and no message on that page); no surface.json entry for evolution-readiness yet",
+     "experiment": "On a7p2 the student plants one kind of grass at a time (button A, then B, then C) and watches which of the three rabbits goes to it; the biggest rabbit eats the tall grass and no other"
+    }
+   ]
+  },
+  {
+   "id": "MC-E-looks-do-not-matter",
+   "text": "How an animal looks, such as the color of its fur, makes no difference to whether it is caught and eaten (our wording)",
+   "module": "evolution-readiness",
+   "origin": "literature",
+   "literature": [
+    "MN-05"
+   ],
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-05 Source (CINS 9B, 9C, 16B as that entry reports them: variation is only outward appearance, with no effect on survival)",
+   "pages": [
+    "lesson:E:a9p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "the tally message and the white and brown graph on a9p1; no surface.json entry for evolution-readiness yet",
+     "experiment": "On a9p1 the student hunts as the hawk on snow, trying for white and brown rabbits equally often, over several hunts, and compares the two counts in the model's end message. The model settles a white rabbit's escape by a coin flip (plan 023 BG9), and tops rabbits up silently"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "MC-E-one-meal-lasts",
+   "type": "competes-with",
+   "to": "K-LP-E-C1"
+  },
+  {
+   "from": "MC-E-animals-share-fairly",
+   "type": "competes-with",
+   "to": "K-LP-E-C11"
+  },
+  {
+   "from": "MC-E-one-kind-all-alike",
+   "type": "competes-with",
+   "to": "K-LP-E-C7"
+  },
+  {
+   "from": "MC-E-one-kind-all-alike",
+   "type": "competes-with",
+   "to": "K-LP-E-C12"
+  },
+  {
+   "from": "MC-E-biggest-eats-all",
+   "type": "competes-with",
+   "to": "K-LP-E-C3"
+  },
+  {
+   "from": "MC-E-looks-do-not-matter",
+   "type": "competes-with",
+   "to": "K-LP-E-C14"
+  }
+ ]
+}

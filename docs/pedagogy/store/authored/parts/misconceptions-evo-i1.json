@@ -1,0 +1,146 @@
+{
+ "_about": "Plan 023, unit EC3, author a (Claude Fable 5.2, 2026-12-09): the misconception nodes and edges of investigation i1, \"Right plant, right place\". A part file: the orchestrator merges the four parts into authored/misconceptions-evo.json. Two nodes cite entries of docs/pedagogy/misconceptions/natural-selection.md; two are lesson-origin and inferred. Each `tested_by` carries `needs` because surface.json has no evolution-readiness entry yet. PROPOSED (plan 023 D3): nothing here is approved by the owner.",
+ "status": "PROPOSED",
+ "nodes": [
+  {
+   "id": "MC-E-biggest-grows-best",
+   "text": "The biggest plant, the one with the biggest leaves, is the best plant and grows best wherever it is put (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-06"
+   ],
+   "module": "evolution-readiness",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-06 Claim (fitness read as size, strength or health)",
+   "prevalence": "MN-06: not reported in the sources read, and none is grade 4; for this curriculum's students: no student evidence yet",
+   "pages": [
+    "lesson:E:a1p2",
+    "lesson:E:a1p3",
+    "lesson:E:a2p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
+     "experiment": "On a1p2 or a1p3, plant the seed pack with the biggest leaves (leaf size 9) in all five boxes and press play: it flowers only in the box with the least light and dies in the three brightest. On a1p3 press \"Make graph\" and compare its bar with the other two packs' bars, box by box."
+    }
+   ]
+  },
+  {
+   "id": "MC-E-more-is-better",
+   "text": "More of a good thing is better for every plant: the more light or water it gets, the better it grows (our wording)",
+   "origin": "lesson",
+   "module": "evolution-readiness",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "locator": "section 1a (a1p1 to a1p3, a5p1)",
+   "inferred_from": "what five boxes ordered from most to least light (or water) invite a child to expect; no entry of natural-selection.md or inheritance.md states it (the nearest, MN-06, is about the organism, not the place)",
+   "prevalence": "not reported in anything read; for this curriculum's students: no student evidence yet",
+   "pages": [
+    "lesson:E:a1p2",
+    "lesson:E:a1p3",
+    "lesson:E:a5p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
+     "experiment": "On a1p2 or a1p3, plant all three seed packs in the box with the most light: one pack flowers, one wilts and one dies. On a5p1, plant all three in the wettest box, then use the carry tool to move a wilted plant toward the driest box and watch it get well."
+    }
+   ]
+  },
+  {
+   "id": "MC-E-individual-changes-to-fit",
+   "text": "A plant that is in a place that does not suit it changes its own build (its roots or its leaves) to fit the place, because it needs to (our wording)",
+   "origin": "literature",
+   "literature": [
+    "MN-02",
+    "MN-01",
+    "MN-03"
+   ],
+   "module": "evolution-readiness",
+   "basis": "paraphrase",
+   "source": "docs/pedagogy/misconceptions/natural-selection.md",
+   "locator": "MN-02 Claim (individuals change within a lifetime); MN-01 Claim (change because of need); MN-03 Claim (a change gained in life)",
+   "prevalence": "MN-02: 47% of 42 high-school and college students gave an everyone-changes pattern (Shtulman 2006, as the entry reports it); not grade 4; for this curriculum's students: no student evidence yet",
+   "pages": [
+    "lesson:E:a5p1",
+    "lesson:E:a5p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
+     "experiment": "On a5p1, plant a seed in a box where it wilts; read its root size with the information tool; wait, and read it again; carry it to another box and read it once more. The root size is the same each time; only its health changes."
+    }
+   ]
+  },
+  {
+   "id": "MC-E-alive-means-right-place",
+   "text": "If a plant stays alive somewhere, that place gives it all it needs, so it will flower there too (our wording)",
+   "origin": "lesson",
+   "module": "evolution-readiness",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "locator": "section 1a (a1p1 to a1p3, a5p1)",
+   "inferred_from": "the model's three outcomes for a plant (flowers in its own box; alive, wilted and without flowers in the next box; dead farther away: the three rules of upstream interactives/environments/sunlight-flowerboxes.coffee and water-flowerboxes.coffee), where a child's two outcomes are alive and dead; no entry of natural-selection.md or inheritance.md states it",
+   "prevalence": "not reported in anything read; for this curriculum's students: no student evidence yet",
+   "pages": [
+    "lesson:E:a1p1",
+    "lesson:E:a1p2",
+    "lesson:E:a1p3",
+    "lesson:E:a5p1"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
+     "experiment": "On a1p1, plant seeds in the brightest box and in the box next to it and press play: both sets stay alive, and only the first makes flowers; the second is wilted. On a5p1 the same holds for a box next to the right one, and the bar chart counts only the plants with flowers."
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "MC-E-biggest-grows-best",
+   "type": "competes-with",
+   "to": "K-LP-E-C3"
+  },
+  {
+   "from": "MC-E-biggest-grows-best",
+   "type": "competes-with",
+   "to": "K-LP-E-R1"
+  },
+  {
+   "from": "MC-E-more-is-better",
+   "type": "competes-with",
+   "to": "K-LP-E-C2"
+  },
+  {
+   "from": "MC-E-more-is-better",
+   "type": "competes-with",
+   "to": "K-LP-E-C3"
+  },
+  {
+   "from": "MC-E-individual-changes-to-fit",
+   "type": "competes-with",
+   "to": "K-LP-E-C8"
+  },
+  {
+   "from": "MC-E-individual-changes-to-fit",
+   "type": "competes-with",
+   "to": "K-LP-E-C9"
+  },
+  {
+   "from": "MC-E-alive-means-right-place",
+   "type": "competes-with",
+   "to": "K-LP-E-C1"
+  },
+  {
+   "from": "MC-E-alive-means-right-place",
+   "type": "competes-with",
+   "to": "K-LP-E-C2"
+  }
+ ]
+}

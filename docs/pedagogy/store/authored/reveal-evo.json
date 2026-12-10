@@ -1,0 +1,2613 @@
+{
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: one reveal entry per claim record: which pages, settings, controls, events, displays, series and regions show it, and which facts layer (events or state) it needs. Plan 023, unit EC5, written by docs/completion/023-EC5/build-evo-claims.mjs. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
+ "status": "PROPOSED",
+ "sim": "evolution-readiness",
+ "claims": "docs/pedagogy/store/authored/claims-evo.json",
+ "reviewed_by_owner": false,
+ "displays": {
+  "field": "The model's field (on every page).",
+  "graph": "The page's graph (incarnations.json graph is not none).",
+  "message": "A message box of the model (the incarnation has strings in messages.json)."
+ },
+ "pageSettings": {
+  "super-model-no-foxes": {
+   "settings": [
+    "removed"
+   ],
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md",
+     "quote": "showRemoveButton: true"
+    }
+   ]
+  },
+  "super-model-foxes-open": {
+   "settings": [
+    "removed"
+   ],
+   "basis": [
+    {
+     "kind": "data",
+     "file": "docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md",
+     "quote": "showRemoveButton: true"
+    }
+   ]
+  }
+ },
+ "entries": [
+  {
+   "id": "ST-E-001",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "which plants in which box have flowers at the end of the run",
+     "outcome": "flowers",
+     "at": [
+      "flowerbox-1",
+      "flowerbox-2",
+      "flowerbox-3",
+      "flowerbox-4",
+      "flowerbox-5"
+     ]
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a1p1",
+     "offers": "all"
+    },
+    {
+     "page": "a1p2",
+     "offers": "all"
+    },
+    {
+     "page": "a1p3",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-002",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "which plants of one seed packet live, and in which boxes",
+     "outcome": "plants-survive",
+     "at": [
+      "flowerbox-1",
+      "flowerbox-2",
+      "flowerbox-3",
+      "flowerbox-4",
+      "flowerbox-5"
+     ]
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a1p1",
+     "offers": "all"
+    },
+    {
+     "page": "a1p2",
+     "offers": "all"
+    },
+    {
+     "page": "a5p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-004",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "plants that are alive but have no flowers, and the box each is in",
+     "outcome": "flowers",
+     "at": [
+      "flowerbox-1",
+      "flowerbox-2",
+      "flowerbox-3",
+      "flowerbox-4",
+      "flowerbox-5"
+     ]
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a1p1",
+     "offers": "all"
+    },
+    {
+     "page": "a1p2",
+     "offers": "all"
+    },
+    {
+     "page": "a1p3",
+     "offers": "all"
+    },
+    {
+     "page": "a5p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-005",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "which seed packet's plants flower in which box",
+     "outcome": "flowers",
+     "at": [
+      "flowerbox-1",
+      "flowerbox-2",
+      "flowerbox-3",
+      "flowerbox-4",
+      "flowerbox-5"
+     ]
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a1p2",
+     "offers": "all"
+    },
+    {
+     "page": "a1p3",
+     "offers": "all"
+    },
+    {
+     "page": "a5p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-006",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "in which light each leaf size makes flowers",
+     "outcome": "flowers"
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a1p2",
+     "offers": "all"
+    },
+    {
+     "page": "a1p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-007",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "how the big-leaf plants do in the brightest box against the darkest",
+     "outcome": "plant-health"
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a1p2",
+     "offers": "all"
+    },
+    {
+     "page": "a1p3",
+     "offers": "all"
+    },
+    {
+     "page": "a2p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-008",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "a plant in the brightest or wettest box that does worse than in a darker or drier one",
+     "outcome": "plant-health",
+     "at": [
+      "flowerbox-1",
+      "flowerbox-2",
+      "flowerbox-3",
+      "flowerbox-4",
+      "flowerbox-5"
+     ]
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a1p2",
+     "offers": "all"
+    },
+    {
+     "page": "a1p3",
+     "offers": "all"
+    },
+    {
+     "page": "a5p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-010",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the plants before and after winter, and the young that grow in spring",
+     "outcome": "population"
+    },
+    {
+     "display": "message",
+     "what": "the winter message (a2p1 only)"
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "MessageShown"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p1",
+     "offers": "all"
+    },
+    {
+     "page": "a3p1",
+     "offers": "part",
+     "missing": [
+      "display message"
+     ]
+    },
+    {
+     "page": "a3p2",
+     "offers": "part",
+     "missing": [
+      "display message"
+     ]
+    },
+    {
+     "page": "a5p2",
+     "offers": "part",
+     "missing": [
+      "display message"
+     ]
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-011",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "whether a plant with no flower leaves young the next year",
+     "outcome": "flowers"
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "MessageShown"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p1",
+     "offers": "all"
+    },
+    {
+     "page": "a2p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-012",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the leaf size of young plants against their parent's",
+     "outcome": "trait-mix"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p1",
+     "offers": "all"
+    },
+    {
+     "page": "a2p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p1",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-013",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the root size the info tool shows before and after the plant is carried"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentCarried",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p2",
+     "offers": "all"
+    },
+    {
+     "page": "a5p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-014",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the leaf sizes of the young, read with the info tool"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-015",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "two young of one parent that differ, read with the info tool"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-016",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "one plant's leaf size, inspected early and late in a run"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-017",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "one plant's leaf size, inspected early and late in a run"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-018",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "where the changed young land, against the light there",
+     "outcome": "trait-mix"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-019",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "a young plant of another leaf size flowering where its parent wilted",
+     "outcome": "flowers"
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-020",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "where plants grow after several years, against where the first ones were planted",
+     "outcome": "trait-mix",
+     "at": [
+      "field-top",
+      "field-bottom"
+     ]
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-021",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "message",
+     "what": "the model's message at the end of the run: the plants lasted or died out",
+     "outcome": "plants-survive"
+    },
+    {
+     "display": "graph",
+     "what": "the count of flowering plants on each side over the run",
+     "series": [
+      "flowers-by-leaf-size"
+     ],
+     "outcome": "plants-survive"
+    }
+   ],
+   "events": [
+    "ControlChanged",
+    "MessageShown",
+    "ModelStopped"
+   ],
+   "controls": [
+    "mountains1",
+    "mountains2",
+    "mountains3",
+    "mountains4",
+    "mountains5"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p2",
+     "offers": "part",
+     "missing": [
+      "display message"
+     ]
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-022",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the leaf sizes counted before the mountains change",
+     "series": [
+      "flowers-by-leaf-size"
+     ],
+     "outcome": "trait-mix"
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "ControlChanged"
+   ],
+   "controls": [
+    "mountains1"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-023",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the leaf sizes counted while the light is the same everywhere",
+     "series": [
+      "flowers-by-leaf-size"
+     ],
+     "outcome": "trait-mix"
+    }
+   ],
+   "events": [
+    "ModelStarted"
+   ],
+   "controls": [
+    "mountains1"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-024",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the counts by leaf size, roots or fur color over the years",
+     "series": [
+      "flowers-by-leaf-size",
+      "by-size-top",
+      "by-size-bottom",
+      "white-rabbits",
+      "brown-rabbits"
+     ],
+     "outcome": "trait-mix"
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a4p1",
+     "offers": "all"
+    },
+    {
+     "page": "a4p2",
+     "offers": "all"
+    },
+    {
+     "page": "a8p1",
+     "offers": "all"
+    },
+    {
+     "page": "a9p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-026",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the root size the info tool shows before and after the plant is carried"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentCarried",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a5p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-027",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "which plants grow well where, with leaves that look the same",
+     "outcome": "plant-health"
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a5p1",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-028",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "message",
+     "what": "the model's message: the bunny found enough food, or died",
+     "outcome": "animals-survive"
+    }
+   ],
+   "events": [
+    "ControlChanged",
+    "MessageShown",
+    "ModelStopped"
+   ],
+   "controls": [
+    "up",
+    "left",
+    "right",
+    "down"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a6p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   },
+   "flags": [
+    "model-mechanism-differs"
+   ]
+  },
+  {
+   "id": "ST-E-029",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the hunger bar rising again after the rabbit has eaten"
+    }
+   ],
+   "events": [
+    "ControlChanged",
+    "ModelStarted"
+   ],
+   "controls": [
+    "hunger-slider"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a6p1",
+     "offers": "all"
+    },
+    {
+     "page": "a6p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-030",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the number of plants in the field falling as the rabbit eats",
+     "series": [
+      "plants"
+     ],
+     "outcome": "population"
+    }
+   ],
+   "events": [
+    "ControlChanged",
+    "ModelStarted"
+   ],
+   "controls": [
+    "up",
+    "left",
+    "right",
+    "down"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a6p1",
+     "offers": "all"
+    },
+    {
+     "page": "a6p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-031",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the grass and rabbit lines as rabbits are added",
+     "series": [
+      "plants",
+      "rabbits"
+     ],
+     "outcome": "population"
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a6p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-032",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "message",
+     "what": "the model's message that the bunny did not find enough food",
+     "outcome": "animals-survive"
+    }
+   ],
+   "events": [
+    "ControlChanged",
+    "MessageShown",
+    "ModelStopped"
+   ],
+   "controls": [
+    "up",
+    "left",
+    "right",
+    "down"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a6p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-033",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "runs",
+   "vary": [
+    {
+     "setting": "rain",
+     "compare": [
+      [
+       "Most"
+      ],
+      [
+       "Medium"
+      ],
+      [
+       "Least"
+      ]
+     ],
+     "together": false,
+     "either": false
+    }
+   ],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the counts of small, medium and big grass in each run",
+     "series": [
+      "grass"
+     ],
+     "outcome": "plants-survive"
+    }
+   ],
+   "events": [
+    "ControlChanged",
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [
+    "water-level-select",
+    "rain-ok"
+   ],
+   "minimumRuns": 2,
+   "minimumRunsReason": "Two runs with different rain make the comparison (any two of the three amounts: two runs in different groups of compare pair).",
+   "availableOn": [
+    {
+     "page": "a7p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "vary": [
+     {
+      "kind": "reading",
+      "reason": "The setting the statement names, as the facts fold reads it (apps/activity/src/sims/evolution-readiness/facts/settings.ts)."
+     }
+    ],
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "Two runs with different rain make the comparison (any two of the three amounts: two runs in different groups of compare pair)."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-034",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [
+    {
+     "setting": "rain",
+     "values": [
+      "Medium",
+      "Least"
+     ]
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "what": "small, medium and big grass in one run with less than the most rain",
+     "series": [
+      "grass"
+     ],
+     "outcome": "plants-survive"
+    }
+   ],
+   "events": [
+    "ControlChanged",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [
+    "water-level-select",
+    "rain-ok"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a7p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "hold": [
+     {
+      "kind": "reading",
+      "reason": "The run must have this setting for the comparison to be the statement's (facts/settings.ts reads it)."
+     }
+    ],
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-035",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "small, medium and big grass in the field",
+     "outcome": "trait-mix"
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a7p1",
+     "offers": "all"
+    },
+    {
+     "page": "a7p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-036",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "which grass each rabbit eats and which it leaves"
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a7p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-037",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the big rabbit passing small and medium grass"
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a7p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-038",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "one grass plant's roots, inspected before and after the water drops"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a8p1",
+     "offers": "all"
+    },
+    {
+     "page": "a8p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-039",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [
+    {
+     "setting": "dam",
+     "values": [
+      "built"
+     ]
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the grass and rabbit counts by size above and below the dam over the years",
+     "series": [
+      "by-size-top",
+      "by-size-bottom"
+     ],
+     "outcome": "trait-mix",
+     "at": [
+      "dam-above",
+      "dam-below"
+     ]
+    }
+   ],
+   "events": [
+    "ControlChanged",
+    "ModelStarted"
+   ],
+   "controls": [
+    "build-button"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a8p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "hold": [
+     {
+      "kind": "reading",
+      "reason": "The run must have this setting for the comparison to be the statement's (facts/settings.ts reads it)."
+     }
+    ],
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-040",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [
+    {
+     "setting": "dam",
+     "values": [
+      "removed"
+     ]
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the small-root grass below the dam in the years after it is removed",
+     "series": [
+      "by-size-bottom"
+     ],
+     "outcome": "trait-mix",
+     "at": [
+      "dam-below"
+     ]
+    }
+   ],
+   "events": [
+    "ControlChanged",
+    "ModelStarted"
+   ],
+   "controls": [
+    "remove-button"
+   ],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a8p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "hold": [
+     {
+      "kind": "reading",
+      "reason": "The run must have this setting for the comparison to be the statement's (facts/settings.ts reads it)."
+     }
+    ],
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-042",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "message",
+     "what": "the model's count of white and brown rabbits caught",
+     "outcome": "rabbits-caught"
+    }
+   ],
+   "events": [
+    "MessageShown",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a9p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   },
+   "flags": [
+    "model-mechanism-differs"
+   ]
+  },
+  {
+   "id": "ST-E-043",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "message",
+     "what": "the model's count of white and brown rabbits caught",
+     "outcome": "rabbits-caught"
+    }
+   ],
+   "events": [
+    "MessageShown",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a9p1",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   },
+   "flags": [
+    "model-mechanism-differs"
+   ]
+  },
+  {
+   "id": "ST-E-045",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "one white rabbit inspected before and after the snow melts"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected",
+    "MessageShown"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a9p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   },
+   "flags": [
+    "model-mechanism-differs"
+   ]
+  },
+  {
+   "id": "ST-E-046",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the white and brown rabbit lines as the snow melts",
+     "series": [
+      "white-rabbits",
+      "brown-rabbits"
+     ],
+     "outcome": "trait-mix"
+    },
+    {
+     "display": "message",
+     "what": "the model's message that all the snow is gone"
+    }
+   ],
+   "events": [
+    "MessageShown",
+    "ModelStarted"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a9p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   },
+   "flags": [
+    "model-mechanism-differs"
+   ]
+  },
+  {
+   "id": "ST-E-047",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "what": "a line of the graph that falls to zero",
+     "series": [
+      "rabbits",
+      "hawks",
+      "foxes"
+     ],
+     "outcome": "animals-survive"
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "MessageShown"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a10p1",
+     "offers": "all"
+    },
+    {
+     "page": "a10p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   },
+   "flags": [
+    "model-mechanism-differs"
+   ]
+  },
+  {
+   "id": "ST-E-048",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the hawks line after the rabbits are gone",
+     "series": [
+      "hawks",
+      "rabbits"
+     ],
+     "outcome": "animals-survive"
+    }
+   ],
+   "events": [
+    "OrganismsAdded",
+    "ModelStarted",
+    "MessageShown"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a9p2",
+     "offers": "all"
+    },
+    {
+     "page": "a10p1",
+     "offers": "all"
+    },
+    {
+     "page": "a10p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ST-E-049",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [
+    {
+     "setting": "removed",
+     "values": [
+      "plants",
+      "rabbits",
+      "hawks",
+      "foxes"
+     ]
+    }
+   ],
+   "read": [
+    {
+     "display": "graph",
+     "what": "the other kinds' lines after one kind is removed",
+     "series": [
+      "plants",
+      "rabbits",
+      "hawks",
+      "foxes"
+     ],
+     "outcome": "population"
+    }
+   ],
+   "events": [
+    "OrganismsRemoved",
+    "ModelStarted",
+    "ModelStopped"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a10p1",
+     "offers": "all"
+    },
+    {
+     "page": "a10p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "hold": [
+     {
+      "kind": "reading",
+      "reason": "The run must have this setting for the comparison to be the statement's (facts/settings.ts reads it)."
+     }
+    ],
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
+  }
+ ]
+}

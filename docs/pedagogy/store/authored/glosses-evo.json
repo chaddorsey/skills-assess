@@ -1,0 +1,60 @@
+{
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), unit EC8: the glosses of the Evolution Readiness curriculum (its K7 `glosses` member). A gloss introduces a scientist's word the first time a student meets it (plan 023 section 2.3: \"the scientist's word introduced by a gloss, never assumed\"). `words` is the plan's fixed list; a gloss is present if and only if its word occurs in a statement (statements-evo.json), a central question (questions-evo.json) or a wording row (scaffold-wording-evo.json, the gloss rows themselves not counted). PROPOSED (plan 023 D3). node scripts/pedagogy-glosses.mjs counts the words, checks the rule and writes apps/activity/src/curricula/evolution-readiness/glosses.ts and the owner's sheet; never edit those by hand.",
+ "status": "PROPOSED",
+ "reviewed_by_owner": false,
+ "sim": "evolution-readiness",
+ "date": "2026-12-09",
+ "sheet": "docs/pedagogy/review/glosses-evo.md",
+ "wording": "docs/pedagogy/store/authored/scaffold-wording-evo.json",
+ "statements": "docs/pedagogy/store/authored/statements-evo.json",
+ "questions": "docs/pedagogy/store/authored/questions-evo.json",
+ "words": [
+  {
+   "word": "species",
+   "plain": "kind of plant or animal"
+  },
+  {
+   "word": "offspring",
+   "plain": "young"
+  },
+  {
+   "word": "extinct",
+   "plain": "die out"
+  },
+  {
+   "word": "environment",
+   "plain": "place"
+  },
+  {
+   "word": "population",
+   "plain": "group; all the plants or animals of one kind"
+  },
+  {
+   "word": "trait",
+   "plain": "leaf size, root size, body size, fur color (each named)"
+  },
+  {
+   "word": "predator",
+   "plain": "hawk, fox (each named)"
+  },
+  {
+   "word": "prey",
+   "plain": "rabbit (named)"
+  }
+ ],
+ "glosses": [],
+ "notBuilt": [
+  {
+   "what": "A gloss for any of the eight words",
+   "why": "None of them occurs in a statement, a question or a wording row (the statements of EC3 and EC4 and the rows of EC8 use the plain word in the `plain` column), so by the plan's rule no gloss is present."
+  },
+  {
+   "what": "Showing an Evolution Readiness gloss row on a page",
+   "why": "apps/activity/src/features/glosses.ts reads gloss words from flood's and wildfire's tables only (its ROWS map); a first gloss here needs a named edit there (shared code outside plan 023 section 7)."
+  },
+  {
+   "what": "Glosses for the model's own messages (\"extinct\", \"evolve\")",
+   "why": "The messages are the model's, kept verbatim (plan 023 section 4); the plan's rule counts statements, questions and wording rows only."
+  }
+ ]
+}

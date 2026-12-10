@@ -1,0 +1,372 @@
+{
+ "note": "Every string literal passed to a message box (helpers.showMessage) in the pinned model source, verbatim as written between the quotes in the CoffeeScript (escapes such as \\n and interpolations such as #{@numEaten} are as in the source; a message built from several literals lists each literal). Checked against the clone by scripts/er-curriculum-reconcile.test.mjs after whitespace is normalised.",
+ "source": {
+  "clone": "upstream/evolution-readiness",
+  "pin": "867018e",
+  "upstream_lock": "upstream.lock.json",
+  "files": "interactives/models/*.coffee"
+ },
+ "incarnations": {
+  "five-sunlight-one-plant": {
+   "model_file": "interactives/models/five-sunlight-one-plant.coffee",
+   "strings": [
+    {
+     "line_start": 49,
+     "line_end": 50,
+     "text": "You ran out of seeds! <br/><br/> Each seed packet only has 20 seeds. <br/>\n                      Press play to start the model and watch your plants grow"
+    },
+    {
+     "line_start": 66,
+     "line_end": 66,
+     "text": " Try planting the rest of your seeds in the other boxes."
+    },
+    {
+     "line_start": 67,
+     "line_end": 68,
+     "text": "Great! You found the right flower box for the plant.<br/><br/>\n                      Look to see how much sun the plant needs to grow a flower."
+    },
+    {
+     "line_start": 73,
+     "line_end": 74,
+     "text": "You haven't yet found out which flower box is right for your plant.<br/><br/>\n                      Try planting the rest of your seeds in the other boxes."
+    }
+   ]
+  },
+  "five-sunlight-three-plants": {
+   "model_file": "interactives/models/five-sunlight-three-plants.coffee",
+   "strings": []
+  },
+  "five-sunlight-three-plants-graph": {
+   "model_file": "interactives/models/five-sunlight-three-plants-graph.coffee",
+   "strings": []
+  },
+  "five-water-three-plants": {
+   "model_file": "interactives/models/five-water-three-plants.coffee",
+   "strings": [
+    {
+     "line_start": 153,
+     "line_end": 153,
+     "text": "Good job! All your plants are in the right boxes.<br/>Take a picture of your model and continue on."
+    },
+    {
+     "line_start": 156,
+     "line_end": 156,
+     "text": "You've got lots of healthy plants, but still a few wilted ones! Can you work out where they should go?"
+    },
+    {
+     "line_start": 158,
+     "line_end": 158,
+     "text": "You've got lots of healthy plants, but still one wilted one! Can you work out where it should go?"
+    },
+    {
+     "line_start": 161,
+     "line_end": 161,
+     "text": "Uh oh, "
+    },
+    {
+     "line_start": 161,
+     "line_end": 161,
+     "text": " of your plants are wilted! Try to find the right environment for them using the Carry button."
+    },
+    {
+     "line_start": 163,
+     "line_end": 163,
+     "text": "Uh oh, one of your plants is wilted! Try to find the right environment for it using the Carry button."
+    }
+   ]
+  },
+  "field-three-plants-breed-true": {
+   "model_file": "interactives/models/field-three-plants-breed-true.coffee",
+   "strings": [
+    {
+     "line_start": 65,
+     "line_end": 68,
+     "text": "Winter has come and snow has fallen. <br/><br/>\n                      All your plants have died. Boo hoo! <br/><br/>\n                      But if they've flowered and dropped seeds maybe baby plants will grow.<br/>\n                      Click 'OK' and let's see what happens."
+    }
+   ]
+  },
+  "three-sunlight": {
+   "model_file": "interactives/models/three-sunlight.coffee",
+   "strings": [
+    {
+     "line_start": 96,
+     "line_end": 96,
+     "text": "You planted your seed in a flowerbox where the light level is wrong for it.\\n"
+    },
+    {
+     "line_start": 97,
+     "line_end": 97,
+     "text": "It won't make a flower and it won't drop any seeds."
+    },
+    {
+     "line_start": 170,
+     "line_end": 170,
+     "text": "Your plant wilted and died, and left no seeds so no new plants will grow.\\n Hit 'reset' and try again."
+    },
+    {
+     "line_start": 172,
+     "line_end": 172,
+     "text": "You have no more plants!\\n If you want to restart, click the Restart button."
+    },
+    {
+     "line_start": 177,
+     "line_end": 177,
+     "text": "Uh oh, you dropped a plant in between the flower boxes and it died!\\n If you want to restart, click the Restart button."
+    },
+    {
+     "line_start": 197,
+     "line_end": 197,
+     "text": "Two of the new plants are wilted.\\nUse the Information Tool to look at the plants more closely.\\nDo all the plants have the same leaf size?"
+    },
+    {
+     "line_start": 206,
+     "line_end": 206,
+     "text": "Try moving your wilted plants to different flowerboxes and see what happens."
+    },
+    {
+     "line_start": 217,
+     "line_end": 217,
+     "text": "Good job! Each of your plants is in an environment that makes it healthy!\\nIf you want to experiment again, you can reset the model,\\nor you can continue on."
+    },
+    {
+     "line_start": 219,
+     "line_end": 219,
+     "text": "Each of your plants is in an environment that makes it healthy!\\nHowever, some of your plants were dropped between flower boxes.\\nIf you want to try again to make all six plants healthy, you can reset the model."
+    }
+   ]
+  },
+  "field-one-plant-one-sunlight": {
+   "model_file": "interactives/models/field-one-plant-one-sunlight.coffee",
+   "strings": []
+  },
+  "field-one-plant-variation": {
+   "model_file": "interactives/models/field-one-plant-variation.coffee",
+   "strings": []
+  },
+  "field-water-one-plant-variation": {
+   "model_file": "interactives/models/field-water-one-plant-variation.coffee",
+   "strings": []
+  },
+  "rabbit-controllable": {
+   "model_file": "interactives/models/rabbit-controllable.coffee",
+   "strings": [
+    {
+     "line_start": 139,
+     "line_end": 139,
+     "text": "Congratulations! Your bunny was able to find enough food to live!"
+    },
+    {
+     "line_start": 147,
+     "line_end": 147,
+     "text": "The bunny died because it was not able to find enough food to live. Click Reset and try again!"
+    }
+   ]
+  },
+  "rabbit-controllable-multi": {
+   "model_file": "interactives/models/rabbit-controllable-multi.coffee",
+   "strings": [
+    {
+     "line_start": 152,
+     "line_end": 152,
+     "text": "The bunny died because it was not able to find enough food to live!<br/>"
+    },
+    {
+     "line_start": 153,
+     "line_end": 153,
+     "text": "How long were you able to survive for?<br/>"
+    },
+    {
+     "line_start": 154,
+     "line_end": 154,
+     "text": "How many rabbits are in the field?<br/>"
+    },
+    {
+     "line_start": 155,
+     "line_end": 155,
+     "text": "If you'd like to try again, click Reset."
+    }
+   ]
+  },
+  "hawk-controllable": {
+   "model_file": "interactives/models/hawk-controllable.coffee",
+   "strings": [
+    {
+     "line_start": 194,
+     "line_end": 194,
+     "text": "Oh no, you didn't catch any rabbits!<br/>Press Reset to try again, and be sure to click on the rabbits to eat them."
+    },
+    {
+     "line_start": 196,
+     "line_end": 196,
+     "text": "Good job! You caught #{@numEaten} rabbits!<br/>You caught #{@whiteEaten} white rabbits and #{@brownEaten} brown rabbits."
+    },
+    {
+     "line_start": 197,
+     "line_end": 197,
+     "text": "Take a picture of the graph. Then continue on."
+    }
+   ]
+  },
+  "hawk-rabbit-evolution": {
+   "model_file": "interactives/models/hawk-rabbit-evolution.coffee",
+   "strings": [
+    {
+     "line_start": 127,
+     "line_end": 127,
+     "text": "All the snow is gone. Look at the graph.<br/>How many white and brown rabbits are left in the field?"
+    },
+    {
+     "line_start": 177,
+     "line_end": 177,
+     "text": "Uh oh, all the rabbits have died!<br/>Did you add any plants? Reset the model and try it again."
+    },
+    {
+     "line_start": 213,
+     "line_end": 213,
+     "text": "Uh oh, all the animals have died!<br/>Was there any food for the rabbits to eat? Reset the model and try it again."
+    },
+    {
+     "line_start": 216,
+     "line_end": 216,
+     "text": "Uh oh, all the hawks have died!<br/>Were there any rabbits for them to eat? Reset the model and try it again."
+    }
+   ]
+  },
+  "mountain-sunlight-variation": {
+   "model_file": "interactives/models/mountain-sunlight-variation.coffee",
+   "strings": [
+    {
+     "line_start": 138,
+     "line_end": 138,
+     "text": "The plants went extinct. Why did the plants go\\nextinct when the mountains changed quickly?"
+    },
+    {
+     "line_start": 144,
+     "line_end": 144,
+     "text": "Your plants went extinct. Click reset and try again."
+    },
+    {
+     "line_start": 148,
+     "line_end": 148,
+     "text": "Your plants went extinct on one side. Remember, the challenge is to have flowering plants\\ngrowing on both sides of the mountains. Click reset and try again."
+    },
+    {
+     "line_start": 154,
+     "line_end": 154,
+     "text": "Your plants went extinct again. The environment changed too quickly.\\nWait a few seasons before you change the mountain height."
+    },
+    {
+     "line_start": 158,
+     "line_end": 158,
+     "text": "Half your plants went extinct again. The environment changed too quickly.\\nWait a few seasons before you change the mountain height."
+    },
+    {
+     "line_start": 174,
+     "line_end": 174,
+     "text": "Great job! The mountains grew slowly enough so that the plants could evolve.\\nTake a Snapshot to help answer the question."
+    },
+    {
+     "line_start": 179,
+     "line_end": 179,
+     "text": "Congratulations! The mountains grew slowly and the plants had time to evolve.\\n Take a Snapshot to help answer the question.\\nThen click reset and try changing the environment quickly. What do you think will happen?"
+    }
+   ]
+  },
+  "mountain-sunlight-variation-chart": {
+   "model_file": "interactives/models/mountain-sunlight-variation.coffee",
+   "shares_model_file_with": "mountain-sunlight-variation",
+   "strings": [],
+   "strings_note": "This incarnation loads the model file of `mountain-sunlight-variation`; its strings are listed under that id."
+  },
+  "grass-variation": {
+   "model_file": "interactives/models/grass-variation.coffee",
+   "strings": []
+  },
+  "grass-rabbits-variation": {
+   "model_file": "interactives/models/grass-rabbits-variation.coffee",
+   "strings": []
+  },
+  "dam-plants-rabbits": {
+   "model_file": "interactives/models/dam-plants-rabbits.coffee",
+   "strings": []
+  },
+  "dam-plants-rabbits-reverse": {
+   "model_file": "interactives/models/dam-plants-rabbits-reverse.coffee",
+   "strings": []
+  },
+  "super-model-foxes-open": {
+   "model_file": "interactives/models/super-model-foxes-open.coffee",
+   "strings": [
+    {
+     "line_start": 187,
+     "line_end": 187,
+     "text": "If you've been able to discover what happens in the model, you can continue on.\\n\\n"
+    },
+    {
+     "line_start": 188,
+     "line_end": 188,
+     "text": "If not, you can keep running the model, or reset it if you want to run a new model."
+    }
+   ]
+  },
+  "super-model-no-foxes": {
+   "model_file": "interactives/models/super-model-no-foxes.coffee",
+   "strings": [
+    {
+     "line_start": 178,
+     "line_end": 178,
+     "text": "If you've been able to discover what happens in the model, you can continue on.\\n\\n"
+    },
+    {
+     "line_start": 179,
+     "line_end": 179,
+     "text": "If not, you can keep running the model, or reset it if you want to run a new model."
+    }
+   ]
+  },
+  "dam-plants": {
+   "model_file": "interactives/models/dam-plants.coffee",
+   "strings": []
+  },
+  "hawk-rabbit-snow": {
+   "model_file": "interactives/models/hawk-rabbit-snow.coffee",
+   "strings": [
+    {
+     "line_start": 184,
+     "line_end": 184,
+     "text": "Uh oh, all the rabbits have died!<br/>Did you add any plants? Reset the model and try it again."
+    },
+    {
+     "line_start": 219,
+     "line_end": 219,
+     "text": "Uh oh, all the animals have died!<br/>Was there any food for the rabbits to eat? Reset the model and try it again."
+    },
+    {
+     "line_start": 222,
+     "line_end": 222,
+     "text": "Uh oh, all the hawks have died!<br/>Were there any rabbits for them to eat? Reset the model and try it again."
+    }
+   ]
+  },
+  "hawk-rabbit-brown": {
+   "model_file": "interactives/models/hawk-rabbit-brown.coffee",
+   "strings": [
+    {
+     "line_start": 175,
+     "line_end": 175,
+     "text": "Uh oh, all the rabbits have died!<br/>Did you add any plants? Reset the model and try it again."
+    },
+    {
+     "line_start": 210,
+     "line_end": 210,
+     "text": "Uh oh, all the animals have died!<br/>Was there any food for the rabbits to eat? Reset the model and try it again."
+    },
+    {
+     "line_start": 213,
+     "line_end": 213,
+     "text": "Uh oh, all the hawks have died!<br/>Were there any rabbits for them to eat? Reset the model and try it again."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{"name":"ModelLoaded","data":{"model":"three-sunlight","seed":107,"build":"er/867018e+1+022-ER2"},"at":1796951100000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796951102500}
+{"name":"ModelStarted","data":{},"at":1796951104000}
+{"name":"MessageShown","data":{"text":"Two of the new plants are wilted.\\nUse the Information Tool to look at the plants more closely.\\nDo all the plants have the same leaf size?"},"at":1796951140000}
+{"name":"MessageClosed","data":{},"at":1796951145200}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796951146000}
+{"name":"ToolSelected","data":{"tool":"info"},"at":1796951147500}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":0.5,"has flowers":false,"root size":5,"size":4}},"at":1796951149500}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":0.5,"has flowers":false,"root size":5,"size":6}},"at":1796951151300}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":1,"has flowers":false,"root size":5,"size":5}},"at":1796951152800}
+{"name":"ToolSelected","data":{"tool":"carry"},"at":1796951154500}
+{"name":"AgentCarried","data":{"species":"varied plants","from":{"x":90,"y":210},"to":{"x":330,"y":60}},"at":1796951156900}
+{"name":"AgentCarried","data":{"species":"varied plants","from":{"x":150,"y":215},"to":{"x":330,"y":360}},"at":1796951159500}
+{"name":"ToolSelected","data":{"tool":"none"},"at":1796951160600}
+{"name":"ModelStarted","data":{},"at":1796951161500}
+{"name":"MessageShown","data":{"text":"Good job! Each of your plants is in an environment that makes it healthy!\\nIf you want to experiment again, you can reset the model,\\nor you can continue on."},"at":1796951179500}
+{"name":"MessageClosed","data":{},"at":1796951183000}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796951184000}

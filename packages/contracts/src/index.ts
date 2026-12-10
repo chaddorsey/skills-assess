@@ -81,3 +81,19 @@ export * from "./claims/claim-affordances";
 export * from "./claims/claim-affordances-lab";
 export * from "./claims/claim-reading";
 export * from "./claims/claim-kinds";
+// Plan 023, unit EC2: Evolution Readiness's curriculum page table (PROVISIONAL) and its two generated tables, both
+// empty until units EC3 and EC4 (every row PROPOSED).
+export * from "./sims/evolution-readiness-page-table";
+export * from "./statements/evolution";
+export * from "./statements/questions-evo";
+// Plan 023, unit EC5: Evolution Readiness's claims map and paths (generated; PROPOSED, read only with drafts=1).
+export * from "./claims/claim-map-evo";
+export * from "./claims/claim-paths-evo";
+// Plan 023, unit EC8: Evolution Readiness's interface wording rows and its question keyword table (generated; PROPOSED).
+export * from "./statements/scaffold-words-evo";
+export * from "./statements/question-variables-evo";
+// Plan 023, unit EC6 (BG19): Evolution Readiness's triads and sign wordings (generated; PROPOSED, read only with drafts=1).
+export * from "./statements/triads-evo";
+export * from "./statements/sign-wordings-evo";
+// Plan 023, unit EC9: Evolution Readiness's affordances, claim -> affordances table and page tours (PROPOSED).
+export * from "./claims/claim-affordances-evo";

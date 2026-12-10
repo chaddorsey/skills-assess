@@ -36,6 +36,7 @@ import { floodExtractor, FLOOD_SIM } from "../flooding-model/reporting/extractor
 import { floodSwitchesOf, mergeFloodSwitches } from "../../reporting/dashboard/pipeline";
 import { wildfireOffer } from "../wildfire-model/reporting/offers";
 import { wildfireExtractor, WILDFIRE_SIM } from "../wildfire-model/reporting/extractor";
+import { erExtractor, ER_SIM } from "../evolution-readiness/reporting/extractor"; // Plan 023, unit EC10 (no old line)
 
 // One record to replay: where it came from, which simulation and page it is
 // on, and the anonymised learner it stands for (a made-up id: the record's own
@@ -50,7 +51,11 @@ export interface ReplayInput {
   readonly entries: readonly EvidenceEntry[];
 }
 
-const EXTRACTORS: Readonly<Record<string, Extractor>> = { [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor };
+// Plan 023, unit EC10 (section 7's named edit): the key `[ER_SIM]: erExtractor` added (was:
+// `{ [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor }`). `offerOf` below is not given the key (section 7 names
+// EXTRACTORS only, and descriptors.ts names no Evolution Readiness descriptor, so the weighing would refuse its items:
+// docs/completion/023-EC10.md); the repository's fixture inputs hold no Evolution Readiness record.
+const EXTRACTORS: Readonly<Record<string, Extractor>> = { [WILDFIRE_SIM]: wildfireExtractor, [FLOOD_SIM]: floodExtractor, [ER_SIM]: erExtractor };
 // Plan 020, unit RS4 (the owner's "RS3-limits: fix both as a small unit", decisions review round 3, 2026-12-09;
 // docs/completion/020-RS4.md): flood's offer is the page with the switches its records show, inferred exactly as the
 // dashboard does (reporting/dashboard/pipeline.ts `floodSwitchesOf`), merged over every record on the page

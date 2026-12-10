@@ -55,14 +55,20 @@ describe("the Evolution Readiness adapter", () => {
     expect(ER_INCARNATION_IDS).toHaveLength(24);
     expect(MANIFEST.map((m) => m.id)).toEqual([...ER_INCARNATION_IDS]);
     expect(erAdapter.pages.list).toBe(ER_PAGES);
-    expect(ER_PAGES.map((p) => p.id)).toEqual([...ER_INCARNATION_IDS]);
-    for (const [i, p] of ER_PAGES.entries()) {
+    // Plan 023, unit EC9 (plan 023 section 6.3, edit 3; was `expect(ER_PAGES.map((p) => p.id)).toEqual([...ER_INCARNATION_IDS])`
+    // and the loop over ER_PAGES): pages.json carries plan 023's 21 curriculum pages after these 24 (45 in all); the
+    // first 24 are still plan 022's, unchanged. The 21 are checked in curricula/evolution-readiness/index.test.ts.
+    expect(ER_PAGES).toHaveLength(45);
+    expect(ER_PAGES.slice(0, 24).map((p) => p.id)).toEqual([...ER_INCARNATION_IDS]);
+    for (const [i, p] of ER_PAGES.slice(0, 24).entries()) {
       expect(p, p.id).toEqual({ id: MANIFEST[i]!.id, title: MANIFEST[i]!.label, params: { model: MANIFEST[i]!.id } });
     }
   });
 
   it("pages.query gives model=<id> for every page, and the frame loads /sim/evolution-readiness/index.html?model=<id>", () => {
-    for (const p of ER_PAGES) {
+    // Plan 023, unit EC9 (section 6.3, edit 3; was `for (const p of ER_PAGES)`): plan 022's 24 pages, whose id is the
+    // incarnation; a curriculum page's query is its incarnation's (model=<params.model>), checked in index.test.ts.
+    for (const p of ER_PAGES.slice(0, 24)) {
       expect(erAdapter.pages.query(p)).toBe(`model=${p.id}`);
       expect(erQuery(p)).toBe(`model=${p.id}`);
       const r = resolveFrame(`?sim=evolution-readiness&page=${p.id}`, simByKey);
@@ -85,13 +91,17 @@ describe("the Evolution Readiness adapter", () => {
     expect(erAdapter.graphRead).toBe(erGraphRead);
     expect(erAdapter.regions).toBe(erRegionLocator);
     expect(erLayout.reachControls).toBe(true);
-    const absent = ["camera", "highlight", "predicates", "engine", "facts", "curriculum", "runRecord"] as const;
+    // Plan 023, unit EC9 (section 6.3, edit 3; was `["camera", "highlight", "predicates", "engine", "facts", "curriculum",
+    // "runRecord"]` here and `["runCapture", "graphControl", "scripts", "starterVocabulary", "marks"]` below): facts,
+    // curriculum, scripts and starterVocabulary are present since EC9 (curriculum-members.ts), asserted here.
+    for (const name of ["facts", "curriculum", "scripts", "starterVocabulary"] as const) expect(erAdapter[name], name).toBeDefined();
+    const absent = ["camera", "highlight", "predicates", "engine", "runRecord"] as const;
     for (const name of absent) {
       expect(name in erAdapter, name).toBe(false);
       expect(erAdapter[name], name).toBeUndefined();
     }
     // Also absent at ER2: the members ER3 and ER4 add, and those plan 022 never builds.
-    for (const name of ["runCapture", "graphControl", "scripts", "starterVocabulary", "marks"] as const) {
+    for (const name of ["runCapture", "graphControl", "marks"] as const) {
       expect(name in erAdapter, name).toBe(false);
     }
   });

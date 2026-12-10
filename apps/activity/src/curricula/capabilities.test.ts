@@ -404,6 +404,28 @@ export const afterER2EvolutionReadiness: Capabilities = {
   companion: no("curriculum.companions"),
 };
 
+// Plan 023, unit EC9 (named row, plan 023 section 8 EC9; was `afterER2EvolutionReadiness` in the test below): the row
+// after section 6.3's edits attach the curriculum (`curriculum`, `facts`, `starterVocabulary`, `scripts`). Measured on
+// the merged tree (no `triads` member yet: EC6 runs in parallel). Every `no` names a member plan 023 section 4 leaves
+// out (opening, resources, ladder, companions, `openPages` -> pages.behindSwitch), one plan 022 never builds (engine,
+// runRecord), or the defaults profile, which this plan does not edit.
+export const afterEC9EvolutionReadiness: Capabilities = {
+  ...afterER2EvolutionReadiness,
+  scripts: ON,
+  "page-tour": ON,
+  "affordance-tour": ON,
+  "page-change": ON,
+  "statement-card": ON,
+  resources: no("curriculum.resources"),
+  situations: ON,
+  "wordless-ladder": no("curriculum.ladder"),
+  "facts-tiers": ON,
+  "words-box": ON,
+  glosses: ON,
+  claims: ON,
+  wording: ON,
+};
+
 const pinsToday = (i: number): void => {
   const key = KEYS[i]!;
   // Plan 019, unit A7: the live table is `afterRetrofit` (status and missing). Unit R2: `afterR2`.
@@ -443,9 +465,16 @@ describe("capabilitiesOf: the capability table (plan 019 section 1.1)", () => {
   it("pins today's statuses for connected-bio-spaces", () => pinsToday(2));
   it("pins today's statuses for lab", () => pinsToday(3));
   // Plan 022, unit ER2 (named edit, P11; was: no test): the Evolution Readiness row, status and missing.
+  // Plan 023, unit EC9 (named row; was `afterER2EvolutionReadiness` in both lines): `afterEC9EvolutionReadiness`.
   it("pins today's statuses for evolution-readiness", () => {
-    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterER2EvolutionReadiness]);
-    expect(Object.keys(afterER2EvolutionReadiness)).toEqual([...FEATURES]);
+    expect(["evolution-readiness", capabilitiesOf(SIMS["evolution-readiness"]!)]).toEqual(["evolution-readiness", afterEC9EvolutionReadiness]);
+    expect(Object.keys(afterEC9EvolutionReadiness)).toEqual([...FEATURES]);
+  });
+  // Plan 023, unit EC9: the row pinned feature by feature (the "Done when" line: each feature on, or off with its
+  // missing list).
+  it("evolution-readiness after EC9, row by row", () => {
+    const now = capabilitiesOf(SIMS["evolution-readiness"]!);
+    for (const f of FEATURES) expect([f, now[f]]).toEqual([f, afterEC9EvolutionReadiness[f]]);
   });
 
   it("the table after the retrofit has today's statuses (the retrofit changes no behaviour)", () => {

@@ -28,6 +28,8 @@ import { erLayout, erSurface } from "./layout";
 import { erRunLifecycle } from "./run-lifecycle";
 import { erRunData } from "./run-data";
 import { erRunPhases } from "./run-phase";
+// Plan 023, unit EC9 (plan 023 section 6.3, edit 1): the curriculum session's members (curriculum, facts, starterVocabulary, scripts).
+import { erCurriculumMembers } from "./curriculum-members";
 
 export { ER_KEY };
 
@@ -68,4 +70,6 @@ export const erAdapter: SimAdapter<ErParts> = {
   runPhase: erRunPhases,
   // Plan 022, unit ER3: the shell's events that are the student acting on the simulation (contracts ER_STUDENT_ACTS).
   studentActs: ER_STUDENT_ACTS,
+  // Plan 023, unit EC9 (plan 023 section 6.3, edit 1): after plan 022's members.
+  ...erCurriculumMembers,
 };

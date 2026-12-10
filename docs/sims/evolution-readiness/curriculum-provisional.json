@@ -1,0 +1,603 @@
+{
+ "status": "PROVISIONAL",
+ "note": "Reconstruction of the Evolution Readiness activity sequence with no Concord export (docs/sims/evolution-readiness/inputs/STATE.json says ABSENT). Titles and order are from Horwitz et al. 2013 as read through a web extraction on 2026-12-09 (the paper text could not be saved: see CURRICULUM.md section 6); the page-by-page contents and the page-to-model mapping are inferred. docs/sims/evolution-readiness/CURRICULUM.md is the prose; scripts/er-curriculum-reconcile.mjs compares a later export with this file.",
+ "plan": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+ "source": {
+  "paper": "Horwitz, McIntyre, Lord, O'Dwyer, Staudt (2013), \"Teaching 'Evolution readiness' to fourth graders\", Evolution: Education and Outreach 6:21, doi 10.1186/1936-6434-6-21",
+  "saved_text": null,
+  "confidence_note": "high for the titles and order of activities 6 to 10 (numbered in the paper) and for 1 to 5 (order of presentation); the mapping of pages to incarnations is high except activity 3 (medium)"
+ },
+ "activities": [
+  {
+   "number": 1,
+   "title": "The Virtual Greenhouse",
+   "students_do": "Test three seed types in five flowerboxes that differ in light; a bar graph counts flowering plants",
+   "confidence": "high",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 1"
+   },
+   "pages": [
+    "a1p1",
+    "a1p2",
+    "a1p3"
+   ]
+  },
+  {
+   "number": 2,
+   "title": "The Virtual Field",
+   "students_do": "Plant in a field with a light gradient; winter kills, seeds regrow; then one plant makes six seeds, two slightly different, which can be moved to where they thrive",
+   "confidence": "high",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 2"
+   },
+   "pages": [
+    "a2p1",
+    "a2p2"
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Mystery Plant Adaptation",
+   "students_do": "Plant one type; small inherited variation lets the population spread across the field",
+   "confidence": "medium",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 3"
+   },
+   "pages": [
+    "a3p1",
+    "a3p2"
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Changes in the Environment",
+   "students_do": "Grow mountains gradually so the plants on each side survive",
+   "confidence": "high",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 4"
+   },
+   "pages": [
+    "a4p1",
+    "a4p2"
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Mystery Plant Mystery",
+   "students_do": "Water and root type, roots hidden; buy seeds with virtual money",
+   "confidence": "high",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 5"
+   },
+   "pages": [
+    "a5p1",
+    "a5p2"
+   ]
+  },
+  {
+   "number": 6,
+   "title": "The Virtual Ecosystem",
+   "students_do": "Control one rabbit with arrow keys; other rabbits join",
+   "confidence": "high",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 6"
+   },
+   "pages": [
+    "a6p1",
+    "a6p2"
+   ]
+  },
+  {
+   "number": 7,
+   "title": "Variations and Adaptations",
+   "students_do": "Three grass varieties under different rainfall; match rabbit varieties to plants",
+   "confidence": "high",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 7"
+   },
+   "pages": [
+    "a7p1",
+    "a7p2"
+   ]
+  },
+  {
+   "number": 8,
+   "title": "Natural Selection",
+   "students_do": "Build a dam that dries one side; then remove it",
+   "confidence": "high",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 8"
+   },
+   "pages": [
+    "a8p1",
+    "a8p2"
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Predators and Prey",
+   "students_do": "Be a hawk hunting white and brown rabbits on snow; then watch the snow melt",
+   "confidence": "high",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 9"
+   },
+   "pages": [
+    "a9p1",
+    "a9p2"
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Experiment with Ecosystems",
+   "students_do": "Form hypotheses and design experiments with grass, rabbits, hawks, foxes",
+   "confidence": "high",
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 10"
+   },
+   "pages": [
+    "a10p1",
+    "a10p2"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "a1p1",
+   "incarnation": "five-sunlight-one-plant",
+   "activity": 1,
+   "ordinal": 1,
+   "investigation": "i1",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 1 (\"The Virtual Greenhouse\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 10: \"1.1 Flowerpots with one plant (sunlight)\""
+   }
+  },
+  {
+   "id": "a1p2",
+   "incarnation": "five-sunlight-three-plants",
+   "activity": 1,
+   "ordinal": 2,
+   "investigation": "i1",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 1 (\"The Virtual Greenhouse\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 11: \"1.2 Flowerpots with three plants (sunlight)\""
+   }
+  },
+  {
+   "id": "a1p3",
+   "incarnation": "five-sunlight-three-plants-graph",
+   "activity": 1,
+   "ordinal": 3,
+   "investigation": "i1",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 1 (\"The Virtual Greenhouse\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 12: \"1.3 Flowerpots with graph (sunlight)\""
+   }
+  },
+  {
+   "id": "a2p1",
+   "incarnation": "field-three-plants-breed-true",
+   "activity": 2,
+   "ordinal": 1,
+   "investigation": "i2",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 2 (\"The Virtual Field\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 14: \"2.1 Field, three plants, breed true\""
+   }
+  },
+  {
+   "id": "a2p2",
+   "incarnation": "three-sunlight",
+   "activity": 2,
+   "ordinal": 2,
+   "investigation": "i2",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 2 (\"The Virtual Field\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 15: \"2.2 Three flowerpots\""
+   }
+  },
+  {
+   "id": "a3p1",
+   "incarnation": "field-one-plant-one-sunlight",
+   "activity": 3,
+   "ordinal": 1,
+   "investigation": "i2",
+   "open": false,
+   "confidence": "medium",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 3 (\"Mystery Plant Adaptation\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 16: \"2.25 Field, one sunlight with variation (sunlight)\""
+   }
+  },
+  {
+   "id": "a3p2",
+   "incarnation": "field-one-plant-variation",
+   "activity": 3,
+   "ordinal": 2,
+   "investigation": "i2",
+   "open": false,
+   "confidence": "medium",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 3 (\"Mystery Plant Adaptation\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 17: \"2.3 Field, one plant with variation (sunlight)\""
+   }
+  },
+  {
+   "id": "a4p1",
+   "incarnation": "mountain-sunlight-variation",
+   "activity": 4,
+   "ordinal": 1,
+   "investigation": "i4",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 4 (\"Changes in the Environment\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 23: \"4.1 Plant variation with mountains\""
+   }
+  },
+  {
+   "id": "a4p2",
+   "incarnation": "mountain-sunlight-variation-chart",
+   "activity": 4,
+   "ordinal": 2,
+   "investigation": "i4",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 4 (\"Changes in the Environment\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 24: \"4.1 Plant variation with mountains (with chart)\""
+   }
+  },
+  {
+   "id": "a5p1",
+   "incarnation": "five-water-three-plants",
+   "activity": 5,
+   "ordinal": 1,
+   "investigation": "i1",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 5 (\"Mystery Plant Mystery\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 13: \"1.4 Flowerpots with three plants (water)\""
+   }
+  },
+  {
+   "id": "a5p2",
+   "incarnation": "field-water-one-plant-variation",
+   "activity": 5,
+   "ordinal": 2,
+   "investigation": "i2",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 5 (\"Mystery Plant Mystery\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 18: \"2.4 Field, one plant with variation (water)\""
+   }
+  },
+  {
+   "id": "a6p1",
+   "incarnation": "rabbit-controllable",
+   "activity": 6,
+   "ordinal": 1,
+   "investigation": "i3",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 6 (\"The Virtual Ecosystem\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 19: \"3.1 Single rabbit (controllable)\""
+   }
+  },
+  {
+   "id": "a6p2",
+   "incarnation": "rabbit-controllable-multi",
+   "activity": 6,
+   "ordinal": 2,
+   "investigation": "i3",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 6 (\"The Virtual Ecosystem\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 20: \"3.2 Rabbit population (controllable)\""
+   }
+  },
+  {
+   "id": "a7p1",
+   "incarnation": "grass-variation",
+   "activity": 7,
+   "ordinal": 1,
+   "investigation": "i3",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 7 (\"Variations and Adaptations\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 25: \"4.2 Variation in grass\""
+   }
+  },
+  {
+   "id": "a7p2",
+   "incarnation": "grass-rabbits-variation",
+   "activity": 7,
+   "ordinal": 2,
+   "investigation": "i3",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 7 (\"Variations and Adaptations\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 26: \"4.3 Variation in rabbits and grass\""
+   }
+  },
+  {
+   "id": "a8p1",
+   "incarnation": "dam-plants-rabbits",
+   "activity": 8,
+   "ordinal": 1,
+   "investigation": "i4",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 8 (\"Natural Selection\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 27: \"4.4 Dam model\""
+   }
+  },
+  {
+   "id": "a8p2",
+   "incarnation": "dam-plants-rabbits-reverse",
+   "activity": 8,
+   "ordinal": 2,
+   "investigation": "i4",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 8 (\"Natural Selection\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 28: \"4.5 Dam model (reverse)\""
+   }
+  },
+  {
+   "id": "a9p1",
+   "incarnation": "hawk-controllable",
+   "activity": 9,
+   "ordinal": 1,
+   "investigation": "i3",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 9 (\"Predators and Prey\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 21: \"3.3 Hawk and rabbits (controllable)\""
+   }
+  },
+  {
+   "id": "a9p2",
+   "incarnation": "hawk-rabbit-evolution",
+   "activity": 9,
+   "ordinal": 2,
+   "investigation": "i4",
+   "open": false,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 9 (\"Predators and Prey\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 22: \"3.4 Hawks and rabbits in changing environment\""
+   }
+  },
+  {
+   "id": "a10p1",
+   "incarnation": "super-model-no-foxes",
+   "activity": 10,
+   "ordinal": 1,
+   "investigation": "open",
+   "open": true,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 10 (\"Experiment with Ecosystems\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 30: \"4.7 Open model: grass, rabbits, hawks\""
+   }
+  },
+  {
+   "id": "a10p2",
+   "incarnation": "super-model-foxes-open",
+   "activity": 10,
+   "ordinal": 2,
+   "investigation": "open",
+   "open": true,
+   "confidence": "high",
+   "provisional": true,
+   "evidence": {
+    "path": "docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md",
+    "locator": "section 1.2, activity table, row 10 (\"Experiment with Ecosystems\"): inferred mapping of the paper's description to this model"
+   },
+   "model_evidence": {
+    "path": "upstream/evolution-readiness/interactives/index.jade",
+    "locator": "line 29: \"4.6 Open model: grass, rabbits, hawks and foxes\""
+   }
+  }
+ ],
+ "page_order": [
+  "a1p1",
+  "a1p2",
+  "a1p3",
+  "a2p1",
+  "a2p2",
+  "a3p1",
+  "a3p2",
+  "a4p1",
+  "a4p2",
+  "a5p1",
+  "a5p2",
+  "a6p1",
+  "a6p2",
+  "a7p1",
+  "a7p2",
+  "a8p1",
+  "a8p2",
+  "a9p1",
+  "a9p2"
+ ],
+ "investigations": [
+  {
+   "id": "i1",
+   "title": "Right plant, right place",
+   "activities": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "i2",
+   "title": "Parents and young",
+   "activities": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "i3",
+   "title": "Eat and be eaten",
+   "activities": [
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "i4",
+   "title": "When a place changes",
+   "activities": [
+    4,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "open",
+   "title": "Open exploration",
+   "activities": [
+    10
+   ]
+  }
+ ],
+ "not_in_sequence": [
+  "dam-plants",
+  "hawk-rabbit-snow",
+  "hawk-rabbit-brown"
+ ]
+}

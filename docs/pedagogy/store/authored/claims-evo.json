@@ -1,0 +1,3046 @@
+{
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: one claim record per statement of EVO_PROPOSED_STATEMENTS, or an about entry with its label; reviewed_by_owner false on every record; truth settled in the model by a quotation of a saved input (D16) or unknown with settles model-cannot-show. Plan 023, unit EC5, written by docs/completion/023-EC5/build-evo-claims.mjs. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
+ "status": "PROPOSED",
+ "sim": "evolution-readiness",
+ "reviewed_by_owner": false,
+ "flagsUsed": {
+  "model-mechanism-differs": "The claim rests on a mechanism the model fakes (plan 023 BG9); it is settled in the model as the model behaves, and shown to the owner."
+ },
+ "claims": [
+  {
+   "id": "ST-E-001",
+   "node": "K-LP-E-C1",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C1",
+   "relation": {
+    "causes": [],
+    "outcome": "flowers",
+    "direction": "depends",
+    "condition": null,
+    "plain": "Whether a plant makes flowers depends on the light of the box it grows in.",
+    "notes": [
+     "The light is the flowerbox's (regions flowerbox-1 to flowerbox-5); the record holds no light setting, so causes is empty."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md",
+      "quote": "diff = Math.abs((11 - size) - sunlight)",
+      "clone": "interactives/environments/sunlight-flowerboxes.coffee lines 38-39",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md",
+      "quote": "flowers = agent.get('age') > agent.species.defs.MATURITY_AGE and agent.get('health') >= 0.95",
+      "clone": "interactives/environments/sunlight-flowerboxes.coffee lines 49-49",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a1p1",
+    "a1p2",
+    "a1p3"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-002",
+   "node": "K-LP-E-C2",
+   "nodeKind": "knowledge",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C2",
+   "relation": {
+    "causes": [
+     "seed-type"
+    ],
+    "outcome": "plants-survive",
+    "direction": "depends",
+    "condition": null,
+    "plain": "One kind of seed lives in some boxes and dies in others.",
+    "notes": [
+     "The box is the place (flowerbox regions); seed-type names the packet."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md",
+      "quote": "immortal = agent.get('age') < (agent.species.defs.SPROUT_AGE + 10) or agent.get('health') >= 0.87",
+      "clone": "interactives/environments/sunlight-flowerboxes.coffee lines 44-44",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md",
+      "quote": "diff = Math.abs(size - (water*10))",
+      "clone": "interactives/environments/water-flowerboxes.coffee lines 36-39",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a1p1",
+    "a1p2",
+    "a5p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-004",
+   "node": "MC-E-alive-means-right-place",
+   "nodeKind": "misconception",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C1",
+   "relation": {
+    "causes": [],
+    "outcome": "flowers",
+    "direction": "no effect",
+    "condition": null,
+    "plain": "Staying alive in a box is enough to make flowers there (the misconception).",
+    "notes": [
+     "A plant one box from its best light lives (health 0.9, at least 0.87) but makes no flowers (below 0.95)."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md",
+      "quote": "immortal = agent.get('age') < (agent.species.defs.SPROUT_AGE + 10) or agent.get('health') >= 0.87",
+      "clone": "interactives/environments/sunlight-flowerboxes.coffee lines 44-44",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md",
+      "quote": "flowers = agent.get('age') > agent.species.defs.MATURITY_AGE and agent.get('health') >= 0.95",
+      "clone": "interactives/environments/sunlight-flowerboxes.coffee lines 49-49",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md",
+      "quote": "diff = Math.abs(size - (water*10))",
+      "clone": "interactives/environments/water-flowerboxes.coffee lines 36-39",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C1",
+      "statementsOnNode": [
+       "ST-E-001",
+       "ST-E-028"
+      ]
+     },
+     {
+      "node": "K-LP-E-C2",
+      "statementsOnNode": [
+       "ST-E-002"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-001",
+      "onCompetingNode": true,
+      "why": "The flowers need the right light, not only staying alive."
+     },
+     {
+      "id": "ST-E-002",
+      "onCompetingNode": true,
+      "why": "The box decides whether one kind of seed grows well."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a1p1",
+    "a1p2",
+    "a1p3",
+    "a5p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-005",
+   "node": "K-LP-E-C3",
+   "nodeKind": "knowledge",
+   "claimKind": "interaction",
+   "learningPoint": "LP-E-C3",
+   "relation": {
+    "causes": [
+     "seed-type"
+    ],
+    "outcome": "flowers",
+    "direction": "depends",
+    "condition": null,
+    "plain": "Which box suits a seed depends on which kind of seed it is.",
+    "notes": [
+     "The other factor is the box (flowerbox regions), which the record holds no setting for."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md",
+      "quote": "new Trait {name: \"size\", default: 1}",
+      "clone": "interactives/models/five-sunlight-three-plants.coffee lines 24-24",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md",
+      "quote": "new Trait {name: \"size\", default: 9}",
+      "clone": "interactives/models/five-sunlight-three-plants.coffee lines 42-42",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md",
+      "quote": "diff = Math.abs((11 - size) - sunlight)",
+      "clone": "interactives/environments/sunlight-flowerboxes.coffee lines 38-39",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a1p2",
+    "a1p3",
+    "a5p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-006",
+   "node": "K-LP-E-R1",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-R1",
+   "relation": {
+    "causes": [
+     "seed-type"
+    ],
+    "outcome": "flowers",
+    "direction": "decreases",
+    "condition": null,
+    "plain": "The bigger the leaves, the less light the plant needs to flower.",
+    "notes": [
+     "Leaf size is the packet's trait (size); the best light is 11 minus the leaf size."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md",
+      "quote": "diff = Math.abs((11 - size) - sunlight)",
+      "clone": "interactives/environments/sunlight-flowerboxes.coffee lines 38-39",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "diff = Math.abs((11 - size) - sunlight)",
+      "clone": "interactives/environments/sunlight-field.coffee lines 27-27",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a1p2",
+    "a1p3",
+    "a2p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-007",
+   "node": "MC-E-biggest-grows-best",
+   "nodeKind": "misconception",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C3",
+   "relation": {
+    "causes": [
+     "seed-type"
+    ],
+    "outcome": "plant-health",
+    "direction": "increases",
+    "condition": {
+     "variable": null,
+     "text": "in every place"
+    },
+    "plain": "The packet with the biggest leaves grows best wherever it is planted (the misconception).",
+    "notes": [
+     "Leaf size 9 does best at light 2 and has health 0.6 at light 10."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md",
+      "quote": "diff = Math.abs((11 - size) - sunlight)",
+      "clone": "interactives/environments/sunlight-flowerboxes.coffee lines 38-39",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md",
+      "quote": "new Trait {name: \"size\", default: 9}",
+      "clone": "interactives/models/five-sunlight-three-plants.coffee lines 42-42",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C3",
+      "statementsOnNode": [
+       "ST-E-005",
+       "ST-E-036"
+      ]
+     },
+     {
+      "node": "K-LP-E-R1",
+      "statementsOnNode": [
+       "ST-E-006"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-005",
+      "onCompetingNode": true,
+      "why": "Each kind grows best in a different box."
+     },
+     {
+      "id": "ST-E-006",
+      "onCompetingNode": true,
+      "why": "Big leaves suit little light, not every light."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a1p2",
+    "a1p3",
+    "a2p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-008",
+   "node": "MC-E-more-is-better",
+   "nodeKind": "misconception",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C2",
+   "relation": {
+    "causes": [],
+    "outcome": "plant-health",
+    "direction": "increases",
+    "condition": null,
+    "plain": "More light or water always makes a plant grow better (the misconception).",
+    "notes": [
+     "Health falls as the light (or water) moves away from the plant's best in either direction."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md",
+      "quote": "diff = Math.abs((11 - size) - sunlight)",
+      "clone": "interactives/environments/sunlight-flowerboxes.coffee lines 38-39",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md",
+      "quote": "diff = Math.abs(size - (water*10))",
+      "clone": "interactives/environments/water-flowerboxes.coffee lines 36-39",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C2",
+      "statementsOnNode": [
+       "ST-E-002"
+      ]
+     },
+     {
+      "node": "K-LP-E-C3",
+      "statementsOnNode": [
+       "ST-E-005",
+       "ST-E-036"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-002",
+      "onCompetingNode": true,
+      "why": "The same seed does well in one box and dies in another."
+     },
+     {
+      "id": "ST-E-005",
+      "onCompetingNode": true,
+      "why": "Each kind has its own best box."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a1p2",
+    "a1p3",
+    "a5p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-010",
+   "node": "K-LP-E-C5",
+   "nodeKind": "knowledge",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C5",
+   "relation": {
+    "causes": [],
+    "outcome": "plants-survive",
+    "direction": null,
+    "condition": {
+     "variable": null,
+     "text": "in winter"
+    },
+    "plain": "Winter kills nearly every plant; the kind goes on in the seeds they dropped.",
+    "notes": [
+     "A season, not a setting: the record holds it in model state (season). No direction: a mechanism over a year."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "this.set('health', health * 0.5);",
+      "clone": "vendor.js lines 35963-35966",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "agent.set 'is immortal', false",
+      "clone": "interactives/environments/sunlight-field.coffee lines 52-54",
+      "settles": "model"
+     },
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "All your plants have died. Boo hoo!",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a2p1",
+    "a3p1",
+    "a3p2",
+    "a5p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-011",
+   "node": "K-LP-E-C5",
+   "nodeKind": "knowledge",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C5",
+   "relation": {
+    "causes": [],
+    "outcome": "flowers",
+    "direction": null,
+    "condition": null,
+    "plain": "A plant leaves young only through its flowers and the seeds they make.",
+    "notes": [
+     "Seeds are made only by a plant with flowers; a wilted plant gets no chance of flowering."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "this.createSeeds();",
+      "clone": "vendor.js lines 35951-35954",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "agent.set 'chance of flowering', 0",
+      "clone": "interactives/environments/sunlight-field.coffee lines 38-40",
+      "settles": "model"
+     },
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "It won't make a flower and it won't drop any seeds.",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a2p1",
+    "a2p2",
+    "a3p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-012",
+   "node": "K-LP-E-C6",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C6",
+   "relation": {
+    "causes": [],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": null,
+    "plain": "Most young copy their parent's leaf size.",
+    "notes": [
+     "Young copy the parent; a trait changes only by a fixed small chance (0 on a2p1, 0.2 on a3p1, 0.3 on a3p2; a2p2 scripts 4 of 6 young at the parent's size)."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "clone.set(prop, this._props[prop]);",
+      "clone": "vendor.js lines 35239-35245",
+      "settles": "model",
+      "note": "A young one starts as a copy of its parent's properties."
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "plantSpecies.defs.CHANCE_OF_MUTATION = 0",
+      "clone": "interactives/models/field-three-plants-breed-true.coffee lines 17-17",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "plantSpecies.defs.CHANCE_OF_MUTATION = 0.3",
+      "clone": "interactives/models/field-one-plant-variation.coffee lines 17-17",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md",
+      "quote": "child.set('size', 4)",
+      "clone": "interactives/models/three-sunlight.coffee lines 142-147",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a2p1",
+    "a2p2",
+    "a3p1",
+    "a3p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-013",
+   "node": "K-LP-E-C8",
+   "nodeKind": "knowledge",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C8",
+   "relation": {
+    "causes": [
+     "place"
+    ],
+    "outcome": null,
+    "direction": "no effect",
+    "condition": null,
+    "plain": "Moving a plant to another box does not change its root size.",
+    "notes": [
+     "Outcome: the plant's own root size, read with the info tool; no outcome id names one organism's trait."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md",
+      "quote": "if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {",
+      "clone": "vendor.js lines 35248-35254",
+      "settles": "model",
+      "note": "A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place."
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md",
+      "quote": "type: ToolButton.CARRY_TOOL",
+      "clone": "interactives/models/five-water-three-plants.coffee lines 52-52",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a2p2",
+    "a5p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-014",
+   "node": "K-LP-E-C7",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C7",
+   "relation": {
+    "causes": [],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": null,
+    "plain": "A few young have a leaf size one step from the parent's.",
+    "notes": [
+     "a2p2: the six young are sizes 5, 5, 5, 5, 4, 6; a3p2: chance 0.3 of one step."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md",
+      "quote": "child.set('size', 4)",
+      "clone": "interactives/models/three-sunlight.coffee lines 142-147",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "plantSpecies.defs.CHANCE_OF_MUTATION = 0.3",
+      "clone": "interactives/models/field-one-plant-variation.coffee lines 17-17",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a2p2",
+    "a3p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-015",
+   "node": "MC-E-one-kind-all-same",
+   "nodeKind": "misconception",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C7",
+   "relation": {
+    "causes": [],
+    "outcome": "trait-mix",
+    "direction": "no effect",
+    "condition": null,
+    "plain": "All the young of one parent are alike (the misconception).",
+    "notes": [
+     "a2p2 makes two young of other sizes; a3p2 and a5p2 change a trait by chance 0.3."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md",
+      "quote": "child.set('size', 4)",
+      "clone": "interactives/models/three-sunlight.coffee lines 142-147",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "plantSpecies.defs.CHANCE_OF_MUTATION = 0.3",
+      "clone": "interactives/models/field-one-plant-variation.coffee lines 17-17",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md",
+      "quote": "plantSpecies.defs.CHANCE_OF_MUTATION = 0.3",
+      "clone": "interactives/models/field-water-one-plant-variation.coffee lines 17-17",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C7",
+      "statementsOnNode": [
+       "ST-E-014",
+       "ST-E-035"
+      ]
+     },
+     {
+      "node": "K-LP-E-C12",
+      "statementsOnNode": [
+       "ST-E-033"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-014",
+      "onCompetingNode": true,
+      "why": "A few young differ a little from the parent."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a2p2",
+    "a3p2",
+    "a5p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-016",
+   "node": "MC-E-individual-changes-to-fit",
+   "nodeKind": "misconception",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C8",
+   "relation": {
+    "causes": [],
+    "outcome": null,
+    "direction": null,
+    "condition": null,
+    "plain": "A plant in light that does not suit it changes its own leaf size (the misconception).",
+    "notes": [
+     "The light sets health only; no rule sets a plant's leaf size after it is made."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {",
+      "clone": "vendor.js lines 35248-35254",
+      "settles": "model",
+      "note": "A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place."
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "agent.set 'health', health",
+      "clone": "interactives/environments/sunlight-field.coffee lines 33-33",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C8",
+      "statementsOnNode": [
+       "ST-E-013",
+       "ST-E-017",
+       "ST-E-024"
+      ]
+     },
+     {
+      "node": "K-LP-E-C9",
+      "statementsOnNode": [
+       "ST-E-019",
+       "ST-E-020",
+       "ST-E-023"
+      ]
+     },
+     {
+      "node": "K-LP-E-C14",
+      "statementsOnNode": [
+       "ST-E-042",
+       "ST-E-046"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-017",
+      "onCompetingNode": true,
+      "why": "A plant keeps its leaf size all its life."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a2p2",
+    "a3p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-017",
+   "node": "K-LP-E-C8",
+   "nodeKind": "knowledge",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C8",
+   "relation": {
+    "causes": [],
+    "outcome": null,
+    "direction": "no effect",
+    "condition": {
+     "variable": null,
+     "text": "all its life"
+    },
+    "plain": "A plant's leaf size stays the same from birth to death.",
+    "notes": [
+     "Set only when the young one is made (copy, then a chance of one step)."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "clone.set(prop, this._props[prop]);",
+      "clone": "vendor.js lines 35239-35245",
+      "settles": "model",
+      "note": "A young one starts as a copy of its parent's properties."
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {",
+      "clone": "vendor.js lines 35248-35254",
+      "settles": "model",
+      "note": "A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place."
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a2p2",
+    "a3p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-018",
+   "node": "MC-E-young-get-what-they-need",
+   "nodeKind": "misconception",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C9",
+   "relation": {
+    "causes": [],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": null,
+    "plain": "Young get the leaf size their spot needs (the misconception).",
+    "notes": [
+     "The change at birth is by a fixed chance and never reads the place; on a2p2 the young's sizes are fixed by birth order."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md",
+      "quote": "if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {",
+      "clone": "vendor.js lines 35248-35254",
+      "settles": "model",
+      "note": "A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place."
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md",
+      "quote": "child.set('size', 4)",
+      "clone": "interactives/models/three-sunlight.coffee lines 142-147",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C9",
+      "statementsOnNode": [
+       "ST-E-019",
+       "ST-E-020",
+       "ST-E-023"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-019",
+      "onCompetingNode": true,
+      "why": "A young plant that differs can do well where the parent wilts: the difference comes first."
+     },
+     {
+      "id": "ST-E-023",
+      "onCompetingNode": true,
+      "why": "New leaf sizes show up even when the light stays the same."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a2p2",
+    "a3p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-019",
+   "node": "K-LP-E-C9",
+   "nodeKind": "knowledge",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C9",
+   "relation": {
+    "causes": [],
+    "outcome": "flowers",
+    "direction": null,
+    "condition": null,
+    "plain": "A young plant unlike its parent can flower where the parent wilts.",
+    "notes": [
+     "a2p2: a size-4 young has health 1 at light 7, where the size-5 parent has 0.95 and no flowers."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md",
+      "quote": "flowers = agent.get('age') > agent.species.defs.MATURITY_AGE and agent.get('health') >= 0.99",
+      "clone": "interactives/environments/sunlight-3-flowerboxes.coffee lines 41-41",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md",
+      "quote": "child.set('size', 4)",
+      "clone": "interactives/models/three-sunlight.coffee lines 142-147",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "agent.set 'chance of flowering', 0",
+      "clone": "interactives/environments/sunlight-field.coffee lines 38-40",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a2p2",
+    "a3p2",
+    "a5p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-020",
+   "node": "K-LP-E-C9",
+   "nodeKind": "knowledge",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C9",
+   "relation": {
+    "causes": [],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": {
+     "variable": null,
+     "text": "over many years"
+    },
+    "plain": "From one packet, young of new sizes spread over the years into light or water where the first plants wilted.",
+    "notes": [
+     "A trait changes by chance 0.3 at birth; a wilted plant cannot flower; young land away from the parent."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "plantSpecies.defs.CHANCE_OF_MUTATION = 0.3",
+      "clone": "interactives/models/field-one-plant-variation.coffee lines 17-17",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md",
+      "quote": "plantSpecies.defs.CHANCE_OF_MUTATION = 0.3",
+      "clone": "interactives/models/field-water-one-plant-variation.coffee lines 17-17",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "agent.set 'chance of flowering', 0",
+      "clone": "interactives/environments/sunlight-field.coffee lines 38-40",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md",
+      "quote": "maxD = this.get('max offspring distance');",
+      "clone": "vendor.js lines 35265-35269",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a3p2",
+    "a5p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-021",
+   "node": "K-LP-E-C10",
+   "nodeKind": "knowledge",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C10",
+   "relation": {
+    "causes": [
+     "mountain-height"
+    ],
+    "outcome": "plants-survive",
+    "direction": "depends",
+    "condition": {
+     "variable": null,
+     "text": "how fast the mountains rise"
+    },
+    "plain": "Plants last when the mountains rise slowly and die out when they rise fast.",
+    "notes": [
+     "The rate is the time between the student's height changes; the record holds each ControlChanged with its seq."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "Great job! The mountains grew slowly enough so that the plants could evolve.",
+      "settles": "model"
+     },
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "The environment changed too quickly.",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md",
+      "quote": "if successful && (allExtinct || willAnyoneSurvive)",
+      "clone": "interactives/models/mountain-sunlight-variation.coffee lines 136-138",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a4p1",
+    "a4p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-022",
+   "node": "MC-E-young-get-what-they-need",
+   "nodeKind": "misconception",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C9",
+   "relation": {
+    "causes": [
+     "mountain-height"
+    ],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": null,
+    "plain": "New leaf sizes appear because the light changed and the plants need them (the misconception).",
+    "notes": [
+     "The chance of a new leaf size is the constant 0.21, before and after the mountains change."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md",
+      "quote": "plantSpecies.defs.CHANCE_OF_MUTATION = 0.21",
+      "clone": "interactives/models/mountain-sunlight-variation.coffee lines 34-34",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md",
+      "quote": "if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {",
+      "clone": "vendor.js lines 35248-35254",
+      "settles": "model",
+      "note": "A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place."
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C9",
+      "statementsOnNode": [
+       "ST-E-019",
+       "ST-E-020",
+       "ST-E-023"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-023",
+      "onCompetingNode": true,
+      "why": "New leaf sizes show up even when the light stays the same."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a4p1",
+    "a4p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-023",
+   "node": "K-LP-E-C9",
+   "nodeKind": "knowledge",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C9",
+   "relation": {
+    "causes": [],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": {
+     "variable": "mountain-height",
+     "text": "with the mountains low, the light the same everywhere"
+    },
+    "plain": "Young with a new leaf size appear even when the light does not change.",
+    "notes": [
+     "Light 6 everywhere before the mountains rise; the chance 0.21 is the same."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md",
+      "quote": "env.set col, row, \"sunlight\", 6",
+      "clone": "interactives/environments/sunlight-mountain.coffee lines 18-18",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md",
+      "quote": "plantSpecies.defs.CHANCE_OF_MUTATION = 0.21",
+      "clone": "interactives/models/mountain-sunlight-variation.coffee lines 34-34",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a4p1",
+    "a4p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-024",
+   "node": "K-LP-E-C8",
+   "nodeKind": "knowledge",
+   "claimKind": "whole",
+   "learningPoint": "LP-E-C8",
+   "relation": {
+    "causes": [],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": {
+     "variable": null,
+     "text": "over many years"
+    },
+    "plain": "No one organism changes its leaf size, roots or fur color; the group's mix changes.",
+    "notes": [
+     "Traits are set only at birth; the count graphs show the mix of the group."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md",
+      "quote": "clone.set(prop, this._props[prop]);",
+      "clone": "vendor.js lines 35239-35245",
+      "settles": "model",
+      "note": "A young one starts as a copy of its parent's properties."
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md",
+      "quote": "if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {",
+      "clone": "vendor.js lines 35248-35254",
+      "settles": "model",
+      "note": "A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place."
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md",
+      "quote": "CHANCE_OF_MUTATION: 0",
+      "clone": "interactives/species/white-brown-rabbits.coffee lines 13-13",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a4p1",
+    "a4p2",
+    "a8p1",
+    "a9p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-026",
+   "node": "MC-E-individual-changes-to-fit",
+   "nodeKind": "misconception",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C8",
+   "relation": {
+    "causes": [
+     "place"
+    ],
+    "outcome": null,
+    "direction": null,
+    "condition": null,
+    "plain": "A plant moved to a box that does not suit it changes its roots (the misconception).",
+    "notes": [
+     "The water rules set health only; root size is set at birth."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md",
+      "quote": "agent.set 'health', health",
+      "clone": "interactives/environments/water-flowerboxes.coffee lines 39-40",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md",
+      "quote": "if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {",
+      "clone": "vendor.js lines 35248-35254",
+      "settles": "model",
+      "note": "A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place."
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C8",
+      "statementsOnNode": [
+       "ST-E-013",
+       "ST-E-017",
+       "ST-E-024"
+      ]
+     },
+     {
+      "node": "K-LP-E-C9",
+      "statementsOnNode": [
+       "ST-E-019",
+       "ST-E-020",
+       "ST-E-023"
+      ]
+     },
+     {
+      "node": "K-LP-E-C14",
+      "statementsOnNode": [
+       "ST-E-042",
+       "ST-E-046"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-013",
+      "onCompetingNode": true,
+      "why": "A plant keeps its root size when it is moved."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a5p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-027",
+   "node": "K-LP-E-C4",
+   "nodeKind": "knowledge",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C4",
+   "relation": {
+    "causes": [],
+    "outcome": "plant-health",
+    "direction": "depends",
+    "condition": null,
+    "plain": "Root size, which cannot be seen, decides where a plant grows well.",
+    "notes": [
+     "On a5p1 every packet has leaf size 5; roots 1, 5 and 10 decide the best water."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md",
+      "quote": "diff = Math.abs(size - (water*10))",
+      "clone": "interactives/environments/water-flowerboxes.coffee lines 36-39",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md",
+      "quote": "new Trait {name: \"size\", default: 5}",
+      "clone": "interactives/models/five-water-three-plants.coffee lines 42-43",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md",
+      "quote": "diff = Math.abs(size - (water*10))",
+      "clone": "interactives/environments/water-field.coffee lines 24-26",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a5p1",
+    "a5p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-028",
+   "node": "K-LP-E-C1",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C1",
+   "relation": {
+    "causes": [
+     "steering"
+    ],
+    "outcome": "animals-survive",
+    "direction": "depends",
+    "condition": null,
+    "plain": "A rabbit that finds no grass for too long dies.",
+    "notes": [
+     "BG9: the death is scripted for the steered rabbit (it is immortal until its hunger passes 99); the library's own starving is not what kills it."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md",
+      "quote": "if hunger > 99",
+      "clone": "interactives/models/rabbit-controllable.coffee lines 153-153",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md",
+      "quote": "@rabbit.set('is immortal', true)",
+      "clone": "interactives/models/rabbit-controllable.coffee lines 32-32",
+      "settles": "model"
+     },
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "The bunny died because it was not able to find enough food to live. Click Reset and try again!",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [
+    "model-mechanism-differs"
+   ],
+   "pages": [
+    "a6p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-029",
+   "node": "MC-E-one-meal-lasts",
+   "nodeKind": "misconception",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C1",
+   "relation": {
+    "causes": [],
+    "outcome": "animals-survive",
+    "direction": "no effect",
+    "condition": null,
+    "plain": "One meal keeps a rabbit from getting hungry again (the misconception).",
+    "notes": [
+     "Energy falls by the metabolism every step whatever was eaten; the hunger bar rises again."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md",
+      "quote": "return this.set('energy', Math.max(0, currEnergy - rate));",
+      "clone": "vendor.js lines 35599-35607",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md",
+      "quote": "hunger = Math.round(100 - @rabbit.get('energy'))",
+      "clone": "interactives/models/rabbit-controllable.coffee lines 150-150",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C1",
+      "statementsOnNode": [
+       "ST-E-001",
+       "ST-E-028"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-028",
+      "onCompetingNode": true,
+      "why": "A rabbit that goes too long without grass dies: one meal is not enough."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a6p1",
+    "a6p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-030",
+   "node": "K-LP-E-C15",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C15",
+   "relation": {
+    "causes": [
+     "steering"
+    ],
+    "outcome": "population",
+    "direction": "decreases",
+    "condition": null,
+    "plain": "Grass a rabbit eats is gone.",
+    "notes": [
+     "An eaten plant dies; the plants line of the graph falls."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md",
+      "quote": "agent.die();",
+      "clone": "vendor.js lines 35574-35580",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a6p1",
+    "a6p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-031",
+   "node": "K-LP-E-C11",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C11",
+   "relation": {
+    "causes": [
+     "rabbits"
+    ],
+    "outcome": "population",
+    "direction": "decreases",
+    "condition": null,
+    "plain": "More rabbits leave less grass for each.",
+    "notes": [
+     "True by the rules, not a watched run (EC3, EC4): a rabbit is added every 10 s and each eats grass. The rabbits are the model's, not the student's, so the setting rabbits (the count added) stays 0 on a6p2."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md",
+      "quote": "@addRabbit()",
+      "clone": "interactives/models/rabbit-controllable-multi.coffee lines 140-141",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md",
+      "quote": "agent.die();",
+      "clone": "vendor.js lines 35574-35580",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a6p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-032",
+   "node": "MC-E-animals-share-fairly",
+   "nodeKind": "misconception",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C11",
+   "relation": {
+    "causes": [],
+    "outcome": "animals-survive",
+    "direction": null,
+    "condition": null,
+    "plain": "Rabbits leave grass for one another so each gets enough (the misconception).",
+    "notes": [
+     "An animal eats the prey it reaches; no rule shares food. The steered rabbit can starve among the others."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md",
+      "quote": "agent.die();",
+      "clone": "vendor.js lines 35574-35580",
+      "settles": "model"
+     },
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "The bunny died because it was not able to find enough food to live!",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C11",
+      "statementsOnNode": [
+       "ST-E-031",
+       "ST-E-048"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-031",
+      "onCompetingNode": true,
+      "why": "More rabbits leave less grass for each."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a6p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-033",
+   "node": "K-LP-E-C12",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C12",
+   "relation": {
+    "causes": [
+     "rain"
+    ],
+    "outcome": "plants-survive",
+    "direction": "depends",
+    "condition": null,
+    "plain": "The amount of rain decides which grasses do well.",
+    "notes": [
+     "Most, Medium and Least rain are water 10, 8.5 and 6.7; small roots lose survival first as it dries."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md",
+      "quote": "Least: 6.7",
+      "clone": "interactives/models/grass-variation.coffee lines 81-84",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md",
+      "quote": "agent.set 'chance of survival', (1 - (dryness * 0.1))",
+      "clone": "interactives/environments/desert.coffee lines 27-34",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a7p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-034",
+   "node": "MC-E-one-kind-all-same",
+   "nodeKind": "misconception",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C12",
+   "relation": {
+    "causes": [
+     "rain"
+    ],
+    "outcome": "plants-survive",
+    "direction": "no effect",
+    "condition": null,
+    "plain": "Rain does the same to every grass plant (the misconception).",
+    "notes": [
+     "At Medium and Least rain the three root sizes get different chances of survival; only at Most are they the same."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md",
+      "quote": "agent.set 'chance of survival', (1 - (dryness * 0.1))",
+      "clone": "interactives/environments/desert.coffee lines 27-34",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md",
+      "quote": "agent.set 'chance of survival', (1 - (dryness * 0.1))",
+      "clone": "interactives/environments/desert.coffee lines 41-49",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C7",
+      "statementsOnNode": [
+       "ST-E-014",
+       "ST-E-035"
+      ]
+     },
+     {
+      "node": "K-LP-E-C12",
+      "statementsOnNode": [
+       "ST-E-033"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-033",
+      "onCompetingNode": true,
+      "why": "The rain decides which grasses do well."
+     },
+     {
+      "id": "ST-E-035",
+      "onCompetingNode": true,
+      "why": "Grass plants differ, so rain does not treat them alike."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a7p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-035",
+   "node": "K-LP-E-C7",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C7",
+   "relation": {
+    "causes": [],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": null,
+    "plain": "The grass plants differ: small, medium and big.",
+    "notes": [
+     "The grass button plants roots 1, 2 or 3 at random."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md",
+      "quote": "new Trait {name: \"roots\", possibleValues: [1,2,3] }",
+      "clone": "interactives/models/grass-variation.coffee lines 54-54",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md",
+      "quote": "addOrganismButtons: [",
+      "clone": "interactives/models/grass-rabbits-variation.coffee lines 25-25",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a7p1",
+    "a7p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-036",
+   "node": "K-LP-E-C3",
+   "nodeKind": "knowledge",
+   "claimKind": "interaction",
+   "learningPoint": "LP-E-C3",
+   "relation": {
+    "causes": [],
+    "outcome": "animals-survive",
+    "direction": null,
+    "condition": null,
+    "plain": "Each rabbit eats only the grass of its own size.",
+    "notes": [
+     "A rabbit's prey is grass whose roots equal its size; the three rabbits are sizes 1, 2 and 3."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md",
+      "quote": "trait = new Trait({name: 'roots', possibleValues: [agent.get('size')]})",
+      "clone": "interactives/environments/desert.coffee lines 21-22",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md",
+      "quote": "[\"size\", 3]",
+      "clone": "interactives/models/grass-rabbits-variation.coffee lines 70-70",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a7p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-037",
+   "node": "MC-E-biggest-eats-all",
+   "nodeKind": "misconception",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C3",
+   "relation": {
+    "causes": [],
+    "outcome": "animals-survive",
+    "direction": null,
+    "condition": null,
+    "plain": "The biggest rabbit eats every kind of grass (the misconception).",
+    "notes": [
+     "The size-3 rabbit's prey is only grass with roots 3."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md",
+      "quote": "trait = new Trait({name: 'roots', possibleValues: [agent.get('size')]})",
+      "clone": "interactives/environments/desert.coffee lines 21-22",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C3",
+      "statementsOnNode": [
+       "ST-E-005",
+       "ST-E-036"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-036",
+      "onCompetingNode": true,
+      "why": "Each rabbit eats only grass of its own size."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a7p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-038",
+   "node": "MC-E-individual-changes-to-fit",
+   "nodeKind": "misconception",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C8",
+   "relation": {
+    "causes": [
+     "dam"
+    ],
+    "outcome": null,
+    "direction": null,
+    "condition": null,
+    "plain": "A grass plant changes its roots when the ground water changes (the misconception).",
+    "notes": [
+     "The dam's water sets survival and growth only; roots are set at birth."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md",
+      "quote": "agent.set 'chance of survival', (1 - (dryness * 0.2))",
+      "clone": "interactives/environments/dam.coffee lines 29-38",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md",
+      "quote": "if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {",
+      "clone": "vendor.js lines 35248-35254",
+      "settles": "model",
+      "note": "A trait changes only here, when a young one is made, by a fixed chance; nothing reads the place."
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C8",
+      "statementsOnNode": [
+       "ST-E-013",
+       "ST-E-017",
+       "ST-E-024"
+      ]
+     },
+     {
+      "node": "K-LP-E-C9",
+      "statementsOnNode": [
+       "ST-E-019",
+       "ST-E-020",
+       "ST-E-023"
+      ]
+     },
+     {
+      "node": "K-LP-E-C14",
+      "statementsOnNode": [
+       "ST-E-042",
+       "ST-E-046"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-024",
+      "onCompetingNode": true,
+      "why": "One organism does not change its roots; the group changes."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a8p1",
+    "a8p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-039",
+   "node": "K-LP-E-C13",
+   "nodeKind": "knowledge",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C13",
+   "relation": {
+    "causes": [
+     "dam"
+    ],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": null,
+    "plain": "Less water changes the mix of grass below the dam first, and then the mix of rabbits.",
+    "notes": [
+     "The water below the dam falls each year; small then medium roots lose; each rabbit eats grass of its own size."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md",
+      "quote": "waterLevel = 11-Math.min(11, year)",
+      "clone": "interactives/models/dam-plants-rabbits.coffee lines 216-216",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md",
+      "quote": "trait = new Trait({name: 'roots', possibleValues: [agent.get('size')]})",
+      "clone": "interactives/environments/dam.coffee lines 23-23",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md",
+      "quote": "energyPct = 1 - Math.pow(1 - (energy / 100), 8);",
+      "clone": "vendor.js lines 35843-35851",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a8p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-040",
+   "node": "K-LP-E-C13",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C13",
+   "relation": {
+    "causes": [
+     "dam"
+    ],
+    "outcome": "trait-mix",
+    "direction": "increases",
+    "condition": null,
+    "plain": "With the water back, small-root grass grows below the dam again.",
+    "notes": [
+     "True by the rules, not a run (EC3, EC4): removing the dam removes the barrier, the water returns to 10, and grass seeds land up to 200 px away."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md",
+      "quote": "@env.setBarriers []",
+      "clone": "interactives/models/dam-plants-rabbits-reverse.coffee lines 195-195",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md",
+      "quote": "waterLevel = Math.min(10, year)",
+      "clone": "interactives/models/dam-plants-rabbits-reverse.coffee lines 233-233",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md",
+      "quote": "new Trait {name: \"max offspring distance\", default: 200 }",
+      "clone": "interactives/species/fast-plants-roots.coffee lines 17-17",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a8p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-042",
+   "node": "K-LP-E-C14",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C14",
+   "relation": {
+    "causes": [],
+    "outcome": "rabbits-caught",
+    "direction": null,
+    "condition": {
+     "variable": null,
+     "text": "on snow"
+    },
+    "plain": "On snow the hawk catches brown rabbits more easily than white ones.",
+    "notes": [
+     "BG9: a click catches a brown rabbit always and a white one on a coin flip; nothing about being seen is drawn."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/hawk-controllable.md",
+      "quote": "if color is 'brown' or ExtMath.flip() is 1",
+      "clone": "interactives/models/hawk-controllable.coffee lines 171-171",
+      "settles": "model"
+     },
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "You caught #{@whiteEaten} white rabbits and #{@brownEaten} brown rabbits.",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [
+    "model-mechanism-differs"
+   ],
+   "pages": [
+    "a9p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-043",
+   "node": "MC-E-looks-do-not-matter",
+   "nodeKind": "misconception",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C14",
+   "relation": {
+    "causes": [],
+    "outcome": "rabbits-caught",
+    "direction": "no effect",
+    "condition": null,
+    "plain": "White and brown rabbits are equally easy to catch (the misconception).",
+    "notes": [
+     "BG9: brown is always caught, white half the time, by a coin flip."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/hawk-controllable.md",
+      "quote": "if color is 'brown' or ExtMath.flip() is 1",
+      "clone": "interactives/models/hawk-controllable.coffee lines 171-171",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C14",
+      "statementsOnNode": [
+       "ST-E-042",
+       "ST-E-046"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-042",
+      "onCompetingNode": true,
+      "why": "On snow brown rabbits are caught more easily."
+     }
+    ]
+   },
+   "flags": [
+    "model-mechanism-differs"
+   ],
+   "pages": [
+    "a9p1"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-045",
+   "node": "MC-E-individual-changes-to-fit",
+   "nodeKind": "misconception",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C8",
+   "relation": {
+    "causes": [],
+    "outcome": null,
+    "direction": null,
+    "condition": {
+     "variable": null,
+     "text": "when the snow melts"
+    },
+    "plain": "White rabbits turn brown as the snow melts (the misconception).",
+    "notes": [
+     "Fur color is set at birth (the rabbits' chance of change is 0). BG9: once the snow is more than half gone the model adds brown rabbits itself (\"faking here\"), which can look like a change."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md",
+      "quote": "CHANCE_OF_MUTATION: 0",
+      "clone": "interactives/species/white-brown-rabbits.coffee lines 13-13",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md",
+      "quote": "color = if @brownness > 0.5 then \"brown\" else \"white\"",
+      "clone": "interactives/models/hawk-rabbit-evolution.coffee lines 187-188",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C8",
+      "statementsOnNode": [
+       "ST-E-013",
+       "ST-E-017",
+       "ST-E-024"
+      ]
+     },
+     {
+      "node": "K-LP-E-C9",
+      "statementsOnNode": [
+       "ST-E-019",
+       "ST-E-020",
+       "ST-E-023"
+      ]
+     },
+     {
+      "node": "K-LP-E-C14",
+      "statementsOnNode": [
+       "ST-E-042",
+       "ST-E-046"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-046",
+      "onCompetingNode": true,
+      "why": "More brown rabbits are left because hawks catch more white ones."
+     },
+     {
+      "id": "ST-E-024",
+      "onCompetingNode": true,
+      "why": "One animal does not change its fur color."
+     }
+    ]
+   },
+   "flags": [
+    "model-mechanism-differs"
+   ],
+   "pages": [
+    "a9p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-046",
+   "node": "K-LP-E-C14",
+   "nodeKind": "knowledge",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C14",
+   "relation": {
+    "causes": [],
+    "outcome": "trait-mix",
+    "direction": null,
+    "condition": {
+     "variable": null,
+     "text": "as the snow melts"
+    },
+    "plain": "As the snow melts more brown rabbits are left, because hawks catch more white ones.",
+    "notes": [
+     "The chance of being seen moves with the snow. BG9: the model also adds brown rabbits itself once the snow is more than half gone, so part of the change is not the hawks'."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md",
+      "quote": "agent.set 'chance of being seen', (0.6 - (@brownness*0.6))",
+      "clone": "interactives/models/hawk-rabbit-evolution.coffee lines 71-71",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md",
+      "quote": "opts.camo && agent instanceof BasicAnimal && ExtMath.randomFloat() > agent.get('chance of being seen')",
+      "clone": "vendor.js lines 35805-35805",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md",
+      "quote": "color = if @brownness > 0.5 then \"brown\" else \"white\"",
+      "clone": "interactives/models/hawk-rabbit-evolution.coffee lines 187-188",
+      "settles": "model"
+     },
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "All the snow is gone. Look at the graph.",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [
+    "model-mechanism-differs"
+   ],
+   "pages": [
+    "a9p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-047",
+   "node": "MC-E-field-keeps-balance",
+   "nodeKind": "misconception",
+   "claimKind": "whole",
+   "learningPoint": "LP-E-C15",
+   "relation": {
+    "causes": [],
+    "outcome": "animals-survive",
+    "direction": null,
+    "condition": null,
+    "plain": "A field keeps itself in balance so no kind of animal dies out (the misconception).",
+    "notes": [
+     "Neither open model tops up rabbits or hawks; die-outs are tracked. BG9: hidden controls (rabbits under 40 nearly invisible on a10p1; grass growth by count) make balance look likelier than the rules alone."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md",
+      "quote": "@_setProperty allRabbits, \"chance of being seen\", 0.001",
+      "clone": "interactives/models/super-model-no-foxes.coffee lines 239-239",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md",
+      "quote": "@_showEndMessage()",
+      "clone": "interactives/models/super-model-no-foxes.coffee lines 198-199",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md",
+      "quote": "energyPct = 1 - Math.pow(1 - (energy / 100), 8);",
+      "clone": "vendor.js lines 35843-35851",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C15",
+      "statementsOnNode": [
+       "ST-E-030",
+       "ST-E-049"
+      ]
+     },
+     {
+      "node": "K-LP-E-C11",
+      "statementsOnNode": [
+       "ST-E-031",
+       "ST-E-048"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-049",
+      "onCompetingNode": true,
+      "why": "Taking away one kind changes the others: the field does not hold still."
+     },
+     {
+      "id": "ST-E-048",
+      "onCompetingNode": true,
+      "why": "Hawks die out with no rabbits to eat."
+     }
+    ]
+   },
+   "flags": [
+    "model-mechanism-differs"
+   ],
+   "pages": [
+    "a10p1",
+    "a10p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-048",
+   "node": "K-LP-E-C11",
+   "nodeKind": "knowledge",
+   "claimKind": "condition",
+   "learningPoint": "LP-E-C11",
+   "relation": {
+    "causes": [],
+    "outcome": "animals-survive",
+    "direction": null,
+    "condition": {
+     "variable": null,
+     "text": "when there are no rabbits"
+    },
+    "plain": "With no rabbits to eat, the hawks die out.",
+    "notes": [
+     "a9p2: the model's own die-out message; a10p1 and a10p2 by the rules (no prey, no energy, no mating), mostly by age on a10p1 (EC3, EC4)."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "Uh oh, all the hawks have died!",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md",
+      "quote": "@setProperty(allHawks, \"is immortal\", true)",
+      "clone": "interactives/models/hawk-rabbit-evolution.coffee lines 225-226",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md",
+      "quote": "energyPct = 1 - Math.pow(1 - (energy / 100), 8);",
+      "clone": "vendor.js lines 35843-35851",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md",
+      "quote": "BasicAnimal.prototype._desireToMate = function() {",
+      "clone": "vendor.js lines 35630-35630",
+      "settles": "model",
+      "note": "Read with the library lines after it: an animal that has never eaten has no wish to mate (plan 023 EC4 review, vendor.js l.35630)."
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a9p2",
+    "a10p1",
+    "a10p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-049",
+   "node": "K-LP-E-C15",
+   "nodeKind": "knowledge",
+   "claimKind": "effect",
+   "learningPoint": "LP-E-C15",
+   "relation": {
+    "causes": [
+     "removed"
+    ],
+    "outcome": "population",
+    "direction": "depends",
+    "condition": null,
+    "plain": "Taking one kind away changes how many there are of the others.",
+    "notes": [
+     "Each kind has a remove button; hawks and foxes eat rabbits, rabbits eat grass."
+    ]
+   },
+   "trueInModel": true,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md",
+      "quote": "showRemoveButton: true",
+      "clone": "interactives/models/super-model-no-foxes.coffee lines 35-35",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md",
+      "quote": "agent.die();",
+      "clone": "vendor.js lines 35574-35580",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": null,
+   "flags": [],
+   "pages": [
+    "a10p1",
+    "a10p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "data: knowledge.json gives the node this learning point",
+    "relation": "reading: Plan 023, unit EC5, from the statement's words and the model rules quoted",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
+  }
+ ],
+ "about": [
+  {
+   "id": "ST-E-003",
+   "about": "procedure",
+   "node": "K-LP-E-P1",
+   "nodeKind": "knowledge",
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-009",
+   "about": "representation",
+   "node": "K-LP-E-P2",
+   "nodeKind": "knowledge",
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-025",
+   "about": "representation",
+   "node": "K-LP-E-P2",
+   "nodeKind": "knowledge",
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-044",
+   "about": "procedure",
+   "node": "MC-X-single-run",
+   "nodeKind": "misconception",
+   "reviewed_by_owner": false
+  },
+  {
+   "id": "ST-E-050",
+   "about": "procedure",
+   "node": "K-LP-E-P1",
+   "nodeKind": "knowledge",
+   "reviewed_by_owner": false
+  }
+ ]
+}

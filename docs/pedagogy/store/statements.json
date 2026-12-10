@@ -841,6 +841,997 @@
    "inferred_from": "A13P3 page text and the node MC-C-chance"
   },
   {
+   "id": "ST-E-001",
+   "text": "A plant needs the right amount of light to make flowers.",
+   "knowledge": "K-LP-E-C1",
+   "pages": [
+    "lesson:E:a1p1",
+    "lesson:E:a1p2",
+    "lesson:E:a1p3"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 1 (CURRICULUM.md section 1: three seed types in five flowerboxes that differ in light). True in the model, settled by the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step. On a1p1 the model's own message says when the right flower box is found (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 65-68); a1p2 has no message and a1p3 has the bar chart of flowering plants (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md, five-sunlight-three-plants-graph.md).",
+   "author": "i1",
+   "part_id": "TMP-i1-01"
+  },
+  {
+   "id": "ST-E-002",
+   "text": "The same kind of seed can grow well in one box and die in another.",
+   "knowledge": "K-LP-E-C2",
+   "pages": [
+    "lesson:E:a1p1",
+    "lesson:E:a1p2",
+    "lesson:E:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activities 1 and 5. True in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step; so the leaf-size-1 seed of a1p1 flowers at light 10 and dies at light 6, 4 and 2. On a5p1, the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87; the root-size-1 seed flowers at water 0.1 and dies at 0.5 and above (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md).",
+   "author": "i1",
+   "part_id": "TMP-i1-02"
+  },
+  {
+   "id": "ST-E-003",
+   "text": "To find a seed's best box, plant that same kind of seed in every box.",
+   "knowledge": "K-LP-E-P1",
+   "pages": [
+    "lesson:E:a1p1",
+    "lesson:E:a1p2",
+    "lesson:E:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "The design of activity 1 and the model's own prompt on a1p1, which asks for the rest of the seeds to go in the other boxes (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 65-74). Settled by doing it: with one kind in all five boxes the boxes differ only in light (or, on a5p1, only in water), and exactly one box flowers. The rival practice is the existing node MC-X-confounded-comparison.",
+   "author": "i1",
+   "part_id": "TMP-i1-07"
+  },
+  {
+   "id": "ST-E-004",
+   "text": "A plant that stays alive in a box will make flowers there.",
+   "misconception": "MC-E-alive-means-right-place",
+   "pages": [
+    "lesson:E:a1p1",
+    "lesson:E:a1p2",
+    "lesson:E:a1p3",
+    "lesson:E:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "What the boxes next to the right one show; no entry in the literature files was found for it. False in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step; one box away from its own (leaf size 1 at light 8) a plant has health 0.9: it cannot die, it is drawn wilted (health <= 0.99) and it has no flowers. On a5p1, the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87: root size 1 at water 0.25 has health 0.925, and root size 5 at water 0.25 or 0.75 has health 0.875. a1p1's message for a mature plant with no flower says the right flower box is not yet found (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 72-74).",
+   "author": "i1",
+   "part_id": "TMP-i1-12"
+  },
+  {
+   "id": "ST-E-005",
+   "text": "Different kinds of seed grow best in different boxes.",
+   "knowledge": "K-LP-E-C3",
+   "pages": [
+    "lesson:E:a1p2",
+    "lesson:E:a1p3",
+    "lesson:E:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activities 1 and 5. True in the model: the three seed packs of a1p2 and a1p3 (leaf size 1, 5, 9: docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md, lines 15-47) flower at light 10, 6 and 2; the three of a5p1 (root size 1, 5, 10: docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, lines 17-54) flower at water 0.1, 0.5 and 1. On a5p1 the message \"All your plants are in the right boxes\" needs at least 3 flowering plants of each kind.",
+   "author": "i1",
+   "part_id": "TMP-i1-03"
+  },
+  {
+   "id": "ST-E-006",
+   "text": "The bigger a plant's leaves, the less light it needs to make flowers.",
+   "knowledge": "K-LP-E-R1",
+   "pages": [
+    "lesson:E:a1p2",
+    "lesson:E:a1p3",
+    "lesson:E:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Plan 023 section 2.2, strand \"Needs and places\" (the plan's own example of the idea), worded as the pattern that lets a student predict the middle seed's box from the other two (learning point R1). True in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step, so leaf size 1 (the thin-leaved picture, `leaves10.png`) flowers at light 10, size 5 at light 6 and size 9 (the broad-leaved picture, `leaves2.png`) at light 2. a2p1's field uses the same match of (11 - leaf size) to light (upstream `interactives/environments/sunlight-field.coffee`; docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md). These pages have no information tool except a2p1, so on a1p2 and a1p3 leaf size is read from the picture.",
+   "author": "i1",
+   "part_id": "TMP-i1-04"
+  },
+  {
+   "id": "ST-E-007",
+   "text": "The plant with the biggest leaves grows best in every place.",
+   "misconception": "MC-E-biggest-grows-best",
+   "pages": [
+    "lesson:E:a1p2",
+    "lesson:E:a1p3",
+    "lesson:E:a2p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Plan 023 section 2.2, strand \"Needs and places\", misconception (MN-06). False in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step; the leaf-size-9 plant flowers only at light 2 and dies at light 10, 8 and 6. On a2p1 the same match holds down the field (upstream `interactives/environments/sunlight-field.coffee`).",
+   "author": "i1",
+   "part_id": "TMP-i1-09"
+  },
+  {
+   "id": "ST-E-008",
+   "text": "The more light or water a plant gets, the better it grows.",
+   "misconception": "MC-E-more-is-better",
+   "pages": [
+    "lesson:E:a1p2",
+    "lesson:E:a1p3",
+    "lesson:E:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "What the flowerboxes invite a child to expect; no entry in the literature files was found for it. False in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step, so the leaf-size-9 plant dies in the three brightest boxes and the leaf-size-5 plant flowers only in the middle box. On a5p1, the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87, so the root-size-1 plant flowers only in the driest box and dies at water 0.5 and above. a1p1 is not listed: its one seed flowers in the brightest box, so the page cannot refute the claim.",
+   "author": "i1",
+   "part_id": "TMP-i1-10"
+  },
+  {
+   "id": "ST-E-009",
+   "text": "A tall bar on the graph means many plants of that kind made flowers.",
+   "knowledge": "K-LP-E-P2",
+   "pages": [
+    "lesson:E:a1p3",
+    "lesson:E:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "The two bar charts of the i1 pages. True in the model: a1p3's chart counts plants that have flowers, by leaf size 1, 5 and 9, once \"Make graph\" is pressed (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants-graph.md); a5p1's chart counts plants that have flowers, by root size 1 to 10, each step (upstream `interactives/models/five-water-three-plants.coffee`, line 105: `counts[agent.get('root size')] += 1 if agent.get('has flowers')`). Plants without flowers are not counted.",
+   "author": "i1",
+   "part_id": "TMP-i1-08"
+  },
+  {
+   "id": "ST-E-010",
+   "text": "Almost all the plants die in winter. Their kind lives on through the seeds they drop.",
+   "knowledge": "K-LP-E-C5",
+   "pages": [
+    "lesson:E:a2p1",
+    "lesson:E:a3p1",
+    "lesson:E:a3p2",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. The species is an annual (fixtures/evolution-readiness/species.json, varied-plants: IS_ANNUAL true, CAN_SEED true); the field environments stop protecting plants in fall and winter halves health each step (upstream/evolution-readiness/interactives/environments/sunlight-field.coffee, sunlight-mountain.coffee, water-field.coffee; upstream/evolution-readiness/vendor.js, BasicPlant.prototype.step); a seed dropped in fall waits for spring. On a2p1 the model's one message, shown at the first winter, says the same (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md, lines 61-68; not quoted in the statement). Test: run through a winter and watch the field empty and refill in spring.",
+   "author": "i2",
+   "part_id": "TMP-i2-01",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
+  },
+  {
+   "id": "ST-E-011",
+   "text": "A plant that makes no flower leaves no young for the next year.",
+   "knowledge": "K-LP-E-C5",
+   "pages": [
+    "lesson:E:a2p1",
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. Only a plant with flowers makes seeds (upstream/evolution-readiness/vendor.js, BasicPlant.prototype.step: createSeeds runs only when 'has flowers'), and a wilted plant cannot flower (rule \"No withered plant can flower\" in upstream/evolution-readiness/interactives/environments/sunlight-field.coffee). a2p1: a seed pack planted in the wrong light is gone the next spring (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md). a2p2: a seed planted in the wrong box brings the model's own verdict that it will not flower or drop seeds (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 93-97 and 163-172). a3p2: the same rule, in a field with light 1 to 10 (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md).",
+   "author": "i2",
+   "part_id": "TMP-i2-02"
+  },
+  {
+   "id": "ST-E-012",
+   "text": "Most young plants have the same leaf size as their parent.",
+   "knowledge": "K-LP-E-C6",
+   "pages": [
+    "lesson:E:a2p1",
+    "lesson:E:a2p2",
+    "lesson:E:a3p1",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model; the information tool shows \"Leaf Size\". a2p1: the chance of a changed young is 0, so every young matches (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md, line 17). a2p2: four of the six scripted young have the parent's leaf size 5; the six are made by the script, not bred (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, \"What it cannot show\"). a3p2: the chance of a changed leaf size is a fixed 0.3 (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md, line 17). a3p1: the model file sets no chance, so the species value 0.2 holds (fixtures/evolution-readiness/species.json, varied-plants CHANCE_OF_MUTATION; docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-one-sunlight.md does not mention it). Mechanism: each young is a copy of its parent, and each changeable feature then has a fixed chance of moving one step up or down, the direction by a coin flip (upstream/evolution-readiness/vendor.js, Agent.prototype._mutate and Trait.prototype._mutateValueFromRange; the chance is a fixed constant the student cannot change, plan 023 BG9).",
+   "author": "i2",
+   "part_id": "TMP-i2-03"
+  },
+  {
+   "id": "ST-E-013",
+   "text": "A plant keeps the same root size when it is moved to a new box.",
+   "knowledge": "K-LP-E-C8",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "The paper's point that single plants do not change (docs/completion/023-PLANNING.md section 3), in the form the carry tool can test. True in the model: no rule of `water-flowerboxes` or of the model file sets `root size` (the rules set only `health`, `is immortal` and `has flowers`), and the carry tool moves the agent with its traits; the information tool shows \"Root Size\" before and after (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, tool buttons, lines 17-54; docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md for a2p2, which has the same two tools). What does change on a move is health, and with it the wilted or healthy picture.",
+   "author": "i1",
+   "part_id": "TMP-i1-06"
+  },
+  {
+   "id": "ST-E-014",
+   "text": "A few young plants have leaves a bit bigger or smaller than their parent's.",
+   "knowledge": "K-LP-E-C7",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. a2p2: the script gives the size-5 plant six young of leaf sizes 5, 5, 5, 5, 4 and 6, and the model then asks whether all the plants have the same leaf size (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, \"What the model switches on\" and lines 193-197; the six are scripted, not bred). a3p2: each young is a copy of its parent, and each changeable feature then has a fixed chance of moving one step up or down, the direction by a coin flip (upstream/evolution-readiness/vendor.js, Agent.prototype._mutate and Trait.prototype._mutateValueFromRange; the chance is a fixed constant the student cannot change, plan 023 BG9); here the chance is 0.3 and only leaf size can change (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md, line 17). Test: look at the young with the information tool; on a3p2 the bar chart of flowering plants by leaf size gains bars beside 5.",
+   "author": "i2",
+   "part_id": "TMP-i2-04"
+  },
+  {
+   "id": "ST-E-015",
+   "text": "All the young of one plant are just like each other.",
+   "misconception": "MC-E-one-kind-all-same",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. a2p2: the six young have leaf sizes 5, 5, 5, 5, 4 and 6, and two of them wilt where the other four are healthy (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 193-197). a3p2: a fixed 0.3 chance that a young plant's leaf size differs by one step (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md, line 17). a5p2: the same 0.3 chance for root size, which shows only in the information tool (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md, line 17). The idea is the strand \"Variation, misconception\" of plan 023 section 2.2.",
+   "author": "i2",
+   "part_id": "TMP-i2-05"
+  },
+  {
+   "id": "ST-E-016",
+   "text": "A plant in the wrong light changes its leaf size to fit.",
+   "misconception": "MC-E-individual-changes-to-fit",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model: no rule changes a plant's 'size' after it is made; only health changes with light (upstream/evolution-readiness/interactives/environments/sunlight-3-flowerboxes.coffee and sunlight-field.coffee, the health rules). a2p2: the two wilted young keep leaf sizes 4 and 6 in the wrong box, and keep them when carried to another box, where they turn healthy (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 202-219); the information tool before and after shows it. a3p2: a wilted plant stays wilted and its leaf size reads the same all season. The idea is the strand \"Individual vs population\" of plan 023 section 2.2 (BG8: the lifetime-change idea in plain words).",
+   "author": "i2",
+   "part_id": "TMP-i2-06"
+  },
+  {
+   "id": "ST-E-017",
+   "text": "A plant keeps the same leaf size all its life.",
+   "knowledge": "K-LP-E-C8",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model: leaf size is set when the plant is made (planted from the seed pack, or copied from the parent with a chance of one step of change) and no rule alters it afterwards (upstream/evolution-readiness/vendor.js, Agent.prototype.createOffspring; no 'size' assignment in the environments' rules). a2p2: read a plant with the information tool, carry it to another box, read it again (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md: INFO and CARRY tools). a3p2: read one plant in spring and again in fall (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md: INFO tool).",
+   "author": "i2",
+   "part_id": "TMP-i2-07"
+  },
+  {
+   "id": "ST-E-018",
+   "text": "Young plants get the leaf size they need for the spot where they grow.",
+   "misconception": "MC-E-young-get-what-they-need",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. a2p2: the two young that differ (leaf sizes 4 and 6) come up in the parent's box, where they wilt; they are healthy only after the student carries them to another box (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 193-219; the six are scripted). a3p2: each young is a copy of its parent, and each changeable feature then has a fixed chance of moving one step up or down, the direction by a coin flip (upstream/evolution-readiness/vendor.js, Agent.prototype._mutate and Trait.prototype._mutateValueFromRange; the chance is a fixed constant the student cannot change, plan 023 BG9); so a young plant in the middle of its parent's band is as likely to be changed as one at the edge, and a change is as likely to point away from the nearby light as toward it. Test on a3p2: use the information tool on wilted young near healthy plants. The idea is the strand \"Need-driven change\" of plan 023 section 2.2, put on this investigation's pages.",
+   "author": "i2",
+   "part_id": "TMP-i2-09"
+  },
+  {
+   "id": "ST-E-019",
+   "text": "A young plant that differs from its parent can grow well where the parent would wilt.",
+   "knowledge": "K-LP-E-C9",
+   "pages": [
+    "lesson:E:a2p2",
+    "lesson:E:a3p2",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. a2p2: the young of leaf size 4 is healthy in the box of light 7 and the one of size 6 in the box of light 5; a size-5 plant in either of those boxes gets the model's wrong-light verdict (docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md, lines 93-97 and 210-219; health rule in upstream/evolution-readiness/interactives/environments/sunlight-3-flowerboxes.coffee: best where 11 minus leaf size equals the light). a3p2: the same rule across light 1 to 10 (upstream/evolution-readiness/interactives/environments/sunlight-field.coffee). a5p2: health depends on root size against water, so a young plant with roots one step bigger flowers one step wetter, where its root-1 parent would wilt (upstream/evolution-readiness/interactives/environments/water-field.coffee).",
+   "author": "i2",
+   "part_id": "TMP-i2-10"
+  },
+  {
+   "id": "ST-E-020",
+   "text": "Over many years, plants from one seed pack can spread to parts of a field where the first ones wilted.",
+   "knowledge": "K-LP-E-C9",
+   "pages": [
+    "lesson:E:a3p2",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model's behaviour. a3p2: the pack's plants (leaf size 5) flower only in the band of light 6; young whose leaf size is one step off flower in the next band, and so on down and up the field over the years; the bar chart of flowering plants by leaf size widens from one bar (docs/sims/evolution-readiness/inputs/model-rules/field-one-plant-variation.md; health rule in upstream/evolution-readiness/interactives/environments/sunlight-field.coffee). a5p2: the pack's plants (root size 1) flower only at the dry edge; young with roots one step bigger flower one step wetter; the chart is by root size (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md; upstream/evolution-readiness/interactives/environments/water-field.coffee). The chance of a changed young is a fixed 0.3 on both pages (BG9), and young land 10 to 40 units from the parent (upstream/evolution-readiness/vendor.js, defaultProperties of models/agent), so the spread takes many years.",
+   "author": "i2",
+   "part_id": "TMP-i2-08"
+  },
+  {
+   "id": "ST-E-021",
+   "text": "When a place changes slowly, the living things there can last. When it changes fast, they can die out.",
+   "knowledge": "K-LP-E-C10",
+   "pages": [
+    "lesson:E:a4p1",
+    "lesson:E:a4p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 4 (a4p1, a4p2). Settled by the five mountain-height settings and the end messages of docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md (quoted lines 135-179: plants die out on one or both sides after a quick change; success needs height 4 with at least 10 healthy plants on each side for more than a year); message texts in docs/sims/evolution-readiness/inputs/messages.json under mountain-sunlight-variation. Test: raise the mountains one step every few seasons in one run and all at once in another. The chance of a changed young is a fixed constant (0.21), not a response to the change (plan 023 BG9).",
+   "author": "i4",
+   "part_id": "TMP-i4-01"
+  },
+  {
+   "id": "ST-E-022",
+   "text": "Young plants with new leaf sizes show up because the light has changed and the plants need them.",
+   "misconception": "MC-E-young-get-what-they-need",
+   "pages": [
+    "lesson:E:a4p1",
+    "lesson:E:a4p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 4 (a4p1, a4p2); plan 023 section 2.2, strand \"Need-driven change\". False in the model: docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md quoted line 34 sets CHANCE_OF_MUTATION to the constant 0.21, the same at every mountain height, so young with other leaf sizes appear before any change. Test: leave the mountains low for several years and read the bar chart of leaf sizes (or inspect young plants) before the first change.",
+   "author": "i4",
+   "part_id": "TMP-i4-02"
+  },
+  {
+   "id": "ST-E-023",
+   "text": "A few young plants have a new leaf size even when the light stays the same.",
+   "knowledge": "K-LP-E-C9",
+   "pages": [
+    "lesson:E:a4p1",
+    "lesson:E:a4p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 4 (a4p1, a4p2); the rival of the need-driven idea. True in the model: docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md quoted line 34 (CHANCE_OF_MUTATION 0.21, fixed; root size not mutatable) applies at mountain height 1, where the light is 6 on both sides. Test: plant the one seed pack (leaf size 5), never touch the mountains, and watch the bar chart of flowering plants by leaf size over several summers. The rate is a fixed constant of the model (plan 023 BG9).",
+   "author": "i4",
+   "part_id": "TMP-i4-03"
+  },
+  {
+   "id": "ST-E-024",
+   "text": "One plant or animal does not change its leaf size, roots or fur color. The group is what changes over many years.",
+   "knowledge": "K-LP-E-C8",
+   "pages": [
+    "lesson:E:a4p1",
+    "lesson:E:a4p2",
+    "lesson:E:a8p1",
+    "lesson:E:a9p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activities 4, 8 and 9 (a4p1, a4p2, a8p1, a9p2): the same claim in three living systems. True in the models: a trait is set at birth and no rule changes leaf size, root size, rabbit size or colour afterwards (docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation.md: change comes by mutation of young; docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md: rules set survival and growth by water and roots, not the roots themselves; docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md: the rule sets a rabbit's chance of being seen from its colour, not its colour). Test: inspect one plant or rabbit with the information tool before and after the change, and compare with the chart of the whole group. In a9p2 the model silently adds rabbits (plan 023 BG9), which changes the group's counts but no single rabbit.",
+   "author": "i4",
+   "part_id": "TMP-i4-04",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
+  },
+  {
+   "id": "ST-E-025",
+   "text": "Counting all the plants or animals shows a change that looking at one cannot show.",
+   "knowledge": "K-LP-E-P2",
+   "pages": [
+    "lesson:E:a4p2",
+    "lesson:E:a8p1",
+    "lesson:E:a8p2",
+    "lesson:E:a9p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activities 4, 8 and 9: the pages whose chart or graph is the evidence (a4p2 bar chart of flowering plants by leaf size, always shown, docs/sims/evolution-readiness/inputs/model-rules/mountain-sunlight-variation-chart.md; a8p1 and a8p2 two bar charts of rabbits per size and plants per root size, docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md and docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md; a9p2 graph of white and brown rabbits, docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md). True in the models: one inspected plant or rabbit never changes its trait, while the counts by trait shift. Test: inspect one, then read the chart, before and after the change. Limits: a4p2's chart has no bar for leaf size 10; a8's charts show plants as 1.5 times their count.",
+   "author": "i4",
+   "part_id": "TMP-i4-10"
+  },
+  {
+   "id": "ST-E-026",
+   "text": "A plant in the wrong box changes its roots to fit that box.",
+   "misconception": "MC-E-individual-changes-to-fit",
+   "pages": [
+    "lesson:E:a5p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Plan 023 section 2.2, strand \"Individual vs population\" (MN-02, with the need of MN-01), in the form a5p1 can test with the information tool. False in the model: nothing sets a living plant's `root size` (see TMP-i1-06); a wilted plant left in the wrong box stays wilted or dies (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, the \"wilted\" messages, lines 151-163). On a5p2 a young plant's root size can differ from its parent's by a fixed chance (0.3), but no plant's own root size changes (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md).",
+   "author": "i1",
+   "part_id": "TMP-i1-11",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
+  },
+  {
+   "id": "ST-E-027",
+   "text": "Roots can decide where a plant grows well, even when the leaves look the same.",
+   "knowledge": "K-LP-E-C4",
+   "pages": [
+    "lesson:E:a5p1",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "True in the model. a5p2: every plant has leaf size 5 and leaf size cannot change; health depends only on root size against the water of the spot, and roots show only in the information tool (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md, line 17 and \"What the model switches on\"; upstream/evolution-readiness/interactives/environments/water-field.coffee, rule \"Health depends on root size and water\"). a5p1 (investigation i1): three seed packs with the same leaf size 5 and root sizes 1, 5 and 10 each flower in a different box (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md).",
+   "author": "i2",
+   "part_id": "TMP-i2-11"
+  },
+  {
+   "id": "ST-E-028",
+   "text": "A rabbit that goes too long without grass to eat will die.",
+   "knowledge": "K-LP-E-C1",
+   "pages": [
+    "lesson:E:a6p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Food\" (plan 023 section 2.2). Settled by the model rule quoted in docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md (\"Hunger = round(100 - energy) ... above 99 the rabbit dies\"; rabbit-controllable.coffee lines 144-147) and by the model's own end messages in docs/sims/evolution-readiness/inputs/messages.json for rabbit-controllable and rabbit-controllable-multi (the model stops with a message when the rabbit has died for lack of food, or after 30 s alive on a6p1). Test: steer the rabbit away from grass and watch the hunger bar; then steer it to grass.",
+   "author": "i3",
+   "part_id": "TMP-i3-01",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
+  },
+  {
+   "id": "ST-E-029",
+   "text": "A rabbit that has eaten once will not get hungry again.",
+   "misconception": "MC-E-one-meal-lasts",
+   "pages": [
+    "lesson:E:a6p1",
+    "lesson:E:a6p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. The rabbit's energy is taken down at every step (the framework's BasicAnimal._depleteEnergy: energy minus \"metabolism\", 0.5 for species/white-rabbits) and the hunger bar is redrawn from it at every step (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md, \"Hunger = round(100 - energy); above 70 the food bubble shows; above 99 the rabbit dies\"; rabbit-controllable.coffee setupHungerSlider). Test: feed the rabbit once, then keep it off the grass and watch the hunger bar climb. No literature entry; a lesson-specific rival to LP-E-C1.",
+   "author": "i3",
+   "part_id": "TMP-i3-02"
+  },
+  {
+   "id": "ST-E-030",
+   "text": "Grass that a rabbit eats is gone from the field.",
+   "knowledge": "K-LP-E-C15",
+   "pages": [
+    "lesson:E:a6p1",
+    "lesson:E:a6p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Settled by the framework rule behind both pages (BasicAnimal._eatPrey: the eaten agent dies and is removed) and by the pages' graph \"Number of plants in field\", which counts grass plants at every step (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md and docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md, \"a graph of plant count\"). Test: watch one grass plant as the rabbit eats it, and the graph step down. Note: grass also makes new plants at a fixed rate, so the count can rise again between meals; the statement is about the eaten plant. Tied to LP-E-C15 (one kind changes the numbers of another) as the nearest learning point; LP-E-C11 is the other candidate.",
+   "author": "i3",
+   "part_id": "TMP-i3-03"
+  },
+  {
+   "id": "ST-E-031",
+   "text": "When more rabbits come to a field, there is less grass for each one.",
+   "knowledge": "K-LP-E-C11",
+   "pages": [
+    "lesson:E:a6p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Shared food\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md: \"A new immortal, non-breeding rabbit joins every 10 s\"; each one eats grass (an eaten plant is removed), the grass's rate of making new plants is fixed, and the run ends when the steered rabbit dies, with the message parts \"How long were you able to survive for?\" and \"How many rabbits are in the field?\" (messages.json, rabbit-controllable-multi). Evidence: the plants graph and the hunger bar as rabbits join, set against a6p1 where the rabbit is alone. Model mechanism to note: the added rabbits are put in by a timer, cannot die and have no young.",
+   "author": "i3",
+   "part_id": "TMP-i3-04"
+  },
+  {
+   "id": "ST-E-032",
+   "text": "Rabbits leave grass for each other, so every rabbit gets enough.",
+   "misconception": "MC-E-animals-share-fairly",
+   "pages": [
+    "lesson:E:a6p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. MN-08 (docs/pedagogy/misconceptions/natural-selection.md: members of a kind work together instead of competing for scarce food). On a6p2 each added rabbit eats the grass it finds (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable-multi.md); nothing in rabbit-controllable-multi.coffee holds grass back for another rabbit, and the run ends when the steered rabbit dies of hunger (messages.json, rabbit-controllable-multi: \"The bunny died because it was not able to find enough food to live!\"). Test: watch what the other rabbits do with grass near the steered rabbit, and the hunger bar as more join.",
+   "author": "i3",
+   "part_id": "TMP-i3-05"
+  },
+  {
+   "id": "ST-E-033",
+   "text": "How much rain falls decides which kinds of grass grow well.",
+   "knowledge": "K-LP-E-C12",
+   "pages": [
+    "lesson:E:a7p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Fit to food and rain\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: rain level Most / Medium / Least sets water 10 / 8.5 / 6.7 over the whole map; the desert environment (interactives/environments/desert.coffee) gives grass with roots 1 a chance of survival below 1 when water is under 9, grass with roots 2 when water is under 7, and has no rule for roots 3; grass-variation.coffee _setGrowthRateForVariety stops a variety growing past 49 plants when its chance of survival is not above 0.999. So with Most rain all three kinds (the chart's Small, Medium, Big) grow well, with Medium the small kind does not, with Least the big kind alone does. Evidence: the bar chart of grass by kind under each rain level.",
+   "author": "i3",
+   "part_id": "TMP-i3-06"
+  },
+  {
+   "id": "ST-E-034",
+   "text": "Rain helps or hurts every grass plant in the same way.",
+   "misconception": "MC-E-one-kind-all-same",
+   "pages": [
+    "lesson:E:a7p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. MN-05 (docs/pedagogy/misconceptions/natural-selection.md: members of a kind are alike, so their differences do not matter to living or dying). On a7p1 one grass button plants grass whose roots are 1, 2 or 3 at random (docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md, grass-variation.coffee lines 46-60), and the desert rules treat the three differently when rain is Medium or Least (see the rule lines named for the statement on LP-E-C12). With Most rain the three kinds do equally well, so the test needs a run with less rain: compare the three bars of the chart.",
+   "author": "i3",
+   "part_id": "TMP-i3-07"
+  },
+  {
+   "id": "ST-E-035",
+   "text": "Grass plants are not all alike. Some are small and some are big.",
+   "knowledge": "K-LP-E-C7",
+   "pages": [
+    "lesson:E:a7p1",
+    "lesson:E:a7p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Variation\" (plan 023 section 2.2). docs/sims/evolution-readiness/inputs/model-rules/grass-variation.md: the one grass button gives each new plant roots 1, 2 or 3 at random, drawn as small, medium or tall grass (species/fast-plants-roots image rules) and counted in the chart as Small, Medium, Big. docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md: buttons A, B, C plant grass of roots 1, 2, 3. Test: plant grass and look, or read the three bars.",
+   "author": "i3",
+   "part_id": "TMP-i3-08"
+  },
+  {
+   "id": "ST-E-036",
+   "text": "Each rabbit eats grass of its own size and leaves the rest.",
+   "knowledge": "K-LP-E-C3",
+   "pages": [
+    "lesson:E:a7p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Fit to food and rain\" (plan 023 section 2.2). Settled by the desert environment's rule (interactives/environments/desert.coffee, first rule: an animal's prey is set to grass whose \"roots\" equals the animal's \"size\") with the three rabbits of sizes 1, 2, 3 that docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md says are added at load. Test: plant one kind of grass (button A, B or C) at a time and see which rabbit goes to it. What this page cannot show: the rabbits cannot die and have no young, so the page shows who eats what, not who lives.",
+   "author": "i3",
+   "part_id": "TMP-i3-09"
+  },
+  {
+   "id": "ST-E-037",
+   "text": "The biggest rabbit can eat all three kinds of grass.",
+   "misconception": "MC-E-biggest-eats-all",
+   "pages": [
+    "lesson:E:a7p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. MN-06 (docs/pedagogy/misconceptions/natural-selection.md: the fittest is the biggest or strongest). On a7p2 the size-3 rabbit's prey is grass with roots 3 and no other (interactives/environments/desert.coffee, first rule; docs/sims/evolution-readiness/inputs/model-rules/grass-rabbits-variation.md). Test: plant the small grass alone (button A) and watch the biggest rabbit.",
+   "author": "i3",
+   "part_id": "TMP-i3-10"
+  },
+  {
+   "id": "ST-E-038",
+   "text": "A grass plant changes its roots when the water in the ground changes.",
+   "misconception": "MC-E-individual-changes-to-fit",
+   "pages": [
+    "lesson:E:a8p1",
+    "lesson:E:a8p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 8 (a8p1 water falls, a8p2 water rises). False in the models: docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md and docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md (\"Rules tie chance of survival and growth rate to water and roots (environment dam)\"); the roots value of a plant is never set after birth, and the grass species has no chance of changed young in these models. Test: inspect one grass plant below the dam with the information tool in an early year and a later year; the bar chart of plants per root size changes while each plant's roots do not.",
+   "author": "i4",
+   "part_id": "TMP-i4-05"
+  },
+  {
+   "id": "ST-E-039",
+   "text": "Less water changes the grass first. Then the new mix of grass changes the rabbits.",
+   "knowledge": "K-LP-E-C13",
+   "pages": [
+    "lesson:E:a8p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 8 (a8p1); plan 023 section 2.2, strand \"Chain of effects\". True in the model: after \"Build Dam\" the water below falls year by year (docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits.md); the environment's rules cut survival and growth of grass with small and medium roots as water falls, and each rabbit eats grass matched to its size, so small and medium rabbits below the dam lose their food. Test: build the dam and read the bottom chart (rabbits per size, plants per root size) each year, against the top chart, where the water does not change. The model keeps a few big rabbits alive by hidden rules (plan 023 BG9); the order grass-then-rabbits is not affected.",
+   "author": "i4",
+   "part_id": "TMP-i4-06"
+  },
+  {
+   "id": "ST-E-040",
+   "text": "When the water comes back, grass with small roots grows below the dam again.",
+   "knowledge": "K-LP-E-C13",
+   "pages": [
+    "lesson:E:a8p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 8 (a8p2). Held true from the model's rules, NOT from a run: docs/sims/evolution-readiness/inputs/model-rules/dam-plants-rabbits-reverse.md (the field starts filled by the model with the dam built; \"Remove the Dam\" raises the water below over ten years); below the dam the start holds grass with big roots, and grass young can land some way from the parent, so small-root grass from above can take hold once the water is high enough for it to live and grow. Test: remove the dam and read the bottom chart's plants per root size in year 1 and year 10. A measurement in EC5 should confirm it; if runs show no return, the claim is false in the model and should be kept as such or dropped.",
+   "author": "i4",
+   "part_id": "TMP-i4-07"
+  },
+  {
+   "id": "ST-E-042",
+   "text": "On snow, a hawk catches brown rabbits more easily than white rabbits.",
+   "knowledge": "K-LP-E-C14",
+   "pages": [
+    "lesson:E:a9p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Being seen\" (plan 023 section 2.2). Settled by docs/sims/evolution-readiness/inputs/model-rules/hawk-controllable.md, hawk-controllable.coffee line 171: \"if color is 'brown' or ExtMath.flip() is 1\" - a click near a brown rabbit catches it every time, near a white one half the time. Evidence: the model's end message with the two counts (messages.json, hawk-controllable, line 196) and the graph of white and brown rabbits. MODEL MECHANISM DIFFERS (plan 023 BG9): the white rabbit's escape is a coin flip, not anything about being seen that the model works out; and rabbits are topped up silently (one white and one brown at a time when fewer than 15 remain), so the graph does not show catches alone.",
+   "author": "i3",
+   "part_id": "TMP-i3-11"
+  },
+  {
+   "id": "ST-E-043",
+   "text": "Brown rabbits and white rabbits are just as easy for a hawk to catch.",
+   "misconception": "MC-E-looks-do-not-matter",
+   "pages": [
+    "lesson:E:a9p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "False in the model. MN-05 (docs/pedagogy/misconceptions/natural-selection.md: differences within a kind are outward looks with no effect on living or dying). docs/sims/evolution-readiness/inputs/model-rules/hawk-controllable.md, hawk-controllable.coffee line 171: a brown rabbit is caught on every try, a white one on half of them. Test: try for white and brown rabbits equally often and read the two counts in the model's end message. MODEL MECHANISM DIFFERS (plan 023 BG9): the difference is a coin flip in the catch rule; rabbits are topped up silently.",
+   "author": "i3",
+   "part_id": "TMP-i3-12"
+  },
+  {
+   "id": "ST-E-044",
+   "text": "One hunt is enough to tell which rabbits a hawk catches most.",
+   "misconception": "MC-X-single-run",
+   "pages": [
+    "lesson:E:a9p1"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Strand \"Inquiry (cross-cutting)\" (plan 023 section 2.2), existing node MC-X-single-run. On a9p1 each try for a white rabbit is a coin flip (docs/sims/evolution-readiness/inputs/model-rules/hawk-controllable.md, hawk-controllable.coffee line 171), a hunt lasts 20 s, and which rabbits are near the hawk differs from hunt to hunt, so the two counts in the end message (messages.json, hawk-controllable, line 196) differ between hunts and a single short hunt can come out even or the other way round. Test: hunt several times and compare the counts.",
+   "author": "i3",
+   "part_id": "TMP-i3-13"
+  },
+  {
+   "id": "ST-E-045",
+   "text": "White rabbits turn brown when the snow melts.",
+   "misconception": "MC-E-individual-changes-to-fit",
+   "pages": [
+    "lesson:E:a9p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 9 (a9p2); plan 023 section 2.2, strand \"Change in a lifetime\". False in the model: docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 71-73 change a rabbit's \"chance of being seen\" by its colour as the snow melts; no rule changes \"color\". Test: follow one white rabbit with the information tool as the snow melts, and compare with the graph of white and brown rabbits. The model silently adds rabbits when fewer than 9 are left, two of them given the colour that suits the snow at that time (plan 023 BG9), so brown rabbits can appear without brown parents; still no rabbit changes colour.",
+   "author": "i4",
+   "part_id": "TMP-i4-08"
+  },
+  {
+   "id": "ST-E-046",
+   "text": "As the snow melts, more brown rabbits are left, because hawks catch more of the white ones.",
+   "knowledge": "K-LP-E-C14",
+   "pages": [
+    "lesson:E:a9p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 9 (a9p2); plan 023 section 2.2, strand \"Selection\". True in the model: docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 71-73 and 131 (every 10 seconds brownness rises by 0.1; a white rabbit's chance of being seen is brownness x 0.6 and a brown one's is 0.6 - brownness x 0.6); the end message asks for the counts of each colour (docs/sims/evolution-readiness/inputs/messages.json, hawk-rabbit-evolution line 127). Test: add grass, rabbits and hawks and read the graph of white and brown rabbits to the end. Model mechanism differs (plan 023 BG9): rabbits and hawks are silently topped up and the colours of added rabbits are partly set by the script, so the counts are not pure parent-to-young.",
+   "author": "i4",
+   "part_id": "TMP-i4-09"
+  },
+  {
+   "id": "ST-E-047",
+   "text": "A field keeps itself in balance, so no kind of animal there dies out.",
+   "misconception": "MC-E-field-keeps-balance",
+   "pages": [
+    "lesson:E:a10p1",
+    "lesson:E:a10p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activities 9 and 10 (a9p2, a10p1, a10p2); plan 023 section 2.2, strand \"For the good of the kind\". False in the models: a kind can die out, and the models say so (docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 168-177 and 209-216: all the rabbits, all the animals, or all the hawks die; docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md and docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md: an end message follows a kind dying out that the student did not remove). Test: add rabbits with no grass, or hawks with no rabbits, or remove the rabbits from under the hawks. Model mechanism differs (plan 023 BG9): hidden rules and silent top-ups do hold numbers steady in many runs, so the idea looks true until a food is taken away.",
+   "author": "i4",
+   "part_id": "TMP-i4-12",
+   "revised": "Plan 023 EC4 round 1: revised by the orchestrator (Claude Fable 5.2) after the reviewer's fail; see docs/pedagogy/review/evo-statements-agent-review.md"
+  },
+  {
+   "id": "ST-E-048",
+   "text": "Hawks die out when there are no rabbits for them to eat.",
+   "knowledge": "K-LP-E-C11",
+   "pages": [
+    "lesson:E:a9p2",
+    "lesson:E:a10p1",
+    "lesson:E:a10p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activities 9 and 10 (a9p2, a10p1, a10p2). In a9p2 settled by docs/sims/evolution-readiness/inputs/model-rules/hawk-rabbit-evolution.md quoted lines 209-216 (hawks added with no rabbits die, and the model asks whether there were rabbits to eat; a hawk is topped up and kept alive only while rabbits exist). In a10p1 and a10p2 held true from the rules, not from a run: hawks' only food is rabbits and the remove button takes the rabbits away (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md); hidden rules lower the hawks' use of energy when hawks are few, so the die-out may be slow. Test: add hawks alone, or remove all rabbits, and read the hawk series.",
+   "author": "i4",
+   "part_id": "TMP-i4-13"
+  },
+  {
+   "id": "ST-E-049",
+   "text": "Taking away one kind of living thing changes how many there are of the others.",
+   "knowledge": "K-LP-E-C15",
+   "pages": [
+    "lesson:E:a10p1",
+    "lesson:E:a10p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 10, open pages (a10p1 grass, rabbits, hawks; a10p2 adds foxes); plan 023 section 2.2, strand \"Webs\". Settled by the remove buttons and the three- or four-series graph (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md): rabbits eat grass, hawks and foxes eat rabbits. Test: let the numbers settle, remove one kind, and read the other series. Model mechanism differs (plan 023 BG9): hidden constants hold the numbers in check (offspring, metabolism and chance of being seen change with the counts; grass below 60 is re-seeded), so the size of an effect is partly the model's own tuning.",
+   "author": "i4",
+   "part_id": "TMP-i4-11"
+  },
+  {
+   "id": "ST-E-050",
+   "text": "To find out what one kind does, change that kind and keep the rest the same.",
+   "knowledge": "K-LP-E-P1",
+   "pages": [
+    "lesson:E:a10p1",
+    "lesson:E:a10p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activity 10, open pages (a10p1, a10p2), where the student designs the test: each kind has its own add and remove button (docs/sims/evolution-readiness/inputs/model-rules/super-model-no-foxes.md, docs/sims/evolution-readiness/inputs/model-rules/super-model-foxes-open.md). Test: compare a run in which one kind alone is removed with a run in which two are removed at once; in the second, the graph cannot say which removal did what. The existing cross-cutting node MC-X-confounded-comparison is the rival idea.",
+   "author": "i4",
+   "part_id": "TMP-i4-14"
+  },
+  {
    "id": "ST-F-001",
    "text": "The areas next to the river and lower than it are the ones that flood.",
    "knowledge": "K-LP-F-C2",

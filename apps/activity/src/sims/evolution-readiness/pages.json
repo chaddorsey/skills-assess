@@ -166,5 +166,215 @@
     "params": {
       "model": "hawk-rabbit-brown"
     }
+  },
+  {
+    "id": "a1p1",
+    "title": "1. The Virtual Greenhouse (a1p1; PROVISIONAL)",
+    "sourceActivity": 1,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "five-sunlight-one-plant"
+    }
+  },
+  {
+    "id": "a1p2",
+    "title": "1. The Virtual Greenhouse (a1p2; PROVISIONAL)",
+    "sourceActivity": 1,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "five-sunlight-three-plants"
+    }
+  },
+  {
+    "id": "a1p3",
+    "title": "1. The Virtual Greenhouse (a1p3; PROVISIONAL)",
+    "sourceActivity": 1,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "five-sunlight-three-plants-graph"
+    }
+  },
+  {
+    "id": "a2p1",
+    "title": "2. The Virtual Field (a2p1; PROVISIONAL)",
+    "sourceActivity": 2,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "field-three-plants-breed-true"
+    }
+  },
+  {
+    "id": "a2p2",
+    "title": "2. The Virtual Field (a2p2; PROVISIONAL)",
+    "sourceActivity": 2,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "three-sunlight"
+    }
+  },
+  {
+    "id": "a3p1",
+    "title": "3. Mystery Plant Adaptation (a3p1; PROVISIONAL)",
+    "sourceActivity": 3,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "field-one-plant-one-sunlight"
+    }
+  },
+  {
+    "id": "a3p2",
+    "title": "3. Mystery Plant Adaptation (a3p2; PROVISIONAL)",
+    "sourceActivity": 3,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "field-one-plant-variation"
+    }
+  },
+  {
+    "id": "a4p1",
+    "title": "4. Changes in the Environment (a4p1; PROVISIONAL)",
+    "sourceActivity": 4,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "mountain-sunlight-variation"
+    }
+  },
+  {
+    "id": "a4p2",
+    "title": "4. Changes in the Environment (a4p2; PROVISIONAL)",
+    "sourceActivity": 4,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "mountain-sunlight-variation-chart"
+    }
+  },
+  {
+    "id": "a5p1",
+    "title": "5. Mystery Plant Mystery (a5p1; PROVISIONAL)",
+    "sourceActivity": 5,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "five-water-three-plants"
+    }
+  },
+  {
+    "id": "a5p2",
+    "title": "5. Mystery Plant Mystery (a5p2; PROVISIONAL)",
+    "sourceActivity": 5,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "field-water-one-plant-variation"
+    }
+  },
+  {
+    "id": "a6p1",
+    "title": "6. The Virtual Ecosystem (a6p1; PROVISIONAL)",
+    "sourceActivity": 6,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "rabbit-controllable"
+    }
+  },
+  {
+    "id": "a6p2",
+    "title": "6. The Virtual Ecosystem (a6p2; PROVISIONAL)",
+    "sourceActivity": 6,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "rabbit-controllable-multi"
+    }
+  },
+  {
+    "id": "a7p1",
+    "title": "7. Variations and Adaptations (a7p1; PROVISIONAL)",
+    "sourceActivity": 7,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "grass-variation"
+    }
+  },
+  {
+    "id": "a7p2",
+    "title": "7. Variations and Adaptations (a7p2; PROVISIONAL)",
+    "sourceActivity": 7,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "grass-rabbits-variation"
+    }
+  },
+  {
+    "id": "a8p1",
+    "title": "8. Natural Selection (a8p1; PROVISIONAL)",
+    "sourceActivity": 8,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "dam-plants-rabbits"
+    }
+  },
+  {
+    "id": "a8p2",
+    "title": "8. Natural Selection (a8p2; PROVISIONAL)",
+    "sourceActivity": 8,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "dam-plants-rabbits-reverse"
+    }
+  },
+  {
+    "id": "a9p1",
+    "title": "9. Predators and Prey (a9p1; PROVISIONAL)",
+    "sourceActivity": 9,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "hawk-controllable"
+    }
+  },
+  {
+    "id": "a9p2",
+    "title": "9. Predators and Prey (a9p2; PROVISIONAL)",
+    "sourceActivity": 9,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "hawk-rabbit-evolution"
+    }
+  },
+  {
+    "id": "a10p1",
+    "title": "10. Experiment with Ecosystems (a10p1; PROVISIONAL)",
+    "sourceActivity": 10,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "super-model-no-foxes"
+    }
+  },
+  {
+    "id": "a10p2",
+    "title": "10. Experiment with Ecosystems (a10p2; PROVISIONAL)",
+    "sourceActivity": 10,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "super-model-foxes-open"
+    }
   }
 ]

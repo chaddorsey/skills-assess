@@ -10,12 +10,33 @@
 //    learning points, and per page the inquiry type, background, scaffolds and learning points.
 // Every item carries `basis` (verbatim | paraphrase | inferred) and a source; the check
 // (scripts/pedagogy-check.mjs) finds every verbatim text in its source file.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { ROOT, STORE, PED, MODULES, readJson } from './pedagogy/lib.mjs';
+import { pathToFileURL } from 'node:url';
+import { ROOT, STORE, PED, LESSON_MODULES, NO_SEQUENCE_MODULES, readJson } from './pedagogy/lib.mjs';
 import { walk, htmlText } from './pedagogy-te.mjs';
 
-const ABBR = { 'wildfire-model': 'W', 'flooding-model': 'F', 'connected-bio-spaces': 'C' };
+// Plan 023, unit EC2: 'evolution-readiness': 'E' (was the three modules only).
+const ABBR = { 'wildfire-model': 'W', 'flooding-model': 'F', 'connected-bio-spaces': 'C', 'evolution-readiness': 'E' };
+// Plan 023, unit EC2: the page table of a module with no sequence JSON (lib.mjs NO_SEQUENCE_MODULES).
+const PAGE_TABLES = { 'evolution-readiness': { file: 'packages/contracts/src/sims/evolution-readiness-page-table.ts', table: 'ER_PAGE_TABLE' } };
+const pageTableOf = async (m) => (await import(pathToFileURL(path.join(ROOT, PAGE_TABLES[m].file)).href))[PAGE_TABLES[m].table];
+const TABLES = Object.fromEntries(await Promise.all(Object.keys(PAGE_TABLES).map(async (m) => [m, await pageTableOf(m)])));
+
+// Plan 023, unit EC2: the pages of a module with no sequence JSON: one per key of the authored file's `pages`, which
+// must be an id of the module's page table, in the table's order. The record's evidence is not listed (surface.json
+// has no entry for the module; plan 022 owns the simulation's vocabulary).
+function tablePages(m, authored) {
+  const rows = TABLES[m];
+  const keys = Object.keys(authored.pages || {});
+  for (const k of keys) if (!rows.some((r) => r.id === k)) throw new Error(`lesson-${m}.json: page "${k}" is not in ${PAGE_TABLES[m].file}`);
+  return rows.filter((r) => keys.includes(r.id)).map((r) => {
+    const a = authored.pages[r.id];
+    return { id: `lesson:${ABBR[m]}:${r.id}`, module: m, page: r.id, page_ref: r.id.toUpperCase(), title: `${r.activityTitle}: ${r.incarnation}`,
+      inquiry: a.inquiry ?? null, learning_points: a.learning_points ?? [], background: a.background ?? [], scaffolds: a.scaffolds ?? [],
+      evidence: [], student_evidence: NO_EVIDENCE };
+  });
+}
 const NO_EVIDENCE = 'no student evidence yet';
 const parse = (s) => { try { return JSON.parse(s); } catch { return {}; } };
 const QUESTION_KINDS = { 'Multiple Choice': 'answer (multiple choice)', 'Open Response': 'open response', 'Image Question': 'snapshot or drawing',
@@ -35,11 +56,14 @@ function simEvidence(m, surface, embed) {
 export function build() {
   const surface = readJson(path.join(STORE, 'surface.json'));
   const lps = [], pages = [], modules = {};
-  for (const m of MODULES) {
+  for (const m of LESSON_MODULES) {
     const f = path.join(STORE, 'authored', `lesson-${m}.json`);
     const authored = existsSync(f) ? readJson(f) : { learning_points: [], pages: {} };
+    // Plan 023, unit EC2: a module with no sequence JSON and an empty authored file adds nothing (not even `modules`).
+    if (NO_SEQUENCE_MODULES.has(m) && !(authored.learning_points || []).length && !Object.keys(authored.pages || {}).length) continue;
     for (const lp of authored.learning_points || []) lps.push({ module: m, ...lp });
     modules[m] = { fading: authored.fading ?? [], notes: authored.notes ?? [] };
+    if (NO_SEQUENCE_MODULES.has(m)) { pages.push(...tablePages(m, authored)); continue; }
     const w = walk(m);
     for (const pg of w.pages.filter((p) => p.sim)) {
       const a = (authored.pages || {})[pg.pid] || {};
@@ -98,12 +122,14 @@ export function renderMd(m, data) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const data = build();
   const files = { 'docs/pedagogy/store/lesson.json': JSON.stringify(data, null, 1) + '\n' };
-  for (const m of MODULES) files[`docs/pedagogy/${m}/LESSON.md`] = renderMd(m, data);
+  // Plan 023, unit EC2: every module the store holds (was `for (const m of MODULES)`; the three are always there).
+  for (const m of Object.keys(data.modules)) files[`docs/pedagogy/${m}/LESSON.md`] = renderMd(m, data);
   let bad = 0;
   for (const [f, t] of Object.entries(files)) {
     const p = path.join(ROOT, f);
     if (process.argv.includes('--check')) { if (!existsSync(p) || readFileSync(p, 'utf8') !== t) { console.error(`would change: ${f}`); bad++; } }
-    else writeFileSync(p, t);
+    // Plan 023, unit EC2: a new module's folder (docs/pedagogy/evolution-readiness/) is made on its first write.
+    else { mkdirSync(path.dirname(p), { recursive: true }); writeFileSync(p, t); }
   }
   if (bad) process.exit(1);
   console.log(`${data.pages.length} pages, ${data.learning_points.length} learning points, ${data.pages.reduce((n, p) => n + p.evidence.length, 0)} evidence items`);

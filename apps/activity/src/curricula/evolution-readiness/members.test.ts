@@ -1,0 +1,243 @@
+// @vitest-environment jsdom
+// Plan 023, unit EC8: the common features read this curriculum's five word members (K5 wording, K6 starters, K7
+// glosses, K16 questions, K17 context) as they read flood's, and show their words only with drafts=1 (every row is a
+// draft, plan 023 D3). The simulation's adapter does not name the curriculum until EC9 (D14), so the features are
+// driven here with the curriculum object itself.
+//
+// Two gaps in shared code are MEASURED here, not closed (docs/completion/023-EC8.md, "For the orchestrator"); see the
+// tests named GAP 1 (the evidence record refuses a question-set entry whose activity is i<n>) and GAP 2
+// (features/question.ts does not read the curriculum's `drafts`).
+//
+// Plan 023, unit EC9 (BG39, BG40): both gaps are closed in this plan's own index.ts, and the tests named GAP 1 and
+// GAP 2 are flipped (each says what it was). The questions member is decided once, when index.ts loads, from the
+// page's address (present only with drafts=1; always in Node). This file runs in jsdom, so the address is set to
+// carry drafts=1 BEFORE the modules load (vi.hoisted), and the GAP 2 test loads index.ts again under other addresses.
+// The capability pins do not move with this: the capability table has no row that reads `questions`
+// (curricula/capabilities.ts FEATURES), so capabilities.test.ts (Node) pins them unchanged.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { EVO_QUESTIONS, ER_OPEN_PAGE_IDS, ER_PAGE_TABLE, type EvidenceEntry } from "@hazbot/contracts";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createRecord, type EvidenceRecord } from "../../evidence/record";
+import type { EvidenceStore } from "../../evidence/store";
+import { resolveDeck, slideCount, stepperWords } from "../../features/context";
+import { glossesReadFacts } from "../../features/glosses";
+import { mountQuestion, placeOf } from "../../features/question";
+import { draftMembersRefusal, scaffoldWording, scaffoldWordingVariant, unfinishedRunLabel } from "../../features/scaffold-words";
+import { starterOffer, starterSentence } from "../../features/words-box";
+import { ER_STARTER_VOCABULARY } from "../../sims/evolution-readiness/starter-vocabulary";
+import { curriculumParts } from "../parts";
+import { erAttachedAdapter } from "./attached";
+import { ER_QUESTION_ACTIVITY, ER_QUESTIONS_SHOWN, erCurriculum } from "./index";
+
+// Plan 023, unit EC9 (BG40): the address the modules load under (see the header). Runs before the imports above.
+vi.hoisted(() => window.history.replaceState(null, "", "/?question=1&context=1&starters=1&glosses=1&drafts=1"));
+
+const DRAFTS = "?question=1&context=1&starters=1&glosses=1&drafts=1";
+const NO_DRAFTS = "?question=1&context=1&starters=1&glosses=1";
+
+let root: HTMLElement;
+const store = (): EvidenceStore => ({ persisted: true, load: () => [], append: () => undefined });
+const newRecord = (page: string): EvidenceRecord => {
+  let clock = 1_000;
+  const r = createRecord({ store: store(), now: () => (clock += 1000), sessionId: "ec8" });
+  r.setRung(page);
+  return r;
+};
+const q = (id: string): HTMLElement | null => document.querySelector(`[data-testid="${id}"]`);
+const sets = (r: EvidenceRecord): EvidenceEntry[] => r.entries().filter((e) => e.kind === "question-set");
+
+beforeEach(() => {
+  root = document.createElement("div");
+  root.className = "surface";
+  document.body.append(root);
+});
+afterEach(() => {
+  document.body.innerHTML = "";
+  document.head.innerHTML = "";
+});
+
+describe("the members' shape", () => {
+  it("curriculumParts accepts the curriculum with its five word members, alone and on the attached adapter", () => {
+    expect(() => curriculumParts(erCurriculum)).not.toThrow();
+    const parts = curriculumParts(erCurriculum, erAttachedAdapter)!;
+    expect(parts.questions!.rows).toHaveLength(4);
+    expect(parts.context!.decks).toHaveLength(5);
+    expect(parts.wording).toHaveLength(2);
+  });
+  it("every word member is refused by draftMembersRefusal without drafts=1, and not with it", () => {
+    for (const m of ["wording", "starters", "glosses", "questions", "context"] as const) {
+      expect(draftMembersRefusal(erCurriculum, [m], NO_DRAFTS, `${m}=1`)).toMatch(/proposed, not approved \(shown only with drafts=1\)/);
+      expect(draftMembersRefusal(erCurriculum, [m], DRAFTS, `${m}=1`)).toBeNull();
+    }
+  });
+});
+
+describe("K16 questions: the question feature", () => {
+  it("every page of an investigation has that investigation's question; the open pages have none fixed", () => {
+    for (const r of ER_PAGE_TABLE) {
+      const place = placeOf(erCurriculum, r.id);
+      if (r.investigation === "open") expect(place).toEqual({ kind: "open" });
+      // Plan 023, unit EC9 (BG39; was `activity: r.investigation`): the investigation is keyed a101 … a104.
+      else expect(place).toEqual({ kind: "activity", activity: ER_QUESTION_ACTIVITY[r.investigation], id: `CQ-E-${r.investigation}`, text: EVO_QUESTIONS.find((x) => x.activity === r.investigation)!.text });
+    }
+    expect(erCurriculum.questions!.open).toEqual([...ER_OPEN_PAGE_IDS]);
+  });
+  // GAP 1 (measured, not closed; docs/completion/023-EC8.md "For the orchestrator"). The evidence record accepts a
+  // `question-set` entry only when its activity is a<n> (apps/activity/src/evidence/question.ts, ACTIVITY; shared code
+  // outside plan 023 section 7). Plan 023 section 2.1 makes the investigation the question feature's "activity", with
+  // ids i1 to i4, so on every page of an investigation the feature throws when it records the page's question, and
+  // puts nothing on the page. When the record accepts i<n>, these expectations become: the band shows the question
+  // and one entry is recorded.
+  // Plan 023, unit EC9 (BG39, GAP 1 flipped; was "GAP 1: on a page of an investigation the record refuses the
+  // question's entry (activity i<n>), so nothing is shown", which expected, with and without drafts=1, a throw
+  // /question-set entry refused: activity is not a<n>/, no band and no entry): the member keys i4 as a104.
+  it("GAP 1 closed: on a page of an investigation, with drafts=1, the band shows the question and one entry (activity a104) is recorded", () => {
+    expect(ER_QUESTIONS_SHOWN).toBe(true);
+    const record = newRecord("a4p1");
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a4p1", search: DRAFTS, debug: {} });
+    expect(q("central-question")!.dataset.kind).toBe("activity");
+    expect(q("cq-text")!.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "i4")!.text);
+    expect(sets(record)).toHaveLength(1);
+    expect(sets(record)[0]).toMatchObject({ activity: "a104" });
+  });
+  it("with drafts=1, an open page shows the draft controls, marked, and the four questions to choose from", () => {
+    const record = newRecord("a10p1");
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p1", search: DRAFTS, debug: {} });
+    expect(q("central-question")!.dataset.kind).toBe("open");
+    const input = q("cq-input") as HTMLInputElement;
+    expect(input.placeholder).toBe("What do you want to find out?");
+    expect(q("cq-save")!.textContent).toBe("Save [draft]");
+    expect(q("cq-save")!.dataset.wording).toBe("draft");
+    expect(q("cq-choose-link")!.textContent).toBe("Not sure? Pick a question to work on [draft]");
+    expect([...document.querySelectorAll('[data-testid="cq-choice"]')].map((b) => b.textContent)).toEqual(EVO_QUESTIONS.map((r) => r.text));
+    // The chips: one per variable of the keyword table, in the starter vocabulary's order, each a draft.
+    const chips = [...document.querySelectorAll<HTMLElement>('[data-testid="cq-var"]')];
+    expect(chips.map((b) => b.dataset.variable)).toEqual(ER_STARTER_VOCABULARY.variables.map((v) => v.id));
+    expect(chips.every((b) => b.dataset.wording === "draft")).toBe(true);
+    expect(chips[4]!.textContent).toBe("which kind I take away [draft]");
+  });
+  it("without drafts=1, an open page shows none of the controls' words: no prompt, no Save, no link, no chips", () => {
+    const record = newRecord("a10p2");
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p2", search: NO_DRAFTS, debug: {} });
+    expect((q("cq-input") as HTMLInputElement | null)?.placeholder ?? "").toBe("");
+    expect(q("cq-save")).toBeNull();
+    expect(q("cq-choose-link")).toBeNull();
+    expect(q("cq-choices")).toBeNull();
+    expect(document.querySelectorAll('[data-testid="cq-var"]')).toHaveLength(0);
+    expect(document.body.textContent).not.toMatch(/find out|Pick a question|Why does a plant/);
+  });
+  it("with drafts=1, a written question on an open page is recorded and its chips start pressed from the keyword table", () => {
+    const record = newRecord("a10p2");
+    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p2", search: DRAFTS, debug: {} })!;
+    expect(view.write("What happens to the rabbits if I take away the foxes?")).toBe(true);
+    expect(sets(record)).toHaveLength(1);
+    expect(view.status().chips).toEqual(["rabbits", "foxes", "removed"]);
+    expect(view.confirmVariables()).toBe(true);
+    expect(sets(record).at(-1)).toMatchObject({ source: "written", variables: ["rabbits", "foxes", "removed"] });
+  });
+  // Plan 023, unit EC9 (BG39, GAP 1 flipped; was "GAP 1 again: choosing one of the four questions on an open page is
+  // refused by the record (activity i<n>)", expecting `view.choose("i2")` to throw and no entry).
+  it("GAP 1 closed again: choosing one of the four questions on an open page is recorded (activity a102)", () => {
+    const record = newRecord("a10p1");
+    const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p1", search: DRAFTS, debug: {} })!;
+    expect(view.choose("a102")).toBe(true);
+    expect(sets(record)).toHaveLength(1);
+    expect(sets(record)[0]).toMatchObject({ source: "chosen", activity: "a102" });
+  });
+  // GAP 2 (read from the source, not closed). features/question.ts never reads the curriculum's `drafts`: once GAP 1
+  // is closed, a PROPOSED question's words would show on its pages without drafts=1, though `questions` is in
+  // `drafts`. Nothing reaches a student today: the simulation's adapter names no curriculum until EC9 (index.test.ts:
+  // curriculumOf("evolution-readiness") is null), and GAP 1 stops the band. EC9 must not attach the curriculum with
+  // both open. When the feature refuses a curriculum whose `drafts` lists `questions`, the last line here flips.
+  // Plan 023, unit EC9 (BG40, GAP 2 flipped; was "GAP 2: the question feature does not read `drafts`, though
+  // `questions` is proposed", whose two lines are kept: the shared feature still does not read `drafts`). The guard is
+  // this plan's own index.ts: loaded under an address without drafts=1 the curriculum has no questions member, so
+  // question=1 shows no question's words; with both, it does.
+  it("GAP 2 closed: with question=1 and no drafts=1, no question text is in the document; with both, it is", async () => {
+    expect(draftMembersRefusal(erCurriculum, ["questions"], NO_DRAFTS, "question=1")).not.toBeNull();
+    const source = readFileSync(resolve(process.cwd(), "src/features/question.ts"), "utf8");
+    expect(source).not.toMatch(/draftMembersRefusal|draftsOn|\.drafts\b/);
+    const load = async (search: string) => {
+      window.history.replaceState(null, "", `/${search}`);
+      vi.resetModules();
+      return (await import("./index")).erCurriculum;
+    };
+    try {
+      const bare = await load(NO_DRAFTS);
+      expect(bare.questions).toBeUndefined();
+      for (const page of ["a4p1", "a10p1"]) {
+        const debug: Record<string, unknown> = {};
+        expect(mountQuestion({ root, curriculum: bare, record: newRecord(page), page, search: NO_DRAFTS, debug })).toBeNull();
+        expect(debug.questionRefused).toMatch(/has no questions member/);
+      }
+      for (const r of EVO_QUESTIONS) expect(document.body.textContent).not.toContain(r.text);
+      const full = await load(DRAFTS);
+      expect(full.questions).toBeDefined();
+      mountQuestion({ root, curriculum: full, record: newRecord("a4p1"), page: "a4p1", search: DRAFTS, debug: {} });
+      expect(document.body.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "i4")!.text);
+    } finally {
+      window.history.replaceState(null, "", `/${DRAFTS}`);
+    }
+  });
+});
+
+describe("K6 starters: the sentence starter's offer", () => {
+  it("null without drafts=1 (every row is a draft); with it, the vocabulary's choices in fourth-grade words, marked draft", () => {
+    expect(starterOffer(ER_STARTER_VOCABULARY, erCurriculum.starters as never, NO_DRAFTS)).toBeNull();
+    const o = starterOffer(ER_STARTER_VOCABULARY, erCurriculum.starters as never, DRAFTS)!;
+    expect(o.draft).toBe(true);
+    expect(o.variables).toHaveLength(12);
+    expect(o.outcomes).toHaveLength(7);
+    expect(o.directions.map((c) => c.text)).toEqual(["go up", "go down", "stay the same"]);
+    expect(starterSentence(o, { variable: "mountain-height", outcome: "plants-survive", direction: "decrease" })).toBe("If I change how tall the mountains are, then the number of plants that live will go down.");
+    expect(starterSentence(o, { variable: "rabbits", outcome: "population", direction: "stay-the-same" })).toBe("If I change how many rabbits I add, then the number of one kind will stay the same.");
+  });
+  it("every sentence the starter can make is within the reading bar (12 x 7 x 3)", () => {
+    const o = starterOffer(ER_STARTER_VOCABULARY, erCurriculum.starters as never, DRAFTS)!;
+    let n = 0;
+    for (const v of o.variables) for (const out of o.outcomes) for (const d of o.directions) {
+      const s = starterSentence(o, { variable: v.id, outcome: out.id, direction: d.id as never });
+      expect([s, s.split(/\s+/).length <= 25, s.length <= 118]).toEqual([s, true, true]);
+      n += 1;
+    }
+    expect(n).toBe(252);
+  });
+});
+
+describe("K17 context: the decks as they may be shown", () => {
+  it("without drafts=1 no deck has a slide; with it every deck shows all its slides, each word a draft", () => {
+    const member = erCurriculum.context!;
+    for (const deck of member.decks) {
+      expect([deck.id, slideCount(resolveDeck(deck, member, erCurriculum, NO_DRAFTS, false))]).toEqual([deck.id, 0]);
+      const slides = resolveDeck(deck, member, erCurriculum, DRAFTS, false);
+      expect([deck.id, slideCount(slides)]).toEqual([deck.id, deck.slides.length]);
+      for (const s of slides) {
+        expect(s.title!.draft).toBe(true);
+        expect(s.sentences.length).toBeGreaterThan(0);
+        expect(s.sentences.every((x) => x.draft)).toBe(true);
+      }
+      // The last card is the investigation's question only once it is approved: a proposed question is left out.
+      expect(slides.every((s) => s.kind === "slide")).toBe(true);
+    }
+  });
+  it("the controls' words are drafts too", () => {
+    const w = stepperWords(erCurriculum.context!, erCurriculum, DRAFTS);
+    expect(JSON.stringify(w)).toMatch(/Back/);
+    expect(JSON.stringify(stepperWords(erCurriculum.context!, erCurriculum, NO_DRAFTS))).not.toMatch(/Back|Next/);
+  });
+});
+
+describe("K7 glosses and K5 wording", () => {
+  it("the gloss table is empty and reads no facts, so glosses=1 has nothing to show", () => {
+    expect(erCurriculum.glosses).toEqual([]);
+    expect(glossesReadFacts(erCurriculum.glosses as never)).toBe(false);
+  });
+  it("the curriculum's own rows are read before the common ones, only with drafts=1; other common rows still read", () => {
+    expect(scaffoldWording("W15-stopped", NO_DRAFTS, erCurriculum.wording)).toBeNull();
+    expect(scaffoldWording("W15-stopped", DRAFTS, erCurriculum.wording)).toEqual({ text: "Run {n}, stopped early: {setup}", draft: true });
+    expect(scaffoldWordingVariant("W15-ended-early", DRAFTS, erCurriculum)).toEqual({ text: "Run {n}, ended early: {setup}", draft: true, row: "W15-ended-early" });
+    expect(unfinishedRunLabel("stopped", { n: 2, at: 3, length: 10, setup: "20 rabbits" }, DRAFTS, erCurriculum)!.text).toBe("Run 2, stopped early: 20 rabbits");
+    expect(scaffoldWording("W1-why-prompt", NO_DRAFTS, erCurriculum.wording)).toEqual({ text: "Why?", draft: false });
+  });
+});

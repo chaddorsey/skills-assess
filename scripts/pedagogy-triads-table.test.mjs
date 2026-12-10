@@ -76,3 +76,43 @@ test('fails, naming the triad, on a statement not in the table, an unknown propo
   assert.throws(() => buildTriads(one({ statement: 'ST-F-005', proposed: false, stance: 'sideways' }), t), /TR-X sign 1: stance sideways/);
   assert.throws(() => buildTriads({ ...base, triads: [{ id: 'TR-Y', kind: 'two-rivals', target: { statement: 'ST-F-999' }, positions: [] }] }, t), /TR-Y: target ST-F-999/);
 });
+
+// ---- Plan 023, unit EC6: Evolution Readiness's triad table (triads-evo.ts) ---------------------------------------------
+test('evo: triads-evo.ts is what the generator writes (two runs, identical bytes) and equals triads-evo.json; triads.ts is unchanged by it', async () => {
+  const { EVO_TRIADS } = await import('./pedagogy-triads.mjs');
+  const { EVO_OUT, buildEvo, renderEvo, checkEvoCommitted } = await import('./pedagogy-triads-table.mjs');
+  const d = mkdtempSync(path.join(tmpdir(), 'triads-table-evo-'));
+  run(path.join(d, 'a.ts'));
+  run(path.join(d, 'b.ts'));
+  const a = readFileSync(path.join(d, 'a.evo.ts'), 'utf8');
+  assert.equal(a, readFileSync(path.join(d, 'b.evo.ts'), 'utf8'));
+  assert.equal(a, readFileSync(EVO_OUT, 'utf8'));
+  assert.deepEqual(readFileSync(path.join(d, 'a.ts')), readFileSync(DEFAULT_OUT));
+  assert.deepEqual(checkEvoCommitted(), []);
+  assert.match(a, /PROPOSED, NOT APPROVED \(plan 023 D3/);
+  const doc = JSON.parse(read(EVO_TRIADS.triads));
+  const rows = buildEvo();
+  assert.deepEqual(rows, doc.triads.map((t) => ({
+    id: t.id, kind: t.kind, target: t.target.statement, retired: false,
+    signs: t.positions.map((p) => ({ ref: p.proposed ? p.proposal : p.statement, stance: p.stance, proposed: p.proposed === true })),
+  })));
+  assert.equal(rows.length, 26);
+  assert.ok(rows.every((r) => /^TR-E-\d{2}$/.test(r.id) && /^ST-E-\d{3}$/.test(r.target)));
+  // The one proposal sign (the poser refuses it): TR-E-07's rival.
+  assert.deepEqual(rows.flatMap((r) => r.signs.filter((s) => s.proposed).map((s) => `${r.id} ${s.ref}`)), ['TR-E-07 PROP-E-R1']);
+  assert.equal(renderEvo(rows), a);
+});
+
+test('evo: an approved triad, a sign outside the ST-E table and a stale committed table are refused', async () => {
+  const { EVO_TRIADS } = await import('./pedagogy-triads.mjs');
+  const { buildEvo, checkEvoCommitted } = await import('./pedagogy-triads-table.mjs');
+  const swap = (f) => (file) => {
+    if (file !== EVO_TRIADS.triads) return read(file);
+    const doc = JSON.parse(read(file));
+    f(doc);
+    return JSON.stringify(doc);
+  };
+  assert.throws(() => buildEvo(swap((d) => { d.triads[0].approved = true; })), /evo triad TR-E-01: "approved" is not false/);
+  assert.throws(() => buildEvo(swap((d) => { d.triads[0].positions[1].statement = 'ST-F-001'; })), /evo triad TR-E-01 sign 2: ST-F-001 is not in the approved statement table/);
+  assert.match(checkEvoCommitted(swap((d) => { d.triads.pop(); })).join('\n'), /triads-evo\.ts differs from what the generator writes/);
+});

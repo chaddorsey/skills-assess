@@ -1,0 +1,17 @@
+{"name":"ModelLoaded","data":{"model":"five-water-three-plants","seed":105,"build":"er/867018e+1+022-ER2"},"at":1796950400000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"at":1796950402000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-2"},"at":1796950402900}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-3"},"at":1796950403800}
+{"name":"ModelStarted","data":{},"at":1796950405300}
+{"name":"MessageShown","data":{"text":"Uh oh, one of your plants is wilted! Try to find the right environment for it using the Carry button."},"at":1796950429300}
+{"name":"MessageClosed","data":{},"at":1796950431900}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796950432800}
+{"name":"ToolSelected","data":{"tool":"carry"},"at":1796950434300}
+{"name":"AgentCarried","data":{"species":"varied plants","from":{"x":120,"y":80},"to":{"x":410,"y":85}},"at":1796950436700}
+{"name":"ToolSelected","data":{"tool":"none"},"at":1796950437900}
+{"name":"ModelStarted","data":{},"at":1796950438900}
+{"name":"MessageShown","data":{"text":"Good job! All your plants are in the right boxes.<br/>Take a picture of your model and continue on."},"at":1796950464900}
+{"name":"MessageClosed","data":{},"at":1796950467900}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796950468900}
+{"name":"ToolSelected","data":{"tool":"info"},"at":1796950470700}
+{"name":"AgentInspected","data":{"species":"varied plants","properties":{"age":140,"health":1,"has flowers":true,"root size":10,"size":5}},"at":1796950472300}

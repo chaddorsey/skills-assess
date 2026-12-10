@@ -208,3 +208,28 @@ test('the sheets are deterministic and match the committed files', () => {
     assert.equal(x, readRoot(s.sheet), `${s.sheet} is stale: run node scripts/pedagogy-dependencies.mjs`);
   }
 });
+
+// ---- Plan 023, unit EC5: Evolution Readiness's dependencies (checkEvoDependencies) ----------------------------------
+test('evo: the edges are the learning-point edges carried to claims, all order-only; EXP-E-ran has a reader; the check catches a gating edge', async () => {
+  const { EVO_DEPS, checkEvoDependencies, loadEvoContext, deriveEvoEdges } = await import('./pedagogy-dependencies.mjs');
+  const ctx = loadEvoContext();
+  const d = JSON.parse(readRoot(EVO_DEPS.deps));
+  assert.deepEqual(checkEvoDependencies(d, ctx), []);
+  assert.equal(d.edges.length + d.notPushedDown.length, ctx.kEdges.length);
+  assert.equal(deriveEvoEdges(ctx.kEdges, ctx.claims).edges.length, d.edges.length);
+  assert.ok(d.edges.every((e) => e.strength === 'order-only'));
+  const bad = (f) => { const x = JSON.parse(readRoot(EVO_DEPS.deps)); f(x); return checkEvoDependencies(x, ctx).join('\n'); };
+  assert.match(bad((x) => { x.edges[0].strength = 'requires'; }), /every Evolution Readiness edge is order-only/);
+  assert.match(bad((x) => { x.experiences[0].shownBy[0].name = 'RunEnded'; }), /not in ER_EVENTS/);
+  assert.match(bad((x) => { x.edges.pop(); }), /deriveEvoEdges/);
+});
+
+test('evo: the sheet is deterministic and matches the committed file', async () => {
+  const { EVO_DEPS } = await import('./pedagogy-dependencies.mjs');
+  const a = mkdtempSync(path.join(tmpdir(), 'deps-evo-a-')), b = mkdtempSync(path.join(tmpdir(), 'deps-evo-b-'));
+  run({ outDir: a });
+  run({ outDir: b });
+  const name = path.basename(EVO_DEPS.sheet);
+  assert.equal(readFileSync(path.join(a, name), 'utf8'), readFileSync(path.join(b, name), 'utf8'));
+  assert.equal(readFileSync(path.join(a, name), 'utf8'), readRoot(EVO_DEPS.sheet));
+});

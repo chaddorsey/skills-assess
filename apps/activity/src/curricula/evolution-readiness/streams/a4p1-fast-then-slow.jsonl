@@ -1,0 +1,20 @@
+{"name":"ModelLoaded","data":{"model":"mountain-sunlight-variation","seed":117,"build":"er/867018e+1+022-ER2"},"at":1796953000000}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":40,"button":"add-1"},"at":1796953002200}
+{"name":"ModelStarted","data":{},"at":1796953003700}
+{"name":"ControlChanged","data":{"id":"mountains2","value":true},"at":1796953007700}
+{"name":"ControlChanged","data":{"id":"mountains3","value":true},"at":1796953009200}
+{"name":"ControlChanged","data":{"id":"mountains4","value":true},"at":1796953010400}
+{"name":"ControlChanged","data":{"id":"mountains5","value":true},"at":1796953011500}
+{"name":"MessageShown","data":{"text":"Your plants went extinct on one side. Remember, the challenge is to have flowering plants\\ngrowing on both sides of the mountains. Click reset and try again."},"at":1796953041500}
+{"name":"ModelStopped","data":{"by":"model"},"at":1796953041600}
+{"name":"MessageClosed","data":{},"at":1796953045600}
+{"name":"ModelReset","data":{},"at":1796953047100}
+{"name":"OrganismsAdded","data":{"species":"varied plants","count":40,"button":"add-1"},"at":1796953049200}
+{"name":"ModelStarted","data":{},"at":1796953050700}
+{"name":"ControlChanged","data":{"id":"mountains2","value":true},"at":1796953070700}
+{"name":"ControlChanged","data":{"id":"mountains3","value":true},"at":1796953091700}
+{"name":"ControlChanged","data":{"id":"mountains4","value":true},"at":1796953111700}
+{"name":"ControlChanged","data":{"id":"mountains5","value":true},"at":1796953133700}
+{"name":"MessageShown","data":{"text":"Congratulations! The mountains grew slowly and the plants had time to evolve.\\n Take a Snapshot to help answer the question.\\nThen click reset and try changing the environment quickly. What do you think will happen?"},"at":1796953193700}
+{"name":"ModelStopped","data":{"by":"model"},"at":1796953193800}
+{"name":"MessageClosed","data":{},"at":1796953199800}

@@ -1,0 +1,6 @@
+{"name":"ModelLoaded","data":{"model":"dam-plants-rabbits-reverse","seed":120,"build":"er/867018e+1+022-ER2"},"at":1796953300000}
+{"name":"ControlChanged","data":{"id":"remove-button","value":"Remove the Dam"},"at":1796953302600}
+{"name":"ModelStarted","data":{},"at":1796953304100}
+{"name":"ControlChanged","data":{"id":"highlight-small","value":true},"at":1796953344100}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796953414100}
+{"name":"ControlChanged","data":{"id":"highlight-none","value":true},"at":1796953416100}

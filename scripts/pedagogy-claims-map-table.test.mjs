@@ -73,3 +73,19 @@ test('a reveal entry with no conditions, a counterpart that is no record, or an 
   assert.throws(() => buildMap('wildfire-model', 'wildfire', bad), /no reveal entry/);
   assert.deepEqual(checkCommitted(bad).length, 1);
 });
+
+// ---- Plan 023, unit EC5: Evolution Readiness's map (claim-map-evo.ts) ----------------------------------------------
+test('evo: claim-map-evo.ts is what the generator writes (two runs, identical bytes); one record per claim; claim-map.ts unchanged by it', async () => {
+  const { EVO_OUT, buildEvoMap, renderEvo, checkEvoCommitted } = await import('./pedagogy-claims-map-table.mjs');
+  const d = mkdtempSync(path.join(tmpdir(), 'claim-map-evo-'));
+  run(path.join(d, 'a.ts'));
+  run(path.join(d, 'b.ts'));
+  assert.equal(readFileSync(path.join(d, 'a.evo.ts'), 'utf8'), readFileSync(path.join(d, 'b.evo.ts'), 'utf8'));
+  assert.equal(readFileSync(path.join(d, 'a.evo.ts'), 'utf8'), readFileSync(EVO_OUT, 'utf8'));
+  assert.equal(readFileSync(path.join(d, 'a.ts'), 'utf8'), readFileSync(DEFAULT_OUT, 'utf8'));
+  assert.deepEqual(checkEvoCommitted(), []);
+  const map = buildEvoMap();
+  assert.equal(map.sim, 'evolution-readiness');
+  assert.deepEqual(map.claims.map((c) => c.id), json('docs/pedagogy/store/authored/claims-evo.json').claims.map((c) => c.id));
+  assert.match(renderEvo(map), /PROPOSED, NOT APPROVED/);
+});
