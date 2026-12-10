@@ -160,12 +160,12 @@ that records the owner's words. The guard edits are in section 5.
   the Reset the statement card (if still open) offers no `point:` option.
 - **Done when:** the queue summary line for `ec-evidence` says `exit=0`.
 
-### [ ] S5 — close
+### [x] S5 — close
 
 - **Done when:** gates N and F exit 0; the replay sha1 and flood H2 equal S0's; `docs/completion/026-FINAL.md` lists
   each tick, each guess and what was not verified; `docs/sims/README.md` gains "State after plan 026".
 
-### [ ] S6 — merge into `main` (delete this unit if the owner wants to merge by hand)
+### [x] S6 — merge into `main` (delete this unit if the owner wants to merge by hand)
 
 - As plan 025's RP11: merge `main` into the branch, gates and pins there, then, only if
   `git -C /Users/chaddorsey/Dropbox/dev/hazbot status --short` prints nothing and that checkout is on `main`,
