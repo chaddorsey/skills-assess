@@ -134,7 +134,7 @@ expected.** If one is needed, that is a bail-out.
 Every unit: gates N and F exit 0; write `docs/completion/027-<unit>.md` with commands and output; tick the box here;
 commit by path on the branch. Re-run a subagent's tests before ticking.
 
-### [ ] AR0 — base and pins
+### [x] AR0 — base and pins
 
 - **Done when:** `027-AR0.md` records `main`'s commit, the replay sha1 and flood H2 as measured (expected from plan
   025: `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`, `cdd032f38a140ade9ff38dda8ef67aef774323b3`), and the queue summary
