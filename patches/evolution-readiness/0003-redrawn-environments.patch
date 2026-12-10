@@ -1,4 +1,4 @@
-From 3d1096499a461a430cf62ca8c4d4340c7c436adc Mon Sep 17 00:00:00 2001
+From 3a035201093a679076fad25cb6ef3052e15519f9 Mon Sep 17 00:00:00 2001
 From: hazbot patches <hazbot-patches@invalid>
 Date: Thu, 1 Jan 2026 00:00:00 +0000
 Subject: [PATCH] environments and models: our redrawn environments
@@ -326,13 +326,13 @@ index eb07826..c675e58 100644
  
  window.onload = ->
 diff --git a/interactives/models/grass-rabbits-variation.coffee b/interactives/models/grass-rabbits-variation.coffee
-index a186392..0e65990 100644
+index edf1697..1437dd2 100644
 --- a/interactives/models/grass-rabbits-variation.coffee
 +++ b/interactives/models/grass-rabbits-variation.coffee
-@@ -93,7 +93,7 @@ window.model =
- 
- 
-   preload: [
+@@ -96,7 +96,7 @@ window.model =
+     "images/agents/rabbit-small.json",
+     "images/agents/rabbit-medium.json",
+     "images/agents/rabbit-big.json",
 -    "images/environments/grass.jpg"
 +    "images/environments/grass-field.png"
    ]

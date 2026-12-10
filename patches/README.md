@@ -131,7 +131,7 @@ applied: `7c73e06d9e86f95d515dbe96d3613063cf90abf4` (two syncs on 2026-12-09 gav
 build string counts the patches (`shell/log.js` `PATCH_COUNT`, now 2).
 
 Unit ER7 (2026-12-09, `docs/completion/022-ER7.md`) wrote `0003` the same way. HEAD with the series (0001, 0002,
-0003) applied: `3d1096499a461a430cf62ca8c4d4340c7c436adc` (two syncs on 2026-12-09 gave this sha both times);
+0003) applied: `3a035201093a679076fad25cb6ef3052e15519f9` (two syncs on 2026-12-09 gave this sha both times);
 `PATCH_COUNT` is 3.
 
 Plan 022's K6 names the only three patches this series may hold; each is written in the unit named:
