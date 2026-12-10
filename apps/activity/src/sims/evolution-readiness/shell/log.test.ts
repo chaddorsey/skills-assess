@@ -453,4 +453,21 @@ describe("tick and phase (plan 025, K10)", () => {
     click($("#environment"));
     expect(names()).toEqual(["OrganismsAdded"]);
   });
+
+  // Plan 025, unit RP3: the browser's click after a carry drop is the drag's end, not a FieldPressed; a later click on
+  // empty ground with the carry tool still is one.
+  it("no FieldPressed for the click that follows a carry drop; a later field click is one", () => {
+    const a = agent("varied plants", 30, 40);
+    env.getAgentAt = (x, y) => (x === 30 && y === 40 ? a : null);
+    click($("#carry"));
+    posts = [];
+    $("#field").dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: 30, clientY: 40 }));
+    $("#field").dispatchEvent(new MouseEvent("mouseup", { bubbles: true, clientX: 200, clientY: 100 }));
+    click($("#field"), { clientX: 200, clientY: 100 });
+    expect(names()).toEqual(["AgentCarried"]);
+    $("#field").dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: 5, clientY: 5 }));
+    $("#field").dispatchEvent(new MouseEvent("mouseup", { bubbles: true, clientX: 5, clientY: 5 }));
+    click($("#field"), { clientX: 5, clientY: 5 });
+    expect(posts.slice(1)).toEqual([{ action: "FieldPressed", data: { x: 5, y: 5, tick: 0, phase: "setup" } }]);
+  });
 });

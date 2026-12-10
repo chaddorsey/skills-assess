@@ -24,6 +24,11 @@
 //                   ran: this file's capture listener on `window` runs before any page handler); if the reset came
 //                   from no press (a model's own reset, the host), they are read when the reset event arrives.
 //                   The Reset press itself is in the previous episode's inputs, never in the new one's.
+//                   Plan 025, unit RP4: `start.leftover` (only when not empty): what the Reset left behind that a fresh
+//                   page lacks, taken with `startHash`: diffState(the load's snapshotState, snapshotState now), i.e.
+//                   the season, the date, the cells' primitive properties and the model object's primitive flags that
+//                   differ ({season?, date?, cells?: [[x, y, {key: value|null}]], model?: {key: value|null}}). The
+//                   replayer puts its fresh state back after its synthesized Reset and lays `leftover` over it.
 //  - `inputs`: every TRUSTED event (or, with `acceptSynthetic`, any event not dispatched inside another recorded
 //    event's dispatch) of RECORDED_TYPES, in the order they arrived, captured on `window` before the page's handlers:
 //      tick     `hazbotRun.current().tick` at that moment (a press while paused carries the paused tick; inputs before
@@ -51,8 +56,9 @@
 //    no student target (ErRandom.STUDENT_TARGETS) is not recorded. A pointer move (mousemove, touchmove) is recorded
 //    only over the field and only when it can act (K7): the environment's current UI state (`env._states[
 //    env.currentState]`, the library's StateMachine mixin; `env.send(type)` calls that state's handler of the same
-//    name) has a handler for that move type, AND the environment is running or `env.carriedAgent` is set (the carry
-//    tool holds an organism). Moves are kept one per tick without reordering: a move replaces the immediately
+//    name) has a handler for that move type, AND that state is not the carry tool's or `env.carriedAgent` is set (the
+//    carry tool holds an organism). (RP4 correction: RP1 also required the model to run; the hawk's handler acts while
+//    paused and before Start, see moveCanAct.) Moves are kept one per tick without reordering: a move replaces the immediately
 //    preceding input iff that input is also a move with the same tick; otherwise it is appended.
 //  - `ticks`: `hazbotRun.current().tick` (completed steps in this episode).
 //  - `hashes`: `hashes[i]` is the state hash taken right after tick `(i + 1) * hashEvery` completed (run.js counts the
@@ -66,8 +72,12 @@
 //    UTF-16 code unit at a time: for every agent of `env.agents`, in order, `<species name>|<x>|<y>` (String(number):
 //    full precision) then, for each own property of `getAllProperties()` sorted by key whose value is a string, a
 //    boolean, a finite number or null, `|<key>=<s:…|b:…|n:…|null>`, then `\n`; after all agents
-//    `#<model state>,<input state>` (hazbotRandom.state()). Objects, functions, undefined and non-finite numbers are
-//    skipped.
+//    then (plan 025 RP4, added: state a Reset does not clear and the agents do not carry, measured to differ between a
+//    recording's after-Reset start and a fresh page's: the cells' `num agents`, `food`, the season) `%season=<s>` when
+//    `env.season` is a string, `%date=<n>` when `env.date` is a finite number, and, when `env.cells` is an array,
+//    `~cells\n` then for every cell with a primitive property other than null and 0 (those count as absent: the library
+//    reads an absent `num agents` as 0) `<x>,<y>` and its sorted `|key=<s:…|b:…|n:…>` then `\n`; then `#<model state>,<input state>` (hazbotRandom.state()). Objects, functions, undefined and non-finite
+//    numbers are skipped.
 //  - `running`: `env._isRunning` now. `speed`: the speed slider's value now, a number (null when absent).
 //
 // `create(options)` makes a recorder without installing it, for shell/record.test.ts.
@@ -136,8 +146,137 @@
       }
       h = fnv(h, "\n");
     }
+    // Plan 025, unit RP4 (added; see the header): the environment's own state the agents do not carry.
+    if (env && typeof env.season === "string") h = fnv(h, "%season=" + env.season);
+    if (env && typeof env.date === "number" && isFinite(env.date)) h = fnv(h, "%date=" + String(env.date));
+    var cells = env && Array.isArray(env.cells) ? env.cells : null;
+    if (cells) {
+      h = fnv(h, "~cells\n");
+      for (var x = 0; x < cells.length; x++) {
+        var col = cells[x];
+        if (!col) continue;
+        for (var y = 0; y < col.length; y++) {
+          var cell = col[y];
+          if (!cell || typeof cell !== "object") continue;
+          var ck = Object.keys(cell).sort();
+          var line = "";
+          for (var c = 0; c < ck.length; c++) {
+            // A cell property that is null or 0 counts as absent: the library reads an absent `num agents` as 0
+            // (`agents == null` in Environment addAgent/removeAgent), and a fresh page's cells have no such key.
+            if (cell[ck[c]] === null || cell[ck[c]] === 0) continue;
+            var cp = primitive(cell[ck[c]]);
+            if (cp !== undefined) line += "|" + ck[c] + "=" + cp;
+          }
+          if (line) h = fnv(h, x + "," + y + line + "\n");
+        }
+      }
+    }
     h = fnv(h, "#" + (rng ? rng.model + "," + rng.input : "-"));
     return h >>> 0;
+  }
+
+
+  // ---- state a Reset leaves behind (plan 025, RP4) ---------------------------------------------------------------
+  //
+  // The environment's season and date, every cell's primitive properties, and the model object's (`window.model`)
+  // primitive own properties: state the agents do not carry and the library's Reset does not clear (measured: the
+  // cells' `num agents`, which goes negative, and `food`; the season; flags such as `_plantsExist`, `addedRabbits`,
+  // `numRabbits`). `snapshotState` reads it as plain data; `diffState(fresh, now)` is the sparse difference
+  // ({season?, date?, cells?: [[x, y, {key: value|null}]], model?: {key: value|null}}, null for "absent"; null when
+  // nothing differs); `restoreState(env, model, fresh, leftover)` puts `fresh` back and lays `leftover` over it.
+  // `env.defaultTraits` (left by an add button's mode) is not included: it holds the library's Trait objects, and the
+  // library sets it again whenever an add mode starts, before it is read.
+
+  function isPrim(v) {
+    return v === null || typeof v === "string" || typeof v === "boolean" || (typeof v === "number" && isFinite(v));
+  }
+
+  function primsOf(o) {
+    var out = {};
+    if (!o || typeof o !== "object") return out;
+    Object.keys(o).forEach(function (k) {
+      if (isPrim(o[k])) out[k] = o[k];
+    });
+    return out;
+  }
+
+  function snapshotState(env, model) {
+    var snap = { season: env && typeof env.season === "string" ? env.season : null, date: env && typeof env.date === "number" ? env.date : null, cells: null, model: primsOf(model) };
+    if (env && Array.isArray(env.cells)) {
+      snap.cells = env.cells.map(function (col) {
+        return (col || []).map(primsOf);
+      });
+    }
+    return snap;
+  }
+
+  // The props of `now` that differ from `was` (a key gone from `now`: null), or null.
+  function diffProps(was, now) {
+    var out = null;
+    Object.keys(now).forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(was, k) || was[k] !== now[k]) (out = out || {})[k] = now[k];
+    });
+    Object.keys(was).forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(now, k)) (out = out || {})[k] = null;
+    });
+    return out;
+  }
+
+  function diffState(fresh, now) {
+    if (!fresh || !now) return null;
+    var out = {};
+    var any = false;
+    if (fresh.season !== now.season) { out.season = now.season; any = true; }
+    if (fresh.date !== now.date) { out.date = now.date; any = true; }
+    if (fresh.cells && now.cells) {
+      var cells = [];
+      for (var x = 0; x < now.cells.length; x++) {
+        for (var y = 0; y < (now.cells[x] || []).length; y++) {
+          var d = diffProps((fresh.cells[x] && fresh.cells[x][y]) || {}, now.cells[x][y] || {});
+          if (d) cells.push([x, y, d]);
+        }
+      }
+      if (cells.length) { out.cells = cells; any = true; }
+    }
+    var m = diffProps(fresh.model || {}, now.model || {});
+    if (m) { out.model = m; any = true; }
+    return any ? out : null;
+  }
+
+  function setProps(target, props) {
+    Object.keys(props).forEach(function (k) {
+      if (props[k] === null && !isPrim(target[k])) return; // never clobber an object with "absent"
+      target[k] = props[k];
+    });
+  }
+
+  // Puts `fresh` back (removing primitive properties `fresh` lacks) and lays `leftover` over it.
+  function restoreState(env, model, fresh, leftover) {
+    if (!env || !fresh) return;
+    if (fresh.season !== null) env.season = fresh.season;
+    if (fresh.date !== null) env.date = fresh.date;
+    if (fresh.cells && Array.isArray(env.cells)) {
+      for (var x = 0; x < env.cells.length; x++) {
+        for (var y = 0; y < (env.cells[x] || []).length; y++) {
+          var cell = env.cells[x][y];
+          if (!cell || typeof cell !== "object") continue;
+          var want = (fresh.cells[x] && fresh.cells[x][y]) || {};
+          Object.keys(cell).forEach(function (k) {
+            if (isPrim(cell[k]) && !Object.prototype.hasOwnProperty.call(want, k)) delete cell[k];
+          });
+          setProps(cell, want);
+        }
+      }
+    }
+    if (model && fresh.model) setProps(model, fresh.model);
+    if (!leftover) return;
+    if (Object.prototype.hasOwnProperty.call(leftover, "season")) env.season = leftover.season;
+    if (Object.prototype.hasOwnProperty.call(leftover, "date")) env.date = leftover.date;
+    (leftover.cells || []).forEach(function (c) {
+      var cell = env.cells && env.cells[c[0]] ? env.cells[c[0]][c[1]] : null;
+      if (cell && typeof cell === "object") setProps(cell, c[2] || {});
+    });
+    if (model && leftover.model) setProps(model, leftover.model);
   }
 
   // ---- targets ---------------------------------------------------------------------------------------------------
@@ -210,6 +349,8 @@
     var sliderDrag = false;
     var listeners = [];
     var pollTimer = null;
+    var getModel = options.getModel || function () { return null; };
+    var fresh = null; // snapshotState at the load's start
 
     function listen(target, type, fn, capture) {
       target.addEventListener(type, fn, capture);
@@ -230,6 +371,7 @@
       if (start || episode !== 0 || !getEnv()) return;
       start = { via: "load", rng: rngCopy(), settings: settingsNow() };
       startHash = hashNow();
+      fresh = snapshotState(getEnv(), getModel());
     }
 
     function takePendingStartHash() {
@@ -237,6 +379,9 @@
       pendingStartHash = false;
       resetPress = null;
       startHash = hashNow();
+      // What the Reset left behind that a fresh page lacks (RP4): the replayer lays it over its own Reset.
+      var left = diffState(fresh, snapshotState(getEnv(), getModel()));
+      if (start && left) start.leftover = left;
     }
 
     function settle() {
@@ -276,11 +421,15 @@
       return { x: (p.clientX - rect.left) / rect.width, y: (p.clientY - rect.top) / rect.height };
     }
 
+    // Plan 025, unit RP4 (corrected; was `env._isRunning || env.carriedAgent`): the hawk's move handler
+    // (hawk-controllable.coffee, state 'hawk-follow-mouse': `mousemove: @hawk.setLocation {x: evt.envX, y: evt.envY}`)
+    // moves the hawk whether or not the model runs, so a move made before Start or while paused acts too and is
+    // recorded. The carry tool's (vendor.js ui/tool-button 'carry-tool') does nothing unless an organism is carried.
     function moveCanAct(type, env) {
       if (!env || !env._states || env.currentState == null) return false;
       var state = env._states[env.currentState];
       if (!state || typeof state[type] !== "function") return false;
-      return Boolean(env._isRunning || env.carriedAgent);
+      return env.currentState !== "carry-tool" || Boolean(env.carriedAgent);
     }
 
     function onCapture(e) {
@@ -449,11 +598,14 @@
     var shell = win.ErShell;
     var run = win.ErRun && win.ErRun.run;
     if (!shell || !shell.ok || !run || !run.hook) return null;
+    // Plan 025, unit RP3: a replay instance (`replayMode=true`) records nothing.
+    if (shell.replayMode) return null;
     var rec = create({
       window: win,
       model: shell.model,
       acceptSynthetic: Boolean(options && options.acceptSynthetic),
       getEnv: function () { return win.model && win.model.env ? win.model.env : null; },
+      getModel: function () { return win.model || null; },
       getTick: function () { return run.hook.current().tick; },
       rngState: function () { return win.hazbotRandom ? win.hazbotRandom.state() : null; },
       settings: function () { return run.hook.modelState().settings; },
@@ -468,6 +620,6 @@
     return rec;
   }
 
-  root.ErRecord = { FORMAT: FORMAT, HASH_EVERY: HASH_EVERY, RECORDED_TYPES: RECORDED_TYPES, create: create, install: install, hashState: hashState, selectorOf: selectorOf };
+  root.ErRecord = { FORMAT: FORMAT, HASH_EVERY: HASH_EVERY, RECORDED_TYPES: RECORDED_TYPES, create: create, install: install, hashState: hashState, selectorOf: selectorOf, snapshotState: snapshotState, diffState: diffState, restoreState: restoreState };
   if (root.document && root.ErShell) root.ErRecord.recorder = install(root);
 })(window);

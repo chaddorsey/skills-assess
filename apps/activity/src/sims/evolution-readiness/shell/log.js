@@ -156,6 +156,9 @@
     var started = false;
     var closing = null;
     var beforeReset = null;
+    // Plan 025, unit RP3: a carry drop (the release that logged AgentCarried) was the last press; the browser's `click`
+    // that follows it on the field is part of that drag, not a FieldPressed.
+    var afterDrop = false;
 
     function tickNow() {
       var t = Number(getTick());
@@ -214,8 +217,11 @@
         addButton: e.type === "click" && toolbarButton ? addButtonIndex(toolbarButton) : null,
         modalButton: e.type === "click" && envState(env) === "Add Agents" ? addButtonIndex(doc.querySelector(".toolbar > .button.modal-active")) : null,
         added: [],
-        logged: 0
+        logged: 0,
+        afterDrop: e.type === "click" && afterDrop
       };
+      // Only the click right after the drop's release is the drag's (a later press starts a new gesture).
+      if (e.type !== "mouseup" && e.type !== "touchend") afterDrop = false;
       if (!target) return;
       if (e.type === "click") {
         var message = closest(target, ".message-box .button");
@@ -259,9 +265,10 @@
       } finally {
         closing = null;
       }
-      // Plan 025 (K10): a press on the field that posted nothing else.
+      // Plan 025 (K10): a press on the field that posted nothing else; never the click that ends a carry drag (RP3).
       var ev = p.event;
-      if ((p.type === "click" || p.type === "touchstart") && p.logged === 0 && typeof ev.envX === "number" && typeof ev.envY === "number") {
+      var dropClick = p.type === "click" && p.afterDrop;
+      if (!dropClick && (p.type === "click" || p.type === "touchstart") && p.logged === 0 && typeof ev.envX === "number" && typeof ev.envY === "number") {
         log("FieldPressed", point({ x: ev.envX, y: ev.envY }));
       }
     }
@@ -302,6 +309,7 @@
         } else if ((p.type === "mouseup" || p.type === "touchend") && carrying && !env.carriedAgent) {
           log("AgentCarried", { species: speciesName(carrying.agent.species), from: carrying.from, to: point(carrying.agent.getLocation()) });
           carrying = null;
+          afterDrop = true;
         }
         var before = toolOf(p.state);
         var after = toolOf(envState(env));
@@ -364,6 +372,7 @@
       running = false;
       started = false;
       carrying = null;
+      afterDrop = false;
       log("ModelReset", {}, stamp);
     }
 
@@ -438,6 +447,8 @@
   function install(win) {
     var shell = win.ErShell;
     if (!shell || !shell.ok || !win.iframePhone || typeof win.iframePhone.getIFrameEndpoint !== "function") return null;
+    // Plan 025, unit RP3: a replay instance (`replayMode=true`) posts nothing.
+    if (shell.replayMode) return null;
     var endpoint = win.iframePhone.getIFrameEndpoint();
     var logger = create({
       window: win,

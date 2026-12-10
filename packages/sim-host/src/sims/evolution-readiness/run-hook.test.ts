@@ -78,6 +78,15 @@ describe("the episode record, read and packed", () => {
     expect(unpackErRun({ ...packed, hashes: "!" })).toBeNull();
     const empty: ErRunRecord = { ...record, ticks: 9, hashes: [] };
     expect(unpackErRun(packErRun(empty))).toEqual(empty);
+    // Plan 025, RP4: an episode begun at a Reset carries `start.leftover` (plain data), kept through pack and unpack.
+    const afterReset: ErRunRecord = {
+      ...record,
+      episode: 1,
+      start: { via: "reset", rng: { model: 1, input: 2 }, settings: {}, leftover: { season: "fall", cells: [[3, 4, { "num agents": -1, food: null }]], model: { numRabbits: 9 } } },
+    };
+    expect(toErRunRecord(afterReset)).toEqual(afterReset);
+    expect(unpackErRun(JSON.parse(JSON.stringify(packErRun(afterReset))))).toEqual(afterReset);
+    expect(toErRunRecord({ ...record, start: { via: "reset", rng: null, settings: {}, leftover: 3 } })).toBeNull();
   });
 });
 

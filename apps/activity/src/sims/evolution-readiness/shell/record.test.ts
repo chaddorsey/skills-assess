@@ -352,18 +352,25 @@ describe("shell/record.js (plan 025, RP1)", () => {
       { tick: 5, type: "click", target: "field", x: 80, y: 80, running: true },
       { tick: 5, type: "mousemove", target: "field", x: 88, y: 88, running: true },
     ]);
-    // Paused: the hawk's move does nothing, so it is not recorded; the carry tool holding an organism does act.
+    // Paused (plan 025 RP4 correction): the hawk's move still moves the hawk (hawk-controllable.coffee's
+    // 'hawk-follow-mouse' mousemove has no running check), so it is recorded; the carry tool's move acts only while it
+    // holds an organism. Moves in one paused tick keep the last.
     click($('[data-testid="pause"]'));
     mouse("mousemove", canvas(), { clientX: 60, clientY: 60 });
     env.currentState = "carry-tool";
-    mouse("mousemove", canvas(), { clientX: 60, clientY: 60 });
+    mouse("mousemove", canvas(), { clientX: 65, clientY: 65 }); // nothing carried: not recorded
     env.carriedAgent = env.agents[0]!;
-    mouse("mousemove", canvas(), { clientX: 70, clientY: 70 });
+    mouse("mousemove", canvas(), { clientX: 70, clientY: 70 }); // replaces the hawk's paused move (same tick)
     const tail = rec.record().inputs.slice(-2);
     expect(tail).toEqual([
       { tick: 5, type: "click", target: '[data-testid="pause"]', running: true },
       { tick: 5, type: "mousemove", target: "field", x: 120, y: 100, running: false },
     ]);
+    env.currentState = "hawk-follow-mouse";
+    env.carriedAgent = null;
+    click($('[data-testid="play"]'));
+    mouse("mousemove", canvas(), { clientX: 30, clientY: 30 });
+    expect(rec.record().inputs.slice(-1)).toEqual([{ tick: 5, type: "mousemove", target: "field", x: 40, y: 20, running: true }]);
   });
 
   it("hashes: a uint32 after every 10th tick, the documented FNV-1a over the agents and the two generators", () => {
@@ -389,6 +396,11 @@ describe("shell/record.js (plan 025, RP1)", () => {
     };
     const small = { agents: [agent("rabbits", 1.5, 2, { size: 2, color: "white", ok: true, gone: null, nan: NaN, o: {}, f: () => 1 })] };
     expect(ErRecord.hashState(small, { model: 3, input: -4 })).toBe(fnv('rabbits|1.5|2|color=s:white|gone=null|ok=b:true|size=n:2\n#3,-4'));
+    // Plan 025, RP4: the season, the date and the cells' primitive properties (a cell with none adds nothing).
+    const withCells = { ...small, season: "winter", date: 12, cells: [[{ food: 100, "num agents": -1, o: {} }, { "num agents": 0, x: null }], [{ water: 8.5 }]] };
+    expect(ErRecord.hashState(withCells, { model: 3, input: -4 })).toBe(
+      fnv('rabbits|1.5|2|color=s:white|gone=null|ok=b:true|size=n:2\n%season=winter%date=12~cells\n0,0|food=n:100|num agents=n:-1\n1,0|water=n:8.5\n#3,-4'),
+    );
   });
 
   it("the speed slider is never an input: its widget, its drag's moves and its release; its value is `speed`", () => {

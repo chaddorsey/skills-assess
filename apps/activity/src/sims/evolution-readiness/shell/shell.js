@@ -27,12 +27,15 @@
 //    helper for it).
 //
 // `?seed=` is read and kept in `ErShell.seed` only; the seeding itself is ER3's (K9).
+// Plan 025, unit RP3: `?replayMode=true` makes the page a replay instance (`ErShell.replayMode`): replay.js installs
+// `window.hazbotReplay` and stops the student's own presses, log.js posts nothing, record.js records nothing.
 (function (window, document) {
   "use strict";
 
   var params = new URLSearchParams(window.location.search);
   var model = params.get("model");
   var seed = params.get("seed");
+  var replayMode = params.get("replayMode") === "true";
   var page = window.ErMarkup.render(model);
 
   document.title = page.title;
@@ -153,5 +156,5 @@
     watchSize();
   }
 
-  window.ErShell = { model: page.id, ok: page.ok, seed: seed, writeBody: writeBody, fit: fitFrame };
+  window.ErShell = { model: page.id, ok: page.ok, seed: seed, replayMode: replayMode, writeBody: writeBody, fit: fitFrame };
 })(window, document);

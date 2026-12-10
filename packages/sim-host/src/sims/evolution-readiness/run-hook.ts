@@ -41,6 +41,10 @@ export interface ErRunStart {
   readonly rng: { readonly model: number; readonly input: number } | null;
   // The page controls' settings (`modelState().settings`) then.
   readonly settings: { readonly [testId: string]: string | boolean };
+  // Plan 025, unit RP4 (optional; an episode that began at a Reset): what the Reset left behind that a fresh page
+  // lacks (shell/record.js diffState: season, date, cells, the model's flags), plain data the replayer lays over its
+  // own Reset. Passed through as it came.
+  readonly leftover?: unknown;
 }
 
 // One recorded student input (shell/record.js `inputs`).
@@ -143,7 +147,10 @@ function toStart(x: unknown): ErRunStart | null | undefined {
     rng = { model: x.rng.model, input: x.rng.input };
   }
   const settings = toSettings(x.settings);
-  return settings ? { via: x.via, rng, settings } : undefined;
+  if (!settings) return undefined;
+  if (x.leftover === undefined) return { via: x.via, rng, settings };
+  if (!isObj(x.leftover)) return undefined;
+  return { via: x.via, rng, settings, leftover: JSON.parse(JSON.stringify(x.leftover)) };
 }
 
 function toInput(x: unknown): ErRunInput | null {

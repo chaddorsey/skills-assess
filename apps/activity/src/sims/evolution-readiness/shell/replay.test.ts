@@ -1,0 +1,605 @@
+// @vitest-environment jsdom
+// Plan 025 (K6, K9, BG8), unit RP3: the shell's replayer (shell/replay.js), against a stand-in for the library's
+// Environment (its prototype's `step` wrapped by random.js and run.js as on the page; `start` wrapped by replay.js) and
+// a stand-in model that places organisms at start-up and again on Reset (drawing from Math.random, i.e. the page's
+// seeded generator), whose add button and field clicks draw too.
+//
+// The plan's three (RP3 "Done when"): inputs are applied in recorded order before the step after their tick; a hash
+// that differs stops the advance and reports the tick; `advance` returns within its budget and resumes. Also: the
+// running flag is set per input; the change/input skip rule; `load` refuses a wrong model, seed, build or format; a
+// record made by shell/record.js replays with every hash equal (first episode, and an episode that began at a Reset,
+// BG8); `load` again on the same instance goes back to tick 0 exactly or refuses with a reason; the wrapped `start`
+// runs no loop.
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterEach, describe, expect, it } from "vitest";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+
+interface Rng {
+  model: number;
+  input: number;
+}
+interface Gen {
+  random(): number;
+  state(): Rng;
+  restore(st: Rng): void;
+  inStep<T>(fn: () => T, self: unknown, args: unknown[]): T;
+  inInput<T>(fn: () => T, self: unknown, args: unknown[]): T;
+}
+interface Input {
+  tick: number;
+  type: string;
+  target: string;
+  x?: number;
+  y?: number;
+  value?: unknown;
+  running: boolean;
+  skipped?: boolean;
+}
+interface ErRecordShape {
+  format: string;
+  model: string;
+  seed: number | null;
+  build: string | null;
+  episode: number;
+  start: { via: "load" | "reset"; rng: Rng; settings: Record<string, unknown> };
+  inputs: Input[];
+  ticks: number;
+  hashEvery: number;
+  hashes: (number | null)[];
+  startHash: number | null;
+  running: boolean;
+  speed: number | null;
+}
+interface Progress {
+  ticks: number;
+  firstDifference: { tick: number; recorded: number; replayed: number } | null;
+  reason: string | null;
+}
+interface ReplayApi {
+  ready(): boolean;
+  load(r: unknown): Promise<string | null>;
+  advance(to: number, budgetMs: number): Progress;
+  ticks(): number;
+  read(): { ticks: number; hashes: number[]; startHash: number; inputs: Input[]; firstDifference: Progress["firstDifference"]; reason: string | null };
+}
+interface Recorder {
+  attach(): void;
+  detach(): void;
+  beforeStep(): void;
+  afterStep(tick: number): void;
+  record(): ErRecordShape;
+  hash(): number;
+}
+
+const w = window as unknown as {
+  ErRandom: { create(o: unknown): Gen; wrapStep(E: unknown, g: Gen): boolean; listenForPresses(win: unknown, g: Gen, a: boolean): void; isPress(type: string, el: unknown): boolean };
+  ErRun: { create(o: unknown): any; wrapStep(E: unknown, r: unknown): boolean };
+  ErRecord: {
+    create(o: unknown): Recorder;
+    hashState(env: unknown, rng: Rng | null): number;
+    snapshotState(env: unknown, model: unknown): unknown;
+    restoreState(env: unknown, model: unknown, fresh: unknown, leftover: unknown): void;
+  };
+  ErReplay: {
+    create(o: unknown): { attach(): void; detach(): void; api: ReplayApi };
+    wrapStart(E: unknown, Events: unknown): boolean;
+    fieldPage(v: number, origin: number, scale: number): { page: number; exact: boolean };
+  };
+};
+for (const f of ["random.js", "run.js", "record.js", "replay.js"]) new Function("window", readFileSync(join(HERE, f), "utf8"))(window);
+const { ErRandom, ErRun, ErRecord, ErReplay } = w;
+
+const MODEL = "test-model";
+const BUILD = "er/test";
+
+const PAGE = `
+<div class="er-frame">
+  <div id="environment">
+    <canvas id="field-canvas"></canvas>
+    <div class="toolbar">
+      <div class="button" data-testid="play"><div class="play"></div></div>
+      <div class="button" data-testid="pause"><div class="pause"></div></div>
+      <div class="button" data-testid="add-grass"><img></div>
+      <div class="button" data-testid="reset"><div class="reset"></div></div>
+    </div>
+  </div>
+  <div class="controls">
+    <input type="radio" name="h" data-testid="highlight-none" checked><input type="radio" name="h" data-testid="highlight-big">
+    <select data-testid="rain"><option value="1">1</option><option value="2">2</option></select>
+  </div>
+</div>`;
+
+interface FakeAgent {
+  species: { speciesName: string };
+  loc: { x: number; y: number };
+  props: Record<string, unknown>;
+  getLocation(): { x: number; y: number };
+  getAllProperties(): Record<string, unknown>;
+}
+const agent = (speciesName: string, x: number, y: number, props: Record<string, unknown> = {}): FakeAgent => ({
+  species: { speciesName },
+  loc: { x, y },
+  props,
+  getLocation() {
+    return this.loc;
+  },
+  getAllProperties() {
+    return this.props;
+  },
+});
+
+interface Env {
+  agents: FakeAgent[];
+  width: number;
+  _isRunning: boolean;
+  currentState: string;
+  _states: Record<string, Record<string, unknown>>;
+  carriedAgent: null;
+  rain: string;
+  cells: { food: number }[][];
+  getView(): { view: Element };
+  step(): void;
+  start(): void;
+  stop(): void;
+}
+
+// What the stand-in model's handlers saw: [what, the steps completed then, env._isRunning then].
+type Seen = [string, number, boolean];
+
+interface Page {
+  env: Env;
+  gen: Gen;
+  steps: () => number;
+  seen: Seen[];
+  starts: number;
+  timers: number;
+  rec: Recorder | null;
+  // The stand-in model object (window.model): a counter its steps keep and a Reset does not clear.
+  model: { steps: number; label: string };
+}
+
+const $ = (sel: string): HTMLElement => document.querySelector(sel)!;
+let cleanups: (() => void)[] = [];
+
+// A fresh page with `seed`: the model starts up (two organisms placed with the model's generator, as random.js's
+// wrapped preload callback does). `record`: a recorder is attached (synthetic events stand for trusted presses, as in
+// record.test.ts); otherwise the page is a replay page (synthetic events are not presses: only asInput makes a draw an
+// input's). `resetPlacesLikeStartUp`: the model's Reset places what its start-up placed (else: one fixed organism).
+function makePage(seed: number, o: { record?: boolean; resetPlacesLikeStartUp?: boolean; resetRestoresCells?: boolean } = {}): Page {
+  cleanups.forEach((f) => f());
+  cleanups = [];
+  document.body.innerHTML = PAGE;
+  $("#field-canvas").getBoundingClientRect = () => ({ x: 10, y: 20, left: 10, top: 20, width: 400, height: 300, right: 410, bottom: 320, toJSON() {} }) as DOMRect;
+  for (const b of document.querySelectorAll(".toolbar .button")) {
+    (b as HTMLElement).getBoundingClientRect = () => ({ x: 100, y: 0, left: 100, top: 0, width: 40, height: 20, right: 140, bottom: 20, toJSON() {} }) as DOMRect;
+  }
+  const gen = ErRandom.create({ seed, browserRandom: () => 0.5 });
+  const page = { gen, seen: [] as Seen[], starts: 0, timers: 0, rec: null as Recorder | null, model: { steps: 0, label: "m" } } as Page;
+  const Events = { dispatchEvent: (name: string) => { if (name === "start") page.starts += 1; } };
+  function Environment(this: Env) {}
+  (Environment as any).EVENTS = { START: "start" };
+  Environment.prototype.step = function (this: Env) {
+    for (const a of this.agents) a.loc = { x: a.loc.x + gen.random(), y: a.loc.y + (this.rain === "2" ? 2 : 1) };
+    // The cells' food is eaten and, as in the library, not restored by a Reset; the model's counter steers the
+    // first organism every 3rd step and is not cleared by a Reset either (as `_plantsExist`, `numRabbits` are not).
+    this.cells[0]![0]!.food -= 1;
+    page.model.steps += 1;
+    if (page.model.steps % 3 === 0 && this.agents[0]) this.agents[0].loc = { x: this.agents[0].loc.x + 5, y: this.agents[0].loc.y };
+  };
+  // The library's start: a setTimeout run loop (never runs here once replay.js wraps it).
+  Environment.prototype.start = function (this: Env) {
+    this._isRunning = true;
+    page.timers += 1;
+    setTimeout(() => {}, 0);
+    Events.dispatchEvent("start");
+  };
+  Environment.prototype.stop = function (this: Env) {
+    this._isRunning = false;
+  };
+  if (!o.record) ErReplay.wrapStart(Environment, Events);
+  ErRandom.wrapStep(Environment, gen);
+  const run = ErRun.create({ document, model: MODEL, seed: () => seed, getEnv: () => page.env, build: () => BUILD });
+  ErRun.wrapStep(Environment, run);
+  const onReset = () => run.reset();
+  document.addEventListener("environment-reset", onReset);
+  cleanups.push(() => document.removeEventListener("environment-reset", onReset));
+  let stepsDone = 0;
+  run.onStep(() => (stepsDone += 1));
+  page.steps = () => stepsDone;
+  const env = Object.assign(new (Environment as unknown as new () => Env)(), {
+    agents: [] as FakeAgent[],
+    width: 800,
+    _isRunning: false,
+    currentState: "None",
+    _states: { None: {} },
+    carriedAgent: null,
+    rain: "1",
+    cells: [[{ food: 100 }]],
+    getView: () => ({ view: $("#field-canvas") }),
+  });
+  page.env = env;
+  const place = () => {
+    env.agents.push(agent("grass", gen.random() * 100, gen.random() * 100), agent("rabbits", gen.random() * 100, 0, { color: "white" }));
+  };
+  gen.inStep(place, null, []); // the start-up, with the model's generator
+  const saw = (what: string) => page.seen.push([what, stepsDone, env._isRunning]);
+  // The stand-in model's handlers (the library's toolbar, the field's canvas, the page's controls).
+  $('[data-testid="play"]').addEventListener("click", () => {
+    saw("play");
+    env.start();
+  });
+  $('[data-testid="pause"]').addEventListener("click", () => {
+    saw("pause");
+    env.stop();
+  });
+  $('[data-testid="add-grass"]').addEventListener("click", () => {
+    saw("add");
+    env.agents.push(agent("grass", gen.random() * 100, gen.random() * 100));
+  });
+  $('[data-testid="reset"]').addEventListener("click", () => {
+    saw("reset");
+    env._isRunning = false;
+    env.agents = [];
+    if (o.resetPlacesLikeStartUp !== false) place();
+    else env.agents.push(agent("grass", 1, 1));
+    if (o.resetRestoresCells) env.cells[0]![0]!.food = 100;
+    document.dispatchEvent(new CustomEvent("environment-reset"));
+  });
+  $("#field-canvas").addEventListener("click", (e) => {
+    const rect = $("#field-canvas").getBoundingClientRect();
+    const scale = rect.width / env.width;
+    const envX = ((e as MouseEvent).pageX - rect.x) / scale;
+    const envY = ((e as MouseEvent).pageY - rect.y) / scale;
+    saw(`field ${envX},${envY}`);
+    // A strike: the organism nearest the point jumps there, plus a draw (only while running, like the rabbit's arrows).
+    if (env._isRunning) env.agents[0]!.loc = { x: envX + gen.random(), y: envY };
+  });
+  for (const radio of document.querySelectorAll('input[name="h"]')) {
+    radio.addEventListener("change", (e) => {
+      saw(`change ${(e.target as HTMLElement).getAttribute("data-testid")}`);
+      env.agents.forEach((a) => (a.props.highlight = (e.target as HTMLElement).getAttribute("data-testid")));
+    });
+  }
+  $('[data-testid="rain"]').addEventListener("change", (e) => {
+    saw(`rain ${(e.target as HTMLSelectElement).value}`);
+    env.rain = (e.target as HTMLSelectElement).value;
+  });
+  if (o.record) {
+    ErRandom.listenForPresses(window, gen, true);
+    const rec = ErRecord.create({
+      window,
+      model: MODEL,
+      acceptSynthetic: true,
+      getEnv: () => env,
+      getTick: () => run.hook.current().tick,
+      rngState: () => gen.state(),
+      settings: () => run.hook.modelState().settings,
+      seed: () => seed,
+      build: () => BUILD,
+      getModel: () => page.model,
+    });
+    rec.attach();
+    run.onBeforeStep(rec.beforeStep);
+    run.onStep(rec.afterStep);
+    run.setRecorder(rec);
+    cleanups.push(() => rec.detach());
+    page.rec = rec;
+  }
+  return page;
+}
+
+function replayer(page: Page, o: { seed?: number; now?: () => number; startState?: Rng } = {}): ReplayApi {
+  const seed = o.seed ?? 7;
+  const r = ErReplay.create({
+    window,
+    model: MODEL,
+    seed: () => seed,
+    build: () => BUILD,
+    getEnv: () => page.env,
+    rng: { state: page.gen.state, restore: page.gen.restore, asInput: (fn: () => unknown) => page.gen.inInput(fn, null, []) },
+    startState: o.startState ?? { model: seed | 0, input: (seed ^ 0x9e3779b9) | 0 },
+    isPress: ErRandom.isPress,
+    hash: () => ErRecord.hashState(page.env, page.gen.state()),
+    now: o.now,
+    getModel: () => page.model,
+    snapshotState: ErRecord.snapshotState,
+    restoreState: ErRecord.restoreState,
+  });
+  r.attach();
+  cleanups.push(() => r.detach());
+  return r.api;
+}
+
+afterEach(() => {
+  cleanups.forEach((f) => f());
+  cleanups = [];
+  document.body.innerHTML = "";
+});
+
+const click = (el: Element, init: MouseEventInit = {}): void => {
+  el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ...init }));
+};
+const stepN = (page: Page, n: number): void => {
+  for (let i = 0; i < n; i++) page.env.step();
+};
+
+// A recording on a seed-7 page: add grass, set rain, Start; at tick 3 a strike on the field; a radio clicked while
+// running at tick 12 (the browser fires its input and change: recorded too); at tick 25 Stop; resume; on to tick 40.
+function recordOne(): ErRecordShape {
+  const page = makePage(7, { record: true });
+  click($('[data-testid="add-grass"]'), { clientX: 110, clientY: 5 });
+  const rain = $('[data-testid="rain"]') as HTMLSelectElement;
+  rain.value = "2";
+  rain.dispatchEvent(new Event("input", { bubbles: true }));
+  rain.dispatchEvent(new Event("change", { bubbles: true }));
+  click($('[data-testid="play"]'));
+  stepN(page, 3);
+  click($("#field-canvas"), { clientX: 111, clientY: 71 });
+  stepN(page, 9);
+  click($('[data-testid="highlight-big"]'));
+  stepN(page, 13);
+  click($('[data-testid="pause"]'));
+  click($('[data-testid="play"]'));
+  stepN(page, 15);
+  return page.rec!.record();
+}
+
+describe("shell/replay.js (plan 025, RP3)", () => {
+  it("a record made by record.js replays exactly: every hash equal, the same final state; two replays read the same", async () => {
+    const rec = recordOne();
+    expect(rec.ticks).toBe(40);
+    expect(rec.hashes).toHaveLength(4);
+    expect(rec.inputs.map((i) => `${i.tick} ${i.type} ${i.target}`)).toEqual([
+      '0 click [data-testid="add-grass"]',
+      '0 input [data-testid="rain"]',
+      '0 change [data-testid="rain"]',
+      '0 click [data-testid="play"]',
+      "3 click field",
+      '12 click [data-testid="highlight-big"]',
+      '12 input [data-testid="highlight-big"]',
+      '12 change [data-testid="highlight-big"]',
+      '25 click [data-testid="pause"]',
+      '25 click [data-testid="play"]',
+    ]);
+    const reads = [];
+    const finals = [];
+    for (let k = 0; k < 2; k++) {
+      const page = makePage(7);
+      const r = replayer(page);
+      expect(r.ready()).toBe(true);
+      expect(await r.load(rec)).toBeNull();
+      const p = r.advance(rec.ticks, Number.POSITIVE_INFINITY);
+      expect(p).toEqual({ ticks: 40, firstDifference: null, reason: null });
+      expect(r.read().hashes).toEqual(rec.hashes);
+      reads.push(r.read());
+      finals.push(ErRecord.hashState(page.env, page.gen.state()));
+    }
+    expect(reads[0]).toEqual(reads[1]);
+    expect(finals[0]).toBe(finals[1]);
+    // The skip rule: the synthesized radio click made the browser fire its own input and change.
+    expect(reads[0]!.inputs.filter((i) => i.skipped).map((i) => `${i.tick} ${i.type}`)).toEqual(["12 input", "12 change"]);
+  });
+
+  it("inputs are applied in recorded order before the step after their tick; inputs stamped `to` wait unless to is the record's end", async () => {
+    const page = makePage(7);
+    const startHash = ErRecord.hashState(page.env, page.gen.state());
+    const r = replayer(page);
+    const rec = {
+      format: "er-record/1", model: MODEL, seed: 7, build: BUILD, episode: 0,
+      start: { via: "load", rng: page.gen.state(), settings: {} },
+      inputs: [
+        { tick: 0, type: "click", target: '[data-testid="add-grass"]', x: 0.5, y: 0.5, running: false },
+        { tick: 0, type: "click", target: '[data-testid="play"]', x: 0.5, y: 0.5, running: false },
+        { tick: 3, type: "click", target: "field", x: 200, y: 100, running: true },
+        { tick: 3, type: "click", target: '[data-testid="pause"]', x: 0.5, y: 0.5, running: true },
+        { tick: 5, type: "click", target: '[data-testid="play"]', x: 0.5, y: 0.5, running: false },
+        { tick: 8, type: "click", target: '[data-testid="pause"]', x: 0.5, y: 0.5, running: true },
+      ],
+      ticks: 8, hashEvery: 10, hashes: [], startHash, running: false, speed: null,
+    };
+    expect(await r.load(rec)).toBeNull();
+    expect(r.advance(3, Infinity).ticks).toBe(3);
+    // Up to tick 3: the two tick-0 inputs, in order, before the first step; the tick-3 inputs not yet.
+    expect(page.seen).toEqual([["add", 0, false], ["play", 0, false]]);
+    expect(r.advance(8, Infinity).ticks).toBe(8);
+    expect(page.seen.slice(2)).toEqual([
+      ["field 200,100", 3, true],
+      ["pause", 3, true],
+      ["play", 5, false],
+      ["pause", 8, true], // stamped with the record's last tick: applied once `to` is the record's end
+    ]);
+    expect(r.read().inputs.map((i) => i.tick)).toEqual([0, 0, 3, 3, 5, 8]);
+    // `to` beyond the record is clamped.
+    expect(r.advance(100, Infinity).ticks).toBe(8);
+  });
+
+  it("the running flag is set to each input's recorded one before it is dispatched", async () => {
+    const page = makePage(7);
+    const r = replayer(page);
+    const base = { format: "er-record/1", model: MODEL, seed: 7, build: BUILD, episode: 0, start: { via: "load", rng: page.gen.state(), settings: {} }, hashEvery: 10, hashes: [], startHash: ErRecord.hashState(page.env, page.gen.state()), running: false, speed: null };
+    const before = page.env.agents[0]!.loc;
+    expect(await r.load({ ...base, ticks: 2, inputs: [
+      { tick: 1, type: "click", target: "field", x: 40, y: 50, running: true },
+      { tick: 2, type: "click", target: "field", x: 60, y: 70, running: false },
+    ] })).toBeNull();
+    r.advance(2, Infinity);
+    expect(page.seen).toEqual([["field 40,50", 1, true], ["field 60,70", 2, false]]);
+    // The strike moved the organism only while the recorded flag said running.
+    expect(page.env.agents[0]!.loc.y).toBe(50 + 1);
+    expect(before).not.toEqual(page.env.agents[0]!.loc);
+  });
+
+  it("a recorded hash that differs stops the advance at that tick and for good", async () => {
+    const rec = recordOne();
+    const tampered = { ...rec, hashes: rec.hashes.map((h, i) => (i === 1 ? ((h as number) ^ 1) >>> 0 : h)) };
+    const page = makePage(7);
+    const r = replayer(page);
+    expect(await r.load(tampered)).toBeNull();
+    const p = r.advance(40, Infinity);
+    expect(p.ticks).toBe(20);
+    expect(p.firstDifference).toEqual({ tick: 20, recorded: tampered.hashes[1], replayed: rec.hashes[1] });
+    expect(r.advance(40, Infinity)).toEqual(p);
+    expect(r.ticks()).toBe(20);
+    expect(r.read().firstDifference).toEqual(p.firstDifference);
+  });
+
+  it("advance returns within its budget (at least one tick), and resumes where it stopped", async () => {
+    const rec = recordOne();
+    let clock = 0;
+    const page = makePage(7);
+    const r = replayer(page, { now: () => (clock += 1) });
+    expect(await r.load(rec)).toBeNull();
+    // Each read of the clock advances it by 1 ms: a 5 ms budget allows a few ticks, never all 40.
+    const first = r.advance(40, 5);
+    expect(first.ticks).toBeGreaterThan(0);
+    expect(first.ticks).toBeLessThan(40);
+    const zero = r.advance(40, 0);
+    expect(zero.ticks).toBe(first.ticks + 1);
+    let p = zero;
+    for (let i = 0; i < 100 && p.ticks < 40; i++) p = r.advance(40, 5);
+    expect(p).toEqual({ ticks: 40, firstDifference: null, reason: null });
+    expect(r.read().hashes).toEqual(rec.hashes);
+  });
+
+  it("the skip rule: a change the browser already fired is skipped; one it did not fire sets the control and is dispatched", async () => {
+    const page = makePage(7);
+    const r = replayer(page);
+    const base = { format: "er-record/1", model: MODEL, seed: 7, build: BUILD, episode: 0, start: { via: "load", rng: page.gen.state(), settings: {} }, hashEvery: 10, hashes: [], startHash: ErRecord.hashState(page.env, page.gen.state()), running: false, speed: null };
+    expect(await r.load({ ...base, ticks: 0, inputs: [
+      { tick: 0, type: "click", target: '[data-testid="highlight-big"]', x: 0.5, y: 0.5, running: false },
+      { tick: 0, type: "input", target: '[data-testid="highlight-big"]', value: true, running: false },
+      { tick: 0, type: "change", target: '[data-testid="highlight-big"]', value: true, running: false },
+      // A select changed from the keyboard: a keydown (no default action when synthesized), then input and change.
+      { tick: 0, type: "keydown", target: '[data-testid="rain"]', value: { key: "ArrowDown", code: "ArrowDown" }, running: false },
+      { tick: 0, type: "input", target: '[data-testid="rain"]', value: "2", running: false },
+      { tick: 0, type: "change", target: '[data-testid="rain"]', value: "2", running: false },
+    ] })).toBeNull();
+    r.advance(0, Infinity);
+    expect(page.seen.map((s) => s[0])).toEqual(["change highlight-big", "rain 2"]);
+    expect(($('[data-testid="rain"]') as HTMLSelectElement).value).toBe("2");
+    expect(r.read().inputs.map((i) => `${i.type}${i.skipped ? " skipped" : ""}`)).toEqual(["click", "input skipped", "change skipped", "keydown", "input", "change"]);
+  });
+
+  it("load refuses a wrong format, model, seed or build, a malformed record, and a start state that is not the record's", async () => {
+    const rec = recordOne();
+    const page = makePage(7);
+    const r = replayer(page);
+    expect(await r.load({ ...rec, format: "er-record/0" })).toMatch(/format/);
+    expect(await r.load({ ...rec, model: "other" })).toMatch(/model "other"/);
+    expect(await r.load({ ...rec, seed: 8 })).toMatch(/seed is 8.*seed=8/);
+    expect(await r.load({ ...rec, build: "er/old" })).toMatch(/build er\/old/);
+    expect(await r.load({ ...rec, inputs: [{ tick: 99, type: "click", target: "field", running: false }] })).toMatch(/after the record's last tick/);
+    expect(await r.load(null)).toMatch(/not an object/);
+    expect(await r.load({ ...rec, startHash: 1 })).toMatch(/state at tick 0 on load \(hash \d+\) is not the record's \(1\)/);
+    // Refused: nothing advances.
+    expect(r.advance(40, Infinity).ticks).toBe(0);
+    // A seed-8 page refuses a seed-7 record.
+    const r8 = replayer(makePage(8), { seed: 8 });
+    expect(await r8.load(rec)).toMatch(/seed is 7, this replay page's is 8/);
+  });
+
+  it("a target that is not on the page stops the replay with a reason", async () => {
+    const page = makePage(7);
+    const r = replayer(page);
+    const base = { format: "er-record/1", model: MODEL, seed: 7, build: BUILD, episode: 0, start: { via: "load", rng: page.gen.state(), settings: {} }, hashEvery: 10, hashes: [], startHash: ErRecord.hashState(page.env, page.gen.state()), running: false, speed: null };
+    expect(await r.load({ ...base, ticks: 4, inputs: [{ tick: 2, type: "click", target: '[data-testid="nowhere"]', running: false }] })).toBeNull();
+    const p = r.advance(4, Infinity);
+    expect(p.ticks).toBe(2);
+    expect(p.reason).toMatch(/nowhere.*not on the page/);
+    expect(r.read().reason).toBe(p.reason);
+  });
+
+  it("BG8: an episode that began at a Reset replays exactly in a fresh page (settings, generators, the synthesized Reset)", async () => {
+    // A model whose Reset also restores its cells (the library's does not: the next test).
+    const page0 = makePage(7, { record: true, resetRestoresCells: true });
+    click($('[data-testid="add-grass"]'));
+    click($('[data-testid="play"]'));
+    stepN(page0, 7);
+    const rain = $('[data-testid="rain"]') as HTMLSelectElement;
+    rain.value = "2";
+    rain.dispatchEvent(new Event("change", { bubbles: true }));
+    click($('[data-testid="reset"]'));
+    click($('[data-testid="add-grass"]'));
+    click($('[data-testid="play"]'));
+    stepN(page0, 21);
+    const second = page0.rec!.record();
+    expect(second.start.via).toBe("reset");
+    expect(second.start.settings).toMatchObject({ rain: "2" });
+    expect(second.ticks).toBe(21);
+    const page = makePage(7, { resetRestoresCells: true });
+    const r = replayer(page);
+    expect(await r.load(second)).toBeNull();
+    expect(page.env.rain).toBe("2");
+    expect(r.advance(21, Infinity)).toEqual({ ticks: 21, firstDifference: null, reason: null });
+    expect(r.read().hashes).toEqual(second.hashes);
+  });
+
+  it("BG8: what a Reset leaves behind (the cells' food, the model's counter) is the record's `leftover`; laid over the replay's own Reset it replays exactly; without it the start is refused", async () => {
+    const page0 = makePage(7, { record: true });
+    click($('[data-testid="play"]'));
+    stepN(page0, 7);
+    click($('[data-testid="reset"]'));
+    click($('[data-testid="play"]'));
+    stepN(page0, 12);
+    const second = page0.rec!.record() as ErRecordShape & { start: { leftover?: unknown } };
+    expect(second.start.leftover).toEqual({ cells: [[0, 0, { food: 93 }]], model: { steps: 7 } });
+    const r = replayer(makePage(7));
+    expect(await r.load(second)).toBeNull();
+    expect(r.advance(12, Infinity)).toEqual({ ticks: 12, firstDifference: null, reason: null });
+    expect(r.read().hashes).toEqual(second.hashes);
+    // An older record (no leftover): the fresh page cannot reach the start, and says so.
+    const old = { ...second, start: { ...second.start, leftover: undefined } };
+    const r2 = replayer(makePage(7));
+    expect(await r2.load(old)).toMatch(/after the synthesized Reset \(hash \d+\) is not the record's/);
+  });
+
+  it("load again on the same instance goes back to tick 0 exactly (the cells put back as the fresh page had them) where the model's Reset re-places its start-up; else it refuses", async () => {
+    const rec = recordOne();
+    const page = makePage(7);
+    const r = replayer(page);
+    expect(await r.load(rec)).toBeNull();
+    r.advance(40, Infinity);
+    const once = r.read();
+    expect(await r.load(rec)).toBeNull();
+    expect(r.ticks()).toBe(0);
+    expect(r.advance(40, Infinity)).toEqual({ ticks: 40, firstDifference: null, reason: null });
+    expect(r.read().hashes).toEqual(once.hashes);
+    // A model whose Reset does not repeat its start-up placement cannot be rewound: the hash says so.
+    const other = makePage(7, { resetPlacesLikeStartUp: false });
+    const r2 = replayer(other);
+    expect(await r2.load(rec)).toBeNull();
+    r2.advance(10, Infinity);
+    expect(await r2.load(rec)).toMatch(/after going back to the start \(a Reset\) \(hash \d+\) is not the record's/);
+    expect(r2.advance(40, Infinity).ticks).toBe(0);
+  });
+
+  it("in a replay page a trusted event on a control is stopped before the model's handlers; the replayer's own pass", async () => {
+    const page = makePage(7);
+    replayer(page);
+    // jsdom fires a radio's input and change as trusted events when a script clicks it (as a browser does).
+    ($('[data-testid="highlight-big"]') as HTMLInputElement).click();
+    expect(page.seen).toEqual([]);
+  });
+
+  it("the wrapped start sets running and dispatches START, and schedules no run loop", () => {
+    const page = makePage(7);
+    page.env.start();
+    expect(page.env._isRunning).toBe(true);
+    expect(page.starts).toBe(1);
+    expect(page.timers).toBe(0);
+    expect(page.steps()).toBe(0);
+  });
+
+  it("fieldPage gives a page point the library's arithmetic maps back to the recorded environment point exactly", () => {
+    // Recorded points are what the library computed from a real page point: (page - origin) / scale.
+    for (const [page, origin, scale] of <[number, number, number][]>[[110, 10, 0.5], [137, 37.25, 0.8125], [401, 0.3, 1 / 3], [612, 12.3456, 0.7071], [250.5, 7.77, 0.61803]]) {
+      const v = (page - origin) / scale;
+      const p = ErReplay.fieldPage(v, origin, scale);
+      expect(p.exact).toBe(true);
+      expect((p.page - origin) / scale).toBe(v);
+    }
+  });
+});
