@@ -67,7 +67,8 @@ describe("the members' shape", () => {
     // follow the two W15-* rows.
     // Plan 025, unit RP7 (was `toHaveLength(7)`): + W16-stopped-no-time, the stop-point label with no time.
     // Plan 026, unit S2 (was 8): W16-film-time, the film's position words.
-    expect(parts.wording).toHaveLength(9);
+    // Plan 028, unit SI (was 9): + the eleven W17-* draft rows, the nudges' words.
+    expect(parts.wording).toHaveLength(20);
   });
   it("every word member is refused by draftMembersRefusal without drafts=1, and not with it", () => {
     for (const m of ["wording", "starters", "glosses", "questions", "context"] as const) {

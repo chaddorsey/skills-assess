@@ -18,6 +18,17 @@ export const EVO_SCAFFOLD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W16-stopped-no-time","status":"draft","text":"Run {n}, stopped","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W16-title-run","status":"draft","text":"Run {n}","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W16-film-time","status":"approved","text":"{time} of {total}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-first-run","status":"draft","text":"Press Play to start the model. Then watch what happens.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-question","status":"draft","text":"What do you want to find out? Write your question at the top.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-revisit","status":"draft","text":"Look at your last run. What do you think now about this idea?","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-suggest","status":"draft","text":"Try one more run to test your answer. Change one thing, then watch what happens.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-display","status":"draft","text":"Open the graph. It shows how the numbers changed during your run.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-control-mountains","status":"draft","text":"Try a new mountain height. Then run the model again.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-control-steer","status":"draft","text":"Press the arrow buttons to move the rabbit.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-control-rain","status":"draft","text":"Try a different amount of rain. Then run the model again.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-control-dam-build","status":"draft","text":"Try building the dam. Then run the model again.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-control-dam-remove","status":"draft","text":"Try taking the dam away. Then run the model again.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W17-control-remove","status":"draft","text":"Try taking away one kind of living thing. Then run the model again.","parts":[],"statement":null,"placeConfirmed":false},
 ];
 
 // The authored document's `starters`.

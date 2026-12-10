@@ -138,9 +138,11 @@ describe("flood's row ids at B0 (0007ba9) are covered: the same id here, or a co
   // Plan 026, unit S2 (was the list without "W16-film-time"): the film's position words (run-record.ts erPositionWords).
   // Plan 025, unit RP7 (was the list without "W16-stopped-no-time"): the picker's stop-point label reads
   // W16-title-stopped, or W16-stopped-no-time for a Stop with no tick (features/flood-statement.ts memberStopPointRun).
+  // Plan 028, unit SI (was the list ending at "W16-film-time"): + the nudges' words, W17-* (none a common row's id).
+  const W17 = ["W17-first-run", "W17-question", "W17-revisit", "W17-suggest", "W17-display", "W17-control-mountains", "W17-control-steer", "W17-control-rain", "W17-control-dam-build", "W17-control-dam-remove", "W17-control-remove"];
   it("the curriculum's own K5 rows stand in for common rows only (the two that count days); the W16 rows are a saved run's card", () => {
-    expect(ids(EVO_SCAFFOLD_WORDS)).toEqual(["W15-stopped", "W15-ended-early", "W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-title-stopped", "W16-stopped-no-time", "W16-title-run", "W16-film-time"]);
-    for (const r of EVO_SCAFFOLD_WORDS.filter((x) => x.id.startsWith("W16-"))) expect([r.id, COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id)]).toEqual([r.id, false]);
+    expect(ids(EVO_SCAFFOLD_WORDS)).toEqual(["W15-stopped", "W15-ended-early", "W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-title-stopped", "W16-stopped-no-time", "W16-title-run", "W16-film-time", ...W17]);
+    for (const r of EVO_SCAFFOLD_WORDS.filter((x) => x.id.startsWith("W16-") || x.id.startsWith("W17-"))) expect([r.id, COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id)]).toEqual([r.id, false]);
     for (const r of EVO_SCAFFOLD_WORDS.filter((x) => x.id.startsWith("W15-"))) {
       expect(COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id)).toBe(true);
       expect(r.text).not.toMatch(/\bday\b/);
