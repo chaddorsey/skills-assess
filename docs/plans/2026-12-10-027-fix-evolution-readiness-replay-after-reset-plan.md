@@ -174,7 +174,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
 - **Done when:** those tests pass; `shell/record.test.ts`, `shell/replay.test.ts`, `shell/replay-matrix.test.ts`
   pass; a record saved before this unit (the fixture records plan 025's tests hold) still loads.
 
-### [ ] AR4 — measure again (browser; awaited)
+### [x] AR4 — measure again (browser; awaited)
 
 - **Do:** `er-replay-after-reset` again (20 per model), then `er-replay` and `er-replay-checkpoints`. Rewrite
   `replayAfterReset` and its evidence line in `incarnations.json` from this run alone: `exact` at 20 of 20, else
