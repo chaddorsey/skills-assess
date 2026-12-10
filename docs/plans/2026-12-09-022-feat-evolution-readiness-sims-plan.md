@@ -634,7 +634,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     `docs/completion/022-ER6-shots/`; `er-seeded` passes UNEDITED where ER3 left an incarnation
     reproducible. The note holds each round's sheet and what was changed.
 
-### [ ] ER7 — environments (Fable 5.2; one browser run) · parallel with ER6
+### [x] ER7 — environments (Fable 5.2; one browser run) · parallel with ER6
 
 - **Files:** `assets/evolution-readiness/art/*.svg`, `art.json` (group C); `sprites/**`;
   `patches/evolution-readiness/0003-redrawn-environments.patch`, `patches/README.md`;
