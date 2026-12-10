@@ -113,7 +113,7 @@ This plan's own files: everything under `apps/activity/src/sims/evolution-readin
 Every unit: gates N and F exit 0; write `docs/completion/026-<unit>.md` with the commands and their output; tick the
 box here; commit by path on the branch. Re-run a subagent's tests before ticking.
 
-### [ ] S0 — base and pins
+### [x] S0 — base and pins
 
 - **Do:** make the worktree; run gates N and F and the two pin commands; open the Lab's `tickMinutes` and record what
   its film reads today.
@@ -123,7 +123,9 @@ box here; commit by path on the branch. Re-run a subagent's tests before ticking
 ### [ ] S1 — the card's title
 
 - **Done when:** a new test in `apps/activity/src/sims/evolution-readiness/run-record.test.ts` asserts, through
-  `cardModel`: a moment with `drafts=1` and a stop at tick 55 is titled "Run 1, stopped at 0:03 [draft]" (the string
+  `cardModel`: a moment with `drafts=1` and a stop at tick 56 is titled "Run 1, stopped at 0:03 [draft]" (**corrected
+  2026-12-10, `docs/completion/026-S0.md`: this line said tick 55, which is 2997.5 ms and reads "0:02" by the
+  statement card's rule; the test asserts both ticks**) (the string
   the statement card gives for the same stop, read from the same helper); without `drafts=1` it is "Moment in run 1";
   a member with no `title` gives "Moment in run 1". `apps/activity/src/features/saved-runs*.test.ts` (five files)
   pass UNEDITED.
@@ -132,7 +134,9 @@ box here; commit by path on the branch. Re-run a subagent's tests before ticking
 
 - **Done when:** the row `W16-film-time` is in `scaffold-wording-evo.json` with status `approved` (D5) and the
   generated table and review page are regenerated (`pedagogy-scaffold-wording --check` exits 0); a test asserts
-  `erRunRecord.positionWords(0.2, 0.545)` is "0:12 of 0:33" with and without `drafts=1`; the existing tests of
+  `erRunRecord.positionWords(0.2, 0.55)` is "0:12 of 0:33" with and without `drafts=1` (**corrected 2026-12-10,
+  `docs/completion/026-S0.md`: this line said 0.545, which is 32.7 s and reads "0:32" rounded down; the test
+  asserts both**); the existing tests of
   `features/replay.ts` pass UNEDITED. If the wording store or its checks refuse an approved row without something
   this plan does not name (a place confirmation, a reviewer field), write the row as the store requires and record
   what was needed; if that needs the owner, bail out.
