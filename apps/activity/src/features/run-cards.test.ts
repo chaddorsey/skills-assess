@@ -214,7 +214,8 @@ beforeEach(() => {
   record.setRung("a2p6");
 });
 
-function mountFlood(search: string, o: { face?: RunCardFace | null; live?: () => readonly number[]; capture?: CapturePort } = {}) {
+// Plan 025, unit SB-D: `addToStoryboard` is passed through when given (absent in every earlier test).
+function mountFlood(search: string, o: { face?: RunCardFace | null; live?: () => readonly number[]; capture?: CapturePort; addToStoryboard?: (item: { kind: "run" | "claim"; ref: string }) => void } = {}) {
   const root = document.createElement("main");
   document.body.append(root);
   const left = document.createElement("div");
@@ -236,7 +237,7 @@ function mountFlood(search: string, o: { face?: RunCardFace | null; live?: () =>
   const debug: Record<string, any> = {};
   const ctx = { sim, surface: { root, thinking: root }, frame, host, debug } as unknown as FeatureContext;
   const content = createMemoryContent("flooding-model");
-  const feature = mountSavedRuns(ctx, record, capture, { content, search, host: nb });
+  const feature = mountSavedRuns(ctx, record, capture, { content, search, host: nb, ...(o.addToStoryboard ? { addToStoryboard: o.addToStoryboard } : {}) });
   return { feature, content, debug, root, tools, left };
 }
 
@@ -388,3 +389,48 @@ describe("RN1 switch-off identity", () => {
   });
 });
 const m0 = (html: string): number => (html.match(/data-testid="saved-card"/g) ?? []).length;
+
+// Plan 025, unit SB-D (SB-D7; docs/completion/025-SBD.md): the "Add to storyboard" button on a run card, only with the option.
+describe("plan 025 SB-D: Add to storyboard", () => {
+  async function shelf(search: string, add?: (item: { kind: "run" | "claim"; ref: string }) => void): Promise<{ html: string; items: string[] }> {
+    document.body.replaceChildren();
+    document.getElementById("run-cards-style")?.remove();
+    document.getElementById("story-add-style")?.remove();
+    clock = 1_000;
+    record = createRecord({ store: store(), now: () => (clock += 1000), sessionId: "s1" });
+    record.setRung("a2p6");
+    mountFlood(search, add ? { addToStoryboard: add } : {});
+    const a = await pausedRunWithSeries("heavy", 1800);
+    await restart();
+    const b = await pausedRunWithSeries("light", 100);
+    return { html: document.body.innerHTML, items: [b, a] };
+  }
+  it("absent: no button, and the shelf is byte-identical apart from the button and its card's mark (rich and plain cards)", async () => {
+    for (const search of ["notebook=1", ""]) {
+      const without = await shelf(search);
+      expect(without.html, search).not.toMatch(/story-add/);
+      const add = (): void => undefined;
+      const withIt = await shelf(search, add);
+      const buttons = [...document.querySelectorAll<HTMLElement>('[data-testid="story-add"]')];
+      expect(buttons.map((x) => [x.dataset.storyKind, x.dataset.storyRef]), search).toEqual(withIt.items.map((i) => ["run", i]));
+      for (const x of buttons) x.remove();
+      for (const li of document.querySelectorAll("[data-story-add]")) li.removeAttribute("data-story-add");
+      expect(document.body.innerHTML, search).toBe(without.html);
+    }
+  });
+  it("a press hands the run to the storyboard, does not open the card, shows a check for about 1.2 s; nothing is recorded", async () => {
+    const got: { kind: string; ref: string }[] = [];
+    const { items } = await shelf("notebook=1", (i) => got.push(i));
+    const n = record.entries().length;
+    const c = card(items[0]!);
+    const b = c.querySelector<HTMLButtonElement>('[data-testid="story-add"]')!;
+    expect(b.getAttribute("aria-label")).toBe("Add to storyboard");
+    b.click();
+    expect(got).toEqual([{ kind: "run", ref: items[0] }]);
+    expect(c.querySelector("details")!.open).toBe(false);
+    expect(b.dataset.added).toBe("true");
+    await new Promise((r) => setTimeout(r, 1300));
+    expect(b.dataset.added).toBeUndefined();
+    expect(record.entries().length).toBe(n);
+  });
+});
