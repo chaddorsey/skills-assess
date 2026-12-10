@@ -164,3 +164,15 @@ The best guesses are confirmed ("Those are good guesses"). What changes:
   - SB-B and SB-D take the additive fields now.
   - **SB-F** (after A–D merge, beside SB-E): the provider member and flood's, Lab's and wildfire's providers; the moment slider; "Create a card from this moment" in the replay.
 - **Words added:** "Create a card from this moment" (the owner's own words), and the moment label.
+
+## To consider after this plan (the owner, 2026-12-10)
+
+The owner, verbatim: "Make a note that after this all we want to consider whether/how Lab runs should keep their data
+series."
+
+- **Why it came up.** A saved Lab run keeps no data series, and its card has no graph. So on the storyboard a Lab run shows only the model picture and moment pictures. It has no graph view and no timeline to skim (unit SB-F, `docs/completion/025-SBF.md`, "Lab graph: missing").
+- **What to decide.** Whether a Lab run should save a time-course read with the run, and if so how.
+  - Where it is stored: the record, or the content store.
+  - What it costs in size.
+  - Whether it moves the replay or H2 pins.
+- **Status.** Not decided and not built. Nothing in this plan depends on it.
