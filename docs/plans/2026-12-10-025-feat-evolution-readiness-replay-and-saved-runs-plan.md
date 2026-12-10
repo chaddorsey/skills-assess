@@ -221,6 +221,50 @@ five packages, the four vitest suites, `npm run test:scripts` and `node scripts/
 Playwright only through `tools/e2e/run-queue.sh`. Unlike plan 023, three units here (RP4, RP5, RP8) can only be
 proven in a browser, so their queue runs are awaited.
 
+### Setting up the worktree, and the gates written out (for a session with no history)
+
+A new worktree has no installed packages, no upstream clones and no built simulation bundles (all are ignored by
+git). From the new worktree's root:
+
+1. `npm ci`, then `npm ci` again inside `tools/populations-build` (plan 022's SVG renderer and CoffeeScript compiler).
+2. The upstream clone of the models: `cp -R /Users/chaddorsey/.hazbot-worktrees/evo-curr/upstream ./upstream` if that
+   worktree still exists (its `upstream/evolution-readiness` holds the pinned commit, so the sync below needs no
+   network). If it does not exist, `npm run upstream:sync -- evolution-readiness` makes one anonymous read-only clone
+   from GitHub, as `scripts/upstream-sync.mjs` documents; that is the repository's own documented path and is allowed.
+3. `npm run upstream:sync -- evolution-readiness` (applies the patch series), then
+   `npm run build:sim -- evolution-readiness` (writes `apps/activity/public/sim/evolution-readiness/`).
+4. The other simulations' bundles, which the boot specs and the dev server need and this plan never changes:
+   `cp -R /Users/chaddorsey/.hazbot-worktrees/evo-curr/apps/activity/public/sim/{wildfire-model,flooding-model,lab,connected-bio-spaces} apps/activity/public/sim/`
+   if that worktree exists; otherwise sync and build each key the same way as step 3.
+5. A dev server port of the worktree's own for the queue: `PORT=5392`.
+
+**Gate N** is the list in plan 023, section 8, "Gates", item N
+(`docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md`): `tsc --noEmit` in the five packages,
+vitest in the four, `npm run test:scripts`, `node scripts/check-no-notify.mjs`, `node scripts/pedagogy-check.mjs`,
+and the seven `--check` scripts, each exit 0. `scripts/er-additive.test.mjs`, which that section also names, was
+retired on 2026-12-09 and is not part of any gate.
+
+**The two pins** (RP0, RP10, RP11), written out:
+
+```
+cd apps/activity
+REPLAY_OUT=/tmp/025-replay.json npm run -s replay && shasum /tmp/025-replay.json          # the replay sha1
+D=/Users/chaddorsey/hazbot-data/flood/analysis; T=rp-$(date +%s)
+mkdir -p $D/$T-root/analysis $D/$T-out
+for l in b1-out c3-out codes records; do ln -sfn $D/$l $D/$T-root/analysis/$l; done
+ln -sfn $D/$T-out $D/$T-root/analysis/e3-out
+HAZBOT_E2_PRODUCT=1 HAZBOT_E2_FIXES=all,D8-strict HAZBOT_FLOOD_DATA=$D/$T-root \
+  npx vitest run --maxWorkers=2 src/sims/flooding-model/data-replay/e2-offline.test.ts
+shasum "$D/$T-out/all+D8-strict+product/e2-aggregates.json"                                # flood H2
+rm -rf $D/$T-root $D/$T-out
+```
+
+On `main` at `444f07c3` (2026-12-10) these gave replay sha1 `63b903c0bc9c6e8f52d9b4518267c2f6a187923a` and H2
+`cdd032f38a140ade9ff38dda8ef67aef774323b3`. RP0 measures again and its own values are the ones to hold. If
+`/Users/chaddorsey/hazbot-data/flood/analysis/` is absent, write `H2 not measurable` and hold the replay sha1 alone.
+
+The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
+
 ### [ ] RP0 — base and pins
 
 - **Done when:** the branch exists; `docs/completion/025-RP0.md` records `main`'s commit, gate N and gate F at exit
