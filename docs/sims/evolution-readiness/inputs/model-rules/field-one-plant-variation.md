@@ -55,3 +55,48 @@ env          = require 'environments/sunlight-field'
       ]
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/field-one-plant-variation.coffee lines=17-17
+    plantSpecies.defs.CHANCE_OF_MUTATION = 0.3
+```
+
+```coffee path=vendor.js lines=35248-35254
+  Agent.prototype._mutate = function() {
+    var currentVal, mutatedVal, trait, _i, _len, _ref, _results;
+    _ref = this.species.traits;
+    _results = [];
+    for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+      trait = _ref[_i];
+      if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {
+```
+
+```coffee path=interactives/environments/sunlight-field.coffee lines=33-33
+    agent.set 'health', health
+```
+
+```coffee path=vendor.js lines=35239-35245
+  Agent.prototype._clone = function() {
+    var clone, prop;
+    clone = this.species.createAgent();
+    for (prop in this._props) {
+      clone.set(prop, this._props[prop]);
+    }
+    return clone;
+```
+
+```coffee path=interactives/environments/sunlight-field.coffee lines=38-40
+    agent.get('health') <= 0.99
+  action: (agent) ->
+    agent.set 'chance of flowering', 0
+```
+
+```coffee path=vendor.js lines=35265-35269
+  Agent.prototype._findOffspringLocation = function() {
+    var angle, distance, loc, maxD, minD, xStep, yStep;
+    loc = this.getLocation();
+    minD = this.get('min offspring distance');
+    maxD = this.get('max offspring distance');
+```

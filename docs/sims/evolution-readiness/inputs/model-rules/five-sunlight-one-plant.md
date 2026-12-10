@@ -74,3 +74,19 @@ env          = require 'environments/sunlight-flowerboxes'
                       Try planting the rest of your seeds in the other boxes."
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/environments/sunlight-flowerboxes.coffee lines=38-39
+    diff = Math.abs((11 - size) - sunlight)
+    health = 1 - (diff /  20)
+```
+
+```coffee path=interactives/environments/sunlight-flowerboxes.coffee lines=49-49
+    flowers = agent.get('age') > agent.species.defs.MATURITY_AGE and agent.get('health') >= 0.95
+```
+
+```coffee path=interactives/environments/sunlight-flowerboxes.coffee lines=44-44
+    immortal = agent.get('age') < (agent.species.defs.SPROUT_AGE + 10) or agent.get('health') >= 0.87
+```

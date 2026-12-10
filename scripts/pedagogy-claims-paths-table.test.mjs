@@ -88,3 +88,19 @@ test('the approved experience mapping is copied into the table; a proposed one i
   assert.throws(() => buildPaths('flooding-model', 'flood', as('approved', 'EXP-F-no-such')), /EXP-F-no-such is not an experience or skill/);
   assert.equal(readFileSync(DEFAULT_OUT, 'utf8'), render(build()));
 });
+
+// ---- Plan 023, unit EC5: Evolution Readiness's paths (claim-paths-evo.ts) ------------------------------------------
+test('evo: claim-paths-evo.ts is what the generator writes (two runs, identical bytes); no edge gates; claim-paths.ts unchanged by it', async () => {
+  const { EVO_PATHS_OUT, buildEvoPaths, checkEvoCommitted } = await import('./pedagogy-claims-paths-table.mjs');
+  const d = mkdtempSync(path.join(tmpdir(), 'claim-paths-evo-'));
+  run(path.join(d, 'a.ts'));
+  run(path.join(d, 'b.ts'));
+  assert.equal(readFileSync(path.join(d, 'a.evo.ts'), 'utf8'), readFileSync(path.join(d, 'b.evo.ts'), 'utf8'));
+  assert.equal(readFileSync(path.join(d, 'a.evo.ts'), 'utf8'), readFileSync(EVO_PATHS_OUT, 'utf8'));
+  assert.equal(readFileSync(path.join(d, 'a.ts'), 'utf8'), readFileSync(DEFAULT_OUT, 'utf8'));
+  assert.deepEqual(checkEvoCommitted(), []);
+  const p = buildEvoPaths();
+  assert.ok(p.edges.length > 0);
+  assert.ok(p.edges.every((e) => e.gates === false && e.strength === 'order-only'));
+  assert.deepEqual(p.triads, []);
+});

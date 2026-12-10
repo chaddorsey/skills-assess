@@ -65,3 +65,19 @@ env          = require 'environments/sunlight-flowerboxes'
       ]
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/five-sunlight-three-plants.coffee lines=24-24
+            new Trait {name: "size", default: 1}
+```
+
+```coffee path=interactives/models/five-sunlight-three-plants.coffee lines=42-42
+            new Trait {name: "size", default: 9}
+```
+
+```coffee path=interactives/environments/sunlight-flowerboxes.coffee lines=38-39
+    diff = Math.abs((11 - size) - sunlight)
+    health = 1 - (diff /  20)
+```

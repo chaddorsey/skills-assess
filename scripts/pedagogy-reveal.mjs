@@ -740,6 +740,156 @@ export function renderSheet(doc, ctx) {
   return L.join('\n');
 }
 
+// ---- Plan 023, unit EC5: Evolution Readiness (new; the code above is unchanged) ------------------------------------
+// One entry per claim record of claims-evo.json. An entry names its facts layer (`events`: the record's own events
+// show it; `state`: it needs the model's state, plan 023 D6), the comparison (`within-run` or `runs`), the settings it
+// varies or holds (ER_SETTING_IDS), what it reads (a display: `field`, `graph` or `message`; series of
+// ER_GRAPH_SERIES; regions of ER_REGION_NAMES; an outcome), the events (ER_EVENTS) and controls (ER_ANCHORS) that
+// bear on it, and `availableOn`, derived here: each of the statement's pages that offers everything ("all") or at
+// least one read and every setting ("part", with what is missing). What a page offers: its incarnation's controls
+// (ER_ANCHORS_BY_MODEL, apps/activity/src/sims/evolution-readiness/layout.ts), the field always, a graph where
+// incarnations.json's `graph` is not "none", a message where messages.json holds strings for it, and the settings
+// its controls set (SETTING_CONTROLS) or the reveal file's `pageSettings` names with a quoted basis.
+export const EVO_REVEAL = { sim: 'evolution-readiness', short: 'evo', name: 'Evolution Readiness', reveal: 'docs/pedagogy/store/authored/reveal-evo.json', claims: 'docs/pedagogy/store/authored/claims-evo.json', sheet: 'docs/pedagogy/review/reveal-evo.md' };
+export const EVO_LAYERS = ['events', 'state'];
+export const EVO_DISPLAYS = ['field', 'graph', 'message'];
+export const EVO_COMPARISONS = ['runs', 'within-run'];
+// The settings a control sets (facts/settings.ts reads each from that control's ControlChanged).
+export const EVO_SETTING_CONTROLS = { rain: ['water-level-select', 'rain-ok'], dam: ['build-button', 'remove-button'], 'mountain-height': ['mountains1', 'mountains2', 'mountains3', 'mountains4', 'mountains5'], steering: ['up', 'left', 'right', 'down'] };
+const ER_CONTRACT = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness.ts')).href);
+const { ER_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness-page-table.ts')).href);
+const { ER_ANCHORS_BY_MODEL } = await import(pathToFileURL(path.join(ROOT, 'apps/activity/src/sims/evolution-readiness/layout.ts')).href);
+
+export function evoPages(doc, readFile = readRoot) {
+  const graph = Object.fromEntries(JSON.parse(readFile('apps/activity/src/sims/evolution-readiness/incarnations.json')).incarnations.map((i) => [i.id, i.graph]));
+  const msgs = JSON.parse(readFile('docs/sims/evolution-readiness/inputs/messages.json')).incarnations;
+  return ER_PAGE_TABLE.map((p) => {
+    const controls = [...ER_ANCHORS_BY_MODEL[p.incarnation]];
+    const displays = ['field', ...(graph[p.incarnation] !== 'none' ? ['graph'] : []), ...((msgs[p.incarnation]?.strings ?? []).length ? ['message'] : [])];
+    const settings = [...Object.entries(EVO_SETTING_CONTROLS).filter(([, cs]) => cs.some((c) => controls.includes(c))).map(([s]) => s), ...(doc.pageSettings?.[p.incarnation]?.settings ?? [])];
+    return { page: p.id, incarnation: p.incarnation, controls, displays, settings };
+  });
+}
+
+export function deriveEvoAvailability(entry, statementPages, pages) {
+  const out = [];
+  for (const id of statementPages) {
+    const p = pages.find((x) => x.page === id);
+    if (!p) continue;
+    const settingsMissing = [...(entry.vary ?? []), ...(entry.hold ?? [])].map((v) => v.setting).filter((s) => !p.settings.includes(s));
+    const readsOffered = (entry.read ?? []).filter((r) => p.displays.includes(r.display));
+    if (settingsMissing.length || !readsOffered.length) continue;
+    const missing = [...(entry.read ?? []).filter((r) => !p.displays.includes(r.display)).map((r) => `display ${r.display}`), ...(entry.controls ?? []).filter((c) => !p.controls.includes(c)).map((c) => `control ${c}`)];
+    out.push(missing.length ? { page: id, offers: 'part', missing } : { page: id, offers: 'all' });
+  }
+  return out;
+}
+
+export function loadEvoRevealContext(readFile = readRoot) {
+  const doc = JSON.parse(readFile(EVO_REVEAL.reveal));
+  const claims = JSON.parse(readFile(EVO_REVEAL.claims));
+  const settings = arrayStringsOf(readFile('apps/activity/src/sims/evolution-readiness/facts/settings.ts'), 'ER_SETTING_IDS');
+  const outcomes = [...arrayStringsOf(readFile('apps/activity/src/sims/evolution-readiness/facts/verdicts.ts'), 'ER_VERDICT_OUTCOMES'), ...arrayStringsOf(readFile('apps/activity/src/sims/evolution-readiness/facts/state-read.ts'), 'ER_STATE_OUTCOMES')];
+  return {
+    claims, pages: evoPages(doc, readFile), settings, outcomes,
+    events: [...ER_CONTRACT.ER_EVENTS], controls: Object.keys(ER_CONTRACT.ER_ANCHORS), regions: [...ER_CONTRACT.ER_REGION_NAMES], series: [...ER_CONTRACT.ER_GRAPH_SERIES],
+    readFile: (f) => { try { return readFile(f); } catch { return null; } },
+  };
+}
+function arrayStringsOf(text, name) {
+  const m = new RegExp(`export const ${name}\\s*=\\s*\\[([^\\]]*)\\]`).exec(text);
+  return m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [];
+}
+
+export function checkEvoReveal(doc, ctx) {
+  const errs = [];
+  const e = (m) => errs.push(`G3 evo: ${m}`);
+  if (doc.status !== 'PROPOSED') e(`status is ${JSON.stringify(doc.status)}, not PROPOSED`);
+  if (doc.reviewed_by_owner !== false) e('reviewed_by_owner is not false');
+  const claims = ctx.claims.claims ?? [];
+  const ids = (doc.entries ?? []).map((x) => x.id);
+  if (JSON.stringify(ids) !== JSON.stringify(claims.map((c) => c.id))) e(`the entries' ids (${ids.length}) are not the claim records' ids in order (${claims.length})`);
+  const pageIds = ctx.pages.map((p) => p.page);
+  for (const [inc, ps] of Object.entries(doc.pageSettings ?? {})) {
+    for (const s of ps.settings ?? []) if (!ctx.settings.includes(s)) e(`pageSettings ${inc}: "${s}" is not in ER_SETTING_IDS`);
+    if (!(ps.basis ?? []).length) e(`pageSettings ${inc} has no basis`);
+    for (const b of ps.basis ?? []) { const t = ctx.readFile(b.file); if (t === null || !t.includes(b.quote)) e(`pageSettings ${inc}: quote ${JSON.stringify(b.quote)} is not in ${b.file}`); }
+  }
+  for (const x of doc.entries ?? []) {
+    const id = x.id, c = claims.find((r) => r.id === id);
+    if (!EVO_LAYERS.includes(x.layer)) e(`${id} layer ${JSON.stringify(x.layer)} is not events or state`);
+    if (typeof x.layerWhy !== 'string' || !x.layerWhy.trim()) e(`${id} says no reason for its layer`);
+    if (!EVO_COMPARISONS.includes(x.comparison)) e(`${id} comparison ${JSON.stringify(x.comparison)} is not ${EVO_COMPARISONS.join(' or ')}`);
+    if (x.comparison === 'within-run' && (x.vary ?? []).length) e(`${id} is within-run and varies a setting (a run records its settings once)`);
+    if (x.comparison === 'runs' && !(x.vary ?? []).length) e(`${id} compares runs and varies nothing`);
+    for (const v of x.vary ?? []) {
+      if (!ctx.settings.includes(v.setting)) e(`${id} vary ${JSON.stringify(v.setting)} is not a setting of ER_SETTING_IDS`);
+      if (!Array.isArray(v.compare) || v.compare.length < 2 || v.compare.some((g) => !Array.isArray(g) || !g.length)) e(`${id} vary ${v.setting} compare is not two or more groups`);
+      if (typeof v.together !== 'boolean' || typeof v.either !== 'boolean') e(`${id} vary ${v.setting} together and either must be booleans`);
+    }
+    for (const h of x.hold ?? []) {
+      if (!ctx.settings.includes(h.setting)) e(`${id} hold ${JSON.stringify(h.setting)} is not a setting of ER_SETTING_IDS`);
+      if (!(h.same === true || (Array.isArray(h.values) && h.values.length))) e(`${id} hold ${h.setting} has neither same nor values`);
+    }
+    if (!(x.read ?? []).length) e(`${id} reads nothing`);
+    for (const r of x.read ?? []) {
+      if (!EVO_DISPLAYS.includes(r.display)) e(`${id} display ${JSON.stringify(r.display)} is not one of ${EVO_DISPLAYS.join(', ')}`);
+      if (r.outcome !== undefined && r.outcome !== null && !ctx.outcomes.includes(r.outcome)) e(`${id} outcome ${JSON.stringify(r.outcome)} is not an Evolution Readiness outcome`);
+      for (const a of r.at ?? []) if (!ctx.regions.includes(a)) e(`${id} region ${JSON.stringify(a)} is not in ER_REGION_NAMES`);
+      for (const s of r.series ?? []) if (!ctx.series.includes(s)) e(`${id} series ${JSON.stringify(s)} is not in ER_GRAPH_SERIES`);
+      if (r.series && r.display !== 'graph') e(`${id} names series on the ${r.display} display`);
+      if (typeof r.what !== 'string' || !r.what.trim()) e(`${id} a read says nothing of what is read`);
+    }
+    for (const ev of x.events ?? []) if (!ctx.events.includes(ev)) e(`${id} event ${JSON.stringify(ev)} is not in ER_EVENTS`);
+    for (const k of x.controls ?? []) if (!ctx.controls.includes(k)) e(`${id} control ${JSON.stringify(k)} is not in ER_ANCHORS`);
+    if (!Number.isInteger(x.minimumRuns) || x.minimumRuns < (x.comparison === 'runs' ? 2 : 1)) e(`${id} minimumRuns ${x.minimumRuns} is too small for a ${x.comparison} comparison`);
+    for (const a of x.availableOn ?? []) if (!pageIds.includes(a.page)) e(`${id} page ${a.page} is not one of the ${pageIds.length} curriculum pages`);
+    if (c) {
+      const want = deriveEvoAvailability(x, c.pages, ctx.pages);
+      if (JSON.stringify(x.availableOn) !== JSON.stringify(want)) e(`${id} availableOn ${JSON.stringify(x.availableOn)} differs from the derivation ${JSON.stringify(want)}`);
+      if (!want.length) e(`${id} no page of the statement offers it`);
+    }
+    if (JSON.stringify(x.flags ?? []) !== JSON.stringify(c?.flags?.length ? c.flags : [])) e(`${id} flags differ from the claim record's`);
+  }
+  for (const s of strings(doc)) for (const w of FORBIDDEN) if (new RegExp(`\\b${w}\\b`, 'i').test(s)) e(`forbidden word "${w}" in "${s.slice(0, 60)}"`);
+  return errs;
+}
+
+export function renderEvoRevealSheet(doc, ctx) {
+  const L = [];
+  L.push('# Evolution Readiness: what reveals each claim (plan 023, unit EC5)');
+  L.push('');
+  L.push(`GENERATED by \`node scripts/pedagogy-reveal.mjs\` from \`${EVO_REVEAL.reveal}\`. Do not edit except the \`Owner:\` lines.`);
+  L.push('');
+  L.push('**PROPOSED, NOT APPROVED (plan 023 D3).** For each claim: the facts layer it needs (`events`: the record\'s own');
+  L.push('events show it; `state`: it needs what the model holds, plan 023 D6), the comparison, the settings varied or held,');
+  L.push('what is read and where, and the pages that offer it ("part": the page lacks what is listed).');
+  L.push('');
+  L.push('| Layer | Claims |');
+  L.push('|---|---|');
+  for (const l of EVO_LAYERS) L.push(`| ${l} | ${doc.entries.filter((x) => x.layer === l).length} |`);
+  L.push('');
+  const words = new Map((ctx.claims.claims ?? []).map((c) => [c.id, c.relation.plain]));
+  for (const x of doc.entries) {
+    L.push(`## ${x.id}`);
+    L.push('');
+    L.push(`${words.get(x.id) ?? ''}`);
+    L.push('');
+    L.push(`- Layer: **${x.layer}**. ${x.layerWhy}`);
+    L.push(`- Comparison: ${x.comparison}; at least ${x.minimumRuns} run(s). ${x.minimumRunsReason ?? ''}`.trimEnd());
+    for (const v of x.vary) L.push(`- Varies \`${v.setting}\`: ${v.compare.map((g) => g.join(' or ')).join(' against ')}.`);
+    for (const h of x.hold) L.push(`- Holds \`${h.setting}\`: ${h.same ? 'the same' : h.values.join(' or ')}.`);
+    for (const r of x.read) L.push(`- Reads the ${r.display}: ${r.what}${r.series ? ` (series ${r.series.join(', ')})` : ''}${r.at?.length ? ` at ${r.at.join(', ')}` : ''}${r.outcome ? `; outcome \`${r.outcome}\`` : ''}.`);
+    if (x.events.length) L.push(`- Events: ${x.events.join(', ')}.`);
+    if (x.controls.length) L.push(`- Controls: ${x.controls.join(', ')}.`);
+    L.push(`- Pages: ${x.availableOn.map((a) => (a.offers === 'all' ? a.page : `${a.page} (part; lacks ${a.missing.join(', ')})`)).join(', ')}.`);
+    for (const f of x.flags ?? []) L.push(`- **Flag:** ${f}`);
+    L.push('- Owner: approve | change:');
+    L.push('');
+  }
+  return L.join('\n');
+}
+
 export function run({ check = false, readFile = readRoot, write = true, outDir = null } = {}) {
   const errs = [], sheets = {};
   for (const sim of Object.keys(REVEAL_SIMS)) {
@@ -748,9 +898,17 @@ export function run({ check = false, readFile = readRoot, write = true, outDir =
     errs.push(...checkReveal(doc, ctx));
     if (!check) sheets[sim] = renderSheet(doc, ctx);
   }
+  // Plan 023, unit EC5: Evolution Readiness's reveal entries and sheet.
+  {
+    const ctx = loadEvoRevealContext(readFile);
+    const doc = JSON.parse(readFile(EVO_REVEAL.reveal));
+    errs.push(...checkEvoReveal(doc, ctx));
+    if (!check) sheets[EVO_REVEAL.sim] = renderEvoRevealSheet(doc, ctx);
+  }
   if (check || errs.length) return { errs, sheets };
   if (write) for (const [sim, md] of Object.entries(sheets)) {
-    const out = outDir ? path.join(outDir, path.basename(REVEAL_SIMS[sim].sheet)) : path.join(ROOT, REVEAL_SIMS[sim].sheet);
+    const sheet = sim === EVO_REVEAL.sim ? EVO_REVEAL.sheet : REVEAL_SIMS[sim].sheet;
+    const out = outDir ? path.join(outDir, path.basename(sheet)) : path.join(ROOT, sheet);
     mkdirSync(path.dirname(out), { recursive: true });
     writeFileSync(out, md);
   }
@@ -762,5 +920,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { errs } = run({ check });
   for (const x of errs) console.error(x);
   if (errs.length) { console.error(`${errs.length} problem(s)`); process.exit(1); }
-  console.log(check ? 'pedagogy-reveal: check passed' : `pedagogy-reveal: wrote ${Object.values(REVEAL_SIMS).map((s) => s.sheet).join(', ')}`);
+  console.log(check ? 'pedagogy-reveal: check passed' : `pedagogy-reveal: wrote ${[...Object.values(REVEAL_SIMS).map((s) => s.sheet), EVO_REVEAL.sheet].join(', ')}`);
 }

@@ -643,6 +643,21 @@ add('E2 statements-evo.json and questions-evo.json: ids, pages in the Evolution 
   checkEvoReading(readJson(path.join(STORE, 'authored', 'statements-evo.json')),
     has(STORE, 'authored', 'questions-evo.json') ? readJson(path.join(STORE, 'authored', 'questions-evo.json')) : { questions: [] }));
 
+// ---- Plan 023, unit EC5: Evolution Readiness's claim records, reveal, gaps, dependencies and the two generated tables
+// (six new lines; the 23 lines above are unchanged). Each names its -evo file and runs that script's evo check.
+const EC1 = await import('./pedagogy-claims.mjs');
+const EC3 = await import('./pedagogy-reveal.mjs');
+add('G1 claims-evo.json: one claim record or about entry per statement of EVO_PROPOSED_STATEMENTS; kinds, nodes, vocabulary and counterparts match the data; every true or false record settled in the model by a quote found in a saved input; BG9 flags; nothing approved', () => has(STORE, 'authored', 'claims-evo.json'), () =>
+  EC1.checkEvoClaims(readJson(path.join(ROOT, EC1.EVO_CLAIMS.claims)), EC1.loadEvoContext()));
+add('G3 reveal-evo.json: one entry per claim record; layer (events or state); settings, events, controls, series and regions in the Evolution Readiness vocabulary; pages among the 21 and as the page offers derive', () => has(STORE, 'authored', 'reveal-evo.json'), () =>
+  EC3.checkEvoReveal(readJson(path.join(ROOT, EC3.EVO_REVEAL.reveal)), EC3.loadEvoRevealContext()));
+add('G2 gaps-evo.json: each gap derived from the claim and reveal records; ids, marks, no owner mark; no forbidden word', () => has(STORE, 'authored', 'gaps-evo.json'), () =>
+  G2.checkEvoGaps(readJson(path.join(ROOT, G2.EVO_GAPS.gaps)), G2.loadEvoContext()));
+add('G4 dependencies-evo.json: the learning-point edges carried to claims, every one order-only; the experience EXP-E-ran has a reader; no cycle; no forbidden word', () => has(STORE, 'authored', 'dependencies-evo.json'), () =>
+  G4.checkEvoDependencies(readJson(path.join(ROOT, G4.EVO_DEPS.deps)), G4.loadEvoContext()));
+add('G6 claim-map-evo.ts: the generated Evolution Readiness claims map is what the generator writes from claims-, reveal- and dependencies-evo.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-map-evo.ts'), () => G6.checkEvoCommitted());
+add('G8 claim-paths-evo.ts: the generated Evolution Readiness paths table is what the generator writes from dependencies-, triads- and claims-evo.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-paths-evo.ts'), () => G8.checkEvoCommitted());
+
 export function runAll() {
   const results = [];
   for (const c of CHECKS) {

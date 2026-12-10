@@ -373,3 +373,37 @@ test('f4: instructionCannotReveal must name a listed page, say why and quote the
   entry(d2, 'ST-F-026').instructionCannotReveal[0].basis[0].quote = 'Set the Amount of Rain to light';
   has(checkReveal(d2, ctxF), /ST-F-026 instructionCannotReveal\[0\]: quote not in docs\/pedagogy\/flooding-model\/PAGES.md/);
 });
+
+// ---- Plan 023, unit EC5: Evolution Readiness's reveal entries (checkEvoReveal) -------------------------------------
+test('evo: one entry per claim; layers, events, controls, series, regions and pages in the vocabulary; availableOn derived', async () => {
+  const { EVO_REVEAL, checkEvoReveal, loadEvoRevealContext } = await import('./pedagogy-reveal.mjs');
+  const ctx = loadEvoRevealContext();
+  const d = JSON.parse(readRoot(EVO_REVEAL.reveal));
+  assert.deepEqual(checkEvoReveal(d, ctx), []);
+  assert.deepEqual(d.entries.map((x) => x.id), ctx.claims.claims.map((c) => c.id));
+  assert.equal(ctx.pages.length, 21);
+  for (const x of d.entries) assert.ok(['events', 'state'].includes(x.layer), x.id);
+  // Every one of the 21 pages offers some claim.
+  assert.equal(new Set(d.entries.flatMap((x) => x.availableOn.map((a) => a.page))).size, 21);
+});
+
+test('evo: the check catches a name outside ER_EVENTS, ER_ANCHORS, ER_GRAPH_SERIES, ER_REGION_NAMES, a page outside the 21 and a missing layer', async () => {
+  const { EVO_REVEAL, checkEvoReveal, loadEvoRevealContext } = await import('./pedagogy-reveal.mjs');
+  const ctx = loadEvoRevealContext();
+  const bad = (f) => { const d = JSON.parse(readRoot(EVO_REVEAL.reveal)); f(d); return checkEvoReveal(d, ctx).join('\n'); };
+  assert.match(bad((d) => { d.entries[0].events.push('RunEnded'); }), /"RunEnded" is not in ER_EVENTS/);
+  assert.match(bad((d) => { d.entries[0].controls.push('wind-speed'); }), /"wind-speed" is not in ER_ANCHORS/);
+  assert.match(bad((d) => { d.entries.find((x) => x.read.some((r) => r.display === 'graph')).read.find((r) => r.display === 'graph').series.push('rain'); }), /"rain" is not in ER_GRAPH_SERIES/);
+  assert.match(bad((d) => { d.entries[0].read[0].at = ['zone-1']; }), /"zone-1" is not in ER_REGION_NAMES/);
+  assert.match(bad((d) => { d.entries[0].availableOn.push({ page: 'a11p1', offers: 'all' }); }), /a11p1 is not one of the 21/);
+  assert.match(bad((d) => { delete d.entries[0].layer; }), /is not events or state/);
+  assert.match(bad((d) => { d.entries[0].vary = [{ setting: 'rain', compare: [['Most'], ['Least']], together: false, either: false }]; }), /within-run and varies a setting/);
+});
+
+test('evo: a page lacking a display the entry reads offers it in part; a page lacking a setting it varies does not offer it', async () => {
+  const { deriveEvoAvailability } = await import('./pedagogy-reveal.mjs');
+  const pages = [{ page: 'p1', controls: [], displays: ['field'], settings: [] }, { page: 'p2', controls: [], displays: ['field', 'graph'], settings: ['rain'] }];
+  const entry = { vary: [], hold: [], read: [{ display: 'field' }, { display: 'graph' }], controls: [] };
+  assert.deepEqual(deriveEvoAvailability(entry, ['p1', 'p2'], pages), [{ page: 'p1', offers: 'part', missing: ['display graph'] }, { page: 'p2', offers: 'all' }]);
+  assert.deepEqual(deriveEvoAvailability({ ...entry, vary: [{ setting: 'rain' }] }, ['p1', 'p2'], pages), [{ page: 'p2', offers: 'all' }]);
+});

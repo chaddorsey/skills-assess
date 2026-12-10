@@ -63,3 +63,49 @@ env           = require 'environments/dam'
       ]
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/environments/dam.coffee lines=29-38
+    return agent instanceof FastPlant && agent.get('roots') is 1
+  action: (agent)->
+    water = agent.get('water')/10.0
+    pop_size_mod = agent.get 'population size modifier'
+    pop_size_mod = 0 if (water < 0.8)
+    distFrom90 = Math.max(0.9-water, 0.0)
+    dryness = Math.min(1.0, distFrom90/0.4)
+
+    # chance of survival is 1.0 at water > 0.9, 0.8 at water < 0.5, and decreases linearly between
+    agent.set 'chance of survival', (1 - (dryness * 0.2))
+```
+
+```coffee path=vendor.js lines=35248-35254
+  Agent.prototype._mutate = function() {
+    var currentVal, mutatedVal, trait, _i, _len, _ref, _results;
+    _ref = this.species.traits;
+    _results = [];
+    for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+      trait = _ref[_i];
+      if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {
+```
+
+```coffee path=interactives/models/dam-plants-rabbits.coffee lines=216-216
+      waterLevel = 11-Math.min(11, year)
+```
+
+```coffee path=interactives/environments/dam.coffee lines=23-23
+    trait = new Trait({name: 'roots', possibleValues: [agent.get('size')]})
+```
+
+```coffee path=vendor.js lines=35843-35851
+  BasicAnimal.prototype._getSurvivalChances = function() {
+    var basicPct, energy, energyPct;
+    if (this.get('is immortal')) {
+      return 1.0;
+    }
+    basicPct = BasicAnimal.__super__._getSurvivalChances.call(this);
+    energy = this.get('energy');
+    energyPct = 1 - Math.pow(1 - (energy / 100), 8);
+    return basicPct * energyPct;
+```

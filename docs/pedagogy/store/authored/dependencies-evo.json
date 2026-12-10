@@ -1,13 +1,257 @@
 {
- "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: which claims need which first; experiences; prerequisites. Plan 023 unit EC5. Empty-but-valid since unit EC2, which registered the curriculum's shape. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: which claims need which first; experiences. Plan 023, unit EC5. Every edge is order-only and inferred (none gates). PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
  "status": "PROPOSED",
  "sim": "evolution-readiness",
+ "claims": "docs/pedagogy/store/authored/claims-evo.json",
  "reviewed_by_owner": false,
- "experiences": [],
+ "experiences": [
+  {
+   "id": "EXP-E-ran",
+   "plain": "has run the model on the page: pressed Play and let it run until it stopped or was paused",
+   "detectable": "today",
+   "affordances": [
+    "play",
+    "pause"
+   ],
+   "shownBy": [
+    {
+     "kind": "event",
+     "name": "ModelStarted"
+    },
+    {
+     "kind": "event",
+     "name": "ModelStopped"
+    }
+   ],
+   "note": "Read by claims/experiences.ts ER_READERS (EC7): a closed run. Every claim with reveal conditions needs it; not written as an edge per claim."
+  }
+ ],
  "skills": [],
  "anyOf": [],
- "edges": [],
+ "edges": [
+  {
+   "id": "DE-E-01",
+   "from": "ST-E-002",
+   "to": "ST-E-001",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C2 requires K-LP-E-C1 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C2 requires K-LP-E-C1"
+   }
+  },
+  {
+   "id": "DE-E-02",
+   "from": "ST-E-005",
+   "to": "ST-E-002",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C3 requires K-LP-E-C2 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C3 requires K-LP-E-C2"
+   }
+  },
+  {
+   "id": "DE-E-03",
+   "from": "ST-E-027",
+   "to": "ST-E-005",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C4 requires K-LP-E-C3 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C4 requires K-LP-E-C3"
+   }
+  },
+  {
+   "id": "DE-E-04",
+   "from": "ST-E-012",
+   "to": "ST-E-010",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C6 requires K-LP-E-C5 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C6 requires K-LP-E-C5"
+   }
+  },
+  {
+   "id": "DE-E-05",
+   "from": "ST-E-014",
+   "to": "ST-E-012",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C7 requires K-LP-E-C6 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C7 requires K-LP-E-C6"
+   }
+  },
+  {
+   "id": "DE-E-06",
+   "from": "ST-E-019",
+   "to": "ST-E-014",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C9 requires K-LP-E-C7 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C9 requires K-LP-E-C7"
+   }
+  },
+  {
+   "id": "DE-E-07",
+   "from": "ST-E-019",
+   "to": "ST-E-013",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C9 requires K-LP-E-C8 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C9 requires K-LP-E-C8"
+   }
+  },
+  {
+   "id": "DE-E-08",
+   "from": "ST-E-019",
+   "to": "ST-E-010",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C9 requires K-LP-E-C5 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C9 requires K-LP-E-C5"
+   }
+  },
+  {
+   "id": "DE-E-09",
+   "from": "ST-E-021",
+   "to": "ST-E-019",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C10 requires K-LP-E-C9 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C10 requires K-LP-E-C9"
+   }
+  },
+  {
+   "id": "DE-E-10",
+   "from": "ST-E-033",
+   "to": "ST-E-005",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C12 requires K-LP-E-C3 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C12 requires K-LP-E-C3"
+   }
+  },
+  {
+   "id": "DE-E-11",
+   "from": "ST-E-033",
+   "to": "ST-E-014",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C12 requires K-LP-E-C7 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C12 requires K-LP-E-C7"
+   }
+  },
+  {
+   "id": "DE-E-12",
+   "from": "ST-E-039",
+   "to": "ST-E-033",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C13 requires K-LP-E-C12 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C13 requires K-LP-E-C12"
+   }
+  },
+  {
+   "id": "DE-E-13",
+   "from": "ST-E-042",
+   "to": "ST-E-014",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C14 requires K-LP-E-C7 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C14 requires K-LP-E-C7"
+   }
+  },
+  {
+   "id": "DE-E-14",
+   "from": "ST-E-042",
+   "to": "ST-E-019",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C14 requires K-LP-E-C9 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C14 requires K-LP-E-C9"
+   }
+  },
+  {
+   "id": "DE-E-15",
+   "from": "ST-E-030",
+   "to": "ST-E-031",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C15 requires K-LP-E-C11 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C15 requires K-LP-E-C11"
+   }
+  },
+  {
+   "id": "DE-E-16",
+   "from": "ST-E-031",
+   "to": "ST-E-001",
+   "kind": "conceptual",
+   "basis": "inferred",
+   "strength": "order-only",
+   "reasoning": "The learning-point edge K-LP-E-C11 requires K-LP-E-C1 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
+   "pushedDown": {
+    "lpEdge": "K-LP-E-C11 requires K-LP-E-C1"
+   }
+  }
+ ],
  "prerequisites": [],
  "needs": [],
- "learningPointEdges": []
+ "learningPointEdges": [
+  "K-LP-E-C2 requires K-LP-E-C1",
+  "K-LP-E-C3 requires K-LP-E-C2",
+  "K-LP-E-C4 requires K-LP-E-C3",
+  "K-LP-E-C6 requires K-LP-E-C5",
+  "K-LP-E-C7 requires K-LP-E-C6",
+  "K-LP-E-C9 requires K-LP-E-C7",
+  "K-LP-E-C9 requires K-LP-E-C8",
+  "K-LP-E-C9 requires K-LP-E-C5",
+  "K-LP-E-C10 requires K-LP-E-C9",
+  "K-LP-E-C12 requires K-LP-E-C3",
+  "K-LP-E-C12 requires K-LP-E-C7",
+  "K-LP-E-C13 requires K-LP-E-C12",
+  "K-LP-E-C14 requires K-LP-E-C7",
+  "K-LP-E-C14 requires K-LP-E-C9",
+  "K-LP-E-C15 requires K-LP-E-C11",
+  "K-LP-E-C11 requires K-LP-E-C1",
+  "K-LP-E-R1 requires K-LP-E-P2",
+  "K-LP-E-R1 requires K-LP-E-P1"
+ ],
+ "notPushedDown": [
+  {
+   "lpEdge": "K-LP-E-R1 requires K-LP-E-P2",
+   "why": "K-LP-E-P2 has no claim record (its statements are about entries)"
+  },
+  {
+   "lpEdge": "K-LP-E-R1 requires K-LP-E-P1",
+   "why": "K-LP-E-P1 has no claim record (its statements are about entries)"
+  }
+ ]
 }

@@ -222,3 +222,53 @@ test('the review sheets: identical bytes on two runs, one Owner line per claim a
 test('the sheets are new files, not one of the existing review sheets', () => {
   for (const s of Object.values(SIMS)) assert.ok(!['wildfire-statements.md', 'flood-statements.md'].includes(path.basename(s.sheet)));
 });
+
+// ---- Plan 023, unit EC5: Evolution Readiness's claim records (checkEvoClaims, renderEvoSheet) ----------------------
+test('evo: the committed claims-evo.json passes; one record or about entry per statement; every true or false one quoted from a saved input', async () => {
+  const { EVO_CLAIMS, EVO_BG9, EVO_BG9_FLAG, checkEvoClaims, loadEvoContext } = await import('./pedagogy-claims.mjs');
+  const ctx = loadEvoContext();
+  const d = JSON.parse(readRoot(EVO_CLAIMS.claims));
+  assert.deepEqual(checkEvoClaims(d, ctx), []);
+  assert.equal(d.claims.length + d.about.length, ctx.table.size);
+  assert.equal(ctx.table.size, 49);
+  for (const r of d.claims) {
+    assert.equal(r.reviewed_by_owner, false);
+    if (r.trueInModel === true || r.trueInModel === false) {
+      const x = r.truth.evidence.filter((e) => e.settles === 'model');
+      assert.ok(x.length > 0, r.id);
+      for (const e of x) {
+        assert.match(e.file, /^(docs\/sims\/evolution-readiness\/inputs\/|fixtures\/evolution-readiness\/)/);
+        assert.ok(readRoot(e.file).includes(e.quote), `${r.id}: ${e.quote}`);
+      }
+    } else assert.ok(r.truth.evidence.every((e) => e.settles === 'model-cannot-show'), r.id);
+  }
+  for (const id of EVO_BG9) assert.ok(d.claims.find((r) => r.id === id).flags.includes(EVO_BG9_FLAG), id);
+});
+
+test('evo: the check catches a quote not in its file, a file outside the inputs, a missing BG9 flag, a truth against the node, a missing statement and an owner mark', async () => {
+  const { EVO_CLAIMS, checkEvoClaims, loadEvoContext } = await import('./pedagogy-claims.mjs');
+  const ctx = loadEvoContext();
+  const bad = (f) => { const d = JSON.parse(readRoot(EVO_CLAIMS.claims)); f(d); return checkEvoClaims(d, ctx); };
+  has(bad((d) => { d.claims[0].truth.evidence[0].quote += ' and more'; }), /is not in docs\/sims\/evolution-readiness\/inputs\//);
+  has(bad((d) => { d.claims[0].truth.evidence.forEach((e) => { e.file = 'docs/pedagogy/store/lesson.json'; }); }), /is not under/);
+  has(bad((d) => { d.claims.find((r) => r.id === 'ST-E-042').flags = []; }), /ST-E-042 is a BG9 claim/);
+  has(bad((d) => { d.claims[0].trueInModel = false; }), /not listed in disagreementsWithEC4/);
+  has(bad((d) => { d.about.pop(); }), /appears 0 times/);
+  has(bad((d) => { d.claims[0].reviewed_by_owner = true; }), /reviewed_by_owner is not false/);
+  has(bad((d) => { d.claims[0].trueInModel = 'unknown'; }), /model-cannot-show/);
+  has(bad((d) => { d.claims[0].relation.causes = ['wind-speed']; }), /not in ER_SETTING_IDS/);
+});
+
+test('evo: the sheet has one Owner line per claim and one row per about entry, and two runs give identical bytes', async () => {
+  const { EVO_CLAIMS } = await import('./pedagogy-claims.mjs');
+  const a = mkdtempSync(path.join(tmpdir(), 'claims-evo-a-')), b = mkdtempSync(path.join(tmpdir(), 'claims-evo-b-'));
+  run({ outDir: a });
+  run({ outDir: b });
+  const name = path.basename(EVO_CLAIMS.sheet);
+  const x = readFileSync(path.join(a, name));
+  assert.deepEqual(x, readFileSync(path.join(b, name)));
+  assert.equal(x.toString(), readRoot(EVO_CLAIMS.sheet));
+  const d = JSON.parse(readRoot(EVO_CLAIMS.claims));
+  assert.equal((x.toString().match(/^- Owner: approve \| change:$/gm) || []).length, d.claims.length);
+  assert.equal((x.toString().match(/^\| ST-E-\d{3} \| [a-z-]+ \|.*\| \|$/gm) || []).length, d.about.length);
+});

@@ -125,3 +125,45 @@ env           = require 'environments/open'
       @_setProperty allGrass, "growth rate", 0.003
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/super-model-no-foxes.coffee lines=239-239
+      @_setProperty allRabbits, "chance of being seen", 0.001
+```
+
+```coffee path=interactives/models/super-model-no-foxes.coffee lines=198-199
+        if (@_hawksAreDead and !@_hawksRemoved) or (@_rabbitsAreDead and !@_rabbitsRemoved)
+          @_showEndMessage()
+```
+
+```coffee path=vendor.js lines=35843-35851
+  BasicAnimal.prototype._getSurvivalChances = function() {
+    var basicPct, energy, energyPct;
+    if (this.get('is immortal')) {
+      return 1.0;
+    }
+    basicPct = BasicAnimal.__super__._getSurvivalChances.call(this);
+    energy = this.get('energy');
+    energyPct = 1 - Math.pow(1 - (energy / 100), 8);
+    return basicPct * energyPct;
+```
+
+```coffee path=vendor.js lines=35630-35630
+  BasicAnimal.prototype._desireToMate = function() {
+```
+
+```coffee path=interactives/models/super-model-no-foxes.coffee lines=35-35
+          showRemoveButton: true
+```
+
+```coffee path=vendor.js lines=35574-35580
+  BasicAnimal.prototype._eatPrey = function(agent) {
+    var currEnergy, food;
+    food = agent.get('food');
+    currEnergy = this.get('energy');
+    this.set('energy', Math.min(this.get('max energy'), currEnergy + food));
+    agent.die();
+    this._hasEatenOnce = true;
+```

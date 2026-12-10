@@ -150,3 +150,20 @@ test('E2: ST-E ids, lesson:E: pages of the page table, and the reading bar', asy
   assert.match(checkEvoReading(st('Photosynthesis transforms sunlight.'), { questions: [] }).join('\n'), /mean readability index/);
   assert.match(checkEvoReading({ statements: [] }, { questions: [{ text: long }] }).join('\n'), /questions-evo\.json: 26 words/);
 });
+
+// Plan 023, unit EC5: six new lines name the -evo files, after the 23 lines before them, which print unchanged (the
+// first 21 equal the block docs/completion/023-EC2.md saved before EC2's first edit).
+test('EC5: the 21 old lines print as EC2 saved them; G1, G3, G2, G4, G6 and G8 lines name the -evo files, ok', async () => {
+  const { readFileSync } = await import('node:fs');
+  const r = spawnSync('node', [CHECK, '--list'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const lines = r.stdout.split('\n');
+  const ec2 = readFileSync(path.join(path.dirname(CHECK), '..', 'docs', 'completion', '023-EC2.md'), 'utf8').split('\n');
+  const start = ec2.indexOf('ok   P0 register covers every scanned URL');
+  assert.deepEqual(lines.slice(0, 21), ec2.slice(start, start + 21));
+  const evo = lines.slice(23, 29);
+  const want = ['ok   G1 claims-evo.json:', 'ok   G3 reveal-evo.json:', 'ok   G2 gaps-evo.json:', 'ok   G4 dependencies-evo.json:', 'ok   G6 claim-map-evo.ts:', 'ok   G8 claim-paths-evo.ts:'];
+  assert.equal(evo.length, want.length);
+  want.forEach((w, i) => assert.ok(evo[i].startsWith(w), `${evo[i]} starts with ${w}`));
+  assert.match(r.stdout, /pedagogy-check: 29 check\(s\) passed, 0 skipped/);
+});

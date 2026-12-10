@@ -81,3 +81,50 @@ env          = require 'environments/sunlight-field'
                       Click 'OK' and let's see what happens.", true
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/environments/sunlight-field.coffee lines=27-27
+    diff = Math.abs((11 - size) - sunlight)
+```
+
+```coffee path=vendor.js lines=35963-35966
+    if (season === 'winter' && !this.get('is immortal')) {
+      health = this.get('health');
+      this.set('health', health * 0.5);
+    }
+```
+
+```coffee path=interactives/environments/sunlight-field.coffee lines=52-54
+    agent.get('season') is "fall"
+  action: (agent) ->
+    agent.set 'is immortal', false
+```
+
+```coffee path=vendor.js lines=35951-35954
+      if (this.get('has flowers')) {
+        if (this.species.defs.IS_ANNUAL) {
+          if (season === "fall" && Math.random() < this.species.defs.CHANCE_OF_SEEDING) {
+            this.createSeeds();
+```
+
+```coffee path=interactives/environments/sunlight-field.coffee lines=38-40
+    agent.get('health') <= 0.99
+  action: (agent) ->
+    agent.set 'chance of flowering', 0
+```
+
+```coffee path=vendor.js lines=35239-35245
+  Agent.prototype._clone = function() {
+    var clone, prop;
+    clone = this.species.createAgent();
+    for (prop in this._props) {
+      clone.set(prop, this._props[prop]);
+    }
+    return clone;
+```
+
+```coffee path=interactives/models/field-three-plants-breed-true.coffee lines=17-17
+    plantSpecies.defs.CHANCE_OF_MUTATION = 0
+```

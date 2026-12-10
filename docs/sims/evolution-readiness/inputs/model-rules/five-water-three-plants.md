@@ -91,3 +91,37 @@ env          = require 'environments/water-flowerboxes'
           showMessage("Uh oh, one of your plants is wilted! Try to find the right environment for it using the Carry button.")
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/environments/water-flowerboxes.coffee lines=36-39
+    size  = agent.get 'root size'
+    water = agent.get 'water'
+    diff = Math.abs(size - (water*10))
+    health = 1 - (diff /  20)
+```
+
+```coffee path=vendor.js lines=35248-35254
+  Agent.prototype._mutate = function() {
+    var currentVal, mutatedVal, trait, _i, _len, _ref, _results;
+    _ref = this.species.traits;
+    _results = [];
+    for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+      trait = _ref[_i];
+      if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {
+```
+
+```coffee path=interactives/models/five-water-three-plants.coffee lines=52-52
+          type: ToolButton.CARRY_TOOL
+```
+
+```coffee path=interactives/environments/water-flowerboxes.coffee lines=39-40
+    health = 1 - (diff /  20)
+    agent.set 'health', health
+```
+
+```coffee path=interactives/models/five-water-three-plants.coffee lines=42-43
+            new Trait {name: "root size", default: 10}
+            new Trait {name: "size", default: 5}
+```

@@ -119,3 +119,29 @@ env          = require 'environments/sunlight-3-flowerboxes'
             showMessage "Each of your plants is in an environment that makes it healthy!\nHowever, some of your plants were dropped between flower boxes.\nIf you want to try again to make all six plants healthy, you can reset the model."
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/three-sunlight.coffee lines=142-147
+        if i < 5
+          child.set('size', 5)
+        else if i < 6
+          child.set('size', 4)
+        else if i < 7
+          child.set('size', 6)
+```
+
+```coffee path=vendor.js lines=35248-35254
+  Agent.prototype._mutate = function() {
+    var currentVal, mutatedVal, trait, _i, _len, _ref, _results;
+    _ref = this.species.traits;
+    _results = [];
+    for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+      trait = _ref[_i];
+      if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {
+```
+
+```coffee path=interactives/environments/sunlight-3-flowerboxes.coffee lines=41-41
+    flowers = agent.get('age') > agent.species.defs.MATURITY_AGE and agent.get('health') >= 0.99
+```

@@ -54,3 +54,40 @@ env           = require 'environments/grass-field'
         @showMessage 'The bunny died because it was not able to find enough food to live. Click Reset and try again!'
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/rabbit-controllable.coffee lines=153-153
+      if hunger > 99
+```
+
+```coffee path=interactives/models/rabbit-controllable.coffee lines=32-32
+    @rabbit.set('is immortal', true)
+```
+
+```coffee path=vendor.js lines=35599-35607
+  BasicAnimal.prototype._depleteEnergy = function() {
+    var behavior, currEnergy, rate;
+    currEnergy = this.get('energy');
+    rate = this.get('metabolism');
+    behavior = this.get('current behavior');
+    if (behavior === BasicAnimal.BEHAVIOR.HIDING) {
+      rate = rate / 2;
+    }
+    return this.set('energy', Math.max(0, currEnergy - rate));
+```
+
+```coffee path=interactives/models/rabbit-controllable.coffee lines=150-150
+      hunger = Math.round(100 - @rabbit.get('energy'))
+```
+
+```coffee path=vendor.js lines=35574-35580
+  BasicAnimal.prototype._eatPrey = function(agent) {
+    var currEnergy, food;
+    food = agent.get('food');
+    currEnergy = this.get('energy');
+    this.set('energy', Math.min(this.get('max energy'), currEnergy + food));
+    agent.die();
+    this._hasEatenOnce = true;
+```
