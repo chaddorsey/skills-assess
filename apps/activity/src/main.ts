@@ -50,6 +50,9 @@ import { mountOpenView, openStatementsOn } from "./features/open-statements";
 // Plan 021, unit OX4.
 import { openPagesEntry } from "./curricula/open-pages";
 import { mountNotebook, notebookColumn } from "./features/notebook";
+// Plan 025, unit SB-A.
+import { loadStoryboard } from "./storyboard/switch";
+import type { SimRunRecord } from "./features/run-record";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -431,6 +434,28 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     if (view && floodWords?.cards) floodWords.cards.bindQuestion(view.el);
     return view;
   });
+  // Plan 025, unit SB-A (docs/plans/2026-12-10-025-feat-storyboard-plan.md, SB-D1..D7): the storyboard, a full-page
+  // graph-paper notebook shared by every page of the curriculum (stored in localStorage under `storyboard:<curriculum
+  // id>`, never in the record), toggled by an icon at the upper right; only when the URL carries storyboard=1 on a page
+  // whose curriculum has a run-card face. Loaded on demand, so without the switch none of it exists. Until SB-B, SB-C
+  // and SB-D merge, cards, tiles, the annotator and the sources are the stand-ins in storyboard/placeholders.ts.
+  // Debug: __hazbot.storyboard.
+  const storyCurriculum = adapter.curriculum?.id ?? null;
+  if (storyCurriculum !== null && (adapter.runRecord as SimRunRecord | undefined)?.card.face) {
+    void loadStoryboard(search, () => Promise.all([import("./storyboard/shell"), import("./storyboard/placeholders")]))?.then(([shell, ph]) =>
+      shell.mountStoryboard({
+        search,
+        curriculum: storyCurriculum,
+        sources: ph.emptySources,
+        renderCard: ph.placeholderRenderCard,
+        renderDrawerItem: ph.placeholderRenderDrawerItem,
+        annotate: ph.placeholderAnnotate,
+        drawShapes: ph.placeholderDrawShapes,
+        word: (id) => shell.SHELL_WORDS[id] ?? id,
+        debug,
+      }),
+    );
+  }
   opening?.attach();
   contextReopen?.attach();
   // Plan 020, unit CX1, with CQ1: with question=1 and a band on this page, the re-open control moves beside the central
