@@ -161,9 +161,11 @@ test('EC5: the 21 old lines print as EC2 saved them; G1, G3, G2, G4, G6 and G8 l
   const ec2 = readFileSync(path.join(path.dirname(CHECK), '..', 'docs', 'completion', '023-EC2.md'), 'utf8').split('\n');
   const start = ec2.indexOf('ok   P0 register covers every scanned URL');
   assert.deepEqual(lines.slice(0, 21), ec2.slice(start, start + 21));
-  const evo = lines.slice(23, 29);
+  // Orchestrator, at the merge of EC5 after EC8 (was: lines.slice(23, 29), and 29 checks): EC8 added the line E8, so the
+  // six lines are found by their names, in order, wherever later units' lines put them.
+  const evo = lines.filter((l) => /^ok   G\d+ [a-z-]+-evo\.(json|ts):/.test(l)).slice(0, 6);
   const want = ['ok   G1 claims-evo.json:', 'ok   G3 reveal-evo.json:', 'ok   G2 gaps-evo.json:', 'ok   G4 dependencies-evo.json:', 'ok   G6 claim-map-evo.ts:', 'ok   G8 claim-paths-evo.ts:'];
   assert.equal(evo.length, want.length);
   want.forEach((w, i) => assert.ok(evo[i].startsWith(w), `${evo[i]} starts with ${w}`));
-  assert.match(r.stdout, /pedagogy-check: 29 check\(s\) passed, 0 skipped/);
+  assert.match(r.stdout, /pedagogy-check: \d+ check\(s\) passed, 0 skipped/);
 });

@@ -758,7 +758,19 @@ export const EVO_COMPARISONS = ['runs', 'within-run'];
 export const EVO_SETTING_CONTROLS = { rain: ['water-level-select', 'rain-ok'], dam: ['build-button', 'remove-button'], 'mountain-height': ['mountains1', 'mountains2', 'mountains3', 'mountains4', 'mountains5'], steering: ['up', 'left', 'right', 'down'] };
 const ER_CONTRACT = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness.ts')).href);
 const { ER_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/evolution-readiness-page-table.ts')).href);
+// Plan 023, orchestrator, after the session-2 merge of plan 022 (ccc32da4): layout.ts now imports
+// `@hazbot/sim-host/sims/evolution-readiness` (ER4's graph read and region locator), which plain Node cannot resolve
+// from a script (a workspace alias and extension-less TypeScript imports). Only the table of anchors per incarnation
+// is read here, so that one specifier is answered with a stub while layout.ts loads (was: a bare import of layout.ts).
+const { registerHooks } = await import('node:module');
+const simHostStub = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === '@hazbot/sim-host/sims/evolution-readiness') return { url: 'data:text/javascript,export const erGraphRead = null; export const erRegionLocator = null;', shortCircuit: true };
+    return nextResolve(specifier, context);
+  },
+});
 const { ER_ANCHORS_BY_MODEL } = await import(pathToFileURL(path.join(ROOT, 'apps/activity/src/sims/evolution-readiness/layout.ts')).href);
+simHostStub.deregister();
 
 export function evoPages(doc, readFile = readRoot) {
   const graph = Object.fromEntries(JSON.parse(readFile('apps/activity/src/sims/evolution-readiness/incarnations.json')).incarnations.map((i) => [i.id, i.graph]));

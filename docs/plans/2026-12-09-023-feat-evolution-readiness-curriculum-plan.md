@@ -452,6 +452,11 @@ guesses made during the work are appended here (BG13 onward), with the unit that
 | BG34 | (EC4; the note's BG29) `docs/pedagogy/review/central-questions-evo.md` is written by hand in the flood sheet's form (no generator writes it); `ST-E-041` was dropped by the author after round 1 and ids are not renumbered (49 statements, `ST-E-001` … `ST-E-050` without 041) | No generator; stable ids | `023-EC4.md` | — |
 | BG35 | (orchestrator) EC8 and EC10 are started once their dependencies of section 11 are met (EC4 and EC7 for EC8; EC7 for EC10), beside EC5, on the session-2 merge `ccc32da4`; EC6 and EC9 wait for EC5. The "immediately before EC9" merge is made again only if `evolution-readiness` has moved past `1394bfd8` by then | Section 11's dependency graph; the owner's "maximize capability and efficiency" | `docs/completion/023-QUEUE.md` | — |
 | BG36 | (EC10; the note's EC10-1 to EC10-6) The extractor uses only existing descriptors; completed runs follow plan 022's lifecycle and a run only paused is a pause item citable as a `runPoint`; setting dimensions are materials (organisms, seed type, rain), space (carrying, mountain, dam, steering), time (speed); no two statements compete (no node table with `competesWith`); the offer lists all 12 settings on every page; "the shared scorer" of the metric is `scorer.ts` (request builder and recorded scorer). `OFFERS` and `descriptors.ts` do not get the key (section 4), so an Evolution Readiness record can be extracted and scored but not weighed (`rate()` throws) or replayed (`replay()` stops at `OFFERS`); a test pins this | Section 4 and section 7 keep `descriptors.ts` and the dashboard closed | `docs/completion/023-EC10.md` | A later plan registers descriptors and offers; the pinning test then fails by design |
+| BG37 | (EC5; its note lists twelve) The five procedure and representation statements (`ST-E-003`, `044`, `050`; `009`, `025`) are `about` entries, not claims, and their claim kinds moved to `unclassified` (`about: procedure` / `representation`); 44 claims, 28 true, 16 false, none unknown; evidence items are `{source, file, quote, clone, settles}` quoting `model-rules/*.md` (68 quotations added, BG26) or `messages.json`; `ST-E-031`, `040`, `048` are true by the rules alone; the BG9 flag is on `ST-E-028`, `042`, `043`, `045`, `046`, `047`; reveal entries are mostly `within-run`; 16 dependency edges, all inferred and order-only; Evolution Readiness checks are new functions and new check lines (the 21 old lines unchanged); one BG12 edit: `curricula/evolution-readiness/index.test.ts` (`curriculumOfClaimsSim("evolution-readiness")` was null, is the curriculum) | The claims member names the simulation's claims | `docs/completion/023-EC5.md` | Records revised; kinds restored |
+| BG38 | (EC8; its note lists nine) "The common table supplies it" = `COMMON_SCAFFOLD_WORDS`, `NOTEBOOK_WORDS`, `CLAIM_CARD_WORDS`, so the `notebook` and `claimCards` lists are empty; one chip row per variable (12); **no gloss is written, because none of the eight scientist's words occurs in a statement, question or wording row**; the starter says "If I change …" with "go up / go down / stay the same"; five context decks (`er-i1` on a1p1, `er-i2` on a2p1, `er-i3` on a6p1, `er-i4` on a4p1, `er-open` on a10p1); `context.ts` and `glosses.ts` are generated; `questions.rows` is read through one cast in the curriculum's `index.ts`; `scripts/pedagogy-reading.mjs` reads all wording lists | The plan's "if and only if" gloss rule | `docs/completion/023-EC8.md` | Rows re-drafted |
+| BG39 | (orchestrator, from EC8's GAP 1) `apps/activity/src/evidence/question.ts` accepts a question's activity only as `a<n>` (`/^a\d+$/`), so the investigation ids `i1` … `i4` of section 2.1 are refused by the evidence record and no question band mounts. That file is shared runtime code outside section 7 and is not edited. In the curriculum's `questions` member (this plan's own `index.ts`) the investigations are keyed `a101` … `a104` (rows' `activity` and the page map), while the stores, the page table and the ids `CQ-E-i<n>` keep `i<n>`; EC9 makes this mapping | A shared-code edit outside section 7 is a bail-out; a key in this plan's own file is not | `023-EC8.md`, "GAP 1" | The owner allows the one-line regex edit (`/^(a\d+|i\d+)$/`); the mapping is removed |
+| BG40 | (orchestrator, from EC8's GAP 2) `apps/activity/src/features/question.ts` does not read the curriculum's `drafts`, so a PROPOSED question would show with `question=1` alone. That file is shared runtime code outside section 7 and is not edited. The curriculum's own `index.ts` leaves the `questions` member out unless the page URL carries `drafts=1` (decided once, at module load; present in Node, where there is no page), so no question text reaches a student without `drafts=1`; EC9 builds and tests this guard | The boundary "show content without `drafts=1`" must hold with no shared edit | `023-EC8.md`, "GAP 2" | The owner allows one `draftMembersRefusal` call in `mountQuestion`; the guard is removed |
+| BG41 | (orchestrator) After the session-2 merge, `scripts/pedagogy-reveal.mjs` answers `@hazbot/sim-host/sims/evolution-readiness` with a stub while it loads plan 022's `layout.ts` for the anchors table (plain Node cannot resolve that import since ER4); EC5's check-list test finds its six lines by name, not by position (EC8 added line E8) | Both failed only on the merged tree | this plan's commit after EC5's merge | — |
 
 ## 6. The interface with plan 022
 
@@ -539,6 +544,8 @@ claims-paths-table,affordances,questions,scaffold-wording,situations,glosses,che
 `*.test.mjs`, and `scripts/index.js`. Rule for every one: the per-curriculum map or list gains an entry; the
 `ST-F-` and `ST-[WX]-` tests gain `ST-E-`; nothing is removed; **the 21 lines `pedagogy-check.mjs --list`
 prints today are printed unchanged and `ok`**, and new lines are added for the Evolution Readiness files.
+
+**Added during the work (BG12, EC5):** `apps/activity/src/curricula/evolution-readiness/index.test.ts` is this plan's own; its `curriculumOfClaimsSim` assertion changed with the `claims` member.
 
 **Added during the work (BG23, EC3):** `scripts/pedagogy-gaps.mjs` (`SHORT` and `groups` gain `evolution-readiness`) and the regenerated `docs/pedagogy/GAPS.md`, `docs/pedagogy/CT-EVIDENCE-MATRIX.md`.
 
@@ -791,7 +798,7 @@ is a claim: the orchestrator re-runs the unit's tests before ticking.**
     `approved-statements-evo.json` exists.
   - Gates N, O, R1.
 
-### [ ] EC5 — claim records, reveal, dependencies, the map (Opus 5.5; no browser)
+### [x] EC5 — claim records, reveal, dependencies, the map (Opus 5.5; no browser)
 
 - **Files:** `authored/{claims-evo,reveal-evo,dependencies-evo,gaps-evo}.json`; `authored/claim-kinds.json`
   (gains the `ST-E-` entries); generated `claims/claim-map-evo.ts`, `claim-paths-evo.ts`,
@@ -835,7 +842,7 @@ fold, all stores PROPOSED and checked. Session 2 starts from the goal statement 
   sign wording in the `stagger` layout (a new test, `curricula/evolution-readiness/sign-fit.test.ts`;
   `sign-length.test.ts` UNEDITED); `"approved"` is `false` on every triad. Gates N, O, R1.
 
-### [ ] EC8 — the words of the scaffolding (Fable 5.2; no browser) · parallel with EC6
+### [x] EC8 — the words of the scaffolding (Fable 5.2; no browser) · parallel with EC6
 
 - **Files:** `authored/scaffold-wording-evo.json` (the row groups flood's file has that this curriculum
   uses: `questionWords`, `notebook`, `claimCards`, `prove`, `starters`, `context`, and the situations rows'
