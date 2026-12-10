@@ -32,9 +32,14 @@
 // ids (to split the 24 over several queue runs); HAZBOT_ER_AR_RUNS=<n> runs fewer than 20 (a smoke run; never with
 // WRITE). No vitest test writes the file; shell/after-reset-matrix.test.ts holds it to incarnations.json.
 //
-// HAZBOT_ER_AR_DIFF=<dir> (plan 027, unit AR2): also takes, per run, `ErGraphDiff.describe` of the recording page
-// right after the Reset press and of the replay page right after its load, and writes both to
-// <dir>/<id>-<run>-{recorded,replayed}.json for a run that is not exact (see e2e/er-after-reset-diff.ts).
+// HAZBOT_ER_AR_DIFF=<dir> (plan 027, unit AR2; with HAZBOT_ER_AR_ONLY=<k,k,...> to do only those runs): the
+// diagnostic. Per run it also takes `ErReplay.describePage(window)` (shell/replay.js: the object graph the checkpoint
+// walks, as data keyed by path, plus `#environment`'s children, the open message boxes, the generator states and the
+// state hash) on the recording page right after the Reset press and after each of the next episode's first
+// DIFF_TICKS steps, and on the replay page right after its load and after each of its first DIFF_TICKS steps; for a
+// run that is not exact (or every run, with HAZBOT_ER_AR_DIFF_ALL=1) it writes <dir>/<id>-<k>-recorded.json and
+// -replayed.json (`{"0": <description at tick 0>, "1": ..., ...}`) and <id>-<k>-record.json (the record).
+// e2e/er-replay-after-reset-diff.mjs compares the two files tick by tick with `ErReplay.diffGraphs`.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -176,8 +181,26 @@ function differenceOf(record: any, digest: string, r: Replayed): Difference {
   return null;
 }
 
-// `ErGraphDiff.describe` of the page's state now (AR2), as a JSON string; null where the shell has no such function.
-const DESCRIBE = `(function () { var w = window; if (!w.ErGraphDiff || !w.ErGraphDiff.describePage) return null; return JSON.stringify(w.ErGraphDiff.describePage(w)); })()`;
+// AR2: starts keeping `ErReplay.describePage` of this page, as JSON text by tick: now (tick 0) and after each of the
+// next DIFF_TICKS steps (run.js's step listeners; the count restarts at the first step seen).
+const DIFF_TICKS = 12;
+const DIFF_ALL = process.env.HAZBOT_ER_AR_DIFF_ALL === "1";
+const KEEP_GRAPHS = `(function () {
+  var w = window;
+  if (!w.ErReplay || !w.ErReplay.describePage) return false;
+  w.__erGraphs = { "0": JSON.stringify(w.ErReplay.describePage(w)) };
+  var n = 0;
+  if (!w.__erGraphsHooked && w.ErRun && w.ErRun.run && w.ErRun.run.onStep) {
+    w.__erGraphsHooked = true;
+    w.ErRun.run.onStep(function () {
+      if (!w.__erGraphs || n >= ${DIFF_TICKS}) return;
+      n += 1;
+      w.__erGraphs[String(n)] = JSON.stringify(w.ErReplay.describePage(w));
+    });
+  }
+  return true;
+})()`;
+const READ_GRAPHS = `(function () { var g = window.__erGraphs || {}; return "{" + Object.keys(g).map(function (k) { return JSON.stringify(k) + ":" + g[k]; }).join(",") + "}"; })()`;
 
 function writeMatrix(file: string, measured: Record<string, Entry>, build: string | null): void {
   const disk = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Matrix) : null;
@@ -217,7 +240,7 @@ test.describe("er-replay-after-reset: 20 after-Reset episodes per incarnation (p
         }
         const before = await f.evaluate(() => ({ tick: (window as any).hazbotRun.current().tick as number, running: Boolean((window as any).model.env._isRunning) }));
         await press(page, f, "reset");
-        const recordedGraph: string | null = DIFF_DIR ? await f.evaluate(DESCRIBE) : null;
+        if (DIFF_DIR) expect(await f.evaluate(KEEP_GRAPHS), "the shell has ErReplay.describePage").toBe(true);
         await runSteps(page, f, script!.second);
         await settle(f);
         const rec = await f.evaluate(() => {
@@ -229,18 +252,17 @@ test.describe("er-replay-after-reset: 20 after-Reset episodes per incarnation (p
         expect(rec.record.start.via, `${id} run ${k}: the record begins at a Reset`).toBe("reset");
 
         const fr = await open(replayPage, replaySrc(id), REPLAY_READY);
-        if (DIFF_DIR) await fr.evaluate(`window.__erAfterLoad = function () { window.__erGraph = ${DESCRIBE}; }`);
+        if (DIFF_DIR) await fr.evaluate(`window.__erAfterLoad = function () { ${KEEP_GRAPHS}; }`);
         const r = await replayIn(fr, rec.record);
         const difference = differenceOf(rec.record, rec.digest, r);
         entry.runs += 1;
         entry.resets.push([before.tick, before.running]);
         if (difference === null) entry.exact += 1;
         else entry.failures.push({ run: k, resetTick: before.tick, wasRunning: before.running, difference });
-        if (DIFF_DIR && difference !== null) {
-          const replayedGraph = (await fr.evaluate(() => (window as any).__erGraph ?? null)) as string | null;
-          if (recordedGraph) writeFileSync(path.join(DIFF_DIR, `${id}-${k}-recorded.json`), recordedGraph);
-          if (replayedGraph) writeFileSync(path.join(DIFF_DIR, `${id}-${k}-replayed.json`), replayedGraph);
-          writeFileSync(path.join(DIFF_DIR, `${id}-${k}-record.json`), JSON.stringify(rec.record));
+        if (DIFF_DIR && (difference !== null || DIFF_ALL)) {
+          writeFileSync(path.join(DIFF_DIR, `${id}-${k}-recorded.json`), (await f.evaluate(READ_GRAPHS)) as string);
+          writeFileSync(path.join(DIFF_DIR, `${id}-${k}-replayed.json`), (await fr.evaluate(READ_GRAPHS)) as string);
+          writeFileSync(path.join(DIFF_DIR, `${id}-${k}-record.json`), JSON.stringify({ resetTick: before.tick, wasRunning: before.running, difference, record: rec.record }));
         }
         console.log(
           `[er-after-reset] ${id} ${JSON.stringify({ run: k, resetTick: before.tick, wasRunning: before.running, exact: difference === null, difference, ticks: rec.record.ticks, inputs: rec.record.inputs.length, leftover: rec.record.start.leftover ? Object.keys(rec.record.start.leftover) : [] })}`,

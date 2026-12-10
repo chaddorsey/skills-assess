@@ -155,7 +155,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
   error, never on a verdict); the file lists 24 ids, each with a count from 0 to 20; `027-AR1.md` holds the table and
   says, per failing id, whether the failures gather at particular Reset points (running or paused; tick ranges).
 
-### [ ] AR2 — find what differs
+### [x] AR2 — find what differs
 
 - **Do:** a snapshot diff: `diffGraphs(a, b)` beside the checkpoint code, returning the paths (from a root, by
   property name) at which two object-graph snapshots differ, with both values; a unit test of it on hand-made graphs.
