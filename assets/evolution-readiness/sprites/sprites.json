@@ -518,6 +518,36 @@
    "w": 100,
    "h": 190
   },
+  "button-rabbit-white.png": {
+   "sha256": "6777dc4bc317758e4db5ea9e4555c30e5ad57d5e5f092f495b074791500729db",
+   "group": "agents",
+   "w": 105,
+   "h": 82
+  },
+  "button-rabbit-brown.png": {
+   "sha256": "8158505b8f9f4e6cd955319d1c1468310f93639f83aee5154af982c78b0f2cb6",
+   "group": "agents",
+   "w": 105,
+   "h": 82
+  },
+  "button-rabbit-small.png": {
+   "sha256": "b59e86398f8d90cdf840ffb362998531711a6095765d019bafa40e1cf57e81ab",
+   "group": "agents",
+   "w": 100,
+   "h": 78
+  },
+  "button-hawk.png": {
+   "sha256": "5e1c8bae3378011d3bbdf1f71ec82c8bbbc89e42cee324a14bbfd60295a1e970",
+   "group": "agents",
+   "w": 272,
+   "h": 134
+  },
+  "button-fox.png": {
+   "sha256": "5132b09e3bfb2e140f30749cad85b4521ec7747b225623701875933f225083a6",
+   "group": "agents",
+   "w": 132,
+   "h": 82
+  },
   "snow-0.png": {
    "sha256": "0cd21655d0e76a2c88784a48186d8cb082aa941c301ccfc172954b220a5fa1a6",
    "group": "environments",

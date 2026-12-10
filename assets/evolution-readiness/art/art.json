@@ -1029,6 +1029,74 @@
    }
   },
   {
+   "id": "button-rabbit-white",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 105,
+   "h": 82,
+   "params": {
+    "fur": "#fbfbf8",
+    "shade": "#cfd3d6",
+    "belly": "#ffffff"
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
+   "id": "button-rabbit-brown",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 105,
+   "h": 82,
+   "params": {
+    "fur": "#b98a5e",
+    "shade": "#8a5f3c",
+    "belly": "#f3e3cf"
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
+   "id": "button-rabbit-small",
+   "group": "agents",
+   "source": "rabbit.svg",
+   "w": 100,
+   "h": 78,
+   "params": {
+    "fur": "#d2a777",
+    "shade": "#a57a4c",
+    "belly": "#f6e7d2",
+    "build": 1
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
+   "id": "button-hawk",
+   "group": "agents",
+   "source": "hawk.svg",
+   "w": 272,
+   "h": 134,
+   "params": {
+    "body": "#a9673c",
+    "wing": "#8a4f2c",
+    "tip": "#5c3320",
+    "head": "#c98a57"
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
+   "id": "button-fox",
+   "group": "agents",
+   "source": "fox.svg",
+   "w": 132,
+   "h": 82,
+   "params": {
+    "fur": "#e8792b",
+    "shade": "#b9541a",
+    "belly": "#fff4e6",
+    "sock": "#4a3228"
+   },
+   "extra": "a static picture for an add button: the animated id's first frame (plan 022 section 13)"
+  },
+  {
    "id": "snow-0",
    "source": "snow.svg",
    "w": 450,
@@ -1662,5 +1730,6 @@
    },
    "group": "environments"
   }
- ]
+ ],
+ "about": "Plan 022 (K12, section 7.3): every art id, its source, parameters, pixel size and frames. group agents = 7.3 A and B (80 ids) plus the entries marked `extra`; group environments = 7.3 C (46 ids). Rendered by scripts/er-art.mjs."
 }
