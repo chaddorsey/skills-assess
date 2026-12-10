@@ -58,7 +58,7 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
     slides: [
       {"id":"i4-1","title":"W-CX-i4-1-title","alt":"W-CX-i4-1-alt","sentences":["W-CX-i4-1-body-1","W-CX-i4-1-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-1.jpg"]}},
       {"id":"i4-2","title":"W-CX-i4-2-title","alt":"W-CX-i4-2-alt","sentences":["W-CX-i4-2-body-1","W-CX-i4-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-2.jpg"]}},
-      {"id":"i4-3","title":"W-CX-i4-3-title","alt":"W-CX-i4-3-alt","sentences":["W-CX-i4-3-body-1","W-CX-i4-3-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-3.jpg"]}},
+      {"id":"i4-3","title":"W-CX-i4-3-title","alt":"W-CX-i4-3-alt","sentences":["W-CX-i4-3-body-1","W-CX-i4-3-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-3-field.jpg","/context/evolution-readiness/i4-3-graph.jpg"]}},
     ],
     question: "i4",
     reopenOn: ["a4p1","a4p2","a8p1","a8p2","a9p2"],

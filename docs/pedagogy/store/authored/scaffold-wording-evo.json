@@ -1410,11 +1410,11 @@
    "id": "W-CX-i4-3-alt",
    "section": "W-CX",
    "where": "The alt text of the picture on context slide i4-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-i4 (page a4p1), slide 3.",
-   "a": "\"A snowy field with grass, rabbits and hawks. Beside it, a graph counts the white rabbits and the brown rabbits.\"",
+   "a": "\"Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.\"",
    "b": "",
-   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture (apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC.md).",
+   "source": "Drafted for plan 028, unit PIC (Claude Opus), after looking at the picture; rewritten when the picture became a pair after the owner rejected the first still (2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md, \"Third reading\", PIC-i4-3: \"reject: re-capture (the graph gave away the result)\"). Sources: apps/activity/public/context/SOURCES.md, \"Evolution Readiness\".",
    "flag": "label",
-   "text": "A snowy field with grass, rabbits and hawks. Beside it, a graph counts the white rabbits and the brown rabbits.",
+   "text": "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.",
    "parts": [],
    "status": "draft"
   },
@@ -1814,7 +1814,8 @@
      "picture": {
       "source": "model",
       "images": [
-       "/context/evolution-readiness/i4-3.jpg"
+       "/context/evolution-readiness/i4-3-field.jpg",
+       "/context/evolution-readiness/i4-3-graph.jpg"
       ]
      }
     }

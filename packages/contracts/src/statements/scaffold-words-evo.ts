@@ -146,7 +146,7 @@ export const EVO_CONTEXT_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CX-i4-3-title","status":"draft","text":"Many years","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-i4-3-body-1","status":"draft","text":"These models run for many years.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-i4-3-body-2","status":"draft","text":"Watch what happens to the living things as the years go by.","parts":[],"statement":null,"placeConfirmed":false},
-  {"id":"W-CX-i4-3-alt","status":"draft","text":"A snowy field with grass, rabbits and hawks. Beside it, a graph counts the white rabbits and the brown rabbits.","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CX-i4-3-alt","status":"draft","text":"Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-1-title","status":"draft","text":"Your own test","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-1-body-1","status":"draft","text":"Here you choose what to test.","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CX-open-1-body-2","status":"draft","text":"You can add grass, rabbits and hawks. One page has foxes too.","parts":[],"statement":null,"placeConfirmed":false},

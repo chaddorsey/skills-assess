@@ -162,8 +162,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-i4-3-title`: "Many years"
 - `W-CX-i4-3-body-1`: "These models run for many years."
 - `W-CX-i4-3-body-2`: "Watch what happens to the living things as the years go by."
-- **Picture:** `/context/evolution-readiness/i4-3.jpg` (a still of the model).
-- `W-CX-i4-3-alt` (alt text): "A snowy field with grass, rabbits and hawks. Beside it, a graph counts the white rabbits and the brown rabbits."
+- **Picture:** `/context/evolution-readiness/i4-3-field.jpg` and `/context/evolution-readiness/i4-3-graph.jpg` (a still of the model).
+- `W-CX-i4-3-alt` (alt text): "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start."
 - **Owner:**
 
 ---

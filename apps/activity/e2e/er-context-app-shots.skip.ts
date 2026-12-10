@@ -11,7 +11,7 @@ import { ER_CONTEXT_DECKS } from "../src/curricula/evolution-readiness/context";
 import { expect, test } from "../../../tools/e2e/fixtures";
 
 const OUT = join(process.cwd(), "../../docs/completion/028-PIC-shots");
-const SHOT: Record<string, string> = { "er-i1": "i1-3", "er-i2": "i2-3", "er-i3": "i3-1", "er-i4": "i4-2", "er-open": "open-2" };
+const SHOT: Record<string, string> = { "er-i1": "i1-3", "er-i2": "i2-3", "er-i3": "i3-1", "er-i4": "i4-3", "er-open": "open-2" };
 
 test.beforeAll(() => mkdirSync(OUT, { recursive: true }));
 

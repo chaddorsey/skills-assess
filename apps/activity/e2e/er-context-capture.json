@@ -96,8 +96,15 @@
     },
     {
       "slide": "i4-3", "page": "a9p2",
-      "what": "the snow model: Grass, Rabbits, Hawks, Play, Pause at tick 60: rabbits and hawks on the snowy field, with the graph's first lines (white and brown rabbits)",
-      "steps": [["tap", "add-grass"], ["tap", "add-rabbits"], ["tap", "add-hawks"], ["tap", "play"], ["until", "hazbotRun.current().tick >= 60"], ["tap", "pause"], ["shot", "i4-3.jpg", "stage"]]
+      "what": "a pair from one run of the snow model (the owner rejected the first still, 2026-12-10: its graph already showed the brown rabbits falling): Grass, Rabbits, Hawks, Play, Pause at tick 1-2 while the white and brown counts are still equal (15 and 15; checked) and cut the graph; then Play, Pause at tick 20 and cut the field (rabbits grown big enough to see, two hawks)",
+      "steps": [
+        ["tap", "add-grass"], ["tap", "add-rabbits"], ["tap", "add-hawks"], ["tap", "play"],
+        ["until", "hazbotRun.current().tick >= 1"], ["tap", "pause"],
+        ["until", "model.countRabbits()[0] === model.countRabbits()[1]", 2000],
+        ["shot", "i4-3-graph.jpg", "graph"],
+        ["tap", "play"], ["until", "hazbotRun.current().tick >= 20"], ["tap", "pause"],
+        ["shot", "i4-3-field.jpg", "field"]
+      ]
     },
     {
       "slide": "open-1", "page": "a10p1",
