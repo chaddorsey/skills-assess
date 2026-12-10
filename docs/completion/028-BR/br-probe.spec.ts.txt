@@ -1,0 +1,40 @@
+// Exploration only (not committed): open evo pages with switch sets, screenshot, dump refusals and mounted handles.
+import { mkdirSync, writeFileSync } from "node:fs";
+import type { Page } from "@playwright/test";
+import { test } from "../../../tools/e2e/fixtures";
+
+const SHOTS = new URL("../../../docs/completion/028-BR-shots/", import.meta.url);
+const OUT = process.env.BR_OUT ?? "/tmp/br-probe";
+const SIM = '[data-testid="sim-frame"]';
+const BASE = "drafts=1&question=1&starters=1&glosses=1&claims=1&statements=1&facts=1&tiers=1&situations=1";
+const CASES: Array<[string, string]> = (process.env.BR_CASES ?? "").split("|").filter(Boolean).map((c) => c.split("=>") as [string, string]);
+
+async function dump(page: Page, name: string) {
+  const d = await page.evaluate(() => {
+    const h = (window as any).__hazbot ?? {};
+    const refused: Record<string, unknown> = {};
+    for (const k of Object.keys(h)) if (/Refused$/.test(k)) refused[k] = h[k];
+    const root = document.querySelector<HTMLElement>(".surface, [data-testid=surface]") ?? document.body;
+    const ids = [...new Set([...document.querySelectorAll("[data-testid]")].map((e) => (e as HTMLElement).dataset.testid))];
+    return { keys: Object.keys(h), refused, dataset: { ...(document.querySelector<HTMLElement>("[data-statements],[data-words]")?.dataset ?? {}) }, ids, rootClass: root.className };
+  });
+  writeFileSync(`${OUT}/${name}.json`, JSON.stringify(d, null, 1));
+  await page.screenshot({ path: new URL(`${name}.png`, SHOTS).pathname });
+}
+
+test.use({ viewport: { width: 1440, height: 900 } });
+
+for (const [name, url] of CASES) {
+  test(`probe ${name}`, async ({ page }) => {
+    test.setTimeout(300_000);
+    mkdirSync(OUT, { recursive: true });
+    mkdirSync(SHOTS, { recursive: true });
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.goto(url.replace("BASE", BASE));
+    await page.frameLocator(SIM).locator('[data-testid="reset"]').waitFor({ state: "attached", timeout: 180_000 }).catch(() => errors.push("no reset in frame"));
+    await page.waitForTimeout(4000);
+    await dump(page, name);
+    writeFileSync(`${OUT}/${name}.errors.json`, JSON.stringify(errors));
+  });
+}
