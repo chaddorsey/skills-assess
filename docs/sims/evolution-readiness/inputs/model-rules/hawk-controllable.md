@@ -4,10 +4,10 @@ What the pinned model source says this incarnation does, with the lines quoted. 
 
 ## Where it lives
 
-- Model: `interactives/models/hawk-controllable.coffee` (208 lines). Page: `interactives/hawk-controllable.jade`.
+- Model: `interactives/models/hawk-controllable.coffee` (215 lines). Page: `interactives/hawk-controllable.jade`.
 - Species and environment files the page loads: `interactives/species/fast-plants-roots.coffee`, `interactives/species/white-brown-rabbits.coffee`, `interactives/species/hawks.coffee`, `interactives/species/plus-one.coffee`, `interactives/environments/snow.coffee`.
 - Species traits and environment grids as data: `fixtures/evolution-readiness/species.json`, `fixtures/evolution-readiness/environments.json`.
-- Clone: pin `867018e` plus plan 022's one patch (`0001-no-own-logging.patch`; it removes the model's own logging).
+- Clone: pin `867018e` plus the five-patch series (`0001-no-own-logging.patch` removes the model's own logging; `0005-hawk-timers-by-step.patch`, plan 025 RP2, makes this model's two timers counts of model steps: the wings return to 0 four steps after a strike, a "+1" dies 18 steps after it was created).
 
 ## What the model switches on
 
@@ -46,11 +46,11 @@ env           = require 'environments/snow'
       if (whiteRabbits + brownRabbits) < 15 && Math.random() < 0.4
 ```
 
-```coffee path=interactives/models/hawk-controllable.coffee lines=171-171
+```coffee path=interactives/models/hawk-controllable.coffee lines=181-181
         if color is 'brown' or ExtMath.flip() is 1
 ```
 
-```coffee path=interactives/models/hawk-controllable.coffee lines=189-197
+```coffee path=interactives/models/hawk-controllable.coffee lines=197-205
     Events.addEventListener Environment.EVENTS.STEP, =>
       t = Math.floor(@env.date * Environment.DEFAULT_RUN_LOOP_DELAY / 1000) # this will calculate seconds at default speed
       if t >= 20 or @_numRabbits() is 0
@@ -66,6 +66,6 @@ env           = require 'environments/snow'
 
 Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
 
-```coffee path=interactives/models/hawk-controllable.coffee lines=171-171
+```coffee path=interactives/models/hawk-controllable.coffee lines=181-181
         if color is 'brown' or ExtMath.flip() is 1
 ```
