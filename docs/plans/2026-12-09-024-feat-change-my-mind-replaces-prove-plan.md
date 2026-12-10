@@ -188,3 +188,27 @@ Every other item takes its best guess. The items are on the decisions page (`rev
 - **CM2**, Change my mind:
   - reload restores the session;
   - the responder port takes model-written words, with no gating.
+
+## Round 4 built and merged (2026-12-09)
+
+- **AP4** (`docs/completion/024-AP4.md`):
+  - the W-CM rows and the wildfire row `W-EN-W-row2-ask-a2p4` are approved;
+  - flood's profile now has `cmm=1` in place of `prove=1`, plus `tour=1`;
+  - FR-a4p7 is a second caption line at a4p5's Levees step, which needed a small change in `tour-captions.ts`;
+  - the sweep made named edits in six specs.
+- **CM2** (`docs/completion/024-CM2.md`):
+  - a reload restores the session (`cmmRestorable`, `restoreTable`), writing nothing until the student acts;
+  - the responder port takes `{ move, text? }` with no gating, and `cmm-turn` gains `said`;
+  - cm2b fixed a race in the cm2-reload spec. No product change.
+- **Orchestrator:** a named edit to the g9 Lab test (`drafts=1`, AP4's finding 3).
+- **Measured on flood-engine with AP4 and CM2 merged:**
+  - every pedagogy check, tsc and test:scripts pass (316);
+  - activity vitest 4368 passed, 23 skipped;
+  - replay `63b903c0…` and H2 `cdd032f3…`, both equal to the pins.
+- **Browser:** queue `r4` passed 8 of 9 specs, and cm2-reload passed after cm2b.
+
+**Open for the owner (best guesses in force):**
+- the two-line Levees caption shows for about 3–4 s (leave the tour timing);
+- the caption says "press Levees" but the button reads "Levee" (approved words kept);
+- after a reload the table stands about 80 px to the right (accept);
+- the sign keeps the approved words (CM-Q3 read as chat only).
