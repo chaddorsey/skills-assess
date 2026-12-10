@@ -18,7 +18,8 @@ import { EVO_SCAFFOLD_WORDS, type EvidenceEntry } from "@hazbot/contracts";
 import { isRunRecordMember } from "@hazbot/sim-host";
 import { ER_RECORD_FORMAT, type ErModelState, type ErRunRead, type ErRunRecord } from "@hazbot/sim-host/sims/evolution-readiness";
 import { describe, expect, it } from "vitest";
-import { NOT_REPRODUCIBLE, REPLAY_PIECE_FORMAT } from "../../evidence/saved";
+import { NOT_REPRODUCIBLE, REPLAY_PIECE_FORMAT, itemOf } from "../../evidence/saved";
+import { momentStateOf } from "../../features/saved-runs";
 import type { RunFacts, RunPieceCommon } from "../../evidence/run-record";
 import { erStreamRecord } from "../../curricula/evolution-readiness/streams.testkit";
 import incarnations from "./incarnations.json";
@@ -338,5 +339,27 @@ describe("the card's lines (BG2) and the replay view", () => {
     const d = erReplayView.display({ model: "dam-plants-rabbits" } as ErRunRead, null);
     expect(d?.controls.shown).toEqual([...ER_ANCHORS_BY_MODEL["dam-plants-rabbits"]]);
     expect(d?.settings).toEqual({ model: "dam-plants-rabbits" });
+  });
+  // Unit RP8, the owner's two decisions of 2026-12-10 (docs/completion/025-RP8.md).
+  it("RP8: the shelf identifies a run by ModelStarted and a moment by ModelStopped; a moment's state is the stop entry's reading", () => {
+    const at = { at: 0, rung: "a10p1" };
+    const entries = [
+      { kind: "session", seq: 1, sessionId: "s1", ...at },
+      { kind: "student-event", seq: 2, name: "ModelStarted", data: {}, ...at },
+      { kind: "student-event", seq: 3, name: "ModelStopped", data: { by: "student", state: stateOf("super-model-no-foxes", { rabbits: 86 }) }, ...at },
+      { kind: "student-event", seq: 4, name: "ModelReset", data: {}, ...at },
+    ] as unknown as EvidenceEntry[];
+    expect(itemOf(entries, 2)).toMatchObject({ item: "run:s1:2", itemKind: "run", page: "a10p1" });
+    expect(itemOf(entries, 2, 3)).toMatchObject({ item: "moment:s1:2:3", itemKind: "moment" });
+    expect(itemOf(entries, 2, 4)).toBeNull();
+    expect(itemOf(entries, 3)).toBeNull();
+    const state = momentStateOf(erRunRecord, (entries[2] as { data?: unknown }).data);
+    expect(state).toEqual(stateOf("super-model-no-foxes", { rabbits: 86 }));
+    expect(erReadingOf(state)?.counts).toEqual([["rabbits", 86]]);
+    // A stop logged before BG3 carries no reading; a member without `momentState` (every other simulation's) gives none.
+    expect(momentStateOf(erRunRecord, { by: "student" })).toBeNull();
+    const { momentState: _m, ...other } = erRunRecord;
+    expect(momentStateOf(other, (entries[2] as { data?: unknown }).data)).toBeNull();
+    expect(momentStateOf(null, {})).toBeNull();
   });
 });

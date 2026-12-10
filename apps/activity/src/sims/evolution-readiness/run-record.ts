@@ -294,7 +294,10 @@ export function erOutcomeWords(o: ErReading, search: string = pageSearch()): str
 
 // ---- The member --------------------------------------------------------------------------------------------------
 
-export const erRunRecord: SimRunRecord<ErRunRead, ErReplayPiece, ErRunRecord> = {
+export const erRunRecord: SimRunRecord<ErRunRead, ErReplayPiece, ErRunRecord> & { readonly momentState: (stopData: unknown) => ErModelState | null } = {
+  // Unit RP8 (the owner's decision of 2026-12-10): a saved moment's `state` piece is the reading its `ModelStopped`
+  // entry carries (BG3), read by features/saved-runs.ts `momentStateOf`; null for a stop logged before BG3.
+  momentState: (stopData) => toErModelState(isObj(stopData) ? stopData.state : null),
   reproducibility: (f) => erReproducibility(f),
   piece(run, common) {
     const { state: _state, ...record } = run;

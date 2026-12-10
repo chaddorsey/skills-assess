@@ -89,6 +89,9 @@ export interface ErPage extends SimPage {
 // ModelLoaded 0 and "setup"; shell/log.js documents the rules). Both are additive and optional: a
 // stream without them stays valid. FieldPressed was appended to ER_EVENTS, which held twelve events
 // before (ModelLoaded … MessageClosed, the same order).
+// Plan 025, unit RP8 (BG3): ModelStarted, ModelStopped and ModelReset data may also carry `state`, the shell's
+// `hazbotRun.modelState()` at that point ({format, model, date, season, counts, settings, running}; a reset's is read
+// before the library clears the field). Additive and optional, as `tick` and `phase` are.
 export const ER_EVENTS = [
   "ModelLoaded",
   "ModelStarted",

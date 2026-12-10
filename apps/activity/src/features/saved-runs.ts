@@ -459,6 +459,14 @@ export async function replayPieceOf(
   return { piece, status };
 }
 
+// Plan 025, unit RP8: the state reading a moment is saved with, from its stop entry's data, by the member's optional
+// `momentState` (read structurally: evidence/run-record.ts is not edited; only Evolution Readiness's member has one,
+// sims/evolution-readiness/run-record.ts). Null for a member without it, or when the data carries no reading.
+export function momentStateOf(member: SimRunRecord | null, stopData: unknown): unknown {
+  const read = (member as { readonly momentState?: unknown } | null)?.momentState;
+  return typeof read === "function" ? ((read as (d: unknown) => unknown)(stopData) ?? null) : null;
+}
+
 // Plan 019, unit N3: the live page's display state during the run (evidence/run-record.ts `RunDisplayState`), by
 // the simulation's member from the run read at the save and the run hook's view read; null without the member's
 // `replayView`, without a read, or when it throws. Kept on the `replay` piece as its optional last field: the piece is
@@ -1227,7 +1235,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     const { held, heldMoment } = src;
     const heldPicture = kind === "moment" ? (heldMoment?.pausedSeq === pausedSeq ? heldMoment.picture : null) : held?.startedSeq === target.startedSeq ? held.picture : null;
     const picturePromise: Promise<string | null> = heldPicture !== null || runEnded ? Promise.resolve(heldPicture) : takePicture(src);
-    const state = kind === "run" && held?.startedSeq === target.startedSeq ? held.state : null;
+    // Plan 025, unit RP8 (the owner's decision of 2026-12-10, docs/completion/025-RP8.md): a moment has a `state`
+    // piece when the simulation's member reads one from the stop entry's data (`momentStateOf`); no other member
+    // does, so flood's, wildfire's and the Lab's moments keep the pieces they had.
+    const stopData = pausedSeq === null ? null : (entries.find((e) => e.seq === pausedSeq) as { data?: unknown } | undefined)?.data;
+    const state = kind === "run" ? (held?.startedSeq === target.startedSeq ? held.state : null) : momentStateOf(member, stopData);
     // The run's record and model state, read at the press (V7).
     const runRead = run ? run.read() : null;
     const build = run ? run.build() : null;

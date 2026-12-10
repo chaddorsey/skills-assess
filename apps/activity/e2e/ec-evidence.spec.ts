@@ -35,6 +35,7 @@ const LOAD_MS = 180_000;
 const SEEK_MS = 150_000;
 const A10P1 = "/?sim=evolution-readiness&page=a10p1&claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1&attach=1";
 const A5P1 = "/?sim=evolution-readiness&page=a5p1&facts=1&drafts=1";
+const A2P1 = "/?sim=evolution-readiness&page=a2p1&facts=1&drafts=1";
 // run-record.ts ER_NOT_REPRODUCIBLE.afterResetNone (BG8).
 const AFTER_RESET_NONE = "this model's runs do not replay exactly after a reset";
 const T0 = Date.now();
@@ -343,6 +344,46 @@ test("a5p1 (no checkpoints): a seek backward in the film reloads the replay page
   expect(after).not.toEqual(before);
   expect(status.tick).toBe(forward);
   expect(status.failures).toEqual([]);
+  await page.getByTestId("replay-close").click({ timeout: 30_000 });
+  await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
+  expect(errors).toEqual([]);
+  expect(networkGuard.violations).toEqual([]);
+});
+
+// The a2p1 finding (docs/completion/025-RP8.md): a run recorded through the activity page (its frame scaled otherwise
+// than a standalone replay page) with presses on the field did not replay before shell/replay.js `withFieldRect`.
+test("a2p1 (field presses, recorded in the activity page's scaled frame): the saved moment opens in the film and its check says exact", async ({ page, networkGuard }) => {
+  test.setTimeout(600_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const { sim, frame } = await boot(page, A2P1);
+  // Two seeds from the first add button (er-replay-inputs.ts's field-three-plants-breed-true), in the model's coordinates.
+  await sim.locator('[data-testid="add-seeds-1"]').click();
+  const canvas = sim.locator("#environment canvas").first();
+  const box = (await canvas.boundingBox())!;
+  const size = await frame.evaluate(() => ({ w: (window as any).model.env.width as number, h: (window as any).model.env.height as number }));
+  const s = box.width / size.w;
+  for (const [fx, fy] of [[0.2, 0.5], [0.3, 0.6]] as const) {
+    const before = (await events(page, "OrganismsAdded")).length;
+    await canvas.click({ position: { x: fx * size.w * s, y: fy * size.h * s } });
+    await expect.poll(async () => (await events(page, "OrganismsAdded")).length, { timeout: 30_000 }).toBe(before + 1);
+  }
+  const started = await press(page, sim, "play", "ModelStarted");
+  await waitTick(frame, 45);
+  const stopped = await press(page, sim, "pause", "ModelStopped");
+  console.log("RP8-A2P1-STOP", JSON.stringify(stopped));
+  expect(stopped.data.by).toBe("student");
+  const saved = await saveMoment(page, stopped.seq);
+  expect(saved).toMatchObject({ itemKind: "moment", startedSeq: started.seq, reproducible: true });
+  expect([...saved.pieces].sort()).toEqual(["picture", "replay", "state"]);
+  const scale = await frame.evaluate(() => {
+    const el = document.querySelector("#environment canvas") as HTMLElement;
+    return el.getBoundingClientRect().width / ((window as any).model.env.width as number);
+  });
+  const { last, check } = await openViewer(page, saved);
+  console.log("RP8-A2P1-CHECK", JSON.stringify({ last, liveScale: scale, check }));
+  expect(check).toMatchObject({ op: "checked", item: saved.item, tick: last, result: "exact" });
+  expect((await viewer(page)).failures).toEqual([]);
   await page.getByTestId("replay-close").click({ timeout: 30_000 });
   await expect(page.getByTestId("replay-viewer")).toHaveCount(0);
   expect(errors).toEqual([]);

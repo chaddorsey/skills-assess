@@ -212,6 +212,8 @@ stores and tables, `patches/evolution-readiness/`, and new specs `apps/activity/
 | `apps/activity/src/features/flood-statement.ts` | For a simulation whose curriculum asks for it (a member flag, not a simulation key), `firstRunRefusesBy` accepts a run with a stop point, and the run choices include the open run "as far as the stop" through the existing `unfinishedRun` option | RP7 |
 | `apps/activity/src/curricula/capabilities.test.ts` and the pins plan 023 BG12 lists | The Evolution Readiness row: `saved-runs` becomes available | RP6 |
 | `scripts/er-retained.test.mjs`, `patches/README.md` | The fifth patch named | RP2 |
+| `apps/activity/src/evidence/saved.ts` | **Added 2026-12-10 by the owner's answer "1-yes"** to RP8's bail-out (`docs/completion/025-RP8.md`): `START_NAMES` gains `"ModelStarted"`, `STOP_NAMES` gains `"ModelStopped"` (old values: `["SimulationStarted", "StartedModel"]`, `["SimulationStopped", "StoppedModel"]`). Without it `itemOf()` is null for every run of this simulation | RP8 |
+| `apps/activity/src/features/saved-runs.ts` | **Added 2026-12-10 by the owner's answer "2-state"**: in `save()`, a moment's `state` piece is `momentStateOf(member, <stop entry's data>)` (old value: `null` for every moment); new exported `momentStateOf`, which reads the member's optional `momentState` structurally. Only `erRunRecord` has one, so no other simulation's moments change. No layout change | RP8 |
 | `apps/activity/src/main.ts` | None expected: the shelf mounts for an engine-free simulation with `runRecord` and `runPhase` in the flood column, which is this curriculum's. If the mount condition refuses, that is a finding for the unit's note and a bail-out (section 8), not an edit | RP6 |
 
 ## 7. Units
@@ -352,7 +354,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   its choices hold one item whose reference is `{kind: "runPoint"}`; flood's and the Lab's statement tests pass
   UNEDITED; `ec-statements.spec.ts` passes through the queue with its Reset press removed.
 
-### [ ] RP8 — save, attach, film (browser; awaited)
+### [x] RP8 — save, attach, film (browser; awaited)
 
 - **Files:** `e2e/ec-evidence.spec.ts` (new), the state reading at a stop (BG3; in `shell/log.js` or the host's
   hook), review URLs in `docs/completion/023-review/switches.json`.
