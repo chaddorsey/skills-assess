@@ -1,0 +1,65 @@
+﻿Evolution: Changes in the Environment 
+This is the fourth computer-based activity in the Evolution curriculum, which contains 10 online activities and 5 hands-on activities. Although these activities were designed to be taught in a sequence, individual activities can stand alone with teacher support. This document is a supplementary lesson plan developed with the 5E framework. 
+Please read this guide carefully and run the Teacher Edition before you use the activity with students. 
+In this activity, students explore how natural environmental changes affect the survival of populations of plants. Students compare rapid and slow changes in an environment and the effect of these changes on the population of plants. This activity builds on the knowledge that variations in offspring play an important role in the survivability of the species. Students are also introduced to two very important concepts: extinction and common ancestry. These concepts are key to understanding how changes occur over many generations. (For more information on the plants, please make sure to read the Mystery Plants Guide.)
+Learning Goals
+Big Idea 3: Organisms and Their Environment
+   * An organism thrives in specific environments that match its specific needs.
+   * Selection based on water or sunlight could lead a population (not an individual) of plants to migrate from one area to another.
+Big Idea 5: Interspecific Differences
+   * There are differences between species.
+Big Idea 6: Interactions Between Species
+   * Other plants and animals, as well at the environment, can affect the survivability of plants and animals.
+Big Idea 7: Intraspecific differences
+   * Individuals of the same species may differ.
+   * Not all offspring from the same parents look alike, even with respect to inherited traits.
+Big Idea 8: Adaptation/Evolution
+   * Organisms with traits best suited to their environment have better chances of survival.
+   * Selection pressure could lead to a change in the characteristics of a population.
+Big Idea 11: Descent with modification
+   * Species evolve from common ancestors.
+   * Different species can arise from one species if different groups have different selection pressures.
+
+  
+Lesson Plan
+1. Estimated time
+This activity should take approximately 45 minutes.
+2. Introduce the activity (Engage)
+Review with students how variations in the offspring could account for changes in the population of a species over time.
+   * How do changes in the environment affect how plants and animals survive?
+   * How might variation in offspring help the babies to survive in different environments than their parents?
+   * How do seeds end up in the environment that they thrive in?
+   * How does the environment relate to how the population changes over time? 
+
+
+While conducting this discussion it is important to listen for language that indicates students are describing the variations in the offspring and how those variations are better adapted to the environment. This is the foundation of natural selection. Be sure to note that individual plants do not change (or adapt) to better “fit” the environment and they do not pass on any acquired traits. Rather, variation in their offspring help the population adapt over a long time.
+3. Guided inquiry (Explore)
+As students run the activity, ask them to think about the following discovery question:
+   * How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?
+
+
+If students are working in pairs or small groups, explain to them that they should discuss their answers with classmates, and then type their answers directly into the computer. 
+4. Discuss the activity (Explain)
+After students run this activity, discuss what students concluded from the activity (answers to questions in the activity are included below). In particular, it is important to discuss with your students three things:
+1) Effects on populations with rapid changes to environment
+2) Effects on populations with slow changes to environment
+3) Common ancestry
+Below are suggestions for discussion questions:
+Effects on populations with rapid changes to environment
+What happens to the plant population immediately after an environmental change? (Answer: Most or all of the plants die.)
+What environmental changes happened and how does this help explain what happened to the plants? (Answer: When the mountain height changed, the environment changed on either side. In particular, the amount of sunlight on each side of the mountain range changed.)
+Effects on populations with slow changes to environment
+What happens to the plant population when you change the mountain height quickly compared to when you change it slowly? (Answer: When the mountain height changes quickly, the plant population does not have time to adapt: it goes extinct. When the mountain height changes slowly, the plant population adapts. As the populations continue to adapt, the varieties may be sufficiently different from one another that they are effectively different species. But note that we do not specifically define species in this activity.)
+What types of plants live on the two sides of the mountains? Why are there different plants on each side of the mountain range? (Answer: Leaf Size 1 plants live on Side A (left) with more sunlight. Leaf Size 9 plants live on Side B (right) with less sunlight. Different plants need different amounts of sunlight to thrive.)
+Common ancestry
+What happened to the plant type you started with? (Answer: Leaf Size 5 plant goes extinct because the environment no longer supports its growth.)
+Where did the new plant varieties come from? (Answer: The new varieties of plants come from variations in the original plant.)
+Why do we say that the new plants share a common ancestor? (Answer: The new plants share a common ancestor because they both evolved from the same type of plant over many, many generations based on changes in the environment.) 
+
+
+ 
+
+
+
+
+© The Concord Consortium, Inc.                 page

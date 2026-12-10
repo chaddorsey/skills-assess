@@ -1,0 +1,129 @@
+﻿Evolution: Natural Selection 
+This is the eighth computer-based activity in the Evolution curriculum, which contains 10 online activities and 5 hands-on activities. Although these activities were designed to be taught in a sequence, individual activities can stand alone with teacher support. This document is a supplementary lesson plan developed with the 5E framework. 
+Please read this guide carefully and run the Teacher Edition before you use the activity with students. 
+In this activity students explore how changes in the environment affect both the plants and animals in a field ecosystem. Some organisms will be well adapted to the new environment and be able to survive while some will die before they are able to have offspring. This process by which traits become more or less common in a population is called natural selection. 
+In this activity, students work with a model of the Virtual Ecosystem with two species living in it: grass and rabbits. They will first build a dam in the middle of the field. This will divide the ecosystem in half. This division of a population is called geographic isolation, which students previously experienced in the plant activity with the mountain and in the Lego activity. One half of the field will become dry, affecting the grass and rabbit populations. Both populations shift from a group with variation to a group where only the fittest individuals can survive. Students will then remove the dam and watch the field slowly return to its original state. They watch as both populations shift back to their original makeup.
+In the activity, students are first reminded that variation exists in any population of plants or animals. The population of grass contains three varieties: short, medium, and tall. Students have already learned that small rabbits like to eat the short grass and large rabbits like to eat the tall grass. The tall grass is drought resistant, so in an environment with limited water, only the tall grass will grow. Students watch as natural selection allows the large rabbits that prefer the taller grass to live and reproduce more successfully than other rabbits. 
+It is important to note that this activity is different than the Mountain Model from Activity 4. Whereas the mountains grew over millions of years and the plants had time to evolve, the dam models illustrate a “shift” in the plant and rabbit populations. This shift is similar to the shift that occurred in the quintessential evolution studies of the Peppered Moths during the Industrial Revolution in England. Just as the moth population changed over a hundred years or so, the population of rabbits changes in a relatively short time. Similarly, the rabbit population returns to its original state, just like the peppered moth population after an environmental change.
+For more details on the organisms used in our models, please see the Guide to Mystery Plants and the Guide to the Virtual Ecosystem. 
+
+
+Learning Goals
+
+
+Big Idea 6: Interactions Between Species
+* Animals obtain energy and resources by eating other animals and plants (food web).
+* An ecosystem is a collection of interacting organisms, as well as their physical environment.
+* Other plants and animals, as well as the environment, can affect the survivability of plants and animals.
+Big Idea 7: Intra-specific differences
+* Individuals of the same species may differ.
+* Students should know, and be able to articulate, that not all offspring from the same parents look alike, even with respect to inherited traits.
+Big Idea 8: Adaptation/Evolution
+* Species are adapted to their environments and species adapt to changes in their environment. If the environment changes only certain species survive.
+* Organisms with traits best suited to their environment have better chances of survival.
+* Those organisms carrying traits that are better suited for a particular environment will have more offspring.
+* The student will be able to explain how selection pressure could lead to a change in the characteristics of a population.
+* The student will understand that adaptation requires both variability and selection pressure. 
+Big Idea 9: Heritability of Traits
+* Students should know that offspring inherit some, but not all, of their traits from their parents.
+* Students should be able to distinguish between traits that are inherited and traits that are not.
+
+
+Model: Building a Dam
+
+
+ Picture 13 
+
+Figure 1. The Dam model at year 21. The population has shifted to favor large rabbits in the bottom half of the field. If you look carefully, you will see that large rabbits sometimes give birth to medium rabbits, but because there is no grass for those rabbits to eat, they will usually not survive long enough to have babies. 
+Students will watch several years pass as the population of rabbits above and below the dam live happily and reproduce. The graphs show the population of small, medium, and large rabbits. Students will note that the number of each type is NOT equal. In fact, the graphs for each type will fluctuate. This is a good time to stop and discuss how a stable population always has variation. Students will also note that below the dam, the environment is getting drier and more tall grass is growing than any other type of grass. As a result, the larger rabbits are able to find enough food to eat and can reproduce more. The rabbit population shifts to the animals with the trait for large size.
+Encourage students to watch both the model AND the two graphs: Rabbits in top half of field and Rabbits in bottom half of field. It may help some students to pause the model.
+
+
+
+
+Model: Removing the Dam 
+
+
+If the dam is removed, what will happen to the population of rabbits? Over time, the land below the dam returns to its original level of water. The short and medium grasses can grow again, which will allow the small and medium rabbits to live below the dam. (Tall grass continues to grow well and serve as food for the large rabbits.) Rabbits are also able to move through the entire field to find food. 
+After answering the prediction question, students run the "Removing the dam" model (page 6). They press the “Remove the Dam” button to reverse the environmental change. 
+ The graph showing the rabbits at the bottom of the field will fluctuate, but students should start to see all three sizes of rabbits living throughout the field.  
+Remember, the rabbits in the population are all one species, even though there is variation. Large rabbits are able to have both large and medium offspring. If a large rabbit has a medium-sized baby in a field of only tall grass, the baby will not live and not be able to have its own babies. If medium grass is available, then the medium rabbit baby would live and be able to have offspring of its own.
+
+
+Also note, medium rabbits can have small, medium, or large offspring. Small rabbits can have small or medium offspring. The same is true of the grass. Tall grass can have tall or medium offspring. Medium grass can have all three types of offspring. Short grass can have short or medium offspring.
+
+
+
+
+ Picture 16 
+
+Figure 2. The Reverse Dam model at year 46. The population in the bottom half of the field has returned to its original distribution of small, medium, and large rabbits.
+
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+________________
+  
+Lesson Plan
+1. Estimated time
+This activity should take approximately 45 minutes.
+2. Introduce the activity (Engage)
+When a dam is introduced to an environment, it separates the animals living on either side of the dam. If a population of animals is divided in this way, it is called geographic isolation. If the environment on either side of the dam changes, the populations of plants and animals living on that side will need to change along with the environment in order to survive. Remember the Lego activity? A mountain or river split the population and new species evolved over time. Dams are just one way that plants and animals in the same population can be divided. 
+Note: Students should be told that dams are not inherently bad! They should understand that dams block the flow of water on one side of a river or lake from going to the other side. Some dams block the water completely and some can control the amount of water that goes through. Dams can be used to control floods or to generate electricity from the power of the water flowing through them. Hydroelectric power is generated from dams. The Hoover Dam, one of the largest dams in the world, is an example of a hydroelectric dam. Has anyone in the class seen a real dam? If so, where? 
+3. Guided inquiry (Explore)
+As students run the activity, ask them to think about the following discovery questions:
+* What does “natural selection” mean?
+* How can a population shift when the environment changes?
+If students are working in pairs or small groups, explain to them that they should discuss their answers with classmates, and then type their answers directly into the computer. 
+4. Discuss the activity (Explain)
+After your students run this activity you may want to discuss what students concluded from the activity. In addition, it is important to discuss the discovery questions with your students.
+What does “natural selection” mean? How can a population shift when the environment changes?
+Natural selection
+Natural selection requires the following:
+1. Variation in a population
+2. Only the fittest individuals reproduce
+3. Offspring inherit the traits of their parents
+4. More advantageous traits become more common in the population
+
+
+Here’s how natural selection works in the Virtual Ecosystem dam experiments. The dam changes the environment below the dam such that only the tall grass can live. The large rabbits can eat the tall grass. So, the large rabbits will live longer and be able to reproduce. Their offspring that also have the large trait will survive and the cycle will continue. The population shifts from a mix of small, medium, and large rabbits to mostly large rabbits. While the shift does not take very long (less than one hundred years as opposed to millions of years), it is the basis of evolution by natural selection. Students can imagine what would happen if this pattern continued over millions of years. 
+Remember the Lego Tree of Life activity. When geographic isolation sets a group in a population apart, and their environment changes, they begin to adapt to their new environment. Over millions of years, separate species can evolve. Show the timeline. It took a very long time for species to change from little organisms living in the water to dinosaurs!
+In a shift situation, like students see with the dam, the population moves to favor one trait or another. With a shift, however, the population can move back to its original state because the variation still exists in the population (large rabbits can have medium offspring, as well as large; medium offspring can have small, medium, or large offspring).
+Population shift
+If the environment changes, all the plants and animals in an ecosystem must adapt to the new environment. Over a long period of time, species change, adapt, and can evolve into different species. Sometimes a population can change over a short time – like the rabbits and grass in the models in this activity. And even change back again! 
+
+
+Read the peppered moth story (below) to students, then ask students: why did the trees turn black? Why did the black moths survive? When the air became cleaner, why did the peppered moth population shift back to mostly white? What would happen if the population shifted and never went back? (Answer: Over millions of years, a new species would evolve.)
+________________
+Peppered moths
+In England, during the Industrial Revolution, new factories with lots of machines were invented. These machines ran on coal power, which put lots of smoke in the air. This smoke turned the bark of some trees black. A type of moth, called the peppered moth, lived on those trees. The moths were usually white with black speckles, but there were some black moths with white speckles, too. When the moths were sitting on the blackened trees, it was easy for birds to find the white moths and eat them!
+
+
+Over just a few years, the moth population shifted from mostly white moths to mostly black moths. There was still variation in the population, but the amounts of each color in the population changed. The black moths had an advantage. Their color hid them well! They were not eaten and they lived to have more babies. This process, where some members of a population have an advantage and can live to have more babies, is called natural selection. As people invented cleaner machines that didn't cause so much smoke, the tree bark slowly turned white again.
+
+
+ Picture 17 
+
+© The Concord Consortium, Inc.                                                                         page
