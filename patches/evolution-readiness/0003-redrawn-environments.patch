@@ -1,0 +1,461 @@
+From 3a035201093a679076fad25cb6ef3052e15519f9 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] environments and models: our redrawn environments
+
+Every background is one of ours (plan 022, K12; art ids of section 7.3
+C, under images/environments/). In interactives/environments/*.coffee:
+`imgPath` and `winterImgPath`. In interactives/models/*.coffee: the
+paths in the preload lists and in the `setBackground` and
+`_updateMountains` calls (dam-<year>, dam-rv-<year>, snow-<n>,
+mountains-<n>).
+
+No grid, season, barrier, rule or message changes.
+
+diff --git a/interactives/environments/dam.coffee b/interactives/environments/dam.coffee
+index 1a2335a..dcabcac 100644
+--- a/interactives/environments/dam.coffee
++++ b/interactives/environments/dam.coffee
+@@ -7,7 +7,7 @@ FastPlant   = require 'models/agents/fast-plant'
+ env = new Environment
+   columns:  50
+   rows:     50
+-  imgPath: "images/environments/dam-year0.png"
++  imgPath: "images/environments/dam-0.png"
+   seasonLengths: [30, 30, 15, 10]
+   barriers: [
+     [0, 247, 500, 20]
+diff --git a/interactives/environments/desert.coffee b/interactives/environments/desert.coffee
+index ad56379..571df11 100644
+--- a/interactives/environments/desert.coffee
++++ b/interactives/environments/desert.coffee
+@@ -7,7 +7,7 @@ FastPlant   = require 'models/agents/fast-plant'
+ env = new Environment
+   columns:  45
+   rows:     45
+-  imgPath: "images/environments/desert.jpg"
++  imgPath: "images/environments/desert.png"
+   barriers: []
+   wrapEastWest: false
+   wrapNorthSouth: false
+diff --git a/interactives/environments/grass-field.coffee b/interactives/environments/grass-field.coffee
+index 54f1133..34f0757 100644
+--- a/interactives/environments/grass-field.coffee
++++ b/interactives/environments/grass-field.coffee
+@@ -4,7 +4,7 @@ Rule        = require 'models/rule'
+ env = new Environment
+   columns:  45
+   rows:     45
+-  imgPath: "images/environments/grass.jpg"
++  imgPath: "images/environments/grass-field.png"
+   barriers: []
+   wrapEastWest: false
+   wrapNorthSouth: false
+diff --git a/interactives/environments/open.coffee b/interactives/environments/open.coffee
+index 56cc876..29be8a1 100644
+--- a/interactives/environments/open.coffee
++++ b/interactives/environments/open.coffee
+@@ -4,7 +4,7 @@ Rule        = require 'models/rule'
+ env = new Environment
+   columns:  50
+   rows:     50
+-  imgPath: "images/environments/green2.png"
++  imgPath: "images/environments/open-field.png"
+   barriers: []
+   wrapEastWest: false
+   wrapNorthSouth: false
+diff --git a/interactives/environments/snow.coffee b/interactives/environments/snow.coffee
+index e9d5fde..3586ab5 100644
+--- a/interactives/environments/snow.coffee
++++ b/interactives/environments/snow.coffee
+@@ -4,7 +4,7 @@ Rule        = require 'models/rule'
+ env = new Environment
+   columns:  45
+   rows:     45
+-  imgPath: "images/environments/snow.png"
++  imgPath: "images/environments/snow-0.png"
+   wrapEastWest: false
+   wrapNorthSouth: false
+ 
+diff --git a/interactives/environments/sunlight-3-flowerboxes.coffee b/interactives/environments/sunlight-3-flowerboxes.coffee
+index 75b54c7..33facd0 100644
+--- a/interactives/environments/sunlight-3-flowerboxes.coffee
++++ b/interactives/environments/sunlight-3-flowerboxes.coffee
+@@ -4,7 +4,7 @@ Rule        = require 'models/rule'
+ env = new Environment
+   columns:  58
+   rows:     49
+-  imgPath: "images/environments/sun3levels.png"
++  imgPath: "images/environments/sun-boxes-3.png"
+   seasonLengths: [30, 30, 15, 10]
+   barriers: [
+       [0, 0, 95, 490]     # East
+diff --git a/interactives/environments/sunlight-field.coffee b/interactives/environments/sunlight-field.coffee
+index fca214a..5fda4c2 100644
+--- a/interactives/environments/sunlight-field.coffee
++++ b/interactives/environments/sunlight-field.coffee
+@@ -4,8 +4,8 @@ Rule        = require 'models/rule'
+ env = new Environment
+   columns:  60
+   rows:     70
+-  imgPath: "images/environments/sun10levels.png"
+-  winterImgPath: "images/environments/snow-overlay.png"
++  imgPath: "images/environments/sun-field-10.png"
++  winterImgPath: "images/environments/winter-overlay.png"
+   seasonLengths: [30, 30, 15, 10]
+   barriers: [
+       [0, 0, 70, 700]
+diff --git a/interactives/environments/sunlight-flowerboxes.coffee b/interactives/environments/sunlight-flowerboxes.coffee
+index 5dc8415..306e836 100644
+--- a/interactives/environments/sunlight-flowerboxes.coffee
++++ b/interactives/environments/sunlight-flowerboxes.coffee
+@@ -4,7 +4,7 @@ Rule        = require 'models/rule'
+ env = new Environment
+   columns:  58
+   rows:     52
+-  imgPath: "images/environments/sun5levels.jpg"
++  imgPath: "images/environments/sun-boxes-5.png"
+   barriers: [
+       [0, 0, 95, 520]     # East
+       [540, 0, 40, 580]   # West
+diff --git a/interactives/environments/sunlight-mountain.coffee b/interactives/environments/sunlight-mountain.coffee
+index b54bf33..c9d0b47 100644
+--- a/interactives/environments/sunlight-mountain.coffee
++++ b/interactives/environments/sunlight-mountain.coffee
+@@ -4,7 +4,7 @@ Rule        = require 'models/rule'
+ env = new Environment
+   columns:  60
+   rows:     52
+-  imgPath: "images/environments/mountains1.jpg"
++  imgPath: "images/environments/mountains-1.png"
+   seasonLengths: [30, 30, 20, 5]
+   barriers: [
+     [  0,   0,  39, 520],
+diff --git a/interactives/environments/water-field.coffee b/interactives/environments/water-field.coffee
+index 7c5c98d..230e37b 100644
+--- a/interactives/environments/water-field.coffee
++++ b/interactives/environments/water-field.coffee
+@@ -4,8 +4,8 @@ Rule        = require 'models/rule'
+ env = new Environment
+   columns:  70
+   rows:     74
+-  imgPath: "images/environments/water10levels.png"
+-  winterImgPath: "images/environments/snow-overlay.png"
++  imgPath: "images/environments/water-field-10.png"
++  winterImgPath: "images/environments/winter-overlay.png"
+   seasonLengths: [30, 30, 15, 10]
+   barriers: [
+     [0, 670, 700, 70]
+diff --git a/interactives/environments/water-flowerboxes.coffee b/interactives/environments/water-flowerboxes.coffee
+index 4645425..f70df52 100644
+--- a/interactives/environments/water-flowerboxes.coffee
++++ b/interactives/environments/water-flowerboxes.coffee
+@@ -4,7 +4,7 @@ Rule        = require 'models/rule'
+ env = new Environment
+   columns:  52
+   rows:     58
+-  imgPath: "images/environments/water5levels.png"
++  imgPath: "images/environments/water-boxes-5.png"
+   barriers: [
+       [  0,   0, 520,  35] # top of the model
+       [  0, 465, 520, 115] # bottom of the model
+diff --git a/interactives/models/dam-plants-rabbits-reverse.coffee b/interactives/models/dam-plants-rabbits-reverse.coffee
+index ac84332..286de62 100644
+--- a/interactives/models/dam-plants-rabbits-reverse.coffee
++++ b/interactives/models/dam-plants-rabbits-reverse.coffee
+@@ -40,7 +40,7 @@ window.model =
+       @_reset()
+ 
+   _reset: ->
+-    @env.setBackground("images/environments/dam-rv-year0.png")
++    @env.setBackground("images/environments/dam-rv-0.png")
+     @damRemoved = false
+     @env.setBarriers [[0, 240, 500, 50]]
+     @_setEnvironmentProperty('water', 10, true)
+@@ -248,7 +248,7 @@ window.model =
+ 
+   _changeBackground: (n)->
+     return unless 0 < n < 11
+-    @env.setBackground("images/environments/dam-rv-year"+n+".png")
++    @env.setBackground("images/environments/dam-rv-"+n+".png")
+ 
+   _setAgentProperty: (agents, prop, val)->
+     for a in agents
+@@ -405,17 +405,17 @@ window.model =
+     #     plant.die()
+ 
+   preload: [
+-    "images/environments/dam-rv-year0.png",
+-    "images/environments/dam-rv-year1.png",
+-    "images/environments/dam-rv-year2.png",
+-    "images/environments/dam-rv-year3.png",
+-    "images/environments/dam-rv-year4.png",
+-    "images/environments/dam-rv-year5.png",
+-    "images/environments/dam-rv-year6.png",
+-    "images/environments/dam-rv-year7.png",
+-    "images/environments/dam-rv-year8.png",
+-    "images/environments/dam-rv-year9.png",
+-    "images/environments/dam-rv-year10.png"
++    "images/environments/dam-rv-0.png",
++    "images/environments/dam-rv-1.png",
++    "images/environments/dam-rv-2.png",
++    "images/environments/dam-rv-3.png",
++    "images/environments/dam-rv-4.png",
++    "images/environments/dam-rv-5.png",
++    "images/environments/dam-rv-6.png",
++    "images/environments/dam-rv-7.png",
++    "images/environments/dam-rv-8.png",
++    "images/environments/dam-rv-9.png",
++    "images/environments/dam-rv-10.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/dam-plants-rabbits.coffee b/interactives/models/dam-plants-rabbits.coffee
+index 83d7022..1850a26 100644
+--- a/interactives/models/dam-plants-rabbits.coffee
++++ b/interactives/models/dam-plants-rabbits.coffee
+@@ -60,7 +60,7 @@ window.model =
+       @_reset()
+ 
+   _reset: ->
+-    @env.setBackground("images/environments/dam-year0.png")
++    @env.setBackground("images/environments/dam-0.png")
+     @_setEnvironmentProperty('water', 10)
+     @damCreated = false
+     @_setEnvironmentProperty('water', 10, true)
+@@ -232,7 +232,7 @@ window.model =
+ 
+   _changeBackground: (n)->
+     return unless 0 < n < 11
+-    @env.setBackground("images/environments/dam-year"+n+".png")
++    @env.setBackground("images/environments/dam-"+n+".png")
+ 
+   _setAgentProperty: (agents, prop, val)->
+     for a in agents
+@@ -391,17 +391,17 @@ window.model =
+   preload: [
+     "images/agents/grass-medium.png",
+     "images/agents/button-rabbit-small.png",
+-    "images/environments/dam-year0.png",
+-    "images/environments/dam-year1.png",
+-    "images/environments/dam-year2.png",
+-    "images/environments/dam-year3.png",
+-    "images/environments/dam-year4.png",
+-    "images/environments/dam-year5.png",
+-    "images/environments/dam-year6.png",
+-    "images/environments/dam-year7.png",
+-    "images/environments/dam-year8.png",
+-    "images/environments/dam-year9.png",
+-    "images/environments/dam-year10.png"
++    "images/environments/dam-0.png",
++    "images/environments/dam-1.png",
++    "images/environments/dam-2.png",
++    "images/environments/dam-3.png",
++    "images/environments/dam-4.png",
++    "images/environments/dam-5.png",
++    "images/environments/dam-6.png",
++    "images/environments/dam-7.png",
++    "images/environments/dam-8.png",
++    "images/environments/dam-9.png",
++    "images/environments/dam-10.png"
+   ]
+ 
+ 
+diff --git a/interactives/models/dam-plants.coffee b/interactives/models/dam-plants.coffee
+index ac75b43..ea61009 100644
+--- a/interactives/models/dam-plants.coffee
++++ b/interactives/models/dam-plants.coffee
+@@ -48,7 +48,7 @@ window.model =
+       @_reset()
+ 
+   _reset: ->
+-    @env.setBackground("images/environments/dam-year0.png")
++    @env.setBackground("images/environments/dam-0.png")
+     @_setEnvironmentProperty('water', 10)
+     @damCreated = false
+     @_setEnvironmentProperty('water', 10, true)
+@@ -194,7 +194,7 @@ window.model =
+ 
+   _changeBackground: (n)->
+     return unless 0 < n < 11
+-    @env.setBackground("images/environments/dam-year"+n+".png")
++    @env.setBackground("images/environments/dam-"+n+".png")
+ 
+   _setAgentProperty: (agents, prop, val)->
+     for a in agents
+@@ -282,17 +282,17 @@ window.model =
+ 
+   preload: [
+     "images/agents/grass-medium.png",
+-    "images/environments/dam-year0.png",
+-    "images/environments/dam-year1.png",
+-    "images/environments/dam-year2.png",
+-    "images/environments/dam-year3.png",
+-    "images/environments/dam-year4.png",
+-    "images/environments/dam-year5.png",
+-    "images/environments/dam-year6.png",
+-    "images/environments/dam-year7.png",
+-    "images/environments/dam-year8.png",
+-    "images/environments/dam-year9.png",
+-    "images/environments/dam-year10.png"
++    "images/environments/dam-0.png",
++    "images/environments/dam-1.png",
++    "images/environments/dam-2.png",
++    "images/environments/dam-3.png",
++    "images/environments/dam-4.png",
++    "images/environments/dam-5.png",
++    "images/environments/dam-6.png",
++    "images/environments/dam-7.png",
++    "images/environments/dam-8.png",
++    "images/environments/dam-9.png",
++    "images/environments/dam-10.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/field-one-plant-one-sunlight.coffee b/interactives/models/field-one-plant-one-sunlight.coffee
+index eb07826..c675e58 100644
+--- a/interactives/models/field-one-plant-one-sunlight.coffee
++++ b/interactives/models/field-one-plant-one-sunlight.coffee
+@@ -63,7 +63,7 @@ window.model =
+ 
+   preload: [
+     "images/agents/seedpack-10.png",
+-    "images/environments/mountains1.jpg"
++    "images/environments/mountains-1.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/grass-rabbits-variation.coffee b/interactives/models/grass-rabbits-variation.coffee
+index edf1697..1437dd2 100644
+--- a/interactives/models/grass-rabbits-variation.coffee
++++ b/interactives/models/grass-rabbits-variation.coffee
+@@ -96,7 +96,7 @@ window.model =
+     "images/agents/rabbit-small.json",
+     "images/agents/rabbit-medium.json",
+     "images/agents/rabbit-big.json",
+-    "images/environments/grass.jpg"
++    "images/environments/grass-field.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/grass-variation.coffee b/interactives/models/grass-variation.coffee
+index cd59955..66040dc 100644
+--- a/interactives/models/grass-variation.coffee
++++ b/interactives/models/grass-variation.coffee
+@@ -228,7 +228,7 @@ window.model =
+ 
+ 
+   preload: [
+-    "images/environments/grass.jpg"
++    "images/environments/grass-field.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/hawk-rabbit-evolution.coffee b/interactives/models/hawk-rabbit-evolution.coffee
+index 67ee423..cad82b7 100644
+--- a/interactives/models/hawk-rabbit-evolution.coffee
++++ b/interactives/models/hawk-rabbit-evolution.coffee
+@@ -135,7 +135,7 @@ window.model =
+         backgroundChangeable = true
+ 
+     Events.addEventListener Environment.EVENTS.RESET, =>
+-      @env.setBackground("images/environments/snow.png")
++      @env.setBackground("images/environments/snow-0.png")
+ 
+   changeBackground: (n)->
+     return unless 0 < n < 10
+@@ -250,7 +250,7 @@ window.model =
+     "images/agents/grass-tall.png",
+     "images/agents/button-rabbit-white.png",
+     "images/agents/button-hawk.png",
+-    "images/environments/snow.png",
++    "images/environments/snow-0.png",
+     "images/environments/snow-1.png",
+     "images/environments/snow-2.png",
+     "images/environments/snow-3.png",
+diff --git a/interactives/models/hawk-rabbit-experiments.coffee b/interactives/models/hawk-rabbit-experiments.coffee
+index 9e47cff..42cb440 100644
+--- a/interactives/models/hawk-rabbit-experiments.coffee
++++ b/interactives/models/hawk-rabbit-experiments.coffee
+@@ -146,7 +146,7 @@ window.model =
+     changeInterval = 10
+ 
+     Events.addEventListener Environment.EVENTS.RESET, =>
+-      @env.setBackground("images/environments/snow.png")
++      @env.setBackground("images/environments/snow-0.png")
+ 
+   changeBackground: (n)->
+     return unless 0 < n < 10
+@@ -248,7 +248,7 @@ window.model =
+   preload: [
+     "images/agents/button-rabbit-white.png",
+     "images/agents/button-hawk.png",
+-    "images/environments/snow.png"
++    "images/environments/snow-0.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/hawk-rabbit-snow.coffee b/interactives/models/hawk-rabbit-snow.coffee
+index 8490560..904f847 100644
+--- a/interactives/models/hawk-rabbit-snow.coffee
++++ b/interactives/models/hawk-rabbit-snow.coffee
+@@ -144,7 +144,7 @@ window.model =
+     changeInterval = 10
+ 
+     Events.addEventListener Environment.EVENTS.RESET, =>
+-      @env.setBackground("images/environments/snow.png")
++      @env.setBackground("images/environments/snow-0.png")
+ 
+   changeBackground: (n)->
+     return unless 0 < n < 10
+@@ -246,7 +246,7 @@ window.model =
+   preload: [
+     "images/agents/button-rabbit-white.png",
+     "images/agents/button-hawk.png",
+-    "images/environments/snow.png"
++    "images/environments/snow-0.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/mountain-sunlight-variation.coffee b/interactives/models/mountain-sunlight-variation.coffee
+index f019ca6..6c7f7d3 100644
+--- a/interactives/models/mountain-sunlight-variation.coffee
++++ b/interactives/models/mountain-sunlight-variation.coffee
+@@ -68,15 +68,15 @@ window.model =
+     mountains5 = document.getElementById('mountains5')
+ 
+     mountains1.onclick = =>
+-      @_updateMountains "images/environments/mountains1.jpg", @emptyBarriers, 6, 6
++      @_updateMountains "images/environments/mountains-1.png", @emptyBarriers, 6, 6
+     mountains2.onclick = =>
+-      @_updateMountains "images/environments/mountains2flipped.jpg", @mountainBarriers, 7, 5
++      @_updateMountains "images/environments/mountains-2.png", @mountainBarriers, 7, 5
+     mountains3.onclick = =>
+-      @_updateMountains "images/environments/mountains3flipped.jpg", @mountainBarriers, 8, 4
++      @_updateMountains "images/environments/mountains-3.png", @mountainBarriers, 8, 4
+     mountains4.onclick = =>
+-      @_updateMountains "images/environments/mountains4flipped.jpg", @mountainBarriers, 9, 3
++      @_updateMountains "images/environments/mountains-4.png", @mountainBarriers, 9, 3
+     mountains5.onclick = =>
+-      @_updateMountains "images/environments/mountains5flipped.jpg", @mountainBarriers, 10, 2
++      @_updateMountains "images/environments/mountains-5.png", @mountainBarriers, 10, 2
+ 
+     Events.addEventListener Environment.EVENTS.RESET, ->
+       mountains1.click()
+@@ -284,11 +284,11 @@ window.model =
+ 
+   preload: [
+     "images/agents/seedpack-10.png",
+-    "images/environments/mountains1.jpg",
+-    "images/environments/mountains2flipped.jpg",
+-    "images/environments/mountains3flipped.jpg",
+-    "images/environments/mountains4flipped.jpg",
+-    "images/environments/mountains5flipped.jpg"
++    "images/environments/mountains-1.png",
++    "images/environments/mountains-2.png",
++    "images/environments/mountains-3.png",
++    "images/environments/mountains-4.png",
++    "images/environments/mountains-5.png"
+   ]
+ 
+ window.onload = ->

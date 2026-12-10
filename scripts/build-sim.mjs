@@ -79,10 +79,9 @@ export const ER_COMPILE_COPY = {
 export const ER_SHELL = {
   fromRepo: 'apps/activity/src/sims/evolution-readiness/shell',
   // ER6: our redrawn sprites (assets/evolution-readiness/sprites/, listed in its sprites.json) go
-  // to `images/<group>/<file>`: `images/agents/` and `images/environments/`. The clone's agent
-  // images are no longer copied; until ER7 its environment images still are.
+  // to `images/<group>/<file>`: `images/agents/` and `images/environments/`. No image of the
+  // clone's is copied (ER6 stopped copying its agent images, ER7 its environment images).
   sprites: { fromRepo: 'assets/evolution-readiness/sprites', index: 'sprites.json', to: 'images' },
-  upstreamImages: { from: 'interactives/assets/images/environments', to: 'images/environments' },
   icons: { fromRepo: 'assets/evolution-readiness/icons', to: 'icons' }
 };
 
