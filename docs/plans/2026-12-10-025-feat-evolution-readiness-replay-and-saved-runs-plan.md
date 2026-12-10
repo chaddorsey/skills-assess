@@ -373,13 +373,13 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   from its `phase` and name; a stream without `phase` classifies by the fold's own run spans; the extractor's tests
   pass on plan 023's 24 streams with an `interventions` count per run.
 
-### [ ] RP10 — close
+### [x] RP10 — close
 
 - **Done when:** gates N and F at exit 0; the replay sha1 and flood H2 equal RP0's; `docs/sims/README.md` has a
   section "State after plan 025"; `docs/completion/025-FINAL.md` lists every unit's tick, the replay matrix, every
   best guess, every `none` and why, and what was not verified. Nothing is pushed.
 
-### [ ] RP11 — merge into `main` (added 2026-12-10 at the owner's word: "add merging to main")
+### [x] RP11 — merge into `main` (added 2026-12-10 at the owner's word: "add merging to main")
 
 - **Steps:** in the worktree, merge `main` into `evolution-readiness-replay` (conflicts: keep both sides' work);
   run gates N and F there; run `npm run replay` and the flood H2 test and compare with the values a clean checkout of
