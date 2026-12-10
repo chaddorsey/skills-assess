@@ -169,11 +169,20 @@ describe("Evolution Readiness's situations reader (plan 023, unit EC9)", () => {
     expect(erCardOrder(q, "a10p1", 2)).toEqual(erPageClaims("a10p1"));
   });
 
-  it("a chosen question (a103, investigation i3) puts its investigation's statements first on an open page", () => {
-    const q = [{ seq: 1, at: 1, rung: "a10p2", kind: "question-set", source: "chosen", activity: "a103", text: "x" }] as unknown as EvidenceEntry[];
+  // Plan 028, unit QK (DEC-bg39): the question's activity is the investigation itself (was "a103", BG39).
+  it("a chosen question (i3) puts its investigation's statements first on an open page", () => {
+    const q = [{ seq: 1, at: 1, rung: "a10p2", kind: "question-set", source: "chosen", activity: "i3", text: "x" }] as unknown as EvidenceEntry[];
     const rel = erRelevantClaims(q, "a10p2", 2)!;
     expect(rel.length).toBeGreaterThan(0);
     for (const id of rel) expect((PAGES_OF.get(id) ?? []).some((p) => ["a6p1", "a6p2", "a7p1", "a7p2", "a9p1"].includes(p)), id).toBe(true);
+  });
+
+  // Plan 028, unit QK: a record written before QK names "a103"; it still parses (a<n>) but names no investigation now,
+  // so no claim is relevant by it and the map's order stands.
+  it("a chosen question recorded as a103 (before QK) names no investigation: null, the map's order", () => {
+    const q = [{ seq: 1, at: 1, rung: "a10p2", kind: "question-set", source: "chosen", activity: "a103", text: null }] as unknown as EvidenceEntry[];
+    expect(erRelevantClaims(q, "a10p2", 2)).toBeNull();
+    expect(erCardOrder(q, "a10p2", 2)).toEqual(erPageClaims("a10p2"));
   });
 });
 

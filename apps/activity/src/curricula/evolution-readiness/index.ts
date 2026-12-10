@@ -20,7 +20,8 @@
 //  - EC9: `situations` (./situations.ts: flood's parameters and the row R-er-card, read by
 //    engine/external/er-situations-reader.ts); the claims member's `affordances`, `claimAffordances` (contracts
 //    claim-affordances-evo.ts, generated from authored/affordances-evo.json) and `ruleMoves` (./situations.ts
-//    ER_RULE_MOVES); the questions member keyed by `a101` … `a104` (BG39) and present only with drafts=1 (BG40).
+//    ER_RULE_MOVES); the questions member (keyed `a101` … `a104` by BG39 until plan 028 QK keyed it `i1` … `i4`)
+//    and present only with drafts=1 (BG40).
 //
 // `drafts` (D3): every content member is PROPOSED, NOT APPROVED, by the repo's own mechanism: a feature that would show
 // a member listed here mounts only with drafts=1 (features/scaffold-words.ts `draftsOn`, `draftMembersRefusal`). The
@@ -68,34 +69,21 @@ export const ER_CURRICULUM_ID = "evolution-readiness-000";
 // Plan 023 D3: the content members, every one PROPOSED.
 export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context"];
 
-// Plan 023, unit EC9, best guess BG39 (plan 023 section 5): the evidence record accepts a question's activity only as
-// `a<n>` (apps/activity/src/evidence/question.ts `ACTIVITY = /^a\d+$/`, shared code this plan does not edit), so the
-// questions member keys the four investigations `a101` … `a104` (an `a<n>` no source activity uses: the curriculum has
-// ten). The stores, the generated EVO_QUESTIONS and EVO_QUESTION_PAGES, the page table and the ids `CQ-E-i<n>` keep
-// `i<n>`; only the member the question feature reads carries the `a10<n>` keys. Checked in shared code
-// (docs/completion/023-EC9.md): nothing derives a question's activity from a page id's `a<n>` prefix
-// (features/question.ts, features/question-switch.ts, features/context.ts, features/flood-words.ts read
-// `questions.pages[page]`; evidence/question.ts checks the form only).
-export const ER_QUESTION_ACTIVITY: Readonly<Record<string, string>> = { i1: "a101", i2: "a102", i3: "a103", i4: "a104" };
-const activityOf = (investigation: string): string => {
-  const a = ER_QUESTION_ACTIVITY[investigation];
-  if (a === undefined) throw new Error(`curricula/evolution-readiness: no question activity for ${investigation}`);
-  return a;
-};
-// The investigation (i1 … i4) a question's activity (a101 … a104) stands for, or null.
-export function erInvestigationOfActivity(activity: string | null): string | null {
-  return Object.entries(ER_QUESTION_ACTIVITY).find(([, a]) => a === activity)?.[0] ?? null;
-}
+// Plan 023, unit EC9, best guess BG39, REMOVED by plan 028 unit QK (the owner's DEC-bg39 yes, 2026-12-10;
+// docs/completion/028-QK.md). EC9 keyed the questions member `a101` … `a104` because evidence/question.ts then accepted
+// only `a<n>`; with that, no context deck (whose `question` is "i1" … "i4", ./context.ts) found its question. QK lets
+// evidence/question.ts accept i1 … i4, so the member is keyed by investigation, as the stores, EVO_QUESTIONS,
+// EVO_QUESTION_PAGES, the page table and the decks are.
 
-// K16 (EC8, by BG20; keyed by BG39 in EC9): the four PROPOSED central questions, one per investigation (the question
-// feature's "activity"), every page's investigation, the two open pages, the controls' words (rows W-CQ-*) and the
-// PROPOSED keyword table for the chips. The shared row type says status "approved" (it is flood's generated type, which
+// K16 (EC8, by BG20; keyed i1 … i4 again by plan 028 QK): the four PROPOSED central questions, one per investigation
+// (the question feature's "activity"), every page's investigation, the two open pages, the controls' words (rows
+// W-CQ-*) and the PROPOSED keyword table for the chips. The shared row type says status "approved" (it is flood's generated type, which
 // this plan does not edit); the rows here say "proposed" (contracts ProposedCentralQuestionRow), so they are read
 // through a cast, here and nowhere else. No reader of `rows` shows a row because of that field except the context
 // deck's last card (features/context.ts resolveDeck), which rightly leaves a proposed question out.
 export const ER_QUESTIONS_MEMBER: CurriculumQuestions = {
-  rows: EVO_QUESTIONS.map((r) => ({ ...r, activity: activityOf(r.activity) })) as unknown as readonly CentralQuestionRow[],
-  pages: Object.fromEntries(Object.entries(EVO_QUESTION_PAGES).map(([page, i]) => [page, activityOf(i)])),
+  rows: EVO_QUESTIONS as unknown as readonly CentralQuestionRow[],
+  pages: EVO_QUESTION_PAGES,
   open: EVO_QUESTION_OPEN_PAGES,
   wording: { prefix: "W-CQ-", rows: EVO_QUESTION_WORDS },
   variables: EVO_QUESTION_VARIABLES,
