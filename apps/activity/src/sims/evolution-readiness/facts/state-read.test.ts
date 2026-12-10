@@ -81,4 +81,14 @@ describe("reading a plan 022 K10 state (plan 023 D6, unit EC7)", () => {
     expect(stateOfEntry(e({ kind: "rung", seq: 1, at: 0, rung: "a9p2", enteredRung: "a9p2" }))).toBeNull();
     expect(stateOfEntry(e({ kind: "er-state", seq: 3, at: 0, rung: "a9p2", state: { nope: true } }))).toBeNull();
   });
+
+  // Plan 023, unit EC9 (BG27; a test added): sim-host's `readErState` (plan 022 ER3) returns the bridge's Reach,
+  // `{ok: true, value: {format: "er-run/1", build, current, state, digests}}`; an entry carrying that reads as the state
+  // inside it, and a failed read (`{ok: false, reason}`) as none.
+  it("stateOfEntry: an entry carrying ER3's Reach, as sim-host's readErState returns it", () => {
+    const e = (x: object) => x as unknown as EvidenceEntry;
+    const value = { format: ER_STATE_FORMAT, build: "b", current: { model: "hawk-rabbit-evolution", seed: 1, tick: 3, running: false }, state: hawk, digests: { "50": null, "100": null } };
+    expect(stateOfEntry(e({ kind: "er-state", seq: 3, at: 0, rung: "a9p2", state: { ok: true, value } }))?.model).toBe("hawk-rabbit-evolution");
+    expect(stateOfEntry(e({ kind: "er-state", seq: 3, at: 0, rung: "a9p2", state: { ok: false, reason: "no-run-hook" } }))).toBeNull();
+  });
 });

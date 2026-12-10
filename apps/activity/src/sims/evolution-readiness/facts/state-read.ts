@@ -131,11 +131,22 @@ export function readErState(x: unknown): ErStateRead | null {
 }
 
 // The state an entry of the record carries, or null (see the header: the one mapping from ER3's record shape).
+// Plan 023, unit EC9 (BG27; was the same function without the `ok`/`value` line): ER3's real shape, measured on the
+// merged tree (B = ccc32da4). Plan 022 ER3 committed the READ, not a record entry: sim-host's
+// sims/evolution-readiness/read.ts `readErState(reach)` returns the bridge's `Reach`, `{ok: true, value: {format:
+// "er-run/1", build, current, state, digests}}` (or `{ok: false, reason}`), and no module of the app calls it or
+// appends a state to the record (022-ER3.md: "nothing in the page calls it yet"; `grep -rn readErState
+// apps/activity/src` finds only this folder). So the record still holds no state entry, and this reads, in an entry's
+// `state` field: the hook's value (`{format, state, ...}`, read by `readErState` above), the bare K10 state, or the
+// whole `Reach` as sim-host returns it (its `value` when `ok`; null when not). EC7's tests pass unchanged.
 export function stateOfEntry(entry: EvidenceEntry): ErStateRead | null {
   if (!isObject(entry)) return null;
   const e = entry as unknown as Record<string, unknown>;
   if (e.kind === "student-event") return null;
-  return "state" in e ? readErState(e.state) : null;
+  if (!("state" in e)) return null;
+  const s = e.state;
+  if (isObject(s) && typeof s.ok === "boolean" && s.model === undefined) return s.ok === true ? readErState(s.value) : null;
+  return readErState(s);
 }
 
 // How many of a kind a state counts (0 when it counts none of that kind).

@@ -86,3 +86,5 @@ export * from "./claims/claim-paths-evo";
 // Plan 023, unit EC8: Evolution Readiness's interface wording rows and its question keyword table (generated; PROPOSED).
 export * from "./statements/scaffold-words-evo";
 export * from "./statements/question-variables-evo";
+// Plan 023, unit EC9: Evolution Readiness's affordances, claim -> affordances table and page tours (PROPOSED).
+export * from "./claims/claim-affordances-evo";

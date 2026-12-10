@@ -15,16 +15,21 @@
 //    scripts/pedagogy-questions.mjs; CQ-E-i1 to CQ-E-i4, open pages a10p1 and a10p2; with the question controls'
 //    wording rows).
 //  - EC5: `claims` (the PROPOSED claims map and paths, reading "er-fold").
-//  - Later: EC6 `triads` and `statements.signWordings`; EC9 `situations`. No
+//  - Later: EC6 `triads` and `statements.signWordings`. No
 //    engine, opening, resources, ladder, `openPages` (D7) or companions (plan 023 section 4).
+//  - EC9: `situations` (./situations.ts: flood's parameters and the row R-er-card, read by
+//    engine/external/er-situations-reader.ts); the claims member's `affordances`, `claimAffordances` (contracts
+//    claim-affordances-evo.ts, generated from authored/affordances-evo.json) and `ruleMoves` (./situations.ts
+//    ER_RULE_MOVES); the questions member keyed by `a101` … `a104` (BG39) and present only with drafts=1 (BG40).
 //
 // `drafts` (D3): every content member is PROPOSED, NOT APPROVED, by the repo's own mechanism: a feature that would show
 // a member listed here mounts only with drafts=1 (features/scaffold-words.ts `draftsOn`, `draftMembersRefusal`). The
 // list names each content member this curriculum will have, before it has it, so a member a later unit adds is a
 // draft from the moment it exists; a member leaves the list only by the owner's decision, never an agent's.
 //
-// The simulation's adapter (plan 022's sims/evolution-readiness/adapter.ts) does not name this curriculum until unit
-// EC9 (D14), so `curriculumOf("evolution-readiness")` is null until then; tests reach it through ./attached.ts.
+// The simulation's adapter (plan 022's sims/evolution-readiness/adapter.ts) names this curriculum since unit EC9 (D14;
+// plan 023 section 6.3, edit 1, through sims/evolution-readiness/curriculum-members.ts), so
+// `curriculumOf("evolution-readiness")` is this object. ./attached.ts is now a re-export of the real adapter.
 //
 // Data only, as the other curricula are.
 //
@@ -34,6 +39,8 @@
 import {
   ER_CURRICULUM_PAGE_IDS,
   ER_PAGE_ORDER,
+  EVO_AFFORDANCES,
+  EVO_CLAIM_AFFORDANCES,
   EVO_CLAIM_MAP,
   EVO_CLAIM_PATHS,
   EVO_PROPOSED_STATEMENT_IDS,
@@ -48,14 +55,62 @@ import {
   type CentralQuestionRow,
   type Curriculum,
   type CurriculumDraft,
+  type CurriculumQuestions,
 } from "@hazbot/contracts";
 import { ER_CONTEXT } from "./context";
 import { ER_GLOSSES } from "./glosses";
+import { ER_RULE_MOVES, ER_SCAFFOLD_DEFAULTS, ER_SITUATION_ROWS } from "./situations";
 
 export const ER_CURRICULUM_ID = "evolution-readiness-000";
 
 // Plan 023 D3: the content members, every one PROPOSED.
 export const ER_DRAFT_MEMBERS: readonly CurriculumDraft[] = ["statements", "triads", "claims", "wording", "starters", "glosses", "situations", "questions", "context"];
+
+// Plan 023, unit EC9, best guess BG39 (plan 023 section 5): the evidence record accepts a question's activity only as
+// `a<n>` (apps/activity/src/evidence/question.ts `ACTIVITY = /^a\d+$/`, shared code this plan does not edit), so the
+// questions member keys the four investigations `a101` … `a104` (an `a<n>` no source activity uses: the curriculum has
+// ten). The stores, the generated EVO_QUESTIONS and EVO_QUESTION_PAGES, the page table and the ids `CQ-E-i<n>` keep
+// `i<n>`; only the member the question feature reads carries the `a10<n>` keys. Checked in shared code
+// (docs/completion/023-EC9.md): nothing derives a question's activity from a page id's `a<n>` prefix
+// (features/question.ts, features/question-switch.ts, features/context.ts, features/flood-words.ts read
+// `questions.pages[page]`; evidence/question.ts checks the form only).
+export const ER_QUESTION_ACTIVITY: Readonly<Record<string, string>> = { i1: "a101", i2: "a102", i3: "a103", i4: "a104" };
+const activityOf = (investigation: string): string => {
+  const a = ER_QUESTION_ACTIVITY[investigation];
+  if (a === undefined) throw new Error(`curricula/evolution-readiness: no question activity for ${investigation}`);
+  return a;
+};
+// The investigation (i1 … i4) a question's activity (a101 … a104) stands for, or null.
+export function erInvestigationOfActivity(activity: string | null): string | null {
+  return Object.entries(ER_QUESTION_ACTIVITY).find(([, a]) => a === activity)?.[0] ?? null;
+}
+
+// K16 (EC8, by BG20; keyed by BG39 in EC9): the four PROPOSED central questions, one per investigation (the question
+// feature's "activity"), every page's investigation, the two open pages, the controls' words (rows W-CQ-*) and the
+// PROPOSED keyword table for the chips. The shared row type says status "approved" (it is flood's generated type, which
+// this plan does not edit); the rows here say "proposed" (contracts ProposedCentralQuestionRow), so they are read
+// through a cast, here and nowhere else. No reader of `rows` shows a row because of that field except the context
+// deck's last card (features/context.ts resolveDeck), which rightly leaves a proposed question out.
+export const ER_QUESTIONS_MEMBER: CurriculumQuestions = {
+  rows: EVO_QUESTIONS.map((r) => ({ ...r, activity: activityOf(r.activity) })) as unknown as readonly CentralQuestionRow[],
+  pages: Object.fromEntries(Object.entries(EVO_QUESTION_PAGES).map(([page, i]) => [page, activityOf(i)])),
+  open: EVO_QUESTION_OPEN_PAGES,
+  wording: { prefix: "W-CQ-", rows: EVO_QUESTION_WORDS },
+  variables: EVO_QUESTION_VARIABLES,
+};
+
+// Plan 023, unit EC9, best guess BG40 (plan 023 section 5): features/question.ts does not read a curriculum's `drafts`
+// (shared code this plan does not edit), so a PROPOSED question would show with question=1 alone. The member is
+// therefore present only when the page's address carries drafts=1 (the rule of features/scaffold-words.ts `draftsOn`,
+// restated here so this data module imports no feature), decided ONCE, when this module loads. With no page location
+// (Node: the generators, `curriculumParts`, the capability pins), it is present. `globalThis.location` is read (not
+// the page global by name): this module is reached by the claims machinery's import graph, which may name no DOM
+// global (src/actions/import-graph.test.ts); the read is of the address only, once.
+export function erQuestionsShownAt(search: string | null): boolean {
+  return search === null || new URLSearchParams(search).get("drafts") === "1";
+}
+const LOADED_AT: string | null = (globalThis as { location?: { search?: unknown } }).location?.search === undefined ? null : String((globalThis as { location: { search: unknown } }).location.search);
+export const ER_QUESTIONS_SHOWN: boolean = erQuestionsShownAt(LOADED_AT);
 
 export const erCurriculum: Curriculum = {
   id: ER_CURRICULUM_ID,
@@ -68,9 +123,11 @@ export const erCurriculum: Curriculum = {
   // K2: the PROPOSED statements (in `drafts`), words and pages as the generated table has them.
   statements: { table: EVO_PROPOSED_STATEMENTS, ids: EVO_PROPOSED_STATEMENT_IDS, signWordings: {} },
   // K4 (plan 023, unit EC5): the PROPOSED claims map and paths (in `drafts`), generated from claims-, reveal-,
-  // dependencies- and triads-evo.json, read with the "er-fold" set (claims/curriculum.ts CLAIMS_READINGS). No
-  // affordances until unit EC9.
-  claims: { map: EVO_CLAIM_MAP, paths: EVO_CLAIM_PATHS, affordances: [], claimAffordances: [], reading: "er-fold" },
+  // dependencies- and triads-evo.json, read with the "er-fold" set (claims/curriculum.ts CLAIMS_READINGS).
+  // Unit EC9 (was `affordances: [], claimAffordances: []`, no ruleMoves): the affordances and the claim -> affordances
+  // table (contracts claim-affordances-evo.ts, generated by scripts/pedagogy-affordances.mjs from
+  // authored/affordances-evo.json, PROPOSED) and the rule moves of the situations rows (./situations.ts).
+  claims: { map: EVO_CLAIM_MAP, paths: EVO_CLAIM_PATHS, affordances: EVO_AFFORDANCES, claimAffordances: EVO_CLAIM_AFFORDANCES, reading: "er-fold", ruleMoves: ER_RULE_MOVES },
   // K5 (EC8): the curriculum's own interface wording rows (W15-stopped, W15-ended-early: its words for the two common
   // rows that count days); every other row a statement card reads is the common table's, read after this one.
   wording: EVO_SCAFFOLD_WORDS,
@@ -79,20 +136,13 @@ export const erCurriculum: Curriculum = {
   starters: { prefix: "W-ST-", rows: EVO_STARTER_WORDS },
   // K7 (EC8): the glosses (./glosses.ts, generated): none, because no scientist's word is used (plan 023 section 2.3).
   glosses: ER_GLOSSES,
-  // K16 (EC8, by BG20): the four PROPOSED central questions, one per investigation (the question feature's
-  // "activity"), every page's investigation, the two open pages, the controls' words (rows W-CQ-*) and the PROPOSED
-  // keyword table for the chips. The shared row type says status "approved" (it is flood's generated type, which this
-  // plan does not edit); the rows here say "proposed" (contracts ProposedCentralQuestionRow), so they are read through
-  // a cast, here and nowhere else. No reader of `rows` shows a row because of that field except the context deck's
-  // last card (features/context.ts resolveDeck), which rightly leaves a proposed question out.
-  questions: {
-    rows: EVO_QUESTIONS as unknown as readonly CentralQuestionRow[],
-    pages: EVO_QUESTION_PAGES,
-    open: EVO_QUESTION_OPEN_PAGES,
-    wording: { prefix: "W-CQ-", rows: EVO_QUESTION_WORDS },
-    variables: EVO_QUESTION_VARIABLES,
-  },
+  // K16 (EC8): ER_QUESTIONS_MEMBER above, only where the questions are shown (EC9, BG40; was the member itself, with
+  // `rows: EVO_QUESTIONS` and `pages: EVO_QUESTION_PAGES` keyed i1 … i4).
+  ...(ER_QUESTIONS_SHOWN ? { questions: ER_QUESTIONS_MEMBER } : {}),
   // K17 (EC8): the context slides (./context.ts, generated): one deck per investigation and one for the open pages.
   context: ER_CONTEXT,
+  // K10 (EC9, decision D5): the situations table, PROPOSED (in `drafts`): flood's parameters and the row R-er-card,
+  // read by engine/external/er-situations-reader.ts (registered in engine/external/situation-readers.ts).
+  situations: { defaults: ER_SCAFFOLD_DEFAULTS, rows: ER_SITUATION_ROWS },
   drafts: ER_DRAFT_MEMBERS,
 };

@@ -7,10 +7,17 @@
 // Two gaps in shared code are MEASURED here, not closed (docs/completion/023-EC8.md, "For the orchestrator"); see the
 // tests named GAP 1 (the evidence record refuses a question-set entry whose activity is i<n>) and GAP 2
 // (features/question.ts does not read the curriculum's `drafts`).
+//
+// Plan 023, unit EC9 (BG39, BG40): both gaps are closed in this plan's own index.ts, and the tests named GAP 1 and
+// GAP 2 are flipped (each says what it was). The questions member is decided once, when index.ts loads, from the
+// page's address (present only with drafts=1; always in Node). This file runs in jsdom, so the address is set to
+// carry drafts=1 BEFORE the modules load (vi.hoisted), and the GAP 2 test loads index.ts again under other addresses.
+// The capability pins do not move with this: the capability table has no row that reads `questions`
+// (curricula/capabilities.ts FEATURES), so capabilities.test.ts (Node) pins them unchanged.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { EVO_QUESTIONS, ER_OPEN_PAGE_IDS, ER_PAGE_TABLE, type EvidenceEntry } from "@hazbot/contracts";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRecord, type EvidenceRecord } from "../../evidence/record";
 import type { EvidenceStore } from "../../evidence/store";
 import { resolveDeck, slideCount, stepperWords } from "../../features/context";
@@ -21,7 +28,10 @@ import { starterOffer, starterSentence } from "../../features/words-box";
 import { ER_STARTER_VOCABULARY } from "../../sims/evolution-readiness/starter-vocabulary";
 import { curriculumParts } from "../parts";
 import { erAttachedAdapter } from "./attached";
-import { erCurriculum } from "./index";
+import { ER_QUESTION_ACTIVITY, ER_QUESTIONS_SHOWN, erCurriculum } from "./index";
+
+// Plan 023, unit EC9 (BG40): the address the modules load under (see the header). Runs before the imports above.
+vi.hoisted(() => window.history.replaceState(null, "", "/?question=1&context=1&starters=1&glosses=1&drafts=1"));
 
 const DRAFTS = "?question=1&context=1&starters=1&glosses=1&drafts=1";
 const NO_DRAFTS = "?question=1&context=1&starters=1&glosses=1";
@@ -68,7 +78,8 @@ describe("K16 questions: the question feature", () => {
     for (const r of ER_PAGE_TABLE) {
       const place = placeOf(erCurriculum, r.id);
       if (r.investigation === "open") expect(place).toEqual({ kind: "open" });
-      else expect(place).toEqual({ kind: "activity", activity: r.investigation, id: `CQ-E-${r.investigation}`, text: EVO_QUESTIONS.find((x) => x.activity === r.investigation)!.text });
+      // Plan 023, unit EC9 (BG39; was `activity: r.investigation`): the investigation is keyed a101 … a104.
+      else expect(place).toEqual({ kind: "activity", activity: ER_QUESTION_ACTIVITY[r.investigation], id: `CQ-E-${r.investigation}`, text: EVO_QUESTIONS.find((x) => x.activity === r.investigation)!.text });
     }
     expect(erCurriculum.questions!.open).toEqual([...ER_OPEN_PAGE_IDS]);
   });
@@ -78,13 +89,17 @@ describe("K16 questions: the question feature", () => {
   // ids i1 to i4, so on every page of an investigation the feature throws when it records the page's question, and
   // puts nothing on the page. When the record accepts i<n>, these expectations become: the band shows the question
   // and one entry is recorded.
-  it("GAP 1: on a page of an investigation the record refuses the question's entry (activity i<n>), so nothing is shown", () => {
-    for (const search of [DRAFTS, NO_DRAFTS]) {
-      const record = newRecord("a4p1");
-      expect(() => mountQuestion({ root, curriculum: erCurriculum, record, page: "a4p1", search, debug: {} })).toThrow(/question-set entry refused: activity is not a<n>/);
-      expect(q("central-question")).toBeNull();
-      expect(sets(record)).toHaveLength(0);
-    }
+  // Plan 023, unit EC9 (BG39, GAP 1 flipped; was "GAP 1: on a page of an investigation the record refuses the
+  // question's entry (activity i<n>), so nothing is shown", which expected, with and without drafts=1, a throw
+  // /question-set entry refused: activity is not a<n>/, no band and no entry): the member keys i4 as a104.
+  it("GAP 1 closed: on a page of an investigation, with drafts=1, the band shows the question and one entry (activity a104) is recorded", () => {
+    expect(ER_QUESTIONS_SHOWN).toBe(true);
+    const record = newRecord("a4p1");
+    mountQuestion({ root, curriculum: erCurriculum, record, page: "a4p1", search: DRAFTS, debug: {} });
+    expect(q("central-question")!.dataset.kind).toBe("activity");
+    expect(q("cq-text")!.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "i4")!.text);
+    expect(sets(record)).toHaveLength(1);
+    expect(sets(record)[0]).toMatchObject({ activity: "a104" });
   });
   it("with drafts=1, an open page shows the draft controls, marked, and the four questions to choose from", () => {
     const record = newRecord("a10p1");
@@ -121,21 +136,49 @@ describe("K16 questions: the question feature", () => {
     expect(view.confirmVariables()).toBe(true);
     expect(sets(record).at(-1)).toMatchObject({ source: "written", variables: ["rabbits", "foxes", "removed"] });
   });
-  it("GAP 1 again: choosing one of the four questions on an open page is refused by the record (activity i<n>)", () => {
+  // Plan 023, unit EC9 (BG39, GAP 1 flipped; was "GAP 1 again: choosing one of the four questions on an open page is
+  // refused by the record (activity i<n>)", expecting `view.choose("i2")` to throw and no entry).
+  it("GAP 1 closed again: choosing one of the four questions on an open page is recorded (activity a102)", () => {
     const record = newRecord("a10p1");
     const view = mountQuestion({ root, curriculum: erCurriculum, record, page: "a10p1", search: DRAFTS, debug: {} })!;
-    expect(() => view.choose("i2")).toThrow(/question-set entry refused: activity is not a<n>/);
-    expect(sets(record)).toHaveLength(0);
+    expect(view.choose("a102")).toBe(true);
+    expect(sets(record)).toHaveLength(1);
+    expect(sets(record)[0]).toMatchObject({ source: "chosen", activity: "a102" });
   });
   // GAP 2 (read from the source, not closed). features/question.ts never reads the curriculum's `drafts`: once GAP 1
   // is closed, a PROPOSED question's words would show on its pages without drafts=1, though `questions` is in
   // `drafts`. Nothing reaches a student today: the simulation's adapter names no curriculum until EC9 (index.test.ts:
   // curriculumOf("evolution-readiness") is null), and GAP 1 stops the band. EC9 must not attach the curriculum with
   // both open. When the feature refuses a curriculum whose `drafts` lists `questions`, the last line here flips.
-  it("GAP 2: the question feature does not read `drafts`, though `questions` is proposed", () => {
+  // Plan 023, unit EC9 (BG40, GAP 2 flipped; was "GAP 2: the question feature does not read `drafts`, though
+  // `questions` is proposed", whose two lines are kept: the shared feature still does not read `drafts`). The guard is
+  // this plan's own index.ts: loaded under an address without drafts=1 the curriculum has no questions member, so
+  // question=1 shows no question's words; with both, it does.
+  it("GAP 2 closed: with question=1 and no drafts=1, no question text is in the document; with both, it is", async () => {
     expect(draftMembersRefusal(erCurriculum, ["questions"], NO_DRAFTS, "question=1")).not.toBeNull();
     const source = readFileSync(resolve(process.cwd(), "src/features/question.ts"), "utf8");
     expect(source).not.toMatch(/draftMembersRefusal|draftsOn|\.drafts\b/);
+    const load = async (search: string) => {
+      window.history.replaceState(null, "", `/${search}`);
+      vi.resetModules();
+      return (await import("./index")).erCurriculum;
+    };
+    try {
+      const bare = await load(NO_DRAFTS);
+      expect(bare.questions).toBeUndefined();
+      for (const page of ["a4p1", "a10p1"]) {
+        const debug: Record<string, unknown> = {};
+        expect(mountQuestion({ root, curriculum: bare, record: newRecord(page), page, search: NO_DRAFTS, debug })).toBeNull();
+        expect(debug.questionRefused).toMatch(/has no questions member/);
+      }
+      for (const r of EVO_QUESTIONS) expect(document.body.textContent).not.toContain(r.text);
+      const full = await load(DRAFTS);
+      expect(full.questions).toBeDefined();
+      mountQuestion({ root, curriculum: full, record: newRecord("a4p1"), page: "a4p1", search: DRAFTS, debug: {} });
+      expect(document.body.textContent).toContain(EVO_QUESTIONS.find((x) => x.activity === "i4")!.text);
+    } finally {
+      window.history.replaceState(null, "", `/${DRAFTS}`);
+    }
   });
 });
 

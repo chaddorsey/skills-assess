@@ -1,7 +1,7 @@
 // Plan 023, unit EC2 ("Done when", section 8): the Evolution Readiness curriculum's shape. The page table has the 21
 // pages of plan section 2.1, each provisional, each in an investigation or open; the curriculum's page order is the
 // paper's 19; every content member it has is in `drafts`; `curriculumParts` accepts it; the registry holds five
-// curricula; and the simulation does not name it yet (`curriculumOf("evolution-readiness")` is null until EC9, D14).
+// curricula; and the simulation names it since EC9 (D14; before EC9 `curriculumOf("evolution-readiness")` was null).
 import { CURRICULUM_MEMBERS, ER_CURRICULUM_PAGE_IDS, ER_INCARNATION_IDS, ER_OPEN_PAGE_IDS, ER_PAGE_ORDER, ER_PAGE_TABLE, type CurriculumMember } from "@hazbot/contracts";
 import { describe, expect, it } from "vitest";
 import { erAdapter } from "../../sims/evolution-readiness/adapter";
@@ -98,16 +98,22 @@ describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
     expect(curriculumOfClaimsSim("evolution-readiness")).toBe(erCurriculum);
   });
 
-  it("the simulation does not name it until EC9: curriculumOf('evolution-readiness') is null", () => {
-    expect(curriculumOf("evolution-readiness")).toBeNull();
-    expect(erAdapter.curriculum).toBeUndefined();
+  // Plan 023, unit EC9 (BG12; was "the simulation does not name it until EC9: curriculumOf('evolution-readiness') is
+  // null", asserting `toBeNull()` and `erAdapter.curriculum` undefined): section 6.3 edit 1 attaches it.
+  it("the simulation names it since EC9: curriculumOf('evolution-readiness') is the curriculum", () => {
+    expect(curriculumOf("evolution-readiness")).toBe(erCurriculum);
+    expect(erAdapter.curriculum).toBe(erCurriculum);
   });
 });
 
 describe("attached.ts: the registry's adapter with section 6.3's edits (D14)", () => {
   it("appends the 21 curriculum pages after plan 022's 24, none removed, and names the curriculum, which reaches it", () => {
     expect(erAttachedAdapter.pages.list).toHaveLength(45);
-    expect(erAttachedAdapter.pages.list.slice(0, 24)).toEqual(erAdapter.pages.list);
+    // Plan 023, unit EC9 (BG12; was `.slice(0, 24)).toEqual(erAdapter.pages.list)` and, at the end,
+    // `reaches(erCurriculum, erAdapter)).toBe(false)`): attached.ts is now the real adapter, whose list is the 45; the
+    // 21 rows are pages.json's last 21, exactly ER_CURRICULUM_PAGES.
+    expect(erAttachedAdapter).toBe(erAdapter);
+    expect(erAdapter.pages.list.slice(24)).toEqual(ER_CURRICULUM_PAGES);
     expect(erAttachedAdapter.pages.list.slice(24).map((p) => p.id)).toEqual([...ER_CURRICULUM_PAGE_IDS]);
     for (const p of ER_CURRICULUM_PAGES) {
       expect([p.id, p.params.model, p.sourcePage, p.embedRef]).toEqual([p.id, SECTION_2_1[p.id]![0], null, null]);
@@ -115,6 +121,6 @@ describe("attached.ts: the registry's adapter with section 6.3's edits (D14)", (
     }
     expect(erAttachedAdapter.curriculum).toBe(erCurriculum);
     expect(reaches(erCurriculum, erAttachedAdapter)).toBe(true);
-    expect(reaches(erCurriculum, erAdapter)).toBe(false);
+    expect(reaches(erCurriculum, erAdapter)).toBe(true);
   });
 });

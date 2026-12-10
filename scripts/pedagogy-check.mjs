@@ -670,6 +670,8 @@ add('G4 dependencies-evo.json: the learning-point edges carried to claims, every
   G4.checkEvoDependencies(readJson(path.join(ROOT, G4.EVO_DEPS.deps)), G4.loadEvoContext()));
 add('G6 claim-map-evo.ts: the generated Evolution Readiness claims map is what the generator writes from claims-, reveal- and dependencies-evo.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-map-evo.ts'), () => G6.checkEvoCommitted());
 add('G8 claim-paths-evo.ts: the generated Evolution Readiness paths table is what the generator writes from dependencies-, triads- and claims-evo.json', () => has(ROOT, 'packages', 'contracts', 'src', 'claims', 'claim-paths-evo.ts'), () => G8.checkEvoCommitted());
+// Plan 023, unit EC9 (a new line; G14's line above keeps its text): Evolution Readiness's affordances and page tours.
+add('G14 affordances-evo.json: every G3 item of reveal-evo.json has one affordance, a wordless tour on targets every page it lists draws (ER_ANCHORS_BY_MODEL, the region field) or a stated reason; one page tour per curriculum page ending goHome; PROPOSED; claim-affordances-evo.ts and affordance-tours-evo.md are what the generator writes', () => has(STORE, 'authored', 'affordances-evo.json'), () => G14.checkEvoCommitted());
 
 export function runAll() {
   const results = [];

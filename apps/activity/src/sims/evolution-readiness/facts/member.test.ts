@@ -1,7 +1,7 @@
 // Plan 023, unit EC7 (section 8, EC7 "Done when"; section 7): the facts member on the adapter the curriculum's tests
 // use (curricula/evolution-readiness/attached.ts, D14), and the "er-fold" reading set's branches in claims/.
 //  - the member passes `engineFreeFacts` and `simParts` (curricula/parts.ts) on attached.ts's adapter;
-//  - the registry's own adapter is unchanged until unit EC9 (no facts, no starter vocabulary);
+//  - the registry's own adapter names them since unit EC9 (before it: no facts, no starter vocabulary);
 //  - CLAIMS_READINGS["er-fold"] exists, page-scoped, with no facts member (as the Lab's);
 //  - claims/runs.ts `erPage` reads each closed run of a page with the fold's settings as its global values;
 //    claims/experiences.ts and claims/state.ts take their "er-fold" branches (tested through `erPage` and the fold here:
@@ -20,7 +20,11 @@ import { ER_SETTING_IDS } from "./settings";
 
 describe("the facts member on attached.ts's adapter (plan 023 D14, unit EC7)", () => {
   it("curriculum-members.ts names the facts member and the starter vocabulary; attached.ts spreads them", () => {
-    expect(erCurriculumMembers).toEqual({ facts: erFacts, starterVocabulary: ER_STARTER_VOCABULARY });
+    // Plan 023, unit EC9 (BG12; was `toEqual({ facts: erFacts, starterVocabulary: ER_STARTER_VOCABULARY })`): EC9 adds
+    // `curriculum` and `scripts`; the two members of EC7 are unchanged.
+    expect(erCurriculumMembers.facts).toBe(erFacts);
+    expect(erCurriculumMembers.starterVocabulary).toBe(ER_STARTER_VOCABULARY);
+    expect(Object.keys(erCurriculumMembers).sort()).toEqual(["curriculum", "facts", "scripts", "starterVocabulary"]);
     expect(erAttachedAdapter.facts).toBe(erFacts);
     expect(erAttachedAdapter.starterVocabulary).toBe(ER_STARTER_VOCABULARY);
   });
@@ -32,9 +36,11 @@ describe("the facts member on attached.ts's adapter (plan 023 D14, unit EC7)", (
     expect(engineFreeFacts(erAttachedAdapter)).toEqual({ facts: erFacts, missing: null, why: null });
   });
 
-  it("the registry's adapter does not name them until unit EC9 (D14)", () => {
-    expect(SIMS["evolution-readiness"]!.facts).toBeUndefined();
-    expect(SIMS["evolution-readiness"]!.starterVocabulary).toBeUndefined();
+  // Plan 023, unit EC9 (BG12; was "the registry's adapter does not name them until unit EC9 (D14)", asserting both
+  // `toBeUndefined()`): section 6.3 edit 1 spreads them into the registry's adapter.
+  it("the registry's adapter names them since unit EC9 (D14)", () => {
+    expect(SIMS["evolution-readiness"]!.facts).toBe(erFacts);
+    expect(SIMS["evolution-readiness"]!.starterVocabulary).toBe(ER_STARTER_VOCABULARY);
   });
 });
 
