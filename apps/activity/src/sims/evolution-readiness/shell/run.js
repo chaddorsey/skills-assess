@@ -3,7 +3,7 @@
 // A classic script, loaded by index.html right after random.js (so after the library and the incarnation's scripts,
 // before the models' window.onload). On a page whose model is known it puts on the page
 //
-//   window.hazbotRun = {format: "er-run/1", build, current(), modelState(), digests()}
+//   window.hazbotRun = {format: "er-run/1", build, current(), modelState(), digests(), record(), hash()}
 //
 //  - `build`: ErLog's build string, "er/<pin sha, 7>+<patch count>+<shell version>" (log.js, which holds it to the
 //    lock and the patch folder). log.js loads after this file, so `build` is read from it when first asked for.
@@ -18,6 +18,11 @@
 //  - `digests()`: `{"50": <sha-256 hex>|null, "100": <sha-256 hex>|null}`, the sha-256 of `canonical(modelState())`
 //    taken right after tick 50 and tick 100 (null until that tick is reached; a reset clears both).
 //    `canonical` is JSON with every object's keys sorted.
+//  - Plan 025, unit RP1: `record()` and `hash()` delegate to the episode recorder (shell/record.js, loaded right after
+//    this file, which calls `setRecorder`); both are null until it is installed. The step wrapper also calls the
+//    recorder's listeners: `onBeforeStep(fn)` before each step, `onStep(fn(tick))` after it, once the tick has been
+//    counted (and the digest taken): step completes -> tick++ -> listeners (record.js hashes there).
+//    `format`, `current()`, `modelState()` and `digests()` are unchanged (fixtures pin the digests).
 //
 // `create(options)` makes the hook without installing it, for shell/run.test.ts.
 (function (root) {
@@ -173,6 +178,9 @@
   function create(options) {
     var tick = 0;
     var digests = {};
+    var stepListeners = [];
+    var beforeListeners = [];
+    var recorder = null;
     var reset = function () {
       tick = 0;
       digests = {};
@@ -181,6 +189,10 @@
     var afterStep = function () {
       tick += 1;
       if (DIGEST_TICKS.indexOf(tick) >= 0) digests[tick] = sha256(canonical(modelState()));
+      for (var i = 0; i < stepListeners.length; i++) stepListeners[i](tick);
+    };
+    var beforeStep = function () {
+      for (var i = 0; i < beforeListeners.length; i++) beforeListeners[i]();
     };
     var hook = {
       format: FORMAT,
@@ -194,9 +206,19 @@
         var out = {};
         DIGEST_TICKS.forEach(function (t) { out[String(t)] = Object.prototype.hasOwnProperty.call(digests, t) ? digests[t] : null; });
         return out;
-      }
+      },
+      record: function (which) { return recorder ? recorder.record(which) : null; },
+      hash: function () { return recorder ? recorder.hash() : null; }
     };
-    return { hook: hook, afterStep: afterStep, reset: reset };
+    return {
+      hook: hook,
+      afterStep: afterStep,
+      beforeStep: beforeStep,
+      reset: reset,
+      onStep: function (fn) { stepListeners.push(fn); },
+      onBeforeStep: function (fn) { beforeListeners.push(fn); },
+      setRecorder: function (r) { recorder = r; }
+    };
   }
 
   // Wraps Environment.prototype.step (once) so that each completed step counts a tick.
@@ -205,6 +227,7 @@
     if (!proto || typeof proto.step !== "function" || proto.step.__erCounted) return false;
     var step = proto.step;
     proto.step = function () {
+      if (run.beforeStep) run.beforeStep();
       var out = step.apply(this, arguments);
       run.afterStep();
       return out;

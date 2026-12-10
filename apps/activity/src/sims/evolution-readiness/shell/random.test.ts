@@ -18,8 +18,12 @@ interface Generators {
   readonly seed: number;
   state(): { model: number; input: number };
   restore(st: { model: number; input: number }): void;
+  asInput?<T>(fn: () => T): T;
 }
 interface ErRandomApi {
+  readonly PRESS_TYPES: readonly string[];
+  readonly STUDENT_TARGETS: string;
+  isPress(type: string, target: unknown): boolean;
   wrapPreload(helpers: unknown, gen: unknown): boolean;
   install(win: unknown, options?: { acceptSynthetic?: boolean }): Generators | null;
 }
@@ -222,5 +226,56 @@ describe("shell/random.js: a model's start-up (the preloader's callback)", () =>
   it("a page whose library has no helpers module installs as before", () => {
     const p = page("7");
     expect(ErRandom.install(p.win, { acceptSynthetic: true })).not.toBeNull();
+  });
+});
+
+// Plan 025 (K6), unit RP1: asInput(fn) and isPress(type, target), for the replayer's synthesized events.
+describe("shell/random.js: asInput and isPress (plan 025, K6)", () => {
+  it("asInput(fn) draws from the input generator, returns fn's value, and a step inside it draws from the model's", () => {
+    const p = page("7");
+    const gen = ErRandom.install(p.win, { acceptSynthetic: true })!;
+    const hr = p.win.hazbotRandom!;
+    expect(Object.keys(hr.state()).sort()).toEqual(["input", "model"]);
+    const got: number[] = [];
+    const out = hr.asInput!(() => {
+      got.push(p.win.Math.random(), p.win.Math.random());
+      p.setDraws(1);
+      p.env.step();
+      got.push(p.win.Math.random());
+      return "done";
+    });
+    expect(out).toBe("done");
+    const input = mulberry32((7 ^ 0x9e3779b9) | 0);
+    expect(got).toEqual([input(), input(), input()]);
+    expect(p.drawn).toEqual([mulberry32(7)()]);
+    // Outside it, the browser's again; and its draws equal a trusted press's (here a synthetic one standing for it).
+    expect(p.win.Math.random()).toBe(BROWSER);
+    const st = gen.state();
+    const viaPress: number[] = [];
+    const add = document.getElementById("add")!;
+    const h = () => viaPress.push(p.win.Math.random(), p.win.Math.random());
+    add.addEventListener("click", h);
+    add.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    add.removeEventListener("click", h);
+    hr.restore(st);
+    const viaAsInput = hr.asInput!(() => [p.win.Math.random(), p.win.Math.random()]);
+    expect(viaAsInput).toEqual(viaPress);
+  });
+
+  it("isPress: true iff the type is a press type and the target is (inside) a student target", () => {
+    document.body.innerHTML =
+      '<div id="environment"><canvas id="c"></canvas></div><div class="toolbar"><div class="button" id="b"><span id="s">x</span></div></div>' +
+      '<p id="text">t</p><button id="btn">B</button><div data-testid="ctl" id="ctl"></div>';
+    const el = (id: string) => document.getElementById(id);
+    expect(ErRandom.PRESS_TYPES).toContain("click");
+    expect(ErRandom.STUDENT_TARGETS).toContain("#environment");
+    for (const id of ["c", "b", "s", "btn", "ctl"]) expect(ErRandom.isPress("click", el(id)), id).toBe(true);
+    expect(ErRandom.isPress("click", el("s")!.firstChild)).toBe(true); // a text node: its element
+    expect(ErRandom.isPress("click", el("text"))).toBe(false);
+    expect(ErRandom.isPress("click", document.body)).toBe(false);
+    expect(ErRandom.isPress("mousemove", el("c"))).toBe(false);
+    expect(ErRandom.isPress("keyup", el("btn"))).toBe(false);
+    expect(ErRandom.isPress("keydown", el("btn"))).toBe(true);
+    expect(ErRandom.isPress("click", null)).toBe(false);
   });
 });

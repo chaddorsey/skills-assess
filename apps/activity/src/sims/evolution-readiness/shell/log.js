@@ -26,9 +26,26 @@
 //  - the model's message boxes (helpers.showMessage writes `div.message-box`), seen by a
 //    MutationObserver: `MessageShown`.
 //
+// Plan 025 (K10), unit RP1: every posted event's data also carries
+//  - `tick`: the step counter's tick when the event is posted (`hazbotRun.current().tick`, run.js: completed steps
+//    since the load or the last reset), a number;
+//  - `phase`: "setup" (no ModelStarted yet in this episode, i.e. since the load or the last ModelReset), "running"
+//    (the environment runs: between a ModelStarted and the next ModelStopped/ModelReset), or "paused" (started at
+//    least once in this episode, not running).
+//  With three exceptions: `ModelStarted` carries the phase BEFORE the start ("setup" or "paused"); `ModelStopped`
+//  carries "running" (the phase it ends); `ModelReset` carries the phase and the tick from just BEFORE the reset (the
+//  tick is read by a capture listener on `window`, which runs before run.js's listener on `document` zeroes it).
+//  `ModelLoaded` is tick 0, "setup". Both fields are additive: a stream without them stays valid.
+//  One event is added: `FieldPressed {x, y}` (environment coordinates, rounded like `point()`), posted at the close
+//  of a press whose event is a `click` or a `touchstart` on the field (the library set `envX`/`envY` on it) when that
+//  press posted NO other event (no OrganismsAdded, AgentInspected, AgentCarried, ToolSelected, MessageClosed,
+//  ControlChanged, ModelStarted, …): the hawk's strike, and any other press on the field that changed nothing logged.
+//  SHELL_VERSION stays "022-ER2" (fixtures pin it).
+//
 // `create(options)` makes a logger without installing it, for shell/log.test.ts (jsdom, synthetic
 // events: `acceptSynthetic: true` lets an untrusted event that is not inside another stand for a
-// trusted press).
+// trusted press). `options.getTick () -> number` gives the tick (0 without it); `install` reads
+// `window.hazbotRun.current().tick`.
 (function (root) {
   "use strict";
 
@@ -36,7 +53,7 @@
   // the pin to upstream.lock.json and the count to patches/evolution-readiness/; a unit that adds a
   // patch changes PATCH_COUNT here.
   var PIN = "867018e";
-  var PATCH_COUNT = 4; // ER6 added 0002, ER7 0003 (was 1); 0004 (the rabbit models' arrow press, 2026-12-10, at the owner's word) made it 4 (was 3); the fixtures captured before it keep "+1": they are records, compared with nothing live
+  var PATCH_COUNT = 5; // ER6 added 0002, ER7 0003 (was 1); 0004 (the rabbit models' arrow press, 2026-12-10, at the owner's word) made it 4 (was 3); 0005 (the hawk's timers by step, plan 025 RP2) made it 5 (was 4); the fixtures captured before it keep "+1": they are records, compared with nothing live
   var SHELL_VERSION = "022-ER2";
   var BUILD = "er/" + PIN + "+" + PATCH_COUNT + "+" + SHELL_VERSION;
 
@@ -124,6 +141,7 @@
     var post = options.post;
     var getEnv = options.getEnv || function () { return win.model && win.model.env ? win.model.env : null; };
     var acceptSynthetic = Boolean(options.acceptSynthetic);
+    var getTick = options.getTick || function () { return 0; };
 
     var running = false;
     var press = null;
@@ -133,9 +151,31 @@
     var observer = null;
     var loadedSent = false;
     var listeners = [];
+    // Plan 025 (K10): started at least once in this episode; the press being closed (it counts what it posts); the
+    // tick and phase just before a reset.
+    var started = false;
+    var closing = null;
+    var beforeReset = null;
 
-    function log(action, data) {
-      post(action, data || {});
+    function tickNow() {
+      var t = Number(getTick());
+      return isFinite(t) ? t : 0;
+    }
+
+    function phaseNow() {
+      return running ? "running" : started ? "paused" : "setup";
+    }
+
+    // `stamp`: {tick, phase} to use instead of the current ones.
+    function log(action, data, stamp) {
+      var out = {};
+      var d = data || {};
+      Object.keys(d).forEach(function (k) { out[k] = d[k]; });
+      out.tick = stamp ? stamp.tick : tickNow();
+      out.phase = stamp ? stamp.phase : phaseNow();
+      if (press) press.logged += 1;
+      if (closing) closing.logged += 1;
+      post(action, out);
     }
 
     function listen(target, type, fn, capture) {
@@ -173,7 +213,8 @@
         state: envState(env),
         addButton: e.type === "click" && toolbarButton ? addButtonIndex(toolbarButton) : null,
         modalButton: e.type === "click" && envState(env) === "Add Agents" ? addButtonIndex(doc.querySelector(".toolbar > .button.modal-active")) : null,
-        added: []
+        added: [],
+        logged: 0
       };
       if (!target) return;
       if (e.type === "click") {
@@ -212,6 +253,20 @@
       var p = press;
       press = null;
       if (!p) return;
+      closing = p;
+      try {
+        closePressNow(p);
+      } finally {
+        closing = null;
+      }
+      // Plan 025 (K10): a press on the field that posted nothing else.
+      var ev = p.event;
+      if ((p.type === "click" || p.type === "touchstart") && p.logged === 0 && typeof ev.envX === "number" && typeof ev.envY === "number") {
+        log("FieldPressed", point({ x: ev.envX, y: ev.envY }));
+      }
+    }
+
+    function closePressNow(p) {
       var env = getEnv();
       var e = p.event;
       // Agents the student added: a scatter button's press, or a click on the field in an add button's mode.
@@ -286,20 +341,30 @@
 
     function onStart() {
       if (running) return;
+      var stamp = { tick: tickNow(), phase: phaseNow() };
       running = true;
-      log("ModelStarted", {});
+      started = true;
+      log("ModelStarted", {}, stamp);
     }
 
     function onStop() {
       if (!running) return;
       running = false;
-      log("ModelStopped", { by: press ? "student" : "model" });
+      log("ModelStopped", { by: press ? "student" : "model" }, { tick: tickNow(), phase: "running" });
+    }
+
+    // Capture on `window`: before any listener on `document` (run.js's, which zeroes the tick) sees the reset.
+    function onResetCapture() {
+      beforeReset = { tick: tickNow(), phase: phaseNow() };
     }
 
     function onReset() {
+      var stamp = beforeReset || { tick: tickNow(), phase: phaseNow() };
+      beforeReset = null;
       running = false;
+      started = false;
       carrying = null;
-      log("ModelReset", {});
+      log("ModelReset", {}, stamp);
     }
 
     function onAdded(e) {
@@ -330,7 +395,7 @@
       loadedSent = true;
       var slider = speedSlider();
       speedKnown = slider ? slider.value : null;
-      log("ModelLoaded", { model: options.model, seed: seedOf(options.seed), build: BUILD });
+      log("ModelLoaded", { model: options.model, seed: seedOf(options.seed), build: BUILD }, { tick: 0, phase: "setup" });
     }
 
     // Posts ModelLoaded once the model's environment exists (the models build it in their window.onload,
@@ -351,6 +416,7 @@
       });
       listen(doc, ENV.start, onStart, false);
       listen(doc, ENV.stop, onStop, false);
+      listen(win, ENV.reset, onResetCapture, true);
       listen(doc, ENV.reset, onReset, false);
       listen(doc, ENV.added, onAdded, false);
       listen(doc, ENV.removed, onRemoved, false);
@@ -377,6 +443,7 @@
       window: win,
       model: shell.model,
       seed: shell.seed,
+      getTick: function () { return win.hazbotRun && typeof win.hazbotRun.current === "function" ? win.hazbotRun.current().tick : 0; },
       post: function (action, data) { endpoint.post("log", { action: action, data: data }); }
     });
     logger.attach();

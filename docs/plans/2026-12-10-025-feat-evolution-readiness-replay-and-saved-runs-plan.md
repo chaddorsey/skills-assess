@@ -274,7 +274,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   `npm run upstream:sync -- evolution-readiness` then `npm run build:sim -- evolution-readiness`, with
   `[upstream-sync] HEAD 7aa3c86aa1ec838da24beac4142c51866a7515e3`.
 
-### [ ] RP1 — the recorder, and ticks in the log
+### [x] RP1 — the recorder, and ticks in the log
 
 - **Files:** `shell/record.js` (new; loaded after `run.js`), `shell/run.js`, `shell/log.js`, `shell/random.js`
   (`asInput`), `shell/*.test.ts`, contracts `ER_EVENTS`.
@@ -287,7 +287,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   thirteen events. `apps/activity/src/sims/evolution-readiness/facts/fold.test.ts` passes on plan 022's three
   captured streams UNEDITED (they have no `tick`).
 
-### [ ] RP2 — the hawk's timers by step
+### [x] RP2 — the hawk's timers by step
 
 - **Files:** `patches/evolution-readiness/0005-hawk-timers-by-step.patch`, `patches/README.md`,
   `scripts/er-retained.test.mjs`, `shell/log.js` (`PATCH_COUNT` 5),
