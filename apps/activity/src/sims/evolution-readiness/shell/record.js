@@ -639,6 +639,20 @@
     return true;
   }
 
+  // A message box of the model's (the library's helpers.showMessage: a `div.message-box` appended beside the field)
+  // is taken away by the library only at its own Ok or when the next box is shown; a Reset leaves it, so the episode
+  // after the Reset began with an element a fresh page does not have and its first press could be that box's Ok
+  // (docs/completion/027-AR2.md, cause 3: field-three-plants-breed-true, 19 of 20). Decided by the owner on
+  // 2026-12-10 (docs/completion/027-FINAL.md, "Owner's answer"): the shell removes an open message box at a Reset, as
+  // it does the info popup. The box's Ok callback is NOT called (in some models it restarts the run, which a Reset
+  // must not do). -> how many were removed.
+  function closeMessageBoxes(doc) {
+    if (!doc || typeof doc.querySelectorAll !== "function") return 0;
+    var boxes = Array.prototype.slice.call(doc.querySelectorAll(".message-box"));
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].parentNode) boxes[i].parentNode.removeChild(boxes[i]);
+    return boxes.length;
+  }
+
   function watchReset(win) {
     if (!win.document || win.__erResetWatched) return false;
     win.__erResetWatched = true;
@@ -650,6 +664,7 @@
         InfoView = null;
       }
       closeInfoPopup(win.model && win.model.env ? win.model.env : null, InfoView);
+      closeMessageBoxes(win.document);
     }, false);
     return true;
   }
@@ -688,7 +703,7 @@
     return rec;
   }
 
-  root.ErRecord = { FORMAT: FORMAT, HASH_EVERY: HASH_EVERY, RECORDED_TYPES: RECORDED_TYPES, create: create, install: install, hashState: hashState, selectorOf: selectorOf, snapshotState: snapshotState, diffState: diffState, restoreState: restoreState, closeInfoPopup: closeInfoPopup, watchReset: watchReset, gaussianOf: gaussianOf };
+  root.ErRecord = { FORMAT: FORMAT, HASH_EVERY: HASH_EVERY, RECORDED_TYPES: RECORDED_TYPES, create: create, install: install, hashState: hashState, selectorOf: selectorOf, snapshotState: snapshotState, diffState: diffState, restoreState: restoreState, closeInfoPopup: closeInfoPopup, closeMessageBoxes: closeMessageBoxes, watchReset: watchReset, gaussianOf: gaussianOf };
   if (root.document && root.ErShell) {
     // Plan 027 (D7): on every page of a known model, a replay page too (where `install` records nothing).
     if (root.ErShell.ok) watchReset(root);

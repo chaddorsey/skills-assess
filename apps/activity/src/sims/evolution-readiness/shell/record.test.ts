@@ -78,6 +78,7 @@ const w = window as unknown as {
     hashState(env: unknown, rng: Rng | null): number;
     selectorOf(doc: Document, el: Element): string;
     closeInfoPopup(env: unknown, InfoView: unknown): boolean;
+    closeMessageBoxes(doc: unknown): number;
     watchReset(win: unknown): boolean;
     gaussianOf(win: unknown): { have: boolean; next: unknown } | null;
   };
@@ -374,7 +375,38 @@ describe("shell/record.js (plan 025, RP1)", () => {
     expect(document.querySelectorAll("#environment .bubble").length).toBe(0);
     expect("infoPopup" in env).toBe(false);
     // The #environment of the episode after the Reset has the children a fresh page has.
-    expect(Array.from($("#environment").children).map((c) => c.tagName + "." + c.className)).toEqual(["CANVAS.", "DIV.toolbar", "DIV.message-box"]);
+    expect(Array.from($("#environment").children).map((c) => c.tagName + "." + c.className)).toEqual(["CANVAS.", "DIV.toolbar"]);
+    delete win.model;
+  });
+
+  it("plan 027 (owner, 2026-12-10): closeMessageBoxes removes every open message box and does not press its Ok", () => {
+    let oks = 0;
+    const box = document.createElement("div");
+    box.className = "message-box";
+    const ok = document.createElement("div");
+    ok.className = "button";
+    ok.addEventListener("click", () => oks++);
+    box.appendChild(ok);
+    $("#environment").appendChild(box);
+    const open = document.querySelectorAll(".message-box").length;
+    expect(open).toBeGreaterThanOrEqual(1);
+    expect(ErRecord.closeMessageBoxes(document)).toBe(open);
+    expect(document.querySelectorAll(".message-box").length).toBe(0);
+    expect(oks).toBe(0);
+    expect(ErRecord.closeMessageBoxes(document)).toBe(0);
+    expect(ErRecord.closeMessageBoxes(null)).toBe(0);
+  });
+
+  it("plan 027 (owner, 2026-12-10): watchReset removes an open message box at every environment-reset", () => {
+    const win = window as unknown as { model?: unknown; __erResetWatched?: boolean };
+    win.model = { env };
+    delete win.__erResetWatched;
+    ErRecord.watchReset(window);
+    const box = document.createElement("div");
+    box.className = "message-box";
+    $("#environment").appendChild(box);
+    click($('[data-testid="reset"]'));
+    expect(document.querySelectorAll(".message-box").length).toBe(0);
     delete win.model;
   });
 
