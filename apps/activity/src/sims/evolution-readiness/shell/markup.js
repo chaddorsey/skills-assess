@@ -23,12 +23,25 @@
 //    never produced (its assets folder is copied to the root); here it is `images/ui/…`,
 //    where the bundle has the files.
 //
-// The look in this unit is upstream's: STYLESHEETS names `css/upstream.css`, the 2018 deploy's
-// stylesheet that build-sim extracts into the bundle (plan 022, ER1 only; ER5 replaces it).
+// Unit ER5 (the chrome; docs/completion/022-ER5-draft.md). Nothing in PAGES changed. What did:
+//  - STYLESHEETS (was ["css/upstream.css", "shell.css"]): upstream's stylesheet is gone from the
+//    bundle; the look is tokens.css and shell.css, the type Ubuntu from Google Fonts (plan 7.2).
+//  - render() no longer writes a page's own `style` into the head. Those blocks placed each
+//    page's parts with absolute pixel positions and upstream's colours; shell.css lays every
+//    page out instead. `style` stays in PAGES as the record of what upstream's page said.
+//  - render() wraps a known page's body in the frame: div.er-frame[data-er-model] > div.er-header
+//    (the label as the title) + div.er-stage > the page's body, in which everything after
+//    `#environment` is wrapped in div.er-side (the right-hand panel). No id, no data-testid and
+//    no order of the page's own elements changes. The unknown-model page is as it was.
+//  - TOOLBARS: for each page, the library's toolbar buttons in the order the library builds
+//    them, each with its `data-testid` and the word shown under its icon. The library makes
+//    these buttons (vendor.js, never patched), so shell.js puts the testid and the word on them
+//    when they appear; this table is where both are written down and tested.
 (function (root) {
   "use strict";
 
-  var STYLESHEETS = ["css/upstream.css", "shell.css"];
+  var FONT = "https://fonts.googleapis.com/css?family=Ubuntu:400,500,700&display=swap";
+  var STYLESHEETS = [FONT, "tokens.css", "shell.css"];
   // The library first (it defines jQuery, require, PIXI, iframePhone and LabGrapher), then
   // our charts, which take over `google` and `LabGrapher` before any model runs.
   var LIBRARY = ["js/vendor.js", "charts.js"];
@@ -1048,6 +1061,74 @@
     }
   ];
 
+  // The toolbar of each page: [data-testid, word] per button, in the library's order (ui/toolbar
+  // in vendor.js): play and pause (one is hidden at a time), then each add button, followed by
+  // its remove button where the model asks for one, then the tool buttons, then reset. Read from
+  // the `new Interactive` options of interactives/models/<model>.coffee at the pin. An add
+  // button's testid is `add-<its word, in lower case, spaces as hyphens>` (`add-rabbits`,
+  // `add-seeds-x`), with `-<n>` (n from 1) appended only where one page has several add buttons
+  // with the same word (`add-seeds-1`); its remove button's is the same with `remove-`. (ER2's
+  // log names the button `add-<n>` by position in `OrganismsAdded`; that is the event's data,
+  // not this id.) The words are chrome, not model text: several add buttons of one page may
+  // share a word (the picture tells them apart, as upstream's did).
+  var PLAY = [["play", "Play"], ["pause", "Pause"]];
+  var RESET = [["reset", "Reset"]];
+  var INFO = ["info", "Info"];
+  var CARRY = ["carry", "Carry"];
+
+  function adds(words, withRemove) {
+    var out = [];
+    var total = {};
+    var seen = {};
+    var slugs = words.map(function (w) { return w.toLowerCase().replace(/[^a-z0-9]+/g, "-"); });
+    slugs.forEach(function (g) { total[g] = (total[g] || 0) + 1; });
+    for (var i = 0; i < words.length; i++) {
+      var g = slugs[i];
+      seen[g] = (seen[g] || 0) + 1;
+      var name = total[g] > 1 ? g + "-" + seen[g] : g;
+      out.push(["add-" + name, words[i]]);
+      if (withRemove) out.push(["remove-" + name, "Remove"]);
+    }
+    return out;
+  }
+
+  function bar(addWords, tools, withRemove) {
+    return PLAY.concat(adds(addWords, Boolean(withRemove)), tools, RESET);
+  }
+
+  var TOOLBARS = {
+    "five-sunlight-one-plant": bar(["Seeds"], []),
+    "five-sunlight-three-plants": bar(["Seeds", "Seeds", "Seeds"], []),
+    "five-sunlight-three-plants-graph": bar(["Seeds", "Seeds", "Seeds"], []),
+    "five-water-three-plants": bar(["Seeds X", "Seeds Y", "Seeds Z"], [INFO, CARRY]),
+    "field-three-plants-breed-true": bar(["Seeds", "Seeds", "Seeds"], [INFO]),
+    "three-sunlight": bar(["Seeds"], [INFO, CARRY]),
+    "field-one-plant-one-sunlight": bar(["Seeds"], [INFO]),
+    "field-one-plant-variation": bar(["Seeds"], [INFO]),
+    "field-water-one-plant-variation": bar(["Seeds"], [INFO]),
+    "rabbit-controllable": bar([], []),
+    "rabbit-controllable-multi": bar([], []),
+    "hawk-controllable": bar([], []),
+    "hawk-rabbit-evolution": bar(["Grass", "Rabbits", "Hawks"], [INFO]),
+    "mountain-sunlight-variation": bar(["Seeds"], [INFO]),
+    "mountain-sunlight-variation-chart": bar(["Seeds"], [INFO]),
+    "grass-variation": bar(["Grass"], []),
+    "grass-rabbits-variation": bar(["Grass A", "Grass B", "Grass C"], []),
+    "dam-plants-rabbits": bar(["Grass", "Rabbits"], [INFO]),
+    "dam-plants-rabbits-reverse": bar([], [INFO]),
+    "super-model-foxes-open": bar(["Grass", "Rabbits", "Hawks", "Foxes"], [INFO], true),
+    "super-model-no-foxes": bar(["Grass", "Rabbits", "Hawks"], [INFO], true),
+    "dam-plants": bar(["Grass"], [INFO]),
+    "hawk-rabbit-snow": bar(["White", "Brown"], [INFO]),
+    "hawk-rabbit-brown": bar(["Rabbits"], [INFO])
+  };
+
+  // The toolbar of page `id` as [{testid, label}], or [] for an unknown page.
+  function toolbar(id) {
+    var list = Object.prototype.hasOwnProperty.call(TOOLBARS, id) ? TOOLBARS[id] : [];
+    return list.map(function (b) { return { testid: b[0], label: b[1] }; });
+  }
+
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -1071,10 +1152,34 @@
     return list.map(function (src) { return '<script src="' + src + '"></' + "script>"; }).join("");
   }
 
+  // ER5: the frame around a known page's body. Everything the page has after `#environment`
+  // (its counters, controls, charts) goes into one div.er-side; a page with nothing after it
+  // gets no side panel. Every page's body starts with `#environment`, in `#wrapper` or not
+  // (markup.test.ts holds the ids); a body of another shape is framed whole, without a side.
+  var ENVIRONMENT = '<div id="environment"></div>';
+  var WRAPPER_OPEN = '<div id="wrapper">';
+  var DIV_CLOSE = "</div>";
+
+  function frame(page) {
+    var body = page.body;
+    var wrapped = body.indexOf(WRAPPER_OPEN + ENVIRONMENT) === 0 && body.slice(-DIV_CLOSE.length) === DIV_CLOSE;
+    var open = wrapped ? WRAPPER_OPEN + ENVIRONMENT : ENVIRONMENT;
+    var close = wrapped ? DIV_CLOSE : "";
+    var inner = body;
+    if (body.indexOf(open) === 0) {
+      var rest = body.slice(open.length, body.length - close.length);
+      inner = open + (rest ? '<div class="er-side">' + rest + "</div>" : "") + close;
+    }
+    return '<div class="er-frame" data-er-model="' + escapeHtml(page.id) + '">' +
+      '<div class="er-header"><span class="er-title">' + escapeHtml(page.label) + "</span></div>" +
+      '<div class="er-stage">' + inner + "</div></div>";
+  }
+
   // The page for `?model=<id>`: {ok, id, title, resize, head, body}. `head` is written while the
-  // head parses (stylesheets, the page's style, the library, our charts, the incarnation's
-  // scripts); `body` while the body parses. An unknown or missing model gives a page with the
-  // stylesheets and one message, and no script and no canvas.
+  // head parses (stylesheets, the library, our charts, the incarnation's scripts); `body` while
+  // the body parses. An unknown or missing model gives a page with the stylesheets and one
+  // message, and no script and no canvas. (`resize` is upstream's fact about the page; since ER5
+  // shell.js fits every page to the window and does not read it.)
   function render(model) {
     var id = model == null ? "" : String(model);
     var page = find(id);
@@ -1095,10 +1200,10 @@
       id: page.id,
       title: page.label,
       resize: page.resize,
-      head: links() + (page.style ? "<style>" + page.style + "</style>" : "") + scriptTags(LIBRARY.concat(page.scripts)),
-      body: page.body
+      head: links() + scriptTags(LIBRARY.concat(page.scripts)),
+      body: frame(page)
     };
   }
 
-  root.ErMarkup = { STYLESHEETS: STYLESHEETS, LIBRARY: LIBRARY, PAGES: PAGES, ids: ids, find: find, render: render };
+  root.ErMarkup = { STYLESHEETS: STYLESHEETS, LIBRARY: LIBRARY, PAGES: PAGES, TOOLBARS: TOOLBARS, ids: ids, find: find, toolbar: toolbar, render: render };
 })(typeof window !== "undefined" ? window : this);

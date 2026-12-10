@@ -71,10 +71,15 @@ export const ER_COMPILE_COPY = {
 // extracted from the 2018 `gh-pages` deploy commit to `css/upstream.css` (fetched anonymously
 // through the clone when the object is absent). ER5 drops `upstreamCss`; ER6 and ER7 stop copying
 // the images. Nothing upstream is copied into the repository itself: the bundle is git-ignored.
+// Plan 022, unit ER5 (draft): `upstreamCss` is gone from the spec (was: {commit
+// '706e1eb8594d68e1750519fbd0562a656f3675d8', path 'css/vendor.css', to 'css/upstream.css'}), so
+// the bundle has no `css/upstream.css`: the look is the shell's tokens.css and shell.css. `icons`
+// copies our hand-written SVG icons (assets/evolution-readiness/icons/*.svg, nothing else from
+// that folder) to the bundle's `icons/`.
 export const ER_SHELL = {
   fromRepo: 'apps/activity/src/sims/evolution-readiness/shell',
   upstreamImages: { from: 'interactives/assets/images', to: 'images' },
-  upstreamCss: { commit: '706e1eb8594d68e1750519fbd0562a656f3675d8', path: 'css/vendor.css', to: 'css/upstream.css' }
+  icons: { fromRepo: 'assets/evolution-readiness/icons', to: 'icons' }
 };
 
 const DEFAULT_BUILD = { installArgs: ['ci'], buildArgs: ['run', 'build:webpack'], cleanDist: false };
@@ -168,7 +173,8 @@ export const installCompiled = (repoRoot, cloneDir, spec, outDir, ensureTool = (
 // Adds the Evolution Readiness shell (ER_SHELL's shape) to a compiled bundle in `outDir`: the
 // shell's files but its tests and type declarations, then, when the spec names them, the clone's
 // images and the extracted stylesheet. Returns the files written. Throws (writing nothing more)
-// when the shell has no index.html, the images are missing, or the stylesheet cannot be read.
+// when the shell has no index.html, the images are missing, the stylesheet cannot be read, or
+// (ER5) the spec names an icons folder that holds no .svg (a missing folder throws too).
 export const installErShell = (repoRoot, cloneDir, spec, outDir, fetchCommit = fetchIntoClone) => {
   const shell = path.join(repoRoot, spec.fromRepo);
   if (!existsSync(path.join(shell, 'index.html'))) throw new Error(`missing in the repo: ${spec.fromRepo}/index.html`);
@@ -186,6 +192,8 @@ export const installErShell = (repoRoot, cloneDir, spec, outDir, fetchCommit = f
   if (spec.upstreamImages && !existsSync(path.join(cloneDir, spec.upstreamImages.from))) {
     throw new Error(`missing in the clone: ${spec.upstreamImages.from}`);
   }
+  const icons = spec.icons ? readdirSync(path.join(repoRoot, spec.icons.fromRepo)).filter((f) => f.endsWith('.svg')).sort() : [];
+  if (spec.icons && icons.length === 0) throw new Error(`no icon in the repo: ${spec.icons.fromRepo}/*.svg`);
   const written = [];
   const notTest = (src) => !/\.test\.ts$|\.d\.ts$/.test(src);
   cpSync(shell, outDir, { recursive: true, filter: notTest });
@@ -194,6 +202,11 @@ export const installErShell = (repoRoot, cloneDir, spec, outDir, fetchCommit = f
     const to = path.join(outDir, spec.upstreamImages.to);
     cpSync(path.join(cloneDir, spec.upstreamImages.from), to, { recursive: true, filter: (src) => path.basename(src) !== '.DS_Store' });
     written.push(spec.upstreamImages.to + '/');
+  }
+  if (spec.icons) {
+    mkdirSync(path.join(outDir, spec.icons.to), { recursive: true });
+    for (const f of icons) cpSync(path.join(repoRoot, spec.icons.fromRepo, f), path.join(outDir, spec.icons.to, f));
+    written.push(spec.icons.to + '/');
   }
   if (css) {
     mkdirSync(path.dirname(path.join(outDir, spec.upstreamCss.to)), { recursive: true });

@@ -5,6 +5,7 @@
   "description": "Plan 022 (K4): the compiler for the Evolution Readiness models (CoffeeScript 1.7.1, the line upstream's package.json names) and the Jade 1.11.0 reader its manifest test uses. Not an npm workspace; its own lockfile, so the root lockfile does not change.",
   "type": "module",
   "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
     "coffee-script": "1.7.1",
     "jade": "1.11.0"
   }
