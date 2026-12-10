@@ -1,0 +1,30 @@
+/* Plan 022, unit ER8 (draft): the series colours of the Evolution Readiness charts.
+
+   One custom property per decided series name (plan 022, ER4 "Series (decided)"), and nothing
+   else. They are in this file, not appended to tokens.css as the plan's ER8 said: ER5's
+   tokens.test.ts holds tokens.css to exactly the 13 names of section 7.2 and is not ours to edit
+   (plan section 13). charts.js links this file and charts.css.
+
+   The colours keep upstream's meaning (grass green, hawks dark red, foxes orange, brown rabbits
+   brown, the rabbits of the open models a blue-violet as upstream's) and were stepped with the
+   dataviz skill's validator against white; its output is in docs/completion/022-ER8.md. Series
+   that are the same organism share one colour: `plants` is grass (the rabbit pages count grass),
+   and the dam page's two charts count the same grass above and below the dam. They never share a
+   chart.
+
+   `--er-series-white-rabbits` is a blue-grey, not the neutral grey plan 7.2 named: a neutral grey
+   (#868b93 in the draft) is below the validator's chroma floor, and ER8's Done-when requires that
+   the validator report no failure (plan section 13). */
+:root {
+  --er-series-plants: #35a067;
+  --er-series-rabbits: #8b8cd6;
+  --er-series-white-rabbits: #6289c9;
+  --er-series-brown-rabbits: #8f4f12;
+  --er-series-hawks: #a21b18;
+  --er-series-foxes: #cf6f19;
+  --er-series-grass: #35a067;
+  --er-series-flowers-by-leaf-size: #a8328f;
+  --er-series-flowers-by-root-size: #3b9bd9;
+  --er-series-by-size-top: #35a067;
+  --er-series-by-size-bottom: #35a067;
+}

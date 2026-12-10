@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 134">
+<!--er
+// A hawk seen from above, head up the picture. Params: body, wing, tip, line.
+// Animations: soar (4 frames, a slow wingbeat) and strike (1 frame, wings folded, as it eats).
+const line = p.line || "#3b2f2a";
+const strike = anim === "strike";
+// span: half wingspan; sweep: how far the wing tips trail behind the shoulders.
+const BEAT = [{ span: 118, sweep: 6 }, { span: 108, sweep: 14 }, { span: 94, sweep: 22 }, { span: 108, sweep: 14 }];
+const { span, sweep } = strike ? { span: 46, sweep: 40 } : BEAT[f];
+const cx = 136, sh = 52;                       // shoulder line
+const wing = (s) => {
+  const x = (d) => cx + s * d;
+  // leading edge out to the tip, then the feathered trailing edge back to the body
+  const tipY = sh + sweep;
+  let d = `M${x(10)} ${sh - 12} Q${x(span * 0.5)} ${sh - 26 + sweep * 0.3} ${x(span)} ${tipY}`;
+  const n = 5;
+  for (let i = 1; i <= n; i++) {
+    const fx = span - (span - 14) * (i / n), py = tipY + 16 + (i === n ? 6 : 12) - i * 1.5;
+    const mx = span - (span - 14) * ((i - 0.5) / n);
+    d += ` Q${x(mx + 4)} ${py + 9} ${x(fx)} ${py - 6}`;
+  }
+  return d + ` L${x(10)} ${sh + 26} Z`;
+};
+const bar = (s, k) => `M${cx + s * 16} ${sh + 4 + k * 9} Q${cx + s * span * 0.55} ${sh - 6 + sweep * 0.5 + k * 9} ${cx + s * (span - 16)} ${sh + sweep + 6 + k * 7}`;
+-->
+  <defs>
+    <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{p.wing}}"/><stop offset="1" stop-color="{{p.tip}}"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{{p.tip}}"/><stop offset="0.5" stop-color="{{p.body}}"/><stop offset="1" stop-color="{{p.tip}}"/>
+    </linearGradient>
+  </defs>
+  <g stroke="{{line}}" stroke-width="4" stroke-linejoin="round">
+    <!-- tail -->
+    <path d="M{{cx - 12}} 92 L{{cx - 24}} 126 Q{{cx}} 134 {{cx + 24}} 126 L{{cx + 12}} 92 Z" fill="url(#wing)"/>
+    <path d="{{wing(1)}}" fill="url(#wing)"/>
+    <path d="{{wing(-1)}}" fill="url(#wing)"/>
+    <!-- body and head -->
+    <ellipse cx="{{cx}}" cy="66" rx="19" ry="38" fill="url(#body)"/>
+    <ellipse cx="{{cx}}" cy="24" rx="13" ry="14" fill="{{p.head || p.body}}"/>
+  </g>
+  <g fill="none" stroke="{{line}}" stroke-width="2.5" stroke-linecap="round" opacity="0.45">
+    <path d="{{bar(1, 0)}}"/><path d="{{bar(-1, 0)}}"/><path d="{{bar(1, 1)}}"/><path d="{{bar(-1, 1)}}"/>
+    <path d="M{{cx - 9}} 112h18M{{cx - 12}} 120h24"/>
+  </g>
+  <!-- beak and eyes -->
+  <path d="M{{cx - 5}} 13 L{{cx}} 2 L{{cx + 5}} 13 Z" fill="#f2b632" stroke="{{line}}" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="{{cx - 7}}" cy="20" r="2.6" fill="#1d1d1d"/><circle cx="{{cx + 7}}" cy="20" r="2.6" fill="#1d1d1d"/>
+</svg>

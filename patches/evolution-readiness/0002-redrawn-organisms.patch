@@ -1,0 +1,1750 @@
+From 7c73e06d9e86f95d515dbe96d3613063cf90abf4 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] species and models: our redrawn organisms
+
+Every organism image is one of ours (plan 022, K12; art ids of section
+7.3 A and B, under images/agents/). In interactives/species/*.coffee:
+image paths, scale, anchor and position; `animations` for the rabbits,
+the fox and the hawk (atlas frames named <art id>-<animation>-<i>); and
+`imageProperties` (the side-view animals flip to face the way they
+move; the hawk, drawn from above, turns). A plant's leaves, roots and
+flower are named by the trait value their rule tests (leaves-<size>,
+roots-<root size>, flower-<size>). In interactives/models/*.coffee:
+only the `imagePath` of the add buttons and the paths in the preload
+lists.
+
+No trait, def, rule, `useIf` or message changes.
+grass-rabbits-variation, which does not pass its rabbit species to the
+preloader, names the rabbits' three atlases in its own preload list.
+
+diff --git a/interactives/models/dam-plants-rabbits.coffee b/interactives/models/dam-plants-rabbits.coffee
+index c5d7e4c..83d7022 100644
+--- a/interactives/models/dam-plants-rabbits.coffee
++++ b/interactives/models/dam-plants-rabbits.coffee
+@@ -25,7 +25,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/grass/medgrass.png"
++          imagePath: "images/agents/grass-medium.png"
+           traits: [
+             new Trait {name: "population size modifier", default: 0.0, float: true}
+             new Trait {name: "roots", possibleValues: [1,2,3] }
+@@ -35,7 +35,7 @@ window.model =
+         }
+         {
+           species: rabbitSpecies
+-          imagePath: "images/agents/rabbits/smallbunny.png"
++          imagePath: "images/agents/button-rabbit-small.png"
+           traits: [
+             new Trait {name: "age", possibleValues: [3,50,100]}
+           ]
+@@ -389,8 +389,8 @@ window.model =
+     #     plant.die()
+ 
+   preload: [
+-    "images/agents/grass/medgrass.png",
+-    "images/agents/rabbits/smallbunny.png",
++    "images/agents/grass-medium.png",
++    "images/agents/button-rabbit-small.png",
+     "images/environments/dam-year0.png",
+     "images/environments/dam-year1.png",
+     "images/environments/dam-year2.png",
+diff --git a/interactives/models/dam-plants.coffee b/interactives/models/dam-plants.coffee
+index c70d942..ac75b43 100644
+--- a/interactives/models/dam-plants.coffee
++++ b/interactives/models/dam-plants.coffee
+@@ -23,7 +23,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/grass/medgrass.png"
++          imagePath: "images/agents/grass-medium.png"
+           traits: [
+             new Trait {name: "population size modifier", default: 0.0, float: true}
+             new Trait {name: "roots", possibleValues: [1,2,3] }
+@@ -281,7 +281,7 @@ window.model =
+     #     plant.die()
+ 
+   preload: [
+-    "images/agents/grass/medgrass.png",
++    "images/agents/grass-medium.png",
+     "images/environments/dam-year0.png",
+     "images/environments/dam-year1.png",
+     "images/environments/dam-year2.png",
+diff --git a/interactives/models/field-one-plant-one-sunlight.coffee b/interactives/models/field-one-plant-one-sunlight.coffee
+index 73ba7fb..eb07826 100644
+--- a/interactives/models/field-one-plant-one-sunlight.coffee
++++ b/interactives/models/field-one-plant-one-sunlight.coffee
+@@ -24,7 +24,7 @@ window.model =
+         {
+           limit: 40
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_6.png"
++          imagePath: "images/agents/seedpack-6.png"
+           traits: [
+             new Trait {name: "size", default: 5}
+             new Trait {name: "root size", default: 5}
+@@ -62,7 +62,7 @@ window.model =
+           plant.set "max offspring", 3
+ 
+   preload: [
+-    "images/agents/varied-plants/buttons/seedpack_10.png",
++    "images/agents/seedpack-10.png",
+     "images/environments/mountains1.jpg"
+   ]
+ 
+diff --git a/interactives/models/field-one-plant-variation.coffee b/interactives/models/field-one-plant-variation.coffee
+index e9e810a..84f2c27 100644
+--- a/interactives/models/field-one-plant-variation.coffee
++++ b/interactives/models/field-one-plant-variation.coffee
+@@ -23,7 +23,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_6.png"
++          imagePath: "images/agents/seedpack-6.png"
+           traits: [
+             new Trait {name: "size", default: 5}
+             new Trait {name: "root size", default: 5}
+@@ -97,7 +97,7 @@ window.model =
+       @chart.draw(@chartData, options)
+ 
+   preload: [
+-    "images/agents/varied-plants/buttons/seedpack_6.png"
++    "images/agents/seedpack-6.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/field-three-plants-breed-true.coffee b/interactives/models/field-three-plants-breed-true.coffee
+index 1bf2e84..77ce6ce 100644
+--- a/interactives/models/field-three-plants-breed-true.coffee
++++ b/interactives/models/field-three-plants-breed-true.coffee
+@@ -22,7 +22,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_6.png"
++          imagePath: "images/agents/seedpack-6.png"
+           traits: [
+             new Trait {name: "size", default: 5}
+             new Trait {name: "root size", default: 5}
+@@ -30,7 +30,7 @@ window.model =
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_10.png"
++          imagePath: "images/agents/seedpack-10.png"
+           traits: [
+             new Trait {name: "size", default: 1}
+             new Trait {name: "root size", default: 5}
+@@ -38,7 +38,7 @@ window.model =
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_2.png"
++          imagePath: "images/agents/seedpack-2.png"
+           traits: [
+             new Trait {name: "size", default: 9}
+             new Trait {name: "root size", default: 5}
+@@ -144,9 +144,9 @@ window.model =
+       @env.start()
+ 
+   preload: [
+-    "images/agents/varied-plants/buttons/seedpack_2.png",
+-    "images/agents/varied-plants/buttons/seedpack_6.png",
+-    "images/agents/varied-plants/buttons/seedpack_10.png"
++    "images/agents/seedpack-2.png",
++    "images/agents/seedpack-6.png",
++    "images/agents/seedpack-10.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/field-water-one-plant-variation.coffee b/interactives/models/field-water-one-plant-variation.coffee
+index 75d2099..ce0b402 100644
+--- a/interactives/models/field-water-one-plant-variation.coffee
++++ b/interactives/models/field-water-one-plant-variation.coffee
+@@ -23,7 +23,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_6.png"
++          imagePath: "images/agents/seedpack-6.png"
+           traits: [
+             new Trait {name: "size", default: 5}
+             new Trait {name: "root size", default: 1}
+@@ -110,7 +110,7 @@ window.model =
+       @chart.draw(@chartData, options)
+ 
+   preload: [
+-    "images/agents/varied-plants/buttons/seedpack_z.png"
++    "images/agents/seedpack-z.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/five-sunlight-one-plant.coffee b/interactives/models/five-sunlight-one-plant.coffee
+index 2e0bf70..f53cc3a 100644
+--- a/interactives/models/five-sunlight-one-plant.coffee
++++ b/interactives/models/five-sunlight-one-plant.coffee
+@@ -20,7 +20,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_10.png"
++          imagePath: "images/agents/seedpack-10.png"
+           traits: [
+             new Trait {name: "size", default: 1}
+           ]
+@@ -87,7 +87,7 @@ window.model =
+   showMessage: (message) ->
+     helpers.showMessage message, @env.getView().view.parentElement
+ 
+-  preload: ["images/agents/varied-plants/buttons/seedpack_10.png"]
++  preload: ["images/agents/seedpack-10.png"]
+ 
+ window.onload = ->
+   helpers.preload [model, env, plantSpecies], ->
+diff --git a/interactives/models/five-sunlight-three-plants-graph.coffee b/interactives/models/five-sunlight-three-plants-graph.coffee
+index 5970f67..ac7abdb 100644
+--- a/interactives/models/five-sunlight-three-plants-graph.coffee
++++ b/interactives/models/five-sunlight-three-plants-graph.coffee
+@@ -21,7 +21,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_10.png"
++          imagePath: "images/agents/seedpack-10.png"
+           traits: [
+             new Trait {name: "size", default: 1}
+             new Trait {name: "root size", default: 5}
+@@ -30,7 +30,7 @@ window.model =
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_6.png"
++          imagePath: "images/agents/seedpack-6.png"
+           traits: [
+             new Trait {name: "size", default: 5}
+             new Trait {name: "root size", default: 5}
+@@ -39,7 +39,7 @@ window.model =
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_2.png"
++          imagePath: "images/agents/seedpack-2.png"
+           traits: [
+             new Trait {name: "size", default: 9}
+             new Trait {name: "root size", default: 5}
+@@ -125,9 +125,9 @@ window.model =
+         @chart.draw(@chartData, options)
+ 
+   preload: [
+-    "images/agents/varied-plants/buttons/seedpack_2.png",
+-    "images/agents/varied-plants/buttons/seedpack_6.png",
+-    "images/agents/varied-plants/buttons/seedpack_10.png"
++    "images/agents/seedpack-2.png",
++    "images/agents/seedpack-6.png",
++    "images/agents/seedpack-10.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/five-sunlight-three-plants.coffee b/interactives/models/five-sunlight-three-plants.coffee
+index 9462643..4824c9a 100644
+--- a/interactives/models/five-sunlight-three-plants.coffee
++++ b/interactives/models/five-sunlight-three-plants.coffee
+@@ -19,7 +19,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_10.png"
++          imagePath: "images/agents/seedpack-10.png"
+           traits: [
+             new Trait {name: "size", default: 1}
+             new Trait {name: "root size", default: 5}
+@@ -28,7 +28,7 @@ window.model =
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_6.png"
++          imagePath: "images/agents/seedpack-6.png"
+           traits: [
+             new Trait {name: "size", default: 5}
+             new Trait {name: "root size", default: 5}
+@@ -37,7 +37,7 @@ window.model =
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_2.png"
++          imagePath: "images/agents/seedpack-2.png"
+           traits: [
+             new Trait {name: "size", default: 9}
+             new Trait {name: "root size", default: 5}
+@@ -52,9 +52,9 @@ window.model =
+     @plantSpecies = plantSpecies
+ 
+   preload: [
+-    "images/agents/varied-plants/buttons/seedpack_2.png",
+-    "images/agents/varied-plants/buttons/seedpack_6.png",
+-    "images/agents/varied-plants/buttons/seedpack_10.png"
++    "images/agents/seedpack-2.png",
++    "images/agents/seedpack-6.png",
++    "images/agents/seedpack-10.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/five-water-three-plants.coffee b/interactives/models/five-water-three-plants.coffee
+index f54fa45..0bb5eb3 100644
+--- a/interactives/models/five-water-three-plants.coffee
++++ b/interactives/models/five-water-three-plants.coffee
+@@ -21,7 +21,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_x.png"
++          imagePath: "images/agents/seedpack-x.png"
+           traits: [
+             new Trait {name: "root size", default: 1}
+             new Trait {name: "size", default: 5}
+@@ -29,7 +29,7 @@ window.model =
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_y.png"
++          imagePath: "images/agents/seedpack-y.png"
+           traits: [
+             new Trait {name: "root size", default: 5}
+             new Trait {name: "size", default: 5}
+@@ -37,7 +37,7 @@ window.model =
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_z.png"
++          imagePath: "images/agents/seedpack-z.png"
+           traits: [
+             new Trait {name: "root size", default: 10}
+             new Trait {name: "size", default: 5}
+@@ -163,9 +163,9 @@ window.model =
+           showMessage("Uh oh, one of your plants is wilted! Try to find the right environment for it using the Carry button.")
+ 
+   preload: [
+-    "images/agents/varied-plants/buttons/seedpack_x.png",
+-    "images/agents/varied-plants/buttons/seedpack_y.png",
+-    "images/agents/varied-plants/buttons/seedpack_z.png"
++    "images/agents/seedpack-x.png",
++    "images/agents/seedpack-y.png",
++    "images/agents/seedpack-z.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/grass-rabbits-variation.coffee b/interactives/models/grass-rabbits-variation.coffee
+index 2d24641..edf1697 100644
+--- a/interactives/models/grass-rabbits-variation.coffee
++++ b/interactives/models/grass-rabbits-variation.coffee
+@@ -25,21 +25,21 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/grass/smallgrass-2.png"
++          imagePath: "images/agents/button-grass-a.png"
+           traits: [
+             new Trait {name: "roots", default: 1 }
+           ]
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/grass/medgrass-2.png"
++          imagePath: "images/agents/button-grass-b.png"
+           traits: [
+             new Trait {name: "roots", default: 2 }
+           ]
+         }
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/grass/tallgrass-2.png"
++          imagePath: "images/agents/button-grass-c.png"
+           traits: [
+             new Trait {name: "roots", default:3 }
+           ]
+@@ -93,6 +93,9 @@ window.model =
+ 
+ 
+   preload: [
++    "images/agents/rabbit-small.json",
++    "images/agents/rabbit-medium.json",
++    "images/agents/rabbit-big.json",
+     "images/environments/grass.jpg"
+   ]
+ 
+diff --git a/interactives/models/grass-variation.coffee b/interactives/models/grass-variation.coffee
+index 38ad698..cd59955 100644
+--- a/interactives/models/grass-variation.coffee
++++ b/interactives/models/grass-variation.coffee
+@@ -49,7 +49,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/grass/medgrass.png"
++          imagePath: "images/agents/grass-medium.png"
+           traits: [
+             new Trait {name: "roots", possibleValues: [1,2,3] }
+           ]
+diff --git a/interactives/models/hawk-rabbit-brown.coffee b/interactives/models/hawk-rabbit-brown.coffee
+index cfd0e0f..cf4f6e6 100644
+--- a/interactives/models/hawk-rabbit-brown.coffee
++++ b/interactives/models/hawk-rabbit-brown.coffee
+@@ -23,7 +23,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: rabbitSpecies
+-          imagePath: "images/agents/rabbits/rabbit2.png"
++          imagePath: "images/agents/button-rabbit-white.png"
+           traits: [
+             new Trait {name: "mating desire bonus", default: -20}
+             new Trait {name: "hunger bonus", default: -10}
+@@ -235,8 +235,8 @@ window.model =
+         @setProperty(allHawks, "hunger bonus", -5)
+ 
+   preload: [
+-    "images/agents/rabbits/rabbit2.png",
+-    "images/agents/hawks/hawk.png",
++    "images/agents/button-rabbit-white.png",
++    "images/agents/button-hawk.png",
+     "images/environments/snow-2.png"
+   ]
+ 
+diff --git a/interactives/models/hawk-rabbit-evolution.coffee b/interactives/models/hawk-rabbit-evolution.coffee
+index ed63c13..67ee423 100644
+--- a/interactives/models/hawk-rabbit-evolution.coffee
++++ b/interactives/models/hawk-rabbit-evolution.coffee
+@@ -24,14 +24,14 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/grass/tallgrass.png"
++          imagePath: "images/agents/grass-tall.png"
+           traits: [          ]
+           limit: 180
+           scatter: 45
+         }
+         {
+           species: rabbitSpecies
+-          imagePath: "images/agents/rabbits/rabbit2.png"
++          imagePath: "images/agents/button-rabbit-white.png"
+           traits: [
+             new Trait {name: "mating desire bonus", default: -20}
+             new Trait {name: "hunger bonus", default: -10}
+@@ -43,7 +43,7 @@ window.model =
+         }
+         {
+           species: hawkSpecies
+-          imagePath: "images/agents/hawks/hawk.png"
++          imagePath: "images/agents/button-hawk.png"
+           traits: [
+             new Trait {name: "mating desire bonus", default: -10}
+           ]
+@@ -247,9 +247,9 @@ window.model =
+       @setProperty(allPlants, 'growth rate', 0.0005)
+ 
+   preload: [
+-    "images/agents/grass/tallgrass.png",
+-    "images/agents/rabbits/rabbit2.png",
+-    "images/agents/hawks/hawk.png",
++    "images/agents/grass-tall.png",
++    "images/agents/button-rabbit-white.png",
++    "images/agents/button-hawk.png",
+     "images/environments/snow.png",
+     "images/environments/snow-1.png",
+     "images/environments/snow-2.png",
+diff --git a/interactives/models/hawk-rabbit-experiments.coffee b/interactives/models/hawk-rabbit-experiments.coffee
+index bc82873..9e47cff 100644
+--- a/interactives/models/hawk-rabbit-experiments.coffee
++++ b/interactives/models/hawk-rabbit-experiments.coffee
+@@ -23,7 +23,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: rabbitSpecies
+-          imagePath: "images/agents/rabbits/rabbit2.png"
++          imagePath: "images/agents/button-rabbit-white.png"
+           traits: [
+             new Trait {name: "mating desire bonus", default: -20}
+             new Trait {name: "hunger bonus", default: -10}
+@@ -36,7 +36,7 @@ window.model =
+         }
+         {
+           species: rabbitSpecies
+-          imagePath: "images/agents/rabbits/smallbunny.png"
++          imagePath: "images/agents/button-rabbit-brown.png"
+           traits: [
+             new Trait {name: "mating desire bonus", default: -20}
+             new Trait {name: "hunger bonus", default: -10}
+@@ -246,8 +246,8 @@ window.model =
+         @setProperty(allHawks, "hunger bonus", -5)
+ 
+   preload: [
+-    "images/agents/rabbits/rabbit2.png",
+-    "images/agents/hawks/hawk.png",
++    "images/agents/button-rabbit-white.png",
++    "images/agents/button-hawk.png",
+     "images/environments/snow.png"
+   ]
+ 
+diff --git a/interactives/models/hawk-rabbit-snow.coffee b/interactives/models/hawk-rabbit-snow.coffee
+index 5b3b8a2..8490560 100644
+--- a/interactives/models/hawk-rabbit-snow.coffee
++++ b/interactives/models/hawk-rabbit-snow.coffee
+@@ -23,7 +23,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: rabbitSpecies
+-          imagePath: "images/agents/rabbits/rabbit2.png"
++          imagePath: "images/agents/button-rabbit-white.png"
+           traits: [
+             new Trait {name: "mating desire bonus", default: -20}
+             new Trait {name: "hunger bonus", default: -10}
+@@ -35,7 +35,7 @@ window.model =
+         }
+         {
+           species: rabbitSpecies
+-          imagePath: "images/agents/rabbits/smallbunny.png"
++          imagePath: "images/agents/button-rabbit-brown.png"
+           traits: [
+             new Trait {name: "mating desire bonus", default: -20}
+             new Trait {name: "hunger bonus", default: -10}
+@@ -244,8 +244,8 @@ window.model =
+         @setProperty(allHawks, "hunger bonus", -5)
+ 
+   preload: [
+-    "images/agents/rabbits/rabbit2.png",
+-    "images/agents/hawks/hawk.png",
++    "images/agents/button-rabbit-white.png",
++    "images/agents/button-hawk.png",
+     "images/environments/snow.png"
+   ]
+ 
+diff --git a/interactives/models/mountain-sunlight-variation.coffee b/interactives/models/mountain-sunlight-variation.coffee
+index 2e5b0d9..f019ca6 100644
+--- a/interactives/models/mountain-sunlight-variation.coffee
++++ b/interactives/models/mountain-sunlight-variation.coffee
+@@ -42,7 +42,7 @@ window.model =
+           scatter: 8
+           limit: 40
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_6.png"
++          imagePath: "images/agents/seedpack-6.png"
+           traits: [
+             new Trait {name: "size", default: 5}
+             new Trait {name: "root size", default: 5}
+@@ -283,7 +283,7 @@ window.model =
+         @chart.draw(@chartData, options)
+ 
+   preload: [
+-    "images/agents/varied-plants/buttons/seedpack_10.png",
++    "images/agents/seedpack-10.png",
+     "images/environments/mountains1.jpg",
+     "images/environments/mountains2flipped.jpg",
+     "images/environments/mountains3flipped.jpg",
+diff --git a/interactives/models/super-model-foxes-open.coffee b/interactives/models/super-model-foxes-open.coffee
+index 9ee020e..5cdb1a1 100644
+--- a/interactives/models/super-model-foxes-open.coffee
++++ b/interactives/models/super-model-foxes-open.coffee
+@@ -24,7 +24,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/grass/tallgrass.png"
++          imagePath: "images/agents/grass-tall.png"
+           traits: [
+             new Trait {name: 'resource consumption rate', default: 2}
+           ]
+@@ -34,7 +34,7 @@ window.model =
+         }
+         {
+           species: rabbitSpecies
+-          imagePath: "images/agents/rabbits/rabbit2.png"
++          imagePath: "images/agents/button-rabbit-white.png"
+           traits: [
+             new Trait {name: "mating desire bonus", default: -20}
+             new Trait {name: "hunger bonus", default: -10}
+@@ -54,7 +54,7 @@ window.model =
+         }
+         {
+           species: hawkSpecies
+-          imagePath: "images/agents/hawks/hawk.png"
++          imagePath: "images/agents/button-hawk.png"
+           traits: [
+             new Trait {name: "min offspring", default: 2}
+             new Trait {name: "max offspring", default: 4}
+@@ -69,7 +69,7 @@ window.model =
+         }
+         {
+           species: foxSpecies
+-          imagePath: "images/agents/foxes/fox.png"
++          imagePath: "images/agents/button-fox.png"
+           traits: [
+             new Trait {name: "max offspring", default: 3}
+             new Trait {name: "mating distance", default: 220}
+@@ -251,10 +251,10 @@ window.model =
+       @_setProperty allFoxes, "metabolism", 4
+ 
+   preload: [
+-    "images/agents/grass/tallgrass.png",
+-    "images/agents/rabbits/rabbit2.png",
+-    "images/agents/hawks/hawk.png",
+-    "images/agents/foxes/fox.png"
++    "images/agents/grass-tall.png",
++    "images/agents/button-rabbit-white.png",
++    "images/agents/button-hawk.png",
++    "images/agents/button-fox.png"
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/super-model-no-foxes.coffee b/interactives/models/super-model-no-foxes.coffee
+index 68a19c0..2876d64 100644
+--- a/interactives/models/super-model-no-foxes.coffee
++++ b/interactives/models/super-model-no-foxes.coffee
+@@ -26,7 +26,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/grass/tallgrass.png"
++          imagePath: "images/agents/grass-tall.png"
+           traits: [
+             new Trait {name: 'resource consumption rate', default: 2}
+           ]
+@@ -36,7 +36,7 @@ window.model =
+         }
+         {
+           species: rabbitSpecies
+-          imagePath: "images/agents/rabbits/rabbit2.png"
++          imagePath: "images/agents/button-rabbit-white.png"
+           traits: [
+             new Trait {name: "maturity age", default: 2000}
+             new Trait {name: "mating desire bonus", default: -12}
+@@ -58,7 +58,7 @@ window.model =
+         }
+         {
+           species: hawkSpecies
+-          imagePath: "images/agents/hawks/hawk.png"
++          imagePath: "images/agents/button-hawk.png"
+           traits: [
+             new Trait {name: "age", min: 1, max: 10}
+             new Trait {name: "mating desire bonus", default: -25}
+@@ -275,9 +275,9 @@ window.model =
+         @env.addAgent plant
+ 
+   preload: [
+-    "images/agents/grass/tallgrass.png",
+-    "images/agents/rabbits/rabbit2.png",
+-    "images/agents/hawks/hawk.png",
++    "images/agents/grass-tall.png",
++    "images/agents/button-rabbit-white.png",
++    "images/agents/button-hawk.png",
+   ]
+ 
+ window.onload = ->
+diff --git a/interactives/models/three-sunlight.coffee b/interactives/models/three-sunlight.coffee
+index c01b441..b509456 100644
+--- a/interactives/models/three-sunlight.coffee
++++ b/interactives/models/three-sunlight.coffee
+@@ -22,7 +22,7 @@ window.model =
+       addOrganismButtons: [
+         {
+           species: plantSpecies
+-          imagePath: "images/agents/varied-plants/buttons/seedpack_6.png"
++          imagePath: "images/agents/seedpack-6.png"
+           traits: [
+             new Trait {name: "size", default: 5}
+             new Trait {name: "root size", default: 5}
+@@ -221,7 +221,7 @@ window.model =
+           for agent in agents
+             agent.set("complete", true)
+ 
+-  preload: ["images/agents/varied-plants/buttons/seedpack_6.png"]
++  preload: ["images/agents/seedpack-6.png"]
+ 
+ window.onload = ->
+   helpers.preload [model, env, plantSpecies], ->
+diff --git a/interactives/species/fast-plants-roots-clumping.coffee b/interactives/species/fast-plants-roots-clumping.coffee
+index 72edb89..04cc383 100644
+--- a/interactives/species/fast-plants-roots-clumping.coffee
++++ b/interactives/species/fast-plants-roots-clumping.coffee
+@@ -24,7 +24,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/grass/smallgrass-2.png"
++              path: "images/agents/grass-clump-small.png"
+               scale: 0.6
+               anchor:
+                 x: 0.5
+@@ -33,7 +33,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/smallgrass-2-brown.png"
++              path: "images/agents/grass-clump-small-dry.png"
+               scale: 0.6
+               anchor:
+                 x: 0.5
+@@ -42,7 +42,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/medgrass-2.png"
++              path: "images/agents/grass-clump-medium.png"
+               scale: 0.6
+               anchor:
+                 x: 0.5
+@@ -51,7 +51,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/medgrass-2-brown.png"
++              path: "images/agents/grass-clump-medium-dry.png"
+               scale: 0.6
+               anchor:
+                 x: 0.5
+@@ -60,7 +60,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/tallgrass-2.png"
++              path: "images/agents/grass-clump-tall.png"
+               scale: 0.6
+               anchor:
+                 x: 0.5
+diff --git a/interactives/species/fast-plants-roots.coffee b/interactives/species/fast-plants-roots.coffee
+index 8b528a5..208d698 100644
+--- a/interactives/species/fast-plants-roots.coffee
++++ b/interactives/species/fast-plants-roots.coffee
+@@ -26,7 +26,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/grass/smallgrass-glow.png"
++              path: "images/agents/grass-small-glow.png"
+               scale: 0.5
+               anchor:
+                 x: 0.5
+@@ -35,7 +35,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/medgrass-glow.png"
++              path: "images/agents/grass-medium-glow.png"
+               scale: 0.5
+               anchor:
+                 x: 0.5
+@@ -44,7 +44,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/tallgrass-glow.png"
++              path: "images/agents/grass-tall-glow.png"
+               scale: 0.5
+               anchor:
+                 x: 0.5
+@@ -58,7 +58,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/grass/smallgrass.png"
++              path: "images/agents/grass-small.png"
+               scale: 0.5
+               anchor:
+                 x: 0.5
+@@ -67,7 +67,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/smallgrass-brown.png"
++              path: "images/agents/grass-small-dry.png"
+               scale: 0.5
+               anchor:
+                 x: 0.5
+@@ -76,7 +76,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/medgrass.png"
++              path: "images/agents/grass-medium.png"
+               scale: 0.5
+               anchor:
+                 x: 0.5
+@@ -85,7 +85,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/medgrass-brown.png"
++              path: "images/agents/grass-medium-dry.png"
+               scale: 0.5
+               anchor:
+                 x: 0.5
+@@ -94,7 +94,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/tallgrass.png"
++              path: "images/agents/grass-tall.png"
+               scale: 0.5
+               anchor:
+                 x: 0.5
+@@ -103,7 +103,7 @@ require.register "species/fast-plants-roots", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/grass/tallgrass-brown.png"
++              path: "images/agents/grass-tall-dry.png"
+               scale: 0.5
+               anchor:
+                 x: 0.5
+diff --git a/interactives/species/fast-plants-thin.coffee b/interactives/species/fast-plants-thin.coffee
+index d461451..edbc916 100644
+--- a/interactives/species/fast-plants-thin.coffee
++++ b/interactives/species/fast-plants-thin.coffee
+@@ -19,7 +19,7 @@ require.register "species/fast-plants-thin", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/grass/tallgrass.png"
++              path: "images/agents/grass-tall.png"
+               scale: 0.35
+               anchor:
+                 x: 0.5
+diff --git a/interactives/species/foxes.coffee b/interactives/species/foxes.coffee
+index de8ef19..e664f8a 100644
+--- a/interactives/species/foxes.coffee
++++ b/interactives/species/foxes.coffee
+@@ -20,17 +20,34 @@ require.register "species/foxes", (exports, require, module) ->
+       new Trait {name: 'resource consumption rate', default:  10 }
+       new Trait {name: 'metabolism', default:  0.5 }
+     ]
++    imageProperties:
++      initialFlipDirection: "right"
+     imageRules: [
+       {
+         name: 'fox'
+         rules: [
+           {
+             image:
+-              path: "images/agents/foxes/fox.png"
+-              scale: 0.2
++              animations: [
++                {
++                  path: "images/agents/fox.json"
++                  movement: "stop"
++                  animationName: "fox-stop"
++                  length: 1
++                }
++                {
++                  path: "images/agents/fox.json"
++                  movement: "walk"
++                  animationName: "fox-walk"
++                  length: 5
++                  frameRate: 12
++                  loop: true
++                }
++              ]
++              scale: 0.4
+               anchor:
+                 x: 0.5
+-                y: 0.2
++                y: 0.5
+           }
+         ]
+       }
+diff --git a/interactives/species/hawks.coffee b/interactives/species/hawks.coffee
+index 190d23d..93718f4 100644
+--- a/interactives/species/hawks.coffee
++++ b/interactives/species/hawks.coffee
+@@ -23,26 +23,59 @@ require.register "species/hawks", (exports, require, module) ->
+       new Trait {name: 'metabolism', default:  0.5 }
+       new Trait {name: 'wings', default: 0 }
+     ]
++    imageProperties:
++      rotate: true
++      initialRotationDirection: -1.5708
+     imageRules: [
+       {
+         name: 'hawk'
+         rules: [
+           {
+             image:
+-              path: "images/agents/hawks/hawk-small.png"
+-              scale: 0.2
++              animations: [
++                {
++                  path: "images/agents/hawk.json"
++                  movement: "stop"
++                  animationName: "hawk-strike"
++                  length: 1
++                }
++                {
++                  path: "images/agents/hawk.json"
++                  movement: "walk"
++                  animationName: "hawk-strike"
++                  length: 1
++                }
++              ]
++              scale: 0.4
+               anchor:
+                 x: 0.5
+-                y: 0.2
++                y: 0.5
+             useIf: (agent)-> agent.get('current behavior') is BasicAnimal.BEHAVIOR.EATING or agent.get('wings') is 1
+           }
+           {
+             image:
+-              path: "images/agents/hawks/hawk.png"
+-              scale: 0.2
++              animations: [
++                {
++                  path: "images/agents/hawk.json"
++                  movement: "stop"
++                  animationName: "hawk-soar"
++                  length: 4
++                  frameRate: 6
++                  loop: true
++                }
++                {
++                  path: "images/agents/hawk.json"
++                  movement: "walk"
++                  animationName: "hawk-soar"
++                  length: 4
++                  frameRate: 6
++                  loop: true
++                }
++              ]
++              scale: 0.4
+               anchor:
+                 x: 0.5
+-                y: 0.2
++                y: 0.5
+           }
+         ]
+       }
+diff --git a/interactives/species/plus-one.coffee b/interactives/species/plus-one.coffee
+index 9b4e524..42e3501 100644
+--- a/interactives/species/plus-one.coffee
++++ b/interactives/species/plus-one.coffee
+@@ -15,7 +15,7 @@ require.register "species/plus-one", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/hawks/hawkPlus1.png"
++              path: "images/agents/plus-one.png"
+               scale: 0.2
+               anchor:
+                 x: 0
+diff --git a/interactives/species/varied-plants.coffee b/interactives/species/varied-plants.coffee
+index 8be1631..cbf5d2b 100644
+--- a/interactives/species/varied-plants.coffee
++++ b/interactives/species/varied-plants.coffee
+@@ -30,13 +30,14 @@ require.register "species/varied-plants", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/varied-plants/seed.png"
++              path: "images/agents/seed.png"
++              scale: 0.5
+             useIf: (agent) -> agent.get('age') < @defs.SPROUT_AGE
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves10.png"
+-              scale: 0.2
++              path: "images/agents/leaves-1.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -44,8 +45,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted10.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-1.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -53,8 +54,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves9.png"
+-              scale: 0.2
++              path: "images/agents/leaves-2.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -62,8 +63,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted9.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-2.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -71,8 +72,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves8.png"
+-              scale: 0.2
++              path: "images/agents/leaves-3.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -80,8 +81,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted8.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-3.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -89,8 +90,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves7.png"
+-              scale: 0.2
++              path: "images/agents/leaves-4.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -98,8 +99,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted7.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-4.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -107,8 +108,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves6.png"
+-              scale: 0.2
++              path: "images/agents/leaves-5.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -116,8 +117,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted6.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-5.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -125,8 +126,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves5.png"
+-              scale: 0.2
++              path: "images/agents/leaves-6.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -134,8 +135,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted5.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-6.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -143,8 +144,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves4.png"
+-              scale: 0.2
++              path: "images/agents/leaves-7.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -152,8 +153,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted4.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-7.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -161,8 +162,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves3.png"
+-              scale: 0.2
++              path: "images/agents/leaves-8.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -170,8 +171,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted3.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-8.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -179,8 +180,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves2.png"
+-              scale: 0.2
++              path: "images/agents/leaves-9.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -188,8 +189,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted2.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-9.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -197,8 +198,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves1.png"
+-              scale: 0.2
++              path: "images/agents/leaves-10.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -206,8 +207,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/leaves_wilted1.png"
+-              scale: 0.2
++              path: "images/agents/leaves-wilted-10.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 1
+@@ -221,8 +222,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/varied-plants/roots10.png"
+-              scale: 0.2
++              path: "images/agents/roots-10.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -232,8 +233,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots9.png"
+-              scale: 0.2
++              path: "images/agents/roots-9.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -243,8 +244,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots5.png"
+-              scale: 0.2
++              path: "images/agents/roots-5.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -254,8 +255,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots8.png"
+-              scale: 0.2
++              path: "images/agents/roots-8.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -265,8 +266,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots7.png"
+-              scale: 0.2
++              path: "images/agents/roots-7.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -276,8 +277,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots6.png"
+-              scale: 0.2
++              path: "images/agents/roots-6.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -287,8 +288,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots5.png"
+-              scale: 0.2
++              path: "images/agents/roots-5.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -298,8 +299,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots4.png"
+-              scale: 0.2
++              path: "images/agents/roots-4.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -309,8 +310,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots3.png"
+-              scale: 0.2
++              path: "images/agents/roots-3.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -320,8 +321,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots2.png"
+-              scale: 0.2
++              path: "images/agents/roots-2.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -331,8 +332,8 @@ require.register "species/varied-plants", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/roots1.png"
+-              scale: 0.2
++              path: "images/agents/roots-1.png"
++              scale: 0.4
+               anchor:
+                 x: 0.5
+                 y: 0
+@@ -348,92 +349,92 @@ require.register "species/varied-plants", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/varied-plants/flower1.png"
+-              scale: 0.2
++              path: "images/agents/flower-10.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 10 and agent.get('has flowers')
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/flower2.png"
+-              scale: 0.2
++              path: "images/agents/flower-9.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 9 and agent.get('has flowers')
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/flower3.png"
+-              scale: 0.2
++              path: "images/agents/flower-8.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 8 and agent.get('has flowers')
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/flower4.png"
+-              scale: 0.2
++              path: "images/agents/flower-7.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 7 and agent.get('has flowers')
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/flower5.png"
+-              scale: 0.2
++              path: "images/agents/flower-6.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 6 and agent.get('has flowers')
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/flower6.png"
+-              scale: 0.2
++              path: "images/agents/flower-5.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 5 and agent.get('has flowers')
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/flower7.png"
+-              scale: 0.2
++              path: "images/agents/flower-4.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 4 and agent.get('has flowers')
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/flower8.png"
+-              scale: 0.2
++              path: "images/agents/flower-3.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 3 and agent.get('has flowers')
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/flower9.png"
+-              scale: 0.2
++              path: "images/agents/flower-2.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 2 and agent.get('has flowers')
+           }
+           {
+             image:
+-              path: "images/agents/varied-plants/flower10.png"
+-              scale: 0.2
++              path: "images/agents/flower-1.png"
++              scale: 0.4
+               position:
+-                x: -3
+-                y: -51
++                x: 0
++                y: -50
+             useIf: (agent) -> agent.get('size') == 1 and agent.get('has flowers')
+           }
+         ]
+diff --git a/interactives/species/varied-rabbits.coffee b/interactives/species/varied-rabbits.coffee
+index 4e7d884..64163d6 100644
+--- a/interactives/species/varied-rabbits.coffee
++++ b/interactives/species/varied-rabbits.coffee
+@@ -26,6 +26,8 @@ require.register "species/varied-rabbits", (exports, require, module) ->
+       new Trait {name: 'glow',  possibleValues: [true, false], default: false }
+       new Trait {name: 'size', possibleValues: [1,2,3]}
+     ]
++    imageProperties:
++      initialFlipDirection: "right"
+     imageRules: [
+       {
+         name: 'glow'
+@@ -33,29 +35,29 @@ require.register "species/varied-rabbits", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/rabbits/smallbunny_glow.png"
++              path: "images/agents/rabbit-small-glow.png"
+               scale: 0.2
+               anchor:
+-                x: 0.75
+-                y: 0.47
++                x: 0.5
++                y: 0.478
+             useIf: (agent)-> agent.get('glow') and agent.get('size') is 1
+           }
+           {
+             image:
+-              path: "images/agents/rabbits/medbunny_glow.png"
++              path: "images/agents/rabbit-medium-glow.png"
+               scale: 0.2
+               anchor:
+-                x: 0.75
+-                y: 0.47
++                x: 0.5
++                y: 0.477
+             useIf: (agent)-> agent.get('glow') and agent.get('size') is 2
+           }
+           {
+             image:
+-              path: "images/agents/rabbits/bigbunny_glow.png"
++              path: "images/agents/rabbit-big-glow.png"
+               scale: 0.2
+               anchor:
+-                x: 0.75
+-                y: 0.47
++                x: 0.5
++                y: 0.476
+             useIf: (agent)-> agent.get('glow') and agent.get('size') is 3
+           }
+         ]
+@@ -65,28 +67,73 @@ require.register "species/varied-rabbits", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/rabbits/smallbunny.png"
++              animations: [
++                {
++                  path: "images/agents/rabbit-small.json"
++                  movement: "stop"
++                  animationName: "rabbit-small-stop"
++                  length: 1
++                }
++                {
++                  path: "images/agents/rabbit-small.json"
++                  movement: "walk"
++                  animationName: "rabbit-small-walk"
++                  length: 5
++                  frameRate: 12
++                  loop: true
++                }
++              ]
+               scale: 0.2
+               anchor:
+-                x: 0.8
++                x: 0.5
+                 y: 0.47
+             useIf: (agent)-> agent.get('size') is 1
+           }
+           {
+             image:
+-              path: "images/agents/rabbits/medbunny.png"
++              animations: [
++                {
++                  path: "images/agents/rabbit-medium.json"
++                  movement: "stop"
++                  animationName: "rabbit-medium-stop"
++                  length: 1
++                }
++                {
++                  path: "images/agents/rabbit-medium.json"
++                  movement: "walk"
++                  animationName: "rabbit-medium-walk"
++                  length: 5
++                  frameRate: 12
++                  loop: true
++                }
++              ]
+               scale: 0.2
+               anchor:
+-                x: 0.8
++                x: 0.5
+                 y: 0.47
+             useIf: (agent)-> agent.get('size') is 2
+           }
+           {
+             image:
+-              path: "images/agents/rabbits/bigbunny.png"
++              animations: [
++                {
++                  path: "images/agents/rabbit-big.json"
++                  movement: "stop"
++                  animationName: "rabbit-big-stop"
++                  length: 1
++                }
++                {
++                  path: "images/agents/rabbit-big.json"
++                  movement: "walk"
++                  animationName: "rabbit-big-walk"
++                  length: 5
++                  frameRate: 12
++                  loop: true
++                }
++              ]
+               scale: 0.2
+               anchor:
+-                x: 0.8
++                x: 0.5
+                 y: 0.47
+             useIf: (agent)-> agent.get('size') is 3
+           }
+@@ -98,7 +145,7 @@ require.register "species/varied-rabbits", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/rabbits/food-bubble.png"
++              path: "images/agents/bubble-food.png"
+               scale: 0.7
+               anchor:
+                 x: 0.77
+diff --git a/interactives/species/white-brown-rabbits.coffee b/interactives/species/white-brown-rabbits.coffee
+index b31f621..a74773d 100644
+--- a/interactives/species/white-brown-rabbits.coffee
++++ b/interactives/species/white-brown-rabbits.coffee
+@@ -26,25 +26,57 @@ require.register "species/white-brown-rabbits", (exports, require, module) ->
+       new Trait {name: 'resource consumption rate', default:  35 }
+       new Trait {name: 'metabolism', default:  0.5 }
+     ]
++    imageProperties:
++      initialFlipDirection: "right"
+     imageRules: [
+       {
+         name: 'rabbit'
+         rules: [
+           {
+             image:
+-              path: "images/agents/rabbits/rabbit2.png"
++              animations: [
++                {
++                  path: "images/agents/rabbit-white.json"
++                  movement: "stop"
++                  animationName: "rabbit-white-stop"
++                  length: 1
++                }
++                {
++                  path: "images/agents/rabbit-white.json"
++                  movement: "walk"
++                  animationName: "rabbit-white-walk"
++                  length: 5
++                  frameRate: 12
++                  loop: true
++                }
++              ]
+               scale: 0.2
+               anchor:
+-                x: 0.8
++                x: 0.5
+                 y: 0.47
+             useIf: (agent)-> agent.get('color') is 'white'
+           }
+           {
+             image:
+-              path: "images/agents/rabbits/smallbunny.png"
++              animations: [
++                {
++                  path: "images/agents/rabbit-brown.json"
++                  movement: "stop"
++                  animationName: "rabbit-brown-stop"
++                  length: 1
++                }
++                {
++                  path: "images/agents/rabbit-brown.json"
++                  movement: "walk"
++                  animationName: "rabbit-brown-walk"
++                  length: 5
++                  frameRate: 12
++                  loop: true
++                }
++              ]
+               scale: 0.2
+               anchor:
+-                x: 0.8
++                x: 0.5
+                 y: 0.47
+             useIf: (agent)-> agent.get('color') is 'brown'
+           }
+diff --git a/interactives/species/white-rabbits.coffee b/interactives/species/white-rabbits.coffee
+index 6a81dd3..fa9b75c 100644
+--- a/interactives/species/white-rabbits.coffee
++++ b/interactives/species/white-rabbits.coffee
+@@ -24,34 +24,81 @@ require.register "species/white-rabbits", (exports, require, module) ->
+       new Trait {name: 'is selected',  possibleValues: [true, false], default: false }
+       new Trait {name: 'type',  possibleValues: ['slow', 'fast'], default: 'slow' }
+     ]
++    imageProperties:
++      initialFlipDirection: "right"
+     imageRules: [
+       {
+         name: 'white rabbit'
+         rules: [
+           {
+             image:
+-              path: "images/agents/rabbits/rabbit-fast.png"
++              animations: [
++                {
++                  path: "images/agents/rabbit-fast.json"
++                  movement: "stop"
++                  animationName: "rabbit-fast-stop"
++                  length: 1
++                }
++                {
++                  path: "images/agents/rabbit-fast.json"
++                  movement: "walk"
++                  animationName: "rabbit-fast-walk"
++                  length: 5
++                  frameRate: 12
++                  loop: true
++                }
++              ]
+               scale: 0.7
+               anchor:
+-                x: 0.8
++                x: 0.5
+                 y: 0.47
+             useIf: (agent)-> agent.get('current behavior') isnt BasicAnimal.BEHAVIOR.HIDING and agent.get('type') is 'fast'
+           }
+           {
+             image:
+-              path: "images/agents/rabbits/whiteBunny_red.png"
++              animations: [
++                {
++                  path: "images/agents/rabbit-selected.json"
++                  movement: "stop"
++                  animationName: "rabbit-selected-stop"
++                  length: 1
++                }
++                {
++                  path: "images/agents/rabbit-selected.json"
++                  movement: "walk"
++                  animationName: "rabbit-selected-walk"
++                  length: 5
++                  frameRate: 12
++                  loop: true
++                }
++              ]
+               scale: 0.7
+               anchor:
+-                x: 0.8
++                x: 0.5
+                 y: 0.47
+             useIf: (agent)-> agent.get('current behavior') isnt BasicAnimal.BEHAVIOR.HIDING and agent.get('is selected')
+           }
+           {
+             image:
+-              path: "images/agents/rabbits/rabbit2.png"
++              animations: [
++                {
++                  path: "images/agents/rabbit-white.json"
++                  movement: "stop"
++                  animationName: "rabbit-white-stop"
++                  length: 1
++                }
++                {
++                  path: "images/agents/rabbit-white.json"
++                  movement: "walk"
++                  animationName: "rabbit-white-walk"
++                  length: 5
++                  frameRate: 12
++                  loop: true
++                }
++              ]
+               scale: 0.7
+               anchor:
+-                x: 0.8
++                x: 0.5
+                 y: 0.47
+             useIf: (agent)-> agent.get('current behavior') isnt BasicAnimal.BEHAVIOR.HIDING
+           }
+@@ -63,7 +110,7 @@ require.register "species/white-rabbits", (exports, require, module) ->
+         rules: [
+           {
+             image:
+-              path: "images/agents/rabbits/love-bubble.png"
++              path: "images/agents/bubble-love.png"
+               scale: 0.7
+               anchor:
+                 x: 0.77
+@@ -74,7 +121,7 @@ require.register "species/white-rabbits", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/rabbits/fear-bubble.png"
++              path: "images/agents/bubble-fear.png"
+               scale: 0.7
+               anchor:
+                 x: 0.77
+@@ -85,7 +132,7 @@ require.register "species/white-rabbits", (exports, require, module) ->
+           }
+           {
+             image:
+-              path: "images/agents/rabbits/food-bubble.png"
++              path: "images/agents/bubble-food.png"
+               scale: 0.7
+               anchor:
+                 x: 0.77

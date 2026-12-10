@@ -78,7 +78,10 @@ export const ER_COMPILE_COPY = {
 // that folder) to the bundle's `icons/`.
 export const ER_SHELL = {
   fromRepo: 'apps/activity/src/sims/evolution-readiness/shell',
-  upstreamImages: { from: 'interactives/assets/images', to: 'images' },
+  // ER6: our redrawn sprites (assets/evolution-readiness/sprites/, listed in its sprites.json) go
+  // to `images/<group>/<file>`: `images/agents/` and `images/environments/`. No image of the
+  // clone's is copied (ER6 stopped copying its agent images, ER7 its environment images).
+  sprites: { fromRepo: 'assets/evolution-readiness/sprites', index: 'sprites.json', to: 'images' },
   icons: { fromRepo: 'assets/evolution-readiness/icons', to: 'icons' }
 };
 
@@ -202,6 +205,19 @@ export const installErShell = (repoRoot, cloneDir, spec, outDir, fetchCommit = f
     const to = path.join(outDir, spec.upstreamImages.to);
     cpSync(path.join(cloneDir, spec.upstreamImages.from), to, { recursive: true, filter: (src) => path.basename(src) !== '.DS_Store' });
     written.push(spec.upstreamImages.to + '/');
+  }
+  if (spec.sprites) {
+    // Only what sprites.json lists is copied, each file checked against its recorded sha-256.
+    const from = path.join(repoRoot, spec.sprites.fromRepo);
+    const index = JSON.parse(readFileSync(path.join(from, spec.sprites.index), 'utf8'));
+    for (const [file, entry] of Object.entries(index.files).sort(([a], [b]) => (a < b ? -1 : 1))) {
+      const bytes = readFileSync(path.join(from, file));
+      if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw new Error(`${spec.sprites.fromRepo}/${file} is not the file ${spec.sprites.index} lists (run node scripts/er-art.mjs)`);
+      const to = path.join(outDir, spec.sprites.to, entry.group);
+      mkdirSync(to, { recursive: true });
+      writeFileSync(path.join(to, file), bytes);
+    }
+    written.push(`${spec.sprites.to}/agents/`, `${spec.sprites.to}/environments/`);
   }
   if (spec.icons) {
     mkdirSync(path.join(outDir, spec.icons.to), { recursive: true });

@@ -200,6 +200,18 @@ image. Per file sizes, uses and the unreferenced ones (`sandybunny.png`, `plant-
 (openclipart, netalloy, CC0, in its PNG metadata). Toolbar icons are not files of this repository: they are data URIs
 in the library's stylesheet, which `master` does not hold (only the 2018 `gh-pages` `css/vendor.css`).
 
+(added 2026-12-09, plan 022 unit ER9) **What we built.** Nothing of the above is in the bundle any more. The art is ours (plan K12): SVG sources in
+`assets/evolution-readiness/art/` and the list of art ids `art.json` (131 ids: 80 organism and button ids, 5 extra
+static `button-*` ids, 46 environment ids); the generator `scripts/er-art.mjs`; 141 committed files in
+`assets/evolution-readiness/sprites/` (131 PNG, 9 atlases, `sprites.json` with every file's sha-256); 12 SVG icons in
+`assets/evolution-readiness/icons/`. Organisms: ER6 (`docs/completion/022-ER6.md`, patch 0002; atlas frames are named
+`<art id>-<animation>-<i>`). Environments: ER7 (`022-ER7.md`, patch 0003; each background is drawn at its environment's
+own size, columns x 10 by rows x 10). The build copies `sprites.json`'s files to `images/<group>/` and nothing from
+`interactives/assets/`. `fixtures/evolution-readiness/upstream-images.sha256` (131 lines, unchanged) is now the list of
+what the bundle must not contain: `scripts/er-bundle.test.mjs` fails if any bundle file has a sha-256 on it, and if any
+`images/...` string in the bundle's scripts names a file the bundle lacks. Before/after pictures and contact sheets:
+`docs/completion/022-sheets/index.html`.
+
 ## Events
 
 The library dispatches DOM `CustomEvent`s on `document` (`Environment.EVENTS`): `environment-start`, `-stop`,
@@ -209,6 +221,17 @@ The library dispatches DOM `CustomEvent`s on `document` (`Environment.EVENTS`): 
 (`reverse` initialises the phone twice and logs each start, stop and reset twice). Detail: `022-PLANNING.md`
 Appendix A, section 4. Plan 022 K8's one vocabulary is built in ER2.
 
+(added 2026-12-09, plan 022 unit ER9) **What we built.** The shell's one vocabulary (plan K8; `shell/log.js`, `ER_EVENTS` in
+`packages/contracts/src/sims/evolution-readiness.ts`) is 12 events: `ModelLoaded` (`model`, `seed`, `build`),
+`ModelStarted`, `ModelStopped` (`by`: `"student"` or `"model"`), `ModelReset`, `OrganismsAdded` (`species`, `count`,
+`button`), `OrganismsRemoved` (`species`), `ToolSelected` (`tool`), `AgentInspected`, `AgentCarried`, `ControlChanged`
+(`id`, `value`) and `MessageShown` / `MessageClosed`. Nine of them (`ER_STUDENT_ACTS`) are always the student acting;
+`ModelLoaded`, `MessageShown` and `ModelStopped` are not, because the model also stops itself. They are made from the
+library's DOM events plus trusted presses; `environment-step`, `season-changed` and `agent-eaten` are never logged.
+Patch 0001 removed the three dam models' own `log` posts and second iframe-phone initialisation, so no page logs twice.
+The run lifecycle (`run-lifecycle.ts`): a run opens at the first `ModelStarted` after a load or reset and completes on
+`ModelStopped {by: "model"}` or `ModelReset`. Source: `docs/completion/022-ER2.md`, `022-ER3.md`.
+
 ## State
 
 In memory only: `window.model` (set by each model: `env`, `interactive`, and per model `plantSpecies`, `rabbitSpecies`,
@@ -216,6 +239,17 @@ In memory only: `window.model` (set by each model: `env`, `interactive`, and per
 `env.cells[col][row]`, `env._isRunning`. A step is 54.5 ms (`Environment.DEFAULT_RUN_LOOP_DELAY`) until the speed
 slider moves. Reset removes agents and sets `date` 0 but keeps cell properties, rules, barriers and species-def changes.
 No serialisation. Plan 022 K10's `window.hazbotRun` is built in ER3.
+
+(added 2026-12-09, plan 022 unit ER9) **What we built.** `window.hazbotRun` (plan K10; `shell/run.js`, format `er-run/1`): `current()` (`model`, `seed`,
+`tick`, `running`), `modelState()` (`model`, `date`, `season`, `running`, per-species `counts` by trait value, and
+`settings`, the page's controls) and `digests()`, the sha-256 of `modelState()` at ticks 50 and 100 (null until
+reached, cleared by a reset). Read by `packages/sim-host/src/sims/evolution-readiness/read.ts`. `window.hazbotRandom`
+(`shell/random.js`, K9): `?seed=` or a picked seed; the model's own generator serves `Environment.step`, a second one
+serves student presses, everything else is the browser's. Measured at ER3 in the browser: seed 7 twice gives equal digests
+at ticks 50 and 100 for `hawk-rabbit-evolution`, `dam-plants-rabbits` and `field-one-plant-variation`, and seed 8
+differs at tick 100. Seven incarnations are marked `reproducible: false` in `incarnations.json` because their
+`window.onload` places agents with the browser's `Math.random` (`022-ER3.md`; left open for the owner). Still no
+serialisation of a run and no replay (plan K11). Source: `docs/completion/022-ER3.md`.
 
 ## Randomness
 

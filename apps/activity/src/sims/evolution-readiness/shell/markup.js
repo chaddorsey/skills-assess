@@ -19,9 +19,10 @@
 //    icon-font glyphs; they hold an inline SVG arrow and an aria-label instead;
 //  - every control written here carries `data-testid` (its id; the rain dialog's Ok button
 //    `rain-ok`; the full-screen button `fullscreen-button`, also given role and label);
-//  - `dam-plants`'s style named `assets/images/ui/fullscreen*.svg`, a path upstream's own build
-//    never produced (its assets folder is copied to the root); here it is `images/ui/…`,
-//    where the bundle has the files.
+//  - `dam-plants`'s style named two upstream pictures for the full-screen button. Since ER5 no
+//    page's `style` is written (the look is shell.css, which draws that button with gradients),
+//    and since ER6 the bundle holds no upstream picture; the two declarations were removed at
+//    ER10's bundle check (every image string in the bundle names a sprite of ours).
 //
 // Unit ER5 (the chrome; docs/completion/022-ER5-draft.md). Nothing in PAGES changed. What did:
 //  - STYLESHEETS (was ["css/upstream.css", "shell.css"]): upstream's stylesheet is gone from the
@@ -971,7 +972,6 @@
         "  left: -100px;",
         "  width: 42px;",
         "  height: 42px;",
-        "  background: no-repeat url(images/ui/fullscreen.svg) center/100%;",
         "  cursor: pointer;",
         "  border-radius: 5px;",
         "}",
@@ -982,7 +982,6 @@
         "}",
         "",
         "#fullscreen-button.exit {",
-        "  background: no-repeat url(images/ui/fullscreen-exit.svg) center/100%;",
         "}"
       ].join("\n"),
       body: "<div id=\"wrapper\"><div id=\"environment\"></div><div id=\"meta\"><div class=\"left\"><div class=\"year-container\"><span class=\"title\">Year:</span><span id=\"year\">1</span></div><div id=\"controls\"><button id=\"build-button\" data-testid=\"build-button\">Build Dam</button></div><div id=\"water-level-container\"><div class=\"title\">Water below the dam</div><div class=\"level\"><div>Lots of water</div><div id=\"water-level\"><div id=\"water-level-indicator\"></div></div><div>Little water</div></div></div><div id=\"highlight\"><span class=\"title\">Highlight:</span><br><input id=\"highlight-none\" data-testid=\"highlight-none\" type=\"radio\" name=\"highlight\" checked=\"checked\">None<br><input id=\"highlight-big\" data-testid=\"highlight-big\" type=\"radio\" name=\"highlight\">Big grass<br><input id=\"highlight-medium\" data-testid=\"highlight-medium\" type=\"radio\" name=\"highlight\">Medium grass<br><input id=\"highlight-small\" data-testid=\"highlight-small\" type=\"radio\" name=\"highlight\">Small grass</div></div><div class=\"right\"><div id=\"chart1\">Chart 1 here</div><div id=\"chart2\">Chart 2 here</div></div></div><div id=\"fullscreen-button\" data-testid=\"fullscreen-button\" role=\"button\" aria-label=\"Full screen\"></div></div>"

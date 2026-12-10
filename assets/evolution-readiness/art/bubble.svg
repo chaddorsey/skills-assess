@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 87 80">
+<!--er
+// A thought bubble; its tail runs to the bottom right, toward the rabbit's head.
+// Params: kind ("food" | "fear" | "love").
+const kind = p.kind;
+-->
+  <g fill="#ffffff" stroke="#434e56" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M18 50 Q4 48 5 36 Q5 26 15 24 Q16 10 31 9 Q40 2 50 9 Q66 6 70 20 Q82 24 80 36 Q80 48 66 50 Q58 58 46 53 Q32 60 18 50 Z"/>
+    <circle cx="63" cy="62" r="5"/><circle cx="71" cy="73" r="3.2"/>
+  </g>
+  <g display="{{kind === 'food' ? 'inline' : 'none'}}" stroke="#2c5e22" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M34 44 Q32 28 25 20 Q36 26 39 44 Z" fill="#7cc242"/>
+    <path d="M48 44 Q52 28 60 22 Q49 26 44 44 Z" fill="#7cc242"/>
+    <path d="M38 44 Q40 22 43 13 Q47 24 46 44 Z" fill="#3f8f2e"/>
+  </g>
+  <g display="{{kind === 'fear' ? 'inline' : 'none'}}">
+    <path d="M18 30 Q30 16 41 28 L43 23 L45 28 Q56 16 68 30 Q56 26 49 36 L43 41 L37 36 Q30 26 18 30 Z" fill="#5c3320" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M43 12 V17 M30 12 L33 16 M56 12 L53 16" stroke="#d64045" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g display="{{kind === 'love' ? 'inline' : 'none'}}">
+    <path d="M43 46 Q22 32 26 21 Q30 12 38 16 Q42 18 43 23 Q44 18 48 16 Q56 12 60 21 Q64 32 43 46 Z" fill="#e8455a" stroke="#8f1f33" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M32 22 Q33 18 37 19" fill="none" stroke="#ffc2cc" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

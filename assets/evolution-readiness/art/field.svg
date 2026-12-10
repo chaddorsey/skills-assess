@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{W}} {{H}}">
+<!--er
+// A plain field seen from above. Params: w, h, ground (two colours, top and bottom), marks
+// ("tufts" | "pebbles"), mark (two colours), count, seed.
+const W = p.w, H = p.h;
+// A fixed pseudo-random sequence (mulberry32): the same marks on every run.
+const rng = ((a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; })(p.seed || 22);
+let marks = "";
+for (let i = 0; i < (p.count || 60); i++) {
+  const x = 8 + rng() * (W - 16), y = 10 + rng() * (H - 16), s = 0.7 + rng() * 0.6, c = p.mark[i % 2];
+  if (p.marks === "pebbles") {
+    marks += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(4.5 * s).toFixed(1)}" ry="${(3 * s).toFixed(1)}" fill="${c}" opacity="0.55"/>`;
+  } else {
+    marks += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(-3 * s).toFixed(1)} ${(-7 * s).toFixed(1)}M${x.toFixed(1)} ${y.toFixed(1)}l0 ${(-9 * s).toFixed(1)}M${x.toFixed(1)} ${y.toFixed(1)}l${(3 * s).toFixed(1)} ${(-7 * s).toFixed(1)}" stroke="${c}" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>`;
+  }
+}
+let patches = "";
+for (let i = 0; i < 9; i++) patches += `<ellipse cx="${(rng() * W).toFixed(0)}" cy="${(rng() * H).toFixed(0)}" rx="${(50 + rng() * 70).toFixed(0)}" ry="${(30 + rng() * 40).toFixed(0)}" fill="${p.mark[i % 2]}" opacity="0.1"/>`;
+-->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{p.ground[0]}}"/><stop offset="1" stop-color="{{p.ground[1]}}"/></linearGradient></defs>
+  <rect width="{{W}}" height="{{H}}" fill="url(#g)"/>
+  {{patches}}{{marks}}
+</svg>
