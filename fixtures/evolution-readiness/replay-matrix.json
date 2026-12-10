@@ -1,0 +1,316 @@
+{
+  "about": "Plan 025, unit RP4: the determinism gate, written by apps/activity/e2e/er-replay.spec.ts with HAZBOT_ER_REPLAY_WRITE=1 (the spec's header gives the method). Per incarnation: replay (two replays of a seed-7 recording with real presses, each in a fresh load: every 10th-tick hash, the final modelState digest and the two replays' reads equal), rewind (load again on the same replay instance and replay again: equal), afterReset (BG8: the episode after a Reset, replayed in a fresh load). firstDifference / rewindDifference / afterResetDifference: null, the first differing hash {tick, recorded, replayed}, or the reason. ticks, inputs, afterResetTicks, afterResetInputs are measurements of the writing run (real presses land within a tick of the intended one); the spec compares only the three verdicts.",
+  "format": "er-replay-matrix/1",
+  "seed": 7,
+  "build": "er/867018e+5+022-ER2",
+  "incarnations": {
+    "five-sunlight-one-plant": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 205,
+      "inputs": 36,
+      "afterResetTicks": 65,
+      "afterResetInputs": 15
+    },
+    "five-sunlight-three-plants": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 203,
+      "inputs": 33,
+      "afterResetTicks": 66,
+      "afterResetInputs": 18
+    },
+    "five-sunlight-three-plants-graph": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 205,
+      "inputs": 33,
+      "afterResetTicks": 66,
+      "afterResetInputs": 15
+    },
+    "five-water-three-plants": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "none",
+      "afterResetDifference": {
+        "tick": 10,
+        "recorded": 653251708,
+        "replayed": 3597557110
+      },
+      "ticks": 206,
+      "inputs": 54,
+      "afterResetTicks": 63,
+      "afterResetInputs": 18
+    },
+    "field-three-plants-breed-true": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "none",
+      "rewindDifference": "input at tick 75 (mousedown): its target [id=\"environment\"] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page",
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 201,
+      "inputs": 45,
+      "afterResetTicks": 66,
+      "afterResetInputs": 18
+    },
+    "three-sunlight": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 205,
+      "inputs": 39,
+      "afterResetTicks": 63,
+      "afterResetInputs": 18
+    },
+    "field-one-plant-one-sunlight": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "none",
+      "afterResetDifference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page",
+      "ticks": 203,
+      "inputs": 33,
+      "afterResetTicks": 61,
+      "afterResetInputs": 18
+    },
+    "field-one-plant-variation": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "none",
+      "afterResetDifference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page",
+      "ticks": 213,
+      "inputs": 36,
+      "afterResetTicks": 65,
+      "afterResetInputs": 18
+    },
+    "field-water-one-plant-variation": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "none",
+      "afterResetDifference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page",
+      "ticks": 203,
+      "inputs": 36,
+      "afterResetTicks": 64,
+      "afterResetInputs": 15
+    },
+    "rabbit-controllable": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 200,
+      "inputs": 33,
+      "afterResetTicks": 66,
+      "afterResetInputs": 15
+    },
+    "rabbit-controllable-multi": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 204,
+      "inputs": 36,
+      "afterResetTicks": 65,
+      "afterResetInputs": 15
+    },
+    "hawk-controllable": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 209,
+      "inputs": 24,
+      "afterResetTicks": 65,
+      "afterResetInputs": 12
+    },
+    "hawk-rabbit-evolution": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 204,
+      "inputs": 33,
+      "afterResetTicks": 1,
+      "afterResetInputs": 15
+    },
+    "mountain-sunlight-variation": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 205,
+      "inputs": 43,
+      "afterResetTicks": 65,
+      "afterResetInputs": 19
+    },
+    "mountain-sunlight-variation-chart": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 204,
+      "inputs": 37,
+      "afterResetTicks": 65,
+      "afterResetInputs": 19
+    },
+    "grass-variation": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 211,
+      "inputs": 31,
+      "afterResetTicks": 64,
+      "afterResetInputs": 19
+    },
+    "grass-rabbits-variation": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 204,
+      "inputs": 21,
+      "afterResetTicks": 66,
+      "afterResetInputs": 12
+    },
+    "dam-plants-rabbits": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "none",
+      "rewindDifference": {
+        "tick": 10,
+        "recorded": 3955231640,
+        "replayed": 2494163341
+      },
+      "afterReset": "none",
+      "afterResetDifference": {
+        "tick": 10,
+        "recorded": 690515633,
+        "replayed": 789142610
+      },
+      "ticks": 202,
+      "inputs": 45,
+      "afterResetTicks": 61,
+      "afterResetInputs": 20
+    },
+    "dam-plants-rabbits-reverse": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 202,
+      "inputs": 36,
+      "afterResetTicks": 63,
+      "afterResetInputs": 14
+    },
+    "super-model-foxes-open": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 207,
+      "inputs": 42,
+      "afterResetTicks": 63,
+      "afterResetInputs": 18
+    },
+    "super-model-no-foxes": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "none",
+      "rewindDifference": {
+        "tick": 10,
+        "recorded": 2292547971,
+        "replayed": 2446235177
+      },
+      "afterReset": "none",
+      "afterResetDifference": {
+        "tick": 10,
+        "recorded": 3804827478,
+        "replayed": 967492698
+      },
+      "ticks": 201,
+      "inputs": 36,
+      "afterResetTicks": 63,
+      "afterResetInputs": 18
+    },
+    "dam-plants": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "exact",
+      "rewindDifference": null,
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 204,
+      "inputs": 39,
+      "afterResetTicks": 64,
+      "afterResetInputs": 12
+    },
+    "hawk-rabbit-snow": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "none",
+      "rewindDifference": "the replay's state at tick 0 after going back to the start (a Reset) (hash 2450722201) is not the record's (1412577466)",
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 202,
+      "inputs": 27,
+      "afterResetTicks": 1,
+      "afterResetInputs": 12
+    },
+    "hawk-rabbit-brown": {
+      "replay": "exact",
+      "firstDifference": null,
+      "rewind": "none",
+      "rewindDifference": "the replay's state at tick 0 after going back to the start (a Reset) (hash 2450722201) is not the record's (1412577466)",
+      "afterReset": "exact",
+      "afterResetDifference": null,
+      "ticks": 203,
+      "inputs": 42,
+      "afterResetTicks": 1,
+      "afterResetInputs": 17
+    }
+  }
+}

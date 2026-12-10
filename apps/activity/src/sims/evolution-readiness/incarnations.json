@@ -1,5 +1,5 @@
 {
-  "about": "Plan 022 (K5), unit ER0. The 24 Evolution Readiness incarnations in the order of the plan, section 1.1. Each entry is derived from upstream/evolution-readiness/interactives/<page>.jade at the pin 867018e52db0fbb886c4e8dc91b96006390d94c6: scripts = the page file own +script(src=...) lines in order (the shared includes add js/vendor.js and the CDN hosts, which are not listed); domIds = the id attributes of the page <body> as Jade 1.11.0 renders it, in document order; label = the page label in interactives/index.jade, else interactives/sepa.jade, else the page id (labelSource says which); graph = the plan section 1.1 Graph column (none, bars or line). scripts/er-incarnations.test.mjs checks scripts and domIds against the Jade pages. The Jade pages are the source of truth. Plan 022, unit ER3 adds `reproducible` (with `reproducibleEvidence`) where it was measured: true for the incarnations er-seeded measured equal in the browser, false where two seed=7 loads were measured to differ; absent = not measured. (After ER3 seven were false: K9 seeded steps and a student's handlers, not a model's start-up. Since the follow-up of 2026-12-10 the start-up is seeded too and er-seeded-start measured those seven equal: none is false now.)",
+  "about": "Plan 022 (K5), unit ER0. The 24 Evolution Readiness incarnations in the order of the plan, section 1.1. Each entry is derived from upstream/evolution-readiness/interactives/<page>.jade at the pin 867018e52db0fbb886c4e8dc91b96006390d94c6: scripts = the page file own +script(src=...) lines in order (the shared includes add js/vendor.js and the CDN hosts, which are not listed); domIds = the id attributes of the page <body> as Jade 1.11.0 renders it, in document order; label = the page label in interactives/index.jade, else interactives/sepa.jade, else the page id (labelSource says which); graph = the plan section 1.1 Graph column (none, bars or line). scripts/er-incarnations.test.mjs checks scripts and domIds against the Jade pages. The Jade pages are the source of truth. Plan 022, unit ER3 adds `reproducible` (with `reproducibleEvidence`) where it was measured: true for the incarnations er-seeded measured equal in the browser, false where two seed=7 loads were measured to differ; absent = not measured. (After ER3 seven were false: K9 seeded steps and a student's handlers, not a model's start-up. Since the follow-up of 2026-12-10 the start-up is seeded too and er-seeded-start measured those seven equal: none is false now.) Plan 025, unit RP4 adds `replay` (the determinism gate's first-episode verdict, fixtures/evolution-readiness/replay-matrix.json), `replayRewind` (load again on the same replay instance) and `replayAfterReset` (BG8: an episode begun at a Reset, in a fresh page), each \"exact\" or \"none\"; the last two are \"none\" if any measured run was (they depend on what the recorded run left behind), and `replayEvidence` gives the first difference or reason for a \"none\".",
   "pin": "867018e52db0fbb886c4e8dc91b96006390d94c6",
   "incarnations": [
     {
@@ -15,7 +15,10 @@
       "domIds": [
         "environment"
       ],
-      "graph": "none"
+      "graph": "none",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "exact"
     },
     {
       "id": "five-sunlight-three-plants",
@@ -30,7 +33,10 @@
       "domIds": [
         "environment"
       ],
-      "graph": "none"
+      "graph": "none",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "exact"
     },
     {
       "id": "five-sunlight-three-plants-graph",
@@ -47,7 +53,10 @@
         "make-graph",
         "chart"
       ],
-      "graph": "bars"
+      "graph": "bars",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "exact"
     },
     {
       "id": "five-water-three-plants",
@@ -64,7 +73,11 @@
         "environment",
         "chart"
       ],
-      "graph": "bars"
+      "graph": "bars",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: first differing hash at tick 10 (full1)."
     },
     {
       "id": "field-three-plants-breed-true",
@@ -80,7 +93,11 @@
         "environment",
         "chart"
       ],
-      "graph": "bars"
+      "graph": "bars",
+      "replay": "exact",
+      "replayRewind": "none",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: rewind: input at tick 75 (mousedown): its target [id='environment'] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page (full2); afterReset: the replay's state at tick 0 after the synthesized Reset is not the record's start (full2)."
     },
     {
       "id": "three-sunlight",
@@ -95,7 +112,10 @@
       "domIds": [
         "environment"
       ],
-      "graph": "none"
+      "graph": "none",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "exact"
     },
     {
       "id": "field-one-plant-one-sunlight",
@@ -111,7 +131,11 @@
         "wrapper",
         "environment"
       ],
-      "graph": "none"
+      "graph": "none",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: input at tick 0 (mousedown): its target [id='environment'] > div:nth-child(2) > div:nth-child(1) is not on the page (full1)."
     },
     {
       "id": "field-one-plant-variation",
@@ -130,7 +154,11 @@
       ],
       "graph": "bars",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022, unit ER3: er-seeded (browser), fixtures/evolution-readiness/seeded-digests.json."
+      "reproducibleEvidence": "Plan 022, unit ER3: er-seeded (browser), fixtures/evolution-readiness/seeded-digests.json.",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: input at tick 0 (mousedown): its target [id='environment'] > div:nth-child(2) > div:nth-child(2) is not on the page (full1)."
     },
     {
       "id": "field-water-one-plant-variation",
@@ -149,7 +177,11 @@
         "money-value",
         "chart"
       ],
-      "graph": "bars"
+      "graph": "bars",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: input at tick 0 (mousedown): its target [id='environment'] > div:nth-child(2) > div:nth-child(2) is not on the page (full1)."
     },
     {
       "id": "rabbit-controllable",
@@ -176,7 +208,11 @@
       ],
       "graph": "line",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's).",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: the replay's state at tick 0 after the synthesized Reset is not the record's start (full2)."
     },
     {
       "id": "rabbit-controllable-multi",
@@ -203,7 +239,11 @@
       ],
       "graph": "line",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's).",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: the replay's state at tick 0 after the synthesized Reset is not the record's start (full2)."
     },
     {
       "id": "hawk-controllable",
@@ -226,7 +266,11 @@
       ],
       "graph": "line",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's).",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: the replay's state at tick 0 after the synthesized Reset is not the record's start (full2)."
     },
     {
       "id": "hawk-rabbit-evolution",
@@ -247,7 +291,11 @@
       ],
       "graph": "line",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022, unit ER3: er-seeded (browser), fixtures/evolution-readiness/seeded-digests.json."
+      "reproducibleEvidence": "Plan 022, unit ER3: er-seeded (browser), fixtures/evolution-readiness/seeded-digests.json.",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: input at tick 1 (mousedown): its target [id='environment'] > div:nth-child(1) > div:nth-child(4) > div:nth-child(2) is not on the page (full1)."
     },
     {
       "id": "mountain-sunlight-variation",
@@ -269,7 +317,11 @@
         "chart-visibility",
         "chart"
       ],
-      "graph": "bars"
+      "graph": "bars",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: the replay's state at tick 0 after the synthesized Reset is not the record's start (full2)."
     },
     {
       "id": "mountain-sunlight-variation-chart",
@@ -290,7 +342,11 @@
         "mountains1",
         "chart"
       ],
-      "graph": "bars"
+      "graph": "bars",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: the replay's state at tick 0 after the synthesized Reset is not the record's start (full2)."
     },
     {
       "id": "grass-variation",
@@ -316,7 +372,11 @@
         "modal-frame",
         "water-level-select"
       ],
-      "graph": "bars"
+      "graph": "bars",
+      "replay": "exact",
+      "replayRewind": "exact",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: afterReset: the replay's state at tick 0 after the synthesized Reset is not the record's start (full2)."
     },
     {
       "id": "grass-rabbits-variation",
@@ -335,7 +395,11 @@
       ],
       "graph": "none",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's).",
+      "replay": "exact",
+      "replayRewind": "none",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: rewind: first differing hash at tick 10 (full1); afterReset: first differing hash at tick 10 (full1)."
     },
     {
       "id": "dam-plants-rabbits",
@@ -368,7 +432,11 @@
       ],
       "graph": "bars",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022, unit ER3: er-seeded (browser), fixtures/evolution-readiness/seeded-digests.json."
+      "reproducibleEvidence": "Plan 022, unit ER3: er-seeded (browser), fixtures/evolution-readiness/seeded-digests.json.",
+      "replay": "exact",
+      "replayRewind": "none",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: rewind: first differing hash at tick 10 (full1); afterReset: first differing hash at tick 10 (full1)."
     },
     {
       "id": "dam-plants-rabbits-reverse",
@@ -401,7 +469,11 @@
       ],
       "graph": "bars",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's).",
+      "replay": "exact",
+      "replayRewind": "none",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: rewind: first differing hash at tick 10 (full1); afterReset: first differing hash at tick 10 (full1)."
     },
     {
       "id": "super-model-foxes-open",
@@ -421,7 +493,11 @@
         "graph-legend",
         "graph"
       ],
-      "graph": "line"
+      "graph": "line",
+      "replay": "exact",
+      "replayRewind": "none",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: rewind: first differing hash at tick 10 (full1); afterReset: first differing hash at tick 10 (full1)."
     },
     {
       "id": "super-model-no-foxes",
@@ -441,7 +517,11 @@
         "graph-legend",
         "graph"
       ],
-      "graph": "line"
+      "graph": "line",
+      "replay": "exact",
+      "replayRewind": "none",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: rewind: first differing hash at tick 10 (full3); afterReset: the replay's state at tick 0 after the synthesized Reset is not the record's start (full2)."
     },
     {
       "id": "dam-plants",
@@ -472,7 +552,11 @@
         "chart2",
         "fullscreen-button"
       ],
-      "graph": "bars"
+      "graph": "bars",
+      "replay": "exact",
+      "replayRewind": "none",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: rewind: first differing hash at tick 30 (full1); afterReset: the replay's state at tick 0 after the synthesized Reset is not the record's start (full2)."
     },
     {
       "id": "hawk-rabbit-snow",
@@ -492,7 +576,11 @@
       ],
       "graph": "bars",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's).",
+      "replay": "exact",
+      "replayRewind": "none",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: rewind: the replay's state at tick 0 after going back to the start (a Reset) is not the record's start (full1); afterReset: input at tick 1 (mousedown): its target [id='environment'] > div:nth-child(1) > div:nth-child(3) > div:nth-child(2) is not on the page (full1)."
     },
     {
       "id": "hawk-rabbit-brown",
@@ -515,7 +603,11 @@
       ],
       "graph": "bars",
       "reproducible": true,
-      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's).",
+      "replay": "exact",
+      "replayRewind": "none",
+      "replayAfterReset": "none",
+      "replayEvidence": "Plan 025 RP4, seed 7, fixtures/evolution-readiness/replay-matrix.json and queue runs: rewind: the replay's state at tick 0 after going back to the start (a Reset) is not the record's start (full1); afterReset: input at tick 1 (mousedown): its target [id='environment'] > div:nth-child(1) > div:nth-child(3) > div:nth-child(2) is not on the page (full1)."
     }
   ]
 }
