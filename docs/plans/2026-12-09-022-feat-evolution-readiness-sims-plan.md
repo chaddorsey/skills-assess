@@ -872,3 +872,18 @@ on it. An honest failure is a written reason with evidence, never a loosened met
   rabbits `AnimatedAgent` as their class to get the library's own animation: that is a change to a
   species' class (K6 forbids it) and `AnimatedAgent.getMovement` reads a `currentMovement` nothing
   sets. The shell's `motion.js` plays the sequences instead.
+- **2026-12-10, after ER10 (the owner's instructions; `docs/completion/022-FOLLOWUP.md`).** (a) **K9
+  has a fourth context, by the owner's decision:** a model's start-up, the callback its
+  `window.onload` gives the library's preloader (`helpers.preload(sources, callback)`), draws from
+  the model's generator. `shell/random.js` wraps `helpers.preload`; nothing is patched. The seven
+  incarnations ER3 marked `reproducible: false` are `true`: `er-seeded-start.spec.ts` (new) measured,
+  for each, the same starting organisms and equal digests at ticks 50 and 100 on two seed-7 loads,
+  and different starting organisms with seed 8 (queue run `erfu`, 41 passed at `53e905fc`).
+  Rejected: seeding the whole of `window.onload` (the start-up runs later, in the preloader's
+  callback, after the pictures load; wrapping `onload` would seed nothing); a third generator for
+  start-up (it would change `hazbotRandom.state()`'s shape, which the state hook and its fixtures
+  hold to `{model, input}`). (b) **The two open-model pages' `#graph-legend` is empty and
+  `hidden`:** its row of coloured words named the series a second time. The element stays because
+  `domIds` in `incarnations.json` (upstream's page ids, checked by `markup.test.ts`) names it.
+  (c) The side worktrees `evo-er5`, `evo-er6`, `evo-er7`, `evo-er8`, `evo-er8b` were removed; their
+  branches are kept.

@@ -1,5 +1,5 @@
 {
-  "about": "Plan 022 (K5), unit ER0. The 24 Evolution Readiness incarnations in the order of the plan, section 1.1. Each entry is derived from upstream/evolution-readiness/interactives/<page>.jade at the pin 867018e52db0fbb886c4e8dc91b96006390d94c6: scripts = the page file own +script(src=...) lines in order (the shared includes add js/vendor.js and the CDN hosts, which are not listed); domIds = the id attributes of the page <body> as Jade 1.11.0 renders it, in document order; label = the page label in interactives/index.jade, else interactives/sepa.jade, else the page id (labelSource says which); graph = the plan section 1.1 Graph column (none, bars or line). scripts/er-incarnations.test.mjs checks scripts and domIds against the Jade pages. The Jade pages are the source of truth. Plan 022, unit ER3 adds `reproducible` (with `reproducibleEvidence`) where it was measured: true for the incarnations er-seeded measured equal in the browser, false where two seed=7 loads were measured to differ (K9 seeds steps and a student's handlers, not a model's window.onload); absent = not measured.",
+  "about": "Plan 022 (K5), unit ER0. The 24 Evolution Readiness incarnations in the order of the plan, section 1.1. Each entry is derived from upstream/evolution-readiness/interactives/<page>.jade at the pin 867018e52db0fbb886c4e8dc91b96006390d94c6: scripts = the page file own +script(src=...) lines in order (the shared includes add js/vendor.js and the CDN hosts, which are not listed); domIds = the id attributes of the page <body> as Jade 1.11.0 renders it, in document order; label = the page label in interactives/index.jade, else interactives/sepa.jade, else the page id (labelSource says which); graph = the plan section 1.1 Graph column (none, bars or line). scripts/er-incarnations.test.mjs checks scripts and domIds against the Jade pages. The Jade pages are the source of truth. Plan 022, unit ER3 adds `reproducible` (with `reproducibleEvidence`) where it was measured: true for the incarnations er-seeded measured equal in the browser, false where two seed=7 loads were measured to differ; absent = not measured. (After ER3 seven were false: K9 seeded steps and a student's handlers, not a model's start-up. Since the follow-up of 2026-12-10 the start-up is seeded too and er-seeded-start measured those seven equal: none is false now.)",
   "pin": "867018e52db0fbb886c4e8dc91b96006390d94c6",
   "incarnations": [
     {
@@ -175,8 +175,8 @@
         "graph"
       ],
       "graph": "line",
-      "reproducible": false,
-      "reproducibleEvidence": "Plan 022, unit ER3 (jsdom, not the browser: two loads with seed=7, no presses, 100 calls of env.step()): agent positions differ at tick 0; hazbotRun digests equal at ticks 50 and 100 with no presses (the counts do not see positions). Draw site: interactives/models/rabbit-controllable.coffee lines 26-38 (22 plants, 1 rabbit at load); the model's window.onload (helpers.preload callback -> model.run()) creates its starting agents with env.randomLocation() and the species' trait draws; K9 gives those draws to the browser's own Math.random (neither a step nor a student's handler). docs/completion/022-ER3.md."
+      "reproducible": true,
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
     },
     {
       "id": "rabbit-controllable-multi",
@@ -202,8 +202,8 @@
         "graph"
       ],
       "graph": "line",
-      "reproducible": false,
-      "reproducibleEvidence": "Plan 022, unit ER3 (jsdom, not the browser: two loads with seed=7, no presses, 100 calls of env.step()): agent positions differ at tick 0; modelState first differs at tick 13; digests differ at tick 100. Draw site: interactives/models/rabbit-controllable-multi.coffee lines 27-40 (90 plants, 1 rabbit at load); the model's window.onload (helpers.preload callback -> model.run()) creates its starting agents with env.randomLocation() and the species' trait draws; K9 gives those draws to the browser's own Math.random (neither a step nor a student's handler). docs/completion/022-ER3.md."
+      "reproducible": true,
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
     },
     {
       "id": "hawk-controllable",
@@ -225,8 +225,8 @@
         "graph"
       ],
       "graph": "line",
-      "reproducible": false,
-      "reproducibleEvidence": "Plan 022, unit ER3 (jsdom, not the browser: two loads with seed=7, no presses, 100 calls of env.step()): agent positions differ at tick 0; modelState first differs at tick 21; digests differ at ticks 50 and 100. Draw site: interactives/models/hawk-controllable.coffee lines 23-51, setupEnvironment (250 plants, 56 rabbits, 1 hawk at load); the model's window.onload (helpers.preload callback -> model.run()) creates its starting agents with env.randomLocation() and the species' trait draws; K9 gives those draws to the browser's own Math.random (neither a step nor a student's handler). docs/completion/022-ER3.md."
+      "reproducible": true,
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
     },
     {
       "id": "hawk-rabbit-evolution",
@@ -334,8 +334,8 @@
         "environment"
       ],
       "graph": "none",
-      "reproducible": false,
-      "reproducibleEvidence": "Plan 022, unit ER3 (jsdom, not the browser: two loads with seed=7, no presses, 100 calls of env.step()): agent positions differ at tick 0; digests equal at ticks 50 and 100 with no presses. Draw site: interactives/models/grass-rabbits-variation.coffee lines 68-83 (3 rabbits at load); the model's window.onload (helpers.preload callback -> model.run()) creates its starting agents with env.randomLocation() and the species' trait draws; K9 gives those draws to the browser's own Math.random (neither a step nor a student's handler). docs/completion/022-ER3.md."
+      "reproducible": true,
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
     },
     {
       "id": "dam-plants-rabbits",
@@ -400,8 +400,8 @@
         "chart2"
       ],
       "graph": "bars",
-      "reproducible": false,
-      "reproducibleEvidence": "Plan 022, unit ER3 (jsdom, not the browser: two loads with seed=7, no presses, 100 calls of env.step()): modelState differs at tick 0 (the counts by trait at load); digests differ at ticks 50 and 100. Draw site: interactives/models/dam-plants-rabbits-reverse.coffee lines 70-83 (130 plants, 77 rabbits at load, randomLocationWithin); the model's window.onload (helpers.preload callback -> model.run()) creates its starting agents with env.randomLocation() and the species' trait draws; K9 gives those draws to the browser's own Math.random (neither a step nor a student's handler). docs/completion/022-ER3.md."
+      "reproducible": true,
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
     },
     {
       "id": "super-model-foxes-open",
@@ -491,8 +491,8 @@
         "chart1"
       ],
       "graph": "bars",
-      "reproducible": false,
-      "reproducibleEvidence": "Plan 022, unit ER3 (jsdom, not the browser: two loads with seed=7, no presses, 100 calls of env.step()): agent positions differ at tick 0; digests equal at ticks 50 and 100 with no presses. Draw site: interactives/models/hawk-rabbit-snow.coffee lines 60-61, 165-170 (2 hawks at load); the model's window.onload (helpers.preload callback -> model.run()) creates its starting agents with env.randomLocation() and the species' trait draws; K9 gives those draws to the browser's own Math.random (neither a step nor a student's handler). docs/completion/022-ER3.md."
+      "reproducible": true,
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
     },
     {
       "id": "hawk-rabbit-brown",
@@ -514,8 +514,8 @@
         "chart1"
       ],
       "graph": "bars",
-      "reproducible": false,
-      "reproducibleEvidence": "Plan 022, unit ER3 (jsdom, not the browser: two loads with seed=7, no presses, 100 calls of env.step()): agent positions differ at tick 0; digests equal at ticks 50 and 100 with no presses. Draw site: interactives/models/hawk-rabbit-brown.coffee lines 50-51, 156-161 (2 hawks at load); the model's window.onload (helpers.preload callback -> model.run()) creates its starting agents with env.randomLocation() and the species' trait draws; K9 gives those draws to the browser's own Math.random (neither a step nor a student's handler). docs/completion/022-ER3.md."
+      "reproducible": true,
+      "reproducibleEvidence": "Plan 022 follow-up of 2026-12-10 (docs/completion/022-FOLLOWUP.md): er-seeded-start (browser) at 53e905fc: two seed=7 loads start with the same organisms (species, x, y of every agent) and give equal digests at ticks 50 and 100; a seed=8 load starts differently. Was false after ER3 (the model's start-up drew from the browser's generator; random.js now gives it the model's)."
     }
   ]
 }
