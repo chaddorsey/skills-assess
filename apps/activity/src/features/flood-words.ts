@@ -121,7 +121,13 @@ export function mountFloodWords(
         earlierWord: member ? scaffoldWording("W-CQ-earlier", search, member.wording.rows) : null,
         // Plan 021, unit OX6 (OX-D8 (b)): "Bring here" on a past card, on the open page only (row W-CQ-bring-here, a
         // draft: null without drafts=1, and then past cards are as before).
-        bringWord: member && member.open.includes(page) ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows) : null,
+        // Plan 028, unit FX (the owner's D-fix-open-page = both, 2026-12-10): a curriculum whose question words have no
+        // such row gets null (the control hidden) instead of a throw that stopped every mount after this one (was:
+        // `scaffoldWording(...)` unguarded; Evolution Readiness's a10p1 with notebook=1, docs/completion/028-BR.md).
+        bringWord:
+          member && member.open.includes(page) && member.wording.rows.some((r) => r.id === "W-CQ-bring-here")
+            ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows)
+            : null,
         debug: ctx.debug,
       });
     }

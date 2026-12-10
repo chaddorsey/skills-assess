@@ -73,6 +73,7 @@ export const EVO_QUESTION_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W-CQ-vars-speed","status":"draft","text":"how fast the model runs","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CQ-vars-steering","status":"draft","text":"where I steer","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W-CQ-vars-save","status":"draft","text":"Save","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W-CQ-bring-here","status":"draft","text":"Bring here","parts":[],"statement":null,"placeConfirmed":false},
 ];
 
 // The authored document's `notebook`.

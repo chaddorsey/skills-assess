@@ -3,7 +3,7 @@
 **Generated** by `node scripts/pedagogy-scaffold-wording.mjs` from `docs/pedagogy/store/authored/scaffold-wording-evo.json` (plan 023, unit EC8). Do not
 edit by hand: the owner's marks are entered in the authored table and the sheet is generated again.
 
-**Status: PROPOSED.** 110 rows, every one a **draft**: no student sees these words. They show only with `drafts=1`, each
+**Status: PROPOSED.** 111 rows, every one a **draft**: no student sees these words. They show only with `drafts=1`, each
 marked "[draft]". Written for grade 4 (plan 023 section 2.3): every string is at most 25 words and 118 characters, and
 none uses the words species, offspring, extinct, environment, population, trait, predator or prey.
 
@@ -67,7 +67,7 @@ The curriculum's K6 `starters` member (EVO_STARTER_WORDS, prefix W-ST-): the box
 
 ---
 
-## The central question's controls on the open pages (K16 `questions.wording`): `questionWords` (EVO_QUESTION_WORDS, 19 rows)
+## The central question's controls on the open pages (K16 `questions.wording`): `questionWords` (EVO_QUESTION_WORDS, 20 rows)
 
 The words of the central question's controls on the two open pages (EVO_QUESTION_WORDS; the curriculum's `questions.wording`, prefix W-CQ-). One chip row W-CQ-vars-<id> for each variable of question-variables-evo.json. The four questions themselves are questions-evo.json's.
 
@@ -92,6 +92,7 @@ The words of the central question's controls on the two open pages (EVO_QUESTION
 | W-CQ-vars-speed | The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable "speed". | "how fast the model runs" |  | The same words as the starter row W-ST-variable-speed (flood's chips reuse its starter rows in the same way). | label | draft | |
 | W-CQ-vars-steering | The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: one chip, for the variable "steering". | "where I steer" |  | The same words as the starter row W-ST-variable-steering (flood's chips reuse its starter rows in the same way). | label | draft | |
 | W-CQ-vars-save | The central question band at the top centre of an open page, a10p1 or a10p2 (features/question.ts), only with question=1 and drafts=1: the button that saves the chips. | "Save" |  | Flood's W-CQ-vars-save, "Save". | label | draft | |
+| W-CQ-bring-here | The notebook's "My claims" tab (features/claim-cards.ts), only with notebook=1 and drafts=1 and only on an open page, a10p1 or a10p2: a button on each card in the collapsed "Past activities" section. Pressed, it copies that past claim's words onto the open page as a new "I think" card with no evidence; the past card is unchanged. Plan 021, unit OX6, as on flood. | "Bring here" |  | Flood's W-CQ-bring-here, "Bring here" (copied from scaffold-wording-flood.json). Added by plan 028, unit FX (the owner's D-fix-open-page = both, 2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md): without it a10p1 and a10p2 with notebook=1 threw "scaffoldWords: no wording row W-CQ-bring-here" (docs/completion/028-BR.md). | label | draft | |
 
 ---
 
