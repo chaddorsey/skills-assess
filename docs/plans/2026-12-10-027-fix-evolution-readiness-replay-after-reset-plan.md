@@ -140,7 +140,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
   025: `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`, `cdd032f38a140ade9ff38dda8ef67aef774323b3`), and the queue summary
   line of one unchanged `er-replay` run.
 
-### [ ] AR1 — measure how often (browser; awaited)
+### [x] AR1 — measure how often (browser; awaited)
 
 - **Do:** a new spec `apps/activity/e2e/er-replay-after-reset.spec.ts`: per model, 20 times: load with seed 7, play
   the script's `first` episode, press Reset, play `second`, read the record, replay it in a fresh page, write the

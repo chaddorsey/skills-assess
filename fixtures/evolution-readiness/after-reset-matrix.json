@@ -1,0 +1,3132 @@
+{
+  "about": "Plan 027, units AR1 and AR4: how often an Evolution Readiness episode that begins at a Reset replays exactly, written by apps/activity/e2e/er-replay-after-reset.spec.ts (HAZBOT_ER_AR_WRITE=1; its header gives the method). Per incarnation, `runs` after-Reset episodes recorded at seed 7 with real presses, the Reset of run k pressed once the first episode reached tick 60 + 7k, while running on an even k and after a Stop on an odd k; each replayed in a fresh load. exact: how many replayed exactly (no load reason, every 10th-tick hash, the final modelState digest). failures: for each run that did not, its run number, the step counter and env._isRunning read just before the Reset press, and the difference (the load's reason, the first differing hash {tick, recorded, replayed}, or why the replay stopped). resets: every run's [resetTick, wasRunning], in run order. incarnations.json's replayAfterReset is `exact` only at exact === runs === 20 (shell/after-reset-matrix.test.ts).",
+  "format": "er-after-reset-matrix/1",
+  "seed": 7,
+  "runs": 20,
+  "build": "er/867018e+5+022-ER2",
+  "incarnations": {
+    "five-sunlight-one-plant": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          77,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          99,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          113,
+          false
+        ],
+        [
+          120,
+          true
+        ],
+        [
+          127,
+          false
+        ],
+        [
+          134,
+          true
+        ],
+        [
+          143,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          154,
+          false
+        ],
+        [
+          165,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          174,
+          true
+        ],
+        [
+          189,
+          false
+        ],
+        [
+          193,
+          true
+        ],
+        [
+          197,
+          false
+        ]
+      ]
+    },
+    "five-sunlight-three-plants": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          100,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          120,
+          true
+        ],
+        [
+          127,
+          false
+        ],
+        [
+          139,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          160,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          189,
+          true
+        ],
+        [
+          196,
+          false
+        ]
+      ]
+    },
+    "five-sunlight-three-plants-graph": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          85,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          107,
+          false
+        ],
+        [
+          104,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          118,
+          true
+        ],
+        [
+          133,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          143,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          156,
+          false
+        ],
+        [
+          159,
+          true
+        ],
+        [
+          171,
+          false
+        ],
+        [
+          177,
+          true
+        ],
+        [
+          189,
+          false
+        ],
+        [
+          195,
+          true
+        ],
+        [
+          197,
+          false
+        ]
+      ]
+    },
+    "five-water-three-plants": {
+      "exact": 0,
+      "runs": 20,
+      "failures": [
+        {
+          "run": 0,
+          "resetTick": 61,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 3684348034,
+            "replayed": 1901408348
+          }
+        },
+        {
+          "run": 1,
+          "resetTick": 72,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 2808627329,
+            "replayed": 3409225013
+          }
+        },
+        {
+          "run": 2,
+          "resetTick": 74,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 1999570560,
+            "replayed": 3468896482
+          }
+        },
+        {
+          "run": 3,
+          "resetTick": 86,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 2035009343,
+            "replayed": 2783230939
+          }
+        },
+        {
+          "run": 4,
+          "resetTick": 88,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2049679977,
+            "replayed": 1728359421
+          }
+        },
+        {
+          "run": 5,
+          "resetTick": 98,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 4222674519,
+            "replayed": 1680875571
+          }
+        },
+        {
+          "run": 6,
+          "resetTick": 106,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 3872660209,
+            "replayed": 3453088965
+          }
+        },
+        {
+          "run": 7,
+          "resetTick": 112,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 3405873790,
+            "replayed": 3538476560
+          }
+        },
+        {
+          "run": 8,
+          "resetTick": 119,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 3963489701,
+            "replayed": 2138755233
+          }
+        },
+        {
+          "run": 9,
+          "resetTick": 125,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 928857848,
+            "replayed": 720252890
+          }
+        },
+        {
+          "run": 10,
+          "resetTick": 133,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 1152216802,
+            "replayed": 1831871036
+          }
+        },
+        {
+          "run": 11,
+          "resetTick": 139,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 56280630,
+            "replayed": 1232189288
+          }
+        },
+        {
+          "run": 12,
+          "resetTick": 147,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 3766354000,
+            "replayed": 4076668178
+          }
+        },
+        {
+          "run": 13,
+          "resetTick": 153,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 2421482429,
+            "replayed": 4006732665
+          }
+        },
+        {
+          "run": 14,
+          "resetTick": 160,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 783126292,
+            "replayed": 1719578606
+          }
+        },
+        {
+          "run": 15,
+          "resetTick": 166,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 878753880,
+            "replayed": 3969151546
+          }
+        },
+        {
+          "run": 16,
+          "resetTick": 174,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 1743434002,
+            "replayed": 2363944652
+          }
+        },
+        {
+          "run": 17,
+          "resetTick": 185,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 3834101071,
+            "replayed": 1450730059
+          }
+        },
+        {
+          "run": 18,
+          "resetTick": 190,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2977419353,
+            "replayed": 3642698381
+          }
+        },
+        {
+          "run": 19,
+          "resetTick": 198,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 726086265,
+            "replayed": 2792944941
+          }
+        }
+      ],
+      "resets": [
+        [
+          61,
+          true
+        ],
+        [
+          72,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          86,
+          false
+        ],
+        [
+          88,
+          true
+        ],
+        [
+          98,
+          false
+        ],
+        [
+          106,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          133,
+          true
+        ],
+        [
+          139,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          153,
+          false
+        ],
+        [
+          160,
+          true
+        ],
+        [
+          166,
+          false
+        ],
+        [
+          174,
+          true
+        ],
+        [
+          185,
+          false
+        ],
+        [
+          190,
+          true
+        ],
+        [
+          198,
+          false
+        ]
+      ]
+    },
+    "field-three-plants-breed-true": {
+      "exact": 19,
+      "runs": 20,
+      "failures": [
+        {
+          "run": 2,
+          "resetTick": 74,
+          "wasRunning": true,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(1) > div:nth-child(4) > div:nth-child(6) is not on the page"
+        }
+      ],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          75,
+          false
+        ],
+        [
+          75,
+          false
+        ],
+        [
+          99,
+          false
+        ],
+        [
+          105,
+          true
+        ],
+        [
+          117,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          132,
+          true
+        ],
+        [
+          139,
+          false
+        ],
+        [
+          146,
+          true
+        ],
+        [
+          157,
+          false
+        ],
+        [
+          159,
+          true
+        ],
+        [
+          171,
+          false
+        ],
+        [
+          179,
+          true
+        ],
+        [
+          184,
+          false
+        ],
+        [
+          187,
+          true
+        ],
+        [
+          198,
+          false
+        ]
+      ]
+    },
+    "three-sunlight": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          88,
+          true
+        ],
+        [
+          97,
+          false
+        ],
+        [
+          105,
+          true
+        ],
+        [
+          111,
+          false
+        ],
+        [
+          118,
+          true
+        ],
+        [
+          128,
+          false
+        ],
+        [
+          132,
+          true
+        ],
+        [
+          139,
+          false
+        ],
+        [
+          146,
+          true
+        ],
+        [
+          157,
+          false
+        ],
+        [
+          160,
+          true
+        ],
+        [
+          170,
+          false
+        ],
+        [
+          173,
+          true
+        ],
+        [
+          184,
+          false
+        ],
+        [
+          187,
+          true
+        ],
+        [
+          198,
+          false
+        ]
+      ]
+    },
+    "field-one-plant-one-sunlight": {
+      "exact": 0,
+      "runs": 20,
+      "failures": [
+        {
+          "run": 0,
+          "resetTick": 60,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 1,
+          "resetTick": 71,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 2,
+          "resetTick": 74,
+          "wasRunning": true,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 3,
+          "resetTick": 84,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 4,
+          "resetTick": 92,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 5,
+          "resetTick": 99,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 6,
+          "resetTick": 102,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 7,
+          "resetTick": 112,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 8,
+          "resetTick": 120,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 9,
+          "resetTick": 126,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 10,
+          "resetTick": 134,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 11,
+          "resetTick": 140,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 12,
+          "resetTick": 147,
+          "wasRunning": true,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 13,
+          "resetTick": 160,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 14,
+          "resetTick": 165,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 15,
+          "resetTick": 167,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 16,
+          "resetTick": 175,
+          "wasRunning": true,
+          "difference": "input at tick 2 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 17,
+          "resetTick": 185,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 18,
+          "resetTick": 190,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        },
+        {
+          "run": 19,
+          "resetTick": 199,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(1) is not on the page"
+        }
+      ],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          99,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          120,
+          true
+        ],
+        [
+          126,
+          false
+        ],
+        [
+          134,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          160,
+          false
+        ],
+        [
+          165,
+          true
+        ],
+        [
+          167,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          185,
+          false
+        ],
+        [
+          190,
+          true
+        ],
+        [
+          199,
+          false
+        ]
+      ]
+    },
+    "field-one-plant-variation": {
+      "exact": 0,
+      "runs": 20,
+      "failures": [
+        {
+          "run": 0,
+          "resetTick": 64,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 1,
+          "resetTick": 70,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 2,
+          "resetTick": 78,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 3,
+          "resetTick": 83,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 4,
+          "resetTick": 91,
+          "wasRunning": true,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 5,
+          "resetTick": 106,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 6,
+          "resetTick": 102,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 7,
+          "resetTick": 112,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 8,
+          "resetTick": 120,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 9,
+          "resetTick": 131,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 10,
+          "resetTick": 133,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 11,
+          "resetTick": 140,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 12,
+          "resetTick": 147,
+          "wasRunning": true,
+          "difference": "input at tick 2 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 13,
+          "resetTick": 155,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 14,
+          "resetTick": 167,
+          "wasRunning": true,
+          "difference": "input at tick 2 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 15,
+          "resetTick": 168,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 16,
+          "resetTick": 175,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 17,
+          "resetTick": 182,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 18,
+          "resetTick": 193,
+          "wasRunning": true,
+          "difference": "input at tick 2 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 19,
+          "resetTick": 196,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        }
+      ],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          83,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          106,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          120,
+          true
+        ],
+        [
+          131,
+          false
+        ],
+        [
+          133,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          155,
+          false
+        ],
+        [
+          167,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          193,
+          true
+        ],
+        [
+          196,
+          false
+        ]
+      ]
+    },
+    "field-water-one-plant-variation": {
+      "exact": 0,
+      "runs": 20,
+      "failures": [
+        {
+          "run": 0,
+          "resetTick": 60,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 1,
+          "resetTick": 70,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 2,
+          "resetTick": 78,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 3,
+          "resetTick": 84,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 4,
+          "resetTick": 91,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 5,
+          "resetTick": 106,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 6,
+          "resetTick": 102,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 7,
+          "resetTick": 113,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 8,
+          "resetTick": 116,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 9,
+          "resetTick": 132,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 10,
+          "resetTick": 130,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 11,
+          "resetTick": 140,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 12,
+          "resetTick": 147,
+          "wasRunning": true,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 13,
+          "resetTick": 154,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 14,
+          "resetTick": 162,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 15,
+          "resetTick": 169,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 16,
+          "resetTick": 175,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 17,
+          "resetTick": 187,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 18,
+          "resetTick": 189,
+          "wasRunning": true,
+          "difference": "input at tick 1 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        },
+        {
+          "run": 19,
+          "resetTick": 199,
+          "wasRunning": false,
+          "difference": "input at tick 0 (mousedown): its target [id=\"environment\"] > div:nth-child(2) > div:nth-child(2) is not on the page"
+        }
+      ],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          106,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          113,
+          false
+        ],
+        [
+          116,
+          true
+        ],
+        [
+          132,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          154,
+          false
+        ],
+        [
+          162,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          187,
+          false
+        ],
+        [
+          189,
+          true
+        ],
+        [
+          199,
+          false
+        ]
+      ]
+    },
+    "rabbit-controllable": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          85,
+          false
+        ],
+        [
+          88,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          105,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          117,
+          true
+        ],
+        [
+          124,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          142,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          156,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          190,
+          true
+        ],
+        [
+          196,
+          false
+        ]
+      ]
+    },
+    "rabbit-controllable-multi": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          105,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          117,
+          true
+        ],
+        [
+          128,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          155,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          189,
+          true
+        ],
+        [
+          196,
+          false
+        ]
+      ]
+    },
+    "hawk-controllable": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          77,
+          true
+        ],
+        [
+          83,
+          false
+        ],
+        [
+          90,
+          true
+        ],
+        [
+          98,
+          false
+        ],
+        [
+          105,
+          true
+        ],
+        [
+          111,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          131,
+          false
+        ],
+        [
+          133,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          145,
+          true
+        ],
+        [
+          159,
+          false
+        ],
+        [
+          159,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          183,
+          false
+        ],
+        [
+          186,
+          true
+        ],
+        [
+          203,
+          false
+        ]
+      ]
+    },
+    "hawk-rabbit-evolution": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          100,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          113,
+          false
+        ],
+        [
+          116,
+          true
+        ],
+        [
+          133,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          149,
+          true
+        ],
+        [
+          154,
+          false
+        ],
+        [
+          167,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          181,
+          false
+        ],
+        [
+          193,
+          true
+        ],
+        [
+          195,
+          false
+        ]
+      ]
+    },
+    "mountain-sunlight-variation": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          85,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          97,
+          false
+        ],
+        [
+          104,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          118,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          142,
+          false
+        ],
+        [
+          145,
+          true
+        ],
+        [
+          156,
+          false
+        ],
+        [
+          160,
+          true
+        ],
+        [
+          170,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          183,
+          false
+        ],
+        [
+          187,
+          true
+        ],
+        [
+          198,
+          false
+        ]
+      ]
+    },
+    "mountain-sunlight-variation-chart": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          85,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          115,
+          false
+        ],
+        [
+          121,
+          true
+        ],
+        [
+          135,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          143,
+          false
+        ],
+        [
+          149,
+          true
+        ],
+        [
+          161,
+          false
+        ],
+        [
+          167,
+          true
+        ],
+        [
+          170,
+          false
+        ],
+        [
+          177,
+          true
+        ],
+        [
+          189,
+          false
+        ],
+        [
+          195,
+          true
+        ],
+        [
+          197,
+          false
+        ]
+      ]
+    },
+    "grass-variation": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          63,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          77,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          98,
+          false
+        ],
+        [
+          110,
+          true
+        ],
+        [
+          113,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          137,
+          true
+        ],
+        [
+          139,
+          false
+        ],
+        [
+          148,
+          true
+        ],
+        [
+          159,
+          false
+        ],
+        [
+          165,
+          true
+        ],
+        [
+          167,
+          false
+        ],
+        [
+          173,
+          true
+        ],
+        [
+          185,
+          false
+        ],
+        [
+          186,
+          true
+        ],
+        [
+          203,
+          false
+        ]
+      ]
+    },
+    "grass-rabbits-variation": {
+      "exact": 9,
+      "runs": 20,
+      "failures": [
+        {
+          "run": 1,
+          "resetTick": 71,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 3602744014,
+            "replayed": 1008828638
+          }
+        },
+        {
+          "run": 2,
+          "resetTick": 78,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2575360445,
+            "replayed": 852498523
+          }
+        },
+        {
+          "run": 6,
+          "resetTick": 102,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2624427176,
+            "replayed": 3525707794
+          }
+        },
+        {
+          "run": 7,
+          "resetTick": 115,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 182510586,
+            "replayed": 3043573066
+          }
+        },
+        {
+          "run": 9,
+          "resetTick": 133,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 2242258155,
+            "replayed": 2450241361
+          }
+        },
+        {
+          "run": 10,
+          "resetTick": 130,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2554096564,
+            "replayed": 1835495999
+          }
+        },
+        {
+          "run": 12,
+          "resetTick": 148,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 744751243,
+            "replayed": 1148157004
+          }
+        },
+        {
+          "run": 13,
+          "resetTick": 155,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 989502856,
+            "replayed": 1486796864
+          }
+        },
+        {
+          "run": 15,
+          "resetTick": 169,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 1137918202,
+            "replayed": 1715946455
+          }
+        },
+        {
+          "run": 16,
+          "resetTick": 175,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 485367191,
+            "replayed": 4161901808
+          }
+        },
+        {
+          "run": 18,
+          "resetTick": 190,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2678607758,
+            "replayed": 154635404
+          }
+        }
+      ],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          106,
+          false
+        ],
+        [
+          102,
+          true
+        ],
+        [
+          115,
+          false
+        ],
+        [
+          120,
+          true
+        ],
+        [
+          133,
+          false
+        ],
+        [
+          130,
+          true
+        ],
+        [
+          142,
+          false
+        ],
+        [
+          148,
+          true
+        ],
+        [
+          155,
+          false
+        ],
+        [
+          166,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          190,
+          true
+        ],
+        [
+          196,
+          false
+        ]
+      ]
+    },
+    "dam-plants-rabbits": {
+      "exact": 12,
+      "runs": 20,
+      "failures": [
+        {
+          "run": 0,
+          "resetTick": 60,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2141659418,
+            "replayed": 3387289951
+          }
+        },
+        {
+          "run": 2,
+          "resetTick": 76,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 446528596,
+            "replayed": 2087622681
+          }
+        },
+        {
+          "run": 3,
+          "resetTick": 85,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 3681573657,
+            "replayed": 437419348
+          }
+        },
+        {
+          "run": 4,
+          "resetTick": 88,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 1293710036,
+            "replayed": 1432177457
+          }
+        },
+        {
+          "run": 9,
+          "resetTick": 124,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 808686619,
+            "replayed": 2994471338
+          }
+        },
+        {
+          "run": 13,
+          "resetTick": 156,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 2249154772,
+            "replayed": 3979627817
+          }
+        },
+        {
+          "run": 14,
+          "resetTick": 158,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2838117101,
+            "replayed": 667416419
+          }
+        },
+        {
+          "run": 17,
+          "resetTick": 180,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 1796168912,
+            "replayed": 4072501811
+          }
+        }
+      ],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          85,
+          false
+        ],
+        [
+          88,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          124,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          156,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          180,
+          false
+        ],
+        [
+          187,
+          true
+        ],
+        [
+          197,
+          false
+        ]
+      ]
+    },
+    "dam-plants-rabbits-reverse": {
+      "exact": 8,
+      "runs": 20,
+      "failures": [
+        {
+          "run": 0,
+          "resetTick": 64,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 1489001062,
+            "replayed": 4094150622
+          }
+        },
+        {
+          "run": 2,
+          "resetTick": 76,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 3772075851,
+            "replayed": 828184722
+          }
+        },
+        {
+          "run": 7,
+          "resetTick": 112,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 1522653564,
+            "replayed": 3858983
+          }
+        },
+        {
+          "run": 8,
+          "resetTick": 119,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 262059693,
+            "replayed": 3712789562
+          }
+        },
+        {
+          "run": 9,
+          "resetTick": 125,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 3347257192,
+            "replayed": 3958995877
+          }
+        },
+        {
+          "run": 10,
+          "resetTick": 131,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 739533149,
+            "replayed": 1992545595
+          }
+        },
+        {
+          "run": 12,
+          "resetTick": 144,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 3169872952,
+            "replayed": 2744648010
+          }
+        },
+        {
+          "run": 13,
+          "resetTick": 153,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 214785482,
+            "replayed": 596777053
+          }
+        },
+        {
+          "run": 14,
+          "resetTick": 160,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 4142396778,
+            "replayed": 1213289711
+          }
+        },
+        {
+          "run": 15,
+          "resetTick": 170,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 2511594907,
+            "replayed": 1294273510
+          }
+        },
+        {
+          "run": 16,
+          "resetTick": 172,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 1106262628,
+            "replayed": 489651865
+          }
+        },
+        {
+          "run": 18,
+          "resetTick": 189,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 4004622779,
+            "replayed": 934464450
+          }
+        }
+      ],
+      "resets": [
+        [
+          64,
+          true
+        ],
+        [
+          70,
+          false
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          86,
+          false
+        ],
+        [
+          89,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          140,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          153,
+          false
+        ],
+        [
+          160,
+          true
+        ],
+        [
+          170,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          189,
+          true
+        ],
+        [
+          195,
+          false
+        ]
+      ]
+    },
+    "super-model-foxes-open": {
+      "exact": 5,
+      "runs": 20,
+      "failures": [
+        {
+          "run": 0,
+          "resetTick": 61,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2560963368,
+            "replayed": 1331000608
+          }
+        },
+        {
+          "run": 1,
+          "resetTick": 69,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 1393599909,
+            "replayed": 1851396395
+          }
+        },
+        {
+          "run": 2,
+          "resetTick": 75,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 3133649799,
+            "replayed": 2038304951
+          }
+        },
+        {
+          "run": 5,
+          "resetTick": 96,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 1104810392,
+            "replayed": 222820300
+          }
+        },
+        {
+          "run": 7,
+          "resetTick": 115,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 176372003,
+            "replayed": 2576174805
+          }
+        },
+        {
+          "run": 8,
+          "resetTick": 121,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 510144355,
+            "replayed": 245522668
+          }
+        },
+        {
+          "run": 9,
+          "resetTick": 128,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 3187839237,
+            "replayed": 905182522
+          }
+        },
+        {
+          "run": 11,
+          "resetTick": 143,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 593220576,
+            "replayed": 3812736667
+          }
+        },
+        {
+          "run": 12,
+          "resetTick": 146,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 2814597405,
+            "replayed": 456026283
+          }
+        },
+        {
+          "run": 13,
+          "resetTick": 156,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 3187839237,
+            "replayed": 905182522
+          }
+        },
+        {
+          "run": 14,
+          "resetTick": 159,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 1112530730,
+            "replayed": 3702865035
+          }
+        },
+        {
+          "run": 15,
+          "resetTick": 170,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 1539478084,
+            "replayed": 3455869330
+          }
+        },
+        {
+          "run": 16,
+          "resetTick": 172,
+          "wasRunning": true,
+          "difference": {
+            "tick": 10,
+            "recorded": 1107892960,
+            "replayed": 3466446297
+          }
+        },
+        {
+          "run": 17,
+          "resetTick": 183,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 3187839237,
+            "replayed": 905182522
+          }
+        },
+        {
+          "run": 19,
+          "resetTick": 197,
+          "wasRunning": false,
+          "difference": {
+            "tick": 10,
+            "recorded": 593220576,
+            "replayed": 3812736667
+          }
+        }
+      ],
+      "resets": [
+        [
+          61,
+          true
+        ],
+        [
+          69,
+          false
+        ],
+        [
+          75,
+          true
+        ],
+        [
+          86,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          104,
+          true
+        ],
+        [
+          115,
+          false
+        ],
+        [
+          121,
+          true
+        ],
+        [
+          128,
+          false
+        ],
+        [
+          132,
+          true
+        ],
+        [
+          143,
+          false
+        ],
+        [
+          146,
+          true
+        ],
+        [
+          156,
+          false
+        ],
+        [
+          159,
+          true
+        ],
+        [
+          170,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          183,
+          false
+        ],
+        [
+          186,
+          true
+        ],
+        [
+          197,
+          false
+        ]
+      ]
+    },
+    "super-model-no-foxes": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          63,
+          true
+        ],
+        [
+          69,
+          false
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          82,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          98,
+          false
+        ],
+        [
+          106,
+          true
+        ],
+        [
+          113,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          127,
+          false
+        ],
+        [
+          133,
+          true
+        ],
+        [
+          141,
+          false
+        ],
+        [
+          147,
+          true
+        ],
+        [
+          153,
+          false
+        ],
+        [
+          159,
+          true
+        ],
+        [
+          171,
+          false
+        ],
+        [
+          177,
+          true
+        ],
+        [
+          191,
+          false
+        ],
+        [
+          187,
+          true
+        ],
+        [
+          199,
+          false
+        ]
+      ]
+    },
+    "dam-plants": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          62,
+          true
+        ],
+        [
+          69,
+          false
+        ],
+        [
+          76,
+          true
+        ],
+        [
+          87,
+          false
+        ],
+        [
+          90,
+          true
+        ],
+        [
+          98,
+          false
+        ],
+        [
+          105,
+          true
+        ],
+        [
+          111,
+          false
+        ],
+        [
+          119,
+          true
+        ],
+        [
+          125,
+          false
+        ],
+        [
+          132,
+          true
+        ],
+        [
+          142,
+          false
+        ],
+        [
+          145,
+          true
+        ],
+        [
+          156,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          174,
+          true
+        ],
+        [
+          185,
+          false
+        ],
+        [
+          187,
+          true
+        ],
+        [
+          198,
+          false
+        ]
+      ]
+    },
+    "hawk-rabbit-snow": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          74,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          92,
+          true
+        ],
+        [
+          105,
+          false
+        ],
+        [
+          103,
+          true
+        ],
+        [
+          114,
+          false
+        ],
+        [
+          116,
+          true
+        ],
+        [
+          132,
+          false
+        ],
+        [
+          138,
+          true
+        ],
+        [
+          142,
+          false
+        ],
+        [
+          148,
+          true
+        ],
+        [
+          154,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          168,
+          false
+        ],
+        [
+          175,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          189,
+          true
+        ],
+        [
+          195,
+          false
+        ]
+      ]
+    },
+    "hawk-rabbit-brown": {
+      "exact": 20,
+      "runs": 20,
+      "failures": [],
+      "resets": [
+        [
+          60,
+          true
+        ],
+        [
+          71,
+          false
+        ],
+        [
+          78,
+          true
+        ],
+        [
+          84,
+          false
+        ],
+        [
+          91,
+          true
+        ],
+        [
+          96,
+          false
+        ],
+        [
+          104,
+          true
+        ],
+        [
+          115,
+          false
+        ],
+        [
+          117,
+          true
+        ],
+        [
+          133,
+          false
+        ],
+        [
+          131,
+          true
+        ],
+        [
+          143,
+          false
+        ],
+        [
+          144,
+          true
+        ],
+        [
+          161,
+          false
+        ],
+        [
+          158,
+          true
+        ],
+        [
+          169,
+          false
+        ],
+        [
+          172,
+          true
+        ],
+        [
+          182,
+          false
+        ],
+        [
+          190,
+          true
+        ],
+        [
+          196,
+          false
+        ]
+      ]
+    }
+  }
+}
