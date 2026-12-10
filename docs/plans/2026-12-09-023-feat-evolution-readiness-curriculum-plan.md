@@ -450,6 +450,7 @@ guesses made during the work are appended here (BG13 onward), with the unit that
 | BG32 | (EC4; the reviewer's note calls it BG27) For a central question, rubric line 2 means "the model on its pages can answer it, with the rules named" | A question is not true or false | `docs/completion/023-EC4.md` | Questions re-reviewed |
 | BG33 | (EC4; the note's BG28) A row fails rubric line 2 on a page where the model's hidden population controller makes a misconception true (`ST-E-047` on a9p2) or makes a knowledge claim false for organisms it keeps immortal (`ST-E-028` on a6p2); the fix is to remove that page from the row's `pages` | Truth is the model's, per page | `023-EC4.md` | Pages restored; the claim record flags the page instead |
 | BG34 | (EC4; the note's BG29) `docs/pedagogy/review/central-questions-evo.md` is written by hand in the flood sheet's form (no generator writes it); `ST-E-041` was dropped by the author after round 1 and ids are not renumbered (49 statements, `ST-E-001` … `ST-E-050` without 041) | No generator; stable ids | `023-EC4.md` | — |
+| BG35 | (orchestrator) EC8 and EC10 are started once their dependencies of section 11 are met (EC4 and EC7 for EC8; EC7 for EC10), beside EC5, on the session-2 merge `ccc32da4`; EC6 and EC9 wait for EC5. The "immediately before EC9" merge is made again only if `evolution-readiness` has moved past `1394bfd8` by then | Section 11's dependency graph; the owner's "maximize capability and efficiency" | `docs/completion/023-QUEUE.md` | — |
 
 ## 6. The interface with plan 022
 
