@@ -903,7 +903,7 @@ fold, all stores PROPOSED and checked. Session 2 starts from the goal statement 
   and the shared scorer (`packages/reporting`) runs without a throw; the existing reporting tests pass
   UNEDITED apart from the one named row; the dashboard's files are unchanged (gate O). Gates N, F, O, R1.
 
-### [ ] EC11 — the owner's page, the final queue run, close (Fable 5.2, the orchestrator)
+### [x] EC11 — the owner's page, the final queue run, close (Fable 5.2, the orchestrator)
 
 - **Before it starts:** the orchestrator merges `evolution-readiness` (section 6.2).
 - **Files:** `docs/completion/023-review/index.html` (one page for the owner: PROVISIONAL at the top; the
