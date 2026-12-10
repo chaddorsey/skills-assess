@@ -1,7 +1,8 @@
 # Plan 026 — Evolution Readiness: the saved card's title, the film's clock, and the statement card's stale choices
 
 **Status: accepted by the owner on 2026-12-10 ("commit both plans and write /goal statements for them … approve the
-wording"). Nothing is built. The goal statement is `docs/GOAL-EVOLUTION-READINESS-SHARED-EDITS.md`.** Written by the session that executed plan 025,
+wording"). **Execution, 2026-12-10: see the ticks in section 6 and `docs/completion/026-FINAL.md`; S2 bailed out once and the
+owner answered (`docs/completion/026-S2.md`).** The goal statement is `docs/GOAL-EVOLUTION-READINESS-SHARED-EDITS.md`.** Written by the session that executed plan 025,
 from that plan's notes and the code on `main` at `d47e8552` (the merge of plan 025). Every claim below names the file
 it was read from; line numbers are those of `d47e8552` and will drift.
 
@@ -102,6 +103,7 @@ apps/activity/public/sim` before the first build.
 | `apps/activity/src/features/saved-runs.ts` | `cardModel`: the title lines (290, 303) ask `member.card.title` first | S1 |
 | `apps/activity/src/features/replay.ts` | Line 565: ask `member.positionWords` first | S2 |
 | `apps/activity/src/features/statement.ts` | The subscriber's last branch (D6) | S3 |
+| `scripts/pedagogy-scaffold-wording.mjs`, `scripts/pedagogy-check.mjs`, their two test files, `apps/activity/src/curricula/evolution-readiness/wording-cover.test.ts` | **Added 2026-12-10 by the owner's answer "a; yes"** (`docs/completion/026-S2.md`): an Evolution Readiness row may be `approved` when `approvedBy.sheet` is a file under `docs/completion/` that exists and names the row (`evoOwnerApproval`). Old value: any approved row refused | S2 |
 | `packages/sim-host/src/bridge/index.ts` | None expected: `isRunRecordMember` does not reject extra members (read 2026-12-10). If it refuses, that is a bail-out | — |
 
 This plan's own files: everything under `apps/activity/src/sims/evolution-readiness/`,
@@ -113,49 +115,57 @@ This plan's own files: everything under `apps/activity/src/sims/evolution-readin
 Every unit: gates N and F exit 0; write `docs/completion/026-<unit>.md` with the commands and their output; tick the
 box here; commit by path on the branch. Re-run a subagent's tests before ticking.
 
-### [ ] S0 — base and pins
+### [x] S0 — base and pins
 
 - **Do:** make the worktree; run gates N and F and the two pin commands; open the Lab's `tickMinutes` and record what
   its film reads today.
 - **Done when:** `026-S0.md` records `main`'s commit, the replay sha1 and flood H2 (expected, from plan 025:
   `63b903c0bc9c6e8f52d9b4518267c2f6a187923a`, `cdd032f38a140ade9ff38dda8ef67aef774323b3`; record what is measured).
 
-### [ ] S1 — the card's title
+### [x] S1 — the card's title
 
 - **Done when:** a new test in `apps/activity/src/sims/evolution-readiness/run-record.test.ts` asserts, through
-  `cardModel`: a moment with `drafts=1` and a stop at tick 55 is titled "Run 1, stopped at 0:03 [draft]" (the string
+  `cardModel`: a moment with `drafts=1` and a stop at tick 56 is titled "Run 1, stopped at 0:03 [draft]" (**corrected
+  2026-12-10, `docs/completion/026-S0.md`: this line said tick 55, which is 2997.5 ms and reads "0:02" by the
+  statement card's rule; the test asserts both ticks**) (the string
   the statement card gives for the same stop, read from the same helper); without `drafts=1` it is "Moment in run 1";
   a member with no `title` gives "Moment in run 1". `apps/activity/src/features/saved-runs*.test.ts` (five files)
   pass UNEDITED.
 
-### [ ] S2 — the film's clock
+### [x] S2 — the film's clock
+
+**Bailed out and answered, 2026-12-10 (`docs/completion/026-S2.md`).** Plan 023 D3's guards refused any approved row
+of this curriculum; the owner answered "a; yes": a row may be approved when it names a sheet under `docs/completion/`
+that records the owner's words. The guard edits are in section 5.
 
 - **Done when:** the row `W16-film-time` is in `scaffold-wording-evo.json` with status `approved` (D5) and the
   generated table and review page are regenerated (`pedagogy-scaffold-wording --check` exits 0); a test asserts
-  `erRunRecord.positionWords(0.2, 0.545)` is "0:12 of 0:33" with and without `drafts=1`; the existing tests of
+  `erRunRecord.positionWords(0.2, 0.55)` is "0:12 of 0:33" with and without `drafts=1` (**corrected 2026-12-10,
+  `docs/completion/026-S0.md`: this line said 0.545, which is 32.7 s and reads "0:32" rounded down; the test
+  asserts both**); the existing tests of
   `features/replay.ts` pass UNEDITED. If the wording store or its checks refuse an approved row without something
   this plan does not name (a place confirmation, a reviewer field), write the row as the store requires and record
   what was needed; if that needs the owner, bail out.
 
-### [ ] S3 — the stale choices
+### [x] S3 — the stale choices
 
 - **Done when:** a new unit test beside `features/statement.ts`'s tests poses a card on a record with an open stop
   point, appends a `ModelReset` student event, and asserts the card's choices no longer hold the `point:` value;
   flood's and the Lab's statement tests pass UNEDITED; `ec-statements` says `exit=0` in the queue.
 
-### [ ] S4 — in the browser (awaited)
+### [x] S4 — in the browser (awaited)
 
 - **Do:** extend `apps/activity/e2e/ec-evidence.spec.ts`'s a10p1 test: the saved card's title equals the statement
   card's option text for the same stop; the film's position text matches `/^\d+:\d\d of \d+:\d\d$/`; after
   the Reset the statement card (if still open) offers no `point:` option.
 - **Done when:** the queue summary line for `ec-evidence` says `exit=0`.
 
-### [ ] S5 — close
+### [x] S5 — close
 
 - **Done when:** gates N and F exit 0; the replay sha1 and flood H2 equal S0's; `docs/completion/026-FINAL.md` lists
   each tick, each guess and what was not verified; `docs/sims/README.md` gains "State after plan 026".
 
-### [ ] S6 — merge into `main` (delete this unit if the owner wants to merge by hand)
+### [x] S6 — merge into `main` (delete this unit if the owner wants to merge by hand)
 
 - As plan 025's RP11: merge `main` into the branch, gates and pins there, then, only if
   `git -C /Users/chaddorsey/Dropbox/dev/hazbot status --short` prints nothing and that checkout is on `main`,

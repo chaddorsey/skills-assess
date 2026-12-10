@@ -88,10 +88,15 @@ const ids = (rows: readonly ScaffoldWordRow[]): string[] => rows.map((r) => r.id
 const COMMON = new Set([...ids(COMMON_SCAFFOLD_WORDS), ...ids(NOTEBOOK_WORDS), ...ids(CLAIM_CARD_WORDS)]);
 const VARIABLES = ER_STARTER_VOCABULARY.variables.map((v) => v.id);
 
-describe("every row is a draft (plan 023 D3)", () => {
-  it("no row of any list has a status other than draft, a statement, or a confirmed place", () => {
+// Plan 026, unit S2 (the owner's decision of 2026-12-10; was: every row a draft): the rows the owner has approved, by
+// id (each names its sheet in the store; scripts/pedagogy-scaffold-wording.mjs evoOwnerApproval checks it). Every
+// other row is a draft.
+const OWNER_APPROVED: readonly string[] = ["W16-film-time"];
+describe("every row is a draft (plan 023 D3), but those the owner has approved", () => {
+  it("no row of any list has a status other than draft (or approved, in the list above), a statement, or a confirmed place", () => {
     expect(ALL_ROWS.length).toBeGreaterThan(90);
-    for (const r of ALL_ROWS) expect([r.id, r.status, r.statement, r.placeConfirmed]).toEqual([r.id, "draft", null, false]);
+    for (const r of ALL_ROWS) expect([r.id, r.status, r.statement, r.placeConfirmed]).toEqual([r.id, OWNER_APPROVED.includes(r.id) ? "approved" : "draft", null, false]);
+    expect(ids(ALL_ROWS.filter((r) => r.status !== "draft"))).toEqual(OWNER_APPROVED);
     expect(new Set(ids(ALL_ROWS)).size).toBe(ALL_ROWS.length);
   });
   it("the members the curriculum names are these tables, and each is in drafts", () => {
@@ -130,10 +135,11 @@ describe("flood's row ids at B0 (0007ba9) are covered: the same id here, or a co
   // over every row): the K5 list also holds the five W16-* draft rows of a saved run's card and titles (plan 025 BG1,
   // BG2, K14), which stand in for no common row (they are read by sims/evolution-readiness/run-record.ts, or, the two
   // titles, by nothing yet). The W15 rows are checked as before.
+  // Plan 026, unit S2 (was the list without "W16-film-time"): the film's position words (run-record.ts erPositionWords).
   // Plan 025, unit RP7 (was the list without "W16-stopped-no-time"): the picker's stop-point label reads
   // W16-title-stopped, or W16-stopped-no-time for a Stop with no tick (features/flood-statement.ts memberStopPointRun).
   it("the curriculum's own K5 rows stand in for common rows only (the two that count days); the W16 rows are a saved run's card", () => {
-    expect(ids(EVO_SCAFFOLD_WORDS)).toEqual(["W15-stopped", "W15-ended-early", "W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-title-stopped", "W16-stopped-no-time", "W16-title-run"]);
+    expect(ids(EVO_SCAFFOLD_WORDS)).toEqual(["W15-stopped", "W15-ended-early", "W16-start-field", "W16-start-settings", "W16-stop-counts", "W16-title-stopped", "W16-stopped-no-time", "W16-title-run", "W16-film-time"]);
     for (const r of EVO_SCAFFOLD_WORDS.filter((x) => x.id.startsWith("W16-"))) expect([r.id, COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id)]).toEqual([r.id, false]);
     for (const r of EVO_SCAFFOLD_WORDS.filter((x) => x.id.startsWith("W15-"))) {
       expect(COMMON_SCAFFOLD_WORDS.some((c) => c.id === r.id)).toBe(true);

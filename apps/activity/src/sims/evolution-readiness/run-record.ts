@@ -264,6 +264,37 @@ export function erReadingOf(data: unknown): ErReading | null {
   return counts ? { counts, settings: settingsOf(holder!.settings) } : null;
 }
 
+// ---- Plan 026: the card's title (unit S1) and the film's clock (unit S2) ---------------------------------------------
+
+// Elapsed model time as "m:ss", whole seconds rounded down: the statement card's rule for the same stop
+// (features/flood-statement.ts `stopPointTime`, which a member under sims/ does not import; run-record.test.ts holds
+// the two equal), so the shelf's title and the statement card's choice name one time.
+export function erClock(ms: number): string {
+  const s = Math.floor(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+// The title of a saved item's card (plan 025 BG1; plan 026 D3): a save during a pause (the store's kind `moment`) is
+// "Run {n}, stopped at {time}" (W16-title-stopped; {time} from the stop entry's `tick`), or W16-stopped-no-time when
+// the stop carries no tick; a save of kind `run` is W16-title-run. Null (the shared title stands) when the run has
+// no number or the row's words may not be shown (drafts, without drafts=1).
+export function erCardTitle(info: { readonly n: number | null; readonly kind: "run" | "moment"; readonly stopData: unknown }, search: string = pageSearch()): string | null {
+  if (info.n === null) return null;
+  const tick = isObj(info.stopData) ? info.stopData.tick : undefined;
+  const timed = typeof tick === "number" && Number.isFinite(tick) && tick >= 0;
+  const w = rowWords(info.kind === "run" ? "W16-title-run" : timed ? "W16-title-stopped" : "W16-stopped-no-time", search);
+  if (w === null) return null;
+  return w.replace(/\{(n|time)\}/g, (_, k: string) => (k === "n" ? String(info.n) : erClock((tick as number) * ER_MS_PER_TICK)));
+}
+
+// The film's position (plan 026 D4, D5): "{time} of {total}" (W16-film-time, approved by the owner on
+// 2026-12-10: docs/completion/026-OWNER-ANSWERS-2026-12-10.md), both "m:ss" from model minutes.
+export function erPositionWords(minutesAt: number, minutesLast: number, search: string = pageSearch()): string | null {
+  const w = rowWords("W16-film-time", search);
+  if (w === null) return null;
+  return w.replace(/\{(time|total)\}/g, (_, k: string) => erClock((k === "time" ? minutesAt : minutesLast) * 60000));
+}
+
 const countsWords = (counts: ErReading["counts"]): string => counts.map(([name, n]) => `${n} ${name}`).join(", ");
 // A checked radio or checkbox by its id alone; an unchecked one left out; any other control "id value".
 const settingsWords = (settings: NonNullable<ErReading["settings"]>): string =>
@@ -321,8 +352,10 @@ export const erRunRecord: SimRunRecord<ErRunRead, ErReplayPiece, ErRunRecord> & 
     const s = toErModelState(state);
     return { model: s?.model ?? null, date: s?.date ?? null, counts: s ? Object.fromEntries(Object.entries(s.counts).map(([k, c]) => [k, c.total])) : null };
   },
+  positionWords: (minutesAt, minutesLast) => erPositionWords(minutesAt, minutesLast),
   card: {
     setup: (startData) => erCardSetup(startData),
+    title: (info) => erCardTitle(info),
     outcome: {
       read: erReadingOf,
       words: (o) => erOutcomeWords(o as ErReading),

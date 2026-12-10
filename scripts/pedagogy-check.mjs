@@ -591,7 +591,11 @@ const questionsScript = await import('./pedagogy-questions.mjs');
 const { ER_PAGE_TABLE } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
 
 // E1: one store's document. Errors name the file and the path of the offending field.
-export function checkEvoStore(name, doc) {
+// Plan 026, unit S2 (the owner's decision of 2026-12-10): one exception, the same rule as
+// scripts/pedagogy-scaffold-wording.mjs `evoOwnerApproval`: a row that is `approved` with the owner's mark on record (a
+// sheet under docs/completion/ that exists and names the row) is not an E1 problem. Old value: every `approvedBy` and
+// every status beginning "approved" was one. `readFile` null (a call that gives none): no exception at all.
+export function checkEvoStore(name, doc, readFile = null) {
   const errs = [];
   if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return [`E1: ${name} is not an object`];
   if (doc.status !== 'PROPOSED') errs.push(`E1: ${name} status is "${doc.status}", not PROPOSED`);
@@ -599,8 +603,10 @@ export function checkEvoStore(name, doc) {
   const walk = (v, at) => {
     if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${at}[${i}]`)); return; }
     if (!v || typeof v !== 'object') return;
+    const marked = readFile !== null && v.status === 'approved' && scaffoldWording.evoOwnerApproval(v, readFile) === null;
     for (const [k, x] of Object.entries(v)) {
       const here = `${at}.${k}`;
+      if (marked && (k === 'approvedBy' || k === 'status')) continue;
       if (k === 'reviewed_by_owner' && x !== false) errs.push(`E1: ${name} ${here} is ${JSON.stringify(x)} (only false: plan 023 D3)`);
       if (k === 'approved' && x === true) errs.push(`E1: ${name} ${here} is true (plan 023 D3)`);
       if (k === 'approvedBy') errs.push(`E1: ${name} ${here}: only the owner approves (plan 023 D3)`);
@@ -639,7 +645,7 @@ add('E1 lesson-evolution-readiness.json and the -evo.json stores: each present a
   const errs = [];
   for (const n of EVO_STORES) {
     if (!has(STORE, 'authored', n)) { errs.push(`E1: authored/${n} is missing`); continue; }
-    try { errs.push(...checkEvoStore(n, readJson(path.join(STORE, 'authored', n)))); } catch (e) { errs.push(`E1: ${n} does not parse: ${e.message}`); }
+    try { errs.push(...checkEvoStore(n, readJson(path.join(STORE, 'authored', n)), (f) => readFileSync(path.join(ROOT, f), 'utf8'))); } catch (e) { errs.push(`E1: ${n} does not parse: ${e.message}`); }
   }
   if (has(STORE, 'proposed-statements-evo.json')) errs.push(...checkEvoStore('proposed-statements-evo.json', readJson(path.join(STORE, 'proposed-statements-evo.json'))));
   return errs;

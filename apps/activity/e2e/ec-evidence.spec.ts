@@ -220,6 +220,10 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   await expect(page.getByTestId("statement-run")).toBeVisible({ timeout: 30_000 });
   const optionText = await page.getByTestId("statement-run").locator(`option[value="point:${started.seq}"]`).textContent();
   console.log("RP8-STOP-POINT-LABEL", JSON.stringify(optionText));
+  // Plan 026, unit S1: the shelf card of this stop is titled as the statement card labels it (was the shared "Moment
+  // in run 1"): one row (W16-title-stopped), one time rule.
+  expect(optionText).toMatch(/^Run 1, stopped at \d+:\d\d \[draft\]$/);
+  expect(shown.title).toBe(optionText);
   await page.getByTestId("statement-run").selectOption(`point:${started.seq}`);
   await page.getByTestId("statement-use-run").click();
   await expect.poll(async () => (await record(page)).find((e) => e.kind === "statement" && e.posedSeq === posed.seq && e.response === "agree") ?? null, { timeout: 30_000 }).not.toBeNull();
@@ -249,6 +253,12 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   const { last, check } = await openViewer(page, saved);
   console.log("RP8-CHECK", JSON.stringify(check));
   expect(check).toMatchObject({ op: "checked", item: saved.item, tick: last, result: "exact" });
+  // Plan 026, unit S2: the film's position is minutes and seconds (was "Hour 0 of 0"); the row W16-film-time is
+  // approved by the owner, so it carries no draft mark.
+  const positionText = await page.getByTestId("replay-position").textContent();
+  console.log("S4-FILM-POSITION", JSON.stringify(positionText));
+  expect(positionText).toMatch(/^\d+:\d\d of \d+:\d\d$/);
+  expect(positionText!.split(" of ")[0]).toBe(positionText!.split(" of ")[1]);
   // The record's length is the live episode's tick count at the save (the model may complete the step in flight after
   // the stop is logged), and the live model has not stepped since.
   expect(last).toBe(await tickOf(frame));
@@ -292,6 +302,17 @@ test("a10p1: set up, Start, remove hawks while running, Stop; save the moment; t
   await openCard(page, saved2.item);
   await expect(card(page, saved2.item)).toHaveAttribute("data-replay", "none");
   await expect(card(page, saved2.item).getByTestId("saved-card-replay")).toHaveCount(0);
+  // Plan 026, unit S3: the situations reader poses a card at this second pause; it offers the open run as far as the
+  // stop. A Reset then completes that run, and the open card must drop the `point:` choice (it stayed drawn before).
+  await expect.poll(async () => (await record(page)).filter((e) => e.kind === "statement" && e.response === null && e.seq > stopped2.seq).length, { timeout: 90_000, intervals: [500] }).toBeGreaterThanOrEqual(1);
+  await expect(page.getByTestId("statement-card")).toBeVisible();
+  await page.getByTestId("statement-agree").click();
+  await expect(page.getByTestId("statement-run")).toBeVisible({ timeout: 30_000 });
+  const runOptions = (): Promise<string[]> => page.getByTestId("statement-run").locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+  expect(await runOptions()).toContain(`point:${started2.seq}`);
+  await press(page, sim, "reset", "ModelReset");
+  await expect.poll(async () => (await runOptions()).filter((v) => v.startsWith("point:")), { timeout: 30_000 }).toEqual([]);
+  console.log("S4-OPTIONS-AFTER-RESET", JSON.stringify(await runOptions()));
   const shown2 = await cardText(page, saved2.item);
   console.log("RP8-CARD-AFTER-RESET", JSON.stringify(shown2));
   expect(shown2.why).not.toBeNull();

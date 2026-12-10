@@ -288,6 +288,12 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
   // too. Only a run the lifecycle did not open (no number) keeps the clock-time title.
   const startedN = startedRunNumbers(entries, lifecycle).get(saved.startedSeq);
   const runText = startedN !== undefined ? runTitle(startedN) : completed ? runTitle(completed.core.run) : runStartedTitle(c.timeOf(start?.at ?? 0));
+  // Plan 026, unit S1: the simulation's own title when its member gives one (evidence/run-record.ts `SimRunCard.title`);
+  // a member without `title`, or one that answers null or "", keeps the shared title (old value: always the shared).
+  const ownTitle = (kind: "run" | "moment", stopData: unknown): string | null => {
+    const t = member?.card.title?.({ n: startedN ?? completed?.core.run ?? null, kind, stopData });
+    return typeof t === "string" && t !== "" ? t : null;
+  };
   const setup = member ? [...member.card.setup(start?.kind === "student-event" ? start.data : null)] : [];
   const hasState = state !== null && state !== undefined;
   const base = { item: saved.item, itemKind: saved.itemKind, page: saved.page, pageLabel: c.pageLabel(saved.page), setup, hasState };
@@ -300,7 +306,7 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
     return {
       ...base,
       status: "moment",
-      title: momentTitle(runText),
+      title: ownTitle("moment", stop?.kind === "student-event" ? stop.data : null) ?? momentTitle(runText),
       kindLabel: SAVED_RUNS_WORDS.moment,
       burned: !out ? "" : o ? out.words(o, "moment") : SAVED_RUNS_WORDS.noEndState,
       graph: out ? out.graph(o) : null,
@@ -315,7 +321,7 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
   return {
     ...base,
     status,
-    title: runText,
+    title: ownTitle("run", null) ?? runText,
     kindLabel,
     burned: status === "running" || !out ? "" : outcome ? out.words(outcome, status) : SAVED_RUNS_WORDS.noEndState,
     graph: status === "running" || !out ? null : (hasState ? out.graphFromState(state) : null) ?? out.graph(outcome),
