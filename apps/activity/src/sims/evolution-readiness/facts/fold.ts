@@ -19,6 +19,7 @@
 // at which it holds on one of the page's runs.
 import { ER_INCARNATION_IDS, ER_PAGE_TABLE, type ErIncarnationId, type EvidenceEntry, type StudentEventEntry } from "@hazbot/contracts";
 import { erRunSpans, isClosed, type ErRunSpan } from "./runs";
+import { deriveInterventions, type ErIntervention } from "./interventions";
 import { readSettings, type ErSettings } from "./settings";
 import { ER_SEEN_ENOUGH_RULES, ruleApplies, stateRuleHolds, type ErSeenEnoughId } from "./seen-enough";
 import { stateOfEntry, type ErStateRead } from "./state-read";
@@ -65,6 +66,8 @@ export interface ErFacts {
   readonly verdicts: readonly ErVerdictAt[];
   readonly states: readonly ErStateAt[];
   readonly moments: readonly ErSeenEnoughMoment[];
+  // Plan 025 RP9 (K10): each student input on the page, classified (./interventions.ts).
+  readonly interventions: readonly ErIntervention[];
 }
 
 const isIncarnation = (x: unknown): x is ErIncarnationId => typeof x === "string" && (ER_INCARNATION_IDS as readonly string[]).includes(x);
@@ -145,5 +148,5 @@ export function deriveErFacts(entries: readonly EvidenceEntry[], page: string): 
     if (first) moments.push({ rule: rule.id, layer: rule.layer, run: first.run, seq: first.seq });
   }
 
-  return { sim: ER_FACTS_SIM, page, model, loads: loads.length, runs, settings: readSettings(onPage), verdicts, states, moments };
+  return { sim: ER_FACTS_SIM, page, model, loads: loads.length, runs, settings: readSettings(onPage), verdicts, states, moments, interventions: deriveInterventions(events, spans) };
 }
