@@ -594,7 +594,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     `brown-rabbits` with ≥ 1 point each; an `openGraph` action is recorded `action-rejected`; nothing
     in the simulation is pressed by Hazbot (the record has no `student-event` during the script).
 
-### [ ] ER5 — chrome: frame, buttons, controls, icons (Fable 5.2; one browser run) · parallel with ER4
+### [x] ER5 — chrome: frame, buttons, controls, icons (Fable 5.2; one browser run) · parallel with ER4
 
 - **Files:** `shell/{tokens.css,shell.css,markup.js}`, `shell/tokens.test.ts`;
   `assets/evolution-readiness/icons/*.svg`; `scripts/build-sim.mjs` (stops extracting
@@ -842,3 +842,11 @@ on it. An honest failure is a written reason with evidence, never a loosened met
   likely make them reproducible with no patch and no model change, but it is a fourth case added to
   K9's three, and K9 is a decision. Also: the `build` string still ends `022-ER2` (it lives in
   `log.js`); ER5, which edits the shell, bumps it.
+- **2026-12-09, at ER5 (orchestrator).** (a) Corrects the note after ER3 above: the `build` string is
+  **not** bumped by ER5. It is pinned in `shell/run.test.ts` and in the captured fixtures of ER2 and
+  ER3 (`log-stream-*.jsonl`, `runs-*.jsonl`, `seeded-digests.json`), so changing it would edit
+  expected values outside the named edits. It stays `er/867018e+1+022-ER2`. (b) Toolbar button ids
+  have one owner, the shell's `TOOLBARS` table (`shell/markup.js`): `play`, `pause`, `reset`, `info`,
+  `carry`, `add-<word>`, `remove-<word>`; ER4 appended them to `ER_ANCHORS`. (c) The plan's "one
+  live browser" step has no tool in `tools/e2e/` (only `run-queue.sh`); looking is done through the
+  unit's queue run with `HAZBOT_ER_SHOTS`, and a second look is one of the plan's four re-runs.
