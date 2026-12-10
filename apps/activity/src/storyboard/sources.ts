@@ -14,7 +14,7 @@ import { claimEvidence, claimsOf } from "../evidence/claims";
 import type { RunCardFace, RunCardFaceFacts, RunCardGraph } from "../evidence/run-card-face";
 import { deriveRunCores } from "../evidence/runs";
 import { shelf } from "../evidence/saved";
-import { RUN_CARD_WORD_IDS, peakKey, runCardWords, seriesPaths, tickLabel, yOf, type PlotBox } from "../features/run-cards";
+import { RUN_CARD_WORD_IDS, peakKey, runCardWords, seriesPaths, tickLabel, xOf, yOf, type PlotBox } from "../features/run-cards";
 import { runLifecycleOf, runRecordOf, type RunsSim } from "../features/run-record";
 import { cardModel, runEndOf, savedPageLabel, type ShelfStory } from "../features/saved-runs";
 import type { ClaimSource, RunSource, RunView, StorySources, StoryWords } from "./types";
@@ -26,6 +26,8 @@ export const SOURCE_WORDS: StoryWords = {
   ...ADD_WORDS,
   "W-SB-stat-peak": "Highest",
   "W-SB-stat-peak-at": "at hour",
+  // Amendment 1: the shown word for one step of a flood run's timeline (no approved row says "Hour").
+  "W-SB-moment-unit": "Hour",
 };
 
 export interface StorySourcesOptions {
@@ -48,6 +50,51 @@ export interface StorySourcesOptions {
   // The wording rows of the face's words (default contracts NOTEBOOK_WORDS); a test passes its own.
   readonly rows?: readonly ScaffoldWordRow[];
   readonly doc?: Document;
+  // Amendment 1: the simulation's views of one run (default `floodStoryViews`, built on the run-card face only).
+  // SB-F adds wildfire's and the Lab's providers, and moment pictures from the replay.
+  readonly views?: StoryViewsProvider;
+}
+
+// Amendment 1: the seam a simulation supplies its views through. Given what the sources read of one saved item, it
+// returns the item's views (main graph first) and, when it has one, its timeline.
+export interface StoryViewsInput {
+  readonly saved: SavedEntry;
+  // The face's facts, or null (no face, or its words may not be shown here).
+  readonly facts: RunCardFaceFacts | null;
+  // The stored pictures (content store), null where none.
+  readonly pictures: { readonly peak: string | null; readonly end: string | null };
+  // Whether the item is a run that ended by itself (its own picture is then "At the end", else "At the pause").
+  readonly finished: boolean;
+  // The face's words (approved rows W-NB-rc-*), or null when they may not be shown.
+  readonly faceWord: ((id: string) => string) | null;
+  // The W-SB-* words.
+  readonly word: (id: string) => string;
+  readonly doc?: Document;
+}
+export type StoryViewsProvider = (input: StoryViewsInput) => { readonly views: readonly RunView[]; readonly timeline?: { readonly steps: number; readonly unit: string } };
+
+// The run's length in hours: the longest series' last hour, else the face's fixed x axis.
+export function timelineSteps(facts: RunCardFaceFacts): number | null {
+  const n = Math.max(0, ...facts.graphs.map((g) => g.series?.length ?? 0));
+  if (n > 1) return n - 1;
+  return facts.graphs[0]?.xMaxHours ?? null;
+}
+
+// Flood's views (named for the first curriculum; it reads only the run-card face, so any simulation with a face gets
+// it): one graph per face graph, then the picture at the peak (runs only), then the item's own picture.
+export function floodStoryViews(input: StoryViewsInput): ReturnType<StoryViewsProvider> {
+  const { facts, pictures, faceWord, saved, doc } = input;
+  const views: RunView[] = (facts?.graphs ?? []).map((g) => ({ id: `graph:${g.id}`, label: g.label, render: (host: HTMLElement, at?: number | null) => void renderGraph(host, g, doc, at) }));
+  if (faceWord) {
+    const pic = (id: string, src: string | null, wordId: string): void => {
+      // A picture ignores `at` (SB-F: moment pictures from the replay).
+      if (src) views.push({ id, label: faceWord(wordId), render: (host) => void renderPicture(host, src, faceWord(wordId), id.slice(8), doc) });
+    };
+    if (saved.itemKind === "run") pic("picture:peak", pictures.peak, "W-NB-rc-pic-peak");
+    pic("picture:end", pictures.end, input.finished ? "W-NB-rc-pic-end" : "W-NB-rc-pic-pause");
+  }
+  const steps = facts ? timelineSteps(facts) : null;
+  return steps !== null && steps > 0 ? { views, timeline: { steps, unit: input.word("W-SB-moment-unit") } } : { views };
 }
 
 // ---- Pure ----------------------------------------------------------------------------------------------------------
@@ -106,7 +153,9 @@ const SVG = "http://www.w3.org/2000/svg";
 // Draws the graph on its FIXED axes (features/run-cards.ts `seriesPaths`, `yOf`, as the run card's thumbnail) into an
 // SVG whose viewBox is the host's own size in px, so lines and words are crisp at any size; redrawn when the host is
 // resized.
-export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = host.ownerDocument): SVGSVGElement {
+// Amendment 1: with `at` (an hour), a vertical marker at that hour, a dot on the series and the value there with its
+// unit; `at` null or absent draws the whole run.
+export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = host.ownerDocument, at?: number | null): SVGSVGElement {
   const svg = doc.createElementNS(SVG, "svg");
   const attr = (n: Element, a: Record<string, string>): void => {
     for (const [k, v] of Object.entries(a)) n.setAttribute(k, v);
@@ -141,6 +190,17 @@ export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = 
       add("line", { x1: String(box.x), x2: String(box.x + box.w), y1: y, y2: y, stroke: g.stage.color, "stroke-width": "1.5", "stroke-dasharray": "6 4", "data-testid": "story-graph-stage" });
     }
     if (g.series) for (const p of seriesPaths(g.series, g.yMax, g.xMaxHours, box).paths) add("polyline", { points: p, fill: "none", stroke: "#2f7fd1", "stroke-width": "2.5", "stroke-linejoin": "round", "data-testid": "story-graph-line" });
+    if (typeof at === "number" && Number.isFinite(at)) {
+      const x = xOf(at, g.xMaxHours, box);
+      add("line", { x1: x.toFixed(1), x2: x.toFixed(1), y1: String(box.y), y2: String(box.y + box.h), stroke: "#c48a16", "stroke-width": "1.5", "data-testid": "story-graph-moment", "data-at": String(at) });
+      const v = g.series?.[Math.round(at)] ?? null;
+      if (v !== null && Number.isFinite(v)) {
+        const y = yOf(v, g.yMax, box);
+        add("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: "4", fill: "#c48a16", stroke: "#fff", "stroke-width": "1.5", "data-testid": "story-graph-moment-dot" });
+        const right = x > box.x + box.w * 0.7;
+        add("text", { x: (right ? x - 7 : x + 7).toFixed(1), y: Math.max(box.y + font, y - 7).toFixed(1), "text-anchor": right ? "end" : "start", "font-size": String(font), "font-family": "system-ui, sans-serif", "font-weight": "600", fill: "#2f2a24", "data-testid": "story-graph-moment-value" }, `${statValue(v)} ${g.unit}`);
+      }
+    }
   };
   draw();
   host.replaceChildren(svg);
@@ -178,6 +238,7 @@ const WATCHED: ReadonlySet<string> = new Set(["thinking", "attachment", "saved",
 
 export function createStorySources(o: StorySourcesOptions): StorySources {
   const word = o.word ?? ((id: string) => SOURCE_WORDS[id] ?? id);
+  const viewsOf = o.views ?? floodStoryViews;
   const member = runRecordOf(o.sim);
   const face: RunCardFace | null = member?.card.face ?? null;
   const faceWords = face ? runCardWords(o.search, [...RUN_CARD_WORD_IDS, ...face.wordIds], o.rows) : null;
@@ -229,22 +290,14 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
     }
     load(saved.item);
     const pics = pictures.get(saved.item) ?? { peak: null, end: null };
-    const views: RunView[] = (facts?.graphs ?? []).map((g) => ({ id: `graph:${g.id}`, label: g.label, render: (host: HTMLElement) => void renderGraph(host, g, o.doc) }));
-    if (faceWords) {
-      // The item's own picture is "At the end" for a run that ended by itself, else "At the pause" (as the run card).
-      const endWord = model.status === "finished" ? "W-NB-rc-pic-end" : "W-NB-rc-pic-pause";
-      const pic = (id: string, src: string | null, wordId: string): void => {
-        if (src) views.push({ id, label: faceWords.word(wordId), render: (host) => void renderPicture(host, src, faceWords.word(wordId), id.slice(8), o.doc) });
-      };
-      if (saved.itemKind === "run") pic("picture:peak", pics.peak, "W-NB-rc-pic-peak");
-      pic("picture:end", pics.end, endWord);
-    }
+    const shown = viewsOf({ saved, facts, pictures: pics, finished: model.status === "finished", faceWord: faceWords ? faceWords.word : null, word, ...(o.doc ? { doc: o.doc } : {}) });
     return {
       item: saved.item,
       label: model.pageLabel ? `${model.title}, ${model.pageLabel}` : model.title,
       chips: facts ? facts.chips.map((c) => ({ id: c.id, text: c.text })) : [],
       stats: facts ? runStats(facts, word) : [],
-      views,
+      views: shown.views,
+      ...(shown.timeline ? { timeline: shown.timeline } : {}),
       canReplay: saved.page === o.page && (o.shelf?.canReplay(saved.item) ?? false),
     };
   };

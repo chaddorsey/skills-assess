@@ -104,6 +104,16 @@ describe("SB-D pure", () => {
     expect(svg.querySelector('[data-testid="story-graph-unit"]')!.textContent).toBe("feet");
     expect(svg.querySelector('[data-testid="story-graph-stage"]')!.getAttribute("stroke")).toBe("#FF9900");
     expect(svg.querySelectorAll('[data-testid="story-graph-line"]').length).toBe(1);
+    expect(svg.querySelector('[data-testid="story-graph-moment"]')).toBeNull();
+  });
+  it("amendment 1: with `at`, a marker at that hour, a dot on the series and the value with its unit; null draws the whole run", () => {
+    const host = document.createElement("div");
+    const g = { id: "gauge1", label: "Gauge 1", unit: "feet", yMax: 34, yTicks: [0, 17, 34], xMaxHours: 336, series: [1, 2, 13.64], stage: null };
+    const svg = renderGraph(host, g, document, 2);
+    expect(svg.querySelector('[data-testid="story-graph-moment"]')!.getAttribute("data-at")).toBe("2");
+    expect(svg.querySelector('[data-testid="story-graph-moment-dot"]')).not.toBeNull();
+    expect(svg.querySelector('[data-testid="story-graph-moment-value"]')!.textContent).toBe("13.6 feet");
+    expect(renderGraph(host, g, document, null).querySelector('[data-testid="story-graph-moment"]')).toBeNull();
   });
 });
 
@@ -127,6 +137,8 @@ describe("SB-D sources over a flood record and the shelf", () => {
     expect(r.views.map((v) => v.id)).toEqual(["graph:area", "graph:gauge1", "graph:gauge2", "graph:gauge3", "picture:peak", "picture:end"]);
     expect(r.views.map((v) => v.label).slice(-2)).toEqual(["At the peak", "At the pause"]);
     expect(r.canReplay).toBe(false);
+    // Amendment 1: the timeline in hours (40 points: hours 0..39), its unit a W-SB-* default.
+    expect(r.timeline).toEqual({ steps: 39, unit: "Hour" });
     const host = document.createElement("div");
     r.views.at(-2)!.render(host);
     const img = host.querySelector("img")!;
@@ -190,4 +202,27 @@ describe("SB-D sources over a flood record and the shelf", () => {
     const entries: readonly EvidenceEntry[] = record.entries();
     expect(entries.filter((e) => (e as SavedEntry).kind === "saved").length).toBe(0);
   });
+});
+
+describe("SB-D amendment 1: the views seam", () => {
+  it("a simulation's provider supplies the views and timeline; the sources use them as given", async () => {
+    const { story } = mountShelf();
+    const item = await pausedRun("heavy", 1800);
+    const seen: string[] = [];
+    const s = createStorySources({
+      record,
+      sim,
+      page: "a2p6",
+      search: "notebook=1",
+      shelf: story,
+      views: (input) => {
+        seen.push(`${input.saved.item} ${input.facts?.graphs.length ?? 0}`);
+        return { views: [{ id: "graph:x", label: "X", render: () => undefined }] };
+      },
+    });
+    const r = s.run(item)!;
+    expect(r.views.map((v) => v.id)).toEqual(["graph:x"]);
+    expect(r.timeline).toBeUndefined();
+    expect(seen).toEqual([`${item} 4`]);
+  }, 15_000);
 });
