@@ -300,6 +300,48 @@ test.describe("er-replay: the determinism gate (plan 025, RP4)", () => {
   });
 });
 
+// Plan 025, after RP8's open finding (docs/completion/025-RP8.md, "An unexplained finding"): a run recorded through the
+// activity page did not replay. The cause, measured: the recording frame and the replay frame were scaled differently
+// (the shell scales its frame to the window), and the replayer could not always find a page point that the library's
+// arithmetic at the replay frame's scale maps to the recorded environment point, so a field press landed an ulp away
+// (shell/replay.js header, "Applying an input"). The gate above records and replays at one frame size and seed 7, so it
+// could not see it. This test records the way the activity page does: no `seed=` (the shell picks one) in a SMALL frame
+// (the shell's scale < 1), with the script's short episode (`second`, played here from a fresh load); then replays in a
+// fresh load at the default size with `seed=<record.seed>`, and requires the same verdict as the gate's: every hash,
+// the final digest. Default ids: SCALED_IDS (field presses, the carry tool's drag, the hawk's moves, the info tool);
+// HAZBOT_ER_REPLAY_SCALED_ALL=1 runs all 24. Nothing is written.
+const SCALED_IDS = process.env.HAZBOT_ER_REPLAY_SCALED_ALL === "1" ? IDS : ["field-three-plants-breed-true", "five-water-three-plants", "three-sunlight", "hawk-controllable"];
+const SMALL = { width: 760, height: 520 };
+
+test.describe("er-replay: recorded in a scaled frame with no seed, replayed at another size (RP8's finding)", () => {
+  for (const id of SCALED_IDS) {
+    test(`${id}: a run recorded at another frame scale replays exactly`, async ({ page, context }) => {
+      test.setTimeout(300_000);
+      const script = ER_REPLAY_INPUTS[id];
+      expect(script, `a script for ${id} in er-replay-inputs.ts`).toBeTruthy();
+      await page.setViewportSize(SMALL);
+      const f = await open(page, `/sim/evolution-readiness/index.html?model=${id}`, RECORD_READY);
+      // The shell fits its frame on an animation frame after layout: wait for the scale it settles on.
+      const scaleOf = (fr: Frame) => fr.evaluate(() => Number(document.querySelector(".er-frame")?.getAttribute("data-er-scale") ?? "NaN"));
+      await expect.poll(() => scaleOf(f), { timeout: 30_000, intervals: [100] }).toBeLessThan(1);
+      const scale = await scaleOf(f);
+      await runSteps(page, f, script!.second);
+      await settle(f);
+      const rec = await readRecord(f);
+      const replayPage = await context.newPage();
+      const fr = await open(replayPage, `/sim/evolution-readiness/index.html?model=${id}&seed=${rec.record.seed}&replayMode=true`, REPLAY_READY);
+      const replayScale = await scaleOf(fr);
+      const r = await replayIn(fr, rec.record);
+      await replayPage.close();
+      const v = verdictOf(rec, [r]);
+      const fieldInputs = rec.record.inputs.filter((i: any) => i.target === "field").length;
+      console.log(`[er-replay:scaled] ${id} ${JSON.stringify({ verdict: v.verdict, difference: v.difference, seed: rec.record.seed, scale, replayScale, ticks: rec.record.ticks, inputs: rec.record.inputs.length, fieldInputs })}`);
+      const disk = readMatrix();
+      expect(v.verdict, `${id}: recorded at scale ${scale}, replayed at ${replayScale}: ${JSON.stringify(v.difference)}`).toBe(disk!.incarnations[id]!.replay);
+    });
+  }
+});
+
 test("er-replay: the matrix on disk lists exactly the 24 incarnations", () => {
   test.skip(WRITE, "the matrix is being written");
   const disk = readMatrix();

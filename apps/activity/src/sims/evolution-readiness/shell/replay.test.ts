@@ -94,7 +94,6 @@ const w = window as unknown as {
     snapshotGraph(roots: unknown[], isOpaque: ((v: unknown) => boolean) | null, win: unknown, limit?: number): { records: unknown[]; objects: number; bytes: number } | { reason: string };
     restoreGraph(records: unknown[]): void;
     wrapStart(E: unknown, Events: unknown): boolean;
-    fieldPage(v: number, origin: number, scale: number): { page: number; exact: boolean };
   };
 };
 for (const f of ["random.js", "run.js", "record.js", "replay.js"]) new Function("window", readFileSync(join(HERE, f), "utf8"))(window);
@@ -715,13 +714,34 @@ describe("shell/replay.js (plan 025, RP3)", () => {
     expect(page.steps()).toBe(0);
   });
 
-  it("fieldPage gives a page point the library's arithmetic maps back to the recorded environment point exactly", () => {
-    // Recorded points are what the library computed from a real page point: (page - origin) / scale.
-    for (const [page, origin, scale] of <[number, number, number][]>[[110, 10, 0.5], [137, 37.25, 0.8125], [401, 0.3, 1 / 3], [612, 12.3456, 0.7071], [250.5, 7.77, 0.61803]]) {
-      const v = (page - origin) / scale;
-      const p = ErReplay.fieldPage(v, origin, scale);
-      expect(p.exact).toBe(true);
-      expect((p.page - origin) / scale).toBe(v);
+  it("a field input lands on the recorded environment point exactly when the replay page's geometry is not the recording's", async () => {
+    // RP8's open finding (docs/completion/025-RP8.md), measured in the browser: a2p1 recorded in the activity page's
+    // frame (the shell's scale 0.8407: field rect x 70.56629943847656, width 504.41998291015625, env width 600, a
+    // trusted click at pageX 171) and replayed in a frame at scale 0.958 (rect x 98.62200164794922, width
+    // 574.7999877929688). The recorded point is the library's (171 - 70.56629943847656) / (504.41998291015625 / 600).
+    const v = (171 - 70.56629943847656) / (504.41998291015625 / 600);
+    expect(v).toBe(119.46437964105635);
+    const page = makePage(7);
+    page.env.width = 600;
+    const stub = () => ({ x: 98.62200164794922, y: 43.11000061035156, left: 98.62200164794922, top: 43.11000061035156, width: 574.7999877929688, height: 431.1, right: 673.4219894409180, bottom: 474.21, toJSON() {} }) as DOMRect;
+    $("#field-canvas").getBoundingClientRect = stub;
+    // The cause: at the replay's geometry no page point P near v's gives v through the library's arithmetic (measured
+    // in the browser: the old search's fallback gave 119.46437964105637), so a replay that dispatched at the page's
+    // own geometry planted the seed an ulp away.
+    const scale = 574.7999877929688 / 600;
+    const near = 98.62200164794922 + v * scale;
+    let found = false;
+    for (let k = -64; k <= 64 && !found; k++) {
+      const P = near + k * Math.abs(near) * 1.1102230246251565e-16;
+      if ((P - 98.62200164794922) / scale === v) found = true;
     }
+    expect(found).toBe(false);
+    const r = replayer(page);
+    const base = { format: "er-record/1", model: MODEL, seed: 7, build: BUILD, episode: 0, start: { via: "load", rng: page.gen.state(), settings: {} }, hashEvery: 10, hashes: [], startHash: ErRecord.hashState(page.env, page.gen.state()), running: false, speed: null };
+    expect(await r.load({ ...base, ticks: 1, inputs: [{ tick: 0, type: "click", target: "field", x: v, y: 349.9090195956956, running: false }] })).toBeNull();
+    r.advance(1, Infinity);
+    expect(page.seen).toEqual([[`field ${v},349.9090195956956`, 0, false]]);
+    // The page's own rectangle is back after the dispatch.
+    expect($("#field-canvas").getBoundingClientRect).toBe(stub);
   });
 });

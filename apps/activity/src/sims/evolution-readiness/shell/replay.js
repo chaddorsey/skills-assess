@@ -59,12 +59,21 @@
 //  - Applying an input: its target is resolved (`"field"`: the library's view element, `env.getView().view`; else
 //    `document.querySelector(target)`); `env._isRunning` is set to the input's recorded `running`; the event is built
 //    with `bubbles: true, cancelable: true`:
-//      mouse (mousedown, mouseup, click, mousemove): on the field, `pageX`/`pageY` are given as own properties of the
-//        event so that the library's `(pageX - rect.x) / scale` (EnvironmentView.addMouseHandlers) gives back the
-//        recorded environment point exactly (fieldPage below; clientX/Y = page - scroll); elsewhere the point at the
-//        recorded fractions of the target's rectangle;
-//      touch (touchstart, touchend, touchmove): a TouchEvent with one Touch at that point when the browser can
-//        construct both (Chrome can), else the replay stops with a reason;
+//      mouse (mousedown, mouseup, click, mousemove): on the field, the event is dispatched with the field's
+//        rectangle put at scale 1 (withFieldRect below: for that dispatch only, the view element's own
+//        `getBoundingClientRect` answers {x: 0, y: 0, width: env.width, height: env.height}) and `pageX`/`pageY`
+//        (own properties of the event) and `clientX`/`clientY` equal to the recorded environment point, so that the
+//        library's `(pageX - rect.x) / scale` (EnvironmentView.addMouseHandlers, `scale = rect.width / env.width`)
+//        is `(v - 0) / 1`, the recorded point EXACTLY, whatever this page's geometry. (Corrected after RP8's open
+//        finding: RP3 searched for a page point P on the replay page's own geometry with (P - rect.x) / scale === v.
+//        When the replay frame is scaled differently from the recording frame such a P often does not exist (the
+//        library's arithmetic at the other scale skips over v), and the organism was planted an ulp or two away:
+//        measured, a2p1 recorded at the activity page's scale 0.8407, replayed at 0.958: x 119.46437964105635
+//        replayed as 119.46437964105637, every hash from tick 10 on different. docs/completion/025-RP8.md.)
+//        Elsewhere the point at the recorded fractions of the target's rectangle;
+//      touch (touchstart, touchend, touchmove): a TouchEvent with one Touch at that point (on the field: the recorded
+//        environment point, dispatched at scale 1 as above) when the browser can construct both (Chrome can), else
+//        the replay stops with a reason;
 //      key (keydown, keyup): a KeyboardEvent with the recorded `key` and `code` (no model or library handler reads
 //        keyCode or which: checked in upstream/evolution-readiness/interactives and vendor.js);
 //      change, input: the SKIP RULE: if the browser itself already fired that event type on that control while the
@@ -136,22 +145,6 @@
 
   function copy(x) {
     return x === undefined ? null : JSON.parse(JSON.stringify(x));
-  }
-
-  // A page coordinate P with (P - origin) / scale === v exactly (the library's arithmetic), when one is found: the
-  // nearest whole pixel first (a trusted pointer's page point is a whole pixel, so on the recording's own geometry
-  // that is the recorded one), then the exact product, then its neighbours in the last place.
-  function fieldPage(v, origin, scale) {
-    var p = origin + v * scale;
-    var tries = [Math.round(p), p];
-    for (var k = 1; k <= 64; k++) {
-      tries.push(p + k * Math.abs(p) * 1.1102230246251565e-16);
-      tries.push(p - k * Math.abs(p) * 1.1102230246251565e-16);
-    }
-    for (var i = 0; i < tries.length; i++) {
-      if ((tries[i] - origin) / scale === v) return { page: tries[i], exact: true };
-    }
-    return { page: p, exact: false };
   }
 
   function validRecord(r) {
@@ -301,6 +294,24 @@
       return env && typeof env.getView === "function" && env.getView() ? env.getView().view : null;
     }
 
+    // Runs `fn` with `el.getBoundingClientRect()` answering the field at scale 1 at the origin ({x: 0, y: 0, width:
+    // env.width, height: env.height}), then puts back what was there (an own property, as a test stand-in sets, or the
+    // prototype's). The library reads the rectangle inside its own listener, during the dispatch.
+    function withFieldRect(el, env, fn) {
+      var had = Object.prototype.hasOwnProperty.call(el, "getBoundingClientRect");
+      var prev = had ? Object.getOwnPropertyDescriptor(el, "getBoundingClientRect") : null;
+      var w = env.width;
+      var h = env.height > 0 ? env.height : w;
+      var rect = typeof win.DOMRect === "function" ? new win.DOMRect(0, 0, w, h) : { x: 0, y: 0, left: 0, top: 0, width: w, height: h, right: w, bottom: h };
+      Object.defineProperty(el, "getBoundingClientRect", { value: function () { return rect; }, configurable: true, writable: true });
+      try {
+        return fn();
+      } finally {
+        if (prev) Object.defineProperty(el, "getBoundingClientRect", prev);
+        else delete el.getBoundingClientRect;
+      }
+    }
+
     function ready() {
       if (reloading) return false;
       var env = getEnv();
@@ -344,11 +355,9 @@
       var sx = win.pageXOffset || 0;
       var sy = win.pageYOffset || 0;
       if (input.target === "field") {
+        // The recorded environment point itself: dispatched inside withFieldRect (the field at scale 1 at the origin).
         if (typeof input.x !== "number" || typeof input.y !== "number" || !env || !(env.width > 0)) return null;
-        var scale = rect.width / env.width;
-        var px = fieldPage(input.x, rect.x, scale);
-        var py = fieldPage(input.y, rect.y, scale);
-        return { pageX: px.page, pageY: py.page, clientX: px.page - sx, clientY: py.page - sy };
+        return { pageX: input.x, pageY: input.y, clientX: input.x, clientY: input.y };
       }
       if (typeof input.x !== "number" || typeof input.y !== "number" || !(rect.width > 0 && rect.height > 0)) {
         var cx = rect.left + rect.width / 2;
@@ -463,7 +472,8 @@
       if (input.target === "field") syncView(env);
       var built = eventFor(input, el, env);
       if (built.reason) return built.reason;
-      dispatch(el, built.event);
+      if (input.target === "field") withFieldRect(el, env, function () { return dispatch(el, built.event); });
+      else dispatch(el, built.event);
       own.inputs.push(entry);
       return null;
     }
@@ -832,6 +842,6 @@
     return replay;
   }
 
-  root.ErReplay = { FORMAT: FORMAT, GUARDED: GUARDED, VIEWING: VIEWING, create: create, install: install, wrapStart: wrapStart, fieldPage: fieldPage, snapshotGraph: snapshotGraph, restoreGraph: restoreGraph };
+  root.ErReplay = { FORMAT: FORMAT, GUARDED: GUARDED, VIEWING: VIEWING, create: create, install: install, wrapStart: wrapStart, snapshotGraph: snapshotGraph, restoreGraph: restoreGraph };
   if (root.document && root.ErShell) root.ErReplay.replay = install(root);
 })(window);
