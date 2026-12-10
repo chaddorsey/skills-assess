@@ -183,7 +183,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
   (unchanged from plan 025); `027-AR4.md` holds the before and after counts per id. An id below 20 of 20 is a
   result: its cause and what was tried are in the note.
 
-### [ ] AR5 — through the product (browser; awaited)
+### [x] AR5 — through the product (browser; awaited)
 
 - **Do:** in `ec-evidence.spec.ts`, a case on one model AR4 moved from `none` to `exact` (if any): record, Reset,
   record again, pause, save; the save is `reproducible: true`; the film opens and its check says `exact`. The
@@ -192,7 +192,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
 - **Done when:** the queue summary line for `ec-evidence` says `exit=0`. If AR4 moved no id, this unit's note says so
   and the box is ticked with the spec unchanged.
 
-### [ ] AR6 — close
+### [x] AR6 — close
 
 - **Done when:** gates N and F exit 0; the replay sha1 and flood H2 equal AR0's; `docs/completion/027-FINAL.md` lists
   each tick, the two matrices, each remaining `none` with its cause, each guess, and what was not verified;

@@ -258,3 +258,24 @@ student-facing wording is draft, shown only with `drafts=1`.
 time as minutes and seconds (K13) each need an edit to shared code the plan does not name
 (`features/saved-runs.ts` `cardModel`; `features/replay.ts` `hourOf`). Touch input on the field in a replay and engines
 other than Chromium were not tested.
+
+## State after plan 027 (added 2026-12-10)
+
+Plan 027 (`docs/plans/2026-12-10-027-fix-evolution-readiness-replay-after-reset-plan.md`, branch
+`evolution-readiness-after-reset`, made from `main` at `22c8193e`; **not merged as of this writing: the merge is the
+owner's word**) measured, diagnosed and fixed the replay of Evolution Readiness runs that begin at a Reset. The close
+is `docs/completion/027-FINAL.md`; each unit's note is `docs/completion/027-AR0.md` ... `027-AR5.md`. **This section
+supersedes the "Replay results" row of "State after plan 025" where it says `replayAfterReset` is `none` on 7.**
+
+| What | Path | State on 2026-12-10 |
+|---|---|---|
+| Measurement of runs begun at a Reset | `apps/activity/e2e/er-replay-after-reset.spec.ts` (run only through `tools/e2e/run-queue.sh`; `HAZBOT_ER_AR_WRITE=1` writes the fixture); `fixtures/evolution-readiness/after-reset-matrix.json` (`er-after-reset-matrix/1`) | 20 runs per model at seed 7, Reset at tick 60+7k, while running on even k and after Stop on odd k. 23 of 24 models are exact on 20 of 20; `field-three-plants-breed-true` is 19 of 20 |
+| Manifest rule | `apps/activity/src/sims/evolution-readiness/incarnations.json` `replayAfterReset`; `shell/after-reset-matrix.test.ts` | `exact` only at 20 of 20 in the fixture; otherwise `none` with the count and the cause in `replayEvidence`. `none` on one id: `field-three-plants-breed-true` (a model message box left open across the Reset; removing it is an owner's decision, `027-FINAL.md`) |
+| Cached Gaussian draw | `shell/record.js` (`gaussianOf`, `start.gaussian`), `shell/replay.js` (`toStart`, `setGaussian`), `packages/sim-host/src/sims/evolution-readiness/run-hook.ts` (`ErRunStart.gaussian`) | An episode begun at a Reset records the library's cached second Gaussian draw when there is one; the replayer restores it before its Reset. The record format is still `er-record/1`; the state hash is unchanged; records saved under plan 025 load as before |
+| Info popup at a Reset | `shell/record.js` (`closeInfoPopup`, `watchReset`, `inField`) | The shell closes and removes the info popup at every Reset, on recording and replay pages (the owner's decision D7: the one change a student sees). A press on the popup's canvas is not a field press |
+| Graph comparison (diagnostic) | `shell/replay.js` (`describeGraph`, `diffGraphs`, `describePage`); `shell/graph-diff.test.ts`; `apps/activity/e2e/er-replay-after-reset-diff.mjs` | Used by AR2 to name the differing state; not used at run time |
+| Product test | `apps/activity/e2e/ec-evidence.spec.ts` | a10p1: a save after a Reset is `reproducible: true` and its film checks `exact`. a2p1: a save after a Reset is `reproducible: false` with its reason and no Replay |
+
+Unchanged: five patches in `patches/evolution-readiness/`, `vendor.js` unpatched, build string `er/867018e+5+022-ER2`,
+`replay` and `replayRewind` exact on all 24, `replayCheckpoints` false on the same two ids, the replay sha1
+`63b903c0bc9c6e8f52d9b4518267c2f6a187923a` and flood H2 `cdd032f38a140ade9ff38dda8ef67aef774323b3`.
