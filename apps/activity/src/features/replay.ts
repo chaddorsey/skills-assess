@@ -447,6 +447,39 @@ export interface ReplayViewerOptions {
   readonly blocked?: () => boolean;
   // Plan 018, RR1: the simulation's member; absent, that of `simKey`'s adapter.
   readonly member?: SimRunRecord;
+  // Plan 025, SB-F: the picture of the replay frame as it stands (a data URL, or null when none could be taken);
+  // default `captureReplayFrame` (the pictures at the peak and at the end's own mechanism, sim-host capture.ts).
+  readonly captureFrame?: (frame: HTMLIFrameElement) => Promise<string | null>;
+}
+
+// Plan 025, unit SB-F (Amendment 1, SB-D16): "Create a card from this moment". Given to `open` only by a replay the
+// storyboard starts (storyboard/sources.ts `replay`); the notebook's own Replay passes nothing and its viewer has no
+// such button. The button shows while the replay is paused at a reached tick (phase "ready"), hidden otherwise.
+export interface ReplayMomentOption {
+  // The button's words (W-SB-create-from-moment) and the words shown when no picture could be taken.
+  readonly label: string;
+  readonly failed: string;
+  // Given the moment and its picture: `tick` the replay's tick, `step` the run's own time step there (hours from the
+  // start: the hour the position line shows). Resolves true when the card was made: the viewer then closes.
+  create(m: { readonly item: string; readonly tick: number; readonly step: number; readonly picture: string }): Promise<boolean> | boolean;
+}
+export interface ReplayOpenOptions {
+  readonly moment?: ReplayMomentOption;
+}
+
+// The default capture of a replay frame: sim-host's `createCapture` (one frame callback of the iframe's own
+// requestAnimationFrame, copied and encoded inside it; K7, V0's method) over the replay frame, registered at the press
+// (the replay frame has no LARA host and so says no hello). Loaded at the press: the package's index also loads the
+// LARA host, which needs a window, and this module runs in node too (the replay script, the unit tests). The press's
+// task continues here after the import; `take` is still called from a task, never from a frame callback.
+export async function captureReplayFrame(frame: HTMLIFrameElement): Promise<string | null> {
+  const { createCapture, createReachIn } = await import("@hazbot/sim-host");
+  const capture = createCapture(createReachIn(frame));
+  capture.register();
+  return capture.take().then(
+    (r) => (r.ok ? r.picture : null),
+    () => null,
+  );
 }
 
 export interface ReplayViewerStatus {
@@ -460,8 +493,9 @@ export interface ReplayViewerStatus {
 }
 
 export interface ReplayViewer {
-  // Opens the viewer on an item (the card's Replay press). Resolves false when it cannot open.
-  open(saved: SavedEntry, title: string): Promise<boolean>;
+  // Opens the viewer on an item (the card's Replay press). Resolves false when it cannot open. SB-F: `extras.moment`
+  // adds "Create a card from this moment" (a replay the storyboard starts).
+  open(saved: SavedEntry, title: string, extras?: ReplayOpenOptions): Promise<boolean>;
   close(): void;
   status(): ReplayViewerStatus;
   dispose(): void;
@@ -500,9 +534,11 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     readonly scrubber: HTMLInputElement;
     readonly position: HTMLSpanElement;
     readonly message: HTMLParagraphElement;
+    // SB-F: present only when the opening was given `extras.moment`.
+    readonly momentButton: HTMLButtonElement | null;
   }
   let dom: ViewerDom | null = null;
-  const buildDialog = (): ViewerDom => {
+  const buildDialog = (moment: ReplayMomentOption | null): ViewerDom => {
     const dialog = el("dialog", { class: "replay-viewer", "data-testid": "replay-viewer", "aria-labelledby": "replay-viewer-title" });
     const head = el("div", { class: "replay-viewer-head" });
     const title = el("h2", { id: "replay-viewer-title", class: "replay-viewer-title", "data-testid": "replay-viewer-title" });
@@ -514,11 +550,16 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     const scrubber = el("input", { type: "range", class: "replay-viewer-scrubber", "data-testid": "replay-scrubber", "aria-label": W.scrubber, min: "0", max: "0", step: "1", value: "0" });
     const position = el("span", { class: "replay-viewer-position", "data-testid": "replay-position" });
     controls.append(playButton, scrubber, position);
+    const momentButton = moment ? el("button", { type: "button", class: "replay-viewer-moment", "data-testid": "replay-create-from-moment", hidden: "" }, moment.label) : null;
+    if (momentButton && moment) {
+      controls.append(momentButton);
+      momentButton.addEventListener("click", () => void createFromMoment(moment));
+    }
     const message = el("p", { class: "replay-viewer-message", role: "status", "aria-live": "polite", "data-testid": "replay-message" });
     dialog.append(head, stage, controls, message);
     wire({ dialog, closeButton, playButton, scrubber });
     (o.host ?? document.body).append(dialog);
-    return { dialog, title, stage, playButton, scrubber, position, message };
+    return { dialog, title, stage, playButton, scrubber, position, message, momentButton };
   };
 
   // ---- one opening's state
@@ -568,6 +609,33 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     dialog.dataset.phase = c.phase;
     dialog.dataset.tick = c.tick === null ? "" : String(c.tick);
     dialog.dataset.result = c.result ?? "";
+    // SB-F: only while paused at a reached tick, and not while a picture is being taken.
+    if (d.momentButton) {
+      d.momentButton.hidden = !(c.phase === "ready" && c.tick !== null);
+      d.momentButton.disabled = capturing;
+    }
+  };
+
+  // SB-F: "Create a card from this moment": the picture of the replay frame as it stands, then the moment handed on.
+  let capturing = false;
+  const captureFrame = o.captureFrame ?? captureReplayFrame;
+  const createFromMoment = async (moment: ReplayMomentOption): Promise<void> => {
+    const c = cur;
+    if (!c || capturing || c.closed || c.phase !== "ready" || c.tick === null) return;
+    const tick = c.tick;
+    capturing = true;
+    render();
+    const picture = await captureFrame(c.frame).catch(() => null);
+    capturing = false;
+    if (c.closed) return;
+    if (picture === null) {
+      c.text = moment.failed;
+      changed();
+      return;
+    }
+    const made = await Promise.resolve(moment.create({ item: c.saved.item, tick, step: hourOf(c.times[tick] ?? 0), picture })).catch(() => false);
+    if (made && !c.closed) close();
+    else changed();
   };
 
   const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
@@ -766,7 +834,7 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
   const checkpointFailures: string[] = [];
   const seekTraces: SeekTrace[] = [];
 
-  async function open(saved: SavedEntry, cardTitle: string): Promise<boolean> {
+  async function open(saved: SavedEntry, cardTitle: string, extras: ReplayOpenOptions = {}): Promise<boolean> {
     if (cur || viewerOpen(o.record.entries()) || !member) return false;
     const line = await o.content.get(saved.item, "replay").catch(() => null);
     const piece = line?.value;
@@ -780,7 +848,7 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     const start = openingTick(saved.itemKind, lastTick);
     // The interval of amendment 75 begins here, before the frame exists.
     o.record.append(replayDraft.opened(saved.item, start));
-    const d = (dom = buildDialog());
+    const d = (dom = buildDialog(extras.moment ?? null));
     const { dialog, title, stage, scrubber } = d;
     title.textContent = viewerTitle(cardTitle);
     scrubber.max = String(lastTick);

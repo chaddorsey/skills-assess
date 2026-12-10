@@ -447,7 +447,7 @@ export type { CameraLimits, SimCamera, WorldBox } from "./camera";
 export { framePoseForBox } from "./camera";
 export type { HighlightState } from "./highlight";
 export type { Capture, CaptureFailure, CaptureResult } from "./capture";
-export { BLANK_BELOW, CAPTURE_QUALITY, CAPTURE_WIDTH, differingFraction, isBlank, scaledSize } from "./capture";
+export { BLANK_BELOW, CAPTURE_QUALITY, CAPTURE_WIDTH, createCapture, differingFraction, isBlank, scaledSize } from "./capture";
 export type { GraphRangeOutcome, GraphTabOutcome, SimGraphReader, Stretch } from "./graph";
 export { drawnSeries, largestRisePx, pointOnGraph, steepestStretch, wholeLinePoint } from "./graph";
 export { cellToWorld, projectWorld } from "./projection";

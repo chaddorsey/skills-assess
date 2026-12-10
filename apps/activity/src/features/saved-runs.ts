@@ -100,7 +100,7 @@ import { itemView, setupsOf } from "../evidence/frames";
 import { pageSearch } from "../defaults";
 import { simUrl } from "../sim-frame";
 import { draftsOn } from "./scaffold-words";
-import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayViewer } from "./replay";
+import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayOpenOptions, type ReplayViewer } from "./replay";
 import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunDisplayState, type RunPiece, type RunsSim, type SimRunRecord } from "./run-record";
 import type { FeatureContext } from "../main";
 // Plan 020, unit RN1: the rich run card and the wide Runs tab's sort and filter (behind notebook=1, with their words).
@@ -344,10 +344,12 @@ export interface SavedRuns {
 // Plan 025, unit SB-D (docs/completion/025-SBD.md): the shelf's content store (pictures) and its replay, for the
 // storyboard. `replay` opens the item's replay exactly as its card's Replay button does; false when it cannot.
 export interface ShelfStory {
-  readonly content: Pick<ContentStore, "get">;
+  // SB-F: and `put`, for the pictures a replay takes at a moment (storyboard/moments.ts; never the record).
+  readonly content: Pick<ContentStore, "get" | "put">;
   // Whether the item can be replayed here: on the shelf, saved reproducible, and its frame's source has a viewer.
   canReplay(item: string): boolean;
-  replay(item: string): boolean;
+  // SB-F: `extras` go to the viewer's `open` ("Create a card from this moment"); the card's own Replay passes none.
+  replay(item: string, extras?: ReplayOpenOptions): boolean;
 }
 
 // The words of where an item or a statement was made ("Activity 5, page 5"), by the curriculum's pages; the page id
@@ -1332,12 +1334,12 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
       const saved = shelfItem(item);
       return saved !== null && saved.reproducible && (sourceOfItem(saved)?.viewer ?? null) !== null;
     },
-    replay(item) {
+    replay(item, extras) {
       const saved = shelfItem(item);
       const v = saved ? (sourceOfItem(saved)?.viewer ?? null) : null;
       if (!saved || !v || !saved.reproducible) return false;
       const model = cardModel(record.entries(), saved, cache.get(item)?.state ?? null, cardContext(saved));
-      void v.open(saved, model.title).then(() => later());
+      void (extras ? v.open(saved, model.title, extras) : v.open(saved, model.title)).then(() => later());
       return true;
     },
   };

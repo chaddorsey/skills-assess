@@ -15,6 +15,8 @@ import type { FeatureContext } from "../main";
 import { peakKey } from "../features/run-cards";
 import { mountSavedRuns, type CapturePort, type ShelfStory } from "../features/saved-runs";
 import { createStorySources, renderGraph, runStats, seriesPeak, SOURCE_WORDS, statValue } from "./sources";
+import { momentKey, momentsIndexKey } from "./moments";
+import type { ReplayOpenOptions } from "../features/replay";
 
 let clock = 1_000;
 let record: EvidenceRecord;
@@ -224,5 +226,44 @@ describe("SB-D amendment 1: the views seam", () => {
     expect(r.views.map((v) => v.id)).toEqual(["graph:x"]);
     expect(r.timeline).toBeUndefined();
     expect(seen).toEqual([`${item} 4`]);
+  }, 15_000);
+});
+
+describe("SB-F: Create a card from this moment (the sources' side)", () => {
+  it("a storyboard replay carries the moment option; a press stores the picture, adds the view and calls back with { item, moment, view }", async () => {
+    const { story, content } = mountShelf();
+    const item = await pausedRun("heavy", 1800);
+    let given: ReplayOpenOptions | undefined;
+    const shelf: ShelfStory = { content: story.content, canReplay: () => true, replay: (_i, extras) => ((given = extras), true) };
+    const made: unknown[] = [];
+    const s = createStorySources({ record, sim, page: "a2p6", search: "notebook=1", shelf, onCreateFromMoment: (c) => made.push(c) });
+    s.run(item);
+    await settle();
+    s.replay(item);
+    expect(given?.moment?.label).toBe("Create a card from this moment");
+    expect(await given!.moment!.create({ item, tick: 12, step: 36, picture: "data:image/jpeg;base64,M36" })).toBe(true);
+    expect(made).toEqual([{ item, moment: 36, view: "picture:moment:36" }]);
+    // Stored beside the picture at the peak, with the index; the view is among the run's views at once.
+    expect((await content.get(momentKey(item, 36), "picture"))?.value).toBe("data:image/jpeg;base64,M36");
+    expect((await content.get(momentsIndexKey(item), "state"))?.value).toEqual({ moments: [36] });
+    const v = s.run(item)!.views.find((x) => x.id === "picture:moment:36")!;
+    expect(v.label).toBe("Hour 36");
+    const host = document.createElement("div");
+    v.render(host);
+    expect(host.querySelector("img")!.getAttribute("src")).toBe("data:image/jpeg;base64,M36");
+    // A fresh sources reads the moment back from the content store.
+    const again = createStorySources({ record, sim, page: "a2p6", search: "notebook=1", shelf: story });
+    again.run(item);
+    await settle();
+    expect(again.run(item)!.views.map((x) => x.id).at(-1)).toBe("picture:moment:36");
+  }, 15_000);
+
+  it("without onCreateFromMoment, the replay is the shelf's plain replay (no extras)", async () => {
+    const { story } = mountShelf();
+    const item = await pausedRun("heavy", 1800);
+    const calls: unknown[][] = [];
+    const shelf: ShelfStory = { content: story.content, canReplay: () => true, replay: (...a) => (calls.push(a), true) };
+    createStorySources({ record, sim, page: "a2p6", search: "notebook=1", shelf }).replay(item);
+    expect(calls).toEqual([[item]]);
   }, 15_000);
 });

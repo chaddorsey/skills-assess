@@ -220,3 +220,56 @@ describe("V8, the viewer (jsdom, a fake replayer)", () => {
     expect(s.entries.map((e) => (e as { op: string; tick: unknown }).op + ":" + String((e as { tick: unknown }).tick))).toEqual(["opened:0", "closed:null"]);
   });
 });
+
+describe("SB-F: Create a card from this moment (the viewer)", () => {
+  afterEach(() => document.body.replaceChildren());
+  const momentButton = () => document.querySelector('[data-testid="replay-create-from-moment"]') as HTMLButtonElement | null;
+
+  it("the notebook's replay (no extras) has no such button, and its dialog is the same with or without the option's code path", async () => {
+    const s = await savedItem("run", 6);
+    const f = fakeRun();
+    const v = createReplayViewer({ record: s.record, content: s.content, run: f.run, simKey: "wildfire-model", userAgent: UA });
+    await v.open(s.saved, "Run 1");
+    await until(() => v.status().phase === "ready");
+    expect(momentButton()).toBeNull();
+    expect(document.querySelector(".replay-viewer-controls")!.children.length).toBe(3);
+  });
+
+  it("with the option: hidden while loading and playing, shown while paused; a press captures the replay frame and hands on the moment in hours, then closes", async () => {
+    const s = await savedItem("run", 6);
+    const f = fakeRun();
+    const shots: HTMLIFrameElement[] = [];
+    const v = createReplayViewer({ record: s.record, content: s.content, run: f.run, simKey: "wildfire-model", userAgent: UA, captureFrame: async (frame) => (shots.push(frame), "data:image/jpeg;base64,X") });
+    const made: unknown[] = [];
+    await v.open(s.saved, "Run 1", { moment: { label: "Create a card from this moment", failed: "nope", create: (m) => (made.push(m), true) } });
+    expect(momentButton()!.hidden).toBe(true);
+    await until(() => v.status().phase === "ready");
+    expect(momentButton()!.hidden).toBe(false);
+    expect(momentButton()!.textContent).toBe("Create a card from this moment");
+    (document.querySelector('[data-testid="replay-play"]') as HTMLButtonElement).click();
+    expect(v.status().phase).toBe("playing");
+    expect(momentButton()!.hidden).toBe(true);
+    (document.querySelector('[data-testid="replay-play"]') as HTMLButtonElement).click();
+    await until(() => v.status().phase === "ready");
+    const tick = v.status().tick!;
+    momentButton()!.click();
+    await until(() => made.length === 1);
+    // The fake run's steps are 60 minutes each: tick n is hour n.
+    expect(made[0]).toEqual({ item: s.saved.item, tick, step: tick, picture: "data:image/jpeg;base64,X" });
+    expect(shots[0]).toBe(f.frames[0]);
+    await until(() => !v.status().open);
+  });
+
+  it("a picture that cannot be taken shows the failure words and keeps the viewer open", async () => {
+    const s = await savedItem("run", 6);
+    const f = fakeRun();
+    const v = createReplayViewer({ record: s.record, content: s.content, run: f.run, simKey: "wildfire-model", userAgent: UA, captureFrame: async () => null });
+    const made: unknown[] = [];
+    await v.open(s.saved, "Run 1", { moment: { label: "Create", failed: "The picture could not be taken.", create: (m) => (made.push(m), true) } });
+    await until(() => v.status().phase === "ready");
+    momentButton()!.click();
+    await until(() => v.status().message === "The picture could not be taken.");
+    expect(made).toEqual([]);
+    expect(v.status().open).toBe(true);
+  });
+});
