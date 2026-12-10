@@ -8,6 +8,10 @@
   <title>populations.js</title>
   <script src="markup.js"></script>
   <script src="shell.js"></script>
+  <!-- Plan 022 (K9, K10), unit ER3: seeded draws (random.js) and the state hook (run.js). They run after the head
+       shell.js wrote (the library and the incarnation's scripts), before the models' window.onload. -->
+  <script src="random.js"></script>
+  <script src="run.js"></script>
 </head>
 <body>
   <script>window.ErShell.writeBody();</script>

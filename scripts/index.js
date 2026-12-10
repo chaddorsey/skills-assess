@@ -12,3 +12,6 @@ import './er-curriculum-reconcile.test.mjs';
 // Plan 023, unit EC2: the reading check and gate O's additive check (was: the five imports above only).
 import './pedagogy-reading.test.mjs';
 import './er-additive.test.mjs';
+// Plan 022, unit ER5: the chrome's files and the sheet maker (was: the five imports above only).
+import './er-chrome.test.mjs';
+import './er-sheets.test.mjs';

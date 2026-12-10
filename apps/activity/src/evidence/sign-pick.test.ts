@@ -114,9 +114,9 @@ describe("nothing that reads the simulation's stream sees a sign-pick", () => {
     it(`${key}: the run tracker (in the record and in deriveRunCores) is never shown one`, () => {
       if (!adapter.runLifecycle) {
         // Plan 016 L0: the Lab water model has no run lifecycle until unit L1.
-        // Plan 022, unit ER2 (P11 named edit; ER3 removes it again): Evolution Readiness has no run lifecycle until ER3.
-        // Old value: ["connected-bio-spaces", "lab"].
-        expect(["connected-bio-spaces", "lab", "evolution-readiness"]).toContain(key);
+        // Plan 022, unit ER3 (named edit: back to its ER0 value; was, at ER2: ["connected-bio-spaces", "lab",
+        // "evolution-readiness"]): Evolution Readiness has a run lifecycle since ER3.
+        expect(["connected-bio-spaces", "lab"]).toContain(key);
         return;
       }
       const seen: string[] = [];

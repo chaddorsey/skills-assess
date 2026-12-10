@@ -145,6 +145,34 @@ export const ER_ANCHORS = {
   "highlight-medium": { by: "testId", testId: "highlight-medium" },
   "highlight-big": { by: "testId", testId: "highlight-big" },
   "fullscreen-button": { by: "testId", testId: "fullscreen-button" },
+  // Plan 022, unit ER4 (appended; the table froze at ER2): the library's other toolbar buttons, each tagged by the
+  // shell with the `data-testid` unit ER5 names them by (shell/markup.js `TOOLBARS`, `ErMarkup.toolbar(id)`; shell.js
+  // sets them as the library builds its toolbar): the add buttons by word, `add-<word>` (with `-<n>` where one page has
+  // several of one word), the remove buttons beside them, `remove-<word>`, and the two tools. Every distinct id
+  // TOOLBARS yields beyond play/pause/reset, in the order they first appear there (ER5's draft at 5db778b). The
+  // layout lists which exist on each incarnation.
+  "add-seeds": { by: "testId", testId: "add-seeds" },
+  "add-seeds-1": { by: "testId", testId: "add-seeds-1" },
+  "add-seeds-2": { by: "testId", testId: "add-seeds-2" },
+  "add-seeds-3": { by: "testId", testId: "add-seeds-3" },
+  "add-seeds-x": { by: "testId", testId: "add-seeds-x" },
+  "add-seeds-y": { by: "testId", testId: "add-seeds-y" },
+  "add-seeds-z": { by: "testId", testId: "add-seeds-z" },
+  info: { by: "testId", testId: "info" },
+  carry: { by: "testId", testId: "carry" },
+  "add-grass": { by: "testId", testId: "add-grass" },
+  "add-rabbits": { by: "testId", testId: "add-rabbits" },
+  "add-hawks": { by: "testId", testId: "add-hawks" },
+  "add-grass-a": { by: "testId", testId: "add-grass-a" },
+  "add-grass-b": { by: "testId", testId: "add-grass-b" },
+  "add-grass-c": { by: "testId", testId: "add-grass-c" },
+  "remove-grass": { by: "testId", testId: "remove-grass" },
+  "remove-rabbits": { by: "testId", testId: "remove-rabbits" },
+  "remove-hawks": { by: "testId", testId: "remove-hawks" },
+  "add-foxes": { by: "testId", testId: "add-foxes" },
+  "remove-foxes": { by: "testId", testId: "remove-foxes" },
+  "add-white": { by: "testId", testId: "add-white" },
+  "add-brown": { by: "testId", testId: "add-brown" },
 } as const satisfies { readonly [id: string]: AnchorLocator };
 
 // The named places (decided in plan 022's ER4 section): flowerbox-1 … flowerbox-5 (top to bottom, or

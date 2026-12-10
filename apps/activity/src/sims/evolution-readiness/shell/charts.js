@@ -335,3 +335,233 @@
   };
   window.LabGrapher = LabGrapher;
 })(window, document);
+
+// ==== ER4: window.hazbotGraph (plan 022, unit ER4) ==============================================
+// The graph read's hook: `window.hazbotGraph.get()` returns, as plain data, what every chart on the
+// page holds now, in the store shape unit ER8 rewrites this file around (the ER8 draft, branch
+// `er8-graphs` at a14c2cf, docs/completion/022-ER8-draft.md "The store's shape"):
+//
+//   { format: "er-charts/1", model: <incarnation id | null>, charts: [entry, …] }
+//   entry (bars) = { id, kind: "bars", region: "top"|"bottom"|null, title, xTitle, yTitle, width, height,
+//                    axis: { y: { min, max, lines } }, categories: [<row label>, …],
+//                    series: [ { name, label, token, values: [<per row>], bars: null | [ { name, label, token, tone } ] } ] }
+//   entry (line) = { id, kind: "line", region: null, title, xTitle, yTitle, width, height,
+//                    axis: { x: { min, max, ticks, interval }, y: { min, max, ticks } },
+//                    series: [ { name, label, token, values: [<per sample>], bars: null } ] }
+//
+// It is read in the frame by sim-host's `readErGraph` / `erGraphRead`
+// (packages/sim-host/src/sims/evolution-readiness/graph.ts), which is the contract; ER8 replaces the
+// body of this file and keeps the contract (its draft's `get` is `snapshot()`). Until then this block
+// builds the same shape from what ER1's charts above already keep (`ColumnChart#last`,
+// `LabGrapher(...).data()`), by wrapping the two constructors once, here. Nothing is drawn or
+// changed; nothing is read until `get()` is called. No highlight: plan 022 K11 leaves it absent.
+(function (window, document) {
+  "use strict";
+
+  var google = window.google;
+  var BaseGrapher = window.LabGrapher;
+  if (!google || !google.visualization || typeof BaseGrapher !== "function") return;
+
+  // The decided series (contracts ER_GRAPH_SERIES) and the label a line chart's legend shows. Copied
+  // from the ER8 draft's `SERIES` (charts.js at a14c2cf).
+  var LABELS = {
+    "plants": "Plants",
+    "rabbits": "Rabbits",
+    "white-rabbits": "White rabbits",
+    "brown-rabbits": "Brown rabbits",
+    "hawks": "Hawks",
+    "foxes": "Foxes",
+    "grass": "Grass",
+    "flowers-by-leaf-size": "Flowers",
+    "flowers-by-root-size": "Flowers",
+    "by-size-top": "Plants",
+    "by-size-bottom": "Plants"
+  };
+
+  // incarnation id -> chart element id -> {series (one name per number column, or per sample
+  // position), region, bars (per-row names of a one-series bar chart)}. Copied, data unchanged, from
+  // the ER8 draft's `MAPPING` (charts.js at a14c2cf; read there from interactives/models/*.coffee at
+  // the pin; its evidence table is in 022-ER8-draft.md "The per-incarnation series mapping").
+  var LEAF = { chart: { series: ["flowers-by-leaf-size"] } };
+  var ROOT = { chart: { series: ["flowers-by-root-size"] } };
+  var DAM_BOTH = {
+    chart1: { region: "top", series: ["rabbits", "grass"] },
+    chart2: { region: "bottom", series: ["rabbits", "grass"] }
+  };
+  var MAPPING = {
+    "five-sunlight-three-plants-graph": LEAF,
+    "five-water-three-plants": ROOT,
+    "field-three-plants-breed-true": LEAF,
+    "field-one-plant-variation": LEAF,
+    "field-water-one-plant-variation": ROOT,
+    "rabbit-controllable": { graph: { series: ["plants"] } },
+    "rabbit-controllable-multi": { graph: { series: ["plants"] } },
+    "hawk-controllable": { graph: { series: ["white-rabbits", "brown-rabbits"] } },
+    "hawk-rabbit-evolution": { graph: { series: ["white-rabbits", "brown-rabbits"] } },
+    "mountain-sunlight-variation": LEAF,
+    "mountain-sunlight-variation-chart": LEAF,
+    "grass-variation": { chart: { series: ["grass"] } },
+    "dam-plants-rabbits": DAM_BOTH,
+    "dam-plants-rabbits-reverse": DAM_BOTH,
+    "super-model-foxes-open": { graph: { series: ["grass", "rabbits", "hawks", "foxes"] } },
+    "super-model-no-foxes": { graph: { series: ["grass", "rabbits", "hawks"] } },
+    "dam-plants": {
+      chart1: { region: "top", series: ["by-size-top"] },
+      chart2: { region: "bottom", series: ["by-size-bottom"] }
+    },
+    "hawk-rabbit-snow": {
+      chart1: { series: ["rabbits"], bars: [{ name: "brown-rabbits" }, { name: "white-rabbits" }] }
+    },
+    "hawk-rabbit-brown": {
+      chart1: {
+        series: ["rabbits"],
+        bars: [
+          { name: "brown-rabbits" },
+          { name: "rabbits", token: "--er-series-brown-rabbits", tone: "light" },
+          { name: "white-rabbits" }
+        ]
+      }
+    }
+  };
+
+  function tokenOf(name) {
+    return "--er-series-" + name;
+  }
+
+  function num(v, fallback) {
+    return typeof v === "number" && isFinite(v) ? v : fallback;
+  }
+
+  function value(v) {
+    var n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
+    return isFinite(n) ? n : null;
+  }
+
+  function currentModel() {
+    return window.ErShell && typeof window.ErShell.model === "string" ? window.ErShell.model : null;
+  }
+
+  // One source per chart element, in the order the charts were first made.
+  var sources = [];
+  var anonymous = 0;
+
+  function sourceFor(el) {
+    var id = el && el.id ? el.id : null;
+    if (!id) {
+      if (el && !el.__erChartId) el.__erChartId = "chart-" + (++anonymous);
+      id = el ? el.__erChartId : "chart-" + (++anonymous);
+    }
+    for (var i = 0; i < sources.length; i++) {
+      if (sources[i].id === id) return sources[i];
+    }
+    var s = { id: id, el: el };
+    sources.push(s);
+    return s;
+  }
+
+  var ColumnChart = google.visualization.ColumnChart;
+  var baseDraw = ColumnChart.prototype.draw;
+  ColumnChart.prototype.draw = function (table, options) {
+    var out = baseDraw.apply(this, arguments);
+    var s = sourceFor(this.element);
+    s.kind = "bars";
+    s.chart = this;
+    s.options = options || {};
+    s.grapher = null;
+    return out;
+  };
+
+  window.LabGrapher = function (selector, options) {
+    var graph = BaseGrapher(selector, options);
+    var el = typeof selector === "string" ? document.querySelector(selector) : selector;
+    var s = sourceFor(el);
+    s.kind = "line";
+    s.chart = null;
+    s.options = options || {};
+    s.grapher = graph;
+    return graph;
+  };
+
+  function seriesRecord(map, index, ownLabel, values) {
+    var name = map && map.series && map.series[index] ? map.series[index] : null;
+    return {
+      name: name,
+      label: ownLabel || (name ? LABELS[name] : "Series " + (index + 1)),
+      token: name ? tokenOf(name) : null,
+      values: values,
+      bars: null
+    };
+  }
+
+  function entryOf(s, charts) {
+    var map = (charts && charts[s.id]) || null;
+    var o = s.options || {};
+    var el = s.el;
+    if (s.kind === "bars") {
+      var last = s.chart && s.chart.last;
+      if (!last) return null;
+      var hAxis = o.hAxis || {};
+      var vAxis = o.vAxis || {};
+      var categories = last.categories.map(function (c) { return c == null ? "" : String(c); });
+      var series = last.series.map(function (sr, i) {
+        var rec = seriesRecord(map, i, sr.label, sr.values.map(value));
+        if (map && map.bars && i === 0) {
+          rec.bars = categories.map(function (category, r) {
+            var b = map.bars[r] || {};
+            var name = b.name || rec.name;
+            return { name: name, label: category, token: b.token || (name ? tokenOf(name) : rec.token), tone: b.tone || "full" };
+          });
+        }
+        return rec;
+      });
+      return {
+        id: s.id,
+        kind: "bars",
+        region: map && map.region ? map.region : null,
+        title: last.title || "",
+        xTitle: last.hTitle || "",
+        yTitle: last.vTitle || "",
+        width: num(o.width, (el && el.clientWidth) || 400),
+        height: num(o.height, (el && el.clientHeight) || 300),
+        axis: { y: { min: num(vAxis.minValue, 0), max: num(vAxis.maxValue, 0), lines: num(vAxis.gridlines && vAxis.gridlines.count, 5) } },
+        categories: categories,
+        series: series
+      };
+    }
+    if (s.kind === "line" && s.grapher && typeof s.grapher.data === "function") {
+      return {
+        id: s.id,
+        kind: "line",
+        region: null,
+        title: o.title || "",
+        xTitle: o.xlabel || "",
+        yTitle: o.ylabel || "",
+        width: (el && el.clientWidth) || 500,
+        height: (el && el.clientHeight) || 300,
+        axis: {
+          x: { min: num(o.xmin, 0), max: num(o.xmax, 10), ticks: Math.max(1, num(o.xTickCount, 5)), interval: num(o.sampleInterval, 1) || 1 },
+          y: { min: num(o.ymin, 0), max: num(o.ymax, 10), ticks: Math.max(1, num(o.yTickCount, 5)) }
+        },
+        series: s.grapher.data().map(function (vals, i) {
+          return seriesRecord(map, i, "", vals.map(value));
+        })
+      };
+    }
+    return null;
+  }
+
+  function get() {
+    var model = currentModel();
+    var charts = (model && MAPPING[model]) || null;
+    var out = { format: "er-charts/1", model: model, charts: [] };
+    for (var i = 0; i < sources.length; i++) {
+      var e = entryOf(sources[i], charts);
+      if (e) out.charts.push(e);
+    }
+    // Plain data, in this realm's own objects (a JSON round trip, as the ER8 draft's snapshot()).
+    return JSON.parse(JSON.stringify(out));
+  }
+
+  window.hazbotGraph = { get: get };
+})(window, document);
+// ==== end of ER4's block =========================================================================

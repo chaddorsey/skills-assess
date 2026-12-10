@@ -515,7 +515,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     `env`, `interactive`, `rabbitSpecies`, `hawkSpecies`, `plantSpecies`; `iframePhone.getIFrameEndpoint`
     is a function.
 
-### [ ] ER2 — adapter, vocabulary, the event stream (Opus 5.5; one browser run)
+### [x] ER2 — adapter, vocabulary, the event stream (Opus 5.5; one browser run)
 
 - **Files:** `packages/contracts/src/sims/evolution-readiness.ts`, `packages/contracts/src/index.ts`,
   `packages/contracts/src/actions.ts` (the three unions); `apps/activity/src/sims/evolution-readiness/
@@ -546,7 +546,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     records exactly one `ControlChanged` with `id:"build-button"` and no entry named `Build Dam`.
     With `HAZBOT_ER_FIXTURE_DIR` set it writes the three fixtures.
 
-### [ ] ER3 — seed, state, runs (Opus 5.5; one browser run)
+### [x] ER3 — seed, state, runs (Opus 5.5; one browser run)
 
 - **Files:** `shell/random.js`, `shell/run.js` and their `*.test.ts`; `apps/activity/src/sims/
   evolution-readiness/{run-lifecycle.ts,run-data.ts,run-phase.ts}` and tests; `adapter.ts`
@@ -594,7 +594,7 @@ A subagent's report is a claim: the orchestrator re-runs the unit's tests before
     `brown-rabbits` with ≥ 1 point each; an `openGraph` action is recorded `action-rejected`; nothing
     in the simulation is pressed by Hazbot (the record has no `student-event` during the script).
 
-### [ ] ER5 — chrome: frame, buttons, controls, icons (Fable 5.2; one browser run) · parallel with ER4
+### [x] ER5 — chrome: frame, buttons, controls, icons (Fable 5.2; one browser run) · parallel with ER4
 
 - **Files:** `shell/{tokens.css,shell.css,markup.js}`, `shell/tokens.test.ts`;
   `assets/evolution-readiness/icons/*.svg`; `scripts/build-sim.mjs` (stops extracting
@@ -831,3 +831,22 @@ on it. An honest failure is a written reason with evidence, never a loosened met
   blue-grey that passes it; the value and the validator's output go in `022-ER8.md`. The draft also
   added `scripts/er-chart-options.mjs` (the recorder of `chart-options.json`, with `--check`), which
   ER8's file list does not name; it is kept, because without it the fixture cannot be regenerated.
+- **2026-12-09, after ER3 (orchestrator).** ER2 is ticked at `ab23756` (gate A re-run clean at
+  `0d1f913`: activity 4210 passed, 0 failed). ER3's honest failure, as its Done-when allows: seven
+  incarnations are `reproducible: false` in `incarnations.json` (`rabbit-controllable`,
+  `rabbit-controllable-multi`, `hawk-controllable`, `grass-rabbits-variation`,
+  `dam-plants-rabbits-reverse`, `hawk-rabbit-snow`, `hawk-rabbit-brown`): each model's
+  `window.onload` → `model.run()` places its starting agents with draws K9 leaves to the browser's
+  own `Math.random` (measured in jsdom: positions differ at tick 0 on two seed-7 loads). **Not done,
+  left for the owner:** drawing from the model's generator while `window.onload` runs would very
+  likely make them reproducible with no patch and no model change, but it is a fourth case added to
+  K9's three, and K9 is a decision. Also: the `build` string still ends `022-ER2` (it lives in
+  `log.js`); ER5, which edits the shell, bumps it.
+- **2026-12-09, at ER5 (orchestrator).** (a) Corrects the note after ER3 above: the `build` string is
+  **not** bumped by ER5. It is pinned in `shell/run.test.ts` and in the captured fixtures of ER2 and
+  ER3 (`log-stream-*.jsonl`, `runs-*.jsonl`, `seeded-digests.json`), so changing it would edit
+  expected values outside the named edits. It stays `er/867018e+1+022-ER2`. (b) Toolbar button ids
+  have one owner, the shell's `TOOLBARS` table (`shell/markup.js`): `play`, `pause`, `reset`, `info`,
+  `carry`, `add-<word>`, `remove-<word>`; ER4 appended them to `ER_ANCHORS`. (c) The plan's "one
+  live browser" step has no tool in `tools/e2e/` (only `run-queue.sh`); looking is done through the
+  unit's queue run with `HAZBOT_ER_SHOTS`, and a second look is one of the plan's four re-runs.
