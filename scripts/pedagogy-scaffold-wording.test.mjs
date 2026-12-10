@@ -695,8 +695,12 @@ test('EC8: the Evolution Readiness wording passes its checks, is PROPOSED with e
   assert.equal(d.status, 'PROPOSED');
   const rows = evoW.EVO_LISTS.flatMap(([key]) => d[key]);
   assert.ok(rows.length > 90);
-  for (const r of rows) assert.equal(r.status, 'draft', r.id);
-  assert.equal(JSON.stringify(d).includes('approvedBy'), false);
+  // Plan 026, unit S2 (was: every row a draft and no `approvedBy` anywhere): the one row the owner has approved
+  // carries the owner's mark (evoOwnerApproval); every other row is a draft with no `approvedBy`.
+  for (const r of rows) {
+    if (r.id === 'W16-film-time') { assert.equal(r.status, 'approved', r.id); assert.equal(evoW.evoOwnerApproval(r), null); }
+    else { assert.equal(r.status, 'draft', r.id); assert.equal(r.approvedBy, undefined, r.id); }
+  }
   const a = evoW.buildEvo();
   const b = evoW.buildEvo();
   for (const k of ['ts', 'contextTs', 'sheet', 'contextSheet']) assert.equal(a[k], b[k], k);
@@ -718,7 +722,11 @@ test('EC8: every student-facing string is within 25 words and 118 characters; th
   const { sheet, contextSheet } = evoW.buildEvo();
   const lines = sheet.split('\n').filter((l) => /^\| W/.test(l));
   assert.equal(lines.length, strings.length);
-  for (const l of lines) assert.ok(l.endsWith('| draft | |'), l.slice(0, 40));
+  // Plan 026, unit S2 (was: every line ends '| draft | |'): the rows the owner has approved, by id; every other row
+  // is a draft, and every row's last cell (the owner's) is blank.
+  const APPROVED = ['W16-film-time'];
+  for (const l of lines) assert.ok(l.endsWith(APPROVED.some((id) => l.startsWith(`| ${id} |`)) ? '| approved | |' : '| draft | |'), l.slice(0, 40));
+  assert.deepEqual(evoW.EVO_LISTS.flatMap(([key]) => d[key]).filter((r) => r.status !== 'draft').map((r) => r.id), APPROVED);
   const slides = d.contextDecks.reduce((n, deck) => n + deck.slides.length, 0);
   assert.equal(contextSheet.split('\n').filter((l) => l === '- **Owner:**').length, slides);
   assert.equal(/approved by|APPROVED/.test(sheet + contextSheet), false);
@@ -734,7 +742,19 @@ test('EC8: one deck per investigation, on its first page, and one for the open p
 test('EC8: the check refuses an approved row, a row over the reading bar, a forbidden word, a missing chip, a missing or misplaced deck, and an unknown slide row', () => {
   const bad = (f) => { const d = evoDoc(); f(d); return evoW.checkEvoTable(d).join('\n'); };
   assert.match(bad((d) => { d.status = 'APPROVED'; }), /not PROPOSED/);
-  assert.match(bad((d) => { d.starters[0].status = 'approved'; d.starters[0].approvedBy = { sheet: 'x', answer: 'y' }; }), /W-ST-legend: status "approved" is not draft/);
+  // Plan 026, unit S2 (was: any approved row refused, /status "approved" is not draft/): an approved row is refused
+  // unless it carries the owner's mark: a sheet under docs/completion/ that exists and names the row.
+  const sheet = 'docs/completion/026-OWNER-ANSWERS-2026-12-10.md';
+  const approve = (by) => (d) => { d.starters[0].status = 'approved'; d.starters[0].approvedBy = by; };
+  assert.match(bad(approve({ sheet: 'x', answer: 'y' })), /W-ST-legend: status "approved" without the owner's mark: its sheet "x" is not a file of docs\/completion\//);
+  assert.match(bad(approve({ sheet: '../outside.md', answer: 'row W-ST-legend: a' })), /is not a file of docs\/completion\//);
+  assert.match(bad(approve({ sheet, answer: 'choice a' })), /W-ST-legend: status "approved" without the owner's mark: its answer does not name "row W-ST-legend:"/);
+  assert.match(bad(approve({ sheet: 'docs/completion/no-such-sheet.md', answer: 'row W-ST-legend: a' })), /its sheet docs\/completion\/no-such-sheet.md is not there/);
+  // The real sheet names row W16-film-time only: it approves no other row.
+  assert.match(bad(approve({ sheet, answer: 'row W-ST-legend: a' })), /its sheet docs\/completion\/026-OWNER-ANSWERS-2026-12-10.md does not name "row W-ST-legend:"/);
+  assert.match(bad((d) => { d.starters[0].status = 'approved'; }), /W-ST-legend: approved with no approvedBy|without the owner's mark: no approvedBy/);
+  assert.match(bad((d) => { d.starters[0].status = 'approved-reuse'; }), /W-ST-legend: status "approved-reuse" is not draft/);
+  assert.equal(evoW.evoOwnerApproval(evoDoc().rows.find((r) => r.id === 'W16-film-time')), null);
   assert.match(bad((d) => { const t = Array(27).fill('word').join(' '); d.context[5].text = t; d.context[5].a = `"${t}"`; }), /reading bar \(plan 023 D9\): 27 words/);
   assert.match(bad((d) => { const t = `${'a'.repeat(119)}`; d.prove[1].text = t; d.prove[1].a = `"${t}"`; }), /119 characters/);
   assert.match(bad((d) => { d.prove[0].text = 'Prove me wrong:'; d.prove[0].a = '"Prove me wrong:"'; }), /forbidden word "wrong"/);

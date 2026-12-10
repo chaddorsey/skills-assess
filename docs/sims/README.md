@@ -259,11 +259,25 @@ time as minutes and seconds (K13) each need an edit to shared code the plan does
 (`features/saved-runs.ts` `cardModel`; `features/replay.ts` `hourOf`). Touch input on the field in a replay and engines
 other than Chromium were not tested.
 
+## State after plan 026 (added 2026-12-10)
+
+Plan 026 (`docs/plans/2026-12-10-026-feat-evolution-readiness-card-title-film-time-and-picker-plan.md`, branch
+`evolution-readiness-shared-edits`) closed three gaps plan 025 left in shared code, each through an optional hook that
+only Evolution Readiness supplies. Wildfire, flood and the Lab take the paths they took before. The close is
+`docs/completion/026-FINAL.md`.
+
+| What | Path | State on 2026-12-10 |
+|---|---|---|
+| A saved card's own title | `SimRunCard.title?` in `apps/activity/src/evidence/run-record.ts`; asked first by `cardModel` in `apps/activity/src/features/saved-runs.ts`; supplied by `erRunRecord.card.title` (`erCardTitle`) in `apps/activity/src/sims/evolution-readiness/run-record.ts` | A paused save reads "Run {n}, stopped at {time}" (draft row `W16-title-stopped`, shown with `drafts=1`), the same words and the same time rule as the statement card's choice for that stop. Without `drafts=1`, or for a member with no `title`, the shared "Moment in run {n}" |
+| The film's clock | `SimRunRecord.positionWords?` in `evidence/run-record.ts`; asked first by `apps/activity/src/features/replay.ts`; supplied by `erRunRecord.positionWords` (`erPositionWords`) | "{time} of {total}", minutes and seconds (row `W16-film-time`, **approved by the owner 2026-12-10**, the only approved row of this curriculum; shown with and without `drafts=1`). It read "Hour 0 of 0" before. Other simulations: "Hour h of H" as before |
+| An open statement card follows the record | `apps/activity/src/features/statement.ts`, the record's subscriber | A card mounted with an `unfinishedRun` option is redrawn after any student event of the page's frame that changed its choices (it was a list of flood's and wildfire's event names, `CUTS`, now removed). After a Reset here, the "stopped at" choice is gone |
+| How a row of this curriculum is approved | `evoOwnerApproval` in `scripts/pedagogy-scaffold-wording.mjs`; used by `checkEvoTable` and by `scripts/pedagogy-check.mjs` line E1 | Status `approved` only with `approvedBy.sheet` naming a file under `docs/completion/` that exists and contains "row <id>:" (and `approvedBy.answer` containing it). The one sheet so far: `docs/completion/026-OWNER-ANSWERS-2026-12-10.md`. Everything else of plan 023 D3 stands |
+
 ## State after plan 027 (added 2026-12-10)
 
 Plan 027 (`docs/plans/2026-12-10-027-fix-evolution-readiness-replay-after-reset-plan.md`, branch
-`evolution-readiness-after-reset`, made from `main` at `22c8193e`; **not merged as of this writing: the merge is the
-owner's word**) measured, diagnosed and fixed the replay of Evolution Readiness runs that begin at a Reset. The close
+`evolution-readiness-after-reset`, made from `main` at `22c8193e`; merged into `main` on the owner's word by plan 028
+unit M27, `docs/completion/028-M27.md`) measured, diagnosed and fixed the replay of Evolution Readiness runs that begin at a Reset. The close
 is `docs/completion/027-FINAL.md`; each unit's note is `docs/completion/027-AR0.md` ... `027-AR5.md`. **This section
 supersedes the "Replay results" row of "State after plan 025" where it says `replayAfterReset` is `none` on 7.**
 

@@ -417,9 +417,12 @@ export function notebookCss(fontUrl: string): string {
   background: var(--nb-margin);
   pointer-events: none;
 }
+/* NB2 (owner's report 2026-12-10): the region keeps index.html's align-self: start (its width is fit-content), so a
+   min-content wider than the page widened it past the paper; capped at the page's width. */
 .notebook-page > .surface-thinking {
   flex: 1 1 auto;
   min-height: 0;
+  max-width: 100%;
   max-height: none;
   margin: 0;
   padding: 8px 10px 10px 28px;

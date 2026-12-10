@@ -562,7 +562,10 @@ export function createReplayViewer(o: ReplayViewerOptions): ReplayViewer {
     scrubber.disabled = c.phase === "loading" || c.phase === "failed" || c.tick === null;
     if (c.phase !== "seeking" && c.tick !== null) scrubber.value = String(c.tick);
     const shownTick = c.tick ?? 0;
-    position.textContent = positionWords(hourOf(c.times[shownTick] ?? 0), hourOf(c.times[c.lastTick] ?? 0));
+    // Plan 026, unit S2: the simulation's own position words when its member gives them (evidence/run-record.ts
+    // `SimRunRecord.positionWords`); else the shared "Hour h of H" (old value: always the shared).
+    const ownPosition = member?.positionWords?.(c.times[shownTick] ?? 0, c.times[c.lastTick] ?? 0);
+    position.textContent = typeof ownPosition === "string" && ownPosition !== "" ? ownPosition : positionWords(hourOf(c.times[shownTick] ?? 0), hourOf(c.times[c.lastTick] ?? 0));
     scrubber.setAttribute("aria-valuetext", position.textContent);
     message.textContent = c.text;
     dialog.dataset.phase = c.phase;
