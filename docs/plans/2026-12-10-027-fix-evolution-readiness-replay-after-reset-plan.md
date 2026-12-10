@@ -166,7 +166,7 @@ commit by path on the branch. Re-run a subagent's tests before ticking.
   words that the graphs are equal up to the differing hash (then the state is outside the snapshot's roots: say
   which candidates remain — closures, DOM, timers — and what was tried). No fix is written in this unit.
 
-### [ ] AR3 — fix, one cause at a time
+### [x] AR3 — fix, one cause at a time
 
 - **Do:** for each cause AR2 names, choose from section 3's options and write the choice and the reason in the note
   before the code. The info popup: option B (D7). Unit tests in `shell/record.test.ts` / `shell/replay.test.ts`
