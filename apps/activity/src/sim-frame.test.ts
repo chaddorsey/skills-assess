@@ -85,8 +85,11 @@ describe("unknown values: a stated error, and nothing started", () => {
     expect(root.children).toHaveLength(1);
   };
 
+  // Plan 022, unit ER2 (named edit, P11: "sim-frame.test.ts (the message text)"), here and in the test after next: the
+  // known simulations name evolution-readiness before lab. Old text: "Known simulations: wildfire-model, flooding-model,
+  // connected-bio-spaces, lab." (three expectations).
   it("sim=nope", () => {
-    expectStatedError("?sim=nope", 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model, connected-bio-spaces, lab.');
+    expectStatedError("?sim=nope", 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model, connected-bio-spaces, evolution-readiness, lab.');
   });
 
   it("page=nope", () => {
@@ -97,8 +100,8 @@ describe("unknown values: a stated error, and nothing started", () => {
   });
 
   it("sim=nope with a valid page, and an empty sim or page", () => {
-    expectStatedError(`?sim=nope&page=${RUNGS[0]!.id}`, 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model, connected-bio-spaces, lab.');
-    expectStatedError("?sim=", 'Unknown simulation "". Known simulations: wildfire-model, flooding-model, connected-bio-spaces, lab.');
+    expectStatedError(`?sim=nope&page=${RUNGS[0]!.id}`, 'Unknown simulation "nope". Known simulations: wildfire-model, flooding-model, connected-bio-spaces, evolution-readiness, lab.');
+    expectStatedError("?sim=", 'Unknown simulation "". Known simulations: wildfire-model, flooding-model, connected-bio-spaces, evolution-readiness, lab.');
     expect(resolveFrame("?page=", simByKey)).toMatchObject({ ok: false, message: expect.stringContaining('Unknown page ""') });
   });
 });

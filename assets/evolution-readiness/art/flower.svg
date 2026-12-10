@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 152">
+<!--er
+// A five-petalled flower, seen face on. Params: petal, deep (the petal's inner colour), line.
+const petals = [0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a} 76 76)" d="M76 76 Q46 44 60 20 Q76 4 92 20 Q106 44 76 76 Z" fill="url(#petal)" stroke="${p.line}" stroke-width="5" stroke-linejoin="round"/>`).join("");
+-->
+  <defs>
+    <radialGradient id="petal" cx="76" cy="76" r="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0.15" stop-color="{{p.deep}}"/><stop offset="0.8" stop-color="{{p.petal}}"/>
+    </radialGradient>
+  </defs>
+  {{petals}}
+  <circle cx="76" cy="76" r="15" fill="#ffd23f" stroke="#a86a00" stroke-width="4"/>
+  <circle cx="71" cy="72" r="3" fill="#fff3b0"/><circle cx="82" cy="78" r="3" fill="#e6a100"/><circle cx="74" cy="83" r="2.500" fill="#e6a100"/>
+</svg>

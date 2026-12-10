@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 354">
+<!--er
+// A branching plant whose leaves run from thin (size 1) to broad (size 10). Params: size (1..10),
+// wilted (true: brown, drooping leaves). The base of the stem is the bottom centre; the middle
+// stem's tip, where the flower sits, is (232, 104).
+const k = (p.size - 1) / 9;
+const L = 58 + 22 * k, Wd = 5 + 40 * k;
+const stem = p.wilted ? ["#b99664", "#6b4e2a"] : ["#a9743a", "#5a3a1c"];
+const leafC = p.wilted ? ["#c9a35c", "#9a7434", "#5f4520"] : ["#6cc04a", "#2f8a3a", "#1f5a2a"];
+// [from x, from y, tip x, tip y]
+const B = [
+  [232, 306, 132, 246], [232, 306, 332, 246],
+  [232, 272, 96, 176], [232, 272, 368, 176],
+  [232, 244, 152, 124], [232, 244, 312, 124],
+  [232, 354, 232, 104],
+];
+const branch = ([x0, y0, x1, y1]) => `M${x0} ${y0} Q${(x0 + x1) / 2 + (x1 > x0 ? -14 : x1 < x0 ? 14 : 0)} ${(y0 + y1) / 2 + 22} ${x1} ${y1}`;
+const leafAt = (x, y, deg, scale) => {
+  // Wilted leaves hang: down, a little away from the stem.
+  const side = cos(deg * PI / 180);
+  const a = p.wilted ? 90 - (side > 0.2 ? 28 : side < -0.2 ? -28 : (scale < 1 ? 24 : -24)) : deg;
+  const l = L * scale, w = Wd * scale;
+  return `<g transform="translate(${x} ${y}) rotate(${a.toFixed(1)})"><path d="M0 0 Q${(l * 0.45).toFixed(1)} ${(-w).toFixed(1)} ${l.toFixed(1)} 0 Q${(l * 0.45).toFixed(1)} ${w.toFixed(1)} 0 0 Z" fill="url(#leaf)" stroke="${leafC[2]}" stroke-width="4" stroke-linejoin="round"/><path d="M4 0 H${(l * 0.8).toFixed(1)}" stroke="${leafC[2]}" stroke-width="2.500" opacity="0.5" stroke-linecap="round"/></g>`;
+};
+let leaves = "";
+for (const [x0, y0, x1, y1] of B) {
+  const deg = atan2(y1 - y0, x1 - x0) * 180 / PI;
+  const mx = (x0 + x1) / 2 + (x1 > x0 ? -7 : x1 < x0 ? 7 : 0), my = (y0 + y1) / 2 + 11;
+  if (x1 !== x0) leaves += leafAt(mx, my, deg - (x1 > x0 ? 48 : -48), 0.8);
+  leaves += leafAt(x1, y1, deg + (x1 > x0 ? 22 : x1 < x0 ? -22 : -34), 0.92);
+  leaves += leafAt(x1, y1, deg - (x1 > x0 ? 26 : x1 < x0 ? -26 : -34), 1);
+}
+-->
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{{leafC[1]}}"/><stop offset="1" stop-color="{{leafC[0]}}"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="232" cy="348" rx="70" ry="6" fill="#000" opacity="0.18"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="{{B.map(branch).join(' ')}}" stroke="{{stem[1]}}" stroke-width="17"/>
+    <path d="{{B.map(branch).join(' ')}}" stroke="{{stem[0]}}" stroke-width="9"/>
+  </g>
+  {{leaves}}
+</svg>

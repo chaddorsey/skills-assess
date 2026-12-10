@@ -1,0 +1,1014 @@
+/* Plan 022 (K5), unit ER5: the Evolution Readiness shell's look, in the Connected Bio style
+   (plan section 7.2). ER1's version of this file held only the error box, the arrow glyph and
+   the charts' text, on top of upstream's stylesheet (css/upstream.css); that stylesheet is no
+   longer in the bundle and nothing here comes from it.
+
+   Rules of this file (shell/tokens.test.ts checks the first):
+    - NO colour literal: every colour is a var(--er-...) from tokens.css. A literal may appear
+      only as the fallback of a var(--er-..., fallback) (used below for the four legend colours,
+      which are upstream's own until ER8 defines --er-series-*). Shades are made with opacity or
+      color-mix() of tokens, never with a new colour.
+    - Upstream's per-page <style> blocks (markup.js keeps them in PAGES[i].style as a record) are
+      NOT written into the page any more: they placed things with absolute pixel positions for
+      each page. Everything is laid out here instead, keyed where needed by the frame's
+      data-er-model attribute.
+    - The library (js/vendor.js, never patched) builds the toolbar, the speed slider, the message
+      box, the info popup and the loading screen, and sets some inline styles (heights, left/top,
+      display). Where one must be overridden the rule says !important and why.
+
+   The page: body > .er-frame > (.er-header, .er-stage > [#wrapper >] #environment + .er-side).
+   shell.js scales .er-frame down to fit the window (never up); see fitFrame there. */
+
+/* ---- page and frame ------------------------------------------------------------------------ */
+
+html {
+  background: var(--er-ground);
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--er-ground);
+  color: var(--er-text);
+  font-family: Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.er-frame {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: max-content;
+  padding: 6px;
+  transform-origin: 0 0;
+}
+
+.er-header {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: var(--er-header);
+}
+
+/* Plan 7.2 says a white title; white on --er-header measures 1.8:1, so the title is --er-label
+   (4.3:1). See docs/completion/022-ER5-draft.md. */
+.er-title {
+  color: var(--er-label);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.er-stage {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+/* Upstream wrapped some pages in #wrapper and some not; either way its children are the stage's. */
+#wrapper {
+  display: contents;
+}
+
+/* ---- the simulation panel ------------------------------------------------------------------- */
+
+/* position: relative because the library places the message box and the info popup with
+   absolute left/top measured from the field's corner. */
+#environment {
+  position: relative;
+  flex: none;
+  overflow: visible;
+  border: 3px solid var(--er-white);
+  border-radius: 7px;
+  background: var(--er-panel);
+}
+
+/* The library's pane: [speed slider], canvas, toolbar, in that order, with an inline height equal
+   to the field's (the toolbar used to stand beside the field). Here it is a column as wide as
+   the field: the field, the speed strip, then the toolbar band under it. */
+#environment > div:not(.bubble) {
+  display: flex;
+  flex-direction: column;
+  width: min-content;
+  height: auto !important; /* the library's inline height is the field's alone */
+}
+
+#environment canvas {
+  display: block;
+  order: 1;
+  flex: none;
+  border-radius: 4px 4px 0 0;
+}
+
+/* The speed slider's holder: the pane's only child that is neither the toolbar nor a message. */
+#environment > div > div:not(.toolbar):not(.message-box) {
+  order: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 22px !important; /* the library's inline 20px */
+  padding: 1px 8px 0;
+  background: var(--er-header);
+}
+
+#environment > div > div:not(.toolbar):not(.message-box)::before {
+  content: "Speed";
+  color: var(--er-label);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ---- the toolbar band and its buttons ------------------------------------------------------ */
+
+#environment .toolbar {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto !important; /* the library's inline height is the field's */
+  padding: 4px;
+  border-radius: 0 0 4px 4px;
+  background: var(--er-header);
+  cursor: default;
+}
+
+/* A button: 52 x 50, an icon box of 44 x 28 over an 11px word. The word (span.er-label) and the
+   data-testid are put there by shell.js from markup.js's TOOLBARS. `display` is not !important:
+   the library hides play or pause with an inline display:none. */
+#environment .toolbar .button {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  width: 52px;
+  height: 50px;
+  padding: 3px 0 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--er-button);
+  box-shadow: inset 0 -2px 0 var(--er-button-on);
+  color: var(--er-label);
+  cursor: pointer;
+  user-select: none;
+}
+
+#environment .toolbar .button:hover {
+  background: var(--er-button-hover);
+  box-shadow: inset 0 -2px 0 var(--er-icon);
+}
+
+#environment .toolbar .button:active,
+#environment .toolbar .button.modal-active {
+  background: var(--er-button-on);
+  box-shadow: none;
+  color: var(--er-white);
+}
+
+#environment .toolbar .button.disabled,
+#environment .toolbar .button.disabled:hover,
+#environment .toolbar .button.disabled:active {
+  background: var(--er-button);
+  box-shadow: none;
+  color: var(--er-label);
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* A toolbar with remove buttons (the two open models: up to 11 buttons, more than one row of the
+   field's width): two rows, each remove button under its add button, the others in the top row.
+   Auto-placement in column flow puts an item of row 2 in the column of the row-1 item before it. */
+#environment .toolbar:has(> .no-button) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: 50px 50px;
+  grid-auto-columns: 52px;
+  justify-content: start;
+}
+
+#environment .toolbar:has(> .no-button) > .button {
+  grid-row: 1;
+}
+
+#environment .toolbar:has(> .no-button) > .button.no-button {
+  grid-row: 2;
+}
+
+.er-label {
+  display: block;
+  max-width: 50px;
+  overflow: hidden;
+  margin-top: 1px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* The glyph buttons: the library's inner div carries the kind as its class. The glyph is one of
+   our SVG icons used as a mask, so its colour is the button's text colour (a token). */
+#environment .toolbar .button > .play,
+#environment .toolbar .button > .pause,
+#environment .toolbar .button > .reset,
+#environment .toolbar .button > .info-tool,
+#environment .toolbar .button > .carry-tool {
+  flex: none;
+  width: 44px;
+  height: 28px;
+  background-color: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+  cursor: inherit;
+}
+
+#environment .toolbar .button > .play {
+  -webkit-mask-image: url(icons/play.svg);
+  mask-image: url(icons/play.svg);
+}
+
+#environment .toolbar .button > .pause {
+  -webkit-mask-image: url(icons/pause.svg);
+  mask-image: url(icons/pause.svg);
+}
+
+#environment .toolbar .button > .reset {
+  -webkit-mask-image: url(icons/reset.svg);
+  mask-image: url(icons/reset.svg);
+}
+
+#environment .toolbar .button > .info-tool {
+  -webkit-mask-image: url(icons/info.svg);
+  mask-image: url(icons/info.svg);
+}
+
+#environment .toolbar .button > .carry-tool {
+  -webkit-mask-image: url(icons/carry.svg);
+  mask-image: url(icons/carry.svg);
+}
+
+/* The add and remove buttons show a picture of the organism (ours from ER6 on). Its size is
+   fixed here, whatever the file's own size. */
+#environment .toolbar .button > img {
+  flex: none;
+  display: block;
+  width: 44px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#environment .toolbar .button.disabled > img {
+  filter: grayscale(1);
+}
+
+/* A remove button: the organism, faded, under the "no" sign. */
+#environment .toolbar .button.no-button > img {
+  opacity: 0.55;
+}
+
+#environment .toolbar .button > .no-sign {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 44px;
+  height: 28px;
+  background-color: var(--er-text);
+  -webkit-mask: url(icons/remove.svg) center / contain no-repeat;
+  mask: url(icons/remove.svg) center / contain no-repeat;
+  pointer-events: none;
+}
+
+#environment .toolbar .button.no-button:active > .no-sign {
+  background-color: var(--er-white);
+}
+
+/* The field's cursors: the library sets one of these classes on the pane while a tool is on. */
+#environment > div.add-agents canvas {
+  cursor: copy;
+}
+
+#environment > div.info-tool canvas {
+  cursor: zoom-in;
+}
+
+#environment > div.carry-tool canvas {
+  cursor: url(icons/carry-cursor.svg) 12 12, grab;
+}
+
+/* ---- sliders (the library's PPSlider: speed, and the hunger meter) --------------------------- */
+
+.pp-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 150px !important; /* the library's inline width is the field's; it reads this one back */
+  height: 18px;
+  color: var(--er-label);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pp-slider .pp-slider-min,
+.pp-slider .pp-slider-max {
+  flex: none;
+  width: 11px;
+  text-align: center;
+}
+
+/* The track. Its width is set inline by the library (the holder's width less 30). The knob is
+   placed by the library with an inline left (or top), relative to the track. */
+.pp-slider .pp-slider-scale {
+  position: relative;
+  flex: none;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--er-white);
+}
+
+.pp-slider .pp-slider-button {
+  position: relative;
+  box-sizing: border-box;
+  top: -6px;
+  width: 12px;
+  height: 18px;
+  border: 2px solid var(--er-white);
+  border-radius: 4px;
+  background: var(--er-button-on);
+}
+
+.pp-slider .pp-slider-button.moveable {
+  cursor: pointer;
+}
+
+.pp-slider .pp-slider-tooltip,
+.pp-slider .pp-slider-divies {
+  display: none;
+}
+
+/* The hunger meter: a vertical PPSlider the student cannot move; the knob is the reading. */
+.hunger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--er-label);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pp-slider.vertical {
+  flex-direction: column;
+  width: 64px !important;
+  height: 150px;
+  color: var(--er-text);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.pp-slider.vertical .pp-slider-min,
+.pp-slider.vertical .pp-slider-max {
+  width: auto;
+  line-height: 12px;
+}
+
+.pp-slider.vertical .pp-slider-scale {
+  width: 8px;
+  border-radius: 4px;
+  background: var(--er-chrome);
+}
+
+.pp-slider.vertical .pp-slider-button {
+  top: 0;
+  left: -6px;
+  width: 20px;
+  height: 10px;
+  border-radius: 5px;
+}
+
+/* ---- the side panel ------------------------------------------------------------------------- */
+
+.er-side {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border: 3px solid var(--er-white);
+  border-radius: 7px;
+  background: var(--er-panel-light);
+}
+
+/* The dam pages and the rain page: controls in a column, the charts beside or under them. */
+#meta {
+  display: flex;
+  gap: 8px;
+}
+
+#meta .left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 150px;
+}
+
+#meta .right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.er-frame[data-er-model="grass-variation"] #meta {
+  flex-direction: column;
+}
+
+.er-frame[data-er-model="grass-variation"] #meta .left {
+  flex-direction: row;
+  gap: 24px;
+  width: auto;
+}
+
+/* The mountain pages: the radio group, [Show Graph], the chart, in a column. */
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* The two rabbit pages: time, keypad and hunger in a row over the graph. */
+#side {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* ---- counters: time, year, money, rabbits caught -------------------------------------------- */
+
+.time,
+.caught,
+#money,
+#timer,
+.year-container {
+  box-sizing: border-box;
+  min-width: 96px;
+  padding: 5px 10px;
+  border: 1px solid var(--er-panel);
+  border-radius: 5px;
+  background: var(--er-white);
+  color: var(--er-label);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#time-value,
+#caught-value,
+#money-value,
+#year,
+#time {
+  padding-right: 4px;
+  color: var(--er-text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.year-container .title {
+  padding-right: 6px;
+}
+
+/* ---- titles of control groups ---------------------------------------------------------------- */
+
+.er-side .title {
+  color: var(--er-label);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---- text buttons: Build Dam, Remove the Dam, Make graph, Show Graph, the dialog's Ok -------- */
+
+.er-side button {
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--er-button);
+  box-shadow: inset 0 -2px 0 var(--er-button-on);
+  color: var(--er-label);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.er-side button:hover {
+  background: var(--er-button-hover);
+}
+
+.er-side button:active {
+  background: var(--er-button-on);
+  box-shadow: none;
+  color: var(--er-white);
+}
+
+.er-side button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.er-side button:focus-visible,
+.er-side input:focus-visible,
+.er-side select:focus-visible {
+  outline: 2px solid var(--er-accent);
+  outline-offset: 2px;
+}
+
+/* Upstream wrote this one button with an inline position: absolute. */
+#make-graph {
+  position: static !important;
+}
+
+/* ---- the arrow keypad ------------------------------------------------------------------------ */
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 3px;
+}
+
+.er-side .controls button {
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+}
+
+#up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+#left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+#right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+#down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* The keypad's glyphs are our icon files (as masks, so they take the button's colour); the
+   inline arrows ER1 wrote into the markup are hidden. */
+.controls button .er-arrow {
+  display: none;
+}
+
+.controls button::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  background-color: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+#up::before {
+  -webkit-mask-image: url(icons/arrow-up.svg);
+  mask-image: url(icons/arrow-up.svg);
+}
+
+#down::before {
+  -webkit-mask-image: url(icons/arrow-down.svg);
+  mask-image: url(icons/arrow-down.svg);
+}
+
+#left::before {
+  -webkit-mask-image: url(icons/arrow-left.svg);
+  mask-image: url(icons/arrow-left.svg);
+}
+
+#right::before {
+  -webkit-mask-image: url(icons/arrow-right.svg);
+  mask-image: url(icons/arrow-right.svg);
+}
+
+/* ---- radio groups: mountain height, highlight, add new rabbits -------------------------------- */
+
+.mountain-selection,
+#highlight {
+  box-sizing: border-box;
+  padding: 6px 10px 8px;
+  border: 1px solid var(--er-panel);
+  border-radius: 5px;
+  background: var(--er-white);
+  color: var(--er-text);
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.er-side input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  margin: 0 6px 0 2px;
+  vertical-align: -2px;
+  accent-color: var(--er-button-on);
+  cursor: pointer;
+}
+
+/* ---- level bars: water below the dam, amount of rain ------------------------------------------ */
+
+#water-level-container {
+  box-sizing: border-box;
+  padding: 6px 10px 8px;
+  border: 1px solid var(--er-panel);
+  border-radius: 5px;
+  background: var(--er-white);
+}
+
+.level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+  color: var(--er-text);
+  font-size: 11px;
+}
+
+#water-level {
+  position: relative;
+  width: 18px;
+  height: 100px;
+  overflow: hidden;
+  border: 2px solid var(--er-chrome);
+  border-radius: 11px;
+  background: var(--er-chrome);
+}
+
+/* The model sets this element's height inline, in percent. */
+#water-level-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  background: var(--er-accent);
+}
+
+/* ---- charts and graphs (the drawing itself is charts.js; ER8 restyles it) --------------------- */
+
+#chart,
+#chart1,
+#chart2,
+#graph {
+  border: 1px solid var(--er-panel);
+  border-radius: 5px;
+  background: var(--er-white);
+  color: var(--er-text);
+}
+
+#chart,
+#chart1,
+#chart2 {
+  min-width: 300px;
+  min-height: 250px;
+}
+
+/* LabGrapher draws at its element's size (upstream's pages gave 400 to 500 by 300). */
+#graph {
+  width: 460px;
+  height: 300px;
+}
+
+/* `mountain-sunlight-variation` hides its chart until Show Graph is pressed (the model then sets
+   display inline); upstream's page style said the same. */
+.er-frame[data-er-model="mountain-sunlight-variation"] #chart {
+  display: none;
+}
+
+.er-frame[data-er-model="grass-variation"] #chart {
+  min-height: 254px;
+}
+
+/* The open models had a row of coloured words over the graph (upstream's `#graph-legend`). It was
+   removed from the two pages on 2026-12-10 (the owner's instruction): since ER8 every chart draws
+   its own legend, in the series tokens' colours, and the pages named their series twice. The
+   element stays in the two pages, empty and `hidden`. */
+#graph-legend {
+  display: none;
+}
+
+.er-chart {
+  display: block;
+  font-family: Ubuntu, "Helvetica Neue", Arial, sans-serif;
+}
+
+.er-chart text {
+  fill: var(--er-text);
+}
+
+.er-chart .er-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.er-chart .er-axis-title,
+.er-chart .er-tick,
+.er-chart .er-legend-label {
+  font-size: 12px;
+}
+
+.er-chart .er-grid {
+  stroke: var(--er-text);
+  stroke-opacity: 0.12;
+  stroke-width: 1;
+}
+
+.er-chart .er-axis {
+  stroke: var(--er-text);
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+
+.er-chart .er-line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.er-arrow {
+  display: block;
+  margin: auto;
+  fill: currentColor;
+}
+
+/* ---- the rain picker dialog (grass-variation) -------------------------------------------------- */
+
+/* Over the field: the stage is the positioned ancestor, the field its first child. */
+#modal-popup {
+  position: absolute;
+  top: 100px;
+  left: 70px;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 320px;
+  padding: 0;
+  border: 3px solid var(--er-header);
+  border-radius: 7px;
+  background: var(--er-white);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--er-text) 45%, transparent);
+  opacity: 1;
+  transition: opacity 1s;
+}
+
+#modal-popup.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#modal-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  color: var(--er-text);
+  font-size: 14px;
+}
+
+#modal-frame select {
+  min-width: 120px;
+  padding: 4px 8px;
+  border: 2px solid var(--er-header);
+  border-radius: 5px;
+  background: var(--er-white);
+  color: var(--er-text);
+  font: inherit;
+}
+
+#modal-frame button {
+  align-self: flex-end;
+  min-width: 72px;
+}
+
+/* ---- the message box and its Ok button (the library's helpers.showMessage) --------------------- */
+
+/* The library sets top, left and width (280px) inline. */
+.message-box {
+  position: absolute;
+  z-index: 4;
+  box-sizing: content-box;
+  padding: 14px;
+  border: 3px solid var(--er-header);
+  border-radius: 7px;
+  background: var(--er-panel-light);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--er-text) 45%, transparent);
+  color: var(--er-text);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.message-box pre {
+  overflow: auto;
+  max-height: 120px;
+  font-size: 12px;
+}
+
+.message-box .button {
+  box-sizing: border-box;
+  width: 72px;
+  margin: 14px 0 0 auto;
+  padding: 6px 0;
+  border-radius: 5px;
+  background: var(--er-button);
+  box-shadow: inset 0 -2px 0 var(--er-button-on);
+  color: var(--er-label);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.message-box .button:hover {
+  background: var(--er-button-hover);
+}
+
+.message-box .button:active {
+  background: var(--er-button-on);
+  box-shadow: none;
+  color: var(--er-white);
+}
+
+/* ---- the info popup (the library's ui/info-view) ----------------------------------------------- */
+
+/* The library sets left and top inline (from the click), and one of left/right and top/bottom
+   as a class; 220 wide, the picture 125 x 160 on the left, the properties on the right. */
+.bubble {
+  position: absolute;
+  z-index: 2;
+  width: 220px;
+  border: 3px solid var(--er-header);
+  border-radius: 7px;
+  background: var(--er-white);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--er-text) 45%, transparent);
+  color: var(--er-text);
+}
+
+.bubble.hidden {
+  display: none;
+}
+
+.bubble .title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 4px 0 8px;
+  border-radius: 4px 4px 0 0;
+  background: var(--er-panel);
+  color: var(--er-label);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* The library writes an icon-font element here; no icon font is loaded. The close glyph is ours. */
+.bubble .title-bar .close {
+  width: 20px;
+  height: 20px;
+  background-color: var(--er-label);
+  -webkit-mask: url(icons/close.svg) center / 16px no-repeat;
+  mask: url(icons/close.svg) center / 16px no-repeat;
+  cursor: pointer;
+}
+
+.bubble .title-bar .close:hover {
+  background-color: var(--er-button-on);
+}
+
+.bubble .title-bar .close > * {
+  display: none;
+}
+
+.bubble .content {
+  position: relative;
+  height: 160px;
+  padding: 5px;
+  font-size: 12px;
+}
+
+.bubble .content .agent {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 125px;
+  height: 160px;
+}
+
+.bubble .content .details {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  left: 132px;
+}
+
+.bubble .content .details .agent-property {
+  clear: both;
+  float: left;
+  color: var(--er-label);
+  font-weight: 500;
+}
+
+.bubble .content .details .agent-property-value {
+  float: right;
+  font-weight: 700;
+}
+
+/* ---- the loading screen (the library's helpers.preload) ---------------------------------------- */
+
+.preload-message {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--er-ground);
+}
+
+.preload-message .text {
+  padding: 10px 18px;
+  border-radius: 7px;
+  background: var(--er-panel-light);
+  color: var(--er-label);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---- the error box (an unknown or missing ?model=) ---------------------------------------------- */
+
+.er-error {
+  box-sizing: border-box;
+  max-width: 640px;
+  margin: 24px;
+  padding: 14px 16px;
+  border: 3px solid var(--er-white);
+  border-left: 8px solid var(--er-button-on);
+  border-radius: 7px;
+  background: var(--er-panel-light);
+  color: var(--er-text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ---- the full-screen button (dam-plants) ------------------------------------------------------- */
+
+/* Four corner marks drawn with gradients: no image file (upstream's page named two that its own
+   build never shipped). `.exit` is set by shell.js while the page is full screen. */
+#fullscreen-button {
+  --corner: linear-gradient(var(--er-label), var(--er-label));
+  align-self: flex-end;
+  order: -1;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background:
+    var(--corner) left 4px top 4px / 8px 3px no-repeat,
+    var(--corner) left 4px top 4px / 3px 8px no-repeat,
+    var(--corner) right 4px top 4px / 8px 3px no-repeat,
+    var(--corner) right 4px top 4px / 3px 8px no-repeat,
+    var(--corner) left 4px bottom 4px / 8px 3px no-repeat,
+    var(--corner) left 4px bottom 4px / 3px 8px no-repeat,
+    var(--corner) right 4px bottom 4px / 8px 3px no-repeat,
+    var(--corner) right 4px bottom 4px / 3px 8px no-repeat,
+    var(--er-button);
+  cursor: pointer;
+}
+
+#fullscreen-button:hover {
+  background-color: var(--er-button-hover);
+}
+
+#fullscreen-button.exit {
+  --corner: linear-gradient(var(--er-accent), var(--er-accent));
+}

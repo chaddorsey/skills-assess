@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 82">
+<!--er
+// A fox, side view, facing right. Params: fur, shade, belly, sock, line.
+// Animations: stop (1 frame) and walk (5 frames, a trot: diagonal legs move together).
+const line = p.line || "#3b2f2a";
+const walking = anim === "walk";
+const ph = walking ? (f / n) * 2 * PI : 0;
+const sw = walking ? 26 : 0;
+const a = sin(ph) * sw, b = -a;                 // leg swing, degrees; a: near fore + far hind
+const bob = walking ? abs(cos(ph)) * 1.6 : 0;
+const tail = walking ? sin(ph + 1) * 7 : 0;
+const leg = (x, rot, fill) => `<g transform="rotate(${rot.toFixed(2)} ${x + 4} 50)"><rect x="${x}" y="46" width="8" height="24" rx="4" fill="${fill}" stroke="${line}" stroke-width="2.4"/><rect x="${x}" y="61" width="8" height="10" rx="4" fill="${p.sock}" stroke="${line}" stroke-width="2.4"/></g>`;
+-->
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{p.fur}}"/><stop offset="1" stop-color="{{p.shade}}"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="66" cy="74" rx="42" ry="5" fill="#000" opacity="0.2"/>
+  <g transform="translate(0 {{-bob}})">
+    {{leg(40, b * 0.9, p.shade)}}{{leg(82, a * 0.9, p.shade)}}
+    <!-- tail -->
+    <g transform="rotate({{tail}} 34 44)">
+      <path d="M36 40 Q14 30 4 44 Q0 54 12 56 Q26 56 38 50 Z" fill="url(#fur)" stroke="{{line}}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M12 39.500 Q2 44 3.500 50 Q6 56 14 55.500 Q9 48 12 39.500 Z" fill="{{p.belly}}" stroke="{{line}}" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+    <!-- body -->
+    <path d="M32 42 Q34 30 54 30 L86 30 Q100 31 100 44 Q98 56 84 56 L44 57 Q32 56 32 42 Z" fill="url(#fur)" stroke="{{line}}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M50 55.500 Q66 50 88 54.500" fill="none" stroke="{{p.belly}}" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+    {{leg(46, a, p.fur)}}{{leg(88, b, p.fur)}}
+    <!-- head -->
+    <path d="M92 16 L98 30 L88 30 Z" fill="{{p.shade}}" stroke="{{line}}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M90 34 Q90 22 102 22 Q112 22 116 30 L129 37 Q130 41 126 42 L108 46 Q92 46 90 34 Z" fill="url(#fur)" stroke="{{line}}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M100 10 L108 26 L96 27 Z" fill="{{p.fur}}" stroke="{{line}}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M101 16 L105 25 L99 25.500 Z" fill="#3b2f2a" opacity="0.7"/>
+    <path d="M100 43 Q112 38 127 40 Q128 41.500 126 42 L108 46 Q103 46 100 43 Z" fill="{{p.belly}}"/>
+    <circle cx="127.500" cy="38.500" r="2.6" fill="#26282b"/>
+    <circle cx="110" cy="31" r="2.4" fill="#26282b"/><circle cx="110.700" cy="30.300" r="0.7" fill="#fff"/>
+  </g>
+</svg>

@@ -1,0 +1,155 @@
+From 918501b30ab9db92c20282aabe6d675721a48317 Mon Sep 17 00:00:00 2001
+From: hazbot patches <hazbot-patches@invalid>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] dam models: no logging of their own
+
+The three dam models (dam-plants, dam-plants-rabbits,
+dam-plants-rabbits-reverse) opened the iframe-phone endpoint a second
+time after the library's Interactive had opened it, and posted 'log'
+messages of their own: start, stop and reset (twice each in the reverse
+model, which registered two sets of listeners), the dam button, the add
+buttons found by position, and the highlight radios.
+
+The page that hosts the models now logs every incarnation with one
+vocabulary, so these calls and the second initialisation are removed.
+Nothing else changes: the library's own play/stop/reset messages, the
+models' rules, controls and charts are as they were.
+
+diff --git a/interactives/models/dam-plants-rabbits-reverse.coffee b/interactives/models/dam-plants-rabbits-reverse.coffee
+index 877a0b6..ac84332 100644
+--- a/interactives/models/dam-plants-rabbits-reverse.coffee
++++ b/interactives/models/dam-plants-rabbits-reverse.coffee
+@@ -425,49 +425,3 @@ window.onload = ->
+     model.setupCharts()
+     model.setupTimer()
+     model.setupPopulationMonitoring()
+-
+-
+-    if iframePhone
+-      phone = iframePhone.getIFrameEndpoint()
+-      phone.initialize()
+-
+-      metadata = {model: "Dam Plants-Rabbits Reverse"}
+-
+-      Events.addEventListener Environment.EVENTS.START, ->
+-        phone.post 'log', {action: 'Model Start', data: metadata}
+-      Events.addEventListener Environment.EVENTS.RESET, ->
+-        phone.post 'log', {action: 'Model Reset', data: metadata}
+-      Events.addEventListener Environment.EVENTS.STOP, ->
+-        phone.post 'log', {action: 'Model Stop', data: metadata}
+-      $("#remove-button").on 'click', () =>
+-        phone.post 'log', {action: 'Remove Dam', data: metadata}
+-
+-    if iframePhone
+-      phone = iframePhone.getIFrameEndpoint()
+-      phone.initialize()
+-
+-      log = (action, data) ->
+-        data ?= {}
+-        data.model = "Dam Model Rabbits-Plants Reverse"
+-        console.log("%c Logging:", 'color: #f99a00', action, JSON.stringify(data));
+-        phone.post 'log', {action: action, data: data}
+-
+-      Events.addEventListener Environment.EVENTS.START, ->
+-        log('Model Start')
+-      Events.addEventListener Environment.EVENTS.RESET, ->
+-        log('Model Reset')
+-      Events.addEventListener Environment.EVENTS.STOP, ->
+-        log('Model Stop')
+-      $("#remove-button").on 'click', ->
+-        log('Remove Dam')
+-      $(".button:nth-child(3)").on 'click', ->
+-        log('Use Magnifying Glass')
+-
+-      $('#highlight-none').on 'click', ->
+-        log('Remove Highlight')
+-      $('#highlight-small').on 'click', ->
+-        log('Add Highlight', {organisms: "Small Rabbits"})
+-      $('#highlight-medium').on 'click', ->
+-        log('Add Highlight', {organisms: "Medium Rabbits"})
+-      $('#highlight-big').on 'click', ->
+-        log('Add Highlight', {organisms: "Big Rabbits"})
+\ No newline at end of file
+diff --git a/interactives/models/dam-plants-rabbits.coffee b/interactives/models/dam-plants-rabbits.coffee
+index 427cde5..c5d7e4c 100644
+--- a/interactives/models/dam-plants-rabbits.coffee
++++ b/interactives/models/dam-plants-rabbits.coffee
+@@ -413,37 +413,3 @@ window.onload = ->
+     model.setupCharts()
+     model.setupTimer()
+     model.setupPopulationMonitoring()
+-
+-    if iframePhone
+-      phone = iframePhone.getIFrameEndpoint()
+-      phone.initialize()
+-
+-      log = (action, data) ->
+-        data ?= {}
+-        data.model = "Dam Model Rabbits-Plants"
+-        console.log("%c Logging:", 'color: #f99a00', action, JSON.stringify(data));
+-        phone.post 'log', {action: action, data: data}
+-
+-      Events.addEventListener Environment.EVENTS.START, ->
+-        log('Model Start')
+-      Events.addEventListener Environment.EVENTS.RESET, ->
+-        log('Model Reset')
+-      Events.addEventListener Environment.EVENTS.STOP, ->
+-        log('Model Stop')
+-      $("#build-button").on 'click', ->
+-        log('Build Dam')
+-      $(".button:nth-child(3)").on 'click', ->
+-        log('Add Plants')
+-      $(".button:nth-child(4)").on 'click', ->
+-        log('Add Rabbits')
+-      $(".button:nth-child(5)").on 'click', ->
+-        log('Use Magnifying Glass')
+-
+-      $('#highlight-none').on 'click', ->
+-        log('Remove Highlight')
+-      $('#highlight-small').on 'click', ->
+-        log('Add Highlight', {organisms: "Small Rabbits"})
+-      $('#highlight-medium').on 'click', ->
+-        log('Add Highlight', {organisms: "Medium Rabbits"})
+-      $('#highlight-big').on 'click', ->
+-        log('Add Highlight', {organisms: "Big Rabbits"})
+diff --git a/interactives/models/dam-plants.coffee b/interactives/models/dam-plants.coffee
+index bdd1b1a..c70d942 100644
+--- a/interactives/models/dam-plants.coffee
++++ b/interactives/models/dam-plants.coffee
+@@ -302,36 +302,3 @@ window.onload = ->
+     model.setupCharts()
+     model.setupTimer()
+     model.setupPopulationMonitoring()
+-
+-    if iframePhone
+-      phone = iframePhone.getIFrameEndpoint()
+-      phone.initialize()
+-
+-      log = (action, data) ->
+-        data ?= {}
+-        data.model = "Dam Model Plants"
+-        console.log("%c Logging:", 'color: #f99a00', action, JSON.stringify(data));
+-        phone.post 'log', {action: action, data: data}
+-
+-      Events.addEventListener Environment.EVENTS.START, ->
+-        log('Model Start')
+-      Events.addEventListener Environment.EVENTS.RESET, ->
+-        log('Model Reset')
+-      Events.addEventListener Environment.EVENTS.STOP, ->
+-        log('Model Stop')
+-      $("#build-button").on 'click', ->
+-        log('Build Dam')
+-      $(".button:nth-child(3)").on 'click', ->
+-        log('Add Plants')
+-      $(".button:nth-child(4)").on 'click', ->
+-        log('Use Magnifying Glass')
+-
+-
+-      $('#highlight-none').on 'click', ->
+-        log('Remove Highlight')
+-      $('#highlight-small').on 'click', ->
+-        log('Add Highlight', {organisms: "Small Plants"})
+-      $('#highlight-medium').on 'click', ->
+-        log('Add Highlight', {organisms: "Medium Plants"})
+-      $('#highlight-big').on 'click', ->
+-        log('Add Highlight', {organisms: "Big Plants"})

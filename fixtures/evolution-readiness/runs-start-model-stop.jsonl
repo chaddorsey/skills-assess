@@ -1,0 +1,4 @@
+{"name":"ModelLoaded","data":{"model":"hawk-controllable","seed":7,"build":"er/867018e+1+022-ER2"},"at":1796849844614}
+{"name":"ModelStarted","data":{},"at":1796849844929}
+{"name":"ModelStopped","data":{"by":"model"},"at":1796849865703}
+{"name":"MessageShown","data":{"text":"Oh no, you didn't catch any rabbits!\nPress Reset to try again, and be sure to click on the rabbits to eat them."},"at":1796849865703}

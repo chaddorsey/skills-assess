@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 93">
+<!--er
+// "+1": shown for a moment where a hawk catches a rabbit.
+const GLYPH = {
+  "0": "M5 1.300A3.800 6.200 0 1 0 5 13.700A3.800 6.200 0 1 0 5 1.300Z",
+  "1": "M2.500 4L6 1V14",
+  "2": "M1.200 3.600Q5 -1 8.600 3Q10 6.500 1.200 14H9.200",
+  "6": "M8.300 1Q1.600 4 1.300 10.200M1.300 10.200A3.700 3.700 0 1 0 8.700 10.200A3.700 3.700 0 1 0 1.300 10.200",
+  x: "M1.500 5L8.500 14M8.500 5L1.500 14",
+  y: "M1.500 5L5 12.500M8.500 5L3.200 17.500",
+  z: "M1.500 5H8.500L1.500 14H8.500",
+  A: "M1 14L5 1L9 14M2.800 9.500H7.200",
+  B: "M2 1V14M2 1H5.300A3.200 3.200 0 0 1 5.300 7.400H2M5.300 7.400H5.800A3.300 3.300 0 0 1 5.800 14H2",
+  C: "M9 3.600A4.400 6.300 0 1 0 9 11.400",
+  "+": "M1 7.500H9M5 3.500V11.500",
+};
+// The glyphs of `text`, as one path, `size` units tall (cap height), centred on x = cx, baseline y.
+const word = (text, cx, y, size) => {
+  const s = size / 13, adv = 11.500 * s, x0 = cx - (text.length * adv - 1.500 * s) / 2;
+  return [...text].map((ch, i) => `<path transform="translate(${(x0 + i * adv).toFixed(2)} ${(y - 14 * s).toFixed(2)}) scale(${s.toFixed(4)})" d="${GLYPH[ch]}"/>`).join("");
+};
+const w = word("+1", 77, 78, 62);
+-->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#ffffff" stroke-width="4.6">{{w}}</g>
+    <g stroke="#0c7fa6" stroke-width="2.6">{{w}}</g>
+  </g>
+</svg>

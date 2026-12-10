@@ -30,6 +30,8 @@ import type { FLOOD_ANCHORS, FLOOD_GRAPH_SERIES, FLOOD_REGION_NAMES } from "./si
 import type { CBIO_ANCHORS, CBIO_GRAPH_SERIES, CBIO_REGION_NAMES } from "./sims/connected-bio-spaces";
 // Plan 016, unit L1: the Lab water model's anchors and regions join the unions (types only).
 import type { LAB_ANCHORS, LAB_REGION_NAMES } from "./sims/lab";
+// Plan 022, unit ER2: the Evolution Readiness anchors, regions and graph series join the unions (types only).
+import type { ER_ANCHORS, ER_GRAPH_SERIES, ER_REGION_NAMES } from "./sims/evolution-readiness";
 
 // A table's ids as a union of literals, or nothing while the table is typed
 // with plain strings (flood's tables are, until S9 fills them `as const`), so
@@ -57,7 +59,7 @@ export type ExtraAnchorId = (typeof EXTRA_ANCHOR_IDS)[number];
 //    (PREDICATE_NEEDS) and the upstream-contract spec are built on those ten;
 //    no predicate needs the graph tab; and the engine never gates or operates
 //    the graph (it opens it with `openGraph`).
-export type AnyAnchorId = (typeof ANY_ANCHOR_IDS)[number] | LiteralKeys<typeof FLOOD_ANCHORS> | LiteralKeys<typeof CBIO_ANCHORS> | LiteralKeys<typeof LAB_ANCHORS>;
+export type AnyAnchorId = (typeof ANY_ANCHOR_IDS)[number] | LiteralKeys<typeof FLOOD_ANCHORS> | LiteralKeys<typeof CBIO_ANCHORS> | LiteralKeys<typeof LAB_ANCHORS> | LiteralKeys<typeof ER_ANCHORS>;
 
 // Places on our own surface a target may name.
 // `thinking` is the thinking box's own region (Unit E4); empty unless the page URL carries engine=causal.
@@ -70,7 +72,7 @@ export type SurfaceId = (typeof SURFACE_IDS)[number];
 
 // A named region of the simulation (wildfire: derived from cell state; see
 // REGION_NAMES). The union across simulations (K3).
-export type RegionName = (typeof REGION_NAMES)[number] | LiteralItems<typeof FLOOD_REGION_NAMES> | LiteralItems<typeof CBIO_REGION_NAMES> | LiteralItems<typeof LAB_REGION_NAMES>;
+export type RegionName = (typeof REGION_NAMES)[number] | LiteralItems<typeof FLOOD_REGION_NAMES> | LiteralItems<typeof CBIO_REGION_NAMES> | LiteralItems<typeof LAB_REGION_NAMES> | LiteralItems<typeof ER_REGION_NAMES>;
 
 export interface RegionRef {
   readonly name: RegionName;
@@ -80,7 +82,7 @@ export interface RegionRef {
 // A line on the simulation's own graph (plan KE3): one series (wildfire: one
 // zone's, GRAPH_SERIES), and either the whole line or its steepest stretch.
 // The union across simulations (K3).
-export type GraphSeries = (typeof GRAPH_SERIES)[number] | LiteralItems<typeof FLOOD_GRAPH_SERIES> | LiteralItems<typeof CBIO_GRAPH_SERIES>;
+export type GraphSeries = (typeof GRAPH_SERIES)[number] | LiteralItems<typeof FLOOD_GRAPH_SERIES> | LiteralItems<typeof CBIO_GRAPH_SERIES> | LiteralItems<typeof ER_GRAPH_SERIES>;
 export const GRAPH_STRETCHES = ["whole", "steepest"] as const;
 export type GraphStretch = (typeof GRAPH_STRETCHES)[number];
 // How much of the run the graph shows (Unit E11, plan amendment 58): every

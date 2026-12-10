@@ -178,3 +178,31 @@ differ, this section is the current state for that branch.
 | Pinned references, not simulations | `lab-interactives-site` (`d1942de`), `lab-framework` (`concord-consortium/lab`, `79ef76b`) | In the lock, cloned on demand; `build-sim` refuses them as it refuses `coachmarks` |
 | Inventory, licences, curriculum | `docs/sims/lab/INVENTORY.md` (section 2: licences), `docs/sims/lab/CURRICULUM.md` | Written |
 | Adapter | `apps/activity/src/sims/lab/` (`?sim=lab&page=a2p5` or `a3p2`) | Pages, empty vocabulary, layout; no run lifecycle yet (unit L1) |
+
+## State after plan 022 (added 2026-12-09)
+
+Plan 022 (`docs/plans/2026-12-09-022-feat-evolution-readiness-sims-plan.md`, branch `evolution-readiness`) added the
+Evolution Readiness simulations: 24 incarnations (model pages) of one upstream repository. Where this section and an
+older one differ, this section is the current state for that branch.
+
+| What | Path | State on 2026-12-09 |
+|---|---|---|
+| Registry key | `evolution-readiness` (`ER_KEY` in `packages/contracts/src/sims/evolution-readiness.ts`; adapter `apps/activity/src/sims/evolution-readiness/adapter.ts`, pages `pages.json`, one per incarnation, `?sim=evolution-readiness&model=<id>`) | Registered before `lab`. Frozen interface: 24 incarnation ids, 12 events (`ER_EVENTS`), anchors, regions, graph series |
+| Lock entries | `upstream.lock.json`: `evolution-readiness` (`concord-consortium/populations-models`, `867018e52db0fbb886c4e8dc91b96006390d94c6`, built) and `populations-js` (`concord-consortium/populations.js`, `604c76a026d185f57f4151dce77db85dc4061508`, a reference only: no patches, not built) | Pinned. Cloned on demand into `upstream/evolution-readiness/` |
+| Patch series | `patches/evolution-readiness/` (3; patched HEAD `3a035201093a679076fad25cb6ef3052e15519f9`, see `patches/README.md`) | `0001-no-own-logging.patch` removes the dam models' own iframe-phone `log` posts so the shell logs every incarnation with one vocabulary; `0002-redrawn-organisms.patch` points every organism image, scale, anchor, animation and add-button picture at our art (species files and the models' `imagePath` / `preload` lines); `0003-redrawn-environments.patch` does the same for backgrounds (environment files' `imgPath` / `winterImgPath`, the models' `preload`, `setBackground` and `_updateMountains` paths). `vendor.js` is never patched; no trait, def, rule, season or barrier changes |
+| Shell | `apps/activity/src/sims/evolution-readiness/shell/` | Our page around the unmodified upstream library: markup and styles (`shell.js`, `markup.js`, `shell.css`, `tokens.css`), the event log (`log.js`), the seed (`random.js`), the state hook `window.hazbotRun` (`run.js`), the redrawn charts and `window.hazbotGraph` (`charts.js`, `charts.css`, `charts-tokens.css`) and the sprite animation (`motion.js`). Bundle: `npm run build:sim -- evolution-readiness`; it copies nothing from the clone's `interactives/assets/` |
+| Art | `assets/evolution-readiness/` | `art/` (SVG sources and `art.json`, the list of art ids), generator `scripts/er-art.mjs`, `sprites/` (rendered PNGs, atlases and `sprites.json`, committed), `icons/` (12 SVG icons). Contact sheets: `scripts/er-sheets.mjs`; the owner's before/after page and the sheets: `docs/completion/022-sheets/index.html` |
+| Inventory and unit notes | `docs/sims/evolution-readiness/INVENTORY.md`, `docs/completion/022-ER0.md` ... `022-ER9.md` | Written |
+
+**Absent by decision (plan K11; each is an optional adapter member left absent, never stubbed):** saved runs and exact
+replay (`runCapture`, `runRecord`, `hazbotReplay`: three incarnations are driven by the pointer or keyboard in real time
+and a record format for 24 incarnations is a product decision; the seed, the state hook and the digests are the base a
+later plan needs); graph control and highlight (no panel to open, no per-cell hook); view control (2D, fixed view);
+predicates, engine, facts, curriculum, statements, tours and starter vocabulary (the parallel session's, plan section 6).
+
+**Left open for the owner:** seven incarnations are marked `reproducible: false` in `incarnations.json`
+(`rabbit-controllable`, `rabbit-controllable-multi`, `hawk-controllable`, `grass-rabbits-variation`,
+`dam-plants-rabbits-reverse`, `hawk-rabbit-snow`, `hawk-rabbit-brown`): each model's `window.onload` places its
+starting agents with draws that K9 leaves to the browser's own `Math.random` (`docs/completion/022-ER3.md`; plan
+section 13, "after ER3"). Drawing from the model's generator while `window.onload` runs would very likely fix it with
+no patch and no model change, but that is a fourth context added to K9's three, and K9 is a decision.

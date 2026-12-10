@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- The Evolution Readiness shell (plan 022, K5): ours, not upstream's. One page for all 24
+       incarnations, chosen by ?model=<id>. markup.js holds each incarnation's page; shell.js
+       writes it while this document parses (see shell.js). -->
+  <title>populations.js</title>
+  <script src="markup.js"></script>
+  <script src="shell.js"></script>
+  <!-- Plan 022 (K9, K10), unit ER3: seeded draws (random.js) and the state hook (run.js). They run after the head
+       shell.js wrote (the library and the incarnation's scripts), before the models' window.onload. -->
+  <script src="random.js"></script>
+  <script src="run.js"></script>
+  <!-- Plan 022, unit ER6: the organisms' animations (motion.js); wraps the library's agent view, as the two above wrap. -->
+  <script src="motion.js"></script>
+</head>
+<body>
+  <script>window.ErShell.writeBody();</script>
+  <!-- Plan 022 (K8), unit ER2: the event log (log.js), after the page's markup and scripts. -->
+  <script src="log.js"></script>
+</body>
+</html>

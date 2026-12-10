@@ -4,12 +4,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LAB_STATIC, installBundle, resolveBuild } from './build-sim.mjs';
+import { ER_COMPILE_COPY, LAB_STATIC, compiledSources, installBundle, installCompiled, resolveBuild } from './build-sim.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..');
@@ -241,4 +241,58 @@ test('an unpatched model page (a CDN url) is refused and nothing is written', ()
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /still loads from a CDN/);
   assert.equal(existsSync(path.join(simDir(root), 'lab')), false);
+});
+
+// Plan 022, unit ER0 (K1, K4): Evolution Readiness is compiled and copied (no Brunch, no Bower);
+// populations-js is a reference entry, refused as coachmarks is.
+test('evolution-readiness builds by compileCopy; populations-js is not a simulation', () => {
+  const r = resolveBuild(REPO, 'evolution-readiness');
+  assert.equal(r.ok, true);
+  assert.equal(r.compileCopy, ER_COMPILE_COPY);
+  assert.equal(r.cloneDir, path.join(REPO, 'upstream', 'evolution-readiness'));
+  assert.equal(r.outDir, path.join(REPO, 'apps', 'activity', 'public', 'sim', 'evolution-readiness'));
+  const p = resolveBuild(REPO, 'populations-js');
+  assert.equal(p.ok, false);
+  assert.match(p.message, /"populations-js" is a lock entry but not a simulation/);
+});
+
+// A throwaway root with a manifest naming two scripts, a fake clone holding them and a vendor.js,
+// and the real compiler (tools/populations-build), reached by a relative path from the root.
+const TOOL = path.join(REPO, 'tools', 'populations-build');
+const toolMissing = existsSync(path.join(TOOL, 'node_modules', 'coffee-script')) ? false : 'tools/populations-build is not installed (npm ci there)';
+const makeErRoot = () => {
+  const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'hazbot-er-')));
+  const clone = path.join(root, 'clone');
+  mkdirSync(path.join(clone, 'interactives', 'models'), { recursive: true });
+  mkdirSync(path.join(clone, 'interactives', 'species'), { recursive: true });
+  writeFileSync(path.join(clone, 'interactives', 'models', 'm.coffee'), 'x = require "species/s"\nwindow.model = {x}\n');
+  writeFileSync(path.join(clone, 'interactives', 'models', 'not-loaded.coffee'), 'y = 1\n');
+  writeFileSync(path.join(clone, 'interactives', 'species', 's.coffee'), 'require.register "species/s", (exports, require, module) ->\n  module.exports = 1\n');
+  writeFileSync(path.join(clone, 'vendor.js'), '// vendor\n');
+  mkdirSync(path.join(root, 'm'));
+  writeFileSync(path.join(root, 'm', 'incarnations.json'), JSON.stringify({ incarnations: [{ id: 'a', scripts: ['species/s.js', 'models/m.js'] }, { id: 'b', scripts: ['models/m.js'] }] }));
+  const spec = { ...ER_COMPILE_COPY, tool: path.relative(root, TOOL), manifest: 'm/incarnations.json' };
+  return { root, clone, spec, out: path.join(root, 'out') };
+};
+
+test('a compileCopy build compiles exactly the scripts the manifest names and copies vendor.js byte for byte', { skip: toolMissing }, () => {
+  const { root, clone, spec, out } = makeErRoot();
+  assert.deepEqual(compiledSources(root, spec), ['species/s.coffee', 'models/m.coffee']);
+  mkdirSync(out);
+  writeFileSync(path.join(out, 'stale.js'), '');
+  assert.deepEqual(installCompiled(root, clone, spec, out), ['species/s.js', 'models/m.js']);
+  assert.deepEqual(readdirSync(out).sort(), ['js', 'models', 'species']);
+  assert.deepEqual(readdirSync(path.join(out, 'models')), ['m.js']);
+  assert.equal(readFileSync(path.join(out, 'js', 'vendor.js'), 'utf8'), '// vendor\n');
+  assert.match(readFileSync(path.join(out, 'species', 's.js'), 'utf8'), /require\.register\("species\/s", function\(exports, require, module\)/);
+  const first = readFileSync(path.join(out, 'models', 'm.js'));
+  installCompiled(root, clone, spec, out);
+  assert.ok(first.equals(readFileSync(path.join(out, 'models', 'm.js'))), 'a second build gives the same bytes');
+});
+
+test('a compileCopy build with a script missing in the clone throws and writes nothing', { skip: toolMissing }, () => {
+  const { root, clone, spec, out } = makeErRoot();
+  rmSync(path.join(clone, 'interactives', 'species', 's.coffee'));
+  assert.throws(() => installCompiled(root, clone, spec, out), /missing in the clone: species\/s\.coffee/);
+  assert.equal(existsSync(out), false);
 });

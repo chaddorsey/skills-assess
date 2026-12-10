@@ -1,0 +1,470 @@
+{
+  "fast-plants-roots-clumping": {
+    "registers": "species/fast-plants-roots",
+    "speciesName": "fast plants",
+    "agentClass": "FastPlant",
+    "defs": {
+      "CHANCE_OF_MUTATION": 0,
+      "MATURITY_AGE": 14,
+      "INFO_VIEW_SCALE": 2.5
+    },
+    "traits": [
+      {
+        "name": "growth rate",
+        "default": 0.004,
+        "float": true
+      },
+      {
+        "name": "max offspring",
+        "default": 3
+      },
+      {
+        "name": "max offspring distance",
+        "default": 50
+      },
+      {
+        "name": "roots",
+        "possibleValues": [
+          1,
+          2,
+          3
+        ],
+        "default": 2
+      },
+      {
+        "name": "food quantity",
+        "default": 100
+      }
+    ]
+  },
+  "fast-plants-roots": {
+    "registers": "species/fast-plants-roots",
+    "speciesName": "fast plants",
+    "agentClass": "FastPlant",
+    "defs": {
+      "CHANCE_OF_MUTATION": 0,
+      "MATURITY_AGE": 14,
+      "INFO_VIEW_SCALE": 2.5
+    },
+    "traits": [
+      {
+        "name": "growth rate",
+        "default": 0.0035,
+        "float": true
+      },
+      {
+        "name": "max offspring",
+        "default": 3
+      },
+      {
+        "name": "max offspring distance",
+        "default": 200
+      },
+      {
+        "name": "roots",
+        "possibleValues": [
+          1,
+          2,
+          3
+        ],
+        "default": 2
+      },
+      {
+        "name": "food quantity",
+        "default": 100
+      },
+      {
+        "name": "glow",
+        "possibleValues": [
+          true,
+          false
+        ],
+        "default": false
+      }
+    ]
+  },
+  "fast-plants-thin": {
+    "registers": "species/fast-plants-thin",
+    "speciesName": "fast plants",
+    "agentClass": "FastPlant",
+    "defs": {
+      "CHANCE_OF_MUTATION": 0,
+      "MATURITY_AGE": 14
+    },
+    "traits": [
+      {
+        "name": "growth rate",
+        "min": 0,
+        "max": 1,
+        "default": 0.0015,
+        "float": true,
+        "mutatable": false
+      }
+    ]
+  },
+  "foxes": {
+    "registers": "species/foxes",
+    "speciesName": "foxes",
+    "agentClass": "BasicAnimal",
+    "defs": {
+      "CHANCE_OF_MUTATION": 0,
+      "INFO_VIEW_SCALE": 1
+    },
+    "traits": [
+      {
+        "name": "speed",
+        "default": 60
+      },
+      {
+        "name": "prey",
+        "default": [
+          {
+            "name": "rabbits"
+          }
+        ]
+      },
+      {
+        "name": "vision distance",
+        "default": 300
+      },
+      {
+        "name": "eating distance",
+        "default": 50
+      },
+      {
+        "name": "mating distance",
+        "default": 50
+      },
+      {
+        "name": "max offspring",
+        "default": 2
+      },
+      {
+        "name": "resource consumption rate",
+        "default": 10
+      },
+      {
+        "name": "metabolism",
+        "default": 0.5
+      }
+    ]
+  },
+  "hawks": {
+    "registers": "species/hawks",
+    "speciesName": "hawks",
+    "agentClass": "BasicAnimal",
+    "defs": {
+      "CHANCE_OF_MUTATION": 0,
+      "INFO_VIEW_SCALE": 1,
+      "MATURITY_AGE": 15,
+      "MAX_AGE": 10000
+    },
+    "traits": [
+      {
+        "name": "speed",
+        "default": 80
+      },
+      {
+        "name": "prey",
+        "default": [
+          {
+            "name": "rabbits"
+          }
+        ]
+      },
+      {
+        "name": "vision distance",
+        "default": 150
+      },
+      {
+        "name": "eating distance",
+        "default": 50
+      },
+      {
+        "name": "mating distance",
+        "default": 50
+      },
+      {
+        "name": "max offspring",
+        "default": 3
+      },
+      {
+        "name": "resource consumption rate",
+        "default": 10
+      },
+      {
+        "name": "metabolism",
+        "default": 0.5
+      },
+      {
+        "name": "wings",
+        "default": 0
+      }
+    ]
+  },
+  "plus-one": {
+    "registers": "species/plus-one",
+    "speciesName": "plus one",
+    "agentClass": "Inanimate",
+    "defs": {},
+    "traits": []
+  },
+  "varied-plants": {
+    "registers": "species/varied-plants",
+    "speciesName": "varied plants",
+    "agentClass": "BasicPlant",
+    "defs": {
+      "MAX_AGE": 10000,
+      "MAX_HEALTH": 1,
+      "SPROUT_AGE": 10,
+      "MATURITY_AGE": 25,
+      "CAN_SEED": true,
+      "IS_ANNUAL": true,
+      "CHANCE_OF_SEEDING": 0.6,
+      "CHANCE_OF_MUTATION": 0.2,
+      "INFO_VIEW_PROPERTIES": {
+        "Leaf Size: ": "size",
+        "Root Size: ": "root size"
+      }
+    },
+    "traits": [
+      {
+        "name": "size",
+        "min": 1,
+        "max": 10,
+        "mutatable": true
+      },
+      {
+        "name": "root size",
+        "min": 1,
+        "max": 10,
+        "mutatable": true
+      }
+    ]
+  },
+  "varied-rabbits": {
+    "registers": "species/varied-rabbits",
+    "speciesName": "rabbits",
+    "agentClass": "BasicAnimal",
+    "defs": {
+      "MAX_HEALTH": 1,
+      "MATURITY_AGE": 10,
+      "CHANCE_OF_MUTATION": 0,
+      "INFO_VIEW_SCALE": 2.5
+    },
+    "traits": [
+      {
+        "name": "speed",
+        "default": 30
+      },
+      {
+        "name": "prey",
+        "default": []
+      },
+      {
+        "name": "predator",
+        "default": [
+          {
+            "name": "hawks"
+          },
+          {
+            "name": "foxes"
+          }
+        ]
+      },
+      {
+        "name": "vision distance",
+        "default": 200
+      },
+      {
+        "name": "eating distance",
+        "default": 50
+      },
+      {
+        "name": "mating distance",
+        "default": 100
+      },
+      {
+        "name": "max offspring",
+        "default": 6
+      },
+      {
+        "name": "resource consumption rate",
+        "default": 35
+      },
+      {
+        "name": "metabolism",
+        "default": 0.5
+      },
+      {
+        "name": "bubble showing",
+        "possibleValues": [
+          "love",
+          "food",
+          "fear",
+          "none"
+        ],
+        "default": "none"
+      },
+      {
+        "name": "glow",
+        "possibleValues": [
+          true,
+          false
+        ],
+        "default": false
+      },
+      {
+        "name": "size",
+        "possibleValues": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "white-brown-rabbits": {
+    "registers": "species/white-brown-rabbits",
+    "speciesName": "rabbits",
+    "agentClass": "BasicAnimal",
+    "defs": {
+      "MAX_HEALTH": 1,
+      "MATURITY_AGE": 20,
+      "CHANCE_OF_MUTATION": 0,
+      "INFO_VIEW_SCALE": 2.5,
+      "INFO_VIEW_PROPERTIES": {
+        "Color: ": "color"
+      }
+    },
+    "traits": [
+      {
+        "name": "speed",
+        "default": 30
+      },
+      {
+        "name": "prey",
+        "default": [
+          {
+            "name": "fast plants"
+          }
+        ]
+      },
+      {
+        "name": "predator",
+        "default": [
+          {
+            "name": "hawks"
+          },
+          {
+            "name": "foxes"
+          }
+        ]
+      },
+      {
+        "name": "color",
+        "possibleValues": [
+          "white",
+          "brown"
+        ]
+      },
+      {
+        "name": "vision distance",
+        "default": 200
+      },
+      {
+        "name": "eating distance",
+        "default": 50
+      },
+      {
+        "name": "mating distance",
+        "default": 50
+      },
+      {
+        "name": "max offspring",
+        "default": 6
+      },
+      {
+        "name": "resource consumption rate",
+        "default": 35
+      },
+      {
+        "name": "metabolism",
+        "default": 0.5
+      }
+    ]
+  },
+  "white-rabbits": {
+    "registers": "species/white-rabbits",
+    "speciesName": "rabbits",
+    "agentClass": "BasicAnimal",
+    "defs": {
+      "CHANCE_OF_MUTATION": 0,
+      "INFO_VIEW_SCALE": 1
+    },
+    "traits": [
+      {
+        "name": "speed",
+        "default": 10
+      },
+      {
+        "name": "prey",
+        "default": [
+          {
+            "name": "fast plants"
+          }
+        ]
+      },
+      {
+        "name": "vision distance",
+        "default": 150
+      },
+      {
+        "name": "eating distance",
+        "default": 30
+      },
+      {
+        "name": "mating distance",
+        "default": 100
+      },
+      {
+        "name": "max offspring",
+        "default": 6
+      },
+      {
+        "name": "resource consumption rate",
+        "default": 35
+      },
+      {
+        "name": "metabolism",
+        "default": 0.5
+      },
+      {
+        "name": "bubble showing",
+        "possibleValues": [
+          "love",
+          "food",
+          "fear",
+          "none"
+        ],
+        "default": "none"
+      },
+      {
+        "name": "is selected",
+        "possibleValues": [
+          true,
+          false
+        ],
+        "default": false
+      },
+      {
+        "name": "type",
+        "possibleValues": [
+          "slow",
+          "fast"
+        ],
+        "default": "slow"
+      }
+    ]
+  }
+}

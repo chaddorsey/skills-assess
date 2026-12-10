@@ -109,3 +109,42 @@ state that plan 016 names conditionally (`0001-expose-model.patch`) was NOT writ
 Superseded in part by plan 016, unit L6a (2026-12-07): its plan names `0002-seeded-draws.patch` (above). HEAD with the
 series (0001, 0002) applied: `fcf480883d400a2631a29cdb1b329eb6afddad9c` (two syncs on 2026-12-07 gave this sha both
 times; `docs/completion/016-L6.md`). No further patch is planned: if one seems needed, bail out and report.
+
+## evolution-readiness (populations-models, pin `867018e52db0fbb886c4e8dc91b96006390d94c6`)
+
+The Evolution Readiness simulations (plan 022, `docs/plans/2026-12-09-022-feat-evolution-readiness-sims-plan.md`;
+inventory `docs/sims/evolution-readiness/INVENTORY.md`). Unit ER0 (2026-12-09) wrote no patch: two syncs gave HEAD
+`867018e52db0fbb886c4e8dc91b96006390d94c6` both times (the pin itself, 0 patches).
+
+| Patch | What | Files |
+|---|---|---|
+| `0001-no-own-logging.patch` | Removes, from the three dam models, the block at the end of each `window.onload` that opened the iframe-phone endpoint a second time (`phone.initialize()` after the library's `ui/interactive` had) and posted `log` messages of its own ('Model Start', 'Model Stop', 'Model Reset' — twice each in the reverse model, which registered two sets of listeners —, 'Build Dam' / 'Remove Dam', 'Add Plants', 'Add Rabbits', 'Use Magnifying Glass' by toolbar position, 'Add Highlight', 'Remove Highlight') and wrote them to the console. Deletions only (113 lines); nothing else in the models changes. Our shell logs every incarnation with one vocabulary (plan 022 K8, `apps/activity/src/sims/evolution-readiness/shell/log.js`) | `interactives/models/dam-plants.coffee`, `dam-plants-rabbits.coffee`, `dam-plants-rabbits-reverse.coffee` |
+| `0002-redrawn-organisms.patch` | Every organism image is one of ours (plan 022 K12; `assets/evolution-readiness/sprites/`, copied by the build to `images/agents/`). In the ten species files: image `path`, `scale`, `anchor`, `position`; `animations` for the rabbits, the fox and the hawk (atlas frames `<art id>-<animation>-<i>`); `imageProperties` (the side-view animals flip to face the way they move, the hawk turns). In the models: the add buttons' `imagePath` and the paths in the `preload` lists (and three paths added to `grass-rabbits-variation`'s list: the rabbits' atlases, which that model, not passing its rabbit species to the preloader, never loaded), nothing else. No trait, def, rule, `useIf` or message changes; gate D's dumps of the species are byte-identical | `interactives/species/*.coffee` (10), `interactives/models/*.coffee` (20) |
+| `0003-redrawn-environments.patch` | Every background is one of ours (plan 022 K12; `assets/evolution-readiness/sprites/`, copied by the build to `images/environments/`). In the environment files: `imgPath` and `winterImgPath`. In the models: the paths in the `preload` lists and in the `setBackground` and `_updateMountains` calls (`dam-<year>`, `dam-rv-<year>`, `snow-<n>`, `mountains-<n>`). No grid, season, barrier, rule or message changes; gate D's dumps of the environments are byte-identical | `interactives/environments/*.coffee` (11), `interactives/models/*.coffee` (10) |
+
+Unit ER2 (2026-12-09, `docs/completion/022-ER2.md`) wrote `0001`, formatted with `git format-patch -1 -N --no-stat
+--no-signature` from a commit made under the fixed identity and date, and renamed to its K6 name. HEAD with the series
+(0001) applied: `918501b30ab9db92c20282aabe6d675721a48317` (two syncs on 2026-12-09 gave this sha both times).
+
+Unit ER6 (2026-12-09, `docs/completion/022-ER6.md`) wrote `0002` the same way. HEAD with the series (0001, 0002)
+applied: `7c73e06d9e86f95d515dbe96d3613063cf90abf4` (two syncs on 2026-12-09 gave this sha both times). The shell's
+build string counts the patches (`shell/log.js` `PATCH_COUNT`, now 2).
+
+Unit ER7 (2026-12-09, `docs/completion/022-ER7.md`) wrote `0003` the same way. HEAD with the series (0001, 0002,
+0003) applied: `3a035201093a679076fad25cb6ef3052e15519f9` (two syncs on 2026-12-09 gave this sha both times);
+`PATCH_COUNT` is 3.
+
+Plan 022's K6 names the only three patches this series may hold; each is written in the unit named:
+
+| Patch | What | Unit |
+|---|---|---|
+| `0001-no-own-logging.patch` | Removes the `phone.post 'log'` calls and the second `iframePhone` initialisation from the three dam models; the shell logs every incarnation | ER2 |
+| `0002-redrawn-organisms.patch` | Image paths, scale, anchor, position, `animations`, `imageProperties` in the species files and the `imagePath`/`preload` lines of the models; no trait, def or rule change | ER6 |
+| `0003-redrawn-environments.patch` | `imgPath`, `winterImgPath` and background paths in the environment files and the `setBackground`/`preload` lines of the models; no grid, season, barrier or rule change | ER7 |
+
+`scripts/er-retained.test.mjs` (gate D) refuses any other file in `patches/evolution-readiness/`, and any line 0002 or
+0003 adds or removes under `interactives/models/` that contains neither `images/` nor `imagePath`. `vendor.js` is never
+patched. If another patch seems needed, bail out and report.
+
+The lock also pins `populations-js` (`concord-consortium/populations.js`, `604c76a026d185f57f4151dce77db85dc4061508`), a
+reference only: no patches, not built.

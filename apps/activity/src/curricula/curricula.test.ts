@@ -56,6 +56,9 @@ describe("the curricula against the tables they replaced", () => {
       "wildfire-model": null,
       "flooding-model": "geo-flood-678",
       "connected-bio-spaces": null,
+      // Plan 022, unit ER2 (named edit added by the owner 2026-12-09; was: no "evolution-readiness" entry): the fifth
+      // registered key, which has no curriculum (the parallel session's member), so no statements card.
+      "evolution-readiness": null,
       lab: "geo-flood-678",
     });
   });
@@ -88,6 +91,9 @@ describe("plan 019 A7: glosses, resources, ladder and situations on the flood cu
       "wildfire-model": ["glosses", "resources", "situations"],
       "flooding-model": [...members],
       "connected-bio-spaces": [],
+      // Plan 022, unit ER2 (named edit added by the owner 2026-12-09; was: no "evolution-readiness" entry): the fifth
+      // registered key, which has no curriculum, so none of the four members.
+      "evolution-readiness": [],
       // Plan 016, unit L8 (named by the orchestrator after L8's bail-out, 2026-12-07): the Lab face's own ladder and
       // situations tables (LAB_LADDER_TARGET_TABLE, LAB_SITUATION_ROWS), not flood's (was: lab: []).
       lab: ["ladder", "situations"],
