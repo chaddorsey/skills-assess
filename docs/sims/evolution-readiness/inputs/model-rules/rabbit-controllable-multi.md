@@ -48,3 +48,21 @@ env           = require 'environments/grass-field'
                      "If you'd like to try again, click Reset.")
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/rabbit-controllable-multi.coffee lines=140-141
+      if t isnt 0 and t % 10 is 0 and not createdRabbitThisCycle
+        @addRabbit()
+```
+
+```coffee path=vendor.js lines=35574-35580
+  BasicAnimal.prototype._eatPrey = function(agent) {
+    var currEnergy, food;
+    food = agent.get('food');
+    currEnergy = this.get('energy');
+    this.set('energy', Math.min(this.get('max energy'), currEnergy + food));
+    agent.die();
+    this._hasEatenOnce = true;
+```

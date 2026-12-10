@@ -60,3 +60,19 @@ env           = require 'environments/desert'
       toolButtons: []
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/grass-rabbits-variation.coffee lines=25-25
+      addOrganismButtons: [
+```
+
+```coffee path=interactives/environments/desert.coffee lines=21-22
+    trait = new Trait({name: 'roots', possibleValues: [agent.get('size')]})
+    agent.set 'prey', [{name: 'fast plants', traits: [trait]}]
+```
+
+```coffee path=interactives/models/grass-rabbits-variation.coffee lines=70-70
+    @_addAgent(@rabbitSpecies, [["size", 3], ["is immortal", true], ["age", 50], ["max offspring", 0], ["vision distance", 800], ["eating distance", 30], ["metabolism", 20]])
+```

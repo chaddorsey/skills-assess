@@ -101,3 +101,40 @@ env          = require 'environments/sunlight-mountain'
                   @showMessage "Congratulations! The mountains grew slowly and the plants had time to evolve.\n Take a Snapshot to help answer the question.\nThen click reset and try changing the environment quickly. What do you think will happen?"
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/mountain-sunlight-variation.coffee lines=136-138
+          if successful && (allExtinct || willAnyoneSurvive)
+            # case 2
+            @showMessage "The plants went extinct. Why did the plants go\nextinct when the mountains changed quickly?"
+```
+
+```coffee path=interactives/models/mountain-sunlight-variation.coffee lines=34-34
+    plantSpecies.defs.CHANCE_OF_MUTATION = 0.21
+```
+
+```coffee path=vendor.js lines=35248-35254
+  Agent.prototype._mutate = function() {
+    var currentVal, mutatedVal, trait, _i, _len, _ref, _results;
+    _ref = this.species.traits;
+    _results = [];
+    for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+      trait = _ref[_i];
+      if (trait.mutatable && Math.random() < this.species.defs.CHANCE_OF_MUTATION) {
+```
+
+```coffee path=interactives/environments/sunlight-mountain.coffee lines=18-18
+    env.set col, row, "sunlight", 6
+```
+
+```coffee path=vendor.js lines=35239-35245
+  Agent.prototype._clone = function() {
+    var clone, prop;
+    clone = this.species.createAgent();
+    for (prop in this._props) {
+      clone.set(prop, this._props[prop]);
+    }
+    return clone;
+```

@@ -1,7 +1,118 @@
 {
- "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: learning points with no statement, and what to do. Plan 023 unit EC5. Empty-but-valid since unit EC2, which registered the curriculum's shape. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
+ "_about": "Plan 023 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md), Evolution Readiness: what the claim records leave open, listed for the owner (never the wording of a new statement). Plan 023, unit EC5. PROPOSED (plan 023 D3): nothing here is approved by the owner; every member that reads it is in the curriculum's `drafts`.",
  "status": "PROPOSED",
  "sim": "evolution-readiness",
+ "claims": "docs/pedagogy/store/authored/claims-evo.json",
  "reviewed_by_owner": false,
- "gaps": []
+ "gaps": [
+  {
+   "id": "GAP-E-01",
+   "kind": "about-group",
+   "missing": "Five statements make no claim about how the model behaves (how to compare, how many hunts, what a graph shows). They are about entries, with no reveal and no claim kind.",
+   "evidence": {
+    "statements": [
+     "ST-E-003",
+     "ST-E-009",
+     "ST-E-025",
+     "ST-E-044",
+     "ST-E-050"
+    ]
+   },
+   "authoring": "None needed for the map. The owner may want claims on method later (plan 012 kept them apart too).",
+   "wouldNeed": 0,
+   "recommendation": {
+    "mark": "later",
+    "why": "Method statements are posed as statements; the claims map does not need them."
+   },
+   "owner": null
+  },
+  {
+   "id": "GAP-E-02",
+   "kind": "no-claim",
+   "missing": "Learning points whose statements are all about entries, so no claim record stands on them.",
+   "evidence": {
+    "learningPoints": [
+     "LP-E-P1",
+     "LP-E-P2"
+    ]
+   },
+   "authoring": "A claim about the model on each, if the owner wants one (for example what a page's graph counts, tied to a rule).",
+   "wouldNeed": 2,
+   "recommendation": {
+    "mark": "later",
+    "why": "Both are method and representation points; the statements already pose them."
+   },
+   "owner": null
+  },
+  {
+   "id": "GAP-E-03",
+   "kind": "model-limits",
+   "missing": "Claims settled in the model where the model fakes the mechanism (BG9): the hawk's coin flip, the steered rabbit's scripted death, brown rabbits the model adds itself, hidden population controls.",
+   "evidence": {
+    "statements": [
+     "ST-E-028",
+     "ST-E-042",
+     "ST-E-043",
+     "ST-E-045",
+     "ST-E-046",
+     "ST-E-047"
+    ]
+   },
+   "authoring": "None: each carries the flag model-mechanism-differs for the owner to keep, reword or drop.",
+   "wouldNeed": 0,
+   "recommendation": {
+    "mark": "later",
+    "why": "Truth is the model's (BG9); whether a fake mechanism is acceptable for fourth graders is the owner's call."
+   },
+   "owner": null
+  },
+  {
+   "id": "GAP-E-04",
+   "kind": "layer-2",
+   "missing": "Reveal entries that need the model's state (counts, which plants flower) to be read from the record; until plan 022 ER3 commits the record shape they are read only from the synthetic states of EC7.",
+   "evidence": {
+    "statements": [
+     "ST-E-001",
+     "ST-E-002",
+     "ST-E-004",
+     "ST-E-005",
+     "ST-E-006",
+     "ST-E-007",
+     "ST-E-008",
+     "ST-E-010",
+     "ST-E-011",
+     "ST-E-012",
+     "ST-E-018",
+     "ST-E-019",
+     "ST-E-020",
+     "ST-E-022",
+     "ST-E-023",
+     "ST-E-024",
+     "ST-E-027",
+     "ST-E-029",
+     "ST-E-030",
+     "ST-E-031",
+     "ST-E-033",
+     "ST-E-034",
+     "ST-E-035",
+     "ST-E-036",
+     "ST-E-037",
+     "ST-E-039",
+     "ST-E-040",
+     "ST-E-045",
+     "ST-E-046",
+     "ST-E-047",
+     "ST-E-048",
+     "ST-E-049"
+    ]
+   },
+   "authoring": "None in the stores: facts/state-read.ts stateOfEntry maps the real record once ER3 is merged.",
+   "wouldNeed": 0,
+   "recommendation": {
+    "mark": "later",
+    "why": "Waits on plan 022 ER3 (plan 023 section 6.4)."
+   },
+   "owner": null
+  }
+ ]
 }

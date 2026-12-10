@@ -681,6 +681,98 @@ export function renderSheet(doc, ctx) {
   return L.join('\n');
 }
 
+// ---- Plan 023, unit EC5: Evolution Readiness (new; the code above is unchanged) ------------------------------------
+// dependencies-evo.json: the learning-point edges of knowledge-edges-evo.json (inferred at EC3) carried down to the
+// first claim record on each node (deriveEvoEdges), every one `order-only` (no inferred edge gates anything before the
+// owner reviews it), and one experience, EXP-E-ran (claims/experiences.ts ER_READERS: a closed run).
+export const EVO_DEPS = { sim: 'evolution-readiness', short: 'evo', name: 'Evolution Readiness', deps: 'docs/pedagogy/store/authored/dependencies-evo.json', claims: 'docs/pedagogy/store/authored/claims-evo.json', knowledgeEdges: 'docs/pedagogy/store/authored/knowledge-edges-evo.json', sheet: 'docs/pedagogy/review/dependencies-evo.md' };
+export const EVO_EXPERIENCES = ['EXP-E-ran'];
+
+export function deriveEvoEdges(kEdges, claims) {
+  const first = (node) => claims.find((c) => c.node === node)?.id ?? null;
+  const edges = [], notPushedDown = [];
+  for (const k of kEdges) {
+    const lpEdge = `${k.from} requires ${k.to}`;
+    const from = first(k.from), to = first(k.to);
+    if (!from || !to) { notPushedDown.push({ lpEdge, why: `${!from ? k.from : k.to} has no claim record (its statements are about entries)` }); continue; }
+    edges.push({ id: `DE-E-${String(edges.length + 1).padStart(2, '0')}`, from, to, lpEdge });
+  }
+  return { edges, notPushedDown };
+}
+
+export function loadEvoContext(readFile = readRoot) {
+  const json = (f) => JSON.parse(readFile(f));
+  const contract = readFile('packages/contracts/src/sims/evolution-readiness.ts');
+  return {
+    claims: json(EVO_DEPS.claims).claims,
+    kEdges: json(EVO_DEPS.knowledgeEdges).edges,
+    events: arrayStrings(constBody(contract, 'ER_EVENTS')),
+    readers: readFile('apps/activity/src/claims/experiences.ts'),
+  };
+}
+
+export function checkEvoDependencies(doc, ctx) {
+  const errs = [];
+  const e = (m) => errs.push(`G4 evo: ${m}`);
+  if (doc.status !== 'PROPOSED') e(`status is ${JSON.stringify(doc.status)}, not PROPOSED`);
+  if (doc.reviewed_by_owner !== false) e('reviewed_by_owner is not false');
+  const ids = new Set(ctx.claims.map((c) => c.id));
+  const exp = doc.experiences ?? [];
+  if (JSON.stringify(exp.map((x) => x.id)) !== JSON.stringify(EVO_EXPERIENCES)) e(`experiences are ${exp.map((x) => x.id).join(', ')}, not ${EVO_EXPERIENCES.join(', ')}`);
+  for (const x of exp) {
+    if (!DETECTABLE.includes(x.detectable)) e(`${x.id} detectable ${JSON.stringify(x.detectable)} is not one of ${DETECTABLE.join(', ')}`);
+    if (x.detectable === 'today' && !ctx.readers.includes(`"${x.id}"`)) e(`${x.id} is detectable today but claims/experiences.ts has no reader for it`);
+    for (const s of x.shownBy ?? []) {
+      if (!SHOWN_BY_KINDS.includes(s.kind)) e(`${x.id} shownBy kind ${s.kind} is not one of ${SHOWN_BY_KINDS.join(', ')}`);
+      if (s.kind === 'event' && !ctx.events.includes(s.name)) e(`${x.id} shownBy event ${s.name} is not in ER_EVENTS`);
+    }
+  }
+  const want = deriveEvoEdges(ctx.kEdges, ctx.claims);
+  const got = (doc.edges ?? []).map((x) => ({ id: x.id, from: x.from, to: x.to, lpEdge: x.pushedDown?.lpEdge }));
+  if (JSON.stringify(got) !== JSON.stringify(want.edges)) e(`the edges are not the learning-point edges carried to the first claim on each node (deriveEvoEdges: ${want.edges.length})`);
+  if (JSON.stringify(doc.notPushedDown ?? []) !== JSON.stringify(want.notPushedDown)) e('notPushedDown is not what deriveEvoEdges leaves out');
+  if (JSON.stringify(doc.learningPointEdges ?? []) !== JSON.stringify(ctx.kEdges.map((k) => `${k.from} requires ${k.to}`))) e('learningPointEdges differ from knowledge-edges-evo.json');
+  for (const x of doc.edges ?? []) {
+    if (!ids.has(x.from) || !ids.has(x.to)) e(`${x.id}: an end is not a claim record`);
+    if (!KINDS.includes(x.kind)) e(`${x.id} kind ${x.kind} is not one of ${KINDS.join(', ')}`);
+    if (!BASES.includes(x.basis)) e(`${x.id} basis ${x.basis} is not one of ${BASES.join(', ')}`);
+    if (x.strength !== 'order-only') e(`${x.id} strength is ${x.strength}: every Evolution Readiness edge is order-only until the owner reviews it`);
+    if (typeof x.reasoning !== 'string' || !x.reasoning.trim()) e(`${x.id} has no reasoning`);
+  }
+  for (const k of ['skills', 'anyOf', 'prerequisites', 'needs']) if ((doc[k] ?? []).length) e(`${k} is not empty (nothing of the kind is authored for Evolution Readiness)`);
+  const cyc = findCycle(doc.edges ?? [], (id) => ids.has(id));
+  if (cyc) e(`cycle among requires edges: ${cyc.join(' -> ')}`);
+  for (const s of strings(doc)) for (const w of FORBIDDEN) if (new RegExp(`\\b${w}\\b`, 'i').test(s)) e(`forbidden word "${w}" in "${s.slice(0, 60)}"`);
+  return errs;
+}
+
+export function renderEvoSheet(doc, ctx) {
+  const L = [];
+  L.push('# Evolution Readiness: which claims come before which (plan 023, unit EC5)');
+  L.push('');
+  L.push(`GENERATED by \`node scripts/pedagogy-dependencies.mjs\` from \`${EVO_DEPS.deps}\`. Do not edit except the \`Owner:\` lines.`);
+  L.push('');
+  L.push('**PROPOSED, NOT APPROVED (plan 023 D3).** Every edge is inferred and order-only: none gates anything. Each is a');
+  L.push('learning-point edge of `knowledge-edges-evo.json` carried to the first claim record on each node.');
+  L.push('');
+  L.push('## Experiences');
+  L.push('');
+  for (const x of doc.experiences) L.push(`- ${x.id} (${x.detectable}): ${x.plain}. Shown by ${x.shownBy.map((s) => `${s.kind} ${s.name}`).join(', ')}. ${x.note ?? ''}`.trimEnd());
+  L.push('');
+  L.push('## Edges');
+  L.push('');
+  L.push('| Id | Claim | Comes after | From the edge | Owner: keep order-only \\| make requires \\| drop |');
+  L.push('|---|---|---|---|---|');
+  for (const x of doc.edges) L.push(`| ${x.id} | ${x.from} | ${x.to} | ${x.pushedDown.lpEdge} | |`);
+  L.push('');
+  L.push('## Learning-point edges not carried down');
+  L.push('');
+  for (const x of doc.notPushedDown) L.push(`- ${x.lpEdge}: ${x.why}.`);
+  if (!doc.notPushedDown.length) L.push('None.');
+  L.push('');
+  return L.join('\n');
+}
+
 export function run({ check = false, readFile = readRoot, write = true, outDir = null } = {}) {
   const errs = [], sheets = {};
   for (const sim of Object.keys(DEP_SIMS)) {
@@ -690,9 +782,17 @@ export function run({ check = false, readFile = readRoot, write = true, outDir =
     errs.push(...checkDependencies(doc, ctx));
     if (!check) sheets[sim] = renderSheet(doc, ctx);
   }
+  // Plan 023, unit EC5: Evolution Readiness's dependencies and sheet.
+  {
+    const ctx = loadEvoContext(readFile);
+    const doc = JSON.parse(readFile(EVO_DEPS.deps));
+    errs.push(...checkEvoDependencies(doc, ctx));
+    if (!check) sheets[EVO_DEPS.sim] = renderEvoSheet(doc, ctx);
+  }
   if (check || errs.length) return { errs, sheets };
   if (write) for (const [sim, md] of Object.entries(sheets)) {
-    const out = outDir ? path.join(outDir, path.basename(DEP_SIMS[sim].sheet)) : path.join(ROOT, DEP_SIMS[sim].sheet);
+    const sheet = sim === EVO_DEPS.sim ? EVO_DEPS.sheet : DEP_SIMS[sim].sheet;
+    const out = outDir ? path.join(outDir, path.basename(sheet)) : path.join(ROOT, sheet);
     mkdirSync(path.dirname(out), { recursive: true });
     writeFileSync(out, md);
   }
@@ -704,5 +804,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { errs } = run({ check });
   for (const x of errs) console.error(x);
   if (errs.length) { console.error(`${errs.length} problem(s)`); process.exit(1); }
-  console.log(check ? 'pedagogy-dependencies: check passed' : `pedagogy-dependencies: wrote ${Object.values(DEP_SIMS).map((s) => s.sheet).join(', ')}`);
+  console.log(check ? 'pedagogy-dependencies: check passed' : `pedagogy-dependencies: wrote ${[...Object.values(DEP_SIMS).map((s) => s.sheet), EVO_DEPS.sheet].join(', ')}`);
 }

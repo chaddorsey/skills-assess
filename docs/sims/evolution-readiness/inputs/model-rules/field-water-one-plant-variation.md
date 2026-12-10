@@ -56,3 +56,16 @@ env          = require 'environments/water-field'
       ]
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/field-water-one-plant-variation.coffee lines=17-17
+    plantSpecies.defs.CHANCE_OF_MUTATION = 0.3
+```
+
+```coffee path=interactives/environments/water-field.coffee lines=24-26
+    size     = agent.get 'root size'
+    water    = agent.get 'water'
+    diff = Math.abs(size - (water*10))
+```

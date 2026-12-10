@@ -452,6 +452,178 @@ export function renderSheet(doc, ctx) {
   return L.join('\n');
 }
 
+// ---- Plan 023, unit EC5: Evolution Readiness (new; wildfire's and flood's code above is unchanged) -------------------
+// One claim record per statement of EVO_PROPOSED_STATEMENTS (packages/contracts/src/statements/evolution.ts), or an
+// `about` entry with claim-kinds.json's label. Nothing is approved (plan 023 D3), so the statements are the PROPOSED
+// table's, not an approved list. Truth is settled in the model (D16) by a quotation of a saved input: every true or
+// false record has an evidence item with `settles: "model"` whose `quote` occurs in its `file`, a file under
+// docs/sims/evolution-readiness/inputs/ or fixtures/evolution-readiness/; an "unknown" record's evidence all says
+// `settles: "model-cannot-show"`. Vocabulary: ER_SETTING_IDS (facts/settings.ts), ER_VERDICT_OUTCOMES (facts/verdicts.ts)
+// and ER_STATE_OUTCOMES (facts/state-read.ts), read from the code.
+export const EVO_CLAIMS = {
+  sim: 'evolution-readiness', short: 'evo', name: 'Evolution Readiness',
+  claims: 'docs/pedagogy/store/authored/claims-evo.json',
+  table: 'packages/contracts/src/statements/evolution.ts',
+  sheet: 'docs/pedagogy/review/claims-evo.md',
+};
+export const EVO_EVIDENCE_DIRS = ['docs/sims/evolution-readiness/inputs/', 'fixtures/evolution-readiness/'];
+// Plan 023 BG9: the claims settled in the model where the model fakes the mechanism (docs/completion/023-EC4.md, the
+// BG9 rows; ST-E-044 is an about entry since EC5). Each must carry the flag `model-mechanism-differs`.
+export const EVO_BG9 = ['ST-E-028', 'ST-E-042', 'ST-E-043', 'ST-E-045', 'ST-E-046', 'ST-E-047'];
+export const EVO_BG9_FLAG = 'model-mechanism-differs';
+const ER_DIR = 'apps/activity/src/sims/evolution-readiness/facts/';
+
+export function evoVocabularyOf(readFile = readRoot) {
+  const settings = arrayStrings(constBody(readFile(`${ER_DIR}settings.ts`), 'ER_SETTING_IDS'));
+  const outcomes = [...arrayStrings(constBody(readFile(`${ER_DIR}verdicts.ts`), 'ER_VERDICT_OUTCOMES')), ...arrayStrings(constBody(readFile(`${ER_DIR}state-read.ts`), 'ER_STATE_OUTCOMES'))];
+  return { settings, outcomes };
+}
+
+export function loadEvoContext(readFile = readRoot) {
+  const json = (f) => JSON.parse(readFile(f));
+  return {
+    table: tableRows(readFile(EVO_CLAIMS.table)),
+    claimKinds: json('docs/pedagogy/store/authored/claim-kinds.json'),
+    misconceptions: json('docs/pedagogy/store/misconceptions.json'),
+    knowledge: json('docs/pedagogy/store/knowledge.json'),
+    lesson: json('docs/pedagogy/store/lesson.json'),
+    vocab: evoVocabularyOf(readFile),
+    readFile: (f) => { try { return readFile(f); } catch { return null; } },
+  };
+}
+
+export function checkEvoClaims(doc, ctx) {
+  const errs = [];
+  const e = (m) => errs.push(`G1 evo: ${m}`);
+  if (doc.status !== 'PROPOSED') e(`status is ${JSON.stringify(doc.status)}, not PROPOSED`);
+  if (doc.sim !== EVO_CLAIMS.sim) e(`sim is ${JSON.stringify(doc.sim)}`);
+  if (doc.reviewed_by_owner !== false) e('reviewed_by_owner is not false');
+  const claims = doc.claims ?? [], about = doc.about ?? [];
+  const ids = [...claims, ...about].map((r) => r.id);
+  for (const id of ctx.table.keys()) {
+    const n = ids.filter((x) => x === id).length;
+    if (n !== 1) e(`${id} appears ${n} times among claims and about (once each)`);
+  }
+  for (const id of ids) if (!ctx.table.has(id)) e(`${id} is not a statement of EVO_PROPOSED_STATEMENTS`);
+  const lps = new Set(ctx.lesson.learning_points.filter((l) => l.module === 'evolution-readiness').map((l) => l.id));
+  const comp = (node) => ctx.misconceptions.edges.filter((x) => x.from === node && x.type === 'competes-with').map((x) => x.to);
+  const onNode = (node) => [...ctx.table.values()].filter((r) => r.nodeId === node).map((r) => r.id);
+  const claimIds = new Set(claims.map((r) => r.id));
+  const flagsUsed = Object.keys(doc.flagsUsed ?? {});
+  const disagreements = new Set((doc.disagreementsWithEC4 ?? []).map((d) => d.id));
+  const inDirs = (f) => typeof f === 'string' && EVO_EVIDENCE_DIRS.some((d) => f.startsWith(d));
+  for (const r of claims) {
+    const id = r.id, row = ctx.table.get(id);
+    if (!row) continue;
+    if (r.node !== row.nodeId || r.nodeKind !== row.nodeKind) e(`${id} node ${r.node} (${r.nodeKind}) differs from the table's ${row.nodeId} (${row.nodeKind})`);
+    const ck = ctx.claimKinds.classified[id];
+    if (!ck) e(`${id} has no claim kind in claim-kinds.json classified`);
+    else if (r.claimKind !== ck.kind) e(`${id} claimKind ${r.claimKind} differs from claim-kinds.json (${ck.kind})`);
+    if (!lps.has(r.learningPoint)) e(`${id} learningPoint ${r.learningPoint} is not an Evolution Readiness learning point`);
+    if (r.nodeKind === 'knowledge' && r.node !== `K-${r.learningPoint}`) e(`${id} learningPoint ${r.learningPoint} is not its node's (${r.node})`);
+    if (r.nodeKind === 'misconception' && !comp(r.node).includes(`K-${r.learningPoint}`)) e(`${id} learningPoint ${r.learningPoint} is not one of a node ${r.node} competes with`);
+    if (JSON.stringify(r.pages) !== JSON.stringify(row.pages)) e(`${id} pages ${JSON.stringify(r.pages)} differ from the table's ${JSON.stringify(row.pages)}`);
+    const rel = r.relation ?? {};
+    for (const c of rel.causes ?? ['(no causes list)']) if (!ctx.vocab.settings.includes(c)) e(`${id} cause "${c}" is not in ER_SETTING_IDS`);
+    if (rel.outcome !== null && !ctx.vocab.outcomes.includes(rel.outcome)) e(`${id} outcome "${rel.outcome}" is not an Evolution Readiness outcome`);
+    if (rel.direction !== null && !DIRECTIONS.includes(rel.direction)) e(`${id} direction "${rel.direction}" is not one of ${DIRECTIONS.join(', ')}`);
+    if (rel.condition !== null && (typeof rel.condition !== 'object' || typeof rel.condition.text !== 'string' || (rel.condition.variable !== null && !ctx.vocab.settings.includes(rel.condition.variable)))) e(`${id} condition is not null or { variable: null | a setting, text }`);
+    if (typeof rel.plain !== 'string' || !rel.plain.trim()) e(`${id} relation has no plain words`);
+    if (!TRUTH.includes(r.trueInModel)) e(`${id} trueInModel ${JSON.stringify(r.trueInModel)} is not true, false or "unknown"`);
+    const ev = r.truth?.evidence ?? [];
+    if (r.trueInModel === true || r.trueInModel === false) {
+      const settling = ev.filter((x) => x.settles === 'model');
+      if (!settling.length) e(`${id} is ${r.trueInModel} with no evidence item settles "model"`);
+      for (const x of settling) {
+        if (!inDirs(x.file)) { e(`${id} evidence file ${JSON.stringify(x.file)} is not under ${EVO_EVIDENCE_DIRS.join(' or ')}`); continue; }
+        const text = ctx.readFile(x.file);
+        if (text === null) e(`${id} evidence file ${x.file} does not exist`);
+        else if (typeof x.quote !== 'string' || !x.quote.trim() || !text.includes(x.quote)) e(`${id} evidence quote ${JSON.stringify(x.quote)} is not in ${x.file}`);
+      }
+      const agrees = r.nodeKind === 'knowledge' ? r.trueInModel === true : r.trueInModel === false;
+      if (!agrees && !disagreements.has(id)) e(`${id} is ${r.trueInModel} on a ${r.nodeKind} node and is not listed in disagreementsWithEC4`);
+    } else if (r.trueInModel === 'unknown') {
+      if (!ev.length || ev.some((x) => x.settles !== 'model-cannot-show')) e(`${id} is "unknown": every evidence item must say settles "model-cannot-show"`);
+    }
+    for (const x of ev) if (!SETTLES.includes(x.settles)) e(`${id} evidence settles ${JSON.stringify(x.settles)} is not one of ${SETTLES.join(', ')}`);
+    for (const f of r.flags ?? []) if (!flagsUsed.includes(f)) e(`${id} flag "${f}" is not explained in flagsUsed`);
+    if (EVO_BG9.includes(id) && !(r.flags ?? []).includes(EVO_BG9_FLAG)) e(`${id} is a BG9 claim without the flag ${EVO_BG9_FLAG}`);
+    if (r.nodeKind === 'misconception') {
+      const c = r.counterpart;
+      const want = comp(r.node);
+      if (!c) e(`${id} misconception has no counterpart`);
+      else {
+        const got = (c.competesWith ?? []).map((x) => x.node);
+        if (JSON.stringify(got) !== JSON.stringify(want)) e(`${id} counterpart.competesWith ${got.join(', ')} differs from misconceptions.json (${want.join(', ')})`);
+        for (const x of c.competesWith ?? []) if (JSON.stringify(x.statementsOnNode) !== JSON.stringify(onNode(x.node))) e(`${id} statementsOnNode of ${x.node} differs from the table`);
+        if (!(c.statements ?? []).length) e(`${id} names no counterpart statement`);
+        for (const s of c.statements ?? []) {
+          if (!claimIds.has(s.id)) e(`${id} counterpart ${s.id} is not a claim record`);
+          else if (ctx.table.get(s.id).nodeKind !== 'knowledge') e(`${id} counterpart ${s.id} is not on a knowledge node`);
+          else if (s.onCompetingNode !== want.includes(ctx.table.get(s.id).nodeId)) e(`${id} counterpart ${s.id} onCompetingNode is not what misconceptions.json says`);
+          if (typeof s.why !== 'string' || !s.why.trim()) e(`${id} counterpart ${s.id} has no why`);
+        }
+      }
+    } else if (r.counterpart !== null) e(`${id} is on a knowledge node; counterpart must be null`);
+    if (r.reviewed_by_owner !== false) e(`${id} reviewed_by_owner is not false`);
+  }
+  for (const a of about) {
+    const u = ctx.claimKinds.unclassified[a.id];
+    if (!u) e(`${a.id} is an about entry with no claim-kinds.json unclassified entry`);
+    else if (a.about !== u.about) e(`${a.id} about "${a.about}" differs from claim-kinds.json (${u.about})`);
+    if (ctx.claimKinds.classified[a.id]) e(`${a.id} is an about entry but claim-kinds.json classifies it`);
+    if (a.reviewed_by_owner !== false) e(`${a.id} reviewed_by_owner is not false`);
+  }
+  for (const s of strings(doc)) for (const w of FORBIDDEN) if (new RegExp(`\\b${w}\\b`, 'i').test(s)) e(`forbidden word "${w}" in "${s.slice(0, 60)}"`);
+  return errs;
+}
+
+export function renderEvoSheet(doc, ctx) {
+  const lpText = new Map(ctx.lesson.learning_points.map((l) => [l.id, l.text]));
+  const L = [];
+  L.push('# Evolution Readiness: claim records for review (plan 023, unit EC5)');
+  L.push('');
+  L.push(`GENERATED by \`node scripts/pedagogy-claims.mjs\` from \`${EVO_CLAIMS.claims}\` and the PROPOSED statement table`);
+  L.push(`\`${EVO_CLAIMS.table}\`. Do not edit except the \`Owner:\` lines.`);
+  L.push('');
+  L.push('**PROPOSED, NOT APPROVED (plan 023 D3).** Every record was drafted by an agent; none is reviewed by the owner.');
+  L.push('Truth is the model\'s, read in the pinned source and quoted from a saved input (D16); nothing was run.');
+  L.push('Records flagged `model-mechanism-differs` hold in the model only because the model fakes the mechanism (BG9).');
+  L.push('');
+  const byLp = new Map();
+  for (const r of doc.claims) byLp.set(r.learningPoint, [...(byLp.get(r.learningPoint) ?? []), r]);
+  for (const lp of [...byLp.keys()].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) {
+    L.push(`## ${lp}: ${lpText.get(lp) ?? ''}`);
+    L.push('');
+    for (const r of byLp.get(lp)) {
+      const row = ctx.table.get(r.id);
+      L.push(`### ${r.id} (${r.nodeKind}, ${r.claimKind})`);
+      L.push('');
+      L.push(`> ${row?.words ?? ''}`);
+      L.push('');
+      L.push(`- Node: ${r.node}. Pages: ${r.pages.join(', ')}.`);
+      L.push(`- Relation: ${r.relation.plain} Causes: ${r.relation.causes.length ? r.relation.causes.map(fmtVar).join(', ') : 'none named'}; outcome: ${r.relation.outcome ? fmtVar(r.relation.outcome) : 'none named'}; direction: ${r.relation.direction ?? 'none'}${r.relation.condition ? `; condition: ${r.relation.condition.text}` : ''}.`);
+      for (const n of r.relation.notes ?? []) L.push(`  - ${n}`);
+      L.push(`- True in the model: **${truthWord(r.trueInModel)}**. Evidence:`);
+      for (const x of r.truth.evidence) L.push(`  - \`${x.quote}\` (${x.file}${x.clone ? `; ${x.clone}` : ''})${x.note ? ` ${x.note}` : ''}`);
+      if (r.counterpart) for (const s of r.counterpart.statements) L.push(`- Counterpart: ${s.id}. ${s.why}`);
+      for (const f of r.flags) L.push(`- **Flag:** ${f}`);
+      L.push('- Owner: approve | change:');
+      L.push('');
+    }
+  }
+  L.push('## The "about" statements (not claims)');
+  L.push('');
+  L.push('Statements with no claim kind: they say how to find something out or what a representation shows, not how the');
+  L.push('model behaves. The label is `claim-kinds.json`\'s `unclassified.<id>.about`.');
+  L.push('');
+  L.push('| Id | About | Node | Wording | Owner: approve \\| change: |');
+  L.push('|---|---|---|---|---|');
+  for (const a of doc.about) L.push(`| ${a.id} | ${a.about} | ${a.node} | ${ctx.table.get(a.id)?.words.replace(/\|/g, '\\|') ?? ''} | |`);
+  L.push('');
+  return L.join('\n');
+}
+
 export function run({ check = false, readFile = readRoot, write = true, outDir = null } = {}) {
   const errs = [], sheets = {};
   for (const sim of Object.keys(SIMS)) {
@@ -460,9 +632,17 @@ export function run({ check = false, readFile = readRoot, write = true, outDir =
     errs.push(...checkClaims(doc, ctx));
     if (!check) sheets[sim] = renderSheet(doc, ctx);
   }
+  // Plan 023, unit EC5: Evolution Readiness's claim records and sheet.
+  {
+    const ctx = loadEvoContext(readFile);
+    const doc = JSON.parse(readFile(EVO_CLAIMS.claims));
+    errs.push(...checkEvoClaims(doc, ctx));
+    if (!check) sheets[EVO_CLAIMS.sim] = renderEvoSheet(doc, ctx);
+  }
   if (check || errs.length) return { errs, sheets };
   if (write) for (const [sim, md] of Object.entries(sheets)) {
-    const out = outDir ? path.join(outDir, path.basename(SIMS[sim].sheet)) : path.join(ROOT, SIMS[sim].sheet);
+    const sheet = sim === EVO_CLAIMS.sim ? EVO_CLAIMS.sheet : SIMS[sim].sheet;
+    const out = outDir ? path.join(outDir, path.basename(sheet)) : path.join(ROOT, sheet);
     mkdirSync(path.dirname(out), { recursive: true });
     writeFileSync(out, md);
   }
@@ -474,5 +654,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { errs } = run({ check });
   for (const x of errs) console.error(x);
   if (errs.length) { console.error(`${errs.length} problem(s)`); process.exit(1); }
-  console.log(check ? 'pedagogy-claims: check passed' : `pedagogy-claims: wrote ${Object.values(SIMS).map((s) => s.sheet).join(', ')}`);
+  console.log(check ? 'pedagogy-claims: check passed' : `pedagogy-claims: wrote ${[...Object.values(SIMS).map((s) => s.sheet), EVO_CLAIMS.sheet].join(', ')}`);
 }

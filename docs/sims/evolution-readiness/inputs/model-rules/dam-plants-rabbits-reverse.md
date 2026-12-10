@@ -46,3 +46,18 @@ env           = require 'environments/dam'
     newPlant.set("growth rate", 0.04)
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/dam-plants-rabbits-reverse.coffee lines=195-195
+        @env.setBarriers []
+```
+
+```coffee path=interactives/models/dam-plants-rabbits-reverse.coffee lines=233-233
+      waterLevel = Math.min(10, year)
+```
+
+```coffee path=interactives/species/fast-plants-roots.coffee lines=17-17
+      new Trait {name: "max offspring distance", default: 200 }
+```

@@ -124,3 +124,28 @@ env           = require 'environments/snow'
       @setProperty(allPlants, 'growth rate', 0.0005)
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/species/white-brown-rabbits.coffee lines=13-13
+      CHANCE_OF_MUTATION: 0
+```
+
+```coffee path=interactives/models/hawk-rabbit-evolution.coffee lines=187-188
+      # faking here
+      color = if @brownness > 0.5 then "brown" else "white"
+```
+
+```coffee path=interactives/models/hawk-rabbit-evolution.coffee lines=71-71
+            agent.set 'chance of being seen', (0.6 - (@brownness*0.6))
+```
+
+```coffee path=vendor.js lines=35805-35805
+        if (opts.camo && agent instanceof BasicAnimal && ExtMath.randomFloat() > agent.get('chance of being seen')) {
+```
+
+```coffee path=interactives/models/hawk-rabbit-evolution.coffee lines=225-226
+    if numHawks < 3 and @numRabbits > 0
+      @setProperty(allHawks, "is immortal", true)
+```

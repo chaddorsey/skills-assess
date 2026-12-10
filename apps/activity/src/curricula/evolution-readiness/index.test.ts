@@ -89,11 +89,13 @@ describe("the curriculum (plan 023 D1, D3, D11, D14)", () => {
     expect(parts.statements!.ids).toEqual(parts.statements!.table.map((s) => s.id));
   });
 
-  it("CURRICULA holds five entries, Evolution Readiness's before the Lab's face; it is no claims map's curriculum yet", () => {
+  // Plan 023, unit EC5 (BG12; the claims member it adds): was "…; it is no claims map's curriculum yet" with
+  // `expect(curriculumOfClaimsSim("evolution-readiness")).toBeNull()`.
+  it("CURRICULA holds five entries, Evolution Readiness's before the Lab's face; since EC5 it is the evolution-readiness claims map's curriculum", () => {
     expect(CURRICULA).toHaveLength(5);
     expect(CURRICULA.indexOf(erCurriculum)).toBe(3);
     expect(CURRICULA.at(-1)!.id).toBe("geo-flood-678");
-    expect(curriculumOfClaimsSim("evolution-readiness")).toBeNull();
+    expect(curriculumOfClaimsSim("evolution-readiness")).toBe(erCurriculum);
   });
 
   it("the simulation does not name it until EC9: curriculumOf('evolution-readiness') is null", () => {

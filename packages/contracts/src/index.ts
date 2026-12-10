@@ -80,6 +80,9 @@ export * from "./claims/claim-kinds";
 export * from "./sims/evolution-readiness-page-table";
 export * from "./statements/evolution";
 export * from "./statements/questions-evo";
+// Plan 023, unit EC5: Evolution Readiness's claims map and paths (generated; PROPOSED, read only with drafts=1).
+export * from "./claims/claim-map-evo";
+export * from "./claims/claim-paths-evo";
 // Plan 023, unit EC8: Evolution Readiness's interface wording rows and its question keyword table (generated; PROPOSED).
 export * from "./statements/scaffold-words-evo";
 export * from "./statements/question-variables-evo";

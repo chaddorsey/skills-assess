@@ -62,3 +62,10 @@ env           = require 'environments/snow'
             @showMessage "Take a picture of the graph. Then continue on."
 ```
 
+## Lines the claim records quote (plan 023, unit EC5; BG26)
+
+Each block below is a quotation a claim record of `docs/pedagogy/store/authored/claims-evo.json` names in its evidence (plan 023 D16). Paths are relative to `upstream/evolution-readiness/`; `vendor.js` is the library, quoted in this fence format although it is JavaScript.
+
+```coffee path=interactives/models/hawk-controllable.coffee lines=171-171
+        if color is 'brown' or ExtMath.flip() is 1
+```
