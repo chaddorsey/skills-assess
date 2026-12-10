@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { MixedRuleSetsError, assembleReport, readCtRuleSet, ruleSetLabel, type CtRuleSet } from "@hazbot/reporting";
 import { repositoryFixtureInputs, ruleSetFile } from "./fixtures";
+import { erStreamFiles, erStreamRecord } from "../../curricula/evolution-readiness/streams.testkit"; // Plan 023, unit EC10 (no old line)
 import { formatReplay, replay, shortItemId } from "./replay";
 
 const rules = (v: 1 | 2): CtRuleSet => readCtRuleSet(JSON.parse(readFileSync(ruleSetFile(v), "utf8")));
@@ -69,6 +70,22 @@ describe("the replay over the repository's record fixtures", () => {
     expect(() => assembleReport({ records: one.records.map((r) => r.record), items: one.report.items, ratings: mixed })).toThrow(MixedRuleSetsError);
     // Within a replay, every rating is of its one rule set.
     for (const r of [one, two]) for (const x of r.records.flatMap((y) => y.ratings)) expect(x.ruleSet.version).toBe(r.ruleSet.version);
+  });
+
+  // Plan 023, unit EC10 (the named row; no old line): EXTRACTORS has the Evolution Readiness key. A replay of such a
+  // record gets past the extractor table (a simulation with none fails there); it then stops at OFFERS, which section 7
+  // leaves without the key (docs/completion/023-EC10.md).
+  it("has an extractor for evolution-readiness", () => {
+    const f = erStreamFiles().find((x) => x.page === "a8p1")!;
+    const input = { source: f.file, sim: "evolution-readiness", page: f.page, learner: "learner-er", sessionId: "er-stream", entries: erStreamRecord(f.text, f.page) };
+    expect(() => replay([{ ...input, sim: "no-such-sim" }], rules(2))).toThrow(/no extractor for simulation "no-such-sim"/);
+    let message = "";
+    try {
+      replay([input], rules(2));
+    } catch (e) {
+      message = (e as Error).message;
+    }
+    expect(message).not.toMatch(/no extractor for simulation/);
   });
 
   it("prints no forbidden word in a label (fixture file names, in their own column, are existing names)", () => {
