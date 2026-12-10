@@ -66,3 +66,15 @@ test('ER7: the bundle\'s images/ holds exactly what sprites.json lists, each und
   const have = walk(path.join(BUNDLE, 'images')).map((p) => path.relative(path.join(BUNDLE, 'images'), p)).sort();
   assert.deepEqual(have, want);
 });
+
+// Plan 022, unit ER10.
+test('ER10: no bundle file is any upstream image', { skip }, () => noUpstream(null));
+test('ER10: every images/… string in the bundle\'s .js and .css files names a file sprites.json lists', { skip }, () => {
+  const index = JSON.parse(readFileSync(path.join(REPO, 'assets', 'evolution-readiness', 'sprites', 'sprites.json'), 'utf8'));
+  const listed = Object.entries(index.files).map(([f, e]) => `images/${e.group}/${f}`);
+  const found = strings(['.js', '.css'], /images\/[A-Za-z0-9_./-]+/g);
+  assert.ok(found.length > 0);
+  // As above: a string with no extension is the start of a path a model completes.
+  const ok = (s) => (/\.[a-z]+$/.test(s) ? listed.includes(s) : listed.some((f) => f.startsWith(s)));
+  assert.deepEqual([...new Set(found.filter(({ s }) => !ok(s)).map(({ s, in: f }) => `${s} (in ${f})`))], []);
+});
