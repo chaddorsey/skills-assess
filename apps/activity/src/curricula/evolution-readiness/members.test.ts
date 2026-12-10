@@ -65,7 +65,8 @@ describe("the members' shape", () => {
     expect(parts.context!.decks).toHaveLength(5);
     // Plan 025, unit RP6 (was `toHaveLength(2)`): the five W16-* draft rows of a saved run's card and titles (BG1, BG2)
     // follow the two W15-* rows.
-    expect(parts.wording).toHaveLength(7);
+    // Plan 025, unit RP7 (was `toHaveLength(7)`): + W16-stopped-no-time, the stop-point label with no time.
+    expect(parts.wording).toHaveLength(8);
   });
   it("every word member is refused by draftMembersRefusal without drafts=1, and not with it", () => {
     for (const m of ["wording", "starters", "glosses", "questions", "context"] as const) {

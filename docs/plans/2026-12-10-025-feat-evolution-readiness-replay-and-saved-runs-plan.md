@@ -296,7 +296,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   `grep -c setTimeout upstream/evolution-readiness/interactives/models/hawk-controllable.coffee` prints 0;
   `node --test scripts/er-retained.test.mjs scripts/er-curriculum-reconcile.test.mjs` exits 0.
 
-### [ ] RP3 — the replayer
+### [x] RP3 — the replayer
 
 - **Files:** `shell/replay.js` (new), `shell/shell.js` (`replayMode=true`: the record's seed, no logging, controls
   that would change the run disabled), `shell/replay.test.ts`.
@@ -308,7 +308,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   before the step after their tick; a hash that differs stops the advance and reports the tick; `advance` returns
   within its budget and resumes.
 
-### [ ] RP4 — the determinism gate, all 24 incarnations (browser; awaited)
+### [x] RP4 — the determinism gate, all 24 incarnations (browser; awaited)
 
 - **Files:** `apps/activity/e2e/er-replay.spec.ts` (new), `apps/activity/e2e/er-replay-inputs.ts` (one scripted
   sequence per incarnation: its setup presses, Start, at least two inputs while running that use each control the
@@ -342,7 +342,7 @@ The goal statement for this plan is `docs/GOAL-EVOLUTION-READINESS-REPLAY.md`.
   `capabilitiesOf` gives `saved-runs` available for `evolution-readiness`; a packed record unpacks to deep-equal;
   `run-record.test.ts` builds a piece from plan 022's captured streams' runs.
 
-### [ ] RP7 — the stop point on the statement card
+### [x] RP7 — the stop point on the statement card
 
 - **Files:** `features/flood-statement.ts` (section 6), `curricula/evolution-readiness/index.ts` (the flag),
   `scaffold-wording-evo.json` (draft rows: the stop-point label by K13, the card's setup and outcome lines, BG1,

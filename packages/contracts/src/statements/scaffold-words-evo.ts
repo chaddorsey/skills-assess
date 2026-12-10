@@ -15,6 +15,7 @@ export const EVO_SCAFFOLD_WORDS: readonly ScaffoldWordRow[] = [
   {"id":"W16-start-settings","status":"draft","text":"Settings at the start: {settings}","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W16-stop-counts","status":"draft","text":"At the stop: {counts}","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W16-title-stopped","status":"draft","text":"Run {n}, stopped at {time}","parts":[],"statement":null,"placeConfirmed":false},
+  {"id":"W16-stopped-no-time","status":"draft","text":"Run {n}, stopped","parts":[],"statement":null,"placeConfirmed":false},
   {"id":"W16-title-run","status":"draft","text":"Run {n}","parts":[],"statement":null,"placeConfirmed":false},
 ];
 

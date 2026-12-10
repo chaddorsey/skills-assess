@@ -3,7 +3,7 @@
 **Generated** by `node scripts/pedagogy-scaffold-wording.mjs` from `docs/pedagogy/store/authored/scaffold-wording-evo.json` (plan 023, unit EC8). Do not
 edit by hand: the owner's marks are entered in the authored table and the sheet is generated again.
 
-**Status: PROPOSED.** 108 rows, every one a **draft**: no student sees these words. They show only with `drafts=1`, each
+**Status: PROPOSED.** 109 rows, every one a **draft**: no student sees these words. They show only with `drafts=1`, each
 marked "[draft]". Written for grade 4 (plan 023 section 2.3): every string is at most 25 words and 118 characters, and
 none uses the words species, offspring, extinct, environment, population, trait, predator or prey.
 
@@ -12,7 +12,7 @@ exact words, **drop**, or a question. A row left blank stays a draft.
 
 ---
 
-## The curriculum's own rows (K5 `wording`): `rows` (EVO_SCAFFOLD_WORDS, 7 rows)
+## The curriculum's own rows (K5 `wording`): `rows` (EVO_SCAFFOLD_WORDS, 8 rows)
 
 The curriculum's K5 `wording` member (EVO_SCAFFOLD_WORDS). The situations rows pose statement cards, whose words are the common rows W1-*, W2-* and W3-* (scaffold-wording-common.json: "Why?", "Skip", "None of these", "What do you think now?" and the rest; approved, and plain enough for grade 4), so they are not repeated here. Only the two common rows that say "day {d}" have a row of this curriculum's own.
 
@@ -23,7 +23,8 @@ The curriculum's K5 `wording` member (EVO_SCAFFOLD_WORDS). The situations rows p
 | W16-start-field | The card of a saved run on the shelf, on an Evolution Readiness page: its first setup line, what was on the field at the first Start (BG2). {counts} is a list such as "12 rabbits, 2 hawks", each name as the model writes it. | "At the start: {counts}" | "On the field at the start: {counts}" | Plan 025 BG2. Read from the data of the run's first ModelStarted when it carries a state reading (counts); the shell logs none there yet, so the line is not shown until one is logged. | label | draft | |
 | W16-start-settings | The card of a saved run on the shelf, on an Evolution Readiness page: its second setup line, the page controls' values at the first Start (BG2). {settings} lists each control by its id: a checked radio by its id alone, any other control as "id value". | "Settings at the start: {settings}" | "Controls at the start: {settings}" | Plan 025 BG2. As W16-start-field (the reading's settings). The controls are named by their page ids until the owner gives them names. | label | draft | |
 | W16-stop-counts | The card of a saved run or stop point on the shelf, on an Evolution Readiness page: its outcome line, what was on the field at the stop (BG2). {counts} as in W16-start-field. | "At the stop: {counts}" | "When it stopped: {counts}" | Plan 025 BG2. Read from the stop's or end's entry data, or the saved state, when it carries a state reading (counts); RP8 (BG3) writes one at every stop. | label | draft | |
-| W16-title-stopped | The title of a run saved while it was paused, on the shelf (BG1; the store's kind is moment). {time} is the elapsed model time at the stop, minutes and seconds (K13). Not read yet: see the section. | "Run {n}, stopped at {time}" | "Run {n}, paused at {time}" | Plan 025 BG1. The shared title is "Moment in run {n}" (features/saved-runs.ts momentTitle): the word moment on a student's only way to save a run would mislead. | title | draft | |
+| W16-title-stopped | The title of a run saved while it was paused, on the shelf (BG1; the store's kind is moment); and, since plan 025 unit RP7, the evidence picker's label for the open run as far as the student's latest Stop of it (K4; cited as a runPoint). {time} is the elapsed model time at the stop, the Stop's tick times 54.5 ms, as minutes and seconds written m:ss, e.g. 1:05 (K13). As a title: not read yet (see the section). | "Run {n}, stopped at {time}" | "Run {n}, paused at {time}" | Plan 025 BG1. The shared title is "Moment in run {n}" (features/saved-runs.ts momentTitle): the word moment on a student's only way to save a run would mislead. | title | draft | |
+| W16-stopped-no-time | The evidence picker's label for the open run as far as the student's latest Stop of it (plan 025 RP7, K4), when the Stop's entry carries no tick (a stream logged before plan 025 RP1), so no time can be shown. | "Run {n}, stopped" | "Run {n}, up to the stop" | Plan 025 RP7. W16-title-stopped without its time: the same words, so the two labels read alike. | label | draft | |
 | W16-title-run | The title of a run saved after Reset or after the model stopped it, on the shelf (BG1; the store's kind is run). Not read yet: see the section. | "Run {n}" | "Run {n}, ended" | Plan 025 BG1. The same words as the shared title (features/saved-runs.ts runTitle). | title | draft | |
 
 ---
