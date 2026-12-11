@@ -1031,3 +1031,14 @@ no ordinary table, posed only through an intro row. IF-4 is WITHDRAWN; IF-5 (M1 
 M1), IF-7 (M1 / G1 / ST-F-032) on a1p7 and IF-8 (G3 / ST-F-009 / M2) on a2p1 are PROPOSED, ranked; the walk test runs on
 IF-5. Still open: the owner's choice of rows, the reader thresholds and learning-point links (029-R4-rows.json), a
 browser run, and Part C's units.
+
+<!-- The section below was appended 2026-12-11 (Part C round) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
+
+## Owner's answers on round 4 (2026-12-11, pasted into chat; the page's export read 06:34Z)
+
+From https://claude.ai/artifact/RmpiDn2rUXTMz18jhkVNwP (slug `c89d74db-de8a-45ce-a0a4-ec6c30fc6956`): **IF-5, IF-6,
+IF-7 and IF-8 are approved** (flood's intro triads: three for the first model page a1p7, one for the second a2p1).
+`R4-scope` confirm (the five new statements stay intro-only), `R4-reader-M` confirm (a quarter of the map),
+`R4-reader-G3` confirm (12 hours), `LP-M1-M2`, `LP-G1-G2`, `LP-G3` confirm (learning points LP-F-C2, LP-F-P3,
+LP-F-C4). The rows may be marked APPROVED on branch `intro-triads` with this section as the record. `intro=1` is
+still in no defaults profile, and the branch is not merged: both remain the owner's word.
