@@ -64,6 +64,9 @@ export interface OpeningContent {
 
 const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0/";
 const CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/";
+// Plan 028, unit MEDIA: the evo clip's shot 3 (CC BY 3.0) and shot 4 (CC0 1.0, a Creative Commons dedication).
+const CC_BY_3 = "https://creativecommons.org/licenses/by/3.0/";
+const CC0_1 = "https://creativecommons.org/publicdomain/zero/1.0/";
 
 // Wildfire: Activity 2 page 3 ("Not all wildfires behave the same way"), the
 // first page with the simulation in the first activity that has one (Activity
@@ -174,9 +177,10 @@ export const FLOOD_OPENING = {
 // (apps/activity/src/sims/evolution-readiness/pages.json). The captions and the two questions are the owner's exact
 // words, approved on 2026-12-10 (docs/completion/028-OWNER-ANSWERS-2026-12-10.md, rows D-opening-captions,
 // D-opening-know, D-opening-wonder: "approve as drafted"); like wildfire's and flood's they are fixed, not wording-table
-// rows, and need no drafts=1. The clip and its poster are NOT yet on disk: the footage awaits the owner's look at each
-// candidate (D-opening-footage; docs/completion/028-OP-candidates.md), so `credits` is empty until the clip is built,
-// and the clip's `error` handler (features/opening.ts buildOpening) takes the student straight to the questions.
+// rows, and need no drafts=1. The clip and its poster were built by plan 028 unit MEDIA (docs/completion/028-MEDIA.md;
+// apps/activity/public/opening/scripts/build_evo.sh) from the four clips the owner approved for download on 2026-12-10
+// (rows DL-OPV-1, DL-OPV-3, DL-OPV-5, DL-OPV-7); the credits below follow apps/activity/public/opening/SOURCES.md,
+// licences as read on each Commons file page on 2026-12-11 (UTC). Was: `credits: []` before the clip existed.
 export const EVO_OPENING = {
   id: "evo-opening",
   sim: "evolution-readiness",
@@ -194,7 +198,36 @@ export const EVO_OPENING = {
     { id: "know", text: "What do you know about how plants and animals survive in the places they live?" },
     { id: "wonder", text: "What are some things you wonder about or would like to know about how living things survive when a place changes?" },
   ],
-  credits: [],
+  credits: [
+    {
+      title: "Grand Canyon National Park: B-roll Video - Cactus Flowers & Pollinators",
+      author: "Grand Canyon NPS, National Park Service",
+      licence: "CC BY 2.0",
+      licenceUrl: CC_BY_2,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park-_B-roll_Video_-_Cactus_Flowers_%26_Pollinators_(8668453787).webm",
+    },
+    {
+      title: "Rock Ptarmigans Iceland Snaefellsnes 2012",
+      author: "Boaworm",
+      licence: "Public domain",
+      licenceUrl: null,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Rock_Ptarmigans_Iceland_Snaefellsnes_2012.ogv",
+    },
+    {
+      title: "Mountain Moment: Call of the Pika",
+      author: "Mount Rainier National Park, National Park Service",
+      licence: "CC BY 3.0",
+      licenceUrl: CC_BY_3,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Mountain_Moment-_Call_of_the_Pika.webm",
+    },
+    {
+      title: "Bumblebee on flowers",
+      author: "Роман Рябенко",
+      licence: "CC0 1.0",
+      licenceUrl: CC0_1,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Bumblebee_on_flowers.webm",
+    },
+  ],
 } as const satisfies OpeningContent;
 
 // Plan 018, unit I3 (the owner's answer c5: the opening names the river town and the coming storm): an opening's
