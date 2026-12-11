@@ -64,7 +64,7 @@ import { FLOOD_SITUATIONS_PARAM, floodSituationsOn, floodStatementsOn, type Floo
 import { impliedSwitchOn } from "./situations-implies";
 import { pauseForViewer } from "./replay";
 import { pageSearch } from "../defaults";
-import { curriculumFor, resolveSim } from "../curricula/index";
+import { curriculumFor, introScopeListOf, resolveSim } from "../curricula/index";
 import { ENGINE_POSES, engineFreeFacts } from "../curricula/parts";
 
 const THINKING_BOX: Target = { kind: "surface", id: "thinking" };
@@ -911,7 +911,9 @@ function mountIntroPresenter(
   const curriculum = curriculumFor(ctx.sim);
   // Plan 029 round 2: an empty K18 (every authored row withdrawn: flood today, docs/completion/029-R2.md) is "no intro triads".
   // Plan 029 round 2 (Part 3, the scope): the page list the scope counts on is K12 `pageOrder`, else K1 `pages.ids`.
-  const scopeList = curriculum?.pageOrder ?? curriculum?.pages?.ids;
+  // Plan 029 round 3 (the owner's R2-Q4): a face of a curriculum (the Lab's) counts the page order of the curriculum it is
+  // a face of (curricula/index.ts introScopeListOf), so its pages are later pages, never in the scope.
+  const scopeList = curriculum === null ? undefined : introScopeListOf(curriculum);
   if (curriculum?.introTriads === undefined || curriculum.introTriads.length === 0 || scopeList === undefined) return refuse("the curriculum has no intro triads (K18) or no page list (K12, K1)");
   const rows = introEligibleRows(curriculum.introTriads, { drafts: draftsOn(search), memberIsDraft: curriculum.drafts?.includes("introTriads") === true });
   if (rows.length === 0) return refuse(`the curriculum "${curriculum.id}" has its intro triads proposed, not approved (shown only with drafts=1)`);
