@@ -105,3 +105,63 @@ The owner: "A is the right behavior."
 - **What is NOT view mode:** a user this browser itself created, or one it chose to continue. Those open live, as now. The browser remembers per id which it is.
 - **In view mode the page is still usable for looking:** open the notebook and the storyboard, flip cards, replay a run. An action that would write (a run, a claim, a storyboard edit) is either let through in memory only and gone at reload, or blocked with the bar's two choices offered. Unit DU2b chooses per kind of action and says which. The viewer must never be led to think work was saved.
 - **Unit DU2b.**
+
+## Owner's answers on three findings, and on the server (2026-12-11, verbatim)
+
+The orchestrator had listed three findings from unit SB-I (`docs/completion/025-SBI.md`), numbered:
+1. the wildfire claim dock covers the time counter, the Zone 1 readout and the wind meter's title while a card waits;
+2. the dispute testing button sits on top of the evidence signal's corner;
+3. the evidence corner's link to the summary does not carry the user id, so with demo users on it would open the summary for the wrong record.
+
+The owner:
+
+> 1) leave until I've seen; 2) move it a little in general to avoid collisions overall; 3) fix this -- it's very
+> important that anyone looking at a user ID can also see the dashboard for that user's evidence and ratings (both
+> the summary dashboard and the researcher dashboard, BTW).
+>
+> Give me the draft words on a page. I'll provide the server once we have everything else finalized.
+
+How the orchestrator reads this:
+- **1. The wildfire dock:** left as built until the owner has seen it.
+- **2. The dispute button:** moved so that it collides with nothing: the evidence corner, the family, the Change my mind panel, the user pill and the view bar. The owner's "in general" is read as: check the lower-right corner's occupants together and place them so none overlap, not only this pair.
+- **3. DU-D13. Anyone looking at a user id can reach both dashboards for that user**, the summary view and the researcher dashboard, showing that user's evidence and ratings.
+  - The evidence corner's link carries the user.
+  - The user panel and the view bar each link to both dashboards for the current user.
+  - Both dashboards work in view mode: reads only, with the compact view bar.
+  - Each dashboard links to the other for the same user, and back to the activity as that user.
+- **The server (DU-Q1):** the owner provides it once everything else is final. Until then the review server's `/api/users` is the only shared backing; nothing is deployed.
+- **Draft words:** on the decisions page, round 7 (`review5/index.html`). This is unit DU4.
+- **Still open** (on that page): the "Saved." message under a claim written while only viewing.
+
+## Owner's decisions review, round 7: the demo-user words (2026-12-11, verbatim)
+
+> Decisions review: answers (untouched items = best guess)
+> W-DU2-name: CHANGED to "Another name (comment)" — NOTE: Let's just say "saving" and "saved" instead of using a noun here.
+> W-DU2-state: CHANGED to "Change" — NOTE: see above about not using a noun
+> W-DU2-kept: best guess "Approve all" — NOTE: approved except for the "shared place" change noted above
+> W-DU2-unknown: CHANGED to "Change" — NOTE: "No user found with this id" or the equivalent
+> W-DU3-failed: CHANGED to "Change" — NOTE: "Could not load {id}. Nothing…"
+
+Every other item takes its best guess: approved as drafted. The items are on the decisions page (`review5/index.html`, round 7).
+
+**The rule the owner set:** no noun for where shared users are saved. Say "saving" and "saved"; never "the shared place".
+
+**The words as they now stand** (approved; the orchestrator applied the owner's rule to each string that had the noun, and the owner may correct any of them):
+
+| Id | Words |
+|---|---|
+| W-DU2-saved | "Saved." |
+| W-DU2-saving | "Saving…" |
+| W-DU2-offline | "Not saved yet. This page keeps working and will try again." |
+| W-DU2-conflict | "This user changed elsewhere: someone else is working in it. Your newer work is not saved. Reload the user to see it as it is now; your unsaved work stays in this browser." |
+| W-DU2-unknown | "No user found with this id. Nothing you do here is saved until you start it." |
+| W-DU2-unknown-typed | "No user found with that id." |
+| W-DU2-refused | "A change was refused; it is kept in this browser." |
+| W-DU2-copy-wait | "Wait until this user is saved, then try again." |
+| W-DU2-kept | "Kept in this browser only, not saved:" |
+| W-DU3-view-failed | "Could not load {id}. Nothing here is saved." |
+
+- Every other `W-DU-*`, `W-DU2-*` and `W-DU3-*` string in `docs/completion/029-DU1.md`, `029-DU2.md` and `029-DU2b.md` is approved as drafted. That includes W-DU2-shared, "Users are kept on this server. Anyone with the id can open it and work in it.", which has no noun for the place.
+- **VIEW-saved (untouched: best guess).** While only viewing, the message under a claim reads "Not saved: you are viewing" in place of "Saved.".
+- **DU-links (untouched: best guess).** The two dashboard links are labelled "Summary" and "Researcher dashboard".
+- Applied by unit DU4.

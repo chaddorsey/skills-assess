@@ -364,3 +364,61 @@ rejection was a slip). ST-E-038 and ST-E-040 use the words the model itself show
 chart legend and labels): the applying unit reads them from the model and uses exactly those. Slide a3-1 gets an
 image: candidates are found and shown to the owner for a yes per file. Intro triads: see plan 029, section "Owner's
 second direction".
+
+## 9. Merged (2026-12-11 about 01:55 EST)
+
+`er-028` (head `6fec3fa0`) was merged into `main` as `96f32d53` by the orchestrator, on the owner's `C-merge` = yes,
+after unit AP2 reported every gate green and 32 browser specs (113 tests) passing with `er-028` 0 commits behind
+`main`. The merged tree is identical to `er-028`'s. Not pushed. The main checkout's git-ignored evo bundle was
+refreshed from the `er-028` worktree; 23 untracked files that were byte-identical to tracked ones were moved aside
+before the merge (session scratchpad, `main-untracked-backup/`). State: evo is on the real Concord sequence, its
+six draft members are released, and it has a defaults profile (`docs/completion/028-AP2.md`).
+**Owed after the merge** (028-AP2.md lists them): the owner's look at one alt row and two page tours
+(`docs/completion/028-AP2-rows.json`); the real pages' prompts (`O-prompts` yes); wiring the twelve approved
+glosses (needs a shared anchor mechanism); a reader for a slow against a fast mountain rise (CL-ST-E-021); an evo
+dashboard offer and the per-descriptor list (`DB-1`); storyboard views (`C-storyboard`); a legible pointing pose;
+the opening clip is not shown with no switches because no simulation's profile includes `opening`; the 24-model
+after-Reset measurement (`O-measure` yes: overnight; branch `er-reset-box`); "roots" in teacher-side triad and
+reveal wording. This section is uncommitted in the main checkout.
+
+## 10. The opening by default, glosses, and commits (the owner, 2026-12-11 about 02:05 EST, in chat)
+
+Verbatim: *"opening clip should show on all simulation families (wildfire, flood, evolution readiness, connectedbio)
+on first activity load by default. Fix what's needed to show glosses. Commit when you think it's appropriate and not
+disruptive."* So: (a) the shared rule that keeps `opening=` out of every profile is changed by the owner: each
+family's opening shows by default on the first load of its first activity. Connected Bio has no opening content
+today (`OPENINGS` in `packages/contracts/src/opening.ts` holds wildfire, flood and evo): the mechanism must cover it,
+and its clip, captions and questions are content the owner has not supplied or approved. (b) The twelve approved evo
+glosses are to be shown, with whatever shared anchor mechanism that needs, wildfire's and flood's glosses unchanged.
+(c) The orchestrator may commit, and merge finished, verified work, when that does not disrupt other sessions;
+pushing is still the owner's. Unit OG, branch `opening-glosses` from `main`.
+
+## 11. Unit OG merged, and the owner's answers on its rows (2026-12-11 about 08:40 EST)
+
+Branch `opening-glosses` was merged into `main` at `500903c8` (not pushed) after the orchestrating session re-ran: tsc for apps/activity (exit 0), vitest for apps/activity (384 files, 5501 passed, 23 skipped), `npm run -s test:scripts` (462 pass, 0 fail), `node scripts/pedagogy-check.mjs` (32 passed), and browser queue run `og028c` at commit `7955bc48` (`nb1-notebook` 4 passed, `flood-saved-runs` 2 passed, `og-defaults-opening` 6 passed). The completion note is `docs/completion/028-OG.md`; screenshots are in `docs/completion/028-OG-shots/`.
+
+Correction recorded with its evidence: `nb1-notebook` and `flood-saved-runs` failed in runs `og028a` and `og028b` only because the git-ignored flood bundle `apps/activity/public/sim/flooding-model` in the main checkout (and in worktrees copied from it) was stale: `grep -rl hazbotRun` found 0 files there and 1 file in the `er-028` worktree's bundle, so flood run ticks stayed at 0. The bundle in the main checkout, `opening-glosses` and `intro-triads` was replaced with the `er-028` worktree's copy at about 08:12 EST; both specs then passed.
+
+The owner, in chat, to five rows of `docs/completion/028-OG-rows.json` as put to them ("Yes to all five OG recommendations"):
+
+| Row | Answer |
+|---|---|
+| `OG-amendment-11` | keep: the default opening does not lift amendment 11; statements still wait for a first run |
+| `OG-form` | modal, with the context slides in the same modal after the clip |
+| `OG-old-records` | accept: a record that dismissed the first deck before unit OG sees the clip once, alone |
+| `OG-gloss-press` | press to open |
+| `OG-gloss-once` | first appearance in each piece of text |
+
+Not put to the owner as questions, so not answered: `OG-seen` (built as: remembered by the dismissal), `OG-gloss-unseen` (producer, consumer, extinction appear in no on-screen text), `OG-cbio-content` (Connected Bio has no opening until the owner supplies clip footage, three captions, two questions and the page).
+
+### 11a. Correction, and three more answers (2026-12-11 about 08:55 EST)
+
+Correction with its evidence: the merge `500903c8` did not pass tsc. `main` had moved between `7731b888` (the base of `opening-glosses`) and the merge, by `4a5ae797` (merge of `flood-engine`, plan 029 DU-D13), and the merged `apps/activity/src/main.ts` imported `currentUser` from `./users/seam` twice (lines 46 and 66; `npx tsc --noEmit -p .` printed TS2300 twice). The checks in section 11 were run on the branch at `7955bc48`, not on the merged tree. The duplicate at line 66 was removed on `main`; then tsc for apps/activity printed nothing and vitest for apps/activity gave 387 files, 5517 passed, 23 skipped. Lesson recorded: gates are re-run on the merged tree, not only on the branch.
+
+The owner, in chat ("The first two are fine as recommended. Connected Bio can hold for the moment."):
+
+| Row | Answer |
+|---|---|
+| `OG-seen` | keep: remembered by the dismissal at Start Exploring |
+| `OG-gloss-unseen` | leave until a card or deck uses the word |
+| `OG-cbio-content` | on hold; no Connected Bio opening for now |

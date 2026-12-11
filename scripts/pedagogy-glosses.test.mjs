@@ -112,3 +112,45 @@ test('EC8: a gloss if and only if its word occurs: a word used with no gloss fai
   assert.match(mut((x) => { x.doc.reviewed_by_owner = true; }), /PROPOSED with false/);
   assert.match(mut((x) => { x.doc.words.pop(); }), /are not the plan's list/);
 });
+
+// Plan 028, unit OG: Evolution Readiness's vocabulary glosses (anchored by term in rendered text). The tests above are
+// unchanged; wildfire's and the eight-word outputs are not touched by this output.
+test('OG: the twelve vocabulary glosses pass their checks, all approved, and vocabulary.ts is what the generator writes', () => {
+  const input = evoG.loadEvoVocabulary();
+  assert.deepEqual(evoG.checkEvoVocabulary(input), []);
+  assert.equal(input.vocab.glosses.length, 12);
+  assert.ok(input.vocab.glosses.every((g) => g.status === 'approved'));
+  assert.equal(read(evoG.EVO_VOCAB_TS_OUT), evoG.renderEvoVocabularyTs(input));
+  assert.deepEqual(evoG.checkEvoVocabularyCommitted(), []);
+  assert.deepEqual(evoG.checkCommitted(), []);
+  assert.deepEqual(read(evoG.EVO_VOCAB_TS_OUT).split('\n').filter((l) => l.startsWith('import')), ['import type { VocabularyGloss } from "@hazbot/contracts";']);
+});
+
+test('OG: forms are the term and its simple plural only (none for a term ending in "s"); whole words, any case', () => {
+  assert.deepEqual(evoG.evoVocabForms('ecosystem'), ['ecosystem', 'ecosystems']);
+  assert.deepEqual(evoG.evoVocabForms('hypothesis'), ['hypothesis']);
+  const re = evoG.evoVocabPattern(evoG.evoVocabForms('common ancestor'));
+  assert.ok(re.test('They share a Common Ancestor.'));
+  assert.ok(re.test('common ancestors'));
+  assert.ok(!re.test('uncommon ancestor'));
+});
+
+test('OG: our words may use a term only while its gloss is approved (C-terms): measured on the real store, then with the approval taken away', () => {
+  const input = evoG.loadEvoVocabulary();
+  // Today three card lines that are ours (not the real text by EC8's rule) use a term: common ancestor, camouflage, ecosystem.
+  const ours = input.vocab.glosses.filter((g) => evoG.evoVocabOurOccurrences(evoG.evoVocabForms(g.word), input).length > 0).map((g) => g.id);
+  assert.deepEqual(ours, ['GL-E-ecosystem', 'GL-E-camouflage', 'GL-E-common-ancestor']);
+  const unapprove = (id) => {
+    const x = structuredClone(input);
+    const g = x.vocab.glosses.find((y) => y.id === id);
+    g.status = 'draft';
+    delete g.approvedBy;
+    return evoG.checkEvoVocabulary(x).join('\n');
+  };
+  assert.match(unapprove('GL-E-camouflage'), /"camouflage" occurs in our words \(first: W5-evo-camouflage-1\) and its gloss GL-E-camouflage is not approved/);
+  // A term only in the real curriculum's text (variation: the real decks) may stay a draft.
+  assert.equal(unapprove('GL-E-variation'), '');
+  const x = structuredClone(input);
+  delete x.vocab.glosses[0].approvedBy;
+  assert.match(evoG.checkEvoVocabulary(x).join('\n'), /approved with no approvedBy.answer/);
+});

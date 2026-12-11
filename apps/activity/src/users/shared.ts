@@ -513,7 +513,7 @@ export function createSharedUserStore(o: SharedUserStoreOptions): UserStore {
       const s = senders.get(id);
       if (s) await s.sync.flush(5000);
       const r = await call("POST", userUrl(id, "reset"));
-      if (r.status !== 200 || !isRecordObj(r.body) || typeof r.body.backup !== "number") throw new Error(`the shared place did not start this user over (HTTP ${r.status})`);
+      if (r.status !== 200 || !isRecordObj(r.body) || typeof r.body.backup !== "number") throw new Error(`could not start this user over (HTTP ${r.status})`);
       s?.hold();
       // The working copy follows: emptied (the server keeps the old state as its backup).
       const ns = sharedNamespace(id);
@@ -548,7 +548,7 @@ export function createSharedUserStore(o: SharedUserStoreOptions): UserStore {
       // user as the server holds it (this browser's unsent entries are kept for the reload of `from`, as always).
       if (s && !(await s.sync.flush(5000)) && s.sync.state() !== "conflict") throw new Error("not-saved");
       const r = await call("POST", userUrl(from, "copy"), { to });
-      if (r.status !== 201) throw new Error(r.status === 409 ? "exists" : `the shared place did not copy this user (HTTP ${r.status})`);
+      if (r.status !== 201) throw new Error(r.status === 409 ? "exists" : `could not copy this user (HTTP ${r.status})`);
     },
     async exists(id) {
       const r = await call("GET", userUrl(id, "place"));

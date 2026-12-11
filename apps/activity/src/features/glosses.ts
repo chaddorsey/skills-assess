@@ -368,6 +368,23 @@ export function simBands(frame: Rect, barRects: readonly Rect[], panel: Rect | n
 
 // ---- The page ----------------------------------------------------------------------------------------------------
 
+// Plan 028, unit OG: the gloss box's look, moved here unchanged from `show` below (was: the same object literal there,
+// with left, top and visibility), so a vocabulary gloss (features/vocabulary.ts) is the same box.
+export const GLOSS_BOX_STYLE: Readonly<Partial<CSSStyleDeclaration>> = {
+  position: "fixed",
+  zIndex: "15",
+  pointerEvents: "none",
+  maxWidth: "260px",
+  boxSizing: "border-box",
+  padding: "6px 8px",
+  background: "#fffbea",
+  color: "#222",
+  border: "1px solid #c9a227",
+  borderRadius: "6px",
+  boxShadow: "0 1px 4px rgba(0,0,0,0.25)",
+  font: "13px/1.35 system-ui, sans-serif",
+};
+
 export type GlossLogLine =
   | { readonly glosses: readonly string[]; readonly seq: number; readonly anchor: string; readonly shown: true; readonly rect: Rect; readonly anchorRect: Rect; readonly rows: readonly string[] }
   | { readonly glosses: readonly string[]; readonly seq: number; readonly anchor: string; readonly shown: false; readonly why: string }
@@ -476,19 +493,9 @@ export function mountGlosses(
     element.dataset.gloss = ids.join(" ");
     element.dataset.anchor = first.anchor;
     element.setAttribute("role", "note");
+    // Plan 028, unit OG: the box's look is GLOSS_BOX_STYLE (shared with features/vocabulary.ts); the same values as before.
     Object.assign(element.style, {
-      position: "fixed",
-      zIndex: "15",
-      pointerEvents: "none",
-      maxWidth: "260px",
-      boxSizing: "border-box",
-      padding: "6px 8px",
-      background: "#fffbea",
-      color: "#222",
-      border: "1px solid #c9a227",
-      borderRadius: "6px",
-      boxShadow: "0 1px 4px rgba(0,0,0,0.25)",
-      font: "13px/1.35 system-ui, sans-serif",
+      ...GLOSS_BOX_STYLE,
       left: "0px",
       top: "0px",
       visibility: "hidden",
