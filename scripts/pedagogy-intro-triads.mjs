@@ -32,6 +32,22 @@
 //   IT12 at least one TRUE sign whose reveal has an empty `vary` (the owner's addendum: "at least one statement that can
 //        be supported by the run they have already saved"). B7 U3 lists IT1-IT11; B1 defines IT12 as a composition rule
 //        too, and it is checkable, so it is checked (recorded as a choice in the completion note).
+//   IT13 ACHIEVABLE (plan 029 round 2, the owner: "we want intro triads to be achievable"; docs/completion/029-R2.md
+//        Part 2). On a page, a row is achievable when (a) every sign names, in the curriculum's authored `surfaces`
+//        table, the on-screen surface(s) a student must see to find it supported or discounted (affordance ids), and
+//        every one is a surface the PAGE OFFERS: an affordance of the simulation's G14 file (affordances-<sim>.json)
+//        whose `pages` list the page (that list is derived from the page table, so no hand list of page surfaces is
+//        kept here); and (b) ONE run settles every sign: each sign's reveal `hold` values (through its counterpart),
+//        intersected over the three signs and with what the page's own run allows, leave a value for every setting.
+//        THE PAGE'S RUN (pageRunOf): a setting the page asks the student to vary (`targets` of the page table) may take
+//        any offered value; any other setting stays at the page's run value: the value the page tells the student to set
+//        (`prescribed`), else the simulation's value at load (FLOOD_LOAD_DEFAULTS). So a row is checked against the run a
+//        new student plausibly makes at the page's defaults and instructions, never against a run the page neither sets
+//        up nor asks for. A simulation with no page-run table here (wildfire, evo, the Lab, Connected Bio today) fails
+//        IT13 with that reason. The row's PAGES (the generated `pages`) are the pages where IT5 and IT13 both pass.
+// A row may be WITHDRAWN (status "WITHDRAWN", with withdrawn: { date, by, reason }): kept in the file so its id and
+// the reason stay readable (the store's mechanism for wording rows, scaffold-wording-flood.json "withdrawn"), never
+// checked by IT1-IT13, never generated into the table, never posed.
 // And the file's own rules: ids I<prefix>-<n> unique per file, the activity an `a<n>` of the curriculum, status
 // PROPOSED or APPROVED (APPROVED needs approval {date, by, how}), a `why`, no "words"/"text" field, no approved wording
 // copied in.
@@ -41,6 +57,7 @@
 // order (the curriculum's index.ts), the reader status (U2). Output bytes depend on the inputs only.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
 import { constBody, arrayStrings } from './pedagogy/ts-tables.mjs';
 import { loadContext, firstPersonIn, EVO_SIGN_BAR, signFitOf } from './pedagogy-triads.mjs';
@@ -49,7 +66,14 @@ import { readerStatus, statusOf } from './pedagogy/reader-status.mjs';
 export const INTRO_FILE = 'docs/pedagogy/store/authored/intro-triads.json';
 export const INTRO_SHEET = 'docs/pedagogy/review/intro-triads.md';
 export const MECHANISM_RULES = ['refutable', 'shown'];
-export const STATUSES = ['PROPOSED', 'APPROVED'];
+export const STATUSES = ['PROPOSED', 'APPROVED', 'WITHDRAWN'];
+const live = (r) => r.status !== 'WITHDRAWN';
+
+// IT13: the Flood Explorer's value of each setting at load, when neither the page nor the student sets it: the
+// simulation's getDefaultConfig (docs/sims/flooding-model/INVENTORY.md:81-83, src/config.ts:86-90 upstream:
+// rainIntensity "medium", rainDuration 2 days = the storm word "medium" (FLOOD_STORM_LENGTHS), startingWaterLevel
+// "medium"). A fact of the simulation, not of any page: every page's own values come from the page table.
+export const FLOOD_LOAD_DEFAULTS = { 'rain-amount': 'medium', 'storm-length': 'medium', 'starting-water-level': 'medium' };
 
 // The curricula an intro row may name: its simulation (statement table, G1, G3), its id prefix, the reader table's
 // simulation, where its page order and sign wordings are written. Evo, the Lab and Connected Bio join at plan 029 U9.
@@ -58,11 +82,13 @@ export const INTRO_CURRICULA = {
     sim: 'flooding-model', prefix: 'F', reader: 'flooding-model',
     pageOrder: ['apps/activity/src/curricula/geo-flood-678/index.ts', 'FLOOD_PAGE_ORDER'],
     signWordings: ['packages/contracts/src/statements/sign-wordings.ts', 'FLOOD_SIGN_WORDINGS'],
+    affordances: 'docs/pedagogy/store/authored/affordances-flood.json', pageRun: 'flood',
   },
   'wildfire-830': {
     sim: 'wildfire-model', prefix: 'W', reader: 'wildfire-model',
     pageOrder: ['apps/activity/src/curricula/wildfire-830/index.ts', 'WILDFIRE_PAGE_ORDER'],
     signWordings: ['packages/contracts/src/statements/sign-wordings.ts', 'WILDFIRE_SIGN_WORDINGS'],
+    affordances: 'docs/pedagogy/store/authored/affordances-wildfire.json', pageRun: null,
   },
 };
 
@@ -77,15 +103,78 @@ function signWordingsOf(readFile, [file, name]) {
   return new Map([...body.matchAll(/"([^"]+)":\s*("(?:[^"\\]|\\.)*")/g)].map((m) => [m[1], JSON.parse(m[2])]));
 }
 
-// The context of one curriculum (cached per readFile).
-export function loadIntroContext(curriculum, readFile = readRoot, readers = readerStatus(readFile)) {
+// Flood's page table (packages/contracts/src/sims/flood-page-table.ts, read through Node's type stripping, as
+// scripts/pedagogy-reveal.mjs reads the wildfire table) and pages.json (each page's preset).
+const { FLOOD_PAGE_TABLE } = await import(pathToFileURL(path.join(ROOT, 'packages/contracts/src/sims/flood-page-table.ts')).href);
+
+// IT13: what the page's own run allows, per setting: { allowed: [values], value: the page's run value }.
+export function floodPageRun(page, readFile = readRoot, table = FLOOD_PAGE_TABLE) {
+  const row = table.find((r) => r.id === page);
+  if (!row) return null;
+  const pj = JSON.parse(readFile('apps/activity/src/sims/flooding-model/pages.json')).find((p) => p.id === page);
+  const out = {};
+  for (const s of ['rain-amount', 'storm-length', 'starting-water-level']) {
+    const presc = row.prescribed.find((x) => x.setting === s);
+    const value = presc?.values[0] ?? FLOOD_LOAD_DEFAULTS[s];
+    if (row.targets.includes(s)) out[s] = { allowed: [...row.offered[s]], value, why: 'the page asks the student to vary it' };
+    else if (presc) out[s] = { allowed: [...presc.values], value, why: 'the page tells the student to set it' };
+    else out[s] = { allowed: [value], value, why: "the simulation's value at load" };
+  }
+  const periods = [...row.offered['time-period']];
+  const preset = pj?.params?.preset;
+  const tp = periods.includes(preset) ? preset : periods[0];
+  out['time-period'] = row.targets.includes('time-period') ? { allowed: periods, value: tp, why: 'the page asks the student to vary it' } : { allowed: [tp], value: tp, why: "the page's map" };
+  out.levees = row.targets.includes('levees') || row.leveesAvailable && row.prescribed.some((x) => x.setting === 'levees')
+    ? { allowed: ['none', 'placed', 'placed on one bank', 'placed at another place'], value: 'none', why: 'the page asks the student to place levees' }
+    : { allowed: ['none'], value: 'none', why: 'the page asks for no levee' };
+  return out;
+}
+
+// The context of one curriculum (cached per readFile). `surfaces`: the file's authored surface table for it.
+export function loadIntroContext(curriculum, readFile = readRoot, readers = readerStatus(readFile), surfaces = undefined) {
   const c = INTRO_CURRICULA[curriculum];
   if (!c) return null;
   const base = loadContext(c.sim, readFile);
   const order = arrayStrings(constBody(readFile(c.pageOrder[0]), c.pageOrder[1]));
   if (!order.length) throw new Error(`intro triads: ${c.pageOrder[1]} not found in ${c.pageOrder[0]}`);
-  return { ...base, curriculum, info: c, pageOrder: order, signWordings: signWordingsOf(readFile, c.signWordings), readers };
+  const affordances = new Map(JSON.parse(readFile(c.affordances)).affordances.map((a) => [a.id, a]));
+  const surf = surfaces ?? JSON.parse(readFile(INTRO_FILE)).curricula?.[curriculum]?.surfaces ?? {};
+  return { ...base, curriculum, info: c, pageOrder: order, signWordings: signWordingsOf(readFile, c.signWordings), readers, affordances, surfaces: surf, pageRun: (p) => (c.pageRun === 'flood' ? floodPageRun(p, readFile) : null) };
 }
+
+// IT13 (a): the surfaces a page offers: the affordances whose `pages` list it.
+export const pageOffers = (ctx, page) => [...ctx.affordances.values()].filter((a) => (a.pages || []).includes(page)).map((a) => a.id);
+
+// IT13 on one page: { ok, recipe, reasons }. `recipe`: setting -> the value the one run takes.
+export function achievableOn(signs, page, ctx) {
+  const reasons = [];
+  const offers = new Set(pageOffers(ctx, page));
+  for (const id of signs) {
+    const sf = ctx.surfaces[id];
+    if (!sf || !Array.isArray(sf.shows) || !sf.shows.length) { reasons.push(`${id} names no surface (surfaces.${id}.shows)`); continue; }
+    for (const x of sf.shows) {
+      if (!ctx.affordances.has(x)) reasons.push(`${id}'s surface "${x}" is not an affordance of ${ctx.info.affordances}`);
+      else if (!offers.has(x)) reasons.push(`${id}'s surface "${x}" is not on ${page} (the page offers ${[...offers].filter((o) => ctx.affordances.get(o).kind === 'display').join(', ')})`);
+    }
+  }
+  const run = ctx.pageRun(page);
+  if (!run) return { ok: false, recipe: null, reasons: [...reasons, `no page-run table for ${ctx.info.sim} (IT13 (b) cannot be checked)`] };
+  const recipe = {};
+  for (const [setting, r] of Object.entries(run)) {
+    let ok = [...r.allowed];
+    const by = [];
+    for (const id of signs) {
+      const h = (revealOf(id, ctx)?.hold || []).find((x) => x.setting === setting && Array.isArray(x.values));
+      if (!h) continue;
+      by.push(`${id} holds ${h.values.join('/')}`);
+      ok = ok.filter((v) => h.values.includes(v));
+    }
+    if (!ok.length) reasons.push(`no one run settles every sign: ${setting}: ${by.join(', ')}; the page's run allows ${r.allowed.join('/')} (${r.why})`);
+    else recipe[setting] = ok.includes(r.value) ? r.value : ok[0];
+  }
+  return { ok: reasons.length === 0, recipe, reasons };
+}
+export const recipeText = (rc) => (rc ? Object.entries(rc).map(([k, v]) => `${k} ${v}`).join(', ') : 'none');
 
 // A sign's reveal: its own G3 entry, or its counterpart's.
 export function revealOf(id, ctx) {
@@ -97,12 +186,16 @@ export const signText = (id, ctx) => ctx.signWordings.get(id) ?? ctx.table.get(i
 const offersAll = (r, page) => !!r && (r.availableOn || []).some((a) => a.page === page && a.offers === 'all');
 
 // The activity's pages on which every sign is offered in full (IT5), in page order.
-export function pagesOf(row, ctx) {
+export function offeredPagesOf(row, ctx) {
   return ctx.pageOrder.filter((p) => activityOf(p) === row.activity && row.signs.every((s) => offersAll(revealOf(s, ctx), p)));
 }
-// B3's anchor page of an activity: the first page in page order on which any of `rows` passes IT5.
+// The row's PAGES: offered in full (IT5) and achievable (IT13), in page order.
+export function pagesOf(row, ctx) {
+  return offeredPagesOf(row, ctx).filter((p) => achievableOn(row.signs, p, ctx).ok);
+}
+// B3's anchor page of an activity: the first page in page order on which any live row of `rows` is posable (pagesOf).
 export function anchorPageOf(activity, rows, ctx) {
-  const pages = new Set(rows.filter((r) => r.activity === activity && Array.isArray(r.signs)).flatMap((r) => pagesOf(r, ctx)));
+  const pages = new Set(rows.filter((r) => live(r) && r.activity === activity && Array.isArray(r.signs) && r.signs.length === 3).flatMap((r) => pagesOf(r, ctx)));
   return ctx.pageOrder.find((p) => pages.has(p)) ?? null;
 }
 
@@ -129,7 +222,14 @@ export function checkIntroRows(curriculum, rows, ctx) {
     ids.add(r.id);
     if (!new RegExp(`^I${P}-\\d+$`).test(r.id || '')) re(`id is not I${P}-<n>`);
     if ('words' in r || 'text' in r) re('holds a "words" or "text" field; statements are referenced by id');
-    if (!STATUSES.includes(r.status)) re(`status "${r.status}" is not PROPOSED or APPROVED`);
+    if (!STATUSES.includes(r.status)) re(`status "${r.status}" is not PROPOSED, APPROVED or WITHDRAWN`);
+    if (r.status === 'WITHDRAWN') {
+      const w = r.withdrawn || {};
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(w.date || '') || !w.by || !w.reason) re('is WITHDRAWN, so it needs withdrawn: { date, by, reason }');
+      if (typeof r.why !== 'string' || !r.why.trim()) re('has no why');
+      continue;
+    }
+    if (r.withdrawn !== undefined) re('is not WITHDRAWN, so it carries no withdrawn record');
     if (r.status === 'APPROVED') {
       const a = r.approval || {};
       if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date || '') || !a.by || !a.how) re('is APPROVED, so it needs approval: { date, by, how }');
@@ -183,11 +283,16 @@ export function checkIntroRows(curriculum, rows, ctx) {
     }
     for (const id of Object.keys(r.mechanism || {})) if (!signs.includes(id)) re(`mechanism names ${id}, not a sign of the row`);
     // IT5.
-    const pages = pagesOf(r, ctx);
-    if (pages.length === 0) re(`IT5: no page of activity ${r.activity} offers every sign in full`);
+    const offered = offeredPagesOf(r, ctx);
+    if (offered.length === 0) re(`IT5: no page of activity ${r.activity} offers every sign in full`);
     else {
-      const anchor = anchorPageOf(r.activity, rows, ctx);
-      if (!pages.includes(anchor)) re(`IT5: not offered in full on ${anchor}, activity ${r.activity}'s first model page (offered on ${pages.join(', ')})`);
+      // IT13.
+      const pages = pagesOf(r, ctx);
+      if (pages.length === 0) for (const p of offered) for (const why of achievableOn(signs, p, ctx).reasons) re(`IT13: not achievable on ${p}: ${why}`);
+      else {
+        const anchor = anchorPageOf(r.activity, rows, ctx);
+        if (!pages.includes(anchor)) re(`IT5: not posable on ${anchor}, activity ${r.activity}'s first model page (posable on ${pages.join(', ')})`);
+      }
     }
     // IT10, IT11, IT12 (over the signs whose truth is known).
     if (truth.size === 3 && [...truth.values()].every((v) => v === false)) re('IT10: all three statements are false in the model');
@@ -198,15 +303,33 @@ export function checkIntroRows(curriculum, rows, ctx) {
   return errs;
 }
 
+// The authored surface table: { <statement id>: { shows: [affordance ids], why } }, ids only (no wording copied).
+export function checkSurfaces(curriculum, surfaces, ctx) {
+  const errs = [];
+  const e = (m) => errs.push(`IT ${curriculum}: surfaces: ${m}`);
+  if (surfaces === undefined) return errs;
+  if (!surfaces || typeof surfaces !== 'object' || Array.isArray(surfaces)) return [`IT ${curriculum}: surfaces must be an object`];
+  const all = strings(surfaces);
+  for (const row of ctx.table.values()) if (all.some((s) => s.includes(row.words))) e(`the wording of ${row.id} is copied; refer to it by id`);
+  for (const [id, sf] of Object.entries(surfaces)) {
+    if (!ctx.table.has(id)) e(`${id} is not a statement of the ${ctx.info.sim} table`);
+    if (!Array.isArray(sf?.shows) || !sf.shows.length) e(`${id}: shows must list one or more affordance ids`);
+    else for (const x of sf.shows) if (!ctx.affordances.has(x)) e(`${id}: "${x}" is not an affordance of ${ctx.info.affordances}`);
+    if (typeof sf?.why !== 'string' || !sf.why.trim()) e(`${id}: has no why`);
+  }
+  return errs;
+}
+
 // The whole file: every curriculum's rows.
 export function checkIntroTriads(doc, readFile = readRoot) {
   const errs = [];
   const readers = readerStatus(readFile);
   if (!doc || typeof doc !== 'object' || !doc.curricula || typeof doc.curricula !== 'object') return ['IT: the file has no curricula object'];
   for (const [cur, entry] of Object.entries(doc.curricula)) {
-    const ctx = loadIntroContext(cur, readFile, readers);
+    const ctx = loadIntroContext(cur, readFile, readers, entry?.surfaces ?? {});
     if (!Array.isArray(entry?.rows)) { errs.push(`IT ${cur}: rows must be a list`); continue; }
     errs.push(...checkIntroRows(cur, entry.rows, ctx));
+    if (ctx) errs.push(...checkSurfaces(cur, entry.surfaces, ctx));
   }
   return errs;
 }
@@ -219,8 +342,8 @@ export function introTableRows(doc, readFile = readRoot) {
   const readers = readerStatus(readFile);
   const out = [];
   for (const [cur, entry] of Object.entries(doc.curricula)) {
-    const ctx = loadIntroContext(cur, readFile, readers);
-    for (const r of entry.rows) out.push({ id: r.id, curriculum: cur, activity: r.activity, signs: [...r.signs], status: r.status, pages: pagesOf(r, ctx), truths: r.signs.map((x) => ctx.claims.get(x).trueInModel === true) });
+    const ctx = loadIntroContext(cur, readFile, readers, entry.surfaces ?? {});
+    for (const r of entry.rows.filter(live)) out.push({ id: r.id, curriculum: cur, activity: r.activity, signs: [...r.signs], status: r.status, pages: pagesOf(r, ctx), truths: r.signs.map((x) => ctx.claims.get(x).trueInModel === true) });
   }
   return out;
 }
@@ -249,26 +372,39 @@ export function renderIntroSheet(doc, readFile = readRoot) {
   L.push('Every row is PROPOSED, NOT APPROVED unless it says otherwise, and is posed only with `intro=1` (in no defaults profile) and, while PROPOSED, `drafts=1`. A sign shows an approved statement in its approved words (its approved sign wording where it has one); this sheet quotes them, and the authored file holds ids only. No row writes a new word.');
   L.push('');
   for (const [cur, entry] of Object.entries(doc.curricula)) {
-    const ctx = loadIntroContext(cur, readFile, readers);
+    const ctx = loadIntroContext(cur, readFile, readers, entry.surfaces ?? {});
     L.push(`## ${cur}`);
     L.push('');
-    if (!entry.rows.length) { L.push('No rows.'); L.push(''); continue; }
+    if (!entry.rows.filter(live).length) L.push('No row may be posed (every row is withdrawn, or there is none).\n');
     const errs = checkIntroRows(cur, entry.rows, ctx);
-    for (const r of entry.rows) {
+    for (const r of entry.rows.filter((x) => !live(x))) {
+      L.push(`### ${r.id} (activity ${r.activity}) WITHDRAWN`);
+      L.push('');
+      L.push(`Signs: ${(r.signs || []).join(', ')}. Withdrawn ${r.withdrawn?.date} by ${r.withdrawn?.by}: ${r.withdrawn?.reason}`);
+      L.push('');
+      L.push(`Why it was proposed: ${r.why}`);
+      L.push('');
+    }
+    for (const r of entry.rows.filter(live)) {
       const pages = pagesOf(r, ctx);
       const anchor = anchorPageOf(r.activity, entry.rows, ctx);
       L.push(`### ${r.id} (activity ${r.activity}; posed on ${anchor ?? 'no page'}) ${r.status === 'APPROVED' ? 'APPROVED' : 'PROPOSED, NOT APPROVED'}`);
       L.push('');
-      L.push(`Offered in full on: ${pages.join(', ') || 'none'}.`);
+      L.push(`Offered in full on: ${offeredPagesOf(r, ctx).join(', ') || 'none'}. Achievable (IT13) on: ${pages.join(', ') || 'none'}.`);
       L.push('');
-      L.push('| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Why one run settles it |');
-      L.push('|---|---|---|---|---|---|');
+      for (const p of offeredPagesOf(r, ctx)) {
+        const a = achievableOn(r.signs, p, ctx);
+        L.push(`- ${p}: ${a.ok ? `the one run: ${recipeText(a.recipe)}` : `not achievable: ${a.reasons.join('; ')}`}.`);
+      }
+      L.push('');
+      L.push('| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Surface (IT13) | Why one run settles it |');
+      L.push('|---|---|---|---|---|---|---|');
       for (const [i, id] of r.signs.entries()) {
         const g1 = ctx.claims.get(id);
         const text = signText(id, ctx) ?? '(not in the table)';
         const sw = ctx.signWordings.has(id) ? ' (its approved sign wording)' : '';
         const fit = ctx.table.has(id) ? signFitOf(id, ctx) : '';
-        L.push(`| ${i + 1} | ${id} | ${text.replace(/\|/g, '\\|')}${sw} | ${truthWord(g1?.trueInModel)} | ${statusOf(readers, ctx.info.reader, id)}; sign ${fit} | ${workableOf(id, ctx).replace(/\|/g, '\\|')} |`);
+        L.push(`| ${i + 1} | ${id} | ${text.replace(/\|/g, '\\|')}${sw} | ${truthWord(g1?.trueInModel)} | ${statusOf(readers, ctx.info.reader, id)}; sign ${fit} | ${ctx.surfaces[id]?.shows?.join(' + ') ?? 'none named'} | ${workableOf(id, ctx).replace(/\|/g, '\\|')} |`);
       }
       L.push('');
       L.push(`Why: ${r.why}`);
@@ -277,7 +413,7 @@ export function renderIntroSheet(doc, readFile = readRoot) {
       for (const [id, m] of Object.entries(r.mechanism || {})) L.push(`- Mechanism ${id}: ${m.rule}${m.rule === 'shown' ? ` by ${m.shownBy}'s read "${m.read}"` : ` by ${m.refutedBy}: ${m.run}`}.`);
       if (Object.keys(r.mechanism || {}).length) L.push('');
       const mine = errs.filter((x) => x.includes(`: ${r.id}:`));
-      L.push(mine.length ? `Check: FAILS\n\n${mine.map((x) => `- ${x}`).join('\n')}` : 'Check: IT1 to IT12 pass.');
+      L.push(mine.length ? `Check: FAILS\n\n${mine.map((x) => `- ${x}`).join('\n')}` : 'Check: IT1 to IT13 pass.');
       L.push('');
     }
   }

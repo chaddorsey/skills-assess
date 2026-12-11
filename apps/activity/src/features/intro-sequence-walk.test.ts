@@ -16,6 +16,15 @@
 // R-card. In each run the student moves the time slider (an attention signal), so no display point takes the run's
 // second move (see the budget test below for what happens when one does).
 import { FLOOD_SIGN_WORDINGS, FLOOD_STATEMENTS, type ActionRequest, type EvidenceEntry } from "@hazbot/contracts";
+// Plan 029 round 2 (named edit of this branch's own test; docs/completion/029-R2.md): the authored rows IF-1, IF-2,
+// IF-3 are WITHDRAWN, so flood's K18 member is empty and intro=1 is refused on flood. The mechanism is tested here on a
+// FIXTURE row put in the generated table's place (the curriculum reads INTRO_TRIADS at import): IF-X1, a1, signs
+// ST-F-002 / ST-F-009 / ST-F-032 (the nearest a1p7 row of round 2's search: it would be achievable only if G3's
+// short-storm hold on ST-F-009 and ST-F-032 were lifted; it is NOT in the authored file). Was: flood's PROPOSED IF-1.
+vi.mock("@hazbot/contracts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@hazbot/contracts")>()),
+  INTRO_TRIADS: [{ id: "IF-X1", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-F-002", "ST-F-009", "ST-F-032"], status: "PROPOSED", pages: ["a1p7"], truths: [false, false, true] }],
+}));
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { EvidenceRecord } from "../evidence/record";
 import { recordSignPick } from "../evidence/sign-pick";
@@ -31,7 +40,7 @@ const PAGE = "a1p7";
 const LONG = curveSeries(HEAVY_LONG, 337);
 const BASE = "?sim=flooding-model&page=a1p7&claims=1&statements=1&facts=1&tiers=1&situations=1&family=1&triads=1&drafts=1";
 const INTRO = `${BASE}&intro=1`;
-const IF1 = ["ST-F-001", "ST-F-002", "ST-F-032"];
+const IF1 = ["ST-F-002", "ST-F-009", "ST-F-032"];
 
 function gate(record: EvidenceRecord) {
   const requests: ActionRequest[] = [];
@@ -105,7 +114,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
   it("run 1 -> R-intro-runs at Start; run 2 -> R-intro-save at page:save-run; a save drops it; quiet -> ONE showSigns with IF-1's ideas, keyed by the saved run; not twice", async () => {
     const p = page(INTRO);
     expect(p.debug.introRefused).toBeUndefined();
-    expect(p.debug.intro.rows).toEqual(["IF-1", "IF-2", "IF-3"]);
+    expect(p.debug.intro.rows).toEqual(["IF-X1"]);
 
     // Run 1 closes: the runs point, delivered at the quiet moment (a wordless lookAt + pointAt at Start).
     p.run(3);
@@ -127,9 +136,9 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     await p.quiet(30_000);
     expect(showSigns(p.g)).toEqual([IF1]);
     const support = p.r.entries().find((e) => e.kind === "support" && (e.decisionKey ?? "").startsWith("intro:"))!;
-    expect(support).toMatchObject({ kind: "support", decisionKey: `intro:IF-1:run:walk:${run2}`, target: "ST-F-032", intent: "compare", ladderRung: 6, source: "rules", presenter: "sibling" });
+    expect(support).toMatchObject({ kind: "support", decisionKey: `intro:IF-X1:run:walk:${run2}`, target: "ST-F-032", intent: "compare", ladderRung: 6, source: "rules", presenter: "sibling" });
     const show = p.g.requests.find((q) => q.action.type === "showSigns")!.action as unknown as { signs: { idea: string; text: string }[] };
-    expect(show.signs.map((s) => s.text)).toEqual([FLOOD_STATEMENTS.find((s) => s.id === "ST-F-001")!.words, FLOOD_SIGN_WORDINGS["ST-F-002"], FLOOD_STATEMENTS.find((s) => s.id === "ST-F-032")!.words]);
+    expect(show.signs.map((s) => s.text)).toEqual([FLOOD_SIGN_WORDINGS["ST-F-002"], FLOOD_STATEMENTS.find((s) => s.id === "ST-F-009")!.words, FLOOD_STATEMENTS.find((s) => s.id === "ST-F-032")!.words]);
     expect(p.decisions().some((d) => /^R-intro-triad:\d+ delivered$/.test(d))).toBe(true);
     expect(p.decisions().some((d) => /^R-card:\d+ suppressed: budget: one card already this run$/.test(d))).toBe(true);
 

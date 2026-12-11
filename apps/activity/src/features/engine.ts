@@ -909,7 +909,8 @@ function mountIntroPresenter(
   const adapter = resolveSim(ctx.sim);
   if (adapter?.runRecord === undefined || adapter.runPhase === undefined) return refuse("this simulation has no saved-runs shelf (its adapter's runRecord and runPhase)");
   const curriculum = curriculumFor(ctx.sim);
-  if (curriculum?.introTriads === undefined || curriculum.pageOrder === undefined) return refuse("the curriculum has no intro triads (K18) or no page order (K12)");
+  // Plan 029 round 2: an empty K18 (every authored row withdrawn: flood today, docs/completion/029-R2.md) is "no intro triads".
+  if (curriculum?.introTriads === undefined || curriculum.introTriads.length === 0 || curriculum.pageOrder === undefined) return refuse("the curriculum has no intro triads (K18) or no page order (K12)");
   const rows = introEligibleRows(curriculum.introTriads, { drafts: draftsOn(search), memberIsDraft: curriculum.drafts?.includes("introTriads") === true });
   if (rows.length === 0) return refuse(`the curriculum "${curriculum.id}" has its intro triads proposed, not approved (shown only with drafts=1)`);
   const pageOrder = curriculum.pageOrder;

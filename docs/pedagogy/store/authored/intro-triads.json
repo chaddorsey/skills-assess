@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 029 (docs/plans/2026-12-10-029-intro-triads-investigation.md, B1 and B2): the intro triads, a class of their own. Rows keyed by curriculum: { id, activity, signs (three statement ids), why, status PROPOSED | APPROVED, approval (APPROVED only), mechanism (for a mechanism sign), flag (optional, for the owner) }. Ids only: no statement's wording is copied here. Checked by scripts/pedagogy-intro-triads.mjs (IT1 to IT12; run by scripts/pedagogy-check.mjs); generated into packages/contracts/src/statements/intro-triads.ts by scripts/pedagogy-intro-triads-table.mjs; the owner's sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved.",
+  "_about": "Plan 029 (docs/plans/2026-12-10-029-intro-triads-investigation.md, B1 and B2): the intro triads, a class of their own. Rows keyed by curriculum: { id, activity, signs (three statement ids), why, status PROPOSED | APPROVED, approval (APPROVED only), mechanism (for a mechanism sign), flag (optional, for the owner) }. Ids only: no statement's wording is copied here. Plan 029 round 2 (docs/completion/029-R2.md): a row may be WITHDRAWN (status WITHDRAWN with withdrawn { date, by, reason }; kept so its id and reason stay readable, never generated or posed), and each curriculum carries `surfaces`, per statement the on-screen surfaces (affordance ids of affordances-<sim>.json) a student must see to find it supported or discounted, with why (rule IT13). Checked by scripts/pedagogy-intro-triads.mjs (IT1 to IT13; run by scripts/pedagogy-check.mjs); generated into packages/contracts/src/statements/intro-triads.ts by scripts/pedagogy-intro-triads-table.mjs; the owner's sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved.",
   "date": "2026-12-10",
   "reviewed_by_owner": false,
   "curricula": {
@@ -13,9 +13,14 @@
             "ST-F-002",
             "ST-F-032"
           ],
-          "status": "PROPOSED",
+          "status": "WITHDRAWN",
           "why": "Plan 029 B5 IF-1: flood's first page. Two true signs and one false; ST-F-002 is ST-F-001's counterpart, so the run that shows ST-F-001 discounts it. Every sign is a one-run, within-run read with no setting change.",
-          "flag": "B5 says one heavy, long storm settles all three. G3 holds ST-F-001 at a long storm and ST-F-032 at a short one, and the reader agrees (measured with flood's reader port on synthetic a1p7 runs, apps/activity/src/evidence/intro-sequence.test.ts and src/features/intro-sequence-walk.test.ts): a three-day heavy storm shows ST-F-001 and ST-F-002, not ST-F-032; a one-day storm shows ST-F-032, not ST-F-001 or ST-F-002. So one run settles one pair or the other, not all three; each sign is still one-run workable."
+          "flag": "B5 says one heavy, long storm settles all three. G3 holds ST-F-001 at a long storm and ST-F-032 at a short one, and the reader agrees (measured with flood's reader port on synthetic a1p7 runs, apps/activity/src/evidence/intro-sequence.test.ts and src/features/intro-sequence-walk.test.ts): a three-day heavy storm shows ST-F-001 and ST-F-002, not ST-F-032; a one-day storm shows ST-F-032, not ST-F-001 or ST-F-002. So one run settles one pair or the other, not all three; each sign is still one-run workable.",
+          "withdrawn": {
+            "date": "2026-12-11",
+            "by": "plan 029 round 2 (the build), applying the owner's second direction",
+            "reason": "Not achievable on a1p7 (rule IT13): ST-F-001 needs a gauge's cross-section to show land lower than the river, and a1p7 offers only the Maps and Graph tabs (apps/activity/src/sims/flooding-model/pages.json a1p7 tabs [maps,graph]; affordances-flood.json gauge1 pages exclude a1p7); and no one run settles all three: G3 holds ST-F-001 (and ST-F-002 through it) at a long storm, ST-F-032 at a short one (reveal-flood.json), and a1p7 tells the student to set a long storm. Withdrawn under the owner's second direction, 2026-12-10 about 23:55 EST (plan 029 \"Owner's second direction\"): IF-2 rejected, \"The first statement doesn't work on Activity 1 where the gauges aren't visible especially -- let's find a triad that works for this activity.\"; asked whether IF-1 was meant too: \"Both if they can't be shown -- we want intro triads to be achievable.\""
+          }
         },
         {
           "id": "IF-2",
@@ -25,7 +30,7 @@
             "ST-F-032",
             "ST-F-033"
           ],
-          "status": "PROPOSED",
+          "status": "WITHDRAWN",
           "mechanism": {
             "ST-F-033": {
               "rule": "shown",
@@ -34,7 +39,12 @@
             }
           },
           "why": "Plan 029 B5 IF-2: three true signs (allowed by the owner's answer to B9 Q1). Each is one run, within-run, no setting change.",
-          "flag": "B5 placed IF-2 on activity a1 (a1p7), saying ST-F-033's reveal offers all there. reveal-flood.json gives a1p7 offers 'part' for ST-F-033 (missing 'time-period at present'), so on a1 the row fails IT5. It is placed on a3 (a3p4), where all three are offered in full. An all-true a1 alternative is not available among approved statements: ST-F-042 (the other one-run within-run C reader) has G1 truth unknown (fails IT3)."
+          "flag": "B5 placed IF-2 on activity a1 (a1p7), saying ST-F-033's reveal offers all there. reveal-flood.json gives a1p7 offers 'part' for ST-F-033 (missing 'time-period at present'), so on a1 the row fails IT5. It is placed on a3 (a3p4), where all three are offered in full. An all-true a1 alternative is not available among approved statements: ST-F-042 (the other one-run within-run C reader) has G1 truth unknown (fails IT3).",
+          "withdrawn": {
+            "date": "2026-12-11",
+            "by": "plan 029 round 2 (the build), applying the owner's second direction",
+            "reason": "Rejected by the owner (round 2, IF-2 \"reject\"). Also not achievable on a3p4 (IT13): no one run settles all three (ST-F-001 holds a long storm at medium water, ST-F-032 a short storm, ST-F-033 a long storm at high water); and a3p4 is the fourth model page of flood's page order, past the intro scope (the first two model pages; round 2 Part 3). Withdrawn under the owner's second direction, 2026-12-10 about 23:55 EST (plan 029 \"Owner's second direction\"): IF-2 rejected, \"The first statement doesn't work on Activity 1 where the gauges aren't visible especially -- let's find a triad that works for this activity.\"; asked whether IF-1 was meant too: \"Both if they can't be shown -- we want intro triads to be achievable.\""
+          }
         },
         {
           "id": "IF-3",
@@ -44,7 +54,7 @@
             "ST-F-017",
             "ST-F-032"
           ],
-          "status": "PROPOSED",
+          "status": "WITHDRAWN",
           "mechanism": {
             "ST-F-033": {
               "rule": "shown",
@@ -58,9 +68,80 @@
             }
           },
           "why": "Plan 029 B5 IF-3: roads cut off while buildings stay dry. ST-F-017 is ST-F-033's counterpart, read through its entry. Each sign is one run, within-run, no setting change.",
-          "flag": "G3 holds ST-F-033 at a long storm with high water in the present period, and ST-F-032 at a short storm; as for IF-1, one run may settle ST-F-033 and ST-F-017 or ST-F-032, not all three (not measured on a3p4)."
+          "flag": "G3 holds ST-F-033 at a long storm with high water in the present period, and ST-F-032 at a short storm; as for IF-1, one run may settle ST-F-033 and ST-F-017 or ST-F-032, not all three (not measured on a3p4).",
+          "withdrawn": {
+            "date": "2026-12-11",
+            "by": "plan 029 round 2 (the build), applying the owner's second direction",
+            "reason": "Approved by the owner on the round-2 review page (IF-3 \"approved with its section\"), then put out of scope by the owner's own second direction (\"the intro triad concept is something we want to fade after a few pages -- it should return to our prior paradigm after the first couple pages\"): a3p4 is the fourth model page of flood's page order (FLOOD_PAGE_ORDER), past the intro scope of the first two (round 2 Part 3). Also not achievable on a3p4 (IT13): no one run settles all three (ST-F-033 and ST-F-017 through it hold a long storm at high water, ST-F-032 a short storm). Withdrawn under the second direction; the owner may restore it only with a wider scope and a recipe change."
+          }
         }
-      ]
+      ],
+      "surfaces": {
+        "ST-F-001": {
+          "shows": [
+            "map",
+            "gauge1"
+          ],
+          "why": "Where the water goes is on the map; that the flooded land is LOWER than the river is drawn only in a gauge's cross-section (the river's level beside the land at that gauge; all three gauges share their pages, gauge1 stands for them). The owner, round 2: the statement does not work on activity 1 \"where the gauges aren't visible\". The G3 reveal's read names the map and time slider only; this surface is stricter, by the owner's note."
+        },
+        "ST-F-002": {
+          "shows": [
+            "map"
+          ],
+          "why": "Discounted on the map itself: at the peak of the page's storm water covers many places along the river, not one spot (G3 ST-F-001's read \"which places are under water\", read through its counterpart)."
+        },
+        "ST-F-009": {
+          "shows": [
+            "graph",
+            "time-slider"
+          ],
+          "why": "The Graph tab's flooded-acres line after the rain ends, beside the time display, whose background shows rain and stops showing it when the rain stops (G3 ST-F-009 reads graph and time-slider)."
+        },
+        "ST-F-032": {
+          "shows": [
+            "graph",
+            "time-slider"
+          ],
+          "why": "As ST-F-009: the flooded-acres line staying above zero after the time display stops showing rain (G3 ST-F-032 reads graph and time-slider)."
+        },
+        "ST-F-042": {
+          "shows": [
+            "graph",
+            "time-slider"
+          ],
+          "why": "The flooded-acres line falling back after the rain ends (G3 ST-F-042 reads the graph; its settles names the time display's rain background)."
+        },
+        "ST-F-033": {
+          "shows": [
+            "map",
+            "maps"
+          ],
+          "why": "Route 8 under water on the map while the places it links stay dry, the places named by the Places layer in the Maps tab (G3 ST-F-033 reads map and maps)."
+        },
+        "ST-F-017": {
+          "shows": [
+            "map",
+            "maps"
+          ],
+          "why": "Discounted by ST-F-033's read (its counterpart): the map and the Places layer."
+        },
+        "ST-F-013": {
+          "shows": [
+            "gauge1",
+            "gauge2",
+            "gauge3"
+          ],
+          "why": "Each gauge's river stage against its flood-stage line, beside what the gauge sits by (G3 ST-F-013 reads the three gauges)."
+        },
+        "ST-F-012": {
+          "shows": [
+            "gauge1",
+            "gauge2",
+            "gauge3"
+          ],
+          "why": "Discounted by ST-F-013's read (its counterpart): the three gauges."
+        }
+      }
     }
   }
 }

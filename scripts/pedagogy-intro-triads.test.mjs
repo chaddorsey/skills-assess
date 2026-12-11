@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { ROOT } from './pedagogy/lib.mjs';
-import { checkIntroRows, checkIntroTriads, loadIntroContext, pagesOf, revealOf } from './pedagogy-intro-triads.mjs';
+import { achievableOn, introTableRows, checkIntroRows, checkIntroTriads, floodPageRun, loadIntroContext, offeredPagesOf, pageOffers, pagesOf, recipeText, revealOf } from './pedagogy-intro-triads.mjs';
 
 const F = 'geo-flood-678', W = 'wildfire-830';
 const ctxF = loadIntroContext(F), ctxW = loadIntroContext(W);
@@ -22,14 +22,48 @@ const only = (errs, rule) => {
   assert.ok(errs.some((e) => e.includes(`${rule}:`)), `${rule} not among:\n${errs.join('\n')}`);
 };
 
-test('U3: IF-1 passes (a1p7)', () => {
-  assert.deepEqual(checkIntroRows(F, [IF1], ctxF), []);
-  assert.deepEqual(pagesOf(IF1, ctxF), ['a1p7']);
+// Plan 029 round 2 (named edit of this branch's own tests; was "U3: IF-1 passes (a1p7)" and "U3: IF-2, all three true,
+// passes (a3p4)"): under rule IT13 (achievable) neither passes any more, and both are WITHDRAWN in the authored file.
+test('round 2, IT13: IF-1 fails on a1p7, for its surface (no gauge on a1p7) and for having no one run (long vs short storm)', () => {
+  const errs = checkIntroRows(F, [IF1], ctxF);
+  assert.deepEqual(offeredPagesOf(IF1, ctxF), ['a1p7']);
+  assert.deepEqual(pagesOf(IF1, ctxF), []);
+  assert.ok(errs.some((e) => e.includes('IT13: not achievable on a1p7: ST-F-001\'s surface "gauge1" is not on a1p7')), errs.join('\n'));
+  assert.ok(errs.some((e) => e.includes('IT13: not achievable on a1p7: no one run settles every sign: storm-length: ST-F-001 holds long, ST-F-002 holds long, ST-F-032 holds short')), errs.join('\n'));
 });
 
-test('U3: IF-2, all three true, passes (a3p4)', () => {
-  assert.deepEqual(checkIntroRows(F, [IF2], ctxF), []);
-  assert.deepEqual(pagesOf(IF2, ctxF), ['a3p4']);
+test('round 2, IT13: IF-2 (all true) fails on a3p4: no one run settles every sign', () => {
+  assert.deepEqual(offeredPagesOf(IF2, ctxF), ['a3p4']);
+  only(checkIntroRows(F, [IF2], ctxF), 'IT13');
+});
+
+test('round 2, IT13 positive: the page offers its surfaces (from affordances-flood.json) and one run settles signs that agree', () => {
+  assert.deepEqual(pageOffers(ctxF, 'a1p7').filter((a) => ctxF.affordances.get(a).kind === 'display'), ['graph', 'maps', 'map', 'time-slider']);
+  assert.ok(pageOffers(ctxF, 'a2p6').includes('gauge1'));
+  // a1p7's run: what the page tells the student to set (pages.md: heavy, long, medium), on the past map, no levee.
+  const run = floodPageRun('a1p7');
+  assert.deepEqual(Object.fromEntries(Object.entries(run).map(([k, v]) => [k, v.allowed])), { 'rain-amount': ['heavy'], 'storm-length': ['long'], 'starting-water-level': ['medium'], 'time-period': ['past'], levees: ['none'] });
+  // a2p1 asks the student to vary rain and storm: any offered value; the water level is the one it sets.
+  assert.deepEqual(floodPageRun('a2p1')['storm-length'].allowed, ['short', 'medium', 'long']);
+  const one = achievableOn(['ST-F-002'], 'a1p7', ctxF);
+  assert.equal(one.ok, true);
+  assert.equal(recipeText(one.recipe), 'rain-amount heavy, storm-length long, starting-water-level medium, time-period past, levees none');
+  // Two signs that agree on one run, with their gauges on the page (a2p6: heavy, medium storm, medium water).
+  assert.equal(achievableOn(['ST-F-013', 'ST-F-012'], 'a2p6', ctxF).ok, true);
+  // A sign with no authored surface fails (a) with that reason.
+  assert.deepEqual(achievableOn(['ST-F-002'], 'a1p7', { ...ctxF, surfaces: {} }).reasons, ['ST-F-002 names no surface (surfaces.ST-F-002.shows)']);
+  // A simulation with no page-run table: wildfire.
+  assert.ok(achievableOn(['ST-W-011'], 'a2p5', ctxW).reasons.some((r) => r.startsWith('no page-run table for wildfire-model')));
+});
+
+test('round 2: a WITHDRAWN row needs its record, is not checked by IT1-IT13, and is not generated', () => {
+  const w = { ...IF1, status: 'WITHDRAWN' };
+  assert.ok(checkIntroRows(F, [w], ctxF).some((e) => e.includes('is WITHDRAWN, so it needs withdrawn')));
+  assert.deepEqual(checkIntroRows(F, [{ ...w, withdrawn: { date: '2026-12-11', by: 'fixture', reason: 'fixture' } }], ctxF), []);
+  assert.ok(checkIntroRows(F, [{ ...IF1, withdrawn: { date: '2026-12-11', by: 'x', reason: 'x' } }], ctxF).some((e) => e.includes('carries no withdrawn record')));
+  const doc = JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }));
+  assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN']]);
+  assert.deepEqual(introTableRows(doc), []);
 });
 
 test('U3: IF-2 on a1, as B5 placed it, fails IT5 (ST-F-033 is offered only in part on a1p7)', () => {
@@ -69,7 +103,8 @@ test('U3: the other rules each fire on their own fixture', () => {
   // Two signs that need a setting change (ST-F-005, ST-F-006 vary storm length and rain): IT11 (and IT4).
   only(checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-001', 'ST-F-005', 'ST-F-006'])], ctxF), 'IT11');
   // ST-F-002 reads its approved sign wording (SW-F-002), not the table's first-person words, so IT8 passes for it.
-  assert.deepEqual(checkIntroRows(F, [IF1], ctxF), []);
+  // (Round 2: was deepEqual [] on IF-1, which now fails IT13; the IT8 claim is what is asserted.)
+  assert.ok(!checkIntroRows(F, [IF1], ctxF).some((e) => e.includes('IT8:')));
   // A row may not copy wording, nor be APPROVED without an approval record.
   only(checkIntroRows(F, [{ ...IF1, status: 'APPROVED' }], ctxF), 'needs approval');
 });
