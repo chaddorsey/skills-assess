@@ -40,8 +40,8 @@ test("a10p9, a fresh record: no deck at load, the re-open control in the questio
   await expect(band.getByTestId("context-reopen")).toBeVisible({ timeout: 30_000 });
   expect(await page.getByTestId("context").count()).toBe(0);
   expect(await page.evaluate(() => (window as any).__hazbot.contextRefused)).toBe('context=1: no context deck on page "a10p9" of "evolution-readiness"');
-  // Plan 028 FIN: polled. In queue run fin1 `__hazbot.pageChange` was still undefined here (the test failed at once on
-  // `.status` of undefined, 1.1 s after the load); the location and the context's status are printed for a reader.
+  // Plan 028 FIN: polled, with the address printed (added after queue run fin1, whose `.status` of undefined was first
+  // read as this handle's; fin2 showed the handle present at once and the failure on `__hazbot.context`, below).
   console.log("ARRIVAL-AT-LOAD", JSON.stringify(await page.evaluate(() => ({ href: location.href, pageChange: Boolean((window as any).__hazbot?.pageChange), context: (window as any).__hazbot?.context?.status?.() ?? null }))));
   await expect.poll(() => page.evaluate(() => (window as any).__hazbot.pageChange?.status() ?? null), { timeout: 30_000, intervals: [250] }).toMatchObject({ page: "a10p9", next: null, shown: false, blocked: "no-next-page" });
   expect(await page.getByTestId("context").count()).toBe(0);
@@ -50,7 +50,11 @@ test("a10p9, a fresh record: no deck at load, the re-open control in the questio
   await page.screenshot({ path: new URL("ec-arrival-1-open-page.png", SHOTS).pathname });
   await band.getByTestId("context-reopen").click();
   await expect(page.getByTestId("context")).toBeVisible();
-  expect(await page.evaluate(() => (window as any).__hazbot.context.status())).toMatchObject({ deckId: "er-a10", kind: "activity", withClip: false, steps: 5 });
+  // Plan 028 FIN (was `__hazbot.context.status()`): a deck put up by the re-open control has no `__hazbot.context`
+  // handle (features/opening.ts sets it only in mountWithContext, the deck of the page's own; queue runs fin1 and fin2
+  // failed on `.status` of undefined). The deck is read from the page instead, as ec-context.spec.ts's a1p4 test does:
+  // five dots (four slides and the approved question card); the record's entries below name er-a10.
+  await expect(page.getByTestId("context-dot")).toHaveCount(5);
   await page.getByTestId("context-start").click();
   await expect(page.getByTestId("context")).toHaveCount(0);
   expect((await record(page)).filter((e) => e.kind === "context")).toEqual([

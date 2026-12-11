@@ -16,7 +16,7 @@
 //  4. a10p9 with question=1: a run started with no question: R-er-question says W17-question. (Plan 028 FIN: was a10p5,
 //     which unit SQ made an activity page carrying CQ-E-a10, so its band sets the question at load (a `question-set`
 //     entry, the row's dropWhen) and R-er-question, raised only on open pages (ER_QUESTION_NUDGE_PAGES), never came;
-//     measured in queue run fin1. a10p9 is the one open page; same toolbar.)
+//     measured in queue run fin1. a10p9 is the one open page; same toolbar. The hawks are removed first: see the test.)
 //  5. a7p5: two root sizes of grass, Play, Pause; the card poses ST-E-035 and the student agrees citing the stop;
 //     Reset, the two grasses again, Play, Pause: R-er-revisit says W17-revisit, then the statement in a second bubble.
 //  6. a4p2, nothing planted: Play, Pause (card ST-E-010, answered), Reset, Play, Pause (card ST-E-012, answered),
@@ -241,6 +241,11 @@ test("a10p9 with question=1: a run started with no question: Hazbot says the que
   page.on("pageerror", (e) => errors.push(String(e)));
   const { sim } = await boot(page, ADDRESS("a10p9", "&question=1"));
   await expect(page.getByTestId("central-question")).toBeVisible({ timeout: 30_000 });
+  // Plan 028 FIN: the hawks removed first, as er-nudges.test.ts's R-er-question case does. Without it (queue run fin2)
+  // the run ended by itself about 15 s after Play, before the 20 s quiet interval, and the statement card and
+  // R-er-control (a10p9's "remove" nudge, raised when nothing was removed on the page) took the run's two moves first:
+  // R-er-question "suppressed", "budget: two moves already this run". A removal keeps R-er-control out.
+  await press(page, sim, "remove-hawks", "OrganismsRemoved");
   for (const testid of ["add-grass", "add-rabbits"]) await press(page, sim, testid, "OrganismsAdded");
   await press(page, sim, "play", "ModelStarted");
   const d = await delivered(page, "R-er-question");
