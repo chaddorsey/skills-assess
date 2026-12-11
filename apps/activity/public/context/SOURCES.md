@@ -85,3 +85,62 @@ a downpour).
 `/opening/flood-opening.jpg` (Activity 1, slide 1, shown only when the clip is not in the modal): committed with the
 opening; a frame of "Texas Army National Guard Soldiers Rescue Residents of Flooded Areas", public domain
 (`apps/activity/public/opening/SOURCES.md`, shot 2).
+
+# Evolution Readiness (plan 028, unit PIC)
+
+Every picture the Evolution Readiness context slides show (`apps/activity/src/curricula/evolution-readiness/context.ts`,
+generated from `docs/pedagogy/store/authored/scaffold-wording-evo.json`). All sixteen slides hold a still of the model
+itself (source `model`); there are no module, clip or openly licensed pictures.
+
+**The owner's ruling (2026-12-10).** The owner reviewed the sixteen stills (the review page, branch `er-pictures` at
+`de9c47f9`); the answers are recorded in `docs/completion/028-OWNER-ANSWERS-2026-12-10.md`, "Third reading" (read
+2026-12-10 after 23:41 UTC). Verbatim: "PIC-i1-1, i1-2, i1-3, i1-4, i2-1, i2-2, i2-3, i3-1, i3-2, i3-3, i4-1, i4-2, open-1,
+open-2, open-3 | approve (picture and its alt text, as shown on the page from branch er-pictures at de9c47f9)" and
+"PIC-i4-3 | reject: re-capture (the graph gave away the result)". So fifteen pictures and their alt texts are approved;
+i4-3 was re-captured (below) and is not yet reviewed. open-2 was approved as an idea only: its labels read "[draft]" and
+its question is an example, so it is to be re-captured once the question band's wording is approved
+(`docs/completion/028-PIC.md`).
+
+**The alt rows are still `draft` in the authored table.** The Evolution Readiness generator's guard (plan 023 D3, plan
+026 S2: `evoOwnerApproval` in `scripts/pedagogy-scaffold-wording.mjs`) accepts `approved` only when `approvedBy.sheet`
+is a file of `docs/completion/` in the repository that names the row as `row <id>:`. The owner's answers name the
+pictures (`PIC-i1-1`, ...), not the rows (`row W-CX-i1-1-alt:`), and that file is not on this branch, so the guard
+refuses; it was not loosened. The unit that applies approvals should flip `W-CX-<slide>-alt` to approved for the fifteen
+slides above (not i4-3) with that file as the source. Like every Evolution Readiness word, the pictures show only with
+`context=1&drafts=1` until then.
+
+**Licence.** The simulation's art is our own redraw (plan 022, K12), so the stills carry no third-party licence and no
+credit line. Nothing was copied from `upstream/`, and nothing was downloaded.
+
+**How they were made.** Captured on 2026-12-10 by `apps/activity/e2e/er-context-capture.skip.ts` (config
+`apps/activity/er-context-capture.config.ts`; the steps of each picture are data, `apps/activity/e2e/er-context-capture.json`).
+The simulation is the build the app embeds (`apps/activity/public/sim/evolution-readiness/index.html?model=<the page's
+incarnation>&seed=7`, git-ignored, copied from a worktree that had it built), loaded on its own inside a minimal host page
+that only answers the shell's iframe-phone hello, so nothing of ours is on the page; `open-2.jpg` is the one exception, a
+still of the activity itself. A 1280x800 headless Chrome window (GPU renderer); a region cut per file; JPEG quality 80;
+small regions at device scale 2. Every step is one a student can take (press a toolbar button, click the field, move the
+mouse, press a message's Ok); waits are on the model's own tick, season or hunger. `seed=7` fixes the model's draws, but a
+run is real time, so a later capture can differ by a tick or two. The capture prints the model's tick and state at each
+cut (`ER-CX` lines; in `docs/completion/028-PIC.md`).
+
+Regions: *field* is the model's field canvas with its light column; *env* the field with its toolbar; *stage* the whole
+model under its title strip (field, toolbar, side panel); `x@x0,y0,x1,y1` a part of region x in fractions.
+
+| File | Slide | Page (incarnation) | What was done | Region | Size |
+|---|---|---|---|---|---|
+| `evolution-readiness/i1-1.jpg` | i1-1 | a1p1 (five-sunlight-one-plant) | as it loads: five empty boxes, a sun beside each, brightest at the top | field | 580x520 |
+| `evolution-readiness/i1-2.jpg` | i1-2 | a1p2 (five-sunlight-three-plants) | as it loads; a close look at the two lowest boxes and the toolbar with its three seed packs | env@0,0.55,0.55,1, scale 2 | 644x524 |
+| `evolution-readiness/i1-3.jpg` | i1-3 | a1p2 (five-sunlight-three-plants) | one seed of each pack in every box (15 clicks), Play, Pause at tick 10 (cut at tick 13): young plants in all five boxes, some already browning | field | 580x520 |
+| `evolution-readiness/i1-4.jpg` | i1-4 | a5p1 (five-water-three-plants) | as it loads: five tall boxes and the water drop under each (toolbar cut off) | env@0,0,1,0.905 | 526x582 |
+| `evolution-readiness/i2-1.jpg` | i2-1 | a2p1 (field-three-plants-breed-true) | three seeds of each pack in a row (pack 3 at the dim top, pack 1 in the middle, pack 2 at the bright bottom), Play, Pause in the first summer (tick 41): three rows of flowering plants | field | 574x670 |
+| `evolution-readiness/i2-2-summer.jpg`, `i2-2-winter.jpg` | i2-2 (a pair) | a2p1 | three seeds of pack 1 in one row, Play; first summer (tick 42; three plants in flower); then the model's winter message's Ok, and the next winter, four ticks in (tick 167; snow; the model does not stop then, so no Pause) | field | 574x670 each |
+| `evolution-readiness/i2-3-parent.jpg`, `i2-3-young.jpg` | i2-3 (a pair) | a2p1 | the same seeds and Play; first fall (tick 67): two parent plants with the seeds they dropped; Ok on the winter message; next summer (tick 125): young plants grown where the seeds fell (one has wilted) | field@0.35,0.42,0.85,0.72, scale 2 | 574x402 each |
+| `evolution-readiness/i3-1.jpg` | i3-1 | a6p1 (rabbit-controllable) | Play, the up arrow pressed six times, Pause at tick 40: the rabbit on the grass, the arrows, hunger bar and graph | stage | 946x514 |
+| `evolution-readiness/i3-2.jpg` | i3-2 | a6p1 | Play, the rabbit not moved, Pause once its hunger (100 minus energy) reached 60 (tick 121): time, arrows, the hunger bar with both labels | #side and the bar's lower label, scale 2 | 716x366 |
+| `evolution-readiness/i3-3.jpg` | i3-3 | a9p1 (hawk-controllable) | Play, the mouse moved over the field (the hawk follows it), Pause at tick 90: the hawk over snowy grass with white and brown rabbits; the caught counter and rabbits graph | stage | 946x514 |
+| `evolution-readiness/i4-1.jpg` | i4-1 | a4p1 (mountain-sunlight-variation) | Seeds, Play, at the first summer after tick 120 the second mountain height pressed, Pause: a row of mountains, flowering plants on both sides | stage | 753x607 |
+| `evolution-readiness/i4-2.jpg` | i4-2 | a8p1 (dam-plants-rabbits) | Grass, Rabbits, Build Dam, Play, Pause at tick 230 (year 2): the dam and its pool, the water gauge, the two graphs | stage | 994x564 |
+| `evolution-readiness/i4-3-field.jpg`, `i4-3-graph.jpg` | i4-3 (a pair) | a9p2 (hawk-rabbit-evolution) | Re-captured 2026-12-10 after the owner rejected the first still (`i4-3.jpg`, Pause at tick 60, deleted; in git history at `de9c47f9`), whose graph already showed the brown rabbits falling. One run: Grass, Rabbits, Hawks, Play, Pause at tick 2, the white and brown counts checked equal (15 and 15; `model.countRabbits()`; they part at tick 3, 15 and 13), the graph cut (one point at 15 for both, axes and legend); then Play, Pause at tick 21 and the field cut (white and brown rabbits grown big enough to see, two hawks). The two halves are 19 ticks apart; the field does not show the counts | graph (#graph) at tick 2; field at tick 21 | 470x310 and 450x450 |
+| `evolution-readiness/open-1.jpg` | open-1 | a10p1 (super-model-no-foxes) | Grass, Rabbits, Hawks, Play, Pause at tick 30: all three kinds, the add buttons and the Remove buttons | stage | 996x618 |
+| `evolution-readiness/open-2.jpg` | open-2 | the activity itself, `/?sim=evolution-readiness&page=a10p1&question=1&drafts=1` | the question "What happens to the rabbits if there are no hawks?" typed (an example written for the picture) and Save pressed: the band and its "What will you change to find out?" chips (two start pressed, from the keyword table). Every label carries "[draft]", as drafts=1 shows it | the band and its chips panel, scale 2 | 1564x386 |
+| `evolution-readiness/open-3.jpg` | open-3 | a10p1 (super-model-no-foxes) | Grass, Rabbits, Hawks, Play, Pause at tick 350: the graph's three lines over about 20 s | #graph, scale 2 | 940x620 |

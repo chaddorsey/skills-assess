@@ -5,8 +5,11 @@
 // features/context.ts only with context=1. One deck per investigation (on its first page in the page order,
 // re-openable on all its pages) and one for the two open pages. Every title and sentence is a row of
 // EVO_CONTEXT_WORDS (W-CX-*), every one a draft (plan 023 D3): no slide shows without drafts=1. A deck's last card is
-// its investigation's central question, which features/context.ts shows only once the question is approved. No
-// picture is held: `needsPicture` says what a still would show (to the owner only, with drafts=1).
+// its investigation's central question, which features/context.ts shows only once the question is approved.
+// Plan 028, unit PIC: a slide's picture is a still of the model (source "model"; our own redraw, plan 022 K12),
+// served from apps/activity/public/context/evolution-readiness/ (sources in public/context/SOURCES.md), with its alt
+// text row W-CX-<slide>-alt, a draft like every other row. A slide with no picture would name, in `needsPicture`,
+// what a still would show (to the owner only, with drafts=1).
 // Data only: this file imports contracts and nothing else.
 import { EVO_CONTEXT_WORDS, type ContextDeck, type CurriculumContext } from "@hazbot/contracts";
 
@@ -16,10 +19,10 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "activity",
     page: "a1p1",
     slides: [
-      {"id":"i1-1","title":"W-CX-i1-1-title","sentences":["W-CX-i1-1-body-1","W-CX-i1-1-body-2"],"picture":null,"needsPicture":"a still of the greenhouse model with its five boxes"},
-      {"id":"i1-2","title":"W-CX-i1-2-title","sentences":["W-CX-i1-2-body-1","W-CX-i1-2-body-2"],"picture":null,"needsPicture":"a still of the seed packs beside the boxes"},
-      {"id":"i1-3","title":"W-CX-i1-3-title","sentences":["W-CX-i1-3-body-1","W-CX-i1-3-body-2"],"picture":null,"needsPicture":"a still of plants growing in the boxes"},
-      {"id":"i1-4","title":"W-CX-i1-4-title","sentences":["W-CX-i1-4-body-1"],"picture":null,"needsPicture":"a still of the five water boxes"},
+      {"id":"i1-1","title":"W-CX-i1-1-title","alt":"W-CX-i1-1-alt","sentences":["W-CX-i1-1-body-1","W-CX-i1-1-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-1.jpg"]}},
+      {"id":"i1-2","title":"W-CX-i1-2-title","alt":"W-CX-i1-2-alt","sentences":["W-CX-i1-2-body-1","W-CX-i1-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-2.jpg"]}},
+      {"id":"i1-3","title":"W-CX-i1-3-title","alt":"W-CX-i1-3-alt","sentences":["W-CX-i1-3-body-1","W-CX-i1-3-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-3.jpg"]}},
+      {"id":"i1-4","title":"W-CX-i1-4-title","alt":"W-CX-i1-4-alt","sentences":["W-CX-i1-4-body-1"],"picture":{"source":"model","images":["/context/evolution-readiness/i1-4.jpg"]}},
     ],
     question: "i1",
     reopenOn: ["a1p1","a1p2","a1p3","a5p1"],
@@ -29,9 +32,9 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "activity",
     page: "a2p1",
     slides: [
-      {"id":"i2-1","title":"W-CX-i2-1-title","sentences":["W-CX-i2-1-body-1","W-CX-i2-1-body-2"],"picture":null,"needsPicture":"a still of the field model"},
-      {"id":"i2-2","title":"W-CX-i2-2-title","sentences":["W-CX-i2-2-body-1","W-CX-i2-2-body-2"],"picture":null,"needsPicture":"a still of the field in winter"},
-      {"id":"i2-3","title":"W-CX-i2-3-title","sentences":["W-CX-i2-3-body-1","W-CX-i2-3-body-2"],"picture":null,"needsPicture":"a still of a plant with young plants near it"},
+      {"id":"i2-1","title":"W-CX-i2-1-title","alt":"W-CX-i2-1-alt","sentences":["W-CX-i2-1-body-1","W-CX-i2-1-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i2-1.jpg"]}},
+      {"id":"i2-2","title":"W-CX-i2-2-title","alt":"W-CX-i2-2-alt","sentences":["W-CX-i2-2-body-1","W-CX-i2-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i2-2-summer.jpg","/context/evolution-readiness/i2-2-winter.jpg"]}},
+      {"id":"i2-3","title":"W-CX-i2-3-title","alt":"W-CX-i2-3-alt","sentences":["W-CX-i2-3-body-1","W-CX-i2-3-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i2-3-parent.jpg","/context/evolution-readiness/i2-3-young.jpg"]}},
     ],
     question: "i2",
     reopenOn: ["a2p1","a2p2","a3p1","a3p2","a5p2"],
@@ -41,9 +44,9 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "activity",
     page: "a6p1",
     slides: [
-      {"id":"i3-1","title":"W-CX-i3-1-title","sentences":["W-CX-i3-1-body-1","W-CX-i3-1-body-2"],"picture":null,"needsPicture":"a still of the rabbit model with its arrow buttons"},
-      {"id":"i3-2","title":"W-CX-i3-2-title","sentences":["W-CX-i3-2-body-1","W-CX-i3-2-body-2"],"picture":null,"needsPicture":"a still of the hunger bar"},
-      {"id":"i3-3","title":"W-CX-i3-3-title","sentences":["W-CX-i3-3-body-1","W-CX-i3-3-body-2"],"picture":null,"needsPicture":"a still of the hawk model"},
+      {"id":"i3-1","title":"W-CX-i3-1-title","alt":"W-CX-i3-1-alt","sentences":["W-CX-i3-1-body-1","W-CX-i3-1-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i3-1.jpg"]}},
+      {"id":"i3-2","title":"W-CX-i3-2-title","alt":"W-CX-i3-2-alt","sentences":["W-CX-i3-2-body-1","W-CX-i3-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i3-2.jpg"]}},
+      {"id":"i3-3","title":"W-CX-i3-3-title","alt":"W-CX-i3-3-alt","sentences":["W-CX-i3-3-body-1","W-CX-i3-3-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i3-3.jpg"]}},
     ],
     question: "i3",
     reopenOn: ["a6p1","a6p2","a7p1","a7p2","a9p1"],
@@ -53,9 +56,9 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "activity",
     page: "a4p1",
     slides: [
-      {"id":"i4-1","title":"W-CX-i4-1-title","sentences":["W-CX-i4-1-body-1","W-CX-i4-1-body-2"],"picture":null,"needsPicture":"a still of the mountain model"},
-      {"id":"i4-2","title":"W-CX-i4-2-title","sentences":["W-CX-i4-2-body-1","W-CX-i4-2-body-2"],"picture":null,"needsPicture":"a still of the dam model"},
-      {"id":"i4-3","title":"W-CX-i4-3-title","sentences":["W-CX-i4-3-body-1","W-CX-i4-3-body-2"],"picture":null,"needsPicture":"a still of the snow model with its graph"},
+      {"id":"i4-1","title":"W-CX-i4-1-title","alt":"W-CX-i4-1-alt","sentences":["W-CX-i4-1-body-1","W-CX-i4-1-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-1.jpg"]}},
+      {"id":"i4-2","title":"W-CX-i4-2-title","alt":"W-CX-i4-2-alt","sentences":["W-CX-i4-2-body-1","W-CX-i4-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-2.jpg"]}},
+      {"id":"i4-3","title":"W-CX-i4-3-title","alt":"W-CX-i4-3-alt","sentences":["W-CX-i4-3-body-1","W-CX-i4-3-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/i4-3-field.jpg","/context/evolution-readiness/i4-3-graph.jpg"]}},
     ],
     question: "i4",
     reopenOn: ["a4p1","a4p2","a8p1","a8p2","a9p2"],
@@ -65,9 +68,9 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
     kind: "open",
     page: "a10p1",
     slides: [
-      {"id":"open-1","title":"W-CX-open-1-title","sentences":["W-CX-open-1-body-1","W-CX-open-1-body-2","W-CX-open-1-body-3"],"picture":null,"needsPicture":"a still of the open model with its add and remove buttons"},
-      {"id":"open-2","title":"W-CX-open-2-title","sentences":["W-CX-open-2-body-1","W-CX-open-2-body-2"],"picture":null,"needsPicture":"a still of the question band"},
-      {"id":"open-3","title":"W-CX-open-3-title","sentences":["W-CX-open-3-body-1"],"picture":null,"needsPicture":"a still of the open model's graph"},
+      {"id":"open-1","title":"W-CX-open-1-title","alt":"W-CX-open-1-alt","sentences":["W-CX-open-1-body-1","W-CX-open-1-body-2","W-CX-open-1-body-3"],"picture":{"source":"model","images":["/context/evolution-readiness/open-1.jpg"]}},
+      {"id":"open-2","title":"W-CX-open-2-title","alt":"W-CX-open-2-alt","sentences":["W-CX-open-2-body-1","W-CX-open-2-body-2"],"picture":{"source":"model","images":["/context/evolution-readiness/open-2.jpg"]}},
+      {"id":"open-3","title":"W-CX-open-3-title","alt":"W-CX-open-3-alt","sentences":["W-CX-open-3-body-1"],"picture":{"source":"model","images":["/context/evolution-readiness/open-3.jpg"]}},
     ],
     question: null,
     reopenOn: ["a10p1","a10p2"],
