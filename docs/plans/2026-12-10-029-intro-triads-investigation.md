@@ -1062,3 +1062,18 @@ Asked whether the Lab should have the notebook, since the adapt point needs "Tes
 the owner answered, verbatim: *"Yes, add the notebook to the Lab's profile"*. So `notebook=1` joins the Lab face's
 defaults profile (a change to the Lab's default experience, by the owner), and the adapt point is then no longer
 refused on the Lab's pages.
+
+<!-- The section below was appended 2026-12-11 (plan 029 BR2) from the main checkout's untracked copy of this file; nothing lost from either copy. -->
+
+## The owner on the first browser run (2026-12-11 about 09:05 EST, in chat)
+
+Put to the owner from `docs/completion/029-BR.md` and `docs/completion/029-BR-rows.json` (branch `intro-triads`); their words: "1/2) Yes, definitely; 5) defer; 6) behind the switch for now."
+
+| Row | Answer |
+|---|---|
+| `BR-cmm-clash` | Yes: while the intro sequence is live on a page (intro on, page inside the intro scope, intro triad not yet answered), "Change my mind" does not open. |
+| ordinary card before the triad (seen in `029-BR-shots/02-save-point.png`: an ordinary statement card posed, and "Answer the statement above before going on", before the intro triad) | Yes: on those same pages ordinary statement cards wait until the intro triad is answered. |
+| `BR-lab-adapt` | Defer: no adapt point on the Lab's pages for now. |
+| `BR-evo-test-this` | Behind the switch for now: with `intro` off, evo's "Test this" behaves exactly as on `main`. |
+
+Not decisions, defects to trace and fix: `BR-save-point-aim` (Hazbot's point misses "Save this run" and the words box) and `BR-adapt-reach` (no statement card posed on a2p6 in four Heavy/Long runs, so no adapt point).
