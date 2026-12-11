@@ -36,6 +36,7 @@ import { mountFloodFacts } from "./features/flood-facts";
 import { mountLabFacts } from "./features/lab-facts";
 import { mountFloodWords } from "./features/flood-words";
 import { mountGlosses } from "./features/glosses";
+import { mountVocabulary } from "./features/vocabulary";
 import { mountMarks } from "./features/marks";
 import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
@@ -379,6 +380,10 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   // the wording table (none without drafts=1 while every row is a draft). It
   // writes nothing and dispatches nothing. Debug: __hazbot.glosses.
   mountGlosses(ctx, bridge, actions.record, page.id, search);
+  // Plan 028, unit OG (plan 028 section 10): under the same switch, glosses anchored by term in the page's own text, on a
+  // curriculum with a `vocabulary` (Evolution Readiness's twelve approved glosses; features/vocabulary.ts). None on any
+  // other curriculum: nothing is created. It writes nothing and dispatches nothing. Debug: __hazbot.vocabulary.
+  mountVocabulary({ vocabulary: adapter.curriculum?.vocabulary, search, debug });
   // Plan 019, unit W1m (the owner's "all recommendations", 2026-12-07, item 4): under the same switch, the simulation's
   // display marks (its adapter member `marks`; flood's: a wordless point at the graph's peak, one at the Maps tab the
   // first time the map shows, the simulation's own permeability key kept visible while that layer is on, and the key
