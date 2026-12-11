@@ -14,10 +14,13 @@
 // (a pause): the dashboard shows the page, a run open, and the item `paused-a-run-midway` naming the start and the pause
 // by their seqs (read from the activity's own record). The dashboard writes no storage key.
 import { mkdirSync, readFileSync } from "node:fs";
+import { dirname } from "node:path";
 import type { Page } from "@playwright/test";
 import { expect, test } from "../../../tools/e2e/fixtures";
 
-const SHOTS = new URL("../../../docs/completion/028-DB-shots/", import.meta.url).pathname;
+// Plan 028, unit SB (named edit; was docs/completion/028-DB-shots/, the first version's pictures, kept as they were):
+// the weighed page's pictures go to 028-SB-shots/, prefixed "db-".
+const SHOTS = new URL("../../../docs/completion/028-SB-shots/db-", import.meta.url).pathname;
 const FIXTURE = new URL("../../../fixtures/evolution-readiness/evidence-dashboard.jsonl", import.meta.url).pathname;
 // evidence/store.ts evidencePrefix("evolution-readiness").
 const PREFIX = "hazbot.evidence.evolution-readiness.v1.";
@@ -25,10 +28,7 @@ const STEP_MS = 30_000;
 const LOAD_MS = 180_000;
 const SIM = '[data-testid="sim-frame"]';
 const A10P1 = "/?sim=evolution-readiness&page=a10p5&drafts=1";
-// pipeline.ts ER_NOT_WEIGHED.
-// Plan 028, unit AP2 (named edit; the owner's DB-2): was "Evolution Readiness is not weighed yet: no reporting descriptor
-// is registered for this simulation".
-const NOT_WEIGHED = "Evolution Readiness is not weighed yet: six shared reporting descriptors are registered for it";
+// Plan 028, unit SB (named edit; removed): NOT_WEIGHED, pipeline.ts ER_NOT_WEIGHED's words, which no page shows now.
 const entries = readFileSync(FIXTURE, "utf8")
   .split("\n")
   .filter((l) => l.trim() !== "")
@@ -47,9 +47,14 @@ async function seed(page: Page): Promise<void> {
   await expect(page.getByTestId("dash-evo-note")).toBeVisible({ timeout: STEP_MS });
 }
 
-test("DB: Evolution Readiness on the dashboard, a seeded synthetic record: what the extractor makes, nothing weighed", async ({ page }) => {
+// Plan 028, unit SB (named edit; was "...: what the extractor makes, nothing weighed", which checked the rule-set cell
+// for ER_NOT_WEIGHED, no ladder/level/tile/glance/systems band, five not-measured boxes, 15 per-indicator rows all
+// "not weighed"): the evo dashboard offer. The page is wildfire's and flood's, weighed by the six descriptors the
+// owner applied (DB-2), with Evolution Readiness's own sections after it; src/reporting/dashboard/evo.test.ts pins the
+// same values.
+test("DB and SB: Evolution Readiness on the dashboard, a seeded synthetic record: weighed through its offer", async ({ page }) => {
   test.setTimeout(300_000);
-  mkdirSync(SHOTS, { recursive: true });
+  mkdirSync(dirname(SHOTS), { recursive: true });
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -61,32 +66,30 @@ test("DB: Evolution Readiness on the dashboard, a seeded synthetic record: what 
 
   await seed(page);
   await expect(page.locator("h1")).toHaveText("Researcher dashboard: Evolution Readiness (evolution-readiness)");
-  await expect(page.getByTestId("dash-evo-note")).toContainText("Nothing is weighed");
-  // Plan 028 INT2 (the fixture rebuilt without the dropped page, provisional a1p2; src/reporting/dashboard/evo.test.ts pins the same
-  // values; was provisional a1p2, provisional a7p1, provisional a1p3, 2 completed runs, S4 6, 5 run inputs, 3 page rows, 11 items).
+  await expect(page.getByTestId("dash-evo-note")).toContainText("Evolution Readiness is weighed by the rules");
   await expect(page.getByTestId("dash-pages")).toHaveText("a7p3, a1p4");
   await expect(page.getByTestId("dash-completed-runs")).toHaveText("1");
-  await expect(page.getByTestId("dash-rules")).toContainText(NOT_WEIGHED);
-  // No level, ladder, tile, chance or glance anywhere.
-  await expect(page.locator(".ladder, .lvl, [data-level], [data-testid='dash-indicator'], [data-testid='dash-glance'], [data-testid='dash-systems']")).toHaveCount(0);
-  // Each unmeasured section says so.
+  await expect(page.getByTestId("dash-rules")).toContainText("ct-rules version 3");
+  // The levels, as on wildfire's and flood's pages.
+  await expect(page.getByTestId("dash-glance")).toBeVisible();
+  await expect(page.getByTestId("dash-systems")).toBeVisible();
+  // Still not measured: claims seen enough, linked pieces.
   const nm = page.getByTestId("dash-not-measured");
-  await expect(nm).toHaveCount(5);
-  for (let i = 0; i < 5; i++) await expect(nm.nth(i)).toContainText("Not measured for Evolution Readiness yet");
-  // The counts, all "not weighed".
-  await expect(page.getByTestId("dash-evo-indicator")).toHaveCount(15);
-  await expect(page.locator('[data-testid="dash-evo-indicator"] td:last-child')).toHaveText(Array(15).fill("not weighed"));
-  await expect(page.locator('[data-testid="dash-evo-indicator"][data-ind="S4"]')).toHaveAttribute("data-items", "4");
+  await expect(nm).toHaveCount(2);
+  for (let i = 0; i < 2; i++) await expect(nm.nth(i)).toContainText("Not measured for Evolution Readiness yet");
+  await expect(page.getByTestId("dash-evo-indicator")).toHaveCount(0);
   await expect(page.getByTestId("dash-evo-input")).toHaveCount(3);
   await expect(page.getByTestId("dash-inquiry")).toBeVisible();
   await page.screenshot({ path: `${SHOTS}01-1440-light.png` });
 
   // The folds: pages all unrated; every item once.
   for (const k of ["dash-pages-section", "dash-evidence-log", "dash-linked"]) await page.getByTestId(k).locator("summary").click();
-  await expect(page.locator('[data-testid="dash-page-table"] tbody tr td:nth-child(2)')).toHaveText(["no", "no"]);
-  await expect(page.locator('[data-testid="dash-page-table"] tbody tr td:nth-child(4)').first()).toContainText(NOT_WEIGHED);
+  // Plan 028, unit SB (named edit; was "no", "no" and the note ER_NOT_WEIGHED; the linked fold held a not-measured box):
+  // both pages rated; the linked fold is wildfire's and flood's, and the not-measured box is in Evolution Readiness's own
+  // section.
+  await expect(page.locator('[data-testid="dash-page-table"] tbody tr td:nth-child(2)')).toHaveText(["yes", "yes"]);
   await expect(page.locator('[data-testid="dash-evidence-log"] [data-testid="dash-item"]')).toHaveCount(8);
-  await expect(page.locator('[data-testid="dash-linked"] [data-testid="dash-not-measured"]')).toBeVisible();
+  await expect(page.getByTestId("dash-linked-none")).toBeVisible();
   await page.screenshot({ path: `${SHOTS}02-1440-light-full.png`, fullPage: true });
 
   await page.emulateMedia({ colorScheme: "dark" });
@@ -140,7 +143,8 @@ test("DB: the Evolution Readiness dashboard in a second tab follows the activity
   await expect(item).toHaveAttribute("data-seqs", `${started.seq},${stopped.seq}`);
   await expect(item).toHaveAttribute("data-page", "a10p5");
   await expect(dash.locator('[data-testid="dash-evo-input"][data-page="a10p5"]')).toHaveCount(1);
-  await expect(dash.locator(".ladder, .lvl, [data-level]")).toHaveCount(0);
+  // Plan 028, unit SB (named edit; was: no ladder, level or `data-level` anywhere): weighed now, the levels band is shown.
+  await expect(dash.getByTestId("dash-glance")).toBeVisible();
   expect(await nonEvidenceKeys(page)).toEqual(keysBefore);
   expect(errors).toEqual([]);
 });

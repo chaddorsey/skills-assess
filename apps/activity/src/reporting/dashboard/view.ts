@@ -12,7 +12,7 @@ import { DASHBOARD_SIMS, type DashboardSim } from "./pipeline";
 import { userLinkSuffix } from "./read";
 import { CRITICAL_THINKING_RUBRIC } from "@hazbot/contracts";
 import { FORM_WORDS, INQUIRY_NOTE, REVISION_WORDS, SOURCE_WORDS, type InquiryClaim, type InquiryQuestion, type InquiryView } from "./inquiry";
-import { DRAFT_NOTE, EVO_UNWEIGHED_WORDS, NEEDS_MODEL, STATUS_WORDS, type DashboardView, type EvoNotMeasured, type EvoSection, type EvoView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
+import { DRAFT_NOTE, ER_UNWEIGHED_ITEM, EVO_UNWEIGHED_WORDS, NEEDS_MODEL, STATUS_WORDS, type DashboardView, type EvoNotMeasured, type EvoSection, type EvoView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
 import { STORYBOARD_NOTE, STORYBOARD_WORDS, type StoryboardOne, type StoryboardView, type StoryEdit, type StoryLine } from "./storyboard";
 import {
   buildGlance,
@@ -931,7 +931,7 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
       cell("Entries", `${hd.entries} (first ${clock(hd.firstAt)}, last ${clock(hd.lastAt)})`, "dash-entries", "wide"),
       cell("Session(s)", hd.sessions.length ? hd.sessions.map((s) => s.slice(0, 8)).join(", ") : "none", "dash-sessions", "mono"),
       cell("Learner", `${hd.learner} (one record, no learner id: K5)`, "dash-learner", "wide"),
-      v.evo === null
+      v.evo === null || v.evo.weighed
         ? cell("Rule set", `${hd.ruleSet.id} version ${hd.ruleSet.version}: ${hd.ruleSet.words}`, "dash-rules", "rules wide")
         : cell("Rule set", notMeasuredOf(v.evo, "rules").reason, "dash-rules", "rules wide"),
     ),
@@ -952,7 +952,8 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
   }
   if (v.problems.length) out.push(h("div", { class: "problems", "data-testid": "dash-problems" }, h("b", {}, "Could not compute everything: "), ...v.problems.map((p) => h("div", {}, p))));
   // Plan 028, unit DB: Evolution Readiness's first version has its own body (below); wildfire's and flood's is unchanged.
-  if (v.evo !== null) {
+  // Plan 028, unit SB: weighed, it takes wildfire's and flood's body (below) with its own sections added (`evoWeighed`).
+  if (v.evo !== null && !v.evo.weighed) {
     out.push(...evoBody(v, v.evo, open));
     finish();
     return;
@@ -1092,6 +1093,7 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
     ),
   );
 
+  if (v.evo !== null) out.push(...evoWeighed(v.evo, open));
   out.push(
     h(
       "p",
@@ -1100,6 +1102,31 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
     ),
   );
   finish();
+}
+
+// Plan 028, unit SB (docs/completion/028-SB.md): what Evolution Readiness's weighed page adds to wildfire's and flood's
+// body: its note, the items not weighed (DB-1), the student inputs per run, and the two sections still not measured.
+function evoWeighed(e: EvoView, open: ReadonlySet<string>): Child[] {
+  const out: Child[] = [h("h2", {}, "Evolution Readiness")];
+  out.push(h("p", { class: "note", "data-testid": "dash-evo-note" }, e.note));
+  out.push(
+    collapsible(
+      "sec:evo-unweighed",
+      `Items not weighed for Evolution Readiness · ${e.unweighed.length}`,
+      open,
+      "dash-evo-unweighed",
+      h("p", { class: "note" }, `Each ${ER_UNWEIGHED_ITEM}.`),
+      e.unweighed.length === 0 ? h("p", { class: "muted", "data-testid": "dash-evo-unweighed-none" }, "None in the record.") : h("ul", { class: "items" }, ...e.unweighed.map((id) => h("li", { class: "mono", "data-testid": "dash-evo-unweighed-item", "data-item": id }, id))),
+    ),
+  );
+  out.push(h("h3", {}, "Student inputs per run"));
+  out.push(h("p", { class: "note" }, "From the Evolution Readiness extractor's second reader (plan 025 RP9, K10: `erRunInterventions`): per run of each page, the student's inputs while it ran, by class. A count of what the record holds; not weighed."));
+  out.push(h("div", { class: "scroll-x" }, evoRunInputs(e)));
+  out.push(h("h3", {}, "Claims: seen enough or not"));
+  out.push(notMeasured(e, "claims", false));
+  out.push(h("h3", {}, "Linked pieces and revisits"));
+  out.push(notMeasured(e, "linked", false));
+  return out;
 }
 
 
