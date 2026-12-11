@@ -98,14 +98,21 @@ const AP_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.
 // alt text of slide a3-1's new photo (W-CX-a3-1-alt), a draft for the owner.
 const AP2_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.cwd(), "../../docs/completion/028-AP2-approved.json"), "utf8")) as { rows: { apply: unknown; storeRow?: string; store?: string }[] }).rows
   .filter((r) => r.apply === true && r.store === "wording").map((r) => r.storeRow!);
-const OWNER_APPROVED: readonly string[] = [...new Set(["W16-film-time", ...AP_APPROVED, ...AP2_APPROVED])];
+// Plan 028, unit AP2-approve (named edit; was [...AP2_APPROVED] only, every row approved but W-CX-a3-1-alt): + the wording
+// rows of the owner's chat approval of 2026-12-11 ("I approve the alt text and page tours.", 028-AP3-approved.json): the
+// one alt row, so every row is approved.
+const AP3_APPROVED: readonly string[] = (JSON.parse(readFileSync(resolve(process.cwd(), "../../docs/completion/028-AP3-approved.json"), "utf8")) as { rows: { apply: unknown; storeRow?: string; store?: string }[] }).rows
+  .filter((r) => r.apply === true && r.store === "wording").map((r) => r.storeRow!);
+const OWNER_APPROVED: readonly string[] = [...new Set(["W16-film-time", ...AP_APPROVED, ...AP2_APPROVED, ...AP3_APPROVED])];
 describe("every row is a draft (plan 023 D3), but those the owner has approved", () => {
   it("no row of any list has a status other than draft (or approved, in the list above), a statement, or a confirmed place", () => {
     expect(ALL_ROWS.length).toBeGreaterThan(90);
     for (const r of ALL_ROWS) expect([r.id, r.status, r.statement, r.placeConfirmed]).toEqual([r.id, OWNER_APPROVED.includes(r.id) ? "approved" : "draft", null, false]);
     expect(ids(ALL_ROWS.filter((r) => r.status !== "draft")).sort()).toEqual([...OWNER_APPROVED].sort());
-    expect(OWNER_APPROVED).toHaveLength(ALL_ROWS.length - 1);
-    expect(ids(ALL_ROWS.filter((r) => r.status === "draft"))).toEqual(["W-CX-a3-1-alt"]);
+    // Was (AP2): toHaveLength(ALL_ROWS.length - 1) and the one draft row ["W-CX-a3-1-alt"]; now none is a draft.
+    expect(OWNER_APPROVED).toHaveLength(ALL_ROWS.length);
+    expect(AP3_APPROVED).toEqual(["W-CX-a3-1-alt"]);
+    expect(ids(ALL_ROWS.filter((r) => r.status === "draft"))).toEqual([]);
     expect(new Set(ids(ALL_ROWS)).size).toBe(ALL_ROWS.length);
   });
   // Plan 028, unit AP (named edit; was "... and each is in drafts", all five): starters and questions left drafts.
@@ -227,8 +234,12 @@ describe("glosses: one per scientist's word that occurs in OUR words, and no oth
     expect(EVO_QUESTIONS).toHaveLength(10);
     expect(REAL_QUESTION_IDS.size).toBe(10); // a1's paraphrase is of the real text too (textBasis paraphrase, source the TE)
     // Plan 028, unit AP2 (named edit; was 96): + W5-evo-passed-down-1 (the owner's edit, a paraphrase of A2P4).
-    expect(REAL_ROW_IDS.size).toBe(97); // 32 titles and 64 sentences of decks-real.json, and one card line
-    expect(read.length).toBe(50 + 0 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length - REAL_ROW_IDS.size);
+    // Plan 028, unit LO (named edit; was 97): + the 50 framing rows (the real pages' prompts, the store's `framing`, 46
+    // verbatim and 4 paraphrases), which this count reads because it reads every list of the store. They are not in
+    // EVO_TABLES, so `read` below is unchanged.
+    expect(REAL_ROW_IDS.size).toBe(147); // 32 titles and 64 sentences of decks-real.json, one card line, 50 framing rows
+    // Plan 028, unit LO (named edit; was `- REAL_ROW_IDS.size`): the real rows of EVO_TABLES only (the framing rows are not in it).
+    expect(read.length).toBe(50 + 0 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length - stringsOf(ALL_ROWS.filter((r) => REAL_ROW_IDS.has(r.id))).length);
   });
   it("a gloss is present if and only if its word occurs", () => {
     const glossed = (word: string): boolean => ER_GLOSSES.some((g) => g.lines.some((l) => new RegExp(`\\b${word}`, "i").test(EVO_GLOSS_WORDS.find((r) => r.id === l.row)?.text ?? "")));

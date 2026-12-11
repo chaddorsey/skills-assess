@@ -11,7 +11,9 @@
 //    <key>, after `npm run upstream:sync -- <key>`, which needs the network; or copy the folder from a worktree whose
 //    bundle was built from the same lock entry);
 //  - the Lab bundle's shell files equal to their source (apps/activity/src/sims/lab/shell/): a stale copy is reported;
-//  - the module pictures (apps/activity/public/resource-media; scripts/copy-resource-media.mjs);
+//  - (removed by plan 019, unit AM1: the module pictures, apps/activity/public/resource-media, are now committed with
+//    their sources in that folder's SOURCES.md, so a merge brings them; docs/completion/019-AM1.md. Was: "the module
+//    pictures (apps/activity/public/resource-media; scripts/copy-resource-media.mjs)".)
 //  - the Evolution Readiness build tools (tools/populations-build/node_modules; `npm ci` in that folder, network).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -39,8 +41,9 @@ export function reviewState(root = ROOT) {
     });
     rows.push({ piece: 'bundle lab: shell files current', ok: stale.length === 0, fix: stale.length ? `stale: ${stale.join(', ')}; rebuild the lab bundle` : '' });
   }
-  const media = ['flood', 'wildfire'].every((s) => existsSync(r('apps/activity/public/resource-media', s)));
-  rows.push({ piece: 'module pictures (resource-media)', ok: media, fix: media ? '' : 'node scripts/copy-resource-media.mjs' });
+  // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11): the "module pictures (resource-media)" row is
+  // removed, because the pictures are committed now and arrive with every merge. Was: a row checking that
+  // apps/activity/public/resource-media/{flood,wildfire} exist, fixed by `node scripts/copy-resource-media.mjs`.
   const pb = existsSync(r('tools/populations-build/node_modules'));
   rows.push({ piece: 'Evolution Readiness build tools', ok: pb, fix: pb ? '' : 'npm ci in tools/populations-build (network)' });
   return rows;

@@ -8,7 +8,9 @@
 //     a seed, presses Play, then Pause after the model's date passes 10; a statement card of a1p3 is posed in the claim
 //     dock beside the notebook. No "[draft]" at any step; no feature refused.
 //  2. a3p2: the er-a3 deck's first slide shows the new photo (slide a3-1, the owner-approved USDA ARS collard leaves),
-//     with alt "" (its alt row is the one draft left); no "[draft]".
+//     with its alt text; no "[draft]".
+//     Plan 028, unit AP2-approve (named edit; was `with alt "" (its alt row is the one draft left)`): the owner approved
+//     the alt text ("I approve the alt text and page tours.", 2026-12-11), so the alt is the approved words.
 // Plan 028, unit OG (named edit; was "The opening clip is in no defaults profile (defaults.ts, as for flood and
 // wildfire), so it is not expected here."): since OG the opening shows by default on a1p3 (plan 028 section 10); test 1
 // passes the explicit off value `opening=0` so it still checks the deck as before. The opening by default is
@@ -113,7 +115,7 @@ test("a1p3 with no switches: deck with its photo, question band, a run, a statem
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("a3p2 with no switches: slide a3-1 shows the collard-leaves photo (alt empty: its alt row is a draft); no [draft]", async ({ page, networkGuard }) => {
+test("a3p2 with no switches: slide a3-1 shows the collard-leaves photo with its approved alt text; no [draft]", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + 60_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -125,7 +127,7 @@ test("a3p2 with no switches: slide a3-1 shows the collard-leaves photo (alt empt
   await expect(fig).toHaveAttribute("data-source", "open");
   await expect(fig.locator("img")).toHaveCount(1);
   await expect(fig.locator("img")).toHaveAttribute("src", "/context/evolution-readiness/a3-1-photo.jpg");
-  await expect(fig.locator("img")).toHaveAttribute("alt", "");
+  await expect(fig.locator("img")).toHaveAttribute("alt", "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.");
   await expect.poll(() => fig.locator("img").evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBe(900);
   await noDraft(page);
   await shot(page, "05-a3p2-deck-a3-1-photo");

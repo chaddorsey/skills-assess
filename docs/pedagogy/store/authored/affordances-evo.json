@@ -607,7 +607,13 @@
    ],
    "bestGuess": "A",
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
-   "sharedWith": "a2p7"
+   "sharedWith": "a2p7",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a3p2: approve — \"I approve the alt text and page tours.\" (2026-12-11); the words of the tour row are as in 028-AP2-rows.json; the tour itself is unchanged (2026-12-11)",
+    "row": "TOUR-a3p2"
+   }
   },
   {
    "page": "a3p5",
@@ -1397,7 +1403,13 @@
    ],
    "bestGuess": "A",
    "bestGuessWhy": "The flood and Lab page tours ring the controls a run needs, then the place to watch (affordance-tours-lab.md).",
-   "sharedWith": "a10p8"
+   "sharedWith": "a10p8",
+   "status": "approved",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TOUR-a10p9: approve — \"I approve the alt text and page tours.\" (2026-12-11); the words of the tour row are as in 028-AP2-rows.json; the tour itself is unchanged (2026-12-11)",
+    "row": "TOUR-a10p9"
+   }
   }
  ],
  "general": [

@@ -1,5 +1,4 @@
 import { defineConfig } from "vite";
-import { rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { demoUsersPlugin } from "./src/users/server/plugin";
 
@@ -27,19 +26,15 @@ export default defineConfig({
       },
     },
   },
-  // Plan 019, unit R2: public/resource-media/ holds the module pictures copied for INTERNAL TESTING ONLY
-  // (scripts/copy-resource-media.mjs; gitignored; their licences are not established). The dev server serves them; a
-  // production build never carries them.
+  // Plan 019, unit AM1 (the plan's amendment "(the owner, 2026-12-11): the "About this model" modals"; the owner cleared
+  // the module's pictures for product use, 2026-12-08; docs/completion/019-AM1.md): public/resource-media/ is committed
+  // (its SOURCES.md lists every file) and a production build now carries it. The plugin "no-resource-media-in-build"
+  // (R2), which deleted dist/resource-media after a build, is removed. Was: "public/resource-media/ holds the module
+  // pictures copied for INTERNAL TESTING ONLY (scripts/copy-resource-media.mjs; gitignored; their licences are not
+  // established). The dev server serves them; a production build never carries them."
   plugins: [
     // Plan 029, unit DU2: the demo users' shared backing (/api/users), on the dev server only (apply: "serve"; kept
     // in $HAZBOT_DEMO_USERS, else ~/hazbot-data/demo-users/, outside the repo). docs/completion/029-DU2.md.
     demoUsersPlugin(),
-    {
-      name: "no-resource-media-in-build",
-      apply: "build",
-      closeBundle() {
-        rmSync(fileURLToPath(new URL("./dist/resource-media", import.meta.url)), { recursive: true, force: true });
-      },
-    },
   ],
 });

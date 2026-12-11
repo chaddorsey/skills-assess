@@ -1,0 +1,154 @@
+[
+ {
+  "name": "after-w-1440-wildfire-note",
+  "w": 600,
+  "h": 680,
+  "scrollH": 680,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/model-fire-spreading.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 536,
+    "h": 200
+   }
+  ],
+  "title": "About this model",
+  "pctW": 42,
+  "pctH": 76
+ },
+ {
+  "name": "after-w-1440-wildfire-card",
+  "w": 1152,
+  "h": 720,
+  "scrollH": 720,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/Fire_scars_in_Pinus_ponderosa_crosscut.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 1056,
+    "h": 468
+   }
+  ],
+  "title": "Fire is part of nature",
+  "pctW": 80,
+  "pctH": 80
+ },
+ {
+  "name": "after-w-1440-pictures-wildfire-note",
+  "w": 600,
+  "h": 680,
+  "scrollH": 680,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/model-fire-spreading.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 536,
+    "h": 200
+   }
+  ],
+  "title": "About this model",
+  "pctW": 42,
+  "pctH": 76
+ },
+ {
+  "name": "after-w-1440-pictures-wildfire-card",
+  "w": 1152,
+  "h": 720,
+  "scrollH": 720,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/Fire_scars_in_Pinus_ponderosa_crosscut.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 1056,
+    "h": 468
+   }
+  ],
+  "title": "Fire is part of nature",
+  "pctW": 80,
+  "pctH": 80
+ },
+ {
+  "name": "after-w-1280-wildfire-note",
+  "w": 600,
+  "h": 680,
+  "scrollH": 680,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/model-fire-spreading.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 536,
+    "h": 200
+   }
+  ],
+  "title": "About this model",
+  "pctW": 47,
+  "pctH": 85
+ },
+ {
+  "name": "after-w-1280-wildfire-card",
+  "w": 1024,
+  "h": 640,
+  "scrollH": 649,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/Fire_scars_in_Pinus_ponderosa_crosscut.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 928,
+    "h": 416
+   }
+  ],
+  "title": "Fire is part of nature",
+  "pctW": 80,
+  "pctH": 80
+ },
+ {
+  "name": "after-w-1280-pictures-wildfire-note",
+  "w": 600,
+  "h": 680,
+  "scrollH": 680,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/model-fire-spreading.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 536,
+    "h": 200
+   }
+  ],
+  "title": "About this model",
+  "pctW": 47,
+  "pctH": 85
+ },
+ {
+  "name": "after-w-1280-pictures-wildfire-card",
+  "w": 1024,
+  "h": 640,
+  "scrollH": 649,
+  "imgs": [
+   {
+    "tag": "IMG",
+    "src": "/resource-media/wildfire/Fire_scars_in_Pinus_ponderosa_crosscut.jpg",
+    "alt": "",
+    "loaded": true,
+    "w": 928,
+    "h": 416
+   }
+  ],
+  "title": "Fire is part of nature",
+  "pctW": 80,
+  "pctH": 80
+ }
+]
