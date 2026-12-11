@@ -693,6 +693,9 @@ export function mountFloodStatement(
   // record through the open view: the page is the view page of the map in view (`open:past`, ...), and a statement is
   // of the page when it is of any curriculum page that uses that map. Absent (every other page), exactly as before.
   openView?: OpenView | null,
+  // Plan 029, "Owner's answers (2026-12-11)", unit NB3: main.ts gives `savedWord` only while a demo user is only viewed
+  // (the card's note, statement.ts StatementCardOptions.savedWord). Absent, exactly as before.
+  viewing: { readonly savedWord?: string } = {},
 ): FloodStatement | null {
   if (!floodStatementsOn(search)) return null;
   const curriculum = statementCurriculum(ctx.sim);
@@ -772,6 +775,8 @@ export function mountFloodStatement(
     ...(floodRevisitOn(search) ? { revisit: { search } } : {}),
     // Plan 018, FS1: only with signs=1 and a family (a sibling's posing shows flood's sign wording on its sign).
     ...(signs ? { signWordings: statements.signWordings } : {}),
+    // Plan 029, unit NB3: only while a demo user is only viewed.
+    ...(viewing.savedWord !== undefined ? { savedWord: viewing.savedWord } : {}),
   });
   const form = openingForm(search);
   // Plan 018, SC1 (G1-6): with situations=1, a run paused past the peak lifts amendment 11 for the rules' cards.

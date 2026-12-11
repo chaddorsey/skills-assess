@@ -159,6 +159,10 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   // Plan 029, round 7, VIEW-saved (unit DU4): while only viewing a demo user, the claim box says "Not saved: you are
   // viewing" where it would say "Saved."; without users or viewing, no option is passed (byte-identical).
   const claimOpts = currentUser()?.view !== undefined ? { ...storyAdd, savedWord: userWord("W-DU4-view-not-saved") } : storyAdd;
+  // Plan 029, "Owner's answers (2026-12-11)" ("You can give those messages the same treatment, yes."), unit NB3: the
+  // same word, only while viewing, for the saved-runs shelf, the statement card's note and Prove me wrong's message.
+  // Without users or viewing it is {} and nothing is passed (byte-identical).
+  const viewSaved: { readonly savedWord?: string } = currentUser()?.view !== undefined ? { savedWord: userWord("W-DU4-view-not-saved") } : {};
   let storyShelf: ReturnType<typeof mountSavedRuns> = null;
 
   function registerFeature(feature: Feature): void {
@@ -273,6 +277,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
         actions.record,
         family ? { siblings: family.ids, dispatch: (request) => actions.dispatcher.dispatch(request) } : undefined,
         search,
+        viewSaved,
       );
     },
     engine: () => mountEngine(ctx, actions, statementPoser, busy),
@@ -296,7 +301,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     // shelf is mounted exactly as before. Debug: __hazbot.notebook.
     const nbColumn = notebookColumn({ root: surface.root, claims: surface.thinking, search });
     // Plan 005, V7: and the run hook (`bridge.run`, patch 0005), read at a save.
-    const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, ...(nbColumn ? { host: nbColumn } : {}), ...storyAdd });
+    const savedRuns = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, ...(nbColumn ? { host: nbColumn } : {}), ...storyAdd, ...viewSaved });
     storyShelf = savedRuns;
     const wildfireNotebook = nbColumn ? mountNotebook({ column: nbColumn, claims: surface.thinking, shelf: nbColumn.querySelector<HTMLElement>(":scope > .saved-runs"), search, debug }) : null;
     // Plan 020, unit CC1: the same dock as flood's (below) for the engine's statement card, when the notebook is mounted.
@@ -335,6 +340,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     // Plan 016, unit L6c (b): the companion simulations, whose saved runs the card's picker offers (only with companion=).
     companion?.sims,
     openView,
+    viewSaved,
   );
   // Plan 014, unit P1: the flood chooser, only on a flood page whose URL
   // carries both claims=1 and model=recorded:<name> naming a flood file
@@ -361,7 +367,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   const prove =
     counterclaimFrame(search) === "cmm"
       ? mountChangeMyMind(ctx, actions.record, page.id, search, { ...(family ? { family } : {}), dispatch: (request) => actions.dispatcher.dispatch(request), ...(openView !== null ? { view: openView } : {}) })
-      : mountProve(ctx, actions.record, page.id, search, openView !== null ? { view: openView } : {});
+      : mountProve(ctx, actions.record, page.id, search, { ...(openView !== null ? { view: openView } : {}), ...viewSaved });
   const floodChooser = mountFloodChooser(ctx, actions, page.id, search, floodStatement, resources?.offers ?? null, openView, prove);
   // Plan 011, unit F4: flood's facts and snapshot on window.__hazbot.flood,
   // only when the URL carries facts=1 (features/flood-facts.ts). Nothing reads
@@ -413,7 +419,7 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
     left.dataset.testid = "left-column";
     surface.root.append(left);
     left.append(surface.thinking);
-    const shelf = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, host: left, ...storyAdd });
+    const shelf = mountSavedRuns(ctx, actions.record, bridge.capture, { run: bridge.run, host: left, ...storyAdd, ...viewSaved });
     // Plan 016, unit L6c: the shelf takes one source per frame: a companion frame's (its run phase, run hook, capture
     // and frame) is supplied by features/companion.ts once the frame exists (docs/completion/016-L6c.md).
     if (shelf) companion?.attachShelf(shelf);

@@ -236,7 +236,9 @@ interface Mounted {
   hello(): void;
   debug: Record<string, any>;
 }
-function mount(content: ContentStore = createMemoryContent()): Mounted {
+// Plan 029, "Owner's answers (2026-12-11)", unit NB3 (named edit; was `mount(content)` only): `extra` options for the
+// shelf (the viewing word); absent, exactly as before.
+function mount(content: ContentStore = createMemoryContent(), extra: { readonly savedWord?: string } = {}): Mounted {
   const root = document.createElement("main");
   const region = document.createElement("div");
   root.append(region);
@@ -259,7 +261,7 @@ function mount(content: ContentStore = createMemoryContent()): Mounted {
   };
   const debug: Record<string, any> = {};
   const ctx = { sim: SIM, surface: { root, thinking: region }, frame: document.createElement("iframe"), host, debug } as unknown as FeatureContext;
-  const feature = mountSavedRuns(ctx, record, capture, { content })!;
+  const feature = mountSavedRuns(ctx, record, capture, { content, ...extra })!;
   return {
     feature,
     content,
@@ -276,6 +278,21 @@ describe("mounted: save, the shelf, remove (against a real record)", () => {
     const ctx = { sim: { ...SIM, runPhase: undefined }, surface: { root: document.body, thinking: document.body }, host: {}, debug: {} } as unknown as FeatureContext;
     expect(mountSavedRuns(ctx, record, { register: () => true, take: async () => ({ ok: false, reason: "no-frame" }) })).toBeNull();
     expect(qa("saved-runs")).toHaveLength(0);
+  });
+
+  // Plan 029, "Owner's answers (2026-12-11)" ("You can give those messages the same treatment, yes."), unit NB3: while
+  // a demo user is only viewed main.ts passes `savedWord`; the status after a save says it in place of "Saved.".
+  it("with savedWord (only while viewing) the status after a save says it in place of \"Saved.\"", async () => {
+    const m = mount(createMemoryContent(), { savedWord: "Not saved: you are viewing" });
+    await settle();
+    m.hello();
+    ev("SimulationStarted", STARTED);
+    ev("SimulationStopped", STOPPED);
+    await settle();
+    q("saved-runs-save-moment").click();
+    await settle();
+    expect(record.entries().filter((e) => e.kind === "saved")).toHaveLength(1);
+    expect(q("saved-runs-status").textContent).toBe("Not saved: you are viewing");
   });
 
   it("offers nothing while idle; saves a moment (picture at the pause) and a finished run after Restart (picture and state from its end)", async () => {

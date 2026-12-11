@@ -37,4 +37,15 @@ describe("the demo-user words (plan 029, round 7)", () => {
   it("the dashboards' links and the viewing word under a claim (round 7, DU-links and VIEW-saved)", () => {
     expect([USER_WORDS["W-DU4-summary"], USER_WORDS["W-DU4-dashboard"], USER_WORDS["W-DU4-view-not-saved"]]).toEqual(["Summary", "Researcher dashboard", "Not saved: you are viewing"]);
   });
+
+  // Plan 029, "Owner's answers (2026-12-11, verbatim)" ("Draft labels approved."), unit NB3: the four DU4 drafts,
+  // approved as drafted.
+  it("the four DU4 labels approved as drafted (2026-12-11)", () => {
+    expect([USER_WORDS["W-DU4-activity"], USER_WORDS["W-DU4-new-tab"], USER_WORDS["W-DU4-no-record"], USER_WORDS["W-DU4-other-sims"]]).toEqual([
+      "Activity",
+      "Opens in a new tab",
+      "{id} has no record of {sim} yet.",
+      "It has work in:",
+    ]);
+  });
 });

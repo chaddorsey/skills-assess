@@ -23,7 +23,9 @@ describe("addresses", () => {
 });
 
 describe("userLinks", () => {
-  it("each page links to the two it is not, in a new tab, with the draft words", () => {
+  // Plan 029, "Owner's answers (2026-12-11)", unit NB3 (named edit; was "... in a new tab, with the draft words"): the
+  // words are approved as drafted.
+  it("each page links to the two it is not, in a new tab, with the approved words", () => {
     expect(LINKS_FROM).toEqual({ activity: ["summary", "dashboard"], summary: ["dashboard", "activity"], dashboard: ["summary", "activity"] });
     const box = userLinks(document, "activity", "flooding-model", ID);
     const as = [...box.querySelectorAll("a")];

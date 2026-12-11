@@ -1153,3 +1153,12 @@ later unit that does not depend on it.
 - The test counts quoted in section 5 were recorded at `ba59c42` by the orchestrator, not re-run for this plan.
 - The test counted by A2's "no key strings" check must exclude `inspector/` and test files; the exact list of
   remaining key strings (for example `sims/index.ts`, adapters, `defaults.ts`) is the unit's to state.
+
+## Amendment (the owner, 2026-12-11): the "About this model" modals
+
+The owner, verbatim: "Also, the About this model modals can be smaller but they need images."
+
+- **What it is.** The "About this model" note and the resource cards of each curriculum (`features/resources.ts`; flood's and wildfire's tables under `apps/activity/src/curricula/*/resources.ts`), opened from the resource tray.
+- **Pictures are cleared for product use.** The owner, 2026-12-08: the module's pictures may be committed and shown; extra pictures must be openly licensed. Until then they showed only with `pictures=1` and were kept out of the repo and the build.
+- **Unit AM1** (flood and wildfire): the modal is smaller, and it shows images.
+- Evolution Readiness's resources are PROPOSED by another session (plan 028). The same change there is that session's.
