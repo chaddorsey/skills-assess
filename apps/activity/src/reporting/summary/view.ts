@@ -34,15 +34,37 @@ function ladder(levelIndex: number, label: string): HTMLElement {
   return out;
 }
 
+// The rating, set apart from the competency's title in its own box: the ladder, the plain phrase (large), and the
+// rubric's level name with its place on the scale.
 function levelLine(levelIndex: number, level: string | null, plain: string, testid: string): HTMLElement {
   return h(
-    "p",
-    { class: `sum-level${levelIndex >= 0 ? "" : " none"}`, "data-testid": testid, "data-level": level ?? "" },
+    "div",
+    { class: `sum-rating${levelIndex >= 0 ? "" : " none"}`, "data-testid": testid, "data-level": level ?? "" },
     ladder(levelIndex, level ? `Level ${levelIndex + 1} of 4: ${level}` : plain),
-    h("strong", {}, plain),
-    level ? h("span", { class: "muted" }, ` · rubric level: ${level} (${levelIndex + 1} of 4)`) : "",
+    h("div", { class: "sum-rating-words" }, h("span", { class: "plain" }, plain), level ? h("span", { class: "rubric-level" }, `Rubric level: ${level} · ${levelIndex + 1} of 4`) : ""),
   );
 }
+
+// ---- Icons: plain line drawings, drawn in the text colour ------------------------------------------------------
+
+const ICONS: { readonly [name: string]: readonly string[] } = {
+  activities: ["M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z", "M8 9h6", "M8 13h6"],
+  runs: ["M12 3a9 9 0 1 0 9 9", "M10 8.5v7l6-3.5z"],
+  evidence: ["M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13z", "M15.5 15.5L20 20"],
+  claims: ["M4 5h16v11H10l-4 4v-4H4z", "M8 9h8", "M8 12.5h5"],
+  attached: ["M8 12.5l5.5-5.5a3 3 0 0 1 4.2 4.2l-7 7a4.6 4.6 0 0 1-6.5-6.5l6.3-6.3"],
+  strongest: ["M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"],
+  growing: ["M4 17l5-5 4 3 7-8", "M15 7h5v5"],
+  steady: ["M4 12h16", "M16 8l4 4-4 4"],
+  uneven: ["M4 14l4-5 4 6 4-7 4 4"],
+  "too-early": ["M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16z", "M12 8v4.5l3 2"],
+};
+function icon(name: string): SVGElement {
+  const root = svg("svg", { class: `sum-icon i-${name}`, viewBox: "0 0 24 24", width: 24, height: 24, "aria-hidden": "true", focusable: "false" });
+  for (const d of ICONS[name] ?? []) root.append(svg("path", { d }));
+  return root;
+}
+const node = (e: SVGElement): Node => e as unknown as Node;
 
 // ---- The time strip: one dot per activity page, height = level ------------------------------------------------
 
@@ -166,7 +188,9 @@ function exampleBlock(e: Example, v: SummaryView, o: RenderOptions, lead: boolea
   return h(
     lead ? "div" : "li",
     { class: `sum-example${lead ? " lead" : ""}`, "data-testid": lead ? "sum-lead-example" : "sum-other-example", "data-item-id": e.id, "data-descriptor": e.descriptor },
-    h("p", { class: "sum-example-text" }, h("strong", {}, `${WORDS.example}: ${e.title}. `), lead || e.ofKind > 1 ? `${e.countLine} ` : `${e.what}. `, e.narration),
+    h("p", { class: "sum-example-title" }, h("span", { class: "tag" }, WORDS.example), e.title),
+    h("p", { class: "sum-example-text" }, lead || e.ofKind > 1 ? e.countLine : `${e.what}.`),
+    h("p", { class: "sum-example-text" }, e.narration),
     card ?? "",
     h(
       "p",
@@ -179,20 +203,26 @@ function exampleBlock(e: Example, v: SummaryView, o: RenderOptions, lead: boolea
 
 // ---- Skills and components ------------------------------------------------------------------------------------
 
+// A labelled paragraph: the label on its own line, then the words.
+function labelled(label: string, text: Child, cls = ""): HTMLElement {
+  return h("div", { class: `sum-labelled ${cls}` }, h("p", { class: "label" }, label), h("p", { class: "body" }, text));
+}
+
 function skillBlock(s: SkillSummary, v: SummaryView, o: RenderOptions): HTMLElement {
   const out = h("section", { class: `sum-skill state-${s.state}`, "data-testid": "sum-skill", "data-skill": s.id, "data-state": s.state, "data-level": s.level ?? "", "data-trend": s.trend });
-  out.append(h("h4", {}, h("span", { class: "num" }, s.id), ` ${s.title}`, h("span", { class: "rubric muted" }, ` · rubric: ${s.rubricName}`)));
+  out.append(h("header", { class: "sum-skill-head" }, h("span", { class: "num" }, s.id), h("div", {}, h("h4", {}, s.title), h("p", { class: "rubric" }, `Rubric: ${s.rubricName}`))));
   out.append(levelLine(s.levelIndex, s.level, s.levelPlain, "sum-skill-level"));
-  out.append(h("p", { class: "sum-meaning" }, s.meaning, s.cue ? h("span", {}, " ", h("span", { class: "k" }, "What that looks like here: "), s.cue) : ""));
-  if (s.next && s.state !== "no-opportunity") out.append(h("p", { class: "sum-next muted" }, h("span", { class: "k" }, `What the next level (${s.next.level}) looks like: `), s.next.cue));
-  if (s.highlights.length) out.append(h("p", { class: "sum-chips" }, ...s.highlights.map((x) => h("span", { class: "chip" }, x))));
+  out.append(h("p", { class: "sum-meaning" }, s.meaning));
+  if (s.cue) out.append(labelled("What that looks like here:", s.cue));
+  if (s.next && s.state !== "no-opportunity") out.append(labelled(`What the next level (${s.next.level}) looks like:`, s.next.cue, "next"));
+  if (s.highlights.length) out.append(h("ul", { class: "sum-chips" }, ...s.highlights.map((x) => h("li", {}, x))));
   if (s.points.length > 0)
     out.append(
       h(
         "div",
         { class: "sum-time" },
-        strip(s.points, `${s.title} over time`) as unknown as Node,
-        h("p", {}, h("strong", { class: `trend ${s.trend}`, "data-testid": "sum-trend" }, s.trendWords), h("span", {}, ` · ${s.trendLine}`)),
+        h("p", { class: "label" }, WORDS.overTime),
+        h("div", { class: "row" }, node(strip(s.points, `${s.title} over time`)), h("p", {}, h("strong", { class: `trend ${s.trend}`, "data-testid": "sum-trend" }, node(icon(s.trend)), s.trendWords), h("span", { class: "trend-line" }, s.trendLine))),
       ),
     );
   if (s.lead) {
@@ -202,8 +232,8 @@ function skillBlock(s: SkillSummary, v: SummaryView, o: RenderOptions): HTMLElem
         h(
           "div",
           { class: "sum-then-now", "data-testid": "sum-then-now" },
-          h("p", { class: "k" }, WORDS.thenNow),
-          h("div", { class: "pair" }, h("div", {}, h("p", { class: "k" }, `${WORDS.earliest} · ${s.then.pageLabel} · ${dayOf(s.then.at)}`), h("p", {}, `${s.then.title}. ${s.then.narration}`)), h("div", {}, h("p", { class: "k" }, `${WORDS.latest} · ${s.now.pageLabel} · ${dayOf(s.now.at)}`), h("p", {}, `${s.now.title}. ${s.now.narration}`))),
+          h("p", { class: "label" }, WORDS.thenNow),
+          h("div", { class: "pair" }, h("div", {}, h("p", { class: "k" }, `${WORDS.earliest} · ${s.then.pageLabel} · ${dayOf(s.then.at)}`), h("p", {}, h("strong", {}, `${s.then.title}. `), s.then.narration)), h("div", {}, h("p", { class: "k" }, `${WORDS.latest} · ${s.now.pageLabel} · ${dayOf(s.now.at)}`), h("p", {}, h("strong", {}, `${s.now.title}. `), s.now.narration))),
         ),
       );
     }
@@ -230,13 +260,14 @@ function componentBlock(c: ComponentSummary, v: SummaryView, o: RenderOptions): 
   return h(
     "section",
     { class: "sum-component", "data-testid": "sum-component", "data-component": c.id, "data-level": c.level ?? "" },
+    h("header", { class: "sum-component-bar" }, h("span", { class: "num" }, String(c.id)), h("div", {}, h("h3", {}, c.title), h("p", { class: "gist" }, `${c.rubricName}: ${c.gist}.`))),
     h(
-      "header",
-      {},
-      h("div", {}, h("h3", {}, `${c.id}. ${c.title}`), h("p", { class: "muted gist" }, `${c.rubricName}: ${c.gist}.`), levelLine(c.levelIndex, c.level, c.levelPlain, "sum-component-level"), h("p", { class: "sum-sentence" }, c.sentence)),
-      c.points.length > 0 ? h("div", { class: "sum-comp-time" }, strip(c.points, `${c.title} over time`) as unknown as Node, h("p", { class: `trend ${c.trend}` }, c.trendWords)) : "",
+      "div",
+      { class: "sum-component-roll" },
+      h("div", {}, h("p", { class: "label" }, "Overall for this part"), levelLine(c.levelIndex, c.level, c.levelPlain, "sum-component-level"), h("p", { class: "sum-sentence" }, c.sentence)),
+      c.points.length > 0 ? h("div", { class: "sum-comp-time" }, h("p", { class: "label" }, WORDS.overTime), node(strip(c.points, `${c.title} over time`)), h("p", { class: `trend ${c.trend}` }, node(icon(c.trend)), c.trendWords)) : "",
     ),
-    ...c.skills.map((s) => skillBlock(s, v, o)),
+    h("div", { class: "sum-skills" }, ...c.skills.map((s) => skillBlock(s, v, o))),
   );
 }
 
@@ -264,9 +295,34 @@ export function renderSummary(root: HTMLElement, v: SummaryView, o: RenderOption
   if (o.sample) kids.push(h("p", { class: "banner sample", "data-testid": "sum-sample" }, SAMPLE_BANNER));
   kids.push(h("p", { class: "banner draft", "data-testid": "sum-draft" }, DRAFT_BANNER));
   if (v.problems.length) kids.push(h("div", { class: "problems" }, ...v.problems.map((p) => h("p", {}, p))));
-  kids.push(h("p", { class: "sum-headline", "data-testid": "sum-headline" }, v.headline));
+  const hd = v.headline;
+  const big = (n: number | string): HTMLElement => h("b", { class: "big" }, String(n));
+  if (hd.note !== null) kids.push(h("p", { class: "sum-headline", "data-testid": "sum-headline" }, hd.note));
+  else {
+    const head = h("div", { class: "sum-headline", "data-testid": "sum-headline" });
+    head.append(h("p", { class: "lede" }, "Across ", big(hd.activities), hd.activities === 1 ? " activity, " : " activities, ", big(hd.placed), " of ", big(hd.total), " skills have been seen clearly enough to place on a level."));
+    if (hd.strongest)
+      head.append(
+        h(
+          "div",
+          { class: "sum-callout" },
+          node(icon("strongest")),
+          h("div", {}, h("p", { class: "label" }, "The strongest so far"), ...hd.strongest.titles.map((t) => h("p", { class: "strong-skill" }, t)), h("p", { class: "strong-level" }, `${hd.strongest.plain} · rubric level: ${hd.strongest.level}`)),
+        ),
+      );
+    if (hd.growing.length > 0)
+      head.append(
+        h(
+          "div",
+          { class: "sum-callout" },
+          node(icon("growing")),
+          h("div", {}, h("p", { class: "lede small" }, big(hd.growing.length), hd.growing.length === 1 ? " skill is growing over time:" : " skills are growing over time:"), h("ul", { class: "growing" }, ...hd.growing.map((t) => h("li", {}, t)))),
+        ),
+      );
+    kids.push(head);
+  }
   if (!v.empty) {
-    kids.push(h("div", { class: "sum-figures" }, ...v.highlights.map((x) => h("div", { class: "fig" }, h("span", { class: "v" }, x.figure), h("span", { class: "k" }, x.label)))));
+    kids.push(h("div", { class: "sum-figures" }, ...v.highlights.map((x) => h("div", { class: "fig", "data-icon": x.icon }, node(icon(x.icon)), h("span", { class: "v" }, x.figure), h("span", { class: "k" }, x.label)))));
     kids.push(
       h(
         "p",

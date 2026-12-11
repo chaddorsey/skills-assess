@@ -171,7 +171,7 @@ export const WORDS = {
   empty: "There is no record in this browser for this simulation yet. Open the activity in this browser, do some work, and come back.",
   componentsHeading: "The four parts of critical thinking",
   overTime: "Over time",
-  overTimeNote: "One dot per activity page, oldest first. A higher dot is a higher level on that page alone. A hollow dot means the page gave a chance to show the skill and it was not seen; a dash means the page did not ask for it.",
+  overTimeNote: "One dot per activity, oldest first. A higher dot is a higher level in that activity alone (the best of its pages, each rated by itself). A hollow dot means the activity gave a chance to show the skill and it was not seen; a dash means the activity did not ask for it.",
   example: "Example",
   thenNow: "Then and now",
   earliest: "Earliest example",

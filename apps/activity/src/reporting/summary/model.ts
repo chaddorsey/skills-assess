@@ -23,13 +23,20 @@ import { simByKey } from "../../sims/index";
 import { buildDashboard, redacted, type DashboardView, type IndicatorView, type ItemView, type PageState } from "../dashboard/model";
 import { LEVELS, levelIndex } from "../dashboard/glance";
 import type { DashboardSim } from "../dashboard/pipeline";
+import { curriculumOf } from "../../curricula/index";
 import { COMPONENT_PLAIN, EXAMPLE_TITLE, LEVEL_PLAIN, SKILL_PLAIN, STATE_PLAIN, TREND_WORDS, WORDS, pageLabel, pageShort, type Trend } from "./words";
 
 // ---- The view model -------------------------------------------------------------------------------------------
 
 export type PointState = "level" | "not-seen" | "no-chance" | "not-rated";
 export interface TimelinePoint {
+  // The ACTIVITY's id (the timeline's unit: the owner's "Activities is fine", 2026-12-10). An activity is the
+  // curriculum's group of pages (its page -> activity map when it has one, else the page id's own "a<N>"; a page
+  // that is in neither is its own activity). Its state is the best of its pages' own ratings: a level when any page
+  // reached one (the highest), else "not-seen" when any page gave a chance, else "no-chance", else "not-rated".
   readonly page: string;
+  // The activity's pages the record has entries on, in order.
+  readonly pages: readonly string[];
   readonly label: string;
   readonly short: string;
   // When the student first worked on the page (ms), null when unknown.
@@ -80,7 +87,7 @@ export interface Example {
   readonly title: string;
   // What was seen, in the descriptor's own (approved, teacher-facing) words.
   readonly what: string;
-  // "Seen 6 times across 3 of 4 activity pages, 4 of them without help."
+  // "Seen 6 times across 3 of 4 activities, 4 of them without help."
   readonly countLine: string;
   // The narrated sentence for THIS example.
   readonly narration: string;
@@ -139,6 +146,24 @@ export interface ComponentSummary {
   readonly skills: readonly SkillSummary[];
 }
 
+// The page's opening, as its parts (the view sets the numbers large): "Across 3 activities, 8 of 9 skills have been
+// seen clearly enough to place on a level", the strongest skill(s), and the skills growing over time.
+export interface Headline {
+  readonly activities: number;
+  readonly placed: number;
+  readonly total: number;
+  readonly strongest: { readonly titles: readonly string[]; readonly level: string; readonly plain: string } | null;
+  readonly growing: readonly string[];
+  // Said instead of the parts when there is nothing to place yet; null otherwise.
+  readonly note: string | null;
+}
+export type FigureIcon = "activities" | "runs" | "evidence" | "claims" | "attached";
+export interface Figure {
+  readonly icon: FigureIcon;
+  readonly figure: string;
+  readonly label: string;
+}
+
 export interface SummaryView {
   readonly sim: DashboardSim;
   readonly empty: boolean;
@@ -150,8 +175,8 @@ export interface SummaryView {
     readonly evidence: number;
     readonly rules: string;
   };
-  readonly headline: string;
-  readonly highlights: readonly { readonly figure: string; readonly label: string }[];
+  readonly headline: Headline;
+  readonly highlights: readonly Figure[];
   readonly components: readonly ComponentSummary[];
   readonly problems: readonly string[];
 }
@@ -186,14 +211,14 @@ function trendLine(trend: Trend, points: readonly TimelinePoint[]): string {
   const word = (p: TimelinePoint): string => (p.state === "level" ? p.level! : "not seen yet");
   if (trend === "too-early") {
     return chances.length === 0
-      ? "No activity page has asked for this yet."
-      : `Only ${plural(chances.length, "activity page")} so far gave a chance to show this, so it is too early to describe a direction.`;
+      ? "No activity has asked for this yet."
+      : `Only ${plural(chances.length, "activity", "activities")} so far gave a chance to show this, so it is too early to describe a direction.`;
   }
   const first = chances[0]!;
   const last = chances.at(-1)!;
-  if (trend === "steady") return `${word(last)[0]!.toUpperCase()}${word(last).slice(1)} on each of the ${chances.length} activity pages that gave a chance to show it.`;
+  if (trend === "steady") return `${word(last)[0]!.toUpperCase()}${word(last).slice(1)} on each of the ${chances.length} activities that gave a chance to show it.`;
   if (trend === "growing") return `From ${word(first)} on ${first.label} to ${word(last)} on ${last.label}.`;
-  return `It varied from page to page (${chances.map((p) => `${p.short}: ${word(p)}`).join("; ")}). Pages ask for different things, so a lower level on a later page does not mean the student lost ground.`;
+  return `It varied from activity to activity (${chances.map((p) => `${p.short}: ${word(p)}`).join("; ")}). Activities ask for different things, so a lower level on a later activity does not mean the student lost ground.`;
 }
 
 const pointState = (s: PageState["state"]): PointState => (s === "level" ? "level" : s === "not-enough-evidence" ? "not-seen" : s === "no-opportunity" ? "no-chance" : "not-rated");
@@ -439,18 +464,18 @@ function narrate(item: ItemView, card: EvidenceCard): string {
   return `One example was ${when}: ${parts.join("; ")}.`;
 }
 
-function examplesOf(ind: IndicatorView, c: Ctx, totalPages: number): { lead: Example | null; others: Example[]; all: Example[] } {
+function examplesOf(ind: IndicatorView, c: Ctx, units: Units): { lead: Example | null; others: Example[]; all: Example[] } {
   if (ind.items.length === 0) return { lead: null, others: [], all: [] };
   const basis = new Set(ind.level?.basis ?? []);
   const byKind = new Map<string, ItemView[]>();
   for (const i of ind.items) byKind.set(i.descriptor, [...(byKind.get(i.descriptor) ?? []), i]);
   const all: Example[] = [];
   for (const [descriptor, items] of byKind) {
-    const pages = new Set(items.map((i) => i.page)).size;
+    const pages = new Set(items.map((i) => units.of(i.page))).size;
     const unaided = items.filter((i) => i.assistance === "unaided").length;
     const what = plainDescription(descriptorById(descriptor)?.description ?? items[0]!.description);
     const help = unaided === items.length ? (items.length === 1 ? ", without help" : ", each time without help") : unaided === 0 ? ", with help from the activity" : `, ${unaided} of them without help`;
-    const countLine = `Seen ${plural(items.length, "time")} across ${pages} of ${plural(totalPages, "activity page")}${help}: ${lowerFirst(what)}.`;
+    const countLine = `Seen ${plural(items.length, "time")} across ${pages} of ${plural(units.list.length, "activity", "activities")}${help}: ${lowerFirst(what)}.`;
     for (const i of items) {
       const card = cardOf(i, c);
       all.push({
@@ -492,19 +517,49 @@ function examplesOf(ind: IndicatorView, c: Ctx, totalPages: number): { lead: Exa
 
 // ---- Skills and components ------------------------------------------------------------------------------------
 
-function skillOf(ind: IndicatorView, v: DashboardView, c: Ctx, pageAt: ReadonlyMap<string, number | null>): SkillSummary {
+// The record's activities, in order of first appearance, and each page's activity.
+export interface Units {
+  readonly list: readonly { readonly id: string; readonly label: string; readonly short: string; readonly pages: readonly string[]; readonly at: number | null }[];
+  readonly of: (page: string) => string;
+}
+export function unitsOf(sim: DashboardSim, pages: readonly string[], pageAt: ReadonlyMap<string, number | null>): Units {
+  const map = curriculumOf(sim)?.questions?.pages as Readonly<Record<string, string>> | undefined;
+  const of = (page: string): string => map?.[page] ?? /^(a\d+)p\d+$/.exec(page)?.[1] ?? page;
+  const list: { id: string; label: string; short: string; pages: string[]; at: number | null }[] = [];
+  for (const p of pages) {
+    const id = of(p);
+    let u = list.find((x) => x.id === id);
+    if (!u) {
+      const m = /^a(\d+)$/.exec(id);
+      u = { id, label: m ? `Activity ${m[1]}` : pageLabel(id), short: m ? `A${m[1]}` : pageShort(id), pages: [], at: null };
+      list.push(u);
+    }
+    u.pages.push(p);
+    const at = pageAt.get(p) ?? null;
+    if (at !== null && (u.at === null || at < u.at)) u.at = at;
+  }
+  return { list, of };
+}
+
+function skillOf(ind: IndicatorView, c: Ctx, units: Units): SkillSummary {
   const words = SKILL_PLAIN[ind.id] ?? { title: ind.name, cues: {} };
-  const points: TimelinePoint[] = ind.pages.map((p) => ({
-    page: p.page,
-    label: pageLabel(p.page),
-    short: pageShort(p.page),
-    at: pageAt.get(p.page) ?? null,
-    state: pointState(p.state),
-    levelIndex: levelIndex(p.level),
-    level: p.level,
-    count: ind.items.filter((i) => i.page === p.page).length,
-  }));
-  const { lead, others, all } = examplesOf(ind, c, v.header.pages.length);
+  const points: TimelinePoint[] = units.list.map((u) => {
+    const mine = ind.pages.filter((p) => u.pages.includes(p.page));
+    const top = Math.max(-1, ...mine.map((p) => levelIndex(p.level)));
+    const states = mine.map((p) => pointState(p.state));
+    return {
+      page: u.id,
+      pages: u.pages,
+      label: u.label,
+      short: u.short,
+      at: u.at,
+      state: top >= 0 ? "level" : states.includes("not-seen") ? "not-seen" : states.includes("no-chance") ? "no-chance" : "not-rated",
+      levelIndex: top,
+      level: top >= 0 ? LEVELS[top]! : null,
+      count: ind.items.filter((i) => u.pages.includes(i.page)).length,
+    };
+  });
+  const { lead, others, all } = examplesOf(ind, c, units);
   const state: SkillSummary["state"] = ind.level !== null ? "level" : ind.status;
   const li = levelIndex(ind.level?.level);
   const plain = state === "level" ? LEVEL_PLAIN[ind.level!.level] : STATE_PLAIN[state];
@@ -515,15 +570,15 @@ function skillOf(ind: IndicatorView, v: DashboardView, c: Ctx, pageAt: ReadonlyM
   const byTime = [...all].sort((a, b) => a.at - b.at);
   const highlights: string[] = [];
   if (all.length > 0) {
-    const pages = new Set(all.map((e) => e.page)).size;
+    const pages = new Set(all.map((e) => units.of(e.page))).size;
     const unaided = all.filter((e) => e.unaided).length;
-    highlights.push(`${plural(all.length, "piece")} of evidence on ${plural(pages, "activity page")}`);
+    highlights.push(`${plural(all.length, "piece")} of evidence in ${plural(pages, "activity", "activities")}`);
     highlights.push(unaided === all.length ? "all without help" : unaided === 0 ? "all with help from the activity" : `${unaided} of ${all.length} without help`);
     const kinds = new Set(all.map((e) => e.descriptor)).size;
     if (kinds > 1) highlights.push(`${kinds} different kinds of evidence`);
   }
   const chances = points.filter((p) => p.state === "level" || p.state === "not-seen").length;
-  if (chances > 0) highlights.push(`${points.filter((p) => p.state === "level").length} of ${plural(chances, "page")} with a chance reached a level`);
+  if (chances > 0) highlights.push(`${points.filter((p) => p.state === "level").length} of ${plural(chances, "activity", "activities")} with a chance reached a level`);
   return {
     id: ind.id,
     key: ind.key,
@@ -543,8 +598,8 @@ function skillOf(ind: IndicatorView, v: DashboardView, c: Ctx, pageAt: ReadonlyM
     trendLine: trendLine(trend, points),
     lead,
     others,
-    then: byTime.length >= 2 && byTime[0]!.page !== byTime.at(-1)!.page ? byTime[0]! : null,
-    now: byTime.length >= 2 && byTime[0]!.page !== byTime.at(-1)!.page ? byTime.at(-1)! : null,
+    then: byTime.length >= 2 && units.of(byTime[0]!.page) !== units.of(byTime.at(-1)!.page) ? byTime[0]! : null,
+    now: byTime.length >= 2 && units.of(byTime[0]!.page) !== units.of(byTime.at(-1)!.page) ? byTime.at(-1)! : null,
     wordsNeeded: ind.notRuled.some((n) => n.needsModel),
   };
 }
@@ -604,13 +659,14 @@ export function summaryFrom(v: DashboardView, rawEntries: readonly EvidenceEntry
   const c = makeCtx(v.sim, entries);
   const pageAt = new Map<string, number | null>();
   for (const e of entries) if (typeof e.rung === "string" && !pageAt.has(e.rung)) pageAt.set(e.rung, e.at);
+  const units = unitsOf(v.sim, v.header.pages, pageAt);
   const ct = v.frameworks.find((f) => f.hasLevels);
   const byId = new Map((ct?.indicators ?? []).map((i) => [i.id, i]));
   const components = CRITICAL_THINKING_RUBRIC.subskills.map((s) =>
     componentOf(
       s.id,
       s.name,
-      CRITICAL_THINKING_RUBRIC.indicators.filter((i) => i.subskill === s.id).flatMap((i) => (byId.has(i.id) ? [skillOf(byId.get(i.id)!, v, c, pageAt)] : [])),
+      CRITICAL_THINKING_RUBRIC.indicators.filter((i) => i.subskill === s.id).flatMap((i) => (byId.has(i.id) ? [skillOf(byId.get(i.id)!, c, units)] : [])),
     ),
   );
   const skills = components.flatMap((x) => x.skills);
@@ -620,27 +676,27 @@ export function summaryFrom(v: DashboardView, rawEntries: readonly EvidenceEntry
   const growing = skills.filter((s) => s.trend === "growing");
   const claims = entries.filter((e) => e.kind === "thinking" && e.text.trim() !== "" && e.form === "claim").length;
   const attached = entries.filter((e) => e.kind === "attachment" && e.op === "attach").length;
-  let headline: string;
-  if (v.empty || skills.length === 0) headline = WORDS.empty;
-  else if (levelled.length === 0) headline = "There is not yet enough evidence to place any skill on a level. That is expected early on.";
-  else {
-    const strongest = skills.filter((s) => s.levelIndex === top).map((s) => lowerFirst(s.title));
-    headline = `Across ${plural(v.header.pages.length, "activity page")}, ${levelled.length} of ${skills.length} skills have been seen clearly enough to place on a level. The strongest so far: ${listOf(strongest)} (${LEVEL_PLAIN[LEVELS[top]!]?.short.toLowerCase() ?? LEVELS[top]}).`;
-    if (growing.length > 0) headline += ` ${growing.length === 1 ? "One skill is" : `${growing.length} skills are`} growing over time: ${listOf(growing.map((s) => lowerFirst(s.title)))}.`;
-  }
-  const highlights = [
-    { figure: String(v.header.pages.length), label: v.header.pages.length === 1 ? "activity page" : "activity pages" },
-    { figure: String(v.header.completedRuns), label: v.header.completedRuns === 1 ? "completed run" : "completed runs" },
-    { figure: String(evidenceIds.size), label: evidenceIds.size === 1 ? "piece of evidence" : "pieces of evidence" },
-    { figure: `${levelled.length} of ${skills.length}`, label: "skills placed on a level" },
-    ...(claims > 0 ? [{ figure: String(claims), label: claims === 1 ? "claim written" : "claims written" }] : []),
-    ...(attached > 0 ? [{ figure: String(attached), label: attached === 1 ? "piece of evidence attached to an idea" : "pieces of evidence attached to ideas" }] : []),
+  const nUnits = units.list.length;
+  const headline: Headline = {
+    activities: nUnits,
+    placed: levelled.length,
+    total: skills.length,
+    strongest: top >= 0 ? { titles: skills.filter((s) => s.levelIndex === top).map((s) => s.title), level: LEVELS[top]!, plain: LEVEL_PLAIN[LEVELS[top]!]?.short ?? LEVELS[top]! } : null,
+    growing: growing.map((s) => s.title),
+    note: v.empty || skills.length === 0 ? WORDS.empty : levelled.length === 0 ? "There is not yet enough evidence to place any skill on a level. That is expected early on." : null,
+  };
+  const highlights: Figure[] = [
+    { icon: "activities", figure: String(nUnits), label: nUnits === 1 ? "activity" : "activities" },
+    { icon: "runs", figure: String(v.header.completedRuns), label: v.header.completedRuns === 1 ? "experiment run" : "experiments run" },
+    { icon: "evidence", figure: String(evidenceIds.size), label: evidenceIds.size === 1 ? "piece of evidence" : "pieces of evidence" },
+    ...(claims > 0 ? [{ icon: "claims" as const, figure: String(claims), label: claims === 1 ? "claim written" : "claims written" }] : []),
+    ...(attached > 0 ? [{ icon: "attached" as const, figure: String(attached), label: attached === 1 ? "result attached to an idea" : "results attached to ideas" }] : []),
   ];
   return {
     sim: v.sim,
     empty: v.empty,
     header: {
-      pages: v.header.pages.map((p) => ({ page: p, label: pageLabel(p), at: pageAt.get(p) ?? null })),
+      pages: units.list.map((u) => ({ page: u.id, label: u.label, at: u.at })),
       firstAt: v.header.firstAt,
       lastAt: v.header.lastAt,
       runs: v.header.completedRuns,

@@ -72,7 +72,13 @@ describe("the summary over the sample record", () => {
     for (const ind of ct.indicators) {
       const s = skills.find((x) => x.id === ind.id)!;
       expect(s.level, ind.id).toBe(ind.level?.level ?? null);
-      expect(s.points.map((p) => p.level), ind.id).toEqual(ind.pages.map((p) => p.level));
+      // A point is an activity: the highest of its pages' own levels.
+      for (const p of s.points) {
+        const levels = ind.pages.filter((x) => p.pages.includes(x.page)).flatMap((x) => (x.level === null ? [] : [x.level]));
+        const rank = ["Exploring", "Analyzing", "Integrating", "Extending"];
+        expect(p.level, `${ind.id} ${p.page}`).toBe(levels.length === 0 ? null : levels.sort((a, b) => rank.indexOf(b) - rank.indexOf(a))[0]);
+      }
+      expect(s.points.flatMap((p) => p.pages), ind.id).toEqual(ind.pages.map((p) => p.page));
       const n = (s.lead ? 1 : 0) + s.others.length;
       expect(n, ind.id).toBe(ind.items.length);
     }
@@ -94,7 +100,9 @@ describe("the summary over the sample record", () => {
       for (const e of all) {
         const same = all.filter((x) => x.descriptor === e.descriptor);
         expect(e.ofKind).toBe(same.length);
-        expect(e.countLine).toContain(`Seen ${same.length} time${same.length === 1 ? "" : "s"} across ${new Set(same.map((x) => x.page)).size} of ${dash.header.pages.length} activity pages`);
+        const act = (page: string): string => /^(a\d+)p\d+$/.exec(page)?.[1] ?? page;
+        const total = new Set(dash.header.pages.map(act)).size;
+        expect(e.countLine).toContain(`Seen ${same.length} time${same.length === 1 ? "" : "s"} across ${new Set(same.map((x) => act(x.page))).size} of ${total} activities`);
       }
     }
   });
@@ -113,7 +121,11 @@ describe("the summary over the sample record", () => {
   });
 
   it("has a timeline over the record's pages, oldest first, and at least one skill growing", () => {
-    for (const s of skills) expect(s.points.map((p) => p.page)).toEqual(dash.header.pages);
+    for (const s of skills) expect(s.points.map((p) => p.page)).toEqual(sum.header.pages.map((p) => p.page));
+    expect(sum.header.pages.map((p) => p.label)).toEqual(["Activity 1", "Activity 2", "Activity 4"]);
+    expect(sum.headline).toMatchObject({ activities: 3, total: 9, note: null });
+    expect(sum.headline.placed).toBe(skills.filter((s) => s.level !== null).length);
+    expect(sum.headline.growing).toEqual(skills.filter((s) => s.trend === "growing").map((s) => s.title));
     const ats = sum.header.pages.map((p) => p.at!);
     expect([...ats].sort((a, b) => a - b)).toEqual(ats);
     expect(skills.some((s) => s.trend === "growing")).toBe(true);

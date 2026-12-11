@@ -34,7 +34,7 @@ describe("renderSummary", () => {
     renderSummary(root, sum, { sample: true, keep: "" });
     const skill = root.querySelector('[data-skill="1.2"]')!;
     const lead = skill.querySelector('[data-testid="sum-lead-example"]')!;
-    expect(lead.textContent).toMatch(/^Example: /);
+    expect(lead.querySelector(".sum-example-title .tag")!.textContent).toBe("Example");
     expect(lead.querySelectorAll('[data-testid="sum-run"]').length).toBeGreaterThanOrEqual(2);
     expect(lead.querySelector("svg.run-card-svg")).not.toBeNull();
     expect(root.querySelector('[data-skill="4.1"] [data-testid="sum-lead-example"]')).toBeNull();
