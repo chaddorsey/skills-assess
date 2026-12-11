@@ -50,7 +50,11 @@ test("G2b: wildfire A2P5, profile on, 1440x900: the thinking region scrolls insi
   test.setTimeout(300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto("/?page=a2p5&defaults=on", { waitUntil: "commit" });
+  // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was "/?page=a2p5&defaults=on"): wildfire's
+  // profile now carries notebook=1 ("go with B for wildfire"), and with it the claim cards replace wildfire's own
+  // thinking box (plan 020 WF3), so `thinking-save-think` is not on the page. `notebook=` (off) is named so this spec
+  // still measures the box it was written for, as the flood specs did after OX5 (e.g. run-notes.spec.ts).
+  await page.goto("/?page=a2p5&defaults=on&notebook=", { waitUntil: "commit" });
   await page.waitForFunction(() => !!(window as any).__hazbot?.engine, undefined, { timeout: LOAD_MS });
   await expect(page.frameLocator(SIM).locator('[data-testid="start-button"]')).toBeVisible({ timeout: LOAD_MS });
   await expect(page.getByTestId("thinking-save-think")).toBeVisible({ timeout: 30_000 });
