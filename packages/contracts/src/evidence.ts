@@ -66,6 +66,10 @@ export const EVIDENCE_KINDS = [
   "saved",
   "unsaved",
   "attachment",
+  // Added by plan 025, unit SB-R (round 5, SB-record): one edit op of the storyboard. Placed after `attachment` and
+  // before `replay`, so `opening` stays eighteenth, `cmm-turn` right after `replay`, the run from `question-set` to
+  // `note` unbroken, and `rationale` last.
+  "storyboard",
   // Added by plan 005, unit V8 (K3, K13; owner's answer B1).
   "replay",
   // Added by plan 024, unit CM1 (CM-D8): one turn of a "Change my mind" session. Placed after `replay` and before
@@ -569,6 +573,90 @@ export interface CmmTurnEntry extends EntryBase {
   readonly said?: string;
 }
 
+// ---- The storyboard (plan 025, unit SB-R; round 5, SB-record) ---------------
+//
+// The owner (verbatim): "Edits, storyboard content, and logging of storyboard creation should be saved in the logs and
+// the evidence record." One entry per edit op of the storyboard (apps/activity/src/storyboard/journal.ts, only with
+// the page switch `storyboard=1`), so the record rebuilds the document: `create` gives the document the record first
+// saw, and every later op of the same `curriculum` applies to it in seq order (journal.ts `foldStoryboard`). The
+// working copy stays in localStorage (`storyboard:<curriculum>`); at load the record wins. Ids are the storyboard's own
+// (pages, blocks, shapes); `item`/`ref` name saved items and claims as the storyboard does (storyboard/types.ts).
+// No assistance stamp; nothing here is a score, a verdict or a rating. Not rated. Written only under `storyboard=1`:
+// a record made without it holds none and reads (and replays) exactly as before. One entry's JSON (stamps excluded) is
+// at most STORYBOARD_ENTRY_MAX_CHARS characters; a larger change is refused by the storyboard with a visible message.
+// Full design: docs/completion/025-SBR.md.
+// These shapes mirror apps/activity/src/storyboard/types.ts (journal.ts checks the two agree at compile time).
+// 128 KiB: a drawing of about 3,200 pen points as the annotator stores them (each coordinate a full float, about 40
+// characters a point): some 12 strokes across the whole view after thinning (THIN_MIN 0.004), far more short marks. Measured in
+// apps/activity/src/storyboard/journal.test.ts ("size").
+export const STORYBOARD_ENTRY_MAX_CHARS = 131072;
+export const STORYBOARD_SHAPE_TOOLS = ["pen", "highlight", "rect", "ellipse", "arrow", "callout"] as const;
+export interface StoryboardShapeData {
+  readonly id: string;
+  readonly tool: (typeof STORYBOARD_SHAPE_TOOLS)[number];
+  readonly points: readonly (readonly [number, number])[];
+  readonly color: string;
+  readonly text?: string;
+}
+export type StoryboardBlockData =
+  | { readonly id: string; readonly kind: "text"; readonly text: string }
+  | { readonly id: string; readonly kind: "claim"; readonly claim: string; readonly expanded: boolean; readonly runs: readonly string[] }
+  | { readonly id: string; readonly kind: "run"; readonly item: string }
+  | {
+      readonly id: string;
+      readonly kind: "artifact";
+      readonly item: string;
+      readonly views: readonly [string] | readonly [string, string];
+      readonly flipped: boolean;
+      readonly annotations: readonly (readonly StoryboardShapeData[])[];
+      readonly drawings?: Readonly<Record<string, readonly StoryboardShapeData[]>>;
+      readonly moment?: number | null;
+    };
+export interface StoryboardDrawerItemData { readonly kind: "run" | "claim"; readonly ref: string }
+export interface StoryboardPageData { readonly id: string; readonly title: string; readonly blocks: readonly StoryboardBlockData[] }
+export interface StoryboardDocData {
+  readonly version: 1;
+  readonly pages: readonly StoryboardPageData[];
+  readonly active: string;
+  readonly drawer: readonly StoryboardDrawerItemData[];
+}
+// How a block came to be inserted, read from the block (journal.ts `viaOf`): "typing" a text block; "moment" a card
+// from a replay's moment; "run-card" Create Card on a run card; "claim" a claim's checked run; "drawer" a card from the
+// drawer; null a block that was on another page.
+export const STORYBOARD_VIAS = ["typing", "drawer", "run-card", "moment", "claim"] as const;
+export type StoryboardVia = (typeof STORYBOARD_VIAS)[number];
+export type StoryboardOp =
+  | { readonly op: "create"; readonly doc: StoryboardDocData }
+  | { readonly op: "page-add"; readonly page: string; readonly title: string; readonly index: number }
+  | { readonly op: "page-rename"; readonly page: string; readonly title: string }
+  | { readonly op: "page-delete"; readonly page: string }
+  | { readonly op: "page-select"; readonly page: string }
+  | { readonly op: "page-order"; readonly pages: readonly string[] }
+  | { readonly op: "block-insert"; readonly page: string; readonly index: number; readonly block: StoryboardBlockData; readonly via: StoryboardVia | null }
+  | { readonly op: "block-move"; readonly block: string; readonly index: number }
+  | { readonly op: "block-remove"; readonly block: string }
+  | { readonly op: "text"; readonly block: string; readonly text: string }
+  | { readonly op: "drawing"; readonly block: string; readonly view: string; readonly shapes: readonly StoryboardShapeData[] }
+  | {
+      readonly op: "artifact";
+      readonly block: string;
+      readonly views: readonly [string] | readonly [string, string];
+      readonly flipped: boolean;
+      readonly annotations: readonly (readonly StoryboardShapeData[])[];
+      readonly moment?: number | null;
+    }
+  | { readonly op: "claim"; readonly block: string; readonly expanded: boolean; readonly runs: readonly string[] }
+  | { readonly op: "block-update"; readonly block: StoryboardBlockData }
+  | { readonly op: "drawer-add"; readonly item: StoryboardDrawerItemData; readonly index: number }
+  | { readonly op: "drawer-remove"; readonly item: StoryboardDrawerItemData }
+  | { readonly op: "replace"; readonly doc: StoryboardDocData };
+export type StoryboardOpName = StoryboardOp["op"];
+export const STORYBOARD_OPS: readonly StoryboardOpName[] = [
+  "create", "page-add", "page-rename", "page-delete", "page-select", "page-order", "block-insert", "block-move", "block-remove",
+  "text", "drawing", "artifact", "claim", "block-update", "drawer-add", "drawer-remove", "replace",
+];
+export type StoryboardEntry = EntryBase & { readonly kind: "storyboard"; readonly curriculum: string } & StoryboardOp;
+
 // Plan 018, unit I1 (technical decision TD3; the owner's answers e2 and D12): the student's reply to the interface's
 // "Why?", its own kind, modelled on OpeningAnswerEntry. Written only when the student writes something: a skipped
 // "Why?" writes nothing. `stanceSeq` is the entry it follows: a statement answer (any response, a brought-back claim's
@@ -937,6 +1025,8 @@ export type EvidenceEntry =
   | SavedEntry
   | UnsavedEntry
   | AttachmentEntry
+  // Plan 025, unit SB-R.
+  | StoryboardEntry
   | ReplayEntry
   | QuestionSetEntry
   | ClaimAttachedEntry
