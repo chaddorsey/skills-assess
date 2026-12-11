@@ -125,7 +125,11 @@ describe("plan 029 U6: the shared predicates", () => {
   it("the rows of a page, the anchor, eligibility (APPROVED, or PROPOSED with drafts=1)", () => {
     const IF3: IntroTriadRow = { ...IF1, id: "IF-3", activity: "a3", pages: ["a3p4"] };
     expect(introAnchorPage([IF1, IF3], "a1", ORDER)).toBe("a1p7");
-    expect(introAnchorPage([IF1, IF3], "a3", ORDER)).toBe("a3p4");
+    // Plan 029 round 2 (named edit of this branch's own test; was: a3's anchor "a3p4"): a3p4 is the 4th model page, past
+    // the intro scope (INTRO_SCOPE_MODEL_PAGES = 2), so activity a3 has no anchor and nothing is posed there.
+    expect(introAnchorPage([IF1, IF3], "a3", ORDER)).toBeNull();
+    expect(introAnchorPage([IF1, IF3], "a3", ORDER, undefined, 4)).toBe("a3p4");
+    expect(introRowsOn([IF1, IF3], "a3p4", ORDER)).toEqual([]);
     expect(introRowsOn([IF1, IF3], "a1p7", ORDER).map((r) => r.id)).toEqual(["IF-1"]);
     expect(introRowsOn([IF1, IF3], "a2p1", ORDER)).toEqual([]);
     expect(introEligibleRows([IF1, ROW_NONE], { drafts: false }).map((r) => r.id)).toEqual(["IF-8"]);

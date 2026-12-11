@@ -235,7 +235,7 @@ export const FLOOD_QUESTION_ROW: FloodSituationRow = { id: "R-question", situati
 // with the curriculum's intro rows; default absent, so without it nothing here changes and the E2/H2 harness, which
 // passes no such option, is unchanged). Not rows of FLOOD_SITUATION_ROWS (the table and its tests are unchanged, as
 // R-resource, R-triad, R-prove and R-question). Family-neutral rules (evidence/intro-sequence.ts); flood raises them. On
-// the activity's ANCHOR page (its first model page offering an intro row in full), while no intro triad of the
+// the activity's ANCHOR page (round 2: the first page of the intro scope, the curriculum's first two model pages, offering a row), while no intro triad of the
 // activity was put up:
 //  - R-intro-runs (B3.1): at a run's close (its series in, as R-suggest's), when the page's closed runs are at most N
 //    (INTRO_RUNS_N = 3, the owner's B9 Q2) and the save nudge is not raised: a WORDLESS point at Start (the anchor

@@ -25,5 +25,5 @@ test('round 2 search: what the near-misses on a1p7 lack', () => {
   assert.deepEqual(signOnPage('ST-F-001', 'a1p7', ctx).lacks, ['IT13: ST-F-001\'s surface "gauge1" is not on a1p7 (the page offers graph, maps, map, time-slider)']);
   assert.deepEqual(signOnPage('ST-F-032', 'a1p7', ctx).lacks, ["IT13: no one run settles every sign: storm-length: ST-F-032 holds short; the page's run allows long (the page tells the student to set it)"]);
   assert.deepEqual(signOnPage('ST-F-042', 'a1p7', ctx).lacks, ['a truth value (IT3: "unknown")']);
-  assert.match(renderSearch('geo-flood-678', ['a1p7'], ctx), /Three-sign rows that pass IT1-IT13 \(IT7's mechanism record aside\): NONE\./);
+  assert.match(renderSearch('geo-flood-678', ['a1p7'], ctx), /Three-sign rows that pass IT1-IT13 \(IT7's mechanism record aside; IT14 is the page's being in scope\): NONE\./);
 });

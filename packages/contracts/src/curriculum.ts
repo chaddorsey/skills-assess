@@ -162,8 +162,10 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   // K17 (plan 020, unit CX1): the context slides (contracts context.ts): activity decks, page cards, the open deck.
   readonly context?: CurriculumContext;
   // K18 (plan 029, unit U1; docs/plans/2026-12-10-029-intro-triads-investigation.md B2): the intro triads, a class of
-  // their own (contracts statements/intro-triads.ts), posed once per activity on its first model page after the
-  // student's runs and a saved run (plan 029 B3; features/intro-sequence.ts, only with intro=1). A member, not a field
+  // their own (contracts statements/intro-triads.ts), posed once per activity, only on the curriculum's first two model
+  // pages (its page order; plan 029 round 2's scope, apps/activity/src/evidence/intro-sequence.ts
+  // INTRO_SCOPE_MODEL_PAGES), after the student's runs and a saved run (plan 029 B3; features/intro-sequence.ts, only
+  // with intro=1). A member, not a field
   // of `statements` or `triads` (B2's rejected R4), so a curriculum can list it in `drafts`. Absent: no intro triad.
   readonly introTriads?: readonly IntroTriadRow[];
   // Plan 016, unit L5: the members whose content is PROPOSED, NOT APPROVED (the owner's to approve: a statement's pages,

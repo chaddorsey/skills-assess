@@ -14,16 +14,9 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
 import { statusOf } from './pedagogy/reader-status.mjs';
-import { loadIntroContext, revealOf, signText, offeredPagesOf, achievableOn, recipeText, checkIntroRows, activityOf } from './pedagogy-intro-triads.mjs';
+import { loadIntroContext, revealOf, signText, offeredPagesOf, achievableOn, recipeText, checkIntroRows, activityOf, introScopeSize } from './pedagogy-intro-triads.mjs';
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
-
-// The intro scope's size, as the page reads it (one constant: evidence/intro-sequence.ts INTRO_SCOPE_MODEL_PAGES).
-export function introScopeSize(readFile = readRoot) {
-  const m = /export const INTRO_SCOPE_MODEL_PAGES = (\d+);/.exec(readFile('apps/activity/src/evidence/intro-sequence.ts'));
-  if (!m) throw new Error('intro triads search: INTRO_SCOPE_MODEL_PAGES not found in apps/activity/src/evidence/intro-sequence.ts');
-  return Number(m[1]);
-}
 
 const DAYS = { short: 1, medium: 2, long: 3, 'very long': 4 };
 function measured(curves, page, rc) {
@@ -88,7 +81,7 @@ export function renderSearch(curriculum, pages, ctx, curves = null) {
       const m = measured(curves, page, signs.find((s) => s.id === ids[0]).recipe);
       L.push(`- ${k}: ${ids.join(', ')}${m ? ` (measured: ${m})` : ''}`);
     }
-    L.push('', `Three-sign rows that pass IT1-IT13 (IT7's mechanism record aside): ${rows.length ? rows.map((r) => r.join(' / ')).join('; ') : 'NONE'}.`, '');
+    L.push('', `Three-sign rows that pass IT1-IT13 (IT7's mechanism record aside; IT14 is the page's being in scope): ${rows.length ? rows.map((r) => r.join(' / ')).join('; ') : 'NONE'}.`, '');
   }
   return `${L.join('\n').trimEnd()}\n`;
 }

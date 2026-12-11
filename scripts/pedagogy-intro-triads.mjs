@@ -45,6 +45,11 @@
 //        new student plausibly makes at the page's defaults and instructions, never against a run the page neither sets
 //        up nor asks for. A simulation with no page-run table here (wildfire, evo, the Lab, Connected Bio today) fails
 //        IT13 with that reason. The row's PAGES (the generated `pages`) are the pages where IT5 and IT13 both pass.
+//   IT14 IN SCOPE (plan 029 round 2, Part 3; the owner: "it should return to our prior paradigm after the first couple
+//        pages"): the row is posable (IT5 and IT13) on a page of the intro scope, the curriculum's first
+//        INTRO_SCOPE_MODEL_PAGES pages of its page order (the constant of apps/activity/src/evidence/intro-sequence.ts,
+//        read here so the check and the page count the same pages), and that page is its activity's anchor. The
+//        generated `pages` are the posable pages in scope.
 // A row may be WITHDRAWN (status "WITHDRAWN", with withdrawn: { date, by, reason }): kept in the file so its id and
 // the reason stay readable (the store's mechanism for wording rows, scaffold-wording-flood.json "withdrawn"), never
 // checked by IT1-IT13, never generated into the table, never posed.
@@ -139,7 +144,7 @@ export function loadIntroContext(curriculum, readFile = readRoot, readers = read
   if (!order.length) throw new Error(`intro triads: ${c.pageOrder[1]} not found in ${c.pageOrder[0]}`);
   const affordances = new Map(JSON.parse(readFile(c.affordances)).affordances.map((a) => [a.id, a]));
   const surf = surfaces ?? JSON.parse(readFile(INTRO_FILE)).curricula?.[curriculum]?.surfaces ?? {};
-  return { ...base, curriculum, info: c, pageOrder: order, signWordings: signWordingsOf(readFile, c.signWordings), readers, affordances, surfaces: surf, pageRun: (p) => (c.pageRun === 'flood' ? floodPageRun(p, readFile) : null) };
+  return { ...base, curriculum, info: c, pageOrder: order, scope: introScopeSize(readFile), signWordings: signWordingsOf(readFile, c.signWordings), readers, affordances, surfaces: surf, pageRun: (p) => (c.pageRun === 'flood' ? floodPageRun(p, readFile) : null) };
 }
 
 // IT13 (a): the surfaces a page offers: the affordances whose `pages` list it.
@@ -185,6 +190,14 @@ export function revealOf(id, ctx) {
 export const signText = (id, ctx) => ctx.signWordings.get(id) ?? ctx.table.get(id)?.words ?? null;
 const offersAll = (r, page) => !!r && (r.availableOn || []).some((a) => a.page === page && a.offers === 'all');
 
+// IT14: the intro scope's size, as the page reads it.
+export function introScopeSize(readFile = readRoot) {
+  const m = /export const INTRO_SCOPE_MODEL_PAGES = (\d+);/.exec(readFile('apps/activity/src/evidence/intro-sequence.ts'));
+  if (!m) throw new Error('intro triads: INTRO_SCOPE_MODEL_PAGES not found in apps/activity/src/evidence/intro-sequence.ts');
+  return Number(m[1]);
+}
+export const scopePagesOf = (ctx) => ctx.pageOrder.slice(0, ctx.scope);
+
 // The activity's pages on which every sign is offered in full (IT5), in page order.
 export function offeredPagesOf(row, ctx) {
   return ctx.pageOrder.filter((p) => activityOf(p) === row.activity && row.signs.every((s) => offersAll(revealOf(s, ctx), p)));
@@ -193,10 +206,13 @@ export function offeredPagesOf(row, ctx) {
 export function pagesOf(row, ctx) {
   return offeredPagesOf(row, ctx).filter((p) => achievableOn(row.signs, p, ctx).ok);
 }
-// B3's anchor page of an activity: the first page in page order on which any live row of `rows` is posable (pagesOf).
+// The row's pages in the intro scope (IT14): what the generator writes as `pages`.
+export const scopedPagesOf = (row, ctx) => pagesOf(row, ctx).filter((p) => scopePagesOf(ctx).includes(p));
+// B3's anchor page of an activity, as scoped by round 2: the first page of the intro scope on which any live row of
+// `rows` is posable.
 export function anchorPageOf(activity, rows, ctx) {
   const pages = new Set(rows.filter((r) => live(r) && r.activity === activity && Array.isArray(r.signs) && r.signs.length === 3).flatMap((r) => pagesOf(r, ctx)));
-  return ctx.pageOrder.find((p) => pages.has(p)) ?? null;
+  return scopePagesOf(ctx).find((p) => pages.has(p)) ?? null;
 }
 
 function strings(x, out = []) {
@@ -290,8 +306,11 @@ export function checkIntroRows(curriculum, rows, ctx) {
       const pages = pagesOf(r, ctx);
       if (pages.length === 0) for (const p of offered) for (const why of achievableOn(signs, p, ctx).reasons) re(`IT13: not achievable on ${p}: ${why}`);
       else {
+        // IT14.
+        const scoped = scopedPagesOf(r, ctx);
         const anchor = anchorPageOf(r.activity, rows, ctx);
-        if (!pages.includes(anchor)) re(`IT5: not posable on ${anchor}, activity ${r.activity}'s first model page (posable on ${pages.join(', ')})`);
+        if (!scoped.length) re(`IT14: posable only on ${pages.join(', ')}, past the intro scope (the first ${ctx.scope} model pages: ${scopePagesOf(ctx).join(', ')})`);
+        else if (!scoped.includes(anchor)) re(`IT14: not posable on ${anchor}, activity ${r.activity}'s anchor in the intro scope (posable on ${scoped.join(', ')})`);
       }
     }
     // IT10, IT11, IT12 (over the signs whose truth is known).
@@ -343,7 +362,7 @@ export function introTableRows(doc, readFile = readRoot) {
   const out = [];
   for (const [cur, entry] of Object.entries(doc.curricula)) {
     const ctx = loadIntroContext(cur, readFile, readers, entry.surfaces ?? {});
-    for (const r of entry.rows.filter(live)) out.push({ id: r.id, curriculum: cur, activity: r.activity, signs: [...r.signs], status: r.status, pages: pagesOf(r, ctx), truths: r.signs.map((x) => ctx.claims.get(x).trueInModel === true) });
+    for (const r of entry.rows.filter(live)) out.push({ id: r.id, curriculum: cur, activity: r.activity, signs: [...r.signs], status: r.status, pages: scopedPagesOf(r, ctx), truths: r.signs.map((x) => ctx.claims.get(x).trueInModel === true) });
   }
   return out;
 }
@@ -413,7 +432,7 @@ export function renderIntroSheet(doc, readFile = readRoot) {
       for (const [id, m] of Object.entries(r.mechanism || {})) L.push(`- Mechanism ${id}: ${m.rule}${m.rule === 'shown' ? ` by ${m.shownBy}'s read "${m.read}"` : ` by ${m.refutedBy}: ${m.run}`}.`);
       if (Object.keys(r.mechanism || {}).length) L.push('');
       const mine = errs.filter((x) => x.includes(`: ${r.id}:`));
-      L.push(mine.length ? `Check: FAILS\n\n${mine.map((x) => `- ${x}`).join('\n')}` : 'Check: IT1 to IT13 pass.');
+      L.push(mine.length ? `Check: FAILS\n\n${mine.map((x) => `- ${x}`).join('\n')}` : 'Check: IT1 to IT14 pass.');
       L.push('');
     }
   }

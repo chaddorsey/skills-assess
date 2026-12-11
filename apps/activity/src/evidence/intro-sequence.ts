@@ -9,8 +9,9 @@
 // modules outside src/claims import from it, so the predicates are here, beside the record readers (evidence/), and
 // features/intro-sequence.ts (the page mount) re-exports them; flood's reader is sims/flooding-model/facts/intro-reader.ts.
 //
-// THE SEQUENCE (B3; the owner's addendum governs): on an activity's ANCHOR page (its first model page: the first page of
-// the curriculum's page order, in the activity, on which an eligible intro row is offered in full), (1) R-intro-runs, a
+// THE SEQUENCE (B3; the owner's addendum governs; round 2's scope, INTRO_SCOPE_MODEL_PAGES below, bounds it): on an
+// activity's ANCHOR page (the first page of the intro scope, in the activity, on which an eligible intro row is
+// offered), (1) R-intro-runs, a
 // wordless point at Start at a run's close, toward N runs; (2) R-intro-save, a wordless point at the save control at a
 // run's close inside the save window, when the run supports a TRUE sign of an eligible row; (3) after the student's
 // `saved` entry for a run of the page, at the next quiet moment with no run open, the intro triad, chosen by the saved
@@ -78,6 +79,19 @@ export const INTRO_PICKER_POINT = false as const;
 // pedagogy-intro-triads.mjs: every sign's G1 truth exactly true or false), pinned by scripts/pedagogy-intro-triads.test.mjs
 // ("IT-unknown ..."); nothing at run time reads truth beyond the generated `truths`.
 
+// ---- Scope (plan 029 "Owner's second direction", Part 3 of round 2; docs/completion/029-R2.md): the intro sequence
+// (R-intro-runs, R-intro-save, the intro triad) is eligible ONLY on the first INTRO_SCOPE_MODEL_PAGES model pages of a
+// curriculum, counted in the curriculum's page order (K12 `pageOrder`; a curriculum without one: its K1 page list).
+// Every page there is a model page (each family's page order lists only the pages that embed its simulation: flood
+// FLOOD_PAGE_ORDER, wildfire WILDFIRE_PAGE_ORDER, evo ER_PAGE_ORDER on er-028; the Lab face has no order and lists its
+// two pages). Defined on the list, never on page ids. On every later page nothing of the sequence fires, and posing is
+// exactly the prior paradigm (the ordinary statement card and triads by their existing rules). Within the scope, one
+// intro triad per activity, as before (the anchor: the first in-scope page of the activity offering a row).
+export const INTRO_SCOPE_MODEL_PAGES = 2;
+export function introScopePages(pageOrder: readonly string[], n: number = INTRO_SCOPE_MODEL_PAGES): readonly string[] {
+  return pageOrder.slice(0, Math.max(0, n));
+}
+
 // ---- The rows a page may pose.
 
 // The activity of a page: the curriculum's K16 `questions.pages` where it names the page, else the `a<n>` of the id.
@@ -91,16 +105,19 @@ export function introEligibleRows(rows: readonly IntroTriadRow[], o: { readonly 
   return rows.filter((r) => o.drafts || (r.status === "APPROVED" && o.memberIsDraft !== true));
 }
 
-// B3: the anchor page of an activity: the first page of `pageOrder`, in the activity, on which a row is offered in full.
-export function introAnchorPage(rows: readonly IntroTriadRow[], activity: string, pageOrder: readonly string[], questionPages?: Readonly<Record<string, string>>): string | null {
+// B3, as scoped by round 2: the anchor page of an activity: the first page of the intro SCOPE (introScopePages), in the
+// activity, on which a row is offered (its generated `pages`: offered in full and achievable). Null when none is in scope.
+export function introAnchorPage(rows: readonly IntroTriadRow[], activity: string, pageOrder: readonly string[], questionPages?: Readonly<Record<string, string>>, scope: number = INTRO_SCOPE_MODEL_PAGES): string | null {
   const pages = new Set(rows.filter((r) => r.activity === activity).flatMap((r) => r.pages));
-  return pageOrder.find((p) => introActivityOf(p, questionPages) === activity && pages.has(p)) ?? null;
+  return introScopePages(pageOrder, scope).find((p) => introActivityOf(p, questionPages) === activity && pages.has(p)) ?? null;
 }
 
-// The rows posed on `page`: offered in full there (IT5), and `page` its activity's anchor.
-export function introRowsOn(rows: readonly IntroTriadRow[], page: string, pageOrder: readonly string[], questionPages?: Readonly<Record<string, string>>): IntroTriadRow[] {
+// The rows posed on `page`: `page` in the intro scope, offered there, and `page` its activity's anchor. Empty on every
+// page past the scope (round 2: the prior paradigm there).
+export function introRowsOn(rows: readonly IntroTriadRow[], page: string, pageOrder: readonly string[], questionPages?: Readonly<Record<string, string>>, scope: number = INTRO_SCOPE_MODEL_PAGES): IntroTriadRow[] {
+  if (!introScopePages(pageOrder, scope).includes(page)) return [];
   const activity = introActivityOf(page, questionPages);
-  if (activity === null || introAnchorPage(rows, activity, pageOrder, questionPages) !== page) return [];
+  if (activity === null || introAnchorPage(rows, activity, pageOrder, questionPages, scope) !== page) return [];
   return rows.filter((r) => r.activity === activity && r.pages.includes(page));
 }
 

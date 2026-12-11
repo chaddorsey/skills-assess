@@ -1,19 +1,20 @@
 // Plan 029, units U7 and U8 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3, B4; docs/completion/029-U1-U8.md):
-// the intro sequence on flood's first model page, a1p7, in a browser. WRITTEN, NOT RUN (the build of 2026-12-10 had no
-// browser slot; its jsdom twin, src/features/intro-sequence-walk.test.ts, passes). A later browser unit runs it and
-// records the result; until then nothing here is verified, and the option label "Short" of the storm-length menu and
-// the timings below are assumptions taken from cg2-route8.spec.ts.
+// the intro sequence on flood's first model page, a1p7, in a browser. WRITTEN, NOT RUN (no browser slot in round 1 or
+// round 2; the jsdom twin, src/features/intro-sequence-walk.test.ts, passes). A later browser unit runs it and records
+// the result; until then nothing here is verified, and the option label "Short" of the storm-length menu and the
+// timings below are assumptions taken from cg2-route8.spec.ts.
 //
-// The walk (flood's defaults profile, plus intro=1 and drafts=1: intro=1 is in no profile, and IF-1 is PROPOSED):
-//  1. Run 1, heavy rain for a LONG storm, to its natural end: the situations raise R-intro-runs (a wordless point at
-//     Start); whether it is delivered depends on the run's budget (B9 Q5b's default: the run's card and a display point
-//     may take its two moves), so only its decision is required.
-//  2. Run 2, a SHORT storm, to its natural end (it shows ST-F-032, a true sign of IF-1): R-intro-save is raised,
-//     pointing at "Save this run" (page anchor page:save-run).
-//  3. The student saves run 2 at once (inside the quiet interval): the save point is dropped ("did it unaided first (a
-//     save)").
-//  4. At the quiet moment, with no run open: ONE showSigns with IF-1's three ideas (ST-F-001, ST-F-002, ST-F-032), its
-//     support keyed "intro:IF-1:<the saved item>"; the student picks ST-F-032 and its card opens.
+// Plan 029 round 2 (docs/completion/029-R2.md), updated by reasoning, not run:
+//  - IF-1, IF-2 and IF-3 are WITHDRAWN (not achievable, rule IT13; IF-2 and IF-3 also past the intro scope), and the
+//    search found NO achievable row among the approved statements on a1p7 or a2p1, so flood's K18 member is empty and
+//    intro=1 is REFUSED on flood. The first test pins that refusal (it can pass today).
+//  - The walk is kept as test.fixme: it needs an approved, achievable a1p7 row, which needs an owner decision
+//    (docs/completion/029-R2-rows.json: R2-Q1, lifting G3's short-storm hold on ST-F-009 and ST-F-032, would make the
+//    near row ST-F-002 / ST-F-009 / ST-F-032 achievable at a1p7's own run; or new statements). ROW below is that near
+//    row, as the walk would read it; under it, ONE run (a1p7's run: heavy, LONG storm, medium water) shows all three,
+//    so the walk's two runs are both long storms. Replace ROW by the row the owner approves and remove .fixme.
+//  - The scope: a page past the first two model pages (a2p6 here, flood's third) shows nothing of the sequence even
+//    with intro=1 (pinned in jsdom by src/engine/external/flood-intro-r2.test.ts, "on page 3 and later ...").
 // Pictures to docs/completion/029-IT1-shots/.
 import { mkdirSync } from "node:fs";
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
@@ -24,7 +25,8 @@ const SIM = '[data-testid="sim-frame"]';
 const FRAME_PATH = "/sim/flooding-model/index.html";
 const LOAD_MS = 600_000;
 const RUN_MS = 1_800_000;
-const IF1 = ["ST-F-001", "ST-F-002", "ST-F-032"];
+// The near row (NOT authored; see the header): replace with the approved row.
+const ROW = { id: "IF-4", signs: ["ST-F-002", "ST-F-009", "ST-F-032"], pick: 2 };
 const SHOTS = new URL("../../../docs/completion/029-IT1-shots/", import.meta.url);
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
@@ -78,7 +80,19 @@ async function runToEnd(page: Page, sim: FrameLocator, storm: string): Promise<a
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("it1 a1p7: runs, the save point, a save, then ONE intro triad (IF-1) chosen by the saved run", async ({ page }) => {
+// Round 2: every flood intro row is withdrawn, so intro=1 is refused on flood, with its reason, on the first page and on
+// a page past the scope alike; nothing of the sequence is mounted.
+for (const p of ["a1p7", "a2p6"]) {
+  test(`it1 ${p}: intro=1 is refused on flood (no intro triad is authored after round 2)`, async ({ page }) => {
+    test.setTimeout(LOAD_MS + 60_000);
+    await page.goto(`/?sim=flooding-model&page=${p}&defaults=on&intro=1&drafts=1`);
+    await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
+    expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBe("intro=1 is refused: the curriculum has no intro triads (K18) or no page list (K12, K1)");
+    expect(await page.evaluate(() => (window as any).__hazbot.intro ?? null)).toBeNull();
+  });
+}
+
+test.fixme("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the saved run (needs an approved achievable row: R2-Q1)", async ({ page }) => {
   test.setTimeout(LOAD_MS + 2 * RUN_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -94,14 +108,15 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad (IF-1) chosen
     await expect(deck).toHaveCount(0);
   }
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
-  expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual(["IF-1", "IF-2", "IF-3"]);
+  expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual([ROW.id]);
 
   // 1. Run 1 (long storm): R-intro-runs is decided (delivered, or suppressed by the run's budget).
   await runToEnd(page, sim, "Long");
   await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-runs:\d+ (delivered|suppressed)/.test(d)), { timeout: 120_000, intervals: [1000] }).toBe(true);
 
-  // 2. Run 2 (short storm): R-intro-save raised, pointing at page:save-run.
-  const run2 = await runToEnd(page, sim, "Short");
+  // 2. Run 2 (a1p7's run again, a long storm; under R2-Q1 it shows ST-F-032, the row's true sign): R-intro-save raised,
+  // pointing at page:save-run.
+  const run2 = await runToEnd(page, sim, "Long");
   // 3. The student saves run 2 at once.
   const save = page.getByTestId("saved-runs-save-run");
   await expect(save).toBeEnabled({ timeout: 60_000 });
@@ -110,20 +125,20 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad (IF-1) chosen
   const saved = (await record(page)).find((e) => e.kind === "saved" && e.startedSeq === run2.seq)!;
   await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-save:\d+ suppressed: did it unaided first \(a save\)$/.test(d)), { timeout: 60_000 }).toBe(true);
 
-  // 4. The quiet moment: ONE showSigns with IF-1's ideas; its support names the saved item.
-  await expect.poll(() => showSigns(page), { timeout: 120_000, intervals: [1000] }).toEqual([IF1]);
+  // 4. The quiet moment: ONE showSigns with the row's ideas; its support names the saved item.
+  await expect.poll(() => showSigns(page), { timeout: 120_000, intervals: [1000] }).toEqual([ROW.signs]);
   const support = (await record(page)).find((e) => e.kind === "support" && (e.decisionKey ?? "").startsWith("intro:"))!;
-  expect(support.decisionKey).toBe(`intro:IF-1:${saved.item}`);
+  expect(support.decisionKey).toBe(`intro:${ROW.id}:${saved.item}`);
   mkdirSync(SHOTS, { recursive: true });
   await page.waitForTimeout(1500);
   await page.screenshot({ path: new URL("01-intro-signs.png", SHOTS).pathname });
 
-  // The pick of ST-F-032 (sign 3) opens its card; nothing judges the reply (no verdict).
-  await page.waitForFunction(() => !!(window as any).__hazbot.family.hitAreas()?.[2], undefined, { timeout: 120_000 });
-  const centre = await page.evaluate(() => {
-    const r = (window as any).__hazbot.family.hitAreas()[2];
+  // The pick of the row's true sign (ST-F-032, sign 3) opens its card; nothing judges the reply (no verdict).
+  await page.waitForFunction((i) => !!(window as any).__hazbot.family.hitAreas()?.[i], ROW.pick, { timeout: 120_000 });
+  const centre = await page.evaluate((i) => {
+    const r = (window as any).__hazbot.family.hitAreas()[i];
     return { x: r.x + r.w / 2, y: r.y + r.h / 2 };
-  });
+  }, ROW.pick);
   await page.mouse.click(centre.x, centre.y);
   await expect(page.getByTestId("statement-card")).toBeVisible({ timeout: 60_000 });
   await page.screenshot({ path: new URL("02-intro-card.png", SHOTS).pathname });

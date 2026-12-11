@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { ROOT } from './pedagogy/lib.mjs';
-import { achievableOn, introTableRows, checkIntroRows, checkIntroTriads, floodPageRun, loadIntroContext, offeredPagesOf, pageOffers, pagesOf, recipeText, revealOf } from './pedagogy-intro-triads.mjs';
+import { achievableOn, scopePagesOf, scopedPagesOf, introTableRows, checkIntroRows, checkIntroTriads, floodPageRun, loadIntroContext, offeredPagesOf, pageOffers, pagesOf, recipeText, revealOf } from './pedagogy-intro-triads.mjs';
 
 const F = 'geo-flood-678', W = 'wildfire-830';
 const ctxF = loadIntroContext(F), ctxW = loadIntroContext(W);
@@ -112,4 +112,22 @@ test('U3: the other rules each fire on their own fixture', () => {
 test('U3: the authored file passes, and pedagogy-check exits 0 on HEAD data', () => {
   assert.deepEqual(checkIntroTriads(JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }))), []);
   execFileSync(process.execPath, ['scripts/pedagogy-check.mjs'], { cwd: ROOT, stdio: 'pipe' });
+});
+
+// Plan 029 round 2, Part 2 and Part 3: the nearest a1p7 row of the search (ST-F-002 / ST-F-009 / ST-F-032) passes the
+// WHOLE check if, and only if, G3's short-storm hold on ST-F-009 and ST-F-032 is lifted (a what-if context: the
+// authored reveal-flood.json is NOT changed; changing it is the owner's, owner question R2-Q1 in docs/completion/
+// 029-R2-rows.json). The same what-if pins IT14: with a scope of no page it is refused as past the scope.
+test('round 2, IT13 + IT14: the near row passes only under the what-if of no short-storm hold, and only in the intro scope', () => {
+  const near = row('IF-9', 'a1', ['ST-F-002', 'ST-F-009', 'ST-F-032'], { mechanism: { 'ST-F-009': { rule: 'refutable', refutedBy: 'ST-F-009', run: 'fixture run' } } });
+  only(checkIntroRows(F, [near], ctxF), 'IT13');
+  const reveal = new Map(ctxF.reveal);
+  for (const id of ['ST-F-009', 'ST-F-032']) reveal.set(id, { ...reveal.get(id), hold: [] });
+  const whatIf = { ...ctxF, reveal };
+  assert.deepEqual(scopePagesOf(whatIf), ['a1p7', 'a2p1']);
+  assert.deepEqual(checkIntroRows(F, [near], whatIf), []);
+  assert.deepEqual(scopedPagesOf(near, whatIf), ['a1p7']);
+  assert.equal(recipeText(achievableOn(near.signs, 'a1p7', whatIf).recipe), 'rain-amount heavy, storm-length long, starting-water-level medium, time-period past, levees none');
+  const errs = checkIntroRows(F, [near], { ...whatIf, scope: 0 });
+  assert.ok(errs.some((e) => e.includes('IT14: posable only on a1p7, past the intro scope (the first 0 model pages: )')), errs.join('\n'));
 });
