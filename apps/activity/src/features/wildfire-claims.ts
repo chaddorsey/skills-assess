@@ -20,6 +20,8 @@
 // The words: the common words box's (FLOOD_WORDS, approved by the owner 2026-12-03 for the words box; the Lab's box shows
 // them too) and the W-CL rows (CLAIM_CARD_WORDS, all approved; a table of their own that names no simulation, read the
 // same way on every page). Their place on wildfire is listed for the owner's confirmation in 020-WF3.md.
+import type { StarterWording } from "@hazbot/contracts";
+import { curriculumFor, resolveSim } from "../curricula/index";
 import type { EvidenceRecord } from "../evidence/record";
 import type { FeatureContext } from "../main";
 import type { DrawerItem } from "../storyboard/types";
@@ -27,7 +29,7 @@ import { claimCardsState, type ClaimCards } from "./claim-cards";
 import { mountClaimWords, titlesOf } from "./claim-words";
 import { FLOOD_WORDS } from "./flood-words";
 import { runChoices } from "./thinking";
-import type { WordsBox } from "./words-box";
+import { starterOffer, type WordsBox } from "./words-box";
 
 // The words box's name on wildfire (its ids and test ids: wildfire-words-text, wildfire-words-save, ...).
 export const WILDFIRE_WORDS_NAME = "wildfire-words";
@@ -70,13 +72,21 @@ export function mountWildfireClaims(
   ctx.surface.root.dataset.engine = "causal";
   region.setAttribute("role", "region");
   region.setAttribute("aria-label", "What I think so far");
+  // Plan 020, unit WF7: the starter's ids (the adapter's starterVocabulary: the frame's lists less wind direction and
+  // intensity, sims/wildfire-model/starter-vocabulary.ts) and words (the curriculum's `starters`, rows W-ST-W-*).
+  const adapter = resolveSim(ctx.sim);
+  const vocabulary = adapter?.starterVocabulary ?? null;
+  const starters = (curriculumFor(ctx.sim)?.starters as StarterWording | undefined) ?? null;
   const mounted = mountClaimWords(ctx, record, page, search, {
     name: WILDFIRE_WORDS_NAME,
     words: story.savedWord ? { ...FLOOD_WORDS, saved: story.savedWord } : FLOOD_WORDS,
     runChoices,
     runSlot: false,
-    starter: null,
-    vocabulary: null,
+    // Plan 020, unit WF7 (docs/completion/020-WF7.md; the starter words sheet's D-1, D-4 and D-6, approved by the
+    // owner's "build it"; was `starter: null, vocabulary: null`): the optional sentence starter, under the box, the same
+    // lists on a2p3, a2p4 and a2p5. Null without starters=1 (the box is then exactly the free-text box, as before).
+    starter: starterOffer(vocabulary, starters, search),
+    vocabulary,
     attach: { titles: titlesOf(ctx.sim) },
     activityOf: wildfireActivityOf(ctx.sim),
     question: false,

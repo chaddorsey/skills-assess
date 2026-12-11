@@ -62,6 +62,8 @@ export * from "./statements/scaffold-wording-wildfire-glosses";
 export * from "./statements/scaffold-wording-wildfire-run-labels";
 // Plan 020, unit WF2: draft words for the causal engine on the wind page (not wired).
 export * from "./statements/scaffold-wording-wildfire-engine";
+// Plan 020, unit WF7: wildfire's starter rows (W-ST-W-*).
+export * from "./statements/scaffold-wording-wildfire-starters";
 export * from "./statements/sign-wordings";
 export * from "./statements/triads";
 // Plan 030, unit U1: the intro triads (generated; a class of their own, never in a dispute triad table).

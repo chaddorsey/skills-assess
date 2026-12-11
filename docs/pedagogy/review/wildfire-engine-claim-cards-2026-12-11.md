@@ -9,6 +9,12 @@ written; where it says "nothing is built", read it as of WF4.
 three follow-ups (2026-12-11, verbatim)"). They and the design for reading a starter-made card as the frame are on
 `docs/pedagogy/review/wildfire-starter-words-2026-12-11.md` (PROPOSED, NOT APPROVED). WE-4 is still not built.
 
+**WE-4, 2026-12-11 (unit WF7): BUILT.** The owner approved the starter sheet's best guesses: "build it" (plan 020, "The
+owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"). Wildfire's card box offers
+the starter (rows `W-ST-W-*`, approved), and under `cards=1` the engine reads a starter-made card as the frame: row 5
+stays quiet when every standing card is a starter card about a variable the run did not change, and a starter-made card
+is a wish to test (ST-W-009's route). See `docs/completion/020-WF7.md`.
+
 **(As written by WF4:) PROPOSED, NOT APPROVED.** Nothing on this sheet is built. No engine rule, word, switch, profile, fixture or test was
 changed. Each decision ends with a blank **Owner:** line. Until the owner answers, the engine reads claim cards exactly
 as `docs/completion/020-WF3.md` ("The engine") describes.
@@ -276,7 +282,7 @@ useful. But the old box asked more precisely, and the wish-to-test route for ST-
 **Rejected:** bringing back the old box's frame beside the cards. The owner kept the cards in place of the old box
 ("1) keep"), and two boxes for one act was rejected in 020-WF3.
 
-**Owner:** ____
+**Owner:** the owner, 2026-12-11, verbatim: "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)"), on the starter sheet `docs/pedagogy/review/wildfire-starter-words-2026-12-11.md` (this decision's B: the starter, read as the frame). Built by unit WF7 (`docs/completion/020-WF7.md`).
 
 ### WE-5. The engine does not read which run a card cites
 

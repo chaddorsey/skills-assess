@@ -1336,7 +1336,18 @@ export interface CardReadingState {
   // For each completed run of the page (Facts.runs order): the latest move after it ended that looks at the idea again
   // for it (row 5; a return or "Still investigating") and the latest that returns to it (row 7; not "Still
   // investigating"), or null. The rules are in apps/activity/src/engine/state/cards.ts.
-  readonly byRun: readonly { readonly run: number; readonly lookedAgain: number | null; readonly returned: number | null }[];
+  //
+  // Plan 020, unit WF7 (docs/completion/020-WF7.md; the starter words sheet's D-7 and D-8, approved by the owner's "build
+  // it"): `notAbout`, present ONLY when every card that stood before the run (first written on this page before it
+  // ended) is a starter-made card, read as its frame, and the run changed none of their variables (the frame's bearing,
+  // engine/facts/thinking.ts `bearingOf`). It names those cards and their variables; row 5 then stays quiet for the run.
+  // Absent for any run with a free-text card standing, so a page without starter-made cards reads exactly as WF5 left it.
+  readonly byRun: readonly {
+    readonly run: number;
+    readonly lookedAgain: number | null;
+    readonly returned: number | null;
+    readonly notAbout?: readonly { readonly claim: string; readonly seq: number; readonly variable: FrameVariable }[];
+  }[];
 }
 
 // The path of one element of a LearnerState, as evidenceIndex names it.

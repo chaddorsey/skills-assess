@@ -15,6 +15,7 @@ import {
   WILDFIRE_SCAFFOLD_WORDS,
   WILDFIRE_SIGN_WORDINGS,
   WILDFIRE_STATEMENT_IDS,
+  WILDFIRE_STARTER_WORDS,
   WILDFIRE_STATEMENTS,
   WILDFIRE_TRIADS,
   WILDFIRE_WORDING_VARIANTS,
@@ -81,6 +82,11 @@ export const wildfireCurriculum: Curriculum<WildfireCurriculumParts> = {
   // WILDFIRE_RUN_LABEL_WORDS, from the wildfire wording table's `runLabels`; review line
   // docs/pedagogy/review/wildfire-run-labels.md). Flood has none and keeps the common rows.
   wordingVariants: { rows: WILDFIRE_RUN_LABEL_WORDS, of: WILDFIRE_WORDING_VARIANTS },
+  // K6 (plan 020, unit WF7; docs/completion/020-WF7.md): the words of the optional sentence starter in wildfire's claim-card
+  // box, rows W-ST-W-* (contracts' generated WILDFIRE_STARTER_WORDS, from the wildfire wording table's `starters`), every
+  // one approved by the owner's "build it" (plan 020, "The owner approves building wildfire's starter (WE-4) on the best
+  // guesses (2026-12-11, verbatim)"). Read only by features/wildfire-claims.ts, with notebook=1 and starters=1.
+  starters: { prefix: "W-ST-W-", rows: WILDFIRE_STARTER_WORDS },
   // K8 (unit R2): the resource cards and the "About this model" note, read by features/resources.ts behind
   // resources=1 (pictures only with pictures=1, internal testing).
   resources: WILDFIRE_RESOURCES,
