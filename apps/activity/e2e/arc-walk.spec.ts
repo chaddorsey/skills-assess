@@ -127,6 +127,22 @@ test("arc page 3 (a2p6, stage 2): an answered statement shown again and re-answe
     note(`run ${k + 1}: points`, await pointsSince(page, enter));
   }
   await page.screenshot({ path: new URL("10-adapt-page3-end.png", SHOTS).pathname });
+  // BR2 diagnosis (br2a: the browser decided nothing at all on a2p6, where jsdom decides the card): the page's own state.
+  note("page 3 diag", await page.evaluate(() => {
+    const w = (window as any).__hazbot;
+    const rec = (w.record?.() ?? []) as any[];
+    const facts = w.flood?.facts?.() ?? null;
+    return {
+      refused: Object.keys(w).filter((k) => /Refused$/.test(k)).map((k) => `${k}: ${w[k]}`),
+      chooser: w.floodChooser ? { reader: w.floodChooser.reader, status: w.floodChooser.status?.(), decisions: (w.floodChooser.decisions?.() ?? []).map((d: any) => `${d.decisionKey} ${d.outcome} ${d.why ?? ""}`) } : null,
+      kinds: rec.reduce((m: Record<string, number>, e) => ((m[e.kind] = (m[e.kind] ?? 0) + 1), m), {}),
+      timeCourses: rec.filter((e) => e.kind === "time-course").map((e) => ({ rung: e.rung, endedSeq: e.endedSeq, sim: e.sim })),
+      started: rec.filter((e) => e.kind === "student-event" && e.name === "SimulationStarted").map((e) => ({ rung: e.rung, data: e.data })),
+      timeCourseLog: w.flood?.timeCourseLog?.() ?? null,
+      seenEnough: facts?.seenEnough ? { moments: facts.seenEnough.moments?.length, reads: (facts.seenEnough.reads ?? []).map((r: any) => ({ startedSeq: r.startedSeq, conditions: r.conditions })) } : null,
+      search: location.search,
+    };
+  }));
   await expect.poll(async () => pointsSince(page, enter), { timeout: 20_000, intervals: [1000] }).toContain("page:test-this");
   expect((await decisions(page)).filter((d) => d.startsWith("R-intro"))).toEqual([]);
   await page.waitForTimeout(1500);
