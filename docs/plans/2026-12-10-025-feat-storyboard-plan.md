@@ -176,3 +176,9 @@ series."
   - What it costs in size.
   - Whether it moves the replay or H2 pins.
 - **Status.** Not decided and not built. Nothing in this plan depends on it.
+
+## After flood is solid (the owner, 2026-12-10: "yes")
+
+The orchestrator asked whether to plan on both of these once flood is solid, and the owner answered "yes":
+1. **Wildfire switch-on** (unit SB-W). Mount the storyboard on wildfire with `wildfireStoryViews`, try it on a real wildfire session, and list what is thin: no chips, no stats, no picture at the peak.
+2. **A brief for the evolution readiness session:** `docs/handoff/025-storyboard-for-evolution-readiness.md`. It is written; that session builds the provider. Nothing in it has been tried on that branch.
