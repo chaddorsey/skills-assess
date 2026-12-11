@@ -234,8 +234,12 @@ describe("glosses: one per scientist's word that occurs in OUR words, and no oth
     expect(EVO_QUESTIONS).toHaveLength(10);
     expect(REAL_QUESTION_IDS.size).toBe(10); // a1's paraphrase is of the real text too (textBasis paraphrase, source the TE)
     // Plan 028, unit AP2 (named edit; was 96): + W5-evo-passed-down-1 (the owner's edit, a paraphrase of A2P4).
-    expect(REAL_ROW_IDS.size).toBe(97); // 32 titles and 64 sentences of decks-real.json, and one card line
-    expect(read.length).toBe(50 + 0 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length - REAL_ROW_IDS.size);
+    // Plan 028, unit LO (named edit; was 97): + the 50 framing rows (the real pages' prompts, the store's `framing`, 46
+    // verbatim and 4 paraphrases), which this count reads because it reads every list of the store. They are not in
+    // EVO_TABLES, so `read` below is unchanged.
+    expect(REAL_ROW_IDS.size).toBe(147); // 32 titles and 64 sentences of decks-real.json, one card line, 50 framing rows
+    // Plan 028, unit LO (named edit; was `- REAL_ROW_IDS.size`): the real rows of EVO_TABLES only (the framing rows are not in it).
+    expect(read.length).toBe(50 + 0 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length - stringsOf(ALL_ROWS.filter((r) => REAL_ROW_IDS.has(r.id))).length);
   });
   it("a gloss is present if and only if its word occurs", () => {
     const glossed = (word: string): boolean => ER_GLOSSES.some((g) => g.lines.some((l) => new RegExp(`\\b${word}`, "i").test(EVO_GLOSS_WORDS.find((r) => r.id === l.row)?.text ?? "")));

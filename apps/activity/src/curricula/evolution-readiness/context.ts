@@ -13,7 +13,11 @@
 // (source "open", unit MEDIA), on an introduction slide. A slide with no picture names, in `needsPicture`, what a
 // still would show (to the owner only, with drafts=1); it is owed (docs/completion/028-SQ.md).
 // Data only: this file imports contracts and nothing else.
-import { EVO_CONTEXT_WORDS, type ContextDeck, type CurriculumContext } from "@hazbot/contracts";
+// Plan 028, unit LO (the owner's O-prompts = yes): ER_FRAMING, the real pages' prompts placed as flood places its framing
+// lines (contracts ContextFraming): a card line under the central question of the deck shown on the page, and a caption
+// on the page tour's step that rings the control. Every row is a draft (EVO_FRAMING_WORDS): a card line shows only with
+// drafts=1, marked; a caption only once approved (features/tour-captions.ts).
+import { EVO_CONTEXT_WORDS, EVO_FRAMING_WORDS, type ContextDeck, type ContextFraming, type CurriculumContext } from "@hazbot/contracts";
 
 export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
   {
@@ -140,8 +144,46 @@ export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [
   },
 ];
 
+export const ER_FRAMING: ContextFraming = {
+  cards: {
+    a1p3: ["W-FR-E-a1p3-card"],
+    a1p4: ["W-FR-E-a1p4-card"],
+    a2p2: ["W-FR-E-a2p2-card"],
+    a2p7: ["W-FR-E-a2p7-card"],
+    a3p2: ["W-FR-E-a3p2-card"],
+    a3p5: ["W-FR-E-a3p5-card"],
+    a5p4: ["W-FR-E-a5p4-card"],
+    a6p4: ["W-FR-E-a6p4-card"],
+    a8p4: ["W-FR-E-a8p4-card"],
+    a8p6: ["W-FR-E-a8p6-card"],
+    a9p4: ["W-FR-E-a9p4-card"],
+    a9p5: ["W-FR-E-a9p5-card"],
+  },
+  tourCaptions: {
+    a1p3: [{ anchor: "add-seeds", row: "W-FR-E-a1p3-cap-seeds" }, { anchor: "play", row: "W-FR-E-a1p3-cap-play" }],
+    a1p4: [{ anchor: "add-seeds-1", row: "W-FR-E-a1p4-cap-seeds" }, { anchor: "play", row: "W-FR-E-a1p4-cap-play" }],
+    a2p2: [{ anchor: "add-seeds-1", row: "W-FR-E-a2p2-cap-seeds" }, { anchor: "play", row: "W-FR-E-a2p2-cap-play" }],
+    a2p7: [{ anchor: "add-seeds", row: "W-FR-E-a2p7-cap-seeds" }, { anchor: "carry", row: "W-FR-E-a2p7-cap-carry" }, { anchor: "play", row: "W-FR-E-a2p7-cap-play" }],
+    a3p2: [{ anchor: "add-seeds", row: "W-FR-E-a3p2-cap-seeds" }, { anchor: "carry", row: "W-FR-E-a3p2-cap-carry" }, { anchor: "play", row: "W-FR-E-a3p2-cap-play" }],
+    a3p5: [{ anchor: "add-seeds", row: "W-FR-E-a3p5-cap-seeds" }, { anchor: "play", row: "W-FR-E-a3p5-cap-play" }],
+    a4p2: [{ anchor: "add-seeds", row: "W-FR-E-a4p2-cap-seeds" }, { anchor: "info", row: "W-FR-E-a4p2-cap-info" }, { anchor: "play", row: "W-FR-E-a4p2-cap-play" }],
+    a4p3: [{ anchor: "add-seeds", row: "W-FR-E-a4p3-cap-seeds" }, { anchor: "play", row: "W-FR-E-a4p3-cap-play" }],
+    a5p2: [{ anchor: "add-seeds-x", row: "W-FR-E-a5p2-cap-seeds" }, { anchor: "info", row: "W-FR-E-a5p2-cap-info" }, { anchor: "carry", row: "W-FR-E-a5p2-cap-carry" }, { anchor: "play", row: "W-FR-E-a5p2-cap-play" }],
+    a5p4: [{ anchor: "play", row: "W-FR-E-a5p4-cap-play" }],
+    a6p2: [{ anchor: "up", row: "W-FR-E-a6p2-cap-arrows" }, { anchor: "hunger-slider", row: "W-FR-E-a6p2-cap-slider" }],
+    a6p4: [{ anchor: "up", row: "W-FR-E-a6p4-cap-arrows" }, { anchor: "hunger-slider", row: "W-FR-E-a6p4-cap-slider" }],
+    a7p3: [{ anchor: "water-level-select", row: "W-FR-E-a7p3-cap-rain" }, { anchor: "add-grass", row: "W-FR-E-a7p3-cap-grass" }, { anchor: "play", row: "W-FR-E-a7p3-cap-play" }],
+    a7p5: [{ anchor: "add-grass-a", row: "W-FR-E-a7p5-cap-grass" }, { anchor: "play", row: "W-FR-E-a7p5-cap-play" }],
+    a8p4: [{ anchor: "build-button", row: "W-FR-E-a8p4-cap-dam" }, { anchor: "add-rabbits", row: "W-FR-E-a8p4-cap-rabbits" }],
+    a8p6: [{ anchor: "remove-button", row: "W-FR-E-a8p6-cap-dam" }],
+    a9p5: [{ anchor: "add-rabbits", row: "W-FR-E-a9p5-cap-animals" }],
+    a10p9: [{ anchor: "add-foxes", row: "W-FR-E-a10p9-cap-animals" }],
+  },
+};
+
 export const ER_CONTEXT: CurriculumContext = {
   decks: ER_CONTEXT_DECKS,
-  wording: EVO_CONTEXT_WORDS,
+  wording: [...EVO_CONTEXT_WORDS, ...EVO_FRAMING_WORDS],
+  framing: ER_FRAMING,
   controls: {"back":"W-CX-back","next":"W-CX-next","dot":"W-CX-dot","reopen":"W-CX-reopen","questionTitle":"W-CX-question-title"},
 };

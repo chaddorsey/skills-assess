@@ -5245,5 +5245,1001 @@
   }
  ],
  "_aboutGlosses": "The words of the glosses (EVO_GLOSS_WORDS, rows W4-E-*). Empty: none of the eight scientist's words is used, so no gloss exists (glosses-evo.json).",
- "glosses": []
+ "glosses": [],
+ "_aboutFraming": "Plan 028, unit LO (docs/completion/028-LO.md; the owner's O-prompts = yes in round 2, \"Carry each real page's own prompt into the app, as flood does?\", plan 028 section 8h): the real Concord model pages' own prompts (docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json), placed as flood places its framing lines (W-FR-*, plan 020 unit FR2): `framingPlaces.cards` puts a page's prompt (its \"Your challenge:\" line or its lead question) under the central question on the question card of the deck shown on that page, and `framingPlaces.tourCaptions` puts a page's own instruction beside the control its page tour rings. Rows W-FR-E-<page>-card and W-FR-E-<page>-cap-<control> (EVO_FRAMING_WORDS). `basis` \"verbatim\": the text occurs in the real page after the source's picture markers ([image ...]) and bracketed ids are taken out (`imageLeftOut` true when one was); \"paraphrase\": our change of the real sentence named in `paraphraseOf` (new student-facing wording; the convention of W-CX-a8-1-s1). A card line is left out where the page's prompt is already a sentence of the deck shown there (a4p2, a4p3, a5p2, a6p2, a7p3, a7p5, a10p5, a10p8, a10p9). Every row is a DRAFT: a card line shows only with drafts=1, marked; a caption never shows until approved (features/tour-captions.ts).",
+ "framing": [
+  {
+   "id": "W-FR-E-a1p3-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a1p3 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a1's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"In which flower box does this Mystery Plant grow best?\"",
+   "b": "",
+   "source": "The real Concord page A1P3, verbatim (question 257634-ManagedInteractive (multiple choice); docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "question",
+   "text": "In which flower box does this Mystery Plant grow best?",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P3"
+  },
+  {
+   "id": "W-FR-E-a1p4-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a1p4 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a1's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"Where does each type of plant grow best?\"",
+   "b": "",
+   "source": "The real Concord page A1P4, verbatim (text 11196-Embeddable::Xhtml; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "question",
+   "text": "Where does each type of plant grow best?",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P4"
+  },
+  {
+   "id": "W-FR-E-a2p2-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a2p2 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a2's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"Experiment until you have figured out which seeds grow best in which location.\"",
+   "b": "",
+   "source": "The real Concord page A2P2, verbatim (instruction 2; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "question",
+   "text": "Experiment until you have figured out which seeds grow best in which location.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P2"
+  },
+  {
+   "id": "W-FR-E-a2p7-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a2p7 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a2's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"Are all the babies the same?\"",
+   "b": "",
+   "source": "The real Concord page A2P7, verbatim (instruction 3; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "question",
+   "text": "Are all the babies the same?",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P7"
+  },
+  {
+   "id": "W-FR-E-a3p2-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a3p2 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a3's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"Plant the seed in the flower box where you think it will grow best.\"",
+   "b": "",
+   "source": "The real Concord page A3P2 (instruction 1, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json), a PARAPHRASE by plan 028 unit LO: the real sentence is 23 words and 124 characters (6 over the 118-character bar); the words \"by clicking the seed packet button and then clicking inside\" are cut and \"the\" is kept, so the sentence is OURS in its shortening. New student-facing wording for the owner.",
+   "flag": "question",
+   "text": "Plant the seed in the flower box where you think it will grow best.",
+   "parts": [],
+   "status": "draft",
+   "basis": "paraphrase",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P2",
+   "paraphraseOf": "Plant the seed by clicking the seed packet button and then clicking inside the flower box where you think it will grow best."
+  },
+  {
+   "id": "W-FR-E-a3p5-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a3p5 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a3's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"How many different kinds of plants will be growing in the field after many seasons?\"",
+   "b": "",
+   "source": "The real Concord page A3P5, verbatim (question 1 (multiple choice), second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "question",
+   "text": "How many different kinds of plants will be growing in the field after many seasons?",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P5"
+  },
+  {
+   "id": "W-FR-E-a5p4-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a5p4 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a5's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"Your challenge: Spend as little as money as possible to get a field full of plants.\"",
+   "b": "",
+   "source": "The real Concord page A5P4, verbatim (Your challenge, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "challenge",
+   "text": "Your challenge: Spend as little as money as possible to get a field full of plants.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P4"
+  },
+  {
+   "id": "W-FR-E-a6p4-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a6p4 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a6's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"Your challenge: Keep your rabbit alive for 100 seconds.\"",
+   "b": "",
+   "source": "The real Concord page A6P4, verbatim (Your challenge; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "challenge",
+   "text": "Your challenge: Keep your rabbit alive for 100 seconds.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P4"
+  },
+  {
+   "id": "W-FR-E-a8p4-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a8p4 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a8's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"What do you think will happen to the population of rabbits below the dam if water is blocked from flowing there?\"",
+   "b": "",
+   "source": "The real Concord page A8P4 (text 1, last sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json), a PARAPHRASE by plan 028 unit LO: the real sentence is 119 characters (1 over the bar); the one word \"living\" is cut, as in the owner's approved edit of W-CX-a8-1-s1. New student-facing wording for the owner.",
+   "flag": "question",
+   "text": "What do you think will happen to the population of rabbits below the dam if water is blocked from flowing there?",
+   "parts": [],
+   "status": "draft",
+   "basis": "paraphrase",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P4",
+   "paraphraseOf": "What do you think will happen to the population of rabbits living below the dam if water is blocked from flowing there?"
+  },
+  {
+   "id": "W-FR-E-a8p6-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a8p6 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a8's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"Will the rabbit population in the bottom half of the field change or stay the same if the dam is removed?\"",
+   "b": "",
+   "source": "The real Concord page A8P6, verbatim (text, the prediction sentence after its colon; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "question",
+   "text": "Will the rabbit population in the bottom half of the field change or stay the same if the dam is removed?",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P6"
+  },
+  {
+   "id": "W-FR-E-a9p4-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a9p4 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a9's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"Were there more white rabbits or brown rabbits at the end?\"",
+   "b": "",
+   "source": "The real Concord page A9P4, verbatim (question 2 (multiple choice); docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "question",
+   "text": "Were there more white rabbits or brown rabbits at the end?",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P4"
+  },
+  {
+   "id": "W-FR-E-a9p5-card",
+   "section": "W-FR-E",
+   "where": "The question card of the context deck shown on a9p5 (features/context.ts, the curriculum's context member's `framing.cards`), one line under activity a9's central question; with context=1, and only with drafts=1 until the owner approves it.",
+   "a": "\"Your challenge: Watch the rabbit population change as the environment changes.\"",
+   "b": "",
+   "source": "The real Concord page A9P5, verbatim (Your challenge; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "challenge",
+   "text": "Your challenge: Watch the rabbit population change as the environment changes.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P5"
+  },
+  {
+   "id": "W-FR-E-a1p3-cap-seeds",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-seeds` on the a1p3 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes.\"",
+   "b": "",
+   "source": "The real Concord page A1P3, verbatim (instruction 1, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md). The page's picture of the button ([image ...] in the source) is left out; no word is changed.",
+   "flag": "instruction",
+   "text": "Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P3",
+   "imageLeftOut": true
+  },
+  {
+   "id": "W-FR-E-a1p3-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a1p3 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start growing the plants.\"",
+   "b": "",
+   "source": "The real Concord page A1P3, verbatim (instruction 2, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md). The page's picture of the button ([image ...] in the source) is left out; no word is changed.",
+   "flag": "instruction",
+   "text": "Click the Play button to start growing the plants.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P3",
+   "imageLeftOut": true
+  },
+  {
+   "id": "W-FR-E-a1p4-cap-seeds",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-seeds-1` on the a1p4 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Hint: Try planting each type of seed in different flower boxes.\"",
+   "b": "",
+   "source": "The real Concord page A1P4, verbatim (instruction 1, last sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Hint: Try planting each type of seed in different flower boxes.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P4"
+  },
+  {
+   "id": "W-FR-E-a1p4-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a1p4 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again.\"",
+   "b": "",
+   "source": "The real Concord page A1P4, verbatim (instruction 2; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A1P4"
+  },
+  {
+   "id": "W-FR-E-a2p2-cap-seeds",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-seeds-1` on the a2p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"To plant a seed, click one of the seed packet buttons and then click anywhere in the field.\"",
+   "b": "",
+   "source": "The real Concord page A2P2, verbatim (instruction 1, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "To plant a seed, click one of the seed packet buttons and then click anywhere in the field.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P2"
+  },
+  {
+   "id": "W-FR-E-a2p2-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a2p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start growing the plants.\"",
+   "b": "",
+   "source": "The real Concord page A2P2, verbatim (instruction 2, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md). The page's picture of the button ([image ...] in the source) is left out; no word is changed.",
+   "flag": "instruction",
+   "text": "Click the Play button to start growing the plants.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P2",
+   "imageLeftOut": true
+  },
+  {
+   "id": "W-FR-E-a2p7-cap-seeds",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-seeds` on the a2p7 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Plant the seed by clicking on the seed packet button and then clicking inside a flower box.\"",
+   "b": "",
+   "source": "The real Concord page A2P7, verbatim (instruction 1; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Plant the seed by clicking on the seed packet button and then clicking inside a flower box.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P7"
+  },
+  {
+   "id": "W-FR-E-a2p7-cap-carry",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `carry` on the a2p7 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Move wilted baby plants to a better flower box with the carry button.\"",
+   "b": "",
+   "source": "The real Concord page A2P7 (instruction 4; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json), a PARAPHRASE by plan 028 unit LO: the real sentence names the button by its picture only (\"with the [image] button\"); the word \"carry\" is OURS, put where the picture was. New student-facing wording for the owner.",
+   "flag": "instruction",
+   "text": "Move wilted baby plants to a better flower box with the carry button.",
+   "parts": [],
+   "status": "draft",
+   "basis": "paraphrase",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P7",
+   "paraphraseOf": "Move wilted baby plants to a better flower box with the [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] button."
+  },
+  {
+   "id": "W-FR-E-a2p7-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a2p7 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start growing the plant.\"",
+   "b": "",
+   "source": "The real Concord page A2P7, verbatim (instruction 2, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md). The page's picture of the button ([image ...] in the source) is left out; no word is changed.",
+   "flag": "instruction",
+   "text": "Click the Play button to start growing the plant.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P7",
+   "imageLeftOut": true
+  },
+  {
+   "id": "W-FR-E-a3p2-cap-seeds",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-seeds` on the a3p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"You have only one seed.\"",
+   "b": "",
+   "source": "The real Concord page A3P2, verbatim (instruction 1, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "You have only one seed.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P2"
+  },
+  {
+   "id": "W-FR-E-a3p2-cap-carry",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `carry` on the a3p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Move wilted baby plants to a better flower box with the carry button.\"",
+   "b": "",
+   "source": "The real Concord page A3P2 (instruction 4; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json), a PARAPHRASE by plan 028 unit LO: the real sentence names the button by its picture only (\"with the [image] button\"); the word \"carry\" is OURS, put where the picture was. New student-facing wording for the owner.",
+   "flag": "instruction",
+   "text": "Move wilted baby plants to a better flower box with the carry button.",
+   "parts": [],
+   "status": "draft",
+   "basis": "paraphrase",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P2",
+   "paraphraseOf": "Move wilted baby plants to a better flower box with the [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] button."
+  },
+  {
+   "id": "W-FR-E-a3p2-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a3p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start.\"",
+   "b": "",
+   "source": "The real Concord page A3P2, verbatim (instruction 2, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Click the Play button to start.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P2"
+  },
+  {
+   "id": "W-FR-E-a3p5-cap-seeds",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-seeds` on the a3p5 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Plant seeds by clicking the seed packet button and then clicking inside the field.\"",
+   "b": "",
+   "source": "The real Concord page A3P5, verbatim (instruction 1, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Plant seeds by clicking the seed packet button and then clicking inside the field.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P5"
+  },
+  {
+   "id": "W-FR-E-a3p5-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a3p5 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start.\"",
+   "b": "",
+   "source": "The real Concord page A3P5, verbatim (instruction 1, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Click the Play button to start.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A3P5"
+  },
+  {
+   "id": "W-FR-E-a4p2-cap-seeds",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-seeds` on the a4p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the plant button. Notice that one click plants several seeds in the field.\"",
+   "b": "",
+   "source": "The real Concord page A4P2, verbatim (instruction 1, first two sentences; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Click the plant button. Notice that one click plants several seeds in the field.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P2"
+  },
+  {
+   "id": "W-FR-E-a4p2-cap-info",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `info` on the a4p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"When the flowers drop seeds, pause the model, and use the Information Tool to learn more about the plants.\"",
+   "b": "",
+   "source": "The real Concord page A4P2, verbatim (instruction 2; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md). The page's picture of the button ([image ...] in the source) is left out; no word is changed.",
+   "flag": "instruction",
+   "text": "When the flowers drop seeds, pause the model, and use the Information Tool to learn more about the plants.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P2",
+   "imageLeftOut": true
+  },
+  {
+   "id": "W-FR-E-a4p2-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a4p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start growing the plants.\"",
+   "b": "",
+   "source": "The real Concord page A4P2, verbatim (instruction 1, last sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md). The page's picture of the button ([image ...] in the source) is left out; no word is changed.",
+   "flag": "instruction",
+   "text": "Click the Play button to start growing the plants.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P2",
+   "imageLeftOut": true
+  },
+  {
+   "id": "W-FR-E-a4p3-cap-seeds",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-seeds` on the a4p3 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the plant button to plant lots of seeds.\"",
+   "b": "",
+   "source": "The real Concord page A4P3, verbatim (instruction 1, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Click the plant button to plant lots of seeds.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P3"
+  },
+  {
+   "id": "W-FR-E-a4p3-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a4p3 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start growing the plants.\"",
+   "b": "",
+   "source": "The real Concord page A4P3, verbatim (instruction 1, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md). The page's picture of the button ([image ...] in the source) is left out; no word is changed.",
+   "flag": "instruction",
+   "text": "Click the Play button to start growing the plants.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A4P3",
+   "imageLeftOut": true
+  },
+  {
+   "id": "W-FR-E-a5p2-cap-seeds",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-seeds-x` on the a5p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes.\"",
+   "b": "",
+   "source": "The real Concord page A5P2, verbatim (instruction 1, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P2"
+  },
+  {
+   "id": "W-FR-E-a5p2-cap-info",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `info` on the a5p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Use the Information Tool to get more information about a plant.\"",
+   "b": "",
+   "source": "The real Concord page A5P2, verbatim (instruction 3, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md). The page's picture of the button ([image ...] in the source) is left out; no word is changed.",
+   "flag": "instruction",
+   "text": "Use the Information Tool to get more information about a plant.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P2",
+   "imageLeftOut": true
+  },
+  {
+   "id": "W-FR-E-a5p2-cap-carry",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `carry` on the a5p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Use the Carry button to move the plants to different flower boxes.\"",
+   "b": "",
+   "source": "The real Concord page A5P2, verbatim (instruction 3, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md). The page's picture of the button ([image ...] in the source) is left out; no word is changed.",
+   "flag": "instruction",
+   "text": "Use the Carry button to move the plants to different flower boxes.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P2",
+   "imageLeftOut": true
+  },
+  {
+   "id": "W-FR-E-a5p2-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a5p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start growing the plants.\"",
+   "b": "",
+   "source": "The real Concord page A5P2, verbatim (instruction 2, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Click the Play button to start growing the plants.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P2"
+  },
+  {
+   "id": "W-FR-E-a5p4-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a5p4 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the Play button to start growing the plants.\"",
+   "b": "",
+   "source": "The real Concord page A5P4, verbatim (instruction 1, third sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Click the Play button to start growing the plants.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A5P4"
+  },
+  {
+   "id": "W-FR-E-a6p2-cap-arrows",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `up` on the a6p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Use the up, down, left and right arrows to move your rabbit.\"",
+   "b": "",
+   "source": "The real Concord page A6P2, verbatim (instruction 1, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Use the up, down, left and right arrows to move your rabbit.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P2"
+  },
+  {
+   "id": "W-FR-E-a6p2-cap-slider",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `hunger-slider` on the a6p2 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Watch the slider to see how hungry your rabbit is.\"",
+   "b": "",
+   "source": "The real Concord page A6P2, verbatim (instruction 2, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Watch the slider to see how hungry your rabbit is.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P2"
+  },
+  {
+   "id": "W-FR-E-a6p4-cap-arrows",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `up` on the a6p4 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Use the up, down, left and right arrows to move your rabbit.\"",
+   "b": "",
+   "source": "The real Concord page A6P4, verbatim (instruction 1, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Use the up, down, left and right arrows to move your rabbit.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P4"
+  },
+  {
+   "id": "W-FR-E-a6p4-cap-slider",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `hunger-slider` on the a6p4 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Watch the slider to see how hungry your rabbit is.\"",
+   "b": "",
+   "source": "The real Concord page A6P4, verbatim (instruction 2, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Watch the slider to see how hungry your rabbit is.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A6P4"
+  },
+  {
+   "id": "W-FR-E-a7p3-cap-rain",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `water-level-select` on the a7p3 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Run the experiment with the next level of rainfall.\"",
+   "b": "",
+   "source": "The real Concord page A7P3, verbatim (instruction 3, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Run the experiment with the next level of rainfall.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P3"
+  },
+  {
+   "id": "W-FR-E-a7p3-cap-grass",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-grass` on the a7p3 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the plant button to add grass to the environment.\"",
+   "b": "",
+   "source": "The real Concord page A7P3, verbatim (instruction 1, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Click the plant button to add grass to the environment.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P3"
+  },
+  {
+   "id": "W-FR-E-a7p3-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a7p3 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Press play. Watch the graph to see how the grass population grows.\"",
+   "b": "",
+   "source": "The real Concord page A7P3, verbatim (instruction 2; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Press play. Watch the graph to see how the grass population grows.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P3"
+  },
+  {
+   "id": "W-FR-E-a7p5-cap-grass",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-grass-a` on the a7p5 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Plant Grass A by clicking the Grass A button, then clicking in the environment.\"",
+   "b": "",
+   "source": "The real Concord page A7P5, verbatim (instruction 1; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Plant Grass A by clicking the Grass A button, then clicking in the environment.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P5"
+  },
+  {
+   "id": "W-FR-E-a7p5-cap-play",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `play` on the a7p5 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Press play. Watch the rabbits.\"",
+   "b": "",
+   "source": "The real Concord page A7P5, verbatim (instruction 2, first two sentences; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Press play. Watch the rabbits.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A7P5"
+  },
+  {
+   "id": "W-FR-E-a8p4-cap-dam",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `build-button` on the a8p4 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"After a few seconds, press the button to Build Dam.\"",
+   "b": "",
+   "source": "The real Concord page A8P4, verbatim (instruction 2, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "After a few seconds, press the button to Build Dam.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P4"
+  },
+  {
+   "id": "W-FR-E-a8p4-cap-rabbits",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-rabbits` on the a8p4 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Click the rabbit button to add a population of rabbits to the Virtual Ecosystem.\"",
+   "b": "",
+   "source": "The real Concord page A8P4, verbatim (instruction 1, first sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Click the rabbit button to add a population of rabbits to the Virtual Ecosystem.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P4"
+  },
+  {
+   "id": "W-FR-E-a8p6-cap-dam",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `remove-button` on the a8p6 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"After a few seconds, press the button to Remove the Dam.\"",
+   "b": "",
+   "source": "The real Concord page A8P6, verbatim (instruction 2, second sentence; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "After a few seconds, press the button to Remove the Dam.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A8P6"
+  },
+  {
+   "id": "W-FR-E-a9p5-cap-animals",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-rabbits` on the a9p5 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.\"",
+   "b": "",
+   "source": "The real Concord page A9P5, verbatim (instruction 1; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A9P5"
+  },
+  {
+   "id": "W-FR-E-a10p9-cap-animals",
+   "section": "W-FR-E",
+   "where": "A caption beside the control `add-foxes` on the a10p9 page tour's step that rings it (features/tour-captions.ts, the curriculum's `framing.tourCaptions`), only with tour=1, and only once the owner approves it (a draft caption is never shown, even with drafts=1).",
+   "a": "\"Add plants and animals to the model.\"",
+   "b": "",
+   "source": "The real Concord page A10P9, verbatim (instruction 1; docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json, from docs/pedagogy/evolution-readiness/PAGES.md).",
+   "flag": "instruction",
+   "text": "Add plants and animals to the model.",
+   "parts": [],
+   "status": "draft",
+   "basis": "verbatim",
+   "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A10P9"
+  }
+ ],
+ "framingPlaces": {
+  "cards": {
+   "a1p3": [
+    "W-FR-E-a1p3-card"
+   ],
+   "a1p4": [
+    "W-FR-E-a1p4-card"
+   ],
+   "a2p2": [
+    "W-FR-E-a2p2-card"
+   ],
+   "a2p7": [
+    "W-FR-E-a2p7-card"
+   ],
+   "a3p2": [
+    "W-FR-E-a3p2-card"
+   ],
+   "a3p5": [
+    "W-FR-E-a3p5-card"
+   ],
+   "a5p4": [
+    "W-FR-E-a5p4-card"
+   ],
+   "a6p4": [
+    "W-FR-E-a6p4-card"
+   ],
+   "a8p4": [
+    "W-FR-E-a8p4-card"
+   ],
+   "a8p6": [
+    "W-FR-E-a8p6-card"
+   ],
+   "a9p4": [
+    "W-FR-E-a9p4-card"
+   ],
+   "a9p5": [
+    "W-FR-E-a9p5-card"
+   ]
+  },
+  "tourCaptions": {
+   "a1p3": [
+    {
+     "anchor": "add-seeds",
+     "row": "W-FR-E-a1p3-cap-seeds"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a1p3-cap-play"
+    }
+   ],
+   "a1p4": [
+    {
+     "anchor": "add-seeds-1",
+     "row": "W-FR-E-a1p4-cap-seeds"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a1p4-cap-play"
+    }
+   ],
+   "a2p2": [
+    {
+     "anchor": "add-seeds-1",
+     "row": "W-FR-E-a2p2-cap-seeds"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a2p2-cap-play"
+    }
+   ],
+   "a2p7": [
+    {
+     "anchor": "add-seeds",
+     "row": "W-FR-E-a2p7-cap-seeds"
+    },
+    {
+     "anchor": "carry",
+     "row": "W-FR-E-a2p7-cap-carry"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a2p7-cap-play"
+    }
+   ],
+   "a3p2": [
+    {
+     "anchor": "add-seeds",
+     "row": "W-FR-E-a3p2-cap-seeds"
+    },
+    {
+     "anchor": "carry",
+     "row": "W-FR-E-a3p2-cap-carry"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a3p2-cap-play"
+    }
+   ],
+   "a3p5": [
+    {
+     "anchor": "add-seeds",
+     "row": "W-FR-E-a3p5-cap-seeds"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a3p5-cap-play"
+    }
+   ],
+   "a4p2": [
+    {
+     "anchor": "add-seeds",
+     "row": "W-FR-E-a4p2-cap-seeds"
+    },
+    {
+     "anchor": "info",
+     "row": "W-FR-E-a4p2-cap-info"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a4p2-cap-play"
+    }
+   ],
+   "a4p3": [
+    {
+     "anchor": "add-seeds",
+     "row": "W-FR-E-a4p3-cap-seeds"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a4p3-cap-play"
+    }
+   ],
+   "a5p2": [
+    {
+     "anchor": "add-seeds-x",
+     "row": "W-FR-E-a5p2-cap-seeds"
+    },
+    {
+     "anchor": "info",
+     "row": "W-FR-E-a5p2-cap-info"
+    },
+    {
+     "anchor": "carry",
+     "row": "W-FR-E-a5p2-cap-carry"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a5p2-cap-play"
+    }
+   ],
+   "a5p4": [
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a5p4-cap-play"
+    }
+   ],
+   "a6p2": [
+    {
+     "anchor": "up",
+     "row": "W-FR-E-a6p2-cap-arrows"
+    },
+    {
+     "anchor": "hunger-slider",
+     "row": "W-FR-E-a6p2-cap-slider"
+    }
+   ],
+   "a6p4": [
+    {
+     "anchor": "up",
+     "row": "W-FR-E-a6p4-cap-arrows"
+    },
+    {
+     "anchor": "hunger-slider",
+     "row": "W-FR-E-a6p4-cap-slider"
+    }
+   ],
+   "a7p3": [
+    {
+     "anchor": "water-level-select",
+     "row": "W-FR-E-a7p3-cap-rain"
+    },
+    {
+     "anchor": "add-grass",
+     "row": "W-FR-E-a7p3-cap-grass"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a7p3-cap-play"
+    }
+   ],
+   "a7p5": [
+    {
+     "anchor": "add-grass-a",
+     "row": "W-FR-E-a7p5-cap-grass"
+    },
+    {
+     "anchor": "play",
+     "row": "W-FR-E-a7p5-cap-play"
+    }
+   ],
+   "a8p4": [
+    {
+     "anchor": "build-button",
+     "row": "W-FR-E-a8p4-cap-dam"
+    },
+    {
+     "anchor": "add-rabbits",
+     "row": "W-FR-E-a8p4-cap-rabbits"
+    }
+   ],
+   "a8p6": [
+    {
+     "anchor": "remove-button",
+     "row": "W-FR-E-a8p6-cap-dam"
+    }
+   ],
+   "a9p5": [
+    {
+     "anchor": "add-rabbits",
+     "row": "W-FR-E-a9p5-cap-animals"
+    }
+   ],
+   "a10p9": [
+    {
+     "anchor": "add-foxes",
+     "row": "W-FR-E-a10p9-cap-animals"
+    }
+   ]
+  }
+ }
 }

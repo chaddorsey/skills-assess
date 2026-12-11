@@ -379,3 +379,62 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - **Picture:** `/context/evolution-readiness/open-2.jpg` (a still of the model).
 - `W-CX-a10-4-alt` (alt text): "A question at the top of the page. Under it, a box asks what you will change, with choices to pick."
 - **Owner:**
+
+---
+
+## The real pages' prompts (framing rows W-FR-E-*, plan 028 unit LO)
+
+Card lines show under the central question on the question card of the deck shown on the page (only with `drafts=1`, marked, until approved); captions show beside the control a page tour rings (only once approved, with `tour=1`).
+
+| Page | Place | Row | Words | Basis |
+|---|---|---|---|---|
+| a1p3 | card | W-FR-E-a1p3-card | In which flower box does this Mystery Plant grow best? | verbatim |
+| a1p4 | card | W-FR-E-a1p4-card | Where does each type of plant grow best? | verbatim |
+| a2p2 | card | W-FR-E-a2p2-card | Experiment until you have figured out which seeds grow best in which location. | verbatim |
+| a2p7 | card | W-FR-E-a2p7-card | Are all the babies the same? | verbatim |
+| a3p2 | card | W-FR-E-a3p2-card | Plant the seed in the flower box where you think it will grow best. | paraphrase |
+| a3p5 | card | W-FR-E-a3p5-card | How many different kinds of plants will be growing in the field after many seasons? | verbatim |
+| a5p4 | card | W-FR-E-a5p4-card | Your challenge: Spend as little as money as possible to get a field full of plants. | verbatim |
+| a6p4 | card | W-FR-E-a6p4-card | Your challenge: Keep your rabbit alive for 100 seconds. | verbatim |
+| a8p4 | card | W-FR-E-a8p4-card | What do you think will happen to the population of rabbits below the dam if water is blocked from flowing there? | paraphrase |
+| a8p6 | card | W-FR-E-a8p6-card | Will the rabbit population in the bottom half of the field change or stay the same if the dam is removed? | verbatim |
+| a9p4 | card | W-FR-E-a9p4-card | Were there more white rabbits or brown rabbits at the end? | verbatim |
+| a9p5 | card | W-FR-E-a9p5-card | Your challenge: Watch the rabbit population change as the environment changes. | verbatim |
+| a1p3 | caption at `add-seeds` | W-FR-E-a1p3-cap-seeds | Plant the seeds by clicking on the seed packet button and then clicking inside the flower boxes. | verbatim |
+| a1p3 | caption at `play` | W-FR-E-a1p3-cap-play | Click the Play button to start growing the plants. | verbatim |
+| a1p4 | caption at `add-seeds-1` | W-FR-E-a1p4-cap-seeds | Hint: Try planting each type of seed in different flower boxes. | verbatim |
+| a1p4 | caption at `play` | W-FR-E-a1p4-cap-play | Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again. | verbatim |
+| a2p2 | caption at `add-seeds-1` | W-FR-E-a2p2-cap-seeds | To plant a seed, click one of the seed packet buttons and then click anywhere in the field. | verbatim |
+| a2p2 | caption at `play` | W-FR-E-a2p2-cap-play | Click the Play button to start growing the plants. | verbatim |
+| a2p7 | caption at `add-seeds` | W-FR-E-a2p7-cap-seeds | Plant the seed by clicking on the seed packet button and then clicking inside a flower box. | verbatim |
+| a2p7 | caption at `carry` | W-FR-E-a2p7-cap-carry | Move wilted baby plants to a better flower box with the carry button. | paraphrase |
+| a2p7 | caption at `play` | W-FR-E-a2p7-cap-play | Click the Play button to start growing the plant. | verbatim |
+| a3p2 | caption at `add-seeds` | W-FR-E-a3p2-cap-seeds | You have only one seed. | verbatim |
+| a3p2 | caption at `carry` | W-FR-E-a3p2-cap-carry | Move wilted baby plants to a better flower box with the carry button. | paraphrase |
+| a3p2 | caption at `play` | W-FR-E-a3p2-cap-play | Click the Play button to start. | verbatim |
+| a3p5 | caption at `add-seeds` | W-FR-E-a3p5-cap-seeds | Plant seeds by clicking the seed packet button and then clicking inside the field. | verbatim |
+| a3p5 | caption at `play` | W-FR-E-a3p5-cap-play | Click the Play button to start. | verbatim |
+| a4p2 | caption at `add-seeds` | W-FR-E-a4p2-cap-seeds | Click the plant button. Notice that one click plants several seeds in the field. | verbatim |
+| a4p2 | caption at `info` | W-FR-E-a4p2-cap-info | When the flowers drop seeds, pause the model, and use the Information Tool to learn more about the plants. | verbatim |
+| a4p2 | caption at `play` | W-FR-E-a4p2-cap-play | Click the Play button to start growing the plants. | verbatim |
+| a4p3 | caption at `add-seeds` | W-FR-E-a4p3-cap-seeds | Click the plant button to plant lots of seeds. | verbatim |
+| a4p3 | caption at `play` | W-FR-E-a4p3-cap-play | Click the Play button to start growing the plants. | verbatim |
+| a5p2 | caption at `add-seeds-x` | W-FR-E-a5p2-cap-seeds | Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes. | verbatim |
+| a5p2 | caption at `info` | W-FR-E-a5p2-cap-info | Use the Information Tool to get more information about a plant. | verbatim |
+| a5p2 | caption at `carry` | W-FR-E-a5p2-cap-carry | Use the Carry button to move the plants to different flower boxes. | verbatim |
+| a5p2 | caption at `play` | W-FR-E-a5p2-cap-play | Click the Play button to start growing the plants. | verbatim |
+| a5p4 | caption at `play` | W-FR-E-a5p4-cap-play | Click the Play button to start growing the plants. | verbatim |
+| a6p2 | caption at `up` | W-FR-E-a6p2-cap-arrows | Use the up, down, left and right arrows to move your rabbit. | verbatim |
+| a6p2 | caption at `hunger-slider` | W-FR-E-a6p2-cap-slider | Watch the slider to see how hungry your rabbit is. | verbatim |
+| a6p4 | caption at `up` | W-FR-E-a6p4-cap-arrows | Use the up, down, left and right arrows to move your rabbit. | verbatim |
+| a6p4 | caption at `hunger-slider` | W-FR-E-a6p4-cap-slider | Watch the slider to see how hungry your rabbit is. | verbatim |
+| a7p3 | caption at `water-level-select` | W-FR-E-a7p3-cap-rain | Run the experiment with the next level of rainfall. | verbatim |
+| a7p3 | caption at `add-grass` | W-FR-E-a7p3-cap-grass | Click the plant button to add grass to the environment. | verbatim |
+| a7p3 | caption at `play` | W-FR-E-a7p3-cap-play | Press play. Watch the graph to see how the grass population grows. | verbatim |
+| a7p5 | caption at `add-grass-a` | W-FR-E-a7p5-cap-grass | Plant Grass A by clicking the Grass A button, then clicking in the environment. | verbatim |
+| a7p5 | caption at `play` | W-FR-E-a7p5-cap-play | Press play. Watch the rabbits. | verbatim |
+| a8p4 | caption at `build-button` | W-FR-E-a8p4-cap-dam | After a few seconds, press the button to Build Dam. | verbatim |
+| a8p4 | caption at `add-rabbits` | W-FR-E-a8p4-cap-rabbits | Click the rabbit button to add a population of rabbits to the Virtual Ecosystem. | verbatim |
+| a8p6 | caption at `remove-button` | W-FR-E-a8p6-cap-dam | After a few seconds, press the button to Remove the Dam. | verbatim |
+| a9p5 | caption at `add-rabbits` | W-FR-E-a9p5-cap-animals | Add some grass to the environment by clicking the grass button. Then add rabbits and hawks. | verbatim |
+| a10p9 | caption at `add-foxes` | W-FR-E-a10p9-cap-animals | Add plants and animals to the model. | verbatim |

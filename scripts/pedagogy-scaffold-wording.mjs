@@ -1275,6 +1275,17 @@ export const EVO_LISTS = [
   ['context', 'EVO_CONTEXT_WORDS', CONTEXT_ID, 'W-CX-<name>', CONTEXT_SECTION],
   ['glosses', 'EVO_GLOSS_WORDS', EVO_GLOSS_ID, 'W4-E-<name>', EVO_GLOSS_SECTION],
 ];
+// Plan 028, unit LO (the owner's O-prompts = yes, plan 028 section 8h: "carry the real pages' prompts as flood does"):
+// the framing rows of the evo pages, W-FR-E-*, in the document's own `framing` list (kept apart from EVO_LISTS, as
+// flood keeps its `framing` apart from its rows), placed by `framingPlaces` {cards, tourCaptions} (contracts
+// ContextFraming). Generated into EVO_FRAMING_WORDS and ER_CONTEXT.framing.
+export const EVO_FRAMING_ID = /^W-FR-E-[a-z0-9-]+$/;
+export const EVO_FRAMING_SECTION = 'W-FR-E';
+export const EVO_PROMPTS_REAL = 'docs/pedagogy/review/evo-real-2026-12-10/prompts-real.json';
+export const EVO_AFFORDANCES = 'docs/pedagogy/store/authored/affordances-evo.json';
+// A real page's words as a row may quote them: its text blocks and its questions, whitespace collapsed, with the
+// source's picture markers ([image ...]) and bracketed ids ([8486b7b3-...]) taken out.
+export const evoPromptWords = (s) => String(s).replace(/\[image [^\]]*\]/g, '').replace(/\[[0-9a-f]{8}-[0-9a-f-]+\]/g, '').replace(/\s+/g, ' ').replace(/ ([.,!?])/g, '$1').trim();
 // Plan 028 SQ (was also ER_INVESTIGATION_IDS and ER_PAGE_ORDER): decks are keyed by real activity.
 const { ER_PAGE_TABLE: EVO_PAGE_TABLE, ER_OPEN_PAGE_IDS: EVO_OPEN_PAGES } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
 const { checkList: evoReading } = await import('./pedagogy-reading.mjs');
@@ -1453,6 +1464,77 @@ export function checkEvoTable(doc, readFile = readRoot) {
   const open = decks.filter((d) => d.kind === 'open').length;
   if (open > 1) e(`${open} open decks; want at most one for the open pages`);
   for (const id of contextIds) if (!shown.has(id)) e(`context row ${id} is shown by no slide and is no control`);
+  for (const x of checkEvoFraming(doc, readFile)) e(x);
+  return errs;
+}
+
+// Plan 028, unit LO: the framing rows and their places. Fails if a row breaks W0's row rules or the reading bar, is not
+// a draft (or approved with the owner's mark), is said to be verbatim and is not in its real page's words
+// (evoPromptWords of prompts-real.json), or is a paraphrase and its `paraphraseOf` is not; if a place names a page that is not
+// a model page of the page table, a row that is not a framing row, or a caption anchor that the page's tour
+// (affordances-evo.json `pageTours`) never rings; if a card line repeats a sentence of the deck shown on its page; or if
+// a row is placed other than exactly once.
+export function checkEvoFraming(doc, readFile = readRoot) {
+  const errs = [];
+  const e = (m) => errs.push(`framing: ${m}`);
+  if (doc.framing === undefined && doc.framingPlaces === undefined) return errs;
+  if (!Array.isArray(doc.framing)) { e('framing is not a list'); return errs; }
+  const seen = new Set(EVO_LISTS.flatMap(([key]) => (doc[key] ?? []).map((r) => r.id)));
+  checkRows(doc.framing, { idRe: EVO_FRAMING_ID, idShape: 'W-FR-E-<page>-<name>', sections: new Set([EVO_FRAMING_SECTION]), seen, statementWords: () => new Map(), readFile, e });
+  for (const x of evoReading(doc.framing.map((r) => r.text).filter((t) => typeof t === 'string'), EVO_READING_BAR).errs) e(`reading bar (plan 023 D9): ${x}`);
+  let prompts = null;
+  try { prompts = JSON.parse(readFile(EVO_PROMPTS_REAL)); } catch { e(`${EVO_PROMPTS_REAL} cannot be read`); }
+  const pageWords = new Map((prompts?.pages ?? []).map((p) => [p.locator, evoPromptWords([...p.texts.map((t) => t.text), ...p.questions.map((q) => q.prompt)].join(' \n '))]));
+  const byId = new Map();
+  for (const r of doc.framing) {
+    byId.set(r.id, r);
+    if (r.status === 'approved') { const why = evoOwnerApproval(r, readFile); if (why) e(`${r.id}: status "approved" without the owner's mark: ${why}`); }
+    else if (r.status !== 'draft') e(`${r.id}: status "${r.status}" is not draft (only the owner's marks change a status)`);
+    if (r.realSource !== 'docs/pedagogy/evolution-readiness/PAGES.md') e(`${r.id}: realSource is not docs/pedagogy/evolution-readiness/PAGES.md`);
+    const words = pageWords.get(r.locator);
+    if (words === undefined) { e(`${r.id}: locator "${r.locator}" is not a page of ${EVO_PROMPTS_REAL}`); continue; }
+    if (r.basis === 'verbatim') {
+      if (!words.includes(r.text)) e(`${r.id}: said to be verbatim, but "${r.text}" is not in ${r.locator}'s words`);
+      if (r.paraphraseOf !== undefined) e(`${r.id}: a verbatim row has no paraphraseOf`);
+    } else if (r.basis === 'paraphrase') {
+      if (typeof r.paraphraseOf !== 'string' || !words.includes(evoPromptWords(r.paraphraseOf)) || !/\bPARAPHRASE\b/.test(r.source ?? '')) e(`${r.id}: a paraphrase names the real words it changes (paraphraseOf, in ${r.locator}'s words) and says PARAPHRASE in its source`);
+      if (typeof r.paraphraseOf === 'string' && evoPromptWords(r.paraphraseOf) === r.text) e(`${r.id}: a paraphrase, but its text is the real text`);
+    } else e(`${r.id}: basis "${r.basis}" is neither verbatim nor paraphrase`);
+  }
+  const places = doc.framingPlaces;
+  if (!places || typeof places !== 'object' || typeof places.cards !== 'object' || typeof places.tourCaptions !== 'object') { e('framingPlaces is not {cards, tourCaptions}'); return errs; }
+  const modelPages = new Set(EVO_PAGE_TABLE.map((r) => r.id));
+  const placed = new Map();
+  const place = (id, where) => placed.set(id, [...(placed.get(id) ?? []), where]);
+  let tours = [];
+  try { tours = JSON.parse(readFile(EVO_AFFORDANCES)).pageTours ?? []; } catch { e(`${EVO_AFFORDANCES} cannot be read`); }
+  const deckOf = (page) => (doc.contextDecks ?? []).find((d) => d.page === page || (d.reopenOn ?? []).includes(page));
+  const contextText = new Map((doc.context ?? []).map((r) => [r.id, r.text]));
+  for (const [page, ids] of Object.entries(places.cards)) {
+    if (!modelPages.has(page)) e(`card page ${page} is not a page of the page table`);
+    const deck = deckOf(page);
+    if (deck === undefined || deck.question === null) e(`card page ${page} shows no deck with a question card`);
+    const sentences = new Set((deck?.slides ?? []).flatMap((s) => s.sentences.map((id) => contextText.get(id))));
+    for (const id of Array.isArray(ids) ? ids : []) {
+      if (!byId.has(id)) { e(`card ${page}: ${id} is not a framing row`); continue; }
+      if (sentences.has(byId.get(id).text)) e(`card ${page}: ${id} repeats a sentence of deck ${deck.id}`);
+      place(id, `card ${page}`);
+    }
+  }
+  for (const [page, list] of Object.entries(places.tourCaptions)) {
+    if (!modelPages.has(page)) e(`caption page ${page} is not a page of the page table`);
+    const tour = tours.find((t) => t.page === page);
+    const rung = new Set((tour?.tour ?? []).flatMap((l) => /^pulse\s+(\S+)$/.exec(String(l).trim())?.[1] ?? []));
+    for (const c of Array.isArray(list) ? list : []) {
+      if (!byId.has(c.row)) { e(`caption ${page}: ${c.row} is not a framing row`); continue; }
+      if (!rung.has(c.anchor)) e(`caption ${page}: ${c.row}'s anchor ${c.anchor} is rung by no step of the ${page} tour`);
+      place(c.row, `caption ${page} ${c.anchor}`);
+    }
+  }
+  for (const r of doc.framing) {
+    const at = placed.get(r.id) ?? [];
+    if (at.length !== 1) e(`${r.id} is placed ${at.length} times (${at.join('; ') || 'nowhere'}); want once`);
+  }
   return errs;
 }
 
@@ -1470,6 +1552,8 @@ export function renderEvoTs(doc) {
   for (const [key, name] of EVO_LISTS) {
     L.push('', `// The authored document's \`${key}\`.`, `export const ${name}: readonly ScaffoldWordRow[] = [`, ...(doc[key] ?? []).map(rowLine), '];');
   }
+  // Plan 028, unit LO: the framing rows (the real pages' prompts), when the document has them.
+  if (doc.framing !== undefined) L.push('', "// The authored document's `framing` (plan 028 unit LO: the real pages' prompts, W-FR-E-*).", 'export const EVO_FRAMING_WORDS: readonly ScaffoldWordRow[] = [', ...doc.framing.map(rowLine), '];');
   L.push('');
   return L.join('\n');
 }
@@ -1491,7 +1575,15 @@ export function renderEvoContextTs(doc) {
     '// (source "open", unit MEDIA), on an introduction slide. A slide with no picture names, in `needsPicture`, what a',
     '// still would show (to the owner only, with drafts=1); it is owed (docs/completion/028-SQ.md).',
     '// Data only: this file imports contracts and nothing else.',
-    'import { EVO_CONTEXT_WORDS, type ContextDeck, type CurriculumContext } from "@hazbot/contracts";',
+    ...(doc.framing !== undefined
+      ? [
+          '// Plan 028, unit LO (the owner\'s O-prompts = yes): ER_FRAMING, the real pages\' prompts placed as flood places its framing',
+          '// lines (contracts ContextFraming): a card line under the central question of the deck shown on the page, and a caption',
+          '// on the page tour\'s step that rings the control. Every row is a draft (EVO_FRAMING_WORDS): a card line shows only with',
+          '// drafts=1, marked; a caption only once approved (features/tour-captions.ts).',
+          'import { EVO_CONTEXT_WORDS, EVO_FRAMING_WORDS, type ContextDeck, type ContextFraming, type CurriculumContext } from "@hazbot/contracts";',
+        ]
+      : ['import { EVO_CONTEXT_WORDS, type ContextDeck, type CurriculumContext } from "@hazbot/contracts";']),
     '',
     'export const ER_CONTEXT_DECKS: readonly ContextDeck[] = [',
   ];
@@ -1505,7 +1597,16 @@ export function renderEvoContextTs(doc) {
     }
     L.push('    ],', `    question: ${JSON.stringify(d.question)},`, `    reopenOn: ${JSON.stringify(d.reopenOn)},`, '  },');
   }
-  L.push('];', '', 'export const ER_CONTEXT: CurriculumContext = {', '  decks: ER_CONTEXT_DECKS,', '  wording: EVO_CONTEXT_WORDS,', `  controls: ${JSON.stringify(EVO_CONTEXT_CONTROLS)},`, '};', '');
+  if (doc.framing === undefined) L.push('];', '', 'export const ER_CONTEXT: CurriculumContext = {', '  decks: ER_CONTEXT_DECKS,', '  wording: EVO_CONTEXT_WORDS,', `  controls: ${JSON.stringify(EVO_CONTEXT_CONTROLS)},`, '};', '');
+  else {
+    // Plan 028, unit LO: the framing member and its rows (was: `wording: EVO_CONTEXT_WORDS` and no `framing`).
+    const fp = doc.framingPlaces;
+    L.push('];', '', 'export const ER_FRAMING: ContextFraming = {', '  cards: {');
+    for (const [page, ids] of Object.entries(fp.cards)) L.push(`    ${page}: ${JSON.stringify(ids)},`);
+    L.push('  },', '  tourCaptions: {');
+    for (const [page, list] of Object.entries(fp.tourCaptions)) L.push(`    ${page}: [${list.map((c) => `{ anchor: ${JSON.stringify(c.anchor)}, row: ${JSON.stringify(c.row)} }`).join(', ')}],`);
+    L.push('  },', '};', '', 'export const ER_CONTEXT: CurriculumContext = {', '  decks: ER_CONTEXT_DECKS,', '  wording: [...EVO_CONTEXT_WORDS, ...EVO_FRAMING_WORDS],', '  framing: ER_FRAMING,', `  controls: ${JSON.stringify(EVO_CONTEXT_CONTROLS)},`, '};', '');
+  }
   return L.join('\n');
 }
 
@@ -1583,6 +1684,16 @@ export function renderEvoContextSheet(doc) {
       else L.push(`- **Picture:** ${s.picture.images.map((src) => `\`${src}\``).join(' and ')} (${s.picture.source === 'open' ? 'an open photo' : 'a still of the model'}).`, `- \`${s.alt}\` (alt text): ${byId.get(s.alt).a}`);
       L.push('- **Owner:**', '');
     }
+  }
+  // Plan 028, unit LO: the real pages' prompts (framing rows), page by page. Answered on the owner's page
+  // (docs/completion/028-LO-rows.json), not in this sheet, so no owner line.
+  if (doc.framing !== undefined) {
+    const fr = new Map(doc.framing.map((r) => [r.id, r]));
+    L.push('---', '', '## The real pages\' prompts (framing rows W-FR-E-*, plan 028 unit LO)', '', 'Card lines show under the central question on the question card of the deck shown on the page (only with `drafts=1`, marked, until approved); captions show beside the control a page tour rings (only once approved, with `tour=1`).', '');
+    L.push('| Page | Place | Row | Words | Basis |', '|---|---|---|---|---|');
+    for (const [page, ids] of Object.entries(doc.framingPlaces.cards)) for (const id of ids) L.push(`| ${page} | card | ${id} | ${evoCell(fr.get(id).text)} | ${fr.get(id).basis} |`);
+    for (const [page, list] of Object.entries(doc.framingPlaces.tourCaptions)) for (const c of list) L.push(`| ${page} | caption at \`${c.anchor}\` | ${c.row} | ${evoCell(fr.get(c.row).text)} | ${fr.get(c.row).basis} |`);
+    L.push('');
   }
   return L.join('\n');
 }
