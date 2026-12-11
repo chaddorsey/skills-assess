@@ -286,12 +286,12 @@ plans 025 storyboard, 027 and the dashboard summary) before anything else is mer
 - ST-E-038 and ST-E-040 take unit RC's short/medium/tall wordings.
 - Unit SB (storyboard views) runs after evo is out of draft.
 
-## 8f. Intro triads (the owner, 2026-12-10 about 21:20 EST) — a separate plan, 029
+## 8f. Intro triads (the owner, 2026-12-10 about 21:20 EST) — a separate plan, 029 (renumbered 030: `docs/plans/2026-12-10-030-intro-triads-investigation.md`)
 
 The owner asked for the triad posing rule to be investigated and set a cross-family direction: pose an easy "intro
 triad" very early so the student picks an idea to test, statements one-run workable, three true statements allowed,
 general across wildfire, flood, evolution readiness and connectedbio. Their words are quoted in full at the top of
-`docs/plans/2026-12-10-029-intro-triads-investigation.md` (being written by an investigation agent, read-only on
+`docs/plans/2026-12-10-030-intro-triads-investigation.md` (being written by an investigation agent, read-only on
 code). This is not part of plan 028's units: evo's unbuilt triad nudge (unit SI's design, `docs/completion/028-SI.md`
 on branch `er-nudges`) waits for 029's posing rule instead of being built to the old one.
 
