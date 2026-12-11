@@ -235,10 +235,13 @@ test('R2: the wildfire table passes its checks, its generated table is rowLine o
   // approved 15.
   // Plan 019, unit AM1 (named edit; the plan's amendment "(the owner, 2026-12-11): the About this model modals"): one draft
   // row added, W6-W-picture-alt, the alt text of the note's new picture (docs/completion/019-AM1.md). Was: [].
-  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), ['W6-W-picture-alt']);
+  // Plan 019, unit AM2 (named edit; plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "The alt texts are fine"): W6-W-picture-alt
+  // is approved. Was: ['W6-W-picture-alt'].
+  assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'draft'), []);
   assert.deepEqual(Object.keys(by).filter((id) => by[id] === 'withdrawn'), ['W5-W-vulnerability']);
   // Unit M1 (owner's G2 answer 10a=A, 2026-12-07; was 18): the three tray-label rows W5-W-<word>-label are added, approved.
-  assert.equal(Object.values(by).filter((s) => s === 'approved').length, 21);
+  // Unit AM2 (named edit, as above; was 21): + W6-W-picture-alt.
+  assert.equal(Object.values(by).filter((s) => s === 'approved').length, 22);
   assert.deepEqual(d.rows.filter((r) => /^W5-W-(hazard|impact|risk)-label$/.test(r.id)).map((r) => [r.id, r.text, r.status]), [
     ['W5-W-hazard-label', 'Hazard', 'approved'],
     ['W5-W-impact-label', 'Impact', 'approved'],
@@ -251,7 +254,11 @@ test('R2: the wildfire table passes its checks, its generated table is rowLine o
   ]);
   // Unit M1 (owner's G2 answer 10a=A, 2026-12-07; was: every approved row's answer names docs/completion/019-R1.md). The
   // three tray-label rows are the owner's G2 answer, so their answer names docs/completion/019-G2-review.md, item 10a.
-  for (const r of d.rows) if (r.status === 'approved') assert.match(r.approvedBy.answer, /-label$/.test(r.id) ? /docs\/completion\/019-G2-review\.md, .*item 10a: A/ : /docs\/completion\/019-R1\.md/);
+  // Unit AM2 (named edit; plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)"): W6-W-picture-alt's answer quotes
+  // the owner's "The alt texts are fine" and names plan 019. Was: the two cases (-label and 019-R1.md) only.
+  const aboutAM2 = /The owner's answers on AM1 \(2026-12-11, verbatim\).*"The alt texts are fine/;
+  for (const r of d.rows) if (r.status === 'approved') assert.match(r.approvedBy.answer, r.id === 'W6-W-picture-alt' ? aboutAM2 : /-label$/.test(r.id) ? /docs\/completion\/019-G2-review\.md, .*item 10a: A/ : /docs\/completion\/019-R1\.md/);
+  assert.equal(d.rows.find((r) => r.id === 'W6-W-picture-alt').approvedBy.sheet, 'docs/plans/2026-12-06-019-feat-affordances-across-simulations-plan.md');
 });
 
 test('R2: the check refuses a changed approved word, an id not W<n>-W-<name>, and a draft whose words differ from its A cell', () => {
@@ -583,11 +590,14 @@ test('G2b: the run-label rows are 2 approved W15-W-* variants of the common W15 
 import { CONTEXT_TS_OUT } from './pedagogy-scaffold-wording.mjs';
 test('CX1: the context rows are 74 (52 slide and control rows, 22 alt texts; CX2: all approved but one draft and one withdrawn) and no question copy; their table is rowLine of each; the check refuses a question copy, a bad id and a repeated id', () => {
   const d = doc();
-  assert.equal(d.context.length, 74);
-  assert.equal(d.context.filter((r) => r.id.endsWith('-alt')).length, 22);
+  // Plan 019, unit AM2 (named edit; plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "find a picture for the risk word"): one
+  // DRAFT row added, W-CX-risk-word-alt, the alt text of the risk-word resource card's picture (not a slide). Was 74 and 22.
+  assert.equal(d.context.length, 75);
+  assert.equal(d.context.filter((r) => r.id.endsWith('-alt')).length, 23);
   // Named edit (plan 020 unit CX2, the owner's review of 2026-12-09): was assert.ok(d.context.every((r) => r.status === 'draft')).
   // Named edit (plan 020 unit AP2, the owner's round 2, 2026-12-09): was [['W-CX-open-3-title', 'withdrawn'], ['W-CX-a2p1-4-alt', 'draft']].
-  assert.deepEqual(d.context.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-CX-open-3-title', 'withdrawn']]);
+  // Named edit (AM2): + ['W-CX-risk-word-alt', 'draft'].
+  assert.deepEqual(d.context.filter((r) => r.status !== 'approved').map((r) => [r.id, r.status]), [['W-CX-open-3-title', 'withdrawn'], ['W-CX-risk-word-alt', 'draft']]);
   // Named edit (AP2): W-CX-a2p1-4-alt is approved by plan 020's round 2, not by the context review sheet; the two loops skip it.
   // Named edit (plan 020 unit FR2, the owner's round 3, 2026-12-09): W-CX-open-2-body's words changed to the F1 sheet's
   // "To explore your question, ..." form, approved by round 3; the two loops skip it too, and it is checked after them.

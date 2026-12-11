@@ -466,13 +466,16 @@ describe("RC2: Hazbot walks to the tray, points, and goes home", () => {
 });
 
 describe("RC2: the larger view is a large modal, its text at a reading size", () => {
-  it("index.html sizes it at 80% of the viewport's width and height (at least 70%), centred", () => {
+  // Named edit (plan 019, "The owner's answers on AM1 (2026-12-11, verbatim)": "Cards can shrink to their content."; unit
+  // AM2): RC2's 80% x 80% is replaced by the note's rule. Was: "index.html sizes it at 80% of the viewport's width and
+  // height (at least 70%), centred", reading `width: (\d+)vw;` and `height: (\d+)vh;` and expecting [80, 80], at least 70.
+  it("index.html sizes it by its content (AM2): at most 600 px wide (880 with pictures), height fit-content up to a maximum, centred", () => {
     const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
     const rule = html.slice(html.indexOf("      .resource-view {"), html.indexOf("}", html.indexOf("      .resource-view {")));
-    const w = Number(/\bwidth: (\d+)vw;/.exec(rule)![1]);
-    const hgt = Number(/\bheight: (\d+)vh;/.exec(rule)![1]);
-    expect([w, hgt]).toEqual([80, 80]);
-    expect(w).toBeGreaterThanOrEqual(70);
+    expect(rule).toContain("width: min(600px, calc(100vw - 48px));");
+    expect(rule).toContain("height: fit-content;");
+    expect(rule).toContain("max-height: min(760px, calc(100vh - 48px));");
+    expect(rule).not.toMatch(/\b80v[wh]\b/);
     expect(rule).toContain("inset: 0;");
     expect(rule).toContain("margin: auto;");
   });
