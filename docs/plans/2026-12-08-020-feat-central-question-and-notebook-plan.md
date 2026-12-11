@@ -708,3 +708,16 @@ The owner: "Please do, yes."
 - **Row 5's words on a2p4** ("Look at how each zone burned", on a page that compares runs): the orchestrator asked whether to draft a runs version, and the owner's "Please do, yes" answered the question about the package. Unit WF5 drafts a runs version as a DRAFT row only, shown to no student, for the owner to approve or decline.
 
 **The switch.** The package is behind one switch. The owner asked for the reading to be "revisited/revised" and approved the build, so the orchestrator reads that as: the revised reading becomes wildfire's default once WF5's checks pass (the switch goes into wildfire's profile). With the switch off, the engine is exactly as today.
+
+## The owner on three follow-ups (2026-12-11, verbatim)
+
+The orchestrator listed three open items:
+1. row 5's wording on a2p4: draft A, draft B, or keep the zone wording;
+2. "The sentence starter as the frame (the one mismatch not built): it needs starter words drafted. Do you want those drafted?";
+3. the one leftover best guess from the claim-gaps sheet, the note that the climate statement (ST-F-026) cannot be shown on a5p5 either (CG-F1).
+
+The owner: "1) Remind me of the options? 2) yes. 3) go with your guess."
+
+- **1: not decided.** The owner asked to see the options again.
+- **2: draft the starter words for WE-4.** Drafts only, shown to no student (unit WF6).
+- **3: CG-F1 approved as built.** ST-F-026 is recorded as `instructionCannotReveal` on a5p5 (and on the retired a5p4), because that page's "extreme" rain is weaker than "heavy". Its "the owner has not answered" notes in `reveal-flood.json` are replaced by this approval (unit WF6).
