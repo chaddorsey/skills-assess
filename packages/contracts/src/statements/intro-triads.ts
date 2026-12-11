@@ -67,10 +67,10 @@ export interface IntroStatementRow {
 }
 
 export const INTRO_TRIADS: readonly IntroTriadRow[] = [
-  { id: "IF-5", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], status: "PROPOSED", pages: ["a1p7"], truths: [true, true, false], introHolds: { "ST-F-009": [] } },
-  { id: "IF-6", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-005", "ST-F-009", "ST-FI-001"], status: "PROPOSED", pages: ["a1p7"], truths: [true, false, true], introHolds: { "ST-F-009": [] } },
-  { id: "IF-7", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-001", "ST-FI-003", "ST-F-032"], status: "PROPOSED", pages: ["a1p7"], truths: [true, true, true], introHolds: { "ST-F-032": [] } },
-  { id: "IF-8", curriculum: "geo-flood-678", activity: "a2", signs: ["ST-FI-005", "ST-F-009", "ST-FI-002"], status: "PROPOSED", pages: ["a2p1"], truths: [true, false, true], introHolds: { "ST-F-009": [] } },
+  { id: "IF-5", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], status: "APPROVED", pages: ["a1p7"], truths: [true, true, false], introHolds: { "ST-F-009": [] } },
+  { id: "IF-6", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-005", "ST-F-009", "ST-FI-001"], status: "APPROVED", pages: ["a1p7"], truths: [true, false, true], introHolds: { "ST-F-009": [] } },
+  { id: "IF-7", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-001", "ST-FI-003", "ST-F-032"], status: "APPROVED", pages: ["a1p7"], truths: [true, true, true], introHolds: { "ST-F-032": [] } },
+  { id: "IF-8", curriculum: "geo-flood-678", activity: "a2", signs: ["ST-FI-005", "ST-F-009", "ST-FI-002"], status: "APPROVED", pages: ["a2p1"], truths: [true, false, true], introHolds: { "ST-F-009": [] } },
 ];
 
 export const INTRO_STATEMENTS: readonly IntroStatementRow[] = [

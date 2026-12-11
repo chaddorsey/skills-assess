@@ -35,7 +35,7 @@ const SIM = '[data-testid="sim-frame"]';
 const FRAME_PATH = "/sim/flooding-model/index.html";
 const LOAD_MS = 600_000;
 const RUN_MS = 1_800_000;
-// Round 4: flood's top-ranked row IF-5 (PROPOSED); if the owner approves it, drafts=1 may be dropped from the URL.
+// Round 4: flood's top-ranked row IF-5; APPROVED by the owner ("Owner's answers on round 4"), so drafts=1 is no longer needed (kept: harmless).
 const ROW = { id: "IF-5", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], pick: 0, target: "ST-FI-001" };
 const ROWS = ["IF-5", "IF-6", "IF-7", "IF-8"];
 const SHOTS = new URL("../../../docs/completion/029-IT1-shots/", import.meta.url);

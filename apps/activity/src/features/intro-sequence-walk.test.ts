@@ -199,8 +199,9 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
 
   // Plan 029 round 3, Q1: the row is the real authored one (no fixture), and intro=1 is no longer refused on flood.
   // Round 4 (named edit; was: [IF-4] only): IF-4 is withdrawn; IF-5 (ranked first), IF-6, IF-7 on a1p7 and IF-8 on a2p1.
+  // Plan 029, "Owner's answers on round 4" (named edit; was: all four PROPOSED): IF-5 to IF-8 are APPROVED.
   it("the rows are flood's authored round-4 rows from the generated table (IF-5 first), and intro=1 with drafts=1 mounts on a1p7", () => {
-    expect(INTRO_TRIADS.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-5", "PROPOSED", ["a1p7"]], ["IF-6", "PROPOSED", ["a1p7"]], ["IF-7", "PROPOSED", ["a1p7"]], ["IF-8", "PROPOSED", ["a2p1"]]]);
+    expect(INTRO_TRIADS.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-5", "APPROVED", ["a1p7"]], ["IF-6", "APPROVED", ["a1p7"]], ["IF-7", "APPROVED", ["a1p7"]], ["IF-8", "APPROVED", ["a2p1"]]]);
     expect(INTRO_TRIADS[0]!.signs).toEqual(IF1);
     const p = page(INTRO);
     expect(p.debug.introRefused).toBeUndefined();
@@ -219,8 +220,14 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
-  it("refusals: intro=1 without drafts=1 (every row PROPOSED), or without triads=1", () => {
-    expect(page(INTRO.replace("&drafts=1", "")).debug.introRefused).toBe('intro=1 is refused: the curriculum "geo-flood-678" has its intro triads proposed, not approved (shown only with drafts=1)');
+  // Plan 029, "Owner's answers on round 4" (named edit; was: without drafts=1 refused, "every row PROPOSED"): the four
+  // rows are APPROVED, so intro=1 now mounts without drafts=1; the drafts refusal itself is pinned on fixture rows
+  // (evidence/intro-sequence.test.ts introEligibleRows).
+  it("refusals: intro=1 without drafts=1 now mounts (the rows are APPROVED); without triads=1 it is refused", () => {
+    const nd = page(INTRO.replace("&drafts=1", ""));
+    expect(nd.debug.introRefused).toBeUndefined();
+    expect(nd.debug.intro.rows).toEqual(["IF-5", "IF-6", "IF-7", "IF-8"]);
+    nd.chooser.dispose();
     document.body.replaceChildren((app = document.createElement("div")));
     expect(page(INTRO.replace("&triads=1", "")).debug.introRefused).toBe("intro=1 is refused: the intro triad is put up by the family: it needs triads=1 with family= (and statements=1)");
   });

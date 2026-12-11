@@ -23,11 +23,12 @@ describe("plan 029 U1: K18 introTriads, a curriculum member", () => {
   // (docs/completion/029-R3.md Q1).
   // Plan 029 round 4 (named edit; was: [IF-4]): IF-4 is WITHDRAWN (the owner: "still a pretty weak triad"); round 4's
   // IF-5 to IF-8, PROPOSED (docs/completion/029-R4.md Part 3).
-  it("is absent on every curriculum but flood's, whose member is present and holds round 4's IF-5 to IF-8 (PROPOSED)", () => {
+  // Plan 029, "Owner's answers on round 4" (named edit; was: PROPOSED): IF-5 to IF-8 are APPROVED.
+  it("is absent on every curriculum but flood's, whose member is present and holds round 4's IF-5 to IF-8 (APPROVED)", () => {
     const present = CURRICULA.filter((c) => curriculumParts(c)!.introTriads !== null).map((c) => c.id);
     expect(present).toEqual(["geo-flood-678"]);
     const flood = CURRICULA.find((c) => c.id === "geo-flood-678")!;
-    expect(flood.introTriads!.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-5", "PROPOSED", ["a1p7"]], ["IF-6", "PROPOSED", ["a1p7"]], ["IF-7", "PROPOSED", ["a1p7"]], ["IF-8", "PROPOSED", ["a2p1"]]]);
+    expect(flood.introTriads!.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-5", "APPROVED", ["a1p7"]], ["IF-6", "APPROVED", ["a1p7"]], ["IF-7", "APPROVED", ["a1p7"]], ["IF-8", "APPROVED", ["a2p1"]]]);
     expect(INTRO_TRIADS.map((r) => r.id)).toEqual(["IF-5", "IF-6", "IF-7", "IF-8"]);
   });
 

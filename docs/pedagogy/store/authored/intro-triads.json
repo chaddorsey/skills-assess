@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 029 (docs/plans/2026-12-10-029-intro-triads-investigation.md, B1 and B2): the intro triads, a class of their own. Rows keyed by curriculum: { id, activity, signs (three statement ids), why, status PROPOSED | APPROVED, approval (APPROVED only), mechanism (for a mechanism sign), flag (optional, for the owner) }. Ids only: no statement's wording is copied here. Plan 029 round 2 (docs/completion/029-R2.md): a row may be WITHDRAWN (status WITHDRAWN with withdrawn { date, by, reason }; kept so its id and reason stay readable, never generated or posed), and each curriculum carries `surfaces`, per statement the on-screen surfaces (affordance ids of affordances-<sim>.json) a student must see to find it supported or discounted, with why (rule IT13). Checked by scripts/pedagogy-intro-triads.mjs (IT1 to IT13; run by scripts/pedagogy-check.mjs); generated into packages/contracts/src/statements/intro-triads.ts by scripts/pedagogy-intro-triads-table.mjs; the owner's sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved. Plan 029 round 4 (docs/completion/029-R4.md): (1) a row may carry `introConditions`, per sign { hold, ruling }: an INTRO-ONLY run condition that replaces the sign's G3 `hold` for the intro checks (IT13), the intro selection and the intro sequence's reading of a saved run, and nothing else (the owner's R3-effect, intro-only); every live row of a curriculum naming the sign must carry the same one. (2) each curriculum may carry `statements`, the INTRO-ONLY statement table (`statementsScope: \"intro-only\"`): owner-approved statements (ST-<prefix>I-nnn) entered here and NOT in the curriculum's statement table, claims, reveal or approval stores, so no ordinary card, triad, reach, tier or report can pose or read them; generated into packages/contracts/src/statements/intro-triads.ts INTRO_STATEMENTS, posed only through an intro row. Each: { id, draft, text, trueInModel, evidence, surface, reader { kind, ... }, hold, learningPoints, learningPointFlag, approval }.",
+  "_about": "Plan 029 (docs/plans/2026-12-10-029-intro-triads-investigation.md, B1 and B2): the intro triads, a class of their own. Rows keyed by curriculum: { id, activity, signs (three statement ids), why, status PROPOSED | APPROVED, approval (APPROVED only), mechanism (for a mechanism sign), flag (optional, for the owner) }. Ids only: no statement's wording is copied here. Plan 029 round 2 (docs/completion/029-R2.md): a row may be WITHDRAWN (status WITHDRAWN with withdrawn { date, by, reason }; kept so its id and reason stay readable, never generated or posed), and each curriculum carries `surfaces`, per statement the on-screen surfaces (affordance ids of affordances-<sim>.json) a student must see to find it supported or discounted, with why (rule IT13). Checked by scripts/pedagogy-intro-triads.mjs (IT1 to IT13; run by scripts/pedagogy-check.mjs); generated into packages/contracts/src/statements/intro-triads.ts by scripts/pedagogy-intro-triads-table.mjs; the owner's sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved unless its row or statement carries an approval record (plan 029, \"Owner's answers on round 4\": IF-5 to IF-8 APPROVED; the intro-only scope, the two reader thresholds and the learning-point links confirmed). Plan 029 round 4 (docs/completion/029-R4.md): (1) a row may carry `introConditions`, per sign { hold, ruling }: an INTRO-ONLY run condition that replaces the sign's G3 `hold` for the intro checks (IT13), the intro selection and the intro sequence's reading of a saved run, and nothing else (the owner's R3-effect, intro-only); every live row of a curriculum naming the sign must carry the same one. (2) each curriculum may carry `statements`, the INTRO-ONLY statement table (`statementsScope: \"intro-only\"`): owner-approved statements (ST-<prefix>I-nnn) entered here and NOT in the curriculum's statement table, claims, reveal or approval stores, so no ordinary card, triad, reach, tier or report can pose or read them; generated into packages/contracts/src/statements/intro-triads.ts INTRO_STATEMENTS, posed only through an intro row. Each: { id, draft, text, trueInModel, evidence, surface, reader { kind, ... }, hold, learningPoints, learningPointFlag, approval }.",
   "date": "2026-12-10",
   "reviewed_by_owner": false,
   "curricula": {
@@ -107,7 +107,12 @@
             "ST-FI-003",
             "ST-F-009"
           ],
-          "status": "PROPOSED",
+          "status": "APPROVED",
+          "approval": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "IF-5 approved on the round-4 review page (https://claude.ai/artifact/RmpiDn2rUXTMz18jhkVNwP; pasted into chat, the page export read 06:34Z): \"IF-5, IF-6, IF-7 and IF-8 are approved\"; recorded in docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\"."
+          },
           "mechanism": {
             "ST-F-009": {
               "rule": "refutable",
@@ -132,7 +137,12 @@
             "ST-F-009",
             "ST-FI-001"
           ],
-          "status": "PROPOSED",
+          "status": "APPROVED",
+          "approval": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "IF-6 approved on the round-4 review page (https://claude.ai/artifact/RmpiDn2rUXTMz18jhkVNwP; pasted into chat, the page export read 06:34Z): \"IF-5, IF-6, IF-7 and IF-8 are approved\"; recorded in docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\"."
+          },
           "mechanism": {
             "ST-F-009": {
               "rule": "refutable",
@@ -157,7 +167,12 @@
             "ST-FI-003",
             "ST-F-032"
           ],
-          "status": "PROPOSED",
+          "status": "APPROVED",
+          "approval": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "IF-7 approved on the round-4 review page (https://claude.ai/artifact/RmpiDn2rUXTMz18jhkVNwP; pasted into chat, the page export read 06:34Z): \"IF-5, IF-6, IF-7 and IF-8 are approved\"; recorded in docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\"."
+          },
           "introConditions": {
             "ST-F-032": {
               "hold": [],
@@ -175,7 +190,12 @@
             "ST-F-009",
             "ST-FI-002"
           ],
-          "status": "PROPOSED",
+          "status": "APPROVED",
+          "approval": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "IF-8 approved on the round-4 review page (https://claude.ai/artifact/RmpiDn2rUXTMz18jhkVNwP; pasted into chat, the page export read 06:34Z): \"IF-5, IF-6, IF-7 and IF-8 are approved\"; recorded in docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\"."
+          },
           "mechanism": {
             "ST-F-009": {
               "rule": "refutable",
@@ -304,7 +324,7 @@
             "kind": "peak-below-fraction",
             "fraction": 0.25,
             "mapAcres": 15815,
-            "why": "A quarter of the map (3,953.75 acres): every measured run on every page and set-up peaks at or below 20.6 percent (3,261 acres), so the reader never misses a measured run, and a peak below a quarter is well inside \"most of the land stays dry\" (below a half) and a \"small part\". A peak between a quarter and a half is not counted (the reader under-claims, never over-claims). The peak is read only once the run is past a flooded peak (as condition A, without its no-flood exception), so the whole flood has been seen."
+            "why": "A quarter of the map (3,953.75 acres): every measured run on every page and set-up peaks at or below 20.6 percent (3,261 acres), so the reader never misses a measured run, and a peak below a quarter is well inside \"most of the land stays dry\" (below a half) and a \"small part\". A peak between a quarter and a half is not counted (the reader under-claims, never over-claims). The peak is read only once the run is past a flooded peak (as condition A, without its no-flood exception), so the whole flood has been seen. The threshold is owner-confirmed, 2026-12-11: R4-reader-M confirm (a quarter of the map); docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\"."
           },
           "hold": [
             {
@@ -318,7 +338,7 @@
           "learningPoints": [
             "LP-F-C2"
           ],
-          "learningPointFlag": "Closest existing point, chosen by the build, for the owner to confirm: LP-F-C2 (floods are hazards where people are close to the river or at or below its level): the water stays on the land along the river. No point names flood extent.",
+          "learningPointFlag": "Chosen by the build (plan 029 round 4), CONFIRMED by the owner 2026-12-11: LP-M1-M2 confirm (LP-F-C2); docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\". Was: Closest existing point, chosen by the build, for the owner to confirm: LP-F-C2 (floods are hazards where people are close to the river or at or below its level): the water stays on the land along the river. No point names flood extent.",
           "approval": {
             "date": "2026-12-11",
             "by": "the owner",
@@ -336,13 +356,13 @@
             "kind": "peak-below-fraction",
             "fraction": 0.25,
             "mapAcres": 15815,
-            "why": "A quarter of the map (3,953.75 acres): every measured run on every page and set-up peaks at or below 20.6 percent (3,261 acres), so the reader never misses a measured run, and a peak below a quarter is well inside \"most of the land stays dry\" (below a half) and a \"small part\". A peak between a quarter and a half is not counted (the reader under-claims, never over-claims). The peak is read only once the run is past a flooded peak (as condition A, without its no-flood exception), so the whole flood has been seen."
+            "why": "A quarter of the map (3,953.75 acres): every measured run on every page and set-up peaks at or below 20.6 percent (3,261 acres), so the reader never misses a measured run, and a peak below a quarter is well inside \"most of the land stays dry\" (below a half) and a \"small part\". A peak between a quarter and a half is not counted (the reader under-claims, never over-claims). The peak is read only once the run is past a flooded peak (as condition A, without its no-flood exception), so the whole flood has been seen. The threshold is owner-confirmed, 2026-12-11: R4-reader-M confirm (a quarter of the map); docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\"."
           },
           "hold": [],
           "learningPoints": [
             "LP-F-C2"
           ],
-          "learningPointFlag": "As ST-FI-001, for the owner to confirm.",
+          "learningPointFlag": "Chosen by the build (plan 029 round 4), CONFIRMED by the owner 2026-12-11: LP-M1-M2 confirm (LP-F-C2); docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\". Was: As ST-FI-001, for the owner to confirm.",
           "approval": {
             "date": "2026-12-11",
             "by": "the owner",
@@ -364,7 +384,7 @@
           "learningPoints": [
             "LP-F-P3"
           ],
-          "learningPointFlag": "Closest existing point, chosen by the build, for the owner to confirm: LP-F-P3 (read flooded acres and days flooded from the Total Flood Area graph).",
+          "learningPointFlag": "Chosen by the build (plan 029 round 4), CONFIRMED by the owner 2026-12-11: LP-G1-G2 confirm (LP-F-P3); docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\". Was: Closest existing point, chosen by the build, for the owner to confirm: LP-F-P3 (read flooded acres and days flooded from the Total Flood Area graph).",
           "approval": {
             "date": "2026-12-11",
             "by": "the owner",
@@ -386,7 +406,7 @@
           "learningPoints": [
             "LP-F-P3"
           ],
-          "learningPointFlag": "As ST-FI-003, for the owner to confirm.",
+          "learningPointFlag": "Chosen by the build (plan 029 round 4), CONFIRMED by the owner 2026-12-11: LP-G1-G2 confirm (LP-F-P3); docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\". Was: As ST-FI-003, for the owner to confirm.",
           "approval": {
             "date": "2026-12-11",
             "by": "the owner",
@@ -403,13 +423,13 @@
           "reader": {
             "kind": "floods-after-rain-start",
             "delayHours": 12,
-            "why": "The flooded area is at most 1 acre at every hour up to the rain's start hour (FLOOD_STORM_LENGTHS rainStartHour, 24) plus 12, and above 1 acre at some later hour of the series read. 12 hours: below the smallest measured delay (15 hours, A2c's high-level run), so every measured flooding run counts; a run that floods nothing does not."
+            "why": "The flooded area is at most 1 acre at every hour up to the rain's start hour (FLOOD_STORM_LENGTHS rainStartHour, 24) plus 12, and above 1 acre at some later hour of the series read. 12 hours: below the smallest measured delay (15 hours, A2c's high-level run), so every measured flooding run counts; a run that floods nothing does not. The threshold is owner-confirmed, 2026-12-11: R4-reader-G3 confirm (12 hours); docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\"."
           },
           "hold": [],
           "learningPoints": [
             "LP-F-C4"
           ],
-          "learningPointFlag": "Closest existing point, chosen by the build, for the owner to confirm: LP-F-C4 (factors in flooding: the amount, intensity and duration of the rain, permeability, the water table).",
+          "learningPointFlag": "Chosen by the build (plan 029 round 4), CONFIRMED by the owner 2026-12-11: LP-G3 confirm (LP-F-C4); docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 4\". Was: Closest existing point, chosen by the build, for the owner to confirm: LP-F-C4 (factors in flooding: the amount, intensity and duration of the rain, permeability, the water table).",
           "approval": {
             "date": "2026-12-11",
             "by": "the owner",

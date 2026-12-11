@@ -69,7 +69,8 @@ test('round 2: a WITHDRAWN row needs its record, is not checked by IT1-IT13, and
   // withdrawn rows are still not generated, so the table holds IF-4 alone.
   // Plan 029 round 4 (named edit; was IF-4 PROPOSED and the table [IF-4]): IF-4 is WITHDRAWN (the owner: "still a pretty
   // weak triad"); IF-5 to IF-8 are PROPOSED.
-  assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN'], ['IF-4', 'WITHDRAWN'], ['IF-5', 'PROPOSED'], ['IF-6', 'PROPOSED'], ['IF-7', 'PROPOSED'], ['IF-8', 'PROPOSED']]);
+  // Plan 029, "Owner's answers on round 4" (named edit; was IF-5 to IF-8 PROPOSED): the four are APPROVED.
+  assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN'], ['IF-4', 'WITHDRAWN'], ['IF-5', 'APPROVED'], ['IF-6', 'APPROVED'], ['IF-7', 'APPROVED'], ['IF-8', 'APPROVED']]);
   assert.deepEqual(introTableRows(doc).map((r) => r.id), ['IF-5', 'IF-6', 'IF-7', 'IF-8']);
 });
 
@@ -149,10 +150,13 @@ test('round 3/4, IT13 + IT14: ST-F-002 / ST-F-009 / ST-F-032 passes at a1p7 only
 const RULING = "The owner's ruling, docs/plans/2026-12-10-029-intro-triads-investigation.md, section x.";
 const authored4 = () => JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }));
 
-test('round 4: the four proposed rows pass IT1-IT16 on HEAD data; IF-5, IF-6, IF-7 on a1p7, IF-8 on a2p1', () => {
+// Plan 029, "Owner's answers on round 4" (named edit; was "the four proposed rows" and a filter on PROPOSED): the four rows
+// are APPROVED, each with its approval record citing that plan section.
+test('round 4: the four rows (APPROVED by the owner, round 4) pass IT1-IT16 on HEAD data; IF-5, IF-6, IF-7 on a1p7, IF-8 on a2p1', () => {
   const doc = authored4();
   assert.deepEqual(checkIntroTriads(doc), []);
-  const rows = doc.curricula[F].rows.filter((r) => r.status === 'PROPOSED');
+  const rows = doc.curricula[F].rows.filter((r) => r.status === 'APPROVED');
+  for (const r of rows) assert.ok(r.approval.how.includes("Owner's answers on round 4"), r.id);
   assert.deepEqual(rows.map((r) => [r.id, r.signs, scopedPagesOf(r, ctxF)]), [
     ['IF-5', ['ST-FI-001', 'ST-FI-003', 'ST-F-009'], ['a1p7']],
     ['IF-6', ['ST-FI-005', 'ST-F-009', 'ST-FI-001'], ['a1p7']],
