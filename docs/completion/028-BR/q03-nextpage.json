@@ -1,0 +1,141 @@
+{
+ "before": {
+  "triads": false,
+  "triadsRefused": null,
+  "whyNotST1": "no run has been completed yet (plan 007 amendment 11)",
+  "list": null,
+  "whyNotTR1": null
+ },
+ "after": {
+  "statements": [
+   {
+    "seq": 8,
+    "at": 1796943669101,
+    "rung": "a1p1",
+    "kind": "statement",
+    "statementId": "ST-E-001",
+    "presenter": "activity",
+    "words": "A plant needs the right amount of light to make flowers.",
+    "response": null,
+    "supportSeq": 7
+   }
+  ],
+  "supports": [
+   {
+    "seq": 7,
+    "at": 1796943669101,
+    "rung": "a1p1",
+    "kind": "support",
+    "intent": "compare",
+    "target": "ST-E-001",
+    "ladderRung": 6,
+    "source": "rules",
+    "presenter": "activity",
+    "decisionKey": "R-er-card:6"
+   }
+  ],
+  "rejected": [],
+  "dispatched": [],
+  "card": {
+   "statementId": "ST-E-001",
+   "posedSeq": 8,
+   "words": "A plant needs the right amount of light to make flowers.",
+   "mode": "ask",
+   "citing": null,
+   "answered": false,
+   "noRun": false,
+   "runs": [],
+   "points": [
+    5
+   ],
+   "note": null
+  },
+  "decisions": [
+   {
+    "decisionKey": "R-er-card:6",
+    "row": "R-er-card",
+    "situation": "S7",
+    "claim": "ST-E-001",
+    "move": "pose:flood-card",
+    "points": [],
+    "outcome": "delivered",
+    "why": null,
+    "at": 1796943669098,
+    "result": {
+     "ok": true,
+     "form": "card",
+     "supportSeq": 7
+    }
+   }
+  ]
+ },
+ "poseTR1": {
+  "ok": false,
+  "code": "proposal-sign",
+  "reason": "TR-E-01: ST-E-001 is in no statement table of this page (a proposal not entered)"
+ },
+ "errors": [],
+ "status0": {
+  "page": "a1p1",
+  "next": "a1p2",
+  "shown": true,
+  "enabled": true,
+  "blocked": null,
+  "loading": false,
+  "changes": 0
+ },
+ "statusRunning": {
+  "page": "a1p1",
+  "next": "a1p2",
+  "shown": true,
+  "enabled": false,
+  "blocked": "run-open",
+  "loading": false,
+  "changes": 0
+ },
+ "statusPaused": {
+  "page": "a1p1",
+  "next": "a1p2",
+  "shown": true,
+  "enabled": true,
+  "blocked": null,
+  "loading": false,
+  "changes": 0
+ },
+ "statusReset": {
+  "page": "a1p1",
+  "next": "a1p2",
+  "shown": true,
+  "enabled": true,
+  "blocked": null,
+  "loading": false,
+  "changes": 0
+ },
+ "enabled": true,
+ "url": "http://localhost:5428/?sim=evolution-readiness&page=a1p2&drafts=1&statements=1&nextpage=1",
+ "rungs": [
+  "a1p1",
+  "a1p2"
+ ],
+ "statusAfter": {
+  "page": "a1p2",
+  "next": "a1p3",
+  "shown": true,
+  "enabled": true,
+  "blocked": null,
+  "loading": false,
+  "changes": 1
+ },
+ "a10p1": {
+  "pc": {
+   "page": "a10p1",
+   "next": null,
+   "shown": false,
+   "enabled": false,
+   "blocked": "no-next-page",
+   "loading": false,
+   "changes": 0
+  },
+  "btn": 0
+ }
+}

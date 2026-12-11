@@ -168,8 +168,8 @@
     }
   },
   {
-    "id": "a1p1",
-    "title": "1. The Virtual Greenhouse (a1p1; PROVISIONAL)",
+    "id": "a1p3",
+    "title": "1. Evolution: Variation in Plants (a1p3; PROVISIONAL)",
     "sourceActivity": 1,
     "sourcePage": null,
     "embedRef": null,
@@ -178,18 +178,8 @@
     }
   },
   {
-    "id": "a1p2",
-    "title": "1. The Virtual Greenhouse (a1p2; PROVISIONAL)",
-    "sourceActivity": 1,
-    "sourcePage": null,
-    "embedRef": null,
-    "params": {
-      "model": "five-sunlight-three-plants"
-    }
-  },
-  {
-    "id": "a1p3",
-    "title": "1. The Virtual Greenhouse (a1p3; PROVISIONAL)",
+    "id": "a1p4",
+    "title": "1. Evolution: Variation in Plants (a1p4; PROVISIONAL)",
     "sourceActivity": 1,
     "sourcePage": null,
     "embedRef": null,
@@ -198,8 +188,8 @@
     }
   },
   {
-    "id": "a2p1",
-    "title": "2. The Virtual Field (a2p1; PROVISIONAL)",
+    "id": "a2p2",
+    "title": "2. Evolution: Changes over Generations (a2p2; PROVISIONAL)",
     "sourceActivity": 2,
     "sourcePage": null,
     "embedRef": null,
@@ -208,8 +198,8 @@
     }
   },
   {
-    "id": "a2p2",
-    "title": "2. The Virtual Field (a2p2; PROVISIONAL)",
+    "id": "a2p7",
+    "title": "2. Evolution: Changes over Generations (a2p7; PROVISIONAL)",
     "sourceActivity": 2,
     "sourcePage": null,
     "embedRef": null,
@@ -218,18 +208,18 @@
     }
   },
   {
-    "id": "a3p1",
-    "title": "3. Mystery Plant Adaptation (a3p1; PROVISIONAL)",
+    "id": "a3p2",
+    "title": "3. Evolution: Plant Adaptations (a3p2; PROVISIONAL)",
     "sourceActivity": 3,
     "sourcePage": null,
     "embedRef": null,
     "params": {
-      "model": "field-one-plant-one-sunlight"
+      "model": "three-sunlight"
     }
   },
   {
-    "id": "a3p2",
-    "title": "3. Mystery Plant Adaptation (a3p2; PROVISIONAL)",
+    "id": "a3p5",
+    "title": "3. Evolution: Plant Adaptations (a3p5; PROVISIONAL)",
     "sourceActivity": 3,
     "sourcePage": null,
     "embedRef": null,
@@ -238,8 +228,18 @@
     }
   },
   {
-    "id": "a4p1",
-    "title": "4. Changes in the Environment (a4p1; PROVISIONAL)",
+    "id": "a4p2",
+    "title": "4. Evolution: Changes in the Environment (a4p2; PROVISIONAL)",
+    "sourceActivity": 4,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "field-one-plant-one-sunlight"
+    }
+  },
+  {
+    "id": "a4p3",
+    "title": "4. Evolution: Changes in the Environment (a4p3; PROVISIONAL)",
     "sourceActivity": 4,
     "sourcePage": null,
     "embedRef": null,
@@ -248,18 +248,8 @@
     }
   },
   {
-    "id": "a4p2",
-    "title": "4. Changes in the Environment (a4p2; PROVISIONAL)",
-    "sourceActivity": 4,
-    "sourcePage": null,
-    "embedRef": null,
-    "params": {
-      "model": "mountain-sunlight-variation-chart"
-    }
-  },
-  {
-    "id": "a5p1",
-    "title": "5. Mystery Plant Mystery (a5p1; PROVISIONAL)",
+    "id": "a5p2",
+    "title": "5. Evolution: Variation and Inheritance (a5p2; PROVISIONAL)",
     "sourceActivity": 5,
     "sourcePage": null,
     "embedRef": null,
@@ -268,8 +258,8 @@
     }
   },
   {
-    "id": "a5p2",
-    "title": "5. Mystery Plant Mystery (a5p2; PROVISIONAL)",
+    "id": "a5p4",
+    "title": "5. Evolution: Variation and Inheritance (a5p4; PROVISIONAL)",
     "sourceActivity": 5,
     "sourcePage": null,
     "embedRef": null,
@@ -278,8 +268,8 @@
     }
   },
   {
-    "id": "a6p1",
-    "title": "6. The Virtual Ecosystem (a6p1; PROVISIONAL)",
+    "id": "a6p2",
+    "title": "6. Evolution: A Virtual Ecosystem (a6p2; PROVISIONAL)",
     "sourceActivity": 6,
     "sourcePage": null,
     "embedRef": null,
@@ -288,8 +278,8 @@
     }
   },
   {
-    "id": "a6p2",
-    "title": "6. The Virtual Ecosystem (a6p2; PROVISIONAL)",
+    "id": "a6p4",
+    "title": "6. Evolution: A Virtual Ecosystem (a6p4; PROVISIONAL)",
     "sourceActivity": 6,
     "sourcePage": null,
     "embedRef": null,
@@ -298,8 +288,8 @@
     }
   },
   {
-    "id": "a7p1",
-    "title": "7. Variations and Adaptations (a7p1; PROVISIONAL)",
+    "id": "a7p3",
+    "title": "7. Evolution: Variations and Adaptations (a7p3; PROVISIONAL)",
     "sourceActivity": 7,
     "sourcePage": null,
     "embedRef": null,
@@ -308,8 +298,8 @@
     }
   },
   {
-    "id": "a7p2",
-    "title": "7. Variations and Adaptations (a7p2; PROVISIONAL)",
+    "id": "a7p5",
+    "title": "7. Evolution: Variations and Adaptations (a7p5; PROVISIONAL)",
     "sourceActivity": 7,
     "sourcePage": null,
     "embedRef": null,
@@ -318,8 +308,8 @@
     }
   },
   {
-    "id": "a8p1",
-    "title": "8. Natural Selection (a8p1; PROVISIONAL)",
+    "id": "a8p4",
+    "title": "8. Evolution: Natural Selection (a8p4; PROVISIONAL)",
     "sourceActivity": 8,
     "sourcePage": null,
     "embedRef": null,
@@ -328,8 +318,8 @@
     }
   },
   {
-    "id": "a8p2",
-    "title": "8. Natural Selection (a8p2; PROVISIONAL)",
+    "id": "a8p6",
+    "title": "8. Evolution: Natural Selection (a8p6; PROVISIONAL)",
     "sourceActivity": 8,
     "sourcePage": null,
     "embedRef": null,
@@ -338,8 +328,8 @@
     }
   },
   {
-    "id": "a9p1",
-    "title": "9. Predators and Prey (a9p1; PROVISIONAL)",
+    "id": "a9p4",
+    "title": "9. Evolution: Predators and Prey (a9p4; PROVISIONAL)",
     "sourceActivity": 9,
     "sourcePage": null,
     "embedRef": null,
@@ -348,8 +338,8 @@
     }
   },
   {
-    "id": "a9p2",
-    "title": "9. Predators and Prey (a9p2; PROVISIONAL)",
+    "id": "a9p5",
+    "title": "9. Evolution: Predators and Prey (a9p5; PROVISIONAL)",
     "sourceActivity": 9,
     "sourcePage": null,
     "embedRef": null,
@@ -358,8 +348,8 @@
     }
   },
   {
-    "id": "a10p1",
-    "title": "10. Experiment with Ecosystems (a10p1; PROVISIONAL)",
+    "id": "a10p5",
+    "title": "10. Evolution: Experiment with Ecosystems (a10p5; PROVISIONAL)",
     "sourceActivity": 10,
     "sourcePage": null,
     "embedRef": null,
@@ -368,8 +358,18 @@
     }
   },
   {
-    "id": "a10p2",
-    "title": "10. Experiment with Ecosystems (a10p2; PROVISIONAL)",
+    "id": "a10p8",
+    "title": "10. Evolution: Experiment with Ecosystems (a10p8; PROVISIONAL)",
+    "sourceActivity": 10,
+    "sourcePage": null,
+    "embedRef": null,
+    "params": {
+      "model": "super-model-foxes-open"
+    }
+  },
+  {
+    "id": "a10p9",
+    "title": "10. Evolution: Experiment with Ecosystems (a10p9; PROVISIONAL)",
     "sourceActivity": 10,
     "sourcePage": null,
     "embedRef": null,

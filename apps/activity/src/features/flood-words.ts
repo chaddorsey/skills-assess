@@ -38,9 +38,11 @@ import { floodFactsOn } from "./flood-facts";
 import { floodRunChoices } from "./flood-statement";
 import { curriculumFor, resolveSim } from "../curricula/index";
 import { engineFreeFacts } from "../curricula/parts";
-import { mountWordsBox, starterOffer, type WordsBox } from "./words-box";
-import { attachOn, type TitleContext } from "./attach-control";
-import { claimCardsState, mountClaimCards, type ClaimCards } from "./claim-cards";
+import { starterOffer, type WordsBox } from "./words-box";
+import { attachOn } from "./attach-control";
+import type { ClaimCards } from "./claim-cards";
+import { mountClaimWords, titlesOf } from "./claim-words";
+import type { DrawerItem } from "../storyboard/types";
 import { questionOn, questionPlace } from "./question-switch";
 import { scaffoldWording } from "./scaffold-words";
 
@@ -71,6 +73,8 @@ export function mountFloodWords(
   record: EvidenceRecord,
   page: string,
   search: string,
+  // Plan 025, unit SB-D: passed to the claim cards (their "Add to storyboard" button); absent: no button.
+  story: { readonly addToStoryboard?: (item: DrawerItem) => void } = {},
 ): FloodWords | null {
   if (!floodFactsOn(search)) return null;
   // Plan 019, unit A7: decided by the facts member, not by the key (`factsRefused` is already set by mountFloodFacts).
@@ -83,49 +87,36 @@ export function mountFloodWords(
   const vocabulary = adapter.starterVocabulary ?? null;
   const starters = curriculumFor(ctx.sim)?.starters as StarterWording | undefined;
   // Plan 020, unit CL1: with notebook=1 (and every card word shown here), each saved statement becomes a card in the
-  // notebook's "My claims" tab and the box clears (features/claim-cards.ts). The cards are mounted after the box, and
-  // the box's Save reaches them through `cardsRef`. Otherwise (refused: `__hazbot.claimCardsRefused`) the box is as before.
-  const cardState = claimCardsState(search);
-  if ("refused" in cardState && cardState.refused !== null) ctx.debug.claimCardsRefused = cardState.refused;
-  let cardsRef: ClaimCards | null = null;
-  const box = mountWordsBox(ctx, record, page, {
+  // notebook's "My claims" tab and the box clears (features/claim-cards.ts). Otherwise (refused:
+  // `__hazbot.claimCardsRefused`) the box is as before. Plan 020, unit WF3: the box and the cards are mounted by the
+  // common `mountClaimWords` (features/claim-words.ts), lifted unchanged from here; wildfire calls it too.
+  const curriculum = curriculumFor(ctx.sim);
+  const member = curriculum?.questions;
+  const { box, cards: cardsRef } = mountClaimWords(ctx, record, page, search, {
     name: "flood-words",
     words: FLOOD_WORDS,
     runChoices: floodRunChoices,
     starter: starterOffer(vocabulary, starters ?? null, search),
     vocabulary,
     attach: attachOn(search) ? { titles: titlesOf(ctx.sim) } : null,
-    cards: "words" in cardState ? { save: (c) => cardsRef?.save(c) ?? false } : null,
+    activityOf: (p) => member?.pages[p] ?? p,
+    question: questionOn(search) && questionPlace(member, curriculum?.id ?? null, page).kind !== "none",
+    // Plan 021, unit OX2: a question-set entry's words (the student's own, or the curriculum's approved question;
+    // as features/question.ts `questionWords`, not imported so the question module stays loaded on demand), and
+    // the "Earlier questions" words (row W-CQ-earlier, approved: plan 020 unit AP2).
+    questionText: (q) => (q.source === "written" ? q.text : (member?.rows.find((r) => r.activity === q.activity)?.text ?? null)),
+    earlierWord: member ? scaffoldWording("W-CQ-earlier", search, member.wording.rows) : null,
+    // Plan 021, unit OX6 (OX-D8 (b)): "Bring here" on a past card, on the open page only (row W-CQ-bring-here, a
+    // draft: null without drafts=1, and then past cards are as before).
+    // Plan 028, unit FX (the owner's D-fix-open-page = both, 2026-12-10): a curriculum whose question words have no
+    // such row gets null (the control hidden) instead of a throw that stopped every mount after this one (was:
+    // `scaffoldWording(...)` unguarded; Evolution Readiness's a10p1 with notebook=1, docs/completion/028-BR.md).
+    bringWord:
+      member && member.open.includes(page) && member.wording.rows.some((r) => r.id === "W-CQ-bring-here")
+        ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows)
+        : null,
+    ...(story.addToStoryboard ? { addToStoryboard: story.addToStoryboard } : {}),
   });
-  if ("words" in cardState) {
-    const curriculum = curriculumFor(ctx.sim);
-    const member = curriculum?.questions;
-    const boxEl = ctx.surface.thinking.querySelector<HTMLElement>(':scope > [data-testid="flood-words"]');
-    if (boxEl) {
-      cardsRef = mountClaimCards({
-        record,
-        page,
-        search,
-        region: ctx.surface.thinking,
-        box: boxEl,
-        words: cardState.words,
-        boxWords: FLOOD_WORDS,
-        runChoices: floodRunChoices,
-        activityOf: (p) => member?.pages[p] ?? p,
-        question: questionOn(search) && questionPlace(member, curriculum?.id ?? null, page).kind !== "none",
-        attach: attachOn(search) ? { titles: titlesOf(ctx.sim) } : null,
-        // Plan 021, unit OX2: a question-set entry's words (the student's own, or the curriculum's approved question;
-        // as features/question.ts `questionWords`, not imported so the question module stays loaded on demand), and
-        // the "Earlier questions" words (row W-CQ-earlier, approved: plan 020 unit AP2).
-        questionText: (q) => (q.source === "written" ? q.text : (member?.rows.find((r) => r.activity === q.activity)?.text ?? null)),
-        earlierWord: member ? scaffoldWording("W-CQ-earlier", search, member.wording.rows) : null,
-        // Plan 021, unit OX6 (OX-D8 (b)): "Bring here" on a past card, on the open page only (row W-CQ-bring-here, a
-        // draft: null without drafts=1, and then past cards are as before).
-        bringWord: member && member.open.includes(page) ? scaffoldWording("W-CQ-bring-here", search, member.wording.rows) : null,
-        debug: ctx.debug,
-      });
-    }
-  }
 
   const feature: FloodWords = {
     ...box,
@@ -139,18 +130,4 @@ export function mountFloodWords(
     attachments: () => feature.attachments(),
   };
   return feature;
-}
-
-// Plan 019, unit G3b: how the attach control names an item: its page as the saved-runs panel labels it
-// (features/saved-runs.ts `pageLabel`), and a clock time for a run with no completed ordinal.
-function titlesOf(sim: FeatureContext["sim"]): TitleContext {
-  return {
-    sim,
-    pageLabel: (page) => {
-      const p = sim.pages.list.find((x) => x.id === (sim.pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
-      if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
-      return page ?? "";
-    },
-    timeOf: (at) => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-  };
 }

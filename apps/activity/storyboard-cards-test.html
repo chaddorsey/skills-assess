@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Storyboard cards</title>
+    <!-- Plan 025, unit SB-B: a static page of every storyboard card kind and state on fake sources. Dev only (not a
+         build input): `npx vite`, then /storyboard-cards-test.html. -->
+    <style>
+      @font-face {
+        font-family: "Notebook Hand";
+        src: url("/fonts/patrick-hand/PatrickHand-Regular.ttf") format("truetype");
+        font-display: swap;
+      }
+      html { color-scheme: light; }
+      body {
+        margin: 0;
+        padding: 24px 32px 60px;
+        font: 14px/1.4 system-ui, sans-serif;
+        color: #2f2a24;
+        background-color: #fffdf7;
+        background-image:
+          linear-gradient(rgba(86, 134, 189, 0.22) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(86, 134, 189, 0.22) 1px, transparent 1px),
+          linear-gradient(rgba(86, 134, 189, 0.09) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(86, 134, 189, 0.09) 1px, transparent 1px);
+        background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+      }
+      h2 { font: 400 26px/1.2 "Notebook Hand", cursive; margin: 28px 0 10px; }
+      .row { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+      .log { font: 12px/1.4 ui-monospace, monospace; color: #6b6157; white-space: pre-wrap; max-height: 140px; overflow: auto; background: rgba(255,255,255,.8); padding: 6px 8px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/storyboard/cards-test-page.ts"></script>
+  </body>
+</html>

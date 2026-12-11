@@ -688,6 +688,16 @@ test('WF2: the engine draft rows are 3 W-EN-W-* rows (D1-D3; AP2: approved), out
 // Plan 023, unit EC8: the Evolution Readiness wording (a document of its own; flood's tests above are unchanged).
 const evoW = await import('./pedagogy-scaffold-wording.mjs');
 const evoDoc = () => JSON.parse(read(evoW.EVO_AUTHORED));
+// Plan 028, unit AP: the wording rows the owner approved and unit AP marked (docs/completion/028-AP-approved.json,
+// written by scripts/er-028-approved-set.mjs; `storeRow` of every applied row), plus plan 026's W16-film-time.
+const EVO_APPROVED_WORDING = (() => {
+  const ap = JSON.parse(read('docs/completion/028-AP-approved.json'));
+  const ids = new Set(evoW.EVO_LISTS.flatMap(([key]) => evoDoc()[key]).map((r) => r.id));
+  // Plan 028, unit AP2 (named edit; was round 1's rows only): + the wording rows marked from the owner's round-2 answers
+  // (docs/completion/028-AP2-approved.json), each once.
+  const ap2 = JSON.parse(read('docs/completion/028-AP2-approved.json'));
+  return [...new Set(['W16-film-time', ...ap.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow), ...ap2.rows.filter((r) => r.apply === true && ids.has(r.storeRow)).map((r) => r.storeRow)])];
+})();
 
 test('EC8: the Evolution Readiness wording passes its checks, is PROPOSED with every row a draft, and its four outputs are what the generator writes (twice, identical bytes)', () => {
   const d = evoDoc();
@@ -697,8 +707,13 @@ test('EC8: the Evolution Readiness wording passes its checks, is PROPOSED with e
   assert.ok(rows.length > 90);
   // Plan 026, unit S2 (was: every row a draft and no `approvedBy` anywhere): the one row the owner has approved
   // carries the owner's mark (evoOwnerApproval); every other row is a draft with no `approvedBy`.
+  // Plan 028, unit AP (was: the one row W16-film-time): every row of EVO_APPROVED_WORDING (76 rows: W15, W16, W-PW,
+  // W-ST, W-CQ, the five deck controls and the thirteen alt texts carried from approved pictures) carries the owner's mark.
+  // Plan 028, unit AP2 (named edit; was 76): every row but one, the draft alt text of slide a3-1's new photo.
+  assert.equal(EVO_APPROVED_WORDING.length, rows.length - 1);
+  assert.deepEqual(rows.filter((r) => !EVO_APPROVED_WORDING.includes(r.id)).map((r) => r.id), ['W-CX-a3-1-alt']);
   for (const r of rows) {
-    if (r.id === 'W16-film-time') { assert.equal(r.status, 'approved', r.id); assert.equal(evoW.evoOwnerApproval(r), null); }
+    if (EVO_APPROVED_WORDING.includes(r.id)) { assert.equal(r.status, 'approved', r.id); assert.equal(evoW.evoOwnerApproval(r), null); }
     else { assert.equal(r.status, 'draft', r.id); assert.equal(r.approvedBy, undefined, r.id); }
   }
   const a = evoW.buildEvo();
@@ -724,19 +739,24 @@ test('EC8: every student-facing string is within 25 words and 118 characters; th
   assert.equal(lines.length, strings.length);
   // Plan 026, unit S2 (was: every line ends '| draft | |'): the rows the owner has approved, by id; every other row
   // is a draft, and every row's last cell (the owner's) is blank.
-  const APPROVED = ['W16-film-time'];
+  // Plan 028, unit AP (was: ['W16-film-time']): the rows unit AP marked as well.
+  const APPROVED = EVO_APPROVED_WORDING;
   for (const l of lines) assert.ok(l.endsWith(APPROVED.some((id) => l.startsWith(`| ${id} |`)) ? '| approved | |' : '| draft | |'), l.slice(0, 40));
-  assert.deepEqual(evoW.EVO_LISTS.flatMap(([key]) => d[key]).filter((r) => r.status !== 'draft').map((r) => r.id), APPROVED);
+  assert.deepEqual(evoW.EVO_LISTS.flatMap(([key]) => d[key]).filter((r) => r.status !== 'draft').map((r) => r.id).sort(), [...APPROVED].sort());
   const slides = d.contextDecks.reduce((n, deck) => n + deck.slides.length, 0);
   assert.equal(contextSheet.split('\n').filter((l) => l === '- **Owner:**').length, slides);
   assert.equal(/approved by|APPROVED/.test(sheet + contextSheet), false);
 });
 
-test('EC8: one deck per investigation, on its first page, and one for the open pages', () => {
+// Plan 028, unit SQ (was: five decks er-i1 … er-i4 and er-open): one deck per real activity, on its first model page.
+test('EC8: one deck per real activity, on its first model page, re-openable on all of them', () => {
   const d = evoDoc();
   assert.deepEqual(d.contextDecks.map((x) => [x.id, x.kind, x.page, x.question]), [
-    ['er-i1', 'activity', 'a1p1', 'i1'], ['er-i2', 'activity', 'a2p1', 'i2'], ['er-i3', 'activity', 'a6p1', 'i3'], ['er-i4', 'activity', 'a4p1', 'i4'], ['er-open', 'open', 'a10p1', null],
+    ['er-a1', 'activity', 'a1p3', 'a1'], ['er-a2', 'activity', 'a2p2', 'a2'], ['er-a3', 'activity', 'a3p2', 'a3'], ['er-a4', 'activity', 'a4p2', 'a4'],
+    ['er-a5', 'activity', 'a5p2', 'a5'], ['er-a6', 'activity', 'a6p2', 'a6'], ['er-a7', 'activity', 'a7p3', 'a7'], ['er-a8', 'activity', 'a8p4', 'a8'],
+    ['er-a9', 'activity', 'a9p4', 'a9'], ['er-a10', 'activity', 'a10p5', 'a10'],
   ]);
+  assert.deepEqual(d.contextDecks.at(-1).reopenOn, ['a10p5', 'a10p8', 'a10p9']);
 });
 
 test('EC8: the check refuses an approved row, a row over the reading bar, a forbidden word, a missing chip, a missing or misplaced deck, and an unknown slide row', () => {
@@ -752,18 +772,39 @@ test('EC8: the check refuses an approved row, a row over the reading bar, a forb
   assert.match(bad(approve({ sheet: 'docs/completion/no-such-sheet.md', answer: 'row W-ST-legend: a' })), /its sheet docs\/completion\/no-such-sheet.md is not there/);
   // The real sheet names row W16-film-time only: it approves no other row.
   assert.match(bad(approve({ sheet, answer: 'row W-ST-legend: a' })), /its sheet docs\/completion\/026-OWNER-ANSWERS-2026-12-10.md does not name "row W-ST-legend:"/);
-  assert.match(bad((d) => { d.starters[0].status = 'approved'; }), /W-ST-legend: approved with no approvedBy|without the owner's mark: no approvedBy/);
+  // Plan 028, unit AP (was: starters[0] set approved with no approvedBy; W-ST-legend now carries the owner's mark): a
+  // draft row set approved with no approvedBy.
+  assert.match(bad((d) => { d.context.find((r) => r.status === 'draft').status = 'approved'; }), /approved with no approvedBy|without the owner's mark: no approvedBy/);
   assert.match(bad((d) => { d.starters[0].status = 'approved-reuse'; }), /W-ST-legend: status "approved-reuse" is not draft/);
   assert.equal(evoW.evoOwnerApproval(evoDoc().rows.find((r) => r.id === 'W16-film-time')), null);
   assert.match(bad((d) => { const t = Array(27).fill('word').join(' '); d.context[5].text = t; d.context[5].a = `"${t}"`; }), /reading bar \(plan 023 D9\): 27 words/);
   assert.match(bad((d) => { const t = `${'a'.repeat(119)}`; d.prove[1].text = t; d.prove[1].a = `"${t}"`; }), /119 characters/);
   assert.match(bad((d) => { d.prove[0].text = 'Prove me wrong:'; d.prove[0].a = '"Prove me wrong:"'; }), /forbidden word "wrong"/);
   assert.match(bad((d) => { d.questionWords = d.questionWords.filter((r) => r.id !== 'W-CQ-vars-foxes'); }), /chip rows/);
-  assert.match(bad((d) => { d.contextDecks.pop(); }), /0 open decks/);
-  assert.match(bad((d) => { d.contextDecks[2].page = 'a7p1'; }), /is not i3's first page/);
+  // Plan 028 SQ (was /0 open decks/ and "is not i3's first page"): a missing activity deck, a misplaced one, two open decks.
+  assert.match(bad((d) => { d.contextDecks.pop(); }), /0 decks for activity a10; want one/);
+  assert.match(bad((d) => { d.contextDecks[2].page = 'a7p1'; }), /is not a3's first page/);
+  assert.match(bad((d) => { d.contextDecks.push({ ...d.contextDecks[9], id: 'o1', kind: 'open', question: null, page: 'a10p8', reopenOn: [] }, { ...d.contextDecks[9], id: 'o2', kind: 'open', question: null, page: 'a10p9', reopenOn: [] }); }), /2 open decks; want at most one/);
   assert.match(bad((d) => { d.contextDecks[0].slides[0].sentences.push('W-CX-nope'); }), /W-CX-nope is not a context row/);
   assert.match(bad((d) => { d.contextDecks[0].slides.pop(); }), /is shown by no slide/);
-  assert.match(bad((d) => { d.rows[0].text = 'Something else'; }), /text and parts are not what the draft cell holds/);
+  // Plan 028, unit PIC: a slide's picture is a model still on disk under /context/evolution-readiness/, with its own
+  // alt row and no needsPicture; a slide without one names what it needs.
+  // Plan 028 SQ: slide a1-2 (deck 0, slide 1) holds a model still; slide a1-1 (slide 0) one public-domain photo.
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.source = 'clip'; }), /picture source "clip" is neither "model"/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.source = 'open'; }), /i1-1.jpg is said to be open but is not a prepared photo/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.source = 'model'; }), /i1-1-photo.jpg is a photo, not a still of the model/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.images.push('/context/evolution-readiness/i1-1.jpg'); d.contextDecks[0].slides[0].picture.imageSources = ['open', 'model']; }), /an open photo stands alone on its slide/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[0].picture.credit = 'Photo: USDA'; }), /a credit on a picture that needs none/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.imageSources = ['open']; }), /imageSources \["open"\] is not one source/);
+  assert.equal(bad((d) => { d.contextDecks[0].slides[1].picture.imageSources = ['model']; }), '');
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.images = ['/context/evolution-readiness/no-such.jpg']; }), /no-such.jpg is not in apps\/activity\/public/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].picture.images = ['/context/flood/model-gauges.jpg']; }), /is not \/context\/evolution-readiness\/<name>.jpg/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].needsPicture = 'x'; }), /a picture is held, so no needsPicture/);
+  assert.match(bad((d) => { d.contextDecks[0].slides[1].alt = 'W-CX-a1-3-alt'; }), /alt "W-CX-a1-3-alt" is not W-CX-a1-2-alt/);
+  assert.match(bad((d) => { const s = d.contextDecks[0].slides[1]; s.picture = null; delete s.alt; }), /no picture and no needsPicture/);
+  // Plan 028, unit AP (was: d.rows[0], W15-stopped, now approved: the draft-cell rule is for drafts): a draft row.
+  // Plan 028, unit AP2 (named edit; was a draft row of `rows`, none left): the one draft row, W-CX-a3-1-alt.
+  assert.match(bad((d) => { [...d.rows, ...d.context].find((r) => r.status === 'draft').text = 'Something else'; }), /text and parts are not what the draft cell holds/);
 });
 
 test('EC8: flood\'s, wildfire\'s and the common outputs are not among the Evolution Readiness outputs, and build() still returns flood\'s', () => {
@@ -862,4 +903,72 @@ test('AP4: the W-CM rows and W-EN-W-row2-ask-a2p4 approved as drafted, approvedB
   mut((x) => { delete x.changeMyMind[0].approvedBy; }, /W-CM-heading: approved with no approvedBy naming the sheet and the answer/);
   const wmut = (fn, re) => { const x = wdoc(); fn(x); assert.ok(checkWildfireTable(x).some((e) => re.test(e)), String(re)); };
   wmut((x) => { x.engineDrafts[3].text = 'Look at the runs.'; }, /W-EN-W-row2-ask-a2p4: approved text is neither its A cell's words nor words its approvedBy answer quotes/);
+});
+
+// Plan 025, unit SB-G (docs/completion/025-SBG.md): the storyboard's words (W-SB-*), under the document's own key
+// `storyboard`, written to their own table. Round 5 (plan 025, "Owner's decisions review, round 5 (2026-12-10,
+// verbatim)"): every W-SB word of docs/completion/025-SBE.md approved as drafted (SB-Q1 untouched, best guess) and the
+// axis word "Hours" (SB-axis); W-SB-replay-goto, the owner's note's link, is a draft. Every other table unchanged.
+import { STORYBOARD_TS_OUT } from './pedagogy-scaffold-wording.mjs';
+const PLAN_025 = 'docs/plans/2026-12-10-025-feat-storyboard-plan.md';
+test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 025 round 5 but W-SB-replay-goto (a draft); their table is rowLine of each', () => {
+  const d = doc();
+  // Unit SB-G after the merge with SB-R and SB-W (named edit; was 57 rows and only W-SB-replay-goto a draft): five
+  // more drafts, SB-R's W-SB-too-large and SB-W's four wildfire words.
+  // Plan 025, round 6, unit SB-H (named edit; was 62): one more row, the draft W-SB-wf-stopped.
+  assert.equal(d.storyboard.length, 63);
+  const drafts = d.storyboard.filter((r) => r.status === 'draft').map((r) => r.id);
+  // Plan 025, round 6, unit SB-H (named edit; was the six drafts W-SB-replay-goto, W-SB-too-large, W-SB-wf-fastest,
+  // -hours, -length, -sparks): those six are approved as drafted (round 6, "Words: approved as drafted"); none is a
+  // draft now. The one draft is SB-H's new W-SB-wf-stopped "stopped growing" (round 6, WF-peak).
+  // Plan 025, "Owner's answers after round 6 (2026-12-10, verbatim)", unit SB-I (named edit; was ['W-SB-wf-stopped']):
+  // "go with B for wildfire and approve 1&2.", item 1 approves W-SB-wf-stopped as drafted. No storyboard draft is left.
+  assert.deepEqual(drafts, []);
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').text, 'stopped growing');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-stopped').status, 'approved');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-fastest').status, 'approved');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-wf-hours').text, '{h} hours');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-too-large').text, 'That is too big to keep in the storyboard. Make it smaller, then save again.');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-replay-goto').text, 'Go to that page to replay it');
+  assert.equal(d.storyboard.find((r) => r.id === 'W-SB-axis-hours').text, 'Hours');
+  // Every W-SB word SB-E listed, with its words unchanged.
+  const listed = [...read('docs/completion/025-SBE.md').matchAll(/^\| `(W-SB-[a-z0-9-]+)` \| (.+?) \| [a-z-]+\.ts \|$/gm)].map((m) => [m[1], m[2]]);
+  assert.equal(listed.length, 55);
+  for (const [id, text] of listed) assert.equal(d.storyboard.find((r) => r.id === id)?.text, text, id);
+  for (const r of d.storyboard) {
+    if (r.status !== 'approved') continue;
+    assert.equal(r.approvedBy.sheet, PLAN_025, r.id);
+    // Plan 025, "Owner's answers after round 6", unit SB-I (named edit; was the round-5/6 answer for every row):
+    // W-SB-wf-stopped quotes the owner's answer after round 6 and names item 1.
+    if (r.id === 'W-SB-wf-stopped') {
+      assert.ok(r.approvedBy.answer.includes('"go with B for wildfire and approve 1&2."'), r.id);
+      assert.match(r.approvedBy.answer, /Owner's answers after round 6 \(2026-12-10, verbatim\)/, r.id);
+      assert.match(r.approvedBy.answer, /Item 1/, r.id);
+      assert.equal(`"${r.text}"`, r.a, r.id);
+      continue;
+    }
+    assert.ok(r.approvedBy.answer.includes('"Decisions review: answers (untouched items = best guess)"'), r.id);
+    // Plan 025, round 6, unit SB-H (named edit; was round 5 for every row): the six round-6 rows cite round 6.
+    const round6 = ['W-SB-replay-goto', 'W-SB-too-large', 'W-SB-wf-fastest', 'W-SB-wf-hours', 'W-SB-wf-length', 'W-SB-wf-sparks'];
+    assert.match(r.approvedBy.answer, round6.includes(r.id) ? /round 6 \(2026-12-10, verbatim\)/ : /round 5 \(2026-12-10, verbatim\)/, r.id);
+    assert.equal(`"${r.text}"`, r.a, r.id);
+  }
+  for (const list of [d.rows, d.starters, d.notebook, d.claimCards, d.changeMyMind, d.framing]) assert.ok(list.every((r) => !r.id.startsWith('W-SB-')));
+  const ts = read(STORYBOARD_TS_OUT);
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":')), d.storyboard.map(rowLine));
+  for (const f of [TS_OUT, COMMON_TS_OUT, CHANGE_MY_MIND_TS_OUT, d.sheet]) assert.ok(!read(f).includes('W-SB-'), f);
+  assert.equal(build().storyboardTs, ts);
+  assert.deepEqual(checkTable(d), []);
+  const mut = (fn, re) => { const x = doc(); fn(x); assert.ok(checkTable(x).some((e) => re.test(e)), String(re)); };
+  const at = (x, id) => x.storyboard.find((r) => r.id === id);
+  mut((x) => { x.storyboard = {}; }, /storyboard is not a list/);
+  mut((x) => { at(x, 'W-SB-flip').id = 'W-SB-Flip'; }, /row id "W-SB-Flip" is not W-SB-<name>/);
+  mut((x) => { const r = at(x, 'W-SB-flip'); r.status = 'withdrawn'; delete r.approvedBy; r.withdrawn = { answer: 'x', note: 'y' }; }, /W-SB-flip: a storyboard row is withdrawn/);
+  mut((x) => { at(x, 'W-SB-flip').text = 'Turn over'; }, /W-SB-flip: approved text is neither its A or B cell's words nor words its approvedBy answer quotes/);
+  mut((x) => { delete at(x, 'W-SB-flip').approvedBy; }, /W-SB-flip: approved with no approvedBy naming the sheet and the answer/);
+  // Plan 025, round 6, unit SB-H (named edit; was W-SB-replay-goto, a draft then): the draft rule, on a row made a draft.
+  mut((x) => { const r = at(x, 'W-SB-replay-goto'); r.status = 'draft'; delete r.approvedBy; r.text = 'Go there'; }, /W-SB-replay-goto: text and parts are not what the draft cell holds/);
+  mut((x) => { const r = at(x, 'W-SB-flip'); r.parts = ['a']; }, /W-SB-flip: a storyboard row is one line/);
+  mut((x) => { const r = at(x, 'W-SB-flip'); r.a = '"That is wrong."'; r.text = 'That is wrong.'; }, /forbidden word "wrong"/);
+  mut((x) => { x.storyboard.push({ ...x.claimCards[0] }); }, /row id W-CL-claim appears twice|is not W-SB-<name>/);
 });

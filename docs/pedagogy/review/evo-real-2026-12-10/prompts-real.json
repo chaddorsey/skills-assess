@@ -1,0 +1,1775 @@
+{
+  "_about": "Plan 028, unit QD: a catalogue (it decides nothing) of the 21 real model pages of Evolution Readiness: each page's own text blocks verbatim (`texts`, with image markers as in PAGES.md), its numbered instructions and \"Your challenge:\" lines (`instructions`, `challenge`; the same words as in `texts`), its questions verbatim with the choice marked correct, and the Teacher Edition items attached to each question (exemplar, correctExplanation, teacherTip ...) verbatim from TEACHER-EDITION.md. `teacherEditionOther` holds the page's Teacher Edition items that are not attached to one of its questions (window shades, the model embed's tip). Open-response questions have no marked answer; their `exemplar` is the Teacher Edition's. Sources: docs/pedagogy/evolution-readiness/PAGES.md and docs/pedagogy/evolution-readiness/TEACHER-EDITION.md (branch er-teacher).",
+  "pages": [
+    {
+      "page": "a1p3",
+      "locator": "A1P3",
+      "heading": "A1P3 — Growing healthy plants — MODEL five-sunlight-one-plant",
+      "activity": "a1",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "five-sunlight-one-plant",
+      "embeds": [
+        {
+          "ref": "71853-MwInteractive",
+          "label": "model 1",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/five-sunlight-one-plant.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "112997-Embeddable::Xhtml",
+          "text": "It's time to grow plants in the Virtual Greenhouse. The flower boxes below all have different amounts of sunlight. The box at the top has the most light and the box at the bottom has the least light. A healthy plant grows a flower. Unhealthy plants are brown and wilted.\n\nHealthy Plant\nUnhealthy Plant\n\n[image https://er.concord.org/artwork/plants/Leafsize1wflower.jpg]\n[image https://er.concord.org/artwork/plants/wilted_skinny_100.jpg]\n\nInstructions\n\n1. Plant the seeds by clicking on the seed packet button [image https://er.concord.org/artwork/plants/sm_seed10.jpg] and then clicking inside the flower boxes. You can plant seeds wherever you want. There are 20 seeds in the seed packet.\n\n2. Click the Play button [image jres://authoring.concord.org/org/concord/biologica/ui/play.png] to start growing the plants. If the plants do not grow, click the Reset button and try again."
+        },
+        {
+          "ref": "11195-Embeddable::Xhtml",
+          "text": "The flower boxes are labeled A, B, C, D and E.\n\n[image https://er.concord.org/artwork/plants/flowerpotswlabels-sm.jpg]"
+        }
+      ],
+      "instructions": [
+        "Plant the seeds by clicking on the seed packet button [image https://er.concord.org/artwork/plants/sm_seed10.jpg] and then clicking inside the flower boxes. You can plant seeds wherever you want. There are 20 seeds in the seed packet.",
+        "Click the Play button [image jres://authoring.concord.org/org/concord/biologica/ui/play.png] to start growing the plants. If the plants do not grow, click the Reset button and try again."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "257633-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:5303",
+              "kind": "question wrapper",
+              "exemplar": "<img src=\"https://er.concord.org/snapshots/act1-page2.png\" width=\"300\">",
+              "teacherTip": "Student pictures will vary.  Plants with thin leaves (Leaf Size 1) grow to be healthy, flowering plants in the most sunlight."
+            }
+          ]
+        },
+        {
+          "ref": "257634-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "In which flower box does this Mystery Plant grow best?",
+          "choices": [
+            {
+              "text": "A",
+              "correct": true
+            },
+            {
+              "text": "B",
+              "correct": false
+            },
+            {
+              "text": "C",
+              "correct": false
+            },
+            {
+              "text": "D",
+              "correct": false
+            },
+            {
+              "text": "E",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [
+            "A"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5305",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        },
+        {
+          "ref": "257635-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "What happens to plants that are planted in the other flower boxes?",
+          "teacherEdition": [
+            {
+              "item": "te:E:5308",
+              "kind": "question wrapper",
+              "exemplar": "Some plants die (and disappear) if they are planted in the wrong flower box.  If the seed was planted in a flower box adjacent to the “correct” one, it grew, but was brown and wilted.  It did not produce a flower."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5307",
+          "kind": "window shade, discussionPoints",
+          "text": "After students run the model, ask them: Why do you think the plants didn't grow well in some of the flower boxes?",
+          "attachedTo": null
+        },
+        {
+          "item": "te:E:5311",
+          "kind": "question wrapper",
+          "teacherTip": "This is the model of the Virtual Greenhouse. The sun icons on the left-hand side show how much light each flower box receives. The buttons on the right control the model. Healthy plants grow and flower; others are brown and wilted.\n\nClick the Play button to start the model. Use the Pause button to stop it. Click the Reset button to reset the model to its original condition.\n\nClick a seed packet icon and then click in a flower box to plant a seed of that variety. Each seed packet contains 20 seeds. \n\nClick the Play button to start the model and the plants will grow. The bushy plants will only grow and flower in the least amount of light. The thin plants will grow best with the most sunlight. The medium plants will grow best with a medium amount of sunlight.\n\nNote: When students use all the seeds in a packet, the icon will grey out.  Students can get more seeds by Resetting the model.",
+          "attachedTo": {
+            "ref": "71853-MwInteractive",
+            "type": "model embed",
+            "prompt": "model 1 https://d3ocfuftubu79i.cloudfront.net/populations/five-sunlight-one-plant.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a1p4",
+      "locator": "A1P4",
+      "heading": "A1P4 — Flower box challenge — MODEL five-sunlight-three-plants-graph",
+      "activity": "a1",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "five-sunlight-three-plants-graph",
+      "embeds": [
+        {
+          "ref": "71855-MwInteractive",
+          "label": "Flower Pots with Graph",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/five-sunlight-three-plants-graph.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "112998-Embeddable::Xhtml",
+          "text": "Now you have two new types of Mystery Plants with different size leaves. Can you figure out where all three plants grow best? Remember that a healthy plant will flower.\n\nInstructions\n\n1. Plant all the seeds by clicking on the seed packet button [image http://er.concord.org/artwork/plants/sm_seed10.jpg] and then clicking inside the flower boxes. Hint: Try planting each type of seed in different flower boxes.\n\n2. Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again."
+        },
+        {
+          "ref": "11196-Embeddable::Xhtml",
+          "text": "Did you notice that each type of plant grows best in a different flower box? Where does each type of plant grow best?\n\nThe flower boxes are labeled A, B, C, D and E.\n\n[image http://er.concord.org/artwork/plants/flowerpotswlabels-sm.jpg]"
+        }
+      ],
+      "instructions": [
+        "Plant all the seeds by clicking on the seed packet button [image http://er.concord.org/artwork/plants/sm_seed10.jpg] and then clicking inside the flower boxes. Hint: Try planting each type of seed in different flower boxes.",
+        "Click the Play button to start growing the plants. If no plants grow, click the Reset button and try again."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "257636-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:5570",
+              "kind": "question wrapper",
+              "exemplar": "<img src=\"https://er.concord.org/snapshots/act1-page4.png\" width=\"300\">",
+              "teacherTip": "If students aren't seeing the graph, remind them to click the **Make graph** button."
+            }
+          ]
+        },
+        {
+          "ref": "257637-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "[image http://er.concord.org/artwork/plants/Leafsize9wflower.jpg]\n\nIn which flower box does this plant grow best?",
+          "choices": [
+            {
+              "text": "A",
+              "correct": false
+            },
+            {
+              "text": "B",
+              "correct": false
+            },
+            {
+              "text": "C",
+              "correct": false
+            },
+            {
+              "text": "D",
+              "correct": false
+            },
+            {
+              "text": "E",
+              "correct": true
+            }
+          ],
+          "markedCorrect": [
+            "E"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5567",
+              "kind": "question wrapper",
+              "correctExplanation": "This plant will only flower in box E. It will grow in box D but it will be wilted and not produce a flower."
+            }
+          ]
+        },
+        {
+          "ref": "257638-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "[image http://er.concord.org/artwork/plants/Leafsize5wflower.jpg]\n\nIn which flower box does this plant grow best?",
+          "choices": [
+            {
+              "text": "A",
+              "correct": false
+            },
+            {
+              "text": "B",
+              "correct": false
+            },
+            {
+              "text": "C",
+              "correct": true
+            },
+            {
+              "text": "D",
+              "correct": false
+            },
+            {
+              "text": "E",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [
+            "C"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5568",
+              "kind": "question wrapper",
+              "correctExplanation": "This plant will only flower in box C. It will grow in boxes B and D but it will be wilted and not produce a flower."
+            }
+          ]
+        },
+        {
+          "ref": "257639-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "What differences in the plants help them live better in certain flower boxes?",
+          "teacherEdition": [
+            {
+              "item": "te:E:5313",
+              "kind": "question wrapper",
+              "exemplar": "The plants have different size leaves, which helps them grow and flower with more or less sunlight.",
+              "teacherTip": "The differences in leaf size allow plants to get more light in a shady environment or be protected from drying out in a sunny environment."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5310",
+          "kind": "question wrapper",
+          "teacherTip": "This model of the Virtual Greenhouse includes a graph. After the students plant their seeds and run the model, they must click the **Make graph** button to generate the bars on the graph.",
+          "attachedTo": {
+            "ref": "71855-MwInteractive",
+            "type": "model embed",
+            "prompt": "Flower Pots with Graph https://d3ocfuftubu79i.cloudfront.net/populations/five-sunlight-three-plants-graph.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a2p2",
+      "locator": "A2P2",
+      "heading": "A2P2 — Growing seeds in a field — MODEL field-three-plants-breed-true",
+      "activity": "a2",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "field-three-plants-breed-true",
+      "embeds": [
+        {
+          "ref": "71858-MwInteractive",
+          "label": "Field Three Plants",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/field-three-plants-breed-true.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113003-Embeddable::Xhtml",
+          "text": "Let's grow the Mystery Plants outside! The top of the Virtual Field doesn't get much light and the bottom gets a lot of light. The rest of the field is somewhere in the middle.\n\nInstructions\n\n1. Plant the three types of seeds where you think they will grow best. To plant a seed, click one of the seed packet buttons and then click anywhere in the field.\n\n2. Click the Play button [image https://er.concord.org/artwork/plants/play.jpg] to start growing the plants. Experiment until you have figured out which seeds grow best in which location. To run the model again, click the Reset button to clear the field and start over.\n\n3. The graph keeps track of the number of flowering plants of each type. Watch it change as the flowers grow."
+        }
+      ],
+      "instructions": [
+        "Plant the three types of seeds where you think they will grow best. To plant a seed, click one of the seed packet buttons and then click anywhere in the field.",
+        "Click the Play button [image https://er.concord.org/artwork/plants/play.jpg] to start growing the plants. Experiment until you have figured out which seeds grow best in which location. To run the model again, click the Reset button to clear the field and start over.",
+        "The graph keeps track of the number of flowering plants of each type. Watch it change as the flowers grow."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "257644-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:7756",
+              "kind": "question wrapper",
+              "exemplar": "Student pictures will vary. The flowering plants are greener than the plants that are not flowering. The plants that are flowering are in the row that has the best amount of light for that plant.\n<img src=\"https://er.concord.org/snapshots/act2-page2.jpg\" width=\"300\">"
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5505",
+          "kind": "question wrapper",
+          "teacherTip": "This is the model of the Virtual Field. The sun icons on the left-hand side show how much light each row of the field gets. The buttons on the right control the model. Healthy plants of each leaf size will flower in the row where the sunlight is best. \n\n\nClick the **Play** button to start the model. Use the Pause button to stop it.\n\nClick the **Information Tool** and then click on a plant in the model for information about the plant.\n\nClick a **seed packet icon** and then click in the field to plant a seed of that variety. Each seed packet contains 20 seeds. (Click the Play button to start the model and the plants will grow. The bushy plants will only grow and flower in the least amount of light. The thin plants will grow best with the most sunlight. The medium plants will grow best with a medium amount of sunlight.)\n\n**Note**: When students use all the seeds in a packet, the icon will grey out.  Students can get more seeds by Resetting the model.",
+          "attachedTo": {
+            "ref": "71858-MwInteractive",
+            "type": "model embed",
+            "prompt": "Field Three Plants https://d3ocfuftubu79i.cloudfront.net/populations/field-three-plants-breed-true.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a2p7",
+      "locator": "A2P7",
+      "heading": "A2P7 — Variations: Mystery plants — MODEL three-sunlight",
+      "activity": "a2",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "three-sunlight",
+      "embeds": [
+        {
+          "ref": "71859-MwInteractive",
+          "label": "Three pots",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/three-sunlight.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113008-Embeddable::Xhtml",
+          "text": "Let's look at variation in our Mystery Plants. We'll go back to the Virtual Greenhouse for more experiments. There are only three flower boxes this time and you have only one seed in your packet!\n\nInstructions\n\n1. Plant the seed by clicking on the seed packet button and then clicking inside a flower box.\n\n2. Click the Play button [image https://er.concord.org/artwork/plants/play.jpg] to start growing the plant. If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!\n3. Use the Information Tool [image https://er.concord.org/artwork/plants/magglass.jpg] to find out more about the baby plants. Are all the babies the same?\n4. Move wilted baby plants to a better flower box with the [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] button."
+        },
+        {
+          "ref": "11199-Embeddable::Xhtml",
+          "text": "In real life, babies are not exactly the same as their parents.\n\nThe offspring of Mystery Plants are not all the same as their parent plant. Because of variation in the plant's offspring, some of the offspring were able to survive under a different amount of sunlight than the parent plant."
+        }
+      ],
+      "instructions": [
+        "Plant the seed by clicking on the seed packet button and then clicking inside a flower box.",
+        "Click the Play button [image https://er.concord.org/artwork/plants/play.jpg] to start growing the plant. If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!",
+        "Use the Information Tool [image https://er.concord.org/artwork/plants/magglass.jpg] to find out more about the baby plants. Are all the babies the same?",
+        "Move wilted baby plants to a better flower box with the [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] button."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "257651-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:5350",
+              "kind": "question wrapper",
+              "exemplar": "Student pictures should show a total of six flowering plants – four in the middle flower box and one each on the top and bottom flower boxes.  <img src=\"https://er.concord.org/snapshots/act2-page7.png\" width=\"300\">",
+              "teacherTip": "Be sure that students click the Information Tool to learn more about each plant.  The differences are small, but important. Ask students about the offspring plants.  (Answer: There are four Leaf Size 5 plants, 1 Leaf Size 4, and 1 Leaf Size 6.)"
+            }
+          ]
+        },
+        {
+          "ref": "257652-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Were all the Mystery Plant offspring the same as their parents?",
+          "choices": [
+            {
+              "text": "Yes.",
+              "correct": false
+            },
+            {
+              "text": "No",
+              "correct": true
+            },
+            {
+              "text": "I don't know",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [
+            "No"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5352",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        },
+        {
+          "ref": "257653-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "How were some of the offspring Mystery Plants different than their parents?",
+          "teacherEdition": [
+            {
+              "item": "te:E:5353",
+              "kind": "question wrapper",
+              "exemplar": "Some of the offspring were different leaf sizes than the parents.  The parent plant was Leaf Size 5 and most offspring were also Leaf Size 5, but one was a Leaf Size 4, and one was a Leaf Size 6."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5549",
+          "kind": "question wrapper",
+          "teacherTip": "***The flowers in this model produce offspring that vary from the parents.*** This is a new feature of the model. This means that offspring may not all be suited to the flower box they are found in. Make sure your students observe the differences by clicking on the Information Tool and then clicking on each of the plants. \n\nThis model has a new Carry button.\n\nStudents can click the **Carry button** and then click on any plant in the model to carry it to a new location. Have students hold the mouse down as they drag the plant to a different flower box (the roots will be visible now and students should pay attention to the root size and shape!). When they let go of the mouse, the plant will be planted in a new location.",
+          "attachedTo": {
+            "ref": "71859-MwInteractive",
+            "type": "model embed",
+            "prompt": "Three pots https://d3ocfuftubu79i.cloudfront.net/populations/three-sunlight.html"
+          }
+        },
+        {
+          "item": "te:E:6138",
+          "kind": "window shade, discussionPoints",
+          "text": "After students have completed the activity, you may want to have a discussion to review the discovery questions:\n\n**Do all plant and animal “babies” look exactly like their parents? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment?**",
+          "attachedTo": null
+        },
+        {
+          "item": "te:E:5612",
+          "kind": "window shade, teacherTip",
+          "text": "You can review student answers to this activity using the real-time Class Dashboard, which you can find in Class Assignments. You can also provide feedback to students through the dashboard. Students can see your feedback on the last page of the activity by clicking the \"Show All Answers\" button. For more tips on tracking student work, see the <a href=\"https://docs.google.com/document/d/1C_6hiZzdSF_p6edhJeY_q_SvulFEPlawo7OKSaF7E88/edit?usp=sharing\" target=\"blank\"> Class Dashboard Guide</a>.",
+          "attachedTo": null
+        }
+      ]
+    },
+    {
+      "page": "a3p2",
+      "locator": "A3P2",
+      "heading": "A3P2 — The Virtual Greenhouse — MODEL three-sunlight",
+      "activity": "a3",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "three-sunlight",
+      "embeds": [
+        {
+          "ref": "71922-MwInteractive",
+          "label": "The plots one variation",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/three-sunlight.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113095-Embeddable::Xhtml",
+          "text": "You are in the Virtual Greenhouse. Let's start with a parent plant with thin leaves. Remember, plant offspring have variations.\n\nInstructions\n\n1. You have only one seed. Plant the seed by clicking the seed packet button and then clicking inside the flower box where you think it will grow best.\n\n2. Click the Play button to start. If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!\n\n3. Use the Information Tool [image https://er.concord.org/artwork/plants/magglass.jpg] to find out more about the baby plants.\n\n4. Move wilted baby plants to a better flower box with the [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] button."
+        }
+      ],
+      "instructions": [
+        "You have only one seed. Plant the seed by clicking the seed packet button and then clicking inside the flower box where you think it will grow best.",
+        "Click the Play button to start. If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!",
+        "Use the Information Tool [image https://er.concord.org/artwork/plants/magglass.jpg] to find out more about the baby plants.",
+        "Move wilted baby plants to a better flower box with the [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] button."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "257839-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:5579",
+              "kind": "question wrapper",
+              "exemplar": "<img src=\"https://er.concord.org/snapshots/act3-page2.png\" width=\"300\">",
+              "teacherTip": "When students plant a seed in the middle box, it will flower and produce its own seeds. Some of the new plants will flower but others will not. Students can examine the non-flowering plants and move them to different boxes. When the wilted plants are moved to the right box, they will flower."
+            }
+          ]
+        },
+        {
+          "ref": "257840-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "[image https://er.concord.org/artwork/plants/Leafsize2wflower.jpg]\n\nThis is a Leaf Size 2 plant. Will all its offspring plants have the same size leaves?",
+          "choices": [
+            {
+              "text": "Yes",
+              "correct": false
+            },
+            {
+              "text": "No",
+              "correct": true
+            },
+            {
+              "text": "I don't know",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [
+            "No"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5581",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5620",
+          "kind": "question wrapper",
+          "teacherTip": "The flowers in this model produce offspring that vary from the parents. This means that offspring may not all be suited to the flower box they are found in. Make sure your students observe the differences by clicking on the Information Tool and then clicking on each of the plants. \n\nStudents can click the Carry button  and then click on any plant in the model to carry it to a new location (the roots are visible). If unhealthy plants are moved to the correct flower box, they will flower.",
+          "attachedTo": {
+            "ref": "71922-MwInteractive",
+            "type": "model embed",
+            "prompt": "The plots one variation https://d3ocfuftubu79i.cloudfront.net/populations/three-sunlight.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a3p5",
+      "locator": "A3P5",
+      "heading": "A3P5 — Variation Experiment: Can offspring survive in different environments? — MODEL field-one-plant-variation",
+      "activity": "a3",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "field-one-plant-variation",
+      "embeds": [
+        {
+          "ref": "71923-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200922/field-one-plant-variation.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113098-Embeddable::Xhtml",
+          "text": "Now let's go to the Virtual Field and see what happens! The medium leaf plant still grows best in the middle of the field. The medium plant has Size 5 leaves on the bar graph, but remember, it can have offspring with different types of leaves. In this experiment, the parent plant's seeds will scatter. Some may land in an area with a different level of sunlight.\n\nInstructions\n\n1. Plant seeds by clicking the seed packet button and then clicking inside the field. Click the Play button to start. Healthy plants will grow a flower and produce seeds. Then those new seeds will grow into plants. And so on!\n\n2. Watch how the plants in the field change as many seasons go by. You can use the slider to speed up time."
+        }
+      ],
+      "instructions": [
+        "Plant seeds by clicking the seed packet button and then clicking inside the field. Click the Play button to start. Healthy plants will grow a flower and produce seeds. Then those new seeds will grow into plants. And so on!",
+        "Watch how the plants in the field change as many seasons go by. You can use the slider to speed up time."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "257845-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Make a prediction. How many different kinds of plants will be growing in the field after many seasons?",
+          "choices": [
+            {
+              "text": "Just one type of plant.",
+              "correct": false
+            },
+            {
+              "text": "Two types of plants.",
+              "correct": false
+            },
+            {
+              "text": "Many types of plants.",
+              "correct": false
+            }
+          ],
+          "markedCorrect": []
+        },
+        {
+          "ref": "257846-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:5600",
+              "kind": "question wrapper",
+              "exemplar": "<img src=\"https://er.concord.org/snapshots/act3-page5.png\" width=\"300\">",
+              "teacherTip": "If students are having trouble understanding how one type of plant can fill the field, you can share this example. \n\nPlants that are healthy in sunny spots will tend to produce baby plants like themselves—that is, that also grow best in lots of sun. They will also produce some seeds that will grow into adult plants with slightly different leaves that can live under shadier conditions. Plants produce a lot of seeds and seeds can easily spread in the wind, by insects, or in animal droppings! When the seeds land, if they are in the right conditions, they will grow, flower and produce seeds of their own. This next generation of plants may produce seeds capable of growing best in a range of conditions. In the model, if scattered seeds happened to fall in the horizontal strip of field with the right conditions, they will grow and produce seeds."
+            }
+          ]
+        },
+        {
+          "ref": "257847-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "Look at the graph below the model. You only planted one type of flowering plant.\n\nAfter many seasons, how many different types of plants are in the field? How did this happen?",
+          "teacherEdition": [
+            {
+              "item": "te:E:5601",
+              "kind": "question wrapper",
+              "exemplar": "Student answers will vary. Sample responses include the following:\n\nThe ones that survived and are healthy would make seeds. Plants make a lot of seeds. Some of the seeds may scatter to different areas. If those seeds grow into plants with the leaf type needed to live in that amount of sunlight, they will grow and produce more seeds. The cycle will continue. \n\nSometimes the 5's have baby 5's and sometimes there are some 4's and some 6's and if those land in the 4 or 6 zone, they would live and be healthy and flower and have seeds and it would go on. The 4's would have some 3's and some 5's, and so on! The 6's would have some 5's and some 5's, and so on! After a long time, the whole field would be full of flowers!",
+              "teacherTip": "Help students understand the time scale of this model. It takes many seasons to fill the field with flowers! And,  just like real life, the seeds scatter randomly."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5613",
+          "kind": "question wrapper",
+          "teacherTip": "The plants in the Virtual Field produce seeds with variations. The goal of this model is to have your students plant seeds of only one variety of plants and observe the change in plant population over time. There is only one seed packet button. Also notice the speed slider above the model, which speeds up the model. Be sure to point this out to students after they have had a chance to observe the model for a few generations. \n\nIn the model, if scattered seeds happened to fall in the horizontal strip of field with the right conditions, they will grow and produce seeds.",
+          "attachedTo": {
+            "ref": "71923-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200922/field-one-plant-variation.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a4p2",
+      "locator": "A4P2",
+      "heading": "A4P2 — Virtual Field: Same level of sunlight — MODEL field-one-plant-one-sunlight",
+      "activity": "a4",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "field-one-plant-one-sunlight",
+      "embeds": [
+        {
+          "ref": "91803-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200930/field-one-plant-one-sunlight.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113178-Embeddable::Xhtml",
+          "text": "What happens to the Mystery Plants in a field that has the same sunlight all over?\n\nInstructions\n\n1. Click the plant button. Notice that one click plants several seeds in the field. Click the Play button [image https://er.concord.org/artwork/plants/play.jpg] to start growing the plants.\n\n2. When the flowers drop seeds, pause the model, and use the Information Tool [image https://er.concord.org/artwork/plants/magglass.jpg] to learn more about the plants.\n\nYour challenge: Find out why some of the offspring plants are wilted."
+        },
+        {
+          "ref": "11294-Embeddable::Xhtml",
+          "text": "For a population of plants or animals to evolve, it takes many, many years. One particular plant or animal doesn't change. For example, the plant on your teacher's desk does not grow bigger leaves if it needs more sun. It might wilt and die, but some of its seeds might grow into plants with larger leaves and be able to live in the same flowerpot.\n\nIn the Virtual Field model, you planted Leaf Size 5 Plants. The plants grew up, made flowers, and dropped seeds. Most of the offspring grew well in the Virtual Field, but some of the offspring did not grow well in that environment."
+        }
+      ],
+      "instructions": [
+        "Click the plant button. Notice that one click plants several seeds in the field. Click the Play button [image https://er.concord.org/artwork/plants/play.jpg] to start growing the plants.",
+        "When the flowers drop seeds, pause the model, and use the Information Tool [image https://er.concord.org/artwork/plants/magglass.jpg] to learn more about the plants."
+      ],
+      "challenge": [
+        "Your challenge: Find out why some of the offspring plants are wilted."
+      ],
+      "questions": [
+        {
+          "ref": "258010-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "Why did some plants have flowers while others were brown and wilted?",
+          "teacherEdition": [
+            {
+              "item": "te:E:5790",
+              "kind": "question wrapper",
+              "exemplar": "Most plants are Leaf Size 5, which grow best in the “medium” sunlight environment. Because of natural variation in the offspring, some plants are Leaf Size 4 and some are Leaf Size 6. These grow up brown and wilted because the environment does not match their needs."
+            }
+          ]
+        },
+        {
+          "ref": "258011-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "If the environment became shadier, which plant would grow better?",
+          "choices": [
+            {
+              "text": "Offspring with slightly smaller leaves (Leaf Size 4)",
+              "correct": false
+            },
+            {
+              "text": "Offspring with the same size leaves (Leaf Size 5)",
+              "correct": false
+            },
+            {
+              "text": "Offspring with slightly larger leaves (Leaf Size 6)",
+              "correct": true
+            }
+          ],
+          "markedCorrect": [
+            "Offspring with slightly larger leaves (Leaf Size 6)"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5861",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": []
+    },
+    {
+      "page": "a4p3",
+      "locator": "A4P3",
+      "heading": "A4P3 — Experiment: Mountain range — MODEL mountain-sunlight-variation",
+      "activity": "a4",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "mountain-sunlight-variation",
+      "embeds": [
+        {
+          "ref": "71984-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/mountain-sunlight-variation.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113179-Embeddable::Xhtml",
+          "text": "It takes millions of years for a mountain range to form, way too long to see in real life. In this experiment, you will plant Mystery Plants and speed up time to see what happens when mountains form in the middle of the Virtual Field. What will happen to the Mystery Plants as the mountains get higher and higher?\n\nInstructions\n\n1. Click the plant button to plant lots of seeds. Click the Play button [image https://er.concord.org/artwork/plants/play.jpg] to start growing the plants.\n\n2. Click the button for \"Mountain height\" to watch the mountains grow (remember: this would take millions of years in real life)."
+        }
+      ],
+      "instructions": [
+        "Click the plant button to plant lots of seeds. Click the Play button [image https://er.concord.org/artwork/plants/play.jpg] to start growing the plants.",
+        "Click the button for \"Mountain height\" to watch the mountains grow (remember: this would take millions of years in real life)."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "258012-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:5862",
+              "kind": "question wrapper",
+              "exemplar": "<img src=\"https://er.concord.org/snapshots/act4-page3.png\" width=\"300\">",
+              "teacherTip": "Student pictures will vary. There should be a field with high mountains and flowers on both sides. Notice that there is still variation in the plants. Some plants grow up to be brown and wilted."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5863",
+          "kind": "window shade, discussionPoints",
+          "text": "Ask students if they were able to get flowers to grow on both sides of the mountains. If so, how? Discuss the time it would take for adaptation to happen. A population of plants needs time for the variations to grow up and produce enough offspring of their own with similar traits that “fit” the environment.",
+          "attachedTo": null
+        },
+        {
+          "item": "te:E:5878",
+          "kind": "question wrapper",
+          "teacherTip": "This is a model of the Virtual Field with a tall mountain range in the middle. \n\nThe radio buttons to the right of the model allow students to change the mountain height. The graph shows the number of healthy (flowering) plants. Students can use the Information Tool to compare plant leaf size on either side of the mountains and reinforce what they see in the graph. ***Note:*** The plant button in these models scatters several seeds rather than just one seed. \n\nThe graph is key to understanding how the population is changing. When students start the model there is one bar on the graph (Leaf Size 5). As the model runs and students change the height of the mountains, the population of plants will go extinct (if the mountain change is fast) or there will be a change in the population of the plants as they adapt to the new environment (if the mountain change is slow). Spend time as a class interpreting the graph.\n\nYou may want to have students create their own graphs of flowering plants or wilted plants (which are not included in the bar graph). They will need to approximate the numbers.\n\nClick the Play button to start the model. Use the Pause button to stop it.\n\nClick the Information Tool and then click on a plant in the model for information about the plant.\n\nClick the seed packet icon to scatter several seeds at once. \n\nClick the Reset button to reset the model to its original condition.",
+          "attachedTo": {
+            "ref": "71984-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/mountain-sunlight-variation.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a5p2",
+      "locator": "A5P2",
+      "heading": "A5P2 — The Virtual Greenhouse: Experiment — MODEL five-water-three-plants",
+      "activity": "a5",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "five-water-three-plants",
+      "embeds": [
+        {
+          "ref": "91589-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200930/five-water-three-plants.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113393-Embeddable::Xhtml",
+          "text": "It's time to experiment with the new types of Mystery Plants in the Virtual Greenhouse. The flower boxes below all have different amounts of water in their soil. The box on the left has the least amount of water in the soil and the box on the right has the most water. There are three different types of Mystery Plants. Remember, a healthy plant grows a flower.\n\nInstructions\n\n1. Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes. The seed will be the same type of plant as the button. You can plant the seeds wherever you want.\n\n2. Click the Play button to start growing the plants. If the plants do not grow, click the Reset button and try again.\n\n3. Use the Information Tool [image https://er.concord.org/artwork/plants/magglass.jpg] to get more information about a plant. Use the Carry button [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] to move the plants to different flower boxes.\n\nYour challenge: Find out where each plant grows best."
+        },
+        {
+          "ref": "11221-Embeddable::Xhtml",
+          "text": "These new Mystery Plants have the same size leaves, but if you looked closely, you might have noticed that other parts of the plants weren't all the same.\n\n[image https://er.concord.org/artwork/plants/waterpots1to5_small.png]"
+        }
+      ],
+      "instructions": [
+        "Plant the seeds by clicking on a seed packet button and then clicking inside the flower boxes. The seed will be the same type of plant as the button. You can plant the seeds wherever you want.",
+        "Click the Play button to start growing the plants. If the plants do not grow, click the Reset button and try again.",
+        "Use the Information Tool [image https://er.concord.org/artwork/plants/magglass.jpg] to get more information about a plant. Use the Carry button [image https://er.concord.org/artwork/plants/sm_carryplant.jpg] to move the plants to different flower boxes."
+      ],
+      "challenge": [
+        "Your challenge: Find out where each plant grows best."
+      ],
+      "questions": [
+        {
+          "ref": "258474-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "[image http://er.concord.org/artwork/plants/medrootplant.jpg]\n\nWhere did Mystery Plant Y grow best?",
+          "choices": [
+            {
+              "text": "Flower Box 1",
+              "correct": false
+            },
+            {
+              "text": "Flower Box 2",
+              "correct": false
+            },
+            {
+              "text": "Flower Box 3",
+              "correct": true
+            },
+            {
+              "text": "Flower Box 4",
+              "correct": false
+            },
+            {
+              "text": "Flower Box 5",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [
+            "Flower Box 3"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5624",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        },
+        {
+          "ref": "258475-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "[image https://er.concord.org/artwork/plants/widerootplant.jpg]\n\nWhere did Mystery Plant Z grow best?",
+          "choices": [
+            {
+              "text": "Flower Box 1",
+              "correct": false
+            },
+            {
+              "text": "Flower Box 2",
+              "correct": false
+            },
+            {
+              "text": "Flower Box 3",
+              "correct": false
+            },
+            {
+              "text": "Flower Box 4",
+              "correct": false
+            },
+            {
+              "text": "Flower Box 5",
+              "correct": true
+            }
+          ],
+          "markedCorrect": [
+            "Flower Box 5"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5625",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        },
+        {
+          "ref": "258476-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "What differences did you notice between Mystery Plants X, Y and Z?",
+          "teacherEdition": [
+            {
+              "item": "te:E:5626",
+              "kind": "question wrapper",
+              "exemplar": "The size and shape of the roots are different although the leaves and flower colors are the same.",
+              "teacherTip": "Students are asked to determine where each plant grows best.  It may be difficult for some students to keep track of where they planted each seed type, since the plants all look the same \"from above\" – that is, their leaves and flower colors are the same.  If students have trouble remembering where Mystery Plant Y grew best, have them return to the model on the previous page and ask them to plant only Plant Y seeds. After they find out where Plant Y grows best, have them reset the model and try another seed type."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5623",
+          "kind": "question wrapper",
+          "teacherTip": "In the Virtual Greenhouse there are five flower boxes that each receive different amounts of water. Students can plant three different varieties of plants—labeled X, Y, and Z. Each plant is uniquely adapted to grow best in soil containing a certain amount of water. The goal of the model is to have students experiment by planting seeds in the flower boxes and determining where each plant type grows best. A healthy plant will grow and produce a flower. An unhealthy plant will wilt or die. \n\nThe water drop icons on the bottom show how much water each flower box receives. The buttons on the right control the model. The seed buttons are labeled X, Y, and Z to represent three plants that look the same (same leaf size, same flower color), but have different root sizes. The graph shows the number of healthy (flowering) plants of each type.",
+          "attachedTo": {
+            "ref": "91589-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200930/five-water-three-plants.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a5p4",
+      "locator": "A5P4",
+      "heading": "A5P4 — The Virtual Field: Research challenge — MODEL field-water-one-plant-variation",
+      "activity": "a5",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "field-water-one-plant-variation",
+      "embeds": [
+        {
+          "ref": "72148-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200930/field-water-one-plant-variation.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113395-Embeddable::Xhtml",
+          "text": "Scientific research can be expensive. The new Mystery Plant seeds are rare and cost $1 each. Your challenge is to plant Mystery Plants in the Virtual Field and see if they evolve, but you must spend the least amount of money possible!\n\nInstructions\n\n1. Plant seeds by clicking on the seed packet and then clicking inside the field. Take a picture of where you planted the seeds. Click the Play button to start growing the plants. Healthy plants will grow a flower, produce seeds, and then new baby plants!\n\n2. Watch how the plants in the field change as many seasons go by. You can use the slider to speed up time. Watch the graph change as each season goes by.\n\nYour challenge: Spend as little as money as possible to get a field full of plants. Take a picture and notes in your Lab Book about what you observe."
+        }
+      ],
+      "instructions": [
+        "Plant seeds by clicking on the seed packet and then clicking inside the field. Take a picture of where you planted the seeds. Click the Play button to start growing the plants. Healthy plants will grow a flower, produce seeds, and then new baby plants!",
+        "Watch how the plants in the field change as many seasons go by. You can use the slider to speed up time. Watch the graph change as each season goes by."
+      ],
+      "challenge": [
+        "Your challenge: Spend as little as money as possible to get a field full of plants. Take a picture and notes in your Lab Book about what you observe."
+      ],
+      "questions": [
+        {
+          "ref": "258480-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:5633",
+              "kind": "question wrapper",
+              "exemplar": "<img src=\"https://er.concord.org/artwork/plants/rootgraph.png\" width=\"300\">"
+            }
+          ]
+        },
+        {
+          "ref": "258481-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Do all the plants in the field have the same type of roots?",
+          "choices": [
+            {
+              "text": "Yes",
+              "correct": false
+            },
+            {
+              "text": "No",
+              "correct": true
+            }
+          ],
+          "markedCorrect": [
+            "No"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5634",
+              "kind": "question wrapper",
+              "teacherTip": "If students have  trouble with this question, they may not be examining the plants' roots. Remind them to use the Information Tool!"
+            }
+          ]
+        },
+        {
+          "ref": "258482-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "Look at the graph near the model. You only planted one type of flowering plant.\n\nAfter many seasons, how many different types of plants are in the field? How did this happen?",
+          "teacherEdition": [
+            {
+              "item": "te:E:5632",
+              "kind": "question wrapper",
+              "exemplar": "Student answers will vary.  \n\nStudents should describe how they planted one variety of plant and, over time, variation in the plants’ seeds allowed the plants to grow in different environments. Over many generations, the plant population had adapted to live in all the different parts of the field.",
+              "teacherTip": "Help students understand the time scale of this model. It takes many seasons to fill the field with flowers! And,  just like real life, the seeds scatter randomly."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5636",
+          "kind": "question wrapper",
+          "teacherTip": "The  graph included with this model shows the number of healthy plants. The graph is key to understanding how the population is changing. When students start the model there will only be one bar on the graph, but as the model runs there will be more and more types of plants. Due to randomness in variation, each student’s graph will be different. Spend time as a class interpreting the graph.",
+          "attachedTo": {
+            "ref": "72148-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200930/field-water-one-plant-variation.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a6p2",
+      "locator": "A6P2",
+      "heading": "A6P2 — Feeding your rabbit — MODEL rabbit-controllable",
+      "activity": "a6",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "rabbit-controllable",
+      "embeds": [
+        {
+          "ref": "72151-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/rabbit-controllable.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113398-Embeddable::Xhtml",
+          "text": "Just like you, rabbits get hungry. Animals must eat to survive. Rabbits are herbivores, which means they eat plants. Help the rabbit find plants to eat. The graph shows the number of plants growing in the field. As the rabbit eats more plants, the graph will show fewer plants in the field.\n\nInstructions\n\n1. Press play [image https://er.concord.org/artwork/plants/play.jpg]. Use the up, down, left and right arrows to move your rabbit.\n\n2. Your rabbit will eat when you move it over a plant. Watch the slider to see how hungry your rabbit is.\n\n3. When your rabbit is done eating, look at the graph. What happened to the plant population?\n\nYour challenge: Keep your rabbit alive for 30 seconds."
+        }
+      ],
+      "instructions": [
+        "Press play [image https://er.concord.org/artwork/plants/play.jpg]. Use the up, down, left and right arrows to move your rabbit.",
+        "Your rabbit will eat when you move it over a plant. Watch the slider to see how hungry your rabbit is.",
+        "When your rabbit is done eating, look at the graph. What happened to the plant population?"
+      ],
+      "challenge": [
+        "Your challenge: Keep your rabbit alive for 30 seconds."
+      ],
+      "questions": [],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5880",
+          "kind": "question wrapper",
+          "teacherTip": "Make sure you run the model before your students start this activity to ensure that you are familiar with the model and the control buttons. Below are descriptions of the control buttons.\n\nClick the Play button to start the model. Use the Pause button to stop it.\n\nClick the Reset button to reset the model to its original condition.\n\nUse the up, down, left, and right arrows to move the rabbit. \n\nReview the line graph with students.  Students will need to interpret a screenshot of a line graph on page 4, so this is a good opportunity to practice graph interpretation skills.",
+          "attachedTo": {
+            "ref": "72151-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/rabbit-controllable.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a6p4",
+      "locator": "A6P4",
+      "heading": "A6P4 — Competition for resources — MODEL rabbit-controllable-multi",
+      "activity": "a6",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "rabbit-controllable-multi",
+      "embeds": [
+        {
+          "ref": "72152-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/rabbit-controllable-multi.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113400-Embeddable::Xhtml",
+          "text": "An entire population of rabbits will now join your rabbit in the field. All the rabbits in the population are competing for the same food. Will your rabbit find enough plants to survive?\n\nInstructions\n\n1. Press play [image https://er.concord.org/artwork/plants/play.jpg]. Use the up, down, left and right arrows to move your rabbit.\n\n2. Your rabbit will eat when you move it over a plant. Watch the slider to see how hungry your rabbit is.\n\n3. When your rabbit is done eating, look at the graph. What happened to the plant population as more rabbits moved into the field?\n\nYour challenge: Keep your rabbit alive for 100 seconds."
+        }
+      ],
+      "instructions": [
+        "Press play [image https://er.concord.org/artwork/plants/play.jpg]. Use the up, down, left and right arrows to move your rabbit.",
+        "Your rabbit will eat when you move it over a plant. Watch the slider to see how hungry your rabbit is.",
+        "When your rabbit is done eating, look at the graph. What happened to the plant population as more rabbits moved into the field?"
+      ],
+      "challenge": [
+        "Your challenge: Keep your rabbit alive for 100 seconds."
+      ],
+      "questions": [],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5883",
+          "kind": "question wrapper",
+          "teacherTip": "In this model, the user-controlled rabbit is joined by other rabbits in the field.  All rabbits need to eat plants to survive, which means they are all competing for the same resource. The computer-controlled rabbits eat before they get too hungry. **The goal of this model is to keep the user-controlled rabbit alive for 100 seconds.  Students will quickly discover that it is more difficult to find enough food when they are competing with other rabbits.** \n\n* After students run the model, ask if any students were successful at keeping “their” rabbit alive for 100 seconds.  \n* Have them explain their strategy. \n* Ask students what happened to the plants when more rabbits came into the field. Be sure students look at the graph of plants in the field.",
+          "attachedTo": {
+            "ref": "72152-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/rabbit-controllable-multi.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a7p3",
+      "locator": "A7P3",
+      "heading": "A7P3 — Experiment: Rainfall and plant growth — MODEL grass-variation",
+      "activity": "a7",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "grass-variation",
+      "embeds": [
+        {
+          "ref": "72155-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200930/grass-variation.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113406-Embeddable::Xhtml",
+          "text": "The different types of grass in the Virtual Ecosystem need a certain level of water to survive best. There is one type of grass that is adapted to grow well in any level of water. In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain.\n\nInstructions\n\n1. Click the plant button to add grass to the environment. This will add all three types of grass to the field.\n\n2. Press play. Watch the graph to see how the grass population grows.\n\n3. Run the experiment with the next level of rainfall. Click reset. Press play and watch again.\n\n4. Try all three rainfall levels. Make sure to run the model for 20 seconds each time!\n\nYour challenge: Find the grass that grows more than 50 plants with every rainfall level."
+        },
+        {
+          "ref": "11243-Embeddable::Xhtml",
+          "text": "By changing the level of rainfall, you affected the number of plants in the Virtual Ecosystem. Some grass can only survive with lots of water, but other grass can survive with less water. If a change in rainfall lasts a very long time, only certain types of grass will survive and have offspring. The other types will die before they can reproduce. Over time, the population will contain a lot more of one variety of grass than the others.\n\n[image https://er.concord.org/artwork/animals/smallgrassorg.png]\n[image https://er.concord.org/artwork/animals/medgrassorg.png]\n[image https://er.concord.org/artwork/animals/tallgrassorg.png]\n\nGrass A\nGrass B\nGrass C"
+        }
+      ],
+      "instructions": [
+        "Click the plant button to add grass to the environment. This will add all three types of grass to the field.",
+        "Press play. Watch the graph to see how the grass population grows.",
+        "Run the experiment with the next level of rainfall. Click reset. Press play and watch again.",
+        "Try all three rainfall levels. Make sure to run the model for 20 seconds each time!"
+      ],
+      "challenge": [
+        "Your challenge: Find the grass that grows more than 50 plants with every rainfall level."
+      ],
+      "questions": [
+        {
+          "ref": "258491-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Which type of grass grew 50 plants in all levels of rainfall?",
+          "choices": [
+            {
+              "text": "Grass A",
+              "correct": false
+            },
+            {
+              "text": "Grass B",
+              "correct": false
+            },
+            {
+              "text": "Grass C",
+              "correct": true
+            }
+          ],
+          "markedCorrect": [
+            "Grass C"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5772",
+              "kind": "question wrapper",
+              "teacherTip": "If students  have trouble with this question, point them to the graph. They should watch the grass grow under different levels of water and note which grasses (A, B, or C) grow more than 50 plants in each condition."
+            }
+          ]
+        },
+        {
+          "ref": "258492-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Which grass is best adapted to live with the least amount of water?",
+          "choices": [
+            {
+              "text": "Grass A",
+              "correct": false
+            },
+            {
+              "text": "Grass B",
+              "correct": false
+            },
+            {
+              "text": "Grass C",
+              "correct": true
+            }
+          ],
+          "markedCorrect": [
+            "Grass C"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5773",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        },
+        {
+          "ref": "258493-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "How do you think rainfall might affect rabbits living in the field?",
+          "teacherEdition": [
+            {
+              "item": "te:E:5774",
+              "kind": "question wrapper",
+              "exemplar": "Student answers will vary. The rainfall affects the plants and since the rabbits eat the plants, they will be affected.  If there isn’t enough rain, there won’t be enough food for the rabbits.  They will not be able to survive in the field."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": []
+    },
+    {
+      "page": "a7p5",
+      "locator": "A7P5",
+      "heading": "A7P5 — Experiment: Feeding rabbits — MODEL grass-rabbits-variation",
+      "activity": "a7",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "grass-rabbits-variation",
+      "embeds": [
+        {
+          "ref": "94355-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200930/grass-rabbits-variation.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113408-Embeddable::Xhtml",
+          "text": "The rabbits in the Virtual Ecosystem are hungry! It is your job to feed the rabbits and to figure out which type of grass each rabbit likes best.\n\nInstructions\n\n1. Plant Grass A by clicking the Grass A button, then clicking in the environment.\n\n2. Press play. Watch the rabbits. Do all the rabbits eat Grass A?\n\n3. Click reset. Plant a different grass. Watch the rabbits again."
+        },
+        {
+          "ref": "11244-Embeddable::Xhtml",
+          "text": "Run the experiment a few times with different grass.\n\nYour challenge: Find the grass each rabbit likes the best. Then answer the questions below.\n\n[image https://er.concord.org/artwork/animals/smallgrassorg.png]\n[image https://er.concord.org/artwork/animals/medgrassorg.png]\n[image https://er.concord.org/artwork/animals/tallgrassorg.png]\n\nGrass A\nGrass B\nGrass C"
+        }
+      ],
+      "instructions": [
+        "Plant Grass A by clicking the Grass A button, then clicking in the environment.",
+        "Press play. Watch the rabbits. Do all the rabbits eat Grass A?",
+        "Click reset. Plant a different grass. Watch the rabbits again."
+      ],
+      "challenge": [
+        "Your challenge: Find the grass each rabbit likes the best. Then answer the questions below."
+      ],
+      "questions": [
+        {
+          "ref": "258494-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Which type of grass do the small rabbits prefer?",
+          "choices": [
+            {
+              "text": "Grass A",
+              "correct": true
+            },
+            {
+              "text": "Grass B",
+              "correct": false
+            },
+            {
+              "text": "Grass C",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [
+            "Grass A"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5776",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        },
+        {
+          "ref": "258495-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Which type of grass do the medium rabbits prefer?",
+          "choices": [
+            {
+              "text": "Grass A",
+              "correct": false
+            },
+            {
+              "text": "Grass B",
+              "correct": true
+            },
+            {
+              "text": "Grass C",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [
+            "Grass B"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5778",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        },
+        {
+          "ref": "258496-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Which type of grass do the large rabbits prefer?",
+          "choices": [
+            {
+              "text": "Grass A",
+              "correct": false
+            },
+            {
+              "text": "Grass B",
+              "correct": false
+            },
+            {
+              "text": "Grass C",
+              "correct": true
+            }
+          ],
+          "markedCorrect": [
+            "Grass C"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5777",
+              "kind": "question wrapper",
+              "everyFieldEmpty": true
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": []
+    },
+    {
+      "page": "a8p4",
+      "locator": "A8P4",
+      "heading": "A8P4 — Experiment: Building a dam — MODEL dam-plants-rabbits",
+      "activity": "a8",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "dam-plants-rabbits",
+      "embeds": [
+        {
+          "ref": "72186-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/dam-plants-rabbits.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113453-Embeddable::Xhtml",
+          "text": "Water is an important, nonliving part of every ecosystem on Earth. People build dams across rivers for many reasons. For example, a dam can be used to get power from the water. By changing the water flow, a dam can affect the amount of water in an environment. What do you think will happen to the population of rabbits living below the dam if water is blocked from flowing there?\n\nInstructions\n\n1. Click the rabbit button to add a population of rabbits to the Virtual Ecosystem. Click the plant button to add a population of grass.\n\n2. Press play [image https://er.concord.org/artwork/plants/play.jpg]. After a few seconds, press the button to Build Dam.\n\n3. Watch the graphs to see how the number of rabbits changes as the water level changes below the dam. You can pause the model at any time to look at the graphs."
+        },
+        {
+          "ref": "148031-Embeddable::Xhtml",
+          "text": "If you can't see the controls to build a dam, please make your browser window wider or open the model in a separate browser tab [https://d3ocfuftubu79i.cloudfront.net/populations/dam-plants-rabbits.html]."
+        }
+      ],
+      "instructions": [
+        "Click the rabbit button to add a population of rabbits to the Virtual Ecosystem. Click the plant button to add a population of grass.",
+        "Press play [image https://er.concord.org/artwork/plants/play.jpg]. After a few seconds, press the button to Build Dam.",
+        "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam. You can pause the model at any time to look at the graphs."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "258578-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:6117",
+              "kind": "question wrapper",
+              "exemplar": "<img src=\"https://er.concord.org/snapshots/act8-page4.png\" width=\"300\">",
+              "teacherTip": "Over time there is less and less water below the dam. The plant population adapts to the changing water and shifts to favor the taller grass. The bigger rabbits prefer the taller grass. A shift in the grass that can grow in the field means a corresponding shift in the rabbits. Student screenshots may include various populations of rabbits if they did not wait very long after building the dam."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5917",
+          "kind": "question wrapper",
+          "teacherTip": "Make sure you run the model before your students start this activity to ensure that you are familiar with the model and the control buttons. Below are descriptions of the control buttons.\n\nReview the use of these buttons with your students before they run the activity.\n\nClick the Play button to start the model. Use the Pause button to stop it.\n\nClick the Plant button to add three types of grasses to the field.  \n\nClick the Rabbit button to add three types of rabbits to the field.\n\nUse the magnifying glass to get more information about a plant or rabbit.\n \nClick the Reset button to reset the model to its original condition.\n\nAs the class is watching the model run, make sure students notice the difference between the two graphs.  \n\n* Ask: \"What does the top graph show?\" (Answer: The number of rabbits of each type on the TOP of the dam.)  \n* Ask: \"What does the bottom graph show?\" (Answer: The number of rabbits of each type BELOW the dam.)  \n* Ask: \"What is happening to the rabbits below the dam?\"  Students should understand that the lack of water means that only one type of grass can survive.  That type of grass is eaten by only the large rabbit.",
+          "attachedTo": {
+            "ref": "72186-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/dam-plants-rabbits.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a8p6",
+      "locator": "A8P6",
+      "heading": "A8P6 — Experiment: Removing the dam — MODEL dam-plants-rabbits-reverse",
+      "activity": "a8",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "dam-plants-rabbits-reverse",
+      "embeds": [
+        {
+          "ref": "72187-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/dam-plants-rabbits-reverse.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113455-Embeddable::Xhtml",
+          "text": "Sometimes dams do more harm than good to an environment and they are removed. In the next experiment, you will remove the dam.\n\nBefore you run the model, make a prediction: Will the rabbit population in the bottom half of the field change or stay the same if the dam is removed?\n\nInstructions\n\n1. The Virtual Ecosystem below has a dam across the middle. Look at the two graphs to see what types of rabbits live in the top half of the field and the bottom half.\n\n2. Press play [image https://er.concord.org/artwork/plants/play.jpg]. After a few seconds, press the button to Remove the Dam.\n\n3. Watch the graphs to see how the number of rabbits changes as the water level changes below the dam. You can pause the model at any time to look at the graphs."
+        }
+      ],
+      "instructions": [
+        "The Virtual Ecosystem below has a dam across the middle. Look at the two graphs to see what types of rabbits live in the top half of the field and the bottom half.",
+        "Press play [image https://er.concord.org/artwork/plants/play.jpg]. After a few seconds, press the button to Remove the Dam.",
+        "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam. You can pause the model at any time to look at the graphs."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "258582-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:6118",
+              "kind": "question wrapper",
+              "exemplar": "<img src=\"https://er.concord.org/snapshots/act8-page6.png\" width=\"300\">",
+              "teacherTip": "Student predictions will vary. Once the dam is removed, the water level below the dam will change over time.  Different species of plants will be able to survive, and different rabbits that eat the plants will be able to live there."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5925",
+          "kind": "question wrapper",
+          "teacherTip": "* As students are running the model, make sure they are looking at the graphs.  \n* Ask them to pause at Year 25 and tell you how many of each type of rabbit are above and below the dam.  Write these numbers on the board.  They will be different for each student.  \n* Remind them that this is a model and the population will never be perfectly balanced (with exactly equal numbers of each of the three types of rabbits).  \n* Note that in everyone’s model, there are probably more large rabbits below the dam than there are above.  The fact that the population below the dam is shifting from the larger rabbits to all three types of rabbits is more important than the actual numbers.",
+          "attachedTo": {
+            "ref": "72187-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/dam-plants-rabbits-reverse.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a9p4",
+      "locator": "A9P4",
+      "heading": "A9P4 — Hunting for prey — MODEL hawk-controllable",
+      "activity": "a9",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "hawk-controllable",
+      "embeds": [
+        {
+          "ref": "72190-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200922/hawk-controllable.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113461-Embeddable::Xhtml",
+          "text": "You are a hawk and you are hungry! Try to eat as many rabbits as possible. There is a lot of snow in the Virtual Ecosystem, so finding enough food may be difficult. When you start, there will be 10 brown rabbits and 10 white rabbits in the field.\n\nInstructions\n\n1. Press play.\n2. Move the hawk using your mouse. Click on a rabbit to eat it. Catch as many rabbits as you can!\n3. The model will stop when it is time to look at the graph to see how many white and brown rabbits are left in the field. Click the [image https://er.concord.org/artwork/animals/autoscalebutt.png] button next to the graph to make the graph easier to read."
+        }
+      ],
+      "instructions": [
+        "Press play.",
+        "Move the hawk using your mouse. Click on a rabbit to eat it. Catch as many rabbits as you can!",
+        "The model will stop when it is time to look at the graph to see how many white and brown rabbits are left in the field. Click the [image https://er.concord.org/artwork/animals/autoscalebutt.png] button next to the graph to make the graph easier to read."
+      ],
+      "challenge": [],
+      "questions": [
+        {
+          "ref": "258585-ManagedInteractive",
+          "type": "Image Question",
+          "prompt": "(empty)",
+          "teacherEdition": [
+            {
+              "item": "te:E:5998",
+              "kind": "question wrapper",
+              "exemplar": "<img src=\"https://er.concord.org/snapshots/act9-page4.png\" width=\"350\">",
+              "teacherTip": "Students should experience a much easier time catching brown rabbits on a white background. The population graph will reflect the decrease in brown rabbit population."
+            }
+          ]
+        },
+        {
+          "ref": "258586-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Were there more white rabbits or brown rabbits at the end?",
+          "choices": [
+            {
+              "text": "There were more white rabbits.",
+              "correct": true
+            },
+            {
+              "text": "There were more brown rabbits.",
+              "correct": false
+            },
+            {
+              "text": "There were an equal number of rabbits.",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [
+            "There were more white rabbits."
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:5999",
+              "kind": "question wrapper",
+              "correctExplanation": "There should be more white rabbits left at the end. However, some students might try to catch white rabbits instead of brown rabbits and have some success; however, it will be much more difficult!"
+            }
+          ]
+        },
+        {
+          "ref": "258587-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "Why was it more difficult to catch white rabbits?",
+          "teacherEdition": [
+            {
+              "item": "te:E:6000",
+              "kind": "question wrapper",
+              "exemplar": "Student answers may vary. The white rabbits blended into the background environment and were harder to see."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:6019",
+          "kind": "question wrapper",
+          "teacherTip": "This model illustrates protective coloration.  A population of rabbits, with two variations in color, is living in the virtual ecosystem.  The environment is snowy, so the background is white.  White rabbits are thus harder for the hawk to see. They are favored to survive in this environment. \n\nAt the beginning of the experiment, the field is white in a snowy environment.  Note that students must add plants, rabbits, and hawks, then press Play. When students click the rabbit button, both white and brown rabbits are added to the Virtual Ecosystem.",
+          "attachedTo": {
+            "ref": "72190-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200922/hawk-controllable.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a9p5",
+      "locator": "A9P5",
+      "heading": "A9P5 — Hunting in a changing environment — MODEL hawk-rabbit-evolution",
+      "activity": "a9",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "hawk-rabbit-evolution",
+      "embeds": [
+        {
+          "ref": "72192-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/hawk-rabbit-evolution.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113462-Embeddable::Xhtml",
+          "text": "In the snowy Virtual Ecosystem, it was difficult for the hawk to find the white rabbits. White rabbits are adapted to live in the snow. Their color helps them blend in with the environment and hide from predators. Now, there is a population of hawks in the field. They are all hungry!\n\nThe environment is warming up. Watch what happens as there is less snow over time. Think about how the rabbit population will be affected by this change in the environment.\n\nInstructions\n\n1. Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.\n\n2. Press play. In this model, you are not controlling the hawks. They are catching rabbits by themselves!\n\n3. Watch as the field changes from snowy white to brown. You can pause the model at any time to look at the graph.\n4. The model will stop when it is time to look at the graph to see how many white and brown rabbits are left. Click the [image https://er.concord.org/artwork/animals/autoscalebutt.png] button next to the graph to make the graph easier to read."
+        },
+        {
+          "ref": "11237-Embeddable::Xhtml",
+          "text": "Your challenge: Watch the rabbit population change as the environment changes."
+        }
+      ],
+      "instructions": [
+        "Add some grass to the environment by clicking the grass button. Then add rabbits and hawks.",
+        "Press play. In this model, you are not controlling the hawks. They are catching rabbits by themselves!",
+        "Watch as the field changes from snowy white to brown. You can pause the model at any time to look at the graph.",
+        "The model will stop when it is time to look at the graph to see how many white and brown rabbits are left. Click the [image https://er.concord.org/artwork/animals/autoscalebutt.png] button next to the graph to make the graph easier to read."
+      ],
+      "challenge": [
+        "Your challenge: Watch the rabbit population change as the environment changes."
+      ],
+      "questions": [
+        {
+          "ref": "258588-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "Is there an environment where the hawks can find both brown and white rabbits easily?",
+          "choices": [
+            {
+              "text": "Yes",
+              "correct": true
+            },
+            {
+              "text": "No",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [
+            "Yes"
+          ],
+          "teacherEdition": [
+            {
+              "item": "te:E:6009",
+              "kind": "question wrapper",
+              "correctExplanation": "Students should see that half-way through the transition, hawks are able to catch both types of rabbits."
+            }
+          ]
+        },
+        {
+          "ref": "258589-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "What did the environment look like when the hawks were catching both brown and white rabbits?",
+          "teacherEdition": [
+            {
+              "item": "te:E:6010",
+              "kind": "question wrapper",
+              "exemplar": "Hawks were easily able to catch both types of rabbits at the point where there were brown areas as well as some areas with snow on the ground."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:6018",
+          "kind": "question wrapper",
+          "teacherTip": "As the environment changes and becomes drier (browner), neither rabbit has a particular advantage. Brown rabbits can “hide” in the darker parts of the environment, where the white rabbit shows.  White rabbits blend into the white background, where brown rabbits stand out.  The graph shows a relative equilibrium at this point.",
+          "attachedTo": {
+            "ref": "72192-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/hawk-rabbit-evolution.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a10p5",
+      "locator": "A10P5",
+      "heading": "A10P5 — The missing grass experiment — MODEL super-model-no-foxes",
+      "activity": "a10",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "super-model-no-foxes",
+      "embeds": [
+        {
+          "ref": "72195-MwInteractive",
+          "label": "",
+          "url": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200930/super-model-no-foxes.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113470-Embeddable::Xhtml",
+          "text": "Instructions\n\n1. Add grass, rabbits, and hawks to set up a balanced ecosystem [8486b7b3-f699-11e7-aab7-d75913fe2687].\n\n2. Press play [image https://er.concord.org/artwork/plants/play.jpg] to run the model. Watch the model and graph for a few seconds.\n3. Remove the grass from the field using the [image https://er.concord.org/artwork/animals/remove.png] button.\n\n4. Try this experiment a few times!\n\nYour challenge: Run the model and test your hypothesis [8486decc-f699-11e7-aab7-d75913fe2687]!"
+        }
+      ],
+      "instructions": [
+        "Add grass, rabbits, and hawks to set up a balanced ecosystem [8486b7b3-f699-11e7-aab7-d75913fe2687].",
+        "Press play [image https://er.concord.org/artwork/plants/play.jpg] to run the model. Watch the model and graph for a few seconds.",
+        "Remove the grass from the field using the [image https://er.concord.org/artwork/animals/remove.png] button.",
+        "Try this experiment a few times!"
+      ],
+      "challenge": [
+        "Your challenge: Run the model and test your hypothesis [8486decc-f699-11e7-aab7-d75913fe2687]!"
+      ],
+      "questions": [
+        {
+          "ref": "258599-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "What happened to the hawk population when the grass was removed from the Virtual Ecosystem?",
+          "choices": [
+            {
+              "text": "The hawk population increased when there was no grass.",
+              "correct": false
+            },
+            {
+              "text": "The hawk population decreased when there was no grass.",
+              "correct": false
+            },
+            {
+              "text": "The hawk population stayed the same when there was no grass.",
+              "correct": false
+            },
+            {
+              "text": "The hawk population died when there was no grass.",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [],
+          "teacherEdition": [
+            {
+              "item": "te:E:6500",
+              "kind": "question wrapper",
+              "exemplar": "Student answers will vary. Note that occasionally hawks will die while there are still rabbits living in the field. This is due to the random ups and downs within the hawk population, since individual hawks are being born and are dying at different times unrelated to the rabbit population."
+            }
+          ]
+        },
+        {
+          "ref": "258600-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "Why do you think that happened?",
+          "teacherEdition": [
+            {
+              "item": "te:E:6501",
+              "kind": "question wrapper",
+              "exemplar": "Student answers will vary. Students should note that when the grass is removed, rabbits will die because they will have no food supply. Since the rabbits are the food supply for the hawks, the hawks will then die. This is a food chain – changes at the beginning of the chain influence organisms throughout the chain."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5930",
+          "kind": "question wrapper",
+          "teacherTip": "Make sure you run the model before your students start this activity to ensure that you are familiar with the model and the control buttons. Below are descriptions of the control buttons.\n\nClick the Play button to start the model. Use the Pause button to stop it.\n\nUse the magnifying glass to get more information about a plant or animal.\n\nClick the grass button to add grass to the Virtual Field. \n\nClick the rabbit button to add white rabbits to the Virtual Field.\n\nClick the hawk to add a population of hawks.\n\nClick the fox to add a population of foxes.\n\nTo remove a species, click the button the right the species with the red circle and line through it.\n \nClick the Reset button to reset the model to its original condition.",
+          "attachedTo": {
+            "ref": "72195-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://d3ocfuftubu79i.cloudfront.net/populations/version/20200930/super-model-no-foxes.html"
+          }
+        }
+      ]
+    },
+    {
+      "page": "a10p8",
+      "locator": "A10P8",
+      "heading": "A10P8 — The fox experiment — MODEL super-model-foxes-open",
+      "activity": "a10",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "super-model-foxes-open",
+      "embeds": [
+        {
+          "ref": "72196-MwInteractive",
+          "label": "",
+          "url": "https://models-resources.s3.amazonaws.com/populations/version/20200930/super-model-foxes-open.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113473-Embeddable::Xhtml",
+          "text": "Instructions\n\n1. Add grass, rabbits, hawks, and foxes to set up a balanced ecosystem [8486b7b3-f699-11e7-aab7-d75913fe2687].\n\n2. Press play [image https://er.concord.org/artwork/plants/play.jpg] to run the model. Watch the model and the graph.\n\nYour challenge: Determine if both hawks and foxes can survive in the field together."
+        },
+        {
+          "ref": "11487-Embeddable::Xhtml",
+          "text": "[image https://er.concord.org/artwork/animals/iStock_redfoxonwhitebackgrd.jpg]\n\nWhen a new predator population moves into an already balanced ecosystem, the predators that are already living there might have trouble finding food. It is hard to be a predator! In most balanced ecosystems there are many more prey animals than predators."
+        }
+      ],
+      "instructions": [
+        "Add grass, rabbits, hawks, and foxes to set up a balanced ecosystem [8486b7b3-f699-11e7-aab7-d75913fe2687].",
+        "Press play [image https://er.concord.org/artwork/plants/play.jpg] to run the model. Watch the model and the graph."
+      ],
+      "challenge": [
+        "Your challenge: Determine if both hawks and foxes can survive in the field together."
+      ],
+      "questions": [
+        {
+          "ref": "258602-ManagedInteractive",
+          "type": "Multiple Choice",
+          "prompt": "What happened when there were foxes AND hawks in the Virtual Ecosystem?",
+          "choices": [
+            {
+              "text": "The fox population survived and the hawk population died.",
+              "correct": false
+            },
+            {
+              "text": "The hawk population survived and the fox population died.",
+              "correct": false
+            },
+            {
+              "text": "The hawk and the fox populations both survived",
+              "correct": false
+            },
+            {
+              "text": "The hawk and the fox populations both died.",
+              "correct": false
+            }
+          ],
+          "markedCorrect": [],
+          "teacherEdition": [
+            {
+              "item": "te:E:6502",
+              "kind": "question wrapper",
+              "exemplar": "Student answers will vary, since there is randomness built into the model. Most students will likely see the fox population survive and the hawk population die since the foxes have an advantage over the hawks in terms of their ability to catch rabbits."
+            }
+          ]
+        },
+        {
+          "ref": "258603-ManagedInteractive",
+          "type": "Open Response",
+          "prompt": "Why do you think this happened?",
+          "teacherEdition": [
+            {
+              "item": "te:E:6503",
+              "kind": "question wrapper",
+              "exemplar": "Student answers will vary. Students should note that foxes and hawks are both predators, competing for the same prey – rabbits. The addition of a predator to a balanced ecosystem upsets the balance, and in this case, there is not a large enough rabbit population to support both predator populations. One predator population will likely die."
+            }
+          ]
+        }
+      ],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:6504",
+          "kind": "window shade, discussionPoints",
+          "text": "There are two points to be made here. First, there are more prey animals in an ecosystem than predators. If additional predators are introduced, more prey is needed to support them. Second, the fox population has a selective advantage over the hawks. Ask students what kind of advantage the foxes might have over the hawks (answers could be that the foxes are faster or have better eyesight).",
+          "attachedTo": null
+        }
+      ]
+    },
+    {
+      "page": "a10p9",
+      "locator": "A10P9",
+      "heading": "A10P9 — Your own experiment — MODEL super-model-foxes-open",
+      "activity": "a10",
+      "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+      "model": "super-model-foxes-open",
+      "embeds": [
+        {
+          "ref": "72197-MwInteractive",
+          "label": "",
+          "url": "https://models-resources.s3.amazonaws.com/populations/version/20200930/super-model-foxes-open.html"
+        }
+      ],
+      "texts": [
+        {
+          "ref": "113474-Embeddable::Xhtml",
+          "text": "Do you have your own questions about the Virtual Ecosystem? Think about what you would like to test. Play with the model and see what you learn!\n\nInstructions\n\n1. Add plants and animals to the model.\n2. Press play [image https://er.concord.org/artwork/plants/play.jpg] to run the model. To remove a population from the field, use the [image https://er.concord.org/artwork/animals/remove.png] buttons.\n\n3. When you are done experimenting, go on to the next page."
+        }
+      ],
+      "instructions": [
+        "Add plants and animals to the model.",
+        "Press play [image https://er.concord.org/artwork/plants/play.jpg] to run the model. To remove a population from the field, use the [image https://er.concord.org/artwork/animals/remove.png] buttons.",
+        "When you are done experimenting, go on to the next page."
+      ],
+      "challenge": [],
+      "questions": [],
+      "teacherEditionOther": [
+        {
+          "item": "te:E:5943",
+          "kind": "question wrapper **[hidden]**",
+          "teacherTip": "Allow students as much time as possible to explore the model on this page and to run several experiments. Students will need approximately 5 minutes to complete the activity after this point, so watch the clock, and have students move on when there are about 5 minutes left in the class period.",
+          "attachedTo": {
+            "ref": "72197-MwInteractive",
+            "type": "model embed",
+            "prompt": "https://models-resources.s3.amazonaws.com/populations/version/20200930/super-model-foxes-open.html"
+          }
+        }
+      ]
+    }
+  ]
+}

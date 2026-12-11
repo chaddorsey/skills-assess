@@ -6,18 +6,21 @@
 // shape engine/external/rows-situations.ts `SituationsReader` gives.
 import { LAB_SITUATION_ROWS } from "../../curricula/geo-flood-678/situations";
 import { ER_SITUATION_ROWS } from "../../curricula/evolution-readiness/situations";
-import { createErSituationsReader } from "./er-situations-reader";
+import { createErSituationsReader, type ErReaderOptions } from "./er-situations-reader";
 import { createLabSituationsReader } from "./lab-situations-reader";
 import type { SituationsReader } from "./rows-situations";
 
-const READERS: readonly { readonly rows: readonly unknown[]; create(): SituationsReader }[] = [
+// Plan 028, unit SI: `opts` (additive; the Lab's reader ignores it): what the page lets a reader say (the curriculum's
+// wording rows as the page may show them) and whether it shows the question band. Absent: as before.
+const READERS: readonly { readonly rows: readonly unknown[]; create(opts: ErReaderOptions): SituationsReader }[] = [
   // Plan 016 L8's rows for the guided Lab pages (PROPOSED; the Lab face's `drafts` holds "situations").
   { rows: LAB_SITUATION_ROWS, create: () => createLabSituationsReader(LAB_SITUATION_ROWS) },
   // Plan 023, unit EC9 (one row; was the Lab's row alone): Evolution Readiness's row R-er-card (PROPOSED; the face's
   // `drafts` holds "situations").
-  { rows: ER_SITUATION_ROWS, create: () => createErSituationsReader(ER_SITUATION_ROWS) },
+  // Plan 028, unit SI: + the nudges (six more rows, same array), and the page's options.
+  { rows: ER_SITUATION_ROWS, create: (opts) => createErSituationsReader(ER_SITUATION_ROWS, opts) },
 ];
 
-export function situationsReaderFor(rows: unknown): SituationsReader | null {
-  return READERS.find((r) => r.rows === rows)?.create() ?? null;
+export function situationsReaderFor(rows: unknown, opts: ErReaderOptions = {}): SituationsReader | null {
+  return READERS.find((r) => r.rows === rows)?.create(opts) ?? null;
 }

@@ -162,6 +162,10 @@ export interface WordsBoxOptions {
   // restored into it), has no attach control of its own (each card has one), and leaving it does not save (a half-written
   // statement would otherwise become a card). Absent or null: the box is exactly as before.
   readonly cards?: { readonly save: (c: { readonly text: string; readonly evidence: readonly EvidenceRef[]; readonly starter: ThinkingStarter | null }) => boolean } | null;
+  // Plan 020, unit WF3 (wildfire's claim cards; docs/completion/020-WF3.md): false leaves out the run slot (its label and
+  // its list), so a saved version cites no run: wildfire's box has had no run slot since plan 005 amendment 72 (saved runs
+  // are attached instead). Absent or true: the box is exactly as before.
+  readonly runSlot?: boolean;
 }
 
 export interface WordsBox {
@@ -241,11 +245,14 @@ export function mountWordsBox(ctx: Pick<FeatureContext, "surface">, record: Evid
         focusFallback: () => [save],
       })
     : null;
-  set.append(el("label", { for: `${name}-run` }, W.runSlot), runSel, save, status);
+  const runSlot = opts.runSlot !== false;
+  if (runSlot) set.append(el("label", { for: `${name}-run` }, W.runSlot), runSel);
+  set.append(save, status);
   if (control) set.append(control.ask, control.group);
   ctx.surface.thinking.append(set);
 
   function chosenRun(): number | null {
+    if (!runSlot) return null;
     const n = Number(runSel.value);
     return runSel.value !== "" && Number.isInteger(n) ? n : null;
   }

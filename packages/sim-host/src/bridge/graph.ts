@@ -64,7 +64,10 @@ export function setGraphHighlight(reach: ReachIn, spec: GraphHighlightSpec | nul
 
 // What pressing the tab did: "pressed", "already" (the panel was already in
 // the wanted state; nothing pressed), or null (no hook or no tab: not pressed).
-export type GraphTabOutcome = "pressed" | "already" | null;
+// Plan 028, unit GR: or `{refused}`, a simulation's own graph control saying
+// why it will not (Evolution Readiness: `../sims/evolution-readiness/
+// graph-control.ts`); nothing pressed. Wildfire's never gives it.
+export type GraphTabOutcome = "pressed" | "already" | { readonly refused: string } | null;
 
 // `read` is the simulation's graph reader, bound to the frame.
 export function setGraphOpen(reach: ReachIn, read: GraphRead, open: boolean): GraphTabOutcome {

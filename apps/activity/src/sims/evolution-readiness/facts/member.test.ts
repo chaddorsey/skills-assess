@@ -60,9 +60,9 @@ describe('the "er-fold" reading set (plan 023 D6, unit EC7)', () => {
         expect(r.ref.endedSeq).toBeGreaterThan(r.ref.startedSeq);
       }
     }
-    const a2p2 = erStreamFiles().find((f) => f.file === "a2p2-six-young-two-wilted.jsonl")!;
-    const entries = erStreamRecord(a2p2.text, a2p2.page);
-    const [run] = erPage("a2p2", entries, new Map(entries.map((e) => [e.seq, e])));
+    const a2p7 = erStreamFiles().find((f) => f.file === "a2p7-six-young-two-wilted.jsonl")!;
+    const entries = erStreamRecord(a2p7.text, a2p7.page);
+    const [run] = erPage("a2p7", entries, new Map(entries.map((e) => [e.seq, e])));
     expect(run!.places.get("place")).toEqual(["[330,360]", "[330,60]"]);
     expect(run!.global.get("place")).toBe(2);
   });

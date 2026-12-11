@@ -16,15 +16,14 @@
    "locator": "MN-06 Claim (fitness read as size, strength or health)",
    "prevalence": "MN-06: not reported in the sources read, and none is grade 4; for this curriculum's students: no student evidence yet",
    "pages": [
-    "lesson:E:a1p2",
-    "lesson:E:a1p3",
-    "lesson:E:a2p1"
+    "lesson:E:a1p4",
+    "lesson:E:a2p2"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
      "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
-     "experiment": "On a1p2 or a1p3, plant the seed pack with the biggest leaves (leaf size 9) in all five boxes and press play: it flowers only in the box with the least light and dies in the three brightest. On a1p3 press \"Make graph\" and compare its bar with the other two packs' bars, box by box."
+     "experiment": "On a1p4, plant the seed pack with the biggest leaves (leaf size 9) in all five boxes and press play: it flowers only in the box with the least light and dies in the three brightest. On a1p4 press \"Make graph\" and compare its bar with the other two packs' bars, box by box."
     }
    ],
    "author": "i1"
@@ -36,19 +35,18 @@
    "module": "evolution-readiness",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "locator": "section 1a (a1p1 to a1p3, a5p1)",
+   "locator": "section 1a (a1p3 to a1p4, a5p2)",
    "inferred_from": "what five boxes ordered from most to least light (or water) invite a child to expect; no entry of natural-selection.md or inheritance.md states it (the nearest, MN-06, is about the organism, not the place)",
    "prevalence": "not reported in anything read; for this curriculum's students: no student evidence yet",
    "pages": [
-    "lesson:E:a1p2",
-    "lesson:E:a1p3",
-    "lesson:E:a5p1"
+    "lesson:E:a1p4",
+    "lesson:E:a5p2"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
      "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
-     "experiment": "On a1p2 or a1p3, plant all three seed packs in the box with the most light: one pack flowers, one wilts and one dies. On a5p1, plant all three in the wettest box, then use the carry tool to move a wilted plant toward the driest box and watch it get well."
+     "experiment": "On a1p4, plant all three seed packs in the box with the most light: one pack flowers, one wilts and one dies. On a5p2, plant all three in the wettest box, then use the carry tool to move a wilted plant toward the driest box and watch it get well."
     }
    ],
    "author": "i1"
@@ -68,29 +66,30 @@
    "locator": "MN-02 Claim (individuals change within a lifetime); MN-01 Claim (change because of need); MN-03 Claim (a change gained in life)",
    "prevalence": "MN-02: 47% of 42 high-school and college students gave an everyone-changes pattern (Shtulman 2006, as the entry reports it); not grade 4; for this curriculum's students: no student evidence yet",
    "pages": [
-    "lesson:E:a2p2",
+    "lesson:E:a2p7",
     "lesson:E:a3p2",
-    "lesson:E:a5p1",
+    "lesson:E:a3p5",
     "lesson:E:a5p2",
-    "lesson:E:a8p1",
-    "lesson:E:a8p2",
-    "lesson:E:a9p2"
+    "lesson:E:a5p4",
+    "lesson:E:a8p4",
+    "lesson:E:a8p6",
+    "lesson:E:a9p5"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
      "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
-     "experiment": "On a5p1, plant a seed in a box where it wilts; read its root size with the information tool; wait, and read it again; carry it to another box and read it once more. The root size is the same each time; only its health changes."
+     "experiment": "On a5p2, plant a seed in a box where it wilts; read its root size with the information tool; wait, and read it again; carry it to another box and read it once more. The root size is the same each time; only its health changes."
     },
     {
      "sim": "evolution-readiness",
-     "needs": "the information tool on a2p2 and a3p2 and the carry tool on a2p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "a2p2: read a wilted young plant with the information tool, carry it to another flowerbox, and read it again: the leaf size is the same, only its health differs. a3p2: read one wilted plant in spring and again in fall: same leaf size, still wilted."
+     "needs": "the information tool on a2p7 and a3p5 and the carry tool on a2p7; no surface.json entry for evolution-readiness yet",
+     "experiment": "a2p7: read a wilted young plant with the information tool, carry it to another flowerbox, and read it again: the leaf size is the same, only its health differs. a3p5: read one wilted plant in spring and again in fall: same leaf size, still wilted."
     },
     {
      "sim": "evolution-readiness",
-     "needs": "the information tool on one grass plant and the two bar charts on a8p1 and a8p2; the information tool on one rabbit and the two rabbit series on a9p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "On a8p1 the student builds the dam and inspects one grass plant below it in an early and a later year: its roots value stays the same while the bottom chart of plants per root size shifts (on a8p2 the same with the dam removed and the water rising). On a9p2 the student follows one white rabbit with the information tool while the snow melts: its colour stays white, while the graph of white and brown rabbits shifts toward brown; the model also adds rabbits silently, some given the colour that suits the snow, so new brown rabbits are not proof of brown parents"
+     "needs": "the information tool on one grass plant and the two bar charts on a8p4 and a8p6; the information tool on one rabbit and the two rabbit series on a9p5; no surface.json entry for evolution-readiness yet",
+     "experiment": "On a8p4 the student builds the dam and inspects one grass plant below it in an early and a later year: its roots value stays the same while the bottom chart of plants per root size shifts (on a8p6 the same with the dam removed and the water rising). On a9p5 the student follows one white rabbit with the information tool while the snow melts: its colour stays white, while the graph of white and brown rabbits shifts toward brown; the model also adds rabbits silently, some given the colour that suits the snow, so new brown rabbits are not proof of brown parents"
     }
    ],
    "author": "i1"
@@ -102,20 +101,19 @@
    "module": "evolution-readiness",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "locator": "section 1a (a1p1 to a1p3, a5p1)",
+   "locator": "section 1a (a1p3 to a1p4, a5p2)",
    "inferred_from": "the model's three outcomes for a plant (flowers in its own box; alive, wilted and without flowers in the next box; dead farther away: the three rules of upstream interactives/environments/sunlight-flowerboxes.coffee and water-flowerboxes.coffee), where a child's two outcomes are alive and dead; no entry of natural-selection.md or inheritance.md states it",
    "prevalence": "not reported in anything read; for this curriculum's students: no student evidence yet",
    "pages": [
-    "lesson:E:a1p1",
-    "lesson:E:a1p2",
     "lesson:E:a1p3",
-    "lesson:E:a5p1"
+    "lesson:E:a1p4",
+    "lesson:E:a5p2"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
      "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
-     "experiment": "On a1p1, plant seeds in the brightest box and in the box next to it and press play: both sets stay alive, and only the first makes flowers; the second is wilted. On a5p1 the same holds for a box next to the right one, and the bar chart counts only the plants with flowers."
+     "experiment": "On a1p3, plant seeds in the brightest box and in the box next to it and press play: both sets stay alive, and only the first makes flowers; the second is wilted. On a5p2 the same holds for a box next to the right one, and the bar chart counts only the plants with flowers."
     }
    ],
    "author": "i1"
@@ -133,21 +131,22 @@
    "locator": "MN-05 Claim",
    "prevalence": "for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
    "pages": [
-    "lesson:E:a2p2",
+    "lesson:E:a2p7",
     "lesson:E:a3p2",
-    "lesson:E:a5p2",
-    "lesson:E:a7p1"
+    "lesson:E:a3p5",
+    "lesson:E:a5p4",
+    "lesson:E:a7p3"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the information tool on a2p2, a3p2 and a5p2 and the bar chart of a3p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "a2p2: when the six young appear, read each with the information tool: leaf sizes 5, 5, 5, 5, 4 and 6, and two are wilted. a3p2: plant the one seed pack, run several years, and read the bar chart of flowering plants by leaf size: more than one bar. a5p2: read \"Root Size\" of plants in different parts of the field after several years."
+     "needs": "the information tool on a2p7, a3p5 and a5p4 and the bar chart of a3p5; no surface.json entry for evolution-readiness yet",
+     "experiment": "a2p7: when the six young appear, read each with the information tool: leaf sizes 5, 5, 5, 5, 4 and 6, and two are wilted. a3p5: plant the one seed pack, run several years, and read the bar chart of flowering plants by leaf size: more than one bar. a5p4: read \"Root Size\" of plants in different parts of the field after several years."
     },
     {
      "sim": "evolution-readiness",
-     "needs": "the rain-level choice and the bar chart of grass by kind on a7p1; no surface.json entry for evolution-readiness yet",
-     "experiment": "On a7p1 the student plants grass under Medium or Least rain and compares the chart's three bars (Small, Medium, Big); under Most rain the three do equally well, so one run with Most rain cannot refute it"
+     "needs": "the rain-level choice and the bar chart of grass by kind on a7p3; no surface.json entry for evolution-readiness yet",
+     "experiment": "On a7p3 the student plants grass under Medium or Least rain and compares the chart's three bars (Small, Medium, Big); under Most rain the three do equally well, so one run with Most rain cannot refute it"
     }
    ],
    "author": "i2"
@@ -166,21 +165,21 @@
    "locator": "MN-01 Claim; MN-04 Claim",
    "prevalence": "for the grade 4 students of this module: no student evidence yet; see the cited entries for the ages the sources studied",
    "pages": [
-    "lesson:E:a2p2",
+    "lesson:E:a2p7",
     "lesson:E:a3p2",
-    "lesson:E:a4p1",
-    "lesson:E:a4p2"
+    "lesson:E:a3p5",
+    "lesson:E:a4p3"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the scripted six young and the carry tool on a2p2, the information tool on a3p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "a2p2: the two young that differ from the parent appear in the parent's own flowerbox and wilt there; they are healthy only after being carried to another box. a3p2: after a few years use the information tool on wilted young standing among healthy plants: their leaf size is one step off in a direction the spot does not suit. The chance of a changed young is a fixed constant of the model (0.3), the same everywhere in the field."
+     "needs": "the scripted six young and the carry tool on a2p7, the information tool on a3p5; no surface.json entry for evolution-readiness yet",
+     "experiment": "a2p7: the two young that differ from the parent appear in the parent's own flowerbox and wilt there; they are healthy only after being carried to another box. a3p5: after a few years use the information tool on wilted young standing among healthy plants: their leaf size is one step off in a direction the spot does not suit. The chance of a changed young is a fixed constant of the model (0.3), the same everywhere in the field."
     },
     {
      "sim": "evolution-readiness",
-     "needs": "the bar chart of flowering plants by leaf size and the mountain-height setting on a4p1 and a4p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "On a4p1 or a4p2 the student plants the one seed pack (leaf size 5) and leaves the mountains low for several years, then reads the bar chart of flowering plants by leaf size or inspects young plants: other leaf sizes are there before any change, because the chance of a changed young is a fixed 0.21 at every mountain height"
+     "needs": "the bar chart of flowering plants by leaf size and the mountain-height setting on a4p3; no surface.json entry for evolution-readiness yet",
+     "experiment": "On a4p3 the student plants the one seed pack (leaf size 5) and leaves the mountains low for several years, then reads the bar chart of flowering plants by leaf size or inspects young plants: other leaf sizes are there before any change, because the chance of a changed young is a fixed 0.21 at every mountain height"
     }
    ],
    "author": "i2"
@@ -193,17 +192,17 @@
    "literature": [],
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "locator": "page a6p1, a6p2 (activity 6, The Virtual Ecosystem)",
-   "inferred_from": "No literature entry in docs/pedagogy/misconceptions/. A lesson-specific rival to LP-E-C1 drawn from what pages a6p1 and a6p2 show: a hunger bar that climbs again after every meal (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md).",
+   "locator": "page a6p2, a6p4 (activity 6, The Virtual Ecosystem)",
+   "inferred_from": "No literature entry in docs/pedagogy/misconceptions/. A lesson-specific rival to LP-E-C1 drawn from what pages a6p2 and a6p4 show: a hunger bar that climbs again after every meal (docs/sims/evolution-readiness/inputs/model-rules/rabbit-controllable.md).",
    "pages": [
-    "lesson:E:a6p1",
-    "lesson:E:a6p2"
+    "lesson:E:a6p2",
+    "lesson:E:a6p4"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the hunger bar of a6p1 and a6p2 (model state; no surface.json entry for evolution-readiness yet)",
-     "experiment": "On a6p1 or a6p2 the student steers the rabbit to grass, lets it eat, then keeps it away from grass and watches the hunger bar rise again until the food bubble shows"
+     "needs": "the hunger bar of a6p2 and a6p4 (model state; no surface.json entry for evolution-readiness yet)",
+     "experiment": "On a6p2 or a6p4 the student steers the rabbit to grass, lets it eat, then keeps it away from grass and watches the hunger bar rise again until the food bubble shows"
     }
    ],
    "author": "i3"
@@ -220,13 +219,13 @@
    "source": "docs/pedagogy/misconceptions/natural-selection.md",
    "locator": "MN-08 Claim (members of a species work together instead of competing for scarce resources); CINS \"Limited survival\" distractors 5A, 5C, 15A as that entry reports them",
    "pages": [
-    "lesson:E:a6p2"
+    "lesson:E:a6p4"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the plants graph, the hunger bar and the end message of a6p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "On a6p2 the student keeps the steered rabbit alive as a new rabbit joins every 10 s, and watches whether the others leave grass near it, the plants graph and the hunger bar"
+     "needs": "the plants graph, the hunger bar and the end message of a6p4; no surface.json entry for evolution-readiness yet",
+     "experiment": "On a6p4 the student keeps the steered rabbit alive as a new rabbit joins every 10 s, and watches whether the others leave grass near it, the plants graph and the hunger bar"
     }
    ],
    "author": "i3"
@@ -243,13 +242,13 @@
    "source": "docs/pedagogy/misconceptions/natural-selection.md",
    "locator": "MN-06 Claim (the fittest are the strongest, fastest, healthiest or largest)",
    "pages": [
-    "lesson:E:a7p2"
+    "lesson:E:a7p5"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the three grass buttons A, B, C and the three rabbits of a7p2 (no chart and no message on that page); no surface.json entry for evolution-readiness yet",
-     "experiment": "On a7p2 the student plants one kind of grass at a time (button A, then B, then C) and watches which of the three rabbits goes to it; the biggest rabbit eats the tall grass and no other"
+     "needs": "the three grass buttons A, B, C and the three rabbits of a7p5 (no chart and no message on that page); no surface.json entry for evolution-readiness yet",
+     "experiment": "On a7p5 the student plants one kind of grass at a time (button A, then B, then C) and watches which of the three rabbits goes to it; the biggest rabbit eats the tall grass and no other"
     }
    ],
    "author": "i3"
@@ -266,13 +265,13 @@
    "source": "docs/pedagogy/misconceptions/natural-selection.md",
    "locator": "MN-05 Source (CINS 9B, 9C, 16B as that entry reports them: variation is only outward appearance, with no effect on survival)",
    "pages": [
-    "lesson:E:a9p1"
+    "lesson:E:a9p4"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the tally message and the white and brown graph on a9p1; no surface.json entry for evolution-readiness yet",
-     "experiment": "On a9p1 the student hunts as the hawk on snow, trying for white and brown rabbits equally often, over several hunts, and compares the two counts in the model's end message. The model settles a white rabbit's escape by a coin flip (plan 023 BG9), and tops rabbits up silently"
+     "needs": "the tally message and the white and brown graph on a9p4; no surface.json entry for evolution-readiness yet",
+     "experiment": "On a9p4 the student hunts as the hawk on snow, trying for white and brown rabbits equally often, over several hunts, and compares the two counts in the model's end message. The model settles a white rabbit's escape by a coin flip (plan 023 BG9), and tops rabbits up silently"
     }
    ],
    "author": "i3"
@@ -290,18 +289,42 @@
    "source": "docs/pedagogy/misconceptions/natural-selection.md",
    "locator": "MN-08 Claim; MN-09 Claim",
    "pages": [
-    "lesson:E:a9p2",
-    "lesson:E:a10p1",
-    "lesson:E:a10p2"
+    "lesson:E:a9p5",
+    "lesson:E:a10p5",
+    "lesson:E:a10p8",
+    "lesson:E:a10p9"
    ],
    "tested_by": [
     {
      "sim": "evolution-readiness",
-     "needs": "the die-out messages on a9p2 and the remove buttons and series of a10p1 and a10p2; no surface.json entry for evolution-readiness yet",
-     "experiment": "On a9p2 the student adds rabbits with no grass, or hawks with no rabbits, and the model stops with a message that they have all died; on a10p1 or a10p2 the student removes the rabbits and reads the hawk (and fox) series. Hidden rules of these models hold numbers steady in many runs, so a steady graph alone does not tell the idea apart from its rival"
+     "needs": "the die-out messages on a9p5 and the remove buttons and series of a10p5 and a10p8; no surface.json entry for evolution-readiness yet",
+     "experiment": "On a9p5 the student adds rabbits with no grass, or hawks with no rabbits, and the model stops with a message that they have all died; on a10p5 or a10p8 the student removes the rabbits and reads the hawk (and fox) series. Hidden rules of these models hold numbers steady in many runs, so a steady graph alone does not tell the idea apart from its rival"
     }
    ],
    "author": "i4"
+  },
+  {
+   "id": "MC-E-plants-come-back",
+   "text": "A plant that is gone in winter is the same plant that comes back and flowers the next year (our wording)",
+   "origin": "lesson",
+   "module": "evolution-readiness",
+   "basis": "inferred",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P3 \"Mystery plant life cycle\", the answer choice \"The parent plant dies and it grows back in the spring.\" (not the one the real page marks correct: \"The parent plant dies but its offspring grow in the spring.\")",
+   "inferred_from": "our reading of the wrong answer the real page offers (A2P3: \"The parent plant dies and it grows back in the spring.\"), and of the perennial garden plants a child sees come back each year; no entry of natural-selection.md or inheritance.md states it",
+   "prevalence": "not reported in anything read; the real unit offers it as a wrong answer on A2P3; for this curriculum's students: no student evidence yet",
+   "pages": [
+    "lesson:E:a2p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
+     "experiment": "On a2p2, plant seeds in their best rows and run the field through a winter: almost every plant is gone under the snow, and the plants of spring start small where seeds fell."
+    }
+   ],
+   "author": "AP",
+   "entered": "plan 028 unit AP (Claude Opus 5.5), 2026-12-10, from the owner's DEC-prop-e-r1 yes and edit of PROP-E-R1"
   }
  ],
  "edges": [
@@ -394,6 +417,11 @@
    "from": "MC-E-field-keeps-balance",
    "type": "competes-with",
    "to": "K-LP-E-C11"
+  },
+  {
+   "from": "MC-E-plants-come-back",
+   "type": "competes-with",
+   "to": "K-LP-E-C5"
   }
  ]
 }

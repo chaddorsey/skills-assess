@@ -1,0 +1,1107 @@
+{
+ "sections": [
+  {
+   "id": "questions",
+   "title": "The ten central questions (one per real activity)",
+   "what": "questions-evo.json CQ-E-a1 … a10, status proposed. text = what the student reads; the full real question is teacherText. A question shows on its deck's last card only once approved.",
+   "rows": [
+    {
+     "id": "CQ-E-a1",
+     "text": "What do plants need to live?",
+     "context": "Activity a1; pages a1p3, a1p4. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:6313): \"How are plants in deserts and forests alike and how are they different? What do they need to live? How does that relate to why they look different?\". Student form: paraphrase of \"What do they need to live?\".",
+     "recommend": "approve",
+     "flag": "A paraphrase (the owner's 8b form), not the real words; the only one."
+    },
+    {
+     "id": "CQ-E-a2",
+     "text": "Do all plant and animal “babies” look exactly like their parents?",
+     "context": "Activity a2; pages a2p2, a2p7. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:6136): \"Do all plant and animal “babies” look exactly like their parents? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment?\". Student form: verbatim.",
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-a3",
+     "text": "How might differences in the offspring be related to its chances of survival in the same environment?",
+     "context": "Activity a3; pages a3p2, a3p5. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:6315): \"How would you describe variation? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment?\". Student form: verbatim.",
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-a4",
+     "text": "How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?",
+     "context": "Activity a4; pages a4p2, a4p3. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:6137): \"How might differences in offspring be related to the offspring's chances of survival when there is a big change in the environment?\". Student form: verbatim.",
+     "recommend": "approve",
+     "flag": "The full real question, 131 characters: over the 118-character reading bar, passed by the owner's exception (plan 028 section 8b). Confirm."
+    },
+    {
+     "id": "CQ-E-a5",
+     "text": "Are there ways that plants or animals can be different that you cannot easily see?",
+     "context": "Activity a5; pages a5p2, a5p4. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:6317): \"Do all plant and animal \"babies\" look exactly like their parents? How might differences in the offspring be related to its chances of survival in the same environment? In a different environment? Are there ways that plants or animals can be different that you cannot easily see?\". Student form: verbatim.",
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-a6",
+     "text": "What is an ecosystem? What does \"competition for resources\" mean?",
+     "context": "Activity a6; pages a6p2, a6p4. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:5884): \"What is an ecosystem? What does \"competition for resources\" mean?\". Student form: verbatim.",
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-a7",
+     "text": "How does a change in the environment affect the different plants and animals living in that environment?",
+     "context": "Activity a7; pages a7p3, a7p5. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:6319): \"How does a change in the environment affect the different plants and animals living in that environment?\". Student form: verbatim.",
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-a8",
+     "text": "What does \"natural selection\" mean? How can a population shift when the environment changes?",
+     "context": "Activity a8; pages a8p4, a8p6. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:5918): \"What does \"natural selection\" mean? How can a population shift when the environment changes?\". Student form: verbatim.",
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-a9",
+     "text": "What adaptation helps the rabbits avoid being eaten by predators?",
+     "context": "Activity a9; pages a9p4, a9p5. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:6321): \"What adaptation helps the rabbits avoid being eaten by predators?\". Student form: verbatim.",
+     "recommend": "approve"
+    },
+    {
+     "id": "CQ-E-a10",
+     "text": "How can changes in an ecosystem cause plants and animals to evolve?",
+     "context": "Activity a10; pages a10p5. Full real question (teacherText, verbatim, docs/pedagogy/evolution-readiness/TEACHER-EDITION.md te:E:5931): \"How can changes in an ecosystem cause plants and animals to evolve?\". Student form: verbatim.",
+     "recommend": "approve; decide a10p8",
+     "flag": "Carried by a10p5 only; the open pages a10p8 and a10p9 let the student write or choose a question. Real a10p8 has a fixed challenge (hawks and foxes together): should a10p8 rather carry CQ-E-a10 and only a10p9 be open?"
+    }
+   ]
+  },
+  {
+   "id": "er-a1",
+   "title": "Deck er-a1 (activity a1, page a1p3)",
+   "what": "Re-opens on a1p3, a1p4; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a1-1-title",
+     "text": "Studying the natural world",
+     "context": "Deck er-a1 slide 1 (a1-1), title; verbatim A1P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-1-s1",
+     "text": "Have you ever wondered about the different plants and animals living all around you?",
+     "context": "Deck er-a1 slide 1 (a1-1), sentence; verbatim A1P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-1-s2",
+     "text": "In this activity, you will investigate Mystery Plants in the Virtual Greenhouse.",
+     "context": "Deck er-a1 slide 1 (a1-1), sentence; verbatim A1P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-1-alt",
+     "text": "A photo of a large greenhouse full of yellow flowers.",
+     "context": "Deck er-a1 slide 1 (a1-1), alt text; ours PH-i1-1-1 (USDA, public domain).",
+     "recommend": "approve",
+     "flag": "New: alt text of a public-domain photo, drafted by unit SQ from unit MEDIA's description."
+    },
+    {
+     "id": "W-CX-a1-2-title",
+     "text": "Growing healthy plants",
+     "context": "Deck er-a1 slide 2 (a1-2), title; verbatim A1P3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-2-s1",
+     "text": "The box at the top has the most light and the box at the bottom has the least light.",
+     "context": "Deck er-a1 slide 2 (a1-2), sentence; verbatim A1P3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-2-s2",
+     "text": "A healthy plant grows a flower. Unhealthy plants are brown and wilted.",
+     "context": "Deck er-a1 slide 2 (a1-2), sentence; verbatim A1P3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-2-alt",
+     "text": "Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom.",
+     "context": "Deck er-a1 slide 2 (a1-2), alt text; ours W-CX-i1-1-alt; was W-CX-i1-1-alt.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-3-title",
+     "text": "Flower box challenge",
+     "context": "Deck er-a1 slide 3 (a1-3), title; verbatim A1P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-3-s1",
+     "text": "Now you have two new types of Mystery Plants with different size leaves.",
+     "context": "Deck er-a1 slide 3 (a1-3), sentence; verbatim A1P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-3-s2",
+     "text": "Can you figure out where all three plants grow best?",
+     "context": "Deck er-a1 slide 3 (a1-3), sentence; verbatim A1P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a1-3-alt",
+     "text": "Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset.",
+     "context": "Deck er-a1 slide 3 (a1-3), alt text; ours W-CX-i1-2-alt; was W-CX-i1-2-alt.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "er-a2",
+   "title": "Deck er-a2 (activity a2, page a2p2)",
+   "what": "Re-opens on a2p2, a2p7; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a2-1-title",
+     "text": "Studying plants in a field",
+     "context": "Deck er-a2 slide 1 (a2-1), title; verbatim A2P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a2-1-s1",
+     "text": "In this activity, you will grow Mystery Plants in the Virtual Field.",
+     "context": "Deck er-a2 slide 1 (a2-1), sentence; verbatim A2P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a2-1-s2",
+     "text": "Mystery Plants can only live where the environment is right for them.",
+     "context": "Deck er-a2 slide 1 (a2-1), sentence; verbatim A2P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a2-1-picture",
+     "text": "(no picture)",
+     "context": "Owed: An empty Virtual Field (model field-three-plants-breed-true) before any seed is planted, or the real page's picture of a student watering a plant (pl_34_maria_watering_plant.png, not held).",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    },
+    {
+     "id": "W-CX-a2-2-title",
+     "text": "Growing seeds in a field",
+     "context": "Deck er-a2 slide 2 (a2-2), title; verbatim A2P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a2-2-s1",
+     "text": "The top of the Virtual Field doesn't get much light and the bottom gets a lot of light.",
+     "context": "Deck er-a2 slide 2 (a2-2), sentence; verbatim A2P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a2-2-s2",
+     "text": "Plant the three types of seeds where you think they will grow best.",
+     "context": "Deck er-a2 slide 2 (a2-2), sentence; verbatim A2P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a2-2-alt",
+     "text": "A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field.",
+     "context": "Deck er-a2 slide 2 (a2-2), alt text; ours W-CX-i2-1-alt; was W-CX-i2-1-alt.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a2-3-title",
+     "text": "Variations: Mystery plants",
+     "context": "Deck er-a2 slide 3 (a2-3), title; verbatim A2P7.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a2-3-s1",
+     "text": "Let's look at variation in our Mystery Plants.",
+     "context": "Deck er-a2 slide 3 (a2-3), sentence; verbatim A2P7.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a2-3-s2",
+     "text": "There are only three flower boxes this time and you have only one seed in your packet!",
+     "context": "Deck er-a2 slide 3 (a2-3), sentence; verbatim A2P7.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a2-3-picture",
+     "text": "(no picture)",
+     "context": "Owed: The three-sunlight model at its start: three flower boxes, each with its own sun, and one seed packet. No existing still shows this model.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    }
+   ]
+  },
+  {
+   "id": "er-a3",
+   "title": "Deck er-a3 (activity a3, page a3p2)",
+   "what": "Re-opens on a3p2, a3p5; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a3-1-title",
+     "text": "Plants have variations",
+     "context": "Deck er-a3 slide 1 (a3-1), title; verbatim A3P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a3-1-s1",
+     "text": "Some baby plants look like the parent plant and some look a little bit different.",
+     "context": "Deck er-a3 slide 1 (a3-1), sentence; verbatim A3P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a3-1-s2",
+     "text": "Variations in size of leaves mean that the offspring can live with different amounts of sunlight.",
+     "context": "Deck er-a3 slide 1 (a3-1), sentence; verbatim A3P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a3-1-picture",
+     "text": "(no picture)",
+     "context": "Owed: A parent plant and its young with different leaf sizes (the real page shows a student looking at a garden, pl_34_observe_garden.png, not held).",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    },
+    {
+     "id": "W-CX-a3-2-title",
+     "text": "The Virtual Greenhouse",
+     "context": "Deck er-a3 slide 2 (a3-2), title; verbatim A3P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a3-2-s1",
+     "text": "Let's start with a parent plant with thin leaves.",
+     "context": "Deck er-a3 slide 2 (a3-2), sentence; verbatim A3P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a3-2-s2",
+     "text": "If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!",
+     "context": "Deck er-a3 slide 2 (a3-2), sentence; verbatim A3P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a3-2-picture",
+     "text": "(no picture)",
+     "context": "Owed: The three-sunlight model (new page a3p2; no old page held a still of it): three flower boxes and one seed packet.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    },
+    {
+     "id": "W-CX-a3-3-title",
+     "text": "Variation Experiment",
+     "context": "Deck er-a3 slide 3 (a3-3), title; verbatim A3P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a3-3-s1",
+     "text": "In this experiment, the parent plant's seeds will scatter.",
+     "context": "Deck er-a3 slide 3 (a3-3), sentence; verbatim A3P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a3-3-s2",
+     "text": "Some may land in an area with a different level of sunlight.",
+     "context": "Deck er-a3 slide 3 (a3-3), sentence; verbatim A3P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a3-3-picture",
+     "text": "(no picture)",
+     "context": "Owed: The field-one-plant-variation model at its start: the Virtual Field with its light column and the seed packet. No existing still shows this model.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    }
+   ]
+  },
+  {
+   "id": "er-a4",
+   "title": "Deck er-a4 (activity a4, page a4p2)",
+   "what": "Re-opens on a4p2, a4p3; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a4-1-title",
+     "text": "Changing environments",
+     "context": "Deck er-a4 slide 1 (a4-1), title; verbatim A4P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a4-1-s1",
+     "text": "Natural environmental changes can take a very long time.",
+     "context": "Deck er-a4 slide 1 (a4-1), sentence; verbatim A4P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a4-1-s2",
+     "text": "Other environmental changes can be quick, like when a river floods because of heavy rain.",
+     "context": "Deck er-a4 slide 1 (a4-1), sentence; verbatim A4P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a4-1-alt",
+     "text": "A photo of white wildflowers in a meadow below a snowy mountain.",
+     "context": "Deck er-a4 slide 1 (a4-1), alt text; ours PH-i4-1-2 (NPS, Mount Rainier, public domain).",
+     "recommend": "approve",
+     "flag": "New: alt text of a public-domain photo, drafted by unit SQ from unit MEDIA's description."
+    },
+    {
+     "id": "W-CX-a4-2-title",
+     "text": "Same level of sunlight",
+     "context": "Deck er-a4 slide 2 (a4-2), title; verbatim A4P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a4-2-s1",
+     "text": "What happens to the Mystery Plants in a field that has the same sunlight all over?",
+     "context": "Deck er-a4 slide 2 (a4-2), sentence; verbatim A4P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a4-2-s2",
+     "text": "Your challenge: Find out why some of the offspring plants are wilted.",
+     "context": "Deck er-a4 slide 2 (a4-2), sentence; verbatim A4P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a4-2-picture",
+     "text": "(no picture)",
+     "context": "Owed: The field-one-plant-one-sunlight model after a few seasons: a field of one light level with flowering and wilted plants. No existing still shows this model.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    },
+    {
+     "id": "W-CX-a4-3-title",
+     "text": "Mountain range",
+     "context": "Deck er-a4 slide 3 (a4-3), title; verbatim A4P3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a4-3-s1",
+     "text": "What will happen to the Mystery Plants as the mountains get higher and higher?",
+     "context": "Deck er-a4 slide 3 (a4-3), sentence; verbatim A4P3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a4-3-s2",
+     "text": "Click the button for “Mountain height” to watch the mountains grow",
+     "context": "Deck er-a4 slide 3 (a4-3), sentence; verbatim A4P3.",
+     "recommend": "approve",
+     "flag": "Straight double quotes in the real text written as curly quotes (the draft cell cannot hold straight ones); no word changed."
+    },
+    {
+     "id": "W-CX-a4-3-alt",
+     "text": "A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains.",
+     "context": "Deck er-a4 slide 3 (a4-3), alt text; ours W-CX-i4-1-alt; was W-CX-i4-1-alt.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "er-a5",
+   "title": "Deck er-a5 (activity a5, page a5p2)",
+   "what": "Re-opens on a5p2, a5p4; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a5-1-title",
+     "text": "The Discovery",
+     "context": "Deck er-a5 slide 1 (a5-1), title; verbatim A5P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a5-1-s1",
+     "text": "Scientists just made a new discovery!",
+     "context": "Deck er-a5 slide 1 (a5-1), sentence; verbatim A5P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a5-1-s2",
+     "text": "New Mystery Plants with the same size leaves have been found, but these plants can grow in different places.",
+     "context": "Deck er-a5 slide 1 (a5-1), sentence; verbatim A5P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a5-1-picture",
+     "text": "(no picture)",
+     "context": "Owed: Two or three plants with the same leaves but different roots (the real page shows pl_34_flashlight_plants.png, not held).",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    },
+    {
+     "id": "W-CX-a5-2-title",
+     "text": "The Virtual Greenhouse",
+     "context": "Deck er-a5 slide 2 (a5-2), title; verbatim A5P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a5-2-s1",
+     "text": "The box on the left has the least amount of water in the soil and the box on the right has the most water.",
+     "context": "Deck er-a5 slide 2 (a5-2), sentence; verbatim A5P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a5-2-s2",
+     "text": "Your challenge: Find out where each plant grows best.",
+     "context": "Deck er-a5 slide 2 (a5-2), sentence; verbatim A5P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a5-2-alt",
+     "text": "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot.",
+     "context": "Deck er-a5 slide 2 (a5-2), alt text; ours W-CX-i1-4-alt; was W-CX-i1-4-alt.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a5-3-title",
+     "text": "Research challenge",
+     "context": "Deck er-a5 slide 3 (a5-3), title; verbatim A5P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a5-3-s1",
+     "text": "The new Mystery Plant seeds are rare and cost $1 each.",
+     "context": "Deck er-a5 slide 3 (a5-3), sentence; verbatim A5P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a5-3-s2",
+     "text": "Plant seeds by clicking on the seed packet and then clicking inside the field.",
+     "context": "Deck er-a5 slide 3 (a5-3), sentence; verbatim A5P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a5-3-picture",
+     "text": "(no picture)",
+     "context": "Owed: The field-water-one-plant-variation model at its start: the Virtual Field with its water levels and the seed packet. No existing still shows this model.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    }
+   ]
+  },
+  {
+   "id": "er-a6",
+   "title": "Deck er-a6 (activity a6, page a6p2)",
+   "what": "Re-opens on a6p2, a6p4; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a6-1-title",
+     "text": "What is an ecosystem?",
+     "context": "Deck er-a6 slide 1 (a6-1), title; verbatim A6P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-1-s1",
+     "text": "An ecosystem is a place where plants and animals live together in the same environment.",
+     "context": "Deck er-a6 slide 1 (a6-1), sentence; verbatim A6P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-1-s2",
+     "text": "You will help a rabbit survive in the field by finding plants to eat!",
+     "context": "Deck er-a6 slide 1 (a6-1), sentence; verbatim A6P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-1-alt",
+     "text": "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph.",
+     "context": "Deck er-a6 slide 1 (a6-1), alt text; ours W-CX-i3-1-alt; was W-CX-i3-1-alt.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-2-title",
+     "text": "Feeding your rabbit",
+     "context": "Deck er-a6 slide 2 (a6-2), title; verbatim A6P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-2-s1",
+     "text": "Just like you, rabbits get hungry. Animals must eat to survive.",
+     "context": "Deck er-a6 slide 2 (a6-2), sentence; verbatim A6P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-2-s2",
+     "text": "Your challenge: Keep your rabbit alive for 30 seconds.",
+     "context": "Deck er-a6 slide 2 (a6-2), sentence; verbatim A6P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-2-alt",
+     "text": "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top.",
+     "context": "Deck er-a6 slide 2 (a6-2), alt text; ours W-CX-i3-2-alt; was W-CX-i3-2-alt.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-3-title",
+     "text": "Competition for resources",
+     "context": "Deck er-a6 slide 3 (a6-3), title; verbatim A6P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-3-s1",
+     "text": "An entire population of rabbits will now join your rabbit in the field.",
+     "context": "Deck er-a6 slide 3 (a6-3), sentence; verbatim A6P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a6-3-s2",
+     "text": "All the rabbits in the population are competing for the same food.",
+     "context": "Deck er-a6 slide 3 (a6-3), sentence; verbatim A6P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a6-3-picture",
+     "text": "(no picture)",
+     "context": "Owed: The rabbit-controllable-multi model: a field with a whole population of rabbits and the plant graph. No existing still shows more than one rabbit.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    }
+   ]
+  },
+  {
+   "id": "er-a7",
+   "title": "Deck er-a7 (activity a7, page a7p3)",
+   "what": "Re-opens on a7p3, a7p5; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a7-1-title",
+     "text": "Changes in the weather",
+     "context": "Deck er-a7 slide 1 (a7-1), title; verbatim A7P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a7-1-s1",
+     "text": "Even though the sun and rain aren't alive, they affect both plants and animals.",
+     "context": "Deck er-a7 slide 1 (a7-1), sentence; verbatim A7P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a7-1-s2",
+     "text": "Changes in the weather can include changes in the amount of rainfall.",
+     "context": "Deck er-a7 slide 1 (a7-1), sentence; verbatim A7P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a7-1-picture",
+     "text": "(no picture)",
+     "context": "Owed: Grass in the rain (the real page shows rainandgrass.jpg, not held), or the grass-variation model at its start.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    },
+    {
+     "id": "W-CX-a7-2-title",
+     "text": "Variations in grass",
+     "context": "Deck er-a7 slide 2 (a7-2), title; verbatim A7P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a7-2-s1",
+     "text": "Grass A is short. Grass B is medium height. Grass C is a taller grass.",
+     "context": "Deck er-a7 slide 2 (a7-2), sentence; verbatim A7P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a7-2-s2",
+     "text": "They are different sizes and grow best with different amounts of water.",
+     "context": "Deck er-a7 slide 2 (a7-2), sentence; verbatim A7P2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a7-2-picture",
+     "text": "(no picture)",
+     "context": "Owed: Three kinds of grass side by side: short, medium and tall (the real page shows smallgrassorg.png, medgrassorg.png, tallgrassorg.png, not held; our model draws them).",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    },
+    {
+     "id": "W-CX-a7-3-title",
+     "text": "Rainfall and plant growth",
+     "context": "Deck er-a7 slide 3 (a7-3), title; verbatim A7P3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a7-3-s1",
+     "text": "In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain.",
+     "context": "Deck er-a7 slide 3 (a7-3), sentence; verbatim A7P3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a7-3-s2",
+     "text": "Your challenge: Find the grass that grows more than 50 plants with every rainfall level.",
+     "context": "Deck er-a7 slide 3 (a7-3), sentence; verbatim A7P3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a7-3-picture",
+     "text": "(no picture)",
+     "context": "Owed: The grass-variation model after planting: grass in the field and the plant-count graph. No existing still shows this model.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    },
+    {
+     "id": "W-CX-a7-4-title",
+     "text": "Feeding rabbits",
+     "context": "Deck er-a7 slide 4 (a7-4), title; verbatim A7P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a7-4-s1",
+     "text": "The rabbits in the Virtual Ecosystem are hungry!",
+     "context": "Deck er-a7 slide 4 (a7-4), sentence; verbatim A7P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a7-4-s2",
+     "text": "Your challenge: Find the grass each rabbit likes the best.",
+     "context": "Deck er-a7 slide 4 (a7-4), sentence; verbatim A7P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a7-4-picture",
+     "text": "(no picture)",
+     "context": "Owed: The grass-rabbits-variation model: small, medium and large rabbits and the three grasses. No existing still shows this model.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    }
+   ]
+  },
+  {
+   "id": "er-a8",
+   "title": "Deck er-a8 (activity a8, page a8p4)",
+   "what": "Re-opens on a8p4, a8p6; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a8-1-title",
+     "text": "Natural Selection",
+     "context": "Deck er-a8 slide 1 (a8-1), title; verbatim A8P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a8-1-s1",
+     "text": "In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals there.",
+     "context": "Deck er-a8 slide 1 (a8-1), sentence; paraphrase A8P1.",
+     "recommend": "approve",
+     "flag": "The one paraphrase among the deck rows; real words: \"In this activity, you will explore how adding a dam to the Virtual Ecosystem affects the plants and animals living there.\"."
+    },
+    {
+     "id": "W-CX-a8-1-s2",
+     "text": "Will some members of the grass and rabbit populations be able to survive this change?",
+     "context": "Deck er-a8 slide 1 (a8-1), sentence; verbatim A8P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a8-1-alt",
+     "text": "A photo of a beaver dam of sticks holding back a pond.",
+     "context": "Deck er-a8 slide 1 (a8-1), alt text; ours PH-i4-2-1 (Courtney Celley, USFWS, public domain).",
+     "recommend": "approve",
+     "flag": "New: alt text of a public-domain photo, drafted by unit SQ from unit MEDIA's description."
+    },
+    {
+     "id": "W-CX-a8-2-title",
+     "text": "Building a dam",
+     "context": "Deck er-a8 slide 2 (a8-2), title; verbatim A8P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a8-2-s1",
+     "text": "By changing the water flow, a dam can affect the amount of water in an environment.",
+     "context": "Deck er-a8 slide 2 (a8-2), sentence; verbatim A8P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a8-2-s2",
+     "text": "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam.",
+     "context": "Deck er-a8 slide 2 (a8-2), sentence; verbatim A8P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a8-2-alt",
+     "text": "A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them.",
+     "context": "Deck er-a8 slide 2 (a8-2), alt text; ours W-CX-i4-2-alt; was W-CX-i4-2-alt.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a8-3-title",
+     "text": "Removing the dam",
+     "context": "Deck er-a8 slide 3 (a8-3), title; verbatim A8P6.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a8-3-s1",
+     "text": "Sometimes dams do more harm than good to an environment and they are removed.",
+     "context": "Deck er-a8 slide 3 (a8-3), sentence; verbatim A8P6.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a8-3-s2",
+     "text": "In the next experiment, you will remove the dam.",
+     "context": "Deck er-a8 slide 3 (a8-3), sentence; verbatim A8P6.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a8-3-picture",
+     "text": "(no picture)",
+     "context": "Owed: The dam-plants-rabbits-reverse model at its start: the dam across the middle of the field with the two graphs (rabbits above and below the dam). The existing i4-2 shows the sibling model dam-plants-rabbits after a run, so it was not reused.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    }
+   ]
+  },
+  {
+   "id": "er-a9",
+   "title": "Deck er-a9 (activity a9, page a9p4)",
+   "what": "Re-opens on a9p4, a9p5; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a9-1-title",
+     "text": "Predators and Prey",
+     "context": "Deck er-a9 slide 1 (a9-1), title; verbatim A9P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-1-s1",
+     "text": "In this activity, you will explore a Virtual Ecosystem where rabbits eat grass.",
+     "context": "Deck er-a9 slide 1 (a9-1), sentence; verbatim A9P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-1-s2",
+     "text": "Unfortunately for the rabbits, there are also hawks living in their field!",
+     "context": "Deck er-a9 slide 1 (a9-1), sentence; verbatim A9P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-1-alt",
+     "text": "A photo of a red-tailed hawk flying in a blue sky.",
+     "context": "Deck er-a9 slide 1 (a9-1), alt text; ours PH-i3-3-1 (Dana Shellhorn, USFWS, public domain).",
+     "recommend": "approve",
+     "flag": "New: alt text of a public-domain photo, drafted by unit SQ from unit MEDIA's description."
+    },
+    {
+     "id": "W-CX-a9-2-title",
+     "text": "Hunting for prey",
+     "context": "Deck er-a9 slide 2 (a9-2), title; verbatim A9P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-2-s1",
+     "text": "You are a hawk and you are hungry! Try to eat as many rabbits as possible.",
+     "context": "Deck er-a9 slide 2 (a9-2), sentence; verbatim A9P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-2-s2",
+     "text": "When you start, there will be 10 brown rabbits and 10 white rabbits in the field.",
+     "context": "Deck er-a9 slide 2 (a9-2), sentence; verbatim A9P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-2-alt",
+     "text": "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits.",
+     "context": "Deck er-a9 slide 2 (a9-2), alt text; ours W-CX-i3-3-alt; was W-CX-i3-3-alt.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-3-title",
+     "text": "Hunting in a changing environment",
+     "context": "Deck er-a9 slide 3 (a9-3), title; verbatim A9P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-3-s1",
+     "text": "The environment is warming up. Watch what happens as there is less snow over time.",
+     "context": "Deck er-a9 slide 3 (a9-3), sentence; verbatim A9P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-3-s2",
+     "text": "In this model, you are not controlling the hawks. They are catching rabbits by themselves!",
+     "context": "Deck er-a9 slide 3 (a9-3), sentence; verbatim A9P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a9-3-alt",
+     "text": "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start.",
+     "context": "Deck er-a9 slide 3 (a9-3), alt text; ours W-CX-i4-3-alt; was W-CX-i4-3-alt.",
+     "recommend": "approve",
+     "flag": "Alt text of the re-captured i4-3 still: never reviewed by the owner."
+    }
+   ]
+  },
+  {
+   "id": "er-a10",
+   "title": "Deck er-a10 (activity a10, page a10p5)",
+   "what": "Re-opens on a10p5, a10p8, a10p9; every row a draft (drafts=1).",
+   "rows": [
+    {
+     "id": "W-CX-a10-1-title",
+     "text": "Experiment with Ecosystems",
+     "context": "Deck er-a10 slide 1 (a10-1), title; verbatim A10P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-1-s1",
+     "text": "Scientists start experiments by making a hypothesis, which is a guess about how the world works.",
+     "context": "Deck er-a10 slide 1 (a10-1), sentence; verbatim A10P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-1-s2",
+     "text": "In this activity, you will set up your own experiments using the Virtual Ecosystem model.",
+     "context": "Deck er-a10 slide 1 (a10-1), sentence; verbatim A10P1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-1-alt",
+     "text": "A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them.",
+     "context": "Deck er-a10 slide 1 (a10-1), alt text; ours W-CX-open-1-alt; was W-CX-open-1-alt.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-2-title",
+     "text": "The missing grass experiment",
+     "context": "Deck er-a10 slide 2 (a10-2), title; verbatim A10P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-2-s1",
+     "text": "What will happen to the hawk population if the grass is removed from the field?",
+     "context": "Deck er-a10 slide 2 (a10-2), sentence; verbatim A10P4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-2-s2",
+     "text": "Your challenge: Run the model and test your hypothesis",
+     "context": "Deck er-a10 slide 2 (a10-2), sentence; verbatim A10P5.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-2-alt",
+     "text": "A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by.",
+     "context": "Deck er-a10 slide 2 (a10-2), alt text; ours W-CX-open-3-alt; was W-CX-open-3-alt.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-3-title",
+     "text": "The fox experiment",
+     "context": "Deck er-a10 slide 3 (a10-3), title; verbatim A10P7.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-3-s1",
+     "text": "Hawks and foxes both eat rabbits.",
+     "context": "Deck er-a10 slide 3 (a10-3), sentence; verbatim A10P7.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-3-s2",
+     "text": "Your challenge: Determine if both hawks and foxes can survive in the field together.",
+     "context": "Deck er-a10 slide 3 (a10-3), sentence; verbatim A10P8.",
+     "recommend": "approve"
+    },
+    {
+     "id": "a10-3-picture",
+     "text": "(no picture)",
+     "context": "Owed: The super-model-foxes-open model with grass, rabbits, hawks and foxes in the field. No existing still shows a fox.",
+     "flag": "Text-only slide: a picture is owed (capture pass PIC2).",
+     "recommend": "capture later"
+    },
+    {
+     "id": "W-CX-a10-4-title",
+     "text": "Your own experiment",
+     "context": "Deck er-a10 slide 4 (a10-4), title; verbatim A10P9.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-4-s1",
+     "text": "Do you have your own questions about the Virtual Ecosystem?",
+     "context": "Deck er-a10 slide 4 (a10-4), sentence; verbatim A10P9.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-4-s2",
+     "text": "Think about what you would like to test. Play with the model and see what you learn!",
+     "context": "Deck er-a10 slide 4 (a10-4), sentence; verbatim A10P9.",
+     "recommend": "approve"
+    },
+    {
+     "id": "W-CX-a10-4-alt",
+     "text": "A question at the top of the page. Under it, a box asks what you will change, with choices to pick.",
+     "context": "Deck er-a10 slide 4 (a10-4), alt text; ours W-CX-open-2-alt; was W-CX-open-2-alt.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "opening",
+   "title": "The opening questions (EVO_OPENING)",
+   "what": "The real unit's three discovery questions, verbatim (opening-real.json OP-E-wonder-1 … 3). Not drafts-gated: the opening shows them without drafts=1, as it showed the earlier approved questions.",
+   "rows": [
+    {
+     "id": "EVO_OPENING know",
+     "text": "Where did all life come from?",
+     "context": "OP-E-wonder-1, verbatim. Slot id \"know\" (record id) holds a wonder question: the shared type has exactly two slots.",
+     "flag": "A wonder question in the know slot; the record calls the answer \"know\". Accept, or allow a third slot (a shared contract change)?",
+     "recommend": "approve"
+    },
+    {
+     "id": "EVO_OPENING wonder",
+     "text": "Why have some plants and animals died while others survived? Why are there so many different forms of life?",
+     "context": "OP-E-wonder-2 and OP-E-wonder-3, verbatim, joined by a space (19 words, 107 characters).",
+     "flag": "Two real questions share one answer box.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "learning-points",
+   "title": "Learning points, new or changed",
+   "what": "lesson-evolution-readiness.json (unit RC's rebuild, swapped in by unit SQ). Kept-unchanged points are not listed. LP-E-P1 is dropped.",
+   "rows": [
+    {
+     "id": "LP-E-C5",
+     "text": "Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young.",
+     "context": "reworded; serves BI2.1, BI2.3, BI2.5, BI10.1, BI10.2; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A2P3 \"Mystery plant life cycle\"; was: \"Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young.\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C6",
+     "text": "Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.",
+     "context": "reworded; serves BI9.1; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A2P4 \"Mystery plant leaves\"; was: \"Young are mostly like their parents.\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C9",
+     "text": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.",
+     "context": "reworded; serves BI2.2, BI8.2, BI8.4, BI8.5, BI8.6; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A8P5 \"Who Survived?\"; was: \"Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed.\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C11",
+     "text": "Animals that need the same food compete for it, and when the food is limited, not all of them survive.",
+     "context": "reworded; serves BI6.1, BI1.1; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A6P5 \"Limited resources\"; was: \"An animal that cannot find enough food dies, and more animals eating the same food leave less for each.\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C14",
+     "text": "An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young.",
+     "context": "reworded; serves BI8.2, BI8.4; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A9P3 \"Predators and prey\"; was: \"An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have young.\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-P2",
+     "text": "Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot.",
+     "context": "kept-ours; serves no big idea; inferred docs/completion/023-PLANNING.md section 3, \"Eleven big ideas\".",
+     "recommend": "approve",
+     "flag": "Kept as ours (the owner's brief); no big idea names it."
+    },
+    {
+     "id": "LP-E-R1",
+     "text": "Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it.",
+     "context": "replaced; serves no big idea; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A10P1 \"Introduction\"; was: \"A pattern found in tests already done can be used to predict a test not yet done, and the model can then check the prediction.\".",
+     "recommend": "approve",
+     "flag": "Replaced (same id, new meaning). ST-E-006 still cites it with the old meaning (predict from a pattern), and ST-E-003, ST-E-050 now cite it provisionally (they cited the dropped LP-E-P1). The statements unit should settle them."
+    },
+    {
+     "id": "LP-E-C16",
+     "text": "Plants and animals can be sorted into kinds, and kinds into bigger groups, by the features they share.",
+     "context": "new; serves BI4.1; paraphrase docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt Big Idea 4, bullet 1.",
+     "recommend": "approve",
+     "flag": "Taught off-screen (a hands-on lesson); no page serves it."
+    },
+    {
+     "id": "LP-E-C17",
+     "text": "People can choose which plants or animals have young, and over many generations this changes what the group looks like, as with red leaf lettuce.",
+     "context": "new; serves BI7.3; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A2P6 \"Variations: Lettuce plants\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C18",
+     "text": "Some features are passed from parents to young, like flower color; others come from how a plant grew, like a floppy stem or brown leaves.",
+     "context": "new; serves BI9.2; paraphrase docs/inputs/teacher/evolution-readiness/gdoc-1BVn7_BkNNf6CWzUFEdk0hL2ypTHDN-s5s8v4S1pjh6I.txt Lesson Plan \"Fast Plants\", the closing review (\"which features are inherited (e.g., flowers are yellow) and which features are acquired or developmental (e.g., plant is floppy or “leggy,” leaves turn brown)\").",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C19",
+     "text": "Only plants or animals of the same kind can have young that can have young of their own.",
+     "context": "new; serves BI10.3; paraphrase docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt Big Idea 10, bullet 3.",
+     "recommend": "approve",
+     "flag": "Taught off-screen (a hands-on lesson); no page serves it."
+    },
+    {
+     "id": "LP-E-C20",
+     "text": "Two kinds of living things can come from one older kind, their common ancestor, when groups of it live in places that change in different ways.",
+     "context": "new; serves BI11.1, BI11.2; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A4P7 \"Common ancestors: Mystery Plants\" and A4P8 \"Common ancestors: Elephants and manatees\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C21",
+     "text": "Plants make many seeds, and most of them do not grow into plants that live to make seeds of their own.",
+     "context": "new; serves BI2.4; paraphrase docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt Big Idea 2, bullet 4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C22",
+     "text": "Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals.",
+     "context": "new; serves BI6.2; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A9P2 \"Grassland Ecosystem\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-C23",
+     "text": "A place has living parts and nonliving parts, such as sun and rain, and the nonliving parts affect the living ones.",
+     "context": "new; serves BI6.3; paraphrase docs/pedagogy/evolution-readiness/PAGES.md A7P1 \"Introduction\" (also A6P7).",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-R2",
+     "text": "From a living thing's features, such as spines or deep roots, one can reason about the kind of place it is suited to.",
+     "context": "new; serves BI8.8; paraphrase docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt Big Idea 8, bullet 8.",
+     "recommend": "approve"
+    },
+    {
+     "id": "LP-E-P1",
+     "text": "To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed is planted in boxes that differ only in light.",
+     "context": "Dropped by RC: No big idea or lesson-plan goal names it. The real unit practises it (A1P4 hint \"Try planting each type of seed in different flower boxes.\"; te:E:5626) but never lists it.",
+     "flag": "Dropped; its statements ST-E-003 and ST-E-050 re-pointed to LP-E-R1 provisionally.",
+     "recommend": "confirm the drop"
+    }
+   ]
+  },
+  {
+   "id": "photos",
+   "title": "Photo placements",
+   "what": "Public-domain photos (apps/activity/public/context/SOURCES.md), each alone on an introduction slide that had no picture; no credit needed.",
+   "rows": [
+    {
+     "id": "a1-1",
+     "text": "/context/evolution-readiness/i1-1-photo.jpg",
+     "context": "Deck er-a1 slide 1 (A1P1 intro): a greenhouse full of yellow flowers (USDA).",
+     "recommend": "keep"
+    },
+    {
+     "id": "a4-1",
+     "text": "/context/evolution-readiness/i4-1-photo.jpg",
+     "context": "Deck er-a4 slide 1 (A4P1, environments change): white lilies below snowy Mount Rainier (NPS).",
+     "recommend": "keep"
+    },
+    {
+     "id": "a8-1",
+     "text": "/context/evolution-readiness/i4-2-photo.jpg",
+     "context": "Deck er-a8 slide 1 (A8P1 intro): a beaver dam holding back a pond (USFWS).",
+     "recommend": "keep"
+    },
+    {
+     "id": "a9-1",
+     "text": "/context/evolution-readiness/i3-3-photo.jpg",
+     "context": "Deck er-a9 slide 1 (A9P1, predators and prey): a red-tailed hawk in flight (USFWS).",
+     "recommend": "keep"
+    },
+    {
+     "id": "a6-1 (not placed)",
+     "text": "/context/evolution-readiness/i3-1-photo.jpg",
+     "context": "The rabbit photo (USFWS) was meant for the a6 introduction, but slide a6-1 already holds a model still; the brief allows photos only on picture-less slides and never beside a still.",
+     "flag": "Unplaced: put it alone on a new slide, swap it for the still, or leave it out?",
+     "recommend": "owner decides"
+    }
+   ]
+  }
+ ]
+}

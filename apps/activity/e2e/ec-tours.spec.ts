@@ -1,11 +1,11 @@
 // Plan 023, unit EC9 (section 8 EC9; section 9 item 7; queue submission Q1): Evolution Readiness's wordless tours
 // (PROPOSED: docs/pedagogy/review/affordance-tours-evo.md; generated contracts EVO_PAGE_TOURS and EVO_AFFORDANCES).
 //
-//  1. The page tour of a1p1 (`tour-a1p1`), played when the page is entered with tour=1: it ends "finished"; every action
+//  1. The page tour of a1p3 (`tour-a1p3`), played when the page is entered with tour=1: it ends "finished"; every action
 //     it dispatched is source "script", wordless and of tier indicate (ACTION_SPECS), exactly the script's actions in
 //     order; no action is rejected (every target found: the anchors of the page's incarnation and the region `field`);
 //     no statement; no student event by Hazbot.
-//  2. The affordance tour `rain` on a7p1 (affordance=rain; the curriculum's claims member is proposed, so drafts=1):
+//  2. The affordance tour `rain` on a7p3 (affordance=rain; the curriculum's claims member is proposed, so drafts=1):
 //     the same checks.
 // The spec presses nothing (a press would stop the tour: the adapter's studentActs); it waits on the debug handle and
 // the record. Form: lab-tours.spec.ts.
@@ -67,14 +67,14 @@ async function playAndCheck(page: Page, url: string, which: Debug, script: strin
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("page tour a1p1 (tour=1): the seed pack, Play, then the field; finished, wordless, exactly the script", async ({ page, networkGuard }) => {
+test("page tour a1p3 (tour=1): the seed pack, Play, then the field; finished, wordless, exactly the script", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + PLAY_MS + 60_000);
-  await playAndCheck(page, "/?sim=evolution-readiness&page=a1p1&tour=1&drafts=1", "tour", EVO_PAGE_TOURS["tour-a1p1"]!);
+  await playAndCheck(page, "/?sim=evolution-readiness&page=a1p3&tour=1&drafts=1", "tour", EVO_PAGE_TOURS["tour-a1p3"]!);
   expect(networkGuard.violations).toEqual([]);
 });
 
-test("affordance tour rain on a7p1 (affordance=rain): the rain menu and OK; finished, wordless, exactly the script", async ({ page, networkGuard }) => {
+test("affordance tour rain on a7p3 (affordance=rain): the rain menu and OK; finished, wordless, exactly the script", async ({ page, networkGuard }) => {
   test.setTimeout(LOAD_MS + PLAY_MS + 60_000);
-  await playAndCheck(page, "/?sim=evolution-readiness&page=a7p1&affordance=rain&drafts=1", "affordanceTour", EVO_AFFORDANCES.find((a) => a.id === "rain")!.tour!);
+  await playAndCheck(page, "/?sim=evolution-readiness&page=a7p3&affordance=rain&drafts=1", "affordanceTour", EVO_AFFORDANCES.find((a) => a.id === "rain")!.tour!);
   expect(networkGuard.violations).toEqual([]);
 });

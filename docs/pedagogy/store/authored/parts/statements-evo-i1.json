@@ -1,5 +1,5 @@
 {
- "_about": "Plan 023, unit EC3, author a (Claude Fable 5.2, 2026-12-09): the statements of investigation i1, \"Right plant, right place\" (pages a1p1, a1p2, a1p3, a5p1). A part file: the orchestrator merges the four parts into authored/statements-evo.json and numbers the ids ST-E-001... in page order; the ids here are temporary. One statement per node. Truth is \"in the model\" (plan 023 section 2.2), settled by the rule named in each `inferred_from`; nothing was run in a browser. PROPOSED (plan 023 D3): nothing here is approved by the owner.",
+ "_about": "Plan 023, unit EC3, author a (Claude Fable 5.2, 2026-12-09): the statements of investigation i1, \"Right plant, right place\" (pages a1p3, a1p4, a5p2). A part file: the orchestrator merges the four parts into authored/statements-evo.json and numbers the ids ST-E-001... in page order; the ids here are temporary. One statement per node. Truth is \"in the model\" (plan 023 section 2.2), settled by the rule named in each `inferred_from`; nothing was run in a browser. PROPOSED (plan 023 D3): nothing here is approved by the owner.",
  "status": "PROPOSED",
  "statements": [
   {
@@ -7,9 +7,8 @@
    "text": "A plant needs the right amount of light to make flowers.",
    "knowledge": "K-LP-E-C1",
    "pages": [
-    "lesson:E:a1p1",
-    "lesson:E:a1p2",
-    "lesson:E:a1p3"
+    "lesson:E:a1p3",
+    "lesson:E:a1p4"
    ],
    "responses": [
     "agree and support",
@@ -19,71 +18,14 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 1 (CURRICULUM.md section 1: three seed types in five flowerboxes that differ in light). True in the model, settled by the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step. On a1p1 the model's own message says when the right flower box is found (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 65-68); a1p2 has no message and a1p3 has the bar chart of flowering plants (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md, five-sunlight-three-plants-graph.md)."
+   "inferred_from": "Activity 1 (CURRICULUM.md section 1: three seed types in five flowerboxes that differ in light). True in the model, settled by the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step. On a1p3 the model's own message says when the right flower box is found (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 65-68); a1p4 has no message and a1p4 has the bar chart of flowering plants (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md, five-sunlight-three-plants-graph.md)."
   },
   {
    "id": "TMP-i1-02",
    "text": "The same kind of seed can grow well in one box and die in another.",
    "knowledge": "K-LP-E-C2",
    "pages": [
-    "lesson:E:a1p1",
-    "lesson:E:a1p2",
-    "lesson:E:a5p1"
-   ],
-   "responses": [
-    "agree and support",
-    "disagree and refute",
-    "wonder and test"
-   ],
-   "poser": "family",
-   "basis": "inferred",
-   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activities 1 and 5. True in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step; so the leaf-size-1 seed of a1p1 flowers at light 10 and dies at light 6, 4 and 2. On a5p1, the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87; the root-size-1 seed flowers at water 0.1 and dies at 0.5 and above (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md)."
-  },
-  {
-   "id": "TMP-i1-03",
-   "text": "Different kinds of seed grow best in different boxes.",
-   "knowledge": "K-LP-E-C3",
-   "pages": [
-    "lesson:E:a1p2",
     "lesson:E:a1p3",
-    "lesson:E:a5p1"
-   ],
-   "responses": [
-    "agree and support",
-    "disagree and refute",
-    "wonder and test"
-   ],
-   "poser": "family",
-   "basis": "inferred",
-   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activities 1 and 5. True in the model: the three seed packs of a1p2 and a1p3 (leaf size 1, 5, 9: docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md, lines 15-47) flower at light 10, 6 and 2; the three of a5p1 (root size 1, 5, 10: docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, lines 17-54) flower at water 0.1, 0.5 and 1. On a5p1 the message \"All your plants are in the right boxes\" needs at least 3 flowering plants of each kind."
-  },
-  {
-   "id": "TMP-i1-04",
-   "text": "The bigger a plant's leaves, the less light it needs to make flowers.",
-   "knowledge": "K-LP-E-R1",
-   "pages": [
-    "lesson:E:a1p2",
-    "lesson:E:a1p3",
-    "lesson:E:a2p1"
-   ],
-   "responses": [
-    "agree and support",
-    "disagree and refute",
-    "wonder and test"
-   ],
-   "poser": "family",
-   "basis": "inferred",
-   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Plan 023 section 2.2, strand \"Needs and places\" (the plan's own example of the idea), worded as the pattern that lets a student predict the middle seed's box from the other two (learning point R1). True in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step, so leaf size 1 (the thin-leaved picture, `leaves10.png`) flowers at light 10, size 5 at light 6 and size 9 (the broad-leaved picture, `leaves2.png`) at light 2. a2p1's field uses the same match of (11 - leaf size) to light (upstream `interactives/environments/sunlight-field.coffee`; docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md). These pages have no information tool except a2p1, so on a1p2 and a1p3 leaf size is read from the picture."
-  },
-  {
-   "id": "TMP-i1-05",
-   "text": "Two plants can look the same above the ground and still need different amounts of water.",
-   "knowledge": "K-LP-E-C4",
-   "pages": [
-    "lesson:E:a5p1",
     "lesson:E:a5p2"
    ],
    "responses": [
@@ -94,14 +36,32 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Activity 5, \"Mystery Plant Mystery\" (roots hidden). True in the model: the three seed packs of a5p1 have the same leaf size 5 and root sizes 1, 5 and 10, and the plant's picture is chosen by leaf size and health only (docs/completion/022-PLANNING.md appendix A, varied-plants image layers); root size shows only in the information tool; the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87. On a5p2 leaf size cannot change and root size can (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md), and health follows root size against water (upstream `interactives/environments/water-field.coffee`)."
+   "inferred_from": "Activities 1 and 5. True in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step; so the leaf-size-1 seed of a1p3 flowers at light 10 and dies at light 6, 4 and 2. On a5p2, the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87; the root-size-1 seed flowers at water 0.1 and dies at 0.5 and above (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md)."
   },
   {
-   "id": "TMP-i1-06",
-   "text": "A plant keeps the same root size when it is moved to a new box.",
-   "knowledge": "K-LP-E-C8",
+   "id": "TMP-i1-03",
+   "text": "Different kinds of seed grow best in different boxes.",
+   "knowledge": "K-LP-E-C3",
    "pages": [
-    "lesson:E:a5p1",
+    "lesson:E:a1p4",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Activities 1 and 5. True in the model: the three seed packs of a1p4 (leaf size 1, 5, 9: docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants.md, lines 15-47) flower at light 10, 6 and 2; the three of a5p2 (root size 1, 5, 10: docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, lines 17-54) flower at water 0.1, 0.5 and 1. On a5p2 the message \"All your plants are in the right boxes\" needs at least 3 flowering plants of each kind."
+  },
+  {
+   "id": "TMP-i1-04",
+   "text": "The bigger a plant's leaves, the less light it needs to make flowers.",
+   "knowledge": "K-LP-E-R1",
+   "pages": [
+    "lesson:E:a1p4",
     "lesson:E:a2p2"
    ],
    "responses": [
@@ -112,16 +72,15 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "The paper's point that single plants do not change (docs/completion/023-PLANNING.md section 3), in the form the carry tool can test. True in the model: no rule of `water-flowerboxes` or of the model file sets `root size` (the rules set only `health`, `is immortal` and `has flowers`), and the carry tool moves the agent with its traits; the information tool shows \"Root Size\" before and after (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, tool buttons, lines 17-54; docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md for a2p2, which has the same two tools). What does change on a move is health, and with it the wilted or healthy picture."
+   "inferred_from": "Plan 023 section 2.2, strand \"Needs and places\" (the plan's own example of the idea), worded as the pattern that lets a student predict the middle seed's box from the other two (learning point R1). True in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step, so leaf size 1 (the thin-leaved picture, `leaves10.png`) flowers at light 10, size 5 at light 6 and size 9 (the broad-leaved picture, `leaves2.png`) at light 2. a2p2's field uses the same match of (11 - leaf size) to light (upstream `interactives/environments/sunlight-field.coffee`; docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md). These pages have no information tool except a2p2, so on a1p4 leaf size is read from the picture."
   },
   {
-   "id": "TMP-i1-07",
-   "text": "To find a seed's best box, plant that same kind of seed in every box.",
-   "knowledge": "K-LP-E-P1",
+   "id": "TMP-i1-05",
+   "text": "Two plants can look the same above the ground and still need different amounts of water.",
+   "knowledge": "K-LP-E-C4",
    "pages": [
-    "lesson:E:a1p1",
-    "lesson:E:a1p2",
-    "lesson:E:a5p1"
+    "lesson:E:a5p2",
+    "lesson:E:a5p4"
    ],
    "responses": [
     "agree and support",
@@ -131,70 +90,15 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "The design of activity 1 and the model's own prompt on a1p1, which asks for the rest of the seeds to go in the other boxes (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 65-74). Settled by doing it: with one kind in all five boxes the boxes differ only in light (or, on a5p1, only in water), and exactly one box flowers. The rival practice is the existing node MC-X-confounded-comparison."
+   "inferred_from": "Activity 5, \"Mystery Plant Mystery\" (roots hidden). True in the model: the three seed packs of a5p2 have the same leaf size 5 and root sizes 1, 5 and 10, and the plant's picture is chosen by leaf size and health only (docs/completion/022-PLANNING.md appendix A, varied-plants image layers); root size shows only in the information tool; the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87. On a5p4 leaf size cannot change and root size can (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md), and health follows root size against water (upstream `interactives/environments/water-field.coffee`)."
   },
   {
-   "id": "TMP-i1-08",
-   "text": "A tall bar on the graph means many plants of that kind made flowers.",
-   "knowledge": "K-LP-E-P2",
+   "id": "TMP-i1-06",
+   "text": "A plant keeps the same root size when it is moved to a new box.",
+   "knowledge": "K-LP-E-C8",
    "pages": [
-    "lesson:E:a1p3",
-    "lesson:E:a5p1"
-   ],
-   "responses": [
-    "agree and support",
-    "disagree and refute",
-    "wonder and test"
-   ],
-   "poser": "family",
-   "basis": "inferred",
-   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "The two bar charts of the i1 pages. True in the model: a1p3's chart counts plants that have flowers, by leaf size 1, 5 and 9, once \"Make graph\" is pressed (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants-graph.md); a5p1's chart counts plants that have flowers, by root size 1 to 10, each step (upstream `interactives/models/five-water-three-plants.coffee`, line 105: `counts[agent.get('root size')] += 1 if agent.get('has flowers')`). Plants without flowers are not counted."
-  },
-  {
-   "id": "TMP-i1-09",
-   "text": "The plant with the biggest leaves grows best in every place.",
-   "misconception": "MC-E-biggest-grows-best",
-   "pages": [
-    "lesson:E:a1p2",
-    "lesson:E:a1p3",
-    "lesson:E:a2p1"
-   ],
-   "responses": [
-    "agree and support",
-    "disagree and refute",
-    "wonder and test"
-   ],
-   "poser": "family",
-   "basis": "inferred",
-   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Plan 023 section 2.2, strand \"Needs and places\", misconception (MN-06). False in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step; the leaf-size-9 plant flowers only at light 2 and dies at light 10, 8 and 6. On a2p1 the same match holds down the field (upstream `interactives/environments/sunlight-field.coffee`)."
-  },
-  {
-   "id": "TMP-i1-10",
-   "text": "The more light or water a plant gets, the better it grows.",
-   "misconception": "MC-E-more-is-better",
-   "pages": [
-    "lesson:E:a1p2",
-    "lesson:E:a1p3",
-    "lesson:E:a5p1"
-   ],
-   "responses": [
-    "agree and support",
-    "disagree and refute",
-    "wonder and test"
-   ],
-   "poser": "family",
-   "basis": "inferred",
-   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "What the flowerboxes invite a child to expect; no entry in the literature files was found for it. False in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step, so the leaf-size-9 plant dies in the three brightest boxes and the leaf-size-5 plant flowers only in the middle box. On a5p1, the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87, so the root-size-1 plant flowers only in the driest box and dies at water 0.5 and above. a1p1 is not listed: its one seed flowers in the brightest box, so the page cannot refute the claim."
-  },
-  {
-   "id": "TMP-i1-11",
-   "text": "A plant in the wrong box changes its roots to fit that box.",
-   "misconception": "MC-E-individual-changes-to-fit",
-   "pages": [
-    "lesson:E:a5p1",
+    "lesson:E:a2p7",
+    "lesson:E:a3p2",
     "lesson:E:a5p2"
    ],
    "responses": [
@@ -205,17 +109,15 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "Plan 023 section 2.2, strand \"Individual vs population\" (MN-02, with the need of MN-01), in the form a5p1 can test with the information tool. False in the model: nothing sets a living plant's `root size` (see TMP-i1-06); a wilted plant left in the wrong box stays wilted or dies (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, the \"wilted\" messages, lines 151-163). On a5p2 a young plant's root size can differ from its parent's by a fixed chance (0.3), but no plant's own root size changes (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md)."
+   "inferred_from": "The paper's point that single plants do not change (docs/completion/023-PLANNING.md section 3), in the form the carry tool can test. True in the model: no rule of `water-flowerboxes` or of the model file sets `root size` (the rules set only `health`, `is immortal` and `has flowers`), and the carry tool moves the agent with its traits; the information tool shows \"Root Size\" before and after (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, tool buttons, lines 17-54; docs/sims/evolution-readiness/inputs/model-rules/three-sunlight.md for a2p7, which has the same two tools). What does change on a move is health, and with it the wilted or healthy picture."
   },
   {
-   "id": "TMP-i1-12",
-   "text": "A plant that stays alive in a box will make flowers there.",
-   "misconception": "MC-E-alive-means-right-place",
+   "id": "TMP-i1-07",
+   "text": "To find a seed's best box, plant that same kind of seed in every box.",
+   "knowledge": "K-LP-E-P1",
    "pages": [
-    "lesson:E:a1p1",
-    "lesson:E:a1p2",
     "lesson:E:a1p3",
-    "lesson:E:a5p1"
+    "lesson:E:a5p2"
    ],
    "responses": [
     "agree and support",
@@ -225,7 +127,98 @@
    "poser": "family",
    "basis": "inferred",
    "source": "docs/sims/evolution-readiness/CURRICULUM.md",
-   "inferred_from": "What the boxes next to the right one show; no entry in the literature files was found for it. False in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step; one box away from its own (leaf size 1 at light 8) a plant has health 0.9: it cannot die, it is drawn wilted (health <= 0.99) and it has no flowers. On a5p1, the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87: root size 1 at water 0.25 has health 0.925, and root size 5 at water 0.25 or 0.75 has health 0.875. a1p1's message for a mature plant with no flower says the right flower box is not yet found (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 72-74)."
+   "inferred_from": "The design of activity 1 and the model's own prompt on a1p3, which asks for the rest of the seeds to go in the other boxes (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 65-74). Settled by doing it: with one kind in all five boxes the boxes differ only in light (or, on a5p2, only in water), and exactly one box flowers. The rival practice is the existing node MC-X-confounded-comparison."
+  },
+  {
+   "id": "TMP-i1-08",
+   "text": "A tall bar on the graph means many plants of that kind made flowers.",
+   "knowledge": "K-LP-E-P2",
+   "pages": [
+    "lesson:E:a1p4",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "The two bar charts of the i1 pages. True in the model: a1p4's chart counts plants that have flowers, by leaf size 1, 5 and 9, once \"Make graph\" is pressed (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-three-plants-graph.md); a5p2's chart counts plants that have flowers, by root size 1 to 10, each step (upstream `interactives/models/five-water-three-plants.coffee`, line 105: `counts[agent.get('root size')] += 1 if agent.get('has flowers')`). Plants without flowers are not counted."
+  },
+  {
+   "id": "TMP-i1-09",
+   "text": "The plant with the biggest leaves grows best in every place.",
+   "misconception": "MC-E-biggest-grows-best",
+   "pages": [
+    "lesson:E:a1p4",
+    "lesson:E:a2p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Plan 023 section 2.2, strand \"Needs and places\", misconception (MN-06). False in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step; the leaf-size-9 plant flowers only at light 2 and dies at light 10, 8 and 6. On a2p2 the same match holds down the field (upstream `interactives/environments/sunlight-field.coffee`)."
+  },
+  {
+   "id": "TMP-i1-10",
+   "text": "The more light or water a plant gets, the better it grows.",
+   "misconception": "MC-E-more-is-better",
+   "pages": [
+    "lesson:E:a1p4",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "What the flowerboxes invite a child to expect; no entry in the literature files was found for it. False in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step, so the leaf-size-9 plant dies in the three brightest boxes and the leaf-size-5 plant flowers only in the middle box. On a5p2, the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87, so the root-size-1 plant flowers only in the driest box and dies at water 0.5 and above. a1p3 is not listed: its one seed flowers in the brightest box, so the page cannot refute the claim."
+  },
+  {
+   "id": "TMP-i1-11",
+   "text": "A plant in the wrong box changes its roots to fit that box.",
+   "misconception": "MC-E-individual-changes-to-fit",
+   "pages": [
+    "lesson:E:a5p2",
+    "lesson:E:a5p4"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "Plan 023 section 2.2, strand \"Individual vs population\" (MN-02, with the need of MN-01), in the form a5p2 can test with the information tool. False in the model: nothing sets a living plant's `root size` (see TMP-i1-06); a wilted plant left in the wrong box stays wilted or dies (docs/sims/evolution-readiness/inputs/model-rules/five-water-three-plants.md, the \"wilted\" messages, lines 151-163). On a5p4 a young plant's root size can differ from its parent's by a fixed chance (0.3), but no plant's own root size changes (docs/sims/evolution-readiness/inputs/model-rules/field-water-one-plant-variation.md)."
+  },
+  {
+   "id": "TMP-i1-12",
+   "text": "A plant that stays alive in a box will make flowers there.",
+   "misconception": "MC-E-alive-means-right-place",
+   "pages": [
+    "lesson:E:a1p3",
+    "lesson:E:a1p4",
+    "lesson:E:a5p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/sims/evolution-readiness/CURRICULUM.md",
+   "inferred_from": "What the boxes next to the right one show; no entry in the literature files was found for it. False in the model: the rule of environment `sunlight-flowerboxes` (upstream `interactives/environments/sunlight-flowerboxes.coffee`; grids in fixtures/evolution-readiness/environments.json): boxes of light 10, 8, 6, 4, 2; health = 1 - |(11 - leaf size) - light| / 20; a plant has flowers only at health >= 0.95 (its own box), cannot die at health >= 0.87 (its own box and the next), and otherwise dies by chance each step; one box away from its own (leaf size 1 at light 8) a plant has health 0.9: it cannot die, it is drawn wilted (health <= 0.99) and it has no flowers. On a5p2, the rule of environment `water-flowerboxes` (upstream `interactives/environments/water-flowerboxes.coffee`): boxes of water 0.1, 0.25, 0.5, 0.75, 1; health = 1 - |root size - 10 x water| / 20; flowers only at health >= 0.95, no death at health >= 0.87: root size 1 at water 0.25 has health 0.925, and root size 5 at water 0.25 or 0.75 has health 0.875. a1p3's message for a mature plant with no flower says the right flower box is not yet found (docs/sims/evolution-readiness/inputs/model-rules/five-sunlight-one-plant.md, lines 72-74)."
   }
  ]
 }

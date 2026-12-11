@@ -149,16 +149,43 @@ test('E1: a PROPOSED store passes; an approved mark anywhere in it fails', async
 
 test('E2: ST-E ids, lesson:E: pages of the page table, and the reading bar', async () => {
   const { checkEvoReading } = await import('./pedagogy-check.mjs');
-  const st = (text, pages = ['lesson:E:a1p1'], id = 'ST-E-001') => ({ statements: [{ id, text, pages }] });
+  const st = (text, pages = ['lesson:E:a1p3'], id = 'ST-E-001') => ({ statements: [{ id, text, pages }] });
   assert.deepEqual(checkEvoReading({ statements: [] }, { questions: [] }), []);
   assert.deepEqual(checkEvoReading(st('A plant needs light.'), { questions: [{ text: 'Why does a plant grow well here?' }] }), []);
   assert.match(checkEvoReading(st('A plant needs light.', ['lesson:E:a11p1']), { questions: [] }).join('\n'), /is not lesson:E:/);
-  assert.match(checkEvoReading(st('A plant needs light.', ['a1p1']), { questions: [] }).join('\n'), /is not lesson:E:/);
+  assert.match(checkEvoReading(st('A plant needs light.', ['a1p3']), { questions: [] }).join('\n'), /is not lesson:E:/);
   assert.match(checkEvoReading(st('A plant needs light.', [], 'ST-E-1'), { questions: [] }).join('\n'), /is not ST-E-<nnn>/);
   const long = `${Array.from({ length: 26 }, () => 'cat').join(' ')}.`;
   assert.match(checkEvoReading(st(long), { questions: [] }).join('\n'), /26 words/);
   assert.match(checkEvoReading(st('Photosynthesis transforms sunlight.'), { questions: [] }).join('\n'), /mean readability index/);
   assert.match(checkEvoReading({ statements: [] }, { questions: [{ text: long }] }).join('\n'), /questions-evo\.json: 26 words/);
+});
+
+// Plan 028, unit SQ: the owner's one reading exception (plan 028 section 8b, CQ-E-a4's full real question). Honoured
+// only when it names the question's exact text and its quote is in its source file (read through readFile); otherwise
+// it is itself a problem and the bar applies. The real store passes with the exception and fails without it.
+test('E2 (plan 028 SQ): an owner reading exception exempts exactly its text, only with the owner\'s words on disk', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { checkEvoReading, EVO_READING_BAR } = await import('./pedagogy-check.mjs');
+  const { ER_PAGE_TABLE } = await import('../packages/contracts/src/sims/evolution-readiness-page-table.ts');
+  const long = `${Array.from({ length: 20 }, () => 'catch').join(' ')}?`; // 20 words, 120 characters
+  const files = { 'plan.md': 'the owner said: keep the long one' };
+  const read = (f) => { if (!(f in files)) throw new Error('no file'); return files[f]; };
+  const q = (x) => ({ questions: [{ id: 'CQ-E-a4', text: long, ownerReadingException: x }] });
+  const ok = { text: long, source: 'plan.md', quote: 'keep the long one' };
+  const none = { statements: [] };
+  assert.deepEqual(checkEvoReading(none, q(ok), ER_PAGE_TABLE, EVO_READING_BAR, read), []);
+  assert.match(checkEvoReading(none, q(ok)).join('\n'), /120 characters/); // no reader: no exception
+  assert.match(checkEvoReading(none, q({ ...ok, quote: 'not said' }), ER_PAGE_TABLE, EVO_READING_BAR, read).join('\n'), /ownerReadingException does not name its text/);
+  assert.match(checkEvoReading(none, q({ ...ok, text: 'other' }), ER_PAGE_TABLE, EVO_READING_BAR, read).join('\n'), /120 characters/);
+  const rootRead = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const store = JSON.parse(rootRead('docs/pedagogy/store/authored/questions-evo.json'));
+  assert.deepEqual(checkEvoReading(none, store, ER_PAGE_TABLE, EVO_READING_BAR, rootRead), []);
+  // Plan 028, unit AP2 (named edit; was ['CQ-E-a4'] and, without a reader, /131 characters/): the owner edited CQ-E-a4's
+  // student form in round 2 to 103 characters, so its exception is removed and no question needs one; the mechanism
+  // stays (the synthetic cases above).
+  assert.deepEqual(store.questions.filter((x) => x.ownerReadingException).map((x) => x.id), []);
+  assert.deepEqual(checkEvoReading(none, store), []);
 });
 
 // Plan 023, unit EC5: six new lines name the -evo files, after the 23 lines before them, which print unchanged (the

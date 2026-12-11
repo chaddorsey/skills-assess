@@ -1,0 +1,12 @@
+{"name":"ModelLoaded","data":{"model":"super-model-foxes-open","seed":124,"build":"er/867018e+1+022-ER2"},"at":1796954100000}
+{"name":"OrganismsAdded","data":{"species":"fast plants","count":400,"button":"add-1"},"at":1796954102200}
+{"name":"OrganismsAdded","data":{"species":"rabbits","count":70,"button":"add-2"},"at":1796954103600}
+{"name":"OrganismsAdded","data":{"species":"hawks","count":6,"button":"add-3"},"at":1796954104900}
+{"name":"OrganismsAdded","data":{"species":"foxes","count":6,"button":"add-4"},"at":1796954106200}
+{"name":"ModelStarted","data":{},"at":1796954107700}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796954155700}
+{"name":"OrganismsRemoved","data":{"species":"foxes"},"at":1796954158200}
+{"name":"ModelStarted","data":{},"at":1796954159700}
+{"name":"ModelStopped","data":{"by":"student"},"at":1796954211700}
+{"name":"MessageShown","data":{"text":"If you've been able to discover what happens in the model, you can continue on.\\n\\n"},"at":1796954213200}
+{"name":"MessageClosed","data":{},"at":1796954216700}

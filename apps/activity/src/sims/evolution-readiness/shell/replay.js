@@ -70,7 +70,7 @@
 //        finding: RP3 searched for a page point P on the replay page's own geometry with (P - rect.x) / scale === v.
 //        When the replay frame is scaled differently from the recording frame such a P often does not exist (the
 //        library's arithmetic at the other scale skips over v), and the organism was planted an ulp or two away:
-//        measured, a2p1 recorded at the activity page's scale 0.8407, replayed at 0.958: x 119.46437964105635
+//        measured, a2p2 recorded at the activity page's scale 0.8407, replayed at 0.958: x 119.46437964105635
 //        replayed as 119.46437964105637, every hash from tick 10 on different. docs/completion/025-RP8.md.)
 //        Elsewhere the point at the recorded fractions of the target's rectangle;
 //      touch (touchstart, touchend, touchmove): a TouchEvent with one Touch at that point (on the field: the recorded

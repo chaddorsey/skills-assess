@@ -166,7 +166,10 @@ const firedIn = (entries: readonly EvidenceEntry[], page: string, d: string, rev
 
 describe("flood: each descriptor only flood emits fires on one record and not on another", () => {
   it("every flood-only descriptor has a case", () => {
-    const own = DESCRIPTORS.filter((d) => d.sims.length === 1 && d.sims[0] === "flooding-model").map((d) => d.id);
+    // Plan 028, unit AP2 (named edit; was `d.sims.length === 1 && d.sims[0] === "flooding-model"`): two flood-only
+    // descriptors (paused-a-run-midway, gave-a-reason-for-a-stance) now also name Evolution Readiness (the owner's DB-2);
+    // flood-only still means "flood's and not wildfire's", so their cases stay. Flood's extractor is unchanged.
+    const own = DESCRIPTORS.filter((d) => (d.sims as readonly string[]).includes("flooding-model") && !(d.sims as readonly string[]).includes("wildfire-model")).map((d) => d.id);
     expect([...Object.keys(CASES), ...Object.keys(ENTRY_CASES)].sort()).toEqual([...own].sort());
   });
   for (const [id, c] of Object.entries(ENTRY_CASES)) {

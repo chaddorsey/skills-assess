@@ -393,3 +393,58 @@ describe("cards (notebook=1)", () => {
     expect(document.getElementById(CLAIM_CARDS_STYLE_ID)).not.toBeNull();
   });
 });
+
+// Plan 025, unit SB-D (SB-D7; docs/completion/025-SBD.md): the "Add to storyboard" button, only with the option.
+describe("plan 025 SB-D: Add to storyboard", () => {
+  const twoClaims = (): EvidenceRecord => {
+    const r = newRecord("a1p7");
+    r.append({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "Rain matters", because: "", frame: null, evidence: [], ideaSource: "student", kept: false, claim: "claim-1", form: "claim" } as never);
+    r.setRung(PAGE);
+    r.append({ kind: "thinking", box: "think", version: 1, previousSeq: null, text: "More rain, more flood", because: "", frame: null, evidence: [], ideaSource: "student", kept: false, claim: "claim-2", form: "think" } as never);
+    return r;
+  };
+  const render = (add?: (item: { kind: "run" | "claim"; ref: string }) => void): string => {
+    document.head.replaceChildren();
+    document.body.replaceChildren();
+    app = document.createElement("div");
+    document.body.append(app);
+    mountFloodWords(ctxFor(), twoClaims(), PAGE, ON, add ? { addToStoryboard: add } : {});
+    return document.documentElement.outerHTML;
+  };
+  it("absent: no button, and the DOM is byte-identical apart from the button and its card's mark", () => {
+    const without = render();
+    expect(without).not.toMatch(/story-add/);
+    const add = vi.fn();
+    render(add);
+    const buttons = qa('[data-testid="story-add"]');
+    // One on this activity's card and one on the past activity's card.
+    expect(buttons.map((b) => [b.dataset.storyKind, b.dataset.storyRef])).toEqual([
+      ["claim", "claim-2"],
+      ["claim", "claim-1"],
+    ]);
+    for (const b of buttons) b.remove();
+    for (const li of qa("[data-story-add]")) li.removeAttribute("data-story-add");
+    document.getElementById("story-add-style")!.remove();
+    expect(document.documentElement.outerHTML).toBe(without);
+  });
+  it("a press hands the claim to the storyboard and shows a check for about 1.2 s; nothing is recorded", () => {
+    vi.useFakeTimers();
+    try {
+      const add = vi.fn();
+      const r = twoClaims();
+      mountFloodWords(ctxFor(), r, PAGE, ON, { addToStoryboard: add });
+      const n = r.entries().length;
+      const b = q<HTMLButtonElement>('[data-testid="story-add"][data-story-ref="claim-2"]');
+      expect(b.getAttribute("aria-label")).toBe("Add to storyboard");
+      expect(b.title).toBe("Add to storyboard");
+      b.click();
+      expect(add).toHaveBeenCalledWith({ kind: "claim", ref: "claim-2" });
+      expect(b.dataset.added).toBe("true");
+      vi.advanceTimersByTime(1250);
+      expect(b.dataset.added).toBeUndefined();
+      expect(r.entries().length).toBe(n);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

@@ -31,6 +31,12 @@ export interface Descriptor {
 const W = "wildfire-model";
 const F = "flooding-model";
 const BOTH = [W, F] as const;
+// Plan 028, unit AP2 (the owner's round-2 answers DB-2 = "no", i.e. "Apply all as they are", and DB-1 = "no", "Not yet:
+// bring me a list"; docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, docs/completion/028-DB.md): the six shared
+// descriptors that fired on Evolution Readiness's test record name it too; no other descriptor does. Registering them
+// weighs nothing yet: the dashboard's offerFor still refuses an Evolution Readiness offer (ER_NOT_WEIGHED), so no level
+// is shown until an offer for it is built (owed). Wildfire's and flood's lists are unchanged.
+const E = "evolution-readiness";
 
 export const DESCRIPTORS = [
   // ---- Runs and sets of runs, described by what differs between them --------
@@ -39,7 +45,7 @@ export const DESCRIPTORS = [
     description: "Ran the simulation through to its end with a set-up of their choosing.",
     kind: "E1",
     bearsOn: [ct("1.2")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "ran-pair-differing-in-one-variable",
@@ -139,7 +145,7 @@ export const DESCRIPTORS = [
     description: "Opened the graph of change over time.",
     kind: "E11",
     bearsOn: [ct("1.2"), sr("S1"), sr("S4")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "toggled-the-graph-range",
@@ -181,7 +187,7 @@ export const DESCRIPTORS = [
     description: "Paused a run before its end.",
     kind: "E11",
     bearsOn: [sr("S4")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     id: "placed-or-removed-a-levee",
@@ -263,7 +269,7 @@ export const DESCRIPTORS = [
     description: "Agreed or disagreed with a posed statement, citing a run.",
     kind: "E4",
     bearsOn: [ct("1.3")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   {
     id: "cited-run-bearing-on-claim",
@@ -312,7 +318,7 @@ export const DESCRIPTORS = [
     description: "Filled the evidence slot of their own idea with a run, where nothing asked for one.",
     kind: "E4",
     bearsOn: [ct("3.2")],
-    sims: BOTH,
+    sims: [W, F, E],
   },
   // ---- Plan 018, unit R1: the flood stance surface (design section 10) ---------
   // Added last, so the rows above keep their order wherever DESCRIPTORS is listed
@@ -330,7 +336,7 @@ export const DESCRIPTORS = [
     description: "Wrote a reply to \"Why?\" after answering a posed statement (recorded only: the words are not read and no rule weighs the item).",
     kind: "E5",
     bearsOn: [ct("3.2")],
-    sims: [F],
+    sims: [F, E],
   },
   {
     // The item is stamped `cued` by the evidence request (design section 10),

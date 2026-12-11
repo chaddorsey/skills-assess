@@ -16,6 +16,7 @@ import { createRunTracker, trackerOf } from "./runs";
 import { openingLinkProblem, openingProblem, orderedOpening } from "./opening";
 import { contextLinkProblem, contextProblem, orderedContext } from "./context";
 import { cmmTurnLinkProblem, cmmTurnProblem, orderedCmmTurn } from "./cmm";
+import { orderedStoryboard, storyboardLinkProblem, storyboardProblem } from "./storyboard";
 import { noteLinkProblem, noteProblem, orderedNote } from "./note";
 import { orderedQuestion, questionProblem } from "./question";
 import { claimEntryLinkProblem, claimEntryProblem, orderedClaimEntry, thinkingClaimLinkProblem, thinkingClaimProblem } from "./claims";
@@ -247,6 +248,13 @@ export function createRecord(opts: CreateRecordOptions): EvidenceRecord {
       const problem = cmmTurnProblem(draft) ?? cmmTurnLinkProblem(draft, log);
       if (problem !== null) throw new Error(`cmm-turn entry refused: ${problem}`);
       return orderedCmmTurn(draft);
+    }
+    if (draft.kind === "storyboard") {
+      // Plan 025, SB-R: a storyboard edit op, malformed, over the size cap, or not following its curriculum's `create`
+      // (or a second `create`), is refused before it takes a seq (storyboard.ts). No assistance stamp.
+      const problem = storyboardProblem(draft) ?? storyboardLinkProblem(draft, log);
+      if (problem !== null) throw new Error(`storyboard entry refused: ${problem}`);
+      return orderedStoryboard(draft);
     }
     if (draft.kind === "rationale") {
       // Plan 018, I1: a malformed reply to "Why?", or one following no stance or opening answer (or the wrong

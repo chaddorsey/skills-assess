@@ -1,0 +1,88 @@
+{
+ "before": {
+  "triads": true,
+  "triadsRefused": null,
+  "whyNotST1": "no run has been completed yet (plan 007 amendment 11)",
+  "list": [
+   "TR-E-01",
+   "TR-E-02",
+   "TR-E-03",
+   "TR-E-04",
+   "TR-E-05",
+   "TR-E-06",
+   "TR-E-07",
+   "TR-E-08",
+   "TR-E-09",
+   "TR-E-10",
+   "TR-E-11",
+   "TR-E-12",
+   "TR-E-13",
+   "TR-E-14",
+   "TR-E-15",
+   "TR-E-16",
+   "TR-E-17",
+   "TR-E-18",
+   "TR-E-19",
+   "TR-E-20",
+   "TR-E-21",
+   "TR-E-22",
+   "TR-E-23",
+   "TR-E-24",
+   "TR-E-25",
+   "TR-E-26"
+  ],
+  "whyNotTR1": {
+   "code": "proposal-sign",
+   "reason": "TR-E-01: ST-E-001 is in no statement table of this page (a proposal not entered)"
+  }
+ },
+ "after": {
+  "statements": [],
+  "supports": [
+   {
+    "seq": 7,
+    "at": 1796943619062,
+    "rung": "a1p1",
+    "kind": "support",
+    "intent": "compare",
+    "target": "ST-E-001",
+    "ladderRung": 6,
+    "source": "rules",
+    "presenter": "activity",
+    "decisionKey": "R-er-card:6"
+   }
+  ],
+  "rejected": [],
+  "dispatched": [],
+  "card": null,
+  "decisions": [
+   {
+    "decisionKey": "R-er-card:6",
+    "row": "R-er-card",
+    "situation": "S7",
+    "claim": "ST-E-001",
+    "move": "pose:flood-card",
+    "points": [],
+    "outcome": "refused",
+    "why": null,
+    "at": 1796943619059,
+    "result": {
+     "ok": false,
+     "code": "statement-refused",
+     "reason": "statement-refused: the card did not pose it"
+    }
+   }
+  ]
+ },
+ "poseTR1": {
+  "ok": false,
+  "code": "proposal-sign",
+  "reason": "TR-E-01: ST-E-001 is in no statement table of this page (a proposal not entered)"
+ },
+ "errors": [
+  "warning: facts=1 is refused: the simulation \"evolution-readiness\" has a facts member that is not of flood's record-fold shape (fold, runOpen, pausedPastPeak, consulted, seenEnough.liveReads)",
+  "error: Permissions policy violation: unload is not allowed in this document.",
+  "warning: iframe-phone: ParentEndpoint ignoring unrecognized message type: play",
+  "warning: iframe-phone: ParentEndpoint ignoring unrecognized message type: stop"
+ ]
+}

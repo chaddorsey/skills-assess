@@ -1,0 +1,235 @@
+﻿Class Dashboard Guide – ARCHIVED
+THIS GUIDE HAS BEEN ARCHIVED – PLEASE SEE THE NEW VERSION HERE.  
+Introduction
+While your students are working on the modules, investigations, and activities that are available on the STEM Resource Finder, you can track them via the real-time Class Dashboard.* We suggest that you open this dashboard on your computer or tablet every time your students are actively using the materials. The dashboard will update automatically, providing a glance into your student’s progress and performance as they work through the activities. The dashboard can also be used before or after class to review student work, assess student understanding, plan for your next class period, and give students feedback on their responses. (Watch a short video on how to use the dashboard.) 
+Launching the Dashboard
+When you log in to the STEM Resource Finder, you’ll be taken to the main search page. Click “My Classes” (the home button) to be taken to your class list view.
+
+
+  
+
+
+
+
+
+
+
+*A FEW NOTES: This is a new dashboard with new features! More features will be added soon. Not all activities have a dashboard. On some networks, it may take up to 30 seconds for student work to come through. We look forward to hearing your feedback on this new tool. Please email help@concord.org with questions or comments or answer this brief survey! 
+
+
+When you first log into the STEM Resource Finder, you will see a list of your most recent activities. Click on the Classes link in the left sidebar (1) to expand the list of your classes. Then, click the Assignments link (2) under your class to open your assignments.  Finally, click the + SHOW DETAIL link (3) to expand the assignment you are interested in.
+
+
+  
+
+
+
+Progress bars for each student will be shown.  A dark orange bar means that the student has answered all the questions in the activity. A light orange bar indicates they have made progress on the activity. A white bar means they have not yet started the activity.  Note that bars can take up to a minute to update.  If a student skips just one question, the bar will be light orange.
+
+
+For more detailed information on your class’ progress, click the orange Class Dashboard button. The dashboard will open in a new browser tab.  Each class will have its dashboard for every assignment.
+
+
+  
+
+Navigating the Dashboard
+Three Views into Student Work
+The Class Dashboard provides three views. (1) The Progress Dashboard is a grid view that can be used to quickly see where students are in an activity and what responses they have submitted. Teachers can sort students by progress or anonymize names. This view can help teachers quickly see who’s ahead and who’s behind, making it easier to identify those students who may need extra help. (2) The Response Details view allows the teacher to dive deeper into student responses. For example, this view makes it easy to read each student’s written responses to a specific question or to scroll through snapshots. For teachers who want to give their students feedback, there is a third view, the (3) Feedback Report. This guide will cover the features available in all three views.
+
+
+  
+
+Click the top pull-down menu to switch between the three views.
+The Progress Dashboard
+When the Class Dashboard first opens, you will see the Progress Dashboard grid, which displays your students’ names down the left side of the screen and the activities that they’ve worked on across the top. In the example below, the module has 6 activities.  Each one is represented by a different colored square at the top. Click the colored squares to expand the dashboard and see student responses to the questions in that activity.
+
+
+Progress bars indicate the general progress that each student has made in each activity. Lighter orange signifies an activity that is in progress while a darker orange signifies a completed activity. Note: Just like the view on STEM Resource Finder, if students have skipped even one question, the bar will be light orange. Look at the numbered arrows on the screenshot below.
+
+
+1. The activities can be collapsed back into colored squares. When collapsed, each of the six activities has a summary bar to give you a quick indicator of how many students have completed that activity, are in progress, and have yet to begin.
+2. A light orange half-circle shows that the student is in progress. This student has answered 6 of the 22 questions. A solid, dark orange circle indicates that a student completed the activity.
+3. A white square indicates that the student has not yet started the activity.
+
+
+  
+
+
+
+
+
+
+
+To view student responses to an activity, click on one of the colored boxes at the top of the screen.
+
+
+  
+
+
+
+The questions for that activity will expand into a grid view.  This view is meant to give you a high-level overview of students’ progress through the activity. As students submit answers to questions, the grid will fill in.
+
+
+Look at the numbered arrows on the screenshot below. (1) These bars show the page number. Right below the page title, question numbers are listed with an icon to signify the type of question. (2) This pulldown menu allows you to sort students alphabetically or by most/least amount of progress. (3) This student has completed this free-response question. (4) This student selected the correct response to this multiple-choice question. (5) This student received a perfect score on the multiple-choice questions in this activity (4/4). Only those questions that have specific correct answers are included in this ratio. 
+
+
+  
+
+
+
+Last Run. This column shows the date and time that each student most recently logged in and ran the activity. The column can be hidden by opening the menu in the upper right corner  of any of the three dashboard views and clicking on “Hide Last Run column.”
+
+
+  
+
+Digging Deeper into Student Responses
+
+
+Question Details. You can look more closely at each student's response by clicking any of the icons within the grid on the Progress Dashboard. See the Open Response Question Example below (1). The Question Detail View panel will open up on the right side of the screen where you can read the student’s response.  (2) You can move back and forth between questions by clicking the blue arrows. (3) You can also quickly flip up and down through the class to see each student’s response to this question by clicking the orange up and down arrows. (4) Finally, you can expand to full screen and see all student responses at once by clicking the View All Responses button at the top of the panel.
+
+
+Note that our activities have multiple types of questions. There is an icon key below for your reference. 
+Multiple Choice
+Scored and Unscored
+	Open Response
+Text-based free response
+	Snapshot
+Images with and without text response
+	Interactive
+Models, tables, fill-ins, CODAP, etc.
+	  
+  
+
+	  
+
+	  
+  
+
+	  
+
+	
+
+
+
+Open Response Question Example
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+Multiple Choice Question Example
+  
+
+
+
+For multiple choice questions, a Class Summary chart of students’ responses is displayed along with the individual student’s response. In the case of questions with more than one correct answer, all correct responses will be displayed along with the number of students who select each. The “No response” bar shows the number of students who have not yet answered the question.
+
+
+Response Details View. Again, you can use the blue arrow buttons at the top of the screen to move from question to question in the activity. Both here, and in the Progress Dashboard view, you can anonymize student names by clicking on the slider (1). In this view, you can also check off specific students and “Spotlight” (2) them for the class. This is useful if you would like to share different student answers with the entire class on a projector in front of the room or via a video conference. (3) If you would like to refer to the original activity, you can click the blue icon in the right corner. If you would like to see the Teacher Edition of the activity, which includes tips and exemplary student answers, click the orange icon. These buttons appear in the grid view of the dashboard as well.
+
+
+  
+
+
+
+The type of question, as well as the full text of the question, is shown in this view. Images, and other types of questions, will also appear in this view.
+  
+
+
+
+Audio Responses
+Student audio responses will appear with a microphone icon    next to them. To listen to a student's audio response, simply click on the microphone icon next to it. The audio recording will start playing automatically.
+
+
+  
+
+Giving Student Feedback & Scores
+Just like the other two views, the Feedback Report allows teachers to look at student data in multiple ways. They can scroll across activities and questions or scroll down their list of students. This view adds the ability to provide Activity Level and Question Level feedback. The Feedback Report can also be sorted by most/least progress and by students who have/have not yet received feedback for each question.  The sort order selected in the Progress View will persist when the Feedback Report is opened.
+Activity Level Feedback & Score
+  
+
+Use the Activity/Questions buttons to switch between the two levels of feedback. 
+
+
+You can move between activities and type in feedback for each student on any or all of the activities in the module. This feedback will be shown to students on the last page of each activity. When students log into the STEM Resource Finder, they will be notified that their teacher has left them feedback (see example in a later section). 
+Activity Score Settings
+At the Activity Level, you can provide written feedback and/or numerical scores to your students. Activity level, texted based feedback is automatically available for all activities. Numerical scores must be turned on using the Activity Score button. Note that scores will appear in the Progress Dashboard as the last column for each activity. 
+  
+
+To change the Activity Score Setting, open the Feedback Report. Click on the button to the left of Activity Score in the feedback panel. Select your mode of scoring in the popup and click Save to apply your changes.
+
+
+There are multiple options for scoring your activity:
+* No score: Use this setting if you do not wish to provide a score for the activity.
+* Manual score: Use this setting to provide a maximum score for the activity and manually enter scores per student.
+* Use score from rubric: This setting will be enabled by default if your activity has a rubric. You may change it at any time. Scores will be calculated based on your inputs for the rubric for each student.
+* Use score from autoscored multiple-choice questions: The activity score will be calculated based ONLY on the student’s score on the multiple-choice questions that have a correct or incorrect answer. This is enabled by default for activities that do not have a rubric and can be changed at any time.
+Feedback Given & Awaiting Feedback Count
+* When providing feedback with a rubric, the feedback given badge will not appear on the student until all rows of the rubric have a score in them. At that point, the feedback given badge appears and the awaiting feedback count is updated.
+* When No score or Use score from autoscored multiple-choice questions is selected, you can enter text feedback or complete the rubric (if available) to mark a student as Feedback Given. At this point, the awaiting feedback count is updated. 
+* If Use score from rubric is selected, you must complete the rubric to mark a student as Feedback Given and update the awaiting feedback count. In this case, the feedback text field can be left blank and the student will still be marked feedback given (as long as the rubric is complete).
+* When Manual score is selected, you must enter a score in the score field to mark a student as Feedback Given, and the awaiting feedback count will update. In this case, the feedback text field can be left blank and the student will still be marked feedback given (as long as the score field is complete).
+Rubrics
+Some activities may have a rubric associated with them. This will be evident in the Feedback Report view of your activity. Select the radio buttons (one per row) to provide feedback to your students using the rubric. You may choose to enter written feedback as well or leave that field blank.
+  
+
+Rubric Summary Button
+  
+
+  
+
+The Rubric Summary displays a graphical representation of how the students in your class performed on the activity based on your rubric scores. Each row in this icon represents an aspect of proficiency in the rubric. Click on this icon to get a breakdown of the percentages across the class per aspect of proficiency.
+
+
+
+
+Question Level Feedback
+  
+
+You can add individualized feedback for each student and question. The green badges beside the students’ names show which students have already received feedback. Use the Refresh list button to re-sort students and make sure everyone has received feedback.
+
+
+After you have given students activity or question-level feedback, return to the Progress Dashboard. The green badges will also appear in the grid view. The badge will look different if students update their answers after you provide feedback.
+  
+
+
+
+If you find the feedback badges distracting, you can hide them by clicking the menu in the upper right corner of the screen and selecting the Hide feedback badges option. You can also hide the Last Run column and make the look of the dashboard more compact using this menu.
+	  
+
+	
+
+Student View of Feedback
+As soon as students log into the STEM Resource Finder, they are now alerted when their teacher has provided feedback. Below each activity that has teacher feedback, students see a green icon and a message in orange text that reads, “Teacher Feedback” and includes the date that feedback was provided. To view the feedback, students click the Run button under the activity title, which launches the activity or curriculum module in a new browser tab.
+
+
+ Student view of the STEM Resource Finder 
+
+Students can also find their teacher’s feedback from the homepage of the module where they see the same green icon on the activity where they have feedback. When students launch the activity, a green notification bar alerts them that feedback is available. In this example, a green feedback bubble icon indicates the teacher has provided feedback on the second activity.
+ Notification of teacher feedback 
+
+
+
+When a student opens the activity that contains feedback, the navigation bar at the top of the screen shows the pages where feedback is located. Green dots above activity page numbers indicate that teacher feedback is available.
+
+
+ Green dots above activity page numbers indicate feedback 
+
+Question Level Feedback
+To view question level feedback, students click on the large green “Show Teacher Feedback” button below a question. The feedback that the teacher entered in the dashboard then appears. At this point, for many types of questions, the student can decide to update their response to the question or not. If a student updates their answer, the teacher is notified in the dashboard.
+ Teacher feedback to a question Updated Teacher view
+When the teacher opens the dashboard, they first see the Progress Dashboard that shows icons for each question that students have completed. In addition, there is an indicator attached to those icons if feedback has been given. A green diamond in the Progress Dashboard indicates that the teacher has already provided feedback to the student for that question. A green diamond with a dot inside indicates that the student has revised an answer based on teacher feedback.
+
+
+  
+
+Questions, comments, or feature requests? Complete a short survey or email us at help@concord.org.

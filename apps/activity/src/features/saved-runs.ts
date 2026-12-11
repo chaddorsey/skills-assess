@@ -81,7 +81,9 @@
 import { NOTE_MAX_CHARS, type ContentPiece, type EvidenceEntry, type ReplayRead, type SavedEntry, type SimAdapter, type SimRunLifecycle, type SimRunPhase, type SimRunPhaseTracker, type SimRunRead, type SimRunTracker } from "@hazbot/contracts";
 import type { Bridge, CaptureResult } from "@hazbot/sim-host";
 import type { EvidenceRecord } from "../evidence/record";
-import { openContentStore, saveItem, type ContentStore } from "../evidence/content";
+import { saveItem, type ContentStore } from "../evidence/content";
+// Plan 029, unit DU1: the content store is the current user's (users/seam.ts); without users=1, openContentStore as before.
+import { openUserContent } from "../users/seam";
 import { browserEngine } from "../evidence/digest";
 import { createRunTracker, deriveRunCores, startedRunNumbers } from "../evidence/runs";
 import {
@@ -100,12 +102,15 @@ import { itemView, setupsOf } from "../evidence/frames";
 import { pageSearch } from "../defaults";
 import { simUrl } from "../sim-frame";
 import { draftsOn } from "./scaffold-words";
-import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayViewer } from "./replay";
+import { createReplayViewer, replayLabel, replayOffer, REPLAY_WORDS, type ReplayOffer, type ReplayOpenOptions, type ReplayViewer } from "./replay";
 import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunDisplayState, type RunPiece, type RunsSim, type SimRunRecord } from "./run-record";
 import type { FeatureContext } from "../main";
 // Plan 020, unit RN1: the rich run card and the wide Runs tab's sort and filter (behind notebook=1, with their words).
 import { arrangeCards, createRichCards, itemsInClaims, peakKey, peakStep, PEAK_START, type ArrangeCard, type PeakState } from "./run-cards";
 import type { RunCardFaceFacts, RunCardLiveRead } from "../evidence/run-card-face";
+// Plan 025, unit SB-D: the "Add to storyboard" button (only with the option `addToStoryboard`; docs/completion/025-SBD.md).
+import { storyAddButton } from "../storyboard/add-button";
+import type { DrawerItem } from "../storyboard/types";
 
 export type { CardStatus, Graph };
 // Wildfire's card words and graph readers, in evidence/run-card.ts since RR1
@@ -129,6 +134,10 @@ export const SAVED_RUNS_WORDS = {
   finished: "Finished run",
   stoppedEarly: "Stopped early",
   running: "Still running",
+  // Plan 028, unit FX (the owner's D-paused-card = "Paused", 2026-12-10, docs/completion/028-OWNER-ANSWERS-2026-12-10.md):
+  // a paused run's card on a simulation whose card member says a paused run is closed (SimRunCard `pausedIsClosed`:
+  // Evolution Readiness only). Every other simulation's paused run keeps "Still running" (its run stays open).
+  paused: "Paused",
   moment: "Moment",
   pictureAlt: "The simulation as it was saved",
   noPicture: "Picture unavailable",
@@ -261,6 +270,8 @@ export interface CardContext {
   readonly loadSeq: number;
   // The run open in this load (running or paused), or null.
   readonly liveStartedSeq: number | null;
+  // Plan 028, unit FX: whether that live run is paused now. Absent: false (the card reads as before).
+  readonly livePaused?: boolean;
   readonly pageLabel: (page: string | null) => string;
   // A clock time for a run with no completed ordinal ("10:42").
   readonly timeOf: (at: number) => string;
@@ -317,7 +328,10 @@ export function cardModel(all: readonly EvidenceEntry[], saved: SavedEntry, stat
   const status: CardStatus = end?.kind === "completed" ? "finished" : end?.kind === "open" && live ? "running" : "stopped-early";
   const endOutcome = out && end && end.kind !== "open" ? out.read(end.endData) : null;
   const outcome = endOutcome ?? (out && hasState ? out.read(state) : null);
-  const kindLabel = status === "finished" ? SAVED_RUNS_WORDS.finished : status === "running" ? SAVED_RUNS_WORDS.running : SAVED_RUNS_WORDS.stoppedEarly;
+  // Plan 028, unit FX (D-paused-card): a live paused run on a simulation whose paused run is closed reads "Paused"
+  // (was: "Still running" for every simulation). The status stays "running": no outcome line, no graph, as before.
+  const runningLabel = c.livePaused === true && member?.card.pausedIsClosed === true ? SAVED_RUNS_WORDS.paused : SAVED_RUNS_WORDS.running;
+  const kindLabel = status === "finished" ? SAVED_RUNS_WORDS.finished : status === "running" ? runningLabel : SAVED_RUNS_WORDS.stoppedEarly;
   return {
     ...base,
     status,
@@ -340,6 +354,27 @@ export interface SavedRuns {
   // Plan 016, unit L6c: the model now in view, by its source id (null: the page's own). "Save this run" and "Save
   // this moment" offer its run.
   show(id: string | null): void;
+  // Plan 025, unit SB-D: what the storyboard's sources read of the shelf (storyboard/sources.ts). Reads only.
+  readonly story: ShelfStory;
+}
+
+// Plan 025, unit SB-D (docs/completion/025-SBD.md): the shelf's content store (pictures) and its replay, for the
+// storyboard. `replay` opens the item's replay exactly as its card's Replay button does; false when it cannot.
+export interface ShelfStory {
+  // SB-F: and `put`, for the pictures a replay takes at a moment (storyboard/moments.ts; never the record).
+  readonly content: Pick<ContentStore, "get" | "put">;
+  // Whether the item can be replayed here: on the shelf, saved reproducible, and its frame's source has a viewer.
+  canReplay(item: string): boolean;
+  // SB-F: `extras` go to the viewer's `open` ("Create a card from this moment"); the card's own Replay passes none.
+  replay(item: string, extras?: ReplayOpenOptions): boolean;
+}
+
+// The words of where an item or a statement was made ("Activity 5, page 5"), by the curriculum's pages; the page id
+// itself when the page names no source activity, "" for none. (Was the shelf's own closure; plan 025 SB-D shares it.)
+export function savedPageLabel(pages: { readonly list: readonly unknown[]; readonly retired?: Readonly<Record<string, string>> }, page: string | null): string {
+  const p = pages.list.find((x) => (x as { id?: unknown }).id === (pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
+  if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
+  return page ?? "";
 }
 
 // Plan 016, unit L6c (6b.3 L6, "Amended ... after L6's bail-out"): one source per frame. The page's own simulation is
@@ -410,6 +445,9 @@ export interface MountSavedRunsOptions {
   // Plan 019, N1: the page's search, for the note's draft words (drafts=1).
   // Defaults to the merged parameters (defaults.ts pageSearch()).
   readonly search?: string;
+  // Plan 025, unit SB-D (SB-D7): with it, each card has an "Add to storyboard" button that calls it; without it (no
+  // storyboard=1) there is no button and the shelf is byte-identical.
+  readonly addToStoryboard?: (item: DrawerItem) => void;
 }
 
 // The page's simulation parameters as the frame was given them: its `src`
@@ -495,7 +533,7 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   const member = runRecordOf(ctx.sim);
   if (!member) return null;
   const lifecycle = ctx.sim.runLifecycle ?? null;
-  const content = o.content ?? openContentStore(ctx.sim.key);
+  const content = o.content ?? openUserContent(ctx.sim.key);
   const host = o.host ?? ctx.surface.root;
   const search = o.search ?? pageSearch();
   const W = SAVED_RUNS_WORDS;
@@ -600,15 +638,15 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
   root.append(heading, saveRow, status, empty, list);
   host.append(root);
 
-  const pageLabel = (page: string | null): string => {
-    const p = ctx.sim.pages.list.find((x) => x.id === (ctx.sim.pages.retired?.[page ?? ""] ?? page)) as { sourceActivity?: unknown; sourcePage?: unknown } | undefined;
-    if (p && typeof p.sourceActivity === "number" && typeof p.sourcePage === "number") return `Activity ${p.sourceActivity}, page ${p.sourcePage}`;
-    return page ?? "";
-  };
+  const pageLabel = (page: string | null): string => savedPageLabel(ctx.sim.pages, page);
   const timeOf = (at: number): string => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const liveStartedSeq = (s: Source | null = own): number | null => (s && (s.phase.current.phase === "running" || s.phase.current.phase === "paused") ? s.phase.current.startedSeq : null);
   // L6c: an item's card reads "still running" by its own frame's source.
-  const cardContext = (saved?: SavedEntry): CardContext => ({ loadSeq, liveStartedSeq: liveStartedSeq(saved ? sourceOfItem(saved) : own), pageLabel, timeOf, sim: ctx.sim });
+  // Plan 028, unit FX: and whether that source's run is paused now (a card member with `pausedIsClosed` reads "Paused").
+  const cardContext = (saved?: SavedEntry): CardContext => {
+    const src = saved ? sourceOfItem(saved) : own;
+    return { loadSeq, liveStartedSeq: liveStartedSeq(src), livePaused: src?.phase.current.phase === "paused", pageLabel, timeOf, sim: ctx.sim };
+  };
 
   // ---- cards, keyed by item; an open card stays open across renders
   const shown = new Map<string, { li: HTMLLIElement; key: string }>();
@@ -738,6 +776,11 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     details.append(summary, body);
     if (rich && face) rich.bind(details, saved.item, face.facts);
     li.append(details);
+    // Plan 025, unit SB-D: "Add to storyboard", only with the option.
+    if (o.addToStoryboard) {
+      li.dataset.storyAdd = "true";
+      li.append(storyAddButton({ kind: "run", ref: saved.item }, o.addToStoryboard));
+    }
     return li;
   };
 
@@ -1316,7 +1359,25 @@ export function mountSavedRuns(ctx: FeatureContext, record: EvidenceRecord, capt
     later();
     return true;
   };
+  // Plan 025, unit SB-D: the storyboard's read of the shelf; `replay` is the card's Replay button's own path.
+  const shelfItem = (item: string): SavedEntry | null => shelf(record.entries()).find((s) => s.item === item) ?? null;
+  const story: ShelfStory = {
+    content,
+    canReplay(item) {
+      const saved = shelfItem(item);
+      return saved !== null && saved.reproducible && (sourceOfItem(saved)?.viewer ?? null) !== null;
+    },
+    replay(item, extras) {
+      const saved = shelfItem(item);
+      const v = saved ? (sourceOfItem(saved)?.viewer ?? null) : null;
+      if (!saved || !v || !saved.reproducible) return false;
+      const model = cardModel(record.entries(), saved, cache.get(item)?.state ?? null, cardContext(saved));
+      void (extras ? v.open(saved, model.title, extras) : v.open(saved, model.title)).then(() => later());
+      return true;
+    },
+  };
   const feature: SavedRuns = {
+    story,
     addSource,
     show(id) {
       shownId = id;

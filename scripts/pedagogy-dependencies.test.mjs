@@ -215,8 +215,17 @@ test('evo: the edges are the learning-point edges carried to claims, all order-o
   const ctx = loadEvoContext();
   const d = JSON.parse(readRoot(EVO_DEPS.deps));
   assert.deepEqual(checkEvoDependencies(d, ctx), []);
-  assert.equal(d.edges.length + d.notPushedDown.length, ctx.kEdges.length);
-  assert.equal(deriveEvoEdges(ctx.kEdges, ctx.claims).edges.length, d.edges.length);
+  // Plan 028, unit AP2 (named edit; was `d.edges.length + d.notPushedDown.length` and `deriveEvoEdges(ctx.kEdges,
+  // ctx.claims)`): the edge the owner dropped in round 2 (DE-E-15, row AP-DE-E-15) is in `ownerDropped`, keeps its id's
+  // place (DE-E-16 stays DE-E-16), and the check refuses it back among the edges or with no answer row named.
+  const bad0 = (f) => { const x = JSON.parse(readRoot(EVO_DEPS.deps)); f(x); return checkEvoDependencies(x, ctx).join('\n'); };
+  assert.equal(d.edges.length + d.notPushedDown.length + d.ownerDropped.length, ctx.kEdges.length);
+  assert.equal(deriveEvoEdges(ctx.kEdges, ctx.claims, d.ownerDropped).edges.length, d.edges.length);
+  assert.deepEqual(d.ownerDropped.map((x) => [x.id, x.lpEdge]), [['DE-E-15', 'K-LP-E-C15 requires K-LP-E-C11']]);
+  assert.equal(d.edges.some((e) => e.id === 'DE-E-15'), false);
+  assert.ok(d.edges.some((e) => e.id === 'DE-E-16'));
+  assert.match(bad0((x) => { x.ownerDropped = []; }), /deriveEvoEdges|ownerDropped/);
+  assert.match(bad0((x) => { x.ownerDropped[0].why = 'gone'; }), /does not name the owner's answer row/);
   assert.ok(d.edges.every((e) => e.strength === 'order-only'));
   const bad = (f) => { const x = JSON.parse(readRoot(EVO_DEPS.deps)); f(x); return checkEvoDependencies(x, ctx).join('\n'); };
   assert.match(bad((x) => { x.edges[0].strength = 'requires'; }), /every Evolution Readiness edge is order-only/);

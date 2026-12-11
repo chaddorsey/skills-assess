@@ -70,6 +70,12 @@
 //  - packages/contracts/src/statements/scaffold-wording-change-my-mind.ts (plan 024, unit CM1): CHANGE_MY_MIND_WORDS,
 //    the authored document's `changeMyMind` (rows W-CM-*, the words of the "Change my mind" panel and one row per
 //    worded move of the sibling's closed menu), each row written by rowLine; all drafts.
+//  - packages/contracts/src/statements/scaffold-wording-storyboard.ts (plan 025, unit SB-G): STORYBOARD_WORDS, the
+//    authored document's `storyboard` (rows W-SB-*, the words of the storyboard, apps/activity/src/storyboard/; they name
+//    no simulation), each row written by rowLine. Draft or approved; an approved row's text is its A or B cell's words,
+//    or words its approvedBy answer quotes exactly (the Change my mind rows' rule). Plan 025 round 5 approved every
+//    W-SB word of docs/completion/025-SBE.md and the axis word "Hours"; round 6 (unit SB-H) approved the six drafts
+//    W-SB-replay-goto, W-SB-too-large and W-SB-wf-sparks, -fastest, -length, -hours.
 //  - packages/contracts/src/statements/scaffold-wording-flood-prove.ts (plan 020, unit PW1): FLOOD_PROVE_WORDS, the
 //    authored document's `prove` (rows W-PW-*, the words of the "Prove me wrong" card, features/prove.ts), each row
 //    written by rowLine. Neither the flood table, the other tables nor the sheet changes. Its heading is the owner's own
@@ -105,7 +111,7 @@
 // Plan 023, unit EC8 (docs/plans/2026-12-09-023-feat-evolution-readiness-curriculum-plan.md, "EC8 — the words of the
 // scaffolding"): also the Evolution Readiness wording, a document of its own (the section "Plan 023, unit EC8" at the
 // end of this file). Flood's, wildfire's and the common tables and sheets above are written exactly as before.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
@@ -143,6 +149,8 @@ export const PROVE_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-
 export const FRAMING_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-flood-framing.ts';
 // Plan 024, unit CM1: the "Change my mind" panel's and the sibling's moves' rows' table.
 export const CHANGE_MY_MIND_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-change-my-mind.ts';
+// Plan 025, unit SB-G: the storyboard rows' table.
+export const STORYBOARD_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-storyboard.ts';
 // Plan 019, unit R2: the wildfire resource wording.
 export const WILDFIRE_AUTHORED = 'docs/pedagogy/store/authored/scaffold-wording-wildfire.json';
 export const WILDFIRE_TS_OUT = 'packages/contracts/src/statements/scaffold-wording-wildfire.ts';
@@ -357,6 +365,24 @@ export function checkTable(doc, readFile = readRoot) {
       for (const m of moves) if (!CHANGE_MY_MIND_WORDED_MOVES.includes(m)) e(`W-CM-move-${m}: ${m} is not a worded move of the menu (${CHANGE_MY_MIND_WORDED_MOVES.join(', ')})`);
     }
   }
+  // Plan 025, unit SB-G: the storyboard rows (W-SB-*), under their own key, checked by W0's rules (ids unique across
+  // every list). Draft or approved, one line each, no statement; an approved row's words are its A or B cell's, or
+  // words its approvedBy answer quotes exactly (the Change my mind rows' rule).
+  if (doc.storyboard !== undefined) {
+    if (!Array.isArray(doc.storyboard)) e('storyboard is not a list');
+    else {
+      checkRows(doc.storyboard, { idRe: STORYBOARD_ID, idShape: 'W-SB-<name>', sections: new Set([STORYBOARD_SECTION]), seen, statementWords, readFile, e });
+      for (const r of doc.storyboard) {
+        if (!DRAFT_OR_APPROVED.includes(r.status)) e(`${r.id}: a storyboard row is ${r.status}; only draft or approved`);
+        if (r.statement !== undefined) e(`${r.id}: a storyboard row names no statement`);
+        if ((r.parts || []).length) e(`${r.id}: a storyboard row is one line (no parts)`);
+        if (r.status !== 'approved' || typeof r.text !== 'string') continue;
+        const cells = [wordsOfCell(r.a || '').text, wordsOfCell(r.b || '').text];
+        const quoted = typeof r.approvedBy?.answer === 'string' && r.approvedBy.answer.includes(`"${r.text}"`);
+        if (!cells.includes(r.text) && !quoted) e(`${r.id}: approved text is neither its A or B cell's words nor words its approvedBy answer quotes`);
+      }
+    }
+  }
   for (const s of doc.sections || []) if (!/^W\d+$/.test(s.id)) e(`section id "${s.id}"`);
   if (typeof doc.sheet !== 'string' || !doc.sheet.startsWith('docs/pedagogy/review/') || doc.sheet === doc.drafting) e(`sheet "${doc.sheet}" must be a new file under docs/pedagogy/review/, not the drafting sheet`);
   return errs;
@@ -406,6 +432,9 @@ export const PROVE_SECTION = 'W-PW';
 export const CHANGE_MY_MIND_ID = /^W-CM-[a-z0-9-]+$/;
 export const CHANGE_MY_MIND_SECTION = 'W-CM';
 export const CHANGE_MY_MIND_WORDED_MOVES = ['ask-for-run', 'ask-which', 'not-yet', 'reconsider', 'concede'];
+// Plan 025, unit SB-G: the storyboard rows' id form and section.
+export const STORYBOARD_ID = /^W-SB-[a-z0-9-]+$/;
+export const STORYBOARD_SECTION = 'W-SB';
 
 // One list of rows, checked by W0's rules (moved here unchanged from checkTable so the starter rows share them).
 function checkRows(rows, { idRe, idShape, sections, seen, statementWords, readFile, e, ownerWords = false }) {
@@ -833,6 +862,27 @@ export function renderChangeMyMindTs(doc) {
   return L.join('\n');
 }
 
+// Plan 025, unit SB-G: STORYBOARD_WORDS, the words of the storyboard (the authored document's `storyboard`), each
+// written by rowLine.
+export function renderStoryboardTs(doc) {
+  const L = [
+    '// GENERATED by `node scripts/pedagogy-scaffold-wording.mjs` from',
+    `// \`${AUTHORED}\` (its \`storyboard\`). Do not edit by hand: change the authored table and rerun the script.`,
+    '//',
+    '// Plan 025, unit SB-G: the words of the storyboard (apps/activity/src/storyboard/), rows W-SB-*, common to every',
+    '// curriculum that mounts it (they name no simulation). Approved in plan 025\'s rounds 5 and 6; a draft row is shown',
+    '// only with drafts=1, marked. apps/activity/src/storyboard/words.ts reads them through features/scaffold-words.ts.',
+    '',
+    'import type { ScaffoldWordRow } from "./scaffold-wording-flood";',
+    '',
+    'export const STORYBOARD_WORDS: readonly ScaffoldWordRow[] = [',
+    ...(doc.storyboard ?? []).map(rowLine),
+    '];',
+    '',
+  ];
+  return L.join('\n');
+}
+
 // Plan 020, unit PW1: FLOOD_PROVE_WORDS, the words of the "Prove me wrong" card (the authored document's `prove`), each
 // written by rowLine.
 export function renderProveTs(doc) {
@@ -1145,15 +1195,15 @@ export function build(readFile = readRoot) {
   const wildfire = JSON.parse(readFile(WILDFIRE_AUTHORED));
   const errs = [...checkTable(doc, readFile), ...checkCommon(common, doc), ...checkWildfireTable(wildfire, readFile)];
   if (errs.length) throw new Error(errs.join('\n'));
-  return { doc, ts: renderTs(doc), sheet: renderSheet(doc), common, commonTs: renderCommonTs(common, doc), startersTs: renderStartersTs(doc), companionsTs: renderCompanionsTs(doc), labStartersTs: renderLabStartersTs(doc), labRunCardTs: renderLabRunCardTs(doc), labChoicesTs: renderLabChoicesTs(doc), labLinkTs: renderLabLinkTs(doc), questionWordsTs: renderQuestionWordsTs(doc), notebookTs: renderNotebookTs(doc), contextTs: renderContextTs(doc), proveTs: renderProveTs(doc), claimCardsTs: renderClaimCardsTs(doc), claimTestTs: renderClaimTestTs(doc), framingTs: renderFramingTs(doc), changeMyMindTs: renderChangeMyMindTs(doc), wildfireTs: renderWildfireTs(wildfire), wildfireGlossTs: renderWildfireGlossTs(wildfire), wildfire, wildfireRunLabelsTs: renderWildfireRunLabelsTs(wildfire), wildfireRunLabelsSheet: renderWildfireRunLabelsSheet(wildfire), wildfireEngineDraftsTs: renderWildfireEngineDraftsTs(wildfire), wildfireEngineDraftsSheet: renderWildfireEngineDraftsSheet(wildfire) };
+  return { doc, ts: renderTs(doc), sheet: renderSheet(doc), common, commonTs: renderCommonTs(common, doc), startersTs: renderStartersTs(doc), companionsTs: renderCompanionsTs(doc), labStartersTs: renderLabStartersTs(doc), labRunCardTs: renderLabRunCardTs(doc), labChoicesTs: renderLabChoicesTs(doc), labLinkTs: renderLabLinkTs(doc), questionWordsTs: renderQuestionWordsTs(doc), notebookTs: renderNotebookTs(doc), contextTs: renderContextTs(doc), proveTs: renderProveTs(doc), claimCardsTs: renderClaimCardsTs(doc), claimTestTs: renderClaimTestTs(doc), framingTs: renderFramingTs(doc), changeMyMindTs: renderChangeMyMindTs(doc), storyboardTs: renderStoryboardTs(doc), wildfireTs: renderWildfireTs(wildfire), wildfireGlossTs: renderWildfireGlossTs(wildfire), wildfire, wildfireRunLabelsTs: renderWildfireRunLabelsTs(wildfire), wildfireRunLabelsSheet: renderWildfireRunLabelsSheet(wildfire), wildfireEngineDraftsTs: renderWildfireEngineDraftsTs(wildfire), wildfireEngineDraftsSheet: renderWildfireEngineDraftsSheet(wildfire) };
 }
 
 export function run(readFile = readRoot, root = ROOT) {
-  const { doc, ts, sheet, commonTs, startersTs, companionsTs, labStartersTs, labRunCardTs, labChoicesTs, labLinkTs, questionWordsTs, notebookTs, contextTs, proveTs, claimCardsTs, claimTestTs, framingTs, changeMyMindTs, wildfireTs, wildfireGlossTs, wildfire, wildfireRunLabelsTs, wildfireRunLabelsSheet, wildfireEngineDraftsTs, wildfireEngineDraftsSheet } = build(readFile);
+  const { doc, ts, sheet, commonTs, startersTs, companionsTs, labStartersTs, labRunCardTs, labChoicesTs, labLinkTs, questionWordsTs, notebookTs, contextTs, proveTs, claimCardsTs, claimTestTs, framingTs, changeMyMindTs, storyboardTs, wildfireTs, wildfireGlossTs, wildfire, wildfireRunLabelsTs, wildfireRunLabelsSheet, wildfireEngineDraftsTs, wildfireEngineDraftsSheet } = build(readFile);
   const runLabelOut = wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, wildfireRunLabelsTs], [wildfire.runLabelsSheet, wildfireRunLabelsSheet]] : [];
   // Plan 020, unit WF2: the engine draft rows' table and review line.
   if (wildfire.engineDrafts !== undefined) runLabelOut.push([WILDFIRE_ENGINE_DRAFTS_TS_OUT, wildfireEngineDraftsTs], [wildfire.engineDraftsSheet, wildfireEngineDraftsSheet]);
-  for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet], [COMMON_TS_OUT, commonTs], [STARTERS_TS_OUT, startersTs], [COMPANIONS_TS_OUT, companionsTs], [LAB_STARTERS_TS_OUT, labStartersTs], [LAB_RUN_CARD_TS_OUT, labRunCardTs], [LAB_CHOICES_TS_OUT, labChoicesTs], [LAB_LINK_TS_OUT, labLinkTs], [QUESTION_WORDS_TS_OUT, questionWordsTs], [NOTEBOOK_TS_OUT, notebookTs], [CONTEXT_TS_OUT, contextTs], [PROVE_TS_OUT, proveTs], [CLAIM_CARDS_TS_OUT, claimCardsTs], [CLAIM_TEST_TS_OUT, claimTestTs], [FRAMING_TS_OUT, framingTs], [CHANGE_MY_MIND_TS_OUT, changeMyMindTs], [WILDFIRE_TS_OUT, wildfireTs], [WILDFIRE_GLOSS_TS_OUT, wildfireGlossTs], ...runLabelOut]) {
+  for (const [f, t] of [[TS_OUT, ts], [doc.sheet, sheet], [COMMON_TS_OUT, commonTs], [STARTERS_TS_OUT, startersTs], [COMPANIONS_TS_OUT, companionsTs], [LAB_STARTERS_TS_OUT, labStartersTs], [LAB_RUN_CARD_TS_OUT, labRunCardTs], [LAB_CHOICES_TS_OUT, labChoicesTs], [LAB_LINK_TS_OUT, labLinkTs], [QUESTION_WORDS_TS_OUT, questionWordsTs], [NOTEBOOK_TS_OUT, notebookTs], [CONTEXT_TS_OUT, contextTs], [PROVE_TS_OUT, proveTs], [CLAIM_CARDS_TS_OUT, claimCardsTs], [CLAIM_TEST_TS_OUT, claimTestTs], [FRAMING_TS_OUT, framingTs], [CHANGE_MY_MIND_TS_OUT, changeMyMindTs], [STORYBOARD_TS_OUT, storyboardTs], [WILDFIRE_TS_OUT, wildfireTs], [WILDFIRE_GLOSS_TS_OUT, wildfireGlossTs], ...runLabelOut]) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
   }
@@ -1163,7 +1213,7 @@ export function run(readFile = readRoot, root = ROOT) {
     mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     writeFileSync(path.join(root, f), t);
   }
-  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, QUESTION_WORDS_TS_OUT, NOTEBOOK_TS_OUT, CONTEXT_TS_OUT, PROVE_TS_OUT, CLAIM_CARDS_TS_OUT, CLAIM_TEST_TS_OUT, FRAMING_TS_OUT, CHANGE_MY_MIND_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f), ...evoOut.map(([f]) => f)];
+  return [TS_OUT, doc.sheet, COMMON_TS_OUT, STARTERS_TS_OUT, COMPANIONS_TS_OUT, LAB_STARTERS_TS_OUT, LAB_RUN_CARD_TS_OUT, LAB_CHOICES_TS_OUT, LAB_LINK_TS_OUT, QUESTION_WORDS_TS_OUT, NOTEBOOK_TS_OUT, CONTEXT_TS_OUT, PROVE_TS_OUT, CLAIM_CARDS_TS_OUT, CLAIM_TEST_TS_OUT, FRAMING_TS_OUT, CHANGE_MY_MIND_TS_OUT, STORYBOARD_TS_OUT, WILDFIRE_TS_OUT, WILDFIRE_GLOSS_TS_OUT, ...runLabelOut.map(([f]) => f), ...evoOut.map(([f]) => f)];
 }
 
 export function checkCommitted(readFile = readRoot) {
@@ -1174,7 +1224,7 @@ export function checkCommitted(readFile = readRoot) {
     return String(err.message).split('\n');
   }
   const errs = [];
-  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet], [COMMON_TS_OUT, out.commonTs], [STARTERS_TS_OUT, out.startersTs], [COMPANIONS_TS_OUT, out.companionsTs], [LAB_STARTERS_TS_OUT, out.labStartersTs], [LAB_RUN_CARD_TS_OUT, out.labRunCardTs], [LAB_CHOICES_TS_OUT, out.labChoicesTs], [LAB_LINK_TS_OUT, out.labLinkTs], [QUESTION_WORDS_TS_OUT, out.questionWordsTs], [NOTEBOOK_TS_OUT, out.notebookTs], [CONTEXT_TS_OUT, out.contextTs], [PROVE_TS_OUT, out.proveTs], [CLAIM_CARDS_TS_OUT, out.claimCardsTs], [CLAIM_TEST_TS_OUT, out.claimTestTs], [FRAMING_TS_OUT, out.framingTs], [CHANGE_MY_MIND_TS_OUT, out.changeMyMindTs], [WILDFIRE_TS_OUT, out.wildfireTs], [WILDFIRE_GLOSS_TS_OUT, out.wildfireGlossTs], ...(out.wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, out.wildfireRunLabelsTs], [out.wildfire.runLabelsSheet, out.wildfireRunLabelsSheet]] : []), ...(out.wildfire.engineDrafts !== undefined ? [[WILDFIRE_ENGINE_DRAFTS_TS_OUT, out.wildfireEngineDraftsTs], [out.wildfire.engineDraftsSheet, out.wildfireEngineDraftsSheet]] : [])]) {
+  for (const [f, t] of [[TS_OUT, out.ts], [out.doc.sheet, out.sheet], [COMMON_TS_OUT, out.commonTs], [STARTERS_TS_OUT, out.startersTs], [COMPANIONS_TS_OUT, out.companionsTs], [LAB_STARTERS_TS_OUT, out.labStartersTs], [LAB_RUN_CARD_TS_OUT, out.labRunCardTs], [LAB_CHOICES_TS_OUT, out.labChoicesTs], [LAB_LINK_TS_OUT, out.labLinkTs], [QUESTION_WORDS_TS_OUT, out.questionWordsTs], [NOTEBOOK_TS_OUT, out.notebookTs], [CONTEXT_TS_OUT, out.contextTs], [PROVE_TS_OUT, out.proveTs], [CLAIM_CARDS_TS_OUT, out.claimCardsTs], [CLAIM_TEST_TS_OUT, out.claimTestTs], [FRAMING_TS_OUT, out.framingTs], [CHANGE_MY_MIND_TS_OUT, out.changeMyMindTs], [STORYBOARD_TS_OUT, out.storyboardTs], [WILDFIRE_TS_OUT, out.wildfireTs], [WILDFIRE_GLOSS_TS_OUT, out.wildfireGlossTs], ...(out.wildfire.runLabels !== undefined ? [[WILDFIRE_RUN_LABELS_TS_OUT, out.wildfireRunLabelsTs], [out.wildfire.runLabelsSheet, out.wildfireRunLabelsSheet]] : []), ...(out.wildfire.engineDrafts !== undefined ? [[WILDFIRE_ENGINE_DRAFTS_TS_OUT, out.wildfireEngineDraftsTs], [out.wildfire.engineDraftsSheet, out.wildfireEngineDraftsSheet]] : [])]) {
     let have = null;
     try { have = readFile(f); } catch { /* missing */ }
     if (have !== t) errs.push(`W0: ${f} differs from what the generator writes (rerun node scripts/pedagogy-scaffold-wording.mjs)`);
@@ -1202,7 +1252,9 @@ export function checkCommitted(readFile = readRoot) {
 // status), or fails a W0 row rule (id form, section, draft cell = text, a forbidden word); a string is over the
 // reading bar of plan 023 D9 (25 words, 118 characters); the chip rows W-CQ-vars-<id> are not exactly the starter
 // variables, in order; a deck's page, question or reopen page is not the page table's; there is not exactly one
-// activity deck per investigation, on its first page in the page order, and one open deck on an open page; a slide
+// activity deck per real activity (plan 028 SQ; was per plan 023 investigation), on the activity's first page in the
+// page table, re-openable on all its pages, and at most one open deck on an open page (plan 028 SQ: was exactly one); a
+// slide's picture is not a model still or one public-domain open photo (or, with a credit, an open photo that needs one); a slide
 // names a row that is not a context row, or a context row is shown by no slide and is no control; a sheet is not
 // under docs/pedagogy/review/.
 export const EVO_AUTHORED = 'docs/pedagogy/store/authored/scaffold-wording-evo.json';
@@ -1223,8 +1275,27 @@ export const EVO_LISTS = [
   ['context', 'EVO_CONTEXT_WORDS', CONTEXT_ID, 'W-CX-<name>', CONTEXT_SECTION],
   ['glosses', 'EVO_GLOSS_WORDS', EVO_GLOSS_ID, 'W4-E-<name>', EVO_GLOSS_SECTION],
 ];
-const { ER_PAGE_TABLE: EVO_PAGE_TABLE, ER_INVESTIGATION_IDS: EVO_INVESTIGATIONS, ER_PAGE_ORDER: EVO_PAGE_ORDER, ER_OPEN_PAGE_IDS: EVO_OPEN_PAGES } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
+// Plan 028 SQ (was also ER_INVESTIGATION_IDS and ER_PAGE_ORDER): decks are keyed by real activity.
+const { ER_PAGE_TABLE: EVO_PAGE_TABLE, ER_OPEN_PAGE_IDS: EVO_OPEN_PAGES } = await import(new URL('../packages/contracts/src/sims/evolution-readiness-page-table.ts', import.meta.url).href);
 const { checkList: evoReading } = await import('./pedagogy-reading.mjs');
+// Plan 028, unit PIC: a slide's still is served from apps/activity/public/context/evolution-readiness/ (sources in
+// apps/activity/public/context/SOURCES.md; captured by apps/activity/e2e/er-context-capture.skip.ts).
+export const EVO_PICTURE_PATH = /^\/context\/evolution-readiness\/[a-z0-9-]+\.jpg$/;
+const evoPictureExists = (src) => existsSync(path.join(ROOT, 'apps/activity/public', src));
+// Plan 028, unit SQ (unit MEDIA's photos; plan 028 section 8e): an open photo is `<name>-photo.jpg` in the same folder,
+// and its row in apps/activity/public/context/SOURCES.md says whether it is public domain (then no credit is needed;
+// otherwise the slide's picture must carry the credit its licence requires). A still is never a -photo file.
+export const EVO_PHOTO_PATH = /^\/context\/evolution-readiness\/[a-z0-9-]+-photo\.jpg$/;
+export const EVO_PICTURE_SOURCES = ['model', 'open'];
+const EVO_SOURCES_MD = 'apps/activity/public/context/SOURCES.md';
+export function evoPhotoPublicDomain(src, readFile = readRoot) {
+  let md = '';
+  try { md = readFile(EVO_SOURCES_MD); } catch { return null; }
+  const file = src.replace(/^\/context\//, '');
+  const line = md.split('\n').find((l) => l.startsWith(`| \`${file}\``));
+  if (line === undefined) return null;
+  return /\|\s*Public domain\b/i.test(line);
+}
 
 // Every string a student could read, in the document's order (each row's text, then its parts).
 export function evoStrings(doc) {
@@ -1235,16 +1306,31 @@ export function evoStrings(doc) {
 // Evolution Readiness row may be `approved` only with the owner's mark on record: `approvedBy.sheet` is a file under
 // docs/completion/ that exists and names the row ("row <id>:"), and `approvedBy.answer` names it too. Null when the
 // mark is there; else why not. scripts/pedagogy-check.mjs line E1 applies the same rule.
+//
+// Plan 028, unit AP (the owner's DEC-record-sheet yes and DEC-guards yes, 2026-12-10;
+// docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md): the same rule serves every evo store whose items are objects. An
+// item's own name is its `id`, or else its `page` (a page tour) or `name` (an experience-mapping entry). Where the
+// owner's page names the item by another row id (claim record ST-E-001 is page row CL-ST-E-001; page tour a1p3 is
+// TOUR-a1p3; affordance field is AF-field; keyword-table variable plants is QV-plants), `approvedBy.row` names that
+// row, and it must end with the item's own name (`id`, `page`, `name`, `variable` or, for a general question of the
+// tours sheet, `row`).
+// Old value: `typeof r.id !== 'string'` refused every item without an `id`, and the row was always `r.id`.
 export function evoOwnerApproval(r, readFile = readRoot) {
   const by = r?.approvedBy;
-  if (!r || typeof r.id !== 'string' || !by || typeof by.sheet !== 'string' || typeof by.answer !== 'string') return 'no approvedBy naming the sheet and the answer';
+  const own = r && (typeof r.id === 'string' ? r.id : typeof r.page === 'string' ? r.page : typeof r.name === 'string' ? r.name : typeof r.variable === 'string' ? r.variable : typeof r.row === 'string' ? r.row : null);
+  if (!r || own === null || !by || typeof by.sheet !== 'string' || typeof by.answer !== 'string') return 'no approvedBy naming the sheet and the answer';
+  const row = by.row === undefined ? own : by.row;
+  if (typeof row !== 'string' || !(row === own || row.endsWith(`-${own}`))) return `its approvedBy.row "${by.row}" does not end with "${own}"`;
   if (!/^docs\/completion\/[\w.-]+\.md$/.test(by.sheet)) return `its sheet "${by.sheet}" is not a file of docs/completion/`;
-  if (!by.answer.includes(`row ${r.id}:`)) return `its answer does not name "row ${r.id}:"`;
+  if (!by.answer.includes(`row ${row}:`)) return `its answer does not name "row ${row}:"`;
   let text;
   try { text = readFile(by.sheet); } catch { return `its sheet ${by.sheet} is not there`; }
-  if (typeof text !== 'string' || !text.includes(`row ${r.id}:`)) return `its sheet ${by.sheet} does not name "row ${r.id}:"`;
+  if (typeof text !== 'string' || !text.includes(`row ${row}:`)) return `its sheet ${by.sheet} does not name "row ${row}:"`;
   return null;
 }
+// Plan 028, unit AP: an item carries the owner's mark (approvedBy passes evoOwnerApproval). Every evo guard that
+// refuses an approved item (approved true, reviewed_by_owner true, status approved) lets a marked item through.
+export const evoOwnerMarked = (r, readFile = readRoot) => r?.approvedBy !== undefined && evoOwnerApproval(r, readFile) === null;
 
 export function checkEvoTable(doc, readFile = readRoot) {
   const errs = [];
@@ -1276,8 +1362,11 @@ export function checkEvoTable(doc, readFile = readRoot) {
   // The decks.
   const contextIds = new Set((Array.isArray(doc.context) ? doc.context : []).map((r) => r.id));
   for (const id of Object.values(EVO_CONTEXT_CONTROLS)) if (!contextIds.has(id)) e(`context has no control row ${id}`);
-  const pagesOf = (inv) => EVO_PAGE_TABLE.filter((r) => r.investigation === inv).map((r) => r.id);
-  const firstOf = (inv) => EVO_PAGE_ORDER.find((p) => pagesOf(inv).includes(p));
+  // Plan 028 SQ (was pagesOf(investigation) and firstOf by ER_PAGE_ORDER): an activity's model pages, open ones included,
+  // in the page table's order; its first is where its deck is mounted.
+  const activities = [...new Set(EVO_PAGE_TABLE.map((r) => `a${r.sourceActivity}`))];
+  const pagesOf = (a) => EVO_PAGE_TABLE.filter((r) => `a${r.sourceActivity}` === a).map((r) => r.id);
+  const firstOf = (a) => pagesOf(a)[0];
   const shown = new Set(Object.values(EVO_CONTEXT_CONTROLS));
   const deckIds = new Set();
   const pages = new Set();
@@ -1290,9 +1379,9 @@ export function checkEvoTable(doc, readFile = readRoot) {
     if (pages.has(d.page)) e(`${d.id}: page ${d.page} has two decks (features/context.ts shows the first only)`);
     pages.add(d.page);
     if (d.kind === 'activity') {
-      if (!EVO_INVESTIGATIONS.includes(d.question)) e(`${d.id}: question "${d.question}" is not an investigation`);
+      if (!activities.includes(d.question)) e(`${d.id}: question "${d.question}" is not a real activity of the page table (a<n>)`);
       else {
-        if (d.page !== firstOf(d.question)) e(`${d.id}: page ${d.page} is not ${d.question}'s first page in the page order (${firstOf(d.question)})`);
+        if (d.page !== firstOf(d.question)) e(`${d.id}: page ${d.page} is not ${d.question}'s first page in the page table (${firstOf(d.question)})`);
         if (JSON.stringify(d.reopenOn) !== JSON.stringify(pagesOf(d.question))) e(`${d.id}: reopenOn ${JSON.stringify(d.reopenOn)} is not ${d.question}'s pages ${JSON.stringify(pagesOf(d.question))}`);
       }
     } else if (d.kind === 'open') {
@@ -1311,16 +1400,58 @@ export function checkEvoTable(doc, readFile = readRoot) {
         if (shown.has(id)) e(`${d.id} ${s.id}: ${id} is shown twice (or is a control)`);
         shown.add(id);
       }
-      if (s.picture !== null) e(`${d.id} ${s.id}: a picture (none is held; picture is null)`);
-      if (typeof s.needsPicture !== 'string' || !s.needsPicture) e(`${d.id} ${s.id}: no needsPicture`);
+      // Plan 028, unit PIC (was: `if (s.picture !== null) e(... a picture (none is held; picture is null))` and
+      // needsPicture always required): a slide holds a model still (flood's form, geo-flood-678/context.ts: source
+      // "model", served paths under /context/evolution-readiness/, files on disk, an alt row W-CX-<slide>-alt shown by
+      // no other slide, and no needsPicture), or none (picture null and a needsPicture saying what it would show).
+      if (s.picture === null) {
+        if (typeof s.needsPicture !== 'string' || !s.needsPicture) e(`${d.id} ${s.id}: no picture and no needsPicture`);
+        if (s.alt !== undefined) e(`${d.id} ${s.id}: an alt row but no picture`);
+      } else {
+        // Plan 028, unit SQ (was: source "model" only, no other key): a model still (one or two images, never a -photo
+        // file), or one open photo alone (`<name>-photo.jpg`; a credit only if SOURCES.md does not say public domain,
+        // and then required); `imageSources`, when given, names each image's source and matches its file.
+        const p = s.picture;
+        if (!p || typeof p !== 'object' || !EVO_PICTURE_SOURCES.includes(p.source)) e(`${d.id} ${s.id}: picture source "${p?.source}" is neither "model" (our own redraw, plan 022 K12) nor "open" (a prepared open photo, plan 028 MEDIA)`);
+        const images = Array.isArray(p?.images) ? p.images : [];
+        if (!images.length || images.length > 2) e(`${d.id} ${s.id}: a picture has one or two images, not ${images.length}`);
+        const sources = p?.imageSources ?? images.map(() => p?.source);
+        if (p?.imageSources !== undefined && (!Array.isArray(p.imageSources) || p.imageSources.length !== images.length || p.imageSources.some((x) => !EVO_PICTURE_SOURCES.includes(x)) || !p.imageSources.includes(p.source))) e(`${d.id} ${s.id}: imageSources ${JSON.stringify(p.imageSources)} is not one source ("model" or "open") per image, including the picture's source`);
+        let needsCredit = false;
+        images.forEach((src, i) => {
+          if (typeof src !== 'string' || !EVO_PICTURE_PATH.test(src)) { e(`${d.id} ${s.id}: image "${src}" is not /context/evolution-readiness/<name>.jpg`); return; }
+          if (!evoPictureExists(src)) e(`${d.id} ${s.id}: image ${src} is not in apps/activity/public`);
+          const photo = EVO_PHOTO_PATH.test(src);
+          if (sources[i] === 'model' && photo) e(`${d.id} ${s.id}: image ${src} is a photo, not a still of the model`);
+          if (sources[i] === 'open') {
+            if (!photo) e(`${d.id} ${s.id}: image ${src} is said to be open but is not a prepared photo (<name>-photo.jpg)`);
+            const pd = evoPhotoPublicDomain(src, readFile);
+            if (pd === null) e(`${d.id} ${s.id}: image ${src} has no row in ${EVO_SOURCES_MD}`);
+            else if (!pd) needsCredit = true;
+          }
+        });
+        if (p?.source === 'open' && images.length !== 1) e(`${d.id} ${s.id}: an open photo stands alone on its slide (plan 028 section 8e), not with ${images.length - 1} other image(s)`);
+        if (needsCredit && (typeof p?.credit !== 'string' || !p.credit)) e(`${d.id} ${s.id}: an open photo that is not public domain needs its credit`);
+        if (!needsCredit && p?.credit !== undefined) e(`${d.id} ${s.id}: a credit on a picture that needs none (a model still, or a public-domain photo)`);
+        if (p && Object.keys(p).some((k) => !['source', 'images', 'imageSources', 'credit'].includes(k))) e(`${d.id} ${s.id}: picture has keys other than source, images, imageSources and credit`);
+        if (s.needsPicture !== undefined) e(`${d.id} ${s.id}: a picture is held, so no needsPicture`);
+        const alt = `W-CX-${s.id}-alt`;
+        if (s.alt !== alt) e(`${d.id} ${s.id}: alt "${s.alt}" is not ${alt}`);
+        else {
+          if (!contextIds.has(alt)) e(`${d.id} ${s.id}: ${alt} is not a context row`);
+          if (shown.has(alt)) e(`${d.id} ${s.id}: ${alt} is shown twice (or is a control)`);
+          shown.add(alt);
+        }
+      }
     }
   }
-  for (const inv of EVO_INVESTIGATIONS) {
-    const n = decks.filter((d) => d.kind === 'activity' && d.question === inv).length;
-    if (n !== 1) e(`${n} decks for investigation ${inv}; want one`);
+  for (const a of activities) {
+    const n = decks.filter((d) => d.kind === 'activity' && d.question === a).length;
+    if (n !== 1) e(`${n} decks for activity ${a}; want one`);
   }
+  // Plan 028, unit SQ (was: exactly one open deck): activity 10's deck re-opens on the open pages; an open deck is allowed.
   const open = decks.filter((d) => d.kind === 'open').length;
-  if (open !== 1) e(`${open} open decks; want one for the open pages`);
+  if (open > 1) e(`${open} open decks; want at most one for the open pages`);
   for (const id of contextIds) if (!shown.has(id)) e(`context row ${id} is shown by no slide and is no control`);
   return errs;
 }
@@ -1349,11 +1480,16 @@ export function renderEvoContextTs(doc) {
     `// \`${EVO_AUTHORED}\` (its \`contextDecks\`). Do not edit by hand: change the authored table and rerun the script.`,
     '//',
     '// Plan 023, unit EC8: the Evolution Readiness curriculum\'s context member (K17; contracts context.ts), read by',
-    '// features/context.ts only with context=1. One deck per investigation (on its first page in the page order,',
-    '// re-openable on all its pages) and one for the two open pages. Every title and sentence is a row of',
-    '// EVO_CONTEXT_WORDS (W-CX-*), every one a draft (plan 023 D3): no slide shows without drafts=1. A deck\'s last card is',
-    '// its investigation\'s central question, which features/context.ts shows only once the question is approved. No',
-    '// picture is held: `needsPicture` says what a still would show (to the owner only, with drafts=1).',
+    '// features/context.ts only with context=1. Plan 028, unit SQ: one deck per REAL Concord activity (on the activity\'s',
+    '// first model page, re-openable on all its model pages), its words the real pages\' (docs/pedagogy/review/',
+    '// evo-real-2026-12-10/decks-real.json). Every title and sentence is a row of EVO_CONTEXT_WORDS (W-CX-*), every one a',
+    '// draft (plan 023 D3): no slide shows without drafts=1. A deck\'s last card is its activity\'s central question, which',
+    '// features/context.ts shows only once the question is approved.',
+    '// Plan 028, unit PIC: a slide\'s picture is a still of the model (source "model"; our own redraw, plan 022 K12),',
+    '// served from apps/activity/public/context/evolution-readiness/ (sources in public/context/SOURCES.md), with its alt',
+    '// text row W-CX-<slide>-alt, a draft like every other row. Plan 028, unit SQ: or one public-domain open photo alone',
+    '// (source "open", unit MEDIA), on an introduction slide. A slide with no picture names, in `needsPicture`, what a',
+    '// still would show (to the owner only, with drafts=1); it is owed (docs/completion/028-SQ.md).',
     '// Data only: this file imports contracts and nothing else.',
     'import { EVO_CONTEXT_WORDS, type ContextDeck, type CurriculumContext } from "@hazbot/contracts";',
     '',
@@ -1361,7 +1497,12 @@ export function renderEvoContextTs(doc) {
   ];
   for (const d of doc.contextDecks) {
     L.push('  {', `    id: ${JSON.stringify(d.id)},`, `    kind: ${JSON.stringify(d.kind)},`, `    page: ${JSON.stringify(d.page)},`, '    slides: [');
-    for (const s of d.slides) L.push(`      ${JSON.stringify({ id: s.id, title: s.title, sentences: s.sentences, picture: null, needsPicture: s.needsPicture })},`);
+    for (const s of d.slides) {
+      const slide = s.picture === null
+        ? { id: s.id, title: s.title, sentences: s.sentences, picture: null, needsPicture: s.needsPicture }
+        : { id: s.id, title: s.title, alt: s.alt, sentences: s.sentences, picture: { source: s.picture.source, images: s.picture.images, ...(s.picture.imageSources ? { imageSources: s.picture.imageSources } : {}), ...(s.picture.credit ? { credit: s.picture.credit } : {}) } };
+      L.push(`      ${JSON.stringify(slide)},`);
+    }
     L.push('    ],', `    question: ${JSON.stringify(d.question)},`, `    reopenOn: ${JSON.stringify(d.reopenOn)},`, '  },');
   }
   L.push('];', '', 'export const ER_CONTEXT: CurriculumContext = {', '  decks: ER_CONTEXT_DECKS,', '  wording: EVO_CONTEXT_WORDS,', `  controls: ${JSON.stringify(EVO_CONTEXT_CONTROLS)},`, '};', '');
@@ -1418,7 +1559,8 @@ export function renderEvoContextSheet(doc) {
     '',
     '**Status: PROPOSED.** Every word is a **draft**: the slides show only with `context=1&drafts=1`, each line marked',
     '"[draft]". A deck is short background a fourth grader reads before the pages. It says what is on the page; it never',
-    'says which statements hold. No picture is held: each slide names the still it would need.',
+    'says which statements hold. Each slide\'s picture is a still of the model (plan 028, unit PIC; how each was made:',
+    '`apps/activity/public/context/SOURCES.md`, "Evolution Readiness"); its alt text is a draft row like the others.',
     '',
     '**How to answer.** On each `- **Owner:**` line write **approve**, **edit:** followed by the exact words (name the',
     'row), **drop** (the slide), or a question. A line left blank stays a draft.',
@@ -1431,13 +1573,15 @@ export function renderEvoContextSheet(doc) {
     '',
   ];
   for (const d of doc.contextDecks) {
-    L.push('---', '', `## ${d.id}: ${d.kind === 'open' ? 'the open pages' : `investigation ${d.question}`}`, '');
+    L.push('---', '', `## ${d.id}: ${d.kind === 'open' ? 'the open pages' : `activity ${d.question}`}`, '');
     L.push(`- **Shown on:** page \`${d.page}\`, once per student; re-opened from ${d.reopenOn.map((p) => `\`${p}\``).join(', ')}.`);
     L.push(d.question === null ? '- **Last card:** none (the student writes or chooses the question).' : `- **Last card:** the central question \`CQ-E-${d.question}\`, under "Our question" (shown only once the question is approved).`, '');
     for (const s of d.slides) {
       L.push(`### Slide ${s.id}: ${byId.get(s.title).text}`, '', `- \`${s.title}\`: ${byId.get(s.title).a}`);
       for (const id of s.sentences) L.push(`- \`${id}\`: ${byId.get(id).a}`);
-      L.push(`- **Picture:** none held. Needs: ${s.needsPicture}.`, '- **Owner:**', '');
+      if (s.picture === null) L.push(`- **Picture:** none held. Needs: ${s.needsPicture}.`);
+      else L.push(`- **Picture:** ${s.picture.images.map((src) => `\`${src}\``).join(' and ')} (${s.picture.source === 'open' ? 'an open photo' : 'a still of the model'}).`, `- \`${s.alt}\` (alt text): ${byId.get(s.alt).a}`);
+      L.push('- **Owner:**', '');
     }
   }
   return L.join('\n');

@@ -38,6 +38,11 @@
 // in flood's profile (FR-tour) and `cmm=1` replaces `prove=1` there (CM-Q2). Was: `tour=` in the "Not in the profile"
 // list above, for every simulation; it stays out of wildfire's and the Lab's.
 //
+// Plan 025, unit SB-G (the owner's decisions review, round 5, 2026-12-10; docs/completion/025-SBG.md): `storyboard=1`
+// is now in flood's profile (SB-profile, best guess "yes", the W-SB words approved). Was: in no profile.
+// Plan 025, unit SB-I (the owner after round 6: "go with B for wildfire and approve 1&2."): `notebook=1` and
+// `storyboard=1` are now in wildfire's profile too (below). The Lab's profile is unchanged.
+//
 // Plan 020, unit CX2 (the owner, 2026-12-09, decisions review: "CX-on: `context=1` goes into flood's profile" (plan 020, last section); every slide
 // word but one alt text is approved): `context=1`, the activity context slides (features/context.ts), is in flood's
 // profile. Was: "not in the profile ... until the owner approves their words and mechanics" (plan 020, unit CX1).
@@ -108,6 +113,10 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // after the context deck is dismissed (the tour waits on the opening, main.ts). Appended after AP2's fade=1, so the
     // earlier order is kept. Not in wildfire's or the Lab's profile.
     ["tour", "1"],
+    // Plan 025, round 5, SB-profile (unit SB-G; the owner's best guess "yes", the W-SB words approved; docs/completion/
+    // 025-SBG.md): the storyboard (storyboard/switch.ts; the notebook icon at the upper right) on every flood page.
+    // Appended after AP4's tour=1, so the earlier order is kept. Not in wildfire's or the Lab's profile.
+    ["storyboard", "1"],
   ],
   "wildfire-model": [
     ["engine", "causal"],
@@ -124,6 +133,40 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     ["starters", "1"],
     // Plan 020, unit PA2 (the owner, 2026-12-08, verbatim: "Can be off, actually"): drafts=1 is in no profile; add &drafts=1
     // to the URL to see drafts. Was: ["drafts", "1"] here.
+    // Plan 025, "Owner's answers after round 6 (2026-12-10, verbatim)" (unit SB-I; docs/completion/025-SBI.md): the
+    // owner, "go with B for wildfire and approve 1&2." Option B: the storyboard AND the notebook on wildfire. The owner
+    // chose this knowing (docs/completion/025-SBH.md section 3) that on wildfire notebook=1 also mounts the claim dock
+    // (plan 020 CC1, the posed statement card with sparkles beside the notebook) and (plan 020 WF3) replaces
+    // wildfire's own thinking box with the claim cards. Appended after the existing entries, so their order is kept.
+    // Was: neither in wildfire's profile. Still not in the Lab's.
+    ["notebook", "1"],
+    ["storyboard", "1"],
+  ],
+  // Plan 028, unit AP2 (the owner's D-defaults = yes, round 1 of plan 028, docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
+  // every content member out of drafts after round 2, docs/completion/028-AP2.md): Evolution Readiness's profile. Each
+  // switch is one flood's profile has, in flood's order, for a member or feature of evo's whose every row is approved
+  // and that an Evolution Readiness spec already exercises. Left out, each for a stated reason (028-AP2.md):
+  // ask=1, revisit=1, open-statements=1 (no evo spec has run them); flood-ladder=1, fade=1, companion= (flood's tables
+  // only; evo has no ladder, fade or companion); open=1 (flood's open page behind a switch; evo's open page a10p9 is a
+  // curriculum page); cmm=1 (the owner's D-change-my-mind = no); storyboard=1 (C-storyboard: after evo is out of draft,
+  // a later unit); drafts=1 (in no profile); intro=1 (plan 029, never in a profile); opening= (in no profile, as for
+  // flood and wildfire). tour=1 plays the 19 approved page tours; the two the owner has not seen (a3p2, a10p9) still
+  // need drafts=1 (sims/evolution-readiness/scripts.ts). situations=1 implies facts (refused on evo, silently).
+  "evolution-readiness": [
+    ["claims", "1"],
+    ["statements", "1"],
+    ["situations", "1"],
+    ["glosses", "1"],
+    ["resources", "1"],
+    ["triads", "1"],
+    ["family", "1"],
+    ["starters", "1"],
+    ["nextpage", "1"],
+    ["attach", "1"],
+    ["question", "1"],
+    ["context", "1"],
+    ["notebook", "1"],
+    ["tour", "1"],
   ],
   // Plan 019, unit DF3, by plan 016 OL10 ("A Lab defaults profile entry: family=1 and the switches the Lab is capable
   // of after L9, internal testing"; "yes after L9; the owner may say no"). Each switch is in flood's profile and its

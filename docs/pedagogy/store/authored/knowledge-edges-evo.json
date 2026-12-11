@@ -121,13 +121,6 @@
    "to": "K-LP-E-P2",
    "basis": "inferred",
    "inferred_from": "a pattern to predict from is found by counting many (P2)"
-  },
-  {
-   "from": "K-LP-E-R1",
-   "type": "requires",
-   "to": "K-LP-E-P1",
-   "basis": "inferred",
-   "inferred_from": "a pattern can be trusted when one thing was changed at a time (P1)"
   }
  ]
 }

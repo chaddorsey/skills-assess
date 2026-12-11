@@ -23,7 +23,12 @@
      "name": "ModelStopped"
     }
    ],
-   "note": "Read by claims/experiences.ts ER_READERS (EC7): a closed run. Every claim with reveal conditions needs it; not written as an edge per claim."
+   "note": "Read by claims/experiences.ts ER_READERS (EC7): a closed run. Every claim with reveal conditions needs it; not written as an edge per claim.",
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row EXP-E-ran: approve (approved with the section) (2026-12-10)"
+   }
   }
  ],
  "skills": [],
@@ -39,6 +44,11 @@
    "reasoning": "The learning-point edge K-LP-E-C2 requires K-LP-E-C1 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C2 requires K-LP-E-C1"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-01: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -51,6 +61,11 @@
    "reasoning": "The learning-point edge K-LP-E-C3 requires K-LP-E-C2 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C3 requires K-LP-E-C2"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-02: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -63,6 +78,11 @@
    "reasoning": "The learning-point edge K-LP-E-C4 requires K-LP-E-C3 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C4 requires K-LP-E-C3"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-03: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -75,6 +95,11 @@
    "reasoning": "The learning-point edge K-LP-E-C6 requires K-LP-E-C5 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C6 requires K-LP-E-C5"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-04: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -87,6 +112,11 @@
    "reasoning": "The learning-point edge K-LP-E-C7 requires K-LP-E-C6 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C7 requires K-LP-E-C6"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-05: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -99,6 +129,11 @@
    "reasoning": "The learning-point edge K-LP-E-C9 requires K-LP-E-C7 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C9 requires K-LP-E-C7"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-06: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -111,6 +146,11 @@
    "reasoning": "The learning-point edge K-LP-E-C9 requires K-LP-E-C8 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C9 requires K-LP-E-C8"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-07: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -123,6 +163,11 @@
    "reasoning": "The learning-point edge K-LP-E-C9 requires K-LP-E-C5 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C9 requires K-LP-E-C5"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-08: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -135,6 +180,11 @@
    "reasoning": "The learning-point edge K-LP-E-C10 requires K-LP-E-C9 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C10 requires K-LP-E-C9"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-09: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -147,6 +197,11 @@
    "reasoning": "The learning-point edge K-LP-E-C12 requires K-LP-E-C3 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C12 requires K-LP-E-C3"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-10: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -159,6 +214,11 @@
    "reasoning": "The learning-point edge K-LP-E-C12 requires K-LP-E-C7 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C12 requires K-LP-E-C7"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-11: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -171,6 +231,11 @@
    "reasoning": "The learning-point edge K-LP-E-C13 requires K-LP-E-C12 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C13 requires K-LP-E-C12"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-12: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -183,6 +248,11 @@
    "reasoning": "The learning-point edge K-LP-E-C14 requires K-LP-E-C7 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C14 requires K-LP-E-C7"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-13: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -195,18 +265,11 @@
    "reasoning": "The learning-point edge K-LP-E-C14 requires K-LP-E-C9 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C14 requires K-LP-E-C9"
-   }
-  },
-  {
-   "id": "DE-E-15",
-   "from": "ST-E-030",
-   "to": "ST-E-031",
-   "kind": "conceptual",
-   "basis": "inferred",
-   "strength": "order-only",
-   "reasoning": "The learning-point edge K-LP-E-C15 requires K-LP-E-C11 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
-   "pushedDown": {
-    "lpEdge": "K-LP-E-C15 requires K-LP-E-C11"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-14: approve (approved with the section) (2026-12-10)"
    }
   },
   {
@@ -219,6 +282,11 @@
    "reasoning": "The learning-point edge K-LP-E-C11 requires K-LP-E-C1 (knowledge-edges-evo.json, inferred at EC3), carried to the first claim on each node. Order-only: no inferred edge gates anything before the owner has reviewed it (plan 012 D4).",
    "pushedDown": {
     "lpEdge": "K-LP-E-C11 requires K-LP-E-C1"
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row DE-E-16: approve (approved with the section) (2026-12-10)"
    }
   }
  ],
@@ -241,17 +309,21 @@
   "K-LP-E-C14 requires K-LP-E-C9",
   "K-LP-E-C15 requires K-LP-E-C11",
   "K-LP-E-C11 requires K-LP-E-C1",
-  "K-LP-E-R1 requires K-LP-E-P2",
-  "K-LP-E-R1 requires K-LP-E-P1"
+  "K-LP-E-R1 requires K-LP-E-P2"
  ],
  "notPushedDown": [
   {
    "lpEdge": "K-LP-E-R1 requires K-LP-E-P2",
    "why": "K-LP-E-P2 has no claim record (its statements are about entries)"
-  },
+  }
+ ],
+ "ownerDropped": [
   {
-   "lpEdge": "K-LP-E-R1 requires K-LP-E-P1",
-   "why": "K-LP-E-P1 has no claim record (its statements are about entries)"
+   "id": "DE-E-15",
+   "lpEdge": "K-LP-E-C15 requires K-LP-E-C11",
+   "from": "ST-E-030",
+   "to": "ST-E-031",
+   "why": "Dropped by the owner: docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, round 2, row AP-DE-E-15: reject (the row's recommendation: drop it; it is order-only and runs backwards against the real pages, which show ST-E-030 on a6p2 before ST-E-031 on a6p4). Removed by plan 028 unit AP2."
   }
  ]
 }

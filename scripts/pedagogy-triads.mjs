@@ -72,6 +72,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT } from './pedagogy/lib.mjs';
 import { constBody, arrayStrings, exportedConstBody } from './pedagogy/ts-tables.mjs';
+import { evoOwnerMarked } from './pedagogy-scaffold-wording.mjs'; // Plan 028 AP: the owner's mark (evo guards)
 
 export const SIMS = {
   'wildfire-model': {
@@ -715,7 +716,9 @@ export const EVO_TRIADS = {
   sim: 'evolution-readiness', short: 'evo', name: 'Evolution Readiness', prefix: 'E',
   triads: 'docs/pedagogy/store/authored/triads-evo.json',
   claims: 'docs/pedagogy/store/authored/claims-evo.json',
-  approved: 'docs/pedagogy/store/proposed-statements-evo.json',
+  // Plan 028, unit AP (G-ST2; the owner's DEC-guards yes): the owner's decisions (pedagogy-review-read.mjs --module
+  // evo). Old value: 'docs/pedagogy/store/proposed-statements-evo.json' (the agent review, every row "proposed").
+  approved: 'docs/pedagogy/store/approved-statements-evo.json',
   table: 'packages/contracts/src/statements/evolution.ts',
   sheet: 'docs/pedagogy/review/triads-evo.md',
   reveal: 'docs/pedagogy/store/authored/reveal-evo.json',
@@ -732,14 +735,15 @@ export function loadEvoContext(readFile = readRoot) {
   const s = EVO_TRIADS;
   const json = (f) => JSON.parse(readFile(f));
   const table = tableRows(readFile(s.table));
-  const proposed = new Set((json(s.approved).rows || []).filter((r) => r.decision === 'proposed').map((r) => r.id));
+  // Plan 028, unit AP: the owner's approve and edit rows (old value: the agent review's "proposed" rows).
+  const proposed = new Set((json(s.approved).rows || []).filter((r) => r.decision === 'approve' || r.decision === 'edit').map((r) => r.id));
   const claimsDoc = json(s.claims);
   const reveal = json(s.reveal);
   const deps = json(s.deps);
   const pages = [...new Set([...readFile(s.pages).matchAll(/\bid: "(a\d+p\d+)"/g)].map((m) => m[1]))];
   return {
     sim: s.sim, info: s,
-    // "Approved" in checkTriads' sense is "in this curriculum's statement table": here every row is PROPOSED.
+    // "Approved" in checkTriads' sense is "in this curriculum's statement table": since plan 028 unit AP, the owner's.
     approved: new Set([...table.keys()].filter((id) => proposed.has(id))), table,
     claims: new Map((claimsDoc.claims || []).map((c) => [c.id, { ...c, systems: c.systems || [] }])),
     about: new Map((claimsDoc.about || []).map((a) => [a.id, a])),
@@ -758,8 +762,12 @@ export function checkEvoTriads(doc, ctx) {
   const e = (m) => errs.push(`G13 evo: ${m}`);
   if (doc.status !== 'PROPOSED') e(`status is "${doc.status}", not PROPOSED (plan 023 D3)`);
   if (doc.reviewed_by_owner !== false) e('reviewed_by_owner must be false (plan 023 D3)');
+  // Plan 028, unit AP (the owner's DEC-guards yes, 2026-12-10): a triad, sign wording or proposal may be approved when
+  // it carries the owner's mark (evoOwnerMarked: approvedBy names docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, which
+  // names its row). Old value: "approved" had to be false on every one. The file stays PROPOSED with
+  // reviewed_by_owner false: the marks are per item, as the wording rows' are (plan 026 S2).
   for (const t of doc.triads || []) {
-    if (t.approved !== false) e(`${t.id}: "approved" must be false (plan 023 D3: only the owner approves)`);
+    if (t.approved !== false && !(t.approved === true && evoOwnerMarked(t))) e(`${t.id}: "approved" must be false, or true with the owner's mark (plan 023 D3: only the owner approves)`);
     if (t.retired !== undefined) e(`${t.id}: a proposed triad is not retired; take it out`);
     if (t.withoutTarget !== undefined) e(`${t.id}: every Evolution Readiness triad puts its target on a sign`);
     const st = (t.positions || []).map((p) => p.stance);
@@ -769,7 +777,7 @@ export function checkEvoTriads(doc, ctx) {
     if ((t.systems || []).length) e(`${t.id}: lists systems entries, but the Evolution Readiness claim records hold none`);
   }
   for (const w of [...(doc.signWordings || []), ...(doc.proposals || [])]) {
-    if (w.approved !== false) e(`${w.id}: "approved" must be false (plan 023 D3)`);
+    if (w.approved !== false && !(w.approved === true && evoOwnerMarked(w))) e(`${w.id}: "approved" must be false, or true with the owner's mark (plan 023 D3)`);
     const text = String(w.words ?? '');
     if (wordCount(text) > EVO_SIGN_BAR.maxWords) e(`${w.id}: ${wordCount(text)} words, more than ${EVO_SIGN_BAR.maxWords} (plan 023 D9)`);
     if (text.length > EVO_SIGN_BAR.maxChars) e(`${w.id}: ${text.length} characters, more than ${EVO_SIGN_BAR.maxChars} (plan 023 D9)`);

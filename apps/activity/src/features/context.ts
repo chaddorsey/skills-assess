@@ -232,8 +232,13 @@ function slideEl(s: ResolvedSlide, drafts: boolean): HTMLElement {
     // One alt text for the picture (a pair is described together, on its first image); a draft is marked as the other
     // words are. No `decoding="async"`: a step shown at once must paint its picture with it (020-CX1.md, the empty
     // Elkader boxes).
+    // Plan 028, unit SQ (contracts ContextPicture.imageSources): each image's own source, only when the picture says
+    // it; a picture without it renders exactly as before (the figure's one data-source).
+    const imageSources = s.picture.imageSources;
     s.picture.images.forEach((src, i) => {
       const img = el("img", { src, alt: i === 0 && s.alt ? (s.alt.draft ? `${s.alt.text} [draft]` : s.alt.text) : "", loading: "eager" });
+      const own = imageSources?.[i];
+      if (own !== undefined) img.dataset.source = own;
       if (i === 0 && s.alt?.draft) img.dataset.wording = "draft";
       fig.appendChild(img);
     });

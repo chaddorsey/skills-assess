@@ -73,6 +73,9 @@ import { notebookOn, notebookWords } from "./notebook";
 import { shownAs } from "./scaffold-words";
 import { runLabel, type BoxContent } from "./thinking";
 import type { WordsBoxWords } from "./words-box";
+// Plan 025, unit SB-D: the "Add to storyboard" button (only with the option `addToStoryboard`; docs/completion/025-SBD.md).
+import { storyAddButton } from "../storyboard/add-button";
+import type { DrawerItem } from "../storyboard/types";
 
 // ---- Words ----------------------------------------------------------------------------------------------------------
 
@@ -189,6 +192,14 @@ export interface ClaimCardsOptions {
   // page; null or absent elsewhere, and where the row may not be shown: past cards are then exactly as before.
   readonly bringWord?: ClaimWord | null;
   readonly debug?: Record<string, unknown>;
+  // Plan 025, unit SB-D (SB-D7): with it, each card (this activity's and past activities') has an "Add to storyboard"
+  // button that calls it with the statement's id (`claim-<n>`); without it (no storyboard=1) there is no button and the
+  // cards are byte-identical.
+  readonly addToStoryboard?: (item: DrawerItem) => void;
+  // Plan 020, unit WF3 (docs/completion/020-WF3.md): false leaves the run slot out of a card's edit (wildfire's words box
+  // has none, plan 005 amendment 72), and an edit keeps the run its latest version cites (none there). Absent or true:
+  // exactly as before.
+  readonly runSlot?: boolean;
 }
 
 // Plan 021, unit OX9 ("Test this"; docs/completion/021-OX9.md): the words of the new "I think" card "Test this" opens
@@ -323,6 +334,12 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
   } else subqs.hidden = true;
 
   const here = o.activityOf(o.page);
+  // Plan 025, unit SB-D: "Add to storyboard" on a card, only with the option.
+  const addStory = (li: HTMLLIElement, claim: string): void => {
+    if (!o.addToStoryboard) return;
+    li.dataset.storyAdd = "true";
+    li.append(storyAddButton({ kind: "claim", ref: claim }, o.addToStoryboard));
+  };
   // Plan 021, unit OX2: this activity's sub-questions of the question in force.
   const currentSubqs = (entries: readonly EvidenceEntry[]) => questionHistory(entries, o.page, o.activityOf).subQuestions;
   const questionWords = (q: QuestionSetEntry): string | null => (o.questionText ? o.questionText(q) : null);
@@ -380,10 +397,16 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     const editCancel = button("claim-edit-cancel", W["W-CL-edit-cancel"], "claim-quiet");
     const editRow = el("div", { class: "claim-actions" });
     editRow.append(editSave, editCancel);
-    editForm.append(editText, runLabelEl, editRun, editRow);
+    const runSlot = o.runSlot !== false;
+    if (runSlot) editForm.append(editText, runLabelEl, editRun, editRow);
+    else editForm.append(editText, editRow);
     editForm.hidden = true;
 
     const editRunValue = (): number | null => {
+      if (!runSlot) {
+        const ref = latestOf(record.entries())?.latest.evidence.find((x) => x.kind === "run");
+        return ref && ref.kind === "run" ? ref.run : null;
+      }
       const n = Number(editRun.value);
       return editRun.value !== "" && Number.isInteger(n) ? n : null;
     };
@@ -480,6 +503,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
     li.append(pin, form, text, editForm, chipsSlot, marks, actions);
     if (subqOn) li.append(attachRow);
     if (control) li.append(control.ask, control.group);
+    addStory(li, claim);
 
     const update = (entries: readonly EvidenceEntry[]): void => {
       const c = latestOf(entries);
@@ -550,6 +574,7 @@ export function mountClaimCards(o: ClaimCardsOptions): ClaimCards {
       });
       li.append(bring);
     }
+    addStory(li, c.claim);
     return li;
   };
 

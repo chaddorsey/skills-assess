@@ -14,6 +14,8 @@ import { erAdapter, erQuery, ER_PAGES } from "./adapter";
 import { erLayout, ER_ANCHORS_BY_MODEL, ER_TOOLBAR_BY_MODEL } from "./layout";
 import { erGraphRead, erRegionLocator, erRunHook } from "@hazbot/sim-host/sims/evolution-readiness";
 import { erRunRecord } from "./run-record";
+// Plan 028, unit GR.
+import { erGraphControlMember } from "./graph-control";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../../../../..");
@@ -107,7 +109,10 @@ describe("the Evolution Readiness adapter", () => {
       expect(erAdapter[name], name).toBeUndefined();
     }
     // Also absent at ER2: the members ER3 and ER4 add, and those plan 022 never builds.
-    for (const name of ["graphControl", "marks"] as const) {
+    // Plan 028, unit GR (the owner's D-graph = yes; was `["graphControl", "marks"]` here): graphControl is present
+    // since GR (./graph-control.ts, erGraphControlMember), asserted here and in graph-control.test.ts.
+    expect(erAdapter.graphControl).toBe(erGraphControlMember);
+    for (const name of ["marks"] as const) {
       expect(name in erAdapter, name).toBe(false);
     }
   });

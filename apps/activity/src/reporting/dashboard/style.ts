@@ -158,6 +158,19 @@ ul.inq-answers > li { font-size: 15px; }
 ul.inq-revisions > li { border-top: 1px solid var(--line); padding: 6px 0; font-size: 15px; }
 .inq-diff { font-size: 14px; color: var(--muted); margin-top: 2px; }
 
+/* The Storyboard section (plan 025, unit RD1): recorded, not rated; the Inquiry section's neutral cards and tags. */
+.sb-board { display: grid; gap: 2px; }
+.sb-facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 8px 0 0; font-size: 15px; }
+.sb-facts dt { color: var(--muted); }
+.sb-facts dd { margin: 0; }
+ol.sb-pages { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+ol.sb-pages > li { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.sb-page-title { margin: 0 0 6px; font-size: 16px; }
+ul.sb-lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+.sb-text { white-space: pre-wrap; }
+ul.sb-refs > li { font-size: 15px; }
+.sb-target { outline: 3px solid var(--line-strong); outline-offset: 2px; }
+
 ul.needs { list-style: none; padding: 0; margin: 0; }
 ul.needs > li { padding: 4px 0; font-size: 15px; }
 
@@ -192,6 +205,14 @@ ul.items > li { border-top: 1px solid var(--line); padding: 6px 0; }
 .st-would-fire { color: var(--warn); font-weight: 700; }
 .st-not-applicable { color: var(--muted); }
 .empty { padding: 20px; background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; }
+
+/* Plan 028, unit DB: Evolution Readiness's first version. A section not measured for it is a dashed box in muted ink
+   with its reason: never empty, never a level colour. Used only on the Evolution Readiness dashboard. */
+.evo-draft { background: var(--warn-wash); border: 1px solid var(--warn); border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: 15px; max-width: 980px; }
+.not-measured { background: var(--surface); border: 1.5px dashed var(--line-strong); border-radius: 10px; padding: 10px 14px; margin: 8px 0 12px; }
+.not-measured .nm-title { font-weight: 700; margin: 0 0 2px; }
+.not-measured .nm-reason { color: var(--muted); font-size: 14px; margin: 0; max-width: 980px; }
+.evo-unweighed { color: var(--muted); font-style: italic; }
 
 /* The evidence panel: a right-side drawer on wide screens, a full-width sheet under 900 px. */
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: var(--drawer-w); background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; z-index: 10; }

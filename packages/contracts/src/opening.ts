@@ -16,7 +16,8 @@
 export const OPENING_FORMS = ["modal", "beside"] as const;
 export type OpeningForm = (typeof OPENING_FORMS)[number];
 
-export const OPENING_IDS = ["wildfire-opening", "flood-opening"] as const;
+// Plan 028, unit OP (docs/completion/028-OP.md): "evo-opening" appended last, so the two existing ids keep their places.
+export const OPENING_IDS = ["wildfire-opening", "flood-opening", "evo-opening"] as const;
 export type OpeningId = (typeof OPENING_IDS)[number];
 
 // `know`: "What do you know about … and what causes them?"; `wonder`: "What
@@ -59,10 +60,17 @@ export interface OpeningContent {
     { readonly id: "wonder"; readonly text: string },
   ];
   readonly credits: readonly OpeningCredit[];
+  // Plan 028, unit SQ: whether the clip holds U.S. Department of Defense footage (DVIDS), so the credits carry
+  // OPENING_WORDS.creditsDod. Before this field every opening printed that line; wildfire's and flood's clips hold DoD
+  // footage (true, their credits unchanged); evo's holds none (false). Absent: no DoD line.
+  readonly dodFootage?: boolean;
 }
 
 const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0/";
 const CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/";
+// Plan 028, unit MEDIA: the evo clip's shot 3 (CC BY 3.0) and shot 4 (CC0 1.0, a Creative Commons dedication).
+const CC_BY_3 = "https://creativecommons.org/licenses/by/3.0/";
+const CC0_1 = "https://creativecommons.org/publicdomain/zero/1.0/";
 
 // Wildfire: Activity 2 page 3 ("Not all wildfires behave the same way"), the
 // first page with the simulation in the first activity that has one (Activity
@@ -84,6 +92,8 @@ export const WILDFIRE_OPENING = {
     { id: "know", text: "What do you know about wildfires and what causes them?" },
     { id: "wonder", text: "What are some things you wonder about or would like to know about wildfires?" },
   ],
+  // Plan 028 SQ: DVIDS footage (U.S. National Guard and others; the credits below), so the DoD line is printed.
+  dodFootage: true,
   credits: [
     {
       title: "Perry Fire Video",
@@ -136,6 +146,8 @@ export const FLOOD_OPENING = {
     { id: "know", text: "What do you know about floods and what causes them?" },
     { id: "wonder", text: "What are some things you wonder about or would like to know about floods?" },
   ],
+  // Plan 028 SQ: DVIDS footage (U.S. National Guard and others; the credits below), so the DoD line is printed.
+  dodFootage: true,
   credits: [
     {
       title: "Bright Angel Flash Flood",
@@ -168,6 +180,77 @@ export const FLOOD_OPENING = {
   ],
 } as const satisfies OpeningContent;
 
+// Evolution Readiness: plan 028, unit OP (docs/completion/028-OP.md). Activity 1 page 1 ("Flowerpots with one plant
+// (sunlight)"), the first page of the first activity and the simulation's default page
+// (apps/activity/src/sims/evolution-readiness/pages.json). The captions and the two questions are the owner's exact
+// words, approved on 2026-12-10 (docs/completion/028-OWNER-ANSWERS-2026-12-10.md, rows D-opening-captions,
+// D-opening-know, D-opening-wonder: "approve as drafted"); like wildfire's and flood's they are fixed, not wording-table
+// rows, and need no drafts=1. The clip and its poster were built by plan 028 unit MEDIA (docs/completion/028-MEDIA.md;
+// apps/activity/public/opening/scripts/build_evo.sh) from the four clips the owner approved for download on 2026-12-10
+// (rows DL-OPV-1, DL-OPV-3, DL-OPV-5, DL-OPV-7); the credits below follow apps/activity/public/opening/SOURCES.md,
+// licences as read on each Commons file page on 2026-12-11 (UTC). Was: `credits: []` before the clip existed.
+export const EVO_OPENING = {
+  id: "evo-opening",
+  sim: "evolution-readiness",
+  // Plan 028 INT2 (scripts/er-028-rename-pages.mjs mapping; was "a1p1"): the real page number of the same page.
+  page: "a1p3",
+  clip: {
+    src: "/opening/evo-opening.mp4",
+    poster: "/opening/evo-opening.jpg",
+    captions: [
+      "Plants and animals live almost everywhere on Earth.",
+      "Some do well in one place and poorly in another.",
+      "You may have noticed this where you live.",
+    ],
+  },
+  // Plan 028, unit SQ (the owner: "The documents and curriculum from the Concord site take precedence"; plan 028 section
+  // 8; was the owner's two questions "What do you know about how plants and animals survive in the places they live?"
+  // and "What are some things you wonder about or would like to know about how living things survive when a place
+  // changes?"): the real unit's three discovery questions, verbatim (docs/pedagogy/review/evo-real-2026-12-10/
+  // opening-real.json, OP-E-wonder-1 … 3; source docs/inputs/teacher/evolution-readiness/gdoc-1JnWkpauNpASAgkTURbr5TKnSHSu8uZQMuNlJauLUHdc.txt,
+  // lesson plan "Evolution: Life on Earth Story", step 3). The shared type holds exactly two slots, know and wonder (a
+  // third would change the contract; "connect" is a flood stance, flood-triggers.ts), so the first question takes the
+  // first slot and the other two, adjacent bullets of the same list, share the second, joined by a space; no word added.
+  // The slot ids stay "know" and "wonder" (record ids): the first slot's question is a wonder question too
+  // (docs/completion/028-SQ.md, part 3).
+  questions: [
+    { id: "know", text: "Where did all life come from?" },
+    { id: "wonder", text: "Why have some plants and animals died while others survived? Why are there so many different forms of life?" },
+  ],
+  // Plan 028 SQ: no DoD footage (the four credits below: NPS, public domain, NPS, CC0), so no DoD line.
+  dodFootage: false,
+  credits: [
+    {
+      title: "Grand Canyon National Park: B-roll Video - Cactus Flowers & Pollinators",
+      author: "Grand Canyon NPS, National Park Service",
+      licence: "CC BY 2.0",
+      licenceUrl: CC_BY_2,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park-_B-roll_Video_-_Cactus_Flowers_%26_Pollinators_(8668453787).webm",
+    },
+    {
+      title: "Rock Ptarmigans Iceland Snaefellsnes 2012",
+      author: "Boaworm",
+      licence: "Public domain",
+      licenceUrl: null,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Rock_Ptarmigans_Iceland_Snaefellsnes_2012.ogv",
+    },
+    {
+      title: "Mountain Moment: Call of the Pika",
+      author: "Mount Rainier National Park, National Park Service",
+      licence: "CC BY 3.0",
+      licenceUrl: CC_BY_3,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Mountain_Moment-_Call_of_the_Pika.webm",
+    },
+    {
+      title: "Bumblebee on flowers",
+      author: "Роман Рябенко",
+      licence: "CC0 1.0",
+      licenceUrl: CC0_1,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Bumblebee_on_flowers.webm",
+    },
+  ],
+} as const satisfies OpeningContent;
+
 // Plan 018, unit I3 (the owner's answer c5: the opening names the river town and the coming storm): an opening's
 // scenario caption, as the id of a row of the flood scaffolding wording table (FLOOD_SCAFFOLD_WORDS, W7). Its words
 // come only through features/scaffold-words.ts (TD5): shown when the row is approved, or marked as a draft with
@@ -182,6 +265,8 @@ export const OPENING_SCENARIO_CAPTIONS: { readonly [id in OpeningId]?: string } 
 export const OPENINGS: { readonly [sim: string]: OpeningContent } = {
   "wildfire-model": WILDFIRE_OPENING,
   "flooding-model": FLOOD_OPENING,
+  // Plan 028, unit OP.
+  "evolution-readiness": EVO_OPENING,
 };
 
 // The opening's other words (C11: "Start Exploring" is the owner's; the rest

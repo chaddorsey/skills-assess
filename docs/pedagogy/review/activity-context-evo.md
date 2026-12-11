@@ -6,7 +6,8 @@ sheet is generated again.
 
 **Status: PROPOSED.** Every word is a **draft**: the slides show only with `context=1&drafts=1`, each line marked
 "[draft]". A deck is short background a fourth grader reads before the pages. It says what is on the page; it never
-says which statements hold. No picture is held: each slide names the still it would need.
+says which statements hold. Each slide's picture is a still of the model (plan 028, unit PIC; how each was made:
+`apps/activity/public/context/SOURCES.md`, "Evolution Readiness"); its alt text is a draft row like the others.
 
 **How to answer.** On each `- **Owner:**` line write **approve**, **edit:** followed by the exact words (name the
 row), **drop** (the slide), or a question. A line left blank stays a draft.
@@ -23,162 +24,358 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 
 ---
 
-## er-i1: investigation i1
+## er-a1: activity a1
 
-- **Shown on:** page `a1p1`, once per student; re-opened from `a1p1`, `a1p2`, `a1p3`, `a5p1`.
-- **Last card:** the central question `CQ-E-i1`, under "Our question" (shown only once the question is approved).
+- **Shown on:** page `a1p3`, once per student; re-opened from `a1p3`, `a1p4`.
+- **Last card:** the central question `CQ-E-a1`, under "Our question" (shown only once the question is approved).
 
-### Slide i1-1: The greenhouse
+### Slide a1-1: Studying the natural world
 
-- `W-CX-i1-1-title`: "The greenhouse"
-- `W-CX-i1-1-body-1`: "This greenhouse has five flower boxes."
-- `W-CX-i1-1-body-2`: "Each box gets a different amount of light."
-- **Picture:** none held. Needs: a still of the greenhouse model with its five boxes.
+- `W-CX-a1-1-title`: "Studying the natural world"
+- `W-CX-a1-1-s1`: "Have you ever wondered about the different plants and animals living all around you?"
+- `W-CX-a1-1-s2`: "In this activity, you will investigate Mystery Plants in the Virtual Greenhouse."
+- **Picture:** `/context/evolution-readiness/i1-1-photo.jpg` (an open photo).
+- `W-CX-a1-1-alt` (alt text): "A photo of a large greenhouse full of yellow flowers."
 - **Owner:**
 
-### Slide i1-2: Seed packs
+### Slide a1-2: Growing healthy plants
 
-- `W-CX-i1-2-title`: "Seed packs"
-- `W-CX-i1-2-body-1`: "You have packs of seeds to plant in the boxes."
-- `W-CX-i1-2-body-2`: "Seeds from different packs can grow into different plants."
-- **Picture:** none held. Needs: a still of the seed packs beside the boxes.
+- `W-CX-a1-2-title`: "Growing healthy plants"
+- `W-CX-a1-2-s1`: "The box at the top has the most light and the box at the bottom has the least light."
+- `W-CX-a1-2-s2`: "A healthy plant grows a flower. Unhealthy plants are brown and wilted."
+- **Picture:** `/context/evolution-readiness/i1-1.jpg` (a still of the model).
+- `W-CX-a1-2-alt` (alt text): "Five empty flower boxes, one above another. The sun beside each box is brightest at the top and dimmest at the bottom."
 - **Owner:**
 
-### Slide i1-3: Watch them grow
+### Slide a1-3: Flower box challenge
 
-- `W-CX-i1-3-title`: "Watch them grow"
-- `W-CX-i1-3-body-1`: "Plant your seeds. Then start the model."
-- `W-CX-i1-3-body-2`: "Watch what happens to the plants in each box."
-- **Picture:** none held. Needs: a still of plants growing in the boxes.
-- **Owner:**
-
-### Slide i1-4: Later: water
-
-- `W-CX-i1-4-title`: "Later: water"
-- `W-CX-i1-4-body-1`: "On a later page, the boxes get different amounts of water."
-- **Picture:** none held. Needs: a still of the five water boxes.
+- `W-CX-a1-3-title`: "Flower box challenge"
+- `W-CX-a1-3-s1`: "Now you have two new types of Mystery Plants with different size leaves."
+- `W-CX-a1-3-s2`: "Can you figure out where all three plants grow best?"
+- **Picture:** `/context/evolution-readiness/i1-2.jpg` (a still of the model).
+- `W-CX-a1-3-alt` (alt text): "Two flower boxes above a row of buttons: Play, three seed packs with different flowers, and Reset."
 - **Owner:**
 
 ---
 
-## er-i2: investigation i2
+## er-a2: activity a2
 
-- **Shown on:** page `a2p1`, once per student; re-opened from `a2p1`, `a2p2`, `a3p1`, `a3p2`, `a5p2`.
-- **Last card:** the central question `CQ-E-i2`, under "Our question" (shown only once the question is approved).
+- **Shown on:** page `a2p2`, once per student; re-opened from `a2p2`, `a2p7`.
+- **Last card:** the central question `CQ-E-a2`, under "Our question" (shown only once the question is approved).
 
-### Slide i2-1: A big field
+### Slide a2-1: Studying plants in a field
 
-- `W-CX-i2-1-title`: "A big field"
-- `W-CX-i2-1-body-1`: "Now you plant seeds in a big field."
-- `W-CX-i2-1-body-2`: "In some fields, one side gets more light than the other."
-- **Picture:** none held. Needs: a still of the field model.
+- `W-CX-a2-1-title`: "Studying plants in a field"
+- `W-CX-a2-1-s1`: "In this activity, you will grow Mystery Plants in the Virtual Field."
+- `W-CX-a2-1-s2`: "Mystery Plants can only live where the environment is right for them."
+- **Picture:** `/context/evolution-readiness/a2-1.jpg` (a still of the model).
+- `W-CX-a2-1-alt` (alt text): "A big empty field with a sun beside it, dimmest at the top and brightest at the bottom. Buttons let you plant seeds."
 - **Owner:**
 
-### Slide i2-2: A year goes by
+### Slide a2-2: Growing seeds in a field
 
-- `W-CX-i2-2-title`: "A year goes by"
-- `W-CX-i2-2-body-1`: "Time passes in this model. Spring turns into summer, then fall, then winter."
-- `W-CX-i2-2-body-2`: "Watch what the plants do in each season."
-- **Picture:** none held. Needs: a still of the field in winter.
+- `W-CX-a2-2-title`: "Growing seeds in a field"
+- `W-CX-a2-2-s1`: "The top of the Virtual Field doesn't get much light and the bottom gets a lot of light."
+- `W-CX-a2-2-s2`: "Plant the three types of seeds where you think they will grow best."
+- **Picture:** `/context/evolution-readiness/i2-1.jpg` (a still of the model).
+- `W-CX-a2-2-alt` (alt text): "A big field with three rows of plants in flower. Suns down the side get brighter toward the bottom of the field."
 - **Owner:**
 
-### Slide i2-3: Parents and young
+### Slide a2-3: Variations: Mystery plants
 
-- `W-CX-i2-3-title`: "Parents and young"
-- `W-CX-i2-3-body-1`: "Plants can drop seeds. New plants grow from the seeds."
-- `W-CX-i2-3-body-2`: "The plant that drops a seed is the parent. The new plants are its young."
-- **Picture:** none held. Needs: a still of a plant with young plants near it.
-- **Owner:**
-
----
-
-## er-i3: investigation i3
-
-- **Shown on:** page `a6p1`, once per student; re-opened from `a6p1`, `a6p2`, `a7p1`, `a7p2`, `a9p1`.
-- **Last card:** the central question `CQ-E-i3`, under "Our question" (shown only once the question is approved).
-
-### Slide i3-1: A rabbit in a field
-
-- `W-CX-i3-1-title`: "A rabbit in a field"
-- `W-CX-i3-1-body-1`: "This field has grass and one rabbit."
-- `W-CX-i3-1-body-2`: "You move the rabbit with the arrow buttons."
-- **Picture:** none held. Needs: a still of the rabbit model with its arrow buttons.
-- **Owner:**
-
-### Slide i3-2: The hunger bar
-
-- `W-CX-i3-2-title`: "The hunger bar"
-- `W-CX-i3-2-body-1`: "A bar shows how hungry the rabbit is."
-- `W-CX-i3-2-body-2`: "Watch the bar as the rabbit moves around the field."
-- **Picture:** none held. Needs: a still of the hunger bar.
-- **Owner:**
-
-### Slide i3-3: More to come
-
-- `W-CX-i3-3-title`: "More to come"
-- `W-CX-i3-3-body-1`: "Later pages add more rabbits, different kinds of grass, and rain."
-- `W-CX-i3-3-body-2`: "On one page, you are a hawk that hunts rabbits."
-- **Picture:** none held. Needs: a still of the hawk model.
+- `W-CX-a2-3-title`: "Variations: Mystery plants"
+- `W-CX-a2-3-s1`: "Let's look at variation in our Mystery Plants."
+- `W-CX-a2-3-s2`: "There are only three flower boxes this time and you have only one seed in your packet!"
+- **Picture:** `/context/evolution-readiness/a2-3.jpg` (a still of the model).
+- `W-CX-a2-3-alt` (alt text): "Three empty flower boxes, each with its own sun. The sun at the top is brightest and the one at the bottom is dimmest."
 - **Owner:**
 
 ---
 
-## er-i4: investigation i4
+## er-a3: activity a3
 
-- **Shown on:** page `a4p1`, once per student; re-opened from `a4p1`, `a4p2`, `a8p1`, `a8p2`, `a9p2`.
-- **Last card:** the central question `CQ-E-i4`, under "Our question" (shown only once the question is approved).
+- **Shown on:** page `a3p2`, once per student; re-opened from `a3p2`, `a3p5`.
+- **Last card:** the central question `CQ-E-a3`, under "Our question" (shown only once the question is approved).
 
-### Slide i4-1: Places change
+### Slide a3-1: Plants have variations
 
-- `W-CX-i4-1-title`: "Places change"
-- `W-CX-i4-1-body-1`: "The place where plants and animals live can change."
-- `W-CX-i4-1-body-2`: "Mountains can rise. A dam can hold back water. Snow can melt."
-- **Picture:** none held. Needs: a still of the mountain model.
+- `W-CX-a3-1-title`: "Plants have variations"
+- `W-CX-a3-1-s1`: "Some baby plants look like the parent plant and some look a little bit different."
+- `W-CX-a3-1-s2`: "Variations in size of leaves mean that the offspring can live with different amounts of sunlight."
+- **Picture:** `/context/evolution-readiness/a3-1-photo.jpg` (an open photo).
+- `W-CX-a3-1-alt` (alt text): "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes."
 - **Owner:**
 
-### Slide i4-2: You make the change
+### Slide a3-2: The Virtual Greenhouse
 
-- `W-CX-i4-2-title`: "You make the change"
-- `W-CX-i4-2-body-1`: "On these pages, you change the place."
-- `W-CX-i4-2-body-2`: "You can make mountains taller, build a dam, or watch the snow melt."
-- **Picture:** none held. Needs: a still of the dam model.
+- `W-CX-a3-2-title`: "The Virtual Greenhouse"
+- `W-CX-a3-2-s1`: "Let's start with a parent plant with thin leaves."
+- `W-CX-a3-2-s2`: "If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!"
+- **Picture:** `/context/evolution-readiness/a2-3.jpg` (a still of the model).
+- `W-CX-a3-2-alt` (alt text): "Three empty flower boxes, each with its own sun. Buttons below let you play, plant one seed pack, and reset."
 - **Owner:**
 
-### Slide i4-3: Many years
+### Slide a3-3: Variation Experiment
 
-- `W-CX-i4-3-title`: "Many years"
-- `W-CX-i4-3-body-1`: "These models run for many years."
-- `W-CX-i4-3-body-2`: "Watch what happens to the living things as the years go by."
-- **Picture:** none held. Needs: a still of the snow model with its graph.
+- `W-CX-a3-3-title`: "Variation Experiment"
+- `W-CX-a3-3-s1`: "In this experiment, the parent plant's seeds will scatter."
+- `W-CX-a3-3-s2`: "Some may land in an area with a different level of sunlight."
+- **Picture:** `/context/evolution-readiness/a3-3.jpg` (a still of the model).
+- `W-CX-a3-3-alt` (alt text): "An empty field with ten suns down its side. The suns are dimmest at the top and brightest at the bottom."
 - **Owner:**
 
 ---
 
-## er-open: the open pages
+## er-a4: activity a4
 
-- **Shown on:** page `a10p1`, once per student; re-opened from `a10p1`, `a10p2`.
-- **Last card:** none (the student writes or chooses the question).
+- **Shown on:** page `a4p2`, once per student; re-opened from `a4p2`, `a4p3`.
+- **Last card:** the central question `CQ-E-a4`, under "Our question" (shown only once the question is approved).
 
-### Slide open-1: Your own test
+### Slide a4-1: Changing environments
 
-- `W-CX-open-1-title`: "Your own test"
-- `W-CX-open-1-body-1`: "Here you choose what to test."
-- `W-CX-open-1-body-2`: "You can add grass, rabbits and hawks. One page has foxes too."
-- `W-CX-open-1-body-3`: "You can also take a kind away."
-- **Picture:** none held. Needs: a still of the open model with its add and remove buttons.
+- `W-CX-a4-1-title`: "Changing environments"
+- `W-CX-a4-1-s1`: "Natural environmental changes can take a very long time."
+- `W-CX-a4-1-s2`: "Other environmental changes can be quick, like when a river floods because of heavy rain."
+- **Picture:** `/context/evolution-readiness/i4-1-photo.jpg` (an open photo).
+- `W-CX-a4-1-alt` (alt text): "A photo of white wildflowers in a meadow below a snowy mountain."
 - **Owner:**
 
-### Slide open-2: Start with a question
+### Slide a4-2: Same level of sunlight
 
-- `W-CX-open-2-title`: "Start with a question"
-- `W-CX-open-2-body-1`: "First, write a question you want to answer."
-- `W-CX-open-2-body-2`: "Then choose what you will change to find out."
-- **Picture:** none held. Needs: a still of the question band.
+- `W-CX-a4-2-title`: "Same level of sunlight"
+- `W-CX-a4-2-s1`: "What happens to the Mystery Plants in a field that has the same sunlight all over?"
+- `W-CX-a4-2-s2`: "Your challenge: Find out why some of the offspring plants are wilted."
+- **Picture:** `/context/evolution-readiness/a4-2.jpg` (a still of the model).
+- `W-CX-a4-2-alt` (alt text): "A field with one sun on each side. Plants with purple flowers grow in it, and several plants are dry and brown."
 - **Owner:**
 
-### Slide open-3: The graph
+### Slide a4-3: Mountain range
 
-- `W-CX-open-3-title`: "The graph"
-- `W-CX-open-3-body-1`: "A graph shows how many there are of each kind as time goes by."
-- **Picture:** none held. Needs: a still of the open model's graph.
+- `W-CX-a4-3-title`: "Mountain range"
+- `W-CX-a4-3-s1`: "What will happen to the Mystery Plants as the mountains get higher and higher?"
+- `W-CX-a4-3-s2`: "Click the button for “Mountain height” to watch the mountains grow"
+- **Picture:** `/context/evolution-readiness/i4-1.jpg` (a still of the model).
+- `W-CX-a4-3-alt` (alt text): "A field with a row of mountains across it. Plants with purple flowers grow on both sides of the mountains."
+- **Owner:**
+
+---
+
+## er-a5: activity a5
+
+- **Shown on:** page `a5p2`, once per student; re-opened from `a5p2`, `a5p4`.
+- **Last card:** the central question `CQ-E-a5`, under "Our question" (shown only once the question is approved).
+
+### Slide a5-1: The Discovery
+
+- `W-CX-a5-1-title`: "The Discovery"
+- `W-CX-a5-1-s1`: "Scientists just made a new discovery!"
+- `W-CX-a5-1-s2`: "New Mystery Plants with the same size leaves have been found, but these plants can grow in different places."
+- **Picture:** `/context/evolution-readiness/a5-1.jpg` (a still of the model).
+- `W-CX-a5-1-alt` (alt text): "Five tall flower boxes with a water drop under each, from a little to a lot. Three small plants grow in the middle."
+- **Owner:**
+
+### Slide a5-2: The Virtual Greenhouse
+
+- `W-CX-a5-2-title`: "The Virtual Greenhouse"
+- `W-CX-a5-2-s1`: "The box on the left has the least amount of water in the soil and the box on the right has the most water."
+- `W-CX-a5-2-s2`: "Your challenge: Find out where each plant grows best."
+- **Picture:** `/context/evolution-readiness/i1-4.jpg` (a still of the model).
+- `W-CX-a5-2-alt` (alt text): "Five tall flower boxes side by side. A drop under each box shows its water, from a little to a lot."
+- **Owner:**
+
+### Slide a5-3: Research challenge
+
+- `W-CX-a5-3-title`: "Research challenge"
+- `W-CX-a5-3-s1`: "The new Mystery Plant seeds are rare and cost $1 each."
+- `W-CX-a5-3-s2`: "Plant seeds by clicking on the seed packet and then clicking inside the field."
+- **Picture:** `/context/evolution-readiness/a5-3.jpg` (a still of the model).
+- `W-CX-a5-3-alt` (alt text): "A big field in ten stripes of soil. A water drop under each stripe shows water, a little at left to a lot at right."
+- **Owner:**
+
+---
+
+## er-a6: activity a6
+
+- **Shown on:** page `a6p2`, once per student; re-opened from `a6p2`, `a6p4`.
+- **Last card:** the central question `CQ-E-a6`, under "Our question" (shown only once the question is approved).
+
+### Slide a6-1: What is an ecosystem?
+
+- `W-CX-a6-1-title`: "What is an ecosystem?"
+- `W-CX-a6-1-s1`: "An ecosystem is a place where plants and animals live together in the same environment."
+- `W-CX-a6-1-s2`: "You will help a rabbit survive in the field by finding plants to eat!"
+- **Picture:** `/context/evolution-readiness/i3-1.jpg` (a still of the model).
+- `W-CX-a6-1-alt` (alt text): "A white rabbit on a green field of grass. Beside it are four arrow buttons, a hunger bar and a graph."
+- **Owner:**
+
+### Slide a6-2: Feeding your rabbit
+
+- `W-CX-a6-2-title`: "Feeding your rabbit"
+- `W-CX-a6-2-s1`: "Just like you, rabbits get hungry. Animals must eat to survive."
+- `W-CX-a6-2-s2`: "Your challenge: Keep your rabbit alive for 30 seconds."
+- **Picture:** `/context/evolution-readiness/i3-2.jpg` (a still of the model).
+- `W-CX-a6-2-alt` (alt text): "Four arrow buttons and a bar named Hunger, from Not hungry at the bottom to Very hungry at the top."
+- **Owner:**
+
+### Slide a6-3: Competition for resources
+
+- `W-CX-a6-3-title`: "Competition for resources"
+- `W-CX-a6-3-s1`: "An entire population of rabbits will now join your rabbit in the field."
+- `W-CX-a6-3-s2`: "All the rabbits in the population are competing for the same food."
+- **Picture:** `/context/evolution-readiness/a6-3.jpg` (a still of the model).
+- `W-CX-a6-3-alt` (alt text): "A green field of grass with six white rabbits. One rabbit has a red ring around it."
+- **Owner:**
+
+---
+
+## er-a7: activity a7
+
+- **Shown on:** page `a7p3`, once per student; re-opened from `a7p3`, `a7p5`.
+- **Last card:** the central question `CQ-E-a7`, under "Our question" (shown only once the question is approved).
+
+### Slide a7-1: Changes in the weather
+
+- `W-CX-a7-1-title`: "Changes in the weather"
+- `W-CX-a7-1-s1`: "Even though the sun and rain aren't alive, they affect both plants and animals."
+- `W-CX-a7-1-s2`: "Changes in the weather can include changes in the amount of rainfall."
+- **Picture:** `/context/evolution-readiness/a7-1.jpg` (a still of the model).
+- `W-CX-a7-1-alt` (alt text): "A dry brown field with no plants. Beside it, a tall blue bar shows how much rain falls, from little to lots."
+- **Owner:**
+
+### Slide a7-2: Variations in grass
+
+- `W-CX-a7-2-title`: "Variations in grass"
+- `W-CX-a7-2-s1`: "Grass A is short. Grass B is medium height. Grass C is a taller grass."
+- `W-CX-a7-2-s2`: "They are different sizes and grow best with different amounts of water."
+- **Picture:** `/context/evolution-readiness/a7-2-toolbar.jpg` and `/context/evolution-readiness/a7-2-field.jpg` (a still of the model).
+- `W-CX-a7-2-alt` (alt text): "Left: buttons A, B and C with a short, a medium and a tall grass. Right: grass of different heights in a dry field."
+- **Owner:**
+
+### Slide a7-3: Rainfall and plant growth
+
+- `W-CX-a7-3-title`: "Rainfall and plant growth"
+- `W-CX-a7-3-s1`: "In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain."
+- `W-CX-a7-3-s2`: "Your challenge: Find the grass that grows more than 50 plants with every rainfall level."
+- **Picture:** `/context/evolution-readiness/a7-3.jpg` (a still of the model).
+- `W-CX-a7-3-alt` (alt text): "A dry field with grass planted in it. Beside it are a rain bar and a graph that counts small, medium and big grass."
+- **Owner:**
+
+### Slide a7-4: Feeding rabbits
+
+- `W-CX-a7-4-title`: "Feeding rabbits"
+- `W-CX-a7-4-s1`: "The rabbits in the Virtual Ecosystem are hungry!"
+- `W-CX-a7-4-s2`: "Your challenge: Find the grass each rabbit likes the best."
+- **Picture:** `/context/evolution-readiness/a7-4.jpg` (a still of the model).
+- `W-CX-a7-4-alt` (alt text): "A dry brown field with three rabbits: one big, one middle-sized, one small. Buttons A, B and C plant three grasses."
+- **Owner:**
+
+---
+
+## er-a8: activity a8
+
+- **Shown on:** page `a8p4`, once per student; re-opened from `a8p4`, `a8p6`.
+- **Last card:** the central question `CQ-E-a8`, under "Our question" (shown only once the question is approved).
+
+### Slide a8-1: Natural Selection
+
+- `W-CX-a8-1-title`: "Natural Selection"
+- `W-CX-a8-1-s1`: "In this activity, you will explore how adding a dam to an ecosystem affects the plants and animals there."
+- `W-CX-a8-1-s2`: "Will some members of the grass and rabbit populations be able to survive this change?"
+- **Picture:** `/context/evolution-readiness/i4-2-photo.jpg` (an open photo).
+- `W-CX-a8-1-alt` (alt text): "A photo of a beaver dam of sticks holding back a pond."
+- **Owner:**
+
+### Slide a8-2: Building a dam
+
+- `W-CX-a8-2-title`: "Building a dam"
+- `W-CX-a8-2-s1`: "By changing the water flow, a dam can affect the amount of water in an environment."
+- `W-CX-a8-2-s2`: "Watch the graphs to see how the number of rabbits changes as the water level changes below the dam."
+- **Picture:** `/context/evolution-readiness/i4-2.jpg` (a still of the model).
+- `W-CX-a8-2-alt` (alt text): "A field of grass and rabbits with a river. A dam across the river holds back a pool of water. Graphs count them."
+- **Owner:**
+
+### Slide a8-3: Removing the dam
+
+- `W-CX-a8-3-title`: "Removing the dam"
+- `W-CX-a8-3-s1`: "Sometimes dams do more harm than good to an environment and they are removed."
+- `W-CX-a8-3-s2`: "In the next experiment, you will remove the dam."
+- **Picture:** `/context/evolution-readiness/a8-3.jpg` (a still of the model).
+- `W-CX-a8-3-alt` (alt text): "A field split in two by a dam. The top half is green with many rabbits, and the bottom half is dry with fewer."
+- **Owner:**
+
+---
+
+## er-a9: activity a9
+
+- **Shown on:** page `a9p4`, once per student; re-opened from `a9p4`, `a9p5`.
+- **Last card:** the central question `CQ-E-a9`, under "Our question" (shown only once the question is approved).
+
+### Slide a9-1: Predators and Prey
+
+- `W-CX-a9-1-title`: "Predators and Prey"
+- `W-CX-a9-1-s1`: "In this activity, you will explore a Virtual Ecosystem where rabbits eat grass."
+- `W-CX-a9-1-s2`: "Unfortunately for the rabbits, there are also hawks living in their field!"
+- **Picture:** `/context/evolution-readiness/i3-3-photo.jpg` (an open photo).
+- `W-CX-a9-1-alt` (alt text): "A photo of a red-tailed hawk flying in a blue sky."
+- **Owner:**
+
+### Slide a9-2: Hunting for prey
+
+- `W-CX-a9-2-title`: "Hunting for prey"
+- `W-CX-a9-2-s1`: "You are a hawk and you are hungry! Try to eat as many rabbits as possible."
+- `W-CX-a9-2-s2`: "When you start, there will be 10 brown rabbits and 10 white rabbits in the field."
+- **Picture:** `/context/evolution-readiness/i3-3.jpg` (a still of the model).
+- `W-CX-a9-2-alt` (alt text): "A hawk flies over a snowy field of grass with white and brown rabbits. A graph beside it counts the rabbits."
+- **Owner:**
+
+### Slide a9-3: Hunting in a changing environment
+
+- `W-CX-a9-3-title`: "Hunting in a changing environment"
+- `W-CX-a9-3-s1`: "The environment is warming up. Watch what happens as there is less snow over time."
+- `W-CX-a9-3-s2`: "In this model, you are not controlling the hawks. They are catching rabbits by themselves!"
+- **Picture:** `/context/evolution-readiness/i4-3-field.jpg` and `/context/evolution-readiness/i4-3-graph.jpg` (a still of the model).
+- `W-CX-a9-3-alt` (alt text): "Left: a snowy field with grass, white and brown rabbits, and two hawks. Right: its graph of rabbits at the very start."
+- **Owner:**
+
+---
+
+## er-a10: activity a10
+
+- **Shown on:** page `a10p5`, once per student; re-opened from `a10p5`, `a10p8`, `a10p9`.
+- **Last card:** the central question `CQ-E-a10`, under "Our question" (shown only once the question is approved).
+
+### Slide a10-1: Experiment with Ecosystems
+
+- `W-CX-a10-1-title`: "Experiment with Ecosystems"
+- `W-CX-a10-1-s1`: "Scientists start experiments by making a hypothesis, which is a guess about how the world works."
+- `W-CX-a10-1-s2`: "In this activity, you will set up your own experiments using the Virtual Ecosystem model."
+- **Picture:** `/context/evolution-readiness/open-1.jpg` (a still of the model).
+- `W-CX-a10-1-alt` (alt text): "A field with grass, rabbits and hawks. Under it are buttons to add each kind and buttons to remove them."
+- **Owner:**
+
+### Slide a10-2: The missing grass experiment
+
+- `W-CX-a10-2-title`: "The missing grass experiment"
+- `W-CX-a10-2-s1`: "What will happen to the hawk population if the grass is removed from the field?"
+- `W-CX-a10-2-s2`: "Your challenge: Run the model and test your hypothesis"
+- **Picture:** `/context/evolution-readiness/open-3.jpg` (a still of the model).
+- `W-CX-a10-2-alt` (alt text): "A graph with three lines. They show how many grass plants, rabbits and hawks there are as time goes by."
+- **Owner:**
+
+### Slide a10-3: The fox experiment
+
+- `W-CX-a10-3-title`: "The fox experiment"
+- `W-CX-a10-3-s1`: "Hawks and foxes both eat rabbits."
+- `W-CX-a10-3-s2`: "Your challenge: Determine if both hawks and foxes can survive in the field together."
+- **Picture:** `/context/evolution-readiness/a10-3.jpg` (a still of the model).
+- `W-CX-a10-3-alt` (alt text): "A grassy field with rabbits, hawks and foxes. Beside it, a graph counts the grass, rabbits, hawks and foxes over time."
+- **Owner:**
+
+### Slide a10-4: Your own experiment
+
+- `W-CX-a10-4-title`: "Your own experiment"
+- `W-CX-a10-4-s1`: "Do you have your own questions about the Virtual Ecosystem?"
+- `W-CX-a10-4-s2`: "Think about what you would like to test. Play with the model and see what you learn!"
+- **Picture:** `/context/evolution-readiness/open-2.jpg` (a still of the model).
+- `W-CX-a10-4-alt` (alt text): "A question at the top of the page. Under it, a box asks what you will change, with choices to pick."
 - **Owner:**
