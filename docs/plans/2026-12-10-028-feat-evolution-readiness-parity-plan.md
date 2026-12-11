@@ -433,3 +433,30 @@ The owner, in chat ("The first two are fine as recommended. Connected Bio can ho
 - **Unit LO** (branch `er-leftovers`, note `docs/completion/028-LO.md`, owner rows `docs/completion/028-LO-rows.json`) was merged into `main`. It adds 50 draft rows of the real Concord page prompts (shown only under `drafts=1`), the two-run rise reader for CL-ST-E-021 (`facts/rise.ts`, read by nothing at run time yet), and lists 30 teacher-side grass-wording rows without changing any. On the merged tree `apps/activity/src/curricula/evolution-readiness/framing.test.ts` failed tsc (it used `erScriptsAt`, removed by the `ap2-approve` merge); commit `688e497e` changed it to `erScripts`. After that: tsc for apps/activity printed nothing; vitest apps/activity 392 files, 5552 passed, 23 skipped; `test:scripts` 464 pass, 0 fail; `pedagogy-check` 32 passed.
 - **Unit SB** (branch `er-storyboard`, head `f770ea20`, note `docs/completion/028-SB.md` on that branch) is NOT merged: it changes what an evo record stores (a per-second graph history on each stop) and replaces the first dashboard version's counts table with the weighed view, both the owner's to confirm. Known when it merges: other checkouts need `npm run build:sim -- evolution-readiness`; `apps/activity/e2e/du4-dashboards-for-user.spec.ts` lines 77 and 123 expect exactly two dashboard links and fail on `main` since evo's link (DB-5) was added.
 - **The round-3 page for the owner**: sources in `docs/pedagogy/review/evo-round-3-2026-12-11/` (`build-extra.mjs`, `028-SB-rows.json` copied from `er-storyboard`, `extra-sections.json`, `page/`); 10 sections, 125 rows: three intro-triad questions (plan 030: `BR3-adapt-cmm`, `BR3-pose`, `BR3-budget`), SB's 34 rows, LO's 88 rows. Published as artifact slug `496c6a18-fba0-41a1-9a68-2d96ffdc18e1`; answers are in its `answers` collection, one document per row id.
+
+## 13. Round-3 answers applied (2026-12-11); round 4 open
+
+The owner answered every row of the round-3 page (56 documents covering 125 rows; saved in
+`docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json`, commit `6b586401`).
+
+- **Unit LO2** (`docs/completion/028-LO2.md`; merge `3306e225`): the 50 real-page prompts are approved and show by
+  default; the a5p4 typo is fixed; 26 teacher-side grass rewordings applied, five held rows unchanged; `facts/rise.ts`
+  is still not read at run time (`LO-021-use` = later). **Not applied:** `LO-021-runs` = yes. It needs a new affordance
+  entry (owner's wording) and would change the run-time claim map so ST-E-021 gets no evidence on a4p3; it conflicts
+  with "later". Awaits the owner (round-4 row `R4-021-runs`).
+- **Units SB and SB2** (`docs/completion/028-SB.md`, `028-SB2.md`; merge `91d1095e`): evo storyboard views and the
+  weighed evo dashboard are on main; two labels approved; "All graphs" only with two or more charts; the 27 DB-1
+  descriptors apply to evo; a8p4 long-title overflow fixed. Beyond the literal rows: `offerFor` in `pipeline.ts` now
+  adds flood's notebook-switch guess for evo (round-4 row `R4-db-notebook`).
+- **Checked on the merged tree at `91d1095e`** (evo bundle rebuilt in the main checkout): tsc clean ×5; vitest activity
+  394 files, 5583 passed; reporting 183 passed; `test:scripts` 465 pass; pedagogy-check 32. Browser runs and the two
+  pins were run by the units on their branches, not re-run on the merged tree.
+- **Intro triads** (plan 030): the three answers are applied on branch `intro-triads` (head `1c930baf`,
+  `docs/completion/030-BR4.md`); the branch stays unmerged and `intro=1` is in no defaults profile.
+- **Round 4** is open: page https://claude.ai/artifact/RX5jMaJggr4Gv2enS2JD6W (slug
+  `c68e8e5a-1942-4c82-b88e-4bfb8b822a07`, collection `answers`), sources in
+  `docs/pedagogy/review/evo-round-4-2026-12-11/`. Seven follow-up rows (`R4-*`) and the eight evo-port rows (`BR4-E-*`).
+  Nothing in it is approved until the owner answers.
+- Still open, not on the page: a comment in `apps/activity/src/defaults.ts` says the a3p2 and a10p9 tours need
+  `drafts=1` (stale); `claims-flood.md` is stale on main (a5p4 → a5p5 on three claims; flood's to regenerate);
+  `EVO_DRAFT_NOTE` still says six descriptors (shown on no page).
