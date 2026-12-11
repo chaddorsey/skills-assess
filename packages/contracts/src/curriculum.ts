@@ -18,6 +18,7 @@ import type { AffordanceEntry, ClaimAffordances } from "./claims/claim-affordanc
 import type { ClaimMap } from "./claims/claim-state";
 import type { ClaimPaths, MoveEntry } from "./claims/claim-reach";
 import type { TriadRow } from "./statements/triads";
+import type { IntroTriadRow } from "./statements/intro-triads";
 import type { ScaffoldWordRow } from "./statements/scaffold-wording-flood";
 import type { StatementResponse } from "./engine";
 import type { CentralQuestionRow } from "./statements/questions-flood";
@@ -160,6 +161,11 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   readonly questions?: CurriculumQuestions;
   // K17 (plan 020, unit CX1): the context slides (contracts context.ts): activity decks, page cards, the open deck.
   readonly context?: CurriculumContext;
+  // K18 (plan 029, unit U1; docs/plans/2026-12-10-029-intro-triads-investigation.md B2): the intro triads, a class of
+  // their own (contracts statements/intro-triads.ts), posed once per activity on its first model page after the
+  // student's runs and a saved run (plan 029 B3; features/intro-sequence.ts, only with intro=1). A member, not a field
+  // of `statements` or `triads` (B2's rejected R4), so a curriculum can list it in `drafts`. Absent: no intro triad.
+  readonly introTriads?: readonly IntroTriadRow[];
   // Plan 016, unit L5: the members whose content is PROPOSED, NOT APPROVED (the owner's to approve: a statement's pages,
   // triads, reveal entries, experiences and edges). A feature that would show any of them to a student mounts only with
   // `drafts=1` (apps/activity/src/features/scaffold-words.ts `draftsOn`), and otherwise refuses with a stated reason
@@ -182,7 +188,7 @@ export type CurriculumDraftPart = "claims.affordances" | "claims.claimAffordance
 // What `Curriculum.drafts` lists: a whole member, or one field of the claims member.
 export type CurriculumDraft = CurriculumMember | CurriculumDraftPart;
 
-// The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2; K16 `questions`, plan 020 unit CQ1; K17 `context`, plan 020 unit CX1, last). `curriculumParts` checks each one present.
+// The member names, in the checklist's order (K1 to K14; K15 `companions`, plan 016 unit L2; K16 `questions`, plan 020 unit CQ1; K17 `context`, plan 020 unit CX1; K18 `introTriads`, plan 029 unit U1, last). `curriculumParts` checks each one present.
 export const CURRICULUM_MEMBERS = [
   "pages",
   "statements",
@@ -203,5 +209,7 @@ export const CURRICULUM_MEMBERS = [
   "questions",
   // Plan 020, unit CX1: K17, the context slides.
   "context",
+  // Plan 029, unit U1: K18, the intro triads.
+  "introTriads",
 ] as const;
 export type CurriculumMember = (typeof CURRICULUM_MEMBERS)[number];
