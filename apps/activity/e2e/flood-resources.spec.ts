@@ -32,6 +32,10 @@
 // dispute and brings no card (only Hazbot's usher of the note); Hazbot walks (moveTo, target `surface: tray-card`)
 // between its look and its point, and goes home (goHome) at the student's next act. The test's title drops "and
 // recurrence".
+//
+// UNIT FRX (docs/completion/FRX-flood-resources.md) follows plan 020 unit CG2 (fe1435e8): ST-F-013 is now a statement a
+// run can bear on, so the answer that brings the note is an agree on ST-F-007 (posed after ST-F-013's signs), not on
+// ST-F-013.
 import type { Page } from "@playwright/test";
 import { ACTION_SPECS, type ActionType } from "@hazbot/contracts";
 import { expect, test } from "../../../tools/e2e/fixtures";
@@ -139,11 +143,17 @@ test("resources=1 with drafts=1 and a family: the note, the water-table card, th
   // (was: the marker with data-rows "W13-risk-013 W13-risk-012").
   await expect(page.locator('[data-testid="resource-dispute"][data-dispute="risk-claims"]')).toHaveCount(0);
 
-  // The student answers the card (ST-F-013: no run can bear on it, so no picker; "Why?" skipped).
+  // Unit FRX (docs/completion/FRX-flood-resources.md), following plan 020 unit CG2 (fe1435e8; CG1's best guess CG-11,
+  // under plan 020's standing instruction to proceed on best guesses; docs/completion/020-CG2.md): ST-F-013 is now a
+  // claim record a run can bear on (claim-map.ts: reveal "conditions", within-run at the three gauges), so Agree opens
+  // the evidence picker, not "Why?", and its agree no longer brings the note. As resources.test.ts did in CG2, the
+  // agree is given on ST-F-007 (a2p6's, a statement no run can bear on: no picker; "Why?" skipped). Was: Agree and
+  // Skip on the ST-F-013 card posed above ("ST-F-013: no run can bear on it, so no picker").
+  await h(page, "statement.pose", "ST-F-007");
   await page.getByTestId("statement-agree").click();
   await page.getByTestId("statement-why-skip").click();
   // RC2: no recurrence claims and no Elkader card (removed by the owner); Hazbot walks to and points at the note
-  // (ST-F-013: no run can bear on it); no sibling looks.
+  // (FRX: ST-F-007, no run can bear on it; was ST-F-013); no sibling looks.
   await expect.poll(async () => (await dispatched(page, "pointAt")).length, { timeout: STEP_MS }).toBe(2);
   expect(await dispatched(page, "showSigns")).toHaveLength(1);
   expect(await page.locator('[data-testid="resource-card"][data-card="recurrence"]').count()).toBe(0);
