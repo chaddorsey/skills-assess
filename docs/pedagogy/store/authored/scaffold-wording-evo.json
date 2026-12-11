@@ -201,11 +201,11 @@
    "id": "W17-display",
    "section": "W17",
    "where": "Hazbot's speech bubble on an Evolution Readiness page, only with situations=1 and drafts=1 (marked [draft]), when the situations row R-er-display is delivered: a run closed whose counts changed, on a page whose graph opens with a button (a1p3 Make graph, a4p1 Show Graph) the student has not pressed. Hazbot points at the button. Not said if the student presses it first.",
-   "a": "\"Open the graph. It shows how the numbers changed during your run.\"",
+   "a": "\"Press the graph button to see how the numbers changed in your run.\"",
    "b": "\"Look at the graph.\"",
    "source": "Plan 028 SI (the owner's D-situations = yes, \"draft the nudges\"; docs/completion/028-SI.md). Flood's row of the same situation is a wordless point (engine/external/flood-situations.ts); these words are new.",
    "flag": "sentence",
-   "text": "Open the graph. It shows how the numbers changed during your run.",
+   "text": "Press the graph button to see how the numbers changed in your run.",
    "parts": [],
    "status": "draft"
   },
