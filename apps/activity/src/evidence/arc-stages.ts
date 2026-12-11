@@ -26,6 +26,9 @@ export interface ArcStageBoundaries {
   readonly introPages: number;
   // The last model page of stage 2 (adapt); stage 3 (write one's own) starts after it.
   readonly adaptUntilPage: number;
+  // Plan 029 BR (the owner's C-lab-pages = stage-2): a page off the list, counted with the listed page that follows it
+  // in the sequence (contracts Curriculum.arcStages.places). Absent: a page off the list has no stage.
+  readonly places?: Readonly<Record<string, string>>;
 }
 
 // The owner's C-stages "yes" (plan 029, "Owner's answers on the arc"): intro on pages 1-2, adapt on pages 3-4, write
@@ -36,10 +39,12 @@ export const ARC_STAGES_DEFAULT: ArcStageBoundaries = { introPages: INTRO_SCOPE_
 // The curriculum's boundaries (its `arcStages` data), else the default.
 export const arcStagesOf = (c: Pick<Curriculum, "arcStages"> | null | undefined): ArcStageBoundaries => c?.arcStages ?? ARC_STAGES_DEFAULT;
 
-// C-U1: the stage of `page` on the page list `pageOrder`, or null for a page not on it (the open page's view pages; a
-// face's own pages that its curriculum's order does not list, e.g. the Lab's a2p5 and a3p2: see docs/completion/029-C.md).
+// C-U1: the stage of `page` on the page list `pageOrder`, or null for a page not on it (the open page's view pages).
+// Plan 029 BR (C-lab-pages = stage-2; was: the Lab's a2p5 and a3p2 had no stage, docs/completion/029-C.md): a page the
+// boundaries place (`places`, data on the curriculum) is counted as the listed page it is placed with.
 export function stageOf(pageOrder: readonly string[], page: string, b: ArcStageBoundaries = ARC_STAGES_DEFAULT): ArcStage | null {
-  const i = pageOrder.indexOf(page);
+  const placed = pageOrder.includes(page) ? page : b.places?.[page];
+  const i = placed === undefined ? -1 : pageOrder.indexOf(placed);
   if (i < 0) return null;
   const n = i + 1;
   return n <= b.introPages ? 1 : n <= b.adaptUntilPage ? 2 : 3;

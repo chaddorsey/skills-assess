@@ -194,7 +194,14 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   // claim), later pages stage 3 (write one's own). Read only by apps/activity/src/evidence/arc-stages.ts `stageOf`, and
   // only with intro=1. Not a member (not in CURRICULUM_MEMBERS): it describes the page list, so the capability table is
   // unchanged by it. Absent: the default (2, 4).
-  readonly arcStages?: { readonly introPages: number; readonly adaptUntilPage: number };
+  readonly arcStages?: {
+    readonly introPages: number;
+    readonly adaptUntilPage: number;
+    // Plan 029 BR (the owner's C-lab-pages = stage-2, plan 029 "Owner's answers on Part C's seven choices"): pages of
+    // this curriculum that the page list does not hold, each counted with the listed page that follows it in the
+    // sequence (its place). The Lab face: a2p5 with a2p6, a3p2 with a3p4. Absent: a page off the list has no stage.
+    readonly places?: Readonly<Record<string, string>>;
+  };
 }
 
 // Plan 016, unit L5m: the fields of the claims member that may be proposed while the member itself is approved.
