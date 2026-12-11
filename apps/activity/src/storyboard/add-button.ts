@@ -6,8 +6,9 @@
 //
 // It writes nothing to the record: the drawer lives in the storyboard's own document (SB-D1).
 import type { DrawerItem, StoryWords } from "./types";
+import { storyWord } from "./words";
 
-// The unit's words until SB-E enters them in the wording store as draft rows (W-SB-*).
+// The unit's words, now only its tests' fixture: unit SB-G entered them as approved rows (storyboard/words.ts).
 export const ADD_WORDS: StoryWords = {
   "W-SB-add": "Add to storyboard",
   "W-SB-added": "Added to storyboard",
@@ -37,11 +38,11 @@ function icon(doc: Document, d: string): SVGSVGElement {
   return svg;
 }
 
-// The button for one item. `word` defaults to ADD_WORDS (the integration unit passes the wording store's).
+// The button for one item. `word` defaults to the wording store's approved rows (unit SB-G; was ADD_WORDS).
 export function storyAddButton(item: DrawerItem, add: (item: DrawerItem) => void, o: { doc?: Document; word?: (id: string) => string } = {}): HTMLButtonElement {
   const doc = o.doc ?? document;
   injectStyle(doc);
-  const word = o.word ?? ((id: string) => ADD_WORDS[id] ?? id);
+  const word = o.word ?? storyWord("");
   const b = doc.createElement("button");
   b.type = "button";
   b.className = "story-add";

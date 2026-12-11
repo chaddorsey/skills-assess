@@ -18,6 +18,7 @@ import { createStorySources, SOURCE_WORDS, type StoryCardFacts, type StoryViewsI
 import { loadStoryboard, storyboardOn } from "./switch";
 import { WILDFIRE_PICTURE_CROP, WILDFIRE_STORY_WORDS, wildfireChips, wildfireStats, wildfireStoryViews } from "./views";
 import { activePage, insertBlock } from "./store";
+import { storyWord } from "./words";
 import type { ArtifactBlock, DrawerItem } from "./types";
 
 afterEach(() => {
@@ -97,6 +98,27 @@ describe("SB-W wildfire chips and stats (pure)", () => {
     expect(Object.keys(WILDFIRE_STORY_WORDS).every((k) => k.startsWith("W-SB-wf-"))).toBe(true);
     const own = (id: string): string => (id === "W-SB-wf-sparks" ? "Fires started" : word(id));
     expect(wildfireChips(card(), own).at(-1)!.text).toBe("Fires started: 2");
+  });
+
+  // Unit SB-G after the merge (added): W-SB-wf-* are DRAFT rows of the wording store now. The store's word function
+  // gives "" for them without drafts=1: the chip and stats that need them are left out, and no id or empty label shows.
+  // With drafts=1 they show, marked [draft].
+  it("with the store's words: without drafts=1 the sparks chip, the fastest hour and the length are left out; with drafts=1 marked", () => {
+    const off = storyWord("?page=a2p4");
+    expect(wildfireChips(card(), off).map((c) => c.id)).toEqual(["zone-1", "zone-2", "wind"]);
+    const stats = wildfireStats(card(), null, off);
+    expect(stats).toEqual([
+      { label: "Zone 1", value: "Plains, Shrub, Mild Drought" },
+      { label: "Zone 2", value: "Plains, Shrub, Mild Drought" },
+      { label: "Wind 0 mph", value: "" },
+      { label: "Burned 10,738 acres", value: "" },
+      { label: "Zone 1", value: "Burned 5,263 acres" },
+      { label: "Zone 2", value: "Burned 5,475 acres" },
+    ]);
+    for (const x of stats) expect(`${x.label} ${x.value}`).not.toMatch(/W-SB|\{h\}/);
+    const on = storyWord("?page=a2p4&drafts=1");
+    expect(wildfireChips(card(), on).at(-1)!.text).toBe("Sparks [draft]: 2");
+    expect(wildfireStats(card(), null, on).at(-1)).toEqual({ label: "Length [draft]", value: "67 hours [draft]" });
   });
 
   it("the provider returns them with its views when given the card; none without; pictures cropped to the terrain", () => {
@@ -244,10 +266,13 @@ describe("SB-W the storyboard on a wildfire page", () => {
     const art: ArtifactBlock = { id: "art-1", kind: "artifact", item, views: ["graph:burned"], flipped: true, annotations: [[]], drawings: {} };
     page.mount!.store.set(insertBlock(insertBlock(d, p.id, 0, { id: "run-1", kind: "run", item }), p.id, 1, art));
     await settle();
-    expect([...document.querySelectorAll('[data-testid="sbc-run"] .sbc-chip')].map((c) => c.textContent)).toEqual([...SETUP, "Sparks: 2"]);
+    // Unit SB-G after the merge (named edit; was [...SETUP, "Sparks: 2"], "Burned 5,263 acres, fastest at hour 53" and
+    // "67 hours"): the W-SB-wf words are DRAFT rows, so without drafts=1 the sparks chip, the fastest hour and the
+    // length are left out.
+    expect([...document.querySelectorAll('[data-testid="sbc-run"] .sbc-chip')].map((c) => c.textContent)).toEqual([...SETUP]);
     const stats = [...document.querySelectorAll('[data-testid="sbc-artifact"] [data-testid="sbc-stats"] > *')].map((c) => c.textContent);
-    expect(stats).toContain("Burned 5,263 acres, fastest at hour 53");
-    expect(stats).toContain("67 hours");
+    expect(stats).toContain("Burned 5,263 acres");
+    expect(stats.join(" ")).not.toMatch(/W-SB|hours|fastest/);
     page.mount!.destroy();
   });
 });

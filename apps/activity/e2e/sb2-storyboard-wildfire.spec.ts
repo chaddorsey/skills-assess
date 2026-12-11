@@ -10,6 +10,9 @@
 //  4. The run card shows its settings chips (the saved-run card's setup lines and the sparks).
 //  5. Create Card: an artifact card; its first slot switched to "Map" (the picture shows).
 //  6. Flip: the stats side lists the settings, the acres burned per zone with the fastest hour, and the length.
+// Unit SB-G after the merge (named edits marked "SB-G"; docs/completion/025-SBG.md addendum): the W-SB-wf words
+// ("Sparks", "fastest", "Length", "{h} hours") are DRAFT rows of the wording store; this URL has no drafts=1, so the
+// sparks chip, the fastest hour and the length are left out (never an id).
 // Pictures to docs/completion/025-SBW-shots/.
 import { mkdirSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
@@ -89,7 +92,8 @@ test("wildfire: a saved run added to the storyboard, dragged out, Create Card, t
   // 4. The run card's chips.
   const runCard = page.getByTestId("sbc-run").first();
   const chips = runCard.locator(".sbc-chip");
-  await expect(chips).toHaveText(["Zone 1: Plains, Shrub, Mild Drought", "Zone 2: Plains, Shrub, Mild Drought", "Wind 0 mph", "Sparks: 2"]);
+  // SB-G (named edit; was ending "Sparks: 2"): the sparks chip needs a draft word.
+  await expect(chips).toHaveText(["Zone 1: Plains, Shrub, Mild Drought", "Zone 2: Plains, Shrub, Mild Drought", "Wind 0 mph"]);
   await shot(page, "1-run-card-chips");
 
   // 5. Create Card; the first slot to "Map".
@@ -108,10 +112,10 @@ test("wildfire: a saved run added to the storyboard, dragged out, Create Card, t
   const stats = art.getByTestId("sbc-stats");
   await expect(stats).toBeVisible();
   const lines = await stats.locator("dt, dd").allTextContents();
-  expect(lines.slice(0, 8)).toEqual(["Zone 1", "Plains, Shrub, Mild Drought", "Zone 2", "Plains, Shrub, Mild Drought", "Wind 0 mph", "", "Sparks", "2"]);
+  // SB-G (named edit; was with "Sparks", "2", a zone "..., fastest at hour N" and "N hours"): those need draft words.
+  expect(lines.slice(0, 6)).toEqual(["Zone 1", "Plains, Shrub, Mild Drought", "Zone 2", "Plains, Shrub, Mild Drought", "Wind 0 mph", ""]);
   expect(lines.some((t) => /^Burned [\d,]+ acres$/.test(t))).toBe(true);
-  expect(lines.some((t) => /^Burned [\d,]+ acres, fastest at hour \d+$/.test(t))).toBe(true);
-  expect(lines.some((t) => /^\d+ hours$/.test(t))).toBe(true);
+  expect(lines.some((t) => /fastest|hours|Sparks|W-SB/.test(t))).toBe(false);
   await shot(page, "3-flipped-stats");
   expect(errors).toEqual([]);
 });

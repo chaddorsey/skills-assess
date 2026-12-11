@@ -124,8 +124,13 @@ export const WILDFIRE_STORY_WORDS: StoryWords = {
   "W-SB-wf-length": "Length",
   "W-SB-wf-hours": "{h} hours",
 };
-const wfWord = (word: (id: string) => string, id: string): string => {
+// Unit SB-G (after the merge): the rows are in the wording store as DRAFTS, so the store's word function now knows
+// them and gives "" where a draft may not be shown (no drafts=1). Then null, and the chip or stat that needs the word
+// is left out (never an id, never an empty label). A word function that does not know the id (returns it) still gets
+// the default. Was: `string`, the default only for an unknown id.
+const wfWord = (word: (id: string) => string, id: string): string | null => {
   const w = word(id);
+  if (w === "") return null;
   return w === id ? (WILDFIRE_STORY_WORDS[id] ?? id) : w;
 };
 
@@ -144,7 +149,8 @@ export function wildfireChips(card: StoryCardFacts, word: (id: string) => string
   const chips = card.setup.map((text) => ({ id: chipId(text), text }));
   if (card.startData !== null && card.startData !== undefined) {
     const n = wildfireRunData.readSetup(card.startData).sparks.length;
-    chips.push({ id: "sparks", text: `${wfWord(word, "W-SB-wf-sparks")}: ${n}` });
+    const sparks = wfWord(word, "W-SB-wf-sparks");
+    if (sparks !== null) chips.push({ id: "sparks", text: `${sparks}: ${n}` });
   }
   return chips;
 }
@@ -169,11 +175,14 @@ export function wildfireStats(card: StoryCardFacts, graph: Graph | null, word: (
     if (acres === null) return;
     const idx = finite(z.zoneIndex) ?? i;
     const when = finite(z.timeOfMaxBurnRate);
-    const fastest = when !== null && (finite(z.maxBurnRate) ?? 0) > 0 ? `, ${wfWord(word, "W-SB-wf-fastest")} ${word("W-SB-stat-peak-at")} ${Math.round(when)}` : "";
+    const fastestWord = wfWord(word, "W-SB-wf-fastest");
+    const fastest = fastestWord !== null && when !== null && (finite(z.maxBurnRate) ?? 0) > 0 ? `, ${fastestWord} ${word("W-SB-stat-peak-at")} ${Math.round(when)}` : "";
     out.push({ label: zoneLabel(idx), value: `${burnedWords(acres, status)}${fastest}` });
   });
   const hours = finite(outcome.durationHours) ?? (zones.length > 0 && graph ? graph.endHour : null);
-  if (hours !== null) out.push({ label: wfWord(word, "W-SB-wf-length"), value: wfWord(word, "W-SB-wf-hours").replace("{h}", String(Math.round(hours))) });
+  const lengthWord = wfWord(word, "W-SB-wf-length");
+  const hoursWord = wfWord(word, "W-SB-wf-hours");
+  if (hours !== null && lengthWord !== null && hoursWord !== null) out.push({ label: lengthWord, value: hoursWord.replace("{h}", String(Math.round(hours))) });
   return out;
 }
 

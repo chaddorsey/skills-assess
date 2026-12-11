@@ -222,3 +222,16 @@ export function createStoryStore(curriculum: string, storage: StorageLike | null
     },
   };
 }
+
+// Plan 025 round 5, SB-reorder (unit SB-G): the page `id` moved so that it ends at `toIndex` among the pages (clamped
+// to 0..pages-1); the active page and every page's blocks unchanged. The same document when nothing moves (an unknown
+// id, or the page already there).
+export function movePage(doc: Storyboard, id: string, toIndex: number): Storyboard {
+  const from = doc.pages.findIndex((p) => p.id === id);
+  if (from < 0) return doc;
+  const to = Math.max(0, Math.min(doc.pages.length - 1, Math.trunc(toIndex)));
+  if (to === from || !Number.isFinite(to)) return doc;
+  const pages = doc.pages.filter((p) => p.id !== id);
+  pages.splice(to, 0, doc.pages[from]!);
+  return { ...doc, pages };
+}

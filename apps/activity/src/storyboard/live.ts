@@ -8,7 +8,7 @@ import { drawShapes, openAnnotator } from "./annotate";
 import { renderCard, renderDrawerItem } from "./cards";
 import { mountStoryboard, type StoryboardMount } from "./shell";
 import { createStorySources, type StorySourcesOptions, type StoryViewsProvider } from "./sources";
-import { createJournaledStore, foldStoryboard, storyboardEntries, type JournalRecord } from "./journal";
+import { createJournaledStore, foldStoryboard, JOURNAL_WORDS, storyboardEntries, type JournalRecord } from "./journal";
 import { activePage, insertAfter, insertBlock, newId } from "./store";
 import type { ArtifactBlock, OpenAnnotator, ViewId } from "./types";
 import { labStoryViews } from "./views";
@@ -27,6 +27,9 @@ export interface LiveStoryboardOptions {
   // Companion frames' views (flood: the Lab's).
   readonly frameViews?: Readonly<Record<string, StoryViewsProvider>>;
   readonly debug?: { [feature: string]: unknown };
+  // Plan 025 round 5, SB-replay-other (unit SB-G): the activity's own page change to another page (main.ts:
+  // features/page-change.ts `changeTo`); absent, no card offers the link to a run's page.
+  readonly goToPage?: (page: string) => boolean;
 }
 
 // The artifact card a replay's "Create a card from this moment" adds: the moment's picture, and the run's first graph
@@ -49,6 +52,7 @@ export function mountLiveStoryboard(o: LiveStoryboardOptions): StoryboardMount {
     word,
     ...(o.views ? { views: o.views } : {}),
     frameViews: o.frameViews ?? { lab: labStoryViews },
+    ...(o.goToPage ? { goToPage: o.goToPage } : {}),
     onBeforeReplay: () => mount?.close(),
     onCreateFromMoment: ({ item, moment, view }) => {
       if (!mount) return;
@@ -83,7 +87,9 @@ export function mountLiveStoryboard(o: LiveStoryboardOptions): StoryboardMount {
           "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483001;max-width:min(560px,80vw);padding:10px 16px;border-radius:10px;background:#fff5e6;border:1px solid #e0b872;color:#4a3410;font:400 15px/1.35 system-ui,sans-serif;box-shadow:0 4px 14px rgba(52,44,34,.18);";
         mount.root.append(notice);
       }
-      notice.textContent = word("W-SB-too-large");
+      // Unit SB-G: W-SB-too-large is a DRAFT row; without drafts=1 the word function gives "" and the refusal must
+      // still be seen, so SB-R's default words are the fallback for this one message.
+      notice.textContent = word("W-SB-too-large") || JOURNAL_WORDS["W-SB-too-large"];
       notice.hidden = false;
       if (noticeTimer) clearTimeout(noticeTimer);
       noticeTimer = setTimeout(() => {
