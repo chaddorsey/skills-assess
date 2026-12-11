@@ -183,6 +183,13 @@ export interface Curriculum<T extends CurriculumParts = CurriculumParts> {
   // otherwise the common row is, unchanged. Not a member (not in CURRICULUM_MEMBERS): it refines K5 `wording`, so the
   // capability table is unchanged by it. Absent: the common rows only.
   readonly wordingVariants?: { readonly rows: readonly ScaffoldWordRow[]; readonly of: Readonly<Record<string, string>> };
+  // Plan 029, Part C, unit C-U1 (docs/plans/2026-12-10-029-intro-triads-investigation.md, "Owner's answers on the arc":
+  // C-stages yes, C-wildfire one-each): where the arc's stages fall on this curriculum's page list (its K12 `pageOrder`),
+  // counted from 1: model pages 1..introPages are stage 1 (intro triads), up to adaptUntilPage stage 2 (adapt a given
+  // claim), later pages stage 3 (write one's own). Read only by apps/activity/src/evidence/arc-stages.ts `stageOf`, and
+  // only with intro=1. Not a member (not in CURRICULUM_MEMBERS): it describes the page list, so the capability table is
+  // unchanged by it. Absent: the default (2, 4).
+  readonly arcStages?: { readonly introPages: number; readonly adaptUntilPage: number };
 }
 
 // Plan 016, unit L5m: the fields of the claims member that may be proposed while the member itself is approved.
