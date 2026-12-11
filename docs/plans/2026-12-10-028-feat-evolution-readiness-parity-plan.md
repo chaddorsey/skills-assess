@@ -460,3 +460,20 @@ The owner answered every row of the round-3 page (56 documents covering 125 rows
 - Still open, not on the page: a comment in `apps/activity/src/defaults.ts` says the a3p2 and a10p9 tours need
   `drafts=1` (stale); `claims-flood.md` is stale on main (a5p4 → a5p5 on three claims; flood's to regenerate);
   `EVO_DRAFT_NOTE` still says six descriptors (shown on no page).
+
+## 14. Round-4 answers applied (2026-12-11); round 5 open
+
+The owner answered all 15 round-4 rows, each with the recommended choice
+(`docs/pedagogy/review/answers-2026-12-11-evo-round-4/responses.json`, commit `56f27dc3`).
+
+- **Unit R4** (`docs/completion/028-R4.md`; merge `b089e15f`): "All graphs" stacked on the dam pages; the `du4` spec
+  expects three dashboard links (it needs `HAZBOT_DEMO_USERS` set to run); stale notes corrected. `R4-021-runs` = leave,
+  `R4-a5p4-lead` = keep, `R4-db-notebook` = keep: nothing built. Checked on the merged tree: tsc clean ×5; vitest
+  activity 5584 passed; reporting 183; `test:scripts` 465; pedagogy-check 32. Browser runs were the unit's, on its branch.
+- **Plan 030 unit EP** (branch `intro-triads`, head `15533237`, `docs/completion/030-EP.md`; NOT merged): the two flood
+  fixes and evo's intro port (per-box readers for ST-E-001, 002, 004–008; intro on a1p3 and a1p4 behind `intro=1`).
+  The evo adapt and author points are the next unit (the owner chose "after the intro port").
+- **Round 5** is open: page https://claude.ai/artifact/HH6Qr1KBGwo1J3YBJfCwp6 (slug
+  `83d1741f-2b1d-4ed8-aa25-2b866f53bffb`, collection `answers`), sources in
+  `docs/pedagogy/review/intro-round-5-2026-12-11/`. Six `EP-*` rows and `R5-covered`, `R5-merge`. Merging
+  `intro-triads` and turning `intro=1` on remain the owner's word.
