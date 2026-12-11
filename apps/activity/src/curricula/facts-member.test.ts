@@ -39,11 +39,14 @@ describe("the facts member (S8) and the starter vocabulary (S9)", () => {
     for (const a of Object.values(SIMS)) expect(() => simParts(a)).not.toThrow();
   });
 
-  it("wildfire's starter vocabulary wraps the thinking frame's lists, unchanged", () => {
+  // Plan 020, "The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)" (unit
+  // WF7, named edit; was "wraps the thinking frame's lists, unchanged", with the variables equal to FRAME_VARIABLES and
+  // the outcomes `toBe(FRAME_OUTCOMES)`): the sheet's D-3 B leaves out wind direction and intensity.
+  it("wildfire's starter vocabulary wraps the thinking frame's lists, less wind direction and intensity (WF7, D-3 B)", () => {
     const v = SIMS["wildfire-model"]!.starterVocabulary!;
-    expect(v.variables.map((x) => x.id)).toEqual([...FRAME_VARIABLES]);
+    expect(v.variables.map((x) => x.id)).toEqual(FRAME_VARIABLES.filter((x) => x !== "wind-direction"));
     expect(v.variables.every((x) => x.setting === x.id)).toBe(true);
-    expect(v.outcomes).toBe(FRAME_OUTCOMES);
+    expect(v.outcomes).toEqual(FRAME_OUTCOMES.filter((x) => x !== "intensity"));
     expect(v.directions).toBe(FRAME_DIRECTIONS);
   });
 
