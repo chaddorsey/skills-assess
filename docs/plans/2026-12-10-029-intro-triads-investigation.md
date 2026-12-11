@@ -979,3 +979,15 @@ for flood's first page; **R2-Q2 commission** two new true statements for flood's
 one on the graph (drafts for the owner; nothing approved by the build); **R2-Q3 yes**: after a run that flooded
 nothing, the runs nudge points at the setting the page prescribes; **R2-Q4 later**: the Lab's pages count as later
 pages of the flood sequence, so no intro triads there. The arc questions (C-*) and R3-IF-3 are not answered yet.
+
+## Round 3 built (2026-12-11)
+
+On branch `intro-triads`; note `docs/completion/029-R3.md` (with `029-R3-rows.json` for the owner's review page). R2-Q1:
+the short-storm hold on ST-F-009 and ST-F-032 is lifted in `reveal-flood.json` (owner ruling recorded there); their
+seen-enough C is unchanged. **The flood H2 pin moves `cdd032f38a140ade9ff38dda8ef67aef774323b3` →
+`fdc2d16eb130f111c4f9dce252aee6b81c8e1822`, every difference traced to that lift** (diff and classes in
+`docs/completion/029-R3-data/`); the replay pin `63b903c0bc9c6e8f52d9b4518267c2f6a187923a` holds. Row IF-4 (ST-F-002 /
+ST-F-009 / ST-F-032, PROPOSED) passes IT1-IT14; `intro=1` (with drafts=1) mounts on flood. R2-Q2: drafts in
+`docs/pedagogy/review/flood-new-claims-2026-12-11.md`, nothing entered. R2-Q3: the runs nudge points at the prescribed
+setting after a run that flooded nothing. R2-Q4: the Lab face counts flood's page order. Still open: the arc questions
+(C-*), R3-IF-3, IF-4's approval, the Q2 wordings.

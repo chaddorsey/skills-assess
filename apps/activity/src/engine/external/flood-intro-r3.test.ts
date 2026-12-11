@@ -87,3 +87,26 @@ describe("plan 029 R3 (Q3): R-intro-runs on a1p7", () => {
     expect(runsPoints(r, {})).toEqual([]);
   });
 });
+
+// Plan 029 round 3, Q1: the reader still requires what ST-F-032 says, on a LONG storm. The real a1p7 run (plan 011 F6,
+// heavy / Long / medium, the run a1p7 prescribes; docs/completion/011-F6-data/run1-series.json) meets C (flooded at or
+// after the rain stops, hour 96) first at hour 96; a long storm whose flooding ends before hour 96 does not meet C.
+import { readFileSync } from "node:fs";
+import { FLOOD_STORM_LENGTHS } from "@hazbot/contracts";
+import { conditionsOfSeries } from "../../sims/flooding-model/facts/seen-enough";
+
+describe("plan 029 R3 (Q1): condition C on a long storm, measured", () => {
+  const stop = FLOOD_STORM_LENGTHS.find((l) => l.word === "long")!.rainStopHour;
+  it("the real a1p7 page run meets C first at the rain-stop hour 96 (1,359.8 acres then)", () => {
+    const raw = JSON.parse(readFileSync(new URL("../../../../../docs/completion/011-F6-data/run1-series.json", import.meta.url), "utf8")) as { area: { y: number }[] };
+    const area = raw.area.map((p) => p.y);
+    expect(stop).toBe(96);
+    expect(area.length).toBe(337);
+    const c = conditionsOfSeries({ points: 337, area, gauges: [] }, stop, "natural end").find((x) => x.condition === "C");
+    expect(c).toEqual({ condition: "C", hour: 96 });
+  });
+  it("a long storm whose flooding is over before the rain stops does not meet C (no false credit)", () => {
+    const early = curveSeries({ from: 10, peakHour: 40, until: 90, peak: 900 }, 337);
+    expect(conditionsOfSeries(early, stop, "natural end").some((x) => x.condition === "C")).toBe(false);
+  });
+});
