@@ -25,7 +25,7 @@ describe("plan 025 SB-E", () => {
     expect(removeWithClaim(doc, "c1").pages[0]!.blocks.length).toBe(2);
   });
   it("a moment card shows the moment's picture and the first graph, or the picture alone", () => {
-    expect(momentCard("i", 12, "picture:moment:12", "graph:area")).toMatchObject({ kind: "artifact", item: "i", views: ["picture:moment:12", "graph:area"], annotations: [[], []], moment: 12, flipped: false });
+    expect(momentCard("i", 12, "picture:moment:12", "graph:area")).toMatchObject({ kind: "artifact", item: "i", views: ["picture:moment:12", "graph:area"], annotations: [[], []], drawings: {}, moment: 12, flipped: false });
     expect(momentCard("i", 3, "picture:moment:3", null)).toMatchObject({ views: ["picture:moment:3"], annotations: [[]] });
   });
   it("one word table: every unit's W-SB words, and the reused approved words", () => {

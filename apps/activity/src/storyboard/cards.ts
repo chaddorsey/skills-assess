@@ -26,6 +26,7 @@ import type {
   Shape,
   StorySources,
   StoryWords,
+  ViewId,
 } from "./types";
 import { injectCardStyle } from "./card-style";
 
@@ -235,12 +236,24 @@ function runCard(doc: Document, block: RunBlock, ctx: CardContext): HTMLElement 
     // the end / the pause, so a run with no peak picture still opens as two views; single only with no picture.
     const second = ["picture:peak", "picture:end"].find((id) => id !== main.id && run.views.some((v) => v.id === id));
     const views: ArtifactBlock["views"] = second ? [main.id, second] : [main.id];
-    const art: ArtifactBlock = { id: freshId("art"), kind: "artifact", item: run.item, views, flipped: false, annotations: views.map(() => []) };
+    const art: ArtifactBlock = { id: freshId("art"), kind: "artifact", item: run.item, views, flipped: false, annotations: views.map(() => []), drawings: {} };
     ctx.insertAfter(block.id, [art]);
   });
   bar.append(replayButton(doc, run, ctx), el(doc, "span", { class: "sbc-spacer" }), create);
   card.append(bar);
   return card;
+}
+
+// Amendment 2 (SB-D17): a card's drawings by view id. A card saved before it has only `annotations` per slot: slot i's
+// shapes belong to `views[i]` (the first non-empty slot wins when one view is in both slots).
+export function drawingsOf(b: ArtifactBlock): Readonly<Record<ViewId, readonly Shape[]>> {
+  if (b.drawings) return b.drawings;
+  const out: Record<ViewId, readonly Shape[]> = {};
+  b.views.forEach((v, i) => {
+    const shapes = b.annotations[i] ?? [];
+    if (!(v in out) || (out[v]!.length === 0 && shapes.length > 0)) out[v] = shapes;
+  });
+  return out;
 }
 
 // ---- the artifact view card (SB-D10) --------------------------------------------------------------------------------
@@ -263,7 +276,11 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     ctx.update(next);
     draw();
   };
-  const annotationsOf = (b: ArtifactBlock, i: number): readonly Shape[] => b.annotations[i] ?? [];
+  // Amendment 2 (SB-D17): a drawing belongs to the view it was drawn on (`drawings[viewId]`), never to the slot.
+  const shapesOf = (b: ArtifactBlock, view: ViewId): readonly Shape[] => drawingsOf(b)[view] ?? [];
+  // The block with these views and drawings; `annotations` (required by the type) kept as empty arrays per slot.
+  const withViews = (b: ArtifactBlock, views: ArtifactBlock["views"], drawings: Readonly<Record<ViewId, readonly Shape[]>> = drawingsOf(b)): ArtifactBlock =>
+    ({ ...b, views, drawings, annotations: views.map(() => []) });
 
   const slot = (i: number): HTMLElement => {
     const viewId = cur.views[i]!;
@@ -280,7 +297,7 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     if (!view) pick.append(Object.assign(el(doc, "option", { value: viewId }, "—"), { selected: true }));
     pick.addEventListener("change", () => {
       const views = cur.views.map((v, k) => (k === i ? pick.value : v)) as unknown as ArtifactBlock["views"];
-      commit({ ...cur, views });
+      commit(withViews(cur, views));
     });
     const pencil = iconButton(doc, "pencil", wordOf(ctx.word, "W-SB-draw"), "draw");
     head.append(pick, pencil);
@@ -293,7 +310,7 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
       view.render(layer, momentOf(cur));
       layers.push({ layer, view });
     }
-    ctx.drawShapes(host, annotationsOf(cur, i));
+    ctx.drawShapes(host, shapesOf(cur, viewId));
 
     pencil.addEventListener("click", () => {
       if (session) return;
@@ -307,11 +324,10 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
           // The annotator may already have closed itself.
         }
       };
-      session = ctx.annotate(host, annotationsOf(cur, i), {
+      session = ctx.annotate(host, shapesOf(cur, viewId), {
         save: (shapes) => {
           end();
-          const annotations = cur.views.map((_, k) => (k === i ? shapes : annotationsOf(cur, k)));
-          commit({ ...cur, annotations });
+          commit(withViews(cur, cur.views, { ...drawingsOf(cur), [viewId]: shapes }));
         },
         cancel: () => {
           end();
@@ -412,13 +428,13 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     two.disabled = !dual && run.views.length < 2;
     one.addEventListener("click", () => {
       if (cur.views.length === 1) return;
-      commit({ ...cur, views: [cur.views[0]!], annotations: [annotationsOf(cur, 0)] });
+      commit(withViews(cur, [cur.views[0]!]));
     });
     two.addEventListener("click", () => {
       if (cur.views.length === 2) return;
       const next = run.views.find((v) => v.id !== cur.views[0]);
       if (!next) return;
-      commit({ ...cur, views: [cur.views[0]!, next.id], annotations: [annotationsOf(cur, 0), []] });
+      commit(withViews(cur, [cur.views[0]!, next.id]));
     });
     const flip = (): void => commit({ ...cur, flipped: !cur.flipped });
     const flipBtn = iconButton(doc, "flip", wordOf(ctx.word, "W-SB-flip"), "flip");

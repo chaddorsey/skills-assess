@@ -4,7 +4,7 @@
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ArtifactBlock, CardBlock, CardContext, ClaimBlock, RunBlock, Shape } from "./types";
-import { CARD_WORDS, renderCard, renderDrawerItem } from "./cards";
+import { CARD_WORDS, drawingsOf, renderCard, renderDrawerItem } from "./cards";
 import { CARD_STYLE_ID } from "./card-style";
 import { fakeSources, type FakeSources } from "./fake-sources";
 
@@ -153,7 +153,7 @@ describe("run card (SB-D9)", () => {
     const [after, blocks] = h.insertAfter.mock.calls[0]!;
     expect(after).toBe("r1");
     const art = blocks[0] as ArtifactBlock;
-    expect(art).toMatchObject({ kind: "artifact", item: "item-1", views: ["graph:area", "picture:peak"], flipped: false, annotations: [[], []] });
+    expect(art).toMatchObject({ kind: "artifact", item: "item-1", views: ["graph:area", "picture:peak"], flipped: false, annotations: [[], []], drawings: {} });
     expect(art.id).not.toBe((h.insertAfter.mock.calls[1]![1][0] as ArtifactBlock).id);
   });
 
@@ -178,13 +178,13 @@ describe("artifact view card (SB-D10)", () => {
     expect(card.querySelectorAll(".sbc-front select")[0]!.querySelectorAll("option").length).toBe(6);
   });
 
-  it("changing a slot's view updates the block and keeps that slot's shapes", () => {
+  it("changing a slot's view updates the block; the drawing stays with the view it was drawn on (SB-D17)", () => {
     const h = harness();
     const card = mount({ ...dual, annotations: [[], [shape]] }, h);
     const pick = card.querySelectorAll<HTMLSelectElement>(".sbc-front select")[1]!;
     pick.value = "graph:gauge2";
     pick.dispatchEvent(new Event("change"));
-    expect(h.update).toHaveBeenCalledWith({ ...dual, views: ["graph:area", "graph:gauge2"], annotations: [[], [shape]] });
+    expect(h.update).toHaveBeenCalledWith({ ...dual, views: ["graph:area", "graph:gauge2"], annotations: [[], []], drawings: { "graph:area": [], "picture:peak": [shape] } });
     expect(card.querySelectorAll<HTMLElement>(".sbc-front .sbc-slot-view")[1]!.dataset.view).toBe("graph:gauge2");
   });
 
@@ -192,11 +192,43 @@ describe("artifact view card (SB-D10)", () => {
     const h = harness();
     const card = mount({ ...dual, annotations: [[shape], []] }, h);
     btn(card, "one-view").click();
-    const single = { ...dual, views: ["graph:area"], annotations: [[shape]] };
+    const drawings = { "graph:area": [shape], "picture:peak": [] };
+    const single = { ...dual, views: ["graph:area"], annotations: [[]], drawings };
     expect(h.update).toHaveBeenLastCalledWith(single);
     expect(card.dataset.dual).toBe("false");
     btn(card, "two-views").click();
-    expect(h.update).toHaveBeenLastCalledWith({ ...dual, views: ["graph:area", "graph:gauge1"], annotations: [[shape], []] });
+    expect(h.update).toHaveBeenLastCalledWith({ ...dual, views: ["graph:area", "graph:gauge1"], annotations: [[], []], drawings });
+  });
+
+  it("SB-D17: a drawing on view A is hidden when the slot shows B, and shown again back on A", () => {
+    const h = harness();
+    const card = mount(dual, h);
+    card.querySelectorAll<HTMLButtonElement>('.sbc-front [data-action="draw"]')[0]!.click();
+    h.saves[0]!.save([shape]);
+    const shownIn = (i: number): readonly Shape[] => {
+      const host = card.querySelectorAll<HTMLElement>(".sbc-front .sbc-slot-view")[i]!;
+      return h.drawShapes.mock.calls.filter((c) => c[0] === host).at(-1)![1] as readonly Shape[];
+    };
+    expect(shownIn(0)).toEqual([shape]);
+    const pick = (): HTMLSelectElement => card.querySelectorAll<HTMLSelectElement>(".sbc-front select")[0]!;
+    pick().value = "graph:gauge1";
+    pick().dispatchEvent(new Event("change"));
+    expect(shownIn(0)).toEqual([]);
+    expect(h.update).toHaveBeenLastCalledWith(expect.objectContaining({ views: ["graph:gauge1", "picture:peak"], drawings: { "graph:area": [shape], "picture:peak": [] } }));
+    pick().value = "graph:area";
+    pick().dispatchEvent(new Event("change"));
+    expect(shownIn(0)).toEqual([shape]);
+    // The same view in both slots shows the same drawing in both.
+    const pick1 = card.querySelectorAll<HTMLSelectElement>(".sbc-front select")[1]!;
+    pick1.value = "graph:area";
+    pick1.dispatchEvent(new Event("change"));
+    expect(shownIn(1)).toEqual([shape]);
+  });
+
+  it("SB-D17: an old card (annotations per slot, no drawings) reads slot i's shapes as views[i]'s", () => {
+    expect(drawingsOf({ ...dual, annotations: [[shape], []] })).toEqual({ "graph:area": [shape], "picture:peak": [] });
+    expect(drawingsOf({ ...dual, views: ["graph:area", "graph:area"], annotations: [[], [shape]] })).toEqual({ "graph:area": [shape] });
+    expect(drawingsOf({ ...dual, annotations: [[shape], []], drawings: {} })).toEqual({});
   });
 
   it("flip shows the stats side", () => {
@@ -225,7 +257,7 @@ describe("artifact view card (SB-D10)", () => {
     expect(pencils[0]!.disabled).toBe(true);
     const drawn: Shape = { ...shape, id: "s2", tool: "rect" };
     h.saves[0]!.save([drawn]);
-    expect(h.update).toHaveBeenLastCalledWith({ ...dual, annotations: [[shape], [drawn]] });
+    expect(h.update).toHaveBeenLastCalledWith({ ...dual, annotations: [[], []], drawings: { "graph:area": [shape], "picture:peak": [drawn] } });
     expect(card.dataset.annotating).toBe("false");
     expect(btn(card, "flip").disabled).toBe(false);
   });

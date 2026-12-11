@@ -31,8 +31,8 @@ export interface LiveStoryboardOptions {
 // beside it when it has one.
 export function momentCard(item: string, moment: number, view: ViewId, graph: ViewId | null): ArtifactBlock {
   return graph
-    ? { id: newId("art"), kind: "artifact", item, views: [view, graph], flipped: false, annotations: [[], []], moment }
-    : { id: newId("art"), kind: "artifact", item, views: [view], flipped: false, annotations: [[]], moment };
+    ? { id: newId("art"), kind: "artifact", item, views: [view, graph], flipped: false, annotations: [[], []], drawings: {}, moment }
+    : { id: newId("art"), kind: "artifact", item, views: [view], flipped: false, annotations: [[]], drawings: {}, moment };
 }
 
 export function mountLiveStoryboard(o: LiveStoryboardOptions): StoryboardMount {
