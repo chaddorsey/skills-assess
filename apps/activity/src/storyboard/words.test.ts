@@ -1,0 +1,41 @@
+// Plan 025, unit SB-G (docs/completion/025-SBG.md): the storyboard's words come from the wording store's W-SB rows
+// (contracts STORYBOARD_WORDS) through features/scaffold-words.ts's rules. The units' in-code default maps are only
+// fixtures now: each of their words is an approved row with exactly those words.
+import { STORYBOARD_WORDS } from "@hazbot/contracts";
+import { describe, expect, it } from "vitest";
+import { ADD_WORDS } from "./add-button";
+import { ANNOTATE_WORDS } from "./annotate";
+import { CARD_WORDS } from "./cards";
+import { MOMENT_WORDS } from "./moments";
+import { SHELL_WORDS } from "./shell";
+import { SOURCE_WORDS } from "./sources";
+import { isDraftWord, storyWord } from "./words";
+
+const FIXTURES = { ...SHELL_WORDS, ...CARD_WORDS, ...ANNOTATE_WORDS, ...SOURCE_WORDS, ...MOMENT_WORDS, ...ADD_WORDS };
+
+describe("plan 025 SB-G: the storyboard's words", () => {
+  it("every unit default is an approved W-SB row with the same words", () => {
+    expect(Object.keys(FIXTURES).length).toBe(55);
+    for (const [id, text] of Object.entries(FIXTURES)) {
+      const row = STORYBOARD_WORDS.find((r) => r.id === id);
+      expect(row?.status, id).toBe("approved");
+      expect(row?.text, id).toBe(text);
+    }
+  });
+  it("approved words show without drafts=1; the reused claim words are the claim cards' rows", () => {
+    const w = storyWord("");
+    expect(w("W-SB-axis-hours")).toBe("Hours");
+    expect(w("W-SB-flip")).toBe("Flip");
+    expect(w("W-CL-claim")).toBe("I claim");
+    expect(storyWord("?drafts=1")("W-SB-flip")).toBe("Flip");
+  });
+  it("the draft W-SB-replay-goto shows only with drafts=1, marked [draft]", () => {
+    expect(storyWord("")("W-SB-replay-goto")).toBe("");
+    const d = storyWord("?drafts=1")("W-SB-replay-goto");
+    expect(d).toBe("Go to that page to replay it [draft]");
+    expect(isDraftWord(d)).toBe(true);
+  });
+  it("an id that is not a row throws", () => {
+    expect(() => storyWord("")("W-SB-nope")).toThrow(/no wording row W-SB-nope/);
+  });
+});

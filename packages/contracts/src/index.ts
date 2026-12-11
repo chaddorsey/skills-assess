@@ -52,6 +52,8 @@ export * from "./statements/scaffold-wording-claim-test";
 export * from "./statements/scaffold-wording-flood-framing";
 // Plan 024, unit CM1: the Change my mind words (W-CM-*).
 export * from "./statements/scaffold-wording-change-my-mind";
+// Plan 025, unit SB-G: the storyboard words (W-SB-*).
+export * from "./statements/scaffold-wording-storyboard";
 export * from "./statements/scaffold-wording-wildfire";
 // Plan 019, unit F3: the words of wildfire's glosses (rows W4-W-*, all draft).
 export * from "./statements/scaffold-wording-wildfire-glosses";
