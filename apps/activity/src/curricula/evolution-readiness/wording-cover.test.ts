@@ -262,14 +262,14 @@ describe("context: one deck per real activity", () => {
     expect(new Set(shown).size).toBe(shown.length);
     expect([...shown, ...Object.values(ER_CONTEXT.controls)].sort()).toEqual([...rows].sort());
   });
-  // Plan 028, unit SQ (was: every slide a model still): 13 slides keep a still of the same model, 4 introduction slides
-  // hold one open public-domain photo alone, and 15 are text-only (picture null, needsPicture; owed to the owner).
-  it("pictures: 13 model stills, 4 photos alone on introduction slides, 15 text-only slides that say what they need", () => {
+  // Plan 028, unit SQ (was: every slide a model still): 13 slides keep a still of the same model, 14 more got one in plan 028
+  // unit PIC2-WIRE, 4 introduction slides hold one open public-domain photo alone, and 1 (a3-1) is text-only (picture null, needsPicture).
+  it("pictures: 27 model stills, 4 photos alone on introduction slides, 1 text-only slide that says what it needs", () => {
     const slides = ER_CONTEXT_DECKS.flatMap((d) => d.slides);
     const model = slides.filter((s) => s.picture?.source === "model");
     const open = slides.filter((s) => s.picture?.source === "open");
     const none = slides.filter((s) => s.picture === null);
-    expect([model.length, open.length, none.length]).toEqual([13, 4, 15]);
+    expect([model.length, open.length, none.length]).toEqual([27, 4, 1]);
     for (const s of [...model, ...open]) {
       expect([s.id, s.alt, s.needsPicture, s.sentences.length > 0]).toEqual([s.id, `W-CX-${s.id}-alt`, undefined, true]);
       for (const src of s.picture!.images) expect(src).toMatch(/^\/context\/evolution-readiness\/[a-z0-9-]+\.jpg$/);
@@ -283,7 +283,7 @@ describe("context: one deck per real activity", () => {
       ["a9-1", ["/context/evolution-readiness/i3-3-photo.jpg"]],
     ]);
     for (const s of open) expect(s.picture!.credit).toBeUndefined(); // all four are public domain (SOURCES.md)
-    expect(none.map((s) => s.id)).toEqual(["a2-1", "a2-3", "a3-1", "a3-2", "a3-3", "a4-2", "a5-1", "a5-3", "a6-3", "a7-1", "a7-2", "a7-3", "a7-4", "a8-3", "a10-3"]);
+    expect(none.map((s) => s.id)).toEqual(["a3-1"]);
     for (const s of none) expect([s.id, typeof s.needsPicture, s.alt]).toEqual([s.id, "string", undefined]);
   });
 });

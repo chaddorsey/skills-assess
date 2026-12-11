@@ -2194,6 +2194,20 @@
    "locator": "A2P1"
   },
   {
+   "id": "W-CX-a2-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a2-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 1.",
+   "a": "\"A big empty field with a sun beside it, dimmest at the top and brightest at the bottom. Buttons let you plant seeds.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model field-three-plants-breed-true, page a2p2; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "A big empty field with a sun beside it, dimmest at the top and brightest at the bottom. Buttons let you plant seeds.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a2-1"
+  },
+  {
    "id": "W-CX-a2-2-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 2, its title.",
@@ -2303,6 +2317,20 @@
    "locator": "A2P7"
   },
   {
+   "id": "W-CX-a2-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a2-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a2 (page a2p2), slide 3.",
+   "a": "\"Three empty flower boxes, each with its own sun. The sun at the top is brightest and the one at the bottom is dimmest.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model three-sunlight, page a2p7; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "Three empty flower boxes, each with its own sun. The sun at the top is brightest and the one at the bottom is dimmest.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a2-3"
+  },
+  {
    "id": "W-CX-a3-1-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 1, its title.",
@@ -2393,6 +2421,20 @@
    "locator": "A3P2"
   },
   {
+   "id": "W-CX-a3-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a3-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 2.",
+   "a": "\"Three empty flower boxes, each with its own sun. Buttons below let you play, plant one seed pack, and reset.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model three-sunlight, page a3p2; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "Three empty flower boxes, each with its own sun. Buttons below let you play, plant one seed pack, and reset.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a3-2"
+  },
+  {
    "id": "W-CX-a3-3-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 3, its title.",
@@ -2436,6 +2478,20 @@
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A3P5"
+  },
+  {
+   "id": "W-CX-a3-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a3-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a3 (page a3p2), slide 3.",
+   "a": "\"An empty field with ten suns down its side. The suns are dimmest at the top and brightest at the bottom.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model field-one-plant-variation, page a3p5; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "An empty field with ten suns down its side. The suns are dimmest at the top and brightest at the bottom.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a3-3"
   },
   {
    "id": "W-CX-a4-1-title",
@@ -2540,6 +2596,20 @@
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A4P2"
+  },
+  {
+   "id": "W-CX-a4-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a4-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a4 (page a4p2), slide 2.",
+   "a": "\"A field with one sun on each side. Plants with purple flowers grow in it, and several plants are dry and brown.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model field-one-plant-one-sunlight, page a4p2; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "A field with one sun on each side. Plants with purple flowers grow in it, and several plants are dry and brown.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a4-2"
   },
   {
    "id": "W-CX-a4-3-title",
@@ -2652,6 +2722,20 @@
    "locator": "A5P1"
   },
   {
+   "id": "W-CX-a5-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a5-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 1.",
+   "a": "\"Five tall flower boxes with a water drop under each, from a little to a lot. Three small plants grow in the middle.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model five-water-three-plants, page a5p2; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "Five tall flower boxes with a water drop under each, from a little to a lot. Three small plants grow in the middle.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a5-1"
+  },
+  {
    "id": "W-CX-a5-2-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 2, its title.",
@@ -2759,6 +2843,20 @@
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A5P4"
+  },
+  {
+   "id": "W-CX-a5-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a5-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a5 (page a5p2), slide 3.",
+   "a": "\"A big field in ten stripes of soil. A water drop under each stripe shows water, a little at left to a lot at right.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model field-water-one-plant-variation, page a5p4; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "A big field in ten stripes of soil. A water drop under each stripe shows water, a little at left to a lot at right.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a5-3"
   },
   {
    "id": "W-CX-a6-1-title",
@@ -2934,6 +3032,20 @@
    "locator": "A6P4"
   },
   {
+   "id": "W-CX-a6-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a6-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a6 (page a6p2), slide 3.",
+   "a": "\"A green field of grass with six white rabbits. One rabbit has a red ring around it.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model rabbit-controllable-multi, page a6p4; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "A green field of grass with six white rabbits. One rabbit has a red ring around it.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a6-3"
+  },
+  {
    "id": "W-CX-a7-1-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 1, its title.",
@@ -2977,6 +3089,20 @@
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A7P1"
+  },
+  {
+   "id": "W-CX-a7-1-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a7-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 1.",
+   "a": "\"A dry brown field with no plants. Beside it, a tall blue bar shows how much rain falls, from little to lots.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model grass-variation, page a7p3; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "A dry brown field with no plants. Beside it, a tall blue bar shows how much rain falls, from little to lots.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a7-1"
   },
   {
    "id": "W-CX-a7-2-title",
@@ -3024,6 +3150,20 @@
    "locator": "A7P2"
   },
   {
+   "id": "W-CX-a7-2-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a7-2 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 2.",
+   "a": "\"Left: buttons A, B and C with a short, a medium and a tall grass. Right: grass of different heights in a dry field.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model grass-rabbits-variation (toolbar) and grass-variation (field), page a7p3; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "Left: buttons A, B and C with a short, a medium and a tall grass. Right: grass of different heights in a dry field.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a7-2"
+  },
+  {
    "id": "W-CX-a7-3-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 3, its title.",
@@ -3069,6 +3209,20 @@
    "locator": "A7P3"
   },
   {
+   "id": "W-CX-a7-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a7-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 3.",
+   "a": "\"A dry field with grass planted in it. Beside it are a rain bar and a graph that counts small, medium and big grass.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model grass-variation, page a7p3; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "A dry field with grass planted in it. Beside it are a rain bar and a graph that counts small, medium and big grass.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a7-3"
+  },
+  {
    "id": "W-CX-a7-4-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 4, its title.",
@@ -3112,6 +3266,20 @@
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A7P5"
+  },
+  {
+   "id": "W-CX-a7-4-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a7-4 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a7 (page a7p3), slide 4.",
+   "a": "\"A dry brown field with three rabbits: one big, one middle-sized, one small. Buttons A, B and C plant three grasses.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model grass-rabbits-variation, page a7p5; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "A dry brown field with three rabbits: one big, one middle-sized, one small. Buttons A, B and C plant three grasses.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a7-4"
   },
   {
    "id": "W-CX-a8-1-title",
@@ -3281,6 +3449,20 @@
    "basis": "verbatim",
    "realSource": "docs/pedagogy/evolution-readiness/PAGES.md",
    "locator": "A8P6"
+  },
+  {
+   "id": "W-CX-a8-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a8-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a8 (page a8p4), slide 3.",
+   "a": "\"A field split in two by a dam. The top half is green with many rabbits, and the bottom half is dry with fewer.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model dam-plants-rabbits-reverse, page a8p6; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "A field split in two by a dam. The top half is green with many rabbits, and the bottom half is dry with fewer.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a8-3"
   },
   {
    "id": "W-CX-a9-1-title",
@@ -3643,6 +3825,20 @@
    "locator": "A10P8"
   },
   {
+   "id": "W-CX-a10-3-alt",
+   "section": "W-CX",
+   "where": "The alt text of the picture on context slide a10-3 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 3.",
+   "a": "\"A grassy field with rabbits, hawks and foxes. Beside it, a graph counts the grass, rabbits, hawks and foxes over time.\"",
+   "b": "",
+   "source": "Ours, drafted for plan 028 unit PIC2 after looking at the still (model super-model-foxes-open, page a10p8; docs/completion/028-PIC2-placements.json; apps/activity/public/context/SOURCES.md, \"Evolution Readiness\"; docs/completion/028-PIC2.md).",
+   "flag": "label",
+   "text": "A grassy field with rabbits, hawks and foxes. Beside it, a graph counts the grass, rabbits, hawks and foxes over time.",
+   "parts": [],
+   "status": "draft",
+   "basis": "ours",
+   "locator": "028-PIC2-placements.json, slide a10-3"
+  },
+  {
    "id": "W-CX-a10-4-title",
    "section": "W-CX",
    "where": "The context slides (features/context.ts), only with context=1 and drafts=1: deck er-a10 (page a10p5), slide 4, its title.",
@@ -3779,12 +3975,17 @@
     {
      "id": "a2-1",
      "title": "W-CX-a2-1-title",
+     "alt": "W-CX-a2-1-alt",
      "sentences": [
       "W-CX-a2-1-s1",
       "W-CX-a2-1-s2"
      ],
-     "picture": null,
-     "needsPicture": "An empty Virtual Field (model field-three-plants-breed-true) before any seed is planted, or the real page's picture of a student watering a plant (pl_34_maria_watering_plant.png, not held)."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a2-1.jpg"
+      ]
+     }
     },
     {
      "id": "a2-2",
@@ -3804,12 +4005,17 @@
     {
      "id": "a2-3",
      "title": "W-CX-a2-3-title",
+     "alt": "W-CX-a2-3-alt",
      "sentences": [
       "W-CX-a2-3-s1",
       "W-CX-a2-3-s2"
      ],
-     "picture": null,
-     "needsPicture": "The three-sunlight model at its start: three flower boxes, each with its own sun, and one seed packet. No existing still shows this model."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a2-3.jpg"
+      ]
+     }
     }
    ]
   },
@@ -3836,22 +4042,32 @@
     {
      "id": "a3-2",
      "title": "W-CX-a3-2-title",
+     "alt": "W-CX-a3-2-alt",
      "sentences": [
       "W-CX-a3-2-s1",
       "W-CX-a3-2-s2"
      ],
-     "picture": null,
-     "needsPicture": "The three-sunlight model (new page a3p2; no old page held a still of it): three flower boxes and one seed packet."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a2-3.jpg"
+      ]
+     }
     },
     {
      "id": "a3-3",
      "title": "W-CX-a3-3-title",
+     "alt": "W-CX-a3-3-alt",
      "sentences": [
       "W-CX-a3-3-s1",
       "W-CX-a3-3-s2"
      ],
-     "picture": null,
-     "needsPicture": "The field-one-plant-variation model at its start: the Virtual Field with its light column and the seed packet. No existing still shows this model."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a3-3.jpg"
+      ]
+     }
     }
    ]
   },
@@ -3883,12 +4099,17 @@
     {
      "id": "a4-2",
      "title": "W-CX-a4-2-title",
+     "alt": "W-CX-a4-2-alt",
      "sentences": [
       "W-CX-a4-2-s1",
       "W-CX-a4-2-s2"
      ],
-     "picture": null,
-     "needsPicture": "The field-one-plant-one-sunlight model after a few seasons: a field of one light level with flowering and wilted plants. No existing still shows this model."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a4-2.jpg"
+      ]
+     }
     },
     {
      "id": "a4-3",
@@ -3920,12 +4141,17 @@
     {
      "id": "a5-1",
      "title": "W-CX-a5-1-title",
+     "alt": "W-CX-a5-1-alt",
      "sentences": [
       "W-CX-a5-1-s1",
       "W-CX-a5-1-s2"
      ],
-     "picture": null,
-     "needsPicture": "Two or three plants with the same leaves but different roots (the real page shows pl_34_flashlight_plants.png, not held)."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a5-1.jpg"
+      ]
+     }
     },
     {
      "id": "a5-2",
@@ -3945,12 +4171,17 @@
     {
      "id": "a5-3",
      "title": "W-CX-a5-3-title",
+     "alt": "W-CX-a5-3-alt",
      "sentences": [
       "W-CX-a5-3-s1",
       "W-CX-a5-3-s2"
      ],
-     "picture": null,
-     "needsPicture": "The field-water-one-plant-variation model at its start: the Virtual Field with its water levels and the seed packet. No existing still shows this model."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a5-3.jpg"
+      ]
+     }
     }
    ]
   },
@@ -3997,12 +4228,17 @@
     {
      "id": "a6-3",
      "title": "W-CX-a6-3-title",
+     "alt": "W-CX-a6-3-alt",
      "sentences": [
       "W-CX-a6-3-s1",
       "W-CX-a6-3-s2"
      ],
-     "picture": null,
-     "needsPicture": "The rabbit-controllable-multi model: a field with a whole population of rabbits and the plant graph. No existing still shows more than one rabbit."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a6-3.jpg"
+      ]
+     }
     }
    ]
   },
@@ -4019,42 +4255,63 @@
     {
      "id": "a7-1",
      "title": "W-CX-a7-1-title",
+     "alt": "W-CX-a7-1-alt",
      "sentences": [
       "W-CX-a7-1-s1",
       "W-CX-a7-1-s2"
      ],
-     "picture": null,
-     "needsPicture": "Grass in the rain (the real page shows rainandgrass.jpg, not held), or the grass-variation model at its start."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a7-1.jpg"
+      ]
+     }
     },
     {
      "id": "a7-2",
      "title": "W-CX-a7-2-title",
+     "alt": "W-CX-a7-2-alt",
      "sentences": [
       "W-CX-a7-2-s1",
       "W-CX-a7-2-s2"
      ],
-     "picture": null,
-     "needsPicture": "Three kinds of grass side by side: short, medium and tall (the real page shows smallgrassorg.png, medgrassorg.png, tallgrassorg.png, not held; our model draws them)."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a7-2-toolbar.jpg",
+       "/context/evolution-readiness/a7-2-field.jpg"
+      ]
+     }
     },
     {
      "id": "a7-3",
      "title": "W-CX-a7-3-title",
+     "alt": "W-CX-a7-3-alt",
      "sentences": [
       "W-CX-a7-3-s1",
       "W-CX-a7-3-s2"
      ],
-     "picture": null,
-     "needsPicture": "The grass-variation model after planting: grass in the field and the plant-count graph. No existing still shows this model."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a7-3.jpg"
+      ]
+     }
     },
     {
      "id": "a7-4",
      "title": "W-CX-a7-4-title",
+     "alt": "W-CX-a7-4-alt",
      "sentences": [
       "W-CX-a7-4-s1",
       "W-CX-a7-4-s2"
      ],
-     "picture": null,
-     "needsPicture": "The grass-rabbits-variation model: small, medium and large rabbits and the three grasses. No existing still shows this model."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a7-4.jpg"
+      ]
+     }
     }
    ]
   },
@@ -4101,12 +4358,17 @@
     {
      "id": "a8-3",
      "title": "W-CX-a8-3-title",
+     "alt": "W-CX-a8-3-alt",
      "sentences": [
       "W-CX-a8-3-s1",
       "W-CX-a8-3-s2"
      ],
-     "picture": null,
-     "needsPicture": "The dam-plants-rabbits-reverse model at its start: the dam across the middle of the field with the two graphs (rabbits above and below the dam). The existing i4-2 shows the sibling model dam-plants-rabbits after a run, so it was not reused."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a8-3.jpg"
+      ]
+     }
     }
    ]
   },
@@ -4212,12 +4474,17 @@
     {
      "id": "a10-3",
      "title": "W-CX-a10-3-title",
+     "alt": "W-CX-a10-3-alt",
      "sentences": [
       "W-CX-a10-3-s1",
       "W-CX-a10-3-s2"
      ],
-     "picture": null,
-     "needsPicture": "The super-model-foxes-open model with grass, rabbits, hawks and foxes in the field. No existing still shows a fox."
+     "picture": {
+      "source": "model",
+      "images": [
+       "/context/evolution-readiness/a10-3.jpg"
+      ]
+     }
     },
     {
      "id": "a10-4",

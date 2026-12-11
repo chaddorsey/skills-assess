@@ -68,7 +68,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a2-1-title`: "Studying plants in a field"
 - `W-CX-a2-1-s1`: "In this activity, you will grow Mystery Plants in the Virtual Field."
 - `W-CX-a2-1-s2`: "Mystery Plants can only live where the environment is right for them."
-- **Picture:** none held. Needs: An empty Virtual Field (model field-three-plants-breed-true) before any seed is planted, or the real page's picture of a student watering a plant (pl_34_maria_watering_plant.png, not held)..
+- **Picture:** `/context/evolution-readiness/a2-1.jpg` (a still of the model).
+- `W-CX-a2-1-alt` (alt text): "A big empty field with a sun beside it, dimmest at the top and brightest at the bottom. Buttons let you plant seeds."
 - **Owner:**
 
 ### Slide a2-2: Growing seeds in a field
@@ -85,7 +86,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a2-3-title`: "Variations: Mystery plants"
 - `W-CX-a2-3-s1`: "Let's look at variation in our Mystery Plants."
 - `W-CX-a2-3-s2`: "There are only three flower boxes this time and you have only one seed in your packet!"
-- **Picture:** none held. Needs: The three-sunlight model at its start: three flower boxes, each with its own sun, and one seed packet. No existing still shows this model..
+- **Picture:** `/context/evolution-readiness/a2-3.jpg` (a still of the model).
+- `W-CX-a2-3-alt` (alt text): "Three empty flower boxes, each with its own sun. The sun at the top is brightest and the one at the bottom is dimmest."
 - **Owner:**
 
 ---
@@ -108,7 +110,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a3-2-title`: "The Virtual Greenhouse"
 - `W-CX-a3-2-s1`: "Let's start with a parent plant with thin leaves."
 - `W-CX-a3-2-s2`: "If the plant is healthy, it will grow a flower, produce seeds, and then new baby plants will grow!"
-- **Picture:** none held. Needs: The three-sunlight model (new page a3p2; no old page held a still of it): three flower boxes and one seed packet..
+- **Picture:** `/context/evolution-readiness/a2-3.jpg` (a still of the model).
+- `W-CX-a3-2-alt` (alt text): "Three empty flower boxes, each with its own sun. Buttons below let you play, plant one seed pack, and reset."
 - **Owner:**
 
 ### Slide a3-3: Variation Experiment
@@ -116,7 +119,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a3-3-title`: "Variation Experiment"
 - `W-CX-a3-3-s1`: "In this experiment, the parent plant's seeds will scatter."
 - `W-CX-a3-3-s2`: "Some may land in an area with a different level of sunlight."
-- **Picture:** none held. Needs: The field-one-plant-variation model at its start: the Virtual Field with its light column and the seed packet. No existing still shows this model..
+- **Picture:** `/context/evolution-readiness/a3-3.jpg` (a still of the model).
+- `W-CX-a3-3-alt` (alt text): "An empty field with ten suns down its side. The suns are dimmest at the top and brightest at the bottom."
 - **Owner:**
 
 ---
@@ -140,7 +144,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a4-2-title`: "Same level of sunlight"
 - `W-CX-a4-2-s1`: "What happens to the Mystery Plants in a field that has the same sunlight all over?"
 - `W-CX-a4-2-s2`: "Your challenge: Find out why some of the offspring plants are wilted."
-- **Picture:** none held. Needs: The field-one-plant-one-sunlight model after a few seasons: a field of one light level with flowering and wilted plants. No existing still shows this model..
+- **Picture:** `/context/evolution-readiness/a4-2.jpg` (a still of the model).
+- `W-CX-a4-2-alt` (alt text): "A field with one sun on each side. Plants with purple flowers grow in it, and several plants are dry and brown."
 - **Owner:**
 
 ### Slide a4-3: Mountain range
@@ -164,7 +169,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a5-1-title`: "The Discovery"
 - `W-CX-a5-1-s1`: "Scientists just made a new discovery!"
 - `W-CX-a5-1-s2`: "New Mystery Plants with the same size leaves have been found, but these plants can grow in different places."
-- **Picture:** none held. Needs: Two or three plants with the same leaves but different roots (the real page shows pl_34_flashlight_plants.png, not held)..
+- **Picture:** `/context/evolution-readiness/a5-1.jpg` (a still of the model).
+- `W-CX-a5-1-alt` (alt text): "Five tall flower boxes with a water drop under each, from a little to a lot. Three small plants grow in the middle."
 - **Owner:**
 
 ### Slide a5-2: The Virtual Greenhouse
@@ -181,7 +187,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a5-3-title`: "Research challenge"
 - `W-CX-a5-3-s1`: "The new Mystery Plant seeds are rare and cost $1 each."
 - `W-CX-a5-3-s2`: "Plant seeds by clicking on the seed packet and then clicking inside the field."
-- **Picture:** none held. Needs: The field-water-one-plant-variation model at its start: the Virtual Field with its water levels and the seed packet. No existing still shows this model..
+- **Picture:** `/context/evolution-readiness/a5-3.jpg` (a still of the model).
+- `W-CX-a5-3-alt` (alt text): "A big field in ten stripes of soil. A water drop under each stripe shows water, a little at left to a lot at right."
 - **Owner:**
 
 ---
@@ -214,7 +221,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a6-3-title`: "Competition for resources"
 - `W-CX-a6-3-s1`: "An entire population of rabbits will now join your rabbit in the field."
 - `W-CX-a6-3-s2`: "All the rabbits in the population are competing for the same food."
-- **Picture:** none held. Needs: The rabbit-controllable-multi model: a field with a whole population of rabbits and the plant graph. No existing still shows more than one rabbit..
+- **Picture:** `/context/evolution-readiness/a6-3.jpg` (a still of the model).
+- `W-CX-a6-3-alt` (alt text): "A green field of grass with six white rabbits. One rabbit has a red ring around it."
 - **Owner:**
 
 ---
@@ -229,7 +237,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a7-1-title`: "Changes in the weather"
 - `W-CX-a7-1-s1`: "Even though the sun and rain aren't alive, they affect both plants and animals."
 - `W-CX-a7-1-s2`: "Changes in the weather can include changes in the amount of rainfall."
-- **Picture:** none held. Needs: Grass in the rain (the real page shows rainandgrass.jpg, not held), or the grass-variation model at its start..
+- **Picture:** `/context/evolution-readiness/a7-1.jpg` (a still of the model).
+- `W-CX-a7-1-alt` (alt text): "A dry brown field with no plants. Beside it, a tall blue bar shows how much rain falls, from little to lots."
 - **Owner:**
 
 ### Slide a7-2: Variations in grass
@@ -237,7 +246,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a7-2-title`: "Variations in grass"
 - `W-CX-a7-2-s1`: "Grass A is short. Grass B is medium height. Grass C is a taller grass."
 - `W-CX-a7-2-s2`: "They are different sizes and grow best with different amounts of water."
-- **Picture:** none held. Needs: Three kinds of grass side by side: short, medium and tall (the real page shows smallgrassorg.png, medgrassorg.png, tallgrassorg.png, not held; our model draws them)..
+- **Picture:** `/context/evolution-readiness/a7-2-toolbar.jpg` and `/context/evolution-readiness/a7-2-field.jpg` (a still of the model).
+- `W-CX-a7-2-alt` (alt text): "Left: buttons A, B and C with a short, a medium and a tall grass. Right: grass of different heights in a dry field."
 - **Owner:**
 
 ### Slide a7-3: Rainfall and plant growth
@@ -245,7 +255,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a7-3-title`: "Rainfall and plant growth"
 - `W-CX-a7-3-s1`: "In this experiment, you will grow grass in three rainfall levels: most rain, medium rain, and least rain."
 - `W-CX-a7-3-s2`: "Your challenge: Find the grass that grows more than 50 plants with every rainfall level."
-- **Picture:** none held. Needs: The grass-variation model after planting: grass in the field and the plant-count graph. No existing still shows this model..
+- **Picture:** `/context/evolution-readiness/a7-3.jpg` (a still of the model).
+- `W-CX-a7-3-alt` (alt text): "A dry field with grass planted in it. Beside it are a rain bar and a graph that counts small, medium and big grass."
 - **Owner:**
 
 ### Slide a7-4: Feeding rabbits
@@ -253,7 +264,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a7-4-title`: "Feeding rabbits"
 - `W-CX-a7-4-s1`: "The rabbits in the Virtual Ecosystem are hungry!"
 - `W-CX-a7-4-s2`: "Your challenge: Find the grass each rabbit likes the best."
-- **Picture:** none held. Needs: The grass-rabbits-variation model: small, medium and large rabbits and the three grasses. No existing still shows this model..
+- **Picture:** `/context/evolution-readiness/a7-4.jpg` (a still of the model).
+- `W-CX-a7-4-alt` (alt text): "A dry brown field with three rabbits: one big, one middle-sized, one small. Buttons A, B and C plant three grasses."
 - **Owner:**
 
 ---
@@ -286,7 +298,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a8-3-title`: "Removing the dam"
 - `W-CX-a8-3-s1`: "Sometimes dams do more harm than good to an environment and they are removed."
 - `W-CX-a8-3-s2`: "In the next experiment, you will remove the dam."
-- **Picture:** none held. Needs: The dam-plants-rabbits-reverse model at its start: the dam across the middle of the field with the two graphs (rabbits above and below the dam). The existing i4-2 shows the sibling model dam-plants-rabbits after a run, so it was not reused..
+- **Picture:** `/context/evolution-readiness/a8-3.jpg` (a still of the model).
+- `W-CX-a8-3-alt` (alt text): "A field split in two by a dam. The top half is green with many rabbits, and the bottom half is dry with fewer."
 - **Owner:**
 
 ---
@@ -353,7 +366,8 @@ row), **drop** (the slide), or a question. A line left blank stays a draft.
 - `W-CX-a10-3-title`: "The fox experiment"
 - `W-CX-a10-3-s1`: "Hawks and foxes both eat rabbits."
 - `W-CX-a10-3-s2`: "Your challenge: Determine if both hawks and foxes can survive in the field together."
-- **Picture:** none held. Needs: The super-model-foxes-open model with grass, rabbits, hawks and foxes in the field. No existing still shows a fox..
+- **Picture:** `/context/evolution-readiness/a10-3.jpg` (a still of the model).
+- `W-CX-a10-3-alt` (alt text): "A grassy field with rabbits, hawks and foxes. Beside it, a graph counts the grass, rabbits, hawks and foxes over time."
 - **Owner:**
 
 ### Slide a10-4: Your own experiment
