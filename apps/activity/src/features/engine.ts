@@ -586,6 +586,13 @@ function floodLadderPorts(search: string, actions: Partial<Pick<Actions, "bindAs
 // situations source also needs the curriculum's `situations` member (its parameters: the owner's D3 to D10), and the
 // wordless ladder the curriculum's `ladder` member. `mountFloodChooser` is the same function under its old name
 // (main.ts and the unit tests call it so).
+// Plan 029 BR: why intro=1 does nothing on this curriculum (it has no intro rows, K18), or null (intro off, or rows
+// exist: flood's presenter states its own refusals).
+export function introCurriculumRefusal(curriculum: Pick<Curriculum, "id" | "introTriads"> | null, search: string): string | null {
+  if (!introOn(search) || (curriculum !== null && curriculum.introTriads !== undefined)) return null;
+  return `intro=1 is refused: the curriculum "${curriculum?.id ?? "(none)"}" has no intro triads (K18); nothing of the intro sequence or the arc is mounted`;
+}
+
 export function mountSituations(
   ctx: Pick<FeatureContext, "sim" | "debug">,
   actions: Pick<Actions, "record" | "dispatcher"> & Partial<Pick<Actions, "bindAssist">>,
@@ -608,6 +615,15 @@ export function mountSituations(
   // `if (engineFreeFacts(resolveSim(ctx.sim)).facts === null) return null;`): on a simulation whose curriculum names the
   // engine that poses its statements (ENGINE_POSES), situations=1 mounts the situations table with that engine
   // (mountEngineSituations, above); every other refusal, and every case without situations=1, returns null as before.
+  // Plan 029 BR (the merge of main, which brought Evolution Readiness on its real curriculum): intro=1 on a curriculum
+  // with no intro rows (K18 absent: Evolution Readiness, wildfire, the Lab face) is refused with a stated reason on
+  // `__hazbot.introRefused`, whichever chooser mounts below (or none). Was: silently nothing. Nothing else changes; flood's
+  // own refusals stay mountIntroPresenter's.
+  const introNone = introCurriculumRefusal(curriculumFor(ctx.sim), search);
+  if (introNone !== null) {
+    ctx.debug.introRefused = introNone;
+    console.warn(introNone);
+  }
   const free = engineFreeFacts(resolveSim(ctx.sim));
   if (free.facts === null) return free.missing === ENGINE_POSES && floodSituationsOn(search) ? mountEngineSituations(ctx, actions, search) : null;
   const curriculum = curriculumFor(ctx.sim);
