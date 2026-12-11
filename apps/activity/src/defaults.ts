@@ -161,6 +161,13 @@ export const DEFAULTS_PROFILE: Readonly<Record<string, readonly (readonly [strin
     // SB-I's entries, so their order is kept. Was: in no profile. Not in the Lab's or Evolution Readiness's profile
     // (neither table names a picture).
     ["pictures", "1"],
+    // Plan 020, unit WF5 (docs/completion/020-WF5.md; plan 020, "The owner approves building WF4's recommended package
+    // (2026-12-11, verbatim)": the owner, "Please do, yes."; the plan reads it as "the revised reading becomes wildfire's
+    // default once WF5's checks pass"): `cards=1` (features/cards-switch.ts), the engine reads the claim cards card by
+    // card (WE-1, WE-2, WE-3, WE-5, WE-6; engine/state/cards.ts). Appended after AM1's pictures=1, so the earlier order is
+    // kept. Was: in no profile (the engine read a page's cards as one standing claim, 020-WF3). Not in flood's (flood's
+    // engine has no rows that read "returning to the claim" and already reads card by card, FD1) or the Lab's.
+    ["cards", "1"],
   ],
   // Plan 028, unit AP2 (the owner's D-defaults = yes, round 1 of plan 028, docs/completion/028-OWNER-ANSWERS-2026-12-10.md;
   // every content member out of drafts after round 2, docs/completion/028-AP2.md): Evolution Readiness's profile. Each

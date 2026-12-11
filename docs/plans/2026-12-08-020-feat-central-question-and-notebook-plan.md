@@ -688,3 +688,23 @@ How the orchestrator reads this:
   - **3: to be revisited and revised.** How the wildfire engine reads claim cards (one standing claim per page; a form change counts as returning to the claim; a second statement counts as a revision) is NOT accepted as final. Unit WF4 studies it and proposes a revision for the owner. Nothing in the engine changes until the owner chooses.
 - **The risk-word picture's alt text is approved:** `W-CX-risk-word-alt`, "The model's street map of Silver City and the towns beside the river. The weather box in the corner shows rain falling."
 - **The wildfire graph stays without axis numbers** for now. A stopped-early run shows only acres. The disabled page link has no tooltip.
+
+## The owner approves building WF4's recommended package (2026-12-11, verbatim)
+
+The orchestrator presented WF4's six mismatches (`docs/pedagogy/review/wildfire-engine-claim-cards-2026-12-11.md`, WE-1 to WE-6) with a best guess for each, and asked: "Shall I build the recommended package (1, 2, 3, 5 and 6) on the best guesses above, or do you want to change any of them first?"
+
+The owner: "Please do, yes."
+
+**Approved to build, as the sheet's best guesses (unit WF5):**
+- **WE-1.** Only a new version of a card that existed before the run counts as returning to it. A brand-new card does not.
+- **WE-2a.** "Make this a Claim" counts as a return, and is not recorded as a revision.
+- **WE-2b.** "Still investigating" stops the row 5 question, gets no affirmation, and does not quiet the page.
+- **WE-3.** A revision means the same card with changed words, as the approved reporting descriptors define it. A new card is not a revision of another.
+- **WE-5.** Attaching a run from this page to a card counts as returning to that card.
+- **WE-6.** A page's rows read only cards first written on that page.
+
+**Not in this unit:**
+- **WE-4** (the sentence starter read as the frame) waits. It needs starter words approved.
+- **Row 5's words on a2p4** ("Look at how each zone burned", on a page that compares runs): the orchestrator asked whether to draft a runs version, and the owner's "Please do, yes" answered the question about the package. Unit WF5 drafts a runs version as a DRAFT row only, shown to no student, for the owner to approve or decline.
+
+**The switch.** The package is behind one switch. The owner asked for the reading to be "revisited/revised" and approved the build, so the orchestrator reads that as: the revised reading becomes wildfire's default once WF5's checks pass (the switch goes into wildfire's profile). With the switch off, the engine is exactly as today.

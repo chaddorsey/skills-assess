@@ -978,7 +978,8 @@ export function checkWildfireTable(doc, readFile = readRoot) {
         if (r.status === 'approved' && typeof r.text === 'string' && r.approvedBy && typeof r.approvedBy.answer === 'string') {
           if (r.text !== wordsOfCell(r.a).text && !r.approvedBy.answer.includes(`"${r.text}"`)) e(`${r.id}: approved text is neither its A cell's words nor words its approvedBy answer quotes`);
         }
-        if (![2, 3, 4].includes(r.row)) e(`${r.id}: row ${r.row} is not 2, 3 or 4`);
+        // Plan 020, unit WF5 (docs/completion/020-WF5.md): row 5 too (W-EN-W-row5-ask-a2p4, a draft). Was [2, 3, 4], "is not 2, 3 or 4".
+        if (![2, 3, 4, 5].includes(r.row)) e(`${r.id}: row ${r.row} is not 2, 3, 4 or 5`);
         if (typeof r.stands !== 'string' || !r.stands.startsWith('WORDS.')) e(`${r.id}: stands does not name the approved words (WORDS.…) it would stand in for`);
         if (r.statement !== undefined || r.reuses !== undefined) e(`${r.id}: an engine draft row reuses nothing and names no statement`);
         for (const t of [r.text, ...(r.parts || [])].filter((x) => typeof x === 'string')) {

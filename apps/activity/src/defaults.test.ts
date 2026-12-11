@@ -97,7 +97,8 @@ describe("mergeDefaults: precedence", () => {
     // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was ending "&starters=1"): the owner, "go with B for wildfire
     // and approve 1&2.", adds notebook=1 and storyboard=1 after starters.
     // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended after storyboard=1. Was ending "&storyboard=1".
-    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1&notebook=1&storyboard=1&pictures=1");
+    // Plan 020, unit WF5 (named edit; plan 020 "The owner approves building WF4's recommended package (2026-12-11, verbatim)": "Please do, yes."): cards=1 appended after pictures=1. Was ending "&pictures=1".
+    expect(w.search).toBe("?engine=causal&claims=1&triads=1&family=1&ask=1&revisit=1&glosses=1&resources=1&starters=1&notebook=1&storyboard=1&pictures=1&cards=1");
   });
   it("the profile's contents, as plan 018's amendment (unit DF1) lists them", () => {
     // Plan 020, unit PA2 (named edit; was with facts: "1", tiers: "1" after statements, and no question): facts and
@@ -134,6 +135,8 @@ describe("mergeDefaults: precedence", () => {
       notebook: "1", storyboard: "1",
       // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures=1 appended. Was: the list ending at storyboard.
       pictures: "1",
+      // Plan 020, unit WF5 (named edit; plan 020 "The owner approves building WF4's recommended package (2026-12-11, verbatim)": "Please do, yes."): cards=1 appended after pictures=1. Was: the list ending at pictures.
+      cards: "1",
     });
     // Off: signs=1, model=, script=, opening= (and everything else not listed). Plan 020, unit PA2: and facts, tiers
     // (implied by situations=1) and certainty (retired), in no profile.
@@ -238,8 +241,9 @@ describe("plan 019 DF3: the profile gains exactly OD13's switches and the Lab's 
     // Plan 025, "Owner's answers after round 6" (unit SB-I, named edit; was ending "starters" / slice(-5) ending "starters=1"):
     // notebook=1 and storyboard=1 appended after starters ("go with B for wildfire").
     // Plan 019, unit AM1 (named edit; the plan's amendment of 2026-12-11, "the About this model modals"; the owner: "they need images"): pictures appended after storyboard. Was ending at "storyboard" / slice(-7) ending "storyboard=1".
-    expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters", "notebook", "storyboard", "pictures"]);
-    expect(all("wildfire-model").slice(-8)).toEqual(["ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1"]);
+    // Plan 020, unit WF5 (named edit; plan 020 "The owner approves building WF4's recommended package (2026-12-11, verbatim)": "Please do, yes."): cards=1 appended after pictures=1. Was ending at "pictures" / slice(-8) ending "pictures=1".
+    expect(keys("wildfire-model")).toEqual([...DF2_WILDFIRE, "ask", "revisit", "glosses", "resources", "starters", "notebook", "storyboard", "pictures", "cards"]);
+    expect(all("wildfire-model").slice(-9)).toEqual(["ask=1", "revisit=1", "glosses=1", "resources=1", "starters=1", "notebook=1", "storyboard=1", "pictures=1", "cards=1"]);
     for (const k of ["open-statements", "nextpage", "situations", "open"]) expect(keys("wildfire-model")).not.toContain(k);
   });
   it("the Lab (OL10): family=1 and the switches whose capability row is on-capable for the Lab, each in flood's profile", () => {

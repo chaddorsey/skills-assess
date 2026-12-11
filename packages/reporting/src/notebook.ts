@@ -59,6 +59,7 @@ import type {
   StatementOpinionEntry,
   ThinkingEntry,
 } from "@hazbot/contracts";
+import { cardMoveDescriptor, cardMoveKind, isCardVersion, newEvidenceBetween, REVISED_AFTER_NEW_EVIDENCE } from "./card-moves";
 import type { ItemDraft } from "./extract";
 import type { CompletedRunRef } from "./statements";
 
@@ -77,8 +78,10 @@ export interface NotebookContext {
   readonly attachmentsAt?: AttachmentsAt;
 }
 
+// Plan 020, unit WF5: a card version and the kinds of move are defined once, in card-moves.ts (shared with the activity's
+// card-move fold, apps/activity/src/evidence/claims.ts `cardMoves`); this file's results are unchanged by it.
 type Version = ThinkingEntry & { readonly claim: string; readonly form: "think" | "claim" };
-const isVersion = (e: EvidenceEntry): e is Version => e.kind === "thinking" && typeof e.claim === "string" && (e.form === "think" || e.form === "claim");
+const isVersion: (e: EvidenceEntry) => e is Version = isCardVersion;
 const runSeqs = (rs: readonly CompletedRunRef[]): number[] => rs.flatMap((r) => [r.startedSeq, r.endedSeq]);
 const targetKind = (t: string): string => (t === "question" ? "question" : "sub-question");
 const sorted = (xs: Iterable<string>): string[] => [...new Set(xs)].sort();
@@ -148,27 +151,26 @@ export function notebookDrafts(entries: readonly EvidenceEntry[], ctx: NotebookC
 
     if (isVersion(e) && e.previousSeq !== null) {
       const prev = bySeq.get(e.previousSeq);
-      if (prev === undefined || !isVersion(prev) || prev.claim !== e.claim) continue;
-      if (prev.form === "think" && e.form === "claim") {
+      const kind = cardMoveKind(e, prev);
+      if (kind === null || kind === "new-card" || prev === undefined || !isVersion(prev)) continue;
+      if (kind === "make-claim") {
         const cited = [...new Set(e.evidence.flatMap((r) => (r.kind === "run" ? [r.run] : [])))].map((n) => runByNumber.get(n)).filter((r): r is CompletedRunRef => r !== undefined);
         const attached = ctx.attachmentsAt !== undefined ? ctx.attachmentsAt(before(e.seq), e.seq).filter((a) => bySeq.has(a.seq)) : [];
         const evidence = [...(cited.length > 0 ? ["run"] : []), ...(attached.length > 0 ? ["saved-item"] : [])];
         out.push({
-          descriptor: "made-a-claim-after-investigating",
+          descriptor: cardMoveDescriptor(kind, null)!,
           seqs: [prev.seq, e.seq, ...runSeqs(cited), ...attached.map((a) => a.seq)],
           act: e.seq,
           ...(evidence.length > 0 ? { facets: { evidence } } : {}),
         });
-      } else if (prev.form === "claim" && e.form === "think") {
-        out.push({ descriptor: "marked-a-claim-still-investigating", seqs: [prev.seq, e.seq], act: e.seq });
-      } else if (prev.form === e.form) {
-        const between = (s: number): boolean => s > prev.seq && s < e.seq;
-        const runs = pageRuns.filter((r) => between(r.endedSeq));
-        const mine = versionSeqsOf(e.claim);
-        const attachments = entries.filter((x) => x.kind === "attachment" && x.op === "attach" && mine.has(x.thinkingSeq) && between(x.seq));
-        if (runs.length === 0 && attachments.length === 0) continue;
+      } else if (kind === "still-investigating") {
+        out.push({ descriptor: cardMoveDescriptor(kind, null)!, seqs: [prev.seq, e.seq], act: e.seq });
+      } else {
+        const found = newEvidenceBetween(entries, prev, e, pageRuns);
+        if (cardMoveDescriptor(kind, found) !== REVISED_AFTER_NEW_EVIDENCE) continue;
+        const { runs, attachments } = found;
         out.push({
-          descriptor: "revised-a-claim-after-new-evidence",
+          descriptor: REVISED_AFTER_NEW_EVIDENCE,
           seqs: [prev.seq, e.seq, ...runSeqs(runs), ...attachments.map((x) => x.seq)],
           act: e.seq,
           facets: { after: [...(runs.length > 0 ? ["run-completed"] : []), ...(attachments.length > 0 ? ["attached"] : [])], form: [e.form] },

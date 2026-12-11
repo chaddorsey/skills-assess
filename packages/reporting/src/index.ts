@@ -24,3 +24,5 @@ export * from "./name-redaction";
 export * from "./claim-reading";
 export * from "./linked";
 export * from "./notebook";
+// Plan 020, unit WF5: the card-move definitions shared with the activity's card-move fold.
+export * from "./card-moves";

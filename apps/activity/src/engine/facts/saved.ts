@@ -165,17 +165,27 @@ export function shelfOf(entries: readonly EvidenceEntry[]): readonly SavedE[] {
 // The think version that began the wording `seq` belongs to; a version kept
 // with "I still think this" has its previous version's wording
 // (evidence/saved.ts `wordingOf`).
+// Plan 020, unit WF5 (the bug unit WF4 reported, docs/completion/020-WF4.md "A bug"): so does a claim card's version
+// that changes its form only ("Still investigating", "Make this a Claim"; plan 020 CL1), as `wordingOf` has followed
+// since CL1. Was: only kept versions were followed, so after "Make this a Claim" the inspector showed the card's idea
+// with no evidence (`hasEvidenceFor: false`) while the card showed the attached run.
 export function wordingSeqOf(entries: readonly EvidenceEntry[], seq: number): number | null {
   const bySeq = new Map<number, EvidenceEntry>();
   for (const e of entries) bySeq.set(e.seq, e);
   let v = bySeq.get(seq);
   if (v?.kind !== "thinking" || v.box !== "think") return null;
-  while (v.kept && v.previousSeq !== null) {
+  while (v.previousSeq !== null) {
     const prev = bySeq.get(v.previousSeq);
     if (prev?.kind !== "thinking") break;
+    if (!v.kept && !formOnly(v, prev)) break;
     v = prev;
   }
   return v.seq;
+}
+
+// Plan 020, unit WF5: a claim card's version that changes its form only (evidence/saved.ts `formOnly`, rule for rule).
+function formOnly(v: ThinkingEntry, prev: ThinkingEntry): boolean {
+  return v.claim !== undefined && prev.claim === v.claim && prev.form !== v.form && prev.text === v.text && JSON.stringify(prev.evidence) === JSON.stringify(v.evidence);
 }
 
 export interface StandingAttachment {

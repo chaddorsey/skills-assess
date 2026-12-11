@@ -1305,6 +1305,38 @@ export interface LearnerState {
   // node id. Absent otherwise, so a state derived without a table is what it
   // was before. Not part of the external snapshot.
   readonly ideas?: { readonly [nodeId: string]: IdeaNodeState };
+  // Plan 020, unit WF5 (docs/completion/020-WF5.md): present only when the derivation was given
+  // `claimReading: "cards"` AND the page holds a claim-card version (a `thinking` entry with a `claim` id). The page's
+  // claim cards read card by card (apps/activity/src/engine/state/cards.ts). Absent otherwise, so every state derived
+  // before WF5, and every state of a page without cards, is what it was. Not part of the external snapshot.
+  readonly cards?: CardReadingState;
+}
+
+// Plan 020, unit WF5: one move on one of the page's cards (apps/activity/src/evidence/claims.ts `cardMoves`, whose
+// kinds and descriptors are reporting's, packages/reporting/src/card-moves.ts). `claim` is null for the old thinking
+// box's versions (no id), read together as one card; their later versions are "edit", or "kept" for "I still think this".
+export type CardMoveFactKind = "new-card" | "make-claim" | "still-investigating" | "edit" | "kept" | "attached";
+export interface CardMoveFact {
+  readonly seq: number;
+  readonly claim: string | null;
+  readonly kind: CardMoveFactKind;
+  // made-a-claim-after-investigating, marked-a-claim-still-investigating, revised-a-claim-after-new-evidence, or null.
+  readonly descriptor: string | null;
+  // A revision: the ends of the runs and the attachment entries between it and the previous version. "attached": the
+  // end of the run it attached, when that is a run of this page.
+  readonly evidenceSeqs: readonly number[];
+  // "attached": the completed run of this page the attached saved item is (Facts.runs[].run); null for any other item.
+  readonly run: number | null;
+}
+export interface CardReadingState {
+  // The cards first written on this page, each with the seq of its first version, in that order.
+  readonly cards: readonly { readonly claim: string | null; readonly firstSeq: number }[];
+  // The moves made on this page on those cards, in record order.
+  readonly moves: readonly CardMoveFact[];
+  // For each completed run of the page (Facts.runs order): the latest move after it ended that looks at the idea again
+  // for it (row 5; a return or "Still investigating") and the latest that returns to it (row 7; not "Still
+  // investigating"), or null. The rules are in apps/activity/src/engine/state/cards.ts.
+  readonly byRun: readonly { readonly run: number; readonly lookedAgain: number | null; readonly returned: number | null }[];
 }
 
 // The path of one element of a LearnerState, as evidenceIndex names it.

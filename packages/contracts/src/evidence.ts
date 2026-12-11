@@ -266,6 +266,29 @@ export interface ThinkingEntry extends EntryBase, AssistanceStamp {
 export const CLAIM_FORMS = ["think", "claim"] as const;
 export type ClaimForm = (typeof CLAIM_FORMS)[number];
 
+// Plan 020, unit WF5 (docs/completion/020-WF5.md): the ONE definition of the moves on a claim card, as the approved
+// reporting descriptors name them (plan 020 RP1, approved in RS3). Data only (this package exports no function): it is
+// read by @hazbot/reporting (src/card-moves.ts, for notebook.ts's descriptors) and by the activity's common card-move
+// fold (apps/activity/src/evidence/card-moves.ts, which the wildfire engine reads with `claimReading: "cards"`). The
+// activity may not import @hazbot/reporting outside a reporting/ folder (apps/activity/src/sims/reporting-boundary.test.ts),
+// so the shared definition lives here, where both can import it; apps/activity/src/evidence/card-moves.test.ts checks
+// that the two readers agree on the same records and that reporting's results are unchanged.
+//
+// A card version against the version its `previousSeq` names:
+//  - none named: "new-card" (no descriptor);
+//  - a change of form only, per CARD_FORM_MOVES: "make-claim" ("Make this a Claim") or "still-investigating";
+//  - the same form: "edit"; it is CARD_REVISION.descriptor when, between the previous version and it, a completed run
+//    of the page the edit was made on ended ("run-completed") or a saved item was attached (op attach) to any version
+//    of the card ("attached") — CARD_REVISION.after names the two.
+export const CARD_MOVE_KINDS = ["new-card", "make-claim", "still-investigating", "edit"] as const;
+export type CardMoveKind = (typeof CARD_MOVE_KINDS)[number];
+export const CARD_FORM_MOVES = [
+  { from: "think", to: "claim", kind: "make-claim", descriptor: "made-a-claim-after-investigating" },
+  { from: "claim", to: "think", kind: "still-investigating", descriptor: "marked-a-claim-still-investigating" },
+] as const satisfies readonly { readonly from: ClaimForm; readonly to: ClaimForm; readonly kind: CardMoveKind; readonly descriptor: string }[];
+export const CARD_REVISION = { kind: "edit", descriptor: "revised-a-claim-after-new-evidence", after: ["run-completed", "attached"] } as const;
+export type CardMoveDescriptor = (typeof CARD_FORM_MOVES)[number]["descriptor"] | typeof CARD_REVISION.descriptor;
+
 // Plan 019, unit F1: a sentence starter by id: a variable id, an outcome and a direction of the simulation's
 // starterVocabulary. Not `ThinkingFrame`, whose ids are wildfire's and are in the engine snapshot schema (section 8,
 // "Widening ThinkingFrame to string ids": rejected).
