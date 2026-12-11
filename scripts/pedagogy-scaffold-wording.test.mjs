@@ -983,3 +983,26 @@ test('SB-G: the storyboard rows are W-SB-* under storyboard, approved in plan 02
   mut((x) => { const r = at(x, 'W-SB-flip'); r.a = '"That is wrong."'; r.text = 'That is wrong.'; }, /forbidden word "wrong"/);
   mut((x) => { x.storyboard.push({ ...x.claimCards[0] }); }, /row id W-CL-claim appears twice|is not W-SB-<name>/);
 });
+
+// Plan 028, unit LO (docs/completion/028-LO.md; the owner's O-prompts = yes): the real pages' prompts as evo framing rows
+// (the store's `framing`, placed by `framingPlaces`), checked by checkEvoFraming inside checkEvoTable.
+test('LO: the evo framing rows pass; every rule refuses its breach', () => {
+  const d = evoDoc();
+  assert.deepEqual(evoW.checkEvoFraming(d), []);
+  assert.equal(d.framing.length, 50);
+  assert.ok(d.framing.every((r) => r.status === 'draft' && r.approvedBy === undefined));
+  assert.deepEqual(d.framing.filter((r) => r.basis === 'paraphrase').map((r) => r.id), ['W-FR-E-a3p2-card', 'W-FR-E-a8p4-card', 'W-FR-E-a2p7-cap-carry', 'W-FR-E-a3p2-cap-carry']);
+  const ts = read(evoW.EVO_TS_OUT);
+  assert.ok(ts.includes('export const EVO_FRAMING_WORDS: readonly ScaffoldWordRow[] = ['));
+  assert.deepEqual(ts.split('\n').filter((l) => l.startsWith('  {"id":"W-FR-E-')), d.framing.map(rowLine));
+  const bad = (f, re) => { const x = evoDoc(); f(x); const errs = evoW.checkEvoTable(x); assert.ok(errs.some((m) => re.test(m)), `${re}\n${errs.join('\n')}`); };
+  const at = (x, id) => x.framing.find((r) => r.id === id);
+  bad((x) => { const r = at(x, 'W-FR-E-a6p4-card'); r.text = 'Your challenge: Keep your rabbit alive for 99 seconds.'; r.a = JSON.stringify(r.text); }, /W-FR-E-a6p4-card: said to be verbatim/);
+  bad((x) => { const r = at(x, 'W-FR-E-a8p4-card'); r.paraphraseOf = 'Words that are not on the page.'; }, /W-FR-E-a8p4-card: a paraphrase names the real words/);
+  bad((x) => { x.framingPlaces.tourCaptions.a8p6[0].anchor = 'play-not'; }, /anchor play-not is rung by no step of the a8p6 tour/);
+  bad((x) => { x.framingPlaces.cards.a6p2 = ['W-FR-E-a6p4-card']; }, /W-FR-E-a6p4-card is placed 2 times/);
+  bad((x) => { const r = at(x, 'W-FR-E-a1p3-card'); r.text = 'Your challenge: Keep your rabbit alive for 30 seconds.'; r.a = JSON.stringify(r.text); r.locator = 'A6P2'; x.framingPlaces.cards.a6p2 = ['W-FR-E-a1p3-card']; delete x.framingPlaces.cards.a1p3; }, /card a6p2: W-FR-E-a1p3-card repeats a sentence of deck er-a6/);
+  bad((x) => { at(x, 'W-FR-E-a6p4-card').status = 'approved'; }, /W-FR-E-a6p4-card: status "approved" without the owner's mark/);
+  bad((x) => { x.framingPlaces.cards.a0p1 = []; }, /card page a0p1 is not a page of the page table/);
+  bad((x) => { at(x, 'W-FR-E-a1p3-card').id = 'W-FR-a1p3-card'; }, /row id "W-FR-a1p3-card" is not W-FR-E-<page>-<name>/);
+});
