@@ -501,3 +501,26 @@ The owner answered all 8 round-5 rows (`docs/pedagogy/review/answers-2026-12-11-
   `docs/pedagogy/review/intro-round-6-2026-12-11/`; seven `EA-*` rows from `docs/completion/030-EA-rows.json`.
 - Known, not fixed: two of evo's intro signs (the crocodile's and the rabbit's) overlap at the edge on a1p3 and a1p4;
   arc-walk's first test takes about 4.6 of its 5 minutes and failed once under load.
+
+## 16. Round-6 answers applied (2026-12-11); round 7 open
+
+- Section 15's browser run on the merged tree (queue label `mainintro`, commit `7aa2d867`): defaults-on 7, it1-intro-triad
+  5, ie1-evo-intro 3, ea1-evo-arc 3, er-boots 3, flood-triads 2, cm1-change-my-mind 2; all passed.
+- The owner answered all 7 round-6 rows (`docs/pedagogy/review/answers-2026-12-11-intro-round-6/responses.json`, commit
+  `b872a738`). `EA-intro-default` = confirm: intro on by default for flood and evo is the owner's confirmed word.
+  `EA-E-inspect` = fund (the recommendation was later); `EA-E-places-three` = fund; the rest confirm what was built.
+- **Plan 030 unit ER2** (`docs/completion/030-ER2.md`; merge `0f09adce`): readers for ST-E-019 (`facts/young-places.ts`)
+  and ST-E-013, 016, 017 (`facts/inspect.ts`), each confirmed on the real recording
+  `fixtures/evolution-readiness/er2-a2p7.json`; the record gained, on the three-sunlight model only (a2p7, a3p2),
+  `state.places` and `AgentInspected.at {x, y}`; evo intro signs no longer overlap. Checked on the merged tree, evo
+  bundle rebuilt: tsc clean ×5; vitest activity 432 files, 5839 passed; reporting 183; sim-host 241; `test:scripts`
+  494 pass; pedagogy-check 33. Pins and browser were the unit's, on its branch; a merged-tree browser run is queue
+  label `mainer2`.
+- Some ER2 commits (`45c304fb` on) carry a "Claude Opus 5.5" attribution line rather than the project's usual one; left
+  as committed.
+- **Round 7** is open: page https://claude.ai/artifact/WhFc1n7MB1gCKNCgNNzU3T (slug
+  `f077c593-2c2f-4390-80cf-709975e002f2`, collection `answers`), sources in
+  `docs/pedagogy/review/intro-round-7-2026-12-11/`; rows `ER2-E-019-would`, `ER2-E-013-box`, `ER2-E-inspect-pages`.
+- Still without a reader on evo: ST-E-011 (not funded); ST-E-006 and 007 on a2p2 (a field model, no per-box data).
+- Plan 030 work not started: Lab statements; wildfire claim readers, then wildfire claim cards. Connected Bio's
+  opening is on hold by the owner.
