@@ -1,0 +1,72 @@
+{
+  "candidates": [
+    {
+      "id": "PH-a3-1-1",
+      "title": "Collard Leaves (USDA ARS, Ann Perry, 2008)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Collard_Leaves.jpg",
+      "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Collard_Leaves.jpg",
+      "thumbUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Collard_Leaves.jpg?width=640",
+      "author": "Ann Perry, U.S. Department of Agriculture (USDA Agricultural Research magazine, April 2008, 'A Collection of Carolina Collards'; ARS photo D1080-1)",
+      "licence": "Public domain in the United States (work of a U.S. federal government employee prepared as part of official duties); page also carries the Creative Commons Public Domain Mark 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 1734,
+      "height": 1506,
+      "whatItShows": "A sampling of collard (Brassica oleracea var. viridis) leaves from different Carolina collard landraces, laid out together; the USDA caption on the file page says it 'clearly shows leaf variation among them'.",
+      "whyItFits": "One kind of plant, leaves laid out side by side with visible differences, public domain with no credit line required, official US government source, no people or text in the description.",
+      "doubts": "I could not look at the pixels (no image viewing, nothing downloaded), so I did NOT verify that the SIZE difference (as opposed to shape or colour) is obvious at 680 px; the caption says 'leaf variation', not 'size'. The leaves come from different landraces (varieties of one species), not from the offspring of one parent, so it supports 'a kind of plant varies' more than 'one parent's young differ'. Reviewer must look at the thumbnail before using. Commons says PD only for US; the ARS gallery itself states its photos are copyright-free public domain (https://www.ars.usda.gov/oc/images/copyright) and asks for an agency credit as courtesy."
+    },
+    {
+      "id": "PH-a3-1-2",
+      "title": "Cucumber seedlings 4 (seedlings in a seed tray, Ghana)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cucumber_seedlings_4.jpg",
+      "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Cucumber_seedlings_4.jpg",
+      "thumbUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cucumber_seedlings_4.jpg?width=640",
+      "author": "Pascal Kings (Wikimedia Commons user), own work",
+      "licence": "This file is licensed under the Creative Commons Attribution 4.0 International license.",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 4032,
+      "height": 1816,
+      "whatItShows": "Page description: 'cucumber seedlings growing in the seed tray' (one species, many seedlings in one tray, very wide panorama crop).",
+      "whyItFits": "Same species, same tray, same sowing, so any size differences are variation within a kind; seedlings of one sowing is close to 'young of one parent'.",
+      "doubts": "Page text says nothing about size differences and I could not view the image, so the leaf-size contrast is UNVERIFIED and may be slight. Very wide aspect ratio (about 2.2:1) will be small at 680 px wide. CC BY needs a credit line. Possible background clutter unknown."
+    },
+    {
+      "id": "PH-a3-1-3",
+      "title": "Plants in seed tray (same photographer's sister image)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Plants_in_seed_tray.jpg",
+      "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Plants_in_seed_tray.jpg",
+      "thumbUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Plants_in_seed_tray.jpg?width=640",
+      "author": "Pascal Kings (Wikimedia Commons user)",
+      "licence": "This file is licensed under the Creative Commons Attribution 4.0 International license.",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 4032,
+      "height": 1816,
+      "whatItShows": "Page description: 'Plants growing in a seed tray' (species not stated on the page; same 4032x1816 format as the cucumber image).",
+      "whyItFits": "Seedlings sown together in one tray; a reviewer may find clearer size spread than in PH-a3-1-2.",
+      "doubts": "Species not stated; page does not mention size differences; not viewed. Same wide-crop and CC BY credit issues as PH-a3-1-2."
+    },
+    {
+      "id": "PH-a3-1-4",
+      "title": "Helianthus annuus sprouts in seed tray (Maui, Starr)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Starr-130308-2035-Helianthus_annuus-sprouts_in_seed_tray-Hawea_Pl_Olinda-Maui_(25113317081).jpg",
+      "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Starr-130308-2035-Helianthus_annuus-sprouts_in_seed_tray-Hawea_Pl_Olinda-Maui_%2825113317081%29.jpg",
+      "thumbUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr-130308-2035-Helianthus_annuus-sprouts_in_seed_tray-Hawea_Pl_Olinda-Maui_(25113317081).jpg?width=640",
+      "author": "Forest and Kim Starr",
+      "licence": "This file is licensed under the Creative Commons Attribution 3.0 United States license. (A Flickr review note on the same page says 'cc-by-2.0', which conflicts with the CC BY 3.0 US statement.)",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/us/",
+      "width": 3648,
+      "height": 2736,
+      "whatItShows": "Page description: 'Sprouts in seed tray at Hawea Pl Olinda, Maui, Hawaii. March 08, 2013' of sunflower (Helianthus annuus).",
+      "whyItFits": "One species, one tray, 4:3 format that suits a small slide; sunflower seedlings have large leaves that make size differences easy to see if present.",
+      "doubts": "Not viewed; size variation unverified. Sprouts may be too young (mostly cotyledons). Licence statement on the page is internally inconsistent (3.0 US vs 2.0 review note), which a strict reviewer may not accept."
+    }
+  ],
+  "searched": [
+    "Commons file search (API, namespace 6): seedlings different sizes same species leaves; leaf size variation same plant; filetype:bitmap Brassica rapa seedlings leaves (only pak choi heads); filetype:bitmap seedlings small large leaves variation; leaves arranged by size same species; filetype:bitmap seedlings different sizes; filetype:bitmap seedlings variation; filetype:bitmap leaf size variation; \"variation in leaf size\"; \"leaves of different sizes\"; leaves small to large; leaf variation same species; Arabidopsis accessions rosettes / Arabidopsis thaliana plants; lettuce seedlings tray; rows of seedlings tray growth difference (mostly empty or irrelevant results: scanned PDFs, herbarium sheets, a butterfly)",
+    "Commons category search: leaf variation; leaf size; seedlings variation / Wisconsin Fast Plants (nothing useful)",
+    "Commons categories read: Category:Seedlings (subcats Seeding trays, Plugs, Seedlings by species 1,914 cats), Category:Seeding trays; Category:Heterophylly and Category:Cotyledons surfaced by web search but not opened",
+    "Web search: seedlings same species different leaf sizes on Commons; Wisconsin Fast Plants Brassica rapa seedlings Commons (none; Fast Plants own site is CC BY-NC-SA on variety pages, so excluded); USDA ARS image gallery seedlings leaf variation (found Collard Leaves = ARS D1080-1, and cotton germplasm leaves D1581-1, a copyright-free ARS image but a mix of colours/shapes, not size, and bolls/seeds included, rejected)",
+    "Files opened and rejected: Goodyera pubescens rosettes (wild, leaf litter, CC BY 4.0, not a variation image); Arabidopsis Thaliana planted in Laboratory (CC BY-SA 3.0, lab shot, content unknown); Arabidopsis fpls-12-642758-g001 (scientific multi-panel figure with text)"
+  ],
+  "notes": "HONEST SUMMARY: I did not find an image that is verified to show one species' siblings with obviously different leaf sizes. The tools available to me could read file-page text but could not view pixels, and no download was allowed, so every 'obvious difference' claim is UNVERIFIED by sight. The only candidate whose own page text asserts leaf variation is PH-a3-1-1 (USDA public domain, collard leaves from different landraces); it is the best licence and the best fit on the page's own words, but it is variation among varieties of one species laid out together, and the contrast may be shape or colour rather than size. PH-a3-1-2/3/4 are plain seed-tray photos chosen because same-species seedlings in one tray often differ in size; their pages say nothing about it. Search note: Commons full-text search is poor for this concept (returns scanned books and herbarium sheets), and the API throttles (HTTP 429) after a few quick calls. Ideas not yet tried: browse Category:Seedlings by species for Brassica rapa / Raphanus / Phaseolus / Helianthus groups; USDA ARS gallery search for 'seedlings'; Smithsonian Open Access / NPS galleries; asking a human to eyeball the four thumbnails. Dead ends: Wisconsin Fast Plants own images (NC licence), Commons Arabidopsis files (no accession comparison image found). Recommendation: a human should look at PH-a3-1-1 and PH-a3-1-4 thumbnails first; if neither shows an obvious size contrast, treat the slide as having no suitable open photo and keep a drawn/own-made image."
+}

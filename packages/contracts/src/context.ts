@@ -26,6 +26,10 @@ export interface ContextPicture {
   // The attribution line a licence requires (CC BY, CC BY-SA), shown small under the picture as fixed source text (not
   // a wording row: it is the source's own credit, apps/activity/public/context/SOURCES.md). Absent: none required.
   readonly credit?: string;
+  // Plan 028, unit SQ (unit MEDIA's proposal, docs/completion/028-MEDIA.md section 4; plan 028 section 8e): where each
+  // image comes from, one per image in `images` order, for a picture whose images differ in source (a model still
+  // beside an open photo). Absent: every image is `source`, as for every picture before this field.
+  readonly imageSources?: readonly ContextPictureSource[];
 }
 
 export interface ContextSlide {

@@ -40,7 +40,8 @@ describe("the four descriptors", () => {
   it("are the four rows of DESCRIPTORS before G2c's row, flood's alone, with these kinds and indicators", () => {
     const g2c = DESCRIPTORS.findIndex((d) => d.id === "linked-mechanism-and-effect-with-evidence");
     expect(DESCRIPTORS.slice(g2c - 4, g2c).map((d) => `${d.id} ${d.kind} ${d.bearsOn.map((b) => `${b.framework}/${b.indicator}`).join(",")} ${d.sims.join(",")}`)).toEqual([
-      "gave-a-reason-for-a-stance E5 critical-thinking/3.2 flooding-model",
+      // Plan 028, unit AP2 (named edit; was "... flooding-model"): it names Evolution Readiness too (the owner's DB-2).
+      "gave-a-reason-for-a-stance E5 critical-thinking/3.2 flooding-model,evolution-readiness",
       "ran-after-saying-not-seen-yet E4 critical-thinking/1.1,critical-thinking/1.3 flooding-model",
       "revised-a-stance-after-a-run E6 critical-thinking/1.3 flooding-model",
       "said-not-seen-yet-on-a-claim-no-run-can-show E3 systems-reasoning/S6 flooding-model",

@@ -1,0 +1,107 @@
+---
+title: "feat: demo users — a record per user id, switch and reset, and loading someone else's user by id"
+type: feat
+status: active 2026-12-10 (owner's note of 2026-12-10; best guesses in force; hosting NOT decided)
+date: 2026-12-10
+---
+
+# Plan 029: demo users and shared records
+
+**The goal in one sentence:** on a web page many people use for demonstration, each person works as a generic user
+id, can start a new user, reset one, or go back to one, and anyone who is given a user id can load that user, see
+where it was left, and open its dashboard.
+
+**Where.** Repo `/Users/chaddorsey/Dropbox/dev/hazbot`, local only. Integration branch `flood-engine` (worktree
+`/Users/chaddorsey/.hazbot-worktrees/engine`); the review server runs from the main checkout
+(`docs/REVIEW-CHECKOUT.md`). **This document governs.**
+
+## The owner's words (2026-12-10, verbatim; plan 025, round 6, item SBR-logs)
+
+> We don't want to log to the Activity Player proper yet, but we do want to be able to perch these on a web page for
+> demonstration use by multiple users -- we need to record logs per user/session (with the ability to reset the
+> user/session and go back to a given user) in a way that can use generic IDs and also allow revisiting/reconnecting
+> as an arbitrary user if someone has the user ID (our goal is for people to be able to test and evaluate these, and
+> share their generic trials among each other for demonstration and testing purposes, so I can say "check out this
+> user record" and supply a user ID, and the other person can load up that ID and see where I left the user, examine
+> the dashboard, etc.
+
+Related, the same day: "We want one place for all of this, since we'll ultimately be putting this up in a central
+online place for review and testing" (`docs/REVIEW-CHECKOUT.md`).
+
+## Start here
+
+1. `apps/activity/src/evidence/store.ts`: `EvidenceStore` (`load`, `append`), the localStorage store (one key per
+   entry) and how `main.ts` creates it. Today there is ONE record per simulation per browser.
+2. `apps/activity/src/evidence/record.ts`: the record, `exportJsonl` / `parseJsonl`.
+3. Everything else a user's state lives in, outside the record: the content store (pictures, replay pieces;
+   IndexedDB or localStorage, read the code), the storyboard's working copy (`storyboard/store.ts`; rebuilt from the
+   record, plan 025 SB-R), page arrival marks, context "seen" marks, the notebook's tab. A user switch must carry or
+   clear every one of these.
+4. `apps/activity/dashboard.html` and `src/reporting/dashboard/`: the researcher dashboard reads the browser's record.
+5. `docs/REVIEW-CHECKOUT.md`, "Before it goes online".
+
+## Decided (best guesses; the owner's later answers win)
+
+| Id | Decision | Why / rejected |
+|---|---|---|
+| DU-D1 | **A user is a generic id**, made by the page: three short random words and two digits (`quiet-otter-lamp-42`), from a fixed word list in the repo. No names, no email, no sign-in. | "generic IDs". Easy to say aloud and paste. Rejected: UUIDs (hard to share), names (personal data). |
+| DU-D2 | **Everything a student's work touches is keyed by user id**: the record, the content store, the storyboard copy, the small marks. The browser remembers which user is current, and the ones it has used. | "record logs per user/session", "go back to a given user". |
+| DU-D3 | **A small user control** in the page (and on the dashboard): shows the current id with a copy button; "New user"; "Start this user over" (reset, behind an in-page confirm); "Switch user" (a list of the ids this browser has used, and a box to enter any id). Behind a switch `users=1`; without it everything is as today, under the existing keys (byte-identical; a test). | The owner's list of abilities. Switch-gated like every feature. |
+| DU-D4 | **A link carries a user**: `?user=<id>` opens the page (or the dashboard) as that user. | "I can say 'check out this user record' and supply a user ID". |
+| DU-D5 | **One store interface, two backings.** The app talks to a `UserStore` (get a user's record and content, append, reset, list). **Local backing:** this browser (works with no server; users are per browser). **Shared backing:** a small HTTP API (`GET/POST /api/users/<id>/…`) so a second person's browser can load the same user. | Sharing across people needs a server: one browser cannot read another's storage. |
+| DU-D6 | **The shared backing is built first as part of the dev server** (a Vite middleware that keeps each user's record as a JSONL file and its content pieces as files under `~/hazbot-data/demo-users/`, outside the repo). Anyone who reaches the review server shares users through it. The same API is what an online host would implement. | No remote, no deployment and no spending are in force; this gives the whole feature on one machine now and fixes the API. |
+| DU-D7 | **Loading a user shows where it was left**: its record (so the notebook, claims, saved runs, storyboard and Change my mind sessions are as left), and the page it was last on (the link opens that page unless the link names one). The simulation's live state is NOT restored beyond what a reload restores today. | The record is the truth. "see where I left the user". |
+| DU-D8 | **Two people in one user at once:** appends are accepted in arrival order with the record's own sequence check; a browser whose copy is behind reloads the user before writing. No live co-editing. | Simple and honest. Rejected: merging, locking. |
+| DU-D9 | **Reset keeps the id** and empties the user (a new session entry starts the record). The old record is kept server-side as `<id>.<n>.jsonl` so a reset can be undone by hand. | "reset the user/session". Demonstrations get reset by accident. |
+| DU-D10 | **The dashboard takes a user**: `dashboard.html?user=<id>` and the same user control. | "examine the dashboard". |
+| DU-D11 | **No student data.** Demo users are testers. The store holds only what the app already records. The ids are unguessable enough for a demo (about 10^9 combinations) but are NOT a secret: anyone with an id can read and write that user. | Say it plainly; see DU-Q2. |
+
+## Open for the owner (best guess in force; on the decisions page)
+
+- **DU-Q1. Hosting.** Where the central online copy runs and stores users (a host, a database or files), and who
+  pays. NOT decided; nothing is deployed and no network is used until the owner says. Best guess: build DU-D6 now;
+  choose the host when the owner is ready, and implement the same API there.
+- **DU-Q2. Who may open a user.** Best guess: anyone with the id (DU-D11). Alternative: a read-only share link and a
+  separate edit link.
+- **DU-Q3. Should a shared user be read-only for the person who loads it** ("see where I left the user") unless they
+  choose "Continue as this user"? Best guess: it opens live (they can continue), with a "Make my own copy" button
+  that copies the record to a new id.
+- **DU-Q4. How long users are kept.** Best guess: until deleted by hand.
+- **DU-Q5. The words** of the user control (drafted by the unit; shown behind `users=1`).
+
+## Units
+
+- **DU1, keyed local users** (DU-D1..D4, D7 local, D9 local, D10): the user id, every store keyed by it, the user
+  control, `?user=`, the dashboard. Local backing only. Replay and H2 pins must hold (a record's bytes do not change;
+  only where it is kept).
+- **DU2, the shared backing** (DU-D5, D6, D8, D9): the API as a dev-server middleware, the client, load and sync, the
+  behind-reload rule, "Make my own copy" (DU-Q3's best guess). After DU1.
+- **DU3 (not started; needs DU-Q1):** the online host.
+
+## Boundaries — do not
+
+- Use the network beyond the local dev server, deploy, add a remote, or spend money.
+- Put a name, an email or any personal detail in a user id or in the store.
+- Change a record's entries or their order (replay `63b903c0…` and H2 `cdd032f3…` must hold).
+- Write demo users' files inside the repo.
+
+**Bail out and report — do not decide:** a pin moves; a needed entry-kind change; anything that needs a host.
+
+## Owner's answer on opening a shared user (2026-12-10, verbatim)
+
+DU2 found (`docs/completion/029-DU2.md`, Q1) that merely opening someone's user writes to it, because a page load
+appends its own entries. So the person who shared the user gets "changed elsewhere" on their next action. The
+orchestrator put three options:
+- A: open as a viewer first, read-only, with "Continue as this user" and "Make my own copy";
+- B: keep it live, as built;
+- C: live, but reload silently when only background entries were lost.
+
+The owner: "A is the right behavior."
+
+- **DU-D12 (replaces DU-Q3's best guess). A user opened from a link or a typed id opens in VIEW mode.**
+  - Everything is shown as it was left: the page, the notebook, claims, saved runs and their pictures, the storyboard, and the dashboard and summary.
+  - NOTHING is written: not to the server, and not to the user's working copy in a way that later gets sent.
+  - A bar says this is a view of `<id>` and offers **Continue as this user** (becomes live, as DU2 built) and **Make my own copy** (a new id, live).
+- **What is NOT view mode:** a user this browser itself created, or one it chose to continue. Those open live, as now. The browser remembers per id which it is.
+- **In view mode the page is still usable for looking:** open the notebook and the storyboard, flip cards, replay a run. An action that would write (a run, a claim, a storyboard edit) is either let through in memory only and gone at reload, or blocked with the bar's two choices offered. Unit DU2b chooses per kind of action and says which. The viewer must never be led to think work was saved.
+- **Unit DU2b.**

@@ -3,9 +3,8 @@
 // (`evolution.ts`). Do not edit by hand: change the inputs and rerun the script.
 //
 // Plan 023, unit EC6: the family dispute triads of Evolution Readiness, in file order, signs in the authored order.
-// PROPOSED, NOT APPROVED (plan 023 D3: "approved" is false on every triad; reviewed by no owner): the curriculum
-// lists `triads` in `drafts`, so the poser reads them only with drafts=1. A sign with `proposed: true` holds a
-// proposal, which is in no statement table: the poser refuses it.
+// Plan 028, unit AP: every triad APPROVED by the owner (2026-12-10, docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md).
+// A sign with `proposed: true` holds a proposal, which is in no statement table: the poser refuses it.
 
 import type { TriadRow } from "./triads";
 
@@ -16,7 +15,7 @@ export const EVO_TRIADS: readonly TriadRow[] = [
   { id: "TR-E-04", kind: "rival-pair-plus-third", target: "ST-E-005", retired: false, signs: [{ ref: "ST-E-005", stance: "target", proposed: false }, { ref: "ST-E-008", stance: "against", proposed: false }, { ref: "ST-E-009", stance: "beside", proposed: false }] },
   { id: "TR-E-05", kind: "two-rivals", target: "ST-E-006", retired: false, signs: [{ ref: "ST-E-006", stance: "target", proposed: false }, { ref: "ST-E-007", stance: "against", proposed: false }, { ref: "ST-E-008", stance: "against", proposed: false }] },
   { id: "TR-E-06", kind: "rival-pair-plus-third", target: "ST-E-027", retired: false, signs: [{ ref: "ST-E-027", stance: "target", proposed: false }, { ref: "ST-E-026", stance: "against", proposed: false }, { ref: "ST-E-013", stance: "beside", proposed: false }] },
-  { id: "TR-E-07", kind: "rival-pair-plus-third", target: "ST-E-010", retired: false, signs: [{ ref: "ST-E-010", stance: "target", proposed: false }, { ref: "PROP-E-R1", stance: "against", proposed: true }, { ref: "ST-E-011", stance: "beside", proposed: false }] },
+  { id: "TR-E-07", kind: "rival-pair-plus-third", target: "ST-E-010", retired: false, signs: [{ ref: "ST-E-010", stance: "target", proposed: false }, { ref: "ST-E-051", stance: "against", proposed: false }, { ref: "ST-E-011", stance: "beside", proposed: false }] },
   { id: "TR-E-08", kind: "rival-pair-plus-third", target: "ST-E-012", retired: false, signs: [{ ref: "ST-E-012", stance: "target", proposed: false }, { ref: "ST-E-018", stance: "against", proposed: false }, { ref: "ST-E-014", stance: "beside", proposed: false }] },
   { id: "TR-E-09", kind: "rival-pair-plus-third", target: "ST-E-014", retired: false, signs: [{ ref: "ST-E-014", stance: "target", proposed: false }, { ref: "ST-E-015", stance: "against", proposed: false }, { ref: "ST-E-012", stance: "beside", proposed: false }] },
   { id: "TR-E-10", kind: "rival-pair-plus-third", target: "ST-E-017", retired: false, signs: [{ ref: "ST-E-017", stance: "target", proposed: false }, { ref: "ST-E-016", stance: "against", proposed: false }, { ref: "ST-E-019", stance: "beside", proposed: false }] },

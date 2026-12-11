@@ -1,0 +1,51 @@
+{
+ "keys": [
+  "events",
+  "messages",
+  "state",
+  "rectOf",
+  "defaults",
+  "bridge",
+  "highlight",
+  "dispatch",
+  "record",
+  "resolveTarget",
+  "homeSpot",
+  "hazbot",
+  "hazbotReady",
+  "script",
+  "statement",
+  "savedRuns",
+  "pageChange"
+ ],
+ "refused": {},
+ "dataset": {
+  "testid": "surface",
+  "statements": "flood",
+  "saved": "flood"
+ },
+ "ids": [
+  "surface",
+  "hazbot-home",
+  "sim-slot",
+  "sim-frame",
+  "prompt-area",
+  "left-column",
+  "thinking-region",
+  "saved-runs",
+  "saved-runs-save",
+  "saved-runs-save-run",
+  "saved-runs-save-moment",
+  "saved-runs-status",
+  "saved-runs-empty",
+  "saved-runs-shelf",
+  "page-change",
+  "page-change-next",
+  "page-change-why",
+  "hazbot-stage",
+  "assistive-text",
+  "hazbot-speech",
+  "hazbot-live"
+ ],
+ "rootClass": "surface"
+}

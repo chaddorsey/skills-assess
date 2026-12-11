@@ -785,7 +785,7 @@ describe("shell/replay.js (plan 025, RP3)", () => {
   });
 
   it("a field input lands on the recorded environment point exactly when the replay page's geometry is not the recording's", async () => {
-    // RP8's open finding (docs/completion/025-RP8.md), measured in the browser: a2p1 recorded in the activity page's
+    // RP8's open finding (docs/completion/025-RP8.md), measured in the browser: a2p2 recorded in the activity page's
     // frame (the shell's scale 0.8407: field rect x 70.56629943847656, width 504.41998291015625, env width 600, a
     // trusted click at pageX 171) and replayed in a frame at scale 0.958 (rect x 98.62200164794922, width
     // 574.7999877929688). The recorded point is the library's (171 - 70.56629943847656) / (504.41998291015625 / 600).

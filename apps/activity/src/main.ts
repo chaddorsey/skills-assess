@@ -15,12 +15,13 @@ import { createBridge, createLaraHost, type LaraHost, type RecordedMessage } fro
 import type { Rect, SimAdapter, StreamEvent, SurfaceId } from "@hazbot/contracts";
 import { createSurface, type Surface } from "./surface";
 import { bootSim, createSimFrame, showStartError } from "./sim-frame";
-import { simByKey } from "./sims/index";
+import { SIM_KEYS, simByKey } from "./sims/index";
 import { mountHazbot } from "./features/hazbot";
 import { mountActions, surfaceTables, type PageFamily } from "./features/actions";
 import { parseFamily } from "./features/family-port";
 import { mountScript } from "./features/script";
 import { mountThinking } from "./features/thinking";
+import { mountWildfireClaims } from "./features/wildfire-claims";
 import { mountStatement, type StatementPoser } from "./features/statement";
 import { chooseEngine, mountEngine, mountFloodChooser, startEngine } from "./features/engine";
 import { mountPageChange, pageChangePort, type PageChange } from "./features/page-change";
@@ -29,7 +30,7 @@ import { mountAffordanceTour } from "./features/affordance-tour";
 import { busyOf, mountOpening } from "./features/opening";
 import { prepareContextReopen } from "./features/context";
 import { mountFloodStatement } from "./features/flood-statement";
-import { mountClaimDock } from "./features/claim-dock";
+import { frameContentBox, mountClaimDock } from "./features/claim-dock";
 import { mountClaimTest } from "./features/claim-test";
 import { mountFloodFacts } from "./features/flood-facts";
 import { mountLabFacts } from "./features/lab-facts";
@@ -38,6 +39,7 @@ import { mountGlosses } from "./features/glosses";
 import { mountMarks } from "./features/marks";
 import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
+import { mountEvidenceSignal, signalOn } from "./features/evidence-signal";
 import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
 import { loadDispute, withDisputeFamily } from "./features/dispute-switch";
 import { loadQuestion, questionOn, questionPlace, reserveQuestionBand } from "./features/question-switch";
@@ -56,6 +58,8 @@ import { mountNotebook, notebookColumn } from "./features/notebook";
 import { loadStoryboard, storyboardOn } from "./storyboard/switch";
 import type { DrawerItem } from "./storyboard/types";
 import type { SimRunRecord } from "./features/run-record";
+// Plan 029, unit DU1.
+import { usersOn } from "./users/switch";
 
 export interface FeatureContext {
   // The page's simulation (plan 004, K8).
@@ -100,7 +104,11 @@ const defaults = mergeDefaults(
 // family (features/dispute-switch.ts); without the switch the merged parameters are unchanged, byte for byte.
 const search = withDisputeFamily(defaults.search);
 setPageSearch(search);
-bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
+// Plan 029, unit DU1 (docs/plans/2026-12-10-029-feat-demo-users-and-shared-records-plan.md): with `users=1` (or a
+// `user=<id>` link), the page's user is chosen and installed (users/page.ts, users/seam.ts) BEFORE `begin` creates
+// any store, so every store below is that user's; then the user control. Without the switch `begin` runs at once,
+// exactly as before, and nothing of users/ beyond the switch's parsing is loaded. Debug: __hazbot.users.
+const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   const checked = surfaceTables(adapter);
   if (!checked.ok) {
     showStartError(app, checked.problems.join(" "));
@@ -135,6 +143,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   window.__hazbot = debug;
   debug.defaults = { on: defaults.on, source: defaults.source, added: [...defaults.added], search: defaults.search };
   const ctx: FeatureContext = { sim: adapter, surface, frame, host, debug };
+  // The evidence signal (the owner, 2026-12-10; features/evidence-signal.ts): on every simulation's page, a turned-up
+  // lower-right corner that opens the summary page, and a small card that flies into it when the record gains a piece
+  // of evidence. signal=1|0 decides; with neither, it follows the defaults profile (so it is off under Playwright).
+  // Debug: __hazbot.evidenceSignal.
+  if (signalOn(search, defaults.on)) debug.evidenceSignal = mountEvidenceSignal(key);
   // Plan 025, unit SB-E: the "Add to storyboard" buttons call the storyboard's drawer, mounted later (on demand, below);
   // late-bound, and only with storyboard=1 (without it no option is passed and nothing of the storyboard exists).
   let storyboardMount: { addToDrawer(item: DrawerItem): void } | null = null;
@@ -244,7 +257,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   const busy = contextReopen ? busyOf(tour, opening, affordanceTour, modelTabTour, contextReopen) : busyOf(tour, opening, affordanceTour, modelTabTour);
   const engine = startEngine(chooseEngine(search, adapter), ctx, {
     thinking: () => {
-      mountThinking(ctx, actions.record);
+      // Plan 020, unit WF3 (plan 025 round 6, WF-claims): with notebook=1, the claim cards (the same component as
+      // flood's) take the place of wildfire's own thinking box (features/wildfire-claims.ts); otherwise its box, as before.
+      if (!mountWildfireClaims(ctx, actions.record, page.id, search, storyAdd)) mountThinking(ctx, actions.record);
       statementPoser = mountStatement(
         ctx,
         actions.record,
@@ -405,7 +420,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
     // just right of the notebook, at the top of the simulation, under the central question, with sparkles
     // (features/claim-dock.ts). Without the notebook it returns null and the card stays in the column. Debug:
     // __hazbot.claimDock.
-    if (floodStatement?.card) mountClaimDock({ search, notebook, column: left, root: surface.root, simSlot: surface.simSlot, card: floodStatement.card, debug });
+    // Plan 028, unit FX: on a simulation whose layout names its content box (`dockContent`: Evolution Readiness only), the
+    // dock keeps off that box; every other simulation passes nothing and is placed as before.
+    const dockContent = (adapter.layout as { readonly dockContent?: unknown }).dockContent;
+    const contentOpts = typeof dockContent === "string" ? { content: () => frameContentBox(frame, dockContent), contentFrame: frame } : {};
+    if (floodStatement?.card) mountClaimDock({ search, notebook, column: left, root: surface.root, simSlot: surface.simSlot, card: floodStatement.card, debug, ...contentOpts });
     // Plan 021, unit OX9: "Test this" on an answered statement card, opening a new "I think" card in "My claims", only
     // with the claim cards mounted and the W-CT words shown here (all draft: drafts=1); otherwise nothing changes
     // (features/claim-test.ts). Debug: __hazbot.claimTest, __hazbot.claimTestRefused.
@@ -478,6 +497,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
         // mark, the reload), only on a simulation with no engine (flood: a full page navigation, so the storyboard
         // mounts afresh on the new page) and only where that control exists (nextpage=1, in flood's profile).
         ...(!adapter.engine && pageChangeControl ? { goToPage: (p: string) => pageChangeControl?.changeTo(p) ?? false } : {}),
+        // Plan 025 round 6, SB-link-quiet (unit SB-H): the link is quiet while that change would be refused (the same
+        // control's `canChangeTo`), and is told when the control is updated.
+        ...(!adapter.engine && pageChangeControl ? { pageNav: { canChangeTo: (p: string) => pageChangeControl?.canChangeTo(p) ?? false, onUpdate: (fn: () => void) => pageChangeControl?.onUpdate(fn) ?? (() => undefined) } } : {}),
         debug,
       });
     });
@@ -488,3 +510,5 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // question (the band's aside); without question=1 (or no band on the page) it stays on the simulation's header strip.
   if (contextReopen) void questionView?.then((v) => v && contextReopen.moveTo(v.aside()));
 });
+if (usersOn(search)) void import("./users/page").then((u) => u.startUsers("activity", addressSim.key, SIM_KEYS, begin));
+else begin();

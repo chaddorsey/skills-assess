@@ -1,0 +1,129 @@
+// Exploration only (not committed): family/triads, next page, open-deck arrival on evo.
+import { mkdirSync, writeFileSync } from "node:fs";
+import type { Frame, Page } from "@playwright/test";
+import { expect, test } from "../../../tools/e2e/fixtures";
+
+const SHOTS = new URL("../../../docs/completion/028-BR-shots/", import.meta.url);
+const OUT = process.env.BR_OUT ?? "/tmp/br-probe";
+const SIM = '[data-testid="sim-frame"]';
+const FRAME_PATH = "/sim/evolution-readiness/index.html";
+const SW = "claims=1&statements=1&facts=1&tiers=1&situations=1&drafts=1";
+const record = (page: Page): Promise<any[]> => page.evaluate(() => (window as any).__hazbot.record());
+const erFrame = (page: Page): Frame => page.frames().find((x) => x.url().includes(FRAME_PATH))!;
+const ev = async (page: Page, name: string) => (await record(page)).find((e) => e.kind === "student-event" && e.name === name)?.seq ?? null;
+const note: Record<string, unknown> = {};
+const save = (n: string) => writeFileSync(`${OUT}/${n}.json`, JSON.stringify(note, null, 1));
+
+test.use({ viewport: { width: 1440, height: 900 } });
+test.beforeAll(() => { mkdirSync(OUT, { recursive: true }); mkdirSync(SHOTS, { recursive: true }); });
+
+async function boot(page: Page, url: string) {
+  await page.goto(url);
+  await expect(page.frameLocator(SIM).locator('[data-testid="reset"]')).toHaveCount(1, { timeout: 180_000 });
+  await erFrame(page).waitForFunction(() => Boolean((window as any).model?.env), null, { timeout: 180_000 });
+}
+async function seedPlayPause(page: Page) {
+  const sim = page.frameLocator(SIM);
+  const frame = erFrame(page);
+  await sim.locator('[data-testid="add-seeds"]').click();
+  const canvas = sim.locator("#environment canvas").first();
+  const box = (await canvas.boundingBox())!;
+  const width = await frame.evaluate(() => (window as any).model.env.width as number);
+  const s = box.width / width;
+  await canvas.click({ position: { x: 320 * s, y: 82 * s } });
+  await expect.poll(() => ev(page, "OrganismsAdded"), { timeout: 30_000 }).not.toBeNull();
+  await sim.locator('[data-testid="play"]').click();
+  await expect.poll(() => frame.evaluate(() => (window as any).model.env.date as number), { timeout: 60_000 }).toBeGreaterThan(10);
+  await sim.locator('[data-testid="pause"]').click();
+  await expect.poll(() => ev(page, "ModelStopped"), { timeout: 30_000 }).not.toBeNull();
+}
+
+for (const [name, extra] of [["q01-a1p1-family-triads", "&family=1&triads=1"], ["q02-a1p1-family-only", "&family=1"]] as const) {
+  test(name, async ({ page }) => {
+    test.setTimeout(400_000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    page.on("console", (m) => { if (m.type() === "warning" || m.type() === "error") errors.push(`${m.type()}: ${m.text()}`); });
+    await boot(page, `/?sim=evolution-readiness&page=a1p1&${SW}${extra}`);
+    await page.waitForFunction(() => !!(window as any).__hazbot?.family, undefined, { timeout: 120_000 }).catch(() => errors.push("no family handle"));
+    await page.waitForTimeout(2000);
+    note.before = await page.evaluate(() => {
+      const h = (window as any).__hazbot;
+      return { triads: !!h.triads, triadsRefused: h.triadsRefused ?? null, whyNotST1: h.statement?.whyNot?.("ST-E-001") ?? "no statement handle", list: h.triads?.list?.() ?? null, whyNotTR1: h.triads?.whyNot?.("TR-E-01") ?? null };
+    });
+    await seedPlayPause(page);
+    await page.waitForTimeout(40_000);
+    const rec = await record(page);
+    note.after = { statements: rec.filter((e) => e.kind === "statement"), supports: rec.filter((e) => e.kind === "support"), rejected: rec.filter((e) => e.kind === "action-rejected"), dispatched: rec.filter((e) => e.kind === "action-dispatched").map((e) => e.action?.type), card: await page.evaluate(() => (window as any).__hazbot.statement?.card?.() ?? null), decisions: await page.evaluate(() => (window as any).__hazbot.floodChooser?.decisions?.() ?? null) };
+    await page.screenshot({ path: new URL(`${name}-after-pause.png`, SHOTS).pathname });
+    if (extra.includes("triads")) {
+      note.poseTR1 = await page.evaluate(async () => { try { return await (window as any).__hazbot.triads?.pose("TR-E-01"); } catch (e) { return String(e); } });
+      await page.waitForTimeout(6000);
+      await page.screenshot({ path: new URL(`${name}-triad-pose.png`, SHOTS).pathname });
+    }
+    note.errors = errors;
+    save(name);
+  });
+}
+
+test("q03-a1p1-nextpage", async ({ page }) => {
+  test.setTimeout(400_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await boot(page, "/?sim=evolution-readiness&page=a1p1&drafts=1&statements=1&nextpage=1");
+  note.status0 = await page.evaluate(() => (window as any).__hazbot.pageChange.status());
+  const sim = page.frameLocator(SIM);
+  await sim.locator('[data-testid="play"]').click();
+  await page.waitForTimeout(1500);
+  note.statusRunning = await page.evaluate(() => (window as any).__hazbot.pageChange.status());
+  await page.screenshot({ path: new URL("q03-a1p1-nextpage-running.png", SHOTS).pathname });
+  await sim.locator('[data-testid="pause"]').click();
+  await page.waitForTimeout(1500);
+  note.statusPaused = await page.evaluate(() => (window as any).__hazbot.pageChange.status());
+  await sim.locator('[data-testid="reset"]').click();
+  await page.waitForTimeout(1500);
+  note.statusReset = await page.evaluate(() => (window as any).__hazbot.pageChange.status());
+  const btn = page.getByTestId("page-change-next");
+  note.enabled = await btn.isEnabled();
+  if (note.enabled) {
+    await btn.click();
+    await page.waitForTimeout(8000);
+    await expect(page.frameLocator(SIM).locator('[data-testid="reset"]')).toHaveCount(1, { timeout: 180_000 });
+    note.url = page.url();
+    note.rungs = (await record(page)).filter((e) => e.kind === "rung").map((e) => e.enteredRung);
+    note.statusAfter = await page.evaluate(() => (window as any).__hazbot.pageChange?.status());
+    await page.screenshot({ path: new URL("q03-a1p2-arrived.png", SHOTS).pathname });
+  }
+  await page.goto("/?sim=evolution-readiness&page=a10p1&drafts=1&statements=1&nextpage=1");
+  await page.waitForTimeout(6000);
+  note.a10p1 = await page.evaluate(() => ({ pc: (window as any).__hazbot.pageChange?.status?.() ?? null, btn: document.querySelectorAll('[data-testid="page-change-next"]').length }));
+  note.errors = errors;
+  save("q03-nextpage");
+});
+
+test("q04-arrival-open-deck", async ({ page }) => {
+  test.setTimeout(400_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await boot(page, "/?sim=evolution-readiness&page=a10p1&drafts=1&context=1&question=1");
+  note.fresh = await page.evaluate(() => ({ ctx: (window as any).__hazbot.context?.status?.() ?? null, refused: (window as any).__hazbot.contextRefused ?? null }));
+  await page.screenshot({ path: new URL("q04-a10p1-fresh-deck.png", SHOTS).pathname });
+  // go through the slides then start
+  for (let i = 0; i < 6; i++) { const n = page.getByTestId("context-next"); if (!(await n.isVisible())) break; await n.click(); await page.waitForTimeout(400); }
+  await page.screenshot({ path: new URL("q04-a10p1-last-slide.png", SHOTS).pathname });
+  await page.getByTestId("context-start").click();
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: new URL("q04-a10p1-after-start.png", SHOTS).pathname });
+  note.afterStart = await page.evaluate(() => (window as any).__hazbot.context?.status?.() ?? null);
+  // a fresh record that did an activity deck first
+  await page.evaluate(() => localStorage.clear());
+  await boot(page, "/?sim=evolution-readiness&page=a1p1&drafts=1&context=1");
+  await page.getByTestId("context-start").click();
+  await page.waitForTimeout(1000);
+  await boot(page, "/?sim=evolution-readiness&page=a10p1&drafts=1&context=1&question=1");
+  await page.waitForTimeout(2000);
+  note.afterActivity = await page.evaluate(() => ({ ctx: (window as any).__hazbot.context?.status?.() ?? null, refused: (window as any).__hazbot.contextRefused ?? null, deck: document.querySelectorAll('[data-testid="context"]').length }));
+  await page.screenshot({ path: new URL("q04-a10p1-after-activity.png", SHOTS).pathname });
+  note.errors = errors;
+  save("q04-arrival");
+});

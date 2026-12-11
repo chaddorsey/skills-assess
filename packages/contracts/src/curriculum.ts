@@ -60,6 +60,11 @@ export interface CurriculumStatements {
   readonly ids: readonly string[];
   // The sign wordings (statement id -> the words a sibling holds).
   readonly signWordings: { readonly [statementId: string]: string };
+  // Plan 028, unit FX (the owner's D-fix-triads, 2026-12-10): the table the statement card and the triad poser read
+  // with triads=1 (a triad's signs and target are found in it). Absent (flood, the Lab face): flood's
+  // FLOOD_TRIAD_STATEMENTS, exactly as before. Evolution Readiness sets its own statements.
+  // Each row carries its node kind (the triad poser reads it).
+  readonly triadTable?: readonly (CurriculumStatement & { readonly nodeKind: string })[];
 }
 
 // K1: the curriculum's pages (ids in the curriculum's order).

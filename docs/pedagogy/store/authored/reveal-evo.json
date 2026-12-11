@@ -67,15 +67,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p1",
-     "offers": "all"
-    },
-    {
-     "page": "a1p2",
-     "offers": "all"
-    },
-    {
      "page": "a1p3",
+     "offers": "all"
+    },
+    {
+     "page": "a1p4",
      "offers": "all"
     }
    ],
@@ -98,6 +94,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-001: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-001"
    }
   },
   {
@@ -131,15 +133,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p1",
+     "page": "a1p3",
      "offers": "all"
     },
     {
-     "page": "a1p2",
-     "offers": "all"
-    },
-    {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -162,6 +160,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-002: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-002"
    }
   },
   {
@@ -194,19 +198,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p1",
-     "offers": "all"
-    },
-    {
-     "page": "a1p2",
-     "offers": "all"
-    },
-    {
      "page": "a1p3",
      "offers": "all"
     },
     {
-     "page": "a5p1",
+     "page": "a1p4",
+     "offers": "all"
+    },
+    {
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -229,6 +229,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-004: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-004"
    }
   },
   {
@@ -262,15 +268,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p2",
+     "page": "a1p4",
      "offers": "all"
     },
     {
-     "page": "a1p3",
-     "offers": "all"
-    },
-    {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -293,6 +295,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-005: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-005"
    }
   },
   {
@@ -319,15 +327,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p2",
+     "page": "a1p4",
      "offers": "all"
     },
     {
-     "page": "a1p3",
-     "offers": "all"
-    },
-    {
-     "page": "a2p1",
+     "page": "a2p2",
      "offers": "all"
     }
    ],
@@ -350,6 +354,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-006: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-006"
    }
   },
   {
@@ -376,15 +386,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p2",
+     "page": "a1p4",
      "offers": "all"
     },
     {
-     "page": "a1p3",
-     "offers": "all"
-    },
-    {
-     "page": "a2p1",
+     "page": "a2p2",
      "offers": "all"
     }
    ],
@@ -407,6 +413,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-007: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-007"
    }
   },
   {
@@ -440,15 +452,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a1p2",
+     "page": "a1p4",
      "offers": "all"
     },
     {
-     "page": "a1p3",
-     "offers": "all"
-    },
-    {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -471,6 +479,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-008: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-008"
    }
   },
   {
@@ -488,7 +502,7 @@
     },
     {
      "display": "message",
-     "what": "the winter message (a2p1 only)"
+     "what": "the winter message (a2p2 only)"
     }
    ],
    "events": [
@@ -500,25 +514,25 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p1",
+     "page": "a2p2",
      "offers": "all"
     },
     {
-     "page": "a3p1",
+     "page": "a3p5",
      "offers": "part",
      "missing": [
       "display message"
      ]
     },
     {
-     "page": "a3p2",
+     "page": "a4p2",
      "offers": "part",
      "missing": [
       "display message"
      ]
     },
     {
-     "page": "a5p2",
+     "page": "a5p4",
      "offers": "part",
      "missing": [
       "display message"
@@ -544,6 +558,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-010: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-010"
    }
   },
   {
@@ -569,15 +589,19 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p1",
-     "offers": "all"
-    },
-    {
      "page": "a2p2",
      "offers": "all"
     },
     {
+     "page": "a2p7",
+     "offers": "all"
+    },
+    {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
      "offers": "all"
     }
    ],
@@ -600,6 +624,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-011: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-011"
    }
   },
   {
@@ -625,19 +655,23 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p1",
-     "offers": "all"
-    },
-    {
      "page": "a2p2",
      "offers": "all"
     },
     {
-     "page": "a3p1",
+     "page": "a2p7",
      "offers": "all"
     },
     {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a4p2",
      "offers": "all"
     }
    ],
@@ -660,6 +694,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-012: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-012"
    }
   },
   {
@@ -685,109 +725,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
-     "offers": "all"
-    },
-    {
-     "page": "a5p1",
-     "offers": "all"
-    }
-   ],
-   "basis": {
-    "read": [
-     {
-      "kind": "reading",
-      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
-     }
-    ],
-    "minimumRuns": [
-     {
-      "kind": "reading",
-      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
-     }
-    ],
-    "availableOn": [
-     {
-      "kind": "derived",
-      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
-     }
-    ]
-   }
-  },
-  {
-   "id": "ST-E-014",
-   "layer": "events",
-   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
-   "comparison": "within-run",
-   "vary": [],
-   "hold": [],
-   "read": [
-    {
-     "display": "field",
-     "what": "the leaf sizes of the young, read with the info tool"
-    }
-   ],
-   "events": [
-    "ToolSelected",
-    "AgentInspected"
-   ],
-   "controls": [],
-   "minimumRuns": 1,
-   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
-   "availableOn": [
-    {
-     "page": "a2p2",
-     "offers": "all"
-    },
-    {
-     "page": "a3p2",
-     "offers": "all"
-    }
-   ],
-   "basis": {
-    "read": [
-     {
-      "kind": "reading",
-      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
-     }
-    ],
-    "minimumRuns": [
-     {
-      "kind": "reading",
-      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
-     }
-    ],
-    "availableOn": [
-     {
-      "kind": "derived",
-      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
-     }
-    ]
-   }
-  },
-  {
-   "id": "ST-E-015",
-   "layer": "events",
-   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
-   "comparison": "within-run",
-   "vary": [],
-   "hold": [],
-   "read": [
-    {
-     "display": "field",
-     "what": "two young of one parent that differ, read with the info tool"
-    }
-   ],
-   "events": [
-    "ToolSelected",
-    "AgentInspected"
-   ],
-   "controls": [],
-   "minimumRuns": 1,
-   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
-   "availableOn": [
-    {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
@@ -818,6 +756,138 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-013: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-013"
+   }
+  },
+  {
+   "id": "ST-E-014",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the leaf sizes of the young, read with the info tool"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p7",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-014: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-014"
+   }
+  },
+  {
+   "id": "ST-E-015",
+   "layer": "events",
+   "layerWhy": "The record's own events show it (layer 1, plan 023 D6): the model's message, or an organism inspected or carried.",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "two young of one parent that differ, read with the info tool"
+    }
+   ],
+   "events": [
+    "ToolSelected",
+    "AgentInspected"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p7",
+     "offers": "all"
+    },
+    {
+     "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a5p4",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-015: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-015"
    }
   },
   {
@@ -842,11 +912,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
      "offers": "all"
     }
    ],
@@ -869,6 +943,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-016: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-016"
    }
   },
   {
@@ -893,11 +973,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
      "offers": "all"
     }
    ],
@@ -920,6 +1004,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-017: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-017"
    }
   },
   {
@@ -945,11 +1035,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
      "page": "a3p2",
+     "offers": "all"
+    },
+    {
+     "page": "a3p5",
      "offers": "all"
     }
    ],
@@ -972,6 +1066,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-018: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-018"
    }
   },
   {
@@ -997,7 +1097,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a2p2",
+     "page": "a2p7",
      "offers": "all"
     },
     {
@@ -1005,7 +1105,11 @@
      "offers": "all"
     },
     {
-     "page": "a5p2",
+     "page": "a3p5",
+     "offers": "all"
+    },
+    {
+     "page": "a5p4",
      "offers": "all"
     }
    ],
@@ -1028,6 +1132,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-019: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-019"
    }
   },
   {
@@ -1058,11 +1168,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a3p2",
+     "page": "a3p5",
      "offers": "all"
     },
     {
-     "page": "a5p2",
+     "page": "a5p4",
      "offers": "all"
     }
    ],
@@ -1085,6 +1195,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-020: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-020"
    }
   },
   {
@@ -1125,15 +1241,8 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a4p1",
+     "page": "a4p3",
      "offers": "all"
-    },
-    {
-     "page": "a4p2",
-     "offers": "part",
-     "missing": [
-      "display message"
-     ]
     }
    ],
    "basis": {
@@ -1155,6 +1264,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-021: approve — the owner's page row AP-CL-ST-E-021 (round 2, 2026-12-11)",
+    "row": "CL-ST-E-021"
    }
   },
   {
@@ -1185,11 +1300,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a4p1",
-     "offers": "all"
-    },
-    {
-     "page": "a4p2",
+     "page": "a4p3",
      "offers": "all"
     }
    ],
@@ -1212,6 +1323,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-022: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-022"
    }
   },
   {
@@ -1241,11 +1358,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a4p1",
-     "offers": "all"
-    },
-    {
-     "page": "a4p2",
+     "page": "a4p3",
      "offers": "all"
     }
    ],
@@ -1268,6 +1381,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-023: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-023"
    }
   },
   {
@@ -1300,19 +1419,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a4p1",
+     "page": "a4p3",
      "offers": "all"
     },
     {
-     "page": "a4p2",
+     "page": "a8p4",
      "offers": "all"
     },
     {
-     "page": "a8p1",
-     "offers": "all"
-    },
-    {
-     "page": "a9p2",
+     "page": "a9p5",
      "offers": "all"
     }
    ],
@@ -1335,6 +1450,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-024: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-024"
    }
   },
   {
@@ -1360,7 +1481,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     }
    ],
@@ -1383,6 +1504,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-026: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-026"
    }
   },
   {
@@ -1408,11 +1535,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a5p1",
+     "page": "a5p2",
      "offers": "all"
     },
     {
-     "page": "a5p2",
+     "page": "a5p4",
      "offers": "all"
     }
    ],
@@ -1435,6 +1562,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-027: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-027"
    }
   },
   {
@@ -1466,7 +1599,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p1",
+     "page": "a6p2",
      "offers": "all"
     }
    ],
@@ -1492,7 +1625,13 @@
    },
    "flags": [
     "model-mechanism-differs"
-   ]
+   ],
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-028: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-028"
+   }
   },
   {
    "id": "ST-E-029",
@@ -1518,11 +1657,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p1",
+     "page": "a6p2",
      "offers": "all"
     },
     {
-     "page": "a6p2",
+     "page": "a6p4",
      "offers": "all"
     }
    ],
@@ -1545,6 +1684,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-029: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-029"
    }
   },
   {
@@ -1578,11 +1723,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p1",
+     "page": "a6p2",
      "offers": "all"
     },
     {
-     "page": "a6p2",
+     "page": "a6p4",
      "offers": "all"
     }
    ],
@@ -1605,6 +1750,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-030: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-030"
    }
   },
   {
@@ -1634,7 +1785,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p2",
+     "page": "a6p4",
      "offers": "all"
     }
    ],
@@ -1657,6 +1808,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-031: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-031"
    }
   },
   {
@@ -1688,7 +1845,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a6p2",
+     "page": "a6p4",
      "offers": "all"
     }
    ],
@@ -1711,6 +1868,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-032: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-032"
    }
   },
   {
@@ -1761,7 +1924,7 @@
    "minimumRunsReason": "Two runs with different rain make the comparison (any two of the three amounts: two runs in different groups of compare pair).",
    "availableOn": [
     {
-     "page": "a7p1",
+     "page": "a7p3",
      "offers": "all"
     }
    ],
@@ -1790,6 +1953,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-033: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-033"
    }
   },
   {
@@ -1830,7 +1999,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a7p1",
+     "page": "a7p3",
      "offers": "all"
     }
    ],
@@ -1859,6 +2028,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-034: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-034"
    }
   },
   {
@@ -1884,11 +2059,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a7p1",
+     "page": "a7p3",
      "offers": "all"
     },
     {
-     "page": "a7p2",
+     "page": "a7p5",
      "offers": "all"
     }
    ],
@@ -1911,6 +2086,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-035: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-035"
    }
   },
   {
@@ -1936,7 +2117,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a7p2",
+     "page": "a7p5",
      "offers": "all"
     }
    ],
@@ -1959,6 +2140,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-036: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-036"
    }
   },
   {
@@ -1984,7 +2171,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a7p2",
+     "page": "a7p5",
      "offers": "all"
     }
    ],
@@ -2007,6 +2194,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-037: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-037"
    }
   },
   {
@@ -2031,11 +2224,11 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a8p1",
+     "page": "a8p4",
      "offers": "all"
     },
     {
-     "page": "a8p2",
+     "page": "a8p6",
      "offers": "all"
     }
    ],
@@ -2058,6 +2251,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-038: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-038"
    }
   },
   {
@@ -2100,7 +2299,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a8p1",
+     "page": "a8p4",
      "offers": "all"
     }
    ],
@@ -2129,6 +2328,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-039: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-039"
    }
   },
   {
@@ -2169,7 +2374,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a8p2",
+     "page": "a8p6",
      "offers": "all"
     }
    ],
@@ -2198,6 +2403,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-040: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-040"
    }
   },
   {
@@ -2223,7 +2434,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p1",
+     "page": "a9p4",
      "offers": "all"
     }
    ],
@@ -2249,7 +2460,13 @@
    },
    "flags": [
     "model-mechanism-differs"
-   ]
+   ],
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-042: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-042"
+   }
   },
   {
    "id": "ST-E-043",
@@ -2274,7 +2491,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p1",
+     "page": "a9p4",
      "offers": "all"
     }
    ],
@@ -2300,7 +2517,13 @@
    },
    "flags": [
     "model-mechanism-differs"
-   ]
+   ],
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-043: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-043"
+   }
   },
   {
    "id": "ST-E-045",
@@ -2325,7 +2548,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p2",
+     "page": "a9p5",
      "offers": "all"
     }
    ],
@@ -2351,7 +2574,13 @@
    },
    "flags": [
     "model-mechanism-differs"
-   ]
+   ],
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-045: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-045"
+   }
   },
   {
    "id": "ST-E-046",
@@ -2384,7 +2613,7 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p2",
+     "page": "a9p5",
      "offers": "all"
     }
    ],
@@ -2410,7 +2639,13 @@
    },
    "flags": [
     "model-mechanism-differs"
-   ]
+   ],
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-046: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-046"
+   }
   },
   {
    "id": "ST-E-047",
@@ -2441,11 +2676,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a10p1",
+     "page": "a10p5",
      "offers": "all"
     },
     {
-     "page": "a10p2",
+     "page": "a10p8",
+     "offers": "all"
+    },
+    {
+     "page": "a10p9",
      "offers": "all"
     }
    ],
@@ -2471,7 +2710,13 @@
    },
    "flags": [
     "model-mechanism-differs"
-   ]
+   ],
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-047: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-047"
+   }
   },
   {
    "id": "ST-E-048",
@@ -2501,15 +2746,19 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a9p2",
+     "page": "a9p5",
      "offers": "all"
     },
     {
-     "page": "a10p1",
+     "page": "a10p5",
      "offers": "all"
     },
     {
-     "page": "a10p2",
+     "page": "a10p8",
+     "offers": "all"
+    },
+    {
+     "page": "a10p9",
      "offers": "all"
     }
    ],
@@ -2532,6 +2781,12 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-048: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-048"
    }
   },
   {
@@ -2574,11 +2829,15 @@
    "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
    "availableOn": [
     {
-     "page": "a10p1",
+     "page": "a10p5",
      "offers": "all"
     },
     {
-     "page": "a10p2",
+     "page": "a10p8",
+     "offers": "all"
+    },
+    {
+     "page": "a10p9",
      "offers": "all"
     }
    ],
@@ -2607,6 +2866,70 @@
       "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
      }
     ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-049: approve (approved with the section) (2026-12-10)",
+    "row": "CL-ST-E-049"
+   }
+  },
+  {
+   "id": "ST-E-051",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the plants before and after winter: none of last year's plants stands after the snow, and the plants of spring start small",
+     "outcome": "population"
+    },
+    {
+     "display": "message",
+     "what": "the winter message (a2p2)"
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "MessageShown"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   },
+   "reviewed_by_owner": true,
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row CL-ST-E-051: approve — the owner's page row AP-CL-ST-E-051 (round 2, 2026-12-11)",
+    "row": "CL-ST-E-051"
    }
   }
  ]

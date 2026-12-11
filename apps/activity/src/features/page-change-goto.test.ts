@@ -92,3 +92,47 @@ describe("changeTo: the same change to any other page", () => {
     expect(new URL(window.location.href).searchParams.get("page")).toBe("a2p1");
   });
 });
+
+// Plan 025 round 6, SB-link-quiet (unit SB-H; the owner's best guess "disable the link while a page change is not
+// allowed"): `canChangeTo(page)` is `changeTo`'s own check, without the change; `onUpdate` tells a listener each time
+// the control looks again (a record entry, the new page loaded, a change made).
+describe("canChangeTo and onUpdate: the storyboard link's quiet", () => {
+  const settle = (): Promise<void> => new Promise<void>((r) => queueMicrotask(r));
+  it("false while a run is open, true again when it ends; the listener is told at each entry; nothing written", async () => {
+    const { record, control } = load(floodAdapter, "a2p6", "?nextpage=1");
+    let told = 0;
+    const off = control!.onUpdate(() => void told++);
+    expect(control!.canChangeTo("a2p1")).toBe(true);
+    expect(control!.canChangeTo("a2p6")).toBe(false);
+    expect(control!.canChangeTo("no-such-page")).toBe(false);
+    const n = record.entries().length;
+    record.appendStreamEvent({ name: "SimulationStarted", data: {}, at: clock });
+    await settle();
+    expect(told).toBe(1);
+    expect(control!.canChangeTo("a2p1")).toBe(false);
+    expect(control!.changeTo("a2p1")).toBe(false);
+    record.appendStreamEvent({ name: "SimulationEnded", data: { reason: "ByItself" }, at: clock });
+    await settle();
+    expect(told).toBe(2);
+    expect(control!.canChangeTo("a2p1")).toBe(true);
+    expect(record.entries()).toHaveLength(n + 2);
+    expect(reloads).toBe(0);
+    off();
+    record.appendStreamEvent({ name: "SimulationStarted", data: {}, at: clock });
+    await settle();
+    expect(told).toBe(2);
+  });
+  it("false while the statement card waits for an answer; true once answered; false while the change loads", () => {
+    let shown: { answered: boolean; mode: string } | null = { answered: false, mode: "ask" };
+    const card = { shown: () => shown, close: () => undefined };
+    const record = createRecord({ store: storeFor(FLOOD), now: () => (clock += 1000), sessionId: `s-${clock}` });
+    record.setRung("a2p6");
+    const ctx = { sim: floodAdapter, surface: { thinking, root }, frame, debug: {} };
+    const control = mountPageChange(ctx as never, record, card as never, "?nextpage=1", undefined, () => void reloads++)!;
+    expect(control.canChangeTo("a2p1")).toBe(false);
+    shown = { answered: true, mode: "ask" };
+    expect(control.canChangeTo("a2p1")).toBe(true);
+    expect(control.changeTo("a2p1")).toBe(true);
+    expect(control.canChangeTo("a2p6")).toBe(false);
+  });
+});

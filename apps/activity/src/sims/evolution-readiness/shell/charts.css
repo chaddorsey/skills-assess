@@ -85,3 +85,24 @@
   stroke: var(--er-white, #ffffff);
   stroke-width: 1;
 }
+
+/* Plan 028, unit GR: Hazbot's highlight, a halo UNDER the marked series' own marks, in the series' own colour
+   (charts.js sets `stroke: var(<token>)` or `fill: var(<token>)` on each halo). Wide and pale for a line; a pale
+   block 4 px wider than the bar on each side and 4 px above it for a bar. */
+.er-chart .er-halo {
+  pointer-events: none;
+}
+
+.er-chart .er-halo-line {
+  fill: none;
+  stroke-width: 12;
+  stroke-opacity: 0.35;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.er-chart .er-halo-bar {
+  stroke: none;
+  fill-opacity: 0.35;
+  shape-rendering: crispEdges;
+}

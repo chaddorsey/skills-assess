@@ -1,0 +1,49 @@
+{
+  "_about": "Plan 023, unit EC7 (decision D6, layer 2): states of the model read during the stream beside this file, in plan 022 K10's documented shape (window.hazbotRun.modelState(): {model, date, season, running, counts: {<species>: {total, by: {<trait>: {<value>: n}}}}, settings}). SYNTHETIC: plan 022 ER3 (the state hook and how a state enters the record) was not committed when this was written. `after` is the 0-based index of the stream line after which the state was read. streams.test.ts checks every state reads (facts/state-read.ts) and every index is in the stream.",
+  "stream": "a2p2-winter-and-seeds.jsonl",
+  "states": [
+    {
+      "after": 4,
+      "state": {
+        "model": "field-three-plants-breed-true",
+        "date": 12,
+        "season": "spring",
+        "running": true,
+        "counts": {
+          "varied plants": {
+            "total": 3,
+            "by": {
+              "size": {
+                "1": 1,
+                "5": 1,
+                "9": 1
+              }
+            }
+          }
+        },
+        "settings": {}
+      }
+    },
+    {
+      "after": 7,
+      "state": {
+        "model": "field-three-plants-breed-true",
+        "date": 1450,
+        "season": "summer",
+        "running": false,
+        "counts": {
+          "varied plants": {
+            "total": 21,
+            "by": {
+              "size": {
+                "1": 14,
+                "9": 7
+              }
+            }
+          }
+        },
+        "settings": {}
+      }
+    }
+  ]
+}

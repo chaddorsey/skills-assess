@@ -11,6 +11,9 @@
 //  - after 5 s of running (the student presses Play, then Pause), `bridge.graph.read()` has the series
 //    `white-rabbits` and `brown-rabbits` (zone = place in the vocabulary's graphSeries, from 1) with >= 1 point each;
 //  - an `openGraph` action is refused and recorded `action-rejected`, naming graphControl;
+//    Plan 028, unit GR (named edit; the owner's D-graph = yes reverses K11): `openGraph` now succeeds pressing nothing
+//    (this page's chart is always shown), and the graph action refused here is `setGraphRange` (no Evolution Readiness
+//    chart has a range control), recorded `action-rejected` naming the page. ec-graph.spec.ts covers the rest;
 //  - nothing in the simulation is pressed by Hazbot: the record gains no `student-event` while the script runs, and
 //    none is ever `actor: "hazbot"`.
 // The student's two presses (Play, Pause) come before the script, as a student's would. The one fixed duration is the
@@ -83,7 +86,7 @@ async function settledHands(page: Page): Promise<{ handL: Point; handR: Point }>
   return hz;
 }
 
-test(`${MODEL}: ring and point at play, reset, add-rabbits; point at the field; read the graph; openGraph refused; nothing pressed`, async ({ page }) => {
+test(`${MODEL}: ring and point at play, reset, add-rabbits; point at the field; read the graph; openGraph succeeds, setGraphRange refused; nothing pressed`, async ({ page }) => {
   test.setTimeout(600_000);
   await boot(page);
   const sim = page.frameLocator(SIM);
@@ -159,14 +162,17 @@ test(`${MODEL}: ring and point at play, reset, add-rabbits; point at the field; 
   expect.soft(pointField.completed, "pointAt region field completed").toMatchObject({ ok: true });
   await dispatch(page, { type: "goHome" });
 
-  // A graph control action: refused (no graphControl, plan 022 K11), recorded action-rejected.
+  // Plan 028, unit GR (named edit; was: openGraph refused, the rejection naming graphControl, plan 022 K11): openGraph
+  // succeeds and presses nothing (the chart is always shown); setGraphRange is refused, naming the page.
   const open = await dispatch(page, { type: "openGraph" });
   const outcome = open.accepted?.ok ? open.completed : open.accepted;
-  expect(outcome?.ok, "openGraph refused").toBe(false);
+  expect(outcome?.ok, "openGraph succeeds").toBe(true);
+  const range = await dispatch(page, { type: "setGraphRange", range: "all" });
+  expect(range.accepted?.ok, "setGraphRange refused").toBe(false);
   await expect.poll(async () => (await record(page)).filter((e) => e.kind === "action-rejected").length, { timeout: ACTION_MS }).toBeGreaterThan(rejectedBefore);
   const rejected = (await record(page)).filter((e) => e.kind === "action-rejected").slice(rejectedBefore);
   console.log("ER4-REJECTED", JSON.stringify(rejected.map((e) => ({ code: e.code, reason: e.reason, action: e.action }))));
-  expect(rejected.some((e) => /graphControl/.test(String(e.reason))), "the rejection names graphControl").toBe(true);
+  expect(rejected.some((e) => new RegExp(`setGraphRange is refused: on the page "${MODEL}"`).test(String(e.reason))), "the rejection names the page").toBe(true);
 
   // Hazbot pressed nothing.
   const events = await studentEvents(page);

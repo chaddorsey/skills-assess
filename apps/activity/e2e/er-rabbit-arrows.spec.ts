@@ -1,6 +1,6 @@
 // 2026-12-10 (patch 0004-rabbit-arrow-move.patch, at the owner's word): in the two steered rabbit models an arrow press
 // during a run moves the rabbit and raises no error box. Before the patch the handler called the library's move() with
-// no speed, the library threw "invalid speed", and its error box covered the controls (seen on a6p1).
+// no speed, the library threw "invalid speed", and its error box covered the controls (seen on a6p2).
 //
 // The frame is loaded in the minimal host page er-seeded.spec.ts uses (the reason is in that file's header).
 import type { Frame, Page } from "@playwright/test";

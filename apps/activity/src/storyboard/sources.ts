@@ -67,6 +67,11 @@ export interface StorySourcesOptions {
   // change does (features/page-change.ts `changeTo`); false when refused. Absent: no page can be gone to, and no card
   // offers the link.
   readonly goToPage?: (page: string) => boolean;
+  // Plan 025 round 6, SB-link-quiet (unit SB-H): whether the page change would be allowed now (features/page-change.ts
+  // `canChangeTo`, the check `changeTo` makes: no run open, the statement card not waiting, not loading, no replay
+  // open), and the moments that may have changed it (`onUpdate`, when the Next page control itself is updated).
+  // Absent: the link is never quiet.
+  readonly pageNav?: { canChangeTo(page: string): boolean; onUpdate(listener: () => void): () => void };
 }
 
 // Plan 025 round 5, SB-replay-other (unit SB-G): what the sources add beyond types.ts `StorySources` (unchanged), for a
@@ -75,6 +80,10 @@ export interface StorySourcesOptions {
 export interface StoryPageNav {
   pageElsewhere(item: string): string | null;
   goToPage(page: string): boolean;
+  // Plan 025 round 6, SB-link-quiet (unit SB-H): whether going to `page` is allowed now (true when the sources were
+  // given no `pageNav`), and a listener for when that may have changed (returns the unsubscribe).
+  canGoToPage(page: string): boolean;
+  onPageNavUpdate(listener: () => void): () => void;
 }
 
 // Amendment 1: the seam a simulation supplies its views through. Given what the sources read of one saved item, it
@@ -471,6 +480,12 @@ export function createStorySources(o: StorySourcesOptions): StorySources & Story
     },
     goToPage(page) {
       return o.goToPage?.(page) ?? false;
+    },
+    canGoToPage(page) {
+      return o.pageNav ? o.pageNav.canChangeTo(page) : true;
+    },
+    onPageNavUpdate(listener) {
+      return o.pageNav ? o.pageNav.onUpdate(listener) : () => undefined;
     },
     subscribe(fn) {
       listeners.add(fn);

@@ -176,7 +176,8 @@
     "ST-E-046": { "kind": "mechanism", "reason": "A because or how claim; a run plus what was seen during it, over time, bears on it. PROPOSED: assigned by the plan 023 orchestrator (Claude Fable 5.2) at EC3 under best guess BG18; unit EC5 may revise it." },
     "ST-E-047": { "kind": "whole", "reason": "A claim about the whole group or place; runs across the system, brought together, bear on it. PROPOSED: assigned by the plan 023 orchestrator (Claude Fable 5.2) at EC3 under best guess BG18; unit EC5 may revise it." },
     "ST-E-048": { "kind": "condition", "reason": "Says an outcome holds, or fails, depending on a circumstance; the same thing tried under two or more circumstances bears on it. PROPOSED: assigned by the plan 023 orchestrator (Claude Fable 5.2) at EC3 under best guess BG18; unit EC5 may revise it." },
-    "ST-E-049": { "kind": "effect", "reason": "Names one cause and what it does; a pair of runs or settings that differ in that cause bears on it. PROPOSED: assigned by the plan 023 orchestrator (Claude Fable 5.2) at EC3 under best guess BG18; unit EC5 may revise it." }
+    "ST-E-049": { "kind": "effect", "reason": "Names one cause and what it does; a pair of runs or settings that differ in that cause bears on it. PROPOSED: assigned by the plan 023 orchestrator (Claude Fable 5.2) at EC3 under best guess BG18; unit EC5 may revise it." },
+    "ST-E-051": { "kind": "mechanism", "reason": "A because or how claim; a run plus what was seen during it, over time, bears on it. Assigned by plan 028 unit AP (Claude Opus 5.5), 2026-12-10, as ST-E-010's, the claim it denies (PROP-E-R1 entered as a statement by the owner's DEC-prop-e-r1 yes)." }
   },
   "unclassified": {
     "ST-C-007": { "about": "variation", "reason": "Reads a small difference between two trials of one set-up as caused by the field." },

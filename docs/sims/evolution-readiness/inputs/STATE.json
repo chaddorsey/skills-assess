@@ -1,1 +1,1 @@
-{"state": "ABSENT", "files": [], "measured": "2026-12-09"}
+{"state": "PRESENT", "files": ["ACTIVITY-ORDER.json", "concord-activity-8221.json", "concord-activity-8222.json", "concord-activity-8228.json", "concord-activity-8234.json", "concord-activity-8248.json", "concord-activity-8249.json", "concord-activity-8250.json", "concord-activity-8254.json", "concord-activity-8255.json", "concord-activity-8256.json"], "measured": "2026-12-10"}

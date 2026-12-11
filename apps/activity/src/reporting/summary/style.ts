@@ -145,6 +145,32 @@ p.sum-headline { font-size: 22px; }
 .sum-more { margin: 22px 0 0; font-size: 17px; }
 .sum-others { list-style: none; margin: 0; padding: 0; }
 .sum-others > li { border-top: 1px dashed var(--line-strong); padding-top: 18px; margin-top: 18px; }
+/* Just now: the newest evidence. One quiet tint (the "model" purple of the dashboard, the colour of the activity's
+   evidence card), a slow pulse on the dot, and a fade once it has been looked at. */
+html { scroll-behavior: smooth; }
+.sum-just-now { margin: 0 0 20px; padding: 14px 20px 16px; border: 1px solid var(--model); border-left-width: 6px; border-radius: 4px 14px 14px 4px; background: var(--model-wash); transition: opacity 1.6s ease-in; }
+.sum-just-now .label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--model); margin-bottom: 8px; }
+.sum-just-now .label .lead { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--model); animation: sum-live 1.8s ease-in-out infinite; }
+@keyframes sum-live { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--model) 55%, transparent); } 60% { box-shadow: 0 0 0 7px transparent; } }
+.sum-just-now .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; padding: 8px 0; color: var(--ink); text-decoration: none; border-top: 1px dashed var(--line); transition: opacity 1.6s ease-in; }
+.sum-just-now .row.first { border-top: 0; }
+.sum-just-now .row .what { font-size: 17px; font-weight: 650; }
+.sum-just-now .row.first .what { font-size: 21px; font-weight: 750; }
+.sum-just-now .row .where { grid-column: 1; font-size: 14px; color: var(--muted); }
+.sum-just-now .row .go { grid-column: 2; grid-row: 1 / span 2; font-size: 14px; font-weight: 700; color: var(--model); white-space: nowrap; }
+.sum-just-now a.row:hover .what { text-decoration: underline; }
+.sum-just-now .more { margin-top: 4px; font-size: 15px; }
+.sum-just-now .more summary { cursor: pointer; color: var(--model); font-weight: 700; padding: 4px 0; }
+.sum-just-now .row.viewed { opacity: .35; }
+.sum-just-now.viewed { opacity: 0; }
+.sum-fresh { scroll-margin-top: 24px; margin: 26px 0 0; }
+.sum-fresh .sum-example { margin: 0; }
+.sum-example.fresh { border-color: var(--model); border-left-color: var(--model); background: var(--model-wash); transition: background-color 3s ease-in, border-color 3s ease-in; }
+.sum-example.fresh .tag { background: var(--model); transition: background-color 3s ease-in; }
+.sum-fresh.viewed .sum-example.fresh { background: var(--surface); border-color: var(--line); border-left-color: var(--line-strong); }
+.sum-fresh.viewed .sum-example.fresh .tag { background: var(--muted); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .live-dot { animation: none; } }
 @media (max-width: 640px) { .sum-skills { margin-left: 0; padding-left: 14px; } .sum-headline .lede { font-size: 21px; } }
 @media print { .sims, .researcher, .sum-more summary { display: none; } .sum-skill { break-inside: avoid-page; } }
 `;

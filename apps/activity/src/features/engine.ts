@@ -29,7 +29,7 @@
 // is a real button or input, in tab order, with an accessible name; what is
 // shown is also announced through a polite live region.
 import type { OpenView } from "./open-statements";
-import { draftMembersRefusal } from "./scaffold-words";
+import { draftMembersRefusal, scaffoldWording } from "./scaffold-words"; // Plan 028 SI: + scaffoldWording
 import { ENGINE_TIMING, FLOOD_CLAIM_MAP, FLOOD_FIRST_RUN_TARGET, FLOOD_PROPOSAL_TRIGGERS, WILDFIRE_TRIADS, type ClaimMap, type Curriculum, type EvidenceEntry, type PageSwitch, type SimAdapter, type Target } from "@hazbot/contracts";
 import { createEngine, type Engine, type EngineUi } from "../engine/index";
 import { WILDFIRE_STATEMENT_POLICY } from "../engine/policy/causal";
@@ -620,7 +620,17 @@ export function mountSituations(
   // Plan 019, unit G2d: rows that are not flood's mount through the common source (engine/external/rows-situations.ts)
   // with the reader their rows name (engine/external/situation-readers.ts); rows with no reader keep L8's refusal.
   if (situations !== undefined && floodSituationsOn(search) && situations.rows !== FLOOD_SITUATION_ROWS) {
-    const reader = situationsReaderFor(situations.rows);
+    // Plan 028, unit SI (was `situationsReaderFor(situations.rows)`): the reader may say the curriculum's wording rows as
+    // this page may show them (a draft only with drafts=1, marked " [draft]", the context slides' convention), and knows
+    // whether the page shows the question band. A reader that says no words (the Lab's) ignores both.
+    const wording = curriculum?.wording ?? null;
+    const reader = situationsReaderFor(situations.rows, {
+      words: (row) => {
+        const w = scaffoldWording(row, search, wording);
+        return w === null ? null : w.draft ? `${w.text} [draft]` : w.text;
+      },
+      questionBand: questionOn(search),
+    });
     if (reader === null) {
       const reason = "situations=1 is refused: this simulation's situations rows (plan 016 L8, proposed) have no page mount yet";
       ctx.debug.floodChooserRefused = reason;

@@ -1,0 +1,576 @@
+{
+ "sections": [
+  {
+   "id": "cards",
+   "title": "Resource cards (15) and the \"About this model\" note",
+   "what": "Each card is cut from a real Concord reading page, text only, in our grade-4 words; every line says whether it is verbatim or a paraphrase of the real page and where. Wired on branch er-cards as a draft member: nobody sees a card without resources=1&drafts=1. No real picture is copied; each card names a picture that would suit. Pages are named by the NEW ids (the real page numbers, a<activity>p<page>, plan 028); old ids a1p2 and a4p2 are dropped, and the new a3p2 (three-sunlight) and a10p9 (super-model-foxes-open) are added. Code and stores on branch er-cards still use the old ids; a rename script converts them later.",
+   "rows": [
+    {
+     "id": "card:shade-and-sun",
+     "text": "Plants for shade and plants for sun. Some plants, like the hosta, have big leaves and grow best in shady places. Other plants, like artemisia, have very thin leaves and grow best in sunny places.",
+     "context": "Real page A1P2. On our pages a1p3, a1p4 (after a run ends there, or a Wonder on ST-E-006, ST-E-007). Lines: 1. Some plants, like the hosta, have big leaves and grow best in shady places. [paraphrase: A1P2 \"Plants: Growing in the wild\", text] 2. Other plants, like artemisia, have very thin leaves and grow best in sunny places. [paraphrase: A1P2 \"Plants: Growing in the wild\", text] Picture that would suit (none fetched): An openly licensed photo of a hosta in shade beside one of artemisia in sun (for example from Wikimedia Commons, CC BY or CC BY-SA, credit kept). Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:passed-down",
+     "text": "Passed down from parent to young. Leaf size is passed down from a parent plant to its young. Flower color is passed down from parent to young, too.",
+     "context": "Real page A2P4. On our pages a2p2 (after a run ends there, or a Wonder on ST-E-012). Lines: 1. Leaf size is passed down from a parent plant to its young. [paraphrase: A2P4 \"Mystery plant leaves\", text] 2. Flower color is passed down from parent to young, too. [paraphrase: te:E:5348 exemplar (A2P4)] Picture that would suit (none fetched): An openly licensed photo of a parent plant beside its seedlings, the same leaf shape on both. Not fetched.",
+     "flag": "need-language: the real page names the term (\"Traits that are passed down from parent to offspring are called inherited traits\", A2P4). \"trait\" is one of plan 023's eight words that our words may use only with a gloss, so the card says \"passed down\" instead. If the gloss \"inherited trait\" (section glosses-new) is approved, the first line could read the suggested words (118 characters).",
+     "recommend": "edit",
+     "suggested": "Leaf size is passed down from a parent plant to its young. Features passed down like this are called inherited traits."
+    },
+    {
+     "id": "card:puppies",
+     "text": "Puppies from one family. When plants or animals have babies in the real world, the babies do not look exactly the same. Puppies with the same mother and father can look different from each other.",
+     "context": "Real page A2P5. On our pages a2p7 (after a run ends there, or a Wonder on ST-E-015). Lines: 1. When plants or animals have babies in the real world, the babies do not look exactly the same. [verbatim: A2P5 \"Variations: Puppies\", text] 2. Puppies with the same mother and father can look different from each other. [paraphrase: A2P5 \"Variations: Puppies\", text] Picture that would suit (none fetched): An openly licensed photo of one litter of puppies of different colours (the real page shows one; its file has no stated licence). Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:red-lettuce",
+     "text": "How red lettuce was made. Imagine a farmer who liked red lettuce. Each time a lettuce plant was red, he saved its seeds and grew them. This is how red leaf lettuce was bred.",
+     "context": "Real page A2P6. On our pages a2p7 (after a run ends there). Lines: 1. Imagine a farmer who liked red lettuce. Each time a lettuce plant was red, he saved its seeds and grew them. [paraphrase: A2P6 \"Variations: Lettuce plants\", text] 2. This is how red leaf lettuce was bred. [verbatim: A2P6 \"Variations: Lettuce plants\", text] Picture that would suit (none fetched): An openly licensed photo of red leaf lettuce beside green lettuce. Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:cactus-flytrap",
+     "text": "Leaves for dry places and wet places. A cactus lives in the sunny, dry desert. Its leaves are spines that keep it from losing water. A Venus flytrap lives in swamps with lots of bugs. Its leaves close when a bug lands on them.",
+     "context": "Real page A3P3. On our pages a3p5 (after a run ends there). Lines: 1. A cactus lives in the sunny, dry desert. Its leaves are spines that keep it from losing water. [paraphrase: A3P3 \"Adaptations: Other plants\", text] 2. A Venus flytrap lives in swamps with lots of bugs. Its leaves close when a bug lands on them. [paraphrase: A3P3 \"Adaptations: Other plants\", text] Picture that would suit (none fetched): Openly licensed photos of a cactus and of a Venus flytrap (Wikimedia Commons has both under CC licences). Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:deep-wide-roots",
+     "text": "Deep roots and wide roots. Plants in dry places, like the desert, often have deep roots that reach far down for water. Plants in wet places, like swamps, often have shallow roots that spread out.",
+     "context": "Real page A5P3. On our pages a5p2, a5p4 (after a run ends there, or a Wonder on ST-E-027). Lines: 1. Plants in dry places, like the desert, often have deep roots that reach far down for water. [paraphrase: A5P3 \"Adaptations: Roots\", text] 2. Plants in wet places, like swamps, often have shallow roots that spread out. [paraphrase: A5P3 \"Adaptations: Roots\", text] Picture that would suit (none fetched): An openly licensed drawing or photo of a desert plant's long taproot beside a wetland plant's shallow spreading roots. Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:darwins-finches",
+     "text": "Darwin's finches. Charles Darwin saw birds called finches on different islands. Their beaks had different shapes. Birds with beaks that fit the food on their island lived longer, had babies and passed on their beak shape.",
+     "context": "Real page A3P6. On our pages a3p5 (after a run ends there, or a Wonder on ST-E-020). Lines: 1. Charles Darwin saw birds called finches on different islands. Their beaks had different shapes. [paraphrase: A3P6 \"Adaptations: Animals\", text] 2. Birds with beaks that fit the food on their island lived longer, had babies and passed on their beak shape. [paraphrase: A3P6 \"Adaptations: Animals\", text] Picture that would suit (none fetched): The finch heads from Darwin's Journal of Researches (1845), public domain by age (Wikimedia Commons). Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:slow-and-fast",
+     "text": "Slow changes and fast changes. Deserts and mountains can take millions of years to form. Other changes are quick, like a river flooding after heavy rain, or people building a dam.",
+     "context": "Real page A4P1. On our pages a4p2, a4p3 (after a run ends there, or a Wonder on ST-E-021). Lines: 1. Deserts and mountains can take millions of years to form. [verbatim: A4P1 \"Introduction: Changing environments\", text] 2. Other changes are quick, like a river flooding after heavy rain, or people building a dam. [paraphrase: A4P1 \"Introduction: Changing environments\", text] Picture that would suit (none fetched): An openly licensed photo of a desert or a mountain range, and one of a river in flood. Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:dinosaurs",
+     "text": "When the dinosaurs died out. Scientists believe that a long time ago, a giant meteor hit the Earth. The Earth changed too quickly, and the dinosaurs could not live after the meteor.",
+     "context": "Real page A4P9. On our pages a4p3 (after a run ends there, or a Wonder on ST-E-021). Lines: 1. Scientists believe that a long time ago, a giant meteor hit the Earth. [paraphrase: A4P9 \"Summary\", text] 2. The Earth changed too quickly, and the dinosaurs could not live after the meteor. [paraphrase: A4P9 \"Summary\", text] Picture that would suit (none fetched): A public-domain painting of the meteor impact (NASA has published such artwork). Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:elephants-manatees",
+     "text": "Elephants and manatees are related. Did you know that elephants and manatees are related? They share a common ancestor that lived on land. Manatees even have toenails on their flippers!",
+     "context": "Real page A4P8. On our pages a4p3 (after a run ends there). Lines: 1. Did you know that elephants and manatees are related? They share a common ancestor that lived on land. [verbatim: A4P8 \"Common ancestors: Elephants and manatees\", text] 2. Manatees even have toenails on their flippers! [verbatim: A4P8 \"Common ancestors: Elephants and manatees\", text] Picture that would suit (none fetched): Openly licensed photos of an elephant's foot and a manatee's flipper with its nails (the real page pairs them). Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:living-nonliving",
+     "text": "Living and nonliving parts. A place has living parts, like plants and animals, and nonliving parts, like water and sun. Even though the sun and rain aren't alive, they affect both plants and animals.",
+     "context": "Real page A7P1. On our pages a6p4, a7p3 (after a run ends there, or a Wonder on ST-E-033). Lines: 1. A place has living parts, like plants and animals, and nonliving parts, like water and sun. [paraphrase: A7P7 \"Summary\", text (also A6P7, A7P1)] 2. Even though the sun and rain aren't alive, they affect both plants and animals. [verbatim: A7P1 \"Introduction\", text] Picture that would suit (none fetched): An openly licensed photo of animals at a waterhole (the real page shows one), so living and nonliving parts can be pointed to. Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:why-dams",
+     "text": "Why people build dams. People build dams across rivers for many reasons. For example, a dam can be used to get power from the water. Sometimes dams do more harm than good to a place, and they are removed.",
+     "context": "Real page A8P4. On our pages a8p4, a8p6 (after a run ends there, or a Wonder on ST-E-039). Lines: 1. People build dams across rivers for many reasons. For example, a dam can be used to get power from the water. [verbatim: A8P4 \"Experiment: Building a dam\", text] 2. Sometimes dams do more harm than good to a place, and they are removed. [paraphrase: A8P6 \"Experiment: Removing the dam\", text] Picture that would suit (none fetched): A public-domain photo of a hydroelectric dam (United States government photos, such as the Bureau of Reclamation's, are public domain). Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:food-energy",
+     "text": "Food and energy. Grass uses energy from the sun to make its own food. Rabbits get energy by eating grass. Hawks get energy by eating rabbits. Real places also have mushrooms and worms that break down dead plants and animals.",
+     "context": "Real page A9P2. On our pages a9p4, a9p5, a10p5, a10p8 (after a run ends there, or a Wonder on ST-E-048). Lines: 1. Grass uses energy from the sun to make its own food. [paraphrase: A9P2 \"Grassland Ecosystem\", text] 2. Rabbits get energy by eating grass. Hawks get energy by eating rabbits. [paraphrase: A9P2 \"Grassland Ecosystem\", text] 3. Real places also have mushrooms and worms that break down dead plants and animals. [paraphrase: A9P2 \"Grassland Ecosystem\", text] Picture that would suit (none fetched): A plain sun, grass, rabbit, hawk chain drawn in our own flat style from our models' art (no outside picture needed), or openly licensed photos of each. Not fetched.",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:camouflage",
+     "text": "Hiding by blending in. Fur or skin that helps an animal blend in with its surroundings is called camouflage. Rabbits also stay safe with good hearing, small holes to hide in and fast running.",
+     "context": "Real page A9P3. On our pages a9p4, a9p5 (after a run ends there, or a Wonder on ST-E-042, ST-E-043). Lines: 1. Fur or skin that helps an animal blend in with its surroundings is called camouflage. [paraphrase: A9P3 \"Predators and prey\", text] 2. Rabbits also stay safe with good hearing, small holes to hide in and fast running. [paraphrase: A9P3 \"Predators and prey\", text] Picture that would suit (none fetched): An openly licensed photo of a snowshoe hare in its white winter coat on snow. Not fetched (the real page's \"Can you find the rabbit\" photo has no stated licence).",
+     "recommend": "approve"
+    },
+    {
+     "id": "card:more-eaten-than-hunters",
+     "text": "Many more rabbits than hunters. In most balanced ecosystems, there are many more animals that get eaten than animals that hunt. When a new kind of hunter moves in, the hunters already there may have trouble finding food.",
+     "context": "Real page A10P8. On our pages a10p8 (after a run ends there). Lines: 1. In most balanced ecosystems, there are many more animals that get eaten than animals that hunt. [paraphrase: A10P8 \"The fox experiment\", text] 2. When a new kind of hunter moves in, the hunters already there may have trouble finding food. [paraphrase: A10P8 \"The fox experiment\", text] Picture that would suit (none fetched): An openly licensed photo of a red fox. Not fetched (the real page's fox is an iStock photo, which must not be used).",
+     "flag": "real-text conflict: the card says \"balanced ecosystems\", the real term (A10P2, A10P8, te:E:5932). Our ST-E-047 (FALSE) is \"A field keeps itself in balance, so no kind of animal there dies out.\" Read together a student might take the card as backing ST-E-047. \"ecosystems\" also has no gloss yet (see glosses-new).",
+     "recommend": "approve"
+    },
+    {
+     "id": "note:about-model",
+     "text": "About this model These models show plants and animals in a field. Some things are left out or made simple: No mushrooms or worms break down the dead plants and animals. A plant here needs only one parent to make seeds. Leaf size means how big the leaves are, not how many leaves a plant has. When only about three rabbits, hawks or foxes are left, that kind dies out. Chance plays a part, so two runs can turn out differently.",
+     "context": "The note the resource tray always holds (features/resources.ts needs one). Lines from the Teacher Edition and the two teacher guides: intro [paraphrase: A10P1 \"Introduction\", text]; no-decomposers [paraphrase: A9P2 \"Grassland Ecosystem\", text]; one-parent [paraphrase: Guide to Mystery Plants, \"Mystery Plant Life Cycle\"]; leaf-size [paraphrase: Guide to Mystery Plants, \"Leaf Size\"]; few-left [paraphrase: Guide to the Virtual Ecosystem, \"Reproduction\", \"Hawks\", \"Foxes\"]; chance [paraphrase: te:E:5936 teacherTip (A10P4)].",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "glosses-new",
+   "title": "Twelve vocabulary glosses",
+   "what": "One short definition per word, a close paraphrase of the real page that first teaches it. Authored only (docs/pedagogy/store/authored/glosses-evo.proposed-2026-12-10.json); not wired: the gloss generator and the gloss feature need shared-code changes first. Pages are named by the NEW ids (the real page numbers, a<activity>p<page>, plan 028); old ids a1p2 and a4p2 are dropped, and the new a3p2 (three-sunlight) and a10p9 (super-model-foxes-open) are added. Code and stores on branch er-cards still use the old ids; a rename script converts them later.",
+   "rows": [
+    {
+     "id": "gloss:inherited-trait",
+     "text": "Inherited trait: a feature, like leaf size, that is passed down from a parent to its young.",
+     "context": "Real words (A2P4 \"Mystery plant leaves\", text): \"Leaf size is a trait that is passed from a parent to its offspring. Traits that are passed down from parent to offspring are called inherited traits.\" Taught on real pages A2P4, A8P2 (\"Inherited traits are the features of animals that are passed down from parents to children.\"); first on our page a2p2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:variation",
+     "text": "Variation: the differences between living things of one kind, like young that do not look just like their parents.",
+     "context": "Real words (A2P6 \"Variations: Lettuce plants\", text): \"In the real world, plant offspring are not much different from puppies -- the offspring don't always look the same as their parents. These differences are called variations.\" Taught on real pages A2P5, A2P6, A2P7, A3P1, A7P2, A7P4; first on our page a2p7.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:adaptation",
+     "text": "Adaptation: a trait that a kind of plant or animal has that helps it live in its place, like the spines of a cactus.",
+     "context": "Real words (A3P3 \"Adaptations: Other plants\" and A9P3 \"Predators and prey\", text): \"Most prey animals have adaptations that help protect them from predators.\" Taught on real pages A1P1, A3P3, A3P4, A3P6, A5P3, A9P3, A9P5; first on our page a3p5, a5p2, a9p4.",
+     "flag": "DEC-bg8: defined as a trait of a kind of plant or animal, never one plant changing. Check this is the sense you want students to carry.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:ecosystem",
+     "text": "Ecosystem: a place where plants and animals live together, with nonliving parts like sun, rain and water.",
+     "context": "Real words (A6P1 \"Introduction: What is an ecosystem?\" and A7P1 \"Introduction\", text): \"An ecosystem is a place where plants and animals live together in the same environment.\" Taught on real pages A6P1, A6P7, A7P1, A9P2; first on our page a6p2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:competition",
+     "text": "Competition: when living things need the same food and there is not enough for all of them.",
+     "context": "Real words (A6P4 \"Competition for resources\" and A6P5 \"Limited resources\", text): \"Although you didn't see any rabbits fighting, they did have to compete for the same plants. When there is a limited number of plants for the rabbits to eat, not all rabbits will survive.\" Taught on real pages A6P3, A6P4, A6P5, A6P6, A6P7; first on our page a6p4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:producer",
+     "text": "Producer: a living thing, like grass, that makes its own food using energy from the sun.",
+     "context": "Real words (A9P2 \"Grassland Ecosystem\", text): \"In the Virtual Ecosystem, grass is the producer, which means it makes its own food by using energy from the sun.\" Taught on real pages A9P2, A10P3; first on our page a9p4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:consumer",
+     "text": "Consumer: an animal, like a rabbit or a hawk, that eats other living things for energy.",
+     "context": "Real words (A9P2 \"Grassland Ecosystem\", text): \"Animals are called consumers because they consume or eat other things for energy.\" Taught on real pages A9P2; first on our page a9p4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:camouflage",
+     "text": "Camouflage: fur or skin that helps an animal blend in with its place, like a white rabbit on snow.",
+     "context": "Real words (A9P3 \"Predators and prey\", text): \"When animals have fur or skin that helps them blend in with their environment, that is called camouflage or protective coloration.\" Taught on real pages A9P3, A9P5; first on our page a9p4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:natural-selection",
+     "text": "Natural selection: living things with a helpful trait live through a change and have more young, so the trait spreads.",
+     "context": "Real words (A8P5 \"Who Survived?\", text (also A8P3)): \"When one type of rabbit has a trait that makes it able to survive an environmental change better than others in a population, that is an advantage. The rabbits with an advantage will live and be able to have more babies. That is natural selection.\" Taught on real pages A8P3, A8P5, A8P8; first on our page a8p4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:common-ancestor",
+     "text": "Common ancestor: an older kind of living thing that two newer kinds both came from.",
+     "context": "Real words (A4P7 \"Common ancestors: Mystery Plants\" and A4P8, text): \"The medium leaf plant went extinct, but it is the common ancestor of the two new plants.\" Taught on real pages A4P7, A4P8; first on our page a4p3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:extinction",
+     "text": "Extinction: when a kind of plant or animal dies out, so that none of that kind is left.",
+     "context": "Real words (A4P1 \"Introduction: Changing environments\", text): \"Sometimes a species will die out, or go extinct, when the environment changes too rapidly.\" Taught on real pages A4P1, A4P4, A4P5, A4P7, A4P9; first on our page a4p3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gloss:hypothesis",
+     "text": "Hypothesis: a guess about how the world works, which you can test.",
+     "context": "Real words (A10P1 \"Introduction\", text (also A10P3, A10P4, A10P7)): \"Scientists start experiments by making a hypothesis, which is a guess about how the world works.\" Taught on real pages A10P1, A10P3, A10P4, A10P7; first on our page a10p5.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "learning-new",
+   "title": "Learning points rebuilt from the real curriculum (the replacement)",
+   "what": "The 11 real big ideas (34 bullets, verbatim), how each current learning point maps to them, the nine gap points, and which points each of the 21 pages serves. Written as the replacement in docs/pedagogy/store/authored/lesson-evolution-readiness.proposed-2026-12-10.json; nothing feeds a generator until a later unit swaps it in. Pages are named by the NEW ids (the real page numbers, a<activity>p<page>, plan 028); old ids a1p2 and a4p2 are dropped, and the new a3p2 (three-sunlight) and a10p9 (super-model-foxes-open) are added. Code and stores on branch er-cards still use the old ids; a rename script converts them later.",
+   "rows": [
+    {
+     "id": "bigidea:BI1",
+     "text": "Big Idea 1: Basic Needs of Organisms. Plants and animals need air and water; plants also need light and nutrients; animals also need food and shelter. | Different species have different preferred conditions for growth.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI1.1 (R6, R7, R9); BI1.2 (R1, R2, R5, R9). Served by: BI1.1: LP-E-C1, LP-E-C11; BI1.2: LP-E-C3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI2",
+     "text": "Big Idea 2: Life Cycle - Birth and Death Cycle. Organisms are born, live, and die. | Some members of the same species can survive (a specific event) even though every individual in the group eventually dies. | There are several stages of the plant life cycle: seed, seedling, growing plant, flower, pollination, seedpod, seed dispersal. | Plants make many seeds, most of which do not survive, which is equivalent to saying that many more organisms die than survive. | All organisms have a finite lifetime and populations (interbreeding groups of organisms) will survive only if their constituent organisms have enough offspring over time to compensate for the number of deaths. | The behavior of populations can be extrapolated from the behavior of individual organisms.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI2.1 (R2, R5); BI2.2 (none); BI2.3 (R2, R5); BI2.4 (none); BI2.5 (none); BI2.6 (none). Served by: BI2.1: LP-E-C5; BI2.2: LP-E-C9; BI2.3: LP-E-C5; BI2.4: LP-E-C21; BI2.5: LP-E-C5; BI2.6: nothing.",
+     "flag": "No learning point serves BI2.6 (in no computer lesson plan; our dropped LP-E-P2 sits in tension with it). Add a point for it, or leave it to the off-screen lessons.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI3",
+     "text": "Big Idea 3: Organisms and Their Environment. An organism thrives in specific environments that match its specific needs. | Selection based on water or sunlight would lead a population (not an individual) of plants to migrate from one area to another.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI3.1 (R1, R2, R3, R4, R5, R7); BI3.2 (R3, R4, R5). Served by: BI3.1: LP-E-C2; BI3.2: LP-E-C8.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI4",
+     "text": "Big Idea 4: Classification of Organisms. Plants and animals can be classified into species and other types of groups based on the characteristics they share.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI4.1 (none). Served by: BI4.1: LP-E-C16.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI5",
+     "text": "Big Idea 5: Interspecific Differences. There are differences between species.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI5.1 (R4, R10). Served by: BI5.1: LP-E-C3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI6",
+     "text": "Big Idea 6: Interactions Between Species. Organisms with similar needs compete with one another for resources. | Animals obtain energy and resources by eating other animals and plants (food web). | An ecosystem is a collection of interacting organisms, as well as their physical environment. | Other plants and animals, as well as the environment, can affect the survivability of plants and animals.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI6.1 (R6, R10); BI6.2 (R7, R8, R9, R10); BI6.3 (R7, R8, R9, R10); BI6.4 (R4, R7, R8, R9, R10). Served by: BI6.1: LP-E-C11; BI6.2: LP-E-C22; BI6.3: LP-E-C13, LP-E-C15, LP-E-C23; BI6.4: LP-E-C12, LP-E-C13, LP-E-C15.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI7",
+     "text": "Big Idea 7: Intra-specific differences. Individuals of the same species may differ. | Not all offspring from the same parents look alike, even with respect to inherited traits. | Purposeful selection of certain traits over many generations can result in substantial changes in the physical characteristics of organisms in a population.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI7.1 (R2, R3, R4, R5, R8, R9); BI7.2 (R2, R3, R4, R5, R8, R9); BI7.3 (none). Served by: BI7.1: LP-E-C7; BI7.2: LP-E-C7; BI7.3: LP-E-C17.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI8",
+     "text": "Big Idea 8: Adaptation/Evolution. Species are adapted to their environments and species adapt to changes in their environment. If the environment changes only certain species survive. | Organisms with traits best suited to their environment have better chances of survival. | Species adapt to changes in their environment. | Those organisms carrying traits that are better suited for a particular environment will have more offspring. | Selection pressure can lead to a change in the characteristics of a population. | Adaptation requires both variability and selection pressure. | Organisms have different needs, thus some physical traits help it to survive in a given environment. | It may be possible to reason backward from traits to environment – e.g., “What is the utility of <trait>? What environment is this organism adapted for?”",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI8.1 (R2, R3, R8, R9); BI8.2 (R2, R3, R4, R5, R8, R9); BI8.3 (none); BI8.4 (R8, R9); BI8.5 (R4, R8, R9); BI8.6 (R8); BI8.7 (R9); BI8.8 (R9). Served by: BI8.1: LP-E-C10; BI8.2: LP-E-C9, LP-E-C14; BI8.3: LP-E-C10; BI8.4: LP-E-C9, LP-E-C14; BI8.5: LP-E-C9; BI8.6: LP-E-C9; BI8.7: LP-E-C3, LP-E-C12; BI8.8: LP-E-R2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI9",
+     "text": "Big Idea 9: Heritability of Traits. Offspring inherit some, but not all, of their traits from their parents. | Some traits are inherited; some are not.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI9.1 (R2, R3, R8); BI9.2 (R2, R3, R8). Served by: BI9.1: LP-E-C6; BI9.2: LP-E-C18.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI10",
+     "text": "Big Idea 10: Reproduction. Organisms have offspring. | Without reproduction, a plant or animal species cannot continue. | Only members of the same species can have viable fertile offspring.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI10.1 (R2, R3, R10); BI10.2 (R2, R3, R10); BI10.3 (none). Served by: BI10.1: LP-E-C5; BI10.2: LP-E-C5; BI10.3: LP-E-C19.",
+     "recommend": "approve"
+    },
+    {
+     "id": "bigidea:BI11",
+     "text": "Big Idea 11: Descent with modification. Species evolve from common ancestors. | Different species could arise from one species if different groups had different selection pressures.",
+     "context": "Verbatim from the Big Ideas document. Bullets taught in a computer lesson plan: BI11.1 (R3, R4); BI11.2 (R3, R4). Served by: BI11.1: LP-E-C20; BI11.2: LP-E-C20.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C1",
+     "text": "Living things need certain things from the place they live, such as light, water or food, to grow and to stay alive.",
+     "context": "KEPT. Serves BI1.1. Big idea 1, bullet 1, in our words. Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 1, bullet 1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C2",
+     "text": "Places differ in light, water and food, and a living thing grows well only where the place gives what it needs.",
+     "context": "KEPT. Serves BI3.1. Big idea 3, bullet 1, in our words. Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 3, bullet 1.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C3",
+     "text": "Different kinds of plants and animals need different things, so a kind that grows well in one place may do badly in another.",
+     "context": "KEPT. Serves BI1.2, BI5.1, BI8.7. Big idea 1 bullet 2, big idea 5 and big idea 8 bullet 7. Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 1, bullet 2; Big Idea 5, bullet 1; Big Idea 8, bullet 7.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C4",
+     "text": "A feature that cannot be seen from outside, such as a plant's roots, can decide where the plant can live.",
+     "context": "KEPT. Serves no big-idea bullet. No big-idea bullet says it, but it is R5's own discovery question (te:E:6317, \"Are there ways that plants or animals can be different that you cannot easily see?\") and A5P5 (\"At other times, you study things you can't see directly, like the roots\"). Source: docs/pedagogy/evolution-readiness/TEACHER-EDITION.md, te:E:6317 (R5, the discovery question).",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C5",
+     "text": "Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young.",
+     "context": "REWORDED. Serves BI2.1, BI2.3, BI2.5, BI10.1, BI10.2. Adds the life-cycle stages the real A2P3 names (\"Seed\", \"Seedling\", \"Adult Plant\", \"Flower\", \"New Seeds\"; big idea 2, bullet 3). Was: \"Plants and animals are born, grow, have young and die, and a kind lasts in a place only through its young.\" Source: docs/pedagogy/evolution-readiness/PAGES.md, A2P3 \"Mystery plant life cycle\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C6",
+     "text": "Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.",
+     "context": "REWORDED. Serves BI9.1. Names what is inherited, as A2P4 and te:E:5348 do (big idea 9, bullet 1). Was: \"Young are mostly like their parents.\" Source: docs/pedagogy/evolution-readiness/PAGES.md, A2P4 \"Mystery plant leaves\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C7",
+     "text": "Living things of one kind are not all the same, and a few young differ a little from their parents.",
+     "context": "KEPT. Serves BI7.1, BI7.2. Big idea 7, bullets 1 and 2. Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 7, bullet 1; Big Idea 7, bullet 2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C8",
+     "text": "One plant or animal keeps the build it was born with all its life; it is the group, over many generations, that changes.",
+     "context": "KEPT. Serves BI3.2. Big idea 3 bullet 2 (\"a population (not an individual)\"), and the lesson plan \"Changes in the Environment\": \"individual plants do not change (or adapt) to better “fit” the environment\". Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 3, bullet 2.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C9",
+     "text": "Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.",
+     "context": "REWORDED. Serves BI2.2, BI8.2, BI8.4, BI8.5, BI8.6. Adds the real name (A8P3, A8P5: \"That is natural selection.\"). Was: \"Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed.\" Source: docs/pedagogy/evolution-readiness/PAGES.md, A8P5 \"Who Survived?\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C10",
+     "text": "A group of living things can keep up with a place that changes slowly, and can die out when the place changes fast.",
+     "context": "KEPT. Serves BI8.1, BI8.3. Big idea 8, bullets 1 and 3; A4P1 (\"Sometimes a species will die out, or go extinct, when the environment changes too rapidly. If the change is very slow, plants and animals can adapt ...\"). Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 8, bullet 1; Big Idea 8, bullet 3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C11",
+     "text": "Animals that need the same food compete for it, and when the food is limited, not all of them survive.",
+     "context": "REWORDED. Serves BI6.1, BI1.1. Uses the real unit's own framing (A6P5: \"they did have to compete for the same plants. When there is a limited number of plants for the rabbits to eat, not all rabbits will survive.\"; big idea 6, bullet 1). Was: \"An animal that cannot find enough food dies, and more animals eating the same food leave less for each.\" Source: docs/pedagogy/evolution-readiness/PAGES.md, A6P5 \"Limited resources\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C12",
+     "text": "Which variety of a living thing does well depends on the place and on the other living things there, as grass depends on rain and rabbits on grass.",
+     "context": "KEPT. Serves BI6.4, BI8.7. Big idea 6 bullet 4 and big idea 8 bullet 7. Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 6, bullet 4; Big Idea 8, bullet 7.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C13",
+     "text": "A change in one part of a place, such as its water, can pass along a chain to the plants and then to the animals that eat them.",
+     "context": "KEPT. Serves BI6.3, BI6.4. Big idea 6, bullets 3 and 4 (the chain: rain, grass, rabbits; te:E:5762 \"thinking first about rainfall and plants, then about plants and rabbits\"). Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 6, bullet 3; Big Idea 6, bullet 4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C14",
+     "text": "An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young.",
+     "context": "REWORDED. Serves BI8.2, BI8.4. Names camouflage, as A9P3 does (big idea 8, bullets 2 and 4). Was: \"An animal that is harder for a hunter to see is caught less often, so more animals like it are left to have young.\" Source: docs/pedagogy/evolution-readiness/PAGES.md, A9P3 \"Predators and prey\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-C15",
+     "text": "The kinds of living things in one place depend on each other, so adding or taking away one kind changes the numbers of the others.",
+     "context": "KEPT. Serves BI6.4, BI6.3. Big idea 6, bullet 4; te:E:5946 \"Since all organisms in an ecosystem are interconnected, removing a plant or an animal affects all the others.\" Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 6, bullet 4; Big Idea 6, bullet 3.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-R1",
+     "text": "Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it.",
+     "context": "REPLACED. Serves no big-idea bullet. No big idea names it. The nearest real teaching is R10's hypothesis (\"Scientists start experiments by making a hypothesis, which is a guess about how the world works. Scientists use computer models to test a hypothesis.\", A10P1), which could replace it. Was: \"A pattern found in tests already done can be used to predict a test not yet done, and the model can then check the prediction.\" Source: docs/pedagogy/evolution-readiness/PAGES.md, A10P1 \"Introduction\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "gap:LP-E-C16",
+     "text": "Plants and animals can be sorted into kinds, and kinds into bigger groups, by the features they share.",
+     "context": "NEW. Serves BI4.1. Fills the gap \"classification (big idea 4)\" (docs/completion/028-TE.md section 5). No computer page teaches it: the real unit teaches it off-screen (Lesson Plan \"Lego Tree of Life\"; the book of \"Life on Earth Story\"). Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 4, bullet 1.",
+     "flag": "No model page of ours (or of the real unit) shows sorting; the point would be served only by a hands-on activity we do not have.",
+     "recommend": "edit"
+    },
+    {
+     "id": "gap:LP-E-C17",
+     "text": "People can choose which plants or animals have young, and over many generations this changes what the group looks like, as with red leaf lettuce.",
+     "context": "NEW. Serves BI7.3. Fills the gap \"selective breeding (big idea 7, bullet 3)\" (docs/completion/028-TE.md section 5). Card red-lettuce on a2p2 (no model shows it). Source: docs/pedagogy/evolution-readiness/PAGES.md, A2P6 \"Variations: Lettuce plants\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "gap:LP-E-C18",
+     "text": "Some features are passed from parents to young, like flower color; others come from how a plant grew, like a floppy stem or brown leaves.",
+     "context": "NEW. Serves BI9.2. Fills the gap \"some traits are inherited, some are not (big idea 9, bullet 2)\" (docs/completion/028-TE.md section 5). A2P4's question (is the flower colour inherited?) after our a2p1; a wilted brown plant in the wrong box (a1p1) is the model's own case of a feature not passed down. Source: docs/inputs/teacher/evolution-readiness/gdoc-1BVn7_BkNNf6CWzUFEdk0hL2ypTHDN-s5s8v4S1pjh6I.txt, Lesson Plan \"Fast Plants\", the closing review (\"which features are inherited (e.g., flowers are yellow) and which features are acquired or developmental (e.g., plant is floppy or “leggy,” leaves turn brown)\").",
+     "recommend": "approve"
+    },
+    {
+     "id": "gap:LP-E-C19",
+     "text": "Only plants or animals of the same kind can have young that can have young of their own.",
+     "context": "NEW. Serves BI10.3. Fills the gap \"only the same species have fertile offspring (big idea 10, bullet 3)\" (docs/completion/028-TE.md section 5). No real page and no model teaches it (every model breeds within one kind; the Mystery Plants need one parent). Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 10, bullet 3.",
+     "flag": "Neither the real pages nor any model teaches this; it is a big-idea bullet only. Keep as a goal with nothing to serve it, or leave it out.",
+     "recommend": "edit"
+    },
+    {
+     "id": "gap:LP-E-C20",
+     "text": "Two kinds of living things can come from one older kind, their common ancestor, when groups of it live in places that change in different ways.",
+     "context": "NEW. Serves BI11.1, BI11.2. Fills the gap \"common ancestors (big idea 11)\" (docs/completion/028-TE.md section 5). The mountain pages (the middle leaf size dies out; a big-leaf and a small-leaf kind remain), with the card elephants-manatees. Source: docs/pedagogy/evolution-readiness/PAGES.md, A4P7 \"Common ancestors: Mystery Plants\" and A4P8 \"Common ancestors: Elephants and manatees\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "gap:LP-E-C21",
+     "text": "Plants make many seeds, and most of them do not grow into plants that live to make seeds of their own.",
+     "context": "NEW. Serves BI2.4. Fills the gap \"most seeds do not survive (big idea 2, bullet 4)\" (docs/completion/028-TE.md section 5). The field pages, where seeds land everywhere and only those in a fitting spot flower (A3P4 \"Mystery Plants produce lots of seeds.\"). Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 2, bullet 4.",
+     "recommend": "approve"
+    },
+    {
+     "id": "gap:LP-E-C22",
+     "text": "Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals.",
+     "context": "NEW. Serves BI6.2. Fills the gap \"producers, consumers and energy (big idea 6, bullet 2)\" (docs/completion/028-TE.md section 5). Card food-energy; the grass, rabbit, hawk and fox models. Source: docs/pedagogy/evolution-readiness/PAGES.md, A9P2 \"Grassland Ecosystem\".",
+     "recommend": "approve"
+    },
+    {
+     "id": "gap:LP-E-C23",
+     "text": "A place has living parts and nonliving parts, such as sun and rain, and the nonliving parts affect the living ones.",
+     "context": "NEW. Serves BI6.3. Fills the gap \"living and nonliving parts (big idea 6, bullet 3)\" (docs/completion/028-TE.md section 5). The rain page and the dam pages, with the card living-nonliving. Source: docs/pedagogy/evolution-readiness/PAGES.md, A7P1 \"Introduction\" (also A6P7).",
+     "recommend": "approve"
+    },
+    {
+     "id": "gap:LP-E-R2",
+     "text": "From a living thing's features, such as spines or deep roots, one can reason about the kind of place it is suited to.",
+     "context": "NEW. Serves BI8.8. Fills the gap \"reasoning back from a trait to its environment (big idea 8, bullet 8)\" (docs/completion/028-TE.md section 5). A5P3 (roots: which plant grows in very wet soil?), A3P3 (cactus spines), te:E:5875; cards cactus-flytrap and deep-wide-roots. Source: docs/inputs/teacher/evolution-readiness/gdoc-15OZXIWrfAhthC0n7izjF9LIj2k2HDUoZi1E6Gh41hCo.txt, Big Idea 8, bullet 8.",
+     "recommend": "approve"
+    },
+    {
+     "id": "point:LP-E-P1",
+     "text": "To find out what one thing does, change that one thing and keep the rest the same, as when one kind of seed is planted in boxes that differ only in light.",
+     "context": "NOT A REAL GOAL: dropped from the replacement. No big idea or lesson-plan goal names it. The real unit practises it (A1P4 hint \"Try planting each type of seed in different flower boxes.\"; te:E:5626) but never lists it.",
+     "recommend": "reject"
+    },
+    {
+     "id": "point:LP-E-P2",
+     "text": "Counting many plants or animals, in a graph or a tally, shows a pattern that looking at one of them cannot.",
+     "context": "NOT A REAL GOAL: dropped from the replacement. No big idea names it; the real unit uses graphs throughout (te:E:5636 \"The graph is key to understanding how the population is changing.\"). It sits in tension with big idea 2, bullet 6 (\"The behavior of populations can be extrapolated from the behavior of individual organisms.\").",
+     "flag": "Dropping it removes our only goal about reading graphs, which the real unit uses throughout; it also sits in tension with big idea 2, bullet 6. Keep it as ours, or let the real curriculum replace it.",
+     "recommend": "reject"
+    },
+    {
+     "id": "page:a1p3",
+     "text": "a1p3 (five-sunlight-one-plant) serves LP-E-C1, LP-E-C2, LP-E-C18",
+     "context": "Old id a1p1. LP-E-C1: Living things need certain things from the place they live, such as light, water or food, to grow and to stay alive. LP-E-C2: Places differ in light, water and food, and a living thing grows well only where the place gives what it needs. LP-E-C18: Some features are passed from parents to young, like flower color; others come from how a plant grew, like a floppy stem or brown leaves.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a1p4",
+     "text": "a1p4 (five-sunlight-three-plants-graph) serves LP-E-C2, LP-E-C3",
+     "context": "Old id a1p3. LP-E-C2: Places differ in light, water and food, and a living thing grows well only where the place gives what it needs. LP-E-C3: Different kinds of plants and animals need different things, so a kind that grows well in one place may do badly in another.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a2p2",
+     "text": "a2p2 (field-three-plants-breed-true) serves LP-E-C2, LP-E-C3, LP-E-C5, LP-E-C6, LP-E-C18, LP-E-C21",
+     "context": "Old id a2p1. LP-E-C2: Places differ in light, water and food, and a living thing grows well only where the place gives what it needs. LP-E-C3: Different kinds of plants and animals need different things, so a kind that grows well in one place may do badly in another. LP-E-C5: Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young. LP-E-C6: Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents. LP-E-C18: Some features are passed from parents to young, like flower color; others come from how a plant grew, like a floppy stem or brown leaves. LP-E-C21: Plants make many seeds, and most of them do not grow into plants that live to make seeds of their own.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a2p7",
+     "text": "a2p7 (three-sunlight) serves LP-E-C5, LP-E-C6, LP-E-C7, LP-E-C8, LP-E-C17",
+     "context": "Old id a2p2. LP-E-C5: Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young. LP-E-C6: Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents. LP-E-C7: Living things of one kind are not all the same, and a few young differ a little from their parents. LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, that changes. LP-E-C17: People can choose which plants or animals have young, and over many generations this changes what the group looks like, as with red leaf lettuce.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a3p2",
+     "text": "a3p2 (three-sunlight) serves LP-E-C3, LP-E-C7, LP-E-C9",
+     "context": "New page; same model as old a2p2. LP-E-C3: Different kinds of plants and animals need different things, so a kind that grows well in one place may do badly in another. LP-E-C7: Living things of one kind are not all the same, and a few young differ a little from their parents. LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection.",
+     "flag": "The inquiry and background are carried from old a2p2, the page with the same model; the real page's own task should be read before this is relied on.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a3p5",
+     "text": "a3p5 (field-one-plant-variation) serves LP-E-C7, LP-E-C8, LP-E-C9, LP-E-C21",
+     "context": "Old id a3p2. LP-E-C7: Living things of one kind are not all the same, and a few young differ a little from their parents. LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, that changes. LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection. LP-E-C21: Plants make many seeds, and most of them do not grow into plants that live to make seeds of their own.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a4p2",
+     "text": "a4p2 (field-one-plant-one-sunlight) serves LP-E-C5, LP-E-C6",
+     "context": "Old id a3p1. LP-E-C5: Plants and animals are born, grow, have young and die. A plant goes from seed to seedling to adult plant to flower to new seeds, and a kind lasts only through its young. LP-E-C6: Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a4p3",
+     "text": "a4p3 (mountain-sunlight-variation) serves LP-E-C8, LP-E-C9, LP-E-C10, LP-E-C20",
+     "context": "Old id a4p1. LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, that changes. LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection. LP-E-C10: A group of living things can keep up with a place that changes slowly, and can die out when the place changes fast. LP-E-C20: Two kinds of living things can come from one older kind, their common ancestor, when groups of it live in places that change in different ways.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a5p2",
+     "text": "a5p2 (five-water-three-plants) serves LP-E-C2, LP-E-C3, LP-E-C4, LP-E-C8, LP-E-R2",
+     "context": "Old id a5p1. LP-E-C2: Places differ in light, water and food, and a living thing grows well only where the place gives what it needs. LP-E-C3: Different kinds of plants and animals need different things, so a kind that grows well in one place may do badly in another. LP-E-C4: A feature that cannot be seen from outside, such as a plant's roots, can decide where the plant can live. LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, that changes. LP-E-R2: From a living thing's features, such as spines or deep roots, one can reason about the kind of place it is suited to.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a5p4",
+     "text": "a5p4 (field-water-one-plant-variation) serves LP-E-C4, LP-E-C7, LP-E-C9, LP-E-C21, LP-E-R2",
+     "context": "Old id a5p2. LP-E-C4: A feature that cannot be seen from outside, such as a plant's roots, can decide where the plant can live. LP-E-C7: Living things of one kind are not all the same, and a few young differ a little from their parents. LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection. LP-E-C21: Plants make many seeds, and most of them do not grow into plants that live to make seeds of their own. LP-E-R2: From a living thing's features, such as spines or deep roots, one can reason about the kind of place it is suited to.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a6p2",
+     "text": "a6p2 (rabbit-controllable) serves LP-E-C1, LP-E-C11",
+     "context": "Old id a6p1. LP-E-C1: Living things need certain things from the place they live, such as light, water or food, to grow and to stay alive. LP-E-C11: Animals that need the same food compete for it, and when the food is limited, not all of them survive.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a6p4",
+     "text": "a6p4 (rabbit-controllable-multi) serves LP-E-C11",
+     "context": "Old id a6p2. LP-E-C11: Animals that need the same food compete for it, and when the food is limited, not all of them survive.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a7p3",
+     "text": "a7p3 (grass-variation) serves LP-E-C7, LP-E-C12, LP-E-C23",
+     "context": "Old id a7p1. LP-E-C7: Living things of one kind are not all the same, and a few young differ a little from their parents. LP-E-C12: Which variety of a living thing does well depends on the place and on the other living things there, as grass depends on rain and rabbits on grass. LP-E-C23: A place has living parts and nonliving parts, such as sun and rain, and the nonliving parts affect the living ones.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a7p5",
+     "text": "a7p5 (grass-rabbits-variation) serves LP-E-C7, LP-E-C12",
+     "context": "Old id a7p2. LP-E-C7: Living things of one kind are not all the same, and a few young differ a little from their parents. LP-E-C12: Which variety of a living thing does well depends on the place and on the other living things there, as grass depends on rain and rabbits on grass.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a8p4",
+     "text": "a8p4 (dam-plants-rabbits) serves LP-E-C9, LP-E-C12, LP-E-C13, LP-E-C23",
+     "context": "Old id a8p1. LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection. LP-E-C12: Which variety of a living thing does well depends on the place and on the other living things there, as grass depends on rain and rabbits on grass. LP-E-C13: A change in one part of a place, such as its water, can pass along a chain to the plants and then to the animals that eat them. LP-E-C23: A place has living parts and nonliving parts, such as sun and rain, and the nonliving parts affect the living ones.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a8p6",
+     "text": "a8p6 (dam-plants-rabbits-reverse) serves LP-E-C9, LP-E-C13, LP-E-C23",
+     "context": "Old id a8p2. LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection. LP-E-C13: A change in one part of a place, such as its water, can pass along a chain to the plants and then to the animals that eat them. LP-E-C23: A place has living parts and nonliving parts, such as sun and rain, and the nonliving parts affect the living ones.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a9p4",
+     "text": "a9p4 (hawk-controllable) serves LP-E-C14, LP-E-C22, LP-E-R2",
+     "context": "Old id a9p1. LP-E-C14: An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young. LP-E-C22: Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals. LP-E-R2: From a living thing's features, such as spines or deep roots, one can reason about the kind of place it is suited to.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a9p5",
+     "text": "a9p5 (hawk-rabbit-evolution) serves LP-E-C8, LP-E-C9, LP-E-C14, LP-E-C22",
+     "context": "Old id a9p2. LP-E-C8: One plant or animal keeps the build it was born with all its life; it is the group, over many generations, that changes. LP-E-C9: Over many generations the mix of builds in a group can shift, because those whose build fits the place leave more young; the differences arise by chance, before they are needed. The real unit calls this natural selection. LP-E-C14: An animal whose color blends in with its surroundings (camouflage) is harder for a hunter to see and is caught less often, so more animals like it are left to have young. LP-E-C22: Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a10p5",
+     "text": "a10p5 (super-model-no-foxes) serves LP-E-C11, LP-E-C15, LP-E-R1, LP-E-C22",
+     "context": "Old id a10p1. LP-E-C11: Animals that need the same food compete for it, and when the food is limited, not all of them survive. LP-E-C15: The kinds of living things in one place depend on each other, so adding or taking away one kind changes the numbers of the others. LP-E-R1: Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it. LP-E-C22: Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a10p8",
+     "text": "a10p8 (super-model-foxes-open) serves LP-E-C13, LP-E-C15, LP-E-R1, LP-E-C22",
+     "context": "Old id a10p2. LP-E-C13: A change in one part of a place, such as its water, can pass along a chain to the plants and then to the animals that eat them. LP-E-C15: The kinds of living things in one place depend on each other, so adding or taking away one kind changes the numbers of the others. LP-E-R1: Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it. LP-E-C22: Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals.",
+     "recommend": "approve"
+    },
+    {
+     "id": "page:a10p9",
+     "text": "a10p9 (super-model-foxes-open) serves LP-E-C13, LP-E-C15, LP-E-R1, LP-E-C22",
+     "context": "New page; same model as old a10p2. LP-E-C13: A change in one part of a place, such as its water, can pass along a chain to the plants and then to the animals that eat them. LP-E-C15: The kinds of living things in one place depend on each other, so adding or taking away one kind changes the numbers of the others. LP-E-R1: Scientists make a hypothesis, a guess about how the world works, and use a computer model to test it. LP-E-C22: Plants use energy from the sun to make their own food; animals get energy by eating plants or other animals.",
+     "flag": "The inquiry and background are carried from old a10p2, the page with the same model; the real page's own task should be read before this is relied on.",
+     "recommend": "approve"
+    }
+   ]
+  },
+  {
+   "id": "rewordings",
+   "title": "Two statements reworded to the real grass names",
+   "what": "ST-E-038 and ST-E-040 in the real terms short, medium and tall grass, which is what the dam models draw. Truth value and role kept. One wording each, to be applied by a later unit. Pages by the new ids.",
+   "rows": [
+    {
+     "id": "reword:ST-E-038",
+     "text": "In the model, a short grass plant changes into tall grass when the water in the ground changes.",
+     "context": "FALSE, misconception MC-E-individual-changes-to-fit, pages a8p4, a8p6. Was: \"In the model, a grass plant changes its roots when the water in the ground changes.\" Uses the real names of the three grasses (Guide to the Virtual Ecosystem: \"three variations of grass: Short, Medium, and Tall\"), which is what the student sees drawn. Still false in the model: a plant's roots (drawn as short, medium or tall grass) are set at birth and never change; what changes is how many of each kind live below the dam (dam-plants-rabbits.md, CHANCE_OF_MUTATION 0).",
+     "recommend": "approve"
+    },
+    {
+     "id": "reword:ST-E-040",
+     "text": "When the water comes back, short and medium grass grow below the dam again.",
+     "context": "TRUE, knowledge K-LP-E-C13, pages a8p6. Was: \"When the water comes back, grass with small roots grows below the dam again.\" The real Teacher Edition says of removing the dam: \"The area below the dam was no longer too dry to support the medium and short grass.\" (te:E:5926). In the model short (roots 1) and medium (roots 2) grass lose their chance of living as the water falls, and tall grass (roots 3) has no water rule, so both return when the water rises (dam-plants-rabbits-reverse.md). As before, held true from the rules and the real text, not from a measured run.",
+     "recommend": "approve"
+    }
+   ]
+  }
+ ]
+}

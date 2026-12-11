@@ -12,6 +12,7 @@
 // one. The mark is taken (removed) by the first load that reads it, so a later reload of the same page writes its
 // `rung` entry as every reload does. Without sessionStorage nothing is marked and nothing is skipped.
 import type { EvidenceEntry } from "@hazbot/contracts";
+import { userTabMarks } from "../users/seam";
 
 export const PAGE_ARRIVAL_PREFIX = "hazbot.page-arrival.";
 
@@ -23,13 +24,9 @@ export interface PageArrival {
   readonly changes: number;
 }
 
-const session = (): Storage | null => {
-  try {
-    return globalThis.sessionStorage ?? null;
-  } catch {
-    return null;
-  }
-};
+// Plan 029, unit DU1: the current user's tab marks (users/seam.ts userTabMarks); without users=1, sessionStorage as
+// before.
+const session = (): Storage | null => userTabMarks();
 
 // Marks the arrival (before the navigation). False when it could not be marked.
 export function markArrival(sim: string, arrival: PageArrival, storage: Storage | null = session()): boolean {

@@ -608,9 +608,16 @@ const isFloodIntroStatement = (id: string): boolean => FLOOD_INTRO_STATEMENT_ROW
 // Plan 018, unit FT2 (the owner's answer 1 of 2026-12-06): why a triad's sign other than its target may not be opened
 // on a flood page now, or null: `floodPoseProblem`'s rules without the page, over FLOOD_TRIAD_STATEMENTS (the approved
 // statements and proposals). A rival's card opens on a page outside its own `pages` only through a triad.
-// Plan 029 round 4: `table` (default FLOOD_TRIAD_STATEMENTS, so every existing call is unchanged): the intro poser passes
-// FLOOD_INTRO_POSER_TABLE, which adds the intro-only statements (below).
-export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unknown, rules: FloodPoseRules, members?: PoseMembers, table: readonly { readonly id: string }[] = FLOOD_TRIAD_STATEMENTS): string | null {
+// Plan 028, unit FX: `table` is the curriculum's triad table (`statements.triadTable`); absent, FLOOD_TRIAD_STATEMENTS.
+// Plan 029 round 4: the intro poser passes FLOOD_INTRO_POSER_TABLE, which adds the intro-only statements (below).
+// (Merge of main into intro-triads: both sides had added the same `table` parameter; main's spelling kept.)
+export function floodTriadSignProblem(
+  entries: readonly EvidenceEntry[],
+  id: unknown,
+  rules: FloodPoseRules,
+  members?: PoseMembers,
+  table: readonly { readonly id: string }[] = FLOOD_TRIAD_STATEMENTS,
+): string | null {
   const row = typeof id === "string" ? table.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement or proposal`;
   // Plan 016, unit L5: on another simulation (the Lab face), its run and first-run rules (PoseMembers).
@@ -746,6 +753,9 @@ export function mountFloodStatement(
   const triadsHere = triadsOn(search) && family !== undefined && family.siblings.length > 0;
   // Plan 019, unit A4: the curriculum's statements (K2) and triads (K3), through the one card mount.
   const statements = curriculum.statements!;
+  // Plan 028, unit FX (D-fix-triads): the table a triad reads, the curriculum's own when it names one (Evolution
+  // Readiness); flood and the Lab face name none and keep FLOOD_TRIAD_STATEMENTS, exactly as before.
+  const triadTable = statements.triadTable ?? FLOOD_TRIAD_STATEMENTS;
   // Plan 019, unit A6: the simulation's facts member (statementCurriculum requires one): whether a run is open, and D8.
   // Unit F2b: read through the same predicate statementCurriculum asked (curricula/parts.ts `engineFreeFacts`).
   const adapter = resolveSim(ctx.sim)!;
@@ -766,7 +776,10 @@ export function mountFloodStatement(
   const runChoices = withCompanionChoices(members ? memberRunChoices(members.runLifecycle) : floodRunChoices, companions);
   // Plan 029 round 4: with intro=1 (and the triads' table), the card can also open an intro-only statement picked from an
   // intro triad's sign (FLOOD_INTRO_POSER_TABLE); otherwise exactly as before.
-  const cardTable = triadsHere ? (introOn(search) ? FLOOD_INTRO_POSER_TABLE : FLOOD_TRIAD_STATEMENTS) : statements.table;
+  // Merge of main (plan 028 FX's `triadTable`): only on flood's own triad table. A curriculum that names its own
+  // (Evolution Readiness) has no intro rows and keeps main's table exactly.
+  const introTables = introOn(search) && triadTable === FLOOD_TRIAD_STATEMENTS;
+  const cardTable = triadsHere ? (introTables ? FLOOD_INTRO_POSER_TABLE : triadTable) : statements.table;
   const card = mountStatementCard(ctx.surface.thinking, record, cardTable, {
     certainty: certaintyOn(search),
     runChoices,
@@ -840,14 +853,14 @@ export function mountFloodStatement(
         dispatch: family.dispatch,
         siblings: family.siblings,
         // Plan 018, FT2: the approved statements and proposals (answer 4).
-        table: FLOOD_TRIAD_STATEMENTS,
+        table: triadTable,
         signWordings: statements.signWordings,
         runOpen: facts.runOpen,
         // Plan 018, SC1: a rule's triad at a pause past the peak (D8, strict), as a card's (`extra.pausedPastPeak`).
         pausedPastPeak: facts.pausedPastPeak ?? floodPausedPastPeak,
         whyNot: (id, extra) => floodPoseProblem(rulesEntries(), id, rulesPage(), extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
         // Plan 018, FT2 (answer 1): a rival opens on this page through the triad only.
-        rivalWhyNot: (id, extra) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members),
+        rivalWhyNot: (id, extra) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members, triadTable),
         targetOnPage: (id: string) => {
           const pages = statements.table.find((s) => s.id === id)?.pages;
           return pages !== undefined && onPage(pages, rulesPage());
@@ -860,7 +873,7 @@ export function mountFloodStatement(
       // Plan 029 round 4: over FLOOD_INTRO_POSER_TABLE. An intro-only statement is posed only through its intro row (whose
       // generated `pages` are where the row is offered and achievable): as a target, the page's run rules without the
       // page (as a rival's); every other statement exactly as before.
-      if (introOn(search)) {
+      if (introTables) {
         const introRules = (id: string, extra?: { readonly pausedPastPeak?: boolean }) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members, FLOOD_INTRO_POSER_TABLE);
         const introBase = {
           ...base,

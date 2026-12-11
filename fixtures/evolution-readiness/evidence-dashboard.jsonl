@@ -1,0 +1,30 @@
+{"seq":1,"at":1796980001000,"rung":null,"kind":"session","sessionId":"synthetic-028-db","persisted":false,"sim":"evolution-readiness"}
+{"seq":2,"at":1796980002000,"rung":"a7p3","kind":"rung","enteredRung":"a7p3"}
+{"seq":3,"at":1796980004000,"rung":"a7p3","kind":"student-event","name":"ModelLoaded","data":{"model":"grass-variation","seed":114,"build":"er/867018e+1+022-ER2"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":4,"at":1796980006000,"rung":"a7p3","kind":"student-event","name":"ControlChanged","data":{"id":"water-level-select","value":"Most"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":5,"at":1796980008000,"rung":"a7p3","kind":"student-event","name":"ControlChanged","data":{"id":"rain-ok","value":"Ok"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":6,"at":1796980010000,"rung":"a7p3","kind":"student-event","name":"OrganismsAdded","data":{"species":"fast plants","count":60,"button":"add-1"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":7,"at":1796980012000,"rung":"a7p3","kind":"student-event","name":"ModelStarted","data":{},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":8,"at":1796980014000,"rung":"a7p3","kind":"student-event","name":"ModelStopped","data":{"by":"student"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":9,"at":1796980016000,"rung":"a7p3","kind":"student-event","name":"ModelReset","data":{},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":10,"at":1796980018000,"rung":"a7p3","kind":"student-event","name":"ControlChanged","data":{"id":"water-level-select","value":"Least"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":11,"at":1796980020000,"rung":"a7p3","kind":"student-event","name":"ControlChanged","data":{"id":"rain-ok","value":"Ok"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":12,"at":1796980022000,"rung":"a7p3","kind":"student-event","name":"OrganismsAdded","data":{"species":"fast plants","count":60,"button":"add-1"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":13,"at":1796980024000,"rung":"a7p3","kind":"student-event","name":"ModelStarted","data":{},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":14,"at":1796980026000,"rung":"a7p3","kind":"student-event","name":"ModelStopped","data":{"by":"student"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":15,"at":1796980027000,"rung":"a7p3","kind":"statement","statementId":"ST-E-033","presenter":"activity","words":"How much rain falls decides which kinds of grass grow well.","response":null,"supportSeq":null}
+{"seq":16,"at":1796980028000,"rung":"a7p3","kind":"statement","statementId":"ST-E-033","posedSeq":15,"response":"agree","evidence":[{"kind":"run","run":1}],"prediction":null,"assistance":"prompted-content","supportSeq":null}
+{"seq":17,"at":1796980029000,"rung":"a7p3","kind":"rationale","stanceSeq":16,"question":"Why?","text":"The plants with more rain grew more.","version":1,"previousSeq":null,"assistance":"prompted-neutral","supportSeq":null}
+{"seq":18,"at":1796980030000,"rung":"a7p3","kind":"thinking","box":"think","version":1,"previousSeq":null,"text":"Plants need rain to grow.","because":"","frame":null,"evidence":[{"kind":"run","run":1}],"ideaSource":"student","claim":"claim-1","form":"claim","kept":false,"assistance":"unaided","supportSeq":null}
+{"seq":19,"at":1796980031000,"rung":"a1p4","kind":"rung","enteredRung":"a1p4"}
+{"seq":20,"at":1796980033000,"rung":"a1p4","kind":"student-event","name":"ModelLoaded","data":{"model":"five-sunlight-three-plants-graph","seed":104,"build":"er/867018e+1+022-ER2"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":21,"at":1796980034000,"rung":"a1p4","kind":"abandoned","startedSeq":13}
+{"seq":22,"at":1796980036000,"rung":"a1p4","kind":"student-event","name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":23,"at":1796980038000,"rung":"a1p4","kind":"student-event","name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-2"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":24,"at":1796980040000,"rung":"a1p4","kind":"student-event","name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-3"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":25,"at":1796980042000,"rung":"a1p4","kind":"student-event","name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-1"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":26,"at":1796980044000,"rung":"a1p4","kind":"student-event","name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-2"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":27,"at":1796980046000,"rung":"a1p4","kind":"student-event","name":"OrganismsAdded","data":{"species":"varied plants","count":1,"button":"add-3"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":28,"at":1796980048000,"rung":"a1p4","kind":"student-event","name":"ModelStarted","data":{},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":29,"at":1796980050000,"rung":"a1p4","kind":"student-event","name":"ModelStopped","data":{"by":"student"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}
+{"seq":30,"at":1796980052000,"rung":"a1p4","kind":"student-event","name":"ControlChanged","data":{"id":"make-graph","value":"Make graph"},"actor":"student","causeSeq":null,"assistance":"unaided","supportSeq":null}

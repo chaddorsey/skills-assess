@@ -101,12 +101,19 @@ test('evo: sign-wordings-evo.ts is what the generator writes (two runs, identica
   assert.equal(a, readFileSync(EVO_OUT, 'utf8'));
   assert.deepEqual(readFileSync(path.join(d, 'a.ts')), readFileSync(DEFAULT_OUT));
   assert.deepEqual(checkEvoCommitted(), []);
-  assert.match(a, /PROPOSED, NOT APPROVED \(plan 023 D3/);
+  // Plan 028, unit AP (was: PROPOSED, NOT APPROVED, every sign wording in the table): the owner approved SW-E-030, 035,
+  // 039 and 043; SW-E-036 restates ST-E-036's OLD wording (the owner edited the statement), so it stays proposed and,
+  // once any is approved, the table holds only the approved ones.
+  assert.match(a, /only the sign wordings the owner APPROVED/);
   const rows = buildEvo();
-  assert.equal(renderEvo(rows), a);
+  assert.equal(renderEvo(rows, true), a);
   const doc = JSON.parse(read(EVO_TRIADS.triads));
-  assert.deepEqual(rows.map((r) => [r.id, r.words, r.from]), doc.signWordings.map((w) => [w.for, w.words, w.id]));
-  assert.deepEqual(rows.map((r) => r.id), ['ST-E-030', 'ST-E-035', 'ST-E-036', 'ST-E-039', 'ST-E-043']);
+  assert.deepEqual(rows.map((r) => [r.id, r.words, r.from]), doc.signWordings.filter((w) => w.approved === true).map((w) => [w.for, w.words, w.id]));
+  assert.deepEqual(rows.map((r) => r.id), ['ST-E-030', 'ST-E-035', 'ST-E-039', 'ST-E-043']);
+  // Plan 028, unit AP2 (named edit; was: SW-E-036 present, approved false): the owner rejected it in round 2; it is
+  // withdrawn (triads-evo.json withdrawnSignWordings) and in no table.
+  assert.equal(doc.signWordings.find((w) => w.id === 'SW-E-036'), undefined);
+  assert.equal(doc.withdrawnSignWordings.find((w) => w.id === 'SW-E-036').approved, false);
   const cards = tableRows(read(EVO_TRIADS.table));
   for (const r of rows) {
     assert.deepEqual(firstPersonIn(r.words), [], r.id);
@@ -121,7 +128,11 @@ test('evo: an approved entry, the first person, the card wording, a statement ou
   const cards = tableRows(read(EVO_TRIADS.table));
   const w = (over = {}) => ({ id: 'SW-E-030', for: 'ST-E-030', words: 'When a rabbit eats grass, that grass is gone.', approved: false, ...over });
   assert.deepEqual(buildEvoSignWordings({ signWordings: [w()] }, cards), [{ id: 'ST-E-030', words: 'When a rabbit eats grass, that grass is gone.', from: 'SW-E-030' }]);
-  assert.throws(() => buildEvoSignWordings({ signWordings: [w({ approved: true })] }, cards), /SW-E-030: "approved" is not false/);
+  // Plan 028, unit AP (was: any approved entry threw): an approved entry needs the owner's mark; with it, only the
+  // approved entries are in the table.
+  assert.throws(() => buildEvoSignWordings({ signWordings: [w({ approved: true })] }, cards), /SW-E-030: "approved" is not false, nor true with the owner's mark/);
+  const mark = { sheet: 'docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md', answer: 'row SW-E-030: approve' };
+  assert.deepEqual(buildEvoSignWordings({ signWordings: [w({ approved: true, approvedBy: mark }), w({ id: 'SW-E-035', for: 'ST-E-035', words: 'Grass is not all alike.' })] }, cards).map((r) => r.from), ['SW-E-030']);
   assert.throws(() => buildEvoSignWordings({ signWordings: [w({ words: 'When my rabbit eats, the grass is gone.' })] }, cards), /first person \(my\)/);
   assert.throws(() => buildEvoSignWordings({ signWordings: [w({ words: cards.get('ST-E-030').words })] }, cards), /identical to ST-E-030's card wording/);
   assert.throws(() => buildEvoSignWordings({ signWordings: [w({ for: 'ST-F-002' })] }, cards), /ST-F-002 is not in the statement table/);

@@ -35,7 +35,7 @@
   }
  },
  "experienceMapping": {
-  "status": "proposed",
+  "status": "approved",
   "date": "2026-12-09",
   "asked": "Not asked of the owner. The triad check (scripts/pedagogy-triads.mjs) requires each experience name a triad uses to be set against the experience ids of docs/pedagogy/store/authored/dependencies-evo.json or to say it has no counterpart; drafted by the EC6 agent. A proposed mapping is read by no code (scripts/pedagogy-claims-paths-table.mjs copies only an approved one).",
   "entries": [
@@ -44,27 +44,61 @@
     "targets": [
      "EXP-E-ran"
     ],
-    "why": "The same experience: EXP-E-ran is \"has run the model on the page: pressed Play and let it run until it stopped or was paused\"."
+    "why": "The same experience: EXP-E-ran is \"has run the model on the page: pressed Play and let it run until it stopped or was paused\".",
+    "owner": {
+     "answer": "approve",
+     "note": ""
+    },
+    "approvedBy": {
+     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+     "answer": "row TXM-ran-the-model: approve (approved with the section) (2026-12-10)",
+     "row": "TXM-ran-the-model"
+    }
    },
    {
     "name": "used-the-info-tool",
     "noCounterpart": "dependencies-evo.json holds one experience, EXP-E-ran; none reads the info tool.",
-    "why": "The events are in the record (ToolSelected, AgentInspected), so an experience id could be added by a later unit; until then the name is listed as not evaluated."
+    "why": "The events are in the record (ToolSelected, AgentInspected), so an experience id could be added by a later unit; until then the name is listed as not evaluated.",
+    "owner": {
+     "answer": "approve",
+     "note": ""
+    },
+    "approvedBy": {
+     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+     "answer": "row TXM-used-the-info-tool: approve (approved with the section) (2026-12-10)",
+     "row": "TXM-used-the-info-tool"
+    }
    }
-  ]
+  ],
+  "approval": {
+   "date": "2026-12-10",
+   "by": "the owner",
+   "how": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, rows TXM-ran-the-model, TXM-used-the-info-tool"
+  }
  },
- "proposals": [
+ "proposals": [],
+ "enteredProposals": [
   {
    "id": "PROP-E-R1",
    "kind": "claim",
-   "words": "The same plants live through the winter and make flowers again the next year.",
-   "status": "PROPOSED, NOT APPROVED: drafted by the EC6 agent (Claude Fable 5.2) as the rival of ST-E-010; in no statement table, shown to no student, and refused by the triad poser (a proposal sign) until the owner enters it through the statement review",
-   "approved": false,
+   "status": "APPROVED 2026-12-10 by the owner (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), NOT IN ANY TABLE as a proposal: entered as statement ST-E-051 (the owner's DEC-prop-e-r1 yes), which TR-E-07 names",
+   "approved": true,
    "shownToStudents": false,
    "namesMechanism": false,
    "truth": false,
    "truthNote": "It denies ST-E-010, which the claim record holds true in the model: in winter a plant's health is halved at every step (\"this.set('health', health * 0.5);\", quoted in claims-evo.json), so the plants of one year are gone and next year's plants grow from the seeds they dropped.",
-   "why": "The bank holds no rival of the life-cycle claim: no misconception statement is posed on a2p1 about winter. Without a rival, ST-E-010 and ST-E-011 could only stand beside each other, both true, and a dispute would have nothing to settle. \"The plant comes back each year\" is what a child sees in a garden of perennials, so it is the natural thing for a sibling to say."
+   "why": "The bank holds no rival of the life-cycle claim: no misconception statement is posed on a2p2 about winter. Without a rival, ST-E-010 and ST-E-011 could only stand beside each other, both true, and a dispute would have nothing to settle. \"The plant comes back each year\" is what a child sees in a garden of perennials, so it is the natural thing for a sibling to say.",
+   "approval": {
+    "date": "2026-12-10",
+    "by": "the owner",
+    "how": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, row PROP-E-R1 (edit) and decision DEC-prop-e-r1 (yes)"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row PROP-E-R1: edit (the owner's words, entered as statement ST-E-051: see row ST-E-051) (2026-12-10)"
+   },
+   "enteredAs": "ST-E-051",
+   "wordsWere": "The same plants live through the winter and make flowers again the next year."
   }
  ],
  "signWordings": [
@@ -72,52 +106,93 @@
    "id": "SW-E-030",
    "for": "ST-E-030",
    "words": "When a rabbit eats grass, that grass is gone from the field.",
-   "status": "PROPOSED, NOT APPROVED: a draft of how ST-E-030 reads on a sibling's sign; shown to no student without drafts=1; the statement card keeps the card wording",
-   "approved": false,
-   "shownToStudents": false,
-   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"G\", and the captured widths hold no capital G (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes."
+   "status": "APPROVED 2026-12-10 by the owner (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), NOT IN ANY TABLE: how ST-E-030 reads on a sibling's sign; the statement card keeps the card wording",
+   "approved": true,
+   "shownToStudents": true,
+   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"G\", and the captured widths hold no capital G (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes.",
+   "approval": {
+    "date": "2026-12-10",
+    "by": "the owner",
+    "how": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, row SW-E-030 (approved with the triads section)"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row SW-E-030: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "SW-E-035",
    "for": "ST-E-035",
    "words": "Not all grass plants are alike. Some are small and some are big.",
-   "status": "PROPOSED, NOT APPROVED: a draft of how ST-E-035 reads on a sibling's sign; shown to no student without drafts=1; the statement card keeps the card wording",
-   "approved": false,
-   "shownToStudents": false,
-   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"G\", and the captured widths hold no capital G (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes."
-  },
-  {
-   "id": "SW-E-036",
-   "for": "ST-E-036",
-   "words": "A rabbit eats grass of its own size and leaves the rest.",
-   "status": "PROPOSED, NOT APPROVED: a draft of how ST-E-036 reads on a sibling's sign; shown to no student without drafts=1; the statement card keeps the card wording",
-   "approved": false,
-   "shownToStudents": false,
-   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"E\", and the captured widths hold no capital E (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes."
+   "status": "APPROVED 2026-12-10 by the owner (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), NOT IN ANY TABLE: how ST-E-035 reads on a sibling's sign; the statement card keeps the card wording",
+   "approved": true,
+   "shownToStudents": true,
+   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"G\", and the captured widths hold no capital G (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes.",
+   "approval": {
+    "date": "2026-12-10",
+    "by": "the owner",
+    "how": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, row SW-E-035 (approved with the triads section)"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row SW-E-035: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "SW-E-039",
    "for": "ST-E-039",
    "words": "With less water, the grass changes first. Then the new mix of grass changes the rabbits.",
-   "status": "PROPOSED, NOT APPROVED: a draft of how ST-E-039 reads on a sibling's sign; shown to no student without drafts=1; the statement card keeps the card wording",
-   "approved": false,
-   "shownToStudents": false,
-   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"L\", and the captured widths hold no capital L (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes."
+   "status": "APPROVED 2026-12-10 by the owner (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), NOT IN ANY TABLE: how ST-E-039 reads on a sibling's sign; the statement card keeps the card wording",
+   "approved": true,
+   "shownToStudents": true,
+   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"L\", and the captured widths hold no capital L (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes.",
+   "approval": {
+    "date": "2026-12-10",
+    "by": "the owner",
+    "how": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, row SW-E-039 (approved with the triads section)"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row SW-E-039: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "SW-E-043",
    "for": "ST-E-043",
    "words": "A hawk catches brown rabbits and white rabbits just as easily.",
-   "status": "PROPOSED, NOT APPROVED: a draft of how ST-E-043 reads on a sibling's sign; shown to no student without drafts=1; the statement card keeps the card wording",
+   "status": "APPROVED 2026-12-10 by the owner (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), NOT IN ANY TABLE: how ST-E-043 reads on a sibling's sign; the statement card keeps the card wording",
+   "approved": true,
+   "shownToStudents": true,
+   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"B\", and the captured widths hold no capital B (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes.",
+   "approval": {
+    "date": "2026-12-10",
+    "by": "the owner",
+    "how": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, row SW-E-043 (approved with the triads section)"
+   },
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row SW-E-043: approve (approved with the section) (2026-12-10)"
+   }
+  }
+ ],
+ "withdrawnSignWordings": [
+  {
+   "id": "SW-E-036",
+   "for": "ST-E-036",
+   "words": "A rabbit eats grass of its own size and leaves the rest.",
    "approved": false,
    "shownToStudents": false,
-   "why": "The fit check (apps/activity/src/features/sign-length.ts, with the browser's captured widths of sign-length.metrics.json) cannot report a fit for the card wording: it begins with a capital \"B\", and the captured widths hold no capital B (they hold A C D F H I K M N O P R S T W Y, the capitals of wildfire's statements). The metrics are plan 008's, captured in a browser, and are not edited here; so the sign says the same thing in words whose every character has a captured width. The meaning is kept; only the order of the words changes."
+   "withdrawn": {
+    "date": "2026-12-11",
+    "by": "the owner",
+    "how": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, round 2, row AP-SW-E-036: reject (the row's recommendation: withdraw it; ST-E-036's edited wording fits the signs as it is). Withdrawn by plan 028 unit AP2; TR-E-22's ST-E-036 position now reads the table (the card wording)."
+   }
   }
  ],
  "triads": [
   {
    "id": "TR-E-01",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C1",
    "target": {
     "statement": "ST-E-001"
@@ -211,8 +286,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p1",
-     "a1p2"
+     "a1p3"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -232,11 +306,15 @@
     "claims-evo.json: ST-E-001 (true), ST-E-004 (false), ST-E-002 (true).",
     "reveal-evo.json: ST-E-001, ST-E-004, ST-E-002."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-01: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-02",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C2",
    "target": {
     "statement": "ST-E-002"
@@ -329,8 +407,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p2",
-     "a5p1"
+     "a5p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -350,11 +427,15 @@
     "claims-evo.json: ST-E-002 (true), ST-E-008 (false), ST-E-003 (about: procedure).",
     "reveal-evo.json: ST-E-002, ST-E-008."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-02: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-03",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C3",
    "target": {
     "statement": "ST-E-005"
@@ -448,8 +529,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p2",
-     "a1p3"
+     "a1p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -457,7 +537,7 @@
    "alternativeTo": [
     {
      "triad": "TR-E-04",
-     "differs": "TR-E-04 has the other rival (more light or water is better) and reads the graph; it also fits the boxes of different water (a5p1), a second living system for the same target."
+     "differs": "TR-E-04 has the other rival (more light or water is better) and reads the graph; it also fits the boxes of different water (a5p2), a second living system for the same target."
     }
    ],
    "signFit": {
@@ -474,11 +554,15 @@
     "claims-evo.json: ST-E-005 (true), ST-E-007 (false), ST-E-006 (true).",
     "reveal-evo.json: ST-E-005, ST-E-007, ST-E-006."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-03: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-04",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C3",
    "target": {
     "statement": "ST-E-005"
@@ -571,8 +655,8 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p3",
-     "a5p1"
+     "a1p4",
+     "a5p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -597,11 +681,15 @@
     "claims-evo.json: ST-E-005 (true), ST-E-008 (false), ST-E-009 (about: representation).",
     "reveal-evo.json: ST-E-005, ST-E-008."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-04: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-05",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-R1",
    "target": {
     "statement": "ST-E-006"
@@ -695,8 +783,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a1p2",
-     "a1p3"
+     "a1p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -716,11 +803,15 @@
     "claims-evo.json: ST-E-006 (true), ST-E-007 (false), ST-E-008 (false).",
     "reveal-evo.json: ST-E-006, ST-E-007, ST-E-008."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-05: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-06",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C4",
    "target": {
     "statement": "ST-E-027"
@@ -816,7 +907,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a5p1"
+     "a5p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -836,18 +927,23 @@
     "claims-evo.json: ST-E-027 (true), ST-E-026 (false), ST-E-013 (true).",
     "reveal-evo.json: ST-E-027, ST-E-026, ST-E-013."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-06: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-07",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C5",
    "target": {
     "statement": "ST-E-010"
    },
    "serves": [
     "ST-E-010",
-    "ST-E-011"
+    "ST-E-011",
+    "ST-E-051"
    ],
    "kind": "rival-pair-plus-third",
    "needs": [],
@@ -872,17 +968,22 @@
      }
     },
     {
-     "proposal": "PROP-E-R1",
-     "proposed": true,
-     "role": "a rival (proposed): the same plants last through the winter",
+     "statement": "ST-E-051",
+     "proposed": false,
+     "role": "a rival: the plants of this field last through the winter (ST-E-051, entered from PROP-E-R1)",
      "stance": "against",
      "truth": false,
      "endsAt": "refutes-rival",
      "established": true,
-     "reveal": "ST-E-010",
+     "reveal": "ST-E-051",
      "leadsTo": "Refuting it is the same run watched plant by plant: none of last year's plants stands after the snow, and the plants of spring start small.",
      "signWords": {
-      "source": "proposal"
+      "source": "table"
+     },
+     "mechanism": {
+      "rule": "refutable",
+      "refutedBy": "ST-E-051",
+      "run": "one field run through a winter and into spring: none of last year's plants stands after the snow, and the plants of spring start small where seeds fell, so the same plants did not live through the winter"
      }
     },
     {
@@ -942,7 +1043,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a2p1"
+     "a2p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -950,7 +1051,7 @@
    "alternativeTo": [],
    "signFit": {
     "ST-E-010": "unmeasured",
-    "PROP-E-R1": "proposed: unmeasured",
+    "ST-E-051": "unmeasured",
     "ST-E-011": "unmeasured"
    },
    "responses": {
@@ -959,15 +1060,19 @@
    },
    "flags": [],
    "basis": [
-    "claims-evo.json: ST-E-010 (true), ST-E-011 (true).",
-    "reveal-evo.json: ST-E-010, ST-E-011.",
-    "Proposal PROP-E-R1: its truthNote."
+    "claims-evo.json: ST-E-010 (true), ST-E-051 (false), ST-E-011 (true).",
+    "reveal-evo.json: ST-E-010, ST-E-051, ST-E-011.",
+    "ST-E-051 is PROP-E-R1 entered as a statement (plan 028 unit AP; the owner's DEC-prop-e-r1 yes)."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-07: approve (approved with the section) — the owner's page row AP-TR-E-07 (round 2, 2026-12-11)"
+   }
   },
   {
    "id": "TR-E-08",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C6",
    "target": {
     "statement": "ST-E-012"
@@ -1066,8 +1171,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a2p2",
-     "a3p2"
+     "a2p7",
+     "a3p2",
+     "a3p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1087,11 +1193,15 @@
     "claims-evo.json: ST-E-012 (true), ST-E-018 (false), ST-E-014 (true).",
     "reveal-evo.json: ST-E-012, ST-E-018, ST-E-014."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-08: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-09",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C7",
    "target": {
     "statement": "ST-E-014"
@@ -1185,8 +1295,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a2p2",
-     "a3p2"
+     "a2p7",
+     "a3p2",
+     "a3p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1206,11 +1317,15 @@
     "claims-evo.json: ST-E-014 (true), ST-E-015 (false), ST-E-012 (true).",
     "reveal-evo.json: ST-E-014, ST-E-015, ST-E-012."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-09: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-10",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C8",
    "target": {
     "statement": "ST-E-017"
@@ -1304,8 +1419,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a2p2",
-     "a3p2"
+     "a2p7",
+     "a3p2",
+     "a3p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1325,11 +1441,15 @@
     "claims-evo.json: ST-E-017 (true), ST-E-016 (false), ST-E-019 (true).",
     "reveal-evo.json: ST-E-017, ST-E-016, ST-E-019."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-10: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-11",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C9",
    "target": {
     "statement": "ST-E-019"
@@ -1433,7 +1553,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a3p2"
+     "a3p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1453,11 +1573,15 @@
     "claims-evo.json: ST-E-019 (true), ST-E-018 (false), ST-E-020 (true).",
     "reveal-evo.json: ST-E-019, ST-E-018, ST-E-020."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-11: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-12",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C9",
    "target": {
     "statement": "ST-E-020"
@@ -1557,7 +1681,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a5p2"
+     "a5p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1577,11 +1701,15 @@
     "claims-evo.json: ST-E-020 (true), ST-E-015 (false), ST-E-027 (true).",
     "reveal-evo.json: ST-E-020, ST-E-015, ST-E-027."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-12: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-13",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C9",
    "target": {
     "statement": "ST-E-023"
@@ -1680,8 +1808,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a4p1",
-     "a4p2"
+     "a4p3"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1701,11 +1828,15 @@
     "claims-evo.json: ST-E-023 (true), ST-E-022 (false), ST-E-024 (true).",
     "reveal-evo.json: ST-E-023, ST-E-022, ST-E-024."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-13: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-14",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C10",
    "target": {
     "statement": "ST-E-021"
@@ -1805,7 +1936,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a4p1"
+     "a4p3"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -1825,11 +1956,15 @@
     "claims-evo.json: ST-E-021 (true), ST-E-022 (false), ST-E-023 (true).",
     "reveal-evo.json: ST-E-021, ST-E-022, ST-E-023."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-14: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-15",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C8",
    "target": {
     "statement": "ST-E-024"
@@ -1930,7 +2065,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a8p1"
+     "a8p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry; the target among grass and rabbits; TR-E-16 is the same target among rabbits and hawks"
    },
@@ -1938,7 +2073,7 @@
    "alternativeTo": [
     {
      "triad": "TR-E-16",
-     "differs": "TR-E-16 sets the same target among rabbits and hawks (a9p2): the rival is about fur color, and the companion is about counting."
+     "differs": "TR-E-16 sets the same target among rabbits and hawks (a9p5): the rival is about fur color, and the companion is about counting."
     }
    ],
    "signFit": {
@@ -1955,11 +2090,15 @@
     "claims-evo.json: ST-E-024 (true), ST-E-038 (false), ST-E-039 (true).",
     "reveal-evo.json: ST-E-024, ST-E-038, ST-E-039."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-15: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-16",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C8",
    "target": {
     "statement": "ST-E-024"
@@ -2054,7 +2193,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a9p2"
+     "a9p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement; the target among rabbits and hawks; TR-E-15 is the same target among grass and rabbits"
    },
@@ -2062,7 +2201,7 @@
    "alternativeTo": [
     {
      "triad": "TR-E-15",
-     "differs": "TR-E-15 sets the same target among grass and rabbits (a8p1): the rival is about roots, and the companion is the chain from water to grass to rabbits."
+     "differs": "TR-E-15 sets the same target among grass and rabbits (a8p4): the rival is about roots, and the companion is the chain from water to grass to rabbits."
     }
    ],
    "signFit": {
@@ -2081,11 +2220,15 @@
     "claims-evo.json: ST-E-024 (true), ST-E-045 (false), ST-E-025 (about: representation).",
     "reveal-evo.json: ST-E-024, ST-E-045."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-16: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-17",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C13",
    "target": {
     "statement": "ST-E-039"
@@ -2184,7 +2327,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a8p1"
+     "a8p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -2204,11 +2347,15 @@
     "claims-evo.json: ST-E-039 (true), ST-E-038 (false), ST-E-025 (about: representation).",
     "reveal-evo.json: ST-E-039, ST-E-038."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-17: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-18",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C13",
    "target": {
     "statement": "ST-E-040"
@@ -2301,7 +2448,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a8p2"
+     "a8p6"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -2321,11 +2468,15 @@
     "claims-evo.json: ST-E-040 (true), ST-E-038 (false), ST-E-025 (about: representation).",
     "reveal-evo.json: ST-E-040, ST-E-038."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-18: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-19",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C1",
    "target": {
     "statement": "ST-E-028"
@@ -2419,7 +2570,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a6p1"
+     "a6p2"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -2441,11 +2592,15 @@
     "claims-evo.json: ST-E-028 (true), ST-E-029 (false), ST-E-030 (true).",
     "reveal-evo.json: ST-E-028, ST-E-029, ST-E-030."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-19: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-20",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C11",
    "target": {
     "statement": "ST-E-031"
@@ -2545,7 +2700,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a6p2"
+     "a6p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -2565,11 +2720,15 @@
     "claims-evo.json: ST-E-031 (true), ST-E-032 (false), ST-E-030 (true).",
     "reveal-evo.json: ST-E-031, ST-E-032, ST-E-030."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-20: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-21",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C12",
    "target": {
     "statement": "ST-E-033"
@@ -2663,7 +2822,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a7p1"
+     "a7p3"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -2683,11 +2842,15 @@
     "claims-evo.json: ST-E-033 (true), ST-E-034 (false), ST-E-035 (true).",
     "reveal-evo.json: ST-E-033, ST-E-034, ST-E-035."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-21: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-22",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C3",
    "target": {
     "statement": "ST-E-036"
@@ -2711,8 +2874,7 @@
      "reveal": "ST-E-036",
      "leadsTo": "Bolstering it means watching which grass each rabbit eats. A small rabbit eats small grass and passes the rest, and so for each size.",
      "signWords": {
-      "source": "signWording",
-      "id": "SW-E-036"
+      "source": "table"
      }
     },
     {
@@ -2782,7 +2944,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a7p2"
+     "a7p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -2802,11 +2964,15 @@
     "claims-evo.json: ST-E-036 (true), ST-E-037 (false), ST-E-035 (true).",
     "reveal-evo.json: ST-E-036, ST-E-037, ST-E-035."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-22: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-23",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C14",
    "target": {
     "statement": "ST-E-042"
@@ -2899,7 +3065,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a9p1"
+     "a9p4"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -2922,11 +3088,15 @@
     "claims-evo.json: ST-E-042 (true), ST-E-043 (false), ST-E-044 (about: procedure).",
     "reveal-evo.json: ST-E-042, ST-E-043."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-23: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-24",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C14",
    "target": {
     "statement": "ST-E-046"
@@ -3027,7 +3197,7 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a9p2"
+     "a9p5"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -3050,11 +3220,15 @@
     "claims-evo.json: ST-E-046 (true), ST-E-045 (false), ST-E-024 (true).",
     "reveal-evo.json: ST-E-046, ST-E-045, ST-E-024."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-24: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-25",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C15",
    "target": {
     "statement": "ST-E-049"
@@ -3150,8 +3324,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a10p1",
-     "a10p2"
+     "a10p5",
+     "a10p8",
+     "a10p9"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry and pose the \"about\" statement"
    },
@@ -3173,11 +3348,15 @@
     "claims-evo.json: ST-E-049 (true), ST-E-047 (false), ST-E-050 (about: procedure).",
     "reveal-evo.json: ST-E-049, ST-E-047."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-25: approve (approved with the section) (2026-12-10)"
+   }
   },
   {
    "id": "TR-E-26",
-   "approved": false,
+   "approved": true,
    "learningPoint": "LP-E-C11",
    "target": {
     "statement": "ST-E-048"
@@ -3272,8 +3451,9 @@
     },
     "basis": "reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.",
     "pages": [
-     "a10p1",
-     "a10p2"
+     "a10p5",
+     "a10p8",
+     "a10p9"
     ],
     "pagesNote": "From reveal-evo.json: the pages that offer all of every sign's entry"
    },
@@ -3295,7 +3475,11 @@
     "claims-evo.json: ST-E-048 (true), ST-E-047 (false), ST-E-049 (true).",
     "reveal-evo.json: ST-E-048, ST-E-047, ST-E-049."
    ],
-   "notes": []
+   "notes": [],
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row TR-E-26: approve (approved with the section) (2026-12-10)"
+   }
   }
  ],
  "noTriad": []

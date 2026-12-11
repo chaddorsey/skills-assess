@@ -212,3 +212,61 @@ describe("mountClaimDock", () => {
     expect(layer()).toBeNull();
   });
 });
+
+// Plan 028, unit FX, fix 4 (the owner's D-dock-overlap = yes, 2026-12-10; docs/completion/028-FX.md): with the
+// simulation's content box (Evolution Readiness's `.er-frame`, layout `dockContent`), the dock keeps off it.
+describe("dockPlacement with a content box (plan 028 FX)", () => {
+  const G1440: DockGeometry = {
+    viewport: { width: 1440, height: 900 },
+    column: box(12, 74, 300, 600),
+    sim: box(300, 74, 1420, 818),
+    band: null,
+    tabs: null,
+    avoid: [],
+  };
+  const overlaps = (p: { left: number; top: number; width: number; maxHeight: number }, c: ReturnType<typeof box>) =>
+    p.left < c.right && c.left < p.left + p.width && p.top < c.bottom && c.top < p.top + p.maxHeight;
+
+  it("without a content box (or null): exactly as before", () => {
+    expect(dockPlacement({ ...G1280, content: null })).toEqual(dockPlacement(G1280));
+    expect(dockPlacement({ ...G1440, content: undefined })).toEqual(dockPlacement(G1440));
+  });
+
+  it("a narrow centred frame (a1p1): in the strip between the notebook and the frame, at the top", () => {
+    const c = box(567, 80, 1153, 700);
+    const p = dockPlacement({ ...G1440, content: c });
+    expect(p).toEqual({ left: 312, top: 86, width: 567 - 12 - 312, maxHeight: 818 - 12 - 86 });
+    expect(overlaps(p, c)).toBe(false);
+  });
+
+  it("no strip at the left but one at the right: right of the frame", () => {
+    const c = box(400, 80, 1100, 700);
+    const p = dockPlacement({ ...G1440, content: c });
+    expect(p).toEqual({ left: 1112, top: 86, width: 1420 - 12 - 1112, maxHeight: 818 - 12 - 86 });
+    expect(overlaps(p, c)).toBe(false);
+  });
+
+  it("no strip at either side (a4p1, a10p1): below the frame, down to the window's bottom", () => {
+    const c = box(484, 80, 1237, 722);
+    const p = dockPlacement({ ...G1440, content: c });
+    expect(p).toEqual({ left: 312, top: 734, width: DOCK.width, maxHeight: 900 - 12 - 734 });
+    expect(overlaps(p, c)).toBe(false);
+  });
+
+  it("no room anywhere (a10p1 at 1280x800): over the frame's lower right, clear of its top", () => {
+    const G: DockGeometry = { ...G1280, band: null, avoid: [] };
+    const c = box(300, 74, 1260, 708);
+    const p = dockPlacement({ ...G, content: c });
+    const top = Math.round(74 + (708 - 74) * 0.55);
+    expect(p).toEqual({ left: 1260 - 12 - DOCK.width, top, width: DOCK.width, maxHeight: 800 - 12 - top });
+    expect(p.top).toBeGreaterThan(c.top + (c.bottom - c.top) / 2);
+  });
+
+  it("the corner cards still bound the dock's bottom", () => {
+    const c = box(484, 80, 1237, 722);
+    const p = dockPlacement({ ...G1440, content: c, avoid: [box(300, 880, 700, 895)] });
+    expect(p.maxHeight).toBe(880 - 12 - 734);
+    // Less than DOCK_BELOW_MIN left below: the last rule (the frame's lower right).
+    expect(dockPlacement({ ...G1440, content: c, avoid: [box(300, 860, 700, 890)] }).left).toBe(1237 - 12 - DOCK.width);
+  });
+});
