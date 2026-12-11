@@ -5,10 +5,16 @@
 //
 // The switch: `opening=modal` (form A, a modal over the page) or
 // `opening=beside` (form B, beside the simulation in the page's own left
-// column) in the page's URL (the style of `tour=1`, `inspect=1`). Default off:
-// without it, or with any other value, `mountOpening` returns null before
-// anything is created, nothing is written to the record, and the page is
-// exactly what it was. Only on the first page of each simulation's first
+// column) in the page's URL (the style of `tour=1`, `inspect=1`).
+// Plan 028, unit OG (plan 028 section 10; the owner, 2026-12-11: "opening clip should show on all simulation families
+// ... on first activity load by default."): ON by default. Without the switch, when main.ts passes `byDefault` (the
+// defaults profile on, not a users view: defaults.ts `openingByDefault`), the opening shows in that form (the modal),
+// on its page only, until this record holds its `dismissed` entry. `opening=0` turns it off (nothing created, nothing
+// written, no refusal); any other value but the two forms is off with a stated reason, as before. With no switch and
+// no `byDefault` (the profile off: the Playwright build, `defaults=off`), nothing is created and the page is exactly
+// what it was. Was: "Default off: without it, or with any other value, `mountOpening` returns null before anything is
+// created, nothing is written to the record, and the page is exactly what it was."
+// Only on the first page of each simulation's first
 // activity (plan 019 A2: the page's curriculum's `opening`, curricula/<id>/index.ts: wildfire a2p3, flood
 // a1p7); on any other page, or a simulation with no opening, nothing is shown.
 //
@@ -54,11 +60,15 @@ import { curriculumOf } from "../curricula/index";
 
 export const OPENING_PARAM = "opening";
 
-// The form the URL asks for: null when the switch is absent (off); "invalid"
-// for any value other than the two forms (also off, with a stated reason).
-export function openingForm(search: string): OpeningForm | null | "invalid" {
+// The form the URL asks for: null when the switch is absent; "invalid"
+// for any value other than the two forms (off, with a stated reason).
+// Plan 028, unit OG: "off" for `opening=0`, the explicit off value (a named parameter wins over the default, as a
+// profile member is turned off by the URL: defaults.ts). Was: "0" was "invalid" too (off, with the refusal reason).
+export const OPENING_OFF = "0";
+export function openingForm(search: string): OpeningForm | null | "invalid" | "off" {
   const v = new URLSearchParams(search).get(OPENING_PARAM);
   if (v === null) return null;
+  if (v === OPENING_OFF) return "off";
   return (OPENING_FORMS as readonly string[]).includes(v) ? (v as OpeningForm) : "invalid";
 }
 
@@ -327,13 +337,21 @@ export function mountOpening(
   page: string,
   onDismissed: () => void,
   search: string = pageSearch(),
+  // Plan 028, unit OG: the form to show the opening in when the URL names no `opening=` (defaults.ts
+  // `openingByDefault`); null (the default, and what main.ts passes with the profile off) changes nothing.
+  byDefault: OpeningForm | null = null,
 ): Opening | null {
+  // Plan 028, unit OG: the URL's own switch wins; with none, the default. A default that does not apply here (another
+  // page, a curriculum with no opening, already dismissed) is silent: no refusal is written, as with no switch before.
+  const named = openingForm(search);
+  const asked: OpeningForm | "invalid" | null = named === null ? byDefault : named === "off" ? null : named;
+  const viaDefault = named === null && asked !== null;
   // Plan 020, unit CX1: with context=1 and a deck to put up on this page, the deck (with the opening, where there is
   // one). Without the switch `contextChoice` returns null at once and reads nothing, and the opening below is unchanged.
   const choice = contextChoice(ctx.sim.key, page, record.entries(), search);
   if (choice !== null && "refused" in choice) ctx.debug.contextRefused = choice.refused;
-  else if (choice !== null) return mountWithContext(ctx, record, page, onDismissed, search, choice);
-  const form = openingForm(search);
+  else if (choice !== null) return mountWithContext(ctx, record, page, onDismissed, search, choice, asked, viaDefault);
+  const form = asked;
   if (form === null) return null;
   if (form === "invalid") {
     ctx.debug.openingRefused = `opening=${new URLSearchParams(search).get(OPENING_PARAM)} is refused: use opening=modal or opening=beside`;
@@ -341,11 +359,11 @@ export function mountOpening(
   }
   const content = openingFor(ctx.sim.key, page);
   if (content === null) {
-    ctx.debug.openingRefused = `opening=${form}: no opening on page "${page}" of "${ctx.sim.key}"`;
+    if (!viaDefault) ctx.debug.openingRefused = `opening=${form}: no opening on page "${page}" of "${ctx.sim.key}"`;
     return null;
   }
   if (openingDismissed(record.entries(), content.id)) {
-    ctx.debug.openingRefused = `opening=${form}: already dismissed in this record`;
+    if (!viaDefault) ctx.debug.openingRefused = `opening=${form}: already dismissed in this record`;
     return null;
   }
   const state = createOpeningState(record, content, form);
@@ -403,7 +421,8 @@ export function mountOpening(
     dismiss,
   };
   ctx.debug.opening = {
-    status: () => ({ form, openingId: content.id, page: content.page, busy: state.busy(), shownSeq: state.shownSeq() }),
+    // Plan 028, unit OG: `byDefault: true` only when shown by default (no `opening=` in the URL); absent otherwise.
+    status: () => ({ form, openingId: content.id, page: content.page, busy: state.busy(), shownSeq: state.shownSeq(), ...(viaDefault ? { byDefault: true } : {}) }),
   };
   return opening;
 }
@@ -419,13 +438,17 @@ function mountWithContext(
   onDismissed: () => void,
   search: string,
   choice: ContextChoice,
+  // Plan 028, unit OG: the form asked for, by the URL or by default (mountOpening); `viaDefault` when by default. Was:
+  // `openingForm(search)` read here, with "off" not a value.
+  asked: OpeningForm | "invalid" | null,
+  viaDefault: boolean,
 ): Opening {
-  const asked = openingForm(search);
   if (asked === "invalid") ctx.debug.openingRefused = `opening=${new URLSearchParams(search).get(OPENING_PARAM)} is refused: use opening=modal or opening=beside`;
+  // The deck's form: the URL's `opening=modal|beside`, else the modal (the default form is the modal too).
   const form = deckForm(search);
   let content = asked === null || asked === "invalid" ? null : openingFor(ctx.sim.key, page);
   if (content !== null && openingDismissed(record.entries(), content.id)) {
-    ctx.debug.openingRefused = `opening=${form}: already dismissed in this record`;
+    if (!viaDefault) ctx.debug.openingRefused = `opening=${form}: already dismissed in this record`;
     content = null;
   }
   const { deck, member, curriculum } = choice;
@@ -500,7 +523,8 @@ function mountWithContext(
     dismiss,
   };
   ctx.debug.opening = {
-    status: () => ({ form, openingId: content?.id ?? null, page, busy: deckState.busy(), shownSeq: openingState?.shownSeq() ?? null }),
+    // Plan 028, unit OG: `byDefault: true` only when the clip is in the modal by default; absent otherwise.
+    status: () => ({ form, openingId: content?.id ?? null, page, busy: deckState.busy(), shownSeq: openingState?.shownSeq() ?? null, ...(viaDefault && content !== null ? { byDefault: true } : {}) }),
   };
   ctx.debug.context = {
     status: () => ({ deckId: deck.id, kind: deck.kind, form, withClip: content !== null, busy: deckState.busy(), shownSeq: deckState.shownSeq(), step: built?.stepper.index() ?? null, reached: built?.stepper.reached() ?? null, steps: built?.stepper.count() ?? null }),

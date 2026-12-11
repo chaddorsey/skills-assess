@@ -1,8 +1,13 @@
 // The pre-simulation opening (plan 010, unit C11; docs/completion/C11.md): a
 // short captioned clip, then two open questions, before the simulation's first
-// page is explored. Behind the page switch `opening=modal|beside` (form A: a
-// modal over the page; form B: beside the simulation in the page's own
-// column). Shown only on the first page of each simulation's first activity.
+// page is explored. Form A: a modal over the page; form B: beside the
+// simulation in the page's own column, chosen by the page switch
+// `opening=modal|beside`. Shown only on the first page of each simulation's first activity.
+// Plan 028, unit OG (plan 028 section 10; the owner, 2026-12-11: "opening clip should show on all simulation families
+// ... on first activity load by default."): shown BY DEFAULT (the modal) once per record wherever a curriculum has an
+// `opening` member, `opening=0` turning it off (apps/activity/src/defaults.ts OPENING_DEFAULT_FORM, features/opening.ts).
+// A simulation gains its opening by data alone: an id in OPENING_IDS, a table here, and its curriculum's `opening`
+// member. Was: "Behind the page switch `opening=modal|beside`", i.e. no opening without the switch.
 //
 // Const data only (contracts exports no function, K4). The wording is the
 // owner's and is fixed (C11.md, "The owner's answers to the four open points"

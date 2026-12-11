@@ -22,7 +22,9 @@ import { clickAsStudent } from "../../../tools/e2e/pointer";
 const SIM = '[data-testid="sim-frame"]';
 const FLOOD_FRAME = "/sim/flooding-model/index.html";
 const LOAD_MS = 900_000;
-const OWNER = "&defaults=on&question=1";
+// Plan 028, unit OG (named edit; was "&defaults=on&question=1"): `opening=0`, the explicit off value: since OG the
+// opening shows by default on flood a1p7 and wildfire a2p3 (plan 028 section 10), and this audit plays the pages' paths.
+const OWNER = "&defaults=on&question=1&opening=0";
 const OUT = new URL("../../../tools/audit/out/", import.meta.url);
 const SHOTS = new URL("../../../tools/audit/out/shots/", import.meta.url);
 const STOP: Record<string, number> = { Short: 48, Medium: 72, Long: 96, "Very Long": 120 };

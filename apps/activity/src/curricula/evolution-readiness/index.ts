@@ -21,7 +21,9 @@
 //    engine, opening, resources (until plan 028 unit RC, below), ladder, `openPages` (D7) or companions (plan 023 section 4).
 //  - Plan 028, unit OP (docs/completion/028-OP.md; was "No ... opening" above): `opening` (contracts EVO_OPENING, page
 //    a1p3). Its captions and questions are the owner's, approved 2026-12-10, so `opening` is NOT in `drafts`; it shows,
-//    as wildfire's and flood's do, only with the page switch opening=modal|beside.
+//    as wildfire's and flood's do, by default (plan 028 unit OG, plan 028 section 10: the modal, once per record, with
+//    the defaults profile on; `opening=0` turns it off, `opening=modal|beside` picks the form; defaults.ts
+//    OPENING_DEFAULT_FORM). Was: "only with the page switch opening=modal|beside".
 //  - Plan 028, unit RC: `resources` (./resources.ts, K8): the PROPOSED resource cards and "About this model" note, cut
 //    from the real Concord reading pages (docs/completion/028-RC.md); in `drafts`, every row a draft.
 //  - EC9: `situations` (./situations.ts: flood's parameters and the row R-er-card, read by

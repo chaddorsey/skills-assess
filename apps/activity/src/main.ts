@@ -40,7 +40,9 @@ import { mountMarks } from "./features/marks";
 import { mountResources } from "./features/resources";
 import { mountSavedRuns } from "./features/saved-runs";
 import { mountEvidenceSignal, signalOn } from "./features/evidence-signal";
-import { defaultsChoice, mergeDefaults, setPageSearch } from "./defaults";
+import { defaultsChoice, mergeDefaults, openingByDefault, setPageSearch } from "./defaults";
+// Plan 028, unit OG: whether the page's user is open in a users VIEW (no opening by default there).
+import { currentUser } from "./users/seam";
 import { loadDispute, withDisputeFamily } from "./features/dispute-switch";
 import { loadQuestion, questionOn, questionPlace, reserveQuestionBand } from "./features/question-switch";
 import { mountProve } from "./features/prove";
@@ -223,15 +225,18 @@ const begin = (): void => void bootSim(app, search, simByKey, ({ key, adapter, p
   // again. Without the switch nothing of it exists. Debug: __hazbot.tour.
   let pageChangeControl: PageChange | null = null;
   let engineForTour: { evaluate(): void } | null = null;
-  // Plan 010, unit C11: the pre-simulation opening, only when the URL carries
-  // opening=modal or opening=beside, on the first page of the simulation's
+  // Plan 010, unit C11: the pre-simulation opening, on the first page of the simulation's
   // first activity (features/opening.ts). It comes first (the owner's Q7):
   // while it is up the engine does nothing (its `busy`, with the tour's) and
   // the tour waits for its dismissal; on dismissal the engine reads the record
-  // again. It is put on the page once every feature below is mounted. Without
-  // the switch nothing of it exists and the tour and engine are as before.
+  // again. It is put on the page once every feature below is mounted.
+  // Plan 028, unit OG (plan 028 section 10, the owner 2026-12-11): shown BY DEFAULT, in the modal, with the defaults
+  // profile on and not in a users view (defaults.ts `openingByDefault`), once per record (until its `dismissed` entry);
+  // `opening=modal|beside` in the URL asks for a form and `opening=0` turns it off. Was: "only when the URL carries
+  // opening=modal or opening=beside ... Without the switch nothing of it exists and the tour and engine are as before."
+  // Off (the profile off, or opening=0, or not its page, or dismissed): nothing of it exists, as before.
   // Debug: __hazbot.opening.
-  const opening = mountOpening(ctx, actions.record, page.id, () => engineForTour?.evaluate(), search);
+  const opening = mountOpening(ctx, actions.record, page.id, () => engineForTour?.evaluate(), search, openingByDefault(defaults.on, currentUser()?.view !== undefined));
   const tour = mountTour(ctx, actions, bridge, () => pageChangeControl?.status().loading ?? false, () => engineForTour?.evaluate(), search, opening?.whenDismissed, paged.targets?.vocabulary);
   // Plan 012, unit G14: an affordance tour chosen at page load, only when the
   // URL carries affordance=<id> (features/affordance-tour.ts). It plays as a

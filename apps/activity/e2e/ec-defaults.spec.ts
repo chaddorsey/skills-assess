@@ -9,7 +9,10 @@
 //     dock beside the notebook. No "[draft]" at any step; no feature refused.
 //  2. a3p2: the er-a3 deck's first slide shows the new photo (slide a3-1, the owner-approved USDA ARS collard leaves),
 //     with alt "" (its alt row is the one draft left); no "[draft]".
-// The opening clip is in no defaults profile (defaults.ts, as for flood and wildfire), so it is not expected here.
+// Plan 028, unit OG (named edit; was "The opening clip is in no defaults profile (defaults.ts, as for flood and
+// wildfire), so it is not expected here."): since OG the opening shows by default on a1p3 (plan 028 section 10); test 1
+// passes the explicit off value `opening=0` so it still checks the deck as before. The opening by default is
+// e2e/og-defaults-opening.spec.ts's.
 // Pictures to docs/completion/028-AP2-shots/.
 import type { Frame, Page } from "@playwright/test";
 import { EVO_PROPOSED_STATEMENTS } from "@hazbot/contracts";
@@ -48,7 +51,8 @@ test("a1p3 with no switches: deck with its photo, question band, a run, a statem
   test.setTimeout(LOAD_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto("/?sim=evolution-readiness&page=a1p3&defaults=on");
+  // Plan 028, unit OG (named edit; was "...&page=a1p3&defaults=on"): `opening=0`, the explicit off value.
+  await page.goto("/?sim=evolution-readiness&page=a1p3&defaults=on&opening=0");
   const sim = page.frameLocator(SIM);
   await expect(sim.locator('[data-testid="reset"]')).toHaveCount(1, { timeout: LOAD_MS });
   const frame = erFrame(page);
