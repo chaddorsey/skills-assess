@@ -243,6 +243,20 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
+  // Plan 029 BR2 (new case; BR-save-point-aim): the intro point rings its control and clears the ring before going home.
+  it("BR2: the runs point is lookAt, pointAt and a ring (pulse) on Start; after the hold, clearPulse then goHome", async () => {
+    const p = page(INTRO);
+    p.run(3);
+    await p.quiet(30_000);
+    const acts = () => p.g.requests.map((q) => { const a = q.action as { type: string; target?: { id?: string }; anchor?: string }; return `${a.type}${a.target?.id ? ` ${a.target.id}` : ""}${a.anchor ? ` ${a.anchor}` : ""}`; });
+    const i = acts().indexOf("pointAt start-stop-button");
+    expect(acts().slice(i - 1, i + 2)).toEqual(["lookAt start-stop-button", "pointAt start-stop-button", "pulse start-stop-button"]);
+    await p.quiet(15_000);
+    const j = acts().indexOf("clearPulse");
+    expect(acts().slice(j, j + 2)).toEqual(["clearPulse", "goHome"]);
+    p.chooser.dispose();
+  });
+
   it("not during a run: a save, then a Start at once -> nothing while the run plays; the triad comes at its close's quiet moment", async () => {
     const p = page(INTRO);
     p.run(3);

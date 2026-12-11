@@ -52,7 +52,17 @@ export function createArcPresenter(o: { readonly dispatch: Dispatch; readonly do
         const look = await o.dispatch({ source: "rules", action: { type: "lookAt", target } }).completed;
         if (!look.ok) return;
         await o.dispatch({ source: "rules", action: { type: "pointAt", target } }).completed;
-        timers.set(() => enqueue(async () => void (await o.dispatch({ source: "rules", action: { type: "goHome" } }).completed)), ARC_POINT_HOLD_MS);
+        // Plan 029 BR2 (BR-save-point-aim): the control is ringed (`pulse`), as the intro points and the flood tour's page
+        // points are; the ring is cleared before he goes home. Was: lookAt and pointAt only (features/intro-sequence.ts).
+        await o.dispatch({ source: "rules", action: { type: "pulse", anchor: anchor as never } }).completed;
+        timers.set(
+          () =>
+            enqueue(async () => {
+              await o.dispatch({ source: "rules", action: { type: "clearPulse" } }).completed;
+              await o.dispatch({ source: "rules", action: { type: "goHome" } }).completed;
+            }),
+          ARC_POINT_HOLD_MS,
+        );
       });
       log.push({ row, decisionKey, at: anchor });
       return true;

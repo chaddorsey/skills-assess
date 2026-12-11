@@ -90,7 +90,20 @@ export function createIntroPresenter(o: {
       const look = await o.dispatch({ source: "rules", action: { type: "lookAt", target } }).completed;
       if (!look.ok) return;
       await o.dispatch({ source: "rules", action: { type: "pointAt", target } }).completed;
-      timers.set(() => enqueue(async () => void (await o.dispatch({ source: "rules", action: { type: "goHome" } }).completed)), INTRO_POINT_HOLD_MS);
+      // Plan 029 BR2 (BR-save-point-aim, traced in docs/completion/029-BR2.md): Hazbot's pointAt is a fixed "point"
+      // clip played where he stands (packages/stage character.ts pointAt: a three-quarter turn, the gaze, the clip), so
+      // from home it cannot reach a control above him in the notebook column. The page's other points at page anchors
+      // (the flood tour's `page:question`, `page:notebook`: sims/flooding-model/scripts.ts fiveSteps) ring the control
+      // with `pulse`; so does this point now, cleared before he goes home. Was: lookAt and pointAt only.
+      await o.dispatch({ source: "rules", action: { type: "pulse", anchor: anchor as never } }).completed;
+      timers.set(
+        () =>
+          enqueue(async () => {
+            await o.dispatch({ source: "rules", action: { type: "clearPulse" } }).completed;
+            await o.dispatch({ source: "rules", action: { type: "goHome" } }).completed;
+          }),
+        INTRO_POINT_HOLD_MS,
+      );
     });
   };
 
