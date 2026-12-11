@@ -177,23 +177,29 @@ test("the activity: the corner and the panel for a live user; the bar for a view
   await v.goto(`/?sim=${SIM}&page=a2p1&user=${id}`, { waitUntil: "commit" });
   await expect(v.locator('[data-users="view-bar"]')).toBeVisible({ timeout: 600_000 });
   expect(await mode(v)).toBe("view");
-  // A page modal: the bar stays on top of it (elementFromPoint at the bar's centre is in the bar).
-  const onTop = (): Promise<boolean> =>
-    v.evaluate(() => {
-      const r = document.querySelector('[data-users="view-bar"]')!.getBoundingClientRect();
-      return !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('[data-users="view-bar"]');
-    });
-  expect(await onTop()).toBe(true);
+  // A page modal: the bar stays on top of it. Checked by its pixels: the bar's region is the same with a full-screen
+  // white modal open as without (a modal over the bar would paint it white and dim it with its backdrop). Not by
+  // elementFromPoint: a modal makes the rest of the page inert, and hit testing skips inert elements, the bar included
+  // (seen 2026-12-11: elementFromPoint gave the dialog while the bar was drawn above it).
+  const bar = v.locator('[data-users="view-bar"]');
+  await expect(v.locator(".hz-users")).toHaveAttribute("popover", "manual");
+  await v.mouse.move(5, 5);
+  const box = (await bar.boundingBox())!;
+  // Inside the bar's rounded ends and border (its corners show what is behind it). Checked against a control in the
+  // live look: with the bar taken out of the top layer the same region differs.
+  const clip = { x: Math.ceil(box.x) + 16, y: Math.ceil(box.y) + 1, width: Math.floor(box.width) - 32, height: Math.floor(box.height) - 2 };
+  const plain = await v.screenshot({ clip });
   await v.evaluate(() => {
     const d = document.createElement("dialog");
     d.id = "du4-modal";
-    d.style.cssText = "width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0";
+    d.style.cssText = "width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff";
     d.textContent = "a page modal";
     document.body.append(d);
     d.showModal();
   });
   await v.waitForTimeout(300);
-  expect(await onTop()).toBe(true);
+  expect(await v.evaluate(() => document.querySelectorAll("dialog:modal").length)).toBeGreaterThan(0);
+  expect((await v.screenshot({ clip })).equals(plain), "the bar's pixels with the modal open").toBe(true);
   await v.screenshot({ path: new URL("../../../docs/completion/029-DU4-shots/e2e-bar-above-modal-1440.png", import.meta.url).pathname });
   await v.evaluate(() => (document.getElementById("du4-modal") as HTMLDialogElement).close());
   expect(await v.locator('[data-users="view-bar"] [data-users="links"] a').evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual([`./summary.html?sim=${SIM}&user=${id}`, `./dashboard.html?sim=${SIM}&user=${id}`]);
