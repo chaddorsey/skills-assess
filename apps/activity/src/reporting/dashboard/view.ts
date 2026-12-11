@@ -8,6 +8,8 @@
 import { append, h, type Child } from "../../features/inspector/dom";
 import { elapsed } from "../../features/inspector/model";
 import { DASHBOARD_SIMS, type DashboardSim } from "./pipeline";
+// Plan 029, unit DU4: links to another simulation keep the demo user (nothing is added without one).
+import { userLinkSuffix } from "./read";
 import { CRITICAL_THINKING_RUBRIC } from "@hazbot/contracts";
 import { FORM_WORDS, INQUIRY_NOTE, REVISION_WORDS, SOURCE_WORDS, type InquiryClaim, type InquiryQuestion, type InquiryView } from "./inquiry";
 import { DRAFT_NOTE, EVO_UNWEIGHED_WORDS, NEEDS_MODEL, STATUS_WORDS, type DashboardView, type EvoNotMeasured, type EvoSection, type EvoView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
@@ -902,7 +904,8 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
   // Plan 028, unit AP2 (the owner's round-2 answer DB-5 = yes: "Add \"Evolution Readiness\" to the simulation links on
   // the wildfire and flood dashboards"; was `v.evo === null ? WEIGHED_SIMS : DASHBOARD_SIMS`, unit DB): every dashboard
   // links to all three simulations.
-  for (const s of DASHBOARD_SIMS) sims.append(h("a", { href: `?sim=${s}`, "aria-current": s === v.sim ? "page" : undefined }, SIM_LABEL[s]));
+  // Plan 029, unit DU4: the links keep the demo user (`userLinkSuffix`).
+  for (const s of DASHBOARD_SIMS) sims.append(h("a", { href: `?sim=${s}${userLinkSuffix()}`, "aria-current": s === v.sim ? "page" : undefined }, SIM_LABEL[s]));
   out.push(
     h(
       "div",
@@ -1102,7 +1105,7 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
 
 export function renderChooser(root: HTMLElement, unknown: string | null): void {
   const list = h("ul", {});
-  for (const s of DASHBOARD_SIMS) append(list, h("li", {}, h("a", { href: `?sim=${s}` }, `${SIM_LABEL[s]} (${s})`)));
+  for (const s of DASHBOARD_SIMS) append(list, h("li", {}, h("a", { href: `?sim=${s}${userLinkSuffix()}` }, `${SIM_LABEL[s]} (${s})`)));
   root.replaceChildren(
     h("h1", {}, "Researcher dashboard"),
     h("p", { class: "only" }, "Teachers and researchers only · read only · this browser's record"),

@@ -6,6 +6,8 @@
 // dispatches.
 import type { EvidenceEntry } from "@hazbot/contracts";
 import { createBrowserStore, evidencePrefix } from "../../evidence/store";
+import { currentUser, userRecordStorage } from "../../users/seam";
+import { userSuffix } from "../../users/links";
 
 export function readRecordFrom(storage: Storage, sim: string): EvidenceEntry[] {
   return [...createBrowserStore(storage, evidencePrefix(sim), sim).load()];
@@ -25,3 +27,16 @@ export function recordSignature(storage: Storage, sim: string): string {
   }
   return `${n}|${last}`;
 }
+
+// Plan 029, unit DU4 (DU-D13): the storage both dashboards read the record from, in one place, so a test can read
+// through the same line the pages do (reporting/dashboard/user-record.test.ts). With a demo user installed
+// (users/seam.ts), that user's record storage; else this browser's localStorage, exactly as before. (Was written out in
+// dashboard/main.ts and summary/main.ts by plan 029 DU1.)
+export const pageRecordStorage = (): Storage => userRecordStorage() ?? window.localStorage;
+
+// Plan 029, unit DU4: what a link from one dashboard page to another (another simulation, the other dashboard) adds so
+// that it keeps the demo user: `&user=<id>` (users/links.ts); "" without a user, so those links are as before.
+export const userLinkSuffix = (): string => {
+  const u = currentUser();
+  return u === null ? "" : userSuffix(u.id, location.search);
+};

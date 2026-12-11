@@ -134,6 +134,20 @@ test("view mode: someone's link opens as a viewer; nothing is written; Continue 
   await Promise.all([b.waitForEvent("load", { timeout: 120_000 }), b.locator('[data-users="view-reload"]').click()]);
   await ready(b);
   expect(await thinkingTexts(b)).toEqual(["More rain makes a bigger flood."]);
+  // Named edit, plan 029 unit DU4 (DU-D13): the viewer opens both dashboards from the bar (new tabs); they are views
+  // and write nothing either. Every page of B's context is watched from here on (writes collected in `bWrites`).
+  b.context().on("page", (p) => p.on("request", (r) => {
+    const pth = new URL(r.url()).pathname;
+    if (pth.startsWith(`/api/users/${id}`) && r.method() !== "GET") bWrites.push(`${r.method()} ${pth}`);
+  }));
+  for (const to of ["to-summary", "to-dashboard"]) {
+    const [tab] = await Promise.all([b.context().waitForEvent("page"), b.locator(`[data-users="view-bar"] [data-users="${to}"]`).click()]);
+    await tab.waitForFunction(() => !!(window as any).__hazbot?.users, null, { timeout: 120_000 });
+    expect(await mode(tab)).toBe("view");
+    await expect(tab.locator('[data-users="view-bar"]')).toContainText(`Viewing ${id}. Not saved.`);
+    await tab.waitForTimeout(1500);
+    await tab.close();
+  }
   await b.waitForTimeout(1500);
   expect(bWrites).toEqual([]);
   expect(serverFiles(id)).toEqual(before);

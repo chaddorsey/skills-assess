@@ -104,6 +104,21 @@ describe("the record the signal reads (plan 029 DU1)", () => {
     on.dispose();
   });
 
+  // Plan 029, unit DU4 (DU-D13; SB-I finding F3): a new test, no existing one edited.
+  it("the corner opens the CURRENT user's summary (sim and user); without a user the address is as before", () => {
+    vi.stubGlobal("Worker", FakeWorker);
+    const href = (): string => document.querySelector('[data-testid="evidence-corner"]')!.getAttribute("href")!;
+    const off = mountEvidenceSignal(SIM);
+    expect(href()).toBe("./summary.html?sim=flooding-model");
+    off.dispose();
+    useUser({ id: "quiet-otter-lamp-42" as never, record: () => null as never, content: () => null as never, marks: () => null, tabMarks: () => null, recordStorage: () => memoryStorage() });
+    const on = mountEvidenceSignal(SIM);
+    expect(href()).toBe("./summary.html?sim=flooding-model&user=quiet-otter-lamp-42");
+    const a = document.querySelector<HTMLAnchorElement>('[data-testid="evidence-corner"]')!;
+    expect([a.target, a.rel]).toEqual(["_blank", "noopener"]);
+    on.dispose();
+  });
+
   it("a user whose backing gives no record storage (a shared backing): window.localStorage", () => {
     vi.stubGlobal("Worker", FakeWorker);
     localStorage.setItem(`${evidencePrefix(SIM)}00000001`, JSON.stringify({ seq: 1, note: "browser" }));

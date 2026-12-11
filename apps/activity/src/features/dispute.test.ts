@@ -139,7 +139,11 @@ describe("the button", () => {
     el.focus();
     expect(document.activeElement).toBe(el);
     const css = document.getElementById("hazbot-dispute-style")!.textContent!;
-    expect(css).toMatch(/\.hz-dispute\{position:fixed;right:10px;bottom:10px/);
+    // Named edit, plan 029 unit DU4 (the owner: "move it a little in general to avoid collisions overall"): right:33px,
+    // left of the evidence signal's corner (was right:10px, on it); the note above the button (was right:44px,
+    // bottom:12px, over the view bar).
+    expect(css).toMatch(/\.hz-dispute\{position:fixed;right:33px;bottom:10px/);
+    expect(css).toMatch(/\.hz-dispute-note\{position:fixed;right:33px;bottom:42px/);
     expect(css).toMatch(/border-radius:50%/);
     expect(css).toMatch(/opacity:\.3/);
     expect(css).toMatch(/\.hz-dispute:hover,\.hz-dispute:focus-visible,\.hz-dispute:focus\{opacity:1/);
