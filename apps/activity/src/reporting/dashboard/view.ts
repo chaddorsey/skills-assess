@@ -7,10 +7,10 @@
 // (a drawer on wide screens, a full-width sheet under 900 px), kept open and in place across the 2 s live refresh.
 import { append, h, type Child } from "../../features/inspector/dom";
 import { elapsed } from "../../features/inspector/model";
-import { DASHBOARD_SIMS, type DashboardSim } from "./pipeline";
+import { DASHBOARD_SIMS, WEIGHED_SIMS, type DashboardSim } from "./pipeline";
 import { CRITICAL_THINKING_RUBRIC } from "@hazbot/contracts";
 import { FORM_WORDS, INQUIRY_NOTE, REVISION_WORDS, SOURCE_WORDS, type InquiryClaim, type InquiryQuestion, type InquiryView } from "./inquiry";
-import { DRAFT_NOTE, NEEDS_MODEL, STATUS_WORDS, type DashboardView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
+import { DRAFT_NOTE, EVO_UNWEIGHED_WORDS, NEEDS_MODEL, STATUS_WORDS, type DashboardView, type EvoNotMeasured, type EvoSection, type EvoView, type FrameworkView, type IndicatorView, type ItemView, type MoveView } from "./model";
 import {
   buildGlance,
   evidenceLog,
@@ -26,7 +26,8 @@ import {
   type TileView,
 } from "./glance";
 
-export const SIM_LABEL: { readonly [S in DashboardSim]: string } = { "wildfire-model": "Wildfire", "flooding-model": "Flood" };
+// Plan 028, unit DB: "Evolution Readiness" added (was wildfire's and flood's only).
+export const SIM_LABEL: { readonly [S in DashboardSim]: string } = { "wildfire-model": "Wildfire", "flooding-model": "Flood", "evolution-readiness": "Evolution Readiness" };
 
 export interface LiveStatus {
   readonly updatedAt: number;
@@ -567,6 +568,165 @@ function collapsible(key: string, title: string, open: ReadonlySet<string>, test
   return h("details", { class: "fold", "data-key": key, "data-testid": testid, open: open.has(key) }, h("summary", {}, h("span", { class: "fold-title" }, title)), ...body);
 }
 
+// ---- Plan 028, unit DB: Evolution Readiness's first version (docs/completion/028-DB.md) -------------------------
+// What the extractor produces is shown as the other dashboards show it (the same item lists, moves table, pages table
+// and Inquiry section); every section that needs weighing, a rating or a reader Evolution Readiness does not have is a
+// dashed "not measured" box with its reason. Never a level, a ladder, a chance or a ramp colour.
+
+const notMeasuredOf = (e: EvoView, section: EvoSection): EvoNotMeasured => e.notMeasured.find((n) => n.section === section)!;
+
+function notMeasured(e: EvoView, section: EvoSection, headed = true): HTMLElement {
+  const n = notMeasuredOf(e, section);
+  return h(
+    "div",
+    { class: "not-measured", "data-testid": "dash-not-measured", "data-section": section },
+    headed ? h("p", { class: "nm-title" }, n.title) : "",
+    h("p", { class: "nm-reason" }, n.reason),
+  );
+}
+
+function evoIndicatorTable(e: EvoView): HTMLElement {
+  return h(
+    "table",
+    { "data-testid": "dash-evo-indicators" },
+    h("thead", {}, h("tr", {}, ...["framework", "indicator", "items the extractor marks for it", "weighed"].map((t) => h("th", { scope: "col" }, t)))),
+    h(
+      "tbody",
+      {},
+      ...e.indicators.map((i) =>
+        h(
+          "tr",
+          { "data-testid": "dash-evo-indicator", "data-framework": i.framework, "data-ind": i.id, "data-items": i.items },
+          h("td", {}, i.frameworkName),
+          h("td", {}, h("span", { class: "mono" }, i.id), ` ${i.name}`),
+          h("td", { class: "mono" }, String(i.items)),
+          h("td", { class: "evo-unweighed" }, EVO_UNWEIGHED_WORDS),
+        ),
+      ),
+    ),
+  );
+}
+
+function evoRunInputs(e: EvoView): HTMLElement {
+  if (e.runInputs.length === 0) return h("p", { class: "muted", "data-testid": "dash-evo-inputs-none" }, "No run started in the record, so no student input is counted.");
+  return h(
+    "table",
+    { "data-testid": "dash-evo-inputs" },
+    h("thead", {}, h("tr", {}, ...["page", "run", "inputs", ...e.inputClasses].map((t) => h("th", { scope: "col" }, t)))),
+    h(
+      "tbody",
+      {},
+      ...e.runInputs.map((r) =>
+        h(
+          "tr",
+          { "data-testid": "dash-evo-input", "data-page": r.page, "data-run": r.run, "data-inputs": r.interventions },
+          h("td", { class: "mono" }, r.page),
+          h("td", { class: "mono" }, String(r.run)),
+          h("td", { class: "mono" }, String(r.interventions)),
+          ...e.inputClasses.map((c) => h("td", { class: "mono" }, String(r.byClass[c]))),
+        ),
+      ),
+    ),
+  );
+}
+
+function evoBody(v: DashboardView, e: EvoView, open: ReadonlySet<string>): Child[] {
+  const out: Child[] = [];
+  const firstAt = v.header.firstAt;
+  out.push(h("p", { class: "evo-draft", "data-testid": "dash-evo-note" }, e.note));
+
+  out.push(h("h2", { class: "band-title" }, "Critical thinking and systems reasoning"));
+  out.push(notMeasured(e, "levels"));
+  out.push(notMeasured(e, "systems"));
+  out.push(
+    h(
+      "p",
+      { class: "note" },
+      "What the extractor makes of the record, per indicator: how many of its items carry the indicator. The descriptors behind them are wildfire's and flood's, approved for those two simulations only; for Evolution Readiness the count is a fact about the extractor, not a finding about the learner. No item here is weighed.",
+    ),
+  );
+  out.push(h("div", { class: "scroll-x" }, evoIndicatorTable(e)));
+
+  out.push(h("h2", {}, "Student inputs per run"));
+  out.push(
+    h(
+      "p",
+      { class: "note" },
+      "From the Evolution Readiness extractor's second reader (plan 025 RP9, K10: `erRunInterventions`): per run of each page, the student's inputs while it ran, by class. A count of what the record holds; not weighed.",
+    ),
+  );
+  out.push(h("div", { class: "scroll-x" }, evoRunInputs(e)));
+
+  out.push(
+    v.inquiry.any
+      ? h("section", { class: "band inquiry", "data-testid": "dash-inquiry" }, ...inquirySection(v.inquiry, firstAt))
+      : h("section", { class: "band inquiry" }, h("h2", { class: "band-title" }, "Inquiry"), h("p", { class: "muted", "data-testid": "dash-inq-nothing" }, "No question, claim or counterclaim in the record.")),
+  );
+
+  out.push(h("h2", {}, "Indicators that need the learner's words"));
+  out.push(notMeasured(e, "needs-model", false));
+  out.push(h("h2", {}, "Claims: seen enough or not"));
+  out.push(notMeasured(e, "claims", false));
+
+  const reasoning: Child[] = [h("h3", {}, "Hazbot's moves in the record"), h("p", { class: "note", "data-testid": "dash-moves-note" }, v.movesNote), h("div", { class: "scroll-x" }, movesTable(v.moves, firstAt))];
+  out.push(collapsible("sec:reasoning", `Hazbot's reasoning (moves) · ${v.moves.length} move${v.moves.length === 1 ? "" : "s"}`, open, "dash-reasoning", ...reasoning));
+
+  out.push(
+    collapsible(
+      "sec:pages",
+      `Pages · ${v.pages.length}`,
+      open,
+      "dash-pages-section",
+      h(
+        "table",
+        { "data-testid": "dash-page-table" },
+        h("thead", {}, h("tr", {}, h("th", {}, "page"), h("th", {}, "rated"), h("th", {}, "items"), h("th", {}, "note"))),
+        h("tbody", {}, ...v.pages.map((p) => h("tr", { "data-page": p.page }, h("td", { class: "mono" }, p.page), h("td", {}, p.offered ? "yes" : "no"), h("td", {}, p.items), h("td", { class: "muted" }, p.note ?? "")))),
+      ),
+    ),
+  );
+
+  const log = evidenceLog(v.frameworks);
+  out.push(
+    collapsible(
+      "sec:evidence",
+      `Every evidence item that carries an indicator, in record order · ${log.length}`,
+      open,
+      "dash-evidence-log",
+      h("p", { class: "note" }, "Each item once, with the indicators its descriptor carries (wildfire's and flood's descriptors; not weighed for Evolution Readiness). Items of recorded and draft descriptors are listed in their own sections below."),
+      log.length === 0 ? h("p", { class: "muted", "data-testid": "dash-evidence-none" }, "The extractor made no item that carries an indicator from this record.") : itemList(log.map((r) => r.item), firstAt, new Map(log.map((r) => [r.item.id, r.on])), "carries (not weighed)"),
+    ),
+  );
+
+  out.push(collapsible("sec:linked", "Linked pieces (mechanism and effect, with evidence)", open, "dash-linked", notMeasured(e, "linked", false)));
+  out.push(collapsible("sec:recorded", `Recorded, read by no rule · ${v.recorded.length}`, open, "dash-recorded", v.recorded.length === 0 ? h("p", { class: "muted" }, "None in the record.") : itemList(v.recorded, firstAt)));
+  out.push(
+    collapsible(
+      "sec:draft",
+      `Draft descriptors, proposed and not approved · ${v.draft.length}`,
+      open,
+      "dash-draft",
+      h("p", { class: "note", "data-testid": "dash-draft-note" }, DRAFT_NOTE),
+      v.draft.length === 0
+        ? h("p", { class: "muted", "data-testid": "dash-draft-none" }, "None in the record.")
+        : itemList(
+            v.draft.map((d) => d.item),
+            firstAt,
+            new Map(v.draft.map((d) => [d.item.id, d.proposed.length > 0 ? d.proposed : ["no indicator (recorded only)"]])),
+            "proposed for",
+          ),
+    ),
+  );
+  out.push(
+    h(
+      "p",
+      { class: "note" },
+      "Not shown for Evolution Readiness: any level, rating, chance or profile (not weighed); the causal policy (wildfire only); a class view (each browser holds its own record and a record has no learner id, K5). Names in any text shown are withheld by the report's redaction.",
+    ),
+  );
+  return out;
+}
+
 export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveStatus): void {
   const st = uiOf(root);
   st.view = v;
@@ -576,7 +736,9 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
   const focusKey = root.contains(document.activeElement) ? (document.activeElement as HTMLElement).getAttribute("data-key") : null;
   const out: Child[] = [];
   const sims = h("nav", { class: "sims", "aria-label": "Simulation" }, "Simulation:");
-  for (const s of DASHBOARD_SIMS) sims.append(h("a", { href: `?sim=${s}`, "aria-current": s === v.sim ? "page" : undefined }, SIM_LABEL[s]));
+  // Plan 028, unit DB: wildfire's and flood's dashboards keep their two links (WEIGHED_SIMS, unchanged); whether they
+  // link to Evolution Readiness too is the owner's (docs/completion/028-DB.md). Evolution Readiness's links to all three.
+  for (const s of v.evo === null ? WEIGHED_SIMS : DASHBOARD_SIMS) sims.append(h("a", { href: `?sim=${s}`, "aria-current": s === v.sim ? "page" : undefined }, SIM_LABEL[s]));
   out.push(
     h(
       "div",
@@ -602,7 +764,9 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
       cell("Entries", `${hd.entries} (first ${clock(hd.firstAt)}, last ${clock(hd.lastAt)})`, "dash-entries", "wide"),
       cell("Session(s)", hd.sessions.length ? hd.sessions.map((s) => s.slice(0, 8)).join(", ") : "none", "dash-sessions", "mono"),
       cell("Learner", `${hd.learner} (one record, no learner id: K5)`, "dash-learner", "wide"),
-      cell("Rule set", `${hd.ruleSet.id} version ${hd.ruleSet.version}: ${hd.ruleSet.words}`, "dash-rules", "rules wide"),
+      v.evo === null
+        ? cell("Rule set", `${hd.ruleSet.id} version ${hd.ruleSet.version}: ${hd.ruleSet.words}`, "dash-rules", "rules wide")
+        : cell("Rule set", notMeasuredOf(v.evo, "rules").reason, "dash-rules", "rules wide"),
     ),
   );
   const finish = (): void => {
@@ -620,6 +784,12 @@ export function renderDashboard(root: HTMLElement, v: DashboardView, live: LiveS
     return;
   }
   if (v.problems.length) out.push(h("div", { class: "problems", "data-testid": "dash-problems" }, h("b", {}, "Could not compute everything: "), ...v.problems.map((p) => h("div", {}, p))));
+  // Plan 028, unit DB: Evolution Readiness's first version has its own body (below); wildfire's and flood's is unchanged.
+  if (v.evo !== null) {
+    out.push(...evoBody(v, v.evo, open));
+    finish();
+    return;
+  }
 
   const g = buildGlance(v);
   if (g.framework) out.push(h("section", { class: "band", "data-testid": "dash-glance" }, ...ctBand(g, v, st.selected)));
