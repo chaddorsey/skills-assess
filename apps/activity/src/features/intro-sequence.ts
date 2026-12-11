@@ -31,23 +31,8 @@ import { INTRO_PAGE_ANCHORS } from "./page-anchors";
 
 export * from "../evidence/intro-sequence";
 export { floodIntroReader, floodIntroReaderFor } from "../sims/flooding-model/facts/intro-reader";
-import { floodIntroReaderFor } from "../sims/flooding-model/facts/intro-reader";
-import { erBoxesIntroReader } from "../sims/evolution-readiness/facts/boxes";
-
-// Plan 030 EP (the owner's round-4 BR4-E-mechanism = port, "family-neutral"): each simulation's PORT into the shared
-// intro sequence, by adapter key: its reader (the statement ids one saved run of a page settles, over the page's rows)
-// and the anchor of its Start (the runs nudge's point). Flood: sims/flooding-model/facts/intro-reader.ts and
-// "start-stop-button" (FLOOD_FIRST_RUN_TARGET, as before). Evolution Readiness: the per-box readers
-// (sims/evolution-readiness/facts/boxes.ts erBoxesIntroReader, plan 030 EP) and "play" (the anchor R-er-first-run points
-// at). A simulation not listed has no intro sequence.
-export interface IntroPort {
-  reader(rows: readonly IntroTriadRow[]): IntroReader;
-  readonly startAnchor: string;
-}
-export const INTRO_PORTS: Readonly<Record<string, IntroPort>> = {
-  "flooding-model": { reader: (rows) => floodIntroReaderFor(rows), startAnchor: "start-stop-button" },
-  "evolution-readiness": { reader: () => erBoxesIntroReader, startAnchor: "play" },
-};
+// Plan 030 EP: each simulation's port into the sequence (sims/intro-ports.ts).
+export { INTRO_PORTS, introPortOf, type IntroPort } from "../sims/intro-ports";
 
 // How long Hazbot stays pointing before going home (as the question point's, features/question-point.ts).
 export const INTRO_POINT_HOLD_MS = 10_000;

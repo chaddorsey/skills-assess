@@ -338,7 +338,8 @@ describe("plan 030 U7 + U8: the intro sequence, end to end on a1p7", () => {
   // Round 4 (named edit; was: [IF-4] only): IF-4 is withdrawn; IF-5 (ranked first), IF-6, IF-7 on a1p7 and IF-8 on a2p1.
   // Plan 030, "Owner's answers on round 4" (named edit; was: all four PROPOSED): IF-5 to IF-8 are APPROVED.
   it("the rows are flood's authored round-4 rows from the generated table (IF-5 first), and intro=1 with drafts=1 mounts on a1p7", () => {
-    expect(INTRO_TRIADS.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-5", "APPROVED", ["a1p7"]], ["IF-6", "APPROVED", ["a1p7"]], ["IF-7", "APPROVED", ["a1p7"]], ["IF-8", "APPROVED", ["a2p1"]]]);
+    // Plan 030 EP (named edit; was over every generated row): flood's rows (evo's IE-1 to IE-3 follow them in the table).
+    expect(INTRO_TRIADS.filter((r) => r.curriculum === "geo-flood-678").map((r) => [r.id, r.status, r.pages])).toEqual([["IF-5", "APPROVED", ["a1p7"]], ["IF-6", "APPROVED", ["a1p7"]], ["IF-7", "APPROVED", ["a1p7"]], ["IF-8", "APPROVED", ["a2p1"]]]);
     expect(INTRO_TRIADS[0]!.signs).toEqual(IF1);
     const p = page(INTRO);
     expect(p.debug.introRefused).toBeUndefined();

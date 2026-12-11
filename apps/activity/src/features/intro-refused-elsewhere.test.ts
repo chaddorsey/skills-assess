@@ -25,9 +25,12 @@ beforeEach(() => {
 const actions = () => ({ record: createRecord({ store: createMemoryStore(), now: () => 1, sessionId: "br" }), dispatcher: { dispatch: () => ({}) } }) as unknown as Pick<Actions, "record" | "dispatcher">;
 const EVO_REFUSAL = 'intro=1 is refused: the curriculum "evolution-readiness-000" has no intro triads (K18); nothing of the intro sequence or the arc is mounted';
 
+// Plan 030 EP (named edits; the owner's round-4 BR4-E-mechanism = port): Evolution Readiness now has intro rows (IE-1 to
+// IE-3), so it is no longer refused for having none; wildfire and the Lab face still are.
 describe("intro=1 on a curriculum with no intro rows is refused, stated", () => {
-  it("introCurriculumRefusal: evo, wildfire and the Lab face refused by name; flood not; intro off: null", () => {
-    expect(introCurriculumRefusal(curriculumFor(erAdapter), "?intro=1")).toBe(EVO_REFUSAL);
+  it("introCurriculumRefusal: wildfire and the Lab face refused by name; flood and (EP) evo not; intro off: null", () => {
+    expect(introCurriculumRefusal(curriculumFor(erAdapter), "?intro=1")).toBeNull();
+    expect(EVO_REFUSAL).toMatch(/has no intro triads/);
     expect(introCurriculumRefusal(curriculumFor(wildfireAdapter), "?intro=1")).toMatch(/^intro=1 is refused: the curriculum "wildfire-830" has no intro triads \(K18\)/);
     expect(introCurriculumRefusal(curriculumFor(labAdapter), "?intro=1")).toMatch(/^intro=1 is refused: the curriculum "[^"]+" has no intro triads \(K18\)/);
     expect(introCurriculumRefusal(curriculumFor(floodAdapter), "?intro=1")).toBeNull();
@@ -35,11 +38,11 @@ describe("intro=1 on a curriculum with no intro rows is refused, stated", () => 
     expect(introCurriculumRefusal(curriculumFor(erAdapter), "?intro=0")).toBeNull();
   });
 
-  it("on an evo page with evo's switches and intro=1, the page mount states it; without intro=1, nothing about intro", () => {
+  it("on an evo page with evo's switches and intro=1, no \"no intro triads\" refusal (EP); without intro=1, nothing about intro", () => {
     const search = "?sim=evolution-readiness&page=a1p3&claims=1&statements=1&situations=1&triads=1&family=1&notebook=1";
     const on = { sim: erAdapter as never, surface: createSurface(app), debug: {} as Record<string, unknown> };
     mountSituations(on as never, actions(), "a1p3", `${search}&intro=1`, null);
-    expect(on.debug.introRefused).toBe(EVO_REFUSAL);
+    expect(on.debug.introRefused).not.toBe(EVO_REFUSAL);
     expect(on.debug.intro).toBeUndefined();
     expect(on.debug.arc).toBeUndefined();
     const off = { sim: erAdapter as never, surface: createSurface(app), debug: {} as Record<string, unknown> };

@@ -26,7 +26,8 @@ const F6: TimeCourseSeries = { points: F6_AREA.length, holes: 0, nonFinite: 0, a
 const DRY = curveSeries({ from: 0, peakHour: 1, until: 2, peak: 0 }, 337);
 const ORDER = floodCurriculum.pageOrder!;
 const stmt = (id: string): IntroStatementRow => INTRO_STATEMENTS.find((s) => s.id === id)!;
-const A1_ROWS = INTRO_TRIADS.filter((r) => r.activity === "a1");
+// Plan 030 EP (named edit; was every row of activity a1): flood's (evo's IE rows are activity a1 too).
+const A1_ROWS = INTRO_TRIADS.filter((r) => r.activity === "a1" && r.curriculum === "geo-flood-678");
 
 // One a1p7 run of the page's own set-up (heavy rain, a Long storm, medium level), with the real F6 series.
 function pageRun(series: TimeCourseSeries = F6, setup: { rain?: string; storm?: number } = {}): { entries: readonly EvidenceEntry[]; started: number } {
@@ -46,7 +47,9 @@ describe("plan 030 R4 Part 1: the lift is intro-only", () => {
   });
 
   it("the generated rows carry the intro-only condition (hold none) on exactly the signs the owner's ruling covers", () => {
-    expect(INTRO_TRIADS.map((r) => [r.id, r.introHolds])).toEqual([
+    // Plan 030 EP (named edit; was over every row): flood's rows; evo's carry none (`{}`).
+    expect(INTRO_TRIADS.filter((r) => r.curriculum === "evolution-readiness-000").every((r) => Object.keys(r.introHolds ?? {}).length === 0)).toBe(true);
+    expect(INTRO_TRIADS.filter((r) => r.curriculum === "geo-flood-678").map((r) => [r.id, r.introHolds])).toEqual([
       ["IF-5", { "ST-F-009": [] }],
       ["IF-6", { "ST-F-009": [] }],
       ["IF-7", { "ST-F-032": [] }],

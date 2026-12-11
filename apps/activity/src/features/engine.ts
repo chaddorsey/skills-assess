@@ -45,7 +45,7 @@ import { createArcPresenter } from "./arc";
 import { arcStagesOf } from "../evidence/arc-stages";
 import { testFromIdsOf } from "../evidence/claims";
 // Plan 030, unit U8: the intro sequence (only with intro=1).
-import { createIntroPresenter, INTRO_PORTS, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
+import { createIntroPresenter, introPortOf, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
 import { draftsOn } from "./scaffold-words";
 import { deriveRunCores } from "../evidence/runs";
 import { fadeOn } from "../engine/external/flood-fade";
@@ -777,8 +777,8 @@ function mountRowsSituations(
   // its requirements met (the same presenter and refusals as flood's, mountIntroPresenter; a reader that names no run
   // closes cannot raise the rows). Ordinary rows held: the face's statement card and its revisit (ROWS_INTRO_HOLDS).
   const introP = reader.introCloses !== undefined ? mountIntroPresenter(ctx, actions, search, fs as Partial<Pick<FloodStatement, "intro">>, decisions, () => page, null) : null;
-  const port = INTRO_PORTS[resolveSim(ctx.sim)?.key ?? ""];
-  const rowsIntro = introP !== null && port !== undefined ? { situations: { ...introP.situations, reader: introP.situations.reader!, startAnchor: port.startAnchor }, holds: ROWS_INTRO_HOLDS, present: introP.present } : null;
+  const port = introPortOf(resolveSim(ctx.sim));
+  const rowsIntro = introP !== null && port !== null ? { situations: { ...introP.situations, reader: introP.situations.reader!, startAnchor: port.startAnchor }, holds: ROWS_INTRO_HOLDS, present: introP.present } : null;
   const source = createRowsSituationsSource({
     ...(rowsIntro !== null ? { intro: rowsIntro } : {}),
     record: actions.record,
@@ -946,8 +946,8 @@ function mountIntroPresenter(
   openView: OpenView | null,
 ): FloodIntroPresenter | null {
   if (!introOn(search)) return null;
-  // Plan 030 EP: the simulation's port (features/intro-sequence.ts INTRO_PORTS: its reader and its Start anchor).
-  const port = INTRO_PORTS[resolveSim(ctx.sim)?.key ?? ""];
+  // Plan 030 EP: the simulation's port (its facts member's `intro`: its reader and its Start anchor).
+  const port = introPortOf(resolveSim(ctx.sim));
   const refuse = (reason: string): null => {
     ctx.debug.introRefused = `intro=1 is refused: ${reason}`;
     console.warn(ctx.debug.introRefused);
@@ -957,7 +957,7 @@ function mountIntroPresenter(
   if (openView !== null) return refuse("the open page is in no curriculum's page order, so never in the intro scope");
   const adapter = resolveSim(ctx.sim);
   if (adapter?.runRecord === undefined || adapter.runPhase === undefined) return refuse("this simulation has no saved-runs shelf (its adapter's runRecord and runPhase)");
-  if (port === undefined) return refuse(`the simulation "${adapter.key}" has no intro port (a reader and a Start anchor, features/intro-sequence.ts INTRO_PORTS)`);
+  if (port === null) return refuse(`the simulation "${adapter.key}" has no intro port (its facts member's intro: a reader and a Start anchor)`);
   const curriculum = curriculumFor(ctx.sim);
   // Plan 030 round 2: an empty K18 (every authored row withdrawn: flood today, docs/completion/030-R2.md) is "no intro triads".
   // Plan 030 round 2 (Part 3, the scope): the page list the scope counts on is K12 `pageOrder`, else K1 `pages.ids`.
