@@ -13,6 +13,8 @@
 // docs/completion/028-AP2.md): every member leaves drafts. Named edits below, each with its old value; the second
 // describe now says what still waits on the owner: the alt text of slide a3-1's new photo (a draft row: the photo
 // shows with alt="" without drafts=1) and the two page tours never shown to the owner (a3p2, a10p9).
+// Plan 028, unit AP2-approve (the owner's "I approve the alt text and page tours.", 2026-12-11): nothing waits any more;
+// the three named edits below say what each test was.
 import { EVO_PAGE_TOURS, EVO_PAGE_TOURS_APPROVED, EVO_PROPOSED_STATEMENTS, EVO_QUESTIONS, EVO_SCAFFOLD_WORDS, type StreamEvent } from "@hazbot/contracts";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createRecord, type EvidenceRecord } from "../../evidence/record";
@@ -25,7 +27,7 @@ import { draftMembersRefusal, scaffoldWording } from "../../features/scaffold-wo
 import { starterOffer } from "../../features/words-box";
 import { erAdapter } from "../../sims/evolution-readiness/adapter";
 import { erRunLifecycle } from "../../sims/evolution-readiness/run-lifecycle";
-import { erScriptsAt } from "../../sims/evolution-readiness/scripts";
+import { erScripts } from "../../sims/evolution-readiness/scripts";
 import { ER_STARTER_VOCABULARY } from "../../sims/evolution-readiness/starter-vocabulary";
 import { createSurface } from "../../surface";
 import { ER_DRAFT_MEMBERS, erCurriculum } from "./index";
@@ -112,12 +114,15 @@ describe("plan 028 AP: without drafts=1, the approved members show", () => {
     expect(scaffoldWording("W16-title-stopped", BARE, erCurriculum.wording)).toEqual({ text: "Run {n}, stopped at {time}", draft: false });
   });
 
-  it("the approved page tours play with tour=1 alone (19); the two new ones (a3p2, a10p9) only with drafts=1", () => {
-    const bare = erScriptsAt("?tour=1");
-    expect(Object.keys(bare).sort()).toEqual([...EVO_PAGE_TOURS_APPROVED].sort());
-    expect(Object.keys(bare)).toHaveLength(19);
-    expect(Object.keys(EVO_PAGE_TOURS).filter((k) => !(k in bare)).sort()).toEqual(["tour-a10p9", "tour-a3p2"]);
-    expect(Object.keys(erScriptsAt("?tour=1&drafts=1"))).toHaveLength(21);
+  // Plan 028, unit AP2-approve (named edit; was "the approved page tours play with tour=1 alone (19); the two new ones
+  // (a3p2, a10p9) only with drafts=1": erScriptsAt("?tour=1") had 19 keys, erScriptsAt("?tour=1&drafts=1") 21, and the two
+  // missing from the first were tour-a10p9 and tour-a3p2): the owner approved them ("I approve the alt text and page
+  // tours.", 2026-12-11), so all 21 are approved and present with no drafts guard.
+  it("all 21 page tours are approved and play with tour=1 alone (no drafts=1 guard)", () => {
+    expect(Object.keys(erScripts).sort()).toEqual([...EVO_PAGE_TOURS_APPROVED].sort());
+    expect(Object.keys(erScripts)).toHaveLength(21);
+    expect(Object.keys(EVO_PAGE_TOURS).filter((k) => !(k in erScripts))).toEqual([]);
+    expect(Object.keys(erScripts)).toEqual(expect.arrayContaining(["tour-a10p9", "tour-a3p2"]));
   });
 });
 
@@ -136,13 +141,17 @@ describe("plan 028 AP2: without drafts=1, the round-2 members show, and only wha
     }
   });
 
-  it("slide a3-1 shows its photo; its alt text, a draft, is left out without drafts=1 (alt \"\") and marked with it", () => {
+  // Plan 028, unit AP2-approve (named edit; was "slide a3-1 shows its photo; its alt text, a draft, is left out without
+  // drafts=1 (alt \"\") and marked with it": alt null without drafts=1, draft: true with it): the owner approved the alt
+  // text ("I approve the alt text and page tours.", 2026-12-11), so it shows, unmarked, with or without drafts=1.
+  it("slide a3-1 shows its photo with its approved alt text, unmarked, without drafts=1", () => {
     const deck = erCurriculum.context!.decks.find((d) => d.id === "er-a3")!;
     const a31 = resolveDeck(deck, erCurriculum.context!, erCurriculum, BARE, false).find((s) => s.id === "a3-1")!;
     expect(a31.picture!.images).toEqual(["/context/evolution-readiness/a3-1-photo.jpg"]);
-    expect(a31.alt).toBeNull();
+    const alt = "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.";
+    expect(a31.alt).toEqual({ text: alt, draft: false });
     const withDrafts = resolveDeck(deck, erCurriculum.context!, erCurriculum, `${BARE}&drafts=1`, false).find((s) => s.id === "a3-1")!;
-    expect(withDrafts.alt).toEqual({ text: "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.", draft: true });
+    expect(withDrafts.alt).toEqual({ text: "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.", draft: false });
   });
 
   it("every resource card and the note have their words; every nudge has its words; Bring here and the cards are unmarked", () => {

@@ -2735,16 +2735,20 @@
   {
    "id": "W-CX-a3-1-alt",
    "section": "W-CX",
-   "where": "The alt text of the picture on context slide a3-1 (features/context.ts), read by screen readers; not visible. Only with context=1 and drafts=1 (a draft): deck er-a3 (page a3p2), slide 1. Without drafts=1 the photo shows with an empty alt, as features/context.ts does for a draft alt row.",
+   "where": "The alt text of the picture on context slide a3-1 (features/context.ts), read by screen readers; not visible. Only with context=1: deck er-a3 (page a3p2), slide 1; it shows without drafts=1.",
    "a": "\"A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.\"",
    "b": "",
    "source": "Ours, drafted for plan 028 unit AP2 after looking at the photo (USDA ARS \"Collard Leaves\", public domain, https://commons.wikimedia.org/wiki/File:Collard_Leaves.jpg; apps/activity/public/context/SOURCES.md). Describes only what is visible. The photo stands alone on this introduction slide (plan 028 section 8e); the owner approved this one file (plan 028 section 8i, point 4).",
    "flag": "label",
    "text": "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.",
    "parts": [],
-   "status": "draft",
+   "status": "approved",
    "basis": "ours",
-   "locator": "PH-a3-1-1 (USDA ARS, public domain)"
+   "locator": "PH-a3-1-1 (USDA ARS, public domain)",
+   "approvedBy": {
+    "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
+    "answer": "row W-CX-a3-1-alt: approve — \"I approve the alt text and page tours.\" (2026-12-11); the words are exactly: \"A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes.\" (2026-12-11)"
+   }
   },
   {
    "id": "W-CX-a3-2-title",

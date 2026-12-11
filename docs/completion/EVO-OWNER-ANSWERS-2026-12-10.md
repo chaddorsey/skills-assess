@@ -774,3 +774,11 @@ None.
 - a10-3-picture (er-a10): rejected by the owner (own answer: reject; note "Find an image"): the owner rejected each "(no picture)" row with the note "Find an image", and in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 8i, point 4, of slide a3-1): "Find an image for that one too." Read (sections 8h, 8i): no slide stays text-only. Fourteen of these slides show the stills of section stills-2 (approved); slide a3-1 shows the open photo unit AP2 placed, the one file the owner approved (plan 028 section 8i), with a DRAFT alt row
 - AP-SW-E-036 (ap-changed-since-approval): rejected by the owner (own answer: reject); withdrawn: sign wording SW-E-036 removed from triads-evo.json; TR-E-22's ST-E-036 position reads the table (its card wording)
 - AP-DE-E-15 (ap-cannot-apply): rejected by the owner (own answer: reject); dropped: dependency edge DE-E-15 (K-LP-E-C15 requires K-LP-E-C11 carried down) is no longer derived; dependencies-evo.json `ownerDropped`
+
+## Round 3 (the owner in chat, 2026-12-11; applied by the AP2-approve unit of plan 028, section 11b)
+
+**The owner in chat (docs/plans/2026-12-10-028-feat-evolution-readiness-parity-plan.md section 11b), verbatim:** "I approve the alt text and page tours." The three rows are the ones of `docs/completion/028-AP2-rows.json` that unit AP2 left as drafts; each is approved as written there.
+
+- row W-CX-a3-1-alt: approve — "I approve the alt text and page tours." (2026-12-11); the words are exactly: "A photo of many green leaves of one kind of plant on a black background. The leaves have different sizes and shapes." (2026-12-11)
+- row TOUR-a3p2: approve — "I approve the alt text and page tours." (2026-12-11); the words of the tour row are as in 028-AP2-rows.json; the tour itself is unchanged (2026-12-11)
+- row TOUR-a10p9: approve — "I approve the alt text and page tours." (2026-12-11); the words of the tour row are as in 028-AP2-rows.json; the tour itself is unchanged (2026-12-11)
