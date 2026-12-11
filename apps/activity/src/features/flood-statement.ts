@@ -797,7 +797,11 @@ export function mountFloodStatement(
     // curriculum's claims map (statement-mount.ts `bearsOnRunsIn`), so the Lab face's card reads the Lab's map (where
     // ST-F-035 is revealed by a Lab run) and not flood's (where it is cannot-show). Flood's curriculum's map is
     // FLOOD_CLAIM_MAP itself, so flood's card answers exactly as `floodBearsOnRuns` did.
-    ...(ask ? { evidenceChoices: { search, bearsOnRuns: bearsOnRunsOf(curriculum) }, askWhy: { search } } : {}),
+    // Plan 029 BR (the first browser run, docs/completion/029-BR.md): an intro-only statement (ST-FI-*, in no claims map)
+    // is read off ONE run by its reader (intro-reader.ts), so a run bears on it: its card offers the run picker, to cite
+    // the saved run, instead of recording "cannot-show" with no picker (as `bearsOnRunsOf` alone said, since the
+    // statement is in no claims map). Only with intro=1 on flood's own triad table; otherwise exactly as before.
+    ...(ask ? { evidenceChoices: { search, bearsOnRuns: introTables ? (id: string) => isFloodIntroStatement(id) || bearsOnRunsOf(curriculum)(id) : bearsOnRunsOf(curriculum) }, askWhy: { search } } : {}),
     // Plan 018, I4: only with revisit=1.
     ...(floodRevisitOn(search) ? { revisit: { search } } : {}),
     // Plan 018, FS1: only with signs=1 and a family (a sibling's posing shows flood's sign wording on its sign).

@@ -165,6 +165,42 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     p.chooser.dispose();
   });
 
+  // Plan 029 BR (new case; the first browser run found it): with ask=1 (flood's profile), the card of an intro-only
+  // statement picked from the intro triad offers the run picker, so the student can cite the saved run. Before: the card
+  // took ST-FI-001 for a statement no run can bear on (it is in no claims map) and recorded Agree at once as uncited,
+  // "cannot-show", with no picker.
+  it("BR: with ask=1, Agree on the picked intro-only statement opens the run picker; citing the saved run records it", async () => {
+    const p = page(`${INTRO}&ask=1`);
+    p.run(3);
+    await p.quiet(30_000);
+    p.run(3);
+    const run2 = p.starts()[1]!;
+    p.save(run2);
+    await p.quiet(30_000);
+    expect(showSigns(p.g)).toEqual([IF1]);
+    const shownSeq = p.r.entries().filter((e) => e.kind === "action-dispatched" && e.action.type === "showSigns").at(-1)!.seq;
+    recordSignPick(p.r.record, { sibling: "chick", slot: 0, idea: "ST-FI-001", text: introWords("ST-FI-001"), shownSeq });
+    const card = document.querySelector<HTMLElement>('[data-testid="statement-card"]')!;
+    expect(card.querySelector('[data-testid="statement-card-text"]')!.textContent).toBe(introWords("ST-FI-001"));
+    card.querySelector<HTMLButtonElement>('[data-testid="statement-agree"]')!.click();
+    // No uncited answer; the picker is shown, and it offers the saved run 2.
+    expect(p.r.entries().filter((e) => e.kind === "statement" && e.statementId === "ST-FI-001" && e.response !== null)).toEqual([]);
+    const cite = card.querySelector<HTMLElement>('[data-testid="statement-cite"]')!;
+    expect(cite.hidden).toBe(false);
+    const select = card.querySelector<HTMLSelectElement>('[data-testid="statement-run"]')!;
+    const values = [...select.options].map((o) => o.value).filter((v) => v !== "");
+    expect(values.length).toBeGreaterThan(0);
+    select.value = values.at(-1)!;
+    select.dispatchEvent(new Event("change"));
+    card.querySelector<HTMLButtonElement>('[data-testid="statement-use-run"]')!.click();
+    const answer = p.r.entries().filter((e) => e.kind === "statement" && e.statementId === "ST-FI-001" && e.response === "agree").at(-1) as unknown as Record<string, unknown>;
+    expect(answer).toBeDefined();
+    expect(JSON.stringify(answer)).not.toContain("cannot-show");
+    // Run 2 (the saved run) is the student's second run on the page: cited as run 2.
+    expect(answer).toMatchObject({ response: "agree", evidence: [{ kind: "run", run: 2 }], supportSeq: expect.any(Number) });
+    p.chooser.dispose();
+  });
+
   it("not during a run: a save, then a Start at once -> nothing while the run plays; the triad comes at its close's quiet moment", async () => {
     const p = page(INTRO);
     p.run(3);
