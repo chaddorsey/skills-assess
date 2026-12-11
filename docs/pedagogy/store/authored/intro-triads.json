@@ -1,5 +1,5 @@
 {
-  "_about": "Plan 029 (docs/plans/2026-12-10-029-intro-triads-investigation.md, B1 and B2): the intro triads, a class of their own. Rows keyed by curriculum: { id, activity, signs (three statement ids), why, status PROPOSED | APPROVED, approval (APPROVED only), mechanism (for a mechanism sign), flag (optional, for the owner) }. Ids only: no statement's wording is copied here. Plan 029 round 2 (docs/completion/029-R2.md): a row may be WITHDRAWN (status WITHDRAWN with withdrawn { date, by, reason }; kept so its id and reason stay readable, never generated or posed), and each curriculum carries `surfaces`, per statement the on-screen surfaces (affordance ids of affordances-<sim>.json) a student must see to find it supported or discounted, with why (rule IT13). Checked by scripts/pedagogy-intro-triads.mjs (IT1 to IT13; run by scripts/pedagogy-check.mjs); generated into packages/contracts/src/statements/intro-triads.ts by scripts/pedagogy-intro-triads-table.mjs; the owner's sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved.",
+  "_about": "Plan 029 (docs/plans/2026-12-10-029-intro-triads-investigation.md, B1 and B2): the intro triads, a class of their own. Rows keyed by curriculum: { id, activity, signs (three statement ids), why, status PROPOSED | APPROVED, approval (APPROVED only), mechanism (for a mechanism sign), flag (optional, for the owner) }. Ids only: no statement's wording is copied here. Plan 029 round 2 (docs/completion/029-R2.md): a row may be WITHDRAWN (status WITHDRAWN with withdrawn { date, by, reason }; kept so its id and reason stay readable, never generated or posed), and each curriculum carries `surfaces`, per statement the on-screen surfaces (affordance ids of affordances-<sim>.json) a student must see to find it supported or discounted, with why (rule IT13). Checked by scripts/pedagogy-intro-triads.mjs (IT1 to IT13; run by scripts/pedagogy-check.mjs); generated into packages/contracts/src/statements/intro-triads.ts by scripts/pedagogy-intro-triads-table.mjs; the owner's sheet is docs/pedagogy/review/intro-triads.md. Nothing here is approved. Plan 029 round 4 (docs/completion/029-R4.md): (1) a row may carry `introConditions`, per sign { hold, ruling }: an INTRO-ONLY run condition that replaces the sign's G3 `hold` for the intro checks (IT13), the intro selection and the intro sequence's reading of a saved run, and nothing else (the owner's R3-effect, intro-only); every live row of a curriculum naming the sign must carry the same one. (2) each curriculum may carry `statements`, the INTRO-ONLY statement table (`statementsScope: \"intro-only\"`): owner-approved statements (ST-<prefix>I-nnn) entered here and NOT in the curriculum's statement table, claims, reveal or approval stores, so no ordinary card, triad, reach, tier or report can pose or read them; generated into packages/contracts/src/statements/intro-triads.ts INTRO_STATEMENTS, posed only through an intro row. Each: { id, draft, text, trueInModel, evidence, surface, reader { kind, ... }, hold, learningPoints, learningPointFlag, approval }.",
   "date": "2026-12-10",
   "reviewed_by_owner": false,
   "curricula": {
@@ -83,16 +83,114 @@
             "ST-F-009",
             "ST-F-032"
           ],
-          "status": "PROPOSED",
+          "status": "WITHDRAWN",
+          "why": "Plan 029 round 3 (the owner's R2-Q1, 2026-12-11: \"lift\" the short-storm condition and \"propose this row\"; docs/completion/029-R3.md): flood's first page, the search's one achievable row once G3's short-storm hold on ST-F-009 and ST-F-032 was lifted. Two false signs and one true: ST-F-002 is discounted on the map at the peak (water covers many places along the river), ST-F-009 is discounted and ST-F-032 supported by the flooded-acres line after the rain stops, all on the ONE run a1p7 tells the student to make. Every sign is a one-run, within-run read with no setting change.",
+          "flag": "Two of three signs are false (F / F / T); the true sign, ST-F-032, is the one a saved page run supports, so the save nudge (true signs only) has a sign to count. ST-F-009 and ST-F-032 are rivals read from the same line, so one look at the graph settles both.",
+          "withdrawn": {
+            "date": "2026-12-11",
+            "by": "plan 029 round 4 (the build), applying the owner's answers on round 3's results",
+            "reason": "Not approved by the owner (docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\"): IF-4 = change, \"Let's keep looking -- this is still a pretty weak triad.\"; on R2-Q1: \"See above -- lift condition but look for better triads, mainly for the first statement about one spot on the map, which is just pretty lame.\" ST-F-002 is to be replaced. Round 4 proposes IF-5 to IF-8 instead (docs/completion/029-R4.md)."
+          },
           "mechanism": {
             "ST-F-009": {
               "rule": "refutable",
               "refutedBy": "ST-F-009",
               "run": "the run a1p7 tells the student to make (heavy rain, a Long storm, medium water level, the past map): the Graph tab's flooded-acres line is still above zero after the time display stops showing rain (measured on a1p7: 1,359.8 acres at hour 96, when the rain stops, and above 1 acre until hour 141; docs/completion/011-F6-data/run1-series.json)"
             }
+          }
+        },
+        {
+          "id": "IF-5",
+          "activity": "a1",
+          "signs": [
+            "ST-FI-001",
+            "ST-FI-003",
+            "ST-F-009"
+          ],
+          "status": "PROPOSED",
+          "mechanism": {
+            "ST-F-009": {
+              "rule": "refutable",
+              "refutedBy": "ST-F-009",
+              "run": "the run the page tells the student to make: the Graph tab's flooded-acres line is still above zero after the time display stops showing rain (measured on a1p7 heavy / Long / medium: 1,359.8 acres at hour 96, when the rain stops, and above 1 acre until hour 141; docs/completion/011-F6-data/run1-series.json)"
+            }
           },
-          "why": "Plan 029 round 3 (the owner's R2-Q1, 2026-12-11: \"lift\" the short-storm condition and \"propose this row\"; docs/completion/029-R3.md): flood's first page, the search's one achievable row once G3's short-storm hold on ST-F-009 and ST-F-032 was lifted. Two false signs and one true: ST-F-002 is discounted on the map at the peak (water covers many places along the river), ST-F-009 is discounted and ST-F-032 supported by the flooded-acres line after the rain stops, all on the ONE run a1p7 tells the student to make. Every sign is a one-run, within-run read with no setting change.",
-          "flag": "Two of three signs are false (F / F / T); the true sign, ST-F-032, is the one a saved page run supports, so the save nudge (true signs only) has a sign to count. ST-F-009 and ST-F-032 are rivals read from the same line, so one look at the graph settles both."
+          "introConditions": {
+            "ST-F-009": {
+              "hold": [],
+              "ruling": "The owner, 2026-12-11, R3-effect = intro-only (docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\"): \"Lift only for intro triads on pages 1-2\". For this row only, in the intro checks (IT13), the intro selection and what the intro sequence counts as \"this saved run shows this statement\", this statement's G3 hold (storm-length short, docs/pedagogy/store/authored/reveal-flood.json, restored by plan 029 round 4) is replaced by the hold given here. reveal-flood.json is unchanged: the ordinary statement card, R-triad, reach, tiers and the produced/attested readings keep reading it. The reader's own seen-enough condition is NOT loosened: C still requires flooding at or after the run's own rain-stop hour."
+            }
+          },
+          "why": "Plan 029 round 4, ranked 1 for a1p7 (docs/completion/029-R4.md Part 3): one sign on the MAP (ST-FI-001, true: at the flood's biggest moment most of the map is dry), one on the GRAPH (ST-FI-003, true: the flooded-acres line rises to a peak and falls), one about TIME (ST-F-009, false: the line is still above zero after the time display stops showing rain). All three settled by the ONE run a1p7 tells the student to make. Replaces IF-4's ST-F-002 (the owner: \"pretty lame\").",
+          "flag": "Two true, one false (T / T / F). ST-FI-003 and ST-F-009 are both read off the one flooded-acres line (the shape, and the time after the rain stops), so one look at the graph settles both; the false sign is discounted by that same look."
+        },
+        {
+          "id": "IF-6",
+          "activity": "a1",
+          "signs": [
+            "ST-FI-005",
+            "ST-F-009",
+            "ST-FI-001"
+          ],
+          "status": "PROPOSED",
+          "mechanism": {
+            "ST-F-009": {
+              "rule": "refutable",
+              "refutedBy": "ST-F-009",
+              "run": "the run the page tells the student to make: the Graph tab's flooded-acres line is still above zero after the time display stops showing rain (measured on a1p7 heavy / Long / medium: 1,359.8 acres at hour 96, when the rain stops, and above 1 acre until hour 141; docs/completion/011-F6-data/run1-series.json)"
+            }
+          },
+          "introConditions": {
+            "ST-F-009": {
+              "hold": [],
+              "ruling": "The owner, 2026-12-11, R3-effect = intro-only (docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\"): \"Lift only for intro triads on pages 1-2\". For this row only, in the intro checks (IT13), the intro selection and what the intro sequence counts as \"this saved run shows this statement\", this statement's G3 hold (storm-length short, docs/pedagogy/store/authored/reveal-flood.json, restored by plan 029 round 4) is replaced by the hold given here. reveal-flood.json is unchanged: the ordinary statement card, R-triad, reach, tiers and the produced/attested readings keep reading it. The reader's own seen-enough condition is NOT loosened: C still requires flooding at or after the run's own rain-stop hour."
+            }
+          },
+          "why": "Plan 029 round 4, ranked 2 for a1p7: two signs about TIME on either side of the rain (ST-FI-005, true: the line stays at zero for hours after the rain starts; ST-F-009, false: the line is still above zero after the rain stops) and one on the MAP (ST-FI-001, true). All three settled by the run a1p7 tells the student to make.",
+          "flag": "ST-FI-005 is read at the START of the run (rain from hour 24, the first flooding at hour 60 on the page's run): a student who looks only at the peak may miss it. Two of the three signs are about time."
+        },
+        {
+          "id": "IF-7",
+          "activity": "a1",
+          "signs": [
+            "ST-FI-001",
+            "ST-FI-003",
+            "ST-F-032"
+          ],
+          "status": "PROPOSED",
+          "introConditions": {
+            "ST-F-032": {
+              "hold": [],
+              "ruling": "The owner, 2026-12-11, R3-effect = intro-only (docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\"): \"Lift only for intro triads on pages 1-2\". For this row only, in the intro checks (IT13), the intro selection and what the intro sequence counts as \"this saved run shows this statement\", this statement's G3 hold (storm-length short, docs/pedagogy/store/authored/reveal-flood.json, restored by plan 029 round 4) is replaced by the hold given here. reveal-flood.json is unchanged: the ordinary statement card, R-triad, reach, tiers and the produced/attested readings keep reading it. The reader's own seen-enough condition is NOT loosened: C still requires flooding at or after the run's own rain-stop hour."
+            }
+          },
+          "why": "Plan 029 round 4, ranked 3 for a1p7: three TRUE signs (allowed by the owner's answer to B9 Q1), one on the map (ST-FI-001), one on the graph's shape (ST-FI-003), one about time after the rain (ST-F-032). All settled by the run a1p7 tells the student to make.",
+          "flag": "No false sign: nothing for the run to discount, so the choice asks less of the student. ST-FI-003 and ST-F-032 are both read off the falling part of the line."
+        },
+        {
+          "id": "IF-8",
+          "activity": "a2",
+          "signs": [
+            "ST-FI-005",
+            "ST-F-009",
+            "ST-FI-002"
+          ],
+          "status": "PROPOSED",
+          "mechanism": {
+            "ST-F-009": {
+              "rule": "refutable",
+              "refutedBy": "ST-F-009",
+              "run": "a run of a storm that floods (a2p1 asks the student to vary the rain and the storm; e.g. heavy rain, a Medium or Long storm, medium level): the Graph tab's flooded-acres line is still above zero after the time display stops showing rain (real a2p1 runs, plan 015 B1 curves.json: heavy / 2 days / medium peaks 736 acres at hour 72, the rain-stop hour; heavy / 3 days / medium 1,416 acres at hour 95)"
+            }
+          },
+          "introConditions": {
+            "ST-F-009": {
+              "hold": [],
+              "ruling": "The owner, 2026-12-11, R3-effect = intro-only (docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\"): \"Lift only for intro triads on pages 1-2\". For this row only, in the intro checks (IT13), the intro selection and what the intro sequence counts as \"this saved run shows this statement\", this statement's G3 hold (storm-length short, docs/pedagogy/store/authored/reveal-flood.json, restored by plan 029 round 4) is replaced by the hold given here. reveal-flood.json is unchanged: the ordinary statement card, R-triad, reach, tiers and the produced/attested readings keep reading it. The reader's own seen-enough condition is NOT loosened: C still requires flooding at or after the run's own rain-stop hour."
+            }
+          },
+          "why": "Plan 029 round 4, the one row for a2p1 (\"Let it Rain\": the student runs several storms, varying the rain and the storm's length): ST-FI-005 (true, time before flooding), ST-F-009 (false, time after the rain), ST-FI-002 (true, in this storm the water covers a small part of the map). Each is one-run and fits a page about storms of different sizes and lengths.",
+          "flag": "a2p1 prescribes no storm: at the simulation's load values (medium rain, a Medium storm) the run floods nothing (real a2p1 runs, B1: medium / 2 days / medium, 87 runs, peak 0 acres), and NONE of the three signs is shown by such a run (each reader needs a flood). The run that settles it is one the student chooses among the storms the page asks for (heavy rain with a Medium or Long storm floods: 736 and 1,416 acres)."
         }
       ],
       "surfaces": {
@@ -159,8 +257,167 @@
             "gauge3"
           ],
           "why": "Discounted by ST-F-013's read (its counterpart): the three gauges."
+        },
+        "ST-FI-001": {
+          "shows": [
+            "map",
+            "time-slider"
+          ],
+          "why": "The water drawn on the map at the flood's biggest moment, found by moving the time slider to it: a band along the river, most of the map dry."
+        },
+        "ST-FI-002": {
+          "shows": [
+            "map",
+            "time-slider"
+          ],
+          "why": "As ST-FI-001: the map at the flood's biggest moment of this run, found with the time slider."
+        },
+        "ST-FI-003": {
+          "shows": [
+            "graph"
+          ],
+          "why": "The Graph tab's flooded-acres line rising to a peak, then falling."
+        },
+        "ST-FI-004": {
+          "shows": [
+            "graph"
+          ],
+          "why": "As ST-FI-003: the flooded-acres line of this run going up, then coming back down."
+        },
+        "ST-FI-005": {
+          "shows": [
+            "graph",
+            "time-slider"
+          ],
+          "why": "The flooded-acres line at zero while the time display's background already shows rain (rain from hour 24; the page's run first floods at hour 60)."
         }
-      }
+      },
+      "statements": [
+        {
+          "id": "ST-FI-001",
+          "draft": "Q2-M1",
+          "text": "Even in a big storm, most of the land on the map stays dry.",
+          "trueInModel": true,
+          "evidence": "Measured (docs/pedagogy/review/flood-new-claims-2026-12-11.md, S-MAP; plan 029 round 3): the map is 8,000 m by 8,000 m = 15,815 acres (upstream src/presets.ts:18-19, modelHeight / modelWidth); a1p7's run (heavy / Long / medium, docs/completion/011-F6-data/run1-series.json) peaks at 1,361 acres (8.6 percent of the map); the largest a1p7 set-up real students ran (heavy / 3 days / high, plan 015 B1 curves.json, 107 runs) peaks at 1,750 acres (11.1 percent); the largest on any page and set-up (a5p2 extreme / Very Long / high) 3,261 acres (20.6 percent).",
+          "surface": "map",
+          "reader": {
+            "kind": "peak-below-fraction",
+            "fraction": 0.25,
+            "mapAcres": 15815,
+            "why": "A quarter of the map (3,953.75 acres): every measured run on every page and set-up peaks at or below 20.6 percent (3,261 acres), so the reader never misses a measured run, and a peak below a quarter is well inside \"most of the land stays dry\" (below a half) and a \"small part\". A peak between a quarter and a half is not counted (the reader under-claims, never over-claims). The peak is read only once the run is past a flooded peak (as condition A, without its no-flood exception), so the whole flood has been seen."
+          },
+          "hold": [
+            {
+              "setting": "rain-amount",
+              "values": [
+                "heavy"
+              ]
+            }
+          ],
+          "holdWhy": "\"Even in a big storm\": only a heavy-rain run shows it (the largest rain a1p7 and a2p1 offer; extreme is not offered there).",
+          "learningPoints": [
+            "LP-F-C2"
+          ],
+          "learningPointFlag": "Closest existing point, chosen by the build, for the owner to confirm: LP-F-C2 (floods are hazards where people are close to the river or at or below its level): the water stays on the land along the river. No point names flood extent.",
+          "approval": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "Q2-M1 approved, wording as written (pasted into chat; the round-3 page's export read 06:12Z); recorded in docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\". Drafted by plan 029 round 3 on docs/pedagogy/review/flood-new-claims-2026-12-11.md."
+          }
+        },
+        {
+          "id": "ST-FI-002",
+          "draft": "Q2-M2",
+          "text": "In this storm, the water covers only a small part of the map.",
+          "trueInModel": true,
+          "evidence": "Measured (docs/pedagogy/review/flood-new-claims-2026-12-11.md, S-MAP; plan 029 round 3): the map is 8,000 m by 8,000 m = 15,815 acres (upstream src/presets.ts:18-19, modelHeight / modelWidth); a1p7's run (heavy / Long / medium, docs/completion/011-F6-data/run1-series.json) peaks at 1,361 acres (8.6 percent of the map); the largest a1p7 set-up real students ran (heavy / 3 days / high, plan 015 B1 curves.json, 107 runs) peaks at 1,750 acres (11.1 percent); the largest on any page and set-up (a5p2 extreme / Very Long / high) 3,261 acres (20.6 percent).",
+          "surface": "map",
+          "reader": {
+            "kind": "peak-below-fraction",
+            "fraction": 0.25,
+            "mapAcres": 15815,
+            "why": "A quarter of the map (3,953.75 acres): every measured run on every page and set-up peaks at or below 20.6 percent (3,261 acres), so the reader never misses a measured run, and a peak below a quarter is well inside \"most of the land stays dry\" (below a half) and a \"small part\". A peak between a quarter and a half is not counted (the reader under-claims, never over-claims). The peak is read only once the run is past a flooded peak (as condition A, without its no-flood exception), so the whole flood has been seen."
+          },
+          "hold": [],
+          "learningPoints": [
+            "LP-F-C2"
+          ],
+          "learningPointFlag": "As ST-FI-001, for the owner to confirm.",
+          "approval": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "Q2-M2 approved, wording as written (pasted into chat; the round-3 page's export read 06:12Z); recorded in docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\". Drafted by plan 029 round 3 on docs/pedagogy/review/flood-new-claims-2026-12-11.md."
+          }
+        },
+        {
+          "id": "ST-FI-003",
+          "draft": "Q2-G1",
+          "text": "The flood grows to its biggest size, then gets smaller.",
+          "trueInModel": true,
+          "evidence": "Measured (flood-new-claims-2026-12-11.md, S-GRAPH G1): the page's run 0 acres -> 1,361.1 at hour 95 -> 0.88 at hour 142; in the B1 reconstruction 49 of the 58 flooding set-ups on all pages have a bracketed peak (a later observed hour is lower), the other 9 too sparse to say; on a1p7 all 7 flooding set-ups are bracketed. A run that floods nothing has no flood and does not test it.",
+          "surface": "graph",
+          "reader": {
+            "kind": "past-the-peak",
+            "why": "Condition A of apps/activity/src/sims/flooding-model/facts/seen-enough.ts (the flooded area reached a flooded peak, a later hour is lower, at or after the rain's stop hour), WITHOUT A's exception for a run that never floods: a run with no flood does not show a flood growing and shrinking."
+          },
+          "hold": [],
+          "learningPoints": [
+            "LP-F-P3"
+          ],
+          "learningPointFlag": "Closest existing point, chosen by the build, for the owner to confirm: LP-F-P3 (read flooded acres and days flooded from the Total Flood Area graph).",
+          "approval": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "Q2-G1 approved, wording as written (pasted into chat; the round-3 page's export read 06:12Z); recorded in docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\". Drafted by plan 029 round 3 on docs/pedagogy/review/flood-new-claims-2026-12-11.md."
+          }
+        },
+        {
+          "id": "ST-FI-004",
+          "draft": "Q2-G2",
+          "text": "In this storm, the flooded area goes up and then comes back down.",
+          "trueInModel": true,
+          "evidence": "Measured (flood-new-claims-2026-12-11.md, S-GRAPH G1): the page's run 0 acres -> 1,361.1 at hour 95 -> 0.88 at hour 142; in the B1 reconstruction 49 of the 58 flooding set-ups on all pages have a bracketed peak (a later observed hour is lower), the other 9 too sparse to say; on a1p7 all 7 flooding set-ups are bracketed. A run that floods nothing has no flood and does not test it.",
+          "surface": "graph",
+          "reader": {
+            "kind": "past-the-peak",
+            "why": "As ST-FI-003."
+          },
+          "hold": [],
+          "learningPoints": [
+            "LP-F-P3"
+          ],
+          "learningPointFlag": "As ST-FI-003, for the owner to confirm.",
+          "approval": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "Q2-G2 approved, wording as written (pasted into chat; the round-3 page's export read 06:12Z); recorded in docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\". Drafted by plan 029 round 3 on docs/pedagogy/review/flood-new-claims-2026-12-11.md."
+          }
+        },
+        {
+          "id": "ST-FI-005",
+          "draft": "Q2-G3",
+          "text": "It has to rain for a while before the land starts to flood.",
+          "trueInModel": true,
+          "evidence": "Measured and from the code (flood-new-claims-2026-12-11.md, S-GRAPH G3): the page's run, rain from hour 24, first above 1 acre at hour 60 (36 hours later); plan 015 A2c's a2p6 run at the HIGH level, first above 1 acre at hour 39 (15 hours); B1, a1p7: every flooding set-up's first observed flooded hour is 42 or later. The model's code (docs/completion/015-A2c.md; upstream src/models/engine/flooding-engine.ts:101): water stands only once a cell's saturation passes 1; saturation starts at 0, 1/3 or 2/3 and rises with the rain, so some rain must fall first.",
+          "surface": "graph",
+          "reader": {
+            "kind": "floods-after-rain-start",
+            "delayHours": 12,
+            "why": "The flooded area is at most 1 acre at every hour up to the rain's start hour (FLOOD_STORM_LENGTHS rainStartHour, 24) plus 12, and above 1 acre at some later hour of the series read. 12 hours: below the smallest measured delay (15 hours, A2c's high-level run), so every measured flooding run counts; a run that floods nothing does not."
+          },
+          "hold": [],
+          "learningPoints": [
+            "LP-F-C4"
+          ],
+          "learningPointFlag": "Closest existing point, chosen by the build, for the owner to confirm: LP-F-C4 (factors in flooding: the amount, intensity and duration of the rain, permeability, the water table).",
+          "approval": {
+            "date": "2026-12-11",
+            "by": "the owner",
+            "how": "Q2-G3 approved, wording as written (pasted into chat; the round-3 page's export read 06:12Z); recorded in docs/plans/2026-12-10-029-intro-triads-investigation.md, section \"Owner's answers on round 3's results\". Drafted by plan 029 round 3 on docs/pedagogy/review/flood-new-claims-2026-12-11.md."
+          }
+        }
+      ],
+      "statementsScope": "intro-only"
     }
   }
 }

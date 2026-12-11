@@ -112,7 +112,7 @@ import { PROVE_KEY_PREFIX, floodProveShown, isProvePosing } from "../../evidence
 import { openNoQuestionAt, openProveAllows, openProvePool } from "./open-hazbot";
 // Plan 029, unit U7: the intro sequence's shared pure predicates and flood's reader port.
 import { closedRunsOn, introActivityOf, introNudgeAtClose, introRowsOn, introShown, savedFrom, saveNudgesOn, settledSigns, INTRO_SAVE_ANCHOR, INTRO_SAVE_COUNTS, type IntroReader } from "../../evidence/intro-sequence";
-import { floodIntroReader } from "../../sims/flooding-model/facts/intro-reader";
+import { floodIntroReaderFor } from "../../sims/flooding-model/facts/intro-reader";
 import { floodIntroRunsPoint } from "../../sims/flooding-model/facts/intro-runs-point";
 import { floodRunLifecycle } from "../../sims/flooding-model/run-lifecycle";
 
@@ -808,7 +808,9 @@ export function createFloodSituations(opts: FloodSituationsOptions = {}): FloodS
 
   // ---- Plan 029 U7: the intro sequence (see FLOOD_INTRO_RUNS_ROW). Reads only the record so far (`seen`).
   const intro = opts.intro ?? null;
-  const introReader = intro?.reader ?? floodIntroReader;
+  // Plan 029 round 4: by default, flood's port over the intro rows given (their intro-only holds and intro-only
+  // statements; sims/flooding-model/facts/intro-reader.ts). Without intro rows nothing here runs.
+  const introReader = intro?.reader ?? (intro !== null ? floodIntroReaderFor(intro.rows) : floodIntroReaderFor([]));
   const introRows = (p: string): IntroTriadRow[] => (intro === null ? [] : introRowsOn(intro.rows, p, intro.pageOrder, intro.questionPages));
   // The activity's sequence is over: a row of the page was put up, or it faded.
   const introDone = (rows: readonly IntroTriadRow[]): boolean => introShown(seen, rows).size > 0 || (intro?.faded?.(seen) ?? false);

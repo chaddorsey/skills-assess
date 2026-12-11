@@ -21,12 +21,14 @@ describe("plan 029 U1: K18 introTriads, a curriculum member", () => {
   // are WITHDRAWN in the authored file (docs/completion/029-R2.md), so the generated table, and flood's member, are empty.
   // Plan 029 round 3 (named edit; was: empty): the owner's R2-Q1 ("lift ... propose this row") gives IF-4, PROPOSED
   // (docs/completion/029-R3.md Q1).
-  it("is absent on every curriculum but flood's, whose member is present and holds round 3's IF-4 (PROPOSED)", () => {
+  // Plan 029 round 4 (named edit; was: [IF-4]): IF-4 is WITHDRAWN (the owner: "still a pretty weak triad"); round 4's
+  // IF-5 to IF-8, PROPOSED (docs/completion/029-R4.md Part 3).
+  it("is absent on every curriculum but flood's, whose member is present and holds round 4's IF-5 to IF-8 (PROPOSED)", () => {
     const present = CURRICULA.filter((c) => curriculumParts(c)!.introTriads !== null).map((c) => c.id);
     expect(present).toEqual(["geo-flood-678"]);
     const flood = CURRICULA.find((c) => c.id === "geo-flood-678")!;
-    expect(flood.introTriads!.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-4", "PROPOSED", ["a1p7"]]]);
-    expect(INTRO_TRIADS.map((r) => r.id)).toEqual(["IF-4"]);
+    expect(flood.introTriads!.map((r) => [r.id, r.status, r.pages])).toEqual([["IF-5", "PROPOSED", ["a1p7"]], ["IF-6", "PROPOSED", ["a1p7"]], ["IF-7", "PROPOSED", ["a1p7"]], ["IF-8", "PROPOSED", ["a2p1"]]]);
+    expect(INTRO_TRIADS.map((r) => r.id)).toEqual(["IF-5", "IF-6", "IF-7", "IF-8"]);
   });
 
   it("every simulation's curriculum lists it as absent but flood's", () => {

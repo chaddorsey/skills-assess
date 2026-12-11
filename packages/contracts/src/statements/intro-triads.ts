@@ -32,8 +32,51 @@ export interface IntroTriadRow {
   // Derived (plan 029 U6): each sign's G1 truth in the model, in sign order (IT3 makes it true or false). Read by the
   // save nudge, which counts only a TRUE sign a run supports (B9 Q5, second half; the orchestrator's default).
   readonly truths: readonly boolean[];
+  // Plan 029 round 4 (the owner's R3-effect, intro-only; rule IT15): per sign, the INTRO-ONLY run condition that
+  // replaces the sign's G3 hold (claims-map spelling) for the intro selection and the intro sequence's reading of a saved
+  // run (apps/activity/src/sims/flooding-model/facts/intro-reader.ts), and NOTHING else: no ordinary card, triad, reach,
+  // tier or report reads it. Empty or absent (a test's row): none.
+  readonly introHolds?: Readonly<Record<string, readonly IntroHold[]>>;
+}
+
+export interface IntroHold {
+  readonly item: "setting";
+  readonly id: string;
+  readonly values: readonly string[];
+}
+
+// Plan 029 round 4 (rule IT16; the owner approved Q2-M1, M2, G1, G2, G3 on 2026-12-11): the INTRO-ONLY statements,
+// owner-approved and kept OUT of every ordinary table (FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, the claims map, the
+// approved sign words, "Test this"), so only an intro row poses them and only the intro reader reads them. A reader is
+// over ONE run's series: "past-the-peak" (condition A of facts/seen-enough.ts without its no-flood exception),
+// "floods-after-rain-start" (at most 1 acre up to the rain's start hour plus delayHours, flooded later),
+// "peak-below-fraction" (past a flooded peak, and the highest area below fraction x mapAcres). `hold`: the run's
+// settings the reader requires (claims-map spelling).
+export type IntroStatementReader =
+  | { readonly kind: "past-the-peak" }
+  | { readonly kind: "floods-after-rain-start"; readonly delayHours: number }
+  | { readonly kind: "peak-below-fraction"; readonly fraction: number; readonly mapAcres: number };
+
+export interface IntroStatementRow {
+  readonly id: string;
+  readonly curriculum: string;
+  readonly words: string;
+  readonly trueInModel: boolean;
+  readonly reader: IntroStatementReader;
+  readonly hold: readonly IntroHold[];
 }
 
 export const INTRO_TRIADS: readonly IntroTriadRow[] = [
-  { id: "IF-4", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-F-002", "ST-F-009", "ST-F-032"], status: "PROPOSED", pages: ["a1p7"], truths: [false, false, true] },
+  { id: "IF-5", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], status: "PROPOSED", pages: ["a1p7"], truths: [true, true, false], introHolds: { "ST-F-009": [] } },
+  { id: "IF-6", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-005", "ST-F-009", "ST-FI-001"], status: "PROPOSED", pages: ["a1p7"], truths: [true, false, true], introHolds: { "ST-F-009": [] } },
+  { id: "IF-7", curriculum: "geo-flood-678", activity: "a1", signs: ["ST-FI-001", "ST-FI-003", "ST-F-032"], status: "PROPOSED", pages: ["a1p7"], truths: [true, true, true], introHolds: { "ST-F-032": [] } },
+  { id: "IF-8", curriculum: "geo-flood-678", activity: "a2", signs: ["ST-FI-005", "ST-F-009", "ST-FI-002"], status: "PROPOSED", pages: ["a2p1"], truths: [true, false, true], introHolds: { "ST-F-009": [] } },
+];
+
+export const INTRO_STATEMENTS: readonly IntroStatementRow[] = [
+  { id: "ST-FI-001", curriculum: "geo-flood-678", words: "Even in a big storm, most of the land on the map stays dry.", trueInModel: true, reader: { "kind": "peak-below-fraction", "fraction": 0.25, "mapAcres": 15815 }, hold: [{ item: "setting", id: "rain-amount", values: ["heavy"] }] },
+  { id: "ST-FI-002", curriculum: "geo-flood-678", words: "In this storm, the water covers only a small part of the map.", trueInModel: true, reader: { "kind": "peak-below-fraction", "fraction": 0.25, "mapAcres": 15815 }, hold: [] },
+  { id: "ST-FI-003", curriculum: "geo-flood-678", words: "The flood grows to its biggest size, then gets smaller.", trueInModel: true, reader: { "kind": "past-the-peak" }, hold: [] },
+  { id: "ST-FI-004", curriculum: "geo-flood-678", words: "In this storm, the flooded area goes up and then comes back down.", trueInModel: true, reader: { "kind": "past-the-peak" }, hold: [] },
+  { id: "ST-FI-005", curriculum: "geo-flood-678", words: "It has to rain for a while before the land starts to flood.", trueInModel: true, reader: { "kind": "floods-after-rain-start", "delayHours": 12 }, hold: [] },
 ];

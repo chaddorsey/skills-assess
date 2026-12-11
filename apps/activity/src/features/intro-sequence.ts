@@ -27,7 +27,7 @@ import type { IntroTriadPoser, TriadPoseResult } from "./statement-family";
 import { INTRO_PAGE_ANCHORS } from "./page-anchors";
 
 export * from "../evidence/intro-sequence";
-export { floodIntroReader } from "../sims/flooding-model/facts/intro-reader";
+export { floodIntroReader, floodIntroReaderFor } from "../sims/flooding-model/facts/intro-reader";
 
 // How long Hazbot stays pointing before going home (as the question point's, features/question-point.ts).
 export const INTRO_POINT_HOLD_MS = 10_000;

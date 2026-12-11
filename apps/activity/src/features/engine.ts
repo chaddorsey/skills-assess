@@ -41,7 +41,7 @@ import { createRecordedProposer, modelParam, parseRecordedFile, type RecordedPro
 import { createFloodExternal, type FloodLadderPorts, type FloodPoser } from "../engine/external/flood";
 import { createFloodSituationsSource, type FloodIntroPresenter, type FloodProvePresenter, type FloodResourcePresenter } from "../engine/external/flood-situations-source";
 // Plan 029, unit U8: the intro sequence (only with intro=1).
-import { createIntroPresenter, floodIntroReader, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
+import { createIntroPresenter, floodIntroReaderFor, introEligibleRows, introFaded, introOn, introRowsOn } from "./intro-sequence";
 import { draftsOn } from "./scaffold-words";
 import { deriveRunCores } from "../evidence/runs";
 import { fadeOn } from "../engine/external/flood-fade";
@@ -919,14 +919,17 @@ function mountIntroPresenter(
   if (rows.length === 0) return refuse(`the curriculum "${curriculum.id}" has its intro triads proposed, not approved (shown only with drafts=1)`);
   const pageOrder = scopeList;
   const questionPages = curriculum.questions?.pages;
-  const situations = { rows, pageOrder, ...(questionPages !== undefined ? { questionPages } : {}), reader: floodIntroReader, faded: (entries: readonly EvidenceEntry[]) => introFaded(entries, deriveRunCores(entries, adapter.runLifecycle).map((r) => r.core)) };
+  // Plan 029 round 4: the reader port over these rows (their intro-only holds and intro-only statements: the owner's
+  // R3-effect, intro-only; sims/flooding-model/facts/intro-reader.ts), for the save nudge and the selection alike.
+  const introReader = floodIntroReaderFor(rows);
+  const situations = { rows, pageOrder, ...(questionPages !== undefined ? { questionPages } : {}), reader: introReader, faded: (entries: readonly EvidenceEntry[]) => introFaded(entries, deriveRunCores(entries, adapter.runLifecycle).map((r) => r.core)) };
   const presenter = createIntroPresenter({
     record: actions.record,
     dispatch: (request) => actions.dispatcher.dispatch(request as never),
     poser: fs.intro.poser,
     page: pageNow,
     rows: (p) => introRowsOn(rows, p, pageOrder, questionPages),
-    reader: floodIntroReader,
+    reader: introReader,
     targetOk: (id) => fs.intro!.targetOk(id),
     nodeKindOf: (id) => fs.intro!.nodeKindOf(id),
     pausedPastPeak: decisions.d8.pausedPastPeak,

@@ -50,6 +50,22 @@
 //        INTRO_SCOPE_MODEL_PAGES pages of its page order (the constant of apps/activity/src/evidence/intro-sequence.ts,
 //        read here so the check and the page count the same pages), and that page is its activity's anchor. The
 //        generated `pages` are the posable pages in scope.
+//   Plan 029 round 4 (docs/completion/029-R4.md; the owner's answers on round 3's results, R3-effect = intro-only, and
+//   Q2-M1, M2, G1, G2, G3 approved):
+//   IT15 INTRO-ONLY RUN CONDITION. A row may carry `introConditions`: per sign { hold, ruling }. The hold REPLACES the
+//        sign's G3 hold for IT13, the intro selection and the intro sequence's reading of a saved run (the generated
+//        row's `introHolds`, read only by the intro reader port), and nothing else. Checked: the sign is a sign of the row
+//        and a statement of the curriculum's table (an intro-only statement carries its own hold); hold is a list of
+//        { setting, values }; `ruling` names the owner's ruling and cites the plan (docs/plans/...); every live row of
+//        the curriculum naming the sign with a condition carries the same hold, and none names it without one.
+//   IT16 INTRO-ONLY STATEMENTS. A curriculum may carry `statements` (with `statementsScope: "intro-only"`): owner-
+//        approved statements that are NOT entered in the curriculum's statement table, approval store, G1 claims or G3
+//        reveal (checked: no id or wording collides with them), so nothing but an intro row can pose or read them. Ids
+//        ST-<prefix>I-nnn; each carries text (first person-free; within the sign bar IT9 and the curriculum's reading bar
+//        READING_BARS, the list's mean too), trueInModel true or false with its evidence, surface (map or graph), a reader
+//        of INTRO_READER_KINDS (one run's series, so IT4 and IT6 hold by construction), hold, learning points of the
+//        lesson file with a flag for the owner, and approval { date, by, how }. As a sign: IT2 reads its approval, IT3 its
+//        truth, IT5 its surfaces (offered in full on a page that offers every surface), IT13 its hold.
 // A row may be WITHDRAWN (status "WITHDRAWN", with withdrawn: { date, by, reason }): kept in the file so its id and
 // the reason stay readable (the store's mechanism for wording rows, scaffold-wording-flood.json "withdrawn"), never
 // checked by IT1-IT13, never generated into the table, never posed.
@@ -67,11 +83,19 @@ import { ROOT } from './pedagogy/lib.mjs';
 import { constBody, arrayStrings } from './pedagogy/ts-tables.mjs';
 import { loadContext, firstPersonIn, EVO_SIGN_BAR, signFitOf } from './pedagogy-triads.mjs';
 import { readerStatus, statusOf } from './pedagogy/reader-status.mjs';
+import { checkList, measureList } from './pedagogy-reading.mjs';
 
 export const INTRO_FILE = 'docs/pedagogy/store/authored/intro-triads.json';
 export const INTRO_SHEET = 'docs/pedagogy/review/intro-triads.md';
 export const MECHANISM_RULES = ['refutable', 'shown'];
 export const STATUSES = ['PROPOSED', 'APPROVED', 'WITHDRAWN'];
+// IT16: the readers an intro-only statement may name, each over ONE run's series (apps/activity/src/sims/flooding-model/
+// facts/intro-reader.ts implements exactly these; packages/contracts IntroStatementReader is their union).
+export const INTRO_READER_KINDS = ['past-the-peak', 'floods-after-rain-start', 'peak-below-fraction'];
+export const INTRO_SURFACE_KINDS = ['map', 'graph'];
+// IT16: the curriculum's reading bar (scripts/pedagogy-reading.mjs header: flood's statement table at 30e055d, 47
+// strings, at most 23 words and 111 characters, mean index 4.74).
+export const READING_BARS = { 'geo-flood-678': { maxWords: 23, maxChars: 111, maxMean: 4.74 } };
 const live = (r) => r.status !== 'WITHDRAWN';
 
 // IT13: the Flood Explorer's value of each setting at load, when neither the page nor the student sets it: the
@@ -136,16 +160,31 @@ export function floodPageRun(page, readFile = readRoot, table = FLOOD_PAGE_TABLE
 }
 
 // The context of one curriculum (cached per readFile). `surfaces`: the file's authored surface table for it.
-export function loadIntroContext(curriculum, readFile = readRoot, readers = readerStatus(readFile), surfaces = undefined) {
+export function loadIntroContext(curriculum, readFile = readRoot, readers = readerStatus(readFile), surfaces = undefined, statements = undefined, rows = undefined) {
   const c = INTRO_CURRICULA[curriculum];
   if (!c) return null;
   const base = loadContext(c.sim, readFile);
   const order = arrayStrings(constBody(readFile(c.pageOrder[0]), c.pageOrder[1]));
   if (!order.length) throw new Error(`intro triads: ${c.pageOrder[1]} not found in ${c.pageOrder[0]}`);
   const affordances = new Map(JSON.parse(readFile(c.affordances)).affordances.map((a) => [a.id, a]));
-  const surf = surfaces ?? JSON.parse(readFile(INTRO_FILE)).curricula?.[curriculum]?.surfaces ?? {};
-  return { ...base, curriculum, info: c, pageOrder: order, scope: introScopeSize(readFile), signWordings: signWordingsOf(readFile, c.signWordings), readers, affordances, surfaces: surf, pageRun: (p) => (c.pageRun === 'flood' ? floodPageRun(p, readFile) : null) };
+  const entry = JSON.parse(readFile(INTRO_FILE)).curricula?.[curriculum] ?? {};
+  const surf = surfaces ?? entry.surfaces ?? {};
+  const stmts = statements ?? entry.statements ?? [];
+  const lesson = JSON.parse(readFile(`docs/pedagogy/store/authored/lesson-${c.sim}.json`));
+  const ctx = { ...base, curriculum, info: c, pageOrder: order, scope: introScopeSize(readFile), signWordings: signWordingsOf(readFile, c.signWordings), readers, affordances, surfaces: surf, pageRun: (p) => (c.pageRun === 'flood' ? floodPageRun(p, readFile) : null) };
+  ctx.introStatements = new Map((Array.isArray(stmts) ? stmts : []).filter((x) => x && typeof x.id === 'string').map((x) => [x.id, x]));
+  ctx.learningPoints = new Set((lesson.learning_points || []).map((l) => l.id));
+  ctx.introConditions = conditionsOf(rows ?? entry.rows ?? []);
+  return ctx;
 }
+
+// IT15: the intro-only run conditions of a curriculum's live rows, merged by sign (IT15 makes them agree): sign -> hold.
+export function conditionsOf(rows) {
+  const out = {};
+  for (const r of (rows || []).filter((x) => x && live(x))) for (const [id, c] of Object.entries(r.introConditions || {})) if (Array.isArray(c?.hold) && !(id in out)) out[id] = c.hold;
+  return out;
+}
+export const isIntroStatement = (id, ctx) => !!ctx.introStatements?.has(id);
 
 // IT13 (a): the surfaces a page offers: the affordances whose `pages` list it.
 export const pageOffers = (ctx, page) => [...ctx.affordances.values()].filter((a) => (a.pages || []).includes(page)).map((a) => a.id);
@@ -169,7 +208,7 @@ export function achievableOn(signs, page, ctx) {
     let ok = [...r.allowed];
     const by = [];
     for (const id of signs) {
-      const h = (revealOf(id, ctx)?.hold || []).find((x) => x.setting === setting && Array.isArray(x.values));
+      const h = holdOf(id, ctx).find((x) => x.setting === setting && Array.isArray(x.values));
       if (!h) continue;
       by.push(`${id} holds ${h.values.join('/')}`);
       ok = ok.filter((v) => h.values.includes(v));
@@ -183,11 +222,23 @@ export const recipeText = (rc) => (rc ? Object.entries(rc).map(([k, v]) => `${k}
 
 // A sign's reveal: its own G3 entry, or its counterpart's.
 export function revealOf(id, ctx) {
+  // IT16: an intro-only statement's own reveal: one run, read by its intro reader, offered where its surfaces are.
+  const st = ctx.introStatements?.get(id);
+  if (st) {
+    const shows = ctx.surfaces[id]?.shows ?? [];
+    const availableOn = ctx.pageOrder.filter((p) => shows.length > 0 && shows.every((x) => pageOffers(ctx, p).includes(x))).map((page) => ({ page, offers: 'all', missing: [] }));
+    return { id, comparison: 'within-run', minimumRuns: 1, minimumRunsReason: `one run's series, read by the intro reader ${st.reader?.kind}`, vary: [], hold: st.hold || [], read: [], availableOn, seenEnough: `intro reader ${st.reader?.kind}`, intro: true };
+  }
   let r = ctx.reveal.get(id);
   if (r && r.seeCounterpart) r = ctx.reveal.get(r.seeCounterpart);
   return r ?? null;
 }
-export const signText = (id, ctx) => ctx.signWordings.get(id) ?? ctx.table.get(id)?.words ?? null;
+export const signText = (id, ctx) => ctx.signWordings.get(id) ?? ctx.table.get(id)?.words ?? ctx.introStatements?.get(id)?.text ?? null;
+// IT13 (b), with IT15: the hold one run must meet for sign `id`: the row's intro-only condition when it carries one,
+// else the reveal's (an intro-only statement's own hold).
+export const holdOf = (id, ctx) => (ctx.introConditions && id in ctx.introConditions ? ctx.introConditions[id] : revealOf(id, ctx)?.hold) || [];
+// IT3: a sign's truth: its G1 record's, or an intro-only statement's own.
+export const truthOf = (id, ctx) => (isIntroStatement(id, ctx) ? ctx.introStatements.get(id).trueInModel : ctx.claims.get(id)?.trueInModel);
 const offersAll = (r, page) => !!r && (r.availableOn || []).some((a) => a.page === page && a.offers === 'all');
 
 // IT14: the intro scope's size, as the page reads it.
@@ -259,10 +310,14 @@ export function checkIntroRows(curriculum, rows, ctx) {
     const truth = new Map();
     for (const [i, id] of signs.entries()) {
       const se = (m) => re(`sign ${i + 1} (${id}): ${m}`);
-      // IT2.
-      if (/^(PROP|GAP)-/.test(id) || !ctx.table.has(id) || !ctx.approved.has(id)) { se(`IT2: not an approved statement of the ${ctx.info.sim} table`); continue; }
+      // IT2 (IT16: or an intro-only statement of the file's own table, approved by its own record).
+      const intro = isIntroStatement(id, ctx);
+      if (intro) {
+        const a = ctx.introStatements.get(id).approval || {};
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date || '') || !a.by || !a.how) { se('IT2: an intro-only statement with no approval { date, by, how }'); continue; }
+      } else if (/^(PROP|GAP)-/.test(id) || !ctx.table.has(id) || !ctx.approved.has(id)) { se(`IT2: not an approved statement of the ${ctx.info.sim} table, nor an intro-only statement of this file`); continue; }
       // IT3.
-      const g1 = ctx.claims.get(id);
+      const g1 = intro ? { trueInModel: ctx.introStatements.get(id).trueInModel, claimKind: 'intro' } : ctx.claims.get(id);
       if (!g1) se(ctx.about.has(id) ? 'IT3: an "about" statement in G1, not a claim' : 'IT3: no G1 claim record');
       else if (g1.trueInModel !== true && g1.trueInModel !== false) se(`IT3: G1 truth is ${JSON.stringify(g1.trueInModel)}, want true or false`);
       else truth.set(id, g1.trueInModel);
@@ -274,7 +329,7 @@ export function checkIntroRows(curriculum, rows, ctx) {
         if (!one) se(`IT4: not one run (comparison ${rv.comparison}, minimumRuns ${rv.minimumRuns})`);
       }
       // IT6.
-      if (statusOf(ctx.readers, ctx.info.reader, id) !== 'computable') se(`IT6: no computable reader (${statusOf(ctx.readers, ctx.info.reader, id)})`);
+      if (intro ? !INTRO_READER_KINDS.includes(ctx.introStatements.get(id).reader?.kind) : statusOf(ctx.readers, ctx.info.reader, id) !== 'computable') se(`IT6: no computable reader (${intro ? `intro reader ${ctx.introStatements.get(id).reader?.kind}` : statusOf(ctx.readers, ctx.info.reader, id)})`);
       // IT7.
       const m = r.mechanism?.[id];
       const names = g1?.claimKind === 'mechanism';
@@ -298,6 +353,23 @@ export function checkIntroRows(curriculum, rows, ctx) {
       if (text !== null && wordCount(text) > EVO_SIGN_BAR.maxWords) se(`IT9: the sign has ${wordCount(text)} words, more than ${EVO_SIGN_BAR.maxWords}`);
     }
     for (const id of Object.keys(r.mechanism || {})) if (!signs.includes(id)) re(`mechanism names ${id}, not a sign of the row`);
+    // IT15.
+    for (const [id, c] of Object.entries(r.introConditions || {})) {
+      if (!signs.includes(id)) re(`IT15: introConditions names ${id}, not a sign of the row`);
+      else if (isIntroStatement(id, ctx)) re(`IT15: ${id} is an intro-only statement; its hold is its own (statements[].hold), not an introCondition`);
+      else if (!ctx.table.has(id)) re(`IT15: ${id} is not a statement of the ${ctx.info.sim} table`);
+      if (!Array.isArray(c?.hold) || c.hold.some((h) => typeof h?.setting !== 'string' || !Array.isArray(h.values) || !h.values.length)) re(`IT15: introConditions.${id}.hold must be a list of { setting, values }`);
+      if (typeof c?.ruling !== 'string' || !/owner/i.test(c.ruling) || !/docs\/plans\//.test(c.ruling)) re(`IT15: introConditions.${id}.ruling must record the owner's ruling and cite the plan (docs/plans/...)`);
+      if (Object.keys(c || {}).some((k) => !['hold', 'ruling'].includes(k))) re(`IT15: introConditions.${id} holds only hold and ruling (the seen-enough condition is never changed here)`);
+    }
+    const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+    for (const id of signs) {
+      const mine = r.introConditions?.[id]?.hold;
+      for (const o of rows) {
+        if (o === r || !live(o) || !Array.isArray(o.signs) || !o.signs.includes(id)) continue;
+        if (!same(mine, o.introConditions?.[id]?.hold)) { re(`IT15: ${id}'s intro-only condition differs from ${o.id}'s (every live row naming a sign carries the same one, or none)`); break; }
+      }
+    }
     // IT5.
     const offered = offeredPagesOf(r, ctx);
     if (offered.length === 0) re(`IT5: no page of activity ${r.activity} offers every sign in full`);
@@ -322,6 +394,53 @@ export function checkIntroRows(curriculum, rows, ctx) {
   return errs;
 }
 
+// IT16: the file's intro-only statement table of one curriculum.
+export function checkIntroStatements(curriculum, entry, ctx) {
+  const errs = [];
+  const e = (m) => errs.push(`IT ${curriculum}: statements: ${m}`);
+  const list = entry?.statements;
+  if (list === undefined) return errs;
+  if (!Array.isArray(list)) return [`IT ${curriculum}: statements must be a list`];
+  if (entry.statementsScope !== 'intro-only') e('a curriculum carrying statements must say statementsScope: "intro-only"');
+  const P = ctx.info.prefix;
+  const ids = new Set();
+  const bar = READING_BARS[curriculum];
+  for (const s of list) {
+    const se = (m) => e(`${s?.id}: ${m}`);
+    if (!new RegExp(`^ST-${P}I-\\d{3}$`).test(s?.id || '')) se(`id is not ST-${P}I-nnn`);
+    if (ids.has(s.id)) se('id listed twice');
+    ids.add(s.id);
+    // The scope: nothing of the ordinary bank holds it.
+    if (ctx.table.has(s.id) || ctx.approved.has(s.id) || ctx.claims.has(s.id) || ctx.about.has(s.id) || ctx.reveal.has(s.id) || ctx.signWordings.has(s.id)) se(`is entered in the ${ctx.info.sim} statement table, approval store, G1 claims, G3 reveal or sign wordings: an intro-only statement is in none of them`);
+    const text = typeof s.text === 'string' ? s.text.trim() : '';
+    if (!text) { se('has no text'); continue; }
+    for (const row of ctx.table.values()) if (row.words === text) se(`its text is ${row.id}'s wording`);
+    if (firstPersonIn(text).length) se(`IT8: reads in the first person (${firstPersonIn(text).join(', ')})`);
+    if (wordCount(text) > EVO_SIGN_BAR.maxWords) se(`IT9: ${wordCount(text)} words on the sign, more than ${EVO_SIGN_BAR.maxWords}`);
+    if (bar) for (const x of checkList([text], { maxWords: bar.maxWords, maxChars: bar.maxChars }).errs) se(`reading bar: ${x}`);
+    if (typeof s.draft !== 'string' || !s.draft) se('names no draft (the wording the owner approved)');
+    if (s.trueInModel !== true && s.trueInModel !== false) se('IT3: trueInModel must be true or false');
+    if (typeof s.evidence !== 'string' || !s.evidence.trim()) se('has no truth evidence');
+    if (!INTRO_SURFACE_KINDS.includes(s.surface)) se(`surface must be one of ${INTRO_SURFACE_KINDS.join(', ')}`);
+    if (!ctx.surfaces[s.id]) se(`IT13: has no surfaces.${s.id} entry`);
+    const rd = s.reader || {};
+    if (!INTRO_READER_KINDS.includes(rd.kind)) se(`IT6: reader kind "${rd.kind}" is not one of ${INTRO_READER_KINDS.join(', ')}`);
+    if (rd.kind === 'peak-below-fraction' && !(rd.fraction > 0 && rd.fraction <= 0.5 && rd.mapAcres > 0)) se('reader peak-below-fraction needs 0 < fraction <= 0.5 and mapAcres');
+    if (rd.kind === 'floods-after-rain-start' && !(Number.isInteger(rd.delayHours) && rd.delayHours > 0)) se('reader floods-after-rain-start needs delayHours, a positive integer');
+    if (typeof rd.why !== 'string' || !rd.why.trim()) se('reader has no why');
+    if (!Array.isArray(s.hold) || s.hold.some((h) => !ctx.settings.includes(h?.setting) || !Array.isArray(h.values) || !h.values.length)) se('hold must be a list of { setting (a setting of the simulation), values }');
+    if (!Array.isArray(s.learningPoints) || !s.learningPoints.length || s.learningPoints.some((l) => !ctx.learningPoints.has(l))) se('learningPoints must list learning points of the lesson file');
+    if (typeof s.learningPointFlag !== 'string' || !s.learningPointFlag.trim()) se('has no learningPointFlag (the link is the build\'s choice, for the owner)');
+    const a = s.approval || {};
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date || '') || !a.by || !a.how) se('needs approval: { date, by, how }');
+  }
+  if (bar) {
+    const m = measureList(list.map((s) => s?.text).filter((t) => typeof t === 'string'));
+    if (m.mean !== null && Number(m.mean.toFixed(2)) > bar.maxMean) e(`reading bar: the list's mean index ${m.mean.toFixed(2)} is above ${bar.maxMean}`);
+  }
+  return errs;
+}
+
 // The authored surface table: { <statement id>: { shows: [affordance ids], why } }, ids only (no wording copied).
 export function checkSurfaces(curriculum, surfaces, ctx) {
   const errs = [];
@@ -331,7 +450,7 @@ export function checkSurfaces(curriculum, surfaces, ctx) {
   const all = strings(surfaces);
   for (const row of ctx.table.values()) if (all.some((s) => s.includes(row.words))) e(`the wording of ${row.id} is copied; refer to it by id`);
   for (const [id, sf] of Object.entries(surfaces)) {
-    if (!ctx.table.has(id)) e(`${id} is not a statement of the ${ctx.info.sim} table`);
+    if (!ctx.table.has(id) && !isIntroStatement(id, ctx)) e(`${id} is not a statement of the ${ctx.info.sim} table nor an intro-only statement`);
     if (!Array.isArray(sf?.shows) || !sf.shows.length) e(`${id}: shows must list one or more affordance ids`);
     else for (const x of sf.shows) if (!ctx.affordances.has(x)) e(`${id}: "${x}" is not an affordance of ${ctx.info.affordances}`);
     if (typeof sf?.why !== 'string' || !sf.why.trim()) e(`${id}: has no why`);
@@ -345,10 +464,11 @@ export function checkIntroTriads(doc, readFile = readRoot) {
   const readers = readerStatus(readFile);
   if (!doc || typeof doc !== 'object' || !doc.curricula || typeof doc.curricula !== 'object') return ['IT: the file has no curricula object'];
   for (const [cur, entry] of Object.entries(doc.curricula)) {
-    const ctx = loadIntroContext(cur, readFile, readers, entry?.surfaces ?? {});
+    const ctx = loadIntroContext(cur, readFile, readers, entry?.surfaces ?? {}, entry?.statements ?? [], entry?.rows ?? []);
     if (!Array.isArray(entry?.rows)) { errs.push(`IT ${cur}: rows must be a list`); continue; }
     errs.push(...checkIntroRows(cur, entry.rows, ctx));
     if (ctx) errs.push(...checkSurfaces(cur, entry.surfaces, ctx));
+    if (ctx) errs.push(...checkIntroStatements(cur, entry, ctx));
   }
   return errs;
 }
@@ -361,8 +481,24 @@ export function introTableRows(doc, readFile = readRoot) {
   const readers = readerStatus(readFile);
   const out = [];
   for (const [cur, entry] of Object.entries(doc.curricula)) {
-    const ctx = loadIntroContext(cur, readFile, readers, entry.surfaces ?? {});
-    for (const r of entry.rows.filter(live)) out.push({ id: r.id, curriculum: cur, activity: r.activity, signs: [...r.signs], status: r.status, pages: scopedPagesOf(r, ctx), truths: r.signs.map((x) => ctx.claims.get(x).trueInModel === true) });
+    const ctx = loadIntroContext(cur, readFile, readers, entry.surfaces ?? {}, entry.statements ?? [], entry.rows);
+    for (const r of entry.rows.filter(live)) out.push({ id: r.id, curriculum: cur, activity: r.activity, signs: [...r.signs], status: r.status, pages: scopedPagesOf(r, ctx), truths: r.signs.map((x) => truthOf(x, ctx) === true), introHolds: Object.fromEntries(Object.entries(r.introConditions || {}).map(([id, c]) => [id, c.hold.map(claimMapHold)])) });
+  }
+  return out;
+}
+
+// A hold in the claims map's spelling (scripts/pedagogy-claims-map-table.mjs revealOf): { item: "setting", id, values }.
+const claimMapHold = (h) => ({ item: 'setting', id: h.setting, values: [...h.values] });
+
+// IT16: the generated intro-only statement table's rows (contracts IntroStatementRow), in file order. Throws as
+// introTableRows does.
+export function introStatementRows(doc, readFile = readRoot) {
+  const errs = checkIntroTriads(doc, readFile);
+  if (errs.length) throw Object.assign(new Error(`intro triads: the check fails:\n${errs.join('\n')}`), { errs });
+  const out = [];
+  for (const [cur, entry] of Object.entries(doc.curricula)) for (const s of entry.statements ?? []) {
+    const { why: _w, ...reader } = s.reader;
+    out.push({ id: s.id, curriculum: cur, words: s.text, trueInModel: s.trueInModel, reader, hold: s.hold.map(claimMapHold) });
   }
   return out;
 }
@@ -378,7 +514,7 @@ export function workableOf(id, ctx) {
   const via = own && own.seeCounterpart ? `read through its counterpart ${own.seeCounterpart}'s entry; ` : '';
   const vary = (rv.vary || []).length ? `needs a setting change (${rv.vary.map((v) => v.setting).join(', ')})` : "no setting change from the page's defaults";
   const hold = (rv.hold || []).filter((h) => Array.isArray(h.values)).map((h) => `${h.setting} ${h.values.join('/')}`);
-  return `${via}${rv.comparison}, minimumRuns ${rv.minimumRuns} ("${rv.minimumRunsReason}"); seen-enough condition ${rv.seenEnough ?? own?.seenEnough ?? 'none'}; ${vary}${hold.length ? `; G3 holds ${hold.join(', ')}` : ''}`;
+  return `${via}${rv.comparison}, minimumRuns ${rv.minimumRuns} ("${rv.minimumRunsReason}"); seen-enough condition ${rv.seenEnough ?? own?.seenEnough ?? 'none'}; ${vary}${hold.length ? `; ${rv.intro ? 'its own hold' : 'G3 holds'} ${hold.join(', ')}` : ''}`;
 }
 
 export function renderIntroSheet(doc, readFile = readRoot) {
@@ -391,11 +527,24 @@ export function renderIntroSheet(doc, readFile = readRoot) {
   L.push('Every row is PROPOSED, NOT APPROVED unless it says otherwise, and is posed only with `intro=1` (in no defaults profile) and, while PROPOSED, `drafts=1`. A sign shows an approved statement in its approved words (its approved sign wording where it has one); this sheet quotes them, and the authored file holds ids only. No row writes a new word.');
   L.push('');
   for (const [cur, entry] of Object.entries(doc.curricula)) {
-    const ctx = loadIntroContext(cur, readFile, readers, entry.surfaces ?? {});
+    const ctx = loadIntroContext(cur, readFile, readers, entry.surfaces ?? {}, entry.statements ?? [], entry.rows);
     L.push(`## ${cur}`);
     L.push('');
     if (!entry.rows.filter(live).length) L.push('No row may be posed (every row is withdrawn, or there is none).\n');
     const errs = checkIntroRows(cur, entry.rows, ctx);
+    if ((entry.statements || []).length) {
+      L.push(`### Intro-only statements (IT16; scope "${entry.statementsScope}": in no ordinary table, posed only through an intro row)`);
+      L.push('');
+      L.push('| Id | Draft | Wording (approved) | Truth | Surface | Reader | Hold | Learning points (for the owner to confirm) |');
+      L.push('|---|---|---|---|---|---|---|---|');
+      for (const s of entry.statements) L.push(`| ${s.id} | ${s.draft} | ${s.text} | ${truthWord(s.trueInModel)} | ${s.surface} (${(ctx.surfaces[s.id]?.shows || []).join(' + ')}) | ${s.reader.kind}${s.reader.fraction ? ` ${s.reader.fraction} of ${s.reader.mapAcres} acres` : ''}${s.reader.delayHours ? ` ${s.reader.delayHours} h` : ''}: ${s.reader.why.replace(/\|/g, '\\|')} | ${s.hold.length ? s.hold.map((h) => `${h.setting} ${h.values.join('/')}`).join(', ') : 'none'} | ${s.learningPoints.join(', ')}: ${s.learningPointFlag.replace(/\|/g, '\\|')} |`);
+      L.push('');
+      for (const s of entry.statements) L.push(`- ${s.id} evidence: ${s.evidence} Approval: ${s.approval.date}, ${s.approval.by}: ${s.approval.how}`);
+      L.push('');
+      const se = checkIntroStatements(cur, entry, ctx);
+      L.push(se.length ? `Check: FAILS\n\n${se.map((x) => `- ${x}`).join('\n')}` : 'Check: IT16 passes.');
+      L.push('');
+    }
     for (const r of entry.rows.filter((x) => !live(x))) {
       L.push(`### ${r.id} (activity ${r.activity}) WITHDRAWN`);
       L.push('');
@@ -419,11 +568,13 @@ export function renderIntroSheet(doc, readFile = readRoot) {
       L.push('| Sign | Statement | Reads on the sign | Truth (G1) | Reader | Surface (IT13) | Why one run settles it |');
       L.push('|---|---|---|---|---|---|---|');
       for (const [i, id] of r.signs.entries()) {
-        const g1 = ctx.claims.get(id);
+        const g1 = isIntroStatement(id, ctx) ? { trueInModel: truthOf(id, ctx) } : ctx.claims.get(id);
         const text = signText(id, ctx) ?? '(not in the table)';
         const sw = ctx.signWordings.has(id) ? ' (its approved sign wording)' : '';
-        const fit = ctx.table.has(id) ? signFitOf(id, ctx) : '';
-        L.push(`| ${i + 1} | ${id} | ${text.replace(/\|/g, '\\|')}${sw} | ${truthWord(g1?.trueInModel)} | ${statusOf(readers, ctx.info.reader, id)}; sign ${fit} | ${ctx.surfaces[id]?.shows?.join(' + ') ?? 'none named'} | ${workableOf(id, ctx).replace(/\|/g, '\\|')} |`);
+        const fit = ctx.table.has(id) ? signFitOf(id, ctx) : 'unmeasured';
+        const reader = isIntroStatement(id, ctx) ? `intro reader ${ctx.introStatements.get(id).reader.kind}` : statusOf(readers, ctx.info.reader, id);
+        const cond = r.introConditions?.[id] ? `; INTRO-ONLY CONDITION (IT15): hold ${JSON.stringify(r.introConditions[id].hold)} in place of G3's, for the intro checks, selection and sequence only.` : '';
+        L.push(`| ${i + 1} | ${id}${isIntroStatement(id, ctx) ? ' (intro-only)' : ''} | ${text.replace(/\|/g, '\\|')}${sw} | ${truthWord(g1?.trueInModel)} | ${reader}; sign ${fit} | ${ctx.surfaces[id]?.shows?.join(' + ') ?? 'none named'} | ${workableOf(id, ctx).replace(/\|/g, '\\|')}${cond} |`);
       }
       L.push('');
       L.push(`Why: ${r.why}`);
@@ -431,8 +582,10 @@ export function renderIntroSheet(doc, readFile = readRoot) {
       if (r.flag) { L.push(`Flag: ${r.flag}`); L.push(''); }
       for (const [id, m] of Object.entries(r.mechanism || {})) L.push(`- Mechanism ${id}: ${m.rule}${m.rule === 'shown' ? ` by ${m.shownBy}'s read "${m.read}"` : ` by ${m.refutedBy}: ${m.run}`}.`);
       if (Object.keys(r.mechanism || {}).length) L.push('');
+      for (const [id, c] of Object.entries(r.introConditions || {})) L.push(`- Intro-only condition ${id} (IT15): hold ${JSON.stringify(c.hold)}. ${c.ruling}`);
+      if (Object.keys(r.introConditions || {}).length) L.push('');
       const mine = errs.filter((x) => x.includes(`: ${r.id}:`));
-      L.push(mine.length ? `Check: FAILS\n\n${mine.map((x) => `- ${x}`).join('\n')}` : 'Check: IT1 to IT14 pass.');
+      L.push(mine.length ? `Check: FAILS\n\n${mine.map((x) => `- ${x}`).join('\n')}` : 'Check: IT1 to IT15 pass.');
       L.push('');
     }
   }

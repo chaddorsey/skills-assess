@@ -105,7 +105,7 @@
 //    `{kind: "runPoint", startedSeq, atSeq}` (`memberStopPointRun`). Old behaviour, kept for every curriculum without
 //    the flag (flood, the Lab face): amendment 11 is met only by a completed run, and a member curriculum's picker
 //    offers its completed runs only.
-import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, type ClaimMap, type Curriculum, type EvidenceEntry, type SimRunLifecycle, type SimRunPhases } from "@hazbot/contracts";
+import { FLOOD_CLAIM_MAP, FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, INTRO_STATEMENTS, type ClaimMap, type Curriculum, type EvidenceEntry, type SimRunLifecycle, type SimRunPhases } from "@hazbot/contracts";
 import { deriveRunCores, shownCitedNumbers, startedRunNumbers } from "../evidence/runs";
 import { setupsOf, setupView } from "../evidence/frames";
 import { shelf } from "../evidence/saved";
@@ -587,11 +587,31 @@ export function memberRunChoices(runLifecycle: SimRunLifecycle): (entries: reado
   };
 }
 
+// Plan 029 round 4 (docs/completion/029-R4.md Part 2; the owner approved Q2-M1, M2, G1, G2, G3 on 2026-12-11, for intro
+// triads): flood's INTRO-ONLY statements (contracts INTRO_STATEMENTS, generated from the intro-triads file's own
+// statement table, rule IT16) as rows the intro poser and the card can hold. They are in NO ordinary table
+// (FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, the claims map, the approved sign words, "Test this"): only the intro poser
+// (with intro=1) and the card it opens (with intro=1) see them, so nothing ordinary can pose them. No idea node and no
+// claim record, as the approved proposals (PROP-F-*); a claim's responses (agree, disagree, wonder), as every flood
+// claim's.
+export const FLOOD_INTRO_STATEMENT_ROWS = INTRO_STATEMENTS.filter((s) => s.curriculum === "geo-flood-678").map((s) => ({
+  id: s.id,
+  words: s.words,
+  nodeId: null,
+  nodeKind: "intro" as const,
+  pages: [] as readonly string[],
+  responses: ["agree", "disagree", "wonder"] as const,
+}));
+export const FLOOD_INTRO_POSER_TABLE: readonly ((typeof FLOOD_TRIAD_STATEMENTS)[number] | (typeof FLOOD_INTRO_STATEMENT_ROWS)[number])[] = [...FLOOD_TRIAD_STATEMENTS, ...FLOOD_INTRO_STATEMENT_ROWS];
+const isFloodIntroStatement = (id: string): boolean => FLOOD_INTRO_STATEMENT_ROWS.some((r) => r.id === id);
+
 // Plan 018, unit FT2 (the owner's answer 1 of 2026-12-06): why a triad's sign other than its target may not be opened
 // on a flood page now, or null: `floodPoseProblem`'s rules without the page, over FLOOD_TRIAD_STATEMENTS (the approved
 // statements and proposals). A rival's card opens on a page outside its own `pages` only through a triad.
-export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unknown, rules: FloodPoseRules, members?: PoseMembers): string | null {
-  const row = typeof id === "string" ? FLOOD_TRIAD_STATEMENTS.find((s) => s.id === id) : undefined;
+// Plan 029 round 4: `table` (default FLOOD_TRIAD_STATEMENTS, so every existing call is unchanged): the intro poser passes
+// FLOOD_INTRO_POSER_TABLE, which adds the intro-only statements (below).
+export function floodTriadSignProblem(entries: readonly EvidenceEntry[], id: unknown, rules: FloodPoseRules, members?: PoseMembers, table: readonly { readonly id: string }[] = FLOOD_TRIAD_STATEMENTS): string | null {
+  const row = typeof id === "string" ? table.find((s) => s.id === id) : undefined;
   if (row === undefined) return `${String(id)} is not an approved flood statement or proposal`;
   // Plan 016, unit L5: on another simulation (the Lab face), its run and first-run rules (PoseMembers).
   if (members !== undefined) {
@@ -744,7 +764,10 @@ export function mountFloodStatement(
       ? undefined
       : { table: statements.table, runOpen: facts.runOpen, ...(facts.pausedPastPeak ? { pausedPastPeak: facts.pausedPastPeak } : {}), runLifecycle: adapter.runLifecycle, ...(stopFlag !== null && adapter.runPhase !== undefined ? { stopPoint: adapter.runPhase } : {}) };
   const runChoices = withCompanionChoices(members ? memberRunChoices(members.runLifecycle) : floodRunChoices, companions);
-  const card = mountStatementCard(ctx.surface.thinking, record, triadsHere ? FLOOD_TRIAD_STATEMENTS : statements.table, {
+  // Plan 029 round 4: with intro=1 (and the triads' table), the card can also open an intro-only statement picked from an
+  // intro triad's sign (FLOOD_INTRO_POSER_TABLE); otherwise exactly as before.
+  const cardTable = triadsHere ? (introOn(search) ? FLOOD_INTRO_POSER_TABLE : FLOOD_TRIAD_STATEMENTS) : statements.table;
+  const card = mountStatementCard(ctx.surface.thinking, record, cardTable, {
     certainty: certaintyOn(search),
     runChoices,
     // Plan 020, unit PA4: the paused or cut run that raised the card, on flood's own table (not the Lab face's: its
@@ -834,7 +857,20 @@ export function mountFloodStatement(
       const triads = createTriadPoser({ ...base, triads: triadBank });
       triadPoser = triads;
       // Plan 029, unit U8: the intro poser, only with intro=1.
-      if (introOn(search)) introPoser = { poser: createIntroTriadPoser(base), targetOk: base.targetOnPage, nodeKindOf: (id) => FLOOD_TRIAD_STATEMENTS.find((x) => x.id === id)?.nodeKind ?? null };
+      // Plan 029 round 4: over FLOOD_INTRO_POSER_TABLE. An intro-only statement is posed only through its intro row (whose
+      // generated `pages` are where the row is offered and achievable): as a target, the page's run rules without the
+      // page (as a rival's); every other statement exactly as before.
+      if (introOn(search)) {
+        const introRules = (id: string, extra?: { readonly pausedPastPeak?: boolean }) => floodTriadSignProblem(rulesEntries(), id, extra?.pausedPastPeak === true ? { ...rules, pausedPastPeak: true } : rules, members, FLOOD_INTRO_POSER_TABLE);
+        const introBase = {
+          ...base,
+          table: FLOOD_INTRO_POSER_TABLE,
+          whyNot: (id: string, extra?: { readonly pausedPastPeak?: boolean }) => (isFloodIntroStatement(id) ? introRules(id, extra) : base.whyNot(id, extra)),
+          rivalWhyNot: introRules,
+          targetOnPage: (id: string) => isFloodIntroStatement(id) || base.targetOnPage(id),
+        };
+        introPoser = { poser: createIntroTriadPoser(introBase), targetOk: introBase.targetOnPage, nodeKindOf: (id) => FLOOD_INTRO_POSER_TABLE.find((x) => x.id === id)?.nodeKind ?? null };
+      }
       ctx.debug.triads = triadsDebug(triads, triadBank);
     }
   }

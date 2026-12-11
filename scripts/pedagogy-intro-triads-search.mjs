@@ -10,11 +10,13 @@
 // With HAZBOT_FLOOD_B1=<dir with curves.json> (the data side's plan 015 unit B1 output, analysis/b1-out; never in the
 // repo), each flood run is also shown with the measured flooded acres of real students' runs of that set-up on that
 // page (curves.json key page|rain|days|start: n runs, peak acres, peak hour). Read only; optional.
+// Plan 029 round 4 (docs/completion/029-R4.md): the candidates also include the curriculum's INTRO-ONLY statements (the
+// intro file's own table, IT16), and a sign's hold is its intro-only condition where the file's rows carry one (IT15).
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
 import { statusOf } from './pedagogy/reader-status.mjs';
-import { loadIntroContext, revealOf, signText, offeredPagesOf, achievableOn, recipeText, checkIntroRows, activityOf, introScopeSize } from './pedagogy-intro-triads.mjs';
+import { loadIntroContext, revealOf, signText, offeredPagesOf, achievableOn, recipeText, checkIntroRows, activityOf, introScopeSize, isIntroStatement, truthOf, INTRO_READER_KINDS } from './pedagogy-intro-triads.mjs';
 
 const readRoot = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -29,14 +31,15 @@ function measured(curves, page, rc) {
 // One statement on one page: { id, truth, lacks: [..], recipe }.
 export function signOnPage(id, page, ctx) {
   const lacks = [];
-  const g1 = ctx.claims.get(id);
+  const intro = isIntroStatement(id, ctx);
+  const g1 = intro ? { trueInModel: truthOf(id, ctx) } : ctx.claims.get(id);
   const truth = g1 ? g1.trueInModel : ctx.about.has(id) ? 'about' : 'no G1 record';
   if (truth !== true && truth !== false) lacks.push(`a truth value (IT3: ${JSON.stringify(truth)})`);
   const rv = revealOf(id, ctx);
   if (!rv || rv.cannotShow) lacks.push('a reveal a run can show (IT4)');
   else if (!(rv.comparison === 'within-run' && rv.minimumRuns === 1)) lacks.push(`one run (IT4: ${rv.comparison}, ${rv.minimumRuns} runs)`);
   else if (!(rv.availableOn || []).some((a) => a.page === page && a.offers === 'all')) lacks.push(`the page's offer (IT5: ${(rv.availableOn || []).find((a) => a.page === page)?.offers ?? 'none'}${(rv.availableOn || []).find((a) => a.page === page)?.missing ? `, missing ${(rv.availableOn || []).find((a) => a.page === page).missing.join('; ')}` : ''})`);
-  if (statusOf(ctx.readers, ctx.info.reader, id) !== 'computable') lacks.push(`a computable reader (IT6: ${statusOf(ctx.readers, ctx.info.reader, id)})`);
+  if (intro ? !INTRO_READER_KINDS.includes(ctx.introStatements.get(id).reader?.kind) : statusOf(ctx.readers, ctx.info.reader, id) !== 'computable') lacks.push(`a computable reader (IT6: ${intro ? ctx.introStatements.get(id).reader?.kind : statusOf(ctx.readers, ctx.info.reader, id)})`);
   let recipe = null;
   if (rv && !rv.cannotShow) {
     const a = achievableOn([id], page, ctx);
@@ -47,7 +50,7 @@ export function signOnPage(id, page, ctx) {
 }
 
 export function searchPage(page, ctx) {
-  const ids = [...ctx.table.keys()].filter((id) => ctx.approved.has(id)).sort();
+  const ids = [...[...ctx.table.keys()].filter((id) => ctx.approved.has(id)).sort(), ...[...(ctx.introStatements?.keys() ?? [])].sort()];
   const signs = ids.map((id) => signOnPage(id, page, ctx));
   const ok = signs.filter((s) => s.lacks.length === 0);
   const groups = new Map();
@@ -73,7 +76,7 @@ export function renderSearch(curriculum, pages, ctx, curves = null) {
     L.push(`## ${page}`, '');
     L.push(`The page's run (IT13): ${run ? Object.entries(run).map(([k, v]) => `${k} ${v.allowed.join('/')} (${v.why})`).join('; ') : 'no page-run table'}.`, '');
     L.push('| Statement | Reads | Truth | Qualifies? What it lacks |', '|---|---|---|---|');
-    for (const s of signs) L.push(`| ${s.id} | ${(signText(s.id, ctx) ?? '').replace(/\|/g, '\\|')} | ${JSON.stringify(s.truth)} | ${s.lacks.length ? s.lacks.join('; ').replace(/\|/g, '\\|') : `YES; one run: ${recipeText(s.recipe)}`} |`);
+    for (const s of signs) L.push(`| ${s.id}${isIntroStatement(s.id, ctx) ? ' (intro-only)' : ''} | ${(signText(s.id, ctx) ?? '').replace(/\|/g, '\\|')} | ${JSON.stringify(s.truth)} | ${s.lacks.length ? s.lacks.join('; ').replace(/\|/g, '\\|') : `YES; one run: ${recipeText(s.recipe)}`} |`);
     L.push('');
     L.push('Signs that qualify, grouped by the one run that settles them:', '');
     if (!groups.size) L.push('- none');

@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './pedagogy/lib.mjs';
-import { INTRO_FILE, introTableRows } from './pedagogy-intro-triads.mjs';
+import { INTRO_FILE, introTableRows, introStatementRows } from './pedagogy-intro-triads.mjs';
 
 export const INTRO_TABLE = 'packages/contracts/src/statements/intro-triads.ts';
 
@@ -48,6 +48,38 @@ export interface IntroTriadRow {
   // Derived (plan 029 U6): each sign's G1 truth in the model, in sign order (IT3 makes it true or false). Read by the
   // save nudge, which counts only a TRUE sign a run supports (B9 Q5, second half; the orchestrator's default).
   readonly truths: readonly boolean[];
+  // Plan 029 round 4 (the owner's R3-effect, intro-only; rule IT15): per sign, the INTRO-ONLY run condition that
+  // replaces the sign's G3 hold (claims-map spelling) for the intro selection and the intro sequence's reading of a saved
+  // run (apps/activity/src/sims/flooding-model/facts/intro-reader.ts), and NOTHING else: no ordinary card, triad, reach,
+  // tier or report reads it. Empty or absent (a test's row): none.
+  readonly introHolds?: Readonly<Record<string, readonly IntroHold[]>>;
+}
+
+export interface IntroHold {
+  readonly item: "setting";
+  readonly id: string;
+  readonly values: readonly string[];
+}
+
+// Plan 029 round 4 (rule IT16; the owner approved Q2-M1, M2, G1, G2, G3 on 2026-12-11): the INTRO-ONLY statements,
+// owner-approved and kept OUT of every ordinary table (FLOOD_STATEMENTS, FLOOD_TRIAD_STATEMENTS, the claims map, the
+// approved sign words, "Test this"), so only an intro row poses them and only the intro reader reads them. A reader is
+// over ONE run's series: "past-the-peak" (condition A of facts/seen-enough.ts without its no-flood exception),
+// "floods-after-rain-start" (at most 1 acre up to the rain's start hour plus delayHours, flooded later),
+// "peak-below-fraction" (past a flooded peak, and the highest area below fraction x mapAcres). \`hold\`: the run's
+// settings the reader requires (claims-map spelling).
+export type IntroStatementReader =
+  | { readonly kind: "past-the-peak" }
+  | { readonly kind: "floods-after-rain-start"; readonly delayHours: number }
+  | { readonly kind: "peak-below-fraction"; readonly fraction: number; readonly mapAcres: number };
+
+export interface IntroStatementRow {
+  readonly id: string;
+  readonly curriculum: string;
+  readonly words: string;
+  readonly trueInModel: boolean;
+  readonly reader: IntroStatementReader;
+  readonly hold: readonly IntroHold[];
 }
 
 `;
@@ -56,12 +88,18 @@ const q = (s) => JSON.stringify(s);
 const list = (xs) => `[${xs.map(q).join(', ')}]`;
 
 // The table's text for the given authored document; throws (with `errs`) when the check fails.
+const holds = (hs) => `[${hs.map((h) => `{ item: ${q(h.item)}, id: ${q(h.id)}, values: ${list(h.values)} }`).join(', ')}]`;
+const obj = (o) => `{ ${Object.entries(o).map(([k, v]) => `${JSON.stringify(k)}: ${typeof v === 'string' ? q(v) : String(v)}`).join(', ')} }`;
+
 export function renderIntroTable(doc, readFile) {
   const rows = introTableRows(doc, readFile);
+  const stmts = introStatementRows(doc, readFile);
+  const ih = (r) => `{${Object.entries(r.introHolds).map(([id, h]) => ` ${q(id)}: ${holds(h)}`).join(',')}${Object.keys(r.introHolds).length ? ' ' : ''}}`;
   const body = rows.length === 0
     ? 'export const INTRO_TRIADS: readonly IntroTriadRow[] = [];\n'
-    : `export const INTRO_TRIADS: readonly IntroTriadRow[] = [\n${rows.map((r) => `  { id: ${q(r.id)}, curriculum: ${q(r.curriculum)}, activity: ${q(r.activity)}, signs: ${list(r.signs)}, status: ${q(r.status)}, pages: ${list(r.pages)}, truths: [${r.truths.join(', ')}] },\n`).join('')}];\n`;
-  return HEADER + body;
+    : `export const INTRO_TRIADS: readonly IntroTriadRow[] = [\n${rows.map((r) => `  { id: ${q(r.id)}, curriculum: ${q(r.curriculum)}, activity: ${q(r.activity)}, signs: ${list(r.signs)}, status: ${q(r.status)}, pages: ${list(r.pages)}, truths: [${r.truths.join(', ')}], introHolds: ${ih(r)} },\n`).join('')}];\n`;
+  const sbody = `\nexport const INTRO_STATEMENTS: readonly IntroStatementRow[] = [${stmts.length ? '\n' : ''}${stmts.map((s) => `  { id: ${q(s.id)}, curriculum: ${q(s.curriculum)}, words: ${q(s.words)}, trueInModel: ${s.trueInModel}, reader: ${obj(s.reader)}, hold: ${holds(s.hold)} },\n`).join('')}];\n`;
+  return HEADER + body + sbody;
 }
 
 // For scripts/pedagogy-check.mjs: the committed table is what this script writes (else one error).

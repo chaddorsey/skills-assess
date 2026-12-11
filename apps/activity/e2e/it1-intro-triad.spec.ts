@@ -20,6 +20,11 @@
 //    as IF-4 (PROPOSED, so shown with drafts=1), the real row of the generated table. intro=1 is no longer refused on
 //    flood; the round-2 refusal cases are replaced by "mounted, with IF-4" (a1p7) and "mounted, nothing fires past the
 //    scope" (a2p6). The walk is no longer fixme: two Long storms on a1p7 (the page's own run), ROW = IF-4.
+// Plan 029 round 4 (docs/completion/029-R4.md Part 3), updated by reasoning, not run:
+//  - IF-4 is WITHDRAWN (the owner: "still a pretty weak triad"). The rows are IF-5, IF-6, IF-7 (a1p7) and IF-8 (a2p1),
+//    all PROPOSED; ROW is the top-ranked, IF-5 (ST-FI-001 / ST-FI-003 / ST-F-009: two intro-only statements approved by
+//    the owner as Q2-M1 and Q2-G1, and ST-F-009 under its intro-only condition). The selection's target is ST-FI-001,
+//    the first true sign the saved Long-storm run settles, so the pick is sign 1 (index 0), and the card opens on it.
 // Pictures to docs/completion/029-IT1-shots/.
 import { mkdirSync } from "node:fs";
 import type { Frame, FrameLocator, Locator, Page } from "@playwright/test";
@@ -30,8 +35,9 @@ const SIM = '[data-testid="sim-frame"]';
 const FRAME_PATH = "/sim/flooding-model/index.html";
 const LOAD_MS = 600_000;
 const RUN_MS = 1_800_000;
-// Round 3: flood's authored row IF-4 (PROPOSED); if the owner approves it, drafts=1 may be dropped from the URL.
-const ROW = { id: "IF-4", signs: ["ST-F-002", "ST-F-009", "ST-F-032"], pick: 2 };
+// Round 4: flood's top-ranked row IF-5 (PROPOSED); if the owner approves it, drafts=1 may be dropped from the URL.
+const ROW = { id: "IF-5", signs: ["ST-FI-001", "ST-FI-003", "ST-F-009"], pick: 0, target: "ST-FI-001" };
+const ROWS = ["IF-5", "IF-6", "IF-7", "IF-8"];
 const SHOTS = new URL("../../../docs/completion/029-IT1-shots/", import.meta.url);
 
 const h = <T>(page: Page, fn: string, ...args: unknown[]): Promise<T> =>
@@ -87,12 +93,12 @@ test.use({ viewport: { width: 1440, height: 900 } });
 
 // Round 3: IF-4 is authored, so intro=1 (with drafts=1) mounts on flood; on a2p6, past the two-page scope, nothing of the
 // sequence is decided after a run (pinned in jsdom by src/engine/external/flood-intro-r2.test.ts, "on page 3 and later").
-test("it1 a1p7: intro=1 mounts with flood's row IF-4", async ({ page }) => {
+test("it1 a1p7: intro=1 mounts with flood's rows (IF-5 first)", async ({ page }) => {
   test.setTimeout(LOAD_MS + 60_000);
   await page.goto("/?sim=flooding-model&page=a1p7&defaults=on&intro=1&drafts=1");
   await page.waitForFunction(() => (window as any).__hazbot?.bridge?.ready(), undefined, { timeout: LOAD_MS, polling: 1000 });
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
-  expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual([ROW.id]);
+  expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual(ROWS);
 });
 
 test("it1 a2p6: past the intro scope, a run decides nothing of the sequence", async ({ page }) => {
@@ -106,7 +112,7 @@ test("it1 a2p6: past the intro scope, a run decides nothing of the sequence", as
   expect((await decisions(page)).filter((d) => d.startsWith("R-intro"))).toEqual([]);
 });
 
-test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the saved run (IF-4, two Long storms)", async ({ page }) => {
+test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the saved run (IF-5, two Long storms)", async ({ page }) => {
   test.setTimeout(LOAD_MS + 2 * RUN_MS + 300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -122,13 +128,13 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
     await expect(deck).toHaveCount(0);
   }
   expect(await page.evaluate(() => (window as any).__hazbot.introRefused ?? null)).toBeNull();
-  expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual([ROW.id]);
+  expect(await page.evaluate(() => (window as any).__hazbot.intro?.rows ?? null)).toEqual(ROWS);
 
   // 1. Run 1 (long storm): R-intro-runs is decided (delivered, or suppressed by the run's budget).
   await runToEnd(page, sim, "Long");
   await expect.poll(async () => (await decisions(page)).some((d) => /^R-intro-runs:\d+ (delivered|suppressed)/.test(d)), { timeout: 120_000, intervals: [1000] }).toBe(true);
 
-  // 2. Run 2 (a1p7's run again, a long storm; since R2-Q1 it shows ST-F-032, the row's true sign): R-intro-save raised,
+  // 2. Run 2 (a1p7's run again, a long storm; it shows ST-FI-001 and ST-FI-003, the row's true signs): R-intro-save raised,
   // pointing at page:save-run.
   const run2 = await runToEnd(page, sim, "Long");
   // 3. The student saves run 2 at once.
@@ -147,7 +153,7 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   await page.waitForTimeout(1500);
   await page.screenshot({ path: new URL("01-intro-signs.png", SHOTS).pathname });
 
-  // The pick of the row's true sign (ST-F-032, sign 3) opens its card; nothing judges the reply (no verdict).
+  // The pick of the row's target (ST-FI-001, sign 1, an intro-only statement) opens its card; nothing judges the reply.
   await page.waitForFunction((i) => !!(window as any).__hazbot.family.hitAreas()?.[i], ROW.pick, { timeout: 120_000 });
   const centre = await page.evaluate((i) => {
     const r = (window as any).__hazbot.family.hitAreas()[i];
@@ -156,6 +162,6 @@ test("it1 a1p7: runs, the save point, a save, then ONE intro triad chosen by the
   await page.mouse.click(centre.x, centre.y);
   await expect(page.getByTestId("statement-card")).toBeVisible({ timeout: 60_000 });
   await page.screenshot({ path: new URL("02-intro-card.png", SHOTS).pathname });
-  expect((await record(page)).filter((e) => e.kind === "statement" && e.response === null).at(-1)).toMatchObject({ statementId: "ST-F-032", supportSeq: support.seq });
+  expect((await record(page)).filter((e) => e.kind === "statement" && e.response === null).at(-1)).toMatchObject({ statementId: ROW.target, supportSeq: support.seq });
   expect(errors).toEqual([]);
 });

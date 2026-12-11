@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { ROOT } from './pedagogy/lib.mjs';
-import { achievableOn, scopePagesOf, scopedPagesOf, introTableRows, checkIntroRows, checkIntroTriads, floodPageRun, loadIntroContext, offeredPagesOf, pageOffers, pagesOf, recipeText, revealOf } from './pedagogy-intro-triads.mjs';
+import { achievableOn, scopePagesOf, scopedPagesOf, introTableRows, introStatementRows, checkIntroStatements, checkIntroRows, checkIntroTriads, floodPageRun, loadIntroContext, offeredPagesOf, pageOffers, pagesOf, recipeText, revealOf } from './pedagogy-intro-triads.mjs';
 
 const F = 'geo-flood-678', W = 'wildfire-830';
 const ctxF = loadIntroContext(F), ctxW = loadIntroContext(W);
@@ -67,8 +67,10 @@ test('round 2: a WITHDRAWN row needs its record, is not checked by IT1-IT13, and
   const doc = JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }));
   // Plan 029 round 3 (named edit; was the three WITHDRAWN rows only, and an empty table): IF-4 (PROPOSED) is added; the
   // withdrawn rows are still not generated, so the table holds IF-4 alone.
-  assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN'], ['IF-4', 'PROPOSED']]);
-  assert.deepEqual(introTableRows(doc).map((r) => r.id), ['IF-4']);
+  // Plan 029 round 4 (named edit; was IF-4 PROPOSED and the table [IF-4]): IF-4 is WITHDRAWN (the owner: "still a pretty
+  // weak triad"); IF-5 to IF-8 are PROPOSED.
+  assert.deepEqual(doc.curricula[F].rows.map((r) => [r.id, r.status]), [['IF-1', 'WITHDRAWN'], ['IF-2', 'WITHDRAWN'], ['IF-3', 'WITHDRAWN'], ['IF-4', 'WITHDRAWN'], ['IF-5', 'PROPOSED'], ['IF-6', 'PROPOSED'], ['IF-7', 'PROPOSED'], ['IF-8', 'PROPOSED']]);
+  assert.deepEqual(introTableRows(doc).map((r) => r.id), ['IF-5', 'IF-6', 'IF-7', 'IF-8']);
 });
 
 test('U3: IF-2 on a1, as B5 placed it, fails IT5 (ST-F-033 is offered only in part on a1p7)', () => {
@@ -123,7 +125,11 @@ test('U3: the authored file passes, and pedagogy-check exits 0 on HEAD data', ()
 // hold, and only in the intro scope"): the owner's R2-Q1 lifted the hold in reveal-flood.json, so the what-if is now the
 // data. The near row passes the WHOLE check on HEAD data; the authored IF-4 is that row; restoring the old hold (a what-if
 // the other way) makes it fail IT13 again; IT14 still refuses it past the scope.
-test('round 3, IT13 + IT14: ST-F-002 / ST-F-009 / ST-F-032 (IF-4) passes on HEAD data at a1p7, only in the intro scope; the old hold would fail it', () => {
+// Plan 029 round 4 (named edit; was: IF-4 PROPOSED, passing on HEAD data, and "the old hold would fail it" as a
+// what-if): the owner's R3-effect (intro-only) restored the hold in reveal-flood.json; the row passes only with the
+// intro-only conditions (IT15) of the file's rows, which ctxF merges; with the ordinary holds alone it fails IT13. IF-4
+// itself is WITHDRAWN.
+test('round 3/4, IT13 + IT14: ST-F-002 / ST-F-009 / ST-F-032 passes at a1p7 only by the intro-only conditions, only in the intro scope', () => {
   const near = row('IF-9', 'a1', ['ST-F-002', 'ST-F-009', 'ST-F-032'], { mechanism: { 'ST-F-009': { rule: 'refutable', refutedBy: 'ST-F-009', run: 'fixture run' } } });
   assert.deepEqual(scopePagesOf(ctxF), ['a1p7', 'a2p1']);
   assert.deepEqual(checkIntroRows(F, [near], ctxF), []);
@@ -131,12 +137,83 @@ test('round 3, IT13 + IT14: ST-F-002 / ST-F-009 / ST-F-032 (IF-4) passes on HEAD
   assert.equal(recipeText(achievableOn(near.signs, 'a1p7', ctxF).recipe), 'rain-amount heavy, storm-length long, starting-water-level medium, time-period past, levees none');
   const authored = JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }));
   const if4 = authored.curricula[F].rows.find((r) => r.id === 'IF-4');
-  assert.equal(if4.status, 'PROPOSED');
+  assert.equal(if4.status, 'WITHDRAWN');
   assert.deepEqual(if4.signs, near.signs);
-  assert.deepEqual(checkIntroRows(F, [if4], ctxF), []);
-  const reveal = new Map(ctxF.reveal);
-  for (const id of ['ST-F-009', 'ST-F-032']) reveal.set(id, { ...reveal.get(id), hold: [{ setting: 'storm-length', values: ['short'] }] });
-  only(checkIntroRows(F, [near], { ...ctxF, reveal }), 'IT13');
+  for (const id of ['ST-F-009', 'ST-F-032']) assert.deepEqual(ctxF.reveal.get(id).hold, [{ setting: 'storm-length', values: ['short'] }]);
+  only(checkIntroRows(F, [near], { ...ctxF, introConditions: {} }), 'IT13');
   const errs = checkIntroRows(F, [near], { ...ctxF, scope: 0 });
   assert.ok(errs.some((e) => e.includes('IT14: posable only on a1p7, past the intro scope (the first 0 model pages: )')), errs.join('\n'));
+});
+
+// ---- Plan 029 round 4 (docs/completion/029-R4.md): IT15 (intro-only run conditions) and IT16 (intro-only statements).
+const RULING = "The owner's ruling, docs/plans/2026-12-10-029-intro-triads-investigation.md, section x.";
+const authored4 = () => JSON.parse(execFileSync('cat', ['docs/pedagogy/store/authored/intro-triads.json'], { cwd: ROOT, encoding: 'utf8' }));
+
+test('round 4: the four proposed rows pass IT1-IT16 on HEAD data; IF-5, IF-6, IF-7 on a1p7, IF-8 on a2p1', () => {
+  const doc = authored4();
+  assert.deepEqual(checkIntroTriads(doc), []);
+  const rows = doc.curricula[F].rows.filter((r) => r.status === 'PROPOSED');
+  assert.deepEqual(rows.map((r) => [r.id, r.signs, scopedPagesOf(r, ctxF)]), [
+    ['IF-5', ['ST-FI-001', 'ST-FI-003', 'ST-F-009'], ['a1p7']],
+    ['IF-6', ['ST-FI-005', 'ST-F-009', 'ST-FI-001'], ['a1p7']],
+    ['IF-7', ['ST-FI-001', 'ST-FI-003', 'ST-F-032'], ['a1p7']],
+    ['IF-8', ['ST-FI-005', 'ST-F-009', 'ST-FI-002'], ['a2p1']],
+  ]);
+  assert.deepEqual(introTableRows(doc).map((r) => r.truths), [[true, true, false], [true, false, true], [true, true, true], [true, false, true]]);
+});
+
+test('round 4, IT15: a row naming ST-F-009 passes IT13 on a1p7 only with its intro-only condition', () => {
+  const IF5 = authored4().curricula[F].rows.find((r) => r.id === 'IF-5');
+  assert.deepEqual(checkIntroRows(F, [IF5], ctxF), []);
+  only(checkIntroRows(F, [IF5], { ...ctxF, introConditions: {} }), 'IT13');
+});
+
+test('round 4, IT15: the condition must name a sign of the row, an ordinary statement, a hold, and the owner\'s ruling with the plan; nothing else', () => {
+  const base = authored4().curricula[F].rows.find((r) => r.id === 'IF-5');
+  const w = (c) => checkIntroRows(F, [{ ...base, introConditions: c }], ctxF);
+  only(w({ 'ST-F-032': { hold: [], ruling: RULING } }), 'IT15');
+  only(w({ 'ST-FI-003': { hold: [], ruling: RULING } }), 'IT15');
+  only(w({ 'ST-F-009': { hold: [], ruling: 'lifted' } }), 'IT15');
+  only(w({ 'ST-F-009': { hold: [{ setting: 'storm-length' }], ruling: RULING } }), 'IT15');
+  only(w({ 'ST-F-009': { hold: [], ruling: RULING, seenEnough: 'A' } }), 'IT15');
+});
+
+test('round 4, IT15: every live row naming a sign carries the same condition, or none', () => {
+  const rows = authored4().curricula[F].rows;
+  const changed = rows.map((r) => (r.id === 'IF-6' ? { ...r, introConditions: undefined } : r));
+  const errs = checkIntroRows(F, changed, ctxF);
+  assert.ok(errs.some((e) => e.includes('IF-5: IT15: ST-F-009\'s intro-only condition differs from IF-6\'s')), errs.join('\n'));
+});
+
+test('round 4, IT16: the intro-only statements pass, and each guard bites (scope, wording, reading bar, reader, approval, learning points)', () => {
+  const doc = authored4();
+  const entry = doc.curricula[F];
+  assert.deepEqual(checkIntroStatements(F, entry, ctxF), []);
+  const bad = (patch, i = 0) => {
+    const statements = entry.statements.map((s, k) => (k === i ? { ...s, ...patch } : s));
+    return checkIntroStatements(F, { ...entry, statements }, ctxF);
+  };
+  const has = (errs, frag) => assert.ok(errs.some((e) => e.includes(frag)), `${frag} not among:\n${errs.join('\n')}`);
+  has(bad({ id: 'ST-F-009' }), 'is not ST-FI-nnn');
+  has(bad({ id: 'ST-F-009' }), 'an intro-only statement is in none of them');
+  has(bad({ text: 'I think most of the land stays dry.' }), 'IT8');
+  has(bad({ text: 'Even in a very very very big storm with lots and lots of rain falling for days and days, most of the land on the map stays dry.' }), 'reading bar');
+  has(bad({ reader: { kind: 'eyeballed', why: 'x' } }), 'IT6');
+  has(bad({ approval: undefined }), 'needs approval');
+  has(bad({ learningPoints: ['LP-F-Z9'] }), 'learningPoints');
+  has(bad({ learningPointFlag: '' }), 'learningPointFlag');
+  has(checkIntroStatements(F, { ...entry, statementsScope: undefined }, ctxF), 'statementsScope');
+  // Not in any ordinary table: the flood statement table, approval store, G1 claims and G3 reveal hold none of them.
+  for (const s of entry.statements) for (const m of [ctxF.table, ctxF.claims, ctxF.reveal]) assert.equal(m.has(s.id), false, s.id);
+  for (const s of entry.statements) assert.equal(ctxF.approved.has(s.id), false, s.id);
+});
+
+test('round 4, IT16: the generated table holds the five approved wordings exactly (Q2-M1, M2, G1, G2, G3), with their readers', () => {
+  assert.deepEqual(introStatementRows(authored4()).map((s) => [s.id, s.words, s.reader.kind]), [
+    ['ST-FI-001', 'Even in a big storm, most of the land on the map stays dry.', 'peak-below-fraction'],
+    ['ST-FI-002', 'In this storm, the water covers only a small part of the map.', 'peak-below-fraction'],
+    ['ST-FI-003', 'The flood grows to its biggest size, then gets smaller.', 'past-the-peak'],
+    ['ST-FI-004', 'In this storm, the flooded area goes up and then comes back down.', 'past-the-peak'],
+    ['ST-FI-005', 'It has to rain for a while before the land starts to flood.', 'floods-after-rain-start'],
+  ]);
 });
