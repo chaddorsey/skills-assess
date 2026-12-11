@@ -184,7 +184,7 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     expect(page(INTRO.replace("&triads=1", "")).debug.introRefused).toBe("intro=1 is refused: the intro triad is put up by the family: it needs triads=1 with family= (and statements=1)");
   });
 
-  it("BUDGET (B9 Q5b's default, measured): the run's card and both points delivered before the save fill the visit's cap of four moves; the triad waits for the next visit", async () => {
+  it("BUDGET (the owner's round-2 answers IT-budget yes and IF-budget exempt): the run's card and both points delivered before the save fill the visit's cap of four moves; the intro triad goes through anyway at the quiet moment after the save", async () => {
     const p = page(INTRO);
     p.run(3);
     await p.quiet(30_000);
@@ -194,21 +194,14 @@ describe("plan 029 U7 + U8: the intro sequence, end to end on a1p7", () => {
     expect(pointsAt(p.r.entries())).toContain("page:save-run");
     p.save(p.starts()[1]!);
     await p.quiet(30_000);
-    // Moves this visit: run 1's card and runs point, run 2's card and save point = D4 maxVisitMoves (4).
+    // Moves this visit: run 1's card and runs point, run 2's card and save point = D4 maxVisitMoves (4). Round 1 held
+    // the triad here ("budget: the visit's cap of moves already reached") until the next visit; the owner chose
+    // "Let the intro triad through anyway" (IF-budget), so it is delivered on this visit.
     expect(p.decisions().filter((d) => d.startsWith("R-intro"))).toEqual([
       `R-intro-runs:${p.closes()[0]} delivered`,
       `R-intro-save:${p.closes()[1]} delivered`,
-      expect.stringMatching(/^R-intro-triad:\d+ suppressed: budget: the visit's cap of moves already reached$/),
+      expect.stringMatching(/^R-intro-triad:\d+ delivered$/),
     ]);
-    // Run 3 on the same visit: still the cap.
-    p.run(1);
-    await p.quiet(30_000);
-    expect(showSigns(p.g)).toEqual([]);
-    // The next visit to the page (a page change and back): the owed triad comes at its first quiet moment.
-    p.r.rung("a2p1");
-    p.r.rung(PAGE);
-    p.sync();
-    await p.quiet(30_000);
     expect(showSigns(p.g)).toEqual([IF1]);
     p.chooser.dispose();
   });

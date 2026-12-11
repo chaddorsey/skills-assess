@@ -216,14 +216,17 @@
 //    run started)"), R-intro-save by a run's Start or by a `saved` entry for a run of its page ("did it unaided first (a
 //    save)"): the one place a save drops a candidate ("nothing reacts to a save", plan 005 R6/R21, lifted for this use
 //    only: plan 029 "Owner's answers", B9 Q11);
-//  - R-intro-triad is a CARD (the run's one card, B9 Q5b's default), due as a card is (D8), and in D5's "priority" order
+//  - R-intro-triad is a CARD (the run's one card: the owner's IT-budget "yes", round 2), due as a card is (D8), and in D5's "priority" order
 //    ranked 1.4: ahead of R-triad (1.5) and R-card (2) ("before any ordinary triad", B1); in "first-come" it sorts with
 //    the triads. One is pending at a time: a later one raised while one waits is not added. Its decision key is
 //    "R-intro-triad:<triggerSeq>" (the support the presenter writes carries "intro:<row>:<saved item>").
+//  - Plan 029 round 2 (the owner's IF-budget "exempt", "Let the intro triad through anyway"; option introTriadOverBudget,
+//    default evidence/intro-sequence.ts INTRO_TRIAD_OVER_BUDGET): R-intro-triad is never suppressed by the budget (the
+//    visit's cap of moves, the run's moves, the run's one card), and still uses them when delivered.
 import { FLOOD_TRIADS, type EvidenceEntry, type QuestionSetEntry, type ThinkingStarter } from "@hazbot/contracts";
 import { heldKey } from "./flood-fade";
 // Plan 029, unit U7: B9 Q5b's defaults for the intro rows.
-import { INTRO_NUDGES_USE_MOVES, INTRO_TRIAD_TAKES_CARD } from "../../evidence/intro-sequence";
+import { INTRO_NUDGES_USE_MOVES, INTRO_TRIAD_OVER_BUDGET, INTRO_TRIAD_TAKES_CARD } from "../../evidence/intro-sequence";
 // Plan 021, unit OX4.
 import { parseViewPage } from "../../curricula/open-pages";
 import { sameQuestion } from "../../evidence/question";
@@ -366,6 +369,9 @@ export interface FloodSchedulerOptions {
   // R-intro-triad is the run's card (false: it is under neither the card nor the move budget, and uses neither).
   readonly introNudgesUseMoves?: boolean;
   readonly introTriadTakesCard?: boolean;
+  // Plan 029 round 2 (the owner's IF-budget "exempt"; default INTRO_TRIAD_OVER_BUDGET, true): R-intro-triad is never
+  // suppressed by the budget (visit cap, run moves, run card); false: as any card (it may wait for the next visit).
+  readonly introTriadOverBudget?: boolean;
 }
 
 // Plan 018, unit RC1: the page's resource offers (features/resources.ts). `observe` is shown every
@@ -414,6 +420,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
   const introTriadTakesCard = options.introTriadTakesCard ?? INTRO_TRIAD_TAKES_CARD;
   const introFree = (c: FloodCandidate): boolean => ((c.row === "R-intro-runs" || c.row === "R-intro-save") && !introNudgesUseMoves) || (isIntroTriad(c) && !introTriadTakesCard);
   const usesMoves = (c: FloodCandidate): boolean => !isProve(c) && (!isResource(c) || resourcesUseMoves) && !introFree(c);
+  // Plan 029 round 2 (IF-budget "exempt"): the intro triad is not held back by the budget's limits.
+  const introTriadOverBudget = options.introTriadOverBudget ?? INTRO_TRIAD_OVER_BUDGET;
+  const overBudget = (c: FloodCandidate): boolean => introTriadOverBudget && isIntroTriad(c);
   // Plan 020, unit PW1: the counterclaims' own limit, the visit's last card delivery, and the claims a card named.
   const maxProves = options.maxProves ?? 1;
   let proves = 0;
@@ -722,9 +731,9 @@ export function createFloodScheduler(decisions: FloodScaffoldDecisionsInput = {}
           out.push(decide(p.c, "refused", null, t));
         }
       }
-      if (usesMoves(x.c) && visitMoves >= maxVisitMoves) out.push(decide(x.c, "suppressed", "budget: the visit's cap of moves already reached", t));
-      else if (usesMoves(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", movesFull(), t));
-      else if (x.c.card && !introFree(x.c) && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", cardsFull(), t));
+      if (usesMoves(x.c) && !overBudget(x.c) && visitMoves >= maxVisitMoves) out.push(decide(x.c, "suppressed", "budget: the visit's cap of moves already reached", t));
+      else if (usesMoves(x.c) && !overBudget(x.c) && delivered >= dec.d4.maxMoves) out.push(decide(x.c, "suppressed", movesFull(), t));
+      else if (x.c.card && !introFree(x.c) && !overBudget(x.c) && cards >= dec.d4.maxCards) out.push(decide(x.c, "suppressed", cardsFull(), t));
       else if (isResource(x.c) && resources >= maxResources) out.push(decide(x.c, "suppressed", "budget: one resource offer already this visit", t));
       else if (isProve(x.c) && proves >= maxProves) out.push(decide(x.c, "suppressed", "budget: one counterclaim already this visit", t));
       else if (covered(x.c)) {
@@ -839,6 +848,7 @@ export function createFloodScaffold(opts: FloodScaffoldDriverOptions = {}): Floo
     // Plan 029, unit U7 (only with intro=1 do intro rows exist; set only by a caller that names them).
     ...(opts.introNudgesUseMoves === undefined ? {} : { introNudgesUseMoves: opts.introNudgesUseMoves }),
     ...(opts.introTriadTakesCard === undefined ? {} : { introTriadTakesCard: opts.introTriadTakesCard }),
+    ...(opts.introTriadOverBudget === undefined ? {} : { introTriadOverBudget: opts.introTriadOverBudget }),
   });
   // Plan 018, unit RC1: the visit's page, for resource candidates (T1's page-entered).
   let page: string | null = null;

@@ -48,6 +48,15 @@ test('U3: an all-false row fails IT10', () => {
 
 test('U3: a row with ST-F-008 fails IT4 (four runs)', () => only(checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-001', 'ST-F-002', 'ST-F-008'])], ctxF), 'IT4'));
 test('U3: a row with ST-F-004 fails IT3 (G1 truth unknown)', () => only(checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-001', 'ST-F-002', 'ST-F-004'])], ctxF), 'IT3'));
+// Plan 029 round 2, Part 1: the owner's IT-unknown "no" (2026-12-10: the two Lab statements whose truth is recorded as
+// unknown may not be intro signs). IT3 already enforces it; pinned here on exactly those two statements.
+test('round 2, IT-unknown (owner: no): ST-F-034 and ST-F-035 (G1 truth unknown) each fail IT3', () => {
+  for (const id of ['ST-F-034', 'ST-F-035']) {
+    assert.equal(ctxF.claims.get(id).trueInModel, 'unknown');
+    const errs = checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-002', 'ST-F-032', id])], ctxF);
+    assert.ok(errs.some((e) => e.includes(`(${id}): IT3: G1 truth is "unknown"`)), errs.join('\n'));
+  }
+});
 test('U3: a row with a PROP-* sign fails IT2', () => only(checkIntroRows(F, [row('IF-9', 'a1', ['ST-F-001', 'ST-F-002', 'PROP-F-O1'])], ctxF), 'IT2'));
 test('U3: a row with ST-W-011 fails IT6 (wildfire has no claim-specific reader)', () =>
   only(checkIntroRows(W, [row('IW-1', 'a2', ['ST-W-011', 'ST-W-012', 'ST-W-013'])], ctxW), 'IT6'));

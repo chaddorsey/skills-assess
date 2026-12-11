@@ -35,26 +35,48 @@ export const INTRO_RUNS_N = 3;
 export const INTRO_SAVE_ANYWAY_AFTER_RUN = INTRO_RUNS_N + 1;
 // B3.2 limits: at most twice per activity (once per run: it is raised only at a run's close).
 export const INTRO_SAVE_NUDGES_MAX = 2;
-// B9 Q5, second half (OPEN; the orchestrator's default): the save nudge counts only a TRUE sign a run supports;
-// selection may use any sign the saved run settles (a true one preferred).
+// THE OWNER'S ROUND-2 ANSWERS (2026-12-10, the review page docs/pedagogy/review/evo-round-2-2026-12-10 in the main
+// checkout, section "intro triads", answers in docs/pedagogy/review/answers-2026-12-10-evo-round-2/responses.json;
+// recorded in plan 029 "Owner's second direction"). Each value below is the owner's, no longer the orchestrator's default.
+//
+// B9 Q5, second half: row IT-discount, "Does 'a saved run supports a statement' include a run that shows a false
+// statement to be false?", context "Default: the save nudge looks only for true statements the run shows; choosing the
+// triad may use either." The owner chose "yes" = "That default". So, as before and now DECIDED: the save nudge counts
+// only a TRUE sign a run supports; selection may use any sign the saved run settles (a true one preferred). Nothing
+// more than that option says is implemented (docs/completion/029-R2.md, Part 1).
 export type IntroSignCount = "true-signs" | "any-sign";
 export const INTRO_SAVE_COUNTS: IntroSignCount = "true-signs";
 export const INTRO_SELECT_COUNTS: IntroSignCount = "any-sign";
-// B9 Q3 (DECIDED by the owner, 2026-12-10): once per activity, on its first model page; skipped once the student has
-// twice, unprompted, cited a saved run in an Agree/Disagree.
+// B9 Q3 (DECIDED by the owner, 2026-12-10, round 1) gave "once per activity, on its first model page", faded after two
+// unprompted cites. The owner's second direction (plan 029, 2026-12-10 about 23:55 EST: "the intro triad concept is
+// something we want to fade after a few pages -- it should return to our prior paradigm after the first couple pages")
+// REPLACES the page part: see INTRO_SCOPE_MODEL_PAGES below. The cite fade is kept as an additional early exit.
 export const INTRO_FADE_CITES = 2;
-// B9 Q5b (OPEN; the orchestrator's default, as recommended): the intro triad takes the run's ONE card (ahead of R-card),
-// and R-intro-runs / R-intro-save are moves that count against the run's moves and the visit's cap. Measured
-// consequence (docs/completion/029-U1-U8.md, "Budget"): on a run whose close raises a card and a display point, the
-// nudge is suppressed by "two moves already this run"; a triad raised after that run's card was delivered waits for the
-// next run's budget. Read by engine/external/flood-scheduler.ts (options introNudgesUseMoves, introTriadTakesCard).
+// B9 Q5b: row IT-budget, "Should the intro triad take the run's one card, ahead of the ordinary statement card, with the
+// two nudges counted as moves?": the owner chose "yes" (DECIDED). R-intro-runs / R-intro-save are moves that count
+// against the run's moves and the visit's cap; the intro triad takes the run's one card (ranked ahead of R-card). Read
+// by engine/external/flood-scheduler.ts (options introNudgesUseMoves, introTriadTakesCard).
 export const INTRO_NUDGES_USE_MOVES = true;
 export const INTRO_TRIAD_TAKES_CARD = true;
-// B9 Q4 (OPEN; default): no verdict. Nothing in the sequence says what a run showed; the card's "nothing judges the
-// reply" stands. (A constant only so that the default is named in one place; nothing reads it as true.)
+// Row IF-budget, "If the student waits after run 2 before saving, the run's card and the two nudges can use up the
+// visit's four moves, and the intro triad then waits for the next visit": the owner chose "exempt" = "Let the intro
+// triad through anyway" (DECIDED). So the intro triad is never SUPPRESSED by the budget: neither by the visit's cap of
+// moves, nor (since in the owner's measured case run 2's card and save point have also filled that run's moves and its
+// one card, and either would hold it just the same) by the run's moves or the run's card. It still USES them when it is
+// delivered (IT-budget: it is the run's card, so a later R-card of the run is suppressed). It still waits for the quiet
+// moment and never comes while a run plays (D8). Read by flood-scheduler.ts (option introTriadOverBudget).
+export const INTRO_TRIAD_OVER_BUDGET = true;
+// B9 Q4: row IT-verdict, "After the run, should anything tell the student what the run showed?": the owner chose "no"
+// = "No verdict, as today" (DECIDED). Nothing in the sequence says what a run showed; the card's "nothing judges the
+// reply" stands. (A constant only so that the answer is named in one place; nothing reads it as true.)
 export const INTRO_VERDICT = false as const;
-// B9 Q9/Q6 (OPEN; default): the card's evidence picker is neither pre-selected nor pointed at. Nothing is built for it.
+// B9 Q9/Q6: row IT-picker, "When the student opens the card, should the evidence picker point at or pre-select the run
+// they saved?": the owner chose "none" = "Neither" (DECIDED). The picker is as it is today; nothing is built for it.
 export const INTRO_PICKER_POINT = false as const;
+// B9 Q10: row IT-unknown, "May the two Lab statements whose truth is recorded as unknown (ST-F-034, ST-F-035) be used
+// in an intro triad?": the owner chose "no" (DECIDED). Enforced by the authoring check, rule IT3 (scripts/
+// pedagogy-intro-triads.mjs: every sign's G1 truth exactly true or false), pinned by scripts/pedagogy-intro-triads.test.mjs
+// ("IT-unknown ..."); nothing at run time reads truth beyond the generated `truths`.
 
 // ---- The rows a page may pose.
 
