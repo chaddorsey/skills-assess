@@ -7,7 +7,8 @@
 //    the chips, Replay and Create Card (a new artifact block after it).
 //  - artifact view card: one or two view slots of one run (a picker each, a pencil each), single/dual, Flip (the run's
 //    label, chips and stats in the hand), Replay.
-//  - drawer tiles: a tiny main graph and the label, or the claim's first two lines.
+//  - drawer tiles: a tiny main graph beside the map picture (round 5, SB-tile) and the label, or the claim's first two
+//    lines.
 // Each card redraws itself after its own `ctx.update`, so it reads right whether or not the editor redraws it too.
 // Every shown word goes through `ctx.word(id)`; ids `W-SB-*` (drafts, CARD_WORDS) and the claim cards' approved
 // "I think" / "I claim" (W-CL-think, W-CL-claim) reused in their own sense.
@@ -29,6 +30,11 @@ import type {
   ViewId,
 } from "./types";
 import { injectCardStyle } from "./card-style";
+import { momentOfView } from "./moments";
+import type { StoryPageNav } from "./sources";
+import { isDraftWord } from "./words";
+// Plan 025, round 5, SB-record (unit SB-R): the drawing size check and its word.
+import { drawingTooLarge, JOURNAL_WORDS } from "./journal";
 
 export const CARD_WORDS: StoryWords = {
   "W-SB-create-card": "Create Card",
@@ -55,7 +61,7 @@ const REUSED: StoryWords = { "W-CL-think": "I think", "W-CL-claim": "I claim" };
 function wordOf(word: (id: string) => string, id: string): string {
   const t = word(id);
   if (t && t !== id) return t;
-  return CARD_WORDS[id] ?? REUSED[id] ?? id;
+  return CARD_WORDS[id] ?? REUSED[id] ?? (JOURNAL_WORDS as Readonly<Record<string, string>>)[id] ?? id;
 }
 
 // ---- small DOM helpers ----------------------------------------------------------------------------------------------
@@ -120,6 +126,27 @@ function replayButton(doc: Document, run: RunSource, ctx: { sources: StorySource
     if (run.canReplay) ctx.sources.replay(run.item);
   });
   return b;
+}
+
+// Plan 025 round 5, SB-replay-other (unit SB-G; the owner's note: "Add a question option (and link) to switch to the
+// appropriate page to see the replay"): on a card whose run was made on another page (Replay disabled), the words
+// "This run was made on another page." and beside them a link, "Go to that page to replay it" (W-SB-replay-goto, a
+// DRAFT: only when the word function gives it, i.e. with drafts=1, marked data-wording="draft" and "[draft]"). The link
+// goes to the run's page through the sources (`StoryPageNav`, the activity's own page change). Null otherwise: the
+// card is as before (the words only as the disabled Replay's title).
+function elsewhereNote(doc: Document, run: RunSource, ctx: { sources: StorySources; word(id: string): string }): HTMLElement | null {
+  if (run.canReplay) return null;
+  const nav = ctx.sources as StorySources & Partial<StoryPageNav>;
+  const page = nav.pageElsewhere?.(run.item) ?? null;
+  if (page === null || !nav.goToPage) return null;
+  const text = ctx.word("W-SB-replay-goto");
+  if (!text || text === "W-SB-replay-goto") return null;
+  const note = el(doc, "p", { class: "sbc-elsewhere sbc-inert", "data-testid": "sbc-elsewhere" });
+  const link = el(doc, "button", { type: "button", class: "sbc-link", "data-action": "goto-page", "data-page": page, "data-testid": "sbc-goto-page" }, text);
+  if (isDraftWord(text)) link.dataset.wording = "draft";
+  link.addEventListener("click", () => void nav.goToPage!(page));
+  note.append(el(doc, "span", {}, wordOf(ctx.word, "W-SB-replay-elsewhere")), doc.createTextNode(" "), link);
+  return note;
 }
 
 function gone(doc: Document, kind: CardBlock["kind"], text: string): HTMLElement {
@@ -241,6 +268,8 @@ function runCard(doc: Document, block: RunBlock, ctx: CardContext): HTMLElement 
   });
   bar.append(replayButton(doc, run, ctx), el(doc, "span", { class: "sbc-spacer" }), create);
   card.append(bar);
+  const elsewhere = elsewhereNote(doc, run, ctx);
+  if (elsewhere) card.append(elsewhere);
   return card;
 }
 
@@ -256,6 +285,20 @@ export function drawingsOf(b: ArtifactBlock): Readonly<Record<ViewId, readonly S
   return out;
 }
 
+// Plan 025 round 5, SB-moment-pic (unit SB-G; the owner: "Make the slider switch the picture to the nearest captured
+// moment"): the run's captured moment picture (`picture:moment:<step>`) nearest to `at`, ties to the earlier one; null
+// when the run has none.
+export function nearestMomentView(views: readonly { readonly id: ViewId }[], at: number): ViewId | null {
+  let best: { id: ViewId; step: number; d: number } | null = null;
+  for (const v of views) {
+    const step = momentOfView(v.id);
+    if (step === null) continue;
+    const d = Math.abs(step - at);
+    if (best === null || d < best.d || (d === best.d && step < best.step)) best = { id: v.id, step, d };
+  }
+  return best?.id ?? null;
+}
+
 // ---- the artifact view card (SB-D10) --------------------------------------------------------------------------------
 
 function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HTMLElement {
@@ -264,10 +307,11 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
   const card = el(doc, "article", { class: "sbc sbc-art", "data-card": "artifact", "data-item": run.item, "data-testid": "sbc-artifact" });
   let cur = block;
   let session: { destroy(): void } | null = null;
-  // The view layers of the slots drawn now, so a moment change redraws the views in place (Amendment 1).
-  let layers: { layer: HTMLElement; view: RunView }[] = [];
+  // The slots drawn now, so a moment change redraws the views in place (Amendment 1) and moves a moment-picture slot
+  // to the nearest captured moment (round 5, SB-moment-pic) without rebuilding the slider being dragged.
+  interface LiveSlot { readonly i: number; readonly host: HTMLElement; readonly layer: HTMLElement; readonly pick: HTMLSelectElement; view: RunView | undefined; overlay: SVGSVGElement | null }
+  let live: LiveSlot[] = [];
   let momentShown: HTMLElement[] = [];
-  let pending: ReturnType<typeof setTimeout> | null = null;
   const momentOf = (b: ArtifactBlock): number | null => (b.moment === undefined || b.moment === null ? null : b.moment);
   const momentLabel = (m: number | null): string => (m === null ? wordOf(ctx.word, "W-SB-moment-whole") : `${capital(run.timeline?.unit ?? "")} ${m}`.trim());
 
@@ -306,14 +350,21 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     host.style.position = "relative";
     const layer = el(doc, "div", { class: "sbc-view-layer" });
     host.append(layer);
-    if (view) {
-      view.render(layer, momentOf(cur));
-      layers.push({ layer, view });
-    }
-    ctx.drawShapes(host, shapesOf(cur, viewId));
+    if (view) view.render(layer, momentOf(cur));
+    const overlay = ctx.drawShapes(host, shapesOf(cur, viewId)) ?? null;
+    live.push({ i, host, layer, pick, view, overlay });
 
-    pencil.addEventListener("click", () => {
-      if (session) return;
+    // Plan 025, round 5, SB-record (unit SB-R): a drawing too large for one record entry (journal.ts
+    // `drawingTooLarge`) is not saved: the tools reopen with the drawing as drawn, and a message says why
+    // (W-SB-too-large, a DRAFT word; without drafts=1 SB-R's default words, via wordOf). It is never dropped silently.
+    let tooLarge: HTMLElement | null = null;
+    const clearTooLarge = (): void => {
+      tooLarge?.remove();
+      tooLarge = null;
+    };
+    const openSession = (initial: readonly Shape[]): void => {
+      // Unit SB-G: the view the slot shows NOW (the slider may have moved a moment-picture slot since it was drawn).
+      const viewId = cur.views[i]!;
       setAnnotating(true, host);
       const end = (): void => {
         const s = session;
@@ -324,16 +375,31 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
           // The annotator may already have closed itself.
         }
       };
-      session = ctx.annotate(host, shapesOf(cur, viewId), {
+      session = ctx.annotate(host, initial, {
         save: (shapes) => {
           end();
+          if (drawingTooLarge(cur.id, viewId, shapes)) {
+            if (!tooLarge) {
+              tooLarge = el(doc, "div", { class: "sbc-too-large", role: "alert", "data-testid": "sbc-too-large" }, wordOf(ctx.word, "W-SB-too-large"));
+              tooLarge.style.cssText = "margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#fff5e6;border:1px solid #e0b872;color:#4a3410;font:400 13px/1.3 system-ui,sans-serif;";
+              wrap.append(tooLarge);
+            }
+            openSession(shapes);
+            return;
+          }
+          clearTooLarge();
           commit(withViews(cur, cur.views, { ...drawingsOf(cur), [viewId]: shapes }));
         },
         cancel: () => {
           end();
+          clearTooLarge();
           draw();
         },
       });
+    };
+    pencil.addEventListener("click", () => {
+      if (session) return;
+      openSession(shapesOf(cur, cur.views[i]!));
     });
     wrap.append(head, host);
     return wrap;
@@ -357,26 +423,51 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     });
   };
 
-  // A moment from the slider: the views redraw in place at once; the block is updated after the drag settles.
+  // Round 5, SB-moment-pic: a slot showing a captured moment picture shows the one nearest the slider's moment; its
+  // view id changes with it (so it persists, and that picture's own drawing shows: Amendment 2). With "Whole run"
+  // (m null) it keeps the picture it has; a slot on any other view (a graph, the picture at the peak or the end) keeps it.
+  const followMoment = (m: number | null): void => {
+    if (m === null) return;
+    const near = nearestMomentView(run.views, m);
+    if (near === null) return;
+    let views = cur.views;
+    for (const s of live) {
+      const id = views[s.i]!;
+      if (momentOfView(id) === null || id === near) continue;
+      views = views.map((v, k) => (k === s.i ? near : v)) as unknown as ArtifactBlock["views"];
+    }
+    if (views === cur.views) return;
+    cur = withViews(cur, views);
+    for (const s of live) {
+      const id = cur.views[s.i]!;
+      if (s.host.dataset.view === id) continue;
+      s.view = run.views.find((v) => v.id === id);
+      s.host.dataset.view = id;
+      s.pick.value = id;
+      s.overlay?.remove();
+      s.overlay = ctx.drawShapes(s.host, shapesOf(cur, id)) ?? null;
+    }
+  };
+
+  // A moment from the slider: the views redraw in place at once; the block is updated when the drag ends.
   const setMoment = (m: number | null, settle: boolean): void => {
     cur = { ...cur, moment: m };
     card.dataset.moment = m === null ? "whole" : String(m);
-    for (const { layer, view } of layers) {
+    followMoment(m);
+    for (const { layer, view } of live) {
       layer.replaceChildren();
-      view.render(layer, m);
+      view?.render(layer, m);
     }
     for (const e of momentShown) {
       e.textContent = momentLabel(m);
       if (e.classList.contains("sbc-back-moment")) e.hidden = m === null;
     }
     momentShown[0]?.closest(".sbc-moment")?.setAttribute("data-whole", String(m === null));
-    if (pending) clearTimeout(pending);
-    pending = null;
+    // Unit SB-G after the merge with SB-R (was: also a debounced update 180 ms into a pause of the drag): the block is
+    // updated only when the drag ends (the range's `change`), so ONE drag is ONE `artifact` entry in the record,
+    // however long it lasts and whichever moment pictures it passes (SB-R's journal writes a views change at once
+    // and a moment-only change after its settle time, which a slow drag outlasted).
     if (settle) ctx.update(cur);
-    else pending = setTimeout(() => {
-      pending = null;
-      ctx.update(cur);
-    }, 180);
   };
 
   const momentControl = (): HTMLElement | null => {
@@ -406,7 +497,7 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
   };
 
   const draw = (): void => {
-    layers = [];
+    live = [];
     momentShown = [];
     card.dataset.moment = momentOf(cur) === null ? "whole" : String(momentOf(cur));
     const dual = cur.views.length === 2;
@@ -441,7 +532,8 @@ function artifactCard(doc: Document, block: ArtifactBlock, ctx: CardContext): HT
     flipBtn.addEventListener("click", flip);
     foot.append(one, two, flipBtn, replayButton(doc, run, ctx), el(doc, "span", { class: "sbc-spacer" }), el(doc, "span", { class: "sbc-footnote", "data-testid": "sbc-art-label", title: run.label }, run.label));
     const moment = momentControl();
-    front.append(slots, ...(moment ? [moment] : []), foot);
+    const elsewhere = elsewhereNote(doc, run, ctx);
+    front.append(slots, ...(moment ? [moment] : []), foot, ...(elsewhere ? [elsewhere] : []));
 
     // The back: the run's label, chips and stats in the hand.
     const back = el(doc, "div", { class: "sbc-face sbc-back", "data-testid": "sbc-back" });
@@ -494,9 +586,16 @@ export const renderDrawerItem: RenderDrawerItem = (item: DrawerItem, sources: St
   if (item.kind === "run") {
     const run = sources.run(item.ref);
     if (!run) return el(doc, "div", { class: "sbc-tile sbc-tile-gone", "data-tile": "run", "data-gone": "true" }, wordOf(word, "W-SB-run-gone"));
-    const tile = el(doc, "div", { class: "sbc-tile sbc-tile-run", "data-tile": "run", "data-item": run.item, title: run.label, "data-testid": "sbc-tile" });
+    // Round 5, SB-tile (unit SB-G): the graph and the map side by side (the picture at the peak, else at the end), as
+    // the run card's face; the graph alone when the run has no picture. Was: the main graph only.
     const main = run.views[0];
-    tile.append(main ? viewBox(doc, main) : el(doc, "div", { class: "sbc-view" }));
+    const pic = pictureOf(run);
+    const two = Boolean(main && pic && pic !== main);
+    const tile = el(doc, "div", { class: "sbc-tile sbc-tile-run", "data-tile": "run", "data-item": run.item, "data-split": two ? "two" : "one", title: run.label, "data-testid": "sbc-tile" });
+    const split = el(doc, "div", { class: "sbc-tile-split", "data-testid": "sbc-tile-split" });
+    split.append(main ? viewBox(doc, main) : el(doc, "div", { class: "sbc-view" }));
+    if (two) split.append(viewBox(doc, pic!));
+    tile.append(split);
     tile.append(el(doc, "span", { class: "sbc-tile-label" }, run.label));
     return tile;
   }

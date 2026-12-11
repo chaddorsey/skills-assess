@@ -469,6 +469,11 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
         shelf: storyShelf?.story ?? null,
         ...(storyFace ? {} : { views: views.wildfireStoryViews }),
         frameViews: { lab: views.labStoryViews },
+        // Plan 025 round 5, SB-replay-other (unit SB-G): a card whose run was made on another page links to that page
+        // through the activity's own page change (features/page-change.ts `changeTo`: one `rung` entry, the arrival
+        // mark, the reload), only on a simulation with no engine (flood: a full page navigation, so the storyboard
+        // mounts afresh on the new page) and only where that control exists (nextpage=1, in flood's profile).
+        ...(!adapter.engine && pageChangeControl ? { goToPage: (p: string) => pageChangeControl?.changeTo(p) ?? false } : {}),
         debug,
       });
     });

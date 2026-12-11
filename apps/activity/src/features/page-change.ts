@@ -204,6 +204,11 @@ export interface PageChange {
   // The change itself, the one copy (button and action). Does nothing when
   // refused; true when it changed the page.
   change(): boolean;
+  // Plan 025 round 5, SB-replay-other (unit SB-G): the same change to another page of the simulation than the next
+  // one (the storyboard's "Go to that page to replay it"): refused as `change` is (loading, a run open, the replay
+  // open, the statement card waiting), and when `page` is not a page of the simulation or is the page open now. The
+  // one `rung` entry, the address, and on flood the arrival mark and the reload, exactly as `change`.
+  changeTo(page: string): boolean;
   dispose(): void;
 }
 
@@ -316,11 +321,12 @@ export function createPageChange(o: PageChangeOptions): PageChange {
 
   const blocked = (): PageChangeBlock | "no-next-page" | null => pageChangeBlock(input());
 
-  // The change: the ONE copy, for the button and for `nextPage`.
-  function change(): boolean {
+  // The change: the ONE copy, for the button and for `nextPage` (to the next page), and for the storyboard's link to a
+  // run's page (plan 025 unit SB-G: `changeTo`, any other page).
+  function changeTo(page: string | null): boolean {
     const s = input();
-    if (pageChangeBlock(s) !== null) return false;
-    const target = sim.pages.list.find((p) => p.id === s.next);
+    if (page === null || page === recordPage(record.entries()) || pageChangeBlock({ ...s, next: page }) !== null) return false;
+    const target = sim.pages.list.find((p) => p.id === page);
     if (!target) return false;
     loading = true;
     changes++;
@@ -336,6 +342,9 @@ export function createPageChange(o: PageChangeOptions): PageChange {
     else frame.src = simUrl(sim.pages.query(target), sim.key);
     render();
     return true;
+  }
+  function change(): boolean {
+    return changeTo(input().next);
   }
 
   // The button's press: the change, nothing dispatched.
@@ -355,6 +364,7 @@ export function createPageChange(o: PageChangeOptions): PageChange {
     press,
     blocked,
     change,
+    changeTo: (page: string) => changeTo(page),
     dispose() {
       unsubscribe();
       frame.removeEventListener("load", onLoad);

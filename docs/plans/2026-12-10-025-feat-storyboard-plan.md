@@ -209,3 +209,44 @@ perhaps changing graph tabs??) -- we should revisit that in the next phase."
 - **Not yet checked by the orchestrator.** The actions concerned are in `packages/contracts/src/actions.ts`: `highlightGraph`, `clearGraphHighlight`, `openGraph`, `closeGraph` and `setGraphRange`. Which of them flood's adapter realises is recorded per simulation in `docs/pedagogy/store/surface.json`.
 - **First step next phase.** Read flood's rows there, and try each action on a flood page.
 - **Status.** Not decided and not built. Outside plan 025.
+
+## Owner's decisions review, round 5 (2026-12-10, verbatim)
+
+> Decisions review: answers (untouched items = best guess)
+> SB-moment-pic: CHANGED to "Make the slider switch the picture to the nearest captured moment"
+> SB-replay-other: best guess "Keep for now" — NOTE: Add a question option (and link) to switch to the appropriate page to see the replay??
+> SB-record: CHANGED to "Now" — NOTE: Edits, storyboard content, and logging of storyboard creation should be saved in the logs and the evidence record.
+
+Every other item takes its best guess. The items are on the decisions page (`review5/index.html`, round 5). The orchestrator reads them as follows.
+
+**Words: approved as drafted.** All `W-SB-*` words in `docs/completion/025-SBE.md` are approved, including "The picture could not be taken. Try again." and the view names "Map" and "Model". They go into the wording store as approved rows.
+
+**Behaviour**
+- **SB-profile: yes.** `storyboard=1` joins flood's default profile now that the words are approved.
+- **SB-moment-pic, the owner's change.** The moment slider also moves a picture slot: the slot shows the captured moment picture NEAREST to the slider's moment.
+  - The orchestrator's reading: this applies to a slot showing a captured moment picture (`picture:moment:<step>`). A slot showing the picture at the peak or at the end keeps it, because those are named views the student chose.
+  - With "Whole run" selected, a moment-picture slot keeps the picture it has.
+  - The slot's label shows the hour of the picture actually shown, so a student can see when it differs from the slider's hour.
+- **SB-draw-moment: keep.** A graph's drawing does not depend on the moment.
+- **SB-capture-tab: keep.** The capture is the map.
+- **SB-axis: add** hour labels along the bottom of card graphs, with the axis word "Hours".
+- **SB-tile: show** the graph and the map side by side on a run's drawer tile.
+- **SB-reorder: add** drag-to-reorder for page tabs.
+- **SB-replay-other: keep** Replay disabled for a run of another page. The owner's note is built as follows: beside the words "This run was made on another page." the card offers a link that goes to that page.
+  - The link's words are NEW and are drafts until approved: "Go to that page to replay it".
+  - Going there changes the page as the activity's own page change does. The storyboard is the same on every page.
+- **SB-record, the owner's change: now.** "Edits, storyboard content, and logging of storyboard creation should be saved in the logs and the evidence record."
+  - This REVERSES SB-D1's "no new record entry kinds" and the boundary "Do not write to the evidence record".
+  - The localStorage document stays as the working copy. The record gains entries for the storyboard.
+  - Unit SB-R designs and builds it. The replay pin must hold for records without the new entries. H2 reads cohort records, which have none.
+
+**What comes next**
+- **SB-wildfire:** do it next, and add settings chips and stats.
+- **SB-evo:** the owner points the other session at the brief.
+- **SB-lab:** consider after the storyboard is settled.
+- **SB-hazbot-graph:** next phase.
+
+**Units**
+- **SB-G:** the words into the store, the profile, the slider and picture, the axis, the tile, the page reorder, the link to the run's page.
+- **SB-R:** the record and the logs.
+- **SB-W:** wildfire.

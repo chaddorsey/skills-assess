@@ -10,10 +10,15 @@
 // localStorage, never in the evidence record (storyboard/store.ts). Cards, drawer tiles, the annotator and the sources
 // are passed in (SB-B, SB-C, SB-D; storyboard/placeholders.ts until they merge). Names no simulation.
 //
+// Plan 025 round 5, SB-reorder (unit SB-G): the page tabs reorder by drag (pointer events past a 5 px threshold, an
+// insertion marker between tabs; a press without a drag still selects) and by Alt+ArrowLeft / Alt+ArrowRight on a
+// focused tab (store.ts `movePage`). The active tab's title field, while it has the focus, keeps its own pointer
+// (text selection), so a drag starts from it only when it is not being edited.
+//
 // Debug: __hazbot.storyboard (open(), close(), doc(), set(doc), addToDrawer(item), status()).
 import { NOTEBOOK_FONT_URL } from "../features/notebook";
 import { mountEditor, CROSS, type Editor, type EditorTool } from "./editor";
-import { activePage, addDrawerItem, addPage, createStoryStore, deletePage, inDrawer, removeDrawerItem, renamePage, selectPage, type StorageLike, type StoryStore } from "./store";
+import { activePage, addDrawerItem, addPage, createStoryStore, deletePage, inDrawer, movePage, removeDrawerItem, renamePage, selectPage, type StorageLike, type StoryStore } from "./store";
 import type { DrawShapes, DrawerItem, OpenAnnotator, RenderCard, RenderDrawerItem, StorySources, StoryWords, Storyboard } from "./types";
 
 // The shell's and the editor's words (ids W-SB-*), as defaults until SB-E enters them as draft rows in the wording
@@ -58,6 +63,9 @@ export interface StoryboardOptions {
   readonly debug?: { [feature: string]: unknown };
   readonly doc?: Document;
   readonly storage?: StorageLike | null;
+  // Plan 025, round 5, SB-record (unit SB-R): the store to use, given by the mount (live.ts gives the journaled store,
+  // storyboard/journal.ts, the one writer that also writes the record). Absent: a plain store over `storage`.
+  readonly store?: StoryStore;
 }
 
 export interface StoryboardStatus {
@@ -95,7 +103,7 @@ export function mountStoryboard(o: StoryboardOptions): StoryboardMount {
     return t && t !== id ? t : (SHELL_WORDS[id] ?? id);
   };
   injectStyle(doc);
-  const store = o.storage === undefined ? createStoryStore(o.curriculum) : createStoryStore(o.curriculum, o.storage);
+  const store = o.store ?? (o.storage === undefined ? createStoryStore(o.curriculum) : createStoryStore(o.curriculum, o.storage));
 
   const make = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, attrs: Record<string, string> = {}, text?: string): HTMLElementTagNameMap[K] => {
     const n = doc.createElement(tag);
@@ -209,6 +217,8 @@ export function mountStoryboard(o: StoryboardOptions): StoryboardMount {
         });
         tab.append(b);
       }
+      tab.querySelector(".sb-tab-title")?.setAttribute("aria-keyshortcuts", "Alt+ArrowLeft Alt+ArrowRight");
+      wireTabMove(tab, p.id);
       tabs.append(tab);
     }
   };
@@ -218,6 +228,86 @@ export function mountStoryboard(o: StoryboardOptions): StoryboardMount {
   };
   const sizeTitle = (input: HTMLInputElement): void => {
     input.size = Math.max(6, Math.min(40, (input.value || input.placeholder).length + 1));
+  };
+  // ---- SB-reorder: drag a tab, or Alt+Arrow on a focused tab ---------------------------------------------------------
+  const marker = make("div", "sb-tab-marker", { "data-testid": "storyboard-tab-marker", "aria-hidden": "true" });
+  marker.hidden = true;
+  head.append(marker);
+  const tabEls = (): HTMLElement[] => [...tabs.querySelectorAll<HTMLElement>(":scope > .sb-tab")];
+  // The gap (0..n) the pointer is over: the count of tabs whose middle is left of it.
+  const gapAt = (x: number): number => tabEls().filter((t) => {
+    const r = t.getBoundingClientRect();
+    return r.left + r.width / 2 < x;
+  }).length;
+  const showMarker = (gap: number | null): void => {
+    const els = tabEls();
+    if (gap === null || els.length === 0) {
+      marker.hidden = true;
+      return;
+    }
+    const hr = head.getBoundingClientRect();
+    const r = (els[Math.min(gap, els.length - 1)]!).getBoundingClientRect();
+    marker.style.left = `${(gap < els.length ? r.left - 3 : r.right + 1) - hr.left}px`;
+    marker.hidden = false;
+    marker.dataset.gap = String(gap);
+  };
+  const refocus = (id: string): void => {
+    tabEls().find((t) => t.dataset.pageId === id)?.querySelector<HTMLElement>(".sb-tab-title")?.focus();
+  };
+  const moveTo = (id: string, toIndex: number): void => {
+    const d = store.get();
+    const next = movePage(d, id, toIndex);
+    if (next === d) return;
+    editor.flush();
+    store.set(next);
+  };
+  const wireTabMove = (tab: HTMLElement, id: string): void => {
+    tab.addEventListener("keydown", (e) => {
+      if (!e.altKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      e.preventDefault();
+      const from = store.get().pages.findIndex((p) => p.id === id);
+      moveTo(id, from + (e.key === "ArrowLeft" ? -1 : 1));
+      refocus(id);
+    });
+    tab.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || (e.target as Element).closest(".sb-tab-delete")) return;
+      const field = (e.target as Element).closest("input");
+      if (field && doc.activeElement === field) return;
+      const x0 = e.clientX;
+      const y0 = e.clientY;
+      let dragging = false;
+      const move = (ev: PointerEvent): void => {
+        if (!dragging && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 5) return;
+        if (!dragging) {
+          dragging = true;
+          tab.dataset.dragging = "true";
+        }
+        ev.preventDefault();
+        showMarker(gapAt(ev.clientX));
+      };
+      const end = (ev: PointerEvent): void => {
+        doc.removeEventListener("pointermove", move);
+        doc.removeEventListener("pointerup", end);
+        doc.removeEventListener("pointercancel", end);
+        delete tab.dataset.dragging;
+        showMarker(null);
+        if (!dragging || ev.type === "pointercancel") return;
+        // The press was a drag: the click that follows selects nothing.
+        // (The click comes in the same task as the pointerup, so the guard is gone by the next one.)
+        const swallow = (c: Event): void => {
+          c.preventDefault();
+          c.stopPropagation();
+        };
+        doc.addEventListener("click", swallow, { capture: true, once: true });
+        setTimeout(() => doc.removeEventListener("click", swallow, { capture: true }), 0);
+        const from = store.get().pages.findIndex((p) => p.id === id);
+        const gap = gapAt(ev.clientX);
+        moveTo(id, gap > from ? gap - 1 : gap);
+      };
+      doc.addEventListener("pointermove", move);
+      doc.addEventListener("pointerup", end);
+      doc.addEventListener("pointercancel", end);
+    });
   };
   const openConfirm = (tab: HTMLElement): void => {
     confirm.hidden = false;
@@ -428,6 +518,9 @@ export function storyboardCss(fontUrl: string): string {
 .sb-toggle.sb-pulse { animation: sb-pulse 1.1s var(--sb-ease); }
 /* SB-E: hidden while a page modal (the opening, the context deck, a replay) is up. */
 body:has(dialog:modal) .sb-toggle { visibility: hidden; }
+/* SB-W: on a page with no central-question band (wildfire), the resources tray sits at the top right, under the
+   toggle; it moves down below the toggle. With the band (flood) the tray is already below it. */
+.surface:not(:has(.cq-band)) > .surface-tray { margin-top: 46px; }
 @keyframes sb-pulse {
   0% { box-shadow: 0 0 0 0 rgba(63, 111, 159, 0.55); transform: scale(1); }
   30% { transform: scale(1.12); }
@@ -494,6 +587,18 @@ body:has(dialog:modal) .sb-toggle { visibility: hidden; }
   background: #e8e0cf;
   color: var(--sb-ink-soft);
 }
+.sb-tab[data-dragging="true"] { opacity: 0.55; cursor: grabbing; }
+.sb-tab-marker {
+  position: absolute;
+  bottom: 4px;
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  background: var(--sb-blue);
+  pointer-events: none;
+  z-index: 3;
+}
+.sb-tab-marker[hidden] { display: none; }
 .sb-tab[data-active="true"] {
   height: 44px;
   background: var(--sb-paper);

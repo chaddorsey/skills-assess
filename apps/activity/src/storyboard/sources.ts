@@ -15,7 +15,7 @@ import type { RunCardFace, RunCardFaceFacts, RunCardGraph } from "../evidence/ru
 import { deriveRunCores } from "../evidence/runs";
 import { shelf } from "../evidence/saved";
 import { RUN_CARD_WORD_IDS, peakKey, runCardWords, seriesPaths, tickLabel, xOf, yOf, type PlotBox } from "../features/run-cards";
-import { runLifecycleOf, runRecordOf, type Graph, type RunsSim } from "../features/run-record";
+import { runLifecycleOf, runRecordOf, type CardStatus, type Graph, type RunsSim } from "../features/run-record";
 import { cardModel, runEndOf, savedPageLabel, type ShelfStory } from "../features/saved-runs";
 import type { ClaimSource, RunSource, RunView, StorySources, StoryWords, ViewId } from "./types";
 import { ADD_WORDS } from "./add-button";
@@ -63,6 +63,18 @@ export interface StorySourcesOptions {
   // a frame with a provider here is among `runs()` (SB-D left every frame item out); one without stays out. Flood's
   // curriculum gives `{ lab: labStoryViews }` (storyboard/views.ts). The page's own face is never read for them.
   readonly frameViews?: Readonly<Record<string, StoryViewsProvider>>;
+  // Plan 025 round 5, SB-replay-other (unit SB-G): goes to another page of the simulation as the activity's own page
+  // change does (features/page-change.ts `changeTo`); false when refused. Absent: no page can be gone to, and no card
+  // offers the link.
+  readonly goToPage?: (page: string) => boolean;
+}
+
+// Plan 025 round 5, SB-replay-other (unit SB-G): what the sources add beyond types.ts `StorySources` (unchanged), for a
+// card whose run was made on another page: that page, when the student can go there (null otherwise: the run is of
+// this page, unknown, or no page change is given), and the going.
+export interface StoryPageNav {
+  pageElsewhere(item: string): string | null;
+  goToPage(page: string): boolean;
 }
 
 // Amendment 1: the seam a simulation supplies its views through. Given what the sources read of one saved item, it
@@ -77,6 +89,11 @@ export interface StoryViewsInput {
   // SB-F: the shelf card's own graph (features/saved-runs.ts `cardModel`: its simulation's `card.outcome.graph`;
   // wildfire's area burned per zone), or null; read with no end state (the sources never read the `state` piece).
   readonly cardGraph?: Graph | null;
+  // SB-W: the shelf card's own facts (features/saved-runs.ts `cardModel`: its simulation's `card.setup` lines and
+  // `card.outcome` words, as the saved-run card shows them; its status), and the data of the item's start entry and of
+  // its end (a run's end entry, a moment's pause entry; null when none). For a provider whose simulation has no
+  // run-card face (wildfire) to give the item's chips and stats.
+  readonly card?: StoryCardFacts;
   // Whether the item is a run that ended by itself (its own picture is then "At the end", else "At the pause").
   readonly finished: boolean;
   // The face's words (approved rows W-NB-rc-*), or null when they may not be shown.
@@ -86,7 +103,21 @@ export interface StoryViewsInput {
   readonly doc?: Document;
 }
 export interface MomentPicture { readonly step: number; readonly src: string }
-export type StoryViewsProvider = (input: StoryViewsInput) => { readonly views: readonly RunView[]; readonly timeline?: { readonly steps: number; readonly unit: string } };
+export interface StoryCardFacts {
+  readonly setup: readonly string[];
+  readonly outcome: string;
+  readonly status: CardStatus;
+  readonly startData: unknown;
+  readonly endData: unknown;
+}
+// SB-W: a provider may also give the item's `chips` and `stats` (storyboard/types.ts `RunSource`); the sources use them
+// when the run-card face gives none (no face: wildfire). Absent: none.
+export type StoryViewsProvider = (input: StoryViewsInput) => {
+  readonly views: readonly RunView[];
+  readonly timeline?: { readonly steps: number; readonly unit: string };
+  readonly chips?: RunSource["chips"];
+  readonly stats?: RunSource["stats"];
+};
 
 // The run's length in hours: the longest series' last hour, else the face's fixed x axis.
 export function timelineSteps(facts: RunCardFaceFacts): number | null {
@@ -99,7 +130,7 @@ export function timelineSteps(facts: RunCardFaceFacts): number | null {
 // it): one graph per face graph, then the picture at the peak (runs only), then the item's own picture.
 export function floodStoryViews(input: StoryViewsInput): ReturnType<StoryViewsProvider> {
   const { facts, pictures, faceWord, saved, doc } = input;
-  const views: RunView[] = (facts?.graphs ?? []).map((g) => ({ id: `graph:${g.id}`, label: g.label, render: (host: HTMLElement, at?: number | null) => void renderGraph(host, g, doc, at) }));
+  const views: RunView[] = (facts?.graphs ?? []).map((g) => ({ id: `graph:${g.id}`, label: g.label, render: (host: HTMLElement, at?: number | null) => void renderGraph(host, g, doc, at, input.word("W-SB-axis-hours")) }));
   if (faceWord) {
     const pic = (id: string, src: string | null, wordId: string): void => {
       // A picture ignores `at` (SB-F: moment pictures from the replay).
@@ -172,6 +203,21 @@ export function claimItems(entries: readonly EvidenceEntry[], claim: string, onS
   return out;
 }
 
+// Plan 025 round 5, SB-axis (unit SB-G): the hour ticks along the bottom of a card graph: round steps (1, 2, 5 times a
+// power of ten: 0, 50, 100, ... hours), at most 8 ticks from 0; then, while two labels would be closer than a label's
+// width and a gap (`fontPx` sized, `plotWidthPx` wide), every other tick is dropped. Always holds 0.
+// (Tried live first with day multiples, 0, 48, 96, ...: read as odd numbers under the word "Hours".)
+export const HOUR_STEPS: readonly number[] = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+export function hourTicks(maxHours: number, plotWidthPx: number, fontPx: number): number[] {
+  if (!(maxHours > 0) || !(plotWidthPx > 0)) return [0];
+  let step = HOUR_STEPS.find((s) => maxHours / s <= 7) ?? Math.ceil(maxHours / 7);
+  const label = fontPx * 0.62 * String(Math.floor(maxHours)).length + fontPx * 0.8;
+  while ((step / maxHours) * plotWidthPx < label && step < maxHours) step *= 2;
+  const out: number[] = [];
+  for (let t = 0; t <= maxHours + 1e-9; t += step) out.push(t);
+  return out;
+}
+
 // ---- DOM: a graph that fills its host ------------------------------------------------------------------------------
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -181,7 +227,9 @@ const SVG = "http://www.w3.org/2000/svg";
 // resized.
 // Amendment 1: with `at` (an hour), a vertical marker at that hour, a dot on the series and the value there with its
 // unit; `at` null or absent draws the whole run.
-export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = host.ownerDocument, at?: number | null): SVGSVGElement {
+// Round 5, SB-axis (unit SB-G): hour tick labels along the bottom (`hourTicks`) and, given `axisWord` (W-SB-axis-hours,
+// "Hours"), that word in the bottom-left corner beside the first tick. Without `axisWord`, the ticks only.
+export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = host.ownerDocument, at?: number | null, axisWord?: string): SVGSVGElement {
   const svg = doc.createElementNS(SVG, "svg");
   const attr = (n: Element, a: Record<string, string>): void => {
     for (const [k, v] of Object.entries(a)) n.setAttribute(k, v);
@@ -196,7 +244,7 @@ export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = 
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     svg.replaceChildren();
     const font = Math.max(10, Math.min(14, Math.round(h / 16)));
-    const box: PlotBox = { x: font * 3.4, y: font * 1.8, w: w - font * 3.4 - 10, h: h - font * 1.8 - 10 };
+    const box: PlotBox = { x: font * 3.4, y: font * 1.8, w: w - font * 3.4 - 10, h: h - font * 1.8 - 10 - font * 1.5 };
     const add = (tag: string, a: Record<string, string>, text?: string): void => {
       const n = doc.createElementNS(SVG, tag);
       attr(n, a);
@@ -210,6 +258,17 @@ export function renderGraph(host: HTMLElement, g: RunCardGraph, doc: Document = 
       add("text", { x: String(box.x - 6), y, "text-anchor": "end", "dominant-baseline": "middle", "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#3c352d", "data-testid": "story-graph-tick" }, tickLabel(t));
     }
     add("line", { x1: String(box.x), x2: String(box.x), y1: String(box.y), y2: String(box.y + box.h), stroke: "#5a5147", "stroke-width": "1.2" });
+    // SB-axis: the hour ticks and their labels under the plot; a label that would run past the right edge ends there.
+    const tickY = box.y + box.h + font * 1.15;
+    for (const t of hourTicks(g.xMaxHours, box.w, font)) {
+      const x = xOf(t, g.xMaxHours, box);
+      add("line", { x1: x.toFixed(1), x2: x.toFixed(1), y1: String(box.y + box.h), y2: String(box.y + box.h + 4), stroke: "#5a5147", "stroke-width": "1" });
+      const half = (tickLabel(t).length * font * 0.62) / 2;
+      add("text", { x: x.toFixed(1), y: tickY.toFixed(1), "text-anchor": x + half > w - 2 ? "end" : "middle", "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#3c352d", "data-testid": "story-graph-hour-tick" }, tickLabel(t));
+    }
+    // The axis word in the corner left of the first tick, its size cut to fit there (a small graph); left out below 7 px.
+    const wordFont = axisWord ? Math.min(font, Math.floor((box.x - 7) / (axisWord.length * 0.6))) : 0;
+    if (axisWord && wordFont >= 7) add("text", { x: String(box.x - 7), y: tickY.toFixed(1), "text-anchor": "end", "font-size": String(wordFont), "font-family": "system-ui, sans-serif", fill: "#6b6157", "data-testid": "story-graph-axis-word" }, axisWord);
     add("text", { x: String(box.x), y: String(box.y - font * 0.6), "font-size": String(font), "font-family": "system-ui, sans-serif", fill: "#6b6157", "data-testid": "story-graph-unit" }, g.unit);
     if (g.stage) {
       const y = yOf(g.stage.value, g.yMax, box).toFixed(1);
@@ -262,7 +321,7 @@ export function renderPicture(host: HTMLElement, src: string, alt: string, which
 
 const WATCHED: ReadonlySet<string> = new Set(["thinking", "attachment", "saved", "unsaved", "time-course", "student-event", "session", "rung", "replay", "claim-attached", "claim-detached"]);
 
-export function createStorySources(o: StorySourcesOptions): StorySources {
+export function createStorySources(o: StorySourcesOptions): StorySources & StoryPageNav {
   const word = o.word ?? ((id: string) => SOURCE_WORDS[id] ?? id);
   const viewsOf = o.views ?? floodStoryViews;
   const member = runRecordOf(o.sim);
@@ -304,6 +363,17 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
   const frameViews = o.frameViews ?? {};
   const onShelf = (entries: readonly EvidenceEntry[]): SavedEntry[] => [...shelf(entries)].reverse().filter((s) => s.frame === undefined || Object.hasOwn(frameViews, s.frame));
 
+  // SB-W: the data of an item's start entry and of its end (a run's end entry by its lifecycle; a moment's pause).
+  const dataAt = (entries: readonly EvidenceEntry[], seq: number | null): unknown => {
+    const e = seq === null ? undefined : entries.find((x) => x.seq === seq);
+    return e?.kind === "student-event" ? e.data : null;
+  };
+  const cardData = (entries: readonly EvidenceEntry[], saved: SavedEntry): { startData: unknown; endData: unknown } => {
+    if (saved.itemKind === "moment") return { startData: dataAt(entries, saved.startedSeq), endData: dataAt(entries, saved.pausedSeq) };
+    const end = runEndOf(entries, saved.startedSeq, runLifecycleOf(o.sim));
+    return { startData: dataAt(entries, saved.startedSeq), endData: end && end.kind !== "open" ? end.endData : null };
+  };
+
   const runOf = (entries: readonly EvidenceEntry[], saved: SavedEntry): RunSource => {
     const model = cardModel(entries, saved, null, { loadSeq: 0, liveStartedSeq: null, pageLabel, timeOf: (at) => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), sim: o.sim });
     let facts: RunCardFaceFacts | null = null;
@@ -318,12 +388,13 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
     load(saved.item);
     const pics = pictures.get(saved.item) ?? { peak: null, end: null, moments: [] };
     const provider = saved.frame !== undefined ? frameViews[saved.frame]! : viewsOf;
-    const shown = provider({ saved, facts, cardGraph: model.graph, pictures: pics, finished: model.status === "finished", faceWord: faceWords ? faceWords.word : null, word, ...(o.doc ? { doc: o.doc } : {}) });
+    const card: StoryCardFacts = { setup: model.setup, outcome: model.burned, status: model.status, ...cardData(entries, saved) };
+    const shown = provider({ saved, facts, cardGraph: model.graph, card, pictures: pics, finished: model.status === "finished", faceWord: faceWords ? faceWords.word : null, word, ...(o.doc ? { doc: o.doc } : {}) });
     return {
       item: saved.item,
       label: model.pageLabel ? `${model.title}, ${model.pageLabel}` : model.title,
-      chips: facts ? facts.chips.map((c) => ({ id: c.id, text: c.text })) : [],
-      stats: facts ? runStats(facts, word) : [],
+      chips: facts ? facts.chips.map((c) => ({ id: c.id, text: c.text })) : (shown.chips ?? []),
+      stats: facts ? runStats(facts, word) : (shown.stats ?? []),
       views: shown.views,
       ...(shown.timeline ? { timeline: shown.timeline } : {}),
       canReplay: saved.page === o.page && (o.shelf?.canReplay(saved.item) ?? false),
@@ -390,6 +461,16 @@ export function createStorySources(o: StorySourcesOptions): StorySources {
           },
         },
       });
+    },
+    pageElsewhere(item) {
+      if (!o.goToPage) return null;
+      const saved = onShelf(o.record.entries()).find((s) => s.item === item);
+      const page = saved?.page ? (o.sim.pages.retired?.[saved.page] ?? saved.page) : null;
+      if (page === null || page === o.page || saved?.page === o.page) return null;
+      return o.sim.pages.list.some((x) => (x as { id?: unknown }).id === page) ? page : null;
+    },
+    goToPage(page) {
+      return o.goToPage?.(page) ?? false;
     },
     subscribe(fn) {
       listeners.add(fn);
