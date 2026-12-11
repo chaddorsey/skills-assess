@@ -38,17 +38,28 @@ export const PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
   "page:notebook": { by: "css", selector: '[data-testid="notebook-tabs"]' },
 };
 
+// Plan 029, unit U7 (docs/plans/2026-12-10-029-intro-triads-investigation.md A5.2, B3.2): the intro sequence's page
+// anchor, only with intro=1 (features/intro-sequence.ts, evidence/intro-sequence.ts INTRO_SAVE_ANCHOR):
+//  - page:save-run: "Save this run" (features/saved-runs.ts `saved-runs-save-run`), on the shelf or, with notebook=1, in
+//    the notebook's footer (the same element, moved): the wordless point of R-intro-save.
+// A table of its own, not a row of PAGE_ANCHORS: tour=1 (flood's profile) adds PAGE_ANCHORS to the vocabulary, and
+// without intro=1 that vocabulary must stay exactly as it was (page-anchors.test.ts pins PAGE_ANCHORS).
+export const INTRO_PAGE_ANCHORS: Readonly<Record<string, AnchorLocator>> = {
+  "page:save-run": { by: "css", selector: '[data-testid="saved-runs-save-run"]' },
+};
+
 // The vocabulary with the page anchors added; refused when an id is already one of its anchors.
-export function withPageAnchors(vocabulary: SimVocabulary): { readonly ok: true; readonly vocabulary: SimVocabulary } | { readonly ok: false; readonly reason: string } {
-  for (const id of Object.keys(PAGE_ANCHORS)) {
+// Plan 029 U7: `extra` (INTRO_PAGE_ANCHORS with intro=1) is added after them; default none, exactly as before.
+export function withPageAnchors(vocabulary: SimVocabulary, extra: Readonly<Record<string, AnchorLocator>> = {}): { readonly ok: true; readonly vocabulary: SimVocabulary } | { readonly ok: false; readonly reason: string } {
+  for (const id of [...Object.keys(PAGE_ANCHORS), ...Object.keys(extra)]) {
     if (Object.hasOwn(vocabulary.anchors, id)) return { ok: false, reason: `the page anchor "${id}" is already an anchor of the page` };
   }
-  return { ok: true, vocabulary: { ...vocabulary, anchors: { ...vocabulary.anchors, ...PAGE_ANCHORS } } };
+  return { ok: true, vocabulary: { ...vocabulary, anchors: { ...vocabulary.anchors, ...PAGE_ANCHORS, ...extra } } };
 }
 
 // A page anchor's rectangle on our page, in viewport pixels; not found when the control is absent, hidden or empty.
 export function pageAnchorRect(id: string, doc: Document = document): AnchorLookup {
-  const loc = PAGE_ANCHORS[id];
+  const loc = PAGE_ANCHORS[id] ?? INTRO_PAGE_ANCHORS[id];
   if (loc === undefined || loc.by !== "css") return { found: false, testId: id };
   const el = doc.querySelector(loc.selector);
   if (!el || !el.isConnected) return { found: false, testId: id };
@@ -68,9 +79,11 @@ export function withPageTargets(
   // Plan 021, unit OX4 (merged): also without tour=1, when the page shows Hazbot's question point (main.ts: question=1
   // and open-statements=1 on an open page; features/question-point.ts). Default false: exactly as OX5 built it.
   also: boolean = false,
+  // Plan 029, unit U7: with intro=1, the intro anchors too (INTRO_PAGE_ANCHORS), with the page anchors. Default false.
+  intro: boolean = false,
 ): { readonly targets: CompanionTargets | undefined; readonly refused: string | null } {
-  if (!tourOn(search) && !also) return { targets: base, refused: null };
-  const added = withPageAnchors(base?.vocabulary ?? vocabulary);
+  if (!tourOn(search) && !also && !intro) return { targets: base, refused: null };
+  const added = withPageAnchors(base?.vocabulary ?? vocabulary, intro ? INTRO_PAGE_ANCHORS : {});
   if (!added.ok) return { targets: base, refused: added.reason };
   return {
     refused: null,

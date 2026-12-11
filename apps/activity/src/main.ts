@@ -46,6 +46,8 @@ import { counterclaimFrame, mountChangeMyMind } from "./features/change-my-mind"
 import { curriculumParts, simParts } from "./curricula/parts";
 import { prepareCompanion } from "./features/companion";
 import { withPageTargets } from "./features/page-anchors";
+// Plan 029, unit U7: the intro switch (in no defaults profile).
+import { introOn } from "./evidence/intro-sequence";
 import { mountOpenView, openStatementsOn } from "./features/open-statements";
 // Plan 021, unit OX4.
 import { openPagesEntry } from "./curricula/open-pages";
@@ -183,7 +185,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // open-statements=1, so Hazbot's wordless point at `page:question` (the situations' R-question,
   // features/question-point.ts) is located there. One source for the anchor: features/page-anchors.ts.
   const questionPoint = questionOn(search) && openStatementsOn(search) && openPagesEntry(page.id) !== null;
-  const paged = withPageTargets(companion?.targets, ctx.sim.vocabulary, search, undefined, questionPoint);
+  // Plan 029, unit U7: with intro=1, the intro sequence's page anchor `page:save-run` (features/page-anchors.ts
+  // INTRO_PAGE_ANCHORS) as well, for the wordless point at "Save this run". Without it, exactly as before.
+  const paged = withPageTargets(companion?.targets, ctx.sim.vocabulary, search, undefined, questionPoint, introOn(search));
   if (paged.refused !== null) debug.pageAnchorsRefused = paged.refused;
   const actions = mountActions(ctx, bridge, hazbot, page.id, family, paged.targets);
   companion?.mount(actions.record);
@@ -259,7 +263,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // Plan 005, unit V2: the student saves a run or a paused moment, and finds
   // it on the shelf as a card, under the same switch (B7), in our page's own
   // column beside Hazbot's home, outside the thinking region. Only the student
-  // saves or removes; nothing reacts to a save. The picture comes through the
+  // saves or removes; nothing reacts to a save but, with intro=1 only, plan
+  // 029's two uses (the intro save point's drop, the intro triad's selection
+  // and posing; plan 029 "Owner's answers", B9 Q11). The picture comes through the
   // bridge (`bridge.capture`, V0's method). The page control's status line is
   // told when a finished run is not saved (B5). Debug: __hazbot.savedRuns.
   if (engine) {
@@ -372,7 +378,9 @@ bootSim(app, search, simByKey, ({ key, adapter, page, params }) => {
   // the thinking region ("What I think"), at the column's full width. The thinking region (the same element, its
   // children kept) and the shelf go into one stack, `.surface-left` (index.html says how it sizes). A simulation with
   // an engine keeps plan 005's rule (B7): only with its engine, above, and wildfire's placement. Only the student
-  // saves, removes or replays; nothing reacts to a save. Debug: __hazbot.savedRuns.
+  // saves, removes or replays; nothing reacts to a save but, with intro=1 only, plan 029's two uses (the intro save
+  // point is dropped by a save; the intro triad is selected and posed after one: plan 029 "Owner's answers", B9 Q11,
+  // features/intro-sequence.ts). Debug: __hazbot.savedRuns.
   const ourColumn = surface.root.dataset.statements === "flood" || surface.root.dataset.words === "flood";
   let floodShelf: ReturnType<typeof mountSavedRuns> = null;
   if (!adapter.engine && adapter.runRecord && adapter.runPhase && ourColumn) {

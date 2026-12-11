@@ -66,14 +66,19 @@ export type FloodSituationRowId = "R-revisit" | "R-card" | "R-suggest" | "R-disp
 // Plan 021, unit OX4: "R-question", OX-D2's wordless point at the question field on the open page (engine/external/
 // flood-situations.ts FLOOD_QUESTION_ROW), raised only when the page says it has the field; not a row of
 // FLOOD_SITUATION_ROWS.
-export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad" | "R-prove" | "R-question";
+// Plan 029, unit U7 (docs/plans/2026-12-10-029-intro-triads-investigation.md B3): the intro sequence's rows
+// "R-intro-runs" (a wordless point at Start, toward N runs), "R-intro-save" (a wordless point at the save control) and
+// "R-intro-triad" (the intro triad, chosen by the saved run), raised only with the page's intro option (intro=1);
+// not rows of FLOOD_SITUATION_ROWS (engine/external/flood-situations.ts FLOOD_INTRO_*_ROW).
+export type FloodCandidateRowId = FloodSituationRowId | "R-resource" | "R-triad" | "R-prove" | "R-question" | "R-intro-runs" | "R-intro-save" | "R-intro-triad";
 
 export interface FloodSituationRow {
   readonly id: FloodCandidateRowId;
   // Plan 018 FT2: "route" for a triad at the design's route steps (T1 (c)).
   // Plan 020 PW1: "PW" for a counterclaim posed in the "Prove me wrong" card (FLOOD_PROVE_ROW).
   // Plan 021 OX4: "OQ" for the open page's point at the question field (FLOOD_QUESTION_ROW).
-  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route" | "PW" | "OQ";
+  // Plan 029 U7: "IR", "IS", "IT" for the intro sequence's runs point, save point and triad.
+  readonly situation: "S9b" | "S7" | "S2" | "S4" | "S1" | "P0" | "P4" | "route" | "PW" | "OQ" | "IR" | "IS" | "IT";
   // Situations folded into this row (M7); kept as recorded facts.
   readonly folds: readonly string[];
   // What raises it: trigger names (contracts FLOOD_SCAFFOLD_TRIGGERS, FLOOD_PROPOSAL_TRIGGERS),
@@ -88,7 +93,9 @@ export interface FloodSituationRow {
   readonly check: "moment" | "reach";
   // What the student doing first drops it (a wordless point only).
   // Plan 021 OX4: "question-set" (the open page's question point, dropped when the student sets a question first).
-  readonly dropWhen: "looked" | "run-started" | "question-set" | null;
+  // Plan 029 U7: "saved" (the intro save point): dropped by a `saved` entry for a run of the page, or by a run's Start
+  // (the save window closes at the next Start).
+  readonly dropWhen: "looked" | "run-started" | "question-set" | "saved" | null;
   // A move the owner approved under D10 (raised only with d10 "approved").
   readonly newMove: boolean;
 }

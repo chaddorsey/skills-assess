@@ -43,6 +43,13 @@ export const INTRO_SELECT_COUNTS: IntroSignCount = "any-sign";
 // B9 Q3 (DECIDED by the owner, 2026-12-10): once per activity, on its first model page; skipped once the student has
 // twice, unprompted, cited a saved run in an Agree/Disagree.
 export const INTRO_FADE_CITES = 2;
+// B9 Q5b (OPEN; the orchestrator's default, as recommended): the intro triad takes the run's ONE card (ahead of R-card),
+// and R-intro-runs / R-intro-save are moves that count against the run's moves and the visit's cap. Measured
+// consequence (docs/completion/029-U1-U8.md, "Budget"): on a run whose close raises a card and a display point, the
+// nudge is suppressed by "two moves already this run"; a triad raised after that run's card was delivered waits for the
+// next run's budget. Read by engine/external/flood-scheduler.ts (options introNudgesUseMoves, introTriadTakesCard).
+export const INTRO_NUDGES_USE_MOVES = true;
+export const INTRO_TRIAD_TAKES_CARD = true;
 // B9 Q4 (OPEN; default): no verdict. Nothing in the sequence says what a run showed; the card's "nothing judges the
 // reply" stands. (A constant only so that the default is named in one place; nothing reads it as true.)
 export const INTRO_VERDICT = false as const;
