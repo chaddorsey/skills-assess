@@ -302,6 +302,29 @@
     }
    ],
    "author": "i4"
+  },
+  {
+   "id": "MC-E-plants-come-back",
+   "text": "A plant that is gone in winter is the same plant that comes back and flowers the next year (our wording)",
+   "origin": "lesson",
+   "module": "evolution-readiness",
+   "basis": "inferred",
+   "source": "docs/pedagogy/evolution-readiness/PAGES.md",
+   "locator": "A2P3 \"Mystery plant life cycle\", the answer choice \"The parent plant dies and it grows back in the spring.\" (not the one the real page marks correct: \"The parent plant dies but its offspring grow in the spring.\")",
+   "inferred_from": "our reading of the wrong answer the real page offers (A2P3: \"The parent plant dies and it grows back in the spring.\"), and of the perennial garden plants a child sees come back each year; no entry of natural-selection.md or inheritance.md states it",
+   "prevalence": "not reported in anything read; the real unit offers it as a wrong answer on A2P3; for this curriculum's students: no student evidence yet",
+   "pages": [
+    "lesson:E:a2p2"
+   ],
+   "tested_by": [
+    {
+     "sim": "evolution-readiness",
+     "needs": "an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)",
+     "experiment": "On a2p2, plant seeds in their best rows and run the field through a winter: almost every plant is gone under the snow, and the plants of spring start small where seeds fell."
+    }
+   ],
+   "author": "AP",
+   "entered": "plan 028 unit AP (Claude Opus 5.5), 2026-12-10, from the owner's DEC-prop-e-r1 yes and edit of PROP-E-R1"
   }
  ],
  "edges": [
@@ -394,6 +417,11 @@
    "from": "MC-E-field-keeps-balance",
    "type": "competes-with",
    "to": "K-LP-E-C11"
+  },
+  {
+   "from": "MC-E-plants-come-back",
+   "type": "competes-with",
+   "to": "K-LP-E-C5"
   }
  ]
 }

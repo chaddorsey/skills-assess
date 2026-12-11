@@ -125,7 +125,8 @@
      "ST-E-046",
      "ST-E-047",
      "ST-E-048",
-     "ST-E-049"
+     "ST-E-049",
+     "ST-E-051"
     ]
    },
    "authoring": "None in the stores: facts/state-read.ts stateOfEntry maps the real record once ER3 is merged.",

@@ -62,6 +62,7 @@ export const EVO_CLAIM_AFFORDANCES: readonly ClaimAffordances[] = [
   {"claim":"ST-E-047","from":null,"needs":[{"affordance":"graph","via":["read"]}]},
   {"claim":"ST-E-048","from":null,"needs":[{"affordance":"graph","via":["read"]}]},
   {"claim":"ST-E-049","from":null,"needs":[{"affordance":"graph","via":["read"]},{"affordance":"removed","via":["hold"]}]},
+  {"claim":"ST-E-051","from":null,"needs":[{"affordance":"field","via":["read"]},{"affordance":"message","via":["read"]}]},
 ];
 
 export const EVO_PAGE_TOURS: { readonly [script: string]: string } = {

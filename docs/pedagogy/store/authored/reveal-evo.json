@@ -2867,6 +2867,58 @@
     "answer": "row CL-ST-E-049: approve (approved with the section) (2026-12-10)",
     "row": "CL-ST-E-049"
    }
+  },
+  {
+   "id": "ST-E-051",
+   "layer": "state",
+   "layerWhy": "It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).",
+   "comparison": "within-run",
+   "vary": [],
+   "hold": [],
+   "read": [
+    {
+     "display": "field",
+     "what": "the plants before and after winter: none of last year's plants stands after the snow, and the plants of spring start small",
+     "outcome": "population"
+    },
+    {
+     "display": "message",
+     "what": "the winter message (a2p2)"
+    }
+   ],
+   "events": [
+    "ModelStarted",
+    "MessageShown"
+   ],
+   "controls": [],
+   "minimumRuns": 1,
+   "minimumRunsReason": "One run on the page shows it: the comparison is between places, organisms or moments of that run.",
+   "availableOn": [
+    {
+     "page": "a2p2",
+     "offers": "all"
+    }
+   ],
+   "basis": {
+    "read": [
+     {
+      "kind": "reading",
+      "reason": "What the statement is about, as the page shows it (Plan 023, unit EC5)."
+     }
+    ],
+    "minimumRuns": [
+     {
+      "kind": "reading",
+      "reason": "One run on the page shows it: the comparison is between places, organisms or moments of that run."
+     }
+    ],
+    "availableOn": [
+     {
+      "kind": "derived",
+      "from": "the statement's pages (statements-evo.json): each page that offers every setting and at least one read; part when it lacks a read or a control (scripts/pedagogy-reveal.mjs deriveEvoAvailability)"
+     }
+    ]
+   }
   }
  ]
 }

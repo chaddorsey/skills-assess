@@ -9,7 +9,7 @@ what is read and where, and the pages that offer it ("part": the page lacks what
 | Layer | Claims |
 |---|---|
 | events | 12 |
-| state | 32 |
+| state | 33 |
 
 ## ST-E-001
 
@@ -518,4 +518,16 @@ Taking one kind away changes how many there are of the others.
 - Reads the graph: the other kinds' lines after one kind is removed (series plants, rabbits, hawks, foxes); outcome `population`.
 - Events: OrganismsRemoved, ModelStarted, ModelStopped.
 - Pages: a10p5, a10p8, a10p9.
+- Owner: approve | change:
+
+## ST-E-051
+
+The plants of one year live through the winter and flower again the next year (the misconception).
+
+- Layer: **state**. It needs what the model holds, not what the student did: which plants flower or live, and the counts by kind or trait (layer 2, plan 023 D6; the record shape is plan 022 ER3's).
+- Comparison: within-run; at least 1 run(s). One run on the page shows it: the comparison is between places, organisms or moments of that run.
+- Reads the field: the plants before and after winter: none of last year's plants stands after the snow, and the plants of spring start small; outcome `population`.
+- Reads the message: the winter message (a2p2).
+- Events: ModelStarted, MessageShown.
+- Pages: a2p2.
 - Owner: approve | change:

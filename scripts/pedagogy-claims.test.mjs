@@ -230,12 +230,14 @@ test('evo: the committed claims-evo.json passes; one record or about entry per s
   const d = JSON.parse(readRoot(EVO_CLAIMS.claims));
   assert.deepEqual(checkEvoClaims(d, ctx), []);
   assert.equal(d.claims.length + d.about.length, ctx.table.size);
-  assert.equal(ctx.table.size, 49);
+  assert.equal(ctx.table.size, 50); // plan 028 AP: was 49 (+ ST-E-051)
   // Plan 028, unit AP (was: every record reviewed_by_owner false): a record is reviewed by the owner only with the
-  // owner's mark, and every record but ST-E-021 has it (its edit needs a reader; docs/completion/028-AP.md).
+  // owner's mark, and every record but ST-E-021 (its edit needs a reader) and ST-E-051 (new) has it
+  // (docs/completion/028-AP.md).
   const { evoOwnerMarked } = await import('./pedagogy-scaffold-wording.mjs');
   for (const r of d.claims) {
-    if (r.id === 'ST-E-021') assert.equal(r.reviewed_by_owner, false);
+    // ST-E-051: entered by unit AP (PROP-E-R1); its claim record is unit AP's authoring, which the owner has not seen.
+    if (r.id === 'ST-E-021' || r.id === 'ST-E-051') assert.equal(r.reviewed_by_owner, false);
     else assert.ok(r.reviewed_by_owner === true && evoOwnerMarked(r), r.id);
     if (r.trueInModel === true || r.trueInModel === false) {
       const x = r.truth.evidence.filter((e) => e.settles === 'model');

@@ -12,22 +12,22 @@ A triad is three signs, one per sibling. The student picks one sign and tries to
 |---|---|
 | Triads (active) | 26 |
 | Triads retired by the owner (left out of every count here) | 0: none |
-| Made entirely of statements in the table, no sign wording | 18: TR-E-01, TR-E-02, TR-E-03, TR-E-04, TR-E-05, TR-E-06, TR-E-08, TR-E-09, TR-E-10, TR-E-11, TR-E-12, TR-E-13, TR-E-14, TR-E-16, TR-E-18, TR-E-24, TR-E-25, TR-E-26 |
-| Using wording the owner approved that is in no table (an approved proposal or sign wording), nothing still proposed | 7: TR-E-07, TR-E-15, TR-E-17, TR-E-19, TR-E-20, TR-E-21, TR-E-23 |
+| Made entirely of statements in the table, no sign wording | 19: TR-E-01, TR-E-02, TR-E-03, TR-E-04, TR-E-05, TR-E-06, TR-E-07, TR-E-08, TR-E-09, TR-E-10, TR-E-11, TR-E-12, TR-E-13, TR-E-14, TR-E-16, TR-E-18, TR-E-24, TR-E-25, TR-E-26 |
+| Using wording the owner approved that is in no table (an approved proposal or sign wording), nothing still proposed | 6: TR-E-15, TR-E-17, TR-E-19, TR-E-20, TR-E-21, TR-E-23 |
 | Using anything still proposed | 1: TR-E-22 |
-| Made entirely of approved statements (every sign a statement id, a sign wording or not) | 25: TR-E-01, TR-E-02, TR-E-03, TR-E-04, TR-E-05, TR-E-06, TR-E-08, TR-E-09, TR-E-10, TR-E-11, TR-E-12, TR-E-13, TR-E-14, TR-E-15, TR-E-16, TR-E-17, TR-E-18, TR-E-19, TR-E-20, TR-E-21, TR-E-22, TR-E-23, TR-E-24, TR-E-25, TR-E-26 |
-| Naming a proposal (approved or proposed) on a sign | 1: TR-E-07 (PROP-E-R1) |
+| Made entirely of approved statements (every sign a statement id, a sign wording or not) | 26: TR-E-01, TR-E-02, TR-E-03, TR-E-04, TR-E-05, TR-E-06, TR-E-07, TR-E-08, TR-E-09, TR-E-10, TR-E-11, TR-E-12, TR-E-13, TR-E-14, TR-E-15, TR-E-16, TR-E-17, TR-E-18, TR-E-19, TR-E-20, TR-E-21, TR-E-22, TR-E-23, TR-E-24, TR-E-25, TR-E-26 |
+| Naming a proposal (approved or proposed) on a sign | 0: none |
 | With the target claim on a sign | 26 |
 | Without the target on a sign (every sign a rival or untestable; why is on each) | 0: none |
 | Needing the card's fourth answer, "Can't test -- this statement is an opinion." (unit G15, not built) | 0: none |
-| Claim records | 44 |
-| Claim records served by a triad | 44 |
+| Claim records | 45 |
+| Claim records served by a triad | 45 |
 | Targets with several triads | ST-E-005 (TR-E-03, TR-E-04), ST-E-024 (TR-E-15, TR-E-16) |
 | Claim records with no triad | none (reasons below) |
 | Triads with a sign no run can settle (opinion or outside the model) | none |
-| Statements on a sign, unmeasured for stagger sign fit | 49 of 49: ST-E-001, ST-E-002, ST-E-003, ST-E-004, ST-E-005, ST-E-006, ST-E-007, ST-E-008, ST-E-009, ST-E-010, ST-E-011, ST-E-012, ST-E-013, ST-E-014, ST-E-015, ST-E-016, ST-E-017, ST-E-018, ST-E-019, ST-E-020, ST-E-021, ST-E-022, ST-E-023, ST-E-024, ST-E-025, ST-E-026, ST-E-027, ST-E-028, ST-E-029, ST-E-030, ST-E-031, ST-E-032, ST-E-033, ST-E-034, ST-E-035, ST-E-036, ST-E-037, ST-E-038, ST-E-039, ST-E-040, ST-E-042, ST-E-043, ST-E-044, ST-E-045, ST-E-046, ST-E-047, ST-E-048, ST-E-049, ST-E-050 |
+| Statements on a sign, unmeasured for stagger sign fit | 50 of 50: ST-E-001, ST-E-002, ST-E-003, ST-E-004, ST-E-005, ST-E-006, ST-E-007, ST-E-008, ST-E-009, ST-E-010, ST-E-011, ST-E-012, ST-E-013, ST-E-014, ST-E-015, ST-E-016, ST-E-017, ST-E-018, ST-E-019, ST-E-020, ST-E-021, ST-E-022, ST-E-023, ST-E-024, ST-E-025, ST-E-026, ST-E-027, ST-E-028, ST-E-029, ST-E-030, ST-E-031, ST-E-032, ST-E-033, ST-E-034, ST-E-035, ST-E-036, ST-E-037, ST-E-038, ST-E-039, ST-E-040, ST-E-042, ST-E-043, ST-E-044, ST-E-045, ST-E-046, ST-E-047, ST-E-048, ST-E-049, ST-E-050, ST-E-051 |
 | Triads with a sign whose statement lacks agree or disagree | none |
-| Proposals | 1: PROP-E-R1 (claim; approved, not in any table) |
+| Proposals | 0: none |
 | Triads with a sign in a sign wording (first person on the card) | 7: TR-E-15, TR-E-17, TR-E-19, TR-E-20, TR-E-21, TR-E-22, TR-E-23 |
 | Sign wordings | 5: 4 approved (shown only on a sibling's sign by the poser, where a page has the family; 0 for the sibling poser only, on no triad), 1 PROPOSED, NOT APPROVED: SW-E-036 |
 | Triads with a sign that names a mechanism | 10: TR-E-07, TR-E-08, TR-E-11, TR-E-12, TR-E-13, TR-E-14, TR-E-15, TR-E-17, TR-E-20, TR-E-24 |
@@ -428,12 +428,12 @@ Owner: keep | change: | drop
 
 #### TR-E-07 · rival-pair-plus-third
 
-Serves claim records: ST-E-010, ST-E-011.
+Serves claim records: ST-E-010, ST-E-011, ST-E-051.
 
 | Sign | Wording | Role | In the model | Picking it leads to | G3 comparison |
 |---|---|---|---|---|---|
 | 1. ST-E-010 | "Almost all the plants in this field die in winter. Their kind lives on through the seeds they drop." | the target claim: the plants die in winter and their kind lives on through seeds | true in the model | Bolstering it means running the field through a winter and into spring. The plants of the first year are gone under the snow, and new small plants grow where seeds fell. Ends at: confirms-target. Mechanism named, true in the model: shown by ST-E-010 ("the plants before and after winter, and the young that grow in spring"). | ST-E-010 |
-| 2. PROP-E-R1 (APPROVED, NOT IN ANY TABLE) | APPROVED 2026-12-10, NOT IN ANY TABLE: "The plants in this field live through the winter and make flowers again the next year." | a rival (proposed): the same plants last through the winter | false in the model | Refuting it is the same run watched plant by plant: none of last year's plants stands after the snow, and the plants of spring start small. Ends at: refutes-rival. | ST-E-010 |
+| 2. ST-E-051 | "The plants in this field live through the winter and make flowers again the next year." | a rival: the plants of this field last through the winter (ST-E-051, entered from PROP-E-R1) | false in the model | Refuting it is the same run watched plant by plant: none of last year's plants stands after the snow, and the plants of spring start small. Ends at: refutes-rival. Mechanism named, false in the model: refuted by ST-E-051, one field run through a winter and into spring: none of last year's plants stands after the snow, and the plants of spring start small where seeds fell, so the same plants did not live through the winter. | ST-E-051 |
 | 3. ST-E-011 | "A plant that makes no flower leaves no young for the next year." | a companion: a plant with no flower leaves no young | true in the model | Bolstering it means finding a wilted plant that made no flower and looking at its spot the next spring: no young grow from it. So the seeds are the only way the kind goes on, which is the target. Ends at: confirms-target. Mechanism named, true in the model: shown by ST-E-011 ("whether a plant with no flower leaves young the next year"). | ST-E-011 |
 
 - **Fits a student who shows interest by:** varied plants, seed-type (in the record); a Wonder on ST-E-010, ST-E-011 (in the record); words in an open answer, NEEDS A READER (human or model): winter, snow, seeds, come back.
@@ -442,8 +442,8 @@ Serves claim records: ST-E-010, ST-E-011.
 - **Where:** a2p2. From reveal-evo.json: the pages that offer all of every sign's entry.
 - **Basis of these conditions:** reading: the EC6 agent's, from what each page's model offers (reveal-evo.json) and the settings the record holds (ER_SETTING_IDS); not observed in any classroom.
 - **Systems (from G1's records):** none
-- **Flags:** ST-E-010 sign fit unmeasured; PROP-E-R1 sign fit proposed: unmeasured; ST-E-011 sign fit unmeasured.
-- **Basis:** claims-evo.json: ST-E-010 (true), ST-E-011 (true). reveal-evo.json: ST-E-010, ST-E-011. Proposal PROP-E-R1: its truthNote.
+- **Flags:** ST-E-010 sign fit unmeasured; ST-E-051 sign fit unmeasured; ST-E-011 sign fit unmeasured.
+- **Basis:** claims-evo.json: ST-E-010 (true), ST-E-051 (false), ST-E-011 (true). reveal-evo.json: ST-E-010, ST-E-051, ST-E-011. ST-E-051 is PROP-E-R1 entered as a statement (plan 028 unit AP; the owner's DEC-prop-e-r1 yes).
 
 Owner: keep | change: | drop
 
@@ -673,7 +673,6 @@ None.
 
 | Id | Kind | State | Wording | In the model | Why | On triads | Owner |
 |---|---|---|---|---|---|---|---|
-| PROP-E-R1 | claim | APPROVED 2026-12-10 by the owner (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), NOT IN ANY TABLE as a proposal: entered as statement ST-E-051 (the owner's DEC-prop-e-r1 yes), which TR-E-07 names | APPROVED 2026-12-10, NOT IN ANY TABLE: "The plants in this field live through the winter and make flowers again the next year." | false in the model: It denies ST-E-010, which the claim record holds true in the model: in winter a plant's health is halved at every step ("this.set('health', health * 0.5);", quoted in claims-evo.json), so the plants of one year are gone and next year's plants grow from the seeds they dropped. | The bank holds no rival of the life-cycle claim: no misconception statement is posed on a2p2 about winter. Without a rival, ST-E-010 and ST-E-011 could only stand beside each other, both true, and a dispute would have nothing to settle. "The plant comes back each year" is what a child sees in a garden of perennials, so it is the natural thing for a sibling to say. | TR-E-07 | approved |
 
 ## Sign wordings (approved ones are in no statement table; each is shown only on the sign a sibling holds, by the poser, where a page has the family; the card keeps its approved wording)
 

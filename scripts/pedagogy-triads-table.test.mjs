@@ -99,8 +99,10 @@ test('evo: triads-evo.ts is what the generator writes (two runs, identical bytes
   })));
   assert.equal(rows.length, 26);
   assert.ok(rows.every((r) => /^TR-E-\d{2}$/.test(r.id) && /^ST-E-\d{3}$/.test(r.target)));
-  // The one proposal sign (the poser refuses it): TR-E-07's rival.
-  assert.deepEqual(rows.flatMap((r) => r.signs.filter((s) => s.proposed).map((s) => `${r.id} ${s.ref}`)), ['TR-E-07 PROP-E-R1']);
+  // Plan 028, unit AP (was: the one proposal sign, TR-E-07's rival PROP-E-R1): PROP-E-R1 is entered as ST-E-051, so
+  // no sign holds a proposal.
+  assert.deepEqual(rows.flatMap((r) => r.signs.filter((s) => s.proposed).map((s) => `${r.id} ${s.ref}`)), []);
+  assert.deepEqual(rows.find((r) => r.id === 'TR-E-07').signs.map((s) => s.ref), ['ST-E-010', 'ST-E-051', 'ST-E-011']);
   assert.equal(renderEvo(rows, true), a);
 });
 

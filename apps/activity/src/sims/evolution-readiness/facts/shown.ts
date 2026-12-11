@@ -372,6 +372,20 @@ function newSizeWithMountainsLow(run: ErRunFacts): { seqs: number[]; detail: str
   return { seqs: seqsOf(n.before.seq, n.after.seq), detail: [`new leaf size ${n.values.join(", ")} at #${n.after.seq}`, "mountains low at both readings"] };
 }
 
+// Plan 028, unit AP: ST-E-051 ("The plants in this field live through the winter and make flowers again the next
+// year.", a2p2), the owner's PROP-E-R1 entered as a statement (DEC-prop-e-r1 yes). It denies ST-E-010 and its reveal
+// reads the same population over a winter (reveal-evo.json), so it is read by ST-E-010's rule, as evidence against it:
+// the run passed a winter and the plants were counted again after it (the plants of spring are new, by the model's
+// rule). Appended after ST-E-049, the claims map's order.
+const st010 = rules.find((r) => r.claim === "ST-E-010")!;
+rules.push({
+  claim: "ST-E-051",
+  status: "approximate",
+  note:
+    "Read as evidence against it, by ST-E-010's reading: the run passed a winter (the model's own \"Winter has come…\" message, or a reading in season winter) and a later reading counts plants again; that those plants are new, grown from dropped seeds, is the model's rule, not read.",
+  read: (run, page) => st010.read(run, page),
+});
+
 export const ER_SHOWN_RULES: readonly ErShownRule[] = rules;
 export const ER_SHOWN_CLAIMS: readonly string[] = rules.map((r) => r.claim);
 

@@ -76,11 +76,11 @@
    "how": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md, rows TXM-ran-the-model, TXM-used-the-info-tool"
   }
  },
- "proposals": [
+ "proposals": [],
+ "enteredProposals": [
   {
    "id": "PROP-E-R1",
    "kind": "claim",
-   "words": "The plants in this field live through the winter and make flowers again the next year.",
    "status": "APPROVED 2026-12-10 by the owner (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md), NOT IN ANY TABLE as a proposal: entered as statement ST-E-051 (the owner's DEC-prop-e-r1 yes), which TR-E-07 names",
    "approved": true,
    "shownToStudents": false,
@@ -88,7 +88,6 @@
    "truth": false,
    "truthNote": "It denies ST-E-010, which the claim record holds true in the model: in winter a plant's health is halved at every step (\"this.set('health', health * 0.5);\", quoted in claims-evo.json), so the plants of one year are gone and next year's plants grow from the seeds they dropped.",
    "why": "The bank holds no rival of the life-cycle claim: no misconception statement is posed on a2p2 about winter. Without a rival, ST-E-010 and ST-E-011 could only stand beside each other, both true, and a dispute would have nothing to settle. \"The plant comes back each year\" is what a child sees in a garden of perennials, so it is the natural thing for a sibling to say.",
-   "wordsBefore": "The same plants live through the winter and make flowers again the next year.",
    "approval": {
     "date": "2026-12-10",
     "by": "the owner",
@@ -96,8 +95,10 @@
    },
    "approvedBy": {
     "sheet": "docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md",
-    "answer": "row PROP-E-R1: edit, \"The plants in this field live through the winter and make flowers again the next year.\" (2026-12-10)"
-   }
+    "answer": "row PROP-E-R1: edit (the owner's words, entered as statement ST-E-051: see row ST-E-051) (2026-12-10)"
+   },
+   "enteredAs": "ST-E-051",
+   "wordsWere": "The same plants live through the winter and make flowers again the next year."
   }
  ],
  "signWordings": [
@@ -936,7 +937,8 @@
    },
    "serves": [
     "ST-E-010",
-    "ST-E-011"
+    "ST-E-011",
+    "ST-E-051"
    ],
    "kind": "rival-pair-plus-third",
    "needs": [],
@@ -961,17 +963,22 @@
      }
     },
     {
-     "proposal": "PROP-E-R1",
-     "proposed": true,
-     "role": "a rival (proposed): the same plants last through the winter",
+     "statement": "ST-E-051",
+     "proposed": false,
+     "role": "a rival: the plants of this field last through the winter (ST-E-051, entered from PROP-E-R1)",
      "stance": "against",
      "truth": false,
      "endsAt": "refutes-rival",
      "established": true,
-     "reveal": "ST-E-010",
+     "reveal": "ST-E-051",
      "leadsTo": "Refuting it is the same run watched plant by plant: none of last year's plants stands after the snow, and the plants of spring start small.",
      "signWords": {
-      "source": "proposal"
+      "source": "table"
+     },
+     "mechanism": {
+      "rule": "refutable",
+      "refutedBy": "ST-E-051",
+      "run": "one field run through a winter and into spring: none of last year's plants stands after the snow, and the plants of spring start small where seeds fell, so the same plants did not live through the winter"
      }
     },
     {
@@ -1039,7 +1046,7 @@
    "alternativeTo": [],
    "signFit": {
     "ST-E-010": "unmeasured",
-    "PROP-E-R1": "proposed: unmeasured",
+    "ST-E-051": "unmeasured",
     "ST-E-011": "unmeasured"
    },
    "responses": {
@@ -1048,9 +1055,9 @@
    },
    "flags": [],
    "basis": [
-    "claims-evo.json: ST-E-010 (true), ST-E-011 (true).",
-    "reveal-evo.json: ST-E-010, ST-E-011.",
-    "Proposal PROP-E-R1: its truthNote."
+    "claims-evo.json: ST-E-010 (true), ST-E-051 (false), ST-E-011 (true).",
+    "reveal-evo.json: ST-E-010, ST-E-051, ST-E-011.",
+    "ST-E-051 is PROP-E-R1 entered as a statement (plan 028 unit AP; the owner's DEC-prop-e-r1 yes)."
    ],
    "notes": [],
    "approvedBy": {

@@ -48,8 +48,9 @@ const words = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
 const FIRST_PERSON = /\b(I|[Mm][Ee]|[Mm][Yy]|[Ww][Ee]|[Oo][Uu][Rr]|[Uu][Ss])\b/; // scripts/pedagogy-triads.mjs firstPersonIn
 
 describe("plan 023 EC6: Evolution Readiness statements and sign wordings on the family's signs (stagger)", () => {
-  it("the bank: 49 statements; the sign wordings are the authored file's, each for a statement of the table", () => {
-    expect(EVO_PROPOSED_STATEMENTS).toHaveLength(49);
+  // Plan 028, unit AP (named edit; was 49): + ST-E-051, PROP-E-R1 entered (the owner's DEC-prop-e-r1 yes).
+  it("the bank: 50 statements; the sign wordings are the authored file's, each for a statement of the table", () => {
+    expect(EVO_PROPOSED_STATEMENTS).toHaveLength(50);
     const ids = new Set<string>(EVO_PROPOSED_STATEMENTS.map((s) => s.id));
     expect(Object.keys(EVO_SIGN_WORDINGS).every((id) => ids.has(id))).toBe(true);
     // Plan 028, unit AP (named edit; was every authored sign wording): only the owner-approved ones are in the table;
@@ -57,7 +58,7 @@ describe("plan 023 EC6: Evolution Readiness statements and sign wordings on the 
     expect(EVO_SIGN_WORDINGS).toEqual(Object.fromEntries(authored.signWordings.filter((w) => w.approved).map((w) => [w.for, w.words])));
   });
 
-  it("what a sign reads for each of the 49 statements (its sign wording, else its card wording) fits every sibling's board", () => {
+  it("what a sign reads for each of the 50 statements (its sign wording, else its card wording) fits every sibling's board", () => {
     const bad = EVO_PROPOSED_STATEMENTS.flatMap((s) => problems(s.id, EVO_SIGN_WORDINGS[s.id] ?? s.words));
     expect(bad).toEqual([]);
   });
@@ -70,9 +71,10 @@ describe("plan 023 EC6: Evolution Readiness statements and sign wordings on the 
 
   // Plan 028, unit AP (named edit; was 44): ST-E-036 has no sign wording now, and its edited card wording ("In this
   // model, …") begins with a capital the metrics hold, so it is measured and fits: 45.
-  it("every card wording without a sign wording fits as it is: 45 statements", () => {
+  // Plan 028, unit AP: and ST-E-051 (no sign wording): 46.
+  it("every card wording without a sign wording fits as it is: 46 statements", () => {
     const plain = EVO_PROPOSED_STATEMENTS.filter((s) => !(s.id in EVO_SIGN_WORDINGS));
-    expect(plain).toHaveLength(45);
+    expect(plain).toHaveLength(46);
     expect(plain.flatMap((s) => problems(s.id, s.words))).toEqual([]);
   });
 

@@ -208,12 +208,13 @@ describe("glosses: one per scientist's word that occurs in OUR words, and no oth
   const occurs = (word: string): boolean => read.some((s) => new RegExp(`\\b${word}`, "i").test(s));
   // Plan 028, unit SQ (was "the 49 statements, the 4 questions and every wording row"): every question but CQ-E-a1 is
   // real verbatim text; CQ-E-a1's words are the owner's paraphrase of the real question, so they are counted.
-  it("reads the 49 statements, the questions that are not the real text, and every wording row that is ours", () => {
-    expect(EVO_PROPOSED_STATEMENTS).toHaveLength(49);
+  // Plan 028, unit AP (named edit; was 49): + ST-E-051.
+  it("reads the 50 statements, the questions that are not the real text, and every wording row that is ours", () => {
+    expect(EVO_PROPOSED_STATEMENTS).toHaveLength(50);
     expect(EVO_QUESTIONS).toHaveLength(10);
     expect(REAL_QUESTION_IDS.size).toBe(10); // a1's paraphrase is of the real text too (textBasis paraphrase, source the TE)
     expect(REAL_ROW_IDS.size).toBe(96); // 32 titles and 64 sentences of decks-real.json
-    expect(read.length).toBe(49 + 0 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length - REAL_ROW_IDS.size);
+    expect(read.length).toBe(50 + 0 + stringsOf(ALL_ROWS).length - stringsOf(EVO_GLOSS_WORDS).length - REAL_ROW_IDS.size);
   });
   it("a gloss is present if and only if its word occurs", () => {
     const glossed = (word: string): boolean => ER_GLOSSES.some((g) => g.lines.some((l) => new RegExp(`\\b${word}`, "i").test(EVO_GLOSS_WORDS.find((r) => r.id === l.row)?.text ?? "")));

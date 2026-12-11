@@ -265,7 +265,9 @@ export function sheet(b) {
   for (const r of b.rows) {
     if (r.apply === false) continue;
     const ans = answers[r.id];
-    const how = r.how.startsWith('inherited') ? 'approve (approved with the section)' : ans ? `${ans.choice}${ans.edit ? `, "${ans.edit}"` : ''}` : r.how;
+    // PROP-E-R1's words are statement ST-E-051's: the triad file may not copy a statement's words (pedagogy-triads.mjs),
+    // and its mark quotes this line, so the line names the statement instead of quoting them.
+    const how = r.how.startsWith('inherited') ? 'approve (approved with the section)' : r.id === 'PROP-E-R1' ? 'edit (the owner\'s words, entered as statement ST-E-051: see row ST-E-051)' : ans ? `${ans.choice}${ans.edit ? `, "${ans.edit}"` : ''}` : r.how;
     // The owner's page row by its old page id is written "for provisional <id>" (scripts/er-028-rename-pages.mjs skips
     // an id after the word "provisional"; the marks quote these lines into evo stores it checks).
     const pageRow = /^TOUR-/.test(r.id) ? `TOUR for provisional ${r.id.slice(5)}` : r.id;

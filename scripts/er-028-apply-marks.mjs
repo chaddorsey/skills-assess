@@ -58,8 +58,9 @@ function locate(docs, r) {
   }];
   // PROP-E-R1: the owner's edit is its words, and DEC-prop-e-r1 yes enters it as statement ST-E-051 (which TR-E-07 then
   // names); the proposal record keeps the history.
-  if (/^PROP-E-/.test(id)) return ['triads', by(docs.triads.proposals, (p) => p.id === id), (x) => {
-    if (x.words !== r.text) { x.wordsBefore = x.words; x.words = r.text; }
+  // Once entered, the record is in `enteredProposals` with no words of its own (the statement holds them).
+  if (/^PROP-E-/.test(id)) return ['triads', by(docs.triads.proposals, (p) => p.id === id) ?? by(docs.triads.enteredProposals, (p) => p.id === id), (x) => {
+    if (x.words !== undefined && x.words !== r.text) { x.wordsBefore = x.words; x.words = r.text; }
     x.approved = true;
     x.status = `APPROVED ${DATE} by the owner (${SHEET}), NOT IN ANY TABLE as a proposal: entered as statement ST-E-051 (the owner's DEC-prop-e-r1 yes), which TR-E-07 names`;
     x.approval = { date: DATE, by: 'the owner', how: `${SHEET}, row ${id} (edit) and decision DEC-prop-e-r1 (yes)` };

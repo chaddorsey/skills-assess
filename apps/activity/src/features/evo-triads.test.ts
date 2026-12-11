@@ -100,12 +100,19 @@ describe("plan 028 FX fix 1: triads on Evolution Readiness read the curriculum's
     expect(ctx.surface.thinking.querySelector('[data-testid="statement-card-text"]')!.textContent).toBe(row("ST-E-001").words);
   });
 
-  it("known limit kept: TR-E-07 is refused until its rival PROP-E-R1 is entered in the statements", () => {
+  // Plan 028, unit AP (named edit; was "known limit kept: TR-E-07 is refused until its rival PROP-E-R1 is entered",
+  // expecting code "proposal-sign"): PROP-E-R1 is entered as ST-E-051 (the owner's DEC-prop-e-r1 yes), so TR-E-07's
+  // three signs are statements of the table and no sign is a proposal. On a1p3 it is still refused, for its page (its
+  // statements are on a2p2), never for a proposal sign.
+  it("TR-E-07's rival is the statement ST-E-051: no sign is a proposal; off its page it is refused for the page only", () => {
     const ctx = { sim: erAdapter as never, surface: createSurface(app), debug: {} as Record<string, any> };
     const r = erRecord();
     const g = gate(r);
     const fam = { siblings: ["chick", "crocodile", "rabbit"], dispatch: g.dispatch } as unknown as StatementFamily;
     mountFloodStatement(ctx as never, r, PAGE, ON, fam);
-    expect(ctx.debug.triads.whyNot("TR-E-07")).toMatchObject({ code: "proposal-sign" });
+    const t7 = erCurriculum.triads!.find((t) => t.id === "TR-E-07")!;
+    expect(t7.signs.map((x) => [x.ref, x.proposed])).toEqual([["ST-E-010", false], ["ST-E-051", false], ["ST-E-011", false]]);
+    expect(row("ST-E-051").words).toBe("The plants in this field live through the winter and make flowers again the next year.");
+    expect(ctx.debug.triads.whyNot("TR-E-07")).not.toMatchObject({ code: "proposal-sign" });
   });
 });

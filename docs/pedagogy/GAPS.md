@@ -179,7 +179,7 @@ The ladder is realisable in full. The gaps are evidence and representation:
 
 | Marker | Occurrences | Where |
 |---|---|---|
-| `needs:an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)` | 4 | misconceptions.json; E |
+| `needs:an `evolution-readiness` entry in docs/pedagogy/store/surface.json (there is none; check P8 of scripts/pedagogy-check.mjs rejects a tested_by whose sim is not in surface.json unless `needs` is set)` | 5 | misconceptions.json; E |
 | `needs:the bar chart of flowering plants by leaf size and the mountain-height setting on a4p3; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
 | `needs:the die-out messages on a9p5 and the remove buttons and series of a10p5 and a10p8; no surface.json entry for evolution-readiness yet` | 1 | misconceptions.json; E |
 | `needs:the hunger bar of a6p2 and a6p4 (model state; no surface.json entry for evolution-readiness yet)` | 1 | misconceptions.json; E |

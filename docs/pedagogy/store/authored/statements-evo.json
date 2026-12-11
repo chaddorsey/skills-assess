@@ -997,6 +997,25 @@
    "part_id": "TMP-i4-14",
    "knowledgeWas": "K-LP-E-P1",
    "knowledgeNote": "Plan 028 SQ (docs/completion/028-SQ.md, part 4): LP-E-P1 (change one thing, keep the rest the same) was dropped by unit RC (no real goal names it); re-pointed to LP-E-R1 (the real unit's hypothesis-and-model point), the nearest remaining method point. A PROVISIONAL pointer for the statements unit to settle; the wording is unchanged."
+  },
+  {
+   "id": "ST-E-051",
+   "text": "The plants in this field live through the winter and make flowers again the next year.",
+   "misconception": "MC-E-plants-come-back",
+   "pages": [
+    "lesson:E:a2p2"
+   ],
+   "responses": [
+    "agree and support",
+    "disagree and refute",
+    "wonder and test"
+   ],
+   "poser": "family",
+   "basis": "inferred",
+   "source": "docs/pedagogy/store/authored/triads-evo.json",
+   "inferred_from": "The owner's words for proposal PROP-E-R1 (the rival of ST-E-010 in triad TR-E-07), entered as a statement by the owner's DEC-prop-e-r1 yes (docs/completion/EVO-OWNER-ANSWERS-2026-12-10.md). False in the model: in winter a plant's health is halved at every step (\"this.set('health', health * 0.5);\", vendor.js) and the field environments end immortality in fall, so almost every plant of one year is gone after the winter and next year's plants grow from the seeds they dropped (the claim record of ST-E-010). True of real perennials, so the words are scoped to \"this field\" (the row's flag).",
+   "author": "AP",
+   "entered": "plan 028 unit AP (Claude Opus 5.5), 2026-12-10, from the owner's DEC-prop-e-r1 yes and edit of PROP-E-R1"
   }
  ]
 }

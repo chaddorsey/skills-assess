@@ -76,13 +76,15 @@ test('command line: exit 0 on a passing list, 1 on a list with one 26-word strin
 });
 
 // Plan 023, unit EC6: a triad file's sign wordings and proposals are read, and Evolution Readiness's pass the bar.
-test('EC6: triads-evo.json: the sign wordings and the proposal are read (6 strings) and pass --max-words 25 --max-chars 118', async () => {
+// Plan 028, unit AP (named edit; was 6 strings): PROP-E-R1 is entered as statement ST-E-051 and its record has no words
+// of its own (triads-evo.json enteredProposals), so the five sign wordings are read.
+test('EC6: triads-evo.json: the sign wordings are read (5 strings) and pass --max-words 25 --max-chars 118', async () => {
   const { spawnSync } = await import('node:child_process');
   const { fileURLToPath } = await import('node:url');
   const root = fileURLToPath(new URL('..', import.meta.url));
   const r = spawnSync('node', ['scripts/pedagogy-reading.mjs', '--max-words', '25', '--max-chars', '118', '--json', 'docs/pedagogy/store/authored/triads-evo.json'], { cwd: root, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr + r.stdout);
   const out = JSON.parse(r.stdout);
-  assert.equal(out.count, 6);
+  assert.equal(out.count, 5);
   assert.ok(out.maxWords <= 25 && out.maxChars <= 118);
 });

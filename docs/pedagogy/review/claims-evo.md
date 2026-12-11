@@ -187,6 +187,20 @@ Records flagged `model-mechanism-differs` hold in the model only because the mod
   - `It won't make a flower and it won't drop any seeds.` (docs/sims/evolution-readiness/inputs/messages.json)
 - Owner: approve | change:
 
+### ST-E-051 (misconception, mechanism)
+
+> The plants in this field live through the winter and make flowers again the next year.
+
+- Node: MC-E-plants-come-back. Pages: a2p2.
+- Relation: The plants of one year live through the winter and flower again the next year (the misconception). Causes: none named; outcome: `plants-survive`; direction: none; condition: in winter.
+  - A season, not a setting: the record holds it in model state (season). The denial of ST-E-010.
+- True in the model: **false**. Evidence:
+  - `this.set('health', health * 0.5);` (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md; vendor.js lines 35963-35966)
+  - `agent.set 'is immortal', false` (docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md; interactives/environments/sunlight-field.coffee lines 52-54)
+  - `All your plants have died. Boo hoo!` (docs/sims/evolution-readiness/inputs/messages.json)
+- Counterpart: ST-E-010. Winter kills almost every plant; the kind goes on only in the seeds they dropped.
+- Owner: approve | change:
+
 ## LP-E-C6: Young inherit many features from their parents, such as leaf size and flower color, so young are mostly like their parents.
 
 ### ST-E-012 (knowledge, effect)

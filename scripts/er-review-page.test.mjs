@@ -19,10 +19,15 @@ const shown = html.replace(/&amp;/g, '&');
 test('EC11: the page holds every statement id of EVO_PROPOSED_STATEMENTS and the ten question ids', () => {
   const table = read('packages/contracts/src/statements/evolution.ts');
   const ids = [...new Set(table.match(/ST-E-\d{3}/g))];
+  // Plan 028, unit AP (named edit; was: the table holds exactly the proposed rows, and the page every table id): the
+  // table is the owner's approve and edit rows (approved-statements-evo.json, ST-E-051 among them); the page is plan
+  // 023's historical proposal page and holds every PROPOSED id (proposed-statements-evo.json), the table's but ST-E-051.
   const proposed = JSON.parse(read('docs/pedagogy/store/proposed-statements-evo.json')).rows.map((r) => r.id);
-  assert.deepEqual([...ids].sort(), [...proposed].sort(), 'the generated table holds exactly the proposed rows');
+  const approved = JSON.parse(read('docs/pedagogy/store/approved-statements-evo.json')).rows.filter((r) => r.decision === 'approve' || r.decision === 'edit').map((r) => r.id);
+  assert.deepEqual([...ids].sort(), [...approved].sort(), 'the generated table holds exactly the owner\'s approve and edit rows');
+  assert.deepEqual(ids.filter((id) => !proposed.includes(id)), ['ST-E-051']);
   assert.ok(ids.length > 0);
-  for (const id of ids) assert.ok(html.includes(`<code>${id}</code>`), `${id} is on the page`);
+  for (const id of proposed) assert.ok(html.includes(`<code>${id}</code>`), `${id} is on the page`);
   for (const id of Array.from({ length: 10 }, (_, i) => `CQ-E-a${i + 1}`)) assert.ok(html.includes(id), `${id} is on the page`);
 });
 

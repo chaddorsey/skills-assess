@@ -3222,6 +3222,85 @@
     "answer": "row CL-ST-E-049: approve (approved with the section) (2026-12-10)",
     "row": "CL-ST-E-049"
    }
+  },
+  {
+   "id": "ST-E-051",
+   "node": "MC-E-plants-come-back",
+   "nodeKind": "misconception",
+   "claimKind": "mechanism",
+   "learningPoint": "LP-E-C5",
+   "relation": {
+    "causes": [],
+    "outcome": "plants-survive",
+    "direction": null,
+    "condition": {
+     "variable": null,
+     "text": "in winter"
+    },
+    "plain": "The plants of one year live through the winter and flower again the next year (the misconception).",
+    "notes": [
+     "A season, not a setting: the record holds it in model state (season). The denial of ST-E-010."
+    ]
+   },
+   "trueInModel": false,
+   "truth": {
+    "from": [
+     "the pinned model source, quoted in docs/sims/evolution-readiness/inputs/ (plan 023 D16)",
+     "the agent review (docs/pedagogy/review/evo-statements-agent-review.md, \"Settled by\")"
+    ],
+    "evidence": [
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "this.set('health', health * 0.5);",
+      "clone": "vendor.js lines 35963-35966",
+      "settles": "model"
+     },
+     {
+      "source": "model-rules",
+      "file": "docs/sims/evolution-readiness/inputs/model-rules/field-three-plants-breed-true.md",
+      "quote": "agent.set 'is immortal', false",
+      "clone": "interactives/environments/sunlight-field.coffee lines 52-54",
+      "settles": "model"
+     },
+     {
+      "source": "messages",
+      "file": "docs/sims/evolution-readiness/inputs/messages.json",
+      "quote": "All your plants have died. Boo hoo!",
+      "settles": "model"
+     }
+    ]
+   },
+   "counterpart": {
+    "competesWith": [
+     {
+      "node": "K-LP-E-C5",
+      "statementsOnNode": [
+       "ST-E-010",
+       "ST-E-011"
+      ]
+     }
+    ],
+    "statements": [
+     {
+      "id": "ST-E-010",
+      "onCompetingNode": true,
+      "why": "Winter kills almost every plant; the kind goes on only in the seeds they dropped."
+     }
+    ]
+   },
+   "flags": [],
+   "pages": [
+    "a2p2"
+   ],
+   "basis": {
+    "node": "data: statements-evo.json and the generated table (packages/contracts/src/statements/evolution.ts)",
+    "claimKind": "data: claim-kinds.json (assigned under BG18; read again by Plan 023, unit EC5)",
+    "learningPoint": "reading: the learning point of the knowledge node the misconception competes with",
+    "relation": "reading: plan 028 unit AP, from the owner's words and the model rules ST-E-010 quotes",
+    "trueInModel": "data: the quotations in truth.evidence, read in the pinned model source (nothing was run)"
+   },
+   "reviewed_by_owner": false
   }
  ],
  "about": [

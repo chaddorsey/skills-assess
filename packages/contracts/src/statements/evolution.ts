@@ -403,6 +403,14 @@ export const EVO_PROPOSED_STATEMENTS = [
     pages: ["a10p5", "a10p8", "a10p9"],
     responses: ["agree", "disagree", "wonder"],
   },
+  {
+    id: "ST-E-051",
+    words: "The plants in this field live through the winter and make flowers again the next year.",
+    nodeId: "MC-E-plants-come-back",
+    nodeKind: "misconception",
+    pages: ["a2p2"],
+    responses: ["agree", "disagree", "wonder"],
+  },
 ] as const satisfies readonly StatementRow[];
 
-export const EVO_PROPOSED_STATEMENT_IDS: readonly string[] = ["ST-E-001", "ST-E-002", "ST-E-003", "ST-E-004", "ST-E-005", "ST-E-006", "ST-E-007", "ST-E-008", "ST-E-009", "ST-E-010", "ST-E-011", "ST-E-012", "ST-E-013", "ST-E-014", "ST-E-015", "ST-E-016", "ST-E-017", "ST-E-018", "ST-E-019", "ST-E-020", "ST-E-021", "ST-E-022", "ST-E-023", "ST-E-024", "ST-E-025", "ST-E-026", "ST-E-027", "ST-E-028", "ST-E-029", "ST-E-030", "ST-E-031", "ST-E-032", "ST-E-033", "ST-E-034", "ST-E-035", "ST-E-036", "ST-E-037", "ST-E-038", "ST-E-039", "ST-E-040", "ST-E-042", "ST-E-043", "ST-E-044", "ST-E-045", "ST-E-046", "ST-E-047", "ST-E-048", "ST-E-049", "ST-E-050"];
+export const EVO_PROPOSED_STATEMENT_IDS: readonly string[] = ["ST-E-001", "ST-E-002", "ST-E-003", "ST-E-004", "ST-E-005", "ST-E-006", "ST-E-007", "ST-E-008", "ST-E-009", "ST-E-010", "ST-E-011", "ST-E-012", "ST-E-013", "ST-E-014", "ST-E-015", "ST-E-016", "ST-E-017", "ST-E-018", "ST-E-019", "ST-E-020", "ST-E-021", "ST-E-022", "ST-E-023", "ST-E-024", "ST-E-025", "ST-E-026", "ST-E-027", "ST-E-028", "ST-E-029", "ST-E-030", "ST-E-031", "ST-E-032", "ST-E-033", "ST-E-034", "ST-E-035", "ST-E-036", "ST-E-037", "ST-E-038", "ST-E-039", "ST-E-040", "ST-E-042", "ST-E-043", "ST-E-044", "ST-E-045", "ST-E-046", "ST-E-047", "ST-E-048", "ST-E-049", "ST-E-050", "ST-E-051"];

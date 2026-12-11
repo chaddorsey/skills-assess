@@ -36,7 +36,7 @@ Claims settled in the model where the model fakes the mechanism (BG9): the hawk'
 
 Reveal entries that need the model's state (counts, which plants flower) to be read from the record; until plan 022 ER3 commits the record shape they are read only from the synthetic states of EC7.
 
-- Evidence: statements: ST-E-001, ST-E-002, ST-E-004, ST-E-005, ST-E-006, ST-E-007, ST-E-008, ST-E-010, ST-E-011, ST-E-012, ST-E-018, ST-E-019, ST-E-020, ST-E-022, ST-E-023, ST-E-024, ST-E-027, ST-E-029, ST-E-030, ST-E-031, ST-E-033, ST-E-034, ST-E-035, ST-E-036, ST-E-037, ST-E-039, ST-E-040, ST-E-045, ST-E-046, ST-E-047, ST-E-048, ST-E-049.
+- Evidence: statements: ST-E-001, ST-E-002, ST-E-004, ST-E-005, ST-E-006, ST-E-007, ST-E-008, ST-E-010, ST-E-011, ST-E-012, ST-E-018, ST-E-019, ST-E-020, ST-E-022, ST-E-023, ST-E-024, ST-E-027, ST-E-029, ST-E-030, ST-E-031, ST-E-033, ST-E-034, ST-E-035, ST-E-036, ST-E-037, ST-E-039, ST-E-040, ST-E-045, ST-E-046, ST-E-047, ST-E-048, ST-E-049, ST-E-051.
 - Authoring: None in the stores: facts/state-read.ts stateOfEntry maps the real record once ER3 is merged.
 - Recommendation: later. Waits on plan 022 ER3 (plan 023 section 6.4).
 - Owner: author | leave out | later:

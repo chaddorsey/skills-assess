@@ -79,9 +79,10 @@ test('EC8: glosses-evo.json passes its checks, is PROPOSED and unreviewed, and i
 });
 
 // Plan 028 SQ (was "the 4 questions"): ten real questions; the real curriculum's words are not counted (evoRealText).
-test('EC8: as counted, none of the eight words occurs in the 49 statements, our questions or our wording rows, so there is no gloss', () => {
+// Plan 028, unit AP (named edit; was 49): + ST-E-051.
+test('EC8: as counted, none of the eight words occurs in the 50 statements, our questions or our wording rows, so there is no gloss', () => {
   const input = evoG.loadEvo();
-  assert.equal(input.statements.statements.length, 49);
+  assert.equal(input.statements.statements.length, 50);
   assert.equal(input.questions.questions.length, 10);
   for (const w of evoG.EVO_GLOSS_WORDS_LIST) assert.deepEqual(evoG.evoOccurrences(w, input), [], w);
   assert.deepEqual(input.doc.glosses, []);

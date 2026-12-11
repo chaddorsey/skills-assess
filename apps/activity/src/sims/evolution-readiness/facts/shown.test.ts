@@ -52,12 +52,13 @@ const mountains = (h: number) => Object.fromEntries([1, 2, 3, 4, 5].map((i) => [
 
 const shown = (entries: readonly EvidenceEntry[], page: string, claim: string) => erShownOnPage(deriveErFacts(entries, page)).filter((p) => p.claim === claim);
 
-describe("the 14 claims that read population or trait mix", () => {
+// Plan 028, unit AP (named edit; was 14 claims, ending ST-E-049): + ST-E-051, read by ST-E-010's rule (shown.ts).
+describe("the 15 claims that read population or trait mix", () => {
   it("are exactly the map's claims whose reveal reads `population` or `trait-mix`, one rule each", () => {
     const reading = EVO_CLAIM_MAP.claims
       .filter((c) => c.reveal.kind === "conditions" && c.reveal.read.some((r) => r.outcome === "population" || r.outcome === "trait-mix"))
       .map((c) => c.id);
-    expect(reading).toEqual(["ST-E-010", "ST-E-012", "ST-E-018", "ST-E-020", "ST-E-022", "ST-E-023", "ST-E-024", "ST-E-030", "ST-E-031", "ST-E-035", "ST-E-039", "ST-E-040", "ST-E-046", "ST-E-049"]);
+    expect(reading).toEqual(["ST-E-010", "ST-E-012", "ST-E-018", "ST-E-020", "ST-E-022", "ST-E-023", "ST-E-024", "ST-E-030", "ST-E-031", "ST-E-035", "ST-E-039", "ST-E-040", "ST-E-046", "ST-E-049", "ST-E-051"]);
     expect([...ER_SHOWN_CLAIMS]).toEqual(reading);
     expect(ER_SHOWN_RULES.filter((r) => r.status !== "computable").every((r) => (r.note ?? "").length > 40)).toBe(true);
   });
@@ -211,7 +212,7 @@ describe("each rule, shown and not shown", () => {
 });
 
 describe("deriveErShown over a whole record", () => {
-  it("lists every one of the 14 claims with its status, and the pieces of each page read", () => {
+  it("lists every one of the 15 claims with its status, and the pieces of each page read", () => {
     const r = record("a7p3", "grass-variation", [start({ counts: grassRabbits({ 2: 5 }, {}) }), pause({ counts: grassRabbits({ 1: 3, 2: 5 }, {}) })]);
     const all = deriveErShown(r);
     expect(all.map((f) => f.claim)).toEqual([...ER_SHOWN_CLAIMS]);
@@ -231,6 +232,7 @@ describe("deriveErShown over a whole record", () => {
       "ST-E-040": "approximate",
       "ST-E-046": "approximate",
       "ST-E-049": "approximate",
+      "ST-E-051": "approximate", // plan 028 AP
     });
   });
 });
