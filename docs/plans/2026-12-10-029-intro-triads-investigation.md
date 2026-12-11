@@ -724,3 +724,30 @@ are written by the build; every new word is a draft row for the owner.
 Build order chosen by the orchestrator: the shared mechanism and flood first (U1–U8, U11's flood rows IF-1…IF-3),
 on branch `intro-triads` from `main`, behind `intro=1`, in no defaults profile. Lab, evo, wildfire readers and
 follow-through (U9, U10a, U10b) after that works and after plan 028's `er-028` has landed.
+
+## Owner's second direction (2026-12-10 about 23:55 EST) — changes Q3 and the flood rows
+
+The round-2 review page (answers in `docs/pedagogy/review/answers-2026-12-10-evo-round-2/responses.json`) gave:
+`IT-verdict` no, `IT-discount` yes, `IT-budget` yes, `IT-wildfire` yes, `IT-evo` yes, `IT-lab-cb` yes, `IT-picker`
+none, `IT-unknown` no, `IF-budget` exempt (the intro triad goes through even when the visit's moves are used up),
+`IF-1` approve, `IF-3` approved with its section, `IF-2` rejected with the note "The first statement doesn't work on
+Activity 1 where the gauges aren't visible especially -- let's find a triad that works for this activity."
+
+Asked which row the note meant (IF-2 is posed on activity 3; IF-1, on activity 1, holds the same first statement,
+ST-F-001), the owner answered, verbatim: *"Both if they can't be shown -- we want intro triads to be achievable. But
+to be clear, the intro triad concept is something we want to fade after a few pages -- it should return to our prior
+paradigm after the first couple pages -- we want to scaffold students to begin to adapt given claims and then
+ultimately get them soon to creating their own claims after that. Adjust activity / triad paradigms following the
+first activity across simulation types accordingly."*
+
+What that changes (the orchestrator's reading; the owner's words govern):
+1. **Achievability is the test.** An intro row may hold only statements a student can actually see supported or
+   discounted on that page with what the page shows them (ST-F-001 is doubtful on flood's activity 1 because the
+   gauges are not visible there). IF-1 and IF-2 are both withdrawn unless that is shown; a triad that works on
+   flood's first activity is to be found.
+2. **Scope shrinks: Q3's answer ("once per activity") is replaced.** Intro triads belong to the first couple of
+   model pages of a curriculum only. After those, posing returns to the prior paradigm (the ordinary statement card
+   and triads, by their existing rules).
+3. **The arc after that:** the student adapts given claims, then soon creates their own. What exists for adapting
+   and for authoring a claim, per family, and what is missing, is to be investigated and designed; nothing of it is
+   built yet.
