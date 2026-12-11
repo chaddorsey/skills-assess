@@ -737,3 +737,28 @@ The owner: "A is good, yes."
   Does this change what you think?", and the engine asks it for row 5 on a page compared between runs (a2p4), through
   the wiring WF5 built (`acrossRunWords.row5Ask`). Every other page keeps the approved zone sentence. Recorded and
   applied by unit WF6 (`docs/completion/020-WF6.md`), as plan 024 unit AP4 approved `W-EN-W-row2-ask-a2p4`.
+
+## The owner approves building wildfire's starter (WE-4) on the best guesses (2026-12-11, verbatim)
+
+The orchestrator presented WF6's proposal (`docs/pedagogy/review/wildfire-starter-words-2026-12-11.md`) and its best guesses:
+- the nine new words in the old box's form;
+- leave out "wind direction" and "the fire's intensity";
+- the same list on all three pages;
+- "because" stays free text;
+- the starter is optional;
+- a free-text card leaves Hazbot as today.
+
+It asked: "Shall I build it on those best guesses, or do you want to choose the words first?"
+
+The owner: "build it"
+
+**Approved to build, as the sheet's best guesses D-1 to D-8 (unit WF7):**
+- **The sentence:** "Or start from a sentence: If I increase [choose…], then [choose…] will [choose…]." It uses the approved frame words, carried as copies under wildfire's prefix (D-1, D-5).
+- **First slot's words, approved in the old box's form:** "drought", "wind speed", "terrain steepness", "vegetation", "the spark's position". "wind direction" is left out (D-3).
+- **Second slot's words, approved in the old box's form:** "the fire's spread", "the area burned". "the fire's intensity" is left out (D-3).
+- **Third slot:** "increase", "decrease", "stay the same" (approved frame words).
+- **The same list** on a2p3, a2p4 and a2p5 (D-4).
+- **"because" stays free text** (D-2). The starter is optional (D-6). A free-text card leaves Hazbot as today (D-7).
+- **The engine reads a starter-made card as the frame** under `cards=1` (D-8), as WF6's scenario describes:
+  - row 5 stays quiet for a card whose variable no run changed;
+  - a wind-speed starter card counts as a wish to test again (ST-W-009's route).
