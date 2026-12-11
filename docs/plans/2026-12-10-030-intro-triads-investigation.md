@@ -1083,3 +1083,37 @@ Not decisions, defects to trace and fix: `BR-save-point-aim` (Hazbot's point mis
 ## Renumbered to plan 030 (the owner, 2026-12-11 about 09:35 EST, in chat)
 
 Another session's work (demo users and shared records, `docs/plans/…-029-feat-demo-users-and-shared-records-plan.md`, merged to `main`) also calls itself plan 029. The owner: "Yes, renumber intro triads to 030." From here this plan is **plan 030**. Files of this plan named `029-*` (completion notes `029-U1-U8.md`, `029-R2.md`, `029-R3.md`, `029-R4.md`, `029-C.md`, `029-C-rows.json`, `029-BR.md`, `029-BR-rows.json`, `029-BR-shots/`) are renamed `030-*` on branch `intro-triads`, with every reference to them. Commit messages already written with "029" are not rewritten; a commit on branch `intro-triads` that says "029" means this plan.
+
+<!-- The section below was appended 2026-12-11 (plan 030 BR4). The main checkout's untracked copy of this file was compared first: it holds nothing this copy lacks (only the old 029 numbering). -->
+
+## The owner's answers on BR3's three rows (2026-12-11; read from the round-3 review page)
+
+Source: the owner's answers on the round-3 review page https://claude.ai/artifact/A4sCSmJNRXqDq9qFTb4KcL (slug
+`496c6a18-fba0-41a1-9a68-2d96ffdc18e1`, collection `answers`, written 2026-12-11T16:55Z to 17:01Z), committed on main
+as `docs/pedagogy/review/answers-2026-12-11-evo-round-3/responses.json` (main `6b586401`). The rows as the owner saw
+them, with each choice's label, are in `docs/pedagogy/review/evo-round-3-2026-12-11/extra-sections.json`. No answer
+carries a note or edited text.
+
+| Row | Question (short) | Answer | Its label, verbatim |
+|---|---|---|---|
+| `BR3-adapt-cmm` | On an adapt-stage page, should an answer in a "Change my mind" session count toward the nudge that points at "Test this"? | `count` | "Yes: a \"Change my mind\" answer counts" |
+| `BR3-pose` | Is a ring around the target plus Hazbot's one generic pointing pose good enough for now? | `ring` | "The ring is enough for now" |
+| `BR3-budget` | After the intro triad is answered, should an ordinary statement card be able to follow in the same visit? | `follow` | "Yes: intro moves do not count against the limit" |
+
+What each means for the build (BR4, `docs/completion/030-BR4.md`):
+1. **`BR3-adapt-cmm` count.** A "Change my mind" session that ends with a run cited writes ONE statement answer (a
+   `disagree` citing the runs, on the counterclaim's posing). That answer is one of the two answers R-adapt needs.
+   **Measured in BR4:** the adapt rule (`evidence/arc-stages.ts` `adaptMomentAt`) already read it so, so the rule needed
+   no change. 030-BR3.md's "Today it does not look at it" was wrong. On a2p6 the nudge was unreachable in BR3's browser
+   walk because the walk never answered the session (BR4's jsdom walk `features/arc-a2p6-cmm.test.ts`: with the
+   session answered, run 4 brings ST-F-010's card back by R-revisit and its answer raises R-adapt; with the session
+   closed uncited, nothing). The ruling is recorded at `adaptMomentAt` and pinned by tests.
+2. **`BR3-pose` ring.** Nothing to build: the ring added in BR2 stays, and Hazbot keeps his one pointing pose. No aimed
+   pose or art is commissioned.
+3. **`BR3-budget` follow.** The runs nudge, the save nudge and the intro triad are outside the page visit's cap of moves
+   (D4 `maxVisitMoves`): they are not counted in it and it does not hold them back. The run's own budget (two moves, one
+   card) is unchanged, so the intro triad is still its run's one card. Constant `INTRO_MOVES_USE_VISIT_CAP = false`
+   (`evidence/intro-sequence.ts`), scheduler option `introUsesVisitCap`. With intro off nothing changes (no intro row is
+   raised).
+
+Unchanged and still the owner's word only: this branch is not merged into main, and `intro=1` is in no defaults profile.
